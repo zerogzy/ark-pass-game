@@ -4,11 +4,13 @@
  * 用的是开盒时那张立体通行证（pass-model.js）。拖动旋转，点一下翻面，双指或滚轮放大；
  * 放大后拖动是平移，用来看磨损。没有 WebGL2 时换成平面版，仍能翻面和看到划痕。
  */
-import { FINISHES, PRISM_TINTS, WEAR_GRADES, colorOf, finishOf, flatMarks, seedOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-67';
-import { coverSystemBars } from './motion.js?v=20261229-67';
-import { openShare } from './share-card.js?v=20261229-67';
+import { FINISHES, PRISM_TINTS, WEAR_GRADES, colorOf, finishOf, flatMarks, seatOf, seedOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-68';
+import { coverSystemBars } from './motion.js?v=20261229-68';
+import { openShare } from './share-card.js?v=20261229-68';
 
-const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261229-67'), import('./pass-model.js?v=20261229-67')]);
+const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261229-68'), import('./pass-model.js?v=20261229-68')]);
+// 空闲时先把模型代码取回来，点开第一张卡就不用等。
+(window.requestIdleCallback || ((run) => setTimeout(run, 1500)))(() => loadStage().catch(() => {}), { timeout: 6000 });
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const svg = (path) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 const ICON = {
@@ -84,14 +86,14 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
   const wear = held ? Number(held.wear_float) || 0 : 0;
   const image = card.face || card.art;
   const seed = passSeed(card.key, held?.serial_number);
-  const style = finishOf(rarity, held, seed);
   const tone = toneOf({ ...card, rarity });
+  const style = finishOf(tone, held, seed);
   const finish = FINISHES[tone][style];
   const color = colorOf(card, rarity);
   const stars = starsOf(card);
 
   const root = document.createElement('div');
-  root.className = 'cv';
+  root.className = tone === 'prism' ? 'cv cv-prism' : tone === 'ultimate' ? 'cv cv-crimson' : 'cv'; // 大隐藏有自己的展台底色
   root.tabIndex = -1;
   root.setAttribute('role', 'dialog');
   root.setAttribute('aria-modal', 'true');
@@ -129,6 +131,10 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
   const find = (selector) => root.querySelector(selector);
   const stage = find('.cv-stage');
   const poster = find('.cv-poster');
+  // 垫图摆在立体通行证要出现的位置；大图取回来之前先显示列表里已经有的小图。
+  const seat = seatOf(stage.clientWidth, stage.clientHeight);
+  for (const key of ['width', 'height', 'top']) poster.style[key] = `${seat[key]}px`;
+  if (card.thumb) poster.style.backgroundImage = `url("${card.thumb}")`;
   poster.addEventListener('error', () => {
     poster.src = `./media/cards/${card.id}.jpg`;
   }, { once: true });
@@ -231,13 +237,25 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
       viewer = flatStage(stage, art);
       for (const tool of ['light', 'close']) find(`[data-tool="${tool}"]`).disabled = true;
     };
-    try {
-      viewer = createInspect(stage, art, { color, onZoom: (on) => press('close', on), lost: flat });
-      poster.remove();
-    } catch (error) {
-      console.warn('3D 检视不可用，改用平面版：', error.message);
-      flat();
-    }
+    const show = (lost) => {
+      try {
+        viewer = createInspect(stage, art, { color, onZoom: (on) => press('close', on), onReady, lost });
+      } catch (error) {
+        console.warn('3D 检视不可用，改用平面版：', error.message);
+        flat();
+      }
+    };
+    // 立体的先淡入盖住垫图，再把垫图撤掉。
+    const onReady = () => {
+      stage.classList.add('live');
+      setTimeout(() => poster.remove(), 320);
+    };
+    // 浏览器中途收走画面时重摆一次，再丢就换平面版。
+    show(() => {
+      viewer = null;
+      for (const tool of ['light', 'close']) press(tool, false);
+      setTimeout(() => active === handle && show(flat), 500);
+    });
   })().catch((error) => {
     // 模型代码没取回来：留着原画，翻面这些按钮先停用。
     console.warn('检视加载失败：', error.message);

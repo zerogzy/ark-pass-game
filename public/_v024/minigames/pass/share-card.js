@@ -1,6 +1,6 @@
 // 分享通行证：把当前这张画成一张图，能调系统分享就调，不能就保存图片或复制文字。
 // 安卓 APP 由外壳提供 ArkApp.shareImage / saveImage（1.5.0 起）。
-import { copyText } from './copy.js?v=20261229-67';
+import { copyText } from './copy.js?v=20261229-68';
 
 const WIDTH = 900;
 const HEIGHT = 1350;

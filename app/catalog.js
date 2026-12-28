@@ -16,9 +16,11 @@ try {
  */
 export const TIERS = ['common', 'rare', 'epic', 'legendary', 'ultimate'];
 
-/** 每抽出特殊款式的概率，和星级无关；其余是素面。每档各有 FINISH_KINDS 种特殊款式，机会均等，名字在前端 pass-traits.js 的 FINISHES。 */
+/** 每抽出特殊款式的概率，和星级无关；其余是素面。 */
 export const FINISH_ODDS = 0.1;
-export const FINISH_KINDS = 4;
+/** 每档现有的特殊款式，机会均等，名字在前端 pass-traits.js 的 FINISHES；大隐藏分红色和棱彩两种，prism 是棱彩的，红色的没有特殊款式。 */
+const FINISH_KINDS = { common: [1, 2, 3, 4], rare: [1, 2, 3, 4], epic: [1, 2, 3, 4], legendary: [1, 3, 4], ultimate: [], prism: [4] };
+export const finishKindsOf = (card) => FINISH_KINDS[card.prism ? 'prism' : card.rarity];
 /** 大隐藏：6 星干员和阿米娅的精二抽中特殊款式后，再有这么大的机会变成大隐藏，红色和棱彩各一半。 */
 export const HIDDEN_SHARE = 0.05;
 

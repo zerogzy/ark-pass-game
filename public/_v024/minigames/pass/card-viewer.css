@@ -1,17 +1,33 @@
-/* 通行证检视：深色展台，底色带一点品质色（--tier），信息收在下面的面板里。 */
+/* 通行证检视：深色展台，底色带一点品质色（--tier），信息收在下面的面板里。--spot 是通行证背后那团光的位置。 */
 .cv {
+  --spot: 50% 32%;
   position: fixed;
   inset: 0;
   z-index: 95;
   display: grid;
   grid-template: minmax(0, 1fr) auto auto auto / minmax(0, 1fr);
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
-  background: radial-gradient(ellipse 95% 62% at 50% 32%, color-mix(in srgb, var(--tier) 26%, #14181e), #0c0e12 88%);
+  background: radial-gradient(ellipse 95% 62% at var(--spot), color-mix(in srgb, var(--tier) 26%, #14181e), #0c0e12 88%);
   color: #f2f3f1;
   font-size: 14px;
   -webkit-user-select: none;
   user-select: none;
   animation: cv-in .24s ease;
+}
+/* 大隐藏的展台。猩红：酒红的暗底，卡后面一团深红，底下一点余烬；殿堂：夜色底上几团很淡的彩光。都压得很暗，不抢卡面。 */
+.cv.cv-crimson {
+  background:
+    radial-gradient(ellipse 78% 48% at var(--spot), rgb(176 22 38 / .42), transparent 74%),
+    radial-gradient(ellipse 120% 46% at 50% 104%, rgb(122 16 30 / .4), transparent 70%),
+    linear-gradient(165deg, #200a10, #0b0507 72%);
+}
+.cv.cv-prism {
+  background:
+    radial-gradient(ellipse 62% 36% at 16% 12%, rgb(104 198 255 / .22), transparent 72%),
+    radial-gradient(ellipse 56% 34% at 86% 22%, rgb(255 138 214 / .17), transparent 72%),
+    radial-gradient(ellipse 70% 38% at var(--spot), rgb(168 142 255 / .2), transparent 74%),
+    radial-gradient(ellipse 54% 30% at 80% 62%, rgb(255 212 138 / .1), transparent 72%),
+    linear-gradient(170deg, #151830, #0b0c15 76%);
 }
 .cv:focus { outline: 0; }
 .cv button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border: 0; color: #eceeef; font: inherit; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -25,9 +41,11 @@
 .cv-head svg { width: 22px; height: 22px; }
 .cv-stage { position: relative; grid-area: 1 / 1; min-height: 0; overflow: hidden; touch-action: none; cursor: grab; -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); mask-image: linear-gradient(#000 calc(100% - 26px), transparent); }
 .cv-stage:active { cursor: grabbing; }
-.cv-stage > canvas { position: relative; display: block; width: 100%; height: 100%; }
+.cv-stage > canvas { position: relative; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .22s; }
+.cv-stage.live > canvas { opacity: 1; }
 .cv-word { position: absolute; left: 50%; top: 50%; color: var(--tier); font: 900 min(calc(138vw / var(--n)), 34vw)/1 "Pass Print", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: -.03em; white-space: nowrap; opacity: .13; translate: -50% -50%; pointer-events: none; }
-.cv-poster { position: absolute; inset: 0; width: auto; height: 78%; max-width: 86%; aspect-ratio: 1 / 2; margin: auto; border-radius: 10px; object-fit: cover; opacity: .35; }
+/* 垫图：立体的在后台准备时先弹出来，这段动画不占主线程，准备得再慢也不卡。 */
+.cv-poster { position: absolute; left: 0; right: 0; margin: 0 auto; border-radius: 3.4% / 1.7%; background: center / cover; animation: cv-rise .5s cubic-bezier(.2, 1.15, .4, 1) both; pointer-events: none; }
 .cv-hint { margin: 0; padding: 0 16px; color: #b3bac3; font-size: 12px; line-height: 18px; text-align: center; white-space: nowrap; animation: cv-hint 5s ease both; }
 .cv-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: min(calc(100% - 32px), 380px); margin: 8px auto 14px; padding: 4px; border-radius: 26px; background: rgb(255 255 255 / .08); }
 .cv-tools button { border-radius: 22px; background: none; }
@@ -82,7 +100,9 @@
 .cv-flat canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 @media (min-width: 900px) {
-  .cv { grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr) 380px; background: radial-gradient(ellipse 56% 74% at 36% 46%, color-mix(in srgb, var(--tier) 26%, #14181e), #0c0e12 88%); }
+  .cv { --spot: 36% 46%; grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr) 380px; background: radial-gradient(ellipse 56% 74% at var(--spot), color-mix(in srgb, var(--tier) 26%, #14181e), #0c0e12 88%); }
+  .cv.cv-crimson { background: radial-gradient(ellipse 46% 62% at var(--spot), rgb(176 22 38 / .42), transparent 74%), radial-gradient(ellipse 90% 46% at 40% 106%, rgb(122 16 30 / .4), transparent 70%), linear-gradient(165deg, #200a10, #0b0507 72%); }
+  .cv.cv-prism { background: radial-gradient(ellipse 40% 44% at 10% 14%, rgb(104 198 255 / .22), transparent 72%), radial-gradient(ellipse 36% 42% at 62% 18%, rgb(255 138 214 / .17), transparent 72%), radial-gradient(ellipse 42% 52% at var(--spot), rgb(168 142 255 / .2), transparent 74%), radial-gradient(ellipse 34% 40% at 60% 82%, rgb(255 212 138 / .1), transparent 72%), linear-gradient(170deg, #151830, #0b0c15 76%); }
   .cv-head { inset: 20px 24px auto; }
   .cv-hint { grid-area: 2 / 1; }
   .cv-tools { grid-area: 3 / 1; margin: 12px auto 26px; }
@@ -109,8 +129,10 @@
   .cv,
   .cv-share,
   .cv-share-view canvas,
+  .cv-poster,
   .cv-flat { animation: none; transition: none; }
 }
 @keyframes cv-in { from { opacity: 0; } }
+@keyframes cv-rise { from { opacity: 0; transform: translateY(46%) rotate(-5deg) scale(.86); } 40% { opacity: 1; } }
 @keyframes cv-pop { from { opacity: 0; transform: translateY(18px) scale(.94); } }
 @keyframes cv-hint { 0% { opacity: 0; } 12%, 78% { opacity: 1; } 100% { opacity: .0; } }

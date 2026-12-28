@@ -144,23 +144,27 @@ test('大隐藏：只从 6 星干员和阿米娅的精二变来，红色和棱�
   assert.equal(drawable.length, 270);
   const reached = new Set();
   for (const card of getPoolKeys(0).map(getCard)) {
-    const got = [0, 0.49, 0.51, 0.99].map((part) => rollHidden(card, part * share, part));
+    const got = [0, 0.49, 0.51, 0.99].map((part) => rollHidden(card, part * share, (part * 2) % 1));
     assert.equal(got.every(Boolean), card.rarity === 'legendary', card.key);
     assert.equal(rollHidden(card, share, 0), null);
     if (!got[0]) continue;
-    assert.deepEqual(got.map((one) => [one.card.key, one.finish]), [[`${card.id}:3`, 0], [`${card.id}:3`, 2], [`${card.id}:4`, 2], [`${card.id}:4`, 4]]);
+    assert.deepEqual(got.map((one) => [one.card.key, one.finish]), [[`${card.id}:3`, 0], [`${card.id}:3`, 0], [`${card.id}:4`, 0], [`${card.id}:4`, 4]]);
     got.forEach((one) => reached.add(one.card.key));
   }
   assert.deepEqual([...reached].toSorted(), drawable.map((card) => card.key).toSorted());
 });
 
-test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%', () => {
+test('特殊款式：约一成概率，现有的几种均等，磨损偏低且不超过 50%', () => {
   const random = seeded(5);
-  const styles = Array.from({ length: 40000 }, () => rollFinish(random()));
-  const share = (finish) => styles.filter((one) => one === finish).length / styles.length;
-  assert.ok(Math.abs(share(0) - 0.9) < 0.006, share(0));
-  for (const finish of [1, 2, 3, 4]) assert.ok(Math.abs(share(finish) - 0.025) < 0.004, share(finish));
-  assert.ok([0, 0.0999999, 0.1, 0.999999].every((unit, index) => rollFinish(unit) === [1, 4, 0, 0][index]));
+  // 前三档四种，6 星精二没有第 2 种，棱彩大隐藏只有第 4 种，红色大隐藏没有。
+  assert.ok([0, 0.05, 0.0999999, 0.5].every((unit) => rollFinish(getCard('char_002_amiya:3'), unit) === 0));
+  for (const [key, kinds] of [['char_002_amiya:1', [1, 2, 3, 4]], ['char_002_amiya:2', [1, 3, 4]], ['char_002_amiya:4', [4]]]) {
+    const styles = Array.from({ length: 40000 }, () => rollFinish(getCard(key), random()));
+    const share = (finish) => styles.filter((one) => one === finish).length / styles.length;
+    assert.ok(Math.abs(share(0) - 0.9) < 0.006, share(0));
+    for (const finish of [1, 2, 3, 4]) assert.ok(Math.abs(share(finish) - (kinds.includes(finish) ? 0.1 / kinds.length : 0)) < 0.004, `${key} ${finish}`);
+    assert.deepEqual([0, 0.0999999, 0.1, 0.999999].map((unit) => rollFinish(getCard(key), unit)), [kinds[0], kinds.at(-1), 0, 0]);
+  }
   for (const count of [1, 100]) {
     const wears = Array.from({ length: 20000 }, () => rollWear(count, 1 + Math.floor(random() * 4), random()));
     assert.ok(wears.every((wear) => wear >= 0 && wear <= 0.5) && wears.some((wear) => wear > 0.47));
@@ -241,13 +245,14 @@ test('钢印号：0 不会抽到，有特殊含义的号十次只留一次', () 
 test('手动发卡：可以发 0000，同一款的同一个号只能发一次', async () => {
   const { session } = await enter('9');
   const before = JSON.parse((await one('SELECT state_json FROM players WHERE player_id = ?', [session.player_id])).state_json);
-  const item = await givePass(session.player_id, 'char_002_amiya:3', 0, 2);
-  assert.ok(item.serial_number === 0 && item.finish === 2 && item.wear_float === 0 && item.protected && item.resale > 0);
-  await assert.rejects(givePass(session.player_id, 'char_002_amiya:3', 0, 1), /已经发过/);
-  await assert.rejects(givePass(session.player_id, 'char_002_amiya:3', 5, 0), /款式/);
+  const item = await givePass(session.player_id, 'char_002_amiya:3', 0);
+  assert.ok(item.serial_number === 0 && item.finish === 0 && item.wear_float === 0 && item.protected && item.resale > 0);
+  await assert.rejects(givePass(session.player_id, 'char_002_amiya:3', 0, 0), /已经发过/);
+  await assert.rejects(givePass(session.player_id, 'char_002_amiya:3', 5, 1), /款式/);
   await assert.rejects(givePass(session.player_id, 'nobody:1', 0, 1), /没有这款卡/);
-  await assert.rejects(givePass('RI-NOBODY', 'char_002_amiya:4', 0, 1), /玩家不存在/);
-  assert.equal((await givePass(session.player_id, 'char_002_amiya:4', 0, 1)).serial_number, 0); // 失败的不占号
+  await assert.rejects(givePass('RI-NOBODY', 'char_002_amiya:4', 0, 4), /玩家不存在/);
+  await assert.rejects(givePass(session.player_id, 'char_002_amiya:4', 0, 1), /款式/);
+  assert.equal((await givePass(session.player_id, 'char_002_amiya:4', 0)).finish, 4); // 失败的不占号
   const state = JSON.parse((await one('SELECT state_json FROM players WHERE player_id = ?', [session.player_id])).state_json);
   assert.equal(state.balance, before.balance);
   assert.equal(state.draws, before.draws);

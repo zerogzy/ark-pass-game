@@ -1,26 +1,31 @@
 // 检视用的舞台：拖动旋转、点一下翻面、双指或滚轮放大。背景光在 pass-glow.js。
-import { Stage, clamp, ease, makePass } from './pass-model.js?v=20261229-67';
-import { makeGlow } from './pass-glow.js?v=20261229-67';
-import { foley } from './foley.js?v=20261229-67';
+import { Stage, clamp, makePass } from './pass-model.js?v=20261229-68';
+import { LOW, ROOM } from './pass-traits.js?v=20261229-68';
+import { makeGlow } from './pass-glow.js?v=20261229-68';
+import { foley } from './foley.js?v=20261229-68';
 
 
 const ZOOM_MAX = 3.4;
 const FRAME = 1000 / 31;
+/** 两帧隔得比这久算卡，连着卡就降一档清晰度，最低降到 RATIO_MIN。 */
+const SLOW = 45;
+const RATIO_MIN = 0.75;
 const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 class Inspect extends Stage {
-  constructor(stage, art, { color, onZoom, lost }) {
+  constructor(stage, art, { color, onZoom, onReady, lost }) {
     super(stage, lost);
     this.art = art;
     this.onZoom = onZoom;
     this.pointers = new Map();
-    this.angle = -2.2;
+    this.angle = 0;
     this.goal = 0;
     this.pitch = this.tilt = 0;
     this.zoom = this.zoomGoal = 1;
     this.x = this.y = this.goalX = this.goalY = 0;
     this.swing = 0;
     this.lastDraw = 0;
+    this.slow = 0;
     this.pass = makePass(art);
     this.scene.add(this.pass);
     this.glow = makeGlow(art, color);
@@ -29,10 +34,17 @@ class Inspect extends Stage {
       event.preventDefault();
       this.setZoom(this.zoomGoal * Math.exp(-event.deltaY * 0.0016));
     };
+    this.draw(performance.now(), 1);
+    this.enter(onReady);
+  }
+
+  /** 准备好了才露面：先正对着，和垫在下面的卡面图重合，再左右晃一下。 */
+  async enter(onReady) {
+    if (!await this.prime()) return;
+    onReady?.();
     foley.play('slide');
-    this.animate(900, (t) => {
-      this.rise = 1 - ease(t);
-      this.angle = -2.2 * (1 - ease(t));
+    this.animate(1300, (t) => {
+      this.angle = 0.62 * Math.sin(t * 2 * Math.PI) * (1 - t);
     });
   }
 
@@ -135,30 +147,42 @@ class Inspect extends Stage {
       this.request();
       return;
     }
+    if (!this.motion && this.lastDraw) this.pace(now - this.lastDraw);
     this.lastDraw = now;
     super.render(now);
+  }
+
+  /** 显卡跟不上时降低清晰度换流畅，不然拖动时特效像停住一样。 */
+  pace(gap) {
+    this.slow = gap > SLOW ? this.slow + 1 : Math.max(0, this.slow - 1);
+    if (this.slow < 6 || this.ratio <= RATIO_MIN) return;
+    this.slow = 0;
+    this.ratio = Math.max(RATIO_MIN, this.ratio * 0.7);
+    this.renderer.setPixelRatio(this.ratio);
   }
 
   draw(now, damping) {
     const glide = (key, goal) => {
       this[key] += (goal - this[key]) * damping;
       if (Math.abs(goal - this[key]) < 0.0005) this[key] = goal;
-      return this[key] !== goal;
     };
-    const moving = [
-      !this.motion && glide('angle', this.goal), glide('pitch', this.tilt), glide('zoom', this.zoomGoal), glide('x', this.goalX), glide('y', this.goalY),
-      glide('swing', this.pointers.size || still.matches ? 0 : this.lit ? 0.5 : this.zoomGoal > 1.2 ? 0.05 : 0.15),
-    ].some(Boolean);
+    if (!this.motion) glide('angle', this.goal);
+    glide('pitch', this.tilt);
+    glide('zoom', this.zoomGoal);
+    glide('x', this.goalX);
+    glide('y', this.goalY);
+    // 系统关了动画效果时卡不自己摆动，但卡面特效照常流动。
+    glide('swing', this.pointers.size || still.matches ? 0 : this.lit ? 0.5 : this.zoomGoal > 1.2 ? 0.05 : 0.15);
     const { pass } = this;
     const beat = this.lit ? Math.sin((now - this.since) / 620) : Math.sin(now / 1700);
     // 放大平移时跟着偏一点角度，划痕才会随位置闪动。
     pass.rotation.set(this.pitch + this.y * 0.07 + 0.03 * Math.sin(now / 2300) * Boolean(this.swing), this.angle + this.swing * beat - this.x * 0.16, 0, 'YXZ');
-    pass.position.set(this.x, this.y - 0.2 - 5.5 * (this.rise || 0), 0);
+    pass.position.set(this.x, this.y + LOW, 0);
     const time = now / 1000;
     this.glow?.tick(time);
     for (const face of pass.userData.faces) face.uniforms.time.value = time;
-    this.camera.position.z = this.fit(2.3, 4.35) / this.zoom;
-    return moving || !still.matches;
+    this.camera.position.z = this.fit(...ROOM) / this.zoom;
+    return true;
   }
 
   dispose() {
@@ -173,7 +197,7 @@ class Inspect extends Stage {
     const { pass, renderer, camera } = this;
     const { clientWidth, clientHeight } = this.stage;
     pass.rotation.set(0.02, -0.2, 0, 'YXZ');
-    pass.position.set(0, -0.2, 0);
+    pass.position.set(0, LOW, 0);
     renderer.setPixelRatio(1);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
@@ -182,12 +206,12 @@ class Inspect extends Stage {
     renderer.render(this.scene, camera);
     const canvas = Object.assign(document.createElement('canvas'), { width, height });
     canvas.getContext('2d').drawImage(renderer.domElement, 0, 0);
-    renderer.setPixelRatio(clamp(devicePixelRatio, 1.5, 2));
+    renderer.setPixelRatio(this.ratio);
     renderer.setSize(clientWidth, clientHeight, false);
     this.resize();
     return canvas;
   }
 }
 
-/** 摆出一张通行证。art 来自 passArt()；onZoom(on) 在放大和还原时调用，画面丢失时调用 lost()。 */
+/** 摆出一张通行证。art 来自 passArt()；准备好了调用 onReady()，onZoom(on) 在放大和还原时调用，画面丢失时调用 lost()。 */
 export const createInspect = (stage, art, on) => new Inspect(stage, art, on);

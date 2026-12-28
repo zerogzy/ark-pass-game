@@ -8,7 +8,7 @@
 
 | 文件 | 行数 | 单元 | 小结 |
 |---|---|---|---|
-| [`public/_v024/minigames/pass/card-viewer.css`](#f-1199764fdd) | 116 | 92 | 通行证检视器样式表（`.cv` 前缀），由 `index.html` 和 `showcase.html` 用 `<link>` 引入。全屏深色展台、圆形按钮、工具条、信息面板和磨… |
+| [`public/_v024/minigames/pass/card-viewer.css`](#f-1199764fdd) | 138 | 102 | 通行证检视器样式表（`.cv` 前缀），由 `index.html` 和 `showcase.html` 用 `<link>` 引入。全屏深色展台（大隐藏另有自己的底色）、准备立… |
 | [`public/_v024/minigames/pass/draw.css`](#f-900fc6774e) | 172 | 119 | 抽卡页的样式，由 `index.html` 在 `ui.css` 之后、`reveal.css` 之前加载：卡池按钮、待机盒子与说明、本池卡面、次要入口、抽卡按钮、结果面板和抽卡… |
 | [`public/_v024/minigames/pass/farm/css/base.css`](#f-54cda42fda) | 594 | 175 | 农庄页的基础样式：深色配色变量、顶栏、导航、标题头、面板、按钮、印章徽章、弹层、提示条和进度条。 |
 | [`public/_v024/minigames/pass/farm/css/farm-compact.css`](#f-8787db2a5a) | 48 | 30 | 820px 以下农场页的紧凑排版，并在全页隐藏滚动条。 |
@@ -32,120 +32,142 @@
 
 ### `public/_v024/minigames/pass/card-viewer.css` <a id="f-1199764fdd"></a>
 
-> 通行证检视器样式表（`.cv` 前缀），由 `index.html` 和 `showcase.html` 用 `<link>` 引入。全屏深色展台、圆形按钮、工具条、信息面板和磨损刻度、分享面板、无 WebGL 的平面翻面版，含宽屏、横屏手机、矮屏和减少动态效果适配。
+> 通行证检视器样式表（`.cv` 前缀），由 `index.html` 和 `showcase.html` 用 `<link>` 引入。全屏深色展台（大隐藏另有自己的底色）、准备立体画面时先弹出来的垫图、圆形按钮、工具条、信息面板和磨损刻度、分享面板、无 WebGL 的平面翻面版，含宽屏、横屏手机、矮屏和减少动态效果适配。
 
-- 类型 css · 116 行 · 8,732 字节 · blob `04cb492095` · 解析：postcss · 索引单元 92
+- 类型 css · 138 行 · 10,740 字节 · blob `555d9d7a06` · 解析：postcss · 索引单元 102
 - 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
 
-#### <a id="u-eddc4a69e4"></a>L1–67 · 通行证检视：深色展台，底色带一点品质色（--tier），信息收在下面的面板里。
+#### <a id="u-c5cbb59ad2"></a>L1–16 · 通行证检视：深色展台，底色带一点品质色（--tier），信息收在下面的面板里。--spot 是通行证背后那团光的位置。
 
-检视器的主体样式：全屏深色展台 `.cv`（背景带一点品质色 `--tier`），左右上角的返回与分享圆钮 `.cv-head`，舞台 `.cv-stage` 和背后的品质色大字 `.cv-word`，5 秒后淡出的单行操作提示 `.cv-hint`，胶囊工具条 `.cv-tools`，以及信息面板 `.cv-info`：品质与工艺（星级标签底色是 `--tier`，棱彩版用 `--badge` 的彩虹渐变）、按最长单词缩字号的中文名标题、钢印号、磨损刻度 `.cv-scale`、三格资料 `.cv-facts` 和提示条 `.cv-toast`。
+检视器的整体布局：`.cv` 全屏深色展台，底色是一团带品质色 `--tier` 的光，位置由 `--spot` 决定（宽屏时挪到左边）；大隐藏另有自己的展台底色，`.cv-crimson`（猩红）是酒红的暗底加卡后面一团深红，`.cv-prism`（棱彩）是夜色底上几团很淡的彩光，都压得很暗。之后是按钮的公共样式、左上右上的圆形按钮、舞台 `.cv-stage`（画布准备好加 `live` 才淡入）、背后的大字 `.cv-word`、垫图 `.cv-poster`、提示、工具条、信息面板、磨损刻度和提示条。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-946ca56256"></a>L2–15 | `.cv` |  | 12 |
-| <a id="u-48af809286"></a>L16 | `.cv:focus` |  | 1 |
-| <a id="u-08065669ba"></a>L17 | `.cv button` |  | 11 |
-| <a id="u-6235b76463"></a>L18 | `.cv button[hidden]` |  | 1 |
-| <a id="u-4d2da125ed"></a>L19 | `.cv button:focus-visible` |  | 2 |
-| <a id="u-f660a0f78c"></a>L20 | `.cv button:disabled` |  | 2 |
-| <a id="u-4f290b396d"></a>L21 | `.cv svg` |  | 8 |
-| <a id="u-893f50339e"></a>L22 | `.cv-head` |  | 6 |
-| <a id="u-73d166244e"></a>L23 | `.cv-head button` |  | 5 |
-| <a id="u-3eb7319eb8"></a>L24 | `.cv-head button:hover` |  | 1 |
-| <a id="u-f632710b36"></a>L25 | `.cv-head svg` |  | 2 |
-| <a id="u-6b033b181b"></a>L26 | `.cv-stage` |  | 8 |
-| <a id="u-652e1c53c6"></a>L27 | `.cv-stage:active` |  | 1 |
-| <a id="u-5ca4beae82"></a>L28 | `.cv-stage > canvas` |  | 4 |
-| <a id="u-4372a6ef2c"></a>L29 | `.cv-word` |  | 10 |
-| <a id="u-442ad29750"></a>L30 | `.cv-poster` |  | 10 |
-| <a id="u-d3386a6cc8"></a>L31 | `.cv-hint` |  | 8 |
-| <a id="u-df7c688477"></a>L32 | `.cv-tools` |  | 8 |
-| <a id="u-2f5cc8aae4"></a>L33 | `.cv-tools button` |  | 2 |
-| <a id="u-829d6acf95"></a>L34 | `.cv-tools svg` |  | 2 |
-| <a id="u-e2e24ee6aa"></a>L35 | `.cv-tools button:hover` |  | 1 |
-| <a id="u-e0b5c5f2b5"></a>L36–37 | `.cv-tools [aria-pressed="true"], .cv-tools [aria-pressed="true"]:hover` |  | 2 |
-| <a id="u-108344a276"></a>L39 | `.cv-info` |  | 4 |
-| <a id="u-10f88782f6"></a>L40–43 | `.cv-info p, .cv-info h1, .cv-info dl, .cv-info dd` |  | 1 |
-| <a id="u-2b8ec98541"></a>L44 | `.cv-title` |  | 4 |
-| <a id="u-f5c6171c86"></a>L45 | `.cv-title > div` |  | 1 |
-| <a id="u-80253e9f23"></a>L46 | `.cv-tier` |  | 6 |
-| <a id="u-734625aaf9"></a>L47 | `.cv-tier b` |  | 4 |
-| <a id="u-d318ef6108"></a>L48 | `.cv-info h1` |  | 3 |
-| <a id="u-47779ca41a"></a>L49 | `.cv-serial` |  | 2 |
-| <a id="u-c6d5bfec4b"></a>L50 | `.cv-serial small` |  | 3 |
-| <a id="u-2f7b1e4af6"></a>L51 | `.cv-serial b` |  | 2 |
-| <a id="u-f6f92b0bb4"></a>L52 | `.cv-wear` |  | 1 |
-| <a id="u-42eebb5412"></a>L53 | `.cv-wear > p` |  | 5 |
-| <a id="u-150ea914f5"></a>L54 | `.cv-wear b` |  | 1 |
-| <a id="u-c08621c7e8"></a>L55 | `.cv-wear span` |  | 2 |
-| <a id="u-5ad7981da7"></a>L56 | `.cv-wear small` |  | 2 |
-| <a id="u-e1cb0a6343"></a>L57 | `.cv-scale` |  | 5 |
-| <a id="u-72d8b0e6ce"></a>L58 | `.cv-scale u` |  | 5 |
-| <a id="u-531652f331"></a>L59 | `.cv-scale i` |  | 8 |
-| <a id="u-bbf9da78fb"></a>L60 | `.cv-facts` |  | 6 |
-| <a id="u-359809d7a7"></a>L61 | `.cv-facts div` |  | 3 |
-| <a id="u-44732f783f"></a>L62 | `.cv-facts div + div` |  | 1 |
-| <a id="u-6c0820929c"></a>L63 | `.cv-facts dt` |  | 2 |
-| <a id="u-fa59a35a99"></a>L64 | `.cv-facts dd` |  | 4 |
-| <a id="u-16da6a2b47"></a>L65 | `.cv-note` |  | 4 |
-| <a id="u-409b946737"></a>L66 | `.cv-toast` |  | 11 |
-| <a id="u-b82160be02"></a>L67 | `.cv-toast:empty` |  | 1 |
+| <a id="u-946ca56256"></a>L2–16 | `.cv` |  | 13 |
 
-#### <a id="u-c778246f9f"></a>L69–92 · 分享面板
+#### <a id="u-9711552f9e"></a>L17–46 · 大隐藏的展台。猩红：酒红的暗底，卡后面一团深红，底下一点余烬；殿堂：夜色底上几团很淡的彩光。都压得很暗，不抢卡面。
+
+大隐藏的展台底色：`.cv.cv-crimson` 是酒红的暗底，卡后面一团深红、底下一点余烬；`.cv.cv-prism` 是夜色底上蓝、粉、紫、金几团很淡的彩光。光团位置用 `--spot`，宽屏另有一套。类名由 `card-viewer.js` 的 `openCardViewer` 按 `toneOf` 加上。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-605fb83ebe"></a>L18–23 | `.cv.cv-crimson` |  | 1 |
+| <a id="u-b60d31ab79"></a>L24–31 | `.cv.cv-prism` |  | 1 |
+| <a id="u-23e8a7699a"></a>L32 | `.cv:focus` |  | 1 |
+| <a id="u-ded5b1fb30"></a>L33 | `.cv button` |  | 11 |
+| <a id="u-66ea44b972"></a>L34 | `.cv button[hidden]` |  | 1 |
+| <a id="u-367076c546"></a>L35 | `.cv button:focus-visible` |  | 2 |
+| <a id="u-69c41bc5c9"></a>L36 | `.cv button:disabled` |  | 2 |
+| <a id="u-df1cf8c8bf"></a>L37 | `.cv svg` |  | 8 |
+| <a id="u-543639976d"></a>L38 | `.cv-head` |  | 6 |
+| <a id="u-4144e5fbf5"></a>L39 | `.cv-head button` |  | 5 |
+| <a id="u-79c189577b"></a>L40 | `.cv-head button:hover` |  | 1 |
+| <a id="u-ae6b00e5ac"></a>L41 | `.cv-head svg` |  | 2 |
+| <a id="u-a5f2101d5f"></a>L42 | `.cv-stage` |  | 8 |
+| <a id="u-e773fbf531"></a>L43 | `.cv-stage:active` |  | 1 |
+| <a id="u-6d4db74ab9"></a>L44 | `.cv-stage > canvas` |  | 6 |
+| <a id="u-5fb7df39af"></a>L45 | `.cv-stage.live > canvas` |  | 1 |
+| <a id="u-131629bf2c"></a>L46 | `.cv-word` |  | 10 |
+
+#### <a id="u-79144f3b66"></a>L47–85 · 垫图：立体的在后台准备时先弹出来，这段动画不占主线程，准备得再慢也不卡。
+
+垫图 `.cv-poster`（弹出动画 `cv-rise`）、5 秒后淡出的单行操作提示 `.cv-hint`、胶囊工具条 `.cv-tools`，以及信息面板 `.cv-info`：星级标签 `.cv-tier`（底色是 `--tier`，棱彩版用 `--badge` 的彩虹渐变）、按最长单词缩字号的标题、钢印号、磨损刻度 `.cv-scale`、三格资料 `.cv-facts` 和提示条 `.cv-toast`。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-3075dc353a"></a>L48 | `.cv-poster` |  | 8 |
+| <a id="u-c9f38176af"></a>L49 | `.cv-hint` |  | 8 |
+| <a id="u-704a65d393"></a>L50 | `.cv-tools` |  | 8 |
+| <a id="u-383dde068a"></a>L51 | `.cv-tools button` |  | 2 |
+| <a id="u-4c57e93955"></a>L52 | `.cv-tools svg` |  | 2 |
+| <a id="u-fa6f8f06e8"></a>L53 | `.cv-tools button:hover` |  | 1 |
+| <a id="u-94fa5d484f"></a>L54–55 | `.cv-tools [aria-pressed="true"], .cv-tools [aria-pressed="true"]:hover` |  | 2 |
+| <a id="u-49c960c28f"></a>L57 | `.cv-info` |  | 4 |
+| <a id="u-d4ca96de73"></a>L58–61 | `.cv-info p, .cv-info h1, .cv-info dl, .cv-info dd` |  | 1 |
+| <a id="u-dfd15a1828"></a>L62 | `.cv-title` |  | 4 |
+| <a id="u-70d7e9ab24"></a>L63 | `.cv-title > div` |  | 1 |
+| <a id="u-c56960e318"></a>L64 | `.cv-tier` |  | 6 |
+| <a id="u-0176ddf597"></a>L65 | `.cv-tier b` |  | 4 |
+| <a id="u-bc71b66f8d"></a>L66 | `.cv-info h1` |  | 3 |
+| <a id="u-43c69afa42"></a>L67 | `.cv-serial` |  | 2 |
+| <a id="u-233b699e8d"></a>L68 | `.cv-serial small` |  | 3 |
+| <a id="u-9d6eb85a93"></a>L69 | `.cv-serial b` |  | 2 |
+| <a id="u-9e15dbcca1"></a>L70 | `.cv-wear` |  | 1 |
+| <a id="u-96d7699ce7"></a>L71 | `.cv-wear > p` |  | 5 |
+| <a id="u-2314a8929b"></a>L72 | `.cv-wear b` |  | 1 |
+| <a id="u-eb9c8a0ccf"></a>L73 | `.cv-wear span` |  | 2 |
+| <a id="u-4ea4026dbb"></a>L74 | `.cv-wear small` |  | 2 |
+| <a id="u-230383a6d3"></a>L75 | `.cv-scale` |  | 5 |
+| <a id="u-39fb5d4eaf"></a>L76 | `.cv-scale u` |  | 5 |
+| <a id="u-03af0d88d2"></a>L77 | `.cv-scale i` |  | 8 |
+| <a id="u-b24beac9a0"></a>L78 | `.cv-facts` |  | 6 |
+| <a id="u-bc9981670a"></a>L79 | `.cv-facts div` |  | 3 |
+| <a id="u-ce0d62d3ad"></a>L80 | `.cv-facts div + div` |  | 1 |
+| <a id="u-6ed638769a"></a>L81 | `.cv-facts dt` |  | 2 |
+| <a id="u-fe1dd482fd"></a>L82 | `.cv-facts dd` |  | 4 |
+| <a id="u-be60175996"></a>L83 | `.cv-note` |  | 4 |
+| <a id="u-2757cc4def"></a>L84 | `.cv-toast` |  | 11 |
+| <a id="u-ee682d0dfd"></a>L85 | `.cv-toast:empty` |  | 1 |
+
+#### <a id="u-5d55f0c6a0"></a>L87–112 · 分享面板
 
 分享面板 `.cv-share`（预览图按可用空间缩放，主按钮占一整行）和没有 WebGL 时能翻面的平面通行证 `.cv-flat`。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-fd979e52de"></a>L70 | `.cv-share` |  | 8 |
-| <a id="u-81f2bbab4f"></a>L71 | `.cv-share section` |  | 7 |
-| <a id="u-06034a1620"></a>L72 | `.cv-share-view` |  | 6 |
-| <a id="u-4b80728b1b"></a>L73 | `.cv-share-view canvas` |  | 4 |
-| <a id="u-e47dcfb926"></a>L74 | `.cv-share-acts` |  | 4 |
-| <a id="u-83feb75f49"></a>L75 | `.cv-share-acts button` |  | 5 |
-| <a id="u-d40a8aed59"></a>L76 | `.cv-share-acts .main` |  | 4 |
-| <a id="u-2dd2ae4add"></a>L78 | `.cv-flat` |  | 8 |
-| <a id="u-e00bdc1ea2"></a>L79 | `.cv-flat.back` |  | 1 |
-| <a id="u-ad9f747f4f"></a>L80 | `.cv-flat > div` |  | 6 |
-| <a id="u-ec71ac051b"></a>L81 | `.cv-flat > div + div` |  | 1 |
-| <a id="u-79a18e0b4d"></a>L82 | `.cv-flat canvas` |  | 4 |
-| <a id="u-ef36d26a5a"></a>L84–92 | `@media (min-width: 900px)` |  | 7 条子规则 |
-| <a id="u-ec9dc2ae80"></a>L85 | `.cv` | `@media (min-width: 900px)` | 2 |
-| <a id="u-ac4224c587"></a>L86 | `.cv-head` | `@media (min-width: 900px)` | 1 |
-| <a id="u-c12ef9ed2f"></a>L87 | `.cv-hint` | `@media (min-width: 900px)` | 1 |
-| <a id="u-4c2395c90c"></a>L88 | `.cv-tools` | `@media (min-width: 900px)` | 2 |
-| <a id="u-324ef2f669"></a>L89 | `.cv-info` | `@media (min-width: 900px)` | 5 |
-| <a id="u-97f4b8e86c"></a>L90 | `.cv-info h1` | `@media (min-width: 900px)` | 1 |
-| <a id="u-0d1fbe1508"></a>L91 | `.cv-word` | `@media (min-width: 900px)` | 1 |
+| <a id="u-c9190ad9be"></a>L88 | `.cv-share` |  | 8 |
+| <a id="u-78444e57e2"></a>L89 | `.cv-share section` |  | 7 |
+| <a id="u-9691a56cd2"></a>L90 | `.cv-share-view` |  | 6 |
+| <a id="u-dcaaf1cd24"></a>L91 | `.cv-share-view canvas` |  | 4 |
+| <a id="u-4e3d2548df"></a>L92 | `.cv-share-acts` |  | 4 |
+| <a id="u-915e0b6e6b"></a>L93 | `.cv-share-acts button` |  | 5 |
+| <a id="u-bf1fcf18d8"></a>L94 | `.cv-share-acts .main` |  | 4 |
+| <a id="u-99f567acdc"></a>L96 | `.cv-flat` |  | 8 |
+| <a id="u-ce371efb0f"></a>L97 | `.cv-flat.back` |  | 1 |
+| <a id="u-6697b3ad0b"></a>L98 | `.cv-flat > div` |  | 6 |
+| <a id="u-33f2063210"></a>L99 | `.cv-flat > div + div` |  | 1 |
+| <a id="u-999d5c7b08"></a>L100 | `.cv-flat canvas` |  | 4 |
+| <a id="u-4088d73127"></a>L102–112 | `@media (min-width: 900px)` |  | 9 条子规则 |
+| <a id="u-860816e466"></a>L103 | `.cv` | `@media (min-width: 900px)` | 3 |
+| <a id="u-f6ec7d2177"></a>L104 | `.cv.cv-crimson` | `@media (min-width: 900px)` | 1 |
+| <a id="u-043e7b07a2"></a>L105 | `.cv.cv-prism` | `@media (min-width: 900px)` | 1 |
+| <a id="u-06bed8c3f2"></a>L106 | `.cv-head` | `@media (min-width: 900px)` | 1 |
+| <a id="u-0e0b1990df"></a>L107 | `.cv-hint` | `@media (min-width: 900px)` | 1 |
+| <a id="u-dc36116eab"></a>L108 | `.cv-tools` | `@media (min-width: 900px)` | 2 |
+| <a id="u-a7af310aa7"></a>L109 | `.cv-info` | `@media (min-width: 900px)` | 5 |
+| <a id="u-1a51ab4164"></a>L110 | `.cv-info h1` | `@media (min-width: 900px)` | 1 |
+| <a id="u-56b6d19a2d"></a>L111 | `.cv-word` | `@media (min-width: 900px)` | 1 |
 
-#### <a id="u-96fbe71f6c"></a>L93–116 · 横屏手机：信息放右边，少占高度
+#### <a id="u-1142a6208c"></a>L113–138 · 横屏手机：信息放右边，少占高度
 
-窄屏和矮屏的适配：横屏手机（窄于 900px 且高不超过 520px）把信息面板放到右侧 300px 并可滚动，隐藏提示和大字；矮屏（高不超过 700px）去掉提示、缩小卡名和间距；开启减少动态效果时关掉各种过渡。末尾是动画 `cv-in`、`cv-pop`、`cv-hint`。
+窄屏和矮屏的适配：横屏手机（窄于 900px 且高不超过 520px）把信息面板放到右侧 300px 并可滚动，隐藏提示和大字；矮屏（高不超过 700px）去掉提示、缩小卡名和间距；开启减少动态效果时关掉各种过渡和垫图的弹出。末尾是动画 `cv-in`、`cv-rise`、`cv-pop`、`cv-hint`。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-1b084234cf"></a>L94–100 | `@media (max-width: 899px) and (max-height: 520px)` |  | 4 条子规则 |
-| <a id="u-e11cd20f2d"></a>L95 | `.cv` | `@media (max-width: 899px) and (max-height: 520px)` | 1 |
-| <a id="u-276973078c"></a>L96–97 | `.cv-hint, .cv-word` | `@media (max-width: 899px) and (max-height: 520px)` | 1 |
-| <a id="u-2d86bdb6a4"></a>L98 | `.cv-tools` | `@media (max-width: 899px) and (max-height: 520px)` | 2 |
-| <a id="u-d69ddd118c"></a>L99 | `.cv-info` | `@media (max-width: 899px) and (max-height: 520px)` | 4 |
-| <a id="u-eac9ba1992"></a>L101–107 | `@media (max-height: 700px) and (max-width: 899px) and (min-height: 521px)` |  | 5 条子规则 |
-| <a id="u-7983e06e39"></a>L102 | `.cv-hint` | `@media (max-height: 700px) and (max-width: 899px) and (min-height: 521px)` | 1 |
-| <a id="u-3958d2ba4c"></a>L103 | `.cv-info` | `@media (max-height: 700px) and (max-width: 899px) and (min-height: 521px)` | 1 |
-| <a id="u-b99db9d06a"></a>L104 | `.cv-info h1` | `@media (max-height: 700px) and (max-width: 899px) and (min-height: 521px)` | 1 |
-| <a id="u-f5b39975ea"></a>L105 | `.cv-wear` | `@media (max-height: 700px) and (max-width: 899px) and (min-height: 521px)` | 1 |
-| <a id="u-469e6908ad"></a>L106 | `.cv-facts` | `@media (max-height: 700px) and (max-width: 899px) and (min-height: 521px)` | 2 |
-| <a id="u-ff056eae2d"></a>L108–113 | `@media (prefers-reduced-motion: reduce)` |  | 1 条子规则 |
-| <a id="u-282de2196d"></a>L109–112 | `.cv, .cv-share, .cv-share-view canvas, .cv-flat` | `@media (prefers-reduced-motion: reduce)` | 2 |
-| <a id="u-eaa5d468ff"></a>L114 | `@keyframes cv-in` |  | 1 条子规则 |
-| <a id="u-664a47d4c9"></a>L114 | `from` | `@keyframes cv-in` | 1 |
-| <a id="u-4a306c869f"></a>L115 | `@keyframes cv-pop` |  | 1 条子规则 |
-| <a id="u-ebe78e693f"></a>L115 | `from` | `@keyframes cv-pop` | 2 |
-| <a id="u-84c8012d81"></a>L116 | `@keyframes cv-hint` |  | 3 条子规则 |
-| <a id="u-e4e83b2f1b"></a>L116 | `0%` | `@keyframes cv-hint` | 1 |
-| <a id="u-7f88115a8e"></a>L116 | `12%, 78%` | `@keyframes cv-hint` | 1 |
-| <a id="u-daf1415318"></a>L116 | `100%` | `@keyframes cv-hint` | 1 |
+| <a id="u-6290554c12"></a>L114–120 | `@media (max-width: 899px) and (max-height: 520px)` |  | 4 条子规则 |
+| <a id="u-ca1c1d571f"></a>L115 | `.cv` | `@media (max-width: 899px) and (max-height: 520px)` | 1 |
+| <a id="u-109dbf3472"></a>L116–117 | `.cv-hint, .cv-word` | `@media (max-width: 899px) and (max-height: 520px)` | 1 |
+| <a id="u-4af7544a72"></a>L118 | `.cv-tools` | `@media (max-width: 899px) and (max-height: 520px)` | 2 |
+| <a id="u-ad9dbeab1e"></a>L119 | `.cv-info` | `@media (max-width: 899px) and (max-height: 520px)` | 4 |
+| <a id="u-3bedefccb8"></a>L121–127 | `@media (max-height: 700px) and (max-width: 899px) and (min-height: 521px)` |  | 5 条子规则 |
+| <a id="u-2713ede014"></a>L122 | `.cv-hint` | `@media (max-height: 700px) and (max-width: 899px) and (min-height: 521px)` | 1 |
+| <a id="u-7e660a251f"></a>L123 | `.cv-info` | `@media (max-height: 700px) and (max-width: 899px) and (min-height: 521px)` | 1 |
+| <a id="u-ae3ca72cf8"></a>L124 | `.cv-info h1` | `@media (max-height: 700px) and (max-width: 899px) and (min-height: 521px)` | 1 |
+| <a id="u-d0aab50573"></a>L125 | `.cv-wear` | `@media (max-height: 700px) and (max-width: 899px) and (min-height: 521px)` | 1 |
+| <a id="u-1877d906c5"></a>L126 | `.cv-facts` | `@media (max-height: 700px) and (max-width: 899px) and (min-height: 521px)` | 2 |
+| <a id="u-4615cc6daf"></a>L128–134 | `@media (prefers-reduced-motion: reduce)` |  | 1 条子规则 |
+| <a id="u-37873689a2"></a>L129–133 | `.cv, .cv-share, .cv-share-view canvas, .cv-poster, .cv-flat` | `@media (prefers-reduced-motion: reduce)` | 2 |
+| <a id="u-b3435a8fb5"></a>L135 | `@keyframes cv-in` |  | 1 条子规则 |
+| <a id="u-ec7bc7d17f"></a>L135 | `from` | `@keyframes cv-in` | 1 |
+| <a id="u-dccb2c2725"></a>L136 | `@keyframes cv-rise` |  | 2 条子规则 |
+| <a id="u-625008a2b0"></a>L136 | `from` | `@keyframes cv-rise` | 2 |
+| <a id="u-a5e969a8c5"></a>L136 | `40%` | `@keyframes cv-rise` | 1 |
+| <a id="u-9165d80ec5"></a>L137 | `@keyframes cv-pop` |  | 1 条子规则 |
+| <a id="u-ba94764bfe"></a>L137 | `from` | `@keyframes cv-pop` | 2 |
+| <a id="u-df651cff36"></a>L138 | `@keyframes cv-hint` |  | 3 条子规则 |
+| <a id="u-c54575e56f"></a>L138 | `0%` | `@keyframes cv-hint` | 1 |
+| <a id="u-f81f1b791e"></a>L138 | `12%, 78%` | `@keyframes cv-hint` | 1 |
+| <a id="u-b8d16f54c1"></a>L138 | `100%` | `@keyframes cv-hint` | 1 |
 
 ### `public/_v024/minigames/pass/draw.css` <a id="f-900fc6774e"></a>
 
@@ -2747,7 +2769,7 @@ ui-refresh.css 的浅色版：细滚动条、庄务与菜单清单框、底部�
 
 > 公开展示页 `showcase.html` 的样式表，含字体声明、跟随系统的明暗配色和居中的展示布局。检视器样式另在 `card-viewer.css`。
 
-- 类型 css · 36 行 · 3,868 字节 · blob `e73b2e10a5` · 解析：postcss · 索引单元 33
+- 类型 css · 36 行 · 3,868 字节 · blob `f24925b747` · 解析：postcss · 索引单元 33
 - 被引用：[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
 - 引用：[`public/_v024/minigames/pass/fonts/print-latin.woff2`](04-frontend-html.md#f-2b6f18994a)、[`public/_v024/minigames/pass/fonts/print-narrow.woff2`](04-frontend-html.md#f-4dd4c61e8b)、[`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067)、[`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
 
@@ -3264,7 +3286,7 @@ v6.1 样式（下半）：自定义展示弹窗的选项行 `.showcase-option`�
 
 > 界面层样式，在 `style.css` 和 `market.css` 之后加载并覆盖它们。包含四个本地字体、品牌图标与铜钱、登录页、导航栏与滑块、页面切换过渡、盒面风格的首页轮播与首页各卡片、「我的」页、头像与编辑资料弹窗、小卡片的星级颜色与光效。配色变量定义在 `style.css`，抽卡页在 `draw.css`，开盒动画在 `reveal.css`。
 
-- 类型 css · 483 行 · 28,519 字节 · blob `9e0d8bbee5` · 解析：postcss · 索引单元 342
+- 类型 css · 483 行 · 28,519 字节 · blob `2e431c5353` · 解析：postcss · 索引单元 342
 - 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)
 - 引用：[`public/_v024/minigames/pass/draw.css`](#f-900fc6774e)、[`public/_v024/minigames/pass/fonts/print-latin.woff2`](04-frontend-html.md#f-2b6f18994a)、[`public/_v024/minigames/pass/fonts/print-narrow.woff2`](04-frontend-html.md#f-4dd4c61e8b)、[`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067)、[`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a)、[`public/_v024/minigames/pass/market.css`](#f-dfdbc2d1e1)、[`public/_v024/minigames/pass/motion.js`](03-frontend-js.md#f-eb085def8e)、[`public/_v024/minigames/pass/style.css`](#f-a56c69a095)
 

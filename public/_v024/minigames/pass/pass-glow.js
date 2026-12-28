@@ -1,4 +1,4 @@
-// 通行证背后的光和飘动的光点。素面和 3 星只有一圈柔光；4 星以上的特殊款式（pass-traits.js 的 FINISHES）各有四种样子，6 星是 5 星那四种的红色版，棱彩版则是彩虹色。
+// 通行证背后的光和飘动的光点。默认款式和 3 星只有一圈柔光；4 星以上的特殊款式（pass-traits.js 的 FINISHES）各有各的样子，红色大隐藏是暗红色的，棱彩版是彩虹色，不带光点。
 // 检视和开盒亮相共用。
 import * as THREE from './vendor/three.module.min.js';
 
@@ -21,11 +21,6 @@ void main() {
     if (finish < 1.5) {
       // 日冕：两层反向转的放射光
       glow += (pow(.5 + .5 * sin(angle * 11. + time * .16), 5.) + .6 * pow(.5 + .5 * sin(angle * 17. - time * .23), 7.)) * soft * .62;
-    } else if (finish < 2.5) {
-      // 熔金：一圈圈往外荡开的金环
-      float ring = pow(.5 + .5 * sin(far * 24. - time * 1.5 + noise(p * 3. + time * .2) * 3.), 9.);
-      glow += ring * soft * 1.1;
-      color = mix(color, vec3(1., .9, .55), ring * .6);
     } else if (finish < 3.5) {
       // 流火：往上窜的火舌
       float flame = noise(vec2(p.x * 5., p.y * 2.6 - time * 1.3)) * .65 + noise(vec2(p.x * 11., p.y * 5. - time * 2.2)) * .35;
@@ -56,10 +51,10 @@ void main() {
       color = mix(color, rainbow(angle * .48 + far), beam * .8);
     }
   }
-  if (prism > .5) color = mix(rainbow(angle / 6.2832 + far * .7 - time * .05), vec3(1.), (finish < .5 ? .72 : .45) + .25 * soft);
+  if (prism > .5) color = mix(rainbow(angle / 6.2832 + far * .7 - time * .05), vec3(1.), (finish < .5 ? .58 : .45) + .25 * soft);
   else if (tier > 3.5) {
     float heat = max(color.r, max(color.g, color.b));
-    color = mix(vec3(1., .05, .04), vec3(1., .62, .45), heat * heat * soft);
+    color = mix(vec3(.86, .03, .07), vec3(1., .34, .3), heat * heat * soft); // 深红，中心略亮，不发粉
   }
   // 亮相的一瞬间：中心一闪，光环往外荡开，史诗和传说再甩出一圈光芒。
   float left = 1. - burst, reach = 1. - left * left * left;
@@ -70,9 +65,8 @@ void main() {
 }`;
 // flow：0 往上飘，1 往下落，2 绕着卡转，3 火星，往上窜得快。
 const MOTE_VERTEX = `
-attribute vec4 born; uniform float time, scale, flow, burst; varying float life, own;
+attribute vec4 born; uniform float time, scale, flow, burst; varying float life;
 void main() {
-  own = born.z;
   float t = fract(time * born.w * (flow > 2.5 ? 2.6 : 1.) + born.z);
   life = sin(t * 3.1416) * (.55 + .45 * sin(time * 3. + born.z * 40.));
   float sway = .16 * sin(time * (flow > 2.5 ? 2.4 : .6) + born.z * 20.);
@@ -90,12 +84,11 @@ void main() {
   gl_PointSize = scale * (.5 + born.z) * (1. + 1.4 * (1. - burst)) / -place.z;
 }`;
 const MOTE_FRAGMENT = `
-uniform vec3 tint; uniform float power, prism; varying float life, own;
+uniform vec3 tint; uniform float power; varying float life;
 void main() {
   vec2 p = abs(gl_PointCoord - .5) * 2.;
   float star = max(0., 1. - length(p)) * .5 + pow(max(0., 1. - p.x), 9.) * (1. - p.y) + pow(max(0., 1. - p.y), 9.) * (1. - p.x);
-  vec3 color = prism > .5 ? .5 + .5 * cos(6.2832 * (own + vec3(.1, .39, .67))) : tint;
-  gl_FragColor = vec4(mix(color, vec3(1.), .5), clamp(star * life * power, 0., 1.));
+  gl_FragColor = vec4(mix(tint, vec3(1.), .5), clamp(star * life * power, 0., 1.));
 }`;
 const FLOW = { 2: [0, 1, 0, 2, 0], 3: [0, 0, 1, 3, 2], 4: [0, 0, 1, 3, 2] };
 
@@ -113,7 +106,7 @@ export function makeGlow({ tier, finish, prism }, color) {
   const aura = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), glowing(FLAT_VERTEX, AURA_FRAGMENT, { tier: { value: tier }, finish: { value: finish } }));
   aura.position.z = -1.6;
   group.add(aura);
-  if (tier > 1 && finish) {
+  if (tier > 1 && finish && !prism) {
     const count = tier > 2 ? 120 : 52;
     const position = new Float32Array(count * 3);
     const born = new Float32Array(count * 4);

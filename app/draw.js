@@ -2,8 +2,8 @@ import crypto from 'node:crypto';
 import { withTransaction } from './db.js';
 import { HttpError } from './errors.js';
 import {
-  FINISH_KINDS, FINISH_ODDS, HIDDEN_SHARE, SERIAL_CURVE, SERIAL_LOW, SERIAL_LUCKY, SERIAL_LUCKY_ODDS, SERIAL_RANGE, TIERS,
-  getCard, getPoolKeys, hiddenCardsOf, lowSerialOdds,
+  FINISH_ODDS, HIDDEN_SHARE, SERIAL_CURVE, SERIAL_LOW, SERIAL_LUCKY, SERIAL_LUCKY_ODDS, SERIAL_RANGE, TIERS,
+  finishKindsOf, getCard, getPoolKeys, hiddenCardsOf, lowSerialOdds,
 } from './catalog.js';
 import { applyDynamicState, publicState } from './state.js';
 import { nowSec, sha256Hex } from './util.js';
@@ -27,16 +27,19 @@ function randomUnit() {
   return crypto.randomInt(0, 1_000_000) / 1_000_000;
 }
 
-/** 款式：0 是素面，1–4 是特殊款式。 */
-export function rollFinish(unit = randomUnit()) {
-  return unit < FINISH_ODDS ? 1 + Math.floor((unit / FINISH_ODDS) * FINISH_KINDS) : 0;
+/** 款式：0 是素面，其余是特殊款式的编号，从这种卡现有的几种里抽；没有特殊款式的卡总是 0。 */
+export function rollFinish(card, unit = randomUnit()) {
+  const kinds = finishKindsOf(card);
+  return unit < FINISH_ODDS && kinds.length ? kinds[Math.floor((unit / FINISH_ODDS) * kinds.length)] : 0;
 }
 
-/** 抽中特殊款式的卡要不要换成大隐藏。换了就返回新的卡和款式（默认款式和特殊款式机会均等），没换返回 null。 */
+/** 抽中特殊款式的卡要不要换成大隐藏。换了就返回新的卡和款式（它有的几种款式机会均等，红色的只有默认款式），没换返回 null。 */
 export function rollHidden(card, unit = randomUnit(), unit2 = randomUnit()) {
   const hidden = hiddenCardsOf(card);
   if (!hidden.length || unit >= HIDDEN_SHARE) return null;
-  return { card: hidden[Math.floor((unit / HIDDEN_SHARE) * hidden.length)], finish: Math.floor(unit2 * (FINISH_KINDS + 1)) };
+  const next = hidden[Math.floor((unit / HIDDEN_SHARE) * hidden.length)];
+  const finishes = [0, ...finishKindsOf(next)];
+  return { card: next, finish: finishes[Math.floor(unit2 * finishes.length)] };
 }
 
 /**
@@ -301,7 +304,7 @@ async function drawCore(conn, state, body) {
 
   for (let index = 0; index < count; index++) {
     const picked = pickFromPool(pool);
-    const styled = rollFinish();
+    const styled = rollFinish(picked);
     const { card, finish } = (styled && rollHidden(picked)) || { card: picked, finish: styled };
     const serial = await takeSerial(conn, card.key, styled > 0);
     const wear = rollWear(count, styled > 0);
@@ -361,12 +364,13 @@ export async function draw(session, body) {
   return runIdempotent(session, body, 'draw', (conn, state) => drawCore(conn, state, body));
 }
 
-/** 手动发一张卡（管理命令用），钢印号自己定，可以是 0；特殊款式、全新，不扣缘元也不算抽数。 */
-export async function givePass(playerId, cardKey, serial, finish) {
+/** 手动发一张卡（管理命令用），钢印号自己定，可以是 0；特殊款式（不指定就是第一种）、全新，不扣缘元也不算抽数。大隐藏也可以发默认款式，红色的只有默认款式。 */
+export async function givePass(playerId, cardKey, serial, finish = finishKindsOf(getCard(cardKey) || {})?.[0] ?? 0) {
   const card = getCard(cardKey);
   if (!card) throw new HttpError(400, '没有这款卡。');
   if (!Number.isInteger(serial) || serial < 0 || serial > 999_999) throw new HttpError(400, '钢印号错误。');
-  if (!Number.isInteger(finish) || finish < 1 || finish > FINISH_KINDS) throw new HttpError(400, `款式只能是 1 到 ${FINISH_KINDS}。`);
+  const kinds = card.hidden ? [0, ...finishKindsOf(card)] : finishKindsOf(card);
+  if (!kinds.includes(finish)) throw new HttpError(400, `这款卡的款式只能是 ${kinds.join('、')}。`);
   return withTransaction(async (conn) => {
     const [rows] = await conn.execute('SELECT state_json FROM players WHERE player_id = ? FOR UPDATE', [playerId]);
     if (!rows.length) throw new HttpError(404, '玩家不存在。');

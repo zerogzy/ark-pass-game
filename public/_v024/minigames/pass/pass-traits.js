@@ -20,25 +20,38 @@ export const colorOf = (card, rarity = card?.rarity) => (card?.prism ? '#f1f5fb'
 export const stageOf = (card) => (Number(card?.stage) > 1 ? '精二' : '精一');
 export const rankOf = (rarity) => Math.max(0, TIERS.indexOf(rarity));
 
-/** 卡面款式。第一种是默认的素面（大隐藏里红色的叫猩红，棱彩的叫殿堂），后面四种是小概率抽到的特殊款式；普通卡的只是简单光效。顺序对应着色器里的 finish。 */
+/** 卡面款式。第一种是默认的素面（大隐藏里红色的叫猩红，棱彩的叫殿堂），后面是小概率抽到的特殊款式；普通卡的只是简单光效。红色大隐藏没有特殊款式，棱彩的只有幻晶。位置对应着色器里的 finish，空着的是取消了的款式。和服务端 catalog.js 的 FINISH_KINDS 一致。 */
 export const FINISHES = {
   common: ['素面', '流光', '珠光', '星点', '柔晕'],
   rare: ['素面', '镭射', '立体', '光栅', '水纹'],
   epic: ['素面', '碎冰', '极光', '星河', '棱镜'],
-  legendary: ['素面', '日冕', '熔金', '流火', '虹彩'],
-  ultimate: ['猩红', '赤冕', '熔岩', '业火', '红莲'],
-  prism: ['殿堂', '虹光', '星尘', '流彩', '幻晶'],
+  legendary: ['素面', '日冕', null, '流火', '虹彩'],
+  ultimate: ['猩红', null, null, null, null],
+  prism: ['殿堂', null, null, null, '幻晶'],
 };
+
+/** 取消了的款式，已经抽到的改成哪一种：熔金改成日冕，红色大隐藏的都改回猩红，棱彩的都改成幻晶。 */
+const REPLACED = { legendary: { 2: 1 }, ultimate: { 1: 0, 2: 0, 3: 0, 4: 0 }, prism: { 1: 4, 2: 4, 3: 4 } };
 
 /**
  * 这张卡是哪种款式，抽到时由服务器定下、记在 item.finish 里；没有 item（图鉴预览）就是素面。
- * 早先抽到的卡没记款式：普通是素面，稀有以上按种子算，和当时看到的一样。
+ * 早先抽到的卡没记款式：普通是素面，稀有以上按种子算，和当时看到的一样。tone 是 toneOf() 的结果。
  */
-export function finishOf(rarity, item, seed) {
+export function finishOf(tone, item, seed) {
   if (!item) return 0;
-  const own = Number(item.finish ?? -1);
-  if (own >= 0) return own < FINISHES.common.length ? own : 0;
-  return rarity in FINISHES && rarity !== 'common' ? 1 + (Math.abs(Math.trunc(Number(seed) || 0)) % 4) : 0;
+  let own = Number(item.finish ?? -1);
+  if (!(own >= 0)) own = tone in FINISHES && tone !== 'common' ? 1 + (Math.abs(Math.trunc(Number(seed) || 0)) % 4) : 0;
+  own = REPLACED[tone]?.[own] ?? own;
+  return FINISHES[tone]?.[own] ? own : 0;
+}
+
+/** 检视时画面至少容下多宽多高（通行证是 1.8 × 3.6），以及它的中心比画面中心低多少。 */
+export const ROOM = [2.3, 4.35];
+export const LOW = -0.2;
+/** 通行证正对着时在检视舞台里的位置（像素）。垫图照着摆，换成立体的那一下看不出来。 */
+export function seatOf(width, height) {
+  const unit = Math.min(width / ROOM[0], height / ROOM[1]);
+  return { width: 1.8 * unit, height: 3.6 * unit, top: height / 2 - (1.8 + LOW) * unit };
 }
 
 // ---------- 磨损 ----------

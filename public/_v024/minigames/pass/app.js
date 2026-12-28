@@ -1,15 +1,15 @@
-﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261229-67';
-import { createMarketView } from './market.js?v=20261229-67';
-import { createHomeView } from './home.js?v=20261229-67';
-import { coatOf } from './box-art.js?v=20261229-67';
-import { createDrawStage } from './draw-stage.js?v=20261229-67';
-import { playReveal, preloadReveal } from './reveal.js?v=20261229-67';
-import { createUpdater } from './update.js?v=20261229-67';
-import { avatarElement } from './avatar.js?v=20261229-67';
-import { openProfileEditor } from './profile-edit.js?v=20261229-67';
-import { copyText } from './copy.js?v=20261229-67';
-import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261229-67';
-import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261229-67';
+﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261229-68';
+import { createMarketView } from './market.js?v=20261229-68';
+import { createHomeView } from './home.js?v=20261229-68';
+import { coatOf } from './box-art.js?v=20261229-68';
+import { createDrawStage } from './draw-stage.js?v=20261229-68';
+import { playReveal, preloadReveal } from './reveal.js?v=20261229-68';
+import { createUpdater } from './update.js?v=20261229-68';
+import { avatarElement } from './avatar.js?v=20261229-68';
+import { openProfileEditor } from './profile-edit.js?v=20261229-68';
+import { copyText } from './copy.js?v=20261229-68';
+import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261229-68';
+import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261229-68';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -77,7 +77,7 @@ const GUIDE_NOTICES = [
     kind: '更新',
     title: '星级改为官方星级，六星红卡和棱彩卡改为大隐藏',
     date: '12.29',
-    detail: '卡面和界面上的星星改为干员的官方星级，从 1 星到 6 星；同一位干员的精一和精二星级相同，另外标明阶段。\n红色和白色棱彩的六星卡改为大隐藏：抽到六星干员或阿米娅的精二，并且出了特殊款式时，才有机会变成大隐藏，概率见抽卡页的概率说明。大隐藏不会被自动售卖。\n图鉴总数改为 784 款，不含大隐藏；抽到过的大隐藏会显示在图鉴里。\n已经拿到的通行证都还在，款式、磨损和回收价不变。',
+    detail: '卡面和界面上的星星改为干员的官方星级，从 1 星到 6 星；同一位干员的精一和精二星级相同，另外标明阶段。\n红色和白色棱彩的六星卡改为大隐藏：抽到六星干员或阿米娅的精二，并且出了特殊款式时，才有机会变成大隐藏，概率见抽卡页的概率说明。大隐藏不会被自动售卖。\n图鉴总数改为 784 款，不含大隐藏；抽到过的大隐藏会显示在图鉴里。\n已经拿到的通行证都还在，磨损和回收价不变。\n大隐藏的默认款式也有了立体感，猩红、日冕和流火重新做过。红色大隐藏不再有特殊款式，棱彩的只留幻晶；取消的款式里，熔金换成日冕，红卡的换回猩红，棱彩的换成幻晶。\n挂带改为从卡顶的长孔里穿过去。',
   },
   {
     kind: '更新',
@@ -853,9 +853,10 @@ function renderActions() {
 function passTile(card, item, { key, attrs, fresh = false, sold = 0, lazy = true }) {
   const rarity = item.rarity || (card && card.rarity) || 'common';
   const name = displayName(card, key);
-  const finish = finishOf(rarity, item, passSeed(key, item.serial_number));
+  const tone = toneOf({ ...card, rarity });
+  const finish = finishOf(tone, item, passSeed(key, item.serial_number));
   return `<article class="pass-tile ${esc(tierClass(card, rarity))}" tabindex="0" role="button" ${attrs} aria-label="查看 ${esc(name)} 的 3D 通行证">
-    <div class="art">${cardFaceHtml(card, lazy)}${fresh ? '<span class="tag-new">新</span>' : ''}${finish || card?.hidden ? `<span class="tile-finish">${FINISHES[toneOf({ ...card, rarity })][finish]}</span>` : ''}${sold ? `<span class="tile-sold">已回收 +${sold}</span>` : ''}</div>
+    <div class="art">${cardFaceHtml(card, lazy)}${fresh ? '<span class="tag-new">新</span>' : ''}${finish || card?.hidden ? `<span class="tile-finish">${FINISHES[tone][finish]}</span>` : ''}${sold ? `<span class="tile-sold">已回收 +${sold}</span>` : ''}</div>
     <h3 title="${esc(name)}">${esc(name)}</h3>
     <p><b>${starsOf(card)}</b><span>${stageOf(card)}</span></p>
     <p class="tile-serial"><span>${wearGrade(Number(item.wear_float) || 0)}</span><span>#${pad(Number(item.serial_number || 0), 4)}</span></p>
@@ -955,7 +956,8 @@ function renderCodexShowcase() {
   }
   const title = displayName(card, item.key);
   const rarity = item.rarity || card.rarity;
-  const finish = FINISHES[toneOf({ ...card, rarity })]?.[finishOf(rarity, item, passSeed(item.key, item.serial_number))];
+  const tone = toneOf({ ...card, rarity });
+  const finish = FINISHES[tone]?.[finishOf(tone, item, passSeed(item.key, item.serial_number))];
   refs.collectionShowcase.innerHTML = `<section class="showcase-panel ${esc(tierClass(card, rarity))}">
     <button class="showcase-card" type="button" data-showcase-action="view" aria-label="查看 ${esc(title)} 的 3D 通行证">${cardFaceHtml(card, true)}</button>
     <div class="showcase-copy">
@@ -1624,7 +1626,8 @@ async function performDraw(mode, extra = {}) {
       const rarity = (result.drawn && result.drawn.rarity) || (card && card.rarity) || 'common';
       const item = result.drawn || {};
       const seed = passSeed(result.key, item.serial_number);
-      const finish = finishOf(rarity, item, seed);
+      const tone = toneOf({ ...card, rarity });
+      const finish = finishOf(tone, item, seed);
       return {
         rarity,
         stars: starCount(card),
@@ -1632,7 +1635,7 @@ async function performDraw(mode, extra = {}) {
         finish,
         name: displayName(card, result.key),
         title: card?.title,
-        sub: `${card?.hidden ? '大隐藏' : stageOf(card)} · ${finish || card?.hidden ? `${FINISHES[toneOf(card || { rarity })][finish]} · ` : ''}#${pad(Number(item.serial_number || 0), 4)} · 磨损 ${wearParts(item.wear_float).percent}`,
+        sub: `${card?.hidden ? '大隐藏' : stageOf(card)} · ${finish || card?.hidden ? `${FINISHES[tone][finish]} · ` : ''}#${pad(Number(item.serial_number || 0), 4)} · 磨损 ${wearParts(item.wear_float).percent}`,
         image: cardFaceSrc(card),
         thumb: card?.thumb || '',
         fallback: cardImageFallback(card),
@@ -1765,8 +1768,8 @@ function openOddsModal() {
       <tbody>${rows}</tbody>
     </table>
     <p class="odds-note">每次抽取相互独立，先按绝对概率决定抽到哪一类，再在这一类的通行证中等概率抽取；不设盒位或托盘机制。星级是干员的官方星级，阿米娅是 5 星，概率按 6 星算。图鉴与持有记录会按实际结果更新。</p>
-    <p class="odds-note">款式与星级无关：每抽有 ${formatPercent(finishOdds)} 的概率出特殊款式，每一类四种，机会均等；其余是素面。特殊款式不会被自动售卖。</p>
-    <p class="odds-note">大隐藏：抽到 6 星干员或阿米娅的精二，并且出了特殊款式时，有 ${formatPercent(hiddenShare)} 的机会变成大隐藏，红色和白色棱彩各一半，表里 6 星精二的概率包含了它。红色的款式有猩红等五种，棱彩的有殿堂等五种，机会均等。大隐藏不会被自动售卖。</p>
+    <p class="odds-note">款式与星级无关：每抽有 ${formatPercent(finishOdds)} 的概率出特殊款式，6 星精二有三种，其余三类各四种，机会均等；没出的是素面。特殊款式不会被自动售卖。</p>
+    <p class="odds-note">大隐藏：抽到 6 星干员或阿米娅的精二，并且出了特殊款式时，有 ${formatPercent(hiddenShare)} 的机会变成大隐藏，红色和白色棱彩各一半，表里 6 星精二的概率包含了它。红色的都是猩红，棱彩的有殿堂和幻晶两种，机会均等。大隐藏不会被自动售卖。</p>
     <p class="odds-note">磨损与星级无关。素面单抽容易出磨损高的旧卡，平均约 65%；十连以上成色更好，平均约 44%，都有机会抽到崭新或战痕累累的。特殊款式和大隐藏成色更好，平均约 20%，最高 50%。</p>
     <p class="odds-note">钢印号从 0001 到 ${pad(serial.range - 1, 4)} 随机，同一款不会重复，号码越小越难出，0520、1314 这类有特殊含义的号也更难出。小于 ${pad(serial.low, 4)} 的只出现在特殊款式和大隐藏上，每抽约 ${(serial.low_odds * 100).toFixed(2)}%。0000 不会抽到。</p>
     <div class="modal-actions"><button id="oddsClose" class="btn" type="button">关闭</button></div>
