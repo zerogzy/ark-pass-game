@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08130f">
+  <meta name="description" content="缘缘庄 · 农庄小记：农场、牧场、鱼塘与客栈。">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>缘缘庄 · 农庄小记</title>
+  <link rel="stylesheet" href="styles.css?v=20261229-55">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="返回缘缘庄通行证">
+      <span class="brand-mark">缘</span>
+      <span class="brand-copy">
+        <b>缘缘庄</b>
+        <small>YUANYUANZHUANG · 农庄小记</small>
+      </span>
+    </a>
+
+    <div class="topbar-center" aria-label="庄园状态">
+      <span class="top-status"><i></i>庄园经营中</span>
+      <span class="top-divider"></span>
+      <span id="topWorldDate">第一年 · 冬月十八</span>
+      <span class="top-weather">晴 · 薄霜</span>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="top-coin" title="通用货币：缘元">
+        <span class="top-icon" data-icon="coin"></span>
+        <span class="top-coin-label">缘元</span>
+        <b id="topCoin">860</b>
+      </div>
+      <button class="top-btn" type="button" data-action="open-warehouse" aria-label="打开仓库">
+        <span data-icon="warehouse"></span>
+        <em>仓库</em>
+        <i class="top-badge" id="topBag">12</i>
+      </button>
+      <button class="top-btn top-btn-help" type="button" data-action="open-guide" aria-label="打开庄园手册">
+        <span data-icon="book"></span>
+        <em>玩法</em>
+      </button>
+      <button class="top-btn top-btn-help" type="button" data-action="open-inbox" aria-label="打开收件箱">
+        <span data-icon="mail"></span>
+        <em>消息</em>
+        <i class="top-badge" id="topInbox"></i>
+      </button>
+      <button class="fullscreen-btn" id="fullscreenButton" type="button" aria-pressed="false" aria-label="进入全屏" title="进入全屏">
+        <span data-icon="fullscreen"></span>
+      </button>
+      <a class="top-btn top-btn-back" href="../" aria-label="返回缘缘庄通行证" title="返回缘缘庄通行证">
+        <span data-icon="arrow"></span>
+        <em>返回主站</em>
+      </a>
+      <div class="top-profile" id="topProfile" title="掌柜">
+        <span class="profile-seal">掌</span>
+        <span class="profile-copy"><b>掌柜 · 缘缘庄</b><small>农庄掌柜</small></span>
+      </div>
+    </div>
+  </header>
+
+  <aside class="rail" aria-label="主导航">
+    <nav class="rail-nav">
+      <button class="rail-item" type="button" data-nav="overview">
+        <span class="rail-ico" data-icon="overview"></span>
+        <span>总览</span>
+      </button>
+      <button class="rail-item" type="button" data-nav="farm">
+        <span class="rail-ico" data-icon="farm"></span>
+        <span>农场</span>
+      </button>
+      <button class="rail-item" type="button" data-nav="ranch">
+        <span class="rail-ico" data-icon="ranch"></span>
+        <span>养殖</span>
+      </button>
+      <button class="rail-item" type="button" data-nav="process">
+        <span class="rail-ico" data-icon="spark"></span>
+        <span>加工台</span>
+      </button>
+      <button class="rail-item" type="button" data-nav="inn">
+        <span class="rail-ico" data-icon="inn"></span>
+        <span>客栈</span>
+      </button>
+      <button class="rail-item" type="button" data-nav="friends">
+        <span class="rail-ico" data-icon="users"></span>
+        <span>好友</span>
+      </button>
+    </nav>
+    <div class="rail-foot">
+      <span class="rail-kicker">FOUR SEASONS</span>
+      <b>四季</b>
+      <small>耕 · 养 · 渔 · 烹</small>
+    </div>
+  </aside>
+
+  <main class="workspace" id="workspace" tabindex="-1"></main>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>请启用 JavaScript 以进入农庄。</noscript>
+
+  <script src="js/data.js?v=20261229-55"></script>
+  <script src="js/engine-state.js?v=20261229-55"></script>
+  <script src="js/engine-farm.js?v=20261229-55"></script>
+  <script src="js/engine-ranch.js?v=20261229-55"></script>
+  <script src="js/engine-pond.js?v=20261229-55"></script>
+  <script src="js/engine-inn.js?v=20261229-55"></script>
+  <script src="js/art-icons.js?v=20261229-55"></script>
+  <script src="js/art-creatures.js?v=20261229-55"></script>
+  <script src="js/art-assets.js?v=20261229-55"></script>
+  <script src="js/art-hero.js?v=20261229-55"></script>
+  <script src="js/art-inn.js?v=20261229-55"></script>
+  <script src="js/ui-shared.js?v=20261229-55"></script>
+  <script src="js/ui-overview.js?v=20261229-55"></script>
+  <script src="js/ui-farm.js?v=20261229-55"></script>
+  <script src="js/ui-ranch.js?v=20261229-55"></script>
+<script src="js/ui-process.js?v=20261229-55"></script>
+  <script src="js/ui-pond.js?v=20261229-55"></script>
+  <script src="js/ui-inn.js?v=20261229-55"></script>
+  <script src="js/ui-modals.js?v=20261229-55"></script>
+  <script src="js/ui-friends.js?v=20261229-55"></script>
+  <script src="js/app.js?v=20261229-55"></script>
+</body>
+</html>

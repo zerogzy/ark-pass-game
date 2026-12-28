@@ -1,0 +1,48 @@
+/* Phone compaction for the playable farm page (keeps the desktop layout untouched). */
+* { scrollbar-width: none; -ms-overflow-style: none; }
+*::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+
+@media (max-width: 820px) {
+  .farm-notes { display: none; }
+
+  .seeds-panel { padding-bottom: 2px; }
+  .seeds-panel .panel-head { padding: 11px 12px 8px; gap: 8px; }
+  .seed-grid {
+    display: flex;
+    gap: 7px;
+    padding: 0 11px 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .seed-card {
+    flex: 0 0 132px;
+    min-height: 48px;
+    padding: 6px 7px;
+    scroll-snap-align: start;
+  }
+  .seed-token .glyph-token { width: 31px; height: 31px; border-radius: 10px; font-size: 17px; }
+  .seed-copy b { font-size: 11px; }
+  .seed-copy small { font-size: 7.5px; line-height: 1.35; }
+  .seeds-foot { padding: 7px 11px 9px; }
+
+  .farm-board .panel-head { padding: 11px 12px 8px; }
+  .plot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 10px 10px; }
+  .plot { min-height: 166px; padding: 8px; }
+  .plot-art { min-height: 40px; }
+  .plot-crop .glyph-token { width: 40px; height: 40px; border-radius: 12px; font-size: 21px; }
+  .plot-info h3 { font-size: 13px; }
+  .plot-info p { font-size: 8.5px; }
+  .plot-meter { margin-top: 4px; }
+  .plot-meter > span { margin-top: 3px; font-size: 8px; }
+  .plot-actions { padding-top: 4px; }
+  .plot-actions .btn { min-height: 27px; font-size: 10px; }
+  .plot-bless { margin-top: 3px; padding: 3px 5px; font-size: 8px; line-height: 1.35; }
+  .farm-board-foot { display: none; }
+
+  .visit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .plot-grid { gap: 7px; }
+  .plot { min-height: 158px; }
+}

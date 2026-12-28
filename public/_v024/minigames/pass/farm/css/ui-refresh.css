@@ -1,0 +1,419 @@
+/*
+ * 界面收口与清单滑动重构（最后加载，统一覆盖旧面板规则）：
+ * 1) 任务模块 / 今日菜单模块：头部固定 + 清单框内独立滚动 + 底部栏在滚动框之外收口。
+ * 2) 客栈出餐舞台：三栏顶部对齐、角色区弹性带、底部进度条同一水平线，任何内容都不越过舞台底线。
+ *    1024px 及以下使用普通文档流，舞台高度由内容自然包裹，绝不超界。
+ * 3) 长清单恢复细金滚动条（farm-compact.css 曾全局隐藏滚动条），并提供底部柔和渐隐提示“可继续滑动”。
+ */
+
+/* ── 1. 细金滚动条（覆盖 farm-compact.css 的全局隐藏规则） ── */
+.task-list, .menu-grid, .picker-group, .queue-list, .rec-list, .bag-list {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(226, 186, 112, .45) rgba(226, 186, 112, .06);
+  -ms-overflow-style: auto;
+}
+.task-list::-webkit-scrollbar,
+.menu-grid::-webkit-scrollbar,
+.picker-group::-webkit-scrollbar,
+.queue-list::-webkit-scrollbar,
+.rec-list::-webkit-scrollbar,
+.bag-list::-webkit-scrollbar {
+  display: block !important;
+  width: 5px !important;
+  height: 5px !important;
+}
+.task-list::-webkit-scrollbar-track,
+.menu-grid::-webkit-scrollbar-track,
+.picker-group::-webkit-scrollbar-track,
+.queue-list::-webkit-scrollbar-track,
+.rec-list::-webkit-scrollbar-track,
+.bag-list::-webkit-scrollbar-track {
+  background: rgba(226, 186, 112, .05);
+  border-radius: 99px;
+}
+.task-list::-webkit-scrollbar-thumb,
+.menu-grid::-webkit-scrollbar-thumb,
+.picker-group::-webkit-scrollbar-thumb,
+.queue-list::-webkit-scrollbar-thumb,
+.rec-list::-webkit-scrollbar-thumb,
+.bag-list::-webkit-scrollbar-thumb {
+  background: rgba(226, 186, 112, .42);
+  border-radius: 99px;
+}
+.task-list::-webkit-scrollbar-thumb:hover,
+.menu-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(226, 186, 112, .7);
+}
+
+/* ── 2. 任务模块（今日庄务）：固定头尾 + 清单独立内滚 ── */
+.task-panel {
+  display: flex !important;
+  flex-direction: column;
+  min-height: 0 !important;
+  max-height: 480px;
+  overflow: hidden !important;
+  padding: 14px 15px 11px;
+}
+.task-panel .task-head { flex: none; align-items: center; }
+.task-panel .panel-title { font-size: 19px; }
+.task-panel .task-motto {
+  flex: none; margin: 4px 0 8px; font-size: 11.5px; line-height: 1.45;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.task-list-wrap {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(226, 186, 112, .12);
+  border-radius: 12px;
+  background: rgba(4, 14, 9, .26);
+  padding: 6px 4px 6px 6px;
+  overflow: hidden;
+}
+.task-panel .task-list {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 4px 4px 0 !important;
+  gap: 6px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+}
+.task-list-wrap::after,
+.menu-list-wrap::after {
+  content: "";
+  position: absolute;
+  left: 1px; right: 9px; bottom: 1px;
+  height: 12px;
+  border-radius: 0 0 11px 11px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 17, 12, 0), rgba(7, 17, 12, .55));
+}
+.task-panel .task-item {
+  flex: none !important;
+  min-height: 42px;
+  padding: 5px 9px;
+  background: rgba(10, 24, 16, .52);
+}
+.task-panel .task-copy b { font-size: 12px; }
+.task-panel .task-copy small { font-size: 10.5px; }
+.task-panel .task-diff { font-size: 9px; }
+.task-panel .task-reward {
+  flex: none;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+.task-panel .task-note {
+  flex: none;
+  margin: 6px 0 0;
+  font-size: 10.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 960px) {
+  .task-panel { max-height: 410px; height: auto; }
+  .task-list-wrap { flex: 0 1 236px; }
+}
+
+/* ── 3. 今日菜单模块：单列清单行、独立内滚、底部说明栏固定在外 ── */
+.menu-panel {
+  display: flex !important;
+  flex-direction: column;
+  overflow: hidden !important;
+  padding-bottom: 0;
+}
+.menu-panel .panel-head { flex: none; }
+.menu-list-wrap {
+  position: relative;
+  flex: none;
+  margin: 0 11px 0;
+  border: 1px solid rgba(226, 186, 112, .14);
+  border-radius: 12px;
+  background: rgba(5, 15, 10, .3);
+  padding: 6px 4px 6px 6px;
+  overflow: hidden;
+}
+.menu-panel .menu-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  max-height: 286px !important;
+  margin: 0 !important;
+  padding: 0 4px 2px 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+.menu-panel .menu-item {
+  flex: none !important;
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px !important;
+  height: auto;
+  padding: 6px 10px !important;
+  border-radius: 10px;
+  background: rgba(12, 28, 19, .55);
+}
+.menu-panel .menu-item.is-drink { background: rgba(46, 110, 86, .1); }
+.menu-panel .menu-glyph { flex: none; width: 34px; height: 34px; }
+.menu-panel .menu-glyph .glyph-token,
+.menu-panel .menu-glyph.glyph-token { width: 34px !important; height: 34px !important; border-radius: 9px; font-size: 15px; }
+.menu-panel .menu-copy {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "name price state" "sub sub sub";
+  column-gap: 8px;
+  row-gap: 3px;
+  align-items: center;
+}
+.menu-panel .menu-copy b {
+  grid-area: name;
+  display: block !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  color: #efe4cc;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.menu-panel .menu-copy .drink-tag {
+  display: inline-block !important;
+  vertical-align: 1px;
+  margin-left: 5px !important;
+  white-space: nowrap !important;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.menu-panel .menu-copy .dish-special { font-size: 10px; white-space: nowrap; }
+.menu-panel .menu-copy em { grid-area: price; font-size: 13px !important; font-weight: 700; color: #f0cf82; white-space: nowrap; }
+.menu-panel .menu-state { grid-area: state; justify-self: end; font-size: 10.5px !important; padding: 2px 7px !important; }
+.menu-panel .menu-copy small {
+  grid-area: sub;
+  font-size: 11.5px !important;
+  color: #8fa295;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.menu-panel .menu-note {
+  flex: none;
+  margin-top: 8px;
+  padding: 9px 13px 11px !important;
+  border-top: 1px solid rgba(226, 186, 112, .12);
+  font-size: 12px !important;
+  line-height: 1.5;
+  background: rgba(5, 15, 10, .32);
+}
+
+/* ── 4. 客栈出餐舞台：三栏严格对齐，底部绝不越界（>1024px 桌面/宽屏） ── */
+.inn-stage {
+  height: 556px;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+}
+.inn-stage .inn-slots {
+  position: absolute;
+  inset: 50px 14px 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+.inn-stage .guest-slot {
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  overflow: hidden;
+}
+.inn-stage .guest-bubble {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 292px;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 9px 10px 8px;
+}
+.inn-stage .guest-name { flex: none; }
+.inn-stage .guest-name b { font-size: 13px; }
+.inn-stage .guest-order { flex: none; margin: 3px 0 4px; font-size: 13px !important; line-height: 1.35; }
+.inn-stage .guest-drink-req { flex: none; margin: 2px 0 4px; font-size: 12px !important; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inn-stage .dish-picker {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+}
+.inn-stage .picker-group {
+  flex: none;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  gap: 5px !important;
+  padding-right: 4px;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+}
+.inn-stage .picker-group:not(.drink-group) { max-height: 100px !important; }
+.inn-stage .picker-group.drink-group {
+  max-height: 66px;
+  margin-top: 2px;
+  padding-top: 5px;
+}
+.inn-stage .dish-picker-label { font-size: 11.5px; line-height: 1.4; flex: none; width: 100%; }
+.inn-stage .dish-pick { min-height: 30px; font-size: 12px !important; padding: 0 9px; flex: none; }
+.inn-stage .dish-picker-empty { font-size: 11.5px !important; margin: 0; color: #94a69a; }
+
+.inn-stage .guest-figure {
+  flex: 1 1 auto;
+  min-height: 96px;
+  max-height: 170px;
+  height: auto;
+  margin-top: 4px;
+  width: 100%;
+}
+.inn-stage .guest-img { height: 100%; max-height: 100%; max-width: 94%; object-fit: contain; object-position: center bottom; }
+.inn-stage .guest-foot {
+  flex: none;
+  height: 38px;
+  margin-top: auto !important;
+  margin-bottom: 0;
+  max-width: 100%;
+  width: 100%;
+  padding: 4px 8px;
+}
+
+/* 1024px 及以下（平板/小桌面/手机）：普通文档流包裹卡片，舞台随内容自然增高，永不超底线 */
+@media (max-width: 1024px) {
+  .view-inn .inn-stage {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    overflow: hidden !important;
+    display: flex;
+    flex-direction: column;
+  }
+  .view-inn .inn-stage .inn-scene-svg { position: absolute; inset: 0; z-index: 0; opacity: .3; }
+  .view-inn .inn-stage-head { position: relative !important; inset: auto !important; z-index: 2; padding: 12px 13px 6px; }
+  .view-inn .inn-slots {
+    position: static !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 10px 12px;
+  }
+  .view-inn .guest-slot:not(.guest-empty) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 108px;
+    grid-template-areas: "bubble figure" "foot figure";
+    column-gap: 10px;
+    row-gap: 8px;
+    align-items: center;
+    height: auto !important;
+    max-height: none !important;
+    padding: 11px !important;
+    border: 1px solid rgba(147, 200, 191, .2);
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(20, 44, 32, .88), rgba(8, 20, 14, .92));
+    overflow: hidden;
+  }
+  .view-inn .guest-bubble {
+    grid-area: bubble;
+    width: 100%;
+    max-width: none !important;
+    max-height: none !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible;
+  }
+  .view-inn .guest-bubble::after { display: none; }
+  .view-inn .guest-figure { grid-area: figure; height: 134px; min-height: 0; max-height: 134px; margin: 0; align-self: center; }
+  .view-inn .guest-img { height: 100%; max-width: 100%; }
+  .view-inn .guest-foot { grid-area: foot; max-width: none; width: 100%; height: 38px; margin-top: 4px !important; }
+  .view-inn .guest-slot.guest-empty { min-height: 90px; margin: 0; }
+}
+
+/* ── 5. 加工台与其他清单容器收口 ── */
+.queue-list { max-height: 270px !important; padding-bottom: 6px !important; min-height: 0; }
+.rec-list { max-height: 540px !important; padding-bottom: 8px !important; min-height: 0; }
+.bag-list { max-height: 340px; overflow-y: auto; padding-bottom: 6px; }
+.process-copy, .rec-copy { min-width: 0; }
+
+/* 清单滑动明示胶囊 */
+.task-panel .task-motto { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.task-panel .task-motto span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scroll-mini { flex: none; font-style: normal; font-size: 10.5px; color: #e8c375; padding: 1px 8px; border-radius: 99px; border: 1px solid rgba(226, 186, 112, .35); background: rgba(226, 186, 112, .08); }
+/* 加工台系统卡色调 */
+.system-card.tone-process { background: linear-gradient(150deg, rgba(52, 42, 20, .55), rgba(10, 24, 17, .92)); }
+.system-card.tone-process .sys-icon { color: #f0cf82; }
+
+/* ── 终极收口修正：面板自身永不硬裁、永不被 flex 压缩；固定高度只给内部清单滚动框 ── */
+.task-panel { overflow: visible !important; flex-shrink: 0; }
+.menu-panel { overflow: visible !important; flex-shrink: 0 !important; flex: none !important; height: auto !important; max-height: none !important; }
+.menu-list-wrap { height: 292px; flex: none !important; }
+.menu-panel .menu-grid { height: 100% !important; max-height: none !important; }
+
+@media (min-width: 961px) {
+  /* 桌面：任务面板与左栏等高对齐，由内部清单框吸收伸缩；最小高度保底容得下底部栏 */
+  .task-panel { max-height: none !important; height: auto; min-height: 0 !important; }
+  .task-list-wrap { flex: 1 1 auto; min-height: 196px; }
+}
+@media (max-width: 960px) {
+  .task-panel { max-height: none !important; height: auto !important; }
+  .task-list-wrap { height: 228px; flex: none !important; }
+}
+
+/* 客人姓名不被徽章挤成竖排；偏好与徽章整齐排列 */
+.guest-name { flex-wrap: wrap; row-gap: 4px; column-gap: 6px; }
+.guest-name b { flex: none; white-space: nowrap; font-size: 13.5px !important; }
+.guest-name .gourmet-badge { margin-left: 0; }
+@media (max-width: 1024px) {
+  .view-inn .guest-name span { font-size: 10.5px; min-height: 18px; }
+  .view-inn .guest-name .gourmet-badge { font-size: 10px; padding: 1px 5px; }
+}
+
+/* 菜单底部说明栏与卡片底边留 10px 内边距，干净收口不贴边 */
+.menu-panel { padding-bottom: 10px !important; }
+.menu-panel .menu-note { background: transparent !important; margin: 6px 0 0 !important; padding: 7px 2px 0 !important; }
+
+/* 任务模块清单框固定高度内滚（不依赖左栏拉伸、不裁底部） */
+.hero-grid { align-items: start; }
+.task-panel { height: auto !important; min-height: 0 !important; max-height: none !important; }
+.task-list-wrap { height: 236px !important; flex: none !important; }
+@media (max-width: 960px) {
+  .task-list-wrap { height: 228px !important; }
+}
+
+/* 底注说明文本取消一切旧高度/行数截断，自然完整显示并由面板包裹 */
+.menu-panel .menu-note, .task-panel .task-note {
+  max-height: none !important;
+  height: auto !important;
+  display: block !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  -webkit-box-orient: horizontal !important;
+  flex: none !important;
+}

@@ -1,0 +1,269 @@
+/* Friends, visits and the farm inbox. */
+.top-btn-back { text-decoration: none; }
+.top-btn-back .icon { transform: rotate(180deg); }
+.top-badge[hidden] { display: none !important; }
+.farm-loading {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+  gap: 14px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.8;
+}
+
+.friends-page { padding-bottom: 24px; }
+.friends-top {
+  display: grid;
+  grid-template-columns: 1.05fr 1.05fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.friends-panel,
+.friends-me,
+.friends-add,
+.friends-inbox-card {
+  padding: 16px 18px;
+}
+.friends-me h2,
+.friends-add h2,
+.friends-inbox-card h2 { margin-top: 4px; }
+.friends-me p,
+.friends-add p {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+.my-farm-id,
+.friend-add-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.my-farm-id code {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .035);
+  color: var(--gold);
+  font: 600 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .04em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.friend-add-row input {
+  flex: 1;
+  min-width: 0;
+  height: 35px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(4, 12, 8, .45);
+  color: var(--ink);
+  font: 11.5px/1 var(--sans);
+  letter-spacing: .03em;
+}
+.friend-add-row input::placeholder { color: var(--muted-2); }
+.friend-add-row input:focus { border-color: rgba(226, 186, 112, .52); box-shadow: 0 0 0 3px rgba(226, 186, 112, .08); }
+.friends-loading,
+.friend-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 86px;
+  padding: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+.friends-loading .icon,
+.friend-empty .icon { color: var(--gold-2); }
+.friends-loading b,
+.friend-empty b { font-weight: 500; }
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.panel-title em {
+  color: var(--gold);
+  font-style: normal;
+  font-size: 11px;
+  vertical-align: middle;
+}
+.friend-list,
+.inbox-mini-list,
+.inbox-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.friend-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid rgba(211, 181, 113, .08);
+}
+.friend-row:first-child { border-top: 0; padding-top: 4px; }
+.friend-avatar {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid rgba(226, 186, 112, .22);
+  background: linear-gradient(145deg, rgba(226, 186, 112, .16), rgba(77, 132, 93, .12));
+  color: var(--gold);
+  font: 700 14px/1 var(--serif);
+}
+.friend-copy { min-width: 0; flex: 1; }
+.friend-copy b { display: block; color: var(--ink-2); font-size: 12px; }
+.friend-copy small { display: block; color: var(--muted-2); font-size: 9px; letter-spacing: .04em; }
+.friends-toolbar .btn .icon { width: 15px; height: 15px; }
+.friends-toolbar .btn[data-action="friend-back"] .icon { transform: rotate(180deg); }
+.friend-row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 5px; flex-wrap: wrap; }
+.friend-wait { color: var(--muted-2); font-size: 9.5px; white-space: nowrap; }
+.friends-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.friends-columns .panel { min-height: 170px; }
+.inbox-mini-list { margin-top: 8px; }
+.inbox-mini {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 0;
+  border-top: 1px solid rgba(211, 181, 113, .08);
+  color: var(--muted);
+  font-size: 10px;
+}
+.inbox-mini:first-child { border-top: 0; }
+.inbox-mini b { color: var(--ink-2); }
+.inbox-mini span:not(.inbox-dot) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.inbox-mini time { color: var(--muted-2); font-size: 9px; white-space: nowrap; }
+.inbox-dot { width: 5px; height: 5px; flex: none; border-radius: 50%; background: rgba(226, 186, 112, .25); }
+.inbox-dot.is-unread { background: var(--gold); box-shadow: 0 0 8px rgba(226, 186, 112, .5); }
+.friends-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -2px 0 10px;
+}
+.visit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.visit-card {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .16);
+}
+.visit-card.tone-ready { border-color: rgba(226, 186, 112, .32); }
+.visit-card.tone-issue { border-color: rgba(209, 125, 100, .32); }
+.visit-card-top { display: flex; align-items: center; gap: 9px; }
+.visit-token { width: 38px; height: 38px; flex: none; display: grid; place-items: center; }
+.visit-token .token,
+.visit-token img { max-width: 38px; max-height: 38px; }
+.visit-card-title { min-width: 0; }
+.visit-card-title b { display: block; font-size: 13px; color: var(--ink); }
+.visit-card-title small { display: block; color: var(--muted); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.visit-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 9px;
+  color: var(--muted-2);
+  font-size: 9.5px;
+}
+.visit-visitors {
+  min-height: 16px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 9.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.visit-action { margin-top: 9px; min-height: 30px; display: flex; align-items: center; }
+.visit-note { color: var(--muted); font-size: 10.5px; line-height: 1.55; }
+.visit-note.is-warn { color: var(--amber); }
+.friends-rule-panel {
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(8, 21, 15, .55);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.friends-rule-panel b { color: var(--ink-2); }
+.friends-rule-panel ul { margin: 7px 0 0; padding-left: 18px; }
+
+.inbox-list { margin-top: 12px; }
+.inbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(211, 181, 113, .1);
+}
+.inbox-row:first-child { border-top: 0; }
+.inbox-copy { flex: 1; min-width: 0; }
+.inbox-copy b { color: var(--ink-2); font-size: 12px; }
+.inbox-copy p { margin: 3px 0 4px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.inbox-copy small { color: var(--muted-2); font-size: 9.5px; }
+.inbox-amount { color: var(--gold); font: 600 12px/1.4 var(--serif); white-space: nowrap; }
+
+.plot-bless {
+  margin: 5px 0 0;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: rgba(226, 186, 112, .07);
+  color: var(--gold-2);
+  font-size: 9.5px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1100px) {
+  .friends-top { grid-template-columns: 1fr 1fr; }
+  .friends-inbox-card { grid-column: 1 / -1; }
+  .visit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .friends-page { padding-bottom: 14px; }
+  .friends-top { grid-template-columns: 1fr; gap: 8px; margin-bottom: 8px; }
+  .friends-me, .friends-add, .friends-inbox-card { padding: 12px 13px; }
+  .friends-columns { grid-template-columns: 1fr; gap: 8px; }
+  .friends-columns .panel { min-height: 0; padding: 12px 13px; }
+  .friend-row { padding: 8px 0; }
+  .friend-row-actions .btn { padding: 0 8px; }
+  .friend-wait { display: none; }
+  .friends-me p, .friends-add p { font-size: 10px; }
+  .visit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .visit-card { padding: 9px; }
+  .visit-token { width: 30px; height: 30px; }
+  .visit-card-title b { font-size: 11.5px; }
+  .visit-visitors { font-size: 9px; }
+  .friends-rule-panel { padding: 11px 13px; font-size: 10px; }
+  .friends-toolbar .friend-wait { display: inline; }
+}
+@media (max-width: 480px) {
+  .visit-grid { grid-template-columns: 1fr; }
+  .friend-row-actions { flex-direction: column; align-items: flex-end; gap: 4px; }
+  .my-farm-id code { font-size: 10px; }
+}

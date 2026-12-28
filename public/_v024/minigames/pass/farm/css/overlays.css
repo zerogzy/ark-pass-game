@@ -1,0 +1,138 @@
+.bag-summary {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.bag-summary span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 11px;
+  border: 1px solid rgba(226, 186, 112, .13);
+  border-radius: 12px;
+  background: rgba(4, 14, 9, .24);
+}
+.bag-summary em { color: #7c8b7e; font-size: 9px; font-style: normal; letter-spacing: .08em; }
+.bag-summary b { color: #d9c092; font-size: 14px; font-weight: 600; }
+.filter-tabs { display: flex; flex-wrap: nowrap; gap: 5px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.filter-tabs::-webkit-scrollbar { display: none; }
+.filter-tabs .filter-tab { flex: none; white-space: nowrap; }
+.filter-tab {
+  flex: 1;
+  min-height: 30px;
+  border: 1px solid rgba(226, 186, 112, .12);
+  border-radius: 9px;
+  color: #8e9b8e;
+  background: rgba(5, 15, 10, .2);
+  font-size: 10px;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.filter-tab:hover { color: #e4d8c1; border-color: rgba(226, 186, 112, .28); }
+.filter-tab.is-active { color: #f0d6a2; border-color: rgba(226, 186, 112, .42); background: rgba(226, 186, 112, .1); }
+.bag-list { display: flex; flex-direction: column; gap: 7px; }
+.bag-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 55px;
+  padding: 7px 8px;
+  border: 1px solid rgba(226, 186, 112, .11);
+  border-radius: 12px;
+  background: rgba(4, 14, 9, .22);
+}
+.bag-token { width: 36px; height: 36px; border-radius: 11px; font-size: 17px; }
+.bag-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.bag-copy b { color: #e3d8c2; font-size: 11.5px; font-weight: 500; }
+.bag-copy small { color: #7e8d80; font-size: 9px; }
+.bag-count { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; min-width: 26px; }
+.bag-count b { color: #e2c58e; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bag-count small { color: #718073; font-size: 8px; }
+.bag-row .btn { flex: none; padding: 0 7px; min-height: 27px; font-size: 9.5px; }
+.bag-note { margin-top: 15px; color: #76857a; font-size: 9.5px; line-height: 1.6; }
+.bag-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 42px 10px; color: #7d8b7f; text-align: center; }
+.bag-empty .icon { width: 28px; height: 28px; color: #b79658; }
+.bag-empty b { color: #cbbf9f; font-size: 12px; font-weight: 500; }
+.bag-empty span { font-size: 10px; }
+
+/* v41：品质标签 / 加工面板 */
+.bag-quality { color: #b8a67e; font-size: 8.5px; font-style: normal; letter-spacing: .04em; }
+.process-panel {
+  margin-bottom: 13px;
+  padding: 11px 12px;
+  border: 1px solid rgba(226, 186, 112, .14);
+  border-radius: 13px;
+  background: rgba(4, 14, 9, .26);
+}
+.process-title { margin: 0; color: #d9c8a2; font-size: 11px; font-weight: 500; letter-spacing: .04em; }
+.process-note { margin: 4px 0 9px; color: #78877b; font-size: 9px; line-height: 1.5; }
+.process-row { display: flex; align-items: center; gap: 7px; padding: 5px 0; border-top: 1px solid rgba(226, 186, 112, .07); }
+.process-row:first-of-type { border-top: 0; }
+.process-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.process-copy b { color: #dcd1ba; font-size: 10.5px; font-weight: 500; }
+.process-copy small { color: #78877b; font-size: 8.5px; }
+.process-row .btn { flex: none; min-height: 25px; padding: 0 7px; font-size: 9px; }
+.process-empty { margin: 4px 0; color: #8e9b8e; font-size: 9.5px; line-height: 1.6; }
+
+.guide-intro { margin: 0 0 13px; color: #b1b09d; font-size: 12px; line-height: 1.7; }
+.loop-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(226, 186, 112, .14);
+  border-radius: 13px;
+  background: rgba(4, 14, 9, .26);
+}
+.loop-node { display: inline-flex; align-items: center; gap: 5px; color: #c2b696; font-size: 10px; white-space: nowrap; }
+.loop-node b { color: #8e7a52; font-size: 8px; font-weight: 500; letter-spacing: .04em; }
+.loop-strip i { display: inline-flex; color: #87734b; }
+.loop-strip i .icon { width: 12px; height: 12px; }
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border: 1px solid rgba(226, 186, 112, .13);
+  border-radius: 14px;
+  background: rgba(5, 16, 10, .24);
+}
+.guide-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+  border: 1px solid rgba(226, 186, 112, .2);
+  border-radius: 9px;
+  color: #dfb976;
+  background: rgba(226, 186, 112, .08);
+}
+.guide-icon .icon { width: 17px; height: 17px; }
+.guide-card-title { display: flex; align-items: center; gap: 6px; }
+.guide-card-title b { color: #e5d9c1; font: 600 15px/1.2 var(--serif); letter-spacing: .05em; }
+.guide-card-title span { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: #a13e2e; color: #f3e5d2; font-size: 9px; }
+.guide-card p { margin-top: 6px; color: #9faa9c; font-size: 10px; line-height: 1.6; }
+.guide-card small { margin-top: 7px; color: #7d8c80; font-size: 9px; line-height: 1.5; }
+.guide-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 13px;
+  padding: 11px 12px;
+  border: 1px solid rgba(206, 153, 85, .2);
+  border-radius: 13px;
+  background: rgba(176, 122, 54, .065);
+}
+.guide-note > .icon { width: 16px; height: 16px; margin-top: 1px; color: #d4aa6c; flex: none; }
+.guide-note div { display: flex; flex-direction: column; gap: 3px; }
+.guide-note b { color: #e1c693; font-size: 10.5px; font-weight: 500; }
+.guide-note span { color: #948f7e; font-size: 9.5px; line-height: 1.6; }
+.guide-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 15px; }
+
+/* 游商面板（沿用 process-panel 家族样式） */
+.merchant-panel .process-copy em { color: #f0cc83; font-style: normal; font-weight: 700; }
+.merchant-panel .process-row .btn { min-height: 30px; font-size: 12px; }
+.bag-merchant-tag { flex: none; font-size: 12px; color: #f0cc83; white-space: nowrap; }

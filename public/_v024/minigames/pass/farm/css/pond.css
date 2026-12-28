@@ -1,0 +1,182 @@
+.pond-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 328px;
+  gap: 15px;
+  align-items: start;
+}
+.pond-side { display: flex; flex-direction: column; gap: 14px; }
+.pond-board .panel-head { padding-bottom: 11px; }
+
+.pond-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  padding: 0 15px 14px;
+}
+.pond-card {
+  min-height: 478px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(147, 200, 191, .15);
+  border-radius: 17px;
+  background:
+    radial-gradient(160px 100px at 50% 20%, rgba(84, 157, 145, .12), transparent 72%),
+    linear-gradient(180deg, rgba(18, 42, 34, .86), rgba(9, 22, 16, .93));
+  transition: border-color .2s ease, transform .2s ease;
+}
+.pond-card:hover { border-color: rgba(147, 200, 191, .34); transform: translateY(-1px); }
+.pond-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 37px; padding: 9px 12px 5px; }
+.pond-no { color: #768b82; font-size: 8.5px; letter-spacing: .12em; }
+.pond-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 21px;
+  padding: 0 7px;
+  border: 1px solid rgba(147, 200, 191, .18);
+  border-radius: 99px;
+  color: #a5c8be;
+  background: rgba(98, 171, 158, .08);
+  font-size: 9px;
+}
+.pond-water {
+  position: relative;
+  height: 154px;
+  flex: none;
+  margin: 0 10px;
+  overflow: hidden;
+  border: 1px solid rgba(149, 209, 195, .16);
+  border-radius: 14px;
+  background:
+    radial-gradient(65% 55% at 28% 18%, rgba(162, 223, 207, .19), transparent 70%),
+    radial-gradient(70% 60% at 82% 86%, rgba(27, 100, 95, .4), transparent 72%),
+    linear-gradient(180deg, #1a4f4c, #0e3435 66%, #092527);
+}
+.pond-water::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 45px;
+  background: repeating-radial-gradient(ellipse at 50% 110%, transparent 0 12px, rgba(201, 231, 218, .08) 13px 14px);
+  opacity: .8;
+  pointer-events: none;
+}
+.pond-water::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  width: 42%;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(207, 238, 225, .07);
+  transform: rotate(-8deg);
+  filter: blur(3px);
+}
+.water-glint {
+  position: absolute;
+  top: 14px;
+  right: 25px;
+  width: 55px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(236, 223, 178, .2);
+  transform: rotate(10deg);
+  filter: blur(1px);
+}
+.fish-school {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.school-fish {
+  width: 47px;
+  height: 47px;
+  border-radius: 16px;
+  font-size: 23px;
+  opacity: .9;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 10px 24px rgba(0, 0, 0, .25);
+  animation: fishFloat 4.6s ease-in-out infinite;
+}
+.school-fish.f1 { transform: translateY(7px) rotate(-10deg); }
+.school-fish.f2 { transform: translateY(-7px) scale(1.1) rotate(4deg); animation-delay: -1.3s; }
+.school-fish.f3 { transform: translateY(12px) scale(.85) rotate(8deg); animation-delay: -2.1s; }
+.fish-school-empty { color: #a6c6bb; }
+.fish-school-empty .icon { width: 32px; height: 32px; opacity: .65; }
+
+.pond-info { flex: 1; padding: 10px 12px 3px; }
+.pond-info h3 { display: flex; align-items: baseline; gap: 7px; color: #e6e5d0; font: 600 18px/1.25 var(--serif); letter-spacing: .04em; }
+.pond-info h3 small { color: #86a69b; font: 500 9px/1 var(--sans); letter-spacing: .04em; }
+.pond-info p { margin-top: 3px; min-height: 28px; color: #839689; font-size: 9.5px; line-height: 1.45; }
+.pond-output { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 5px; color: #c1b696; font-size: 9.5px; }
+.pond-output [data-pond-time] { color: #d5be8c; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pond-info > .meter { height: 4px; margin-top: 5px; }
+.water-line { display: flex; align-items: center; gap: 5px; margin-top: 8px; color: #87a095; font-size: 9px; }
+.water-label { flex: none; }
+.water-meter { flex: 1; height: 4px; }
+.water-meter > i { background: linear-gradient(90deg, #3e7f78, #9fc9ba); }
+.water-line b { color: #abd1c5; font-size: 9px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.pond-actions { display: flex; gap: 6px; padding: 8px 10px 11px; }
+.pond-actions .btn { flex: 1; min-height: 32px; padding: 0 7px; font-size: 10.5px; }
+.pond-actions .btn .icon { width: 13px; height: 13px; }
+
+.pond-ready { border-color: rgba(147, 200, 191, .38); box-shadow: inset 0 0 30px rgba(95, 168, 151, .07); }
+.pond-ready .pond-badge { border-color: rgba(147, 205, 181, .35); color: #bfe3c7; background: rgba(99, 162, 124, .14); }
+.pond-empty { border-style: dashed; border-color: rgba(147, 200, 191, .18); background: rgba(8, 21, 15, .46); }
+.pond-water-empty { background: linear-gradient(180deg, rgba(17, 49, 44, .65), rgba(8, 27, 26, .8)); }
+.pond-empty .pond-info { flex: 0; }
+.pond-empty .pond-info h3 { color: #b0c2b6; font-size: 16px; }
+.pond-empty .pond-actions { margin-top: auto; }
+.pond-empty .pond-actions .btn { width: 100%; }
+
+.pond-summary { padding: 16px 17px 17px; }
+.catch-row { display: flex; gap: 6px; margin-top: 12px; }
+.catch-chip {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 7px;
+  border: 1px solid rgba(226, 186, 112, .13);
+  border-radius: 10px;
+  background: rgba(5, 15, 10, .22);
+  white-space: nowrap;
+}
+.catch-chip .glyph-token { width: 22px; height: 22px; border-radius: 7px; font-size: 10px; }
+.catch-chip b { color: #ead7ad; font-size: 12px; font-weight: 600; }
+.catch-chip em { overflow: hidden; color: #7e8d80; font-size: 9px; font-style: normal; text-overflow: ellipsis; }
+
+.fry-list { display: flex; flex-direction: column; gap: 5px; padding: 0 12px 12px; }
+.fry-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 5px 8px 5px 5px;
+  border: 1px solid rgba(147, 200, 191, .12);
+  border-radius: 12px;
+  background: rgba(5, 15, 10, .22);
+  text-align: left;
+  transition: border-color .18s ease, background .18s ease;
+}
+.fry-row:hover { border-color: rgba(147, 200, 191, .35); background: rgba(255, 255, 255, .035); }
+.fry-row.is-selected { border-color: rgba(147, 203, 188, .45); background: rgba(61, 127, 115, .13); }
+.fry-row.is-locked { opacity: .38; cursor: not-allowed; }
+.fry-badge { width: 38px; height: 38px; border-radius: 12px; font-size: 19px; }
+.fry-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fry-copy b { color: #dfe4d2; font-size: 10.5px; font-weight: 500; }
+.fry-copy small { color: #7e9186; font-size: 9px; }
+.fry-price { color: #d2b77c; font-size: 10px; font-variant-numeric: tabular-nums; }
+
+@keyframes fishFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
