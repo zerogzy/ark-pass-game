@@ -25,6 +25,8 @@
 .friends-inbox-card {
   padding: 16px 18px;
 }
+.friends-page .panel-head { padding: 0 0 10px; }
+.friends-page > .panel + * { margin-top: 12px; }
 .friends-me h2,
 .friends-add h2,
 .friends-inbox-card h2 { margin-top: 4px; }
@@ -99,9 +101,7 @@
   font-size: 11px;
   vertical-align: middle;
 }
-.friend-list,
-.inbox-mini-list,
-.inbox-list {
+.friend-list, .inbox-list {
   list-style: none;
   margin: 10px 0 0;
   padding: 0;
@@ -114,7 +114,9 @@
   border-top: 1px solid rgba(211, 181, 113, .08);
 }
 .friend-row:first-child { border-top: 0; padding-top: 4px; }
+.friend-avatar img { grid-area: 1 / 1; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
 .friend-avatar {
+  overflow: hidden;
   width: 32px;
   height: 32px;
   flex: none;
@@ -126,6 +128,7 @@
   color: var(--gold);
   font: 700 14px/1 var(--serif);
 }
+.friend-avatar::before { content: ""; grid-area: 1 / 1; }
 .friend-copy { min-width: 0; flex: 1; }
 .friend-copy b { display: block; color: var(--ink-2); font-size: 12px; }
 .friend-copy small { display: block; color: var(--muted-2); font-size: 9px; letter-spacing: .04em; }
@@ -139,22 +142,6 @@
   gap: 12px;
 }
 .friends-columns .panel { min-height: 170px; }
-.inbox-mini-list { margin-top: 8px; }
-.inbox-mini {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 0;
-  border-top: 1px solid rgba(211, 181, 113, .08);
-  color: var(--muted);
-  font-size: 10px;
-}
-.inbox-mini:first-child { border-top: 0; }
-.inbox-mini b { color: var(--ink-2); }
-.inbox-mini span:not(.inbox-dot) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.inbox-mini time { color: var(--muted-2); font-size: 9px; white-space: nowrap; }
-.inbox-dot { width: 5px; height: 5px; flex: none; border-radius: 50%; background: rgba(226, 186, 112, .25); }
-.inbox-dot.is-unread { background: var(--gold); box-shadow: 0 0 8px rgba(226, 186, 112, .5); }
 .friends-toolbar {
   display: flex;
   align-items: center;

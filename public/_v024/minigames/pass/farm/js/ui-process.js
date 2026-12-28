@@ -6,7 +6,7 @@
 
   const D = window.YYZ_DATA;
   const U = window.YYZ_UI;
-  const nowSynced = () => (window.YYZ_NOW ? window.YYZ_NOW() : Date.now());
+  const nowSynced = () => window.YYZ_NOW();
 
   function tagText(fine, premium, total) {
     const f = Number(fine) || 0, p = Number(premium) || 0;
@@ -33,7 +33,7 @@
     if (!head) {
       return '<div class="process-idle">' +
         '<div class="process-idle-ico">' + U.icon('spark') + '</div>' +
-        '<b>加工台当前空闲</b><p>从右侧挑原料排产，批量工单会按「高级材料优先」依次开工。</p>' +
+        '<b>加工台当前空闲</b><p>从「原料排产」里挑一种，批量工单会按「高级材料优先」依次开工。</p>' +
       '</div>';
     }
     const pName = D.productName(head.productId);
@@ -55,7 +55,7 @@
 
   function queueRows(queue) {
     const rest = queue.slice(1);
-    if (!rest.length) return '<p class="process-empty">暂无排队工单，右侧排产后会自动按高级优先排序。</p>';
+    if (!rest.length) return '<p class="process-empty">暂无排队工单，排产后会自动按高级优先排序。</p>';
     return rest.map(function (j, idx) {
       const isPrio = (Number(j.prio) || 0) > 0;
       return '<div class="queue-item">' +

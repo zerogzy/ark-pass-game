@@ -13,7 +13,8 @@
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   };
 
   U.fmtTime = function (ms) {
@@ -37,9 +38,7 @@
     (options.stats || []).forEach(function (stat) {
       stats += '<span class="stat-chip ' + (stat.accent ? 'is-gold' : '') + '"><em>' + U.esc(stat.label) + '</em><b>' + U.esc(stat.value) + '</b></span>';
     });
-    const seal = (!options.seal || options.seal === '掌柜 · 祀')
-      ? (window.YYZ_PLAYER_LABEL ? '掌柜 · ' + window.YYZ_PLAYER_LABEL : '掌柜 · 祀')
-      : options.seal;
+    const seal = options.seal || '掌柜 · ' + window.YYZ_PLAYER_LABEL;
     return '<section class="view-head">' +
       '<div class="head-main">' +
         '<div class="eyebrow">' + U.esc(options.eyebrow) + '</div>' +
@@ -56,11 +55,6 @@
       rows.push({ id: id, name: D.productName(id), count: dish.need[id] });
     });
     return rows;
-  };
-
-  U.mainNeed = function (dish) {
-    const keys = Object.keys(dish.need);
-    return keys.length ? keys[0] : 'nuomi';
   };
 
   window.YYZ_UI = U;

@@ -12,7 +12,7 @@
 | [`sql/002_draw.sql`](#f-8398799e54) | 16 | 10 | 历史 MySQL/MariaDB 迁移脚本第 2 步：为抽卡层增加两张全局计数表 `pass_serials`（按卡面 key 的序号）和 `pass_counters`（命名计… |
 | [`sql/003_device_guest.sql`](#f-e04b197218) | 19 | 11 | 历史 MariaDB 迁移脚本第 3 步：实现「每个浏览器设备只有一份游客存档」——给 `sessions` 加 `device_hash` 列、新建 `guest_device… |
 | [`sql/README.md`](#f-fca6a46d45) | 8 | 1 | `sql/` 目录的简短英文说明（8 行）：声明当前生效的数据库是 SQLite，由 `sqlite-schema.sql` 在 `ARK_DB_PATH`（默认 `data/a… |
-| [`sql/sqlite-schema.sql`](#f-3869af7563) | 251 | 188 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 22 张表（`accounts`、`players`、`sessions`、`guest_devices`、`d… |
+| [`sql/sqlite-schema.sql`](#f-3869af7563) | 285 | 208 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 24 张表（`accounts`、`players`、`sessions`、`guest_devices`、`d… |
 
 ## 逐文件索引
 
@@ -139,10 +139,10 @@
 
 ### `sql/sqlite-schema.sql` <a id="f-3869af7563"></a>
 
-> 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 22 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatars`、`recovery_codes`、`idempotency`、`pass_serials`（旧的顺序号）、`pass_stamps`（已发出的钢印号）、`pass_counters`、`schema_migrations`，以及模拟股市的 9 张 `market_*` 表）、9 个索引和初始行。`app/db.js` 在模块加载时（`app/server.js` 启动以及每次运行 `app/admin.js`）用 `db.exec` 把整个文件执行一遍，库文件路径取 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`），同时开启 WAL 和 `foreign_keys = ON`，所以文件里的外键级联是真正生效的。所有语句都是 `IF NOT EXISTS` / `INSERT OR IGNORE`，可重复执行，结尾的旧钢印号迁移靠 `schema_migrations` 里的标记只搬一次；也正因如此，修改已有表的列定义不会作用到现存数据库，项目里没有通用的迁移机制。
+> 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 24 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatars`、`recovery_codes`、`idempotency`、`pass_serials`（旧的顺序号）、`pass_stamps`（已发出的钢印号）、`pass_counters`、`schema_migrations`，农庄的 `friends`、`friend_requests` 和只在升级时读一次的旧表 `follows`，以及模拟股市的 9 张 `market_*` 表）、12 个索引和初始行。`app/db.js` 在模块加载时（`app/server.js` 启动以及每次运行 `app/admin.js`）用 `db.exec` 把整个文件执行一遍，库文件路径取 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`），同时开启 WAL 和 `foreign_keys = ON`，所以文件里的外键级联是真正生效的。所有语句都是 `IF NOT EXISTS` / `INSERT OR IGNORE`，可重复执行，旧钢印号和旧农庄关注关系的迁移靠 `schema_migrations` 里的标记只搬一次；也正因如此，修改已有表的列定义不会作用到现存数据库，项目里没有通用的迁移机制。
 
-- 类型 sql · 251 行 · 8,767 字节 · blob `f486021189` · 解析：手写 SQL 分词 · 索引单元 188
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`sql/README.md`](#f-fca6a46d45)、[`test/account.test.mjs`](10-deploy-meta.md#f-1c8d3be68c)
+- 类型 sql · 285 行 · 10,840 字节 · blob `6ad8409c21` · 解析：手写 SQL 分词 · 索引单元 208
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`sql/README.md`](#f-fca6a46d45)、[`test/account.test.mjs`](10-deploy-meta.md#f-1c8d3be68c)、[`test/upgrade.test.mjs`](10-deploy-meta.md#f-6c48c7e7e7)
 
 | 位置 | 类型 | 对象 | 定义 | 说明 |
 |---|---|---|---|---|
@@ -207,131 +207,151 @@
 | <a id="u-a5efe9de32"></a>L79 | 列 | ↳ `idempotency.response_json` | `TEXT NULL` | 首次处理时返回给客户端的完整响应 JSON（`{...extras, state}`，包含整份玩家状态，所以单行体积不小于 `state_json`）。重放请求命中后经 `JSON.parse` 原样返回；若为 `NULL` 则抛 `HttpError(409, '请求正在处理，请稍后重试。')`。当前代码总是写入非空值，`NULL` 分支只是为预留的「处理中」行准备的。 |
 | <a id="u-a627929763"></a>L80 | 列 | ↳ `idempotency.created_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 幂等记录的创建时间，默认值 `CURRENT_TIMESTAMP`。没有代码读取，也没有按时间清理旧记录的逻辑（旧 MariaDB 表上的 `idx_idempotency_created` 索引在这里没有保留）。 |
 | <a id="u-cc73890259"></a>L81 | 约束 | ↳ `PRIMARY KEY (player_id, request_id)` | `PRIMARY KEY (player_id, request_id)` |  |
-| <a id="u-bfffe725e7"></a>L84–87 | 表 | `pass_serials` |  | 改成随机钢印号之前，每款卡按顺序发到的最后一个号，一行对应一个卡面键。现在代码不再读写它，只在 `006_random_serial` 迁移时把 1 到 `last_serial` 搬进 `pass_stamps`，保证旧号不会再发。 |
-| <a id="u-98af21876a"></a>L85 | 列 | ↳ `pass_serials.card_key` | `TEXT NOT NULL PRIMARY KEY` | 卡面键，主键，格式为 `<干员 id>:<阶段>`（如 `char_002_amiya:1`，阶段为 1 或 2），与 `app/catalog.js` 里 `cards` 映射的键以及玩家状态中 `instances[].key` 一致。 |
-| <a id="u-565b605c93"></a>L86 | 列 | ↳ `pass_serials.last_serial` | `INTEGER NOT NULL` | 该卡已发出的最大序号；下一张的序号是它加一，首张为 1。`app/draw.js` 的 `valuation` 对 `serial_number <= 10` 的实例一律记 `low_serial` 并标记受保护，但回收价只有在磨损 `< 0.65` 或 `> 0.85` 时才加 `max(1, floor(base / 10))`，磨损在 0.65~0.85 之间不加。自动回收规则 `protect_serial_lte`（默认 10）也按序号豁免，所以这个计数直接影响卡的估值和是否被回收。 |
-| <a id="u-e6e9873c1d"></a>L90–94 | 表 | `pass_stamps` | `WITHOUT ROWID` | 每款卡已经发出的钢印号，一行一个号。`app/draw.js` 的 `takeSerial` 靠主键 `(card_key, serial)` 保证同一款不重复；被自动回收的卡也占号，记录不删除。 |
-| <a id="u-e263ad8e10"></a>L91 | 列 | ↳ `pass_stamps.card_key` | `TEXT NOT NULL` | 卡面键，即卡的 `key`，如 `char_002_amiya:1`。 |
-| <a id="u-41c69c33fb"></a>L92 | 列 | ↳ `pass_stamps.serial` | `INTEGER NOT NULL` | 已发出的钢印号，从 0 开始，对应实例的 `serial_number`，前端补成四位显示。 |
-| <a id="u-66a5879ce5"></a>L93 | 约束 | ↳ `PRIMARY KEY (card_key, serial)` | `PRIMARY KEY (card_key, serial)` |  |
-| <a id="u-6b1fbea44d"></a>L96–99 | 表 | `pass_counters` |  | 通用的具名全局计数器表（键值对）。目前只有一行 `name = 'instance'`，供 `app/draw.js` 的 `allocateInstanceIds(conn, count)` 在抽卡事务里一次性预留 `count` 个连续的通行证实例编号。 |
-| <a id="u-f576d71902"></a>L97 | 列 | ↳ `pass_counters.name` | `TEXT NOT NULL PRIMARY KEY` | 计数器名称，主键。代码中唯一使用的取值是 `'instance'`，即通行证实例编号计数器。 |
-| <a id="u-80ab8428ec"></a>L98 | 列 | ↳ `pass_counters.value` | `INTEGER NOT NULL` | 计数器当前值。对 `'instance'` 而言是已分配出去的最大 `instance_id`：`allocateInstanceIds` 返回 `value + 1` 作为本次的第一个编号，并执行 `value = value + count`；每抽一张（包括被自动回收的）消耗一个编号，因此 `instance_id` 全服唯一且递增。 |
-| <a id="u-f1769eebcb"></a>L101–104 | 表 | `schema_migrations` |  | 迁移版本标记表，沿用旧 MariaDB 迁移脚本的做法。SQLite 版只由本文件末尾的四条 `INSERT OR IGNORE` 写入标记，`app/` 下没有任何代码读取它，也不存在按版本执行迁移的机制；它只是让运维能看出这个库相当于哪一版结构。 |
-| <a id="u-cf2e32ef11"></a>L102 | 列 | ↳ `schema_migrations.version` | `TEXT NOT NULL PRIMARY KEY` | 迁移标识字符串，主键。现有取值为 `001_init`、`002_draw`、`003_device_guest`（对应 `sql/` 下同名的历史 MariaDB 脚本）和 `004_sqlite`（表示切换到 SQLite，没有对应的脚本文件）。 |
-| <a id="u-e9583c2347"></a>L103 | 列 | ↳ `schema_migrations.applied_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 标记写入时间，默认值 `CURRENT_TIMESTAMP`。四条标记都在首次建库时一起插入，所以它实际上等于这个 SQLite 文件的初始化时间。 |
-| <a id="u-b78f641041"></a>L106 | 语句 | `INSERT OR IGNORE INTO pass_counters (name, value) VALUES ('instance',…` |  | 预置 `pass_counters` 的 `'instance'` 行，初值 0，使第一张抽出的通行证 `instance_id` 为 1。用 `INSERT OR IGNORE`，所以每次进程启动重跑本文件都不会重置计数；`allocateInstanceIds` 每次抽卡前也会执行同样的补行语句（它写的 `INSERT IGNORE` 由 `adaptSql` 改写）。 |
-| <a id="u-d04a464d18"></a>L107 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('001_init')` |  | 写入迁移标记 `001_init`，表示库结构已包含旧脚本 `sql/001_init.sql` 的内容（`accounts`、`players`、`sessions`、`recovery_codes`、`idempotency`、`schema_migrations`）。`INSERT OR IGNORE` 保证重复执行没有副作用；没有代码读取这个标记。 |
-| <a id="u-74ca6c7df2"></a>L108 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('002_draw')` |  | 写入迁移标记 `002_draw`，对应旧脚本 `sql/002_draw.sql` 引入的两张抽卡计数表 `pass_serials` 和 `pass_counters`。重复执行时被 `OR IGNORE` 忽略。 |
-| <a id="u-230e53ceb1"></a>L109 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('003_device…` |  | 写入迁移标记 `003_device_guest`，对应旧脚本 `sql/003_device_guest.sql` 的改动：`sessions.device_hash` 列和 `guest_devices` 表（游客存档绑定设备）。重复执行时被 `OR IGNORE` 忽略。 |
-| <a id="u-deb2a59e44"></a>L110 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('004_sqlite…` |  | 写入迁移标记 `004_sqlite`，表示数据库已从 MariaDB 换成这个单文件 SQLite 结构；`sql/` 目录里没有同名脚本，这个版本号只出现在本文件。重复执行时被 `OR IGNORE` 忽略。 |
-| <a id="u-b015289f89"></a>L112 | 注释 | `-- 农庄好友。互相关注才能串门；农庄存档本身在 players.state_json 的 farm 字段。` |  |  |
-| <a id="u-28a263d730"></a>L114–120 | 表 | `follows` |  | 农庄的关注关系，一行表示 `follower_id` 关注了 `followee_id`；双方互相关注才能串门。不能关注自己，玩家删除时级联删除。 |
-| <a id="u-bc64372107"></a>L115 | 列 | ↳ `follows.follower_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 关注方的玩家编号。 |
-| <a id="u-9a52010d14"></a>L116 | 列 | ↳ `follows.followee_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 被关注方的玩家编号。 |
-| <a id="u-0898eb95f1"></a>L117 | 列 | ↳ `follows.created_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 关注时间，默认当前时间。 |
-| <a id="u-eefeb1fd11"></a>L118 | 约束 | ↳ `PRIMARY KEY (follower_id, followee_id)` | `PRIMARY KEY (follower_id, followee_id)` |  |
-| <a id="u-3a63d9adfd"></a>L119 | 约束 | ↳ `CHECK (follower_id <> followee_id)` | `CHECK (follower_id <> followee_id)` |  |
-| <a id="u-13ac9a28d6"></a>L121 | 索引 | `idx_follows_followee` | ON `follows(followee_id)` | 按被关注方查「谁关注了我」用的索引。 |
-| <a id="u-ce5e608a8b"></a>L123 | 注释 | `-- 模拟股市。资金池与持仓赔付的单位是「厘」（1 缘元 = 1000 厘），保证金是整数缘元。` |  |  |
-| <a id="u-9f40d06bfc"></a>L125–130 | 表 | `market_symbols` |  | 每个标的一行的当前行情，每跳整行覆盖；服务重启后从这里恢复。 |
-| <a id="u-652ce756c5"></a>L126 | 列 | ↳ `market_symbols.code` | `TEXT NOT NULL PRIMARY KEY` | 标的代码，主键。 |
-| <a id="u-f72c7927e8"></a>L127 | 列 | ↳ `market_symbols.price` | `REAL NOT NULL` | 当前价，便于直接查询，与 `state_json` 中的价格一致。 |
-| <a id="u-30df1ed505"></a>L128 | 列 | ↳ `market_symbols.state_json` | `TEXT NOT NULL` | 完整行情状态 JSON：价格、剧本、波动冲击和各周期未完成 K 线。含未公开的剧本，不能返回给前端。 |
-| <a id="u-b91e360484"></a>L129 | 列 | ↳ `market_symbols.updated_at` | `INTEGER NOT NULL` | 最近一跳的时间（秒）。 |
-| <a id="u-74a1611117"></a>L132–142 | 表 | `market_candles` | `WITHOUT ROWID` | 已完成的 K 线，按标的、周期、起始时间唯一；未完成的在 `market_symbols.state_json` 里。超出保留期由 `prune` 删除。 |
-| <a id="u-1484a65d9d"></a>L133 | 列 | ↳ `market_candles.code` | `TEXT NOT NULL` | 标的代码，对应 `market_symbols.code`，主键的一部分。 |
-| <a id="u-5960035241"></a>L134 | 列 | ↳ `market_candles.tf` | `INTEGER NOT NULL` | K 线周期（秒）。 |
-| <a id="u-b8c8f64190"></a>L135 | 列 | ↳ `market_candles.t` | `INTEGER NOT NULL` | K 线起始时间（秒）。 |
-| <a id="u-e77fe0ef20"></a>L136 | 列 | ↳ `market_candles.o` | `REAL NOT NULL` | 这根 K 线的开盘价，拆合股时按倍数调整。 |
-| <a id="u-3c9228843d"></a>L137 | 列 | ↳ `market_candles.h` | `REAL NOT NULL` | 这根 K 线的最高价，拆合股时按倍数调整。 |
-| <a id="u-d27509c783"></a>L138 | 列 | ↳ `market_candles.l` | `REAL NOT NULL` | 这根 K 线的最低价，拆合股时按倍数调整。 |
-| <a id="u-79167e043e"></a>L139 | 列 | ↳ `market_candles.c` | `REAL NOT NULL` | 这根 K 线的收盘价，拆合股时按倍数调整。 |
-| <a id="u-25cba127fd"></a>L140 | 列 | ↳ `market_candles.v` | `INTEGER NOT NULL` | 展示用成交量，不对应真实成交。 |
-| <a id="u-19136dd19f"></a>L141 | 约束 | ↳ `PRIMARY KEY (code, tf, t)` | `PRIMARY KEY (code, tf, t)` |  |
-| <a id="u-47af79f466"></a>L144–153 | 表 | `market_pool` |  | 资金池账目，只有一行，金额单位为厘；`CHECK` 约束保证余额、押金、锁定和返还基金都不为负。 |
-| <a id="u-bd7b0fe9e7"></a>L145 | 列 | ↳ `market_pool.id` | `INTEGER PRIMARY KEY CHECK (id = 1)` | 固定为 1，保证单行。 |
-| <a id="u-709e034597"></a>L146 | 列 | ↳ `market_pool.seed` | `INTEGER NOT NULL` | 初始资金，只在首次建库时写入。 |
-| <a id="u-4bc432fd86"></a>L147 | 列 | ↳ `market_pool.balance` | `INTEGER NOT NULL CHECK (balance >= 0)` | 资金池余额，盈利从这里付，亏损和费用进这里。 |
-| <a id="u-8617dea59d"></a>L148 | 列 | ↳ `market_pool.escrow` | `INTEGER NOT NULL CHECK (escrow >= 0)` | 玩家未了结仓位的保证金合计。 |
-| <a id="u-35eaca8e21"></a>L149 | 列 | ↳ `market_pool.reserved` | `INTEGER NOT NULL CHECK (reserved >= 0)` | 为未了结仓位锁定的最高赔付合计，始终不超过余额。 |
-| <a id="u-4516e82738"></a>L150 | 列 | ↳ `market_pool.burned` | `INTEGER NOT NULL` | 每周结算时累计销毁的收割款金额（厘）。 |
-| <a id="u-1c19bcc5ea"></a>L151 | 列 | ↳ `market_pool.welfare` | `INTEGER NOT NULL DEFAULT 0 CHECK (welfare >= 0)` | 返还基金余额（厘），来自每周收割款的 20%，用于支付签到加成。 |
-| <a id="u-d1bc850a31"></a>L152 | 列 | ↳ `market_pool.welfare_paid` | `INTEGER NOT NULL DEFAULT 0` | 返还基金累计发放给玩家的金额（厘），用于计算总收割额。 |
-| <a id="u-0a8a18486d"></a>L155–179 | 表 | `market_positions` |  | 挂单、持仓和已了结交易；同一玩家的请求编号唯一，用于下单去重。玩家删除时级联删除，删除前需先调 `forfeitPositions`。 |
-| <a id="u-4c6ee65450"></a>L156 | 列 | ↳ `market_positions.id` | `INTEGER PRIMARY KEY AUTOINCREMENT` | 自增编号，平仓和修改止盈止损时使用。 |
-| <a id="u-27e062cacf"></a>L157 | 列 | ↳ `market_positions.player_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 所属玩家，外键级联删除。 |
-| <a id="u-58bbcbeaa2"></a>L158 | 列 | ↳ `market_positions.request_id` | `TEXT NOT NULL` | 客户端请求编号，防止重复下单。 |
-| <a id="u-cff49e832c"></a>L159 | 列 | ↳ `market_positions.code` | `TEXT NOT NULL` | 交易标的代码，对应 `market_symbols.code`。 |
-| <a id="u-2ca2adf7ff"></a>L160 | 列 | ↳ `market_positions.side` | `INTEGER NOT NULL` | 方向：1 做多，-1 做空。 |
-| <a id="u-743f311e3c"></a>L161 | 列 | ↳ `market_positions.margin` | `INTEGER NOT NULL` | 保证金，整数缘元。 |
-| <a id="u-016ec10215"></a>L162 | 列 | ↳ `market_positions.leverage` | `INTEGER NOT NULL` | 杠杆倍数，取值限于引擎的 `LEVERAGES`。 |
-| <a id="u-7054d73b19"></a>L163 | 列 | ↳ `market_positions.reserve` | `INTEGER NOT NULL` | 开仓时锁定的最高赔付，单位厘。 |
-| <a id="u-be2f62a0c3"></a>L164 | 列 | ↳ `market_positions.fee_rate` | `REAL NOT NULL` | 下单时固定的单边手续费率。 |
-| <a id="u-4122a03847"></a>L165 | 列 | ↳ `market_positions.cut_rate` | `REAL NOT NULL` | 下单时固定的盈利抽成比例。 |
-| <a id="u-14e8240261"></a>L166 | 列 | ↳ `market_positions.status` | `TEXT NOT NULL` | 状态：`pending` 待成交、`open` 持仓中、`closed` 已了结。 |
-| <a id="u-12811ef185"></a>L167 | 列 | ↳ `market_positions.close_req` | `INTEGER NOT NULL DEFAULT 0` | 玩家是否已申请平仓或撤单，下一跳处理。 |
-| <a id="u-a03ff2c75e"></a>L168 | 列 | ↳ `market_positions.tp` | `REAL NULL` | 止盈价，可空。 |
-| <a id="u-ac7a6413dd"></a>L169 | 列 | ↳ `market_positions.sl` | `REAL NULL` | 止损价，可空。 |
-| <a id="u-034b06196e"></a>L170 | 列 | ↳ `market_positions.entry` | `REAL NULL` | 开仓成交价，成交前为空。 |
-| <a id="u-5969904e87"></a>L171 | 列 | ↳ `market_positions.open_tick` | `INTEGER NULL` | 成交时的跳数，用于累计持仓费。 |
-| <a id="u-6f12780e5a"></a>L172 | 列 | ↳ `market_positions.created_at` | `INTEGER NOT NULL` | 下单时间（秒）。 |
-| <a id="u-d2f212bdc6"></a>L173 | 列 | ↳ `market_positions.opened_at` | `INTEGER NULL` | 成交时间（秒）。 |
-| <a id="u-bde2fc40bd"></a>L174 | 列 | ↳ `market_positions.exit_price` | `REAL NULL` | 了结价格，撤单时为空。 |
-| <a id="u-7507dc747b"></a>L175 | 列 | ↳ `market_positions.reason` | `TEXT NULL` | 了结原因：`liq`、`cap`、`tp`、`sl`、`manual`、`cancel`。 |
-| <a id="u-c9dcf9b671"></a>L176 | 列 | ↳ `market_positions.payout` | `INTEGER NULL` | 应付给玩家的金额，单位厘，含退回的保证金。 |
-| <a id="u-554ade5213"></a>L177 | 列 | ↳ `market_positions.closed_at` | `INTEGER NULL` | 了结时间（秒）。 |
-| <a id="u-af15602812"></a>L178 | 约束 | ↳ `UNIQUE (player_id, request_id)` | `UNIQUE (player_id, request_id)` |  |
-| <a id="u-b736ef801d"></a>L181 | 索引 | `idx_market_positions_status` | ON `market_positions(status)` | 按状态取全部未了结仓位，行情循环每跳使用。 |
-| <a id="u-e89ee8ed70"></a>L182 | 索引 | `idx_market_positions_player` | ON `market_positions(player_id, id)` | 按玩家查询持仓和历史。 |
-| <a id="u-aaf24560f9"></a>L184–191 | 表 | `market_holdings` |  | 囤股持仓，每个玩家每个标的合并成一行；全部卖出时删除该行。 |
-| <a id="u-c3d9efa97f"></a>L185 | 列 | ↳ `market_holdings.player_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 持股玩家，外键关联 `players`，注销时级联删除。 |
-| <a id="u-c93f639701"></a>L186 | 列 | ↳ `market_holdings.code` | `TEXT NOT NULL` | 持有标的的代码，与玩家一起构成主键。 |
-| <a id="u-d9ed7af213"></a>L187 | 列 | ↳ `market_holdings.shares` | `REAL NOT NULL` | 持有股数，可为小数；拆股或合股时按比例调整。 |
-| <a id="u-7f9d05fb91"></a>L188 | 列 | ↳ `market_holdings.cost` | `INTEGER NOT NULL CHECK (cost > 0)` | 这份持股的总成本（厘），已含买入手续费，必须大于 0。 |
-| <a id="u-007d8b3391"></a>L189 | 列 | ↳ `market_holdings.opened_at` | `INTEGER NOT NULL` | 首次买入成交的时间，秒级时间戳。 |
-| <a id="u-0ffa35d181"></a>L190 | 约束 | ↳ `PRIMARY KEY (player_id, code)` | `PRIMARY KEY (player_id, code)` |  |
-| <a id="u-1b7a58ed4d"></a>L193–209 | 表 | `market_spot_orders` |  | 囤股买卖订单，同时充当成交历史；自动卖出也会写入一条记录。 |
-| <a id="u-ecc7af01a7"></a>L194 | 列 | ↳ `market_spot_orders.id` | `INTEGER PRIMARY KEY AUTOINCREMENT` | 自增订单编号，按它决定成交先后。 |
-| <a id="u-4bda439bf5"></a>L195 | 列 | ↳ `market_spot_orders.player_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 下单玩家，外键关联 `players`，注销时级联删除。 |
-| <a id="u-6be442ddf1"></a>L196 | 列 | ↳ `market_spot_orders.request_id` | `TEXT NOT NULL` | 请求编号，与玩家组成唯一约束用于去重；自动卖出时由服务器随机生成。 |
-| <a id="u-bb3dd12510"></a>L197 | 列 | ↳ `market_spot_orders.code` | `TEXT NOT NULL` | 买卖的标的代码，对应 `SYMBOLS` 里的 `code`。 |
-| <a id="u-5a0fbcf279"></a>L198 | 列 | ↳ `market_spot_orders.action` | `TEXT NOT NULL` | 订单动作，取值 `buy` 或 `sell`。 |
-| <a id="u-cac2323a6c"></a>L199 | 列 | ↳ `market_spot_orders.amount` | `INTEGER NOT NULL` | 买入时是缘元金额，卖出时是持股百分比（25、50、100）。 |
-| <a id="u-dcf8bade30"></a>L200 | 列 | ↳ `market_spot_orders.fee_rate` | `REAL NOT NULL` | 下单时的手续费率，买单成交时使用；卖单按成交时的等级重新计费。 |
-| <a id="u-a29210bae4"></a>L201 | 列 | ↳ `market_spot_orders.status` | `TEXT NOT NULL` | 订单状态，`pending` 等待下一跳成交，`done` 已处理。 |
-| <a id="u-8b46065186"></a>L202 | 列 | ↳ `market_spot_orders.created_at` | `INTEGER NOT NULL` | 下单时间，秒级时间戳。 |
-| <a id="u-19bc8d33ae"></a>L203 | 列 | ↳ `market_spot_orders.price` | `REAL NULL` | 成交价；尚未成交或作废时为空。 |
-| <a id="u-3d0974d6d2"></a>L204 | 列 | ↳ `market_spot_orders.cost` | `INTEGER NULL` | 买入金额或本次卖出对应的成本（厘）。 |
-| <a id="u-be41a36cb9"></a>L205 | 列 | ↳ `market_spot_orders.payout` | `INTEGER NULL` | 卖出实际到手金额（厘）；买单为空。 |
-| <a id="u-d1229f89fa"></a>L206 | 列 | ↳ `market_spot_orders.reason` | `TEXT NULL` | 处理结果：`buy` 买入、`manual` 手动卖出、`cap` 自动卖出、`void` 作废。 |
-| <a id="u-b30c55aad2"></a>L207 | 列 | ↳ `market_spot_orders.done_at` | `INTEGER NULL` | 订单处理完成的时间，超过 60 天的记录会被清理。 |
-| <a id="u-974b3bbbd5"></a>L208 | 约束 | ↳ `UNIQUE (player_id, request_id)` | `UNIQUE (player_id, request_id)` |  |
-| <a id="u-06564beefa"></a>L211 | 索引 | `idx_market_spot_status` | ON `market_spot_orders(status)` | 按状态查找待成交囤股订单的索引，行情循环每跳使用。 |
-| <a id="u-5e1351e6f5"></a>L212 | 索引 | `idx_market_spot_player` | ON `market_spot_orders(player_id, id)` | 按玩家查询囤股订单与历史的索引。 |
-| <a id="u-ba6ff1a8d4"></a>L214–225 | 表 | `market_traders` |  | 玩家的股市战绩，累计净赚决定盯盘等级；玩家删除时级联删除。 |
-| <a id="u-4c394e6389"></a>L215 | 列 | ↳ `market_traders.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 玩家编号，主键。 |
-| <a id="u-437e002dcc"></a>L216 | 列 | ↳ `market_traders.realized` | `INTEGER NOT NULL DEFAULT 0` | 累计已实现净盈亏，单位厘。 |
-| <a id="u-ac0d06b8bd"></a>L217 | 列 | ↳ `market_traders.dust` | `INTEGER NOT NULL DEFAULT 0` | 不足 1 缘元的零头，单位厘，下次结算时并入。 |
-| <a id="u-1491a1ce2f"></a>L218 | 列 | ↳ `market_traders.peak` | `INTEGER NOT NULL DEFAULT 0` | 累计净盈亏的历史最高值，单位厘。 |
-| <a id="u-5342849b1c"></a>L219 | 列 | ↳ `market_traders.trades` | `INTEGER NOT NULL DEFAULT 0` | 已了结交易数，不含撤单。 |
-| <a id="u-7aa483a2be"></a>L220 | 列 | ↳ `market_traders.wins` | `INTEGER NOT NULL DEFAULT 0` | 盈利交易数。 |
-| <a id="u-990e7ee03e"></a>L221 | 列 | ↳ `market_traders.liquidations` | `INTEGER NOT NULL DEFAULT 0` | 被强平次数。 |
-| <a id="u-187b7525fd"></a>L222 | 列 | ↳ `market_traders.week` | `TEXT NOT NULL DEFAULT ''` | 本周战绩对应的周一日期，换周后重新累计。 |
-| <a id="u-9ce7f64ce8"></a>L223 | 列 | ↳ `market_traders.week_pnl` | `INTEGER NOT NULL DEFAULT 0` | 本周净盈亏，单位厘。 |
-| <a id="u-ba4b3607e8"></a>L224 | 列 | ↳ `market_traders.week_trades` | `INTEGER NOT NULL DEFAULT 0` | 本周已了结交易数。 |
-| <a id="u-3ab4c253d8"></a>L227–235 | 表 | `market_feed` |  | 快讯流水，`prune` 定期只保留最近约 400 条；其中复盘类同时用作 K 线标记。 |
-| <a id="u-0b72adc8ae"></a>L228 | 列 | ↳ `market_feed.id` | `INTEGER PRIMARY KEY AUTOINCREMENT` | 自增编号，前端用来判断新消息。 |
-| <a id="u-80d767a609"></a>L229 | 列 | ↳ `market_feed.t` | `INTEGER NOT NULL` | 发布时间（秒）。 |
-| <a id="u-478e8dada5"></a>L230 | 列 | ↳ `market_feed.kind` | `TEXT NOT NULL` | 类型：`news`、`review`、`whale`、`liq`、`rumor`、`macro`、`split`。 |
-| <a id="u-2540980281"></a>L231 | 列 | ↳ `market_feed.code` | `TEXT NULL` | 相关标的，全市场消息为空。 |
-| <a id="u-29fbb02b4b"></a>L232 | 列 | ↳ `market_feed.tone` | `TEXT NOT NULL` | 语气，用于区分涨跌等样式：`up`、`down`、`flat`、`hot`、`danger`。 |
-| <a id="u-6099e4acd3"></a>L233 | 列 | ↳ `market_feed.text` | `TEXT NOT NULL` | 消息正文，前端快讯列表和复盘标记直接显示。 |
-| <a id="u-5c6ead8992"></a>L234 | 列 | ↳ `market_feed.price` | `REAL NULL` | 发布时的价格，拆合股时同步调整。 |
-| <a id="u-9f881783c4"></a>L237–240 | 表 | `market_meta` |  | 股市的名值元数据：`tick` 跳数、`npcs` 大户状态、`macro` 当日波动系数。 |
-| <a id="u-c82b8cd413"></a>L238 | 列 | ↳ `market_meta.name` | `TEXT NOT NULL PRIMARY KEY` | 元数据的名字，主键，取值为 `tick`、`npcs`、`macro`。 |
-| <a id="u-c3feb6672c"></a>L239 | 列 | ↳ `market_meta.value` | `TEXT NOT NULL` | JSON 编码的值。 |
-| <a id="u-5cc20ca213"></a>L242 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('005_market…` |  | 登记股市建表的版本标记 `005_market`，重复执行时忽略。 |
-| <a id="u-1711085861"></a>L244–250 | 语句 | `WITH RECURSIVE old(card_key, serial) AS ( SELECT card_key, last_seria…` |  | 一次性迁移：没有 `006_random_serial` 标记时，把 `pass_serials` 里每款卡从 1 到 `last_serial` 的旧号逐个写进 `pass_stamps`；有标记后每次启动执行都不产生数据。 |
-| <a id="u-d1520930d2"></a>L251 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('006_random…` |  | 写入迁移标记 `006_random_serial`，表示旧的顺序号已搬进 `pass_stamps`。 |
+| <a id="u-d1a267bddd"></a>L83 | 索引 | `idx_idempotency_created` | ON `idempotency(created_at)` | 按写入时间找抽卡去重记录，定时清理用。 |
+| <a id="u-f3ff663b83"></a>L85–88 | 表 | `pass_serials` |  | 改成随机钢印号之前，每款卡按顺序发到的最后一个号，一行对应一个卡面键。现在代码不再读写它，只在 `006_random_serial` 迁移时把 1 到 `last_serial` 搬进 `pass_stamps`，保证旧号不会再发。 |
+| <a id="u-5525f7deb1"></a>L86 | 列 | ↳ `pass_serials.card_key` | `TEXT NOT NULL PRIMARY KEY` | 卡面键，主键，格式为 `<干员 id>:<阶段>`（如 `char_002_amiya:1`，阶段为 1 或 2），与 `app/catalog.js` 里 `cards` 映射的键以及玩家状态中 `instances[].key` 一致。 |
+| <a id="u-a503585385"></a>L87 | 列 | ↳ `pass_serials.last_serial` | `INTEGER NOT NULL` | 该卡已发出的最大序号；下一张的序号是它加一，首张为 1。`app/draw.js` 的 `valuation` 对 `serial_number <= 10` 的实例一律记 `low_serial` 并标记受保护，但回收价只有在磨损 `< 0.65` 或 `> 0.85` 时才加 `max(1, floor(base / 10))`，磨损在 0.65~0.85 之间不加。自动回收规则 `protect_serial_lte`（默认 10）也按序号豁免，所以这个计数直接影响卡的估值和是否被回收。 |
+| <a id="u-042b783934"></a>L91–95 | 表 | `pass_stamps` | `WITHOUT ROWID` | 每款卡已经发出的钢印号，一行一个号。`app/draw.js` 的 `takeSerial` 靠主键 `(card_key, serial)` 保证同一款不重复；被自动回收的卡也占号，记录不删除。 |
+| <a id="u-f30524cf1a"></a>L92 | 列 | ↳ `pass_stamps.card_key` | `TEXT NOT NULL` | 卡面键，即卡的 `key`，如 `char_002_amiya:1`。 |
+| <a id="u-cb8622c0c3"></a>L93 | 列 | ↳ `pass_stamps.serial` | `INTEGER NOT NULL` | 已发出的钢印号，从 0 开始，对应实例的 `serial_number`，前端补成四位显示。 |
+| <a id="u-d306d80560"></a>L94 | 约束 | ↳ `PRIMARY KEY (card_key, serial)` | `PRIMARY KEY (card_key, serial)` |  |
+| <a id="u-e5b74b03ae"></a>L97–100 | 表 | `pass_counters` |  | 通用的具名全局计数器表（键值对）。目前只有一行 `name = 'instance'`，供 `app/draw.js` 的 `allocateInstanceIds(conn, count)` 在抽卡事务里一次性预留 `count` 个连续的通行证实例编号。 |
+| <a id="u-1fe7c48139"></a>L98 | 列 | ↳ `pass_counters.name` | `TEXT NOT NULL PRIMARY KEY` | 计数器名称，主键。代码中唯一使用的取值是 `'instance'`，即通行证实例编号计数器。 |
+| <a id="u-4b503ce545"></a>L99 | 列 | ↳ `pass_counters.value` | `INTEGER NOT NULL` | 计数器当前值。对 `'instance'` 而言是已分配出去的最大 `instance_id`：`allocateInstanceIds` 返回 `value + 1` 作为本次的第一个编号，并执行 `value = value + count`；每抽一张（包括被自动回收的）消耗一个编号，因此 `instance_id` 全服唯一且递增。 |
+| <a id="u-af204d8d30"></a>L102–105 | 表 | `schema_migrations` |  | 迁移版本标记表，沿用旧 MariaDB 迁移脚本的做法。SQLite 版只由本文件末尾的四条 `INSERT OR IGNORE` 写入标记，`app/` 下没有任何代码读取它，也不存在按版本执行迁移的机制；它只是让运维能看出这个库相当于哪一版结构。 |
+| <a id="u-7c9cbe964a"></a>L103 | 列 | ↳ `schema_migrations.version` | `TEXT NOT NULL PRIMARY KEY` | 迁移标识字符串，主键。现有取值为 `001_init`、`002_draw`、`003_device_guest`（对应 `sql/` 下同名的历史 MariaDB 脚本）和 `004_sqlite`（表示切换到 SQLite，没有对应的脚本文件）。 |
+| <a id="u-00faad6117"></a>L104 | 列 | ↳ `schema_migrations.applied_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 标记写入时间，默认值 `CURRENT_TIMESTAMP`。四条标记都在首次建库时一起插入，所以它实际上等于这个 SQLite 文件的初始化时间。 |
+| <a id="u-d823fd024c"></a>L107 | 语句 | `INSERT OR IGNORE INTO pass_counters (name, value) VALUES ('instance',…` |  | 预置 `pass_counters` 的 `'instance'` 行，初值 0，使第一张抽出的通行证 `instance_id` 为 1。用 `INSERT OR IGNORE`，所以每次进程启动重跑本文件都不会重置计数；`allocateInstanceIds` 每次抽卡前也会执行同样的补行语句（它写的 `INSERT IGNORE` 由 `adaptSql` 改写）。 |
+| <a id="u-69034ccc76"></a>L108 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('001_init')` |  | 写入迁移标记 `001_init`，表示库结构已包含旧脚本 `sql/001_init.sql` 的内容（`accounts`、`players`、`sessions`、`recovery_codes`、`idempotency`、`schema_migrations`）。`INSERT OR IGNORE` 保证重复执行没有副作用；没有代码读取这个标记。 |
+| <a id="u-b4d801dfda"></a>L109 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('002_draw')` |  | 写入迁移标记 `002_draw`，对应旧脚本 `sql/002_draw.sql` 引入的两张抽卡计数表 `pass_serials` 和 `pass_counters`。重复执行时被 `OR IGNORE` 忽略。 |
+| <a id="u-7834842841"></a>L110 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('003_device…` |  | 写入迁移标记 `003_device_guest`，对应旧脚本 `sql/003_device_guest.sql` 的改动：`sessions.device_hash` 列和 `guest_devices` 表（游客存档绑定设备）。重复执行时被 `OR IGNORE` 忽略。 |
+| <a id="u-e843e43e11"></a>L111 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('004_sqlite…` |  | 写入迁移标记 `004_sqlite`，表示数据库已从 MariaDB 换成这个单文件 SQLite 结构；`sql/` 目录里没有同名脚本，这个版本号只出现在本文件。重复执行时被 `OR IGNORE` 忽略。 |
+| <a id="u-cffd451611"></a>L113 | 注释 | `-- 旧版农庄的关注关系，现在只在升级时读一次，搬进下面的 friends 和 friend_requests。农庄存…` |  |  |
+| <a id="u-8f499aae5f"></a>L115–121 | 表 | `follows` |  | 农庄的关注关系，一行表示 `follower_id` 关注了 `followee_id`；双方互相关注才能串门。不能关注自己，玩家删除时级联删除。 |
+| <a id="u-6256bf60e3"></a>L116 | 列 | ↳ `follows.follower_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 关注方的玩家编号。 |
+| <a id="u-791b496ec2"></a>L117 | 列 | ↳ `follows.followee_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 被关注方的玩家编号。 |
+| <a id="u-41f6cf5924"></a>L118 | 列 | ↳ `follows.created_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 关注时间，默认当前时间。 |
+| <a id="u-d222c7a370"></a>L119 | 约束 | ↳ `PRIMARY KEY (follower_id, followee_id)` | `PRIMARY KEY (follower_id, followee_id)` |  |
+| <a id="u-798a39c5ed"></a>L120 | 约束 | ↳ `CHECK (follower_id <> followee_id)` | `CHECK (follower_id <> followee_id)` |  |
+| <a id="u-13bb6faf66"></a>L122 | 索引 | `idx_follows_followee` | ON `follows(followee_id)` | 按被关注方查「谁关注了我」用的索引。 |
+| <a id="u-ebafda6b00"></a>L124 | 注释 | `-- 农庄好友：一对好友只存一行，编号小的在前。成为好友要先申请、对方同意，同意后申请就删掉。` |  |  |
+| <a id="u-3bb157c89d"></a>L126–132 | 表 | `friends` |  | 农庄好友：一对好友只存一行，编号小的在 `player_a`；玩家被删时一起删。 |
+| <a id="u-27afcfa30e"></a>L127 | 列 | ↳ `friends.player_a` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 好友中编号较小的一方。 |
+| <a id="u-db0e909d0c"></a>L128 | 列 | ↳ `friends.player_b` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 好友中编号较大的一方。 |
+| <a id="u-cf954e20f0"></a>L129 | 列 | ↳ `friends.created_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 成为好友的时间，好友列表按它从新到旧排。 |
+| <a id="u-23d58b3c68"></a>L130 | 约束 | ↳ `PRIMARY KEY (player_a, player_b)` | `PRIMARY KEY (player_a, player_b)` |  |
+| <a id="u-79225adb12"></a>L131 | 约束 | ↳ `CHECK (player_a < player_b)` | `CHECK (player_a < player_b)` |  |
+| <a id="u-d5c24bd463"></a>L133 | 索引 | `idx_friends_b` | ON `friends(player_b)` | 按编号较大的一方找好友。 |
+| <a id="u-3450b34a5f"></a>L136–143 | 表 | `friend_requests` |  | 好友申请：一方向另一方只有一条，同意后删除；玩家被删时一起删。 |
+| <a id="u-df7ab8c90d"></a>L137 | 列 | ↳ `friend_requests.from_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 发出申请的玩家。 |
+| <a id="u-28a73199ea"></a>L138 | 列 | ↳ `friend_requests.to_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 收到申请的玩家。 |
+| <a id="u-09bc23d4e4"></a>L139 | 列 | ↳ `friend_requests.status` | `TEXT NOT NULL DEFAULT 'pending'` | 申请状态：`pending` 等对方处理，`rejected` 已被拒绝，申请人不能再发。 |
+| <a id="u-5868213c60"></a>L140 | 列 | ↳ `friend_requests.created_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 申请时间，列表按它从新到旧排。 |
+| <a id="u-814d3bd909"></a>L141 | 约束 | ↳ `PRIMARY KEY (from_id, to_id)` | `PRIMARY KEY (from_id, to_id)` |  |
+| <a id="u-4c4bfb224c"></a>L142 | 约束 | ↳ `CHECK (from_id <> to_id)` | `CHECK (from_id <> to_id)` |  |
+| <a id="u-5e71d29442"></a>L144 | 索引 | `idx_friend_requests_to` | ON `friend_requests(to_id, status)` | 按收件人和状态找申请。 |
+| <a id="u-5d0685ebaa"></a>L147–150 | 语句 | `INSERT OR IGNORE INTO friends (player_a, player_b, created_at) SELECT…` |  | 迁移 `007_farm_friends` 的一部分：旧版互相关注的两人直接成为好友。没登记过这次迁移时才执行。 |
+| <a id="u-06865ac78d"></a>L151–154 | 语句 | `INSERT OR IGNORE INTO friend_requests (from_id, to_id, created_at) SE…` |  | 迁移 `007_farm_friends` 的一部分：旧版的单向关注变成等对方同意的申请。没登记过这次迁移时才执行。 |
+| <a id="u-5461048378"></a>L155 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('007_farm_f…` |  | 登记迁移 `007_farm_friends`，之后重启不会再搬一次。 |
+| <a id="u-479f152755"></a>L157 | 注释 | `-- 模拟股市。资金池与持仓赔付的单位是「厘」（1 缘元 = 1000 厘），保证金是整数缘元。` |  |  |
+| <a id="u-3245d8a884"></a>L159–164 | 表 | `market_symbols` |  | 每个标的一行的当前行情，每跳整行覆盖；服务重启后从这里恢复。 |
+| <a id="u-1ea8c2e06d"></a>L160 | 列 | ↳ `market_symbols.code` | `TEXT NOT NULL PRIMARY KEY` | 标的代码，主键。 |
+| <a id="u-5f27a5a6a1"></a>L161 | 列 | ↳ `market_symbols.price` | `REAL NOT NULL` | 当前价，便于直接查询，与 `state_json` 中的价格一致。 |
+| <a id="u-39a3974dc3"></a>L162 | 列 | ↳ `market_symbols.state_json` | `TEXT NOT NULL` | 完整行情状态 JSON：价格、剧本、波动冲击和各周期未完成 K 线。含未公开的剧本，不能返回给前端。 |
+| <a id="u-9fc37b31fb"></a>L163 | 列 | ↳ `market_symbols.updated_at` | `INTEGER NOT NULL` | 最近一跳的时间（秒）。 |
+| <a id="u-6b93d02fd3"></a>L166–176 | 表 | `market_candles` | `WITHOUT ROWID` | 已完成的 K 线，按标的、周期、起始时间唯一；未完成的在 `market_symbols.state_json` 里。超出保留期由 `prune` 删除。 |
+| <a id="u-1eca3d2e40"></a>L167 | 列 | ↳ `market_candles.code` | `TEXT NOT NULL` | 标的代码，对应 `market_symbols.code`，主键的一部分。 |
+| <a id="u-d21c885f88"></a>L168 | 列 | ↳ `market_candles.tf` | `INTEGER NOT NULL` | K 线周期（秒）。 |
+| <a id="u-7cb39f6536"></a>L169 | 列 | ↳ `market_candles.t` | `INTEGER NOT NULL` | K 线起始时间（秒）。 |
+| <a id="u-6f456c0c0e"></a>L170 | 列 | ↳ `market_candles.o` | `REAL NOT NULL` | 这根 K 线的开盘价，拆合股时按倍数调整。 |
+| <a id="u-40f513cf45"></a>L171 | 列 | ↳ `market_candles.h` | `REAL NOT NULL` | 这根 K 线的最高价，拆合股时按倍数调整。 |
+| <a id="u-808bc1f0da"></a>L172 | 列 | ↳ `market_candles.l` | `REAL NOT NULL` | 这根 K 线的最低价，拆合股时按倍数调整。 |
+| <a id="u-3f7821e085"></a>L173 | 列 | ↳ `market_candles.c` | `REAL NOT NULL` | 这根 K 线的收盘价，拆合股时按倍数调整。 |
+| <a id="u-aa6d0cc452"></a>L174 | 列 | ↳ `market_candles.v` | `INTEGER NOT NULL` | 展示用成交量，不对应真实成交。 |
+| <a id="u-e12d92aca2"></a>L175 | 约束 | ↳ `PRIMARY KEY (code, tf, t)` | `PRIMARY KEY (code, tf, t)` |  |
+| <a id="u-887a28482f"></a>L178–187 | 表 | `market_pool` |  | 资金池账目，只有一行，金额单位为厘；`CHECK` 约束保证余额、押金、锁定和返还基金都不为负。 |
+| <a id="u-00e5eb7ba9"></a>L179 | 列 | ↳ `market_pool.id` | `INTEGER PRIMARY KEY CHECK (id = 1)` | 固定为 1，保证单行。 |
+| <a id="u-e23b317147"></a>L180 | 列 | ↳ `market_pool.seed` | `INTEGER NOT NULL` | 初始资金，只在首次建库时写入。 |
+| <a id="u-64184d4586"></a>L181 | 列 | ↳ `market_pool.balance` | `INTEGER NOT NULL CHECK (balance >= 0)` | 资金池余额，盈利从这里付，亏损和费用进这里。 |
+| <a id="u-62dc7d27b8"></a>L182 | 列 | ↳ `market_pool.escrow` | `INTEGER NOT NULL CHECK (escrow >= 0)` | 玩家未了结仓位的保证金合计。 |
+| <a id="u-db68b8f24e"></a>L183 | 列 | ↳ `market_pool.reserved` | `INTEGER NOT NULL CHECK (reserved >= 0)` | 为未了结仓位锁定的最高赔付合计，始终不超过余额。 |
+| <a id="u-a82e2d756b"></a>L184 | 列 | ↳ `market_pool.burned` | `INTEGER NOT NULL` | 每周结算时累计销毁的收割款金额（厘）。 |
+| <a id="u-4e9db51950"></a>L185 | 列 | ↳ `market_pool.welfare` | `INTEGER NOT NULL DEFAULT 0 CHECK (welfare >= 0)` | 返还基金余额（厘），来自每周收割款的 20%，用于支付签到加成。 |
+| <a id="u-5f4a39c156"></a>L186 | 列 | ↳ `market_pool.welfare_paid` | `INTEGER NOT NULL DEFAULT 0` | 返还基金累计发放给玩家的金额（厘），用于计算总收割额。 |
+| <a id="u-a797270906"></a>L189–213 | 表 | `market_positions` |  | 挂单、持仓和已了结交易；同一玩家的请求编号唯一，用于下单去重。玩家删除时级联删除，删除前需先调 `forfeitPositions`。 |
+| <a id="u-4cb80db2eb"></a>L190 | 列 | ↳ `market_positions.id` | `INTEGER PRIMARY KEY AUTOINCREMENT` | 自增编号，平仓和修改止盈止损时使用。 |
+| <a id="u-d7469a698e"></a>L191 | 列 | ↳ `market_positions.player_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 所属玩家，外键级联删除。 |
+| <a id="u-fbfec69df1"></a>L192 | 列 | ↳ `market_positions.request_id` | `TEXT NOT NULL` | 客户端请求编号，防止重复下单。 |
+| <a id="u-026b00da35"></a>L193 | 列 | ↳ `market_positions.code` | `TEXT NOT NULL` | 交易标的代码，对应 `market_symbols.code`。 |
+| <a id="u-fef16834a4"></a>L194 | 列 | ↳ `market_positions.side` | `INTEGER NOT NULL` | 方向：1 做多，-1 做空。 |
+| <a id="u-ce590c107c"></a>L195 | 列 | ↳ `market_positions.margin` | `INTEGER NOT NULL` | 保证金，整数缘元。 |
+| <a id="u-9282cd8e16"></a>L196 | 列 | ↳ `market_positions.leverage` | `INTEGER NOT NULL` | 杠杆倍数，取值限于引擎的 `LEVERAGES`。 |
+| <a id="u-73c8979ceb"></a>L197 | 列 | ↳ `market_positions.reserve` | `INTEGER NOT NULL` | 开仓时锁定的最高赔付，单位厘。 |
+| <a id="u-ed77f1c761"></a>L198 | 列 | ↳ `market_positions.fee_rate` | `REAL NOT NULL` | 下单时固定的单边手续费率。 |
+| <a id="u-2c5edd0f82"></a>L199 | 列 | ↳ `market_positions.cut_rate` | `REAL NOT NULL` | 下单时固定的盈利抽成比例。 |
+| <a id="u-71e5d2fefb"></a>L200 | 列 | ↳ `market_positions.status` | `TEXT NOT NULL` | 状态：`pending` 待成交、`open` 持仓中、`closed` 已了结。 |
+| <a id="u-5386b6d3fb"></a>L201 | 列 | ↳ `market_positions.close_req` | `INTEGER NOT NULL DEFAULT 0` | 玩家是否已申请平仓或撤单，下一跳处理。 |
+| <a id="u-7d2b058235"></a>L202 | 列 | ↳ `market_positions.tp` | `REAL NULL` | 止盈价，可空。 |
+| <a id="u-6052b8f56f"></a>L203 | 列 | ↳ `market_positions.sl` | `REAL NULL` | 止损价，可空。 |
+| <a id="u-486f7fdd18"></a>L204 | 列 | ↳ `market_positions.entry` | `REAL NULL` | 开仓成交价，成交前为空。 |
+| <a id="u-88ac5e6ab7"></a>L205 | 列 | ↳ `market_positions.open_tick` | `INTEGER NULL` | 成交时的跳数，用于累计持仓费。 |
+| <a id="u-c7660b2657"></a>L206 | 列 | ↳ `market_positions.created_at` | `INTEGER NOT NULL` | 下单时间（秒）。 |
+| <a id="u-56c7a15ac9"></a>L207 | 列 | ↳ `market_positions.opened_at` | `INTEGER NULL` | 成交时间（秒）。 |
+| <a id="u-cb87a49ba9"></a>L208 | 列 | ↳ `market_positions.exit_price` | `REAL NULL` | 了结价格，撤单时为空。 |
+| <a id="u-9d07fc328f"></a>L209 | 列 | ↳ `market_positions.reason` | `TEXT NULL` | 了结原因：`liq`、`cap`、`tp`、`sl`、`manual`、`cancel`。 |
+| <a id="u-c9b86d057a"></a>L210 | 列 | ↳ `market_positions.payout` | `INTEGER NULL` | 应付给玩家的金额，单位厘，含退回的保证金。 |
+| <a id="u-4f37aa85cd"></a>L211 | 列 | ↳ `market_positions.closed_at` | `INTEGER NULL` | 了结时间（秒）。 |
+| <a id="u-8af078a6ac"></a>L212 | 约束 | ↳ `UNIQUE (player_id, request_id)` | `UNIQUE (player_id, request_id)` |  |
+| <a id="u-ae34bd8273"></a>L215 | 索引 | `idx_market_positions_status` | ON `market_positions(status)` | 按状态取全部未了结仓位，行情循环每跳使用。 |
+| <a id="u-70147b72bd"></a>L216 | 索引 | `idx_market_positions_player` | ON `market_positions(player_id, id)` | 按玩家查询持仓和历史。 |
+| <a id="u-ced8fe9591"></a>L218–225 | 表 | `market_holdings` |  | 囤股持仓，每个玩家每个标的合并成一行；全部卖出时删除该行。 |
+| <a id="u-c890e95d35"></a>L219 | 列 | ↳ `market_holdings.player_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 持股玩家，外键关联 `players`，注销时级联删除。 |
+| <a id="u-d79d75e688"></a>L220 | 列 | ↳ `market_holdings.code` | `TEXT NOT NULL` | 持有标的的代码，与玩家一起构成主键。 |
+| <a id="u-4649392356"></a>L221 | 列 | ↳ `market_holdings.shares` | `REAL NOT NULL` | 持有股数，可为小数；拆股或合股时按比例调整。 |
+| <a id="u-730a243a42"></a>L222 | 列 | ↳ `market_holdings.cost` | `INTEGER NOT NULL CHECK (cost > 0)` | 这份持股的总成本（厘），已含买入手续费，必须大于 0。 |
+| <a id="u-b1ea1cb994"></a>L223 | 列 | ↳ `market_holdings.opened_at` | `INTEGER NOT NULL` | 首次买入成交的时间，秒级时间戳。 |
+| <a id="u-e273f21c2e"></a>L224 | 约束 | ↳ `PRIMARY KEY (player_id, code)` | `PRIMARY KEY (player_id, code)` |  |
+| <a id="u-5701057a58"></a>L227–243 | 表 | `market_spot_orders` |  | 囤股买卖订单，同时充当成交历史；自动卖出也会写入一条记录。 |
+| <a id="u-cc6fbb17cc"></a>L228 | 列 | ↳ `market_spot_orders.id` | `INTEGER PRIMARY KEY AUTOINCREMENT` | 自增订单编号，按它决定成交先后。 |
+| <a id="u-f3f85575e3"></a>L229 | 列 | ↳ `market_spot_orders.player_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 下单玩家，外键关联 `players`，注销时级联删除。 |
+| <a id="u-32dd77c272"></a>L230 | 列 | ↳ `market_spot_orders.request_id` | `TEXT NOT NULL` | 请求编号，与玩家组成唯一约束用于去重；自动卖出时由服务器随机生成。 |
+| <a id="u-c5f3250d00"></a>L231 | 列 | ↳ `market_spot_orders.code` | `TEXT NOT NULL` | 买卖的标的代码，对应 `SYMBOLS` 里的 `code`。 |
+| <a id="u-5f1f294ea7"></a>L232 | 列 | ↳ `market_spot_orders.action` | `TEXT NOT NULL` | 订单动作，取值 `buy` 或 `sell`。 |
+| <a id="u-400ddf1692"></a>L233 | 列 | ↳ `market_spot_orders.amount` | `INTEGER NOT NULL` | 买入时是缘元金额，卖出时是持股百分比（25、50、100）。 |
+| <a id="u-b196ac056e"></a>L234 | 列 | ↳ `market_spot_orders.fee_rate` | `REAL NOT NULL` | 下单时的手续费率，买单成交时使用；卖单按成交时的等级重新计费。 |
+| <a id="u-9933af4ed9"></a>L235 | 列 | ↳ `market_spot_orders.status` | `TEXT NOT NULL` | 订单状态，`pending` 等待下一跳成交，`done` 已处理。 |
+| <a id="u-98aeda0eec"></a>L236 | 列 | ↳ `market_spot_orders.created_at` | `INTEGER NOT NULL` | 下单时间，秒级时间戳。 |
+| <a id="u-9e5584f976"></a>L237 | 列 | ↳ `market_spot_orders.price` | `REAL NULL` | 成交价；尚未成交或作废时为空。 |
+| <a id="u-92b029293a"></a>L238 | 列 | ↳ `market_spot_orders.cost` | `INTEGER NULL` | 买入金额或本次卖出对应的成本（厘）。 |
+| <a id="u-aed4ae2322"></a>L239 | 列 | ↳ `market_spot_orders.payout` | `INTEGER NULL` | 卖出实际到手金额（厘）；买单为空。 |
+| <a id="u-513a788fb7"></a>L240 | 列 | ↳ `market_spot_orders.reason` | `TEXT NULL` | 处理结果：`buy` 买入、`manual` 手动卖出、`cap` 自动卖出、`void` 作废。 |
+| <a id="u-a8b6454f6f"></a>L241 | 列 | ↳ `market_spot_orders.done_at` | `INTEGER NULL` | 订单处理完成的时间，超过 60 天的记录会被清理。 |
+| <a id="u-325370bc92"></a>L242 | 约束 | ↳ `UNIQUE (player_id, request_id)` | `UNIQUE (player_id, request_id)` |  |
+| <a id="u-4939e10c7d"></a>L245 | 索引 | `idx_market_spot_status` | ON `market_spot_orders(status)` | 按状态查找待成交囤股订单的索引，行情循环每跳使用。 |
+| <a id="u-d32a7456af"></a>L246 | 索引 | `idx_market_spot_player` | ON `market_spot_orders(player_id, id)` | 按玩家查询囤股订单与历史的索引。 |
+| <a id="u-a0952e80e5"></a>L248–259 | 表 | `market_traders` |  | 玩家的股市战绩，累计净赚决定盯盘等级；玩家删除时级联删除。 |
+| <a id="u-bb04e7123b"></a>L249 | 列 | ↳ `market_traders.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 玩家编号，主键。 |
+| <a id="u-e4e26fa821"></a>L250 | 列 | ↳ `market_traders.realized` | `INTEGER NOT NULL DEFAULT 0` | 累计已实现净盈亏，单位厘。 |
+| <a id="u-78032b8cd8"></a>L251 | 列 | ↳ `market_traders.dust` | `INTEGER NOT NULL DEFAULT 0` | 不足 1 缘元的零头，单位厘，下次结算时并入。 |
+| <a id="u-c9b2643c63"></a>L252 | 列 | ↳ `market_traders.peak` | `INTEGER NOT NULL DEFAULT 0` | 累计净盈亏的历史最高值，单位厘。 |
+| <a id="u-0d22e8ad1d"></a>L253 | 列 | ↳ `market_traders.trades` | `INTEGER NOT NULL DEFAULT 0` | 已了结交易数，不含撤单。 |
+| <a id="u-1bb21f7c73"></a>L254 | 列 | ↳ `market_traders.wins` | `INTEGER NOT NULL DEFAULT 0` | 盈利交易数。 |
+| <a id="u-e52020c428"></a>L255 | 列 | ↳ `market_traders.liquidations` | `INTEGER NOT NULL DEFAULT 0` | 被强平次数。 |
+| <a id="u-60b0c7ea9a"></a>L256 | 列 | ↳ `market_traders.week` | `TEXT NOT NULL DEFAULT ''` | 本周战绩对应的周一日期，换周后重新累计。 |
+| <a id="u-32e4eb9e65"></a>L257 | 列 | ↳ `market_traders.week_pnl` | `INTEGER NOT NULL DEFAULT 0` | 本周净盈亏，单位厘。 |
+| <a id="u-71f93ef46c"></a>L258 | 列 | ↳ `market_traders.week_trades` | `INTEGER NOT NULL DEFAULT 0` | 本周已了结交易数。 |
+| <a id="u-a636b66941"></a>L261–269 | 表 | `market_feed` |  | 快讯流水，`prune` 定期只保留最近约 400 条；其中复盘类同时用作 K 线标记。 |
+| <a id="u-12f374def5"></a>L262 | 列 | ↳ `market_feed.id` | `INTEGER PRIMARY KEY AUTOINCREMENT` | 自增编号，前端用来判断新消息。 |
+| <a id="u-c9f07c81ba"></a>L263 | 列 | ↳ `market_feed.t` | `INTEGER NOT NULL` | 发布时间（秒）。 |
+| <a id="u-75a77acd10"></a>L264 | 列 | ↳ `market_feed.kind` | `TEXT NOT NULL` | 类型：`news`、`review`、`whale`、`liq`、`rumor`、`macro`、`split`。 |
+| <a id="u-070d698865"></a>L265 | 列 | ↳ `market_feed.code` | `TEXT NULL` | 相关标的，全市场消息为空。 |
+| <a id="u-37a4cbc4cd"></a>L266 | 列 | ↳ `market_feed.tone` | `TEXT NOT NULL` | 语气，用于区分涨跌等样式：`up`、`down`、`flat`、`hot`、`danger`。 |
+| <a id="u-2d3f5e40a7"></a>L267 | 列 | ↳ `market_feed.text` | `TEXT NOT NULL` | 消息正文，前端快讯列表和复盘标记直接显示。 |
+| <a id="u-ddbbc40ef5"></a>L268 | 列 | ↳ `market_feed.price` | `REAL NULL` | 发布时的价格，拆合股时同步调整。 |
+| <a id="u-c073b643f6"></a>L271–274 | 表 | `market_meta` |  | 股市的名值元数据：`tick` 跳数、`npcs` 大户状态、`macro` 当日波动系数。 |
+| <a id="u-9af4970dcf"></a>L272 | 列 | ↳ `market_meta.name` | `TEXT NOT NULL PRIMARY KEY` | 元数据的名字，主键，取值为 `tick`、`npcs`、`macro`。 |
+| <a id="u-d940a59f65"></a>L273 | 列 | ↳ `market_meta.value` | `TEXT NOT NULL` | JSON 编码的值。 |
+| <a id="u-130cfcce51"></a>L276 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('005_market…` |  | 登记股市建表的版本标记 `005_market`，重复执行时忽略。 |
+| <a id="u-a18c3b611f"></a>L278–284 | 语句 | `WITH RECURSIVE old(card_key, serial) AS ( SELECT card_key, last_seria…` |  | 一次性迁移：没有 `006_random_serial` 标记时，把 `pass_serials` 里每款卡从 1 到 `last_serial` 的旧号逐个写进 `pass_stamps`；有标记后每次启动执行都不产生数据。 |
+| <a id="u-25d90419ce"></a>L285 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('006_random…` |  | 写入迁移标记 `006_random_serial`，表示旧的顺序号已搬进 `pass_stamps`。 |
 

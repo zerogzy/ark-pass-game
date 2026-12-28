@@ -128,13 +128,13 @@
   };
 
   E.sellProduct = function (state, productId, count) {
-    const product = D.PRODUCTS[productId];
+    const product = E.product(productId);
     if (!product) return { ok: false, message: '仓库里没有这件东西' };
     if (product.kind === 'crop') {
       return { ok: false, message: '原材料已取消常价直售：请交给到访的游商（收购价更高），或加工成半成品做菜' };
     }
     const have = state.inventory[productId] || 0;
-    const amount = Math.min(have, Math.max(1, Math.floor(count || 1)));
+    const amount = Math.min(have, E.toCount(count));
     if (amount <= 0) return { ok: false, message: '仓库里没有这件东西' };
     // 优质/精良卖出更值钱：先按出售数量锁定品质标签占比，再给溢价。
     const q = (state.quality && state.quality[productId]) || { fine: 0, premium: 0 };
@@ -224,8 +224,7 @@
     for (let i = 0; i < offers.length; i++) if (offers[i].id === productId) offer = offers[i];
     if (!offer || offer.left <= 0) return { ok: false, message: '游商这次不收这件东西，或额度已收满' };
     const have = Math.max(0, Math.round(Number(state.inventory[productId] || 0)));
-    const want = Math.floor(Number(count) || 1);
-    const amount = Math.min(have, offer.left, Math.max(1, want));
+    const amount = Math.min(have, offer.left, E.toCount(count));
     if (amount <= 0) return { ok: false, message: '仓库里没有这件东西' };
 
     state.inventory[productId] = have - amount;

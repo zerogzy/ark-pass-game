@@ -658,19 +658,19 @@
     {
       "id": "yifeng",
       "name": "伊冯",
-      "img": "./assets/customers/yifeng.png",
+      "img": "./assets/customers/yifeng.webp",
       "tone": "#f0cc83"
     },
     {
       "id": "peilika",
       "name": "佩丽卡",
-      "img": "./assets/customers/peilika.png",
+      "img": "./assets/customers/peilika.webp",
       "tone": "#a7c6bd"
     },
     {
       "id": "laiwanting",
       "name": "莱万汀",
-      "img": "./assets/customers/laiwanting.png",
+      "img": "./assets/customers/laiwanting.webp",
       "tone": "#d78b74"
     }
   ],

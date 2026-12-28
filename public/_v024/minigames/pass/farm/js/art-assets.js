@@ -16,46 +16,46 @@
   const oldFish = A.fishBadge;
 
   const INGREDIENTS = {
-    nuomi: ['ingredients/nuomi.png', true],
-    tomato: ['ingredients/tomato.png', false],
-    cane: ['ingredients/cane.png', false],
-    corn: ['ingredients/corn.png', true],
-    potato: ['ingredients/potato.png', false],
-    gourd: ['ingredients/gourd.png', false],
-    chili: ['ingredients/chili.png', false],
-    rice: ['ingredients/rice.png', false],
-    ginseng: ['ingredients/ginseng.png', false],
-    egg: ['ingredients/egg.png', false],
-    milk: ['ingredients/milk.png', false],
-    wool: ['ingredients/wool.png', true],
-    honey: ['ingredients/honey.png', false],
-    scale: ['ingredients/scale.png', false],
-    pearl: ['ingredients/pearl.png', true]
+    nuomi: ['ingredients/nuomi.webp', true],
+    tomato: ['ingredients/tomato.webp', false],
+    cane: ['ingredients/cane.webp', false],
+    corn: ['ingredients/corn.webp', true],
+    potato: ['ingredients/potato.webp', false],
+    gourd: ['ingredients/gourd.webp', false],
+    chili: ['ingredients/chili.webp', false],
+    rice: ['ingredients/rice.webp', false],
+    ginseng: ['ingredients/ginseng.webp', false],
+    egg: ['ingredients/egg.webp', false],
+    milk: ['ingredients/milk.webp', false],
+    wool: ['ingredients/wool.webp', true],
+    honey: ['ingredients/honey.webp', false],
+    scale: ['ingredients/scale.webp', false],
+    pearl: ['ingredients/pearl.webp', true]
   };
 
   const DISHES = {
-    nuomilianggao: ['dishes/nuomilianggao.png', false],
-    cornjuice: ['dishes/cornjuice.png', false],
-    canejuice: ['dishes/canejuice.png', false],
-    fanqiechaodan: ['dishes/fanqiechaodan.png', false],
-    hongjiaotudou: ['dishes/hongjiaotudou.png', false],
-    xiangjianlinrou: ['dishes/xiangjianlinrou.png', false],
-    shouganmian: ['dishes/shouganmian.png', false],
-    shouzhuafan: ['dishes/shouzhuafan.png', false],
-    linroushuijiao: ['dishes/linroushuijiao.png', false],
-    suanlatang: ['dishes/suanlatang.png', false],
-    baiguawanzi: ['dishes/baiguawanzi.png', false],
-    zhenzhulianggao: ['dishes/zhenzhulianggao.png', true]
+    nuomilianggao: ['dishes/nuomilianggao.webp', false],
+    cornjuice: ['dishes/cornjuice.webp', false],
+    canejuice: ['dishes/canejuice.webp', false],
+    fanqiechaodan: ['dishes/fanqiechaodan.webp', false],
+    hongjiaotudou: ['dishes/hongjiaotudou.webp', false],
+    xiangjianlinrou: ['dishes/xiangjianlinrou.webp', false],
+    shouganmian: ['dishes/shouganmian.webp', false],
+    shouzhuafan: ['dishes/shouzhuafan.webp', false],
+    linroushuijiao: ['dishes/linroushuijiao.webp', false],
+    suanlatang: ['dishes/suanlatang.webp', false],
+    baiguawanzi: ['dishes/baiguawanzi.webp', false],
+    zhenzhulianggao: ['dishes/zhenzhulianggao.webp', true]
   };
 
   const CREATURES = {
-    hen: ['creatures/hen.png', true],
-    cow: ['creatures/cow.png', true],
-    sheep: ['creatures/sheep.png', true],
-    bee: ['creatures/bee.png', true],
-    carp: ['creatures/carp.png', true],
-    perch: ['creatures/perch.png', true],
-    koi: ['creatures/koi.png', true]
+    hen: ['creatures/hen.webp', true],
+    cow: ['creatures/cow.webp', true],
+    sheep: ['creatures/sheep.webp', true],
+    bee: ['creatures/bee.webp', true],
+    carp: ['creatures/carp.webp', true],
+    perch: ['creatures/perch.webp', true],
+    koi: ['creatures/koi.webp', true]
   };
 
   function url(file) { return BASE + file; }

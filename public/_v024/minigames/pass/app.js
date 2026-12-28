@@ -1,6 +1,5 @@
 ﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261228-63';
 import { createMarketView } from './market.js?v=20261228-63';
-import { createFarmView } from './farm.js?v=20261228-63';
 import { createHomeView } from './home.js?v=20261228-63';
 import { coatOf } from './box-art.js?v=20261228-63';
 import { createDrawStage } from './draw-stage.js?v=20261228-63';
@@ -206,7 +205,6 @@ const refs = {
   eventMore: $('#eventMore'),
   viewDraw: $('#view-draw'),
   viewMarket: $('#view-market'),
-  viewFarm: $('#view-farm'),
   viewInventory: $('#view-inventory'),
   viewCollection: $('#view-collection'),
   viewMe: $('#view-me'),
@@ -281,7 +279,6 @@ let guideAutoHoldUntil = 0;
 
 let marketView = null;
 let homeView = null;
-let farmView = null;
 let updater = null;
 let moveTab = null;
 
@@ -1251,7 +1248,6 @@ function renderGuideView() {
 function renderActiveView() {
   if (!S.state) return;
   if (S.view === 'market') marketView.show();
-  else if (S.view === 'farm') farmView.show();
   else if (S.view === 'guide') {
     renderGuideView();
     homeView.show();
@@ -1261,8 +1257,12 @@ function renderActiveView() {
   else renderDrawView();
 }
 
-/** 切换页面。after 在新页面画好之后执行；quiet 为真时直接换，不播过渡。 */
+/** 切换页面。after 在新页面画好之后执行；quiet 为真时直接换，不播过渡。农庄是单独的网页 farm/，直接过去。 */
 function setView(view, { after, quiet = false } = {}) {
+  if (view === 'farm') {
+    window.location.href = './farm/';
+    return;
+  }
   const from = S.view;
   const tabOf = (name) => (SUB_VIEWS.has(name) ? 'me' : name);
   const orderOf = (name) => refs.navLinks.findIndex((link) => link.dataset.view === tabOf(name));
@@ -1291,10 +1291,9 @@ function paintView(view) {
     S.resultsOpen = false;
   }
   for (const [name, section] of Object.entries({
-    guide: refs.viewGuide, draw: refs.viewDraw, market: refs.viewMarket, farm: refs.viewFarm, inventory: refs.viewInventory, collection: refs.viewCollection, me: refs.viewMe,
+    guide: refs.viewGuide, draw: refs.viewDraw, market: refs.viewMarket, inventory: refs.viewInventory, collection: refs.viewCollection, me: refs.viewMe,
   })) section.classList.toggle('hidden', view !== name);
   if (view !== 'market') marketView.hide();
-  if (view !== 'farm') farmView.hide();
   if (view !== 'guide') homeView.hide();
   document.body.classList.toggle('view-draw', view === 'draw');
   renderActiveView();
@@ -1319,7 +1318,6 @@ function showEntry(error = '') {
   S.state = null;
   if (marketView) marketView.reset();
   if (homeView) homeView.hide();
-  if (farmView) farmView.reset();
   if (drawStage) drawStage.hide();
   S.busy = false;
   S.lastResults = [];
@@ -2179,7 +2177,7 @@ function closeTopLayer() {
   if (!refs.drawConfirm.classList.contains('hidden')) closeDrawConfirm();
   else if (!refs.modal.classList.contains('hidden')) closeModal();
   else if (!refs.balancePopover.classList.contains('hidden')) closeBalancePopover();
-  else if (marketView.back() || farmView.back()) return true;
+  else if (marketView.back()) return true;
   else if (S.resultsOpen && S.view === 'draw') closeDrawResults();
   else return false;
   return true;
@@ -2262,15 +2260,6 @@ async function boot() {
     onBalance: setBalance,
     onAuthError: (error) => handleApiError(error),
   });
-  farmView = createFarmView({
-    api,
-    esc,
-    showToast,
-    openModal,
-    closeModal,
-    onBalance: setBalance,
-    onAuthError: (error) => handleApiError(error),
-  });
   drawStage = createDrawStage(refs.drawBox);
   homeView = createHomeView({
     api,
@@ -2296,6 +2285,12 @@ async function boot() {
   });
   initEvents();
   if (!window.ArkApp) catchBrowserBack();
+  // 从农庄退回来时浏览器可能直接拿出原来的页面，余额和明暗要重新对一遍。
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    applyTheme(readStoredTheme(), false);
+    refreshState();
+  });
   cleanupLegacyWorkers();
   try {
     const probe = await api('session', {});

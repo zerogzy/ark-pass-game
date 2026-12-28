@@ -5,7 +5,18 @@ import { HttpError } from './errors.js';
 import { checkRate } from './limits.js';
 import { getCatalogPayload, quoteKeysForSeries } from './catalog.js';
 import { draw, setAutoSell } from './draw.js';
-import { farmAction, farmSocial, farmState, readInbox, setFollow, stealCrop, visitFarm } from './farm.js';
+import {
+  farmAction,
+  getFarmSocial,
+  getFarmState,
+  readInbox,
+  removeFriend,
+  respondFriendRequest,
+  sendFriendRequest,
+  stealFarm,
+  visitFarm,
+} from './farm.js';
+import { startMaintenance, stopMaintenance } from './maintenance.js';
 import {
   closePosition,
   marketRank,
@@ -188,13 +199,15 @@ async function farmCall(req, handler) {
   checkRate(req, 'farm', 240, 60);
   return handler(session, req.body || {});
 }
-app.post('/api/farm/state', (req) => farmCall(req, farmState));
+app.post('/api/farm/state', (req) => farmCall(req, getFarmState));
 app.post('/api/farm/action', (req) => farmCall(req, farmAction));
-app.post('/api/farm/social', (req) => farmCall(req, (session) => farmSocial(session)));
-app.post('/api/farm/follow', (req) => farmCall(req, setFollow));
+app.post('/api/farm/social', (req) => farmCall(req, getFarmSocial));
+app.post('/api/farm/friend/request', (req) => farmCall(req, sendFriendRequest));
+app.post('/api/farm/friend/respond', (req) => farmCall(req, respondFriendRequest));
+app.post('/api/farm/friend/remove', (req) => farmCall(req, removeFriend));
 app.post('/api/farm/visit', (req) => farmCall(req, visitFarm));
-app.post('/api/farm/steal', (req) => farmCall(req, stealCrop));
-app.post('/api/farm/inbox_read', (req) => farmCall(req, (session) => readInbox(session)));
+app.post('/api/farm/steal', (req) => farmCall(req, stealFarm));
+app.post('/api/farm/inbox/read', (req) => farmCall(req, readInbox));
 
 // 每日签到与每周低保。
 app.post('/api/welfare', async (req) => {
@@ -333,9 +346,9 @@ async function shutdown(signal) {
   if (closing) return;
   closing = true;
   app.log.info({ signal }, 'shutting down');
+  stopMaintenance();
   try {
-    await app.close();
-    await stopMarket();
+    await app.close().finally(stopMarket);
   } finally {
     try {
       await closeDb();
@@ -350,6 +363,7 @@ process.on('SIGTERM', () => { shutdown('SIGTERM').catch(() => process.exit(1)); 
 
 try {
   await query('SELECT 1');
+  await startMaintenance(app.log);
   await startMarket(app.log);
   await app.listen({ host: config.host, port: config.port });
   app.log.info({ host: config.host, port: config.port }, 'ark-game API listening');

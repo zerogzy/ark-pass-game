@@ -38,8 +38,8 @@
 
   function merchantPanel(state) {
     const E = window.YYZ_ENGINE;
-    const m = state.merchant || { active: false, offers: [], nextAt: Date.now() + 60000, until: 0 };
-    const now = window.YYZ_NOW ? window.YYZ_NOW() : Date.now();
+    const m = state.merchant || { active: false, offers: [], nextAt: 0, until: 0 };
+    const now = window.YYZ_NOW();
     let body = '';
     if (E.merchantActive(state, now)) {
       let rows = '';
@@ -59,26 +59,6 @@
       body = '<p class="process-note">游商不在庄里：下次到访约 <b>' + U.fmtTime(Math.max(0, (m.nextAt || now) - now)) + '</b>。原料不再低价直售，等游商到访卖出更划算。</p>';
     }
     return '<div class="process-panel merchant-panel"><h3 class="process-title">游商收购</h3>' + body + '</div>';
-  }
-
-  function processPanel(state) {
-    let rows = '';
-    Object.keys(D.PRODUCTS).forEach(function (id) {
-      const p = D.PRODUCTS[id];
-      if (!p.processTo) return;
-      const have = state.inventory[id] || 0;
-      if (have < 1) return;
-      const out = D.PRODUCTS[p.processTo];
-      rows += '<div class="process-row">' +
-        U.token(id, 'bag-token') +
-        '<div class="process-copy"><b>' + p.name + ' ×' + have + '</b><small>加工为 ' + out.name + '（1:1，品质随料转移）</small></div>' +
-        '<button class="btn btn-line btn-sm" type="button" data-action="process-item" data-id="' + id + '" data-count="1">加工 1</button>' +
-        '<button class="btn btn-ghost btn-sm" type="button" data-action="process-item" data-id="' + id + '" data-count="' + have + '">全加工</button>' +
-      '</div>';
-    });
-    if (!rows) rows = '<p class="process-empty">手里还没有可加工的原料，去田里、牧场或鱼塘收一些再来。</p>';
-    return '<div class="process-panel"><h3 class="process-title">原材料加工</h3>' +
-      '<p class="process-note">原材料不能直接下锅，先加工成半成品再做菜（只列出当前持有的原料）。</p>' + rows + '</div>';
   }
 
   U.warehouse = function (state, ui) {
@@ -132,7 +112,7 @@
       { icon: 'ranch', title: '牧场', tag: '养', text: '把幼崽放进空栏，用玉米喂养，等一轮结束后收取蛋、奶或羊毛。', note: '栏舍洁净低于 60% 会少收一份，记得清扫。' },
       { icon: 'pond', title: '鱼塘', tag: '捕', text: '选鱼苗投塘，鱼会自己长。撒食可让本轮加快，起网收获鳞肉与珍珠。', note: '水质会随时间下降，增氧可以把它拉回来。' },
       { icon: 'inn', title: '客栈', tag: '烹', text: '点「开始营业」随机迎来一批客人。客人只点库存能做的菜，按口味偏好给范围，自己选菜上菜。', note: '上菜越快小费越高；老饕出手更大方。原材料不能购买，要先加工。' },
-      { icon: 'users', title: '好友', tag: '访', text: '输入对方的农庄号并互相关注，就能去对方的农场摘菜、留下一茬祈福。', note: '每块地每轮最多三位访客；每次摘取 5%–10%，次序分别计算，最多三层。' }
+      { icon: 'users', title: '好友', tag: '访', text: '输入对方的农庄号发好友申请，对方同意后就能互相串门、摘菜，给对方下一茬留下祈福。', note: '每块地每轮最多三位访客；每次摘取 5%–10%（至少 1 份），祈福最多叠三层。' }
     ];
     const loop = [
       { n: '01', label: '农场 · 种' },

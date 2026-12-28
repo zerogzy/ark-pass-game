@@ -58,6 +58,17 @@ test('打开根路径跳到游戏，页面和图片都能取到', async () => {
   assert.equal(image.headers['content-type'], 'image/jpeg');
 });
 
+test('农庄页有没有斜杠都能打开，图片能取到', async () => {
+  const jump = await get(`${HOME}farm`);
+  assert.equal(jump.status, 301);
+  assert.equal(jump.headers.location, `${HOME}farm/`);
+  const page = await get(`${HOME}farm/`);
+  assert.equal(page.status, 200);
+  for (const [, url] of String(page.body).matchAll(/(?:src|href)="((?:css|js)\/[^"]+)"/g)) assert.equal((await get(`${HOME}farm/${url}`)).status, 200, url);
+  const image = await get(`${HOME}farm/assets/customers/yifeng.webp`);
+  assert.equal(image.headers['content-type'], 'image/webp');
+});
+
 test('接口转发到服务端，登录状态能带上', async () => {
   const catalog = await get(`${HOME}api/catalog`);
   assert.equal(catalog.status, 200);

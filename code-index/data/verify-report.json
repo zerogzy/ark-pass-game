@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-28T00:44:41.580Z",
- "commit": "33784ec22c3232abf04efcf5b685d7cb9177630e",
+ "generatedAt": "2026-12-28T18:28:43.227Z",
+ "commit": "4c8fcc371b61349eaee5966d5e845c4cbfb53129",
  "pass": true,
  "mutationsDetected": true,
  "results": [
@@ -10,8 +10,8 @@
    "method": "git ls-files --cached --others --exclude-standard 去掉已从磁盘删除的，得到的路径集合与 index.files 逐一比对（没有 git add 的新文件也算）",
    "pass": true,
    "numbers": {
-    "git可见": 4658,
-    "索引": 4658,
+    "git可见": 4695,
+    "索引": 4695,
     "仅git": 0,
     "仅索引": 0
    },
@@ -24,8 +24,8 @@
    "method": "用 fs.readdirSync 递归遍历仓库目录（排除 .git、node_modules、code-index/ 与 .gitignore 忽略的文件），与 index.files 比对",
    "pass": true,
    "numbers": {
-    "磁盘": 4658,
-    "索引": 4658,
+    "磁盘": 4695,
+    "索引": 4695,
     "仅磁盘": 0,
     "仅索引": 0
    },
@@ -38,11 +38,11 @@
    "method": "git ls-tree -r HEAD 的每个 blob 与 index.files[].oid 比对得出差异清单，再与 git diff HEAD + 未跟踪文件清单逐一比对；没有未提交改动时，等于要求与 HEAD 完全一致",
    "pass": true,
    "numbers": {
-    "HEAD文件": 4653,
-    "索引": 4658,
-    "与HEAD一致": 4644,
-    "未提交改动": 14,
-    "commit": "33784ec"
+    "HEAD文件": 4737,
+    "索引": 4695,
+    "与HEAD一致": 4615,
+    "未提交改动": 164,
+    "commit": "4c8fcc3"
    },
    "problems": [],
    "problemCount": 0
@@ -53,9 +53,9 @@
    "method": "逐个读取磁盘文件，按 git blob 的定义（sha1(\"blob <长度>\\0\" + 内容)）自行计算哈希：先按原始字节算，不一致时再把 CRLF 归一成 LF 算；任一与 index.files[].oid 相同即视为内容一致",
    "pass": true,
    "numbers": {
-    "已哈希": 4658,
-    "原始字节一致": 4538,
-    "仅换行符不同": 120,
+    "已哈希": 4695,
+    "原始字节一致": 4541,
+    "仅换行符不同": 154,
     "不一致": 0
    },
    "problems": [],
@@ -67,9 +67,9 @@
    "method": "独立读取每个文本文件，标记所有顶层单元的 [docStart|start, end] 行区间，统计未被覆盖的非空行",
    "pass": true,
    "numbers": {
-    "文本文件": 162,
-    "总行数": 110929,
-    "非空行": 109193,
+    "文本文件": 187,
+    "总行数": 122190,
+    "非空行": 119903,
     "未覆盖": 0
    },
    "problems": [],
@@ -81,10 +81,10 @@
    "method": "用 meriyah（与提取器所用的 acorn 无关的另一个解析器）解析每个 JS 文件与内联脚本，取每个函数体、类体的 行:列 位置，与索引中 fn/method/cb/class 单元逐个比对；并比对顶层语句数、import 数、导出名",
    "pass": true,
    "numbers": {
-    "JS文件(含内联脚本所在HTML)": 70,
-    "函数": 1800,
+    "JS文件(含内联脚本所在HTML)": 97,
+    "函数": 2280,
     "类": 5,
-    "顶层语句": 1432
+    "顶层语句": 1489
    },
    "problems": [],
    "problemCount": 0
@@ -95,12 +95,12 @@
    "method": "不经过任何解析器，直接用正则逐行匹配 function 声明、函数赋值、class、顶格变量声明、addEventListener、process.env，再到索引里按「文件+行号+名字」查找",
    "pass": true,
    "numbers": {
-    "function声明": 613,
-    "函数赋值": 240,
+    "function声明": 689,
+    "函数赋值": 218,
     "class": 5,
-    "顶格变量": 464,
-    "addEventListener": 139,
-    "process.env": 39
+    "顶格变量": 457,
+    "addEventListener": 141,
+    "process.env": 41
    },
    "problems": [],
    "problemCount": 0
@@ -111,9 +111,9 @@
    "method": "真实加载 app/server.js（Fastify 照常注册路由，不监听端口；数据库在系统临时目录），用 onRoute 钩子收集实际注册的路由，与索引的路由表比对",
    "pass": true,
    "numbers": {
-    "运行时路由": 47,
+    "运行时路由": 49,
     "其中 Fastify 自动补的 HEAD": 6,
-    "索引路由": 41
+    "索引路由": 43
    },
    "problems": [],
    "problemCount": 0
@@ -125,7 +125,7 @@
    "pass": true,
    "numbers": {
     "模块": 23,
-    "导出名": 156
+    "导出名": 159
    },
    "problems": [],
    "problemCount": 0
@@ -136,9 +136,9 @@
    "method": "用 css-tree（与提取器所用的 postcss 无关）解析每个样式表与内联 <style>，取每条规则、每个 at 规则的起始行，与索引中 rule/atrule 单元比对",
    "pass": true,
    "numbers": {
-    "样式表": 14,
-    "规则": 1960,
-    "at规则": 88
+    "样式表": 25,
+    "规则": 3016,
+    "at规则": 109
    },
    "problems": [],
    "problemCount": 0
@@ -149,7 +149,7 @@
    "method": "不解析，去掉注释和字符串后直接数 \"{\" 的个数，应等于索引中 规则数 + 带块的 at 规则数",
    "pass": true,
    "numbers": {
-    "花括号": 2048
+    "花括号": 3125
    },
    "problems": [],
    "problemCount": 0
@@ -160,11 +160,11 @@
    "method": "用 htmlparser2（与提取器所用的 parse5 无关）流式解析每个 HTML，收集所有 id、class、data-* 及其行号，与索引交叉表比对",
    "pass": true,
    "numbers": {
-    "HTML文件": 9,
-    "元素": 744,
-    "id": 178,
-    "class": 427,
-    "data-*": 54
+    "HTML文件": 10,
+    "元素": 843,
+    "id": 180,
+    "class": 459,
+    "data-*": 75
    },
    "problems": [],
    "problemCount": 0
@@ -175,7 +175,7 @@
    "method": "把 <script>/<style>/注释内容挖空后，用正则匹配 id=\"…\"，与索引中的 id 集合比对",
    "pass": true,
    "numbers": {
-    "id": 178
+    "id": 180
    },
    "problems": [],
    "problemCount": 0
@@ -186,9 +186,9 @@
    "method": "把 sql/sqlite-schema.sql 在内存 SQLite（node:sqlite）里真实执行，再查 sqlite_master 与 PRAGMA table_info，得到实际的表、列、索引，与索引中该文件的单元比对",
    "pass": true,
    "numbers": {
-    "表": 22,
-    "列": 136,
-    "索引": 9
+    "表": 24,
+    "列": 143,
+    "索引": 12
    },
    "problems": [],
    "problemCount": 0
@@ -199,9 +199,9 @@
    "method": "去掉注释后数 CREATE TABLE、CREATE INDEX 与分号结尾的语句数，与每个 .sql 文件的索引单元数比对",
    "pass": true,
    "numbers": {
-    "CREATE TABLE": 31,
-    "CREATE INDEX": 9,
-    "语句": 55
+    "CREATE TABLE": 33,
+    "CREATE INDEX": 12,
+    "语句": 63
    },
    "problems": [],
    "problemCount": 0
@@ -212,10 +212,10 @@
    "method": "磁盘上按扩展名数出的图片文件，与索引中 type=image 的条目、各目录分组的 count 之和三方比对；并检查每张图都读到了宽高",
    "pass": true,
    "numbers": {
-    "磁盘图片": 4494,
-    "索引图片": 4494,
-    "分组": 11,
-    "分组合计": 4494
+    "磁盘图片": 4506,
+    "索引图片": 4506,
+    "分组": 14,
+    "分组合计": 4506
    },
    "problems": [],
    "problemCount": 0
@@ -241,11 +241,11 @@
    "method": "读取合并后的 data/semantic.json，逐个核对 describe=true 的单元、全部非图片文件、全部素材分组",
    "pass": true,
    "numbers": {
-    "应描述单元": 2689,
-    "建索引时经第二方复核": 848,
-    "随改动更新": 1841,
-    "文件小结": 164,
-    "素材目录": 11
+    "应描述单元": 3197,
+    "建索引时经第二方复核": 814,
+    "随改动更新": 2383,
+    "文件小结": 189,
+    "素材目录": 14
    },
    "problems": [],
    "problemCount": 0
@@ -256,7 +256,7 @@
    "method": "每条说明都存着写下或核对它时那段源码的指纹；这里从磁盘重新读源码算指纹逐条比对，源码变了而说明没有重新核对的都会报出来。同时检查说明里没有写死行号",
    "pass": true,
    "numbers": {
-    "对得上": 2864,
+    "对得上": 3400,
     "待核对": 0
    },
    "problems": [],
@@ -268,7 +268,7 @@
    "method": "取 app/ 与前端目录下的每个 .js / .css / .html，按文件名在 data/overview.md 里查找",
    "pass": true,
    "numbers": {
-    "应提到": 57
+    "应提到": 92
    },
    "problems": [],
    "problemCount": 0
@@ -280,10 +280,10 @@
    "pass": true,
    "numbers": {
     "文档": 15,
-    "应有锚点": 11595,
-    "实有锚点": 11595,
-    "文件": 4658,
-    "单元": 6926
+    "应有锚点": 13703,
+    "实有锚点": 13703,
+    "文件": 4695,
+    "单元": 8994
    },
    "problems": [],
    "problemCount": 0
@@ -461,7 +461,7 @@
     {
      "id": "F2",
      "detected": true,
-     "sample": "sql/sqlite-schema.sql：CREATE INDEX 9 条，索引 8 条"
+     "sample": "sql/sqlite-schema.sql：CREATE INDEX 12 条，索引 11 条"
     }
    ],
    "detected": true

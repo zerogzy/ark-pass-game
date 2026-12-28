@@ -1,6 +1,6 @@
 # 图片素材逐条清单
 
-全部 4,494 张图片，每行一个文件。分组说明见 [图片素材（按目录）](11-assets.md)。
+全部 4,506 张图片，每行一个文件。分组说明见 [图片素材（按目录）](11-assets.md)。
 
 [← 返回索引首页](README.md)
 
@@ -13,7 +13,7 @@
 - **R5**：`design/card3d-all/card-assets.json :: $.*.art`
 - **R6**：`data/card-assets.json :: $.*.face`
 - **R7**：`design/card3d-all/card-assets.json :: $.*.face`
-- **R8**：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L494)`
+- **R8**：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L491)`
 - **R9**：`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L132)`
 - **R10**：`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L221)`
 - **R11**：`app/catalog.js :: 模板 ./media/thumbs/${operator.id}_${stage}.jpg (L81)`
@@ -78,35 +78,62 @@
 | <a id="f-f65a80c123"></a>`card3d-v6-mobile-back.png` | 780×1688 | 789,309 | `58241197` | — |  |
 | <a id="f-ee790c82da"></a>`card3d-v6-mobile-front.png` | 780×1688 | 919,950 | `22cf0516` | — |  |
 
-## `public/_v024/minigames/pass/farm`（25）
+## `public/_v024/minigames/pass/farm/assets/art/creatures`（7）
 
 | 文件 | 尺寸 | 字节 | blob | 引用 | 内容相同的文件 |
 |---|---|---|---|---|---|
-| <a id="f-1126cec614"></a>`baiguawanzi.webp` | 200×200 | 10,288 | `653fafcd` | — |  |
-| <a id="f-50d45fde7b"></a>`cane.webp` | 200×200 | 8,396 | `3bd92ef4` | — |  |
-| <a id="f-327fc8819f"></a>`canejuice.webp` | 200×200 | 7,394 | `ef560ca4` | — |  |
-| <a id="f-4abcf1e386"></a>`chili.webp` | 200×200 | 18,700 | `6a56dc48` | — |  |
-| <a id="f-3c285036f0"></a>`cornjuice.webp` | 200×200 | 8,124 | `2d02d179` | — |  |
-| <a id="f-ae52755f33"></a>`egg.webp` | 200×200 | 13,222 | `f4bec57b` | — |  |
-| <a id="f-2d79f8404d"></a>`fanqiechaodan.webp` | 200×200 | 12,082 | `bcec795c` | — |  |
-| <a id="f-c684541dd2"></a>`ginseng.webp` | 200×200 | 18,146 | `52df36ff` | — |  |
-| <a id="f-1384318431"></a>`gourd.webp` | 200×200 | 7,328 | `7b6354a8` | — |  |
-| <a id="f-6e5a573bdf"></a>`honey.webp` | 200×200 | 8,578 | `1ca9f579` | — |  |
-| <a id="f-7298148c10"></a>`hongjiaotudou.webp` | 200×200 | 10,994 | `5d79a3b1` | — |  |
-| <a id="f-8a26d9d60b"></a>`laiwanting.webp` | 320×320 | 23,678 | `84c246e8` | — |  |
-| <a id="f-a2497363fb"></a>`linroushuijiao.webp` | 200×200 | 8,552 | `9524f0e2` | — |  |
-| <a id="f-d668eac268"></a>`milk.webp` | 200×200 | 6,848 | `c71af038` | — |  |
-| <a id="f-53f1359720"></a>`nuomilianggao.webp` | 200×200 | 8,272 | `9d386169` | — |  |
-| <a id="f-01901ab253"></a>`peilika.webp` | 320×320 | 22,552 | `19bfdfe6` | — |  |
-| <a id="f-3a7afe5128"></a>`potato.webp` | 200×200 | 9,054 | `c49bfced` | — |  |
-| <a id="f-a166591f00"></a>`rice.webp` | 200×200 | 15,120 | `665e9ff4` | — |  |
-| <a id="f-1014757c90"></a>`scale.webp` | 200×200 | 7,680 | `d282b3e1` | — |  |
-| <a id="f-3033dbcaa5"></a>`shouganmian.webp` | 200×200 | 11,548 | `e4cfc530` | — |  |
-| <a id="f-55d59e65c4"></a>`shouzhuafan.webp` | 200×200 | 14,146 | `326eb2b7` | — |  |
-| <a id="f-723a397c54"></a>`suanlatang.webp` | 200×200 | 12,948 | `9da54dce` | — |  |
-| <a id="f-08ba375279"></a>`tomato.webp` | 200×200 | 10,852 | `d9a72b27` | — |  |
-| <a id="f-00751f9d5a"></a>`xiangjianlinrou.webp` | 200×200 | 8,464 | `33c617e1` | — |  |
-| <a id="f-dcaf527106"></a>`yifeng.webp` | 320×320 | 29,814 | `57606625` | — |  |
+| <a id="f-9c273d2a55"></a>`bee.webp` | 256×256 | 6,794 | `3c72a78c` | — |  |
+| <a id="f-c683f52f2f"></a>`carp.webp` | 256×256 | 7,154 | `4ed32f18` | — |  |
+| <a id="f-1ce36a93d5"></a>`cow.webp` | 256×256 | 7,382 | `6f22f502` | — |  |
+| <a id="f-5f0fd6dda3"></a>`hen.webp` | 256×256 | 7,284 | `4c488e51` | — |  |
+| <a id="f-da4ba94f65"></a>`koi.webp` | 256×256 | 8,006 | `9afa29da` | — |  |
+| <a id="f-d21049260a"></a>`perch.webp` | 256×256 | 6,112 | `97dd8fce` | — |  |
+| <a id="f-c7217d6e28"></a>`sheep.webp` | 256×256 | 6,722 | `2d0ec55c` | — |  |
+
+## `public/_v024/minigames/pass/farm/assets/art/dishes`（12）
+
+| 文件 | 尺寸 | 字节 | blob | 引用 | 内容相同的文件 |
+|---|---|---|---|---|---|
+| <a id="f-7cb959ad35"></a>`baiguawanzi.webp` | 256×256 | 12,124 | `b0b66307` | — |  |
+| <a id="f-75354a9111"></a>`canejuice.webp` | 256×256 | 8,186 | `99923736` | — |  |
+| <a id="f-3f1d733fb2"></a>`cornjuice.webp` | 256×256 | 8,934 | `f2c7e7d1` | — |  |
+| <a id="f-fe33ca4a84"></a>`fanqiechaodan.webp` | 256×256 | 15,728 | `f45c3cca` | — |  |
+| <a id="f-4ce658967e"></a>`hongjiaotudou.webp` | 256×256 | 14,216 | `37be620a` | — |  |
+| <a id="f-ec43f86799"></a>`linroushuijiao.webp` | 256×256 | 10,502 | `25a4cfe4` | — |  |
+| <a id="f-a584c339c4"></a>`nuomilianggao.webp` | 256×256 | 10,708 | `8cb8a3a5` | — |  |
+| <a id="f-333d13e7b5"></a>`shouganmian.webp` | 256×256 | 12,210 | `e729b781` | — |  |
+| <a id="f-99b96ef6bd"></a>`shouzhuafan.webp` | 256×256 | 16,122 | `a37997f7` | — |  |
+| <a id="f-386512b1ca"></a>`suanlatang.webp` | 256×256 | 15,610 | `d2e3b86e` | — |  |
+| <a id="f-5989d5e200"></a>`xiangjianlinrou.webp` | 256×256 | 11,778 | `bea158a3` | — |  |
+| <a id="f-e5bc0e6cf3"></a>`zhenzhulianggao.webp` | 256×256 | 6,412 | `27e6da53` | — |  |
+
+## `public/_v024/minigames/pass/farm/assets/art/ingredients`（15）
+
+| 文件 | 尺寸 | 字节 | blob | 引用 | 内容相同的文件 |
+|---|---|---|---|---|---|
+| <a id="f-8044364dc6"></a>`cane.webp` | 256×256 | 8,984 | `469ecff4` | — |  |
+| <a id="f-5792e758dc"></a>`chili.webp` | 256×256 | 23,946 | `d42d77db` | — |  |
+| <a id="f-f5ba454049"></a>`corn.webp` | 256×256 | 7,320 | `957126f6` | — |  |
+| <a id="f-95eb8542b1"></a>`egg.webp` | 256×256 | 13,974 | `10028361` | — |  |
+| <a id="f-31609eaa6c"></a>`ginseng.webp` | 256×256 | 23,784 | `53e2706d` | — |  |
+| <a id="f-8630e393bf"></a>`gourd.webp` | 256×256 | 8,124 | `9e0f2d41` | — |  |
+| <a id="f-2adc911f4c"></a>`honey.webp` | 256×256 | 10,388 | `16319fae` | — |  |
+| <a id="f-0be3321d13"></a>`milk.webp` | 256×256 | 6,864 | `a8e91cb4` | — |  |
+| <a id="f-672f62f2ca"></a>`nuomi.webp` | 256×256 | 6,264 | `ea0b8877` | — |  |
+| <a id="f-679bfc1eb2"></a>`pearl.webp` | 256×256 | 7,282 | `7df11332` | — |  |
+| <a id="f-2af7200a5a"></a>`potato.webp` | 256×256 | 10,222 | `3b37bb32` | — |  |
+| <a id="f-937d1d4ae7"></a>`rice.webp` | 256×256 | 19,606 | `a01ce42d` | — |  |
+| <a id="f-aa25021279"></a>`scale.webp` | 256×256 | 8,394 | `30ded0a3` | — |  |
+| <a id="f-17a1feb3ce"></a>`tomato.webp` | 256×256 | 12,532 | `458d7b71` | — |  |
+| <a id="f-b6043ef5ba"></a>`wool.webp` | 256×256 | 7,738 | `b70d29a3` | — |  |
+
+## `public/_v024/minigames/pass/farm/assets/customers`（3）
+
+| 文件 | 尺寸 | 字节 | blob | 引用 | 内容相同的文件 |
+|---|---|---|---|---|---|
+| <a id="f-31e792bdcb"></a>`laiwanting.webp` | 426×640 | 52,798 | `e149abef` | — |  |
+| <a id="f-fab14bb5c2"></a>`peilika.webp` | 386×640 | 49,434 | `7fced501` | — |  |
+| <a id="f-a0367898bd"></a>`yifeng.webp` | 534×640 | 72,492 | `dcf534f9` | — |  |
 
 ## `public/_v024/minigames/pass`（2）
 

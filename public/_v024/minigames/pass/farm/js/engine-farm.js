@@ -67,20 +67,22 @@
     return { ok: true, message: what + '处理好了，+2 农场经验，+1 缘元' };
   };
 
+  // 每茬只能施一次，剩余时间减半、这一茬不再出状况。不能立刻成熟，否则不等时间就能反复刷钱。
   E.fertilize = function (state, index, now) {
     const p = state.plots[index];
     if (!p || !p.crop) return { ok: false, message: '这块地还没有作物' };
     if (p.issue) return { ok: false, message: '先处理' + p.issue + '，再施肥' };
     if (now >= p.readyAt) return { ok: false, message: '已经成熟了，直接收获即可' };
+    if (p.fertilized) return { ok: false, message: '这一茬已经施过肥了' };
     if (state.yuan < C.fertilizerCost) return { ok: false, message: '缘元不够施肥' };
     state.yuan -= C.fertilizerCost;
-    p.readyAt = now;
+    p.readyAt = now + Math.round((p.readyAt - now) / 2);
+    p.fertilized = true;
     p.pending = null;
     p.issueAt = 0;
     p.stoppedAt = 0;
-    p.notifyReady = true;
     E.progressTask(state, 'fertilize', 1);
-    return { ok: true, message: '施肥完成，' + D.productName(p.crop) + '立刻成熟' };
+    return { ok: true, message: '施肥完成，' + D.productName(p.crop) + '剩余时间减半' };
   };
 
   function harvestPlot(state, index, now) {
@@ -169,13 +171,13 @@
   // 排产一个批量加工任务：优先消耗带高级品质标签的原料单位，并按投入标签 1:1 传递到半成品。
   E.processItem = function (state, productId, count, now) {
     now = Number(now) || Date.now();
-    const product = D.PRODUCTS[productId];
+    const product = E.product(productId);
     if (!product || !product.processTo) return { ok: false, message: '这件东西不需要加工' };
     const qList = E.processQueueList(state);
     const maxJobs = (D.PROCESSING && D.PROCESSING.maxJobs) || 12;
     if (qList.length >= maxJobs) return { ok: false, message: '加工台排队已满（最多 ' + maxJobs + ' 单），等前面批次完成再排' };
     const have = state.inventory[productId] || 0;
-    const amount = Math.min(have, Math.max(1, Math.floor(count || 1)));
+    const amount = Math.min(have, E.toCount(count));
     if (amount <= 0) return { ok: false, message: '仓库里没有这件原料' };
 
     state.inventory[productId] = have - amount;
@@ -285,6 +287,8 @@
     plot.issueAt = 0;
     plot.stoppedAt = 0;
     plot.notifyReady = false;
+    plot.fertilized = false;
+    plot.visitors = [];
     plot.blessingLayers = [];
     plot.blessingPct = 0;
     return { ok: true, message: '已清理这块地（不返还种子和资金）' };
@@ -331,6 +335,7 @@
 
   E.expand = function (state, kind, now) {
     kind = kind || 'plot';
+    if (kind !== 'plot' && kind !== 'pen' && kind !== 'pond') return { ok: false, message: '没有这项扩建' };
     const limits = { plot: C.maxPlots, pen: C.maxPens, pond: C.maxPonds };
     const owned = { plot: state.plots.length, pen: state.pens.length, pond: state.ponds.length };
     const pending = state.builds.filter(function (b) { return b.kind === kind; }).length;

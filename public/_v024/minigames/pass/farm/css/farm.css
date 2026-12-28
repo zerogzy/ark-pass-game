@@ -146,7 +146,7 @@
 .plot-empty .plot-actions { margin-top: 0; }
 .plot-empty .plot-info { margin-bottom: auto; }
 
-.farm-board-foot, .pond-board-foot, .ranch-board-foot {
+.farm-board-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -157,8 +157,8 @@
   font-size: 9.5px;
   line-height: 1.5;
 }
-.farm-board-foot span, .pond-board-foot span, .ranch-board-foot span { display: inline-flex; align-items: center; gap: 5px; }
-.farm-board-foot .icon, .pond-board-foot .icon, .ranch-board-foot .icon { width: 13px; height: 13px; color: #c29a59; }
+.farm-board-foot span { display: inline-flex; align-items: center; gap: 5px; }
+.farm-board-foot .icon { width: 13px; height: 13px; color: #c29a59; }
 
 .seed-selected { color: #c9a664; font-size: 10px; white-space: nowrap; }
 .seed-grid {

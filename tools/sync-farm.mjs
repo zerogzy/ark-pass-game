@@ -1,111 +1,127 @@
 #!/usr/bin/env node
 /**
- * 农庄数值/引擎同步 + 前端静态资源版本号一键升级（只改本地源码，不触碰服务器）。
- * 本文件位于 source/tools/ 下：请在 source/ 目录执行：
- *   cd source && node tools/sync-farm.mjs [--bump=20261228-45]
- * 若在交接包根目录，请用包根的脚本：node dev-tools/sync-farm.mjs [--bump=...]
+ * 农庄网页端的几份文件是照着别处生成的，改了源头就运行一次：node tools/sync-farm.mjs
  *
- * 作用：
- *  1. 以 source/data/farm-catalog.json 为准，重写前端 farm/js/data.js 中的 DATA 数据段（保留原有辅助函数）。
- *  2. 把服务端 5 个 app/farm-engine/*.js 同步到前端 farm/js/engine-*.js，保证两份引擎一致。
- *  3. 传入 --bump=<版本> 时，同步更新 VERSION.txt、主站 index.html/app.js、showcase.html、农庄 index.html
- *     以及 farm/styles.css 里 10 个 @import 的 ?v= 参数（修复 @import 无缓存参数的坑）。
+ *   app/farm-engine/engine-*.js  →  farm/js/engine-*.js   规则两边用同一份
+ *   data/farm-catalog.json       →  farm/js/data.js       数值表，只换 DATA 那一段
+ *   farm/css/*.css               →  farm/css/light.css    浅色主题：把深色样式里的颜色按明暗翻过来
  *
- * 不执行：git 提交、上传服务器、修改数据库、重启服务。
+ * 只写有变化的文件，并列出来；加 --check 时只检查，有没同步的就以 1 退出。
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const pkgRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-// 本脚本位于 source/tools/ 下：pkgRoot 即 source/ 目录本身。
-const srcDir = pkgRoot;
-const farmClientJs = path.join(srcDir, 'public', '_v024', 'minigames', 'pass', 'farm', 'js');
-const farmClientDir = path.dirname(farmClientJs);
-const passDir = path.join(srcDir, 'public', '_v024', 'minigames', 'pass');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const engineDir = path.join(root, 'app', 'farm-engine');
+const farmDir = path.join(root, 'public', '_v024', 'minigames', 'pass', 'farm');
+const cssDir = path.join(farmDir, 'css');
+const read = (file) => fs.readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
 
-const bumpArg = process.argv.find((a) => a.startsWith('--bump='));
-const bumpVersion = bumpArg ? bumpArg.slice('--bump='.length).trim() : null;
-if (bumpVersion !== null && !/^[A-Za-z0-9._-]+$/.test(bumpVersion)) {
-  console.error('Invalid --bump version. Use letters/digits/dot/dash/underscore only.');
-  process.exit(1);
+// ---------- 数值表 ----------
+
+function dataJs(old) {
+  const start = old.indexOf('const DATA = ') + 'const DATA = '.length;
+  const end = old.search(/;\n\s*function byId\(/);
+  if (start < 20 || end < start) throw new Error('data.js 里找不到 DATA 那一段');
+  return old.slice(0, start) + JSON.stringify(JSON.parse(read(path.join(root, 'data', 'farm-catalog.json'))), null, 2) + old.slice(end);
 }
 
-const report = { dataJsSynced: false, enginesSynced: [], bumped: {} };
+// ---------- 浅色主题 ----------
 
-// 1. Sync data.js DATA object from farm-catalog.json.
-const catalogPath = path.join(srcDir, 'data', 'farm-catalog.json');
-const dataJsPath = path.join(farmClientJs, 'data.js');
-const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
-const oldJs = fs.readFileSync(dataJsPath, 'utf8');
-const startMark = 'const DATA = ';
-const startIdx = oldJs.indexOf(startMark);
-const tailMatch = oldJs.slice(startIdx >= 0 ? startIdx : 0).match(/;\r?\n\s*function byId\(/);
-if (startIdx < 0 || !tailMatch) {
-  throw new Error('farm/js/data.js layout changed; refusing to overwrite blindly (keep a backup check first).');
-}
-const tailStart = (startIdx >= 0 ? startIdx : 0) + tailMatch.index;
-const header = oldJs.slice(0, startIdx + startMark.length);
-const tail = oldJs.slice(tailStart); // begins with ';' before helper functions
-const nextJs = `${header}${JSON.stringify(catalog, null, 2)}${tail}`;
-if (nextJs !== oldJs) {
-  fs.writeFileSync(dataJsPath, nextJs, 'utf8');
-  report.dataJsSynced = true;
-}
+/** 夜景插画和上面的字、自带底色的图标和印章，浅色下保持原样。 */
+const KEEP_DARK = /\.(map-|pin-|guest-|inn-stage(?!-panel)|inn-scene|inn-slots|patience|dish-picker-label|glyph-token|art-|creature-|brand-mark|title-seal|profile-seal)/;
+const DARK_SCENES = 'html[data-theme="light"] .map-card, html[data-theme="light"] .inn-stage';
+/** 去掉底色、边框的声明没有颜色，也要带上，不然会被前面规则的浅色版盖住。 */
+const CLEARS = /^(background(-color)?|border(-\w+)*|box-shadow): (transparent|none|0)$/;
+const COLOR = /#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/gi;
 
-// 2. Sync the 5 engine files from server engine to client engine folder.
-for (const name of ['engine-farm.js', 'engine-inn.js', 'engine-pond.js', 'engine-ranch.js', 'engine-state.js']) {
-  const from = path.join(srcDir, 'app', 'farm-engine', name);
-  const to = path.join(farmClientJs, name);
-  const buf = fs.readFileSync(from);
-  const prev = fs.existsSync(to) ? fs.readFileSync(to) : null;
-  if (!prev || !prev.equals(buf)) {
-    fs.writeFileSync(to, buf);
-    report.enginesSynced.push(name);
+function parseColor(text) {
+  if (text[0] === '#') {
+    const hex = text.length < 6 ? [...text.slice(1)].map((c) => c + c).join('') : text.slice(1);
+    const [r, g, b, a = 255] = hex.match(/../g).map((part) => parseInt(part, 16));
+    return [r, g, b, a / 255];
   }
+  const [r, g, b, a = 1] = text.match(/[\d.]+/g).map(Number);
+  return [r, g, b, a];
+}
+const printColor = ([r, g, b], a) => (a >= 1 ? `#${[r, g, b].map((n) => Math.round(n).toString(16).padStart(2, '0')).join('')}` : `rgba(${[r, g, b].map(Math.round).join(', ')}, ${Number(a.toFixed(3))})`);
+
+/** 保持色相，把亮度翻过来：深底变浅底，浅字变深字，对比度大致不变。 */
+function flip([r, g, b]) {
+  const max = Math.max(r, g, b) / 255;
+  const min = Math.min(r, g, b) / 255;
+  const light = (max + min) / 2;
+  const chroma = max - min;
+  const saturation = chroma ? chroma / (1 - Math.abs(2 * light - 1)) : 0;
+  const target = light < 0.5 ? 0.985 - light * 0.75 : Math.max(0.1, 0.92 - light * 0.88);
+  const next = Math.min(saturation, target > 0.8 ? 0.36 : 0.62) * (1 - Math.abs(2 * target - 1));
+  const base = target - next / 2;
+  return [r, g, b].map((n) => (base + (chroma ? ((n / 255 - min) / chroma) * next : 0)) * 255);
 }
 
-// 3. Optional static asset version bump.
-function replaceInFile(absPath, regex, replacement, label) {
-  const before = fs.readFileSync(absPath, 'utf8');
-  let count = 0;
-  const after = before.replace(regex, (...args) => {
-    count += 1;
-    return typeof replacement === 'function' ? replacement(...args) : replacement;
+function lightValue(property, value) {
+  return value.replace(COLOR, (text) => {
+    const [r, g, b, a] = parseColor(text);
+    if (property === 'text-shadow') return printColor([r, g, b], a * 0.08);
+    if (/shadow|filter/.test(property)) return printColor([r, g, b], r + g + b < 180 ? a * 0.3 : a);
+    return printColor(flip([r, g, b]), a);
   });
-  if (after !== before) fs.writeFileSync(absPath, after, 'utf8');
-  report.bumped[label] = count;
 }
 
-if (bumpVersion) {
-  const versionFile = path.join(srcDir, 'VERSION.txt');
-  let vText = fs.readFileSync(versionFile, 'utf8');
-  if (/^UI\/线上版本：.*$/m.test(vText)) {
-    vText = vText.replace(/^UI\/线上版本：.*$/m, `UI/线上版本：${bumpVersion}`);
-  } else {
-    vText = vText.replace(/^\d{8}-\d+$/m, bumpVersion);
-  }
-  fs.writeFileSync(versionFile, vText, 'utf8');
-  report.bumped.versionTxt = bumpVersion;
+const lightSelector = (selector) => selector.split(',').map((part) => {
+  const text = part.trim();
+  const rooted = text.match(/^(:root|html)([^\s>+~]*)(.*)$/s);
+  return rooted ? `html[data-theme="light"]${rooted[2]}${rooted[3]}` : `html[data-theme="light"] ${text}`;
+}).join(', ');
 
-  replaceInFile(path.join(passDir, 'index.html'), /\?v=[0-9A-Za-z._-]+/g, `?v=${bumpVersion}`, 'pass/index.html');
-  replaceInFile(path.join(passDir, 'app.js'), /\?v=[0-9A-Za-z._-]+/g, `?v=${bumpVersion}`, 'pass/app.js');
-  const showcaseHtml = path.join(passDir, 'showcase.html');
-  if (fs.existsSync(showcaseHtml)) {
-    replaceInFile(showcaseHtml, /\?v=[0-9A-Za-z._-]+/g, `?v=${bumpVersion}`, 'pass/showcase.html');
+/** 逐条规则挑出带颜色的声明，写成浅色版；@media 照原样套着。 */
+function lightRules(css) {
+  let out = '';
+  let at = 0;
+  while (at < css.length) {
+    const open = css.indexOf('{', at);
+    if (open < 0) break;
+    let close = open + 1;
+    for (let depth = 1; depth; close += 1) depth += css[close] === '{' ? 1 : css[close] === '}' ? -1 : 0;
+    const selector = css.slice(at, open).trim().replace(/\s+/g, ' ');
+    const body = css.slice(open + 1, close - 1);
+    at = close;
+    if (/^@(media|supports)/.test(selector)) {
+      const inner = lightRules(body);
+      if (inner) out += `${selector} {\n${inner}}\n`;
+    } else if (selector[0] !== '@' && !KEEP_DARK.test(selector)) {
+      const lines = body.split(';').map((line) => line.trim()).filter(Boolean).flatMap((line) => {
+        const colon = line.indexOf(':');
+        const [property, value] = [line.slice(0, colon).trim(), line.slice(colon + 1).trim().replace(/\s+/g, ' ')];
+        const next = lightValue(property, value);
+        return next === value && !CLEARS.test(`${property}: ${value}`) ? [] : [`${property}: ${next};`];
+      });
+      if (lines.length) out += `${lightSelector(selector)} { ${lines.join(' ')} }\n`;
+    }
   }
-  replaceInFile(path.join(farmClientDir, 'index.html'), /\?v=[0-9A-Za-z._-]+/g, `?v=${bumpVersion}`, 'farm/index.html');
-
-  // @import url('css/base.css') -> @import url('css/base.css?v=<version>')
-  replaceInFile(
-    path.join(farmClientDir, 'styles.css'),
-    /@import\s+url\((['"]?)([^'")]+)\1\)/g,
-    (_m, _q, urlPath) => {
-      const clean = urlPath.split('?')[0];
-      return `@import url('${clean}?v=${bumpVersion}')`;
-    },
-    'farm/styles.css @imports',
-  );
+  return out;
 }
 
-console.log(JSON.stringify(report, null, 2));
+function lightCss() {
+  const order = [...read(path.join(farmDir, 'index.html')).matchAll(/href="css\/([\w-]+\.css)/g)].map((match) => match[1]).filter((name) => name !== 'light.css');
+  const [, dark] = read(path.join(cssDir, 'base.css')).match(/:root \{\n([\s\S]*?)\n\}/);
+  const vars = dark.split('\n').filter((line) => line.search(COLOR) > 0 && !line.includes('--shadow')).map((line) => line.trim());
+  const parts = order.map((name) => `/* ${name} */\n${lightRules(read(path.join(cssDir, name)).replace(/\/\*[\s\S]*?\*\//g, ''))}`);
+  return `/* 由 tools/sync-farm.mjs 照着其他样式生成，不要手改。 */\n${parts.join('')}/* 夜景里的字仍用深色主题的颜色 */\n${DARK_SCENES} { ${vars.join(' ')} color: var(--ink); }\n`;
+}
+
+// ---------- 写文件 ----------
+
+const checkOnly = process.argv.includes('--check');
+const dataFile = path.join(farmDir, 'js', 'data.js');
+const targets = [
+  ...fs.readdirSync(engineDir).map((name) => [path.join(farmDir, 'js', name), read(path.join(engineDir, name))]),
+  [dataFile, dataJs(read(dataFile))],
+  [path.join(cssDir, 'light.css'), lightCss()],
+];
+const stale = targets.filter(([file, text]) => !fs.existsSync(file) || read(file) !== text);
+if (!checkOnly) for (const [file, text] of stale) fs.writeFileSync(file, text);
+for (const [file] of stale) console.log(`${checkOnly ? '没同步' : '已更新'} ${path.relative(root, file)}`);
+if (!stale.length) console.log('农庄网页端已是最新。');
+if (checkOnly && stale.length) process.exit(1);

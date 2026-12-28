@@ -30,6 +30,4 @@
 
   window.YYZ_ART.animalBadge = animalBadge;
   window.YYZ_ART.fishBadge = fishBadge;
-  window.YYZ_ART.ANIMAL_BADGES = ANIMALS;
-  window.YYZ_ART.FISH_BADGES = FISH;
 })();

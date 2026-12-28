@@ -9,9 +9,11 @@
   const U = window.YYZ_UI = window.YYZ_UI || {};
   const RULES = D.FRIEND_RULES || { stealMinPct: 5, stealMaxPct: 10, maxVisitors: 3 };
 
-  function avatar(name) {
-    const text = String(name || '?').replace(/^PASS-/, '');
-    return '<span class="friend-avatar">' + U.esc(text.slice(-1) || '?') + '</span>';
+  // 有上传头像就盖在字上面，图片坏了会露出下面的字。
+  function avatar(name, token) {
+    const text = [...String(name || '?').replace(/^PASS-/, '')][0] || '?';
+    const image = /^[\w-]{8,64}$/.test(token || '') ? '<img src="../api/avatar/' + token + '" alt="" draggable="false" onerror="this.remove()">' : '';
+    return '<span class="friend-avatar">' + U.esc(text.toUpperCase()) + image + '</span>';
   }
 
   function formatTime(ms) {
@@ -36,7 +38,7 @@
     const visitors = Array.isArray(plot.visitors) ? plot.visitors : [];
     if (!visitors.length) return '还没有朋友来访';
     return visitors.map(function (item) {
-      return U.esc((item.label || '好友') + ' +' + item.pct + '%');
+      return (item.label || '好友') + ' +' + item.pct + '%';
     }).join(' · ');
   }
 
@@ -49,15 +51,16 @@
       actions = '<button class="btn btn-primary btn-sm" type="button" data-action="friend-accept" data-player="' + U.esc(row.id) + '">同意</button>' +
         '<button class="btn btn-ghost btn-sm" type="button" data-action="friend-reject" data-player="' + U.esc(row.id) + '">拒绝</button>';
     } else {
-      actions = '<span class="friend-wait">等待对方同意</span>';
+      actions = '<span class="friend-wait">等待对方同意</span>' +
+        '<button class="btn btn-ghost btn-sm" type="button" data-action="friend-remove" data-player="' + U.esc(row.id) + '">撤回</button>';
     }
-    return '<li class="friend-row">' + avatar(row.label) +
+    return '<li class="friend-row">' + avatar(row.label, row.avatar) +
       '<div class="friend-copy"><b>' + U.esc(row.label) + '</b><small>' + U.esc(row.id) + '</small></div>' +
       '<div class="friend-row-actions">' + actions + '</div></li>';
   }
 
   function visitView(visit, ui) {
-    const now = Date.now();
+    const now = window.YYZ_NOW();
     const stats = [
       { label: '农场', value: 'Lv.' + visit.levels.farm },
       { label: '牧场', value: 'Lv.' + visit.levels.ranch },
@@ -69,16 +72,14 @@
       const status = plotStatus(plot, now);
       const visitors = Array.isArray(plot.visitors) ? plot.visitors : [];
       const already = visitors.some(function (item) { return item.mine; });
-      // The server snapshot does not expose other players' IDs; the viewer's
-      // own steal is inferred from the returned pct list only when present.
-      const full = plot.visitorCount >= RULES.maxVisitors;
+      const full = visitors.length >= RULES.maxVisitors;
       const token = plot.crop ? U.token(plot.crop) : U.icon('farm');
       let action = '';
       if (!plot.crop) action = '<span class="visit-note">空地 · 等待播种</span>';
       else if (status.key === 'issue') action = '<span class="visit-note">主人忙着照料</span>';
       else if (status.key !== 'ready') action = '<span class="visit-note">还没成熟</span>';
-      else if (full) action = '<span class="visit-note is-warn">这片作物所剩无几，给主人留点吧～</span>';
       else if (already) action = '<span class="visit-note">本轮已经摘过</span>';
+      else if (full) action = '<span class="visit-note is-warn">这片作物所剩无几，给主人留点吧～</span>';
       else {
         action = '<button class="btn btn-primary btn-sm" type="button" data-action="steal-plot" data-index="' + plot.index + '" data-player="' + U.esc(visit.owner.id) + '">' + U.icon('leaf') + '摘 ' + RULES.stealMinPct + '–' + RULES.stealMaxPct + '%</button>';
       }
@@ -86,14 +87,14 @@
         '<div class="visit-card-top"><span class="visit-token">' + token + '</span>' +
           '<div class="visit-card-title"><b>' + U.esc(plot.crop ? plot.cropName : '空田') + '</b><small>' + U.esc(status.label) + '</small></div>' +
         '</div>' +
-        '<div class="visit-meta"><span>访客 ' + plot.visitorCount + ' / ' + (plot.visitorLimit || RULES.maxVisitors) + '</span><span>下一茬祈福 +' + Number(plot.nextBlessPct || 0).toFixed(0) + '%</span></div>' +
+        '<div class="visit-meta"><span>访客 ' + visitors.length + ' / ' + RULES.maxVisitors + '</span><span>下一茬祈福 +' + Number(plot.nextBlessPct || 0).toFixed(0) + '%</span></div>' +
         '<div class="visit-visitors">' + U.esc(visitorText(plot)) + '</div>' +
         '<div class="visit-action">' + action + '</div>' +
       '</article>';
     });
     return '<div class="page friends-page">' +
       U.viewHead({
-        eyebrow: 'FRIEND VISIT · 互关好友',
+        eyebrow: 'FRIEND VISIT · 好友串门',
         title: '拜访 ' + visit.owner.label,
         seal: '串门',
         sub: '每一次摘取都会为主人家下一茬作物留下祈福；同一块地最多接待 ' + RULES.maxVisitors + ' 位访客。',
@@ -103,8 +104,8 @@
         '<span class="friend-wait">农庄号 ' + U.esc(visit.owner.id) + '</span></div>' +
       '<div class="visit-grid">' + cards + '</div>' +
       '<div class="friends-rule-panel"><b>串门规矩</b><ul>' +
-        '<li>只有双方互相关注后才能拜访。</li>' +
-        '<li>每次摘取成熟作物的 ' + RULES.stealMinPct + '%–' + RULES.stealMaxPct + '%，每块地每轮最多三位不同访客。</li>' +
+        '<li>只有好友才能拜访：一方发申请，另一方同意后就是好友。</li>' +
+        '<li>每次摘取成熟作物的 ' + RULES.stealMinPct + '%–' + RULES.stealMaxPct + '%（至少 1 份），每块地每轮最多三位不同访客。</li>' +
         '<li>被摘过的地块会在下一茬获得祈福，单独计算、每层最多 ' + RULES.maxBlessingPctPerLayer + '%，最多三层；主人收获时生效。</li>' +
         '<li>无论摘多摘少，都会给主人留下一封收件箱消息。</li>' +
       '</ul></div>' +
@@ -117,7 +118,7 @@
     if (!data) {
       return '<div class="page friends-page">' +
         U.viewHead({ eyebrow: 'FRIEND NOTES', title: '好友', seal: '好友', sub: '正在读取好友列表…', stats: [] }) +
-        '<div class="panel friends-loading">' + U.icon('users') + '<b>' + (ui.socialLoading ? '正在读取好友列表…' : '点击左侧「好友」重新载入。') + '</b></div>' +
+        '<div class="panel friends-loading">' + U.icon('users') + '<b>' + (ui.socialLoading ? '正在读取好友列表…' : '点一下「好友」重新载入。') + '</b></div>' +
       '</div>';
     }
     const friends = data.friends || [];
@@ -187,7 +188,7 @@
         '<div class="sheet-body">' +
           '<div class="bag-summary"><span><em>消息</em><b>' + items.length + ' 封</b></span><span><em>未读</em><b>0 封</b></span></div>' +
           '<ul class="inbox-list">' + rows + '</ul>' +
-          '<p class="bag-note">被摘过的作物成熟后主人仍可收获；下一茬会按各层祈福单独计算并取最高层，最多三层。</p>' +
+          '<p class="bag-note">被摘过的作物成熟后主人仍可收获；每位访客留下一层祈福，下一茬按各层分别增产，最多三层。</p>' +
         '</div>' +
       '</aside>' +
     '</div>';

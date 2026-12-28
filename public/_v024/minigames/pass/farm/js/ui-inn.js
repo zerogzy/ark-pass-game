@@ -12,7 +12,7 @@
   const U = window.YYZ_UI;
   const C = D.CONFIG;
   const I = D.INN;
-  const nowSynced = () => (window.YYZ_NOW ? window.YYZ_NOW() : Date.now());
+  const nowSynced = () => window.YYZ_NOW();
 
   function needLabel(dish) {
     return U.needRows(dish).map(function (n) { return n.name + n.count; }).join(' · ');
@@ -213,7 +213,6 @@
     const head = U.viewHead({
       eyebrow: 'INN COUNTER · 04 / 客栈',
       title: '客栈',
-      seal: '掌柜 · 祀',
       sub: '把庄园的收成，做成人间烟火。',
       stats: [
         { label: '客栈评级', value: rating.name, accent: true },

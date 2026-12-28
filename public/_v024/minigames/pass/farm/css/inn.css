@@ -108,20 +108,6 @@
   white-space: nowrap;
 }
 .guest-order { margin: 4px 0 6px; color: #e7ddc9; font: 500 13px/1.45 var(--serif); letter-spacing: .03em; }
-.need-list { display: flex; flex-wrap: wrap; gap: 3px; }
-.need-chip {
-  display: inline-flex;
-  align-items: center;
-  height: 19px;
-  padding: 0 5px;
-  border: 1px solid rgba(255, 255, 255, .08);
-  border-radius: 99px;
-  color: #b4baa8;
-  font-size: 11.5px;
-  white-space: nowrap;
-}
-.need-chip.is-ok { border-color: rgba(134, 190, 147, .22); color: #abcfb1; background: rgba(97, 156, 111, .08); }
-.need-chip.is-bad { border-color: rgba(206, 112, 87, .28); color: #e7a08e; background: rgba(167, 77, 54, .1); }
 
 .guest-figure {
   position: relative;

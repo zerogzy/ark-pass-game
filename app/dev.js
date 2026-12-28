@@ -55,6 +55,8 @@ function sendFile(res, pathname) {
   // 不能走出 public/，也不给点开头的文件。
   const inside = path.relative(publicDir, file);
   if (path.isAbsolute(inside) || inside.split(path.sep).some((part) => part.startsWith('.'))) return res.writeHead(404).end();
+  // 目录要以 / 结尾，页面里的相对路径才对；nginx 也是这样跳转的。
+  if (fs.existsSync(path.join(file, 'index.html'))) return res.writeHead(301, { Location: `${pathname}/` }).end();
   const stream = fs.createReadStream(file);
   stream.on('open', () => {
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });

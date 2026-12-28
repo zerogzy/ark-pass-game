@@ -8,14 +8,32 @@
 
 | 文件 | 行数 | 单元 | 小结 |
 |---|---|---|---|
-| [`public/_v024/minigames/pass/app.js`](#f-c21d574608) | 2,320 | 279 | 「缘缘庄通行证」抽卡小游戏的前端主脚本（ES module），由 `public/_v024/minigames/pass/index.html` 末尾的 `<script ty… |
+| [`public/_v024/minigames/pass/app.js`](#f-c21d574608) | 2,315 | 277 | 「缘缘庄通行证」抽卡小游戏的前端主脚本（ES module），由 `public/_v024/minigames/pass/index.html` 末尾的 `<script ty… |
 | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) | 25 | 4 | 头像组件：有上传就用图片，否则显示一个字。导出 `avatarElement` 和 `avatarHtml`，被 `app.js`、`profile-edit.js`、`farm… |
 | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) | 790 | 90 | 盒子、挂带、布标和通行证两面的印刷面，全部用 canvas 现画（通行证正面用卡面图）。导出盒子尺寸 `PACK`/`CASE`/`TEAR`、盒色 `coatOf`、各盒面与盒… |
 | [`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72) | 254 | 44 | 通行证检视器：仓库、图鉴、抽卡结果和公开展示页共用。检视舞台在 `pass-inspect.js`、立体模型在 `pass-model.js`（都按需加载），失败时用平面版；分享… |
 | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) | 28 | 1 | 复制文字的公用函数 `copyText`，http 网页和安卓外壳里没有剪贴板接口时用老办法。`app.js`、`farm.js`、`share-card.js`、`showca… |
 | [`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558) | 56 | 5 | 抽卡页待机盒子的脚本（ES module），导出 `createDrawStage`，由 `app.js` 在 `boot()` 中用 `#drawBox` 创建。先垫一张 `b… |
-| [`public/_v024/minigames/pass/farm-art.js`](#f-c5d71731a4) | 67 | 20 | 农庄画面素材模块：导出图标路径 `artUrl`/`art`、内联图标 `icon`、秧苗 `SPROUTS`、远景 `SCENE`、牧场场景 `yard` 和鱼塘场景 `poo… |
-| [`public/_v024/minigames/pass/farm.js`](#f-0a49d755a6) | 686 | 124 | 农庄页前端模块：导出 `createFarmView`，渲染田地、牧场、鱼塘、客栈、仓房、好友六个页签，通过 `farm/*` 接口发动作并按服务器时间走倒计时，到点的状态由 `… |
+| [`public/_v024/minigames/pass/farm/js/app.js`](#f-265954f7fd) | 805 | 99 | 农庄页的主程序：登录与接口、换页、弹窗、按钮操作、好友串门、定时同步、进度条、全屏和返回键。 |
+| [`public/_v024/minigames/pass/farm/js/art-assets.js`](#f-940375dd4f) | 102 | 10 | 把食材、菜品、动物和鱼的文字印章换成图片，没有图的保留文字。 |
+| [`public/_v024/minigames/pass/farm/js/art-creatures.js`](#f-d89bc04ea5) | 33 | 4 | 动物和鱼的文字徽章，作为缺图时的后备。 |
+| [`public/_v024/minigames/pass/farm/js/art-hero.js`](#f-e5b5065e44) | 171 | 3 | 总览页「四时农庄图」用的夜景 SVG，挂成 YYZ_ART.heroMap。 |
+| [`public/_v024/minigames/pass/farm/js/art-icons.js`](#f-1b5b007c90) | 54 | 4 | 农庄各页用的线条图标，以及按货品字和颜色画的文字印章。 |
+| [`public/_v024/minigames/pass/farm/js/art-inn.js`](#f-a4d88b093b) | 176 | 3 | 客栈出餐台背后的夜景 SVG，挂成 YYZ_ART.innScene。 |
+| [`public/_v024/minigames/pass/farm/js/data.js`](#f-3e5e698b92) | 1,288 | 6 | 网页端数值表和查询函数，由 tools/sync-farm.mjs 从 data/farm-catalog.json 生成，不要手改。 |
+| [`public/_v024/minigames/pass/farm/js/engine-farm.js`](#f-1f5f7807f9) | 379 | 30 | 农场与加工台规则：播种、照料、施肥、收获、加工队列、清空、扩建和升级。由 `app/farm.js` 在服务端执行，网页端 `pass/farm/js/` 有一份由 `tools… |
+| [`public/_v024/minigames/pass/farm/js/engine-inn.js`](#f-81ee7900c4) | 245 | 12 | 客栈与仓库规则：上菜和小费、庄务奖励、出售、游商报价与收购。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件。 |
+| [`public/_v024/minigames/pass/farm/js/engine-pond.js`](#f-8c94478873) | 156 | 18 | 鱼塘规则：投苗、撒食、增氧、起网，以及畜栏鱼塘合并的一键照料和一键收取。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件。 |
+| [`public/_v024/minigames/pass/farm/js/engine-ranch.js`](#f-ebb9d9d8fd) | 139 | 14 | 牧场规则：买幼崽、喂玉米、收取和清扫。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件。 |
+| [`public/_v024/minigames/pass/farm/js/engine-state.js`](#f-ecb0ed234b) | 818 | 82 | 农庄引擎的基础：初始存档、每日庄务与天气季节、品质与变异、客人点单、营业批次和时间推进 `E.tick`。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件… |
+| [`public/_v024/minigames/pass/farm/js/ui-farm.js`](#f-bdf962131f) | 168 | 11 | 农场页：田块、选种、施肥照料、收获、扩建和田地升级。 |
+| [`public/_v024/minigames/pass/farm/js/ui-friends.js`](#f-3c971efc14) | 196 | 17 | 画好友页、串门摘菜页和收件箱，头像和名字都经过转义。 |
+| [`public/_v024/minigames/pass/farm/js/ui-inn.js`](#f-a36b20c172) | 251 | 27 | 客栈页：客位点单、选菜上菜、营业批次、升级、评级和今日菜单。 |
+| [`public/_v024/minigames/pass/farm/js/ui-modals.js`](#f-e86196e316) | 154 | 15 | 仓库抽屉（含游商收购）和庄园手册。 |
+| [`public/_v024/minigames/pass/farm/js/ui-overview.js`](#f-f1fca7abfe) | 251 | 21 | 总览页：农庄图、天时加成、今日庄务和各系统入口。 |
+| [`public/_v024/minigames/pass/farm/js/ui-process.js`](#f-e39a12c103) | 142 | 11 | 加工台页：生产中工单、排队列表和原料排产。 |
+| [`public/_v024/minigames/pass/farm/js/ui-ranch.js`](#f-c6698cbf1d) | 144 | 15 | 养殖页：畜栏、鱼塘、买幼崽、投鱼苗和扩建。 |
+| [`public/_v024/minigames/pass/farm/js/ui-shared.js`](#f-3de28b8e31) | 61 | 10 | 各页共用的转义、时间格式、图标印章和标题头。 |
 | [`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8) | 257 | 28 | 开盒音效（ES module）：用 WebAudio 现场合成全部声音，没有音频文件，导出 `foley`。包括拿起、撕条、弹开、滑出、翻面等动作音和五档星级的揭晓音。静音设置存… |
 | [`public/_v024/minigames/pass/home.js`](#f-bb7b01695a) | 177 | 35 | 首页卡片脚本（ES module），由 `app.js` 导入 `createHomeView` 并注入接口与跳转能力。负责黄历、签到与低保、图鉴进度、行情摘要（每 15 秒刷新… |
 | [`public/_v024/minigames/pass/market-chart.js`](#f-c4e3dc4c2d) | 700 | 84 | 看盘图表模块（ES module），由 `market.js` 导入 `createChart` 和几个格式化函数。用一张 canvas 画分时或 K 线主图、均线或布林带、成交… |
@@ -36,11 +54,11 @@
 
 ### `public/_v024/minigames/pass/app.js` <a id="f-c21d574608"></a>
 
-> 「缘缘庄通行证」抽卡小游戏的前端主脚本（ES module），由 `public/_v024/minigames/pass/index.html` 末尾的 `<script type="module" src="./app.js?v=…">` 加载，import `./card-viewer.js` 的 `openCardViewer`、`closeCardViewer` 与 `isCardViewerOpen`、`./home.js` 的 `createHomeView`、`./market.js` 的 `createMarketView`、`./farm.js` 的 `createFarmView`、`./box-art.js` 的 `coatOf`、`./draw-stage.js` 的 `createDrawStage`、`./reveal.js` 的 `playReveal` 与 `preloadReveal`、`./update.js` 的 `createUpdater`、`./copy.js` 的 `copyText`、`./motion.js` 的 `glide`、`createTabGlide` 与 `setSystemBars`、`./avatar.js` 的 `avatarElement`、`./profile-edit.js` 的 `openProfileEditor`，以及 `./pass-traits.js` 的星级、款式和磨损等级，自身没有导出。模块加载时把 DOM 节点缓存进 `refs`、建立全局状态 `S`，文件末尾调用 `boot()`：读取主题、生成设备 ID、绑定事件，再探测 `./api/session` 决定进入登录页还是游戏。它负责登录/注册/游客入口、首页（轮播、公告、活动，卡片部分交给 `home.js`）、「我的」页、签到与低保弹窗、抽卡（单抽/十连/百连）、仓库、图鉴与展示位、自动售卖和概率表弹窗、主题与全屏，以及安卓 APP 的返回键（`window.arkBack`）；所有后端交互经 `api()` 以 POST 发往 `./api/<action>`，卡池资料经 `loadCatalog()` 取自 `./api/catalog`。
+> 「缘缘庄通行证」抽卡小游戏的前端主脚本（ES module），由 `public/_v024/minigames/pass/index.html` 末尾的 `<script type="module" src="./app.js?v=…">` 加载，import `./card-viewer.js` 的 `openCardViewer`、`closeCardViewer` 与 `isCardViewerOpen`、`./home.js` 的 `createHomeView`、`./market.js` 的 `createMarketView`、`./box-art.js` 的 `coatOf`、`./draw-stage.js` 的 `createDrawStage`、`./reveal.js` 的 `playReveal` 与 `preloadReveal`、`./update.js` 的 `createUpdater`、`./copy.js` 的 `copyText`、`./motion.js` 的 `glide`、`createTabGlide` 与 `setSystemBars`、`./avatar.js` 的 `avatarElement`、`./profile-edit.js` 的 `openProfileEditor`，以及 `./pass-traits.js` 的星级、款式和磨损等级，自身没有导出。模块加载时把 DOM 节点缓存进 `refs`、建立全局状态 `S`，文件末尾调用 `boot()`：读取主题、生成设备 ID、绑定事件，再探测 `./api/session` 决定进入登录页还是游戏。它负责登录/注册/游客入口、首页（轮播、公告、活动，卡片部分交给 `home.js`）、「我的」页、签到与低保弹窗、抽卡（单抽/十连/百连）、仓库、图鉴与展示位、自动售卖和概率表弹窗、主题与全屏，以及安卓 APP 的返回键（`window.arkBack`）；所有后端交互经 `api()` 以 POST 发往 `./api/<action>`，卡池资料经 `loadCatalog()` 取自 `./api/catalog`。
 
-- 类型 js · 2,320 行 · 91,140 字节 · blob `c6e728acda` · 解析：acorn (module) · 带 BOM · 索引单元 279
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`public/_v024/minigames/pass/home.js`](#f-bb7b01695a)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c)
-- 引用：[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)、[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/copy.js`](#f-38d015bce4)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/farm.js`](#f-0a49d755a6)、[`public/_v024/minigames/pass/home.js`](#f-bb7b01695a)、[`public/_v024/minigames/pass/market.js`](#f-010ff28e7d)、[`public/_v024/minigames/pass/motion.js`](#f-eb085def8e)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)、[`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c)
+- 类型 js · 2,315 行 · 91,081 字节 · blob `302cb627dc` · 解析：acorn (module) · 带 BOM · 索引单元 277
+- 被引用：[`public/_v024/minigames/pass/home.js`](#f-bb7b01695a)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c)
+- 引用：[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)、[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/copy.js`](#f-38d015bce4)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/home.js`](#f-bb7b01695a)、[`public/_v024/minigames/pass/market.js`](#f-010ff28e7d)、[`public/_v024/minigames/pass/motion.js`](#f-eb085def8e)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)、[`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c)
 
 **导入**
 
@@ -48,293 +66,291 @@
 |---|---|---|---|
 | <a id="u-61bbc73c2b"></a>L1 | `./card-viewer.js?v=20261228-63` | `closeCardViewer, isCardViewerOpen, openCardViewer, passSeed` | [`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72) |
 | <a id="u-4d83089043"></a>L2 | `./market.js?v=20261228-63` | `createMarketView` | [`public/_v024/minigames/pass/market.js`](#f-010ff28e7d) |
-| <a id="u-d231f48790"></a>L3 | `./farm.js?v=20261228-63` | `createFarmView` | [`public/_v024/minigames/pass/farm.js`](#f-0a49d755a6) |
-| <a id="u-d2456deb50"></a>L4 | `./home.js?v=20261228-63` | `createHomeView` | [`public/_v024/minigames/pass/home.js`](#f-bb7b01695a) |
-| <a id="u-9688435f64"></a>L5 | `./box-art.js?v=20261228-63` | `coatOf` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-d4536e68c3"></a>L6 | `./draw-stage.js?v=20261228-63` | `createDrawStage` | [`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558) |
-| <a id="u-f05ffd528f"></a>L7 | `./reveal.js?v=20261228-63` | `playReveal, preloadReveal` | [`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7) |
-| <a id="u-16b5ae270e"></a>L8 | `./update.js?v=20261228-63` | `createUpdater` | [`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c) |
-| <a id="u-f0253017af"></a>L9 | `./avatar.js?v=20261228-63` | `avatarElement` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
-| <a id="u-569420080a"></a>L10 | `./profile-edit.js?v=20261228-63` | `openProfileEditor` | [`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91) |
-| <a id="u-31cdb9f05f"></a>L11 | `./copy.js?v=20261228-63` | `copyText` | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) |
-| <a id="u-498d170c4c"></a>L12 | `./motion.js?v=20261228-63` | `createTabGlide, glide, setSystemBars` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
-| <a id="u-9c587376b7"></a>L13 | `./pass-traits.js?v=20261228-63` | `FINISHES, TIERS, TIER_NAME, finishOf, rankOf, tierClass, toneOf, wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+| <a id="u-9651f24316"></a>L3 | `./home.js?v=20261228-63` | `createHomeView` | [`public/_v024/minigames/pass/home.js`](#f-bb7b01695a) |
+| <a id="u-cec072070c"></a>L4 | `./box-art.js?v=20261228-63` | `coatOf` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-2adadb3409"></a>L5 | `./draw-stage.js?v=20261228-63` | `createDrawStage` | [`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558) |
+| <a id="u-07dd2eab13"></a>L6 | `./reveal.js?v=20261228-63` | `playReveal, preloadReveal` | [`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7) |
+| <a id="u-b692723643"></a>L7 | `./update.js?v=20261228-63` | `createUpdater` | [`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c) |
+| <a id="u-24169742e1"></a>L8 | `./avatar.js?v=20261228-63` | `avatarElement` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
+| <a id="u-c42f79b7e1"></a>L9 | `./profile-edit.js?v=20261228-63` | `openProfileEditor` | [`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91) |
+| <a id="u-0afd8393e3"></a>L10 | `./copy.js?v=20261228-63` | `copyText` | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) |
+| <a id="u-62d98f6d8c"></a>L11 | `./motion.js?v=20261228-63` | `createTabGlide, glide, setSystemBars` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
+| <a id="u-7d122c59d5"></a>L12 | `./pass-traits.js?v=20261228-63` | `FINISHES, TIERS, TIER_NAME, finishOf, rankOf, tierClass, toneOf, wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-0fc5244209"></a>L15 | 函数 | `$(selector, root = document)` | `querySelector` 的简写：返回 `root`（默认 `document`）下第一个匹配 `selector` 的元素，找不到为 `null`。主要用于构建 `refs` DOM 缓存。 | ← [`refs`](#u-7468fc1065) |
-| <a id="u-8a71e81900"></a>L17–29 | const | `DEFAULT_AUTO_SELL` 键：`enabled` `tiers` `protect_serial_lte` `protect_heavy` `keep_last` | 自动售卖规则的前端默认配置，仅在 `S.state.auto_sell_cfg` 缺失或其中某档 `tiers[tier]` 缺失时被 `openAutoSellModal` 用来回填表单。`keep_wear_lt` 是 0–1 的归一化磨损阈值（界面乘 5 显示）：2 星 0、3 星和 4 星 0.9、5 星和 6 星 0.7 且5 星、6 星两档默认不勾选；另含 `protect_serial_lte: 10`、`protect_heavy: false`、`keep_last: false`，总开关 `enabled` 默认 `false`。 |  |
-| <a id="u-9a4cb4eceb"></a>L31–74 | const | `GUIDE_SLIDES` | 引导首页轮播的 6 张静态幻灯片（农庄/赛事/股市/活动/公告/通行证），字段为 `badge`、`title`、`desc`、`cta`，另带 `detail`（点按钮后经 `openGuideInfo` 弹窗展示的说明）或 `action`（`'draw'`、`'market'`，直接 `setView` 到对应视图）。`renderGuideView` 把它渲染进 `#guideTrack` 和 `#guideDots`，点击在 `initEvents` 中按 `data-slide-index` 分发。内容写死在前端，不来自接口。 |  |
-| <a id="u-3fecddeede"></a>L76–125 | const | `GUIDE_NOTICES` | 引导页「系统公告」的静态数据，字段 `kind`（公告/更新/活动，决定 `kind-*` 样式类）、`title`、`date`、`detail`。`renderGuideView` 渲染到 `#noticeList`，点击某行用 `openGuideInfo` 弹出详情，`openNoticeMore` 用它生成全量公告弹窗。 |  |
-| <a id="u-03a492896e"></a>L127–147 | const | `GUIDE_EVENTS` | 引导页「活动」卡片的 3 条静态数据，字段 `badge`、`title`、`period`、`detail` 和可选的 `action`。第一条「每日签到与低保」的 `action` 为 `welfare`，点击打开 `openWelfare`；冬日签到和幸运轮盘仍写明入口筹备中，没有后端功能。`renderGuideView` 渲染到 `#eventList`，`openEventMore` 的「活动」弹窗也读它。 |  |
-| <a id="u-ae9e2a53ee"></a>L149–156 | const | `SHOWCASE_CARD_IDS` | 抽卡页大图展示位的 6 个兜底干员 ID（`char_002_amiya`、`char_113_cqbw`、`char_400_weedy`、`char_010_chen`、`char_003_kalts`、`char_4247_oxi`）。`showcaseCards()` 先取当前精选期的卡，不足 6 张时按此列表补位（每个 ID 取 `stage` 最高的那张），仍不足再用图鉴中其余卡补齐。 |  |
-| <a id="u-14f3f58d10"></a>L159 | const | `SUB_VIEWS` | 仓库和图鉴两个二级页：导航栏高亮「我的」，带返回按钮，`setView` 和 `handleBack` 据此判断返回到哪。 |  |
-| <a id="u-7468fc1065"></a>L161–251 | const | `refs` 键：`boot` `entry` `game` `content` `authLoginTab` `authRegisterTab` `authForm` `authEmail` `authPassword` `authConfirmWrap` `authConfirm` `authError` … | 模块加载时一次性查询并缓存的 DOM 节点表，全文件的渲染和事件绑定都通过它访问页面元素。覆盖启动遮罩 `#boot`、登录区 `#entry`、`#auth*` 与登录页主题按钮 `#entryTheme`、顶栏余额、首页轮播/公告/活动、抽卡页（卡池标签 `#poolList`、标题与说明、待机盒子 `#drawBox`、本池卡面与点亮数、单抽/十连/百连按钮、概率/自动售卖/仓库入口、结果面板）、股市、农庄、仓库、图鉴和「我的」（`#meAvatar`、`#meName`、`#meStats`、`#bindButton`、`#themeToggle` 等）、抽卡确认框 `#drawConfirm*`、通用弹窗 `#modal*` 和 `#toast`。多数按 id 查找；`navLinks` 是导航栏全部 `.tab-link` 的数组，`content`、`guideCarousel`、`guideViewport` 按类名查找。 | → [`$`](#u-0fc5244209) |
-| <a id="u-f055604db8"></a>L253–273 | const | `S` 键：`state` `catalog` `cardMap` `issueMap` `selectedSeries` `lastResults` `lastCost` `resultsOpen` `pendingDraw` `subReturnView` `busy` `view` … | 前端唯一的全局可变状态对象。`state` 是服务端下发的玩家状态快照（经 `applyServerState` 写入，`null` 表示未登录），`catalog`/`cardMap`/`issueMap` 是 `loadCatalog` 载入的卡池资料及其索引。其余为界面状态：`selectedSeries`（0 为混盒池）、`lastResults`/`lastCost`/`resultsOpen`（上次抽卡结果面板）、`pendingDraw`（待确认的 `{mode, count}`）、`busy`（请求进行中的锁）、`view`（`guide`/`draw`/`farm`/`market`/`me`/`inventory`/`collection`）、`subReturnView`（离开仓库或图鉴后回到的视图，默认 `me`）、`guideSlide`、`theme`（`dark`/`light`）、`authMode`（`login`/`register`）、`collectionIssue` 与 `collectionSelectBuilt`（图鉴来源筛选），以及 `serverClockOffset`（服务器与本地时钟差，秒）和 `rotationRefreshFor`（已触发过刷新的 `reset_at`）。 |  |
-| <a id="u-2718157522"></a>L275 | let | `toastTimer` | `showToast` 自动隐藏定时器（3800ms）的句柄。再次弹提示时先 `clearTimeout` 它以重新计时，定时器触发后置回 `null`。 |  |
-| <a id="u-fd7536fc72"></a>L276 | let | `drawStage` | 抽卡页待机盒子的控制器（`show` / `hide`），由 `boot()` 用 `createDrawStage(refs.drawBox)` 创建；`renderDrawShowcase` 让它显示当前卡池的盒子，`setView` 离开抽卡页和 `performDraw` 播开盒动画前让它停下。 |  |
-| <a id="u-8dbd989f2f"></a>L277 | let | `themeWashTimer` | `animateThemeWash` 中主题切换扫光动画的定时器句柄：980ms 后移除 `#themeWash` 的 `active` 类；连续切换主题时先清掉旧定时器。 |  |
-| <a id="u-ff7ae30397"></a>L278 | let | `fullscreenPending` | `toggleFullscreen` 的防重入标志：等待 `requestFullscreen`/`exitFullscreen` 的 Promise 期间为 `true`，此时再点全屏按钮直接忽略，在 `finally` 中复位为 `false`。 |  |
-| <a id="u-3bcae638da"></a>L279 | let | `guideDrag` | 引导页轮播当前拖拽手势的状态，`null` 表示没有拖拽。在 `initEvents` 里 `refs.guideViewport`（`.guide-carousel-viewport`）的 `pointerdown` 处理器把它置为 `{id, startX, startY, dx, width, active}`，由 `pointermove`/`pointerup`/`pointercancel`/窗口 `blur` 处理器更新，并在 `endGuideDrag` 中清空；非空时 5500ms 的自动轮播会跳过本轮。 |  |
-| <a id="u-515f46173c"></a>L280 | let | `guideAutoHoldUntil` | 轮播自动翻页的暂停截止时间（`Date.now()` 毫秒时间戳，初始 0）。用户完成一次有效拖拽后被设为当前时间加 6500ms，自动轮播的 `setInterval` 回调在此之前不翻页。 |  |
-| <a id="u-f8932243c2"></a>L282 | let | `marketView` | 股市页面控制器，`boot()` 里由 `createMarketView` 创建，`setView`、`showEntry`、`applyTheme` 等通过它启停、重置或重画。 |  |
-| <a id="u-96f4372dc1"></a>L283 | let | `homeView` | 首页卡片控制器，`boot` 里用 `createHomeView` 创建。 |  |
-| <a id="u-0c704568a9"></a>L284 | let | `farmView` | 农庄页面控制器，由 `boot` 用 `createFarmView` 创建。 |  |
-| <a id="u-89f4f4e2b8"></a>L285 | let | `updater` | 在线更新控制器，`boot` 里用 `createUpdater` 创建。 |  |
-| <a id="u-2415ba171c"></a>L286 | let | `moveTab` | 底部导航的滑块控制函数，`boot` 里由 `createTabGlide` 创建，`setView` 每次切换时把当前页的按钮传给它。 |  |
-| <a id="u-f9bf37d13e"></a>L288–292 | 函数 | `esc(value)` | HTML 转义工具：把值转成字符串（`null`/`undefined` 变空串）并转义 `&`、`<`、`>`、`"`、`'` 五个字符。拼进 `innerHTML` 模板的文本和属性值（卡名、公告、`cardFaceHtml` 的图片地址等）大多先经过它，但并非全部：`renderDrawShowcase` 里由 `card.id`、`card.stage` 拼出的展示图地址及其 `onerror` 兜底地址，以及期号 `issue.number`、下标等数值是不转义直接插入的。 | ← [`cardFaceHtml`](#u-572a529176) [`renderPoolBar`](#u-a0c4c0dd9b) [`renderDrawShowcase`](#u-a7cecee580) [`passTile`](#u-2e96995f24) [`renderInventoryView`](#u-df8e27ef2b) [`renderCodexShowcase`](#u-a9259abc26) …+8 |
-| <a id="u-054a53be5d"></a>L289–291 | 回调 | ↳ `String(value ?? '').replace(/[&<>"']/g) callback(ch)` | `esc` 里 `replace` 的替换回调：用对象字面量查表，把匹配到的单个字符 `ch` 换成对应实体（`&amp;`、`&lt;`、`&gt;`、`&quot;`、`&#39;`）。 |  |
-| <a id="u-32606e0b13"></a>L294–300 | 函数 | `applyServerState(next)` | 把服务端返回的玩家状态写入 `S.state`（空值写成 `null`），并在 `next.server_time`（Unix 秒）为正有限数时更新 `S.serverClockOffset = server_time - Date.now() / 1000`，供轮换倒计时校正本地时钟。`loadSession`、`refreshState`、`performDraw`、保存自动售卖规则、绑定账号、`maybeReloadAfterError` 等每次拿到新状态后都调用它；它本身不触发渲染。 | ← [`loadSession`](#u-723c146576) [`submitAuth`](#u-01bcbb867f) [`refreshState`](#u-f36f7f6781) [`performDraw`](#u-ef948df574) [`openAutoSellModal`](#u-f5ecec3a03) [`openBindModal`](#u-841fffe31e) …+1 |
-| <a id="u-8424afb996"></a>L302–307 | 函数 | `nextDailyResetFallback()` | 状态里没有有效 `reset_at` 时的兜底：用本地时钟按 UTC+8 计算下一个每日 04:00 的卡池轮换时刻，返回 Unix 秒。只被 `updateRotationCountdown` 调用。 | ← [`updateRotationCountdown`](#u-4434e4905f) |
-| <a id="u-4434e4905f"></a>L309–328 | 函数 | `updateRotationCountdown()` | 把 `#drawPoolNote`（`refs.drawPoolNote`）更新为距卡池轮换的剩余时间 `HH:MM:SS`，未登录时清空文本。目标时刻取 `S.state.reset_at`，无效则用 `nextDailyResetFallback()`，当前时间用 `S.serverClockOffset` 校正；倒计时归零且 `reset_at` 有效时调用一次 `refreshState()` 拉取新状态，并用 `S.rotationRefreshFor` 防止对同一 `reset_at` 重复刷新。由 `initEvents` 里每 1000ms 的 `setInterval` 以及 `renderPoolBar`、`renderDrawView` 调用。 | → [`nextDailyResetFallback`](#u-8424afb996) [`refreshState`](#u-f36f7f6781)<br>← [`renderPoolBar`](#u-a0c4c0dd9b) |
-| <a id="u-cbd708b96e"></a>L326 | 回调 | ↳ `refreshState().catch(fn) callback()` | （内联小回调） |  |
-| <a id="u-d142bc2398"></a>L330–332 | 函数 | `pad(value, width)` | 把 `value` 转成字符串后在左侧补 `0` 到 `width` 位。用于显示钢印编号（4 位，如 `#0001`）和图鉴里的源文件编号（2 位）。 | ← [`passTile`](#u-2e96995f24) [`buildCollectionSelect`](#u-94f9affa74) [`renderCodexShowcase`](#u-a9259abc26) [`showcaseOptionMarkup`](#u-3437287834) [`renderCollectionView`](#u-12a566fc92) [`performDraw`](#u-ef948df574) …+1 |
-| <a id="u-286854ac52"></a>L334–349 | 函数 | `requestId()` | 生成写操作用的幂等 `request_id`：优先 `crypto.randomUUID()`，不可用或抛错时取 16 个随机字节拼成 32 位十六进制串（没有 `getRandomValues` 则退回 `Math.random`）。目前随 `api('draw', …)` 和 `api('set_auto_sell', …)` 的请求体发送。 | ← [`performDraw`](#u-ef948df574) [`openAutoSellModal`](#u-f5ecec3a03) |
-| <a id="u-3ef421e911"></a>L348 | 回调 | ↳ `[...bytes].map(fn) callback(b)` | （内联小回调） |  |
-| <a id="u-d6b53f7600"></a>L351 | const | `DEVICE_STORAGE_KEY` | 设备 ID 在 `localStorage` 中的键名 `ark-device-id`，由 `ensureDeviceId` 读写。 |  |
-| <a id="u-2551c44c0b"></a>L352 | const | `DEVICE_COOKIE_NAME` | 设备 ID 的第一方 Cookie 名 `ark_device_id`，在 `localStorage` 不可用或被清空时作为备份来源，由 `ensureDeviceId` 读写。 |  |
-| <a id="u-9d02b38004"></a>L353 | let | `deviceIdCache` | 设备 ID 的模块内存缓存，初始为空串。`ensureDeviceId` 首次算出后写入，之后直接返回它，避免每次请求都读 storage 和 cookie。 |  |
-| <a id="u-9c5813bffe"></a>L355–363 | 函数 | `randomHex(bytes = 32)` | 生成 `bytes` 个随机字节（默认 32）并返回小写十六进制串（默认 64 个字符）；优先 `crypto.getRandomValues`，否则退回 `Math.random`。仅被 `ensureDeviceId` 用来新建设备 ID。 | ← [`ensureDeviceId`](#u-8b7b84cd82) |
-| <a id="u-cf65d110fe"></a>L362 | 回调 | ↳ `[...data].map(fn) callback(b)` | （内联小回调） |  |
-| <a id="u-bde9d91a57"></a>L365–376 | 函数 | `readCookieValue(name)` | 从 `document.cookie` 中解析名为 `name` 的 Cookie，返回 `decodeURIComponent` 后的值；找不到或读取、解码抛错时返回空串。仅被 `ensureDeviceId` 用来读取 `ark_device_id`。 | ← [`ensureDeviceId`](#u-8b7b84cd82) |
-| <a id="u-8b7b84cd82"></a>L378–396 | 函数 | `ensureDeviceId()` | 返回本浏览器的设备 ID（32–128 位小写十六进制）：依次取 `localStorage['ark-device-id']`、Cookie `ark_device_id` 中格式合法的值，都没有则用 `randomHex(32)` 新建。副作用是把结果同步回 `localStorage` 和 Cookie（`Path=/; Max-Age=31536000; SameSite=Lax`，https 下加 `Secure`）并缓存到 `deviceIdCache`，storage/cookie 异常一律忽略。`boot()` 启动时调用一次，`api()` 每次请求用它填 `X-RI-Device` 头；后端 `app/auth.js` 的 `requestDeviceHash` 以同一正则校验后取 SHA-256，用于识别设备（例如游客存档仅限原设备）。 | → [`readCookieValue`](#u-bde9d91a57) [`valid`](#u-627e76fd63) [`randomHex`](#u-9c5813bffe)<br>← [`api`](#u-ae78fde3ef) [`boot`](#u-f4d63666b2) |
-| <a id="u-627e76fd63"></a>L383 | 函数 | ↳ `valid(value)` | `ensureDeviceId` 内的局部校验函数：判断字符串是否匹配 `/^[0-9a-f]{32,128}$/`，用来筛掉 `localStorage` 和 Cookie 里格式不合法的旧设备 ID。 | ← [`ensureDeviceId`](#u-8b7b84cd82) |
-| <a id="u-75521c433c"></a>L398–406 | 函数 | `showToast(message, tone = '')` | 在 `#toast` 显示一条提示：写入 `message`，把 `className` 重置为 `toast` 加可选的 `tone`（代码中用到 `success`、`error` 或留空），这一步同时去掉了 `hidden`；并重置 2600ms 后自动隐藏的定时器 `toastTimer`。全局性的成功/失败提示（余额不足、规则已保存、全屏降级、启动时连不上服务器、`handleApiError` 的通用报错等）走它。 | ← [`onSaved`](#u-e5be0d1415) [`openShowcasePicker`](#u-0984ef0dcc) [`saveShowcase`](#u-8de2899d7a) [`copyShowcaseLink`](#u-e03dabd05e) [`render`](#u-ef892d04df) [`openRecoverModal`](#u-dc90e4c709) …+11 |
-| <a id="u-5de779b3e1"></a>L402–405 | 回调 | ↳ `setTimeout(fn) callback()` | `showToast` 的定时回调：2600ms 后给 `#toast` 加上 `hidden` 类，并把 `toastTimer` 置回 `null`。 |  |
-| <a id="u-ae78fde3ef"></a>L408–441 | 函数 | `async api(path, body = {})` | 统一的后端调用封装：以 POST、JSON 请求体、`credentials: 'same-origin'` 请求 `./api/${path}`，附带 `X-RI-Device`（`ensureDeviceId()`）和已登录时的 `X-RI-Player`（`S.state.player`；后端 `checkPlayerHeader` 发现与会话不符会返回 412）。成功时返回解析后的 JSON（空响应为 `{}`）；单次请求最多等 25 秒，网络异常或超时抛 `Error('网络连接失败，请稍后再试。')` 且 `error.status = 0`；非 2xx 抛带 `error.status` 的 `Error`，消息取响应体的 `error` 字段或「请求失败（状态码）」，响应体不是合法 JSON 时消息为「服务器返回了异常数据。」。`session`、`state`、`draw`、`set_auto_sell`、`register` 等所有动作都经它发出。 | → [`ensureDeviceId`](#u-8b7b84cd82)<br>← [`saveShowcase`](#u-8de2899d7a) [`openWelfare`](#u-adfe1a8988) [`render`](#u-ef892d04df) [`loadSession`](#u-723c146576) [`openRecoverModal`](#u-dc90e4c709) [`submitAuth`](#u-01bcbb867f) …+9 |
-| <a id="u-c0ce6b96d2"></a>L443–455 | 函数 | `async loadCatalog()` | 以 GET（`credentials: 'same-origin'`、`cache: 'no-store'`）拉取 `./api/catalog`，把结果存入 `S.catalog`，并建立 `S.cardMap`（`card.key` → 卡）和 `S.issueMap`（`Number(issue.number)` → 期）两个索引。网络失败或非 2xx 抛 `Error('卡池资料加载失败。')`；仅在 `loadSession` 中 `S.catalog` 为空时调用一次。 | ← [`loadSession`](#u-723c146576) |
-| <a id="u-26202c6adc"></a>L453 | 回调 | ↳ `(payload.cards \|\| []).map(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-ff12cfde3d"></a>L454 | 回调 | ↳ `(payload.issues \|\| []).map(fn) callback(issue)` | （内联小回调） |  |
-| <a id="u-953a0dd033"></a>L457–460 | 函数 | `costFor(series = S.selectedSeries)` | 返回指定卡池的单抽价格（缘元）：`series === 0`（混盒池）取 `S.state.costs.mixed`，缺省 10；其它期取 `S.state.costs.series`，缺省 25；`series` 默认 `S.selectedSeries`。`renderActions`、`openDrawConfirm`、`openOddsModal` 用它计算按钮文案、总价和余额校验。 | ← [`renderActions`](#u-5b40d49e3b) [`openOddsModal`](#u-99dca6047c) [`openDrawConfirm`](#u-0624015be4) |
-| <a id="u-dad14befc5"></a>L462–467 | 函数 | `mixedLeft()` | 返回混盒池剩余可抽次数：`S.state.mixed_max_draws - S.state.mixed_draws`（不小于 0）；`mixed_max_draws` 为 0 或缺失表示不限次，返回 `Infinity`；未登录返回 0。`renderActions` 据此禁用单抽/十连/百连按钮，`openDrawConfirm` 据此拦截次数不足的抽卡。 | ← [`renderActions`](#u-5b40d49e3b) [`openDrawConfirm`](#u-0624015be4) |
-| <a id="u-e35b29381c"></a>L469–471 | 函数 | `poolName(series = S.selectedSeries)` | 卡池显示名：`series` 为 0 返回「混盒池」，否则返回「第 N 期」；默认取 `S.selectedSeries`。用于 `poolInfo`（进而是抽卡页标题 `#drawTitle` 和开盒界面标题）、卡池按钮的 `aria-label`、确认框 `#drawConfirmPool` 和概率表弹窗。 | ← [`poolInfo`](#u-64030ecb99) [`renderPoolBar`](#u-a0c4c0dd9b) [`openOddsModal`](#u-99dca6047c) [`openDrawConfirm`](#u-0624015be4) |
-| <a id="u-64030ecb99"></a>L474–487 | 函数 | `poolInfo(series = S.selectedSeries)` | 汇总一个卡池的资料，给盒面和开盒动画用：`name`、`number`（0 为混盒池）、`tint`（该期 `issueMap` 里的期色，混盒池为空串）、`issues`（总期数）、`cards`（本池款数）、`operators`（本期干员名及其款数 `editions`，混盒池为空数组）。默认取 `S.selectedSeries`；由 `renderPoolBar`、`renderDrawShowcase`、`performDraw` 调用。 | → [`getPoolCards`](#u-2e8e6d49e1) [`poolName`](#u-e35b29381c)<br>← [`renderPoolBar`](#u-a0c4c0dd9b) [`renderDrawShowcase`](#u-a7cecee580) [`performDraw`](#u-ef948df574) |
-| <a id="u-ffb19c9c9d"></a>L485 | 回调 | ↳ `[...editions].map(fn) callback([name, count])` | （内联小回调） |  |
-| <a id="u-ac3fe8e3c3"></a>L489–491 | 函数 | `cardFaceSrc(card)` | 返回卡面（通行证正面）图片地址：优先用 `card.face`，没有则用缩略图 `card.thumb`；`card` 为空返回空串。供 `cardFaceHtml` 使用，`performDraw` 也用它给开盒动画传大图。 | ← [`cardFaceHtml`](#u-572a529176) [`performDraw`](#u-ef948df574) |
-| <a id="u-1748712553"></a>L493–495 | 函数 | `cardImageFallback(card)` | 图片加载失败时的兜底地址 `./media/cards/${card.id}.jpg`（不区分 `stage`），`card` 为空返回空串。被 `cardFaceHtml` 写进 `<img>` 的 `onerror`，`performDraw` 也把它作为备用图传给开盒动画。 | ← [`cardFaceHtml`](#u-572a529176) [`performDraw`](#u-ef948df574) |
-| <a id="u-572a529176"></a>L497–500 | 函数 | `cardFaceHtml(card, lazy = true)` | 生成卡面图的 `<img>` HTML 字符串：`src` 取 `cardFaceSrc`，加载失败换 `cardImageFallback`，`lazy` 决定是否懒加载，`alt` 用 `displayName` 的中文名；`card` 为空返回空串。用于小卡片 `passTile`、图鉴的 `.dex-face`、展示位面板的 `.showcase-card` 和自定义展示选择列表 `.showcase-option-art`。 | → [`esc`](#u-f9bf37d13e) [`cardFaceSrc`](#u-ac3fe8e3c3) [`displayName`](#u-bc7d98d07a) [`cardImageFallback`](#u-1748712553)<br>← [`recentCards`](#u-7eafef08b8) [`renderDrawShowcase`](#u-a7cecee580) [`passTile`](#u-2e96995f24) [`renderCodexShowcase`](#u-a9259abc26) [`showcaseOptionMarkup`](#u-3437287834) [`renderCollectionView`](#u-12a566fc92) |
-| <a id="u-14fed82ce2"></a>L502–506 | 函数 | `wearParts(wearFloat)` | 把服务端 0–1 的 `wear_float` 换算成界面用的 0–5 磨损值：先夹到 [0, 1]，乘 5 后再夹到 [0.000001, 5]。返回 `{ raw, percent, rawNumber }`：`raw` 是 6 位小数的字符串，`percent` 是占满磨损 5 的百分比（两位小数加 `%`），`rawNumber` 是数值；`performDraw`、`renderCodexShowcase`、`showcaseOptionMarkup` 使用。 | ← [`renderCodexShowcase`](#u-a9259abc26) [`showcaseOptionMarkup`](#u-3437287834) [`performDraw`](#u-ef948df574) |
-| <a id="u-bc7d98d07a"></a>L509–511 | 函数 | `displayName(card, fallback = '')` | 取卡片显示名：干员的中文名 `card.name`，没有或 `card` 为空时返回 `fallback`（调用方通常传卡的 `key` 或干员 ID）。抽卡结果、仓库、图鉴、展示位和首页的名称文案都用它；英文名 `card.title` 只印在卡面和卡背上。 | ← [`cardFaceHtml`](#u-572a529176) [`recentCards`](#u-7eafef08b8) [`passTile`](#u-2e96995f24) [`renderCodexShowcase`](#u-a9259abc26) [`showcaseOptionMarkup`](#u-3437287834) [`renderCollectionView`](#u-12a566fc92) …+1 |
-| <a id="u-953e898f31"></a>L513–515 | 函数 | `ownedInstances()` | 返回 `S.state.instances`（玩家当前持有的通行证实例数组）；`S.state` 为空或该字段不是数组时返回 `[]`。是 `bestInstanceFor`、`latestShowcaseSlot`、`openShowcasePicker`、`openInventoryViewer` 取仓库数据的统一入口。 | ← [`bestInstanceFor`](#u-9af495c580) [`latestShowcaseSlot`](#u-add5cb8478) [`openInventoryViewer`](#u-11d7d8b746) [`renderMeView`](#u-f80637a13e) [`recentCards`](#u-7eafef08b8) [`openShowcasePicker`](#u-0984ef0dcc) |
-| <a id="u-9af495c580"></a>L517–532 | 函数 | `bestInstanceFor(cards = null)` | 在持有实例中挑出「成色最好」的一张：可选入参 `cards`（卡片 key 的数组）用来限定范围，按 `wear_float` 升序 → 星级（`rankOf`）降序 → `instance_id` 降序排序后取第一项，没有匹配实例返回 `null`。`selectedShowcase` 用它做默认展示，`openCodexFormViewer` 传 `[card.key]` 找该形态的最佳持有实例。 | → [`ownedInstances`](#u-953e898f31) [`rankOf`](#u-51b91523a2)<br>← [`selectedShowcase`](#u-3df4f408e8) [`openCodexFormViewer`](#u-f08d624829) |
-| <a id="u-f602264b62"></a>L519 | 回调 | ↳ `ownedInstances().filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-9b76a2ad2d"></a>L521–531 | 回调 | ↳ `[...items].sort(fn) callback(a, b)` | `bestInstanceFor` 的比较器：先比 `wear_float`（磨损小者在前），相同再用 `S.cardMap` 查卡片稀有度按 `rankOf` 高者在前（查不到按最低档算），最后 `instance_id` 大（较新获得）者在前。 |  |
-| <a id="u-add5cb8478"></a>L534–540 | 函数 | `latestShowcaseSlot()` | 读取 `S.state.showcase.instance_id`（玩家自定义的公开展示实例），在 `ownedInstances()` 中找到对应实例并返回。未设置、不是有限数、或该实例已不在仓库（例如被售出）时返回 `null`，调用方据此回退到自动展示。 | → [`ownedInstances`](#u-953e898f31)<br>← [`selectedShowcase`](#u-3df4f408e8) |
-| <a id="u-12066dcbee"></a>L539 | 回调 | ↳ `ownedInstances().find(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-24476dec06"></a>L542–545 | 函数 | `openItemViewer(card, item, context = {})` | 对 `card-viewer.js` 导出的 `openCardViewer` 的薄封装：`card` 为空直接返回，否则以 `{ card, item, context, onClose }` 打开 3D 通行证查看器，`onClose` 仅在 `context.onClose` 是函数时传入。被展示位、图鉴形态、抽卡结果、仓库几处查看入口共用。 | → [`openCardViewer`](#u-948ae8fe66)<br>← [`openInventoryViewer`](#u-11d7d8b746) [`openShowcaseViewer`](#u-8572684be4) [`openCodexFormViewer`](#u-f08d624829) [`openResultViewer`](#u-ddcef24c5d) |
-| <a id="u-11d7d8b746"></a>L547–552 | 函数 | `openInventoryViewer(instanceId)` | `initEvents` 内的局部函数：在 `ownedInstances()`（即 `S.state.instances`）中按 `instance_id` 数值相等查找持有实例，再用 `item.key` 从 `S.cardMap` 取卡牌，调用 `openItemViewer(card, item, { owned: true, boxLabel: '仓库持有' })`；实例或卡牌找不到则不动作。 | → [`ownedInstances`](#u-953e898f31) [`openItemViewer`](#u-24476dec06)<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-c9bb514e80"></a>L548 | 回调 | ↳ `ownedInstances().find(fn) callback(entry)` | （内联小回调） |  |
-| <a id="u-ccf3c55f93"></a>L554–557 | 函数 | `stageLabel(card)` | 把卡片形态转成文案：`card.stage === 2` 返回 `'阶段二'`，否则 `'阶段一'`，`card` 为空返回空串。 |  |
-| <a id="u-ef8234987a"></a>L559–562 | 函数 | `rarityBadge(rarity)` | 生成星级徽章 HTML `<span class="badge rarity {key}">`，文字取自 `TIER_NAME`（2–6 颗星）；传入值不在 `TIERS` 中时降级为 `common`。概率表 `openOddsModal` 用它。 | ← [`openOddsModal`](#u-99dca6047c) |
-| <a id="u-12e66a6541"></a>L564–574 | 函数 | `absoluteOdds(series)` | 返回指定卡池四档稀有度（顺序同 `TIERS`）的归一化概率数组（和为 1）。优先取服务端下发的 `S.state.base_odds.mixed`（`series === 0`）或 `.series` 的 4 元权重，缺失时用内置默认 `[73.3, 21, 4.5, 1.2]`（混盒池）/ `[70, 27, 2.75, 0.25]`（期数池）；非数或非正权重按 0 处理，总和不大于 0 时返回硬编码小数。仅被 `openOddsModal` 使用。 | ← [`poolOdds`](#u-149f2cc617) |
-| <a id="u-bef1da007e"></a>L570 | 回调 | ↳ `source.map(fn) callback(w)` | （内联小回调） |  |
-| <a id="u-c475ef15f7"></a>L571 | 回调 | ↳ `cleaned.reduce(fn) callback(a, b)` | （内联小回调） |  |
-| <a id="u-3e3b0c7ba5"></a>L573 | 回调 | ↳ `cleaned.map(fn) callback(w)` | （内联小回调） |  |
-| <a id="u-149f2cc617"></a>L577–581 | 函数 | `poolOdds(series, cards)` | 一个卡池五档的概率：在 `absoluteOdds` 的四档后面加上 6 星，6 星从 2 星里扣，数值取目录的 `ultimate_odds`；卡池里没有 6 星卡时为 0。和服务端 `buildPool` 的规则一致，给概率表用。 | → [`absoluteOdds`](#u-12e66a6541)<br>← [`openOddsModal`](#u-99dca6047c) |
-| <a id="u-151105671a"></a>L579 | 回调 | ↳ `cards.some(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-2e8e6d49e1"></a>L583–589 | 函数 | `getPoolCards(series)` | 返回某卡池包含的卡片对象数组：`series === 0`（混盒池）返回 `S.catalog.cards` 全量，否则从 `S.issueMap` 取该期的 `issue.cards`（key 列表）经 `S.cardMap` 解析并滤掉查不到的项；目录未加载或期号不存在返回 `[]`。被 `showcaseCards`、`renderCollectionView`、`openOddsModal` 使用。 | ← [`poolInfo`](#u-64030ecb99) [`showcaseCards`](#u-980ec31b43) [`renderDrawShowcase`](#u-a7cecee580) [`renderCollectionView`](#u-12a566fc92) [`openOddsModal`](#u-99dca6047c) |
-| <a id="u-863340633e"></a>L588 | 回调 | ↳ `(issue.cards \|\| []).map(fn) callback(key)` | （内联小回调） |  |
-| <a id="u-ea6d6153a1"></a>L591–595 | 函数 | `formatPercent(value)` | 把 0~1 的概率格式化为百分比字符串：不小于 1% 时保留 2 位小数，小于 1% 时保留 4 位小数。概率表里用来显示品质概率和单款概率。 | ← [`openOddsModal`](#u-99dca6047c) |
-| <a id="u-01f0f9d6c4"></a>L598–605 | 函数 | `chosenTheme()` | 玩家自己选过的主题：读 `localStorage` 的 `ark-theme`，只认 `light` 和 `dark`，没选过或读取抛错返回 `null`。 | ← [`readStoredTheme`](#u-ba82adff8e) [`initEvents`](#u-b0bca151d1) |
-| <a id="u-5a133f456d"></a>L607 | const | `systemDark` | 系统深色模式的媒体查询，没选过主题时用它，系统切换时也监听它。 |  |
-| <a id="u-ba82adff8e"></a>L608–611 | 函数 | `readStoredTheme()` | 启动时该用的主题：玩家选过（`chosenTheme`）就用选的，否则跟随系统；安卓 APP 里的网页读不到系统明暗，改问外壳的 `ArkApp.isNight`。 | → [`chosenTheme`](#u-01f0f9d6c4)<br>← [`initEvents`](#u-b0bca151d1) [`boot`](#u-f4d63666b2) |
-| <a id="u-29c9c9725a"></a>L613–624 | 函数 | `applyTheme(theme, persist = true)` | 应用主题：把 `S.theme` 规整为 `light`/`dark`，切换 `document.body` 的 `theme-dark` / `theme-light` 类，同步 `#themeToggle` 的 `aria-checked`（深色为 `true`），并用 `setSystemBars` 同步系统栏颜色。股市视图已创建时调 `marketView.redraw()` 让 K 线换色。`persist` 为真（默认）时写入 `localStorage` 的 `ark-theme`，写失败被忽略；`showGame` 以 `persist=false` 调用。 | → [`setSystemBars`](#u-ec9fb715c5)<br>← [`toggleTheme`](#u-4749f7b6b8) [`showGame`](#u-7645e3c7f0) [`initEvents`](#u-b0bca151d1) [`boot`](#u-f4d63666b2) |
-| <a id="u-c73ea4d09e"></a>L626–637 | 函数 | `animateThemeWash(targetTheme)` | 主题切换时的全屏过渡遮罩动画：给 `#themeWash` 设置目标主题对应的 135° 渐变背景，移除再加回 `active` 类（中间读 `offsetWidth` 强制重排以重启 CSS 动画），并用模块级 `themeWashTimer` 在 980ms 后移除 `active`。`refs.themeWash` 不存在时直接返回。 | ← [`toggleTheme`](#u-4749f7b6b8) |
-| <a id="u-c3a59f0e19"></a>L636 | 回调 | ↳ `window.setTimeout(fn) callback()` | （内联小回调） |  |
-| <a id="u-4749f7b6b8"></a>L639–643 | 函数 | `toggleTheme()` | `#themeToggle` 的点击处理函数：把 `S.theme` 在 `dark` 与 `light` 之间取反，先 `animateThemeWash(next)` 播过渡动画，再 `applyTheme(next)`（会持久化到 `ark-theme`）。 | → [`animateThemeWash`](#u-c73ea4d09e) [`applyTheme`](#u-29c9c9725a) |
-| <a id="u-181ac0b9dc"></a>L645–652 | 函数 | `formatCompactAmount(value)` | 余额的紧凑显示：绝对值不小于 1 亿显示为 `x亿`，不小于 1 万显示为 `x万`（最多 2 位小数并去掉尾零），其余用 `Math.trunc` 截断成整数字符串；非有限数返回 `'0'`。`renderHeader` 用它写顶栏的 `#balance`。 | → [`trim`](#u-7402643631)<br>← [`renderHeader`](#u-e89c24d99a) [`renderMeView`](#u-f80637a13e) |
-| <a id="u-7402643631"></a>L648 | 函数 | ↳ `trim(n)` | `formatCompactAmount` 的内部小工具：`n.toFixed(2)` 后用正则 `/\.?0+$/` 去掉末尾的零及多余的小数点（如 `1.50` → `1.5`，`10.00` → `10`）。 | ← [`formatCompactAmount`](#u-181ac0b9dc) |
-| <a id="u-dc73250c4b"></a>L654–657 | 函数 | `formatExactAmount(value)` | 余额的精确显示：有限数则 `Math.trunc` 后转字符串，否则返回 `'0'`。`renderHeader` 用它写余额浮层里的 `#balanceExact`。 | ← [`renderHeader`](#u-e89c24d99a) |
-| <a id="u-a01b5fabcd"></a>L659–667 | 函数 | `toggleBalancePopover(forceOpen)` | 打开或关闭余额详情浮层 `#balancePopover`：`forceOpen` 为布尔值时按其值，否则按浮层当前是否带 `hidden` 类取反；同时切换 `#balanceButton` 的 `open` 类和 `aria-expanded`。`#balanceButton` 的点击监听不带参数调用它。 | ← [`closeBalancePopover`](#u-6ed197b1e1) [`initEvents`](#u-b0bca151d1) |
-| <a id="u-6ed197b1e1"></a>L669–671 | 函数 | `closeBalancePopover()` | 等价于 `toggleBalancePopover(false)`。在点击 `#balanceWrap` 之外、按 Esc、`showGame`、`showEntry`、`openDrawConfirm` 时被调用以收起余额浮层。 | → [`toggleBalancePopover`](#u-a01b5fabcd)<br>← [`showGame`](#u-7645e3c7f0) [`showEntry`](#u-bbbb1bc7ff) [`openDrawConfirm`](#u-0624015be4) [`initEvents`](#u-b0bca151d1) [`closeTopLayer`](#u-7ab0cf19a9) |
-| <a id="u-e89c24d99a"></a>L673–684 | 函数 | `renderHeader()` | 用 `S.state` 刷新余额和「我的」页的账户信息：`#balance`（紧凑）与 `#balanceExact`（精确）余额，`#meName` 显示名，`#meAvatar` 头像，`#playerLine` 写玩家编号和绑定状态。已注册时隐藏 `#bindButton` 和 `#deleteGuestButton`。`S.state` 为空时不做事；各处状态更新后都会调用。 | → [`formatCompactAmount`](#u-181ac0b9dc) [`formatExactAmount`](#u-dc73250c4b) [`ownerLabel`](#u-5ca833e84b) [`avatarElement`](#u-03d8ab0c66) [`avatarGlyph`](#u-938e5b4b81)<br>← [`onSaved`](#u-e5be0d1415) [`setBalance`](#u-20deb7ce04) [`render`](#u-ef892d04df) [`showGame`](#u-7645e3c7f0) [`refreshState`](#u-f36f7f6781) [`performDraw`](#u-ef948df574) …+3 |
-| <a id="u-5ca833e84b"></a>L687–690 | 函数 | `ownerLabel()` | 自己对外显示的名字：昵称，没有则是 `PASS-` 加编号末 4 位，与服务器的 `ownerLabel` 一致。 | ← [`renderHeader`](#u-e89c24d99a) [`renderCodexShowcase`](#u-a9259abc26) |
-| <a id="u-938e5b4b81"></a>L691 | 函数 | `avatarGlyph()` | 没上传头像时显示的字：昵称的第一个字，没有昵称用「缘」。 | ← [`renderHeader`](#u-e89c24d99a) [`openProfileModal`](#u-29748deb93) |
-| <a id="u-29748deb93"></a>L693–704 | 函数 | `openProfileModal()` | 打开「编辑资料」弹窗（`openProfileEditor`），由「我的」页的头像一行触发；没有存档时不做事。 | → [`openProfileEditor`](#u-1b1f7e4b0e) [`avatarGlyph`](#u-938e5b4b81)<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-e5be0d1415"></a>L697–702 | 函数 | ↳ `onSaved(profile)` | 资料保存成功后把新资料写回 `S.state.profile`，重绘头部和当前视图并提示。 | → [`renderHeader`](#u-e89c24d99a) [`renderActiveView`](#u-6d15a21ec7) [`showToast`](#u-75521c433c) |
-| <a id="u-20deb7ce04"></a>L706–710 | 函数 | `setBalance(balance)` | 只更新余额的入口：写入 `S.state.balance` 并重绘头部；股市和首页卡片在余额变化时调用，未登录时忽略。 | → [`renderHeader`](#u-e89c24d99a) |
-| <a id="u-9592da7cee"></a>L712–717 | 函数 | `codexProgress()` | 返回图鉴进度 `{ unlocked, total }`：已点亮款数和总款数，资料没加载时总数按 1062 算。首页和「我的」共用。 | ← [`renderMeView`](#u-f80637a13e) |
-| <a id="u-f80637a13e"></a>L719–731 | 函数 | `renderMeView()` | 渲染「我的」页的数字：缘元、累计抽取、图鉴进度百分比，以及仓库张数、图鉴点亮数和自动售卖开关状态。未登录时不渲染；账号信息由 `renderHeader` 负责。 | → [`codexProgress`](#u-9592da7cee) [`formatCompactAmount`](#u-181ac0b9dc) [`ownedInstances`](#u-953e898f31)<br>← [`render`](#u-ef892d04df) [`renderActiveView`](#u-6d15a21ec7) |
-| <a id="u-221735a3a2"></a>L727 | 回调 | ↳ `[ ['缘元', formatCompactAmount(S.state.balance)], ['累计抽取', Nu…([label, value])` | （内联小回调） |  |
-| <a id="u-7eafef08b8"></a>L734–742 | 函数 | `recentCards(limit)` | 取仓库里最近得到的若干张通行证（按 `instance_id` 倒序），返回编号、名称、品质类名 `tier`（`tierClass`）和卡面 HTML，供首页「最近抽到」使用。 | → [`ownedInstances`](#u-953e898f31) [`displayName`](#u-bc7d98d07a) [`tierClass`](#u-4ea3ec30db) [`cardFaceHtml`](#u-572a529176) |
-| <a id="u-754ff67b1c"></a>L736 | 回调 | ↳ `[...ownedInstances()] .sort(fn) callback(a, b)` | （内联小回调） |  |
-| <a id="u-397d0271b3"></a>L738–741 | 回调 | ↳ `[...ownedInstances()] .sort((a, b) => Number(b.instance_id …(item)` | 把一件藏品转成首页卡片数据：编号、名称、品质类名（品质优先用藏品自身的，棱彩版另加 `prism`）和卡面 HTML。 |  |
-| <a id="u-a0c4c0dd9b"></a>L744–756 | 函数 | `renderPoolBar()` | 渲染卡池切换按钮到 `#poolList`：固定的混盒池（`data-series="0"`，文字 `MIX`，带 `mix` 类）加 `S.state.featured` 中每期一个 `button.draw-pool`（文字 `#N`，底色 `--coat` 取自 `coatOf`），当前 `S.selectedSeries` 的按钮带 `aria-selected="true"` 并滚动到可见处。若已选的期号不再出现在 `featured`（每日轮换后）则先把 `S.selectedSeries` 重置为 0；末尾调用 `updateRotationCountdown()`。 | → [`esc`](#u-f9bf37d13e) [`coatOf`](#u-d8d126a0b1) [`poolInfo`](#u-64030ecb99) [`poolName`](#u-e35b29381c) [`updateRotationCountdown`](#u-4434e4905f)<br>← [`renderDrawView`](#u-1d8baf0d6c) |
-| <a id="u-c7031a6f69"></a>L749–753 | 回调 | ↳ `[0, ...featured].map(fn) callback(number)` | 生成一个卡池按钮 `button.draw-pool`：混盒池加 `mix` 类、显示 `MIX`，期数池显示 `#N` 并把盒子颜色写进 `--coat`；用 `aria-selected` 标出当前池，`aria-label` 用 `poolName`，点击由 `#poolList` 的委托按 `data-series` 处理。 |  |
-| <a id="u-ded7f44711"></a>L758–763 | 函数 | `poolNumbers()` | 返回当前可选的卡池编号数组 `[0, ...featured]`：0 代表混盒池，其后是 `S.state.featured` 里转成整数的期号。`selectPool` 用它校验入参是否合法。 | ← [`selectPool`](#u-b3bafe4721) |
-| <a id="u-969701c44e"></a>L760 | 回调 | ↳ `S.state.featured.map(Number).filter(fn) callback(n)` | （内联小回调） |  |
-| <a id="u-b3bafe4721"></a>L765–774 | 函数 | `selectPool(series)` | 切换当前卡池：`S.busy` 为真、`S.state` 为空或编号不在 `poolNumbers()` 中时忽略；否则写 `S.selectedSeries`，清空 `S.lastResults`、`S.lastCost` 并把 `S.resultsOpen` 置假（收起上一次结果），然后 `renderDrawView()`。由 `#poolList` 上对 `button[data-series]` 的点击委托调用。 | → [`poolNumbers`](#u-ded7f44711) [`renderDrawView`](#u-1d8baf0d6c)<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-980ec31b43"></a>L776–811 | 函数 | `showcaseCards()` | 挑出抽卡页主视觉要展示的最多 6 张卡：先把 `S.catalog.cards` 按 `card.id` 去重并保留 `stage` 最高的形态；当前选的是期数池时优先放该池的卡（`getPoolCards`），再按常量 `SHOWCASE_CARD_IDS` 的顺序补齐，仍不足 6 张则用目录里剩余的卡补满。 | → [`getPoolCards`](#u-2e8e6d49e1)<br>← [`renderDrawShowcase`](#u-a7cecee580) |
-| <a id="u-a7cecee580"></a>L813–827 | 函数 | `renderDrawShowcase()` | 渲染抽卡页主视觉区：`#drawTitle` 写卡池名，`#drawLede` 写本期干员名单（混盒池写总期数与「每盒随机 1 款」），`#drawRoster` / `#drawRosterLit` 写本池款数和已点亮数（按 `S.state.unlocked` 统计），并同步 `#drawCodexBtn` 的 `aria-label`；把 `showcaseCards()` 的最多 6 张卡面（外层类名来自 `tierClass`）写入 `#drawShowcase`。当前视图是抽卡页时再调 `drawStage.show(pool)` 切换待机盒子。 | → [`poolInfo`](#u-64030ecb99) [`getPoolCards`](#u-2e8e6d49e1) [`showcaseCards`](#u-980ec31b43) [`esc`](#u-f9bf37d13e) [`tierClass`](#u-4ea3ec30db) [`cardFaceHtml`](#u-572a529176)<br>← [`renderDrawView`](#u-1d8baf0d6c) |
-| <a id="u-d68cc696d8"></a>L817 | 回调 | ↳ `getPoolCards(S.selectedSeries).filter(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-56e8b43f8a"></a>L820 | 回调 | ↳ `pool.operators.map(fn) callback(operator)` | （内联小回调） |  |
-| <a id="u-7cff738d81"></a>L825 | 回调 | ↳ `showcaseCards().map(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-5b40d49e3b"></a>L829–847 | 函数 | `renderActions()` | 按余额 `S.state.balance`、单价 `costFor()`、混盒池剩余次数 `mixedLeft()`（期数池视为无限）和 `S.busy` 刷新抽卡操作区：`#singleBtn` / `#tenBtn` / `#manyBtn`（1 / 10 / 100 抽）里 `b` 的总价，钱或次数不够时加 `lack` 类把价格标红，但按钮仍可点（点了由 `openDrawConfirm` 说明差多少），只有 `S.busy` 时禁用；另外更新 `#autoSellBtn` 的文案「自动售卖 开/关」、`aria-pressed`（取 `S.state.auto_sell_cfg.enabled`）和禁用态，以及 `#oddsBtn` 的禁用态。除 `renderDrawView` 外，`performDraw` 在置忙和结束时也单独调用它。 | → [`costFor`](#u-953a0dd033) [`mixedLeft`](#u-dad14befc5)<br>← [`renderDrawView`](#u-1d8baf0d6c) [`performDraw`](#u-ef948df574) |
-| <a id="u-2e96995f24"></a>L850–860 | 函数 | `passTile(card, item, { key, attrs, fresh = false, sold = 0, lazy = true })` | 一张通行证格子的模板 `article.pass-tile`，抽卡结果和仓库共用：带 `tierClass` 给出的品质类 `r-*`（棱彩版另有 `prism`）、可聚焦的按钮语义和调用方给的 `attrs`（如 `data-result-index`、`data-instance-id`）。内容是完整卡面、`fresh` 时的「新」标、特殊款式的款式名角标 `.tile-finish`、`sold` 大于 0 时的「已回收 +金额」、名称、星级、磨损等级与四位钢印号；`lazy` 决定卡图是否懒加载。 | → [`displayName`](#u-bc7d98d07a) [`finishOf`](#u-32864b3f78) [`passSeed`](#u-5224422c24) [`esc`](#u-f9bf37d13e) [`tierClass`](#u-4ea3ec30db) [`cardFaceHtml`](#u-572a529176) …+3<br>← [`renderResults`](#u-58b8104ae7) [`renderInventoryView`](#u-df8e27ef2b) |
-| <a id="u-58b8104ae7"></a>L862–887 | 函数 | `renderResults()` | 渲染抽卡结果面板 `#drawResultsPanel`：`S.lastResults` 为空或 `S.resultsOpen` 为假时加 `hidden`（结果为空时还清空 `#resultSummary` 和 `#results`）并返回；否则显示面板，在 `#resultSummary` 写汇总（`抽取 N 次 · 消耗 {S.lastCost} 缘元`，有则追加 `新点亮 X 款`、`自动售卖 Y 张 +金额`），并把每条结果用 `passTile` 画成格子写入 `#results`（前 12 张立即加载图片，其余懒加载）。 | → [`passTile`](#u-2e96995f24)<br>← [`renderDrawView`](#u-1d8baf0d6c) |
-| <a id="u-3dd42f9140"></a>L873 | 回调 | ↳ `results.filter(fn) callback(r)` | （内联小回调） |  |
-| <a id="u-c96eb39701"></a>L874 | 回调 | ↳ `sold.reduce(fn) callback(sum, r)` | （内联小回调） |  |
-| <a id="u-2941f0c1be"></a>L875 | 回调 | ↳ `results.filter(fn) callback(r)` | （内联小回调） |  |
-| <a id="u-c2d208531f"></a>L884–886 | 回调 | ↳ `results.map(fn) callback(result, index)` | 把单条抽卡结果交给 `passTile` 画成格子，带 `data-result-index` 供点击委托用；新点亮的有「新」标，自动卖掉的显示回收金额，前 12 张立即加载图片，其余懒加载。 |  |
-| <a id="u-1d8baf0d6c"></a>L889–894 | 函数 | `renderDrawView()` | 抽卡视图的总渲染入口：依次调用 `renderPoolBar`（末尾会更新轮换倒计时）、`renderDrawShowcase`、`renderActions`、`renderResults`。被 `renderActiveView`（默认分支）、`selectPool` 和 `performDraw` 的失败分支调用。 | → [`renderPoolBar`](#u-a0c4c0dd9b) [`renderDrawShowcase`](#u-a7cecee580) [`renderActions`](#u-5b40d49e3b) [`renderResults`](#u-58b8104ae7)<br>← [`selectPool`](#u-b3bafe4721) [`renderActiveView`](#u-6d15a21ec7) [`performDraw`](#u-ef948df574) |
-| <a id="u-df8e27ef2b"></a>L896–915 | 函数 | `renderInventoryView()` | 渲染仓库视图：`#inventorySummary` 写 `已点亮 {unlocked 数} / {目录总数，缺省 1062} · 持有 N 张`；`S.state.instances` 为空时 `#inventoryList` 显示空态提示，否则按稀有度降序、`instance_id` 降序排序后用 `passTile` 输出格子。`S.view === 'inventory'` 时由 `renderActiveView` 调用。 | → [`rankOf`](#u-51b91523a2) [`passTile`](#u-2e96995f24) [`esc`](#u-f9bf37d13e)<br>← [`renderActiveView`](#u-6d15a21ec7) |
-| <a id="u-5c0548cf1c"></a>L906–913 | 回调 | ↳ `[...instances].sort(fn) callback(a, b)` | 仓库列表的排序比较器：星级（`rankOf`）高者在前（`S.cardMap` 查不到的卡按最低档算），同稀有度时 `instance_id` 大（较新获得）者在前。与展示位排序不同，这里不看磨损。 |  |
-| <a id="u-00ce0772c8"></a>L914 | 回调 | ↳ `sorted.map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-94f9affa74"></a>L917–926 | 函数 | `buildCollectionSelect()` | 一次性构建图鉴的来源下拉框 `#collectionIssue`：`全部来源`（值 `0`）加按期号升序排列的各期选项；若 `S.collectionIssue` 不在选项中则重置为 `'0'`，并把下拉框的值同步为它。完成后置 `S.collectionSelectBuilt = true`，之后再调用直接返回；目录未加载时也返回。由 `renderCollectionView` 调用。 | → [`pad`](#u-d142bc2398)<br>← [`renderCollectionView`](#u-12a566fc92) |
-| <a id="u-e368cbeea4"></a>L919 | 回调 | ↳ `[...(S.catalog.issues \|\| [])].sort(fn) callback(a, b)` | （内联小回调） |  |
-| <a id="u-0439c2785e"></a>L920–922 | 回调 | ↳ `issues.map(fn) callback(issue)` | 为每一期生成一个 `<option value="{issue.number}">`，文案为 `源文件 {两位补零期号} · 第 N 期`。 |  |
-| <a id="u-2c08c3e53b"></a>L923 | 回调 | ↳ `[...refs.collectionIssue.options].some(fn) callback(option)` | （内联小回调） |  |
-| <a id="u-3df4f408e8"></a>L928–932 | 函数 | `selectedShowcase()` | 返回当前生效的展示位 `{ item, custom }`：有自定义展示实例（`latestShowcaseSlot()`）时 `custom: true`；否则 `item` 取 `bestInstanceFor()`（仓库为空时为 `null`），`custom: false`。被 `renderCodexShowcase`、`openShowcasePicker`、`openShowcaseViewer` 使用。 | → [`latestShowcaseSlot`](#u-add5cb8478) [`bestInstanceFor`](#u-9af495c580)<br>← [`renderCodexShowcase`](#u-a9259abc26) [`openShowcasePicker`](#u-0984ef0dcc) [`openShowcaseViewer`](#u-8572684be4) |
-| <a id="u-254a4c58c1"></a>L934–936 | 函数 | `showcaseCardFor(item)` | 用实例的 `item.key` 在 `S.cardMap` 查出对应的卡片定义；`item` 为空或目录里没有这张卡时返回 `null`。 | ← [`renderCodexShowcase`](#u-a9259abc26) [`openShowcaseViewer`](#u-8572684be4) |
-| <a id="u-a9259abc26"></a>L938–970 | 函数 | `renderCodexShowcase()` | 渲染图鉴页顶部的「我的展示」面板到 `#collectionShowcase`：没有可展示的实例或卡片时输出空态和 `去抽通行证` 按钮（`data-showcase-action="draw"`）；否则左边是卡面缩略图（点开 3D），右边是来源（自选或成色最好）、卡名、星级与款式、磨损等级与百分比、钢印号，按钮有「换一张」「复制链接」和自选时的「恢复自动」，最下面是展示名（`ownerLabel()`）。面板带 `tierClass` 给出的品质类，决定光晕颜色。 | → [`selectedShowcase`](#u-3df4f408e8) [`showcaseCardFor`](#u-254a4c58c1) [`displayName`](#u-bc7d98d07a) [`toneOf`](#u-540abeec03) [`finishOf`](#u-32864b3f78) [`passSeed`](#u-5224422c24) …+7<br>← [`renderCollectionView`](#u-12a566fc92) |
-| <a id="u-3437287834"></a>L972–985 | 函数 | `showcaseOptionMarkup(item, currentId)` | 生成展示选择器中的一行 `button.showcase-option`（`data-showcase-instance` 为实例 id）：卡面图、名称、`星级 · #序列号 · 磨损 raw / percent`，与 `currentId` 相同的一项加 `active` 并标 `当前展示`，其余标 `选择`。卡片定义查不到时返回空串。 | → [`wearParts`](#u-14fed82ce2) [`esc`](#u-f9bf37d13e) [`cardFaceHtml`](#u-572a529176) [`displayName`](#u-bc7d98d07a) [`pad`](#u-d142bc2398)<br>← [`openShowcasePicker`](#u-0984ef0dcc) |
-| <a id="u-0984ef0dcc"></a>L987–1012 | 函数 | `openShowcasePicker()` | 打开「自定义展示」模态框（`openModal`）：把持有实例按磨损升序、稀有度降序排好，用 `showcaseOptionMarkup` 列出；仓库为空时只弹 `showToast('仓库里还没有可以展示的通行证。', 'error')`。渲染后给 `#showcaseAutoBtn`（恢复自动）绑定 `saveShowcase(null)`，给每个 `[data-showcase-instance]` 按钮绑定 `saveShowcase(实例id)`。由展示面板的 `pick` 按钮触发。 | → [`ownedInstances`](#u-953e898f31) [`rankOf`](#u-51b91523a2) [`showToast`](#u-75521c433c) [`selectedShowcase`](#u-3df4f408e8) [`openModal`](#u-c15232ca4f) [`showcaseOptionMarkup`](#u-3437287834) …+1<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-a0a61cac5f"></a>L988–995 | 回调 | ↳ `[...ownedInstances()].sort(fn) callback(a, b)` | 展示选择器的排序比较器：`wear_float` 小者在前，相同再按卡片星级（`rankOf`）降序（`S.cardMap` 查不到的卡按最低档算）。比 `bestInstanceFor` 的比较器少了 `instance_id` 这一级，磨损与稀有度都相同时保持 `ownedInstances()` 的原有顺序，所以并列时列表首项不一定是 `bestInstanceFor()` 选出的那一张。 |  |
-| <a id="u-706f38777d"></a>L1006 | 回调 | ↳ `items.map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-f28e21f83f"></a>L1008 | 回调 | ↳ `refs.modalBody.querySelector('#showcaseAutoBtn')?.addEventL…()` | （内联小回调） |  |
-| <a id="u-d3a9ff88f2"></a>L1009–1011 | 回调 | ↳ `refs.modalBody.querySelectorAll('[data-showcase-instance]')…(button)` | 给模态框里每个选项按钮绑定点击：把 `button.dataset.showcaseInstance` 转成数字后调用 `saveShowcase`。 |  |
-| <a id="u-219b6fa50c"></a>L1010 | 回调 | 　↳ `button.addEventListener('click') callback()` | （内联小回调） |  |
-| <a id="u-8de2899d7a"></a>L1014–1023 | 函数 | `async saveShowcase(instanceId)` | 保存展示位：通过 `api('showcase', { instance_id })` 调 `POST ./api/showcase`，`instanceId` 为 `null` 表示恢复自动（成色最佳）。成功后 `closeModal()`、`await refreshState()` 重拉状态并重绘，再 toast `展示已自定义。` 或 `已恢复自动展示成色最好的通行证。`；失败交给 `handleApiError`（401 回到登录入口，服务端另有 400 参数错误、404 实例不存在等，以错误 toast 显示）。 | → [`api`](#u-ae78fde3ef) [`closeModal`](#u-f354bf2434) [`refreshState`](#u-f36f7f6781) [`showToast`](#u-75521c433c) [`handleApiError`](#u-3bec46e394)<br>← [`openShowcasePicker`](#u-0984ef0dcc) [`initEvents`](#u-b0bca151d1) |
-| <a id="u-e03dabd05e"></a>L1025–1032 | 函数 | `async copyShowcaseLink()` | 复制公开展示链接：以当前页面地址为基准解析 `./showcase.html`，清空原有查询串后加 `u={S.state.player}`，用 `copyText` 复制，成功或失败都用 toast 告知；没有 `S.state.player` 时直接返回。 | → [`copyText`](#u-7a8eabff69) [`showToast`](#u-75521c433c)<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-8572684be4"></a>L1034–1043 | 函数 | `openShowcaseViewer()` | 打开「我的公开展示」那张通行证的 3D 查看器：用 `selectedShowcase()` 取当前展示实例（自定义展示位，否则仓库里成色最好的一张），`showcaseCardFor` 取卡牌后调用 `openItemViewer(card, item, { owned: true, boxLabel: '公开展示位', … })`；没有实例或卡牌时直接返回。由图鉴页 `#collectionShowcase` 上 `data-showcase-action` 为 `view` 的点击委托触发。 | → [`selectedShowcase`](#u-3df4f408e8) [`showcaseCardFor`](#u-254a4c58c1) [`openItemViewer`](#u-24476dec06)<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-f08d624829"></a>L1045–1053 | 函数 | `openCodexFormViewer(cardKey)` | 图鉴里点某个形态时打开 3D 查看器：按 `cardKey` 从 `S.cardMap` 取卡，用 `bestInstanceFor([card.key])` 找仓库中该款磨损最低的实例；有实例则以 `owned: true`、`boxLabel: '仓库持有'` 打开，没有则 `item` 为 `null`、以 `'图鉴预览'` 预览。由 `#collectionGrid` 上 `.dex-form` 的点击委托（`initEvents`）调用。 | → [`bestInstanceFor`](#u-9af495c580) [`openItemViewer`](#u-24476dec06)<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-12a566fc92"></a>L1055–1107 | 函数 | `renderCollectionView()` | 渲染图鉴视图：先 `buildCollectionSelect()`、`renderCodexShowcase()`，再按 `S.collectionIssue`（`0` 表示全部期数并按 `number` 升序，否则只取 `S.issueMap` 中那一期）生成各期的 `<details class="dex-source">`，写入 `refs.collectionGrid.innerHTML`，并把「已点亮 x / total · 共 n 组 / m 张」写入 `refs.collectionSummary`。`S.state` 或 `S.catalog` 为空时不渲染，`total` 取不到卡表时回退为 1062，期数不存在时显示「没有找到这个源文件。」；被 `renderActiveView` 和 `#collectionIssue` 的 `change` 事件调用。 | → [`buildCollectionSelect`](#u-94f9affa74) [`renderCodexShowcase`](#u-a9259abc26) [`getPoolCards`](#u-2e8e6d49e1) [`displayName`](#u-bc7d98d07a) [`esc`](#u-f9bf37d13e) [`cardFaceHtml`](#u-572a529176) …+1<br>← [`renderActiveView`](#u-6d15a21ec7) [`initEvents`](#u-b0bca151d1) |
-| <a id="u-d1b5c74833"></a>L1063 | 回调 | ↳ `[...(S.catalog.issues \|\| [])].sort(fn) callback(a, b)` | （内联小回调） |  |
-| <a id="u-96d909f2f6"></a>L1067–1104 | 回调 | ↳ `issueList.map(fn) callback(issue)` | 处理单期：`getPoolCards(Number(issue.number))` 取该期卡牌，按 `card.id`（同一干员）分组并保持出现顺序，同时累加外层的 `groupCount`/`cardCount`。返回一个默认展开的 `<details class="dex-source" open data-source>`，摘要为「源文件 NN · 第 N 期」和「x 位干员 · y 张」；该期没有卡时返回空串。 |  |
-| <a id="u-909cbe8bbc"></a>L1083–1096 | 回调 | 　↳ `groups.map(fn) callback(group)` | 把一个干员分组渲染成 `<article class="dex-pair">`：头部是干员名 `group.title` 和「单/双/三/四形态」（按张数），下方 `.dex-forms` 放各形态按钮，每行两个。 |  |
-| <a id="u-2aa22aba34"></a>L1084–1091 | 回调 | 　　↳ `group.cards.map(fn) callback(card)` | 为单张卡生成 `<button class="dex-form" data-card-key>`：卡的 `key` 不在 `unlocked` 集合时加 `locked` 类并显示「未点亮」，否则「已点亮」；内含 `cardFaceHtml(card, true)` 懒加载卡面和星级（`TIER_NAME`）。 |  |
-| <a id="u-6f405ac323"></a>L1109–1113 | 函数 | `noticeKindClass(kind)` | 把公告类型文字映射成 CSS 类后缀：`'更新'` → `update`，`'活动'` → `activity`，其余（含 `'公告'`）→ `announce`；用于拼出 `notice-tag kind-*` 类名。 | ← [`openNoticeMore`](#u-a22c0671d0) [`renderGuideView`](#u-930ae2b001) |
-| <a id="u-f78a65495b"></a>L1115–1119 | 函数 | `openGuideInfo(title, detail)` | 用 `openModal` 弹出一条引导页说明：`detail` 先经 `esc` 转义再把 `\n` 换成 `<br>` 放进 `.modal-note`，并给 `#guideInfoClose`（「知道了」）绑定 `closeModal`。被轮播 CTA、公告行、活动卡三处点击委托调用。 | → [`esc`](#u-f9bf37d13e) [`openModal`](#u-c15232ca4f)<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-adfe1a8988"></a>L1122–1163 | 函数 | `async openWelfare()` | 打开签到与低保弹窗：先请求 `welfare` 取状态，再渲染两行领取按钮，领取成功后刷新首页的签到按钮，在「我的」页时一并更新数字；请求失败交给 `handleApiError`。 | → [`render`](#u-ef892d04df) [`api`](#u-ae78fde3ef) [`handleApiError`](#u-3bec46e394)<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-ef892d04df"></a>L1123–1157 | 函数 | ↳ `render(status)` | `openWelfare` 内的渲染函数：按服务器状态生成弹窗内容和按钮可用性，有签到加成时显示「额外加送」的数额，并绑定领取点击；领取成功后用新状态重新渲染。 | → [`openModal`](#u-c15232ca4f) [`api`](#u-ae78fde3ef) [`renderHeader`](#u-e89c24d99a) [`showToast`](#u-75521c433c) [`renderMeView`](#u-f80637a13e) [`handleApiError`](#u-3bec46e394)<br>← [`openWelfare`](#u-adfe1a8988) |
-| <a id="u-08fe55338a"></a>L1138–1155 | 回调 | 　↳ `async button.addEventListener('click') callback()` | 领取按钮的点击回调：请求 `welfare_checkin` 或 `welfare_relief`，成功后更新余额、提示并重绘弹窗，再同步首页签到按钮和「我的」页数字；401 交给 `handleApiError`，其他错误提示后恢复按钮。 |  |
-| <a id="u-e4265b9505"></a>L1165–1168 | 函数 | `openGuideMore(title, rowsHtml)` | 通用的「更多」列表弹窗：把调用方已拼好并转义的 `rowsHtml` 包进 `.guide-more-list`，加上 `#guideMoreClose` 关闭按钮后 `openModal(title, …)`。只被 `openNoticeMore` 和 `openEventMore` 使用。 | → [`openModal`](#u-c15232ca4f)<br>← [`openNoticeMore`](#u-a22c0671d0) [`openEventMore`](#u-eddea975e5) |
-| <a id="u-a22c0671d0"></a>L1170–1182 | 函数 | `openNoticeMore()` | 把常量 `GUIDE_NOTICES` 的全部公告渲染成 `.guide-more-item` 列表，以标题「系统公告」调用 `openGuideMore`；绑定在首页 `#noticeMore` 按钮的点击上。 | → [`noticeKindClass`](#u-6f405ac323) [`esc`](#u-f9bf37d13e) [`openGuideMore`](#u-e4265b9505) |
-| <a id="u-035335e25d"></a>L1171–1180 | 回调 | ↳ `GUIDE_NOTICES.map(fn) callback(notice)` | 生成单条公告的完整条目 HTML：类型标签（`notice-tag kind-${noticeKindClass(notice.kind)}`）、标题、日期以及 `notice.detail` 正文，所有字段都经 `esc` 转义。 |  |
-| <a id="u-eddea975e5"></a>L1184–1196 | 函数 | `openEventMore()` | 把常量 `GUIDE_EVENTS` 的全部活动渲染成列表，以标题「活动」调用 `openGuideMore`；绑定在首页 `#eventMore` 按钮的点击上。 | → [`esc`](#u-f9bf37d13e) [`openGuideMore`](#u-e4265b9505) |
-| <a id="u-f16ab9c4cd"></a>L1185–1194 | 回调 | ↳ `GUIDE_EVENTS.map(fn) callback(event)` | 生成单个活动的条目 HTML：`event.badge` 徽标、标题，以及 `event.period`、`event.detail` 两段文字，均经 `esc` 转义。 |  |
-| <a id="u-c07b7b76f4"></a>L1198–1211 | 函数 | `showGuideSlide(index)` | 把首页轮播切到第 `index` 张：对 `GUIDE_SLIDES.length` 做正取模（负数和越界都循环）后写入 `S.guideSlide`，设置 `refs.guideTrack` 的 `translateX(-N*100%)`、`refs.guideCounter` 文本「n / 总数」，并同步圆点状态。被 `renderGuideView`、拖拽结束的 `endGuideDrag` 以及 5500ms 自动轮播定时器调用。 | ← [`renderGuideView`](#u-930ae2b001) [`initEvents`](#u-b0bca151d1) [`endGuideDrag`](#u-f649820088) |
-| <a id="u-3191d82d9a"></a>L1205–1209 | 回调 | ↳ `[...refs.guideDots.querySelectorAll('.guide-dot')].forEach(…(dot, dotIndex)` | 遍历 `.guide-dot`：下标等于 `S.guideSlide` 的那个加 `active` 类并把 `aria-current` 设为 `true`，其余移除并设为 `false`。 |  |
-| <a id="u-930ae2b001"></a>L1213–1249 | 函数 | `renderGuideView()` | 渲染引导（首页）视图：用前端静态常量 `GUIDE_SLIDES`/`GUIDE_NOTICES`/`GUIDE_EVENTS` 重写 `refs.guideTrack`、`refs.guideDots`、`refs.noticeList`、`refs.eventList` 的 `innerHTML`，最后 `showGuideSlide(S.guideSlide)` 恢复当前张。不请求任何接口；`S.state` 为空直接返回。 | → [`esc`](#u-f9bf37d13e) [`noticeKindClass`](#u-6f405ac323) [`showGuideSlide`](#u-c07b7b76f4)<br>← [`renderActiveView`](#u-6d15a21ec7) |
-| <a id="u-8da1e2f1f1"></a>L1216–1226 | 回调 | ↳ `GUIDE_SLIDES.map(fn) callback(slide, index)` | 生成一张轮播 `<article class="guide-slide">`：徽标、标题、描述、带 `data-slide-index` 的 CTA 按钮（`.guide-slide-btn`）和右侧的装饰印刷图案 `.guide-slide-print`（内联 SVG）。按钮点击由 `refs.guideTrack` 的委托处理：`slide.action` 为 `'draw'` 或 `'market'` 时跳到对应视图，否则 `openGuideInfo`。 |  |
-| <a id="u-92762640bc"></a>L1228–1230 | 回调 | ↳ `GUIDE_SLIDES.map(fn) callback(_, index)` | 为每张轮播生成一个 `<span class="guide-dot" data-guide-dot>` 指示点；带 `aria-hidden`，只做展示，不可点击。 |  |
-| <a id="u-e84af29978"></a>L1232–1238 | 回调 | ↳ `GUIDE_NOTICES.map(fn) callback(notice, index)` | 生成公告列表的一行 `<button class="notice-row" data-notice-index>`：类型标签、标题、日期。点击由 `refs.noticeList` 的委托按下标取 `GUIDE_NOTICES` 并打开 `openGuideInfo`。 |  |
-| <a id="u-4bc3244145"></a>L1240–1246 | 回调 | ↳ `GUIDE_EVENTS.map(fn) callback(event, index)` | 生成一张活动卡 `<button class="event-card" data-event-index>`：徽标、标题、活动期 `event.period`。点击由 `refs.eventList` 的委托按下标取 `GUIDE_EVENTS` 并打开 `openGuideInfo`。 |  |
-| <a id="u-6d15a21ec7"></a>L1251–1262 | 函数 | `renderActiveView()` | 按 `S.view` 分派到对应视图的渲染函数：`'market'` → `marketView.show()`，`'farm'` → `farmView.show()`，`'guide'` → `renderGuideView` 加 `homeView.show()`，`'me'` → `renderMeView`，`'inventory'` → `renderInventoryView`，`'collection'` → `renderCollectionView`，其余（即 `'draw'`）→ `renderDrawView`；`S.state` 为空不渲染。在 `setView`、`refreshState` 以及抽卡、保存自动售卖、绑定账号成功后被调用。 | → [`renderGuideView`](#u-930ae2b001) [`renderMeView`](#u-f80637a13e) [`renderInventoryView`](#u-df8e27ef2b) [`renderCollectionView`](#u-12a566fc92) [`renderDrawView`](#u-1d8baf0d6c)<br>← [`onSaved`](#u-e5be0d1415) [`paintView`](#u-100747231a) [`refreshState`](#u-f36f7f6781) [`performDraw`](#u-ef948df574) [`openAutoSellModal`](#u-f5ecec3a03) [`openBindModal`](#u-841fffe31e) …+1 |
-| <a id="u-f98eaaa20d"></a>L1265–1285 | 函数 | `setView(view, { after, quiet = false } = {})` | 切换主视图（`guide`/`draw`/`farm`/`market`/`me`/`inventory`/`collection`）：写 `S.view`，更新 `.tab-link` 的 `active` 与 `aria-current`（仓库和图鉴算在「我的」下）并移动导航滑块，再交给 `glide` 带过渡地执行 `paintView`；往右、往左、进二级页、回上级的方向由导航顺序决定。从普通视图进入仓库或图鉴时，把来源记入 `S.subReturnView` 供返回。`after` 在新页面画好后执行；`quiet` 为真或还在同一页时不做过渡。 | → [`tabOf`](#u-d21bd14b0a) [`swap`](#u-aca98de728) [`glide`](#u-e6cf71f419) [`orderOf`](#u-3b587da07f)<br>← [`showGame`](#u-7645e3c7f0) [`initEvents`](#u-b0bca151d1) [`handleBack`](#u-2be7f1aa8e) [`openMarket`](#u-352171342e) [`openView`](#u-99b42169f8) |
-| <a id="u-d21bd14b0a"></a>L1267 | 函数 | ↳ `tabOf(name)` | 页面属于导航栏的哪一项：仓库和图鉴归「我的」，其余就是自己。 | ← [`setView`](#u-f98eaaa20d) [`orderOf`](#u-3b587da07f) |
-| <a id="u-3b587da07f"></a>L1268 | 函数 | ↳ `orderOf(name)` | 页面在导航栏里的次序，用来判断过渡往哪边滑。 | → [`tabOf`](#u-d21bd14b0a)<br>← [`setView`](#u-f98eaaa20d) |
+| <a id="u-f9a6e702a2"></a>L14 | 函数 | `$(selector, root = document)` | `querySelector` 的简写：返回 `root`（默认 `document`）下第一个匹配 `selector` 的元素，找不到为 `null`。主要用于构建 `refs` DOM 缓存。 | ← [`refs`](#u-9aea5f5000) |
+| <a id="u-b10c43866d"></a>L16–28 | const | `DEFAULT_AUTO_SELL` 键：`enabled` `tiers` `protect_serial_lte` `protect_heavy` `keep_last` | 自动售卖规则的前端默认配置，仅在 `S.state.auto_sell_cfg` 缺失或其中某档 `tiers[tier]` 缺失时被 `openAutoSellModal` 用来回填表单。`keep_wear_lt` 是 0–1 的归一化磨损阈值（界面乘 5 显示）：2 星 0、3 星和 4 星 0.9、5 星和 6 星 0.7 且5 星、6 星两档默认不勾选；另含 `protect_serial_lte: 10`、`protect_heavy: false`、`keep_last: false`，总开关 `enabled` 默认 `false`。 |  |
+| <a id="u-affd96aa91"></a>L30–73 | const | `GUIDE_SLIDES` | 引导首页轮播的 6 张静态幻灯片（农庄/赛事/股市/活动/公告/通行证），字段为 `badge`、`title`、`desc`、`cta`，另带 `detail`（点按钮后经 `openGuideInfo` 弹窗展示的说明）或 `action`（`'draw'`、`'market'`，直接 `setView` 到对应视图）。`renderGuideView` 把它渲染进 `#guideTrack` 和 `#guideDots`，点击在 `initEvents` 中按 `data-slide-index` 分发。内容写死在前端，不来自接口。 |  |
+| <a id="u-d8a7c971da"></a>L75–124 | const | `GUIDE_NOTICES` | 引导页「系统公告」的静态数据，字段 `kind`（公告/更新/活动，决定 `kind-*` 样式类）、`title`、`date`、`detail`。`renderGuideView` 渲染到 `#noticeList`，点击某行用 `openGuideInfo` 弹出详情，`openNoticeMore` 用它生成全量公告弹窗。 |  |
+| <a id="u-5af180edc5"></a>L126–146 | const | `GUIDE_EVENTS` | 引导页「活动」卡片的 3 条静态数据，字段 `badge`、`title`、`period`、`detail` 和可选的 `action`。第一条「每日签到与低保」的 `action` 为 `welfare`，点击打开 `openWelfare`；冬日签到和幸运轮盘仍写明入口筹备中，没有后端功能。`renderGuideView` 渲染到 `#eventList`，`openEventMore` 的「活动」弹窗也读它。 |  |
+| <a id="u-cea528cbf7"></a>L148–155 | const | `SHOWCASE_CARD_IDS` | 抽卡页大图展示位的 6 个兜底干员 ID（`char_002_amiya`、`char_113_cqbw`、`char_400_weedy`、`char_010_chen`、`char_003_kalts`、`char_4247_oxi`）。`showcaseCards()` 先取当前精选期的卡，不足 6 张时按此列表补位（每个 ID 取 `stage` 最高的那张），仍不足再用图鉴中其余卡补齐。 |  |
+| <a id="u-dc7408e2dc"></a>L158 | const | `SUB_VIEWS` | 仓库和图鉴两个二级页：导航栏高亮「我的」，带返回按钮，`setView` 和 `handleBack` 据此判断返回到哪。 |  |
+| <a id="u-9aea5f5000"></a>L160–249 | const | `refs` 键：`boot` `entry` `game` `content` `authLoginTab` `authRegisterTab` `authForm` `authEmail` `authPassword` `authConfirmWrap` `authConfirm` `authError` … | 模块加载时一次性查询并缓存的 DOM 节点表，全文件的渲染和事件绑定都通过它访问页面元素。覆盖启动遮罩 `#boot`、登录区 `#entry`、`#auth*` 与登录页主题按钮 `#entryTheme`、顶栏余额、首页轮播/公告/活动、抽卡页（卡池标签 `#poolList`、标题与说明、待机盒子 `#drawBox`、本池卡面与点亮数、单抽/十连/百连按钮、概率/自动售卖/仓库入口、结果面板）、股市、仓库、图鉴和「我的」（`#meAvatar`、`#meName`、`#meStats`、`#bindButton`、`#themeToggle` 等）、抽卡确认框 `#drawConfirm*`、通用弹窗 `#modal*` 和 `#toast`。多数按 id 查找；`navLinks` 是导航栏全部 `.tab-link` 的数组，`content`、`guideCarousel`、`guideViewport` 按类名查找。 | → [`$`](#u-f9a6e702a2) |
+| <a id="u-106c58f43a"></a>L251–271 | const | `S` 键：`state` `catalog` `cardMap` `issueMap` `selectedSeries` `lastResults` `lastCost` `resultsOpen` `pendingDraw` `subReturnView` `busy` `view` … | 前端唯一的全局可变状态对象。`state` 是服务端下发的玩家状态快照（经 `applyServerState` 写入，`null` 表示未登录），`catalog`/`cardMap`/`issueMap` 是 `loadCatalog` 载入的卡池资料及其索引。其余为界面状态：`selectedSeries`（0 为混盒池）、`lastResults`/`lastCost`/`resultsOpen`（上次抽卡结果面板）、`pendingDraw`（待确认的 `{mode, count}`）、`busy`（请求进行中的锁）、`view`（`guide`/`draw`/`farm`/`market`/`me`/`inventory`/`collection`）、`subReturnView`（离开仓库或图鉴后回到的视图，默认 `me`）、`guideSlide`、`theme`（`dark`/`light`）、`authMode`（`login`/`register`）、`collectionIssue` 与 `collectionSelectBuilt`（图鉴来源筛选），以及 `serverClockOffset`（服务器与本地时钟差，秒）和 `rotationRefreshFor`（已触发过刷新的 `reset_at`）。 |  |
+| <a id="u-9691bc70b0"></a>L273 | let | `toastTimer` | `showToast` 自动隐藏定时器（3800ms）的句柄。再次弹提示时先 `clearTimeout` 它以重新计时，定时器触发后置回 `null`。 |  |
+| <a id="u-053a8e12c8"></a>L274 | let | `drawStage` | 抽卡页待机盒子的控制器（`show` / `hide`），由 `boot()` 用 `createDrawStage(refs.drawBox)` 创建；`renderDrawShowcase` 让它显示当前卡池的盒子，`setView` 离开抽卡页和 `performDraw` 播开盒动画前让它停下。 |  |
+| <a id="u-a1e55d8c82"></a>L275 | let | `themeWashTimer` | `animateThemeWash` 中主题切换扫光动画的定时器句柄：980ms 后移除 `#themeWash` 的 `active` 类；连续切换主题时先清掉旧定时器。 |  |
+| <a id="u-570e54716a"></a>L276 | let | `fullscreenPending` | `toggleFullscreen` 的防重入标志：等待 `requestFullscreen`/`exitFullscreen` 的 Promise 期间为 `true`，此时再点全屏按钮直接忽略，在 `finally` 中复位为 `false`。 |  |
+| <a id="u-4bf4be94a0"></a>L277 | let | `guideDrag` | 引导页轮播当前拖拽手势的状态，`null` 表示没有拖拽。在 `initEvents` 里 `refs.guideViewport`（`.guide-carousel-viewport`）的 `pointerdown` 处理器把它置为 `{id, startX, startY, dx, width, active}`，由 `pointermove`/`pointerup`/`pointercancel`/窗口 `blur` 处理器更新，并在 `endGuideDrag` 中清空；非空时 5500ms 的自动轮播会跳过本轮。 |  |
+| <a id="u-8994193f0b"></a>L278 | let | `guideAutoHoldUntil` | 轮播自动翻页的暂停截止时间（`Date.now()` 毫秒时间戳，初始 0）。用户完成一次有效拖拽后被设为当前时间加 6500ms，自动轮播的 `setInterval` 回调在此之前不翻页。 |  |
+| <a id="u-c3937aa2ab"></a>L280 | let | `marketView` | 股市页面控制器，`boot()` 里由 `createMarketView` 创建，`setView`、`showEntry`、`applyTheme` 等通过它启停、重置或重画。 |  |
+| <a id="u-7c5030da5e"></a>L281 | let | `homeView` | 首页卡片控制器，`boot` 里用 `createHomeView` 创建。 |  |
+| <a id="u-1edeb380d3"></a>L282 | let | `updater` | 在线更新控制器，`boot` 里用 `createUpdater` 创建。 |  |
+| <a id="u-eb0a81e605"></a>L283 | let | `moveTab` | 底部导航的滑块控制函数，`boot` 里由 `createTabGlide` 创建，`setView` 每次切换时把当前页的按钮传给它。 |  |
+| <a id="u-414ea2f332"></a>L285–289 | 函数 | `esc(value)` | HTML 转义工具：把值转成字符串（`null`/`undefined` 变空串）并转义 `&`、`<`、`>`、`"`、`'` 五个字符。拼进 `innerHTML` 模板的文本和属性值（卡名、公告、`cardFaceHtml` 的图片地址等）大多先经过它，但并非全部：`renderDrawShowcase` 里由 `card.id`、`card.stage` 拼出的展示图地址及其 `onerror` 兜底地址，以及期号 `issue.number`、下标等数值是不转义直接插入的。 | ← [`cardFaceHtml`](#u-e0c9769917) [`renderPoolBar`](#u-718c50b5f9) [`renderDrawShowcase`](#u-a61bb1bc87) [`passTile`](#u-ef2aaf27de) [`renderInventoryView`](#u-3234810b9f) [`renderCodexShowcase`](#u-57127f5d58) …+8 |
+| <a id="u-631a08fe68"></a>L286–288 | 回调 | ↳ `String(value ?? '').replace(/[&<>"']/g) callback(ch)` | `esc` 里 `replace` 的替换回调：用对象字面量查表，把匹配到的单个字符 `ch` 换成对应实体（`&amp;`、`&lt;`、`&gt;`、`&quot;`、`&#39;`）。 |  |
+| <a id="u-cf35d38d65"></a>L291–297 | 函数 | `applyServerState(next)` | 把服务端返回的玩家状态写入 `S.state`（空值写成 `null`），并在 `next.server_time`（Unix 秒）为正有限数时更新 `S.serverClockOffset = server_time - Date.now() / 1000`，供轮换倒计时校正本地时钟。`loadSession`、`refreshState`、`performDraw`、保存自动售卖规则、绑定账号、`maybeReloadAfterError` 等每次拿到新状态后都调用它；它本身不触发渲染。 | ← [`loadSession`](#u-0507ffc2cf) [`submitAuth`](#u-902e56f88e) [`refreshState`](#u-a938f6ba26) [`performDraw`](#u-88bcf033c5) [`openAutoSellModal`](#u-515411435b) [`openBindModal`](#u-40fa59d327) …+1 |
+| <a id="u-186e4c6cd0"></a>L299–304 | 函数 | `nextDailyResetFallback()` | 状态里没有有效 `reset_at` 时的兜底：用本地时钟按 UTC+8 计算下一个每日 04:00 的卡池轮换时刻，返回 Unix 秒。只被 `updateRotationCountdown` 调用。 | ← [`updateRotationCountdown`](#u-62f2486d6c) |
+| <a id="u-62f2486d6c"></a>L306–325 | 函数 | `updateRotationCountdown()` | 把 `#drawPoolNote`（`refs.drawPoolNote`）更新为距卡池轮换的剩余时间 `HH:MM:SS`，未登录时清空文本。目标时刻取 `S.state.reset_at`，无效则用 `nextDailyResetFallback()`，当前时间用 `S.serverClockOffset` 校正；倒计时归零且 `reset_at` 有效时调用一次 `refreshState()` 拉取新状态，并用 `S.rotationRefreshFor` 防止对同一 `reset_at` 重复刷新。由 `initEvents` 里每 1000ms 的 `setInterval` 以及 `renderPoolBar`、`renderDrawView` 调用。 | → [`nextDailyResetFallback`](#u-186e4c6cd0) [`refreshState`](#u-a938f6ba26)<br>← [`renderPoolBar`](#u-718c50b5f9) |
+| <a id="u-794706f230"></a>L323 | 回调 | ↳ `refreshState().catch(fn) callback()` | （内联小回调） |  |
+| <a id="u-c8e10da433"></a>L327–329 | 函数 | `pad(value, width)` | 把 `value` 转成字符串后在左侧补 `0` 到 `width` 位。用于显示钢印编号（4 位，如 `#0001`）和图鉴里的源文件编号（2 位）。 | ← [`passTile`](#u-ef2aaf27de) [`buildCollectionSelect`](#u-648bad4450) [`renderCodexShowcase`](#u-57127f5d58) [`showcaseOptionMarkup`](#u-7a88ca548a) [`renderCollectionView`](#u-51aa620f84) [`performDraw`](#u-88bcf033c5) …+1 |
+| <a id="u-dbbad3e36e"></a>L331–346 | 函数 | `requestId()` | 生成写操作用的幂等 `request_id`：优先 `crypto.randomUUID()`，不可用或抛错时取 16 个随机字节拼成 32 位十六进制串（没有 `getRandomValues` 则退回 `Math.random`）。目前随 `api('draw', …)` 和 `api('set_auto_sell', …)` 的请求体发送。 | ← [`performDraw`](#u-88bcf033c5) [`openAutoSellModal`](#u-515411435b) |
+| <a id="u-688f458992"></a>L345 | 回调 | ↳ `[...bytes].map(fn) callback(b)` | （内联小回调） |  |
+| <a id="u-0096e5ced8"></a>L348 | const | `DEVICE_STORAGE_KEY` | 设备 ID 在 `localStorage` 中的键名 `ark-device-id`，由 `ensureDeviceId` 读写。 |  |
+| <a id="u-1ac8b7b817"></a>L349 | const | `DEVICE_COOKIE_NAME` | 设备 ID 的第一方 Cookie 名 `ark_device_id`，在 `localStorage` 不可用或被清空时作为备份来源，由 `ensureDeviceId` 读写。 |  |
+| <a id="u-f512094852"></a>L350 | let | `deviceIdCache` | 设备 ID 的模块内存缓存，初始为空串。`ensureDeviceId` 首次算出后写入，之后直接返回它，避免每次请求都读 storage 和 cookie。 |  |
+| <a id="u-89cd4017ac"></a>L352–360 | 函数 | `randomHex(bytes = 32)` | 生成 `bytes` 个随机字节（默认 32）并返回小写十六进制串（默认 64 个字符）；优先 `crypto.getRandomValues`，否则退回 `Math.random`。仅被 `ensureDeviceId` 用来新建设备 ID。 | ← [`ensureDeviceId`](#u-e7b5c91688) |
+| <a id="u-5777cac337"></a>L359 | 回调 | ↳ `[...data].map(fn) callback(b)` | （内联小回调） |  |
+| <a id="u-1d23f7c7ec"></a>L362–373 | 函数 | `readCookieValue(name)` | 从 `document.cookie` 中解析名为 `name` 的 Cookie，返回 `decodeURIComponent` 后的值；找不到或读取、解码抛错时返回空串。仅被 `ensureDeviceId` 用来读取 `ark_device_id`。 | ← [`ensureDeviceId`](#u-e7b5c91688) |
+| <a id="u-e7b5c91688"></a>L375–393 | 函数 | `ensureDeviceId()` | 返回本浏览器的设备 ID（32–128 位小写十六进制）：依次取 `localStorage['ark-device-id']`、Cookie `ark_device_id` 中格式合法的值，都没有则用 `randomHex(32)` 新建。副作用是把结果同步回 `localStorage` 和 Cookie（`Path=/; Max-Age=31536000; SameSite=Lax`，https 下加 `Secure`）并缓存到 `deviceIdCache`，storage/cookie 异常一律忽略。`boot()` 启动时调用一次，`api()` 每次请求用它填 `X-RI-Device` 头；后端 `app/auth.js` 的 `requestDeviceHash` 以同一正则校验后取 SHA-256，用于识别设备（例如游客存档仅限原设备）。 | → [`readCookieValue`](#u-1d23f7c7ec) [`valid`](#u-f85f4c992f) [`randomHex`](#u-89cd4017ac)<br>← [`api`](#u-0f535106f4) [`boot`](#u-3b6d41e442) |
+| <a id="u-f85f4c992f"></a>L380 | 函数 | ↳ `valid(value)` | `ensureDeviceId` 内的局部校验函数：判断字符串是否匹配 `/^[0-9a-f]{32,128}$/`，用来筛掉 `localStorage` 和 Cookie 里格式不合法的旧设备 ID。 | ← [`ensureDeviceId`](#u-e7b5c91688) |
+| <a id="u-6a38c61a56"></a>L395–403 | 函数 | `showToast(message, tone = '')` | 在 `#toast` 显示一条提示：写入 `message`，把 `className` 重置为 `toast` 加可选的 `tone`（代码中用到 `success`、`error` 或留空），这一步同时去掉了 `hidden`；并重置 2600ms 后自动隐藏的定时器 `toastTimer`。全局性的成功/失败提示（余额不足、规则已保存、全屏降级、启动时连不上服务器、`handleApiError` 的通用报错等）走它。 | ← [`onSaved`](#u-b05f381c26) [`openShowcasePicker`](#u-b1af76feb7) [`saveShowcase`](#u-6cf5c2401b) [`copyShowcaseLink`](#u-9499236145) [`render`](#u-a9f6937b07) [`openRecoverModal`](#u-1120219d2b) …+11 |
+| <a id="u-a9a1e85cd5"></a>L399–402 | 回调 | ↳ `setTimeout(fn) callback()` | `showToast` 的定时回调：2600ms 后给 `#toast` 加上 `hidden` 类，并把 `toastTimer` 置回 `null`。 |  |
+| <a id="u-0f535106f4"></a>L405–438 | 函数 | `async api(path, body = {})` | 统一的后端调用封装：以 POST、JSON 请求体、`credentials: 'same-origin'` 请求 `./api/${path}`，附带 `X-RI-Device`（`ensureDeviceId()`）和已登录时的 `X-RI-Player`（`S.state.player`；后端 `checkPlayerHeader` 发现与会话不符会返回 412）。成功时返回解析后的 JSON（空响应为 `{}`）；单次请求最多等 25 秒，网络异常或超时抛 `Error('网络连接失败，请稍后再试。')` 且 `error.status = 0`；非 2xx 抛带 `error.status` 的 `Error`，消息取响应体的 `error` 字段或「请求失败（状态码）」，响应体不是合法 JSON 时消息为「服务器返回了异常数据。」。`session`、`state`、`draw`、`set_auto_sell`、`register` 等所有动作都经它发出。 | → [`ensureDeviceId`](#u-e7b5c91688)<br>← [`saveShowcase`](#u-6cf5c2401b) [`openWelfare`](#u-b75cc9c9f3) [`render`](#u-a9f6937b07) [`loadSession`](#u-0507ffc2cf) [`openRecoverModal`](#u-1120219d2b) [`submitAuth`](#u-902e56f88e) …+9 |
+| <a id="u-b191919162"></a>L440–452 | 函数 | `async loadCatalog()` | 以 GET（`credentials: 'same-origin'`、`cache: 'no-store'`）拉取 `./api/catalog`，把结果存入 `S.catalog`，并建立 `S.cardMap`（`card.key` → 卡）和 `S.issueMap`（`Number(issue.number)` → 期）两个索引。网络失败或非 2xx 抛 `Error('卡池资料加载失败。')`；仅在 `loadSession` 中 `S.catalog` 为空时调用一次。 | ← [`loadSession`](#u-0507ffc2cf) |
+| <a id="u-3b8adc39f0"></a>L450 | 回调 | ↳ `(payload.cards \|\| []).map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-7dbed174c3"></a>L451 | 回调 | ↳ `(payload.issues \|\| []).map(fn) callback(issue)` | （内联小回调） |  |
+| <a id="u-d88c6f15a3"></a>L454–457 | 函数 | `costFor(series = S.selectedSeries)` | 返回指定卡池的单抽价格（缘元）：`series === 0`（混盒池）取 `S.state.costs.mixed`，缺省 10；其它期取 `S.state.costs.series`，缺省 25；`series` 默认 `S.selectedSeries`。`renderActions`、`openDrawConfirm`、`openOddsModal` 用它计算按钮文案、总价和余额校验。 | ← [`renderActions`](#u-7df0de8539) [`openOddsModal`](#u-8b5ce61b67) [`openDrawConfirm`](#u-55020e2135) |
+| <a id="u-d3fd294cbc"></a>L459–464 | 函数 | `mixedLeft()` | 返回混盒池剩余可抽次数：`S.state.mixed_max_draws - S.state.mixed_draws`（不小于 0）；`mixed_max_draws` 为 0 或缺失表示不限次，返回 `Infinity`；未登录返回 0。`renderActions` 据此禁用单抽/十连/百连按钮，`openDrawConfirm` 据此拦截次数不足的抽卡。 | ← [`renderActions`](#u-7df0de8539) [`openDrawConfirm`](#u-55020e2135) |
+| <a id="u-7d5c6cebc2"></a>L466–468 | 函数 | `poolName(series = S.selectedSeries)` | 卡池显示名：`series` 为 0 返回「混盒池」，否则返回「第 N 期」；默认取 `S.selectedSeries`。用于 `poolInfo`（进而是抽卡页标题 `#drawTitle` 和开盒界面标题）、卡池按钮的 `aria-label`、确认框 `#drawConfirmPool` 和概率表弹窗。 | ← [`poolInfo`](#u-8fd88c4d87) [`renderPoolBar`](#u-718c50b5f9) [`openOddsModal`](#u-8b5ce61b67) [`openDrawConfirm`](#u-55020e2135) |
+| <a id="u-8fd88c4d87"></a>L471–484 | 函数 | `poolInfo(series = S.selectedSeries)` | 汇总一个卡池的资料，给盒面和开盒动画用：`name`、`number`（0 为混盒池）、`tint`（该期 `issueMap` 里的期色，混盒池为空串）、`issues`（总期数）、`cards`（本池款数）、`operators`（本期干员名及其款数 `editions`，混盒池为空数组）。默认取 `S.selectedSeries`；由 `renderPoolBar`、`renderDrawShowcase`、`performDraw` 调用。 | → [`getPoolCards`](#u-576191fd74) [`poolName`](#u-7d5c6cebc2)<br>← [`renderPoolBar`](#u-718c50b5f9) [`renderDrawShowcase`](#u-a61bb1bc87) [`performDraw`](#u-88bcf033c5) |
+| <a id="u-f80afd0728"></a>L482 | 回调 | ↳ `[...editions].map(fn) callback([name, count])` | （内联小回调） |  |
+| <a id="u-9c91471f88"></a>L486–488 | 函数 | `cardFaceSrc(card)` | 返回卡面（通行证正面）图片地址：优先用 `card.face`，没有则用缩略图 `card.thumb`；`card` 为空返回空串。供 `cardFaceHtml` 使用，`performDraw` 也用它给开盒动画传大图。 | ← [`cardFaceHtml`](#u-e0c9769917) [`performDraw`](#u-88bcf033c5) |
+| <a id="u-4b4dd7641f"></a>L490–492 | 函数 | `cardImageFallback(card)` | 图片加载失败时的兜底地址 `./media/cards/${card.id}.jpg`（不区分 `stage`），`card` 为空返回空串。被 `cardFaceHtml` 写进 `<img>` 的 `onerror`，`performDraw` 也把它作为备用图传给开盒动画。 | ← [`cardFaceHtml`](#u-e0c9769917) [`performDraw`](#u-88bcf033c5) |
+| <a id="u-e0c9769917"></a>L494–497 | 函数 | `cardFaceHtml(card, lazy = true)` | 生成卡面图的 `<img>` HTML 字符串：`src` 取 `cardFaceSrc`，加载失败换 `cardImageFallback`，`lazy` 决定是否懒加载，`alt` 用 `displayName` 的中文名；`card` 为空返回空串。用于小卡片 `passTile`、图鉴的 `.dex-face`、展示位面板的 `.showcase-card` 和自定义展示选择列表 `.showcase-option-art`。 | → [`esc`](#u-414ea2f332) [`cardFaceSrc`](#u-9c91471f88) [`displayName`](#u-89915fbb5c) [`cardImageFallback`](#u-4b4dd7641f)<br>← [`recentCards`](#u-b7424fb135) [`renderDrawShowcase`](#u-a61bb1bc87) [`passTile`](#u-ef2aaf27de) [`renderCodexShowcase`](#u-57127f5d58) [`showcaseOptionMarkup`](#u-7a88ca548a) [`renderCollectionView`](#u-51aa620f84) |
+| <a id="u-afd40a843b"></a>L499–503 | 函数 | `wearParts(wearFloat)` | 把服务端 0–1 的 `wear_float` 换算成界面用的 0–5 磨损值：先夹到 [0, 1]，乘 5 后再夹到 [0.000001, 5]。返回 `{ raw, percent, rawNumber }`：`raw` 是 6 位小数的字符串，`percent` 是占满磨损 5 的百分比（两位小数加 `%`），`rawNumber` 是数值；`performDraw`、`renderCodexShowcase`、`showcaseOptionMarkup` 使用。 | ← [`renderCodexShowcase`](#u-57127f5d58) [`showcaseOptionMarkup`](#u-7a88ca548a) [`performDraw`](#u-88bcf033c5) |
+| <a id="u-89915fbb5c"></a>L506–508 | 函数 | `displayName(card, fallback = '')` | 取卡片显示名：干员的中文名 `card.name`，没有或 `card` 为空时返回 `fallback`（调用方通常传卡的 `key` 或干员 ID）。抽卡结果、仓库、图鉴、展示位和首页的名称文案都用它；英文名 `card.title` 只印在卡面和卡背上。 | ← [`cardFaceHtml`](#u-e0c9769917) [`recentCards`](#u-b7424fb135) [`passTile`](#u-ef2aaf27de) [`renderCodexShowcase`](#u-57127f5d58) [`showcaseOptionMarkup`](#u-7a88ca548a) [`renderCollectionView`](#u-51aa620f84) …+1 |
+| <a id="u-0ea79b1aad"></a>L510–512 | 函数 | `ownedInstances()` | 返回 `S.state.instances`（玩家当前持有的通行证实例数组）；`S.state` 为空或该字段不是数组时返回 `[]`。是 `bestInstanceFor`、`latestShowcaseSlot`、`openShowcasePicker`、`openInventoryViewer` 取仓库数据的统一入口。 | ← [`bestInstanceFor`](#u-64eec326e8) [`latestShowcaseSlot`](#u-d3a458cd0d) [`openInventoryViewer`](#u-44a73ac2ed) [`renderMeView`](#u-6b69ec25ae) [`recentCards`](#u-b7424fb135) [`openShowcasePicker`](#u-b1af76feb7) |
+| <a id="u-64eec326e8"></a>L514–529 | 函数 | `bestInstanceFor(cards = null)` | 在持有实例中挑出「成色最好」的一张：可选入参 `cards`（卡片 key 的数组）用来限定范围，按 `wear_float` 升序 → 星级（`rankOf`）降序 → `instance_id` 降序排序后取第一项，没有匹配实例返回 `null`。`selectedShowcase` 用它做默认展示，`openCodexFormViewer` 传 `[card.key]` 找该形态的最佳持有实例。 | → [`ownedInstances`](#u-0ea79b1aad) [`rankOf`](#u-51b91523a2)<br>← [`selectedShowcase`](#u-7428c71d8e) [`openCodexFormViewer`](#u-60b2c86c03) |
+| <a id="u-de51494b8a"></a>L516 | 回调 | ↳ `ownedInstances().filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-723e68eec9"></a>L518–528 | 回调 | ↳ `[...items].sort(fn) callback(a, b)` | `bestInstanceFor` 的比较器：先比 `wear_float`（磨损小者在前），相同再用 `S.cardMap` 查卡片稀有度按 `rankOf` 高者在前（查不到按最低档算），最后 `instance_id` 大（较新获得）者在前。 |  |
+| <a id="u-d3a458cd0d"></a>L531–537 | 函数 | `latestShowcaseSlot()` | 读取 `S.state.showcase.instance_id`（玩家自定义的公开展示实例），在 `ownedInstances()` 中找到对应实例并返回。未设置、不是有限数、或该实例已不在仓库（例如被售出）时返回 `null`，调用方据此回退到自动展示。 | → [`ownedInstances`](#u-0ea79b1aad)<br>← [`selectedShowcase`](#u-7428c71d8e) |
+| <a id="u-9e1337cce1"></a>L536 | 回调 | ↳ `ownedInstances().find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-fddfb5dd40"></a>L539–542 | 函数 | `openItemViewer(card, item, context = {})` | 对 `card-viewer.js` 导出的 `openCardViewer` 的薄封装：`card` 为空直接返回，否则以 `{ card, item, context, onClose }` 打开 3D 通行证查看器，`onClose` 仅在 `context.onClose` 是函数时传入。被展示位、图鉴形态、抽卡结果、仓库几处查看入口共用。 | → [`openCardViewer`](#u-948ae8fe66)<br>← [`openInventoryViewer`](#u-44a73ac2ed) [`openShowcaseViewer`](#u-1e740708d8) [`openCodexFormViewer`](#u-60b2c86c03) [`openResultViewer`](#u-ba53c49240) |
+| <a id="u-44a73ac2ed"></a>L544–549 | 函数 | `openInventoryViewer(instanceId)` | `initEvents` 内的局部函数：在 `ownedInstances()`（即 `S.state.instances`）中按 `instance_id` 数值相等查找持有实例，再用 `item.key` 从 `S.cardMap` 取卡牌，调用 `openItemViewer(card, item, { owned: true, boxLabel: '仓库持有' })`；实例或卡牌找不到则不动作。 | → [`ownedInstances`](#u-0ea79b1aad) [`openItemViewer`](#u-fddfb5dd40)<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-b882d6b774"></a>L545 | 回调 | ↳ `ownedInstances().find(fn) callback(entry)` | （内联小回调） |  |
+| <a id="u-f45f801ebf"></a>L551–554 | 函数 | `stageLabel(card)` | 把卡片形态转成文案：`card.stage === 2` 返回 `'阶段二'`，否则 `'阶段一'`，`card` 为空返回空串。 |  |
+| <a id="u-a487352a9e"></a>L556–559 | 函数 | `rarityBadge(rarity)` | 生成星级徽章 HTML `<span class="badge rarity {key}">`，文字取自 `TIER_NAME`（2–6 颗星）；传入值不在 `TIERS` 中时降级为 `common`。概率表 `openOddsModal` 用它。 | ← [`openOddsModal`](#u-8b5ce61b67) |
+| <a id="u-a86bda103c"></a>L561–571 | 函数 | `absoluteOdds(series)` | 返回指定卡池四档稀有度（顺序同 `TIERS`）的归一化概率数组（和为 1）。优先取服务端下发的 `S.state.base_odds.mixed`（`series === 0`）或 `.series` 的 4 元权重，缺失时用内置默认 `[73.3, 21, 4.5, 1.2]`（混盒池）/ `[70, 27, 2.75, 0.25]`（期数池）；非数或非正权重按 0 处理，总和不大于 0 时返回硬编码小数。仅被 `openOddsModal` 使用。 | ← [`poolOdds`](#u-4f7a7745a5) |
+| <a id="u-51326b6e54"></a>L567 | 回调 | ↳ `source.map(fn) callback(w)` | （内联小回调） |  |
+| <a id="u-54518550ca"></a>L568 | 回调 | ↳ `cleaned.reduce(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-905c8f0477"></a>L570 | 回调 | ↳ `cleaned.map(fn) callback(w)` | （内联小回调） |  |
+| <a id="u-4f7a7745a5"></a>L574–578 | 函数 | `poolOdds(series, cards)` | 一个卡池五档的概率：在 `absoluteOdds` 的四档后面加上 6 星，6 星从 2 星里扣，数值取目录的 `ultimate_odds`；卡池里没有 6 星卡时为 0。和服务端 `buildPool` 的规则一致，给概率表用。 | → [`absoluteOdds`](#u-a86bda103c)<br>← [`openOddsModal`](#u-8b5ce61b67) |
+| <a id="u-57506f9966"></a>L576 | 回调 | ↳ `cards.some(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-576191fd74"></a>L580–586 | 函数 | `getPoolCards(series)` | 返回某卡池包含的卡片对象数组：`series === 0`（混盒池）返回 `S.catalog.cards` 全量，否则从 `S.issueMap` 取该期的 `issue.cards`（key 列表）经 `S.cardMap` 解析并滤掉查不到的项；目录未加载或期号不存在返回 `[]`。被 `showcaseCards`、`renderCollectionView`、`openOddsModal` 使用。 | ← [`poolInfo`](#u-8fd88c4d87) [`showcaseCards`](#u-c101119fdc) [`renderDrawShowcase`](#u-a61bb1bc87) [`renderCollectionView`](#u-51aa620f84) [`openOddsModal`](#u-8b5ce61b67) |
+| <a id="u-a4fe2cbdb7"></a>L585 | 回调 | ↳ `(issue.cards \|\| []).map(fn) callback(key)` | （内联小回调） |  |
+| <a id="u-79c9a4d7e5"></a>L588–592 | 函数 | `formatPercent(value)` | 把 0~1 的概率格式化为百分比字符串：不小于 1% 时保留 2 位小数，小于 1% 时保留 4 位小数。概率表里用来显示品质概率和单款概率。 | ← [`openOddsModal`](#u-8b5ce61b67) |
+| <a id="u-a769293580"></a>L595–602 | 函数 | `chosenTheme()` | 玩家自己选过的主题：读 `localStorage` 的 `ark-theme`，只认 `light` 和 `dark`，没选过或读取抛错返回 `null`。 | ← [`readStoredTheme`](#u-5eac867fe3) [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-0c56e2fb3e"></a>L604 | const | `systemDark` | 系统深色模式的媒体查询，没选过主题时用它，系统切换时也监听它。 |  |
+| <a id="u-5eac867fe3"></a>L605–608 | 函数 | `readStoredTheme()` | 启动时该用的主题：玩家选过（`chosenTheme`）就用选的，否则跟随系统；安卓 APP 里的网页读不到系统明暗，改问外壳的 `ArkApp.isNight`。 | → [`chosenTheme`](#u-a769293580)<br>← [`initEvents`](#u-5ba59c1f2e) [`boot`](#u-3b6d41e442) |
+| <a id="u-79655338b2"></a>L610–621 | 函数 | `applyTheme(theme, persist = true)` | 应用主题：把 `S.theme` 规整为 `light`/`dark`，切换 `document.body` 的 `theme-dark` / `theme-light` 类，同步 `#themeToggle` 的 `aria-checked`（深色为 `true`），并用 `setSystemBars` 同步系统栏颜色。股市视图已创建时调 `marketView.redraw()` 让 K 线换色。`persist` 为真（默认）时写入 `localStorage` 的 `ark-theme`，写失败被忽略；`showGame` 以 `persist=false` 调用。 | → [`setSystemBars`](#u-ec9fb715c5)<br>← [`toggleTheme`](#u-8f8b8762b5) [`showGame`](#u-b8c3f64bd9) [`initEvents`](#u-5ba59c1f2e) [`boot`](#u-3b6d41e442) |
+| <a id="u-87aca509bb"></a>L623–634 | 函数 | `animateThemeWash(targetTheme)` | 主题切换时的全屏过渡遮罩动画：给 `#themeWash` 设置目标主题对应的 135° 渐变背景，移除再加回 `active` 类（中间读 `offsetWidth` 强制重排以重启 CSS 动画），并用模块级 `themeWashTimer` 在 980ms 后移除 `active`。`refs.themeWash` 不存在时直接返回。 | ← [`toggleTheme`](#u-8f8b8762b5) |
+| <a id="u-338d7c46c8"></a>L633 | 回调 | ↳ `window.setTimeout(fn) callback()` | （内联小回调） |  |
+| <a id="u-8f8b8762b5"></a>L636–640 | 函数 | `toggleTheme()` | `#themeToggle` 的点击处理函数：把 `S.theme` 在 `dark` 与 `light` 之间取反，先 `animateThemeWash(next)` 播过渡动画，再 `applyTheme(next)`（会持久化到 `ark-theme`）。 | → [`animateThemeWash`](#u-87aca509bb) [`applyTheme`](#u-79655338b2) |
+| <a id="u-c99587e636"></a>L642–649 | 函数 | `formatCompactAmount(value)` | 余额的紧凑显示：绝对值不小于 1 亿显示为 `x亿`，不小于 1 万显示为 `x万`（最多 2 位小数并去掉尾零），其余用 `Math.trunc` 截断成整数字符串；非有限数返回 `'0'`。`renderHeader` 用它写顶栏的 `#balance`。 | → [`trim`](#u-d0df8e517b)<br>← [`renderHeader`](#u-19dc1a6f2a) [`renderMeView`](#u-6b69ec25ae) |
+| <a id="u-d0df8e517b"></a>L645 | 函数 | ↳ `trim(n)` | `formatCompactAmount` 的内部小工具：`n.toFixed(2)` 后用正则 `/\.?0+$/` 去掉末尾的零及多余的小数点（如 `1.50` → `1.5`，`10.00` → `10`）。 | ← [`formatCompactAmount`](#u-c99587e636) |
+| <a id="u-8a715ff249"></a>L651–654 | 函数 | `formatExactAmount(value)` | 余额的精确显示：有限数则 `Math.trunc` 后转字符串，否则返回 `'0'`。`renderHeader` 用它写余额浮层里的 `#balanceExact`。 | ← [`renderHeader`](#u-19dc1a6f2a) |
+| <a id="u-7e7634c02c"></a>L656–664 | 函数 | `toggleBalancePopover(forceOpen)` | 打开或关闭余额详情浮层 `#balancePopover`：`forceOpen` 为布尔值时按其值，否则按浮层当前是否带 `hidden` 类取反；同时切换 `#balanceButton` 的 `open` 类和 `aria-expanded`。`#balanceButton` 的点击监听不带参数调用它。 | ← [`closeBalancePopover`](#u-5e89d31737) [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-5e89d31737"></a>L666–668 | 函数 | `closeBalancePopover()` | 等价于 `toggleBalancePopover(false)`。在点击 `#balanceWrap` 之外、按 Esc、`showGame`、`showEntry`、`openDrawConfirm` 时被调用以收起余额浮层。 | → [`toggleBalancePopover`](#u-7e7634c02c)<br>← [`showGame`](#u-b8c3f64bd9) [`showEntry`](#u-df75140a8b) [`openDrawConfirm`](#u-55020e2135) [`initEvents`](#u-5ba59c1f2e) [`closeTopLayer`](#u-467f2f6106) |
+| <a id="u-19dc1a6f2a"></a>L670–681 | 函数 | `renderHeader()` | 用 `S.state` 刷新余额和「我的」页的账户信息：`#balance`（紧凑）与 `#balanceExact`（精确）余额，`#meName` 显示名，`#meAvatar` 头像，`#playerLine` 写玩家编号和绑定状态。已注册时隐藏 `#bindButton` 和 `#deleteGuestButton`。`S.state` 为空时不做事；各处状态更新后都会调用。 | → [`formatCompactAmount`](#u-c99587e636) [`formatExactAmount`](#u-8a715ff249) [`ownerLabel`](#u-72bf1edd63) [`avatarElement`](#u-03d8ab0c66) [`avatarGlyph`](#u-7bfd4924ab)<br>← [`onSaved`](#u-b05f381c26) [`setBalance`](#u-9ccc760cee) [`render`](#u-a9f6937b07) [`showGame`](#u-b8c3f64bd9) [`refreshState`](#u-a938f6ba26) [`performDraw`](#u-88bcf033c5) …+3 |
+| <a id="u-72bf1edd63"></a>L684–687 | 函数 | `ownerLabel()` | 自己对外显示的名字：昵称，没有则是 `PASS-` 加编号末 4 位，与服务器的 `ownerLabel` 一致。 | ← [`renderHeader`](#u-19dc1a6f2a) [`renderCodexShowcase`](#u-57127f5d58) |
+| <a id="u-7bfd4924ab"></a>L688 | 函数 | `avatarGlyph()` | 没上传头像时显示的字：昵称的第一个字，没有昵称用「缘」。 | ← [`renderHeader`](#u-19dc1a6f2a) [`openProfileModal`](#u-b638041355) |
+| <a id="u-b638041355"></a>L690–701 | 函数 | `openProfileModal()` | 打开「编辑资料」弹窗（`openProfileEditor`），由「我的」页的头像一行触发；没有存档时不做事。 | → [`openProfileEditor`](#u-1b1f7e4b0e) [`avatarGlyph`](#u-7bfd4924ab)<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-b05f381c26"></a>L694–699 | 函数 | ↳ `onSaved(profile)` | 资料保存成功后把新资料写回 `S.state.profile`，重绘头部和当前视图并提示。 | → [`renderHeader`](#u-19dc1a6f2a) [`renderActiveView`](#u-a4ff2f4890) [`showToast`](#u-6a38c61a56) |
+| <a id="u-9ccc760cee"></a>L703–707 | 函数 | `setBalance(balance)` | 只更新余额的入口：写入 `S.state.balance` 并重绘头部；股市和首页卡片在余额变化时调用，未登录时忽略。 | → [`renderHeader`](#u-19dc1a6f2a) |
+| <a id="u-dddadcdc6f"></a>L709–714 | 函数 | `codexProgress()` | 返回图鉴进度 `{ unlocked, total }`：已点亮款数和总款数，资料没加载时总数按 1062 算。首页和「我的」共用。 | ← [`renderMeView`](#u-6b69ec25ae) |
+| <a id="u-6b69ec25ae"></a>L716–728 | 函数 | `renderMeView()` | 渲染「我的」页的数字：缘元、累计抽取、图鉴进度百分比，以及仓库张数、图鉴点亮数和自动售卖开关状态。未登录时不渲染；账号信息由 `renderHeader` 负责。 | → [`codexProgress`](#u-dddadcdc6f) [`formatCompactAmount`](#u-c99587e636) [`ownedInstances`](#u-0ea79b1aad)<br>← [`render`](#u-a9f6937b07) [`renderActiveView`](#u-a4ff2f4890) |
+| <a id="u-5f74653a2f"></a>L724 | 回调 | ↳ `[ ['缘元', formatCompactAmount(S.state.balance)], ['累计抽取', Nu…([label, value])` | （内联小回调） |  |
+| <a id="u-b7424fb135"></a>L731–739 | 函数 | `recentCards(limit)` | 取仓库里最近得到的若干张通行证（按 `instance_id` 倒序），返回编号、名称、品质类名 `tier`（`tierClass`）和卡面 HTML，供首页「最近抽到」使用。 | → [`ownedInstances`](#u-0ea79b1aad) [`displayName`](#u-89915fbb5c) [`tierClass`](#u-4ea3ec30db) [`cardFaceHtml`](#u-e0c9769917) |
+| <a id="u-ffdbca780b"></a>L733 | 回调 | ↳ `[...ownedInstances()] .sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-f236e8b55b"></a>L735–738 | 回调 | ↳ `[...ownedInstances()] .sort((a, b) => Number(b.instance_id …(item)` | 把一件藏品转成首页卡片数据：编号、名称、品质类名（品质优先用藏品自身的，棱彩版另加 `prism`）和卡面 HTML。 |  |
+| <a id="u-718c50b5f9"></a>L741–753 | 函数 | `renderPoolBar()` | 渲染卡池切换按钮到 `#poolList`：固定的混盒池（`data-series="0"`，文字 `MIX`，带 `mix` 类）加 `S.state.featured` 中每期一个 `button.draw-pool`（文字 `#N`，底色 `--coat` 取自 `coatOf`），当前 `S.selectedSeries` 的按钮带 `aria-selected="true"` 并滚动到可见处。若已选的期号不再出现在 `featured`（每日轮换后）则先把 `S.selectedSeries` 重置为 0；末尾调用 `updateRotationCountdown()`。 | → [`esc`](#u-414ea2f332) [`coatOf`](#u-d8d126a0b1) [`poolInfo`](#u-8fd88c4d87) [`poolName`](#u-7d5c6cebc2) [`updateRotationCountdown`](#u-62f2486d6c)<br>← [`renderDrawView`](#u-0d45b3d6b2) |
+| <a id="u-da41bfbc26"></a>L746–750 | 回调 | ↳ `[0, ...featured].map(fn) callback(number)` | 生成一个卡池按钮 `button.draw-pool`：混盒池加 `mix` 类、显示 `MIX`，期数池显示 `#N` 并把盒子颜色写进 `--coat`；用 `aria-selected` 标出当前池，`aria-label` 用 `poolName`，点击由 `#poolList` 的委托按 `data-series` 处理。 |  |
+| <a id="u-c5a55da78f"></a>L755–760 | 函数 | `poolNumbers()` | 返回当前可选的卡池编号数组 `[0, ...featured]`：0 代表混盒池，其后是 `S.state.featured` 里转成整数的期号。`selectPool` 用它校验入参是否合法。 | ← [`selectPool`](#u-ae89666027) |
+| <a id="u-1876a5e79f"></a>L757 | 回调 | ↳ `S.state.featured.map(Number).filter(fn) callback(n)` | （内联小回调） |  |
+| <a id="u-ae89666027"></a>L762–771 | 函数 | `selectPool(series)` | 切换当前卡池：`S.busy` 为真、`S.state` 为空或编号不在 `poolNumbers()` 中时忽略；否则写 `S.selectedSeries`，清空 `S.lastResults`、`S.lastCost` 并把 `S.resultsOpen` 置假（收起上一次结果），然后 `renderDrawView()`。由 `#poolList` 上对 `button[data-series]` 的点击委托调用。 | → [`poolNumbers`](#u-c5a55da78f) [`renderDrawView`](#u-0d45b3d6b2)<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-c101119fdc"></a>L773–808 | 函数 | `showcaseCards()` | 挑出抽卡页主视觉要展示的最多 6 张卡：先把 `S.catalog.cards` 按 `card.id` 去重并保留 `stage` 最高的形态；当前选的是期数池时优先放该池的卡（`getPoolCards`），再按常量 `SHOWCASE_CARD_IDS` 的顺序补齐，仍不足 6 张则用目录里剩余的卡补满。 | → [`getPoolCards`](#u-576191fd74)<br>← [`renderDrawShowcase`](#u-a61bb1bc87) |
+| <a id="u-a61bb1bc87"></a>L810–824 | 函数 | `renderDrawShowcase()` | 渲染抽卡页主视觉区：`#drawTitle` 写卡池名，`#drawLede` 写本期干员名单（混盒池写总期数与「每盒随机 1 款」），`#drawRoster` / `#drawRosterLit` 写本池款数和已点亮数（按 `S.state.unlocked` 统计），并同步 `#drawCodexBtn` 的 `aria-label`；把 `showcaseCards()` 的最多 6 张卡面（外层类名来自 `tierClass`）写入 `#drawShowcase`。当前视图是抽卡页时再调 `drawStage.show(pool)` 切换待机盒子。 | → [`poolInfo`](#u-8fd88c4d87) [`getPoolCards`](#u-576191fd74) [`showcaseCards`](#u-c101119fdc) [`esc`](#u-414ea2f332) [`tierClass`](#u-4ea3ec30db) [`cardFaceHtml`](#u-e0c9769917)<br>← [`renderDrawView`](#u-0d45b3d6b2) |
+| <a id="u-99715a9af4"></a>L814 | 回调 | ↳ `getPoolCards(S.selectedSeries).filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-a2c8d2fd6d"></a>L817 | 回调 | ↳ `pool.operators.map(fn) callback(operator)` | （内联小回调） |  |
+| <a id="u-59e742c925"></a>L822 | 回调 | ↳ `showcaseCards().map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-7df0de8539"></a>L826–844 | 函数 | `renderActions()` | 按余额 `S.state.balance`、单价 `costFor()`、混盒池剩余次数 `mixedLeft()`（期数池视为无限）和 `S.busy` 刷新抽卡操作区：`#singleBtn` / `#tenBtn` / `#manyBtn`（1 / 10 / 100 抽）里 `b` 的总价，钱或次数不够时加 `lack` 类把价格标红，但按钮仍可点（点了由 `openDrawConfirm` 说明差多少），只有 `S.busy` 时禁用；另外更新 `#autoSellBtn` 的文案「自动售卖 开/关」、`aria-pressed`（取 `S.state.auto_sell_cfg.enabled`）和禁用态，以及 `#oddsBtn` 的禁用态。除 `renderDrawView` 外，`performDraw` 在置忙和结束时也单独调用它。 | → [`costFor`](#u-d88c6f15a3) [`mixedLeft`](#u-d3fd294cbc)<br>← [`renderDrawView`](#u-0d45b3d6b2) [`performDraw`](#u-88bcf033c5) |
+| <a id="u-ef2aaf27de"></a>L847–857 | 函数 | `passTile(card, item, { key, attrs, fresh = false, sold = 0, lazy = true })` | 一张通行证格子的模板 `article.pass-tile`，抽卡结果和仓库共用：带 `tierClass` 给出的品质类 `r-*`（棱彩版另有 `prism`）、可聚焦的按钮语义和调用方给的 `attrs`（如 `data-result-index`、`data-instance-id`）。内容是完整卡面、`fresh` 时的「新」标、特殊款式的款式名角标 `.tile-finish`、`sold` 大于 0 时的「已回收 +金额」、名称、星级、磨损等级与四位钢印号；`lazy` 决定卡图是否懒加载。 | → [`displayName`](#u-89915fbb5c) [`finishOf`](#u-32864b3f78) [`passSeed`](#u-5224422c24) [`esc`](#u-414ea2f332) [`tierClass`](#u-4ea3ec30db) [`cardFaceHtml`](#u-e0c9769917) …+3<br>← [`renderResults`](#u-808929a8b5) [`renderInventoryView`](#u-3234810b9f) |
+| <a id="u-808929a8b5"></a>L859–884 | 函数 | `renderResults()` | 渲染抽卡结果面板 `#drawResultsPanel`：`S.lastResults` 为空或 `S.resultsOpen` 为假时加 `hidden`（结果为空时还清空 `#resultSummary` 和 `#results`）并返回；否则显示面板，在 `#resultSummary` 写汇总（`抽取 N 次 · 消耗 {S.lastCost} 缘元`，有则追加 `新点亮 X 款`、`自动售卖 Y 张 +金额`），并把每条结果用 `passTile` 画成格子写入 `#results`（前 12 张立即加载图片，其余懒加载）。 | → [`passTile`](#u-ef2aaf27de)<br>← [`renderDrawView`](#u-0d45b3d6b2) |
+| <a id="u-2ec4815f55"></a>L870 | 回调 | ↳ `results.filter(fn) callback(r)` | （内联小回调） |  |
+| <a id="u-cea8acd7f5"></a>L871 | 回调 | ↳ `sold.reduce(fn) callback(sum, r)` | （内联小回调） |  |
+| <a id="u-747ca3be80"></a>L872 | 回调 | ↳ `results.filter(fn) callback(r)` | （内联小回调） |  |
+| <a id="u-44edf30820"></a>L881–883 | 回调 | ↳ `results.map(fn) callback(result, index)` | 把单条抽卡结果交给 `passTile` 画成格子，带 `data-result-index` 供点击委托用；新点亮的有「新」标，自动卖掉的显示回收金额，前 12 张立即加载图片，其余懒加载。 |  |
+| <a id="u-0d45b3d6b2"></a>L886–891 | 函数 | `renderDrawView()` | 抽卡视图的总渲染入口：依次调用 `renderPoolBar`（末尾会更新轮换倒计时）、`renderDrawShowcase`、`renderActions`、`renderResults`。被 `renderActiveView`（默认分支）、`selectPool` 和 `performDraw` 的失败分支调用。 | → [`renderPoolBar`](#u-718c50b5f9) [`renderDrawShowcase`](#u-a61bb1bc87) [`renderActions`](#u-7df0de8539) [`renderResults`](#u-808929a8b5)<br>← [`selectPool`](#u-ae89666027) [`renderActiveView`](#u-a4ff2f4890) [`performDraw`](#u-88bcf033c5) |
+| <a id="u-3234810b9f"></a>L893–912 | 函数 | `renderInventoryView()` | 渲染仓库视图：`#inventorySummary` 写 `已点亮 {unlocked 数} / {目录总数，缺省 1062} · 持有 N 张`；`S.state.instances` 为空时 `#inventoryList` 显示空态提示，否则按稀有度降序、`instance_id` 降序排序后用 `passTile` 输出格子。`S.view === 'inventory'` 时由 `renderActiveView` 调用。 | → [`rankOf`](#u-51b91523a2) [`passTile`](#u-ef2aaf27de) [`esc`](#u-414ea2f332)<br>← [`renderActiveView`](#u-a4ff2f4890) |
+| <a id="u-4858d1f5ba"></a>L903–910 | 回调 | ↳ `[...instances].sort(fn) callback(a, b)` | 仓库列表的排序比较器：星级（`rankOf`）高者在前（`S.cardMap` 查不到的卡按最低档算），同稀有度时 `instance_id` 大（较新获得）者在前。与展示位排序不同，这里不看磨损。 |  |
+| <a id="u-e302092b75"></a>L911 | 回调 | ↳ `sorted.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-648bad4450"></a>L914–923 | 函数 | `buildCollectionSelect()` | 一次性构建图鉴的来源下拉框 `#collectionIssue`：`全部来源`（值 `0`）加按期号升序排列的各期选项；若 `S.collectionIssue` 不在选项中则重置为 `'0'`，并把下拉框的值同步为它。完成后置 `S.collectionSelectBuilt = true`，之后再调用直接返回；目录未加载时也返回。由 `renderCollectionView` 调用。 | → [`pad`](#u-c8e10da433)<br>← [`renderCollectionView`](#u-51aa620f84) |
+| <a id="u-967277358a"></a>L916 | 回调 | ↳ `[...(S.catalog.issues \|\| [])].sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-78b3e3208e"></a>L917–919 | 回调 | ↳ `issues.map(fn) callback(issue)` | 为每一期生成一个 `<option value="{issue.number}">`，文案为 `源文件 {两位补零期号} · 第 N 期`。 |  |
+| <a id="u-10e392986e"></a>L920 | 回调 | ↳ `[...refs.collectionIssue.options].some(fn) callback(option)` | （内联小回调） |  |
+| <a id="u-7428c71d8e"></a>L925–929 | 函数 | `selectedShowcase()` | 返回当前生效的展示位 `{ item, custom }`：有自定义展示实例（`latestShowcaseSlot()`）时 `custom: true`；否则 `item` 取 `bestInstanceFor()`（仓库为空时为 `null`），`custom: false`。被 `renderCodexShowcase`、`openShowcasePicker`、`openShowcaseViewer` 使用。 | → [`latestShowcaseSlot`](#u-d3a458cd0d) [`bestInstanceFor`](#u-64eec326e8)<br>← [`renderCodexShowcase`](#u-57127f5d58) [`openShowcasePicker`](#u-b1af76feb7) [`openShowcaseViewer`](#u-1e740708d8) |
+| <a id="u-336e04f17a"></a>L931–933 | 函数 | `showcaseCardFor(item)` | 用实例的 `item.key` 在 `S.cardMap` 查出对应的卡片定义；`item` 为空或目录里没有这张卡时返回 `null`。 | ← [`renderCodexShowcase`](#u-57127f5d58) [`openShowcaseViewer`](#u-1e740708d8) |
+| <a id="u-57127f5d58"></a>L935–967 | 函数 | `renderCodexShowcase()` | 渲染图鉴页顶部的「我的展示」面板到 `#collectionShowcase`：没有可展示的实例或卡片时输出空态和 `去抽通行证` 按钮（`data-showcase-action="draw"`）；否则左边是卡面缩略图（点开 3D），右边是来源（自选或成色最好）、卡名、星级与款式、磨损等级与百分比、钢印号，按钮有「换一张」「复制链接」和自选时的「恢复自动」，最下面是展示名（`ownerLabel()`）。面板带 `tierClass` 给出的品质类，决定光晕颜色。 | → [`selectedShowcase`](#u-7428c71d8e) [`showcaseCardFor`](#u-336e04f17a) [`displayName`](#u-89915fbb5c) [`toneOf`](#u-540abeec03) [`finishOf`](#u-32864b3f78) [`passSeed`](#u-5224422c24) …+7<br>← [`renderCollectionView`](#u-51aa620f84) |
+| <a id="u-7a88ca548a"></a>L969–982 | 函数 | `showcaseOptionMarkup(item, currentId)` | 生成展示选择器中的一行 `button.showcase-option`（`data-showcase-instance` 为实例 id）：卡面图、名称、`星级 · #序列号 · 磨损 raw / percent`，与 `currentId` 相同的一项加 `active` 并标 `当前展示`，其余标 `选择`。卡片定义查不到时返回空串。 | → [`wearParts`](#u-afd40a843b) [`esc`](#u-414ea2f332) [`cardFaceHtml`](#u-e0c9769917) [`displayName`](#u-89915fbb5c) [`pad`](#u-c8e10da433)<br>← [`openShowcasePicker`](#u-b1af76feb7) |
+| <a id="u-b1af76feb7"></a>L984–1009 | 函数 | `openShowcasePicker()` | 打开「自定义展示」模态框（`openModal`）：把持有实例按磨损升序、稀有度降序排好，用 `showcaseOptionMarkup` 列出；仓库为空时只弹 `showToast('仓库里还没有可以展示的通行证。', 'error')`。渲染后给 `#showcaseAutoBtn`（恢复自动）绑定 `saveShowcase(null)`，给每个 `[data-showcase-instance]` 按钮绑定 `saveShowcase(实例id)`。由展示面板的 `pick` 按钮触发。 | → [`ownedInstances`](#u-0ea79b1aad) [`rankOf`](#u-51b91523a2) [`showToast`](#u-6a38c61a56) [`selectedShowcase`](#u-7428c71d8e) [`openModal`](#u-b41e3c59d4) [`showcaseOptionMarkup`](#u-7a88ca548a) …+1<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-8f2fbca7f1"></a>L985–992 | 回调 | ↳ `[...ownedInstances()].sort(fn) callback(a, b)` | 展示选择器的排序比较器：`wear_float` 小者在前，相同再按卡片星级（`rankOf`）降序（`S.cardMap` 查不到的卡按最低档算）。比 `bestInstanceFor` 的比较器少了 `instance_id` 这一级，磨损与稀有度都相同时保持 `ownedInstances()` 的原有顺序，所以并列时列表首项不一定是 `bestInstanceFor()` 选出的那一张。 |  |
+| <a id="u-10daf02638"></a>L1003 | 回调 | ↳ `items.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-1b9c32fd4a"></a>L1005 | 回调 | ↳ `refs.modalBody.querySelector('#showcaseAutoBtn')?.addEventL…()` | （内联小回调） |  |
+| <a id="u-c4a78a392d"></a>L1006–1008 | 回调 | ↳ `refs.modalBody.querySelectorAll('[data-showcase-instance]')…(button)` | 给模态框里每个选项按钮绑定点击：把 `button.dataset.showcaseInstance` 转成数字后调用 `saveShowcase`。 |  |
+| <a id="u-350ae61fbb"></a>L1007 | 回调 | 　↳ `button.addEventListener('click') callback()` | （内联小回调） |  |
+| <a id="u-6cf5c2401b"></a>L1011–1020 | 函数 | `async saveShowcase(instanceId)` | 保存展示位：通过 `api('showcase', { instance_id })` 调 `POST ./api/showcase`，`instanceId` 为 `null` 表示恢复自动（成色最佳）。成功后 `closeModal()`、`await refreshState()` 重拉状态并重绘，再 toast `展示已自定义。` 或 `已恢复自动展示成色最好的通行证。`；失败交给 `handleApiError`（401 回到登录入口，服务端另有 400 参数错误、404 实例不存在等，以错误 toast 显示）。 | → [`api`](#u-0f535106f4) [`closeModal`](#u-c16042f357) [`refreshState`](#u-a938f6ba26) [`showToast`](#u-6a38c61a56) [`handleApiError`](#u-0e4d096012)<br>← [`openShowcasePicker`](#u-b1af76feb7) [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-9499236145"></a>L1022–1029 | 函数 | `async copyShowcaseLink()` | 复制公开展示链接：以当前页面地址为基准解析 `./showcase.html`，清空原有查询串后加 `u={S.state.player}`，用 `copyText` 复制，成功或失败都用 toast 告知；没有 `S.state.player` 时直接返回。 | → [`copyText`](#u-7a8eabff69) [`showToast`](#u-6a38c61a56)<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-1e740708d8"></a>L1031–1040 | 函数 | `openShowcaseViewer()` | 打开「我的公开展示」那张通行证的 3D 查看器：用 `selectedShowcase()` 取当前展示实例（自定义展示位，否则仓库里成色最好的一张），`showcaseCardFor` 取卡牌后调用 `openItemViewer(card, item, { owned: true, boxLabel: '公开展示位', … })`；没有实例或卡牌时直接返回。由图鉴页 `#collectionShowcase` 上 `data-showcase-action` 为 `view` 的点击委托触发。 | → [`selectedShowcase`](#u-7428c71d8e) [`showcaseCardFor`](#u-336e04f17a) [`openItemViewer`](#u-fddfb5dd40)<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-60b2c86c03"></a>L1042–1050 | 函数 | `openCodexFormViewer(cardKey)` | 图鉴里点某个形态时打开 3D 查看器：按 `cardKey` 从 `S.cardMap` 取卡，用 `bestInstanceFor([card.key])` 找仓库中该款磨损最低的实例；有实例则以 `owned: true`、`boxLabel: '仓库持有'` 打开，没有则 `item` 为 `null`、以 `'图鉴预览'` 预览。由 `#collectionGrid` 上 `.dex-form` 的点击委托（`initEvents`）调用。 | → [`bestInstanceFor`](#u-64eec326e8) [`openItemViewer`](#u-fddfb5dd40)<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-51aa620f84"></a>L1052–1104 | 函数 | `renderCollectionView()` | 渲染图鉴视图：先 `buildCollectionSelect()`、`renderCodexShowcase()`，再按 `S.collectionIssue`（`0` 表示全部期数并按 `number` 升序，否则只取 `S.issueMap` 中那一期）生成各期的 `<details class="dex-source">`，写入 `refs.collectionGrid.innerHTML`，并把「已点亮 x / total · 共 n 组 / m 张」写入 `refs.collectionSummary`。`S.state` 或 `S.catalog` 为空时不渲染，`total` 取不到卡表时回退为 1062，期数不存在时显示「没有找到这个源文件。」；被 `renderActiveView` 和 `#collectionIssue` 的 `change` 事件调用。 | → [`buildCollectionSelect`](#u-648bad4450) [`renderCodexShowcase`](#u-57127f5d58) [`getPoolCards`](#u-576191fd74) [`displayName`](#u-89915fbb5c) [`esc`](#u-414ea2f332) [`cardFaceHtml`](#u-e0c9769917) …+1<br>← [`renderActiveView`](#u-a4ff2f4890) [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-898e611bd8"></a>L1060 | 回调 | ↳ `[...(S.catalog.issues \|\| [])].sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-d5d956d4cc"></a>L1064–1101 | 回调 | ↳ `issueList.map(fn) callback(issue)` | 处理单期：`getPoolCards(Number(issue.number))` 取该期卡牌，按 `card.id`（同一干员）分组并保持出现顺序，同时累加外层的 `groupCount`/`cardCount`。返回一个默认展开的 `<details class="dex-source" open data-source>`，摘要为「源文件 NN · 第 N 期」和「x 位干员 · y 张」；该期没有卡时返回空串。 |  |
+| <a id="u-8ec3e3b353"></a>L1080–1093 | 回调 | 　↳ `groups.map(fn) callback(group)` | 把一个干员分组渲染成 `<article class="dex-pair">`：头部是干员名 `group.title` 和「单/双/三/四形态」（按张数），下方 `.dex-forms` 放各形态按钮，每行两个。 |  |
+| <a id="u-368a9ec782"></a>L1081–1088 | 回调 | 　　↳ `group.cards.map(fn) callback(card)` | 为单张卡生成 `<button class="dex-form" data-card-key>`：卡的 `key` 不在 `unlocked` 集合时加 `locked` 类并显示「未点亮」，否则「已点亮」；内含 `cardFaceHtml(card, true)` 懒加载卡面和星级（`TIER_NAME`）。 |  |
+| <a id="u-6b833e1c72"></a>L1106–1110 | 函数 | `noticeKindClass(kind)` | 把公告类型文字映射成 CSS 类后缀：`'更新'` → `update`，`'活动'` → `activity`，其余（含 `'公告'`）→ `announce`；用于拼出 `notice-tag kind-*` 类名。 | ← [`openNoticeMore`](#u-7a48642a2b) [`renderGuideView`](#u-659e9bdc8e) |
+| <a id="u-61bd4259b6"></a>L1112–1116 | 函数 | `openGuideInfo(title, detail)` | 用 `openModal` 弹出一条引导页说明：`detail` 先经 `esc` 转义再把 `\n` 换成 `<br>` 放进 `.modal-note`，并给 `#guideInfoClose`（「知道了」）绑定 `closeModal`。被轮播 CTA、公告行、活动卡三处点击委托调用。 | → [`esc`](#u-414ea2f332) [`openModal`](#u-b41e3c59d4)<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-b75cc9c9f3"></a>L1119–1160 | 函数 | `async openWelfare()` | 打开签到与低保弹窗：先请求 `welfare` 取状态，再渲染两行领取按钮，领取成功后刷新首页的签到按钮，在「我的」页时一并更新数字；请求失败交给 `handleApiError`。 | → [`render`](#u-a9f6937b07) [`api`](#u-0f535106f4) [`handleApiError`](#u-0e4d096012)<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-a9f6937b07"></a>L1120–1154 | 函数 | ↳ `render(status)` | `openWelfare` 内的渲染函数：按服务器状态生成弹窗内容和按钮可用性，有签到加成时显示「额外加送」的数额，并绑定领取点击；领取成功后用新状态重新渲染。 | → [`openModal`](#u-b41e3c59d4) [`api`](#u-0f535106f4) [`renderHeader`](#u-19dc1a6f2a) [`showToast`](#u-6a38c61a56) [`renderMeView`](#u-6b69ec25ae) [`handleApiError`](#u-0e4d096012)<br>← [`openWelfare`](#u-b75cc9c9f3) |
+| <a id="u-a080af89f0"></a>L1135–1152 | 回调 | 　↳ `async button.addEventListener('click') callback()` | 领取按钮的点击回调：请求 `welfare_checkin` 或 `welfare_relief`，成功后更新余额、提示并重绘弹窗，再同步首页签到按钮和「我的」页数字；401 交给 `handleApiError`，其他错误提示后恢复按钮。 |  |
+| <a id="u-f543f0788f"></a>L1162–1165 | 函数 | `openGuideMore(title, rowsHtml)` | 通用的「更多」列表弹窗：把调用方已拼好并转义的 `rowsHtml` 包进 `.guide-more-list`，加上 `#guideMoreClose` 关闭按钮后 `openModal(title, …)`。只被 `openNoticeMore` 和 `openEventMore` 使用。 | → [`openModal`](#u-b41e3c59d4)<br>← [`openNoticeMore`](#u-7a48642a2b) [`openEventMore`](#u-8b8ede893e) |
+| <a id="u-7a48642a2b"></a>L1167–1179 | 函数 | `openNoticeMore()` | 把常量 `GUIDE_NOTICES` 的全部公告渲染成 `.guide-more-item` 列表，以标题「系统公告」调用 `openGuideMore`；绑定在首页 `#noticeMore` 按钮的点击上。 | → [`noticeKindClass`](#u-6b833e1c72) [`esc`](#u-414ea2f332) [`openGuideMore`](#u-f543f0788f) |
+| <a id="u-68a2384a2f"></a>L1168–1177 | 回调 | ↳ `GUIDE_NOTICES.map(fn) callback(notice)` | 生成单条公告的完整条目 HTML：类型标签（`notice-tag kind-${noticeKindClass(notice.kind)}`）、标题、日期以及 `notice.detail` 正文，所有字段都经 `esc` 转义。 |  |
+| <a id="u-8b8ede893e"></a>L1181–1193 | 函数 | `openEventMore()` | 把常量 `GUIDE_EVENTS` 的全部活动渲染成列表，以标题「活动」调用 `openGuideMore`；绑定在首页 `#eventMore` 按钮的点击上。 | → [`esc`](#u-414ea2f332) [`openGuideMore`](#u-f543f0788f) |
+| <a id="u-f147b4c12d"></a>L1182–1191 | 回调 | ↳ `GUIDE_EVENTS.map(fn) callback(event)` | 生成单个活动的条目 HTML：`event.badge` 徽标、标题，以及 `event.period`、`event.detail` 两段文字，均经 `esc` 转义。 |  |
+| <a id="u-ae26eb9a7f"></a>L1195–1208 | 函数 | `showGuideSlide(index)` | 把首页轮播切到第 `index` 张：对 `GUIDE_SLIDES.length` 做正取模（负数和越界都循环）后写入 `S.guideSlide`，设置 `refs.guideTrack` 的 `translateX(-N*100%)`、`refs.guideCounter` 文本「n / 总数」，并同步圆点状态。被 `renderGuideView`、拖拽结束的 `endGuideDrag` 以及 5500ms 自动轮播定时器调用。 | ← [`renderGuideView`](#u-659e9bdc8e) [`initEvents`](#u-5ba59c1f2e) [`endGuideDrag`](#u-d7a9a2a661) |
+| <a id="u-6390f3caab"></a>L1202–1206 | 回调 | ↳ `[...refs.guideDots.querySelectorAll('.guide-dot')].forEach(…(dot, dotIndex)` | 遍历 `.guide-dot`：下标等于 `S.guideSlide` 的那个加 `active` 类并把 `aria-current` 设为 `true`，其余移除并设为 `false`。 |  |
+| <a id="u-659e9bdc8e"></a>L1210–1246 | 函数 | `renderGuideView()` | 渲染引导（首页）视图：用前端静态常量 `GUIDE_SLIDES`/`GUIDE_NOTICES`/`GUIDE_EVENTS` 重写 `refs.guideTrack`、`refs.guideDots`、`refs.noticeList`、`refs.eventList` 的 `innerHTML`，最后 `showGuideSlide(S.guideSlide)` 恢复当前张。不请求任何接口；`S.state` 为空直接返回。 | → [`esc`](#u-414ea2f332) [`noticeKindClass`](#u-6b833e1c72) [`showGuideSlide`](#u-ae26eb9a7f)<br>← [`renderActiveView`](#u-a4ff2f4890) |
+| <a id="u-41ed229b04"></a>L1213–1223 | 回调 | ↳ `GUIDE_SLIDES.map(fn) callback(slide, index)` | 生成一张轮播 `<article class="guide-slide">`：徽标、标题、描述、带 `data-slide-index` 的 CTA 按钮（`.guide-slide-btn`）和右侧的装饰印刷图案 `.guide-slide-print`（内联 SVG）。按钮点击由 `refs.guideTrack` 的委托处理：`slide.action` 为 `'draw'` 或 `'market'` 时跳到对应视图，否则 `openGuideInfo`。 |  |
+| <a id="u-f57c4b78ac"></a>L1225–1227 | 回调 | ↳ `GUIDE_SLIDES.map(fn) callback(_, index)` | 为每张轮播生成一个 `<span class="guide-dot" data-guide-dot>` 指示点；带 `aria-hidden`，只做展示，不可点击。 |  |
+| <a id="u-e19e5d22aa"></a>L1229–1235 | 回调 | ↳ `GUIDE_NOTICES.map(fn) callback(notice, index)` | 生成公告列表的一行 `<button class="notice-row" data-notice-index>`：类型标签、标题、日期。点击由 `refs.noticeList` 的委托按下标取 `GUIDE_NOTICES` 并打开 `openGuideInfo`。 |  |
+| <a id="u-23165edb37"></a>L1237–1243 | 回调 | ↳ `GUIDE_EVENTS.map(fn) callback(event, index)` | 生成一张活动卡 `<button class="event-card" data-event-index>`：徽标、标题、活动期 `event.period`。点击由 `refs.eventList` 的委托按下标取 `GUIDE_EVENTS` 并打开 `openGuideInfo`。 |  |
+| <a id="u-a4ff2f4890"></a>L1248–1258 | 函数 | `renderActiveView()` | 按 `S.view` 分派到对应视图的渲染函数：`'market'` → `marketView.show()`，`'guide'` → `renderGuideView` 加 `homeView.show()`，`'me'` → `renderMeView`，`'inventory'` → `renderInventoryView`，`'collection'` → `renderCollectionView`，其余（即 `'draw'`）→ `renderDrawView`；`S.state` 为空不渲染。在 `setView`、`refreshState` 以及抽卡、保存自动售卖、绑定账号成功后被调用。 | → [`renderGuideView`](#u-659e9bdc8e) [`renderMeView`](#u-6b69ec25ae) [`renderInventoryView`](#u-3234810b9f) [`renderCollectionView`](#u-51aa620f84) [`renderDrawView`](#u-0d45b3d6b2)<br>← [`onSaved`](#u-b05f381c26) [`paintView`](#u-100747231a) [`refreshState`](#u-a938f6ba26) [`performDraw`](#u-88bcf033c5) [`openAutoSellModal`](#u-515411435b) [`openBindModal`](#u-40fa59d327) …+1 |
+| <a id="u-74df01ae01"></a>L1261–1285 | 函数 | `setView(view, { after, quiet = false } = {})` | 切换主视图（`guide`/`draw`/`market`/`me`/`inventory`/`collection`）：写 `S.view`，更新 `.tab-link` 的 `active` 与 `aria-current`（仓库和图鉴算在「我的」下）并移动导航滑块，再交给 `glide` 带过渡地执行 `paintView`；往右、往左、进二级页、回上级的方向由导航顺序决定。`farm` 不是这里的视图，直接跳到 `./farm/` 页面。从普通视图进入仓库或图鉴时，把来源记入 `S.subReturnView` 供返回。`after` 在新页面画好后执行；`quiet` 为真或还在同一页时不做过渡。 | → [`tabOf`](#u-d21bd14b0a) [`swap`](#u-aca98de728) [`glide`](#u-e6cf71f419) [`orderOf`](#u-3b587da07f)<br>← [`showGame`](#u-b8c3f64bd9) [`initEvents`](#u-5ba59c1f2e) [`handleBack`](#u-4c95745e9e) [`openMarket`](#u-f8f16711c7) [`openView`](#u-b1bf4cb37f) |
+| <a id="u-d21bd14b0a"></a>L1267 | 函数 | ↳ `tabOf(name)` | 页面属于导航栏的哪一项：仓库和图鉴归「我的」，其余就是自己。 | ← [`setView`](#u-74df01ae01) [`orderOf`](#u-3b587da07f) |
+| <a id="u-3b587da07f"></a>L1268 | 函数 | ↳ `orderOf(name)` | 页面在导航栏里的次序，用来判断过渡往哪边滑。 | → [`tabOf`](#u-d21bd14b0a)<br>← [`setView`](#u-74df01ae01) |
 | <a id="u-72fc185434"></a>L1268 | 回调 | 　↳ `refs.navLinks.findIndex(fn) callback(link)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-aca98de728"></a>L1277–1282 | 函数 | ↳ `swap()` | 过渡里真正换内容的一步：画出新页面并执行 `after`。过渡会晚一帧，所以先确认目标页没再变、也没退出登录。 | → [`paintView`](#u-100747231a) [`after`](#u-ed2ab2c659)<br>← [`setView`](#u-f98eaaa20d) |
-| <a id="u-100747231a"></a>L1287–1302 | 函数 | `paintView(view)` | 真正换页面内容：离开抽卡页时关掉抽卡确认框、停下待机盒子并收起结果面板；切换各 `#view-*` 容器的 `hidden`，停掉离开的股市、农庄和首页的轮询，切换 `body` 的 `view-draw` 类，然后 `renderActiveView()` 并把 `.content` 滚回顶部。 | → [`closeDrawConfirm`](#u-5a62149e7d) [`renderActiveView`](#u-6d15a21ec7)<br>← [`swap`](#u-aca98de728) |
-| <a id="u-7645e3c7f0"></a>L1304–1316 | 函数 | `showGame()` | 从启动/登录界面切到游戏主界面：隐藏 `#boot`、`#entry`，显示 `#game`，给 `body` 加 `game-open`、给 `<html>` 加 `game-locked`，`applyTheme(S.theme, false)`（不写 `localStorage`），关闭余额浮层和弹窗，`S.busy = false`，再 `renderHeader()` 与 `setView(S.view \|\| 'draw', { quiet: true })`。只被 `loadSession` 调用。 | → [`applyTheme`](#u-29c9c9725a) [`closeBalancePopover`](#u-6ed197b1e1) [`closeModal`](#u-f354bf2434) [`renderHeader`](#u-e89c24d99a) [`setView`](#u-f98eaaa20d)<br>← [`loadSession`](#u-723c146576) |
-| <a id="u-bbbb1bc7ff"></a>L1318–1348 | 函数 | `showEntry(error = '')` | 回到登录入口页并清空会话态：`S.state = null`、调 `marketView.reset()` 停止轮询并清空股市数据、调 `farmView.reset()` 清空农庄、调 `homeView.hide()` 停止首页轮询、调 `drawStage.hide()` 停下抽卡页的待机盒子、`S.busy = false`，清 `S.lastResults`/`S.lastCost`/`S.resultsOpen`/`S.pendingDraw`，`S.subReturnView` 复位为 `'me'`，关闭抽卡确认框、退出全屏（`leaveFullscreenForEntry`），关闭余额浮层与弹窗，显示 `#entry`、隐藏 `#boot`/`#game`，移除 `game-open`/`view-draw`/`game-locked` 类；明暗沿用当前主题。认证模式重置为登录、清空密码与确认密码框并恢复提交/游客按钮；`error` 非空时显示在 `#authError`，为空且用的是鼠标时才聚焦邮箱输入框（手机上会弹键盘）。被 `handleApiError` 的 401 分支、`performDraw` 的 401 分支、`logout`、注销游客成功后和 `boot` 调用。 | → [`closeDrawConfirm`](#u-5a62149e7d) [`leaveFullscreenForEntry`](#u-e2990144b1) [`closeBalancePopover`](#u-6ed197b1e1) [`closeModal`](#u-f354bf2434) [`setAuthMode`](#u-4ff32dd4da)<br>← [`openDeleteGuestModal`](#u-06eb8ead81) [`logout`](#u-bf63295a82) [`handleApiError`](#u-3bec46e394) [`performDraw`](#u-ef948df574) [`boot`](#u-f4d63666b2) |
-| <a id="u-4ff32dd4da"></a>L1350–1361 | 函数 | `setAuthMode(mode)` | 切换登录/注册页签：只有传入 `'register'` 才进入注册态，其余一律归为 `'login'` 并写入 `S.authMode`。同步两个 tab 的 `active`/`aria-selected`、确认密码行 `#authConfirmWrap` 的显隐、提交按钮文字（「注册」/「登录」）、密码框的 `autocomplete`（`new-password`/`current-password`），并清空 `#authError`。 | ← [`showEntry`](#u-bbbb1bc7ff) [`initEvents`](#u-b0bca151d1) |
-| <a id="u-723c146576"></a>L1363–1379 | 函数 | `async loadSession()` | 登录或游客进入成功后的会话装载：`api('state', {})` 拉取存档并 `applyServerState`，`S.catalog` 为空时再 `loadCatalog()`；随后复位卡池选择、上次抽卡结果、待确认抽卡、图鉴筛选（`S.collectionIssue = '0'`、`S.collectionSelectBuilt = false`）等 UI 状态，把 `S.view` 设为 `'guide'`、`S.guideSlide` 设为 0，最后 `showGame()`。接口或卡表加载失败会把异常抛给调用方（`submitAuth`、`enterGuest`、`boot`）。 | → [`api`](#u-ae78fde3ef) [`applyServerState`](#u-32606e0b13) [`loadCatalog`](#u-c0ce6b96d2) [`showGame`](#u-7645e3c7f0)<br>← [`submitAuth`](#u-01bcbb867f) [`enterGuest`](#u-fe517e4993) [`boot`](#u-f4d63666b2) |
-| <a id="u-dc90e4c709"></a>L1381–1437 | 函数 | `openRecoverModal()` | 打开「找回密码」弹窗：表单 `#recoverForm` 含原注册邮箱、一次性恢复码（`RIPR` 开头，文案说明由站主核实后私发、2 小时内有效、重设后所有设备退出登录）、新密码与确认密码；取消按钮绑 `closeModal`，并注册 `submit` 回调。绑定在登录页 `#recoverLink` 的点击上。 | → [`openModal`](#u-c15232ca4f) [`api`](#u-ae78fde3ef) [`closeModal`](#u-f354bf2434) [`showToast`](#u-75521c433c) |
-| <a id="u-4db507fdec"></a>L1403–1436 | 回调 | ↳ `async form.addEventListener('submit') callback(event)` | 找回密码表单提交：恢复码去掉空白和 `-` 后转大写，必须匹配 `/^RIPR[A-Z0-9]{28}$/`；新密码按码点计至少 8 个字符且两次一致，否则在 `#recoverError` 提示并返回。通过后调用 `api('reset_password', { email, code, password })`，成功则关弹窗、把邮箱回填到 `#authEmail`、toast「密码已重置，请使用新密码登录。」并聚焦密码框；失败显示 `error.message` 并重新启用提交按钮。 |  |
-| <a id="u-01bcbb867f"></a>L1439–1481 | 函数 | `async submitAuth(event)` | 登录/注册表单 `#authForm` 的 `submit` 处理：校验邮箱和密码非空，注册态还要求两次密码一致且不少于 8 个字符。登录走 `api('login', { email, password })` 后 `loadSession()`；注册则先 `api('guest', {})` 取得本机游客存档（服务端对该设备已有的未绑定游客存档直接复用，没有才新建）并 `applyServerState`，再 `api('register', { email, password, player: guest.player })` 把这份存档绑定为账号，然后 `loadSession()`，并提示绑定的是本机已有的游客存档，或这台设备已领过新手缘元。期间 `S.busy = true` 并禁用提交按钮，失败信息写入 `#authError`（登录失败还会把 `S.state` 清空，注册失败则 `S.state` 仍是已取得的游客状态），`finally` 复位 `S.busy` 与按钮。 | → [`api`](#u-ae78fde3ef) [`loadSession`](#u-723c146576) [`applyServerState`](#u-32606e0b13) [`showToast`](#u-75521c433c) |
-| <a id="u-cc0164a562"></a>L1483 | const | `NO_STARTER` | 同一台设备再开新存档时的提示文案：新手缘元只发一次，新存档从 0 开始。 |  |
-| <a id="u-fe517e4993"></a>L1485–1498 | 函数 | `async enterGuest()` | 「游客进入」按钮 `#guestButton` 的处理：用 `S.busy` 防重入并禁用按钮，`api('guest', {})` 取得本机游客存档后 `loadSession()`；这台设备已领过新手缘元时提示 `NO_STARTER`。失败时复位 `S.busy`、恢复按钮，把 `error.message`（缺省「游客进入失败。」）写入 `#authError`；成功路径的 `S.busy` 由 `loadSession`/`showGame` 复位。 | → [`api`](#u-ae78fde3ef) [`loadSession`](#u-723c146576) [`showToast`](#u-75521c433c) |
-| <a id="u-06eb8ead81"></a>L1500–1549 | 函数 | `openDeleteGuestModal()` | 打开「注销游客账号」二次确认弹窗，展示将被永久删除的 `玩家 ${S.state.player}` 及存档不可恢复、新存档从 0 缘元开始的说明，并绑定取消与确认按钮。若 `S.state.account.registered` 为真则只 toast「正式账号不支持自助注销。」不弹窗；由菜单里的 `#deleteGuestButton` 触发。 | → [`showToast`](#u-75521c433c) [`openModal`](#u-c15232ca4f) [`esc`](#u-f9bf37d13e) [`api`](#u-ae78fde3ef) [`closeModal`](#u-f354bf2434) [`showEntry`](#u-bbbb1bc7ff) …+1<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-d64fc5849e"></a>L1525–1548 | 回调 | ↳ `async confirm.addEventListener('click') callback()` | 确认注销游客：`S.busy` 防重入并禁用两个按钮，调用 `api('delete_guest', {})`；成功后关弹窗、`showEntry()` 回登录页并 toast「游客账号已注销…」。失败时恢复按钮，`error.status === 401` 则关弹窗交给 `handleApiError`（回登录页），其他错误显示在 `#deleteGuestError`。 |  |
-| <a id="u-bf63295a82"></a>L1551–1562 | 函数 | `async logout()` | 退出登录（菜单 `#logoutButton`）：`S.busy` 防重入，`api('logout')` 的失败被 `.catch` 吞掉；`finally` 中无论结果都清空 `S.state`、`showEntry()` 回登录页并 toast「已退出账号。」。 | → [`api`](#u-ae78fde3ef) [`showEntry`](#u-bbbb1bc7ff) [`showToast`](#u-75521c433c) |
-| <a id="u-5149bf6ac9"></a>L1555 | 回调 | ↳ `api('logout').catch(fn) callback()` | （内联小回调） |  |
-| <a id="u-c15232ca4f"></a>L1564–1568 | 函数 | `openModal(title, html)` | 通用弹窗打开：`title` 以 `textContent` 写入 `#modalTitle`，`html` 原样写入 `#modalBody` 的 `innerHTML`（调用方负责转义），再移除 `#modal` 的 `hidden`。概率表、自动售卖、绑定、找回密码、注销游客、展示选择、引导说明等弹窗共用这一个容器，后打开的会覆盖前一个。 | ← [`openShowcasePicker`](#u-0984ef0dcc) [`openGuideInfo`](#u-f78a65495b) [`render`](#u-ef892d04df) [`openGuideMore`](#u-e4265b9505) [`openRecoverModal`](#u-dc90e4c709) [`openDeleteGuestModal`](#u-06eb8ead81) …+3 |
-| <a id="u-f354bf2434"></a>L1570–1574 | 函数 | `closeModal()` | 隐藏 `#modal` 并清空 `#modalBody` 的 `innerHTML`（其中临时绑定的监听随节点一并丢弃）；`refs.modal` 不存在时安全返回。被弹窗关闭按钮、遮罩点击、Esc、各弹窗的取消/完成路径以及 `showGame`/`showEntry` 调用。 | ← [`saveShowcase`](#u-8de2899d7a) [`showGame`](#u-7645e3c7f0) [`showEntry`](#u-bbbb1bc7ff) [`openRecoverModal`](#u-dc90e4c709) [`openDeleteGuestModal`](#u-06eb8ead81) [`openAutoSellModal`](#u-f5ecec3a03) …+3 |
-| <a id="u-3bec46e394"></a>L1576–1582 | 函数 | `handleApiError(error, { showEntryOn401 = true } = {})` | 统一的接口错误出口：`error.status === 401` 且 `showEntryOn401` 为真（默认）时调用 `showEntry(error.message \|\| '登录已过期，请重新登录。')` 回登录页；否则用 `showToast(…, 'error')` 显示 `error.message`，缺省文案「操作失败，请稍后再试。」。`performDraw` 以 `showEntryOn401: false` 调用，因为它已自行处理 401。 | → [`showEntry`](#u-bbbb1bc7ff) [`showToast`](#u-75521c433c)<br>← [`saveShowcase`](#u-8de2899d7a) [`openWelfare`](#u-adfe1a8988) [`render`](#u-ef892d04df) [`openDeleteGuestModal`](#u-06eb8ead81) [`refreshState`](#u-f36f7f6781) [`performDraw`](#u-ef948df574) …+3 |
-| <a id="u-f36f7f6781"></a>L1584–1593 | 函数 | `async refreshState()` | 重新调用 `api('state', {})` 拉取存档，`applyServerState` 后 `renderHeader()` 并 `renderActiveView()`；失败交给 `handleApiError`（401 会回登录页）。`S.state` 为空时不执行；被每日卡池轮换倒计时归零（`updateRotationCountdown`）、`saveShowcase` 成功后以及抽卡遇到 409 时调用。 | → [`applyServerState`](#u-32606e0b13) [`api`](#u-ae78fde3ef) [`renderHeader`](#u-e89c24d99a) [`renderActiveView`](#u-6d15a21ec7) [`handleApiError`](#u-3bec46e394)<br>← [`updateRotationCountdown`](#u-4434e4905f) [`saveShowcase`](#u-8de2899d7a) [`performDraw`](#u-ef948df574) |
-| <a id="u-ef948df574"></a>L1595–1654 | 函数 | `async performDraw(mode, extra = {})` | 执行一次抽卡请求：`S.busy` 防重入，向 `api('draw', …)` 发送 `{ series: S.selectedSeries, mode, request_id: requestId(), ...extra }`，`mode === 'many'` 时 `count` 取 `extra.count`，缺省 100。成功后用 `response.state` 更新存档，把 `response.results`/`response.cost` 存入 `S.lastResults`/`S.lastCost`，有结果就置 `S.resultsOpen`、重绘头部，用 `drawStage.hide()` 停下待机盒子，再把结果和卡池信息（名称、期数、期色、总期数、款数和本期干员及其形态数，发请求前就取好，用来印盒面）交给 `playReveal`，等开盒动画结束后再重绘当前视图；动画开始前已放开 `S.busy`。出错时 401 直接 `showEntry('登录已过期，请重新登录。')`，其他错误 toast，409 再 `refreshState()`，否则重绘抽卡视图；`finally` 复位 `S.busy` 并 `renderActions()`。由 `confirmPendingDraw` 调用。 | → [`renderActions`](#u-5b40d49e3b) [`poolInfo`](#u-64030ecb99) [`requestId`](#u-286854ac52) [`api`](#u-ae78fde3ef) [`applyServerState`](#u-32606e0b13) [`renderHeader`](#u-e89c24d99a) …+14<br>← [`confirmPendingDraw`](#u-0400fd3fcb) |
-| <a id="u-e2d2b9266b"></a>L1616–1639 | 回调 | ↳ `S.lastResults.map(fn) callback(result)` | 把一条抽卡结果转成开盒动画需要的数据：品质、是否棱彩版（`prism`）、款式（`finishOf`）、中文名 `name`、印在卡背上的英文名 `title`、款式名加编号与磨损百分比的说明、大图、缩略图、备用图、透明底立绘和另一阶段卡面、是否新点亮，以及钢印号（可以是 0，原样传，不补默认值）、磨损值和磨损花纹种子。 |  |
-| <a id="u-f5ecec3a03"></a>L1656–1738 | 函数 | `openAutoSellModal()` | 打开「自动售卖规则」弹窗：从 `S.state.auto_sell_cfg`（不是对象时用 `DEFAULT_AUTO_SELL`）读出总开关、五个星级的启用与保留阈值、`protect_serial_lte`（钢印号 N 以内不回收）、`protect_heavy`（保护磨损 > 4.25）、`keep_last`（每款至少留一张）并填入表单。阈值在界面上按 0–5 的磨损刻度显示（`keep_wear_lt * 5`，为 0 时留空）；由抽卡页 `#autoSellBtn` 和「我的」页的自动售卖一行打开，并注册 `#asCancel`、`#asSave` 的回调。 | → [`openModal`](#u-c15232ca4f) [`api`](#u-ae78fde3ef) [`requestId`](#u-286854ac52) [`applyServerState`](#u-32606e0b13) [`closeModal`](#u-f354bf2434) [`renderHeader`](#u-e89c24d99a) …+2<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-87f895777b"></a>L1668–1674 | 回调 | ↳ `TIERS.map(fn) callback(tier)` | 为一个星级生成 `.rule-row`：启用复选框（`data-as-enabled` 为品质名，标签文字取 `TIER_NAME[tier]`）和「保留磨损 &lt;」数字框（`data-as-keep`，`min` 0、`max` 5、`step` 0.000001，值为 `keep * 5` 保留 6 位小数，阈值为 0 时为空）。 |  |
-| <a id="u-b741480149"></a>L1698–1737 | 回调 | ↳ `async body.querySelector('#asSave').addEventListener('click') cal…()` | 保存自动售卖规则：从表单组装 `config`（`enabled`、`tiers[tier] = { enabled, keep_wear_lt }`、`protect_serial_lte`、`protect_heavy`、`keep_last`），界面上的 0–5 磨损值除以 5 并钳制到 0–1，非有限数记 0。总开关开启却没有勾选任何星级时在 `#autoSellError` 报「至少勾选一个星级」且不提交；否则调用 `api('set_auto_sell', { config, request_id: requestId() })`，成功后用 `response.state` 更新存档、关弹窗、重绘并 toast，失败把 `error.message` 显示在弹窗内，`finally` 恢复保存按钮。 |  |
-| <a id="u-abe2e8ec10"></a>L1716 | 回调 | 　↳ `TIERS.some(fn) callback(tier)` | （内联小回调） |  |
-| <a id="u-99dca6047c"></a>L1740–1769 | 函数 | `openOddsModal()` | 打开当前卡池（`S.selectedSeries`）的概率表弹窗：用 `poolOdds` 给出的五档概率和 `getPoolCards(series)` 中各星级的款数生成 `.odds-table`，标题为「概率表 · `poolName(series)`」，说明里带每抽价格 `costFor(series)` 和「每抽独立、单款概率 = 星级概率 ÷ 款数」，下方注明特殊款式的概率（取自目录的 `finish_odds`）、六星红卡和棱彩卡的默认款式名（猩红、殿堂，其他星级为素面）、默认款式单抽和十连以上的平均磨损，特殊款式的平均和最高磨损，以及钢印号的范围、特殊含义的号更难出、小号只给特殊款式、小号概率（取自目录的 `serial`）和 0000 不会抽到。纯前端计算不请求接口；由抽卡页 `#oddsBtn` 和「我的」页的概率一行打开。 | → [`getPoolCards`](#u-2e8e6d49e1) [`poolOdds`](#u-149f2cc617) [`rarityBadge`](#u-ef8234987a) [`formatPercent`](#u-ea6d6153a1) [`openModal`](#u-c15232ca4f) [`poolName`](#u-e35b29381c) …+3<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-c1babf306b"></a>L1745 | 回调 | ↳ `TIERS.map(fn) callback(tier)` | （内联小回调） |  |
-| <a id="u-d7772e1d20"></a>L1745 | 回调 | 　↳ `cards.filter(fn) callback(card)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-bb7c509c3c"></a>L1746–1755 | 回调 | ↳ `TIERS.map(fn) callback(tier, index)` | 生成概率表的一行：品质徽标 `rarityBadge(tier)`、该品质款数、品质概率 `formatPercent(odds[index])` 和单款概率 `formatPercent(probability / count)`；该品质款数为 0 时两个概率列都显示「—」。 |  |
-| <a id="u-841fffe31e"></a>L1771–1825 | 函数 | `openBindModal()` | 打开「绑定账号」弹窗：表单 `#bindForm` 含邮箱、密码、确认密码，用于把当前游客存档绑定为可用邮箱密码登录的账号；`S.state` 为空时不弹。由「我的」页 `#bindButton` 触发，该按钮只对未注册的游客显示。 | → [`openModal`](#u-c15232ca4f) [`api`](#u-ae78fde3ef) [`applyServerState`](#u-32606e0b13) [`closeModal`](#u-f354bf2434) [`renderHeader`](#u-e89c24d99a) [`renderActiveView`](#u-6d15a21ec7) …+1<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-af0c8c5fc4"></a>L1791–1824 | 回调 | ↳ `async body.querySelector('#bindForm').addEventListener('submit') …(event)` | 绑定表单提交：校验邮箱和密码非空、两次密码一致、密码不少于 8 个字符，错误显示在 `#bindError`。通过后调用 `api('register', { email, password, player: S.state.player })`，再 `api('state', {})` 刷新存档，关弹窗、重绘头部与当前视图并 toast「账号已绑定。」；失败显示 `error.message`，`finally` 重新启用 `#bindSubmit`。 |  |
-| <a id="u-eff18a47b8"></a>L1827–1836 | 函数 | `async maybeReloadAfterError()` | 异步的「出错后重新拉状态」辅助：`S.state` 为空直接返回，否则 POST `./api/state`，用 `applyServerState` 更新后调用 `renderHeader()` 和 `renderActiveView()`；请求失败被静默吞掉（保留原错误提示，不走 `handleApiError`）。目前仓库内没有任何调用点，属于遗留的未使用函数，功能与 `refreshState` 基本重复。 | → [`applyServerState`](#u-32606e0b13) [`api`](#u-ae78fde3ef) [`renderHeader`](#u-e89c24d99a) [`renderActiveView`](#u-6d15a21ec7) |
-| <a id="u-0624015be4"></a>L1838–1859 | 函数 | `openDrawConfirm(mode, count = 1)` | 打开抽卡二次确认弹层 `#drawConfirm`：`S.state` 为空或 `S.busy` 时不动作；`mode === 'single'` 固定 1 抽，否则取 `count`（至少 1）。余额不足总价（`costFor()` × 抽数）时 toast「缘元不足，还差 N」，混盒池且 `mixedLeft()` 小于抽数时 toast「混盒池剩余次数不足。」并返回。校验通过后把 `{ mode, count }` 写入 `S.pendingDraw`，填写标题「抽 N 盒」、卡池名、消耗和抽完剩余，关闭余额气泡，显示弹层并聚焦 `#drawConfirmOk`，同时调 `preloadReveal()` 预取 3D 开盒的代码；由 `#singleBtn`、`#tenBtn`、`#manyBtn` 点击触发。 | → [`costFor`](#u-953a0dd033) [`showToast`](#u-75521c433c) [`mixedLeft`](#u-dad14befc5) [`poolName`](#u-e35b29381c) [`closeBalancePopover`](#u-6ed197b1e1) [`preloadReveal`](#u-d8757ed9a2)<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-5a62149e7d"></a>L1861–1864 | 函数 | `closeDrawConfirm()` | 关闭抽卡确认弹层：把 `S.pendingDraw` 置为 `null` 并给 `#drawConfirm` 加 `hidden` 类。被关闭/取消按钮、点击遮罩、Esc、`confirmPendingDraw`、`setView`（切到非 `draw` 视图时）和 `showEntry` 调用。 | ← [`paintView`](#u-100747231a) [`showEntry`](#u-bbbb1bc7ff) [`confirmPendingDraw`](#u-0400fd3fcb) [`initEvents`](#u-b0bca151d1) [`closeTopLayer`](#u-7ab0cf19a9) |
-| <a id="u-0400fd3fcb"></a>L1866–1872 | 函数 | `confirmPendingDraw()` | `#drawConfirmOk` 的点击处理：取出 `S.pendingDraw`，为空或 `S.busy` 时返回；先 `closeDrawConfirm()`，再调用 `performDraw`——`mode === 'many'` 时传 `{ count: pending.count }`（十连/百连），否则 `performDraw(pending.mode)`（单抽），由后者 POST `./api/draw`。 | → [`closeDrawConfirm`](#u-5a62149e7d) [`performDraw`](#u-ef948df574) |
-| <a id="u-30ca1b20ec"></a>L1874–1876 | 函数 | `nativeFullscreenElement()` | 返回当前浏览器原生全屏元素：`document.fullscreenElement \|\| document.webkitFullscreenElement \|\| null`，兼容 WebKit 前缀；全屏相关函数用它判断是否处于原生全屏。 | ← [`syncFullscreenUi`](#u-19920f99f8) [`enterImmersive`](#u-233b90ea39) [`leaveFullscreenForEntry`](#u-e2990144b1) [`toggleFullscreen`](#u-518911dc1c) |
-| <a id="u-19920f99f8"></a>L1878–1890 | 函数 | `syncFullscreenUi()` | 把全屏状态同步到界面：处于原生全屏时移除 `<html>` 的 `immersive` 类；原生全屏或沉浸模式任一生效就给 `<html>` 切上 `expanded-view` 类（供 CSS 调整顶栏等布局）；并更新 `#fullscreenButton` 的 `aria-pressed`、`aria-label`、`title`（「进入全屏」/「退出全屏」/「退出沉浸模式」）。在 `fullscreenchange`、`webkitfullscreenchange` 事件、`initEvents` 初始化以及各全屏切换函数末尾调用。 | → [`nativeFullscreenElement`](#u-30ca1b20ec)<br>← [`enterImmersive`](#u-233b90ea39) [`exitImmersive`](#u-2b970a85c2) [`leaveFullscreenForEntry`](#u-e2990144b1) [`toggleFullscreen`](#u-518911dc1c) [`initEvents`](#u-b0bca151d1) |
-| <a id="u-233b90ea39"></a>L1892–1897 | 函数 | `enterImmersive()` | 原生全屏不可用或请求失败时的降级方案：若已处于原生全屏或 `<html>` 已有 `immersive` 类则不动作；否则给 `<html>` 加 `immersive` 类（纯 CSS 的伪全屏布局），调用 `syncFullscreenUi()` 并 toast「浏览器未开启全屏，已切换到沉浸模式。再点一次可退出。」。 | → [`nativeFullscreenElement`](#u-30ca1b20ec) [`syncFullscreenUi`](#u-19920f99f8) [`showToast`](#u-75521c433c)<br>← [`toggleFullscreen`](#u-518911dc1c) [`initEvents`](#u-b0bca151d1) |
-| <a id="u-2b970a85c2"></a>L1899–1902 | 函数 | `exitImmersive()` | 退出沉浸模式：移除 `<html>` 的 `immersive` 类并调用 `syncFullscreenUi()`。由 `toggleFullscreen`（沉浸模式下再次点击全屏按钮）和全局 Esc 处理调用。 | → [`syncFullscreenUi`](#u-19920f99f8)<br>← [`toggleFullscreen`](#u-518911dc1c) [`initEvents`](#u-b0bca151d1) |
-| <a id="u-e2990144b1"></a>L1904–1916 | 函数 | `leaveFullscreenForEntry()` | 回到登录入口页时强制收起全屏：移除 `<html>` 的 `immersive` 类，若处于原生全屏则尽力调用 `document.exitFullscreen` / `webkitExitFullscreen`（同步异常和 Promise 拒绝都被吞掉），最后 `syncFullscreenUi()`。只被 `showEntry` 调用。 | → [`nativeFullscreenElement`](#u-30ca1b20ec) [`syncFullscreenUi`](#u-19920f99f8)<br>← [`showEntry`](#u-bbbb1bc7ff) |
-| <a id="u-fe93ad2069"></a>L1910 | 回调 | ↳ `result.catch(fn) callback()` | （内联小回调） |  |
-| <a id="u-518911dc1c"></a>L1918–1944 | 函数 | `async toggleFullscreen()` | `#fullscreenButton` 的点击处理（async），用模块级标志 `fullscreenPending` 防止重入。已在沉浸模式则 `exitImmersive()`；要进入全屏但缺少 `requestFullscreen`/`exitFullscreen`（含 `webkit` 前缀）或 `document.fullscreenEnabled === false` 时降级为 `enterImmersive()`；否则对 `document.documentElement` 进入或退出原生全屏。进入失败时降级到沉浸模式，退出失败且仍在全屏时 toast「请用系统返回键或 Esc 退出全屏。」，`finally` 中复位标志并 `syncFullscreenUi()`。 | → [`exitImmersive`](#u-2b970a85c2) [`nativeFullscreenElement`](#u-30ca1b20ec) [`enterImmersive`](#u-233b90ea39) [`showToast`](#u-75521c433c) [`syncFullscreenUi`](#u-19920f99f8) |
-| <a id="u-b0bca151d1"></a>L1946–2175 | 函数 | `initEvents()` | 一次性绑定整个页面的事件，只在 `boot()` 中调用一次。覆盖：登录/注册页签与表单提交、游客进入、找回密码；全屏按钮与 `fullscreenchange` 系列事件；抽卡结果 `#results`、仓库 `#inventoryList`、图鉴 `#collectionGrid`、展示位 `#collectionShowcase` 的事件委托；抽卡确认弹层；余额气泡、主题切换（「我的」页与登录页各一个，没自己选过时还跟随系统明暗变化）、导航栏、「我的」页各行与二级页返回按钮；首页轮播的指针拖拽翻页；公告/活动列表；卡池按钮、单抽/十连/百连、自动售卖、概率、本池图鉴入口 `#drawCodexBtn`（把图鉴切到当前卡池再打开）、绑定账号、删除游客、退出登录；通用模态框与全局 Esc。同时启动两个永不清除的 `setInterval`（每 5500ms 轮播自动翻页、每 1000ms 调 `updateRotationCountdown` 刷新卡池轮换倒计时）；函数体内还定义了局部函数 `openResultViewer`（打开某条抽卡结果的 3D 检视器）和 `endGuideDrag`（结束轮播拖拽并决定翻到哪张）。 | → [`setAuthMode`](#u-4ff32dd4da) [`enterImmersive`](#u-233b90ea39) [`syncFullscreenUi`](#u-19920f99f8) [`setView`](#u-f98eaaa20d) [`openResultViewer`](#u-ddcef24c5d) [`openInventoryViewer`](#u-11d7d8b746) …+26<br>← [`boot`](#u-f4d63666b2) |
-| <a id="u-d8d66ebeec"></a>L1947 | 回调 | ↳ `refs.authLoginTab.addEventListener('click') callback()` | （内联小回调） |  |
-| <a id="u-42aaa15172"></a>L1948 | 回调 | ↳ `refs.authRegisterTab.addEventListener('click') callback()` | （内联小回调） |  |
-| <a id="u-91610a0e54"></a>L1956–1958 | 回调 | ↳ `document.addEventListener('webkitfullscreenerror') callback(event)` | `document` 的 `webkitfullscreenerror` 回调：出错目标是 `document.documentElement` 或 `document` 时调用 `enterImmersive()`，即 WebKit 拒绝全屏请求后自动降级到沉浸模式。 |  |
-| <a id="u-ddcef24c5d"></a>L1961–1973 | 函数 | ↳ `openResultViewer(index)` | `initEvents` 内的局部函数：按下标取 `S.lastResults[index]`，用 `result.key` 在 `S.cardMap` 查卡牌，然后 `openItemViewer(card, result.drawn, …)` 打开 3D 通行证查看器。`result.auto_sold > 0` 时传 `owned: false` 且备注「本张开出后已自动售卖」，否则不带备注；`boxLabel` 为「第 N 抽」（取 `draw_number`，缺省 1）。结果或卡牌不存在时静默返回。 | → [`openItemViewer`](#u-24476dec06)<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-11388809f9"></a>L1975 | 回调 | ↳ `refs.drawWarehouseBtn.addEventListener('click') callback()` | （内联小回调） |  |
-| <a id="u-7a80284618"></a>L1976–1979 | 回调 | ↳ `refs.results.addEventListener('click') callback(event)` | `#results`（抽卡结果列表）的点击委托：点中 `.pass-tile` 时用其 `data-result-index` 调 `openResultViewer` 打开该结果的 3D 查看器。 |  |
-| <a id="u-adddb11ba2"></a>L1980–1986 | 回调 | ↳ `refs.results.addEventListener('keydown') callback(event)` | `#results` 的 `keydown` 委托（键盘可达性）：焦点在 `.pass-tile` 上按 `Enter` 或空格时 `preventDefault()` 并调用 `openResultViewer(Number(card.dataset.resultIndex))`，其他按键忽略。 |  |
-| <a id="u-2189525834"></a>L1987–1990 | 回调 | ↳ `refs.inventoryList.addEventListener('click') callback(event)` | `#inventoryList`（仓库列表）的点击委托：点中 `.pass-tile` 时用其 `data-instance-id` 调 `openInventoryViewer`。 |  |
-| <a id="u-a05815c495"></a>L1991–1997 | 回调 | ↳ `refs.inventoryList.addEventListener('keydown') callback(event)` | `#inventoryList` 的 `keydown` 委托：焦点在 `.pass-tile` 上按 `Enter` 或空格时 `preventDefault()` 并调用 `openInventoryViewer(card.dataset.instanceId)`。 |  |
-| <a id="u-da4b540466"></a>L1998–2001 | 回调 | ↳ `refs.collectionGrid.addEventListener('click') callback(event)` | `#collectionGrid`（图鉴网格）的点击委托：点中形态按钮 `.dex-form` 时以其 `data-card-key` 调 `openCodexFormViewer`（有持有实例则展示成色最好的一张，否则以「图鉴预览」方式打开）。 |  |
-| <a id="u-5469175000"></a>L2002–2011 | 回调 | ↳ `refs.collectionShowcase.addEventListener('click') callback(event)` | `#collectionShowcase`（图鉴页展示位面板）的点击委托，按最近的 `[data-showcase-action]` 分发：`view`→`openShowcaseViewer()`，`pick`→`openShowcasePicker()`，`share`→`copyShowcaseLink()`，`reset`→`saveShowcase(null)`（POST `./api/showcase` 恢复自动展示），`draw`→`setView('draw')`。 |  |
-| <a id="u-18cf01b740"></a>L2013 | 回调 | ↳ `button.addEventListener('click') callback()` | （内联小回调） |  |
-| <a id="u-e8b3cc62e1"></a>L2017–2019 | 回调 | ↳ `refs.drawConfirm.addEventListener('click') callback(event)` | `#drawConfirm` 的点击回调：仅当 `event.target` 就是遮罩层本身时调用 `closeDrawConfirm()`，点击弹层内部内容不会关闭。 |  |
-| <a id="u-60f36560f9"></a>L2021 | 回调 | ↳ `refs.balanceButton.addEventListener('click') callback()` | （内联小回调） |  |
-| <a id="u-8c49343a86"></a>L2024–2026 | 回调 | ↳ `systemDark.addEventListener('change') callback()` | 系统明暗变了：玩家没自己选过主题就跟着换，不写进存储。 |  |
-| <a id="u-5066e39f01"></a>L2027–2029 | 回调 | ↳ `document.addEventListener('click') callback(event)` | `document` 级点击回调：点击位置不在 `#balanceWrap` 内时调用 `closeBalancePopover()`，实现余额气泡「点外部即关闭」。 |  |
-| <a id="u-def8b5bd79"></a>L2031–2033 | 回调 | ↳ `refs.navLinks.forEach(fn) callback(link)` | 遍历导航栏的 `.tab-link`，点击时切换到对应视图。 |  |
-| <a id="u-f559e7198c"></a>L2032 | 回调 | 　↳ `link.addEventListener('click') callback()` | （内联小回调） |  |
-| <a id="u-273d349201"></a>L2034–2042 | 回调 | ↳ `refs.viewMe.addEventListener('click') callback(event)` | 「我的」页点击委托：带 `data-view` 的行切换视图，带 `data-action` 的行分别打开编辑资料、签到与低保、自动售卖、概率表弹窗，`app` 一行交给 `updater.open()` 下载安装包或检查更新。 |  |
-| <a id="u-f649820088"></a>L2044–2056 | 函数 | ↳ `endGuideDrag(cancelled, event)` | 首页轮播拖拽的收尾函数（`initEvents` 内的局部箭头函数）。没有进行中的 `guideDrag` 或传入事件的 `pointerId` 不匹配时忽略；否则清空 `guideDrag`、移除 `.guide-carousel` 的 `dragging` 类。未取消且拖拽已激活时：位移 `\|dx\|` 达到 `Math.max(42, 视口宽度 × 0.14)` 就向左拖翻下一张、向右拖翻上一张，并把 `guideAutoHoldUntil` 设为当前时间 +6500ms 以暂停自动轮播；最后 `showGuideSlide(target)` 翻页或回弹归位。 | → [`showGuideSlide`](#u-c07b7b76f4)<br>← [`initEvents`](#u-b0bca151d1) |
-| <a id="u-7e3820ce3c"></a>L2057–2069 | 回调 | ↳ `refs.guideViewport.addEventListener('pointerdown') callback(event)` | `.guide-carousel-viewport` 的 `pointerdown` 回调：仅在已登录（`S.state`）、`S.view === 'guide'` 且没有进行中拖拽时开始记录；忽略鼠标非左键以及落在 `button, a` 上的按下（保留按钮点击）。初始化模块级 `guideDrag = { id, startX, startY, dx: 0, width, active: false }`，其中 `width` 取视口的 `getBoundingClientRect().width`。 |  |
-| <a id="u-c00264af28"></a>L2070–2087 | 回调 | ↳ `window.addEventListener('pointermove') callback(event)` | `window` 的 `pointermove` 回调（以 `{ passive: false }` 注册）：只处理与 `guideDrag.id` 匹配的指针。拖拽未激活时，纵向位移大于横向且超过 10px 判定为页面滚动并 `endGuideDrag(true, event)` 取消；横向不足 6px 不处理，达到后置 `drag.active = true` 并给 `.guide-carousel` 加 `dragging` 类。激活后更新 `drag.dx`，把 `#guideTrack` 的 `transform` 设为 `translateX(calc(-当前页×100% + dx px))` 实现跟手，并在事件可取消时 `preventDefault()`。 |  |
-| <a id="u-ce11c04a9a"></a>L2088–2093 | 回调 | ↳ `window.addEventListener('pointerup') callback(event)` | `window` 的 `pointerup` 回调：对匹配 `guideDrag.id` 的指针用抬起位置更新最终 `drag.dx`，再调用 `endGuideDrag(false, event)` 结算是否翻页。 |  |
-| <a id="u-5d79d1d897"></a>L2094–2096 | 回调 | ↳ `window.addEventListener('pointercancel') callback(event)` | `window` 的 `pointercancel` 回调：指针与当前 `guideDrag` 匹配时调用 `endGuideDrag(true, event)` 取消拖拽并让轮播回到当前页。 |  |
-| <a id="u-b8c939c7ef"></a>L2097–2099 | 回调 | ↳ `window.addEventListener('blur') callback()` | `window` 的 `blur` 回调：窗口失焦时若有进行中的轮播拖拽，就 `endGuideDrag(true)` 取消，避免拖拽状态卡住。 |  |
-| <a id="u-feeed827fa"></a>L2100–2107 | 回调 | ↳ `refs.guideTrack.addEventListener('click') callback(event)` | `#guideTrack` 的点击委托：点中带 `data-slide-index` 的轮播按钮后取 `GUIDE_SLIDES[index]`；`slide.action` 有值时 `setView(slide.action)` 跳到对应视图，否则 `openGuideInfo(slide.title, slide.detail \|\| slide.desc)` 弹出说明模态框。 |  |
-| <a id="u-89919fc002"></a>L2108–2113 | 回调 | ↳ `refs.noticeList.addEventListener('click') callback(event)` | `#noticeList` 的点击委托：按 `data-notice-index` 取 `GUIDE_NOTICES` 中的公告，调用 `openGuideInfo` 弹出标题为「`kind` · `title`」、正文为 `notice.detail` 的详情。 |  |
-| <a id="u-7f1a794cca"></a>L2114–2120 | 回调 | ↳ `refs.eventList.addEventListener('click') callback(event)` | `#eventList` 的点击委托：按 `data-event-index` 取 `GUIDE_EVENTS` 中的活动，`action` 为 `welfare` 时调用 `openWelfare`，其余调用 `openGuideInfo` 展示 `period` 与 `detail`。 |  |
-| <a id="u-9e7fae69bf"></a>L2124–2129 | 回调 | ↳ `window.setInterval(fn) callback()` | 每 5500ms 触发一次的首页轮播自动翻页回调：仅当已登录且 `S.view === 'guide'`、没有进行中的拖拽、当前时间已过 `guideAutoHoldUntil`、且 `#modal` 未打开时，调用 `showGuideSlide(S.guideSlide + 1)`（内部取模循环）。定时器从不清除。 |  |
-| <a id="u-07376cf1b8"></a>L2132–2136 | 回调 | ↳ `refs.poolList.addEventListener('click') callback(event)` | `#poolList` 的点击委托：点中 `button[data-series]` 卡池页签时调用 `selectPool(Number(button.dataset.series))`（`0` 为混盒池，其余为每日精选的期号）。 |  |
-| <a id="u-93e147cea4"></a>L2138 | 回调 | ↳ `refs.singleBtn.addEventListener('click') callback()` | （内联小回调） |  |
-| <a id="u-b4ddb8b815"></a>L2139 | 回调 | ↳ `refs.tenBtn.addEventListener('click') callback()` | （内联小回调） |  |
-| <a id="u-c070d000e5"></a>L2140 | 回调 | ↳ `refs.manyBtn.addEventListener('click') callback()` | （内联小回调） |  |
-| <a id="u-136b091c8a"></a>L2144–2148 | 回调 | ↳ `refs.drawCodexBtn.addEventListener('click') callback()` | `#drawCodexBtn`（抽卡页的图鉴入口）点击回调：把 `S.collectionIssue` 设为当前卡池期号 `String(S.selectedSeries)`，置 `S.collectionSelectBuilt = false` 让期号下拉重建并选中该期，然后 `setView('collection')`。 |  |
-| <a id="u-87043ba2d4"></a>L2150–2152 | 回调 | ↳ `refs.bindButton.addEventListener('click') callback()` | `#bindButton` 点击回调：用 `openBindModal()` 打开游客绑定邮箱账号的弹窗。 |  |
-| <a id="u-fd258723df"></a>L2153–2155 | 回调 | ↳ `refs.deleteGuestButton.addEventListener('click') callback()` | `#deleteGuestButton` 点击回调：用 `openDeleteGuestModal()` 打开删除游客存档的确认弹窗。 |  |
-| <a id="u-7d7a35c07f"></a>L2158–2161 | 回调 | ↳ `refs.collectionIssue.addEventListener('change') callback()` | `#collectionIssue` 下拉框的 `change` 回调：把选中值写入 `S.collectionIssue`（`'0'` 表示全部来源）并调用 `renderCollectionView()` 按期号重新渲染图鉴。 |  |
-| <a id="u-7195caedf9"></a>L2164–2166 | 回调 | ↳ `refs.modal.addEventListener('click') callback(event)` | `#modal` 的点击回调：仅当 `event.target` 是遮罩层本身时调用 `closeModal()`（隐藏并清空 `#modalBody`），点击弹窗内容不关闭。 |  |
-| <a id="u-6936c2b854"></a>L2167–2174 | 回调 | ↳ `document.addEventListener('keydown') callback(event)` | `document` 级 `keydown` 回调，只处理 `Escape`：先用 `closeTopLayer` 关掉最上面的一层；没有可关的且处于沉浸模式时，`preventDefault()` 后 `exitImmersive()`。 |  |
-| <a id="u-7ab0cf19a9"></a>L2178–2186 | 函数 | `closeTopLayer()` | 关掉最上面的一层并返回是否关了：依次检查抽卡确认框、通用弹窗、余额浮层、股市（下单抽屉、全屏图表、手机上的个股详情）、农庄串门、抽卡结果面板。Esc 和返回键共用。 | → [`closeDrawConfirm`](#u-5a62149e7d) [`closeModal`](#u-f354bf2434) [`closeBalancePopover`](#u-6ed197b1e1) [`closeDrawResults`](#u-ae39a88f6d)<br>← [`initEvents`](#u-b0bca151d1) [`handleBack`](#u-2be7f1aa8e) |
-| <a id="u-2be7f1aa8e"></a>L2189–2200 | 函数 | `handleBack()` | 返回的统一处理，安卓 APP 的返回键（挂在 `window.arkBack` 上）和浏览器后退（`catchBrowserBack`）都走这里：依次关闭 3D 检视器、点开盒动画的 `.rv-skip`（第一次跳过，第二次关闭）、关掉最上面的一层，再从二级页回到来源页、从其他页回到首页。返回 `false` 表示已在首页或未登录，由 APP 或浏览器自己处理。 | → [`closeCardViewer`](#u-4f019740cb) [`closeTopLayer`](#u-7ab0cf19a9) [`setView`](#u-f98eaaa20d)<br>← [`catchBrowserBack`](#u-6dd6b9f6d0) |
-| <a id="u-6dd6b9f6d0"></a>L2206–2219 | 函数 | `catchBrowserBack()` | 让手机浏览器的后退手势先走 `handleBack`：登录后第一次点击时往历史里压一条记录，后退时拦下来处理，处理了就再压一条，没处理就让下一次后退真正离开。APP 里由外壳处理返回，不启用。 | → [`handleBack`](#u-2be7f1aa8e) [`arm`](#u-64385e03c7)<br>← [`boot`](#u-f4d63666b2) |
-| <a id="u-64385e03c7"></a>L2208–2212 | 函数 | ↳ `arm()` | 往浏览器历史里压一条记录，已经压过就跳过。 | ← [`catchBrowserBack`](#u-6dd6b9f6d0) |
-| <a id="u-7fee11b101"></a>L2213–2216 | 回调 | ↳ `window.addEventListener('popstate') callback()` | 浏览器后退时触发：交给 `handleBack`，处理了就重新压一条记录。 |  |
-| <a id="u-2853b49fa8"></a>L2218 | 回调 | ↳ `document.addEventListener('click') callback()` | （内联小回调） |  |
-| <a id="u-ae39a88f6d"></a>L2221–2224 | 函数 | `closeDrawResults()` | 关闭抽卡结果面板：置 `S.resultsOpen = false` 并给 `#drawResultsPanel` 加 `hidden` 类，不清空 `S.lastResults`。由 `#drawResultsClose` 点击和全局 Esc 调用。 | ← [`closeTopLayer`](#u-7ab0cf19a9) |
-| <a id="u-6cbbbb5854"></a>L2226–2247 | 函数 | `async cleanupLegacyWorkers()` | 尽力清理旧版离线缓存残留：注销 scope 含 `/_v024/minigames/pass/` 的所有 Service Worker 注册，并删除名称匹配 `/pelican\|ri-pass/i` 的 Cache Storage 条目；两步各自 try/catch，失败静默。在 `boot()` 中不 `await` 地调用。 | ← [`boot`](#u-f4d63666b2) |
-| <a id="u-f7655ee276"></a>L2231 | 回调 | ↳ `registrations .filter(fn) callback(registration)` | （内联小回调） |  |
-| <a id="u-5f139c5a21"></a>L2232 | 回调 | ↳ `registrations .filter((registration) => registration.scope.…(registration)` | （内联小回调） |  |
-| <a id="u-d3e36e5a16"></a>L2241 | 回调 | ↳ `keys .filter(fn) callback(key)` | （内联小回调） |  |
-| <a id="u-69dca9f4a9"></a>L2242 | 回调 | ↳ `keys .filter((key) => /pelican\|ri-pass/i.test(key)) .map(fn…(key)` | （内联小回调） |  |
-| <a id="u-f4d63666b2"></a>L2249–2318 | 函数 | `async boot()` | 页面启动入口（async）：把 `handleBack` 挂到 `window.arkBack`，在安卓 APP 里给 `<html>` 加 `in-app` 类；用 `applyTheme(readStoredTheme(), false)` 定主题（玩家选过的优先，否则跟随系统），用 `createTabGlide` 建导航滑块 `moveTab`，`ensureDeviceId()` 生成/同步设备 ID（localStorage `ark-device-id` 与 cookie `ark_device_id`），再依次创建股市 `marketView`、农庄 `farmView`、抽卡页待机盒子 `drawStage`、首页 `homeView` 和更新 `updater` 五个控制器，然后 `initEvents()`、浏览器里 `catchBrowserBack()`、`cleanupLegacyWorkers()`。随后 POST `./api/session` 探测会话：`probe.authenticated` 为真则 `loadSession()` 进入游戏；否则按 `probe.reason`（`guest_device`、`device_missing`、`expired`）选提示文案并 `showEntry(message)` 显示登录页。请求抛错时也显示登录页，且状态码不是 401 时再 toast 错误信息（缺省「无法连接服务器。」）。最后调用 `updater.check()` 检查更新。 | → [`applyTheme`](#u-29c9c9725a) [`readStoredTheme`](#u-ba82adff8e) [`createTabGlide`](#u-b23458d59f) [`ensureDeviceId`](#u-8b7b84cd82) [`createMarketView`](#u-94ef03f7dd) [`createFarmView`](#u-17d65e6a7a) …+10<br>← [`boot()`](#u-03ebca3e06) |
-| <a id="u-49146643af"></a>L2263 | 函数 | ↳ `onAuthError(error)` | `createMarketView` 的回调：把 401 等错误交给 `handleApiError`，回到登录页。 | → [`handleApiError`](#u-3bec46e394) |
-| <a id="u-0b0c212e2f"></a>L2272 | 函数 | ↳ `onAuthError(error)` | `createHomeView` 的回调：把 401 等错误交给 `handleApiError`，回到登录页。 | → [`handleApiError`](#u-3bec46e394) |
-| <a id="u-dc0183fe75"></a>L2280 | 函数 | ↳ `onAuthError(error)` | `createFarmView` 的回调：把 401 等错误交给 `handleApiError`，回到登录页。 | → [`handleApiError`](#u-3bec46e394) |
-| <a id="u-352171342e"></a>L2281–2283 | 函数 | ↳ `openMarket(symbol)` | `createHomeView` 的回调：切到股市视图，传了标的代码时等页面画好再选中它。 | → [`setView`](#u-f98eaaa20d) |
-| <a id="u-ed2ab2c659"></a>L2282 | 函数 | 　↳ `after()` | 切到股市页之后选中传入的标的，没传就不动。 | ← [`swap`](#u-aca98de728) |
-| <a id="u-99b42169f8"></a>L2284 | 函数 | ↳ `openView(view)` | `createHomeView` 的回调：按名字切换视图。 | → [`setView`](#u-f98eaaa20d) |
-| <a id="u-76b8ea517c"></a>L2295 | 函数 | ↳ `canPrompt()` | 给 `createUpdater` 的判断：请求进行中，或有弹窗、抽卡确认框、开卡动画、3D 检视器打开时，不弹更新提示。 | → [`isCardViewerOpen`](#u-4dd1514a1e) |
-| <a id="u-03ebca3e06"></a>L2320 | 语句 | `boot()` | 模块顶层语句：脚本加载后立即调用 `boot()` 启动整个前端，未 `await` 也没有 `.catch`。`boot` 内只有会话探测 `api('session')` / `loadSession()` 包在 try/catch 里；`readStoredTheme()`、`ensureDeviceId()`、`initEvents()`、`cleanupLegacyWorkers()` 在 try 之外，其中 `initEvents()` 若同步抛错（例如某个 `refs` 元素缺失）会成为未处理的 Promise 拒绝，页面停在启动画面。 | → [`boot`](#u-f4d63666b2) |
+| <a id="u-aca98de728"></a>L1277–1282 | 函数 | ↳ `swap()` | 过渡里真正换内容的一步：画出新页面并执行 `after`。过渡会晚一帧，所以先确认目标页没再变、也没退出登录。 | → [`paintView`](#u-100747231a) [`after`](#u-86909d0e53)<br>← [`setView`](#u-74df01ae01) |
+| <a id="u-100747231a"></a>L1287–1301 | 函数 | `paintView(view)` | 真正换页面内容：离开抽卡页时关掉抽卡确认框、停下待机盒子并收起结果面板；切换各 `#view-*` 容器的 `hidden`，停掉离开的股市和首页的轮询，切换 `body` 的 `view-draw` 类，然后 `renderActiveView()` 并把 `.content` 滚回顶部。 | → [`closeDrawConfirm`](#u-e8a5008071) [`renderActiveView`](#u-a4ff2f4890)<br>← [`swap`](#u-aca98de728) |
+| <a id="u-b8c3f64bd9"></a>L1303–1315 | 函数 | `showGame()` | 从启动/登录界面切到游戏主界面：隐藏 `#boot`、`#entry`，显示 `#game`，给 `body` 加 `game-open`、给 `<html>` 加 `game-locked`，`applyTheme(S.theme, false)`（不写 `localStorage`），关闭余额浮层和弹窗，`S.busy = false`，再 `renderHeader()` 与 `setView(S.view \|\| 'draw', { quiet: true })`。只被 `loadSession` 调用。 | → [`applyTheme`](#u-79655338b2) [`closeBalancePopover`](#u-5e89d31737) [`closeModal`](#u-c16042f357) [`renderHeader`](#u-19dc1a6f2a) [`setView`](#u-74df01ae01)<br>← [`loadSession`](#u-0507ffc2cf) |
+| <a id="u-df75140a8b"></a>L1317–1346 | 函数 | `showEntry(error = '')` | 回到登录入口页并清空会话态：`S.state = null`、调 `marketView.reset()` 停止轮询并清空股市数据、调 `homeView.hide()` 停止首页轮询、调 `drawStage.hide()` 停下抽卡页的待机盒子、`S.busy = false`，清 `S.lastResults`/`S.lastCost`/`S.resultsOpen`/`S.pendingDraw`，`S.subReturnView` 复位为 `'me'`，关闭抽卡确认框、退出全屏（`leaveFullscreenForEntry`），关闭余额浮层与弹窗，显示 `#entry`、隐藏 `#boot`/`#game`，移除 `game-open`/`view-draw`/`game-locked` 类；明暗沿用当前主题。认证模式重置为登录、清空密码与确认密码框并恢复提交/游客按钮；`error` 非空时显示在 `#authError`，为空且用的是鼠标时才聚焦邮箱输入框（手机上会弹键盘）。被 `handleApiError` 的 401 分支、`performDraw` 的 401 分支、`logout`、注销游客成功后和 `boot` 调用。 | → [`closeDrawConfirm`](#u-e8a5008071) [`leaveFullscreenForEntry`](#u-daa1bbfe4f) [`closeBalancePopover`](#u-5e89d31737) [`closeModal`](#u-c16042f357) [`setAuthMode`](#u-95437af8ea)<br>← [`openDeleteGuestModal`](#u-146486afc5) [`logout`](#u-80ab7bf594) [`handleApiError`](#u-0e4d096012) [`performDraw`](#u-88bcf033c5) [`boot`](#u-3b6d41e442) |
+| <a id="u-95437af8ea"></a>L1348–1359 | 函数 | `setAuthMode(mode)` | 切换登录/注册页签：只有传入 `'register'` 才进入注册态，其余一律归为 `'login'` 并写入 `S.authMode`。同步两个 tab 的 `active`/`aria-selected`、确认密码行 `#authConfirmWrap` 的显隐、提交按钮文字（「注册」/「登录」）、密码框的 `autocomplete`（`new-password`/`current-password`），并清空 `#authError`。 | ← [`showEntry`](#u-df75140a8b) [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-0507ffc2cf"></a>L1361–1377 | 函数 | `async loadSession()` | 登录或游客进入成功后的会话装载：`api('state', {})` 拉取存档并 `applyServerState`，`S.catalog` 为空时再 `loadCatalog()`；随后复位卡池选择、上次抽卡结果、待确认抽卡、图鉴筛选（`S.collectionIssue = '0'`、`S.collectionSelectBuilt = false`）等 UI 状态，把 `S.view` 设为 `'guide'`、`S.guideSlide` 设为 0，最后 `showGame()`。接口或卡表加载失败会把异常抛给调用方（`submitAuth`、`enterGuest`、`boot`）。 | → [`api`](#u-0f535106f4) [`applyServerState`](#u-cf35d38d65) [`loadCatalog`](#u-b191919162) [`showGame`](#u-b8c3f64bd9)<br>← [`submitAuth`](#u-902e56f88e) [`enterGuest`](#u-16dae23c85) [`boot`](#u-3b6d41e442) |
+| <a id="u-1120219d2b"></a>L1379–1435 | 函数 | `openRecoverModal()` | 打开「找回密码」弹窗：表单 `#recoverForm` 含原注册邮箱、一次性恢复码（`RIPR` 开头，文案说明由站主核实后私发、2 小时内有效、重设后所有设备退出登录）、新密码与确认密码；取消按钮绑 `closeModal`，并注册 `submit` 回调。绑定在登录页 `#recoverLink` 的点击上。 | → [`openModal`](#u-b41e3c59d4) [`api`](#u-0f535106f4) [`closeModal`](#u-c16042f357) [`showToast`](#u-6a38c61a56) |
+| <a id="u-6630124d30"></a>L1401–1434 | 回调 | ↳ `async form.addEventListener('submit') callback(event)` | 找回密码表单提交：恢复码去掉空白和 `-` 后转大写，必须匹配 `/^RIPR[A-Z0-9]{28}$/`；新密码按码点计至少 8 个字符且两次一致，否则在 `#recoverError` 提示并返回。通过后调用 `api('reset_password', { email, code, password })`，成功则关弹窗、把邮箱回填到 `#authEmail`、toast「密码已重置，请使用新密码登录。」并聚焦密码框；失败显示 `error.message` 并重新启用提交按钮。 |  |
+| <a id="u-902e56f88e"></a>L1437–1479 | 函数 | `async submitAuth(event)` | 登录/注册表单 `#authForm` 的 `submit` 处理：校验邮箱和密码非空，注册态还要求两次密码一致且不少于 8 个字符。登录走 `api('login', { email, password })` 后 `loadSession()`；注册则先 `api('guest', {})` 取得本机游客存档（服务端对该设备已有的未绑定游客存档直接复用，没有才新建）并 `applyServerState`，再 `api('register', { email, password, player: guest.player })` 把这份存档绑定为账号，然后 `loadSession()`，并提示绑定的是本机已有的游客存档，或这台设备已领过新手缘元。期间 `S.busy = true` 并禁用提交按钮，失败信息写入 `#authError`（登录失败还会把 `S.state` 清空，注册失败则 `S.state` 仍是已取得的游客状态），`finally` 复位 `S.busy` 与按钮。 | → [`api`](#u-0f535106f4) [`loadSession`](#u-0507ffc2cf) [`applyServerState`](#u-cf35d38d65) [`showToast`](#u-6a38c61a56) |
+| <a id="u-3039562225"></a>L1481 | const | `NO_STARTER` | 同一台设备再开新存档时的提示文案：新手缘元只发一次，新存档从 0 开始。 |  |
+| <a id="u-16dae23c85"></a>L1483–1496 | 函数 | `async enterGuest()` | 「游客进入」按钮 `#guestButton` 的处理：用 `S.busy` 防重入并禁用按钮，`api('guest', {})` 取得本机游客存档后 `loadSession()`；这台设备已领过新手缘元时提示 `NO_STARTER`。失败时复位 `S.busy`、恢复按钮，把 `error.message`（缺省「游客进入失败。」）写入 `#authError`；成功路径的 `S.busy` 由 `loadSession`/`showGame` 复位。 | → [`api`](#u-0f535106f4) [`loadSession`](#u-0507ffc2cf) [`showToast`](#u-6a38c61a56) |
+| <a id="u-146486afc5"></a>L1498–1547 | 函数 | `openDeleteGuestModal()` | 打开「注销游客账号」二次确认弹窗，展示将被永久删除的 `玩家 ${S.state.player}` 及存档不可恢复、新存档从 0 缘元开始的说明，并绑定取消与确认按钮。若 `S.state.account.registered` 为真则只 toast「正式账号不支持自助注销。」不弹窗；由菜单里的 `#deleteGuestButton` 触发。 | → [`showToast`](#u-6a38c61a56) [`openModal`](#u-b41e3c59d4) [`esc`](#u-414ea2f332) [`api`](#u-0f535106f4) [`closeModal`](#u-c16042f357) [`showEntry`](#u-df75140a8b) …+1<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-9220773300"></a>L1523–1546 | 回调 | ↳ `async confirm.addEventListener('click') callback()` | 确认注销游客：`S.busy` 防重入并禁用两个按钮，调用 `api('delete_guest', {})`；成功后关弹窗、`showEntry()` 回登录页并 toast「游客账号已注销…」。失败时恢复按钮，`error.status === 401` 则关弹窗交给 `handleApiError`（回登录页），其他错误显示在 `#deleteGuestError`。 |  |
+| <a id="u-80ab7bf594"></a>L1549–1560 | 函数 | `async logout()` | 退出登录（菜单 `#logoutButton`）：`S.busy` 防重入，`api('logout')` 的失败被 `.catch` 吞掉；`finally` 中无论结果都清空 `S.state`、`showEntry()` 回登录页并 toast「已退出账号。」。 | → [`api`](#u-0f535106f4) [`showEntry`](#u-df75140a8b) [`showToast`](#u-6a38c61a56) |
+| <a id="u-686f60bf95"></a>L1553 | 回调 | ↳ `api('logout').catch(fn) callback()` | （内联小回调） |  |
+| <a id="u-b41e3c59d4"></a>L1562–1566 | 函数 | `openModal(title, html)` | 通用弹窗打开：`title` 以 `textContent` 写入 `#modalTitle`，`html` 原样写入 `#modalBody` 的 `innerHTML`（调用方负责转义），再移除 `#modal` 的 `hidden`。概率表、自动售卖、绑定、找回密码、注销游客、展示选择、引导说明等弹窗共用这一个容器，后打开的会覆盖前一个。 | ← [`openShowcasePicker`](#u-b1af76feb7) [`openGuideInfo`](#u-61bd4259b6) [`render`](#u-a9f6937b07) [`openGuideMore`](#u-f543f0788f) [`openRecoverModal`](#u-1120219d2b) [`openDeleteGuestModal`](#u-146486afc5) …+3 |
+| <a id="u-c16042f357"></a>L1568–1572 | 函数 | `closeModal()` | 隐藏 `#modal` 并清空 `#modalBody` 的 `innerHTML`（其中临时绑定的监听随节点一并丢弃）；`refs.modal` 不存在时安全返回。被弹窗关闭按钮、遮罩点击、Esc、各弹窗的取消/完成路径以及 `showGame`/`showEntry` 调用。 | ← [`saveShowcase`](#u-6cf5c2401b) [`showGame`](#u-b8c3f64bd9) [`showEntry`](#u-df75140a8b) [`openRecoverModal`](#u-1120219d2b) [`openDeleteGuestModal`](#u-146486afc5) [`openAutoSellModal`](#u-515411435b) …+3 |
+| <a id="u-0e4d096012"></a>L1574–1580 | 函数 | `handleApiError(error, { showEntryOn401 = true } = {})` | 统一的接口错误出口：`error.status === 401` 且 `showEntryOn401` 为真（默认）时调用 `showEntry(error.message \|\| '登录已过期，请重新登录。')` 回登录页；否则用 `showToast(…, 'error')` 显示 `error.message`，缺省文案「操作失败，请稍后再试。」。`performDraw` 以 `showEntryOn401: false` 调用，因为它已自行处理 401。 | → [`showEntry`](#u-df75140a8b) [`showToast`](#u-6a38c61a56)<br>← [`saveShowcase`](#u-6cf5c2401b) [`openWelfare`](#u-b75cc9c9f3) [`render`](#u-a9f6937b07) [`openDeleteGuestModal`](#u-146486afc5) [`refreshState`](#u-a938f6ba26) [`performDraw`](#u-88bcf033c5) …+2 |
+| <a id="u-a938f6ba26"></a>L1582–1591 | 函数 | `async refreshState()` | 重新调用 `api('state', {})` 拉取存档，`applyServerState` 后 `renderHeader()` 并 `renderActiveView()`；失败交给 `handleApiError`（401 会回登录页）。`S.state` 为空时不执行；被每日卡池轮换倒计时归零（`updateRotationCountdown`）、`saveShowcase` 成功后以及抽卡遇到 409 时调用。 | → [`applyServerState`](#u-cf35d38d65) [`api`](#u-0f535106f4) [`renderHeader`](#u-19dc1a6f2a) [`renderActiveView`](#u-a4ff2f4890) [`handleApiError`](#u-0e4d096012)<br>← [`updateRotationCountdown`](#u-62f2486d6c) [`saveShowcase`](#u-6cf5c2401b) [`performDraw`](#u-88bcf033c5) [`boot`](#u-3b6d41e442) |
+| <a id="u-88bcf033c5"></a>L1593–1652 | 函数 | `async performDraw(mode, extra = {})` | 执行一次抽卡请求：`S.busy` 防重入，向 `api('draw', …)` 发送 `{ series: S.selectedSeries, mode, request_id: requestId(), ...extra }`，`mode === 'many'` 时 `count` 取 `extra.count`，缺省 100。成功后用 `response.state` 更新存档，把 `response.results`/`response.cost` 存入 `S.lastResults`/`S.lastCost`，有结果就置 `S.resultsOpen`、重绘头部，用 `drawStage.hide()` 停下待机盒子，再把结果和卡池信息（名称、期数、期色、总期数、款数和本期干员及其形态数，发请求前就取好，用来印盒面）交给 `playReveal`，等开盒动画结束后再重绘当前视图；动画开始前已放开 `S.busy`。出错时 401 直接 `showEntry('登录已过期，请重新登录。')`，其他错误 toast，409 再 `refreshState()`，否则重绘抽卡视图；`finally` 复位 `S.busy` 并 `renderActions()`。由 `confirmPendingDraw` 调用。 | → [`renderActions`](#u-7df0de8539) [`poolInfo`](#u-8fd88c4d87) [`requestId`](#u-dbbad3e36e) [`api`](#u-0f535106f4) [`applyServerState`](#u-cf35d38d65) [`renderHeader`](#u-19dc1a6f2a) …+14<br>← [`confirmPendingDraw`](#u-85ecc277aa) |
+| <a id="u-f5b195dfc1"></a>L1614–1637 | 回调 | ↳ `S.lastResults.map(fn) callback(result)` | 把一条抽卡结果转成开盒动画需要的数据：品质、是否棱彩版（`prism`）、款式（`finishOf`）、中文名 `name`、印在卡背上的英文名 `title`、款式名加编号与磨损百分比的说明、大图、缩略图、备用图、透明底立绘和另一阶段卡面、是否新点亮，以及钢印号（可以是 0，原样传，不补默认值）、磨损值和磨损花纹种子。 |  |
+| <a id="u-515411435b"></a>L1654–1736 | 函数 | `openAutoSellModal()` | 打开「自动售卖规则」弹窗：从 `S.state.auto_sell_cfg`（不是对象时用 `DEFAULT_AUTO_SELL`）读出总开关、五个星级的启用与保留阈值、`protect_serial_lte`（钢印号 N 以内不回收）、`protect_heavy`（保护磨损 > 4.25）、`keep_last`（每款至少留一张）并填入表单。阈值在界面上按 0–5 的磨损刻度显示（`keep_wear_lt * 5`，为 0 时留空）；由抽卡页 `#autoSellBtn` 和「我的」页的自动售卖一行打开，并注册 `#asCancel`、`#asSave` 的回调。 | → [`openModal`](#u-b41e3c59d4) [`api`](#u-0f535106f4) [`requestId`](#u-dbbad3e36e) [`applyServerState`](#u-cf35d38d65) [`closeModal`](#u-c16042f357) [`renderHeader`](#u-19dc1a6f2a) …+2<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-e02f24cfc5"></a>L1666–1672 | 回调 | ↳ `TIERS.map(fn) callback(tier)` | 为一个星级生成 `.rule-row`：启用复选框（`data-as-enabled` 为品质名，标签文字取 `TIER_NAME[tier]`）和「保留磨损 &lt;」数字框（`data-as-keep`，`min` 0、`max` 5、`step` 0.000001，值为 `keep * 5` 保留 6 位小数，阈值为 0 时为空）。 |  |
+| <a id="u-b208f0b862"></a>L1696–1735 | 回调 | ↳ `async body.querySelector('#asSave').addEventListener('click') cal…()` | 保存自动售卖规则：从表单组装 `config`（`enabled`、`tiers[tier] = { enabled, keep_wear_lt }`、`protect_serial_lte`、`protect_heavy`、`keep_last`），界面上的 0–5 磨损值除以 5 并钳制到 0–1，非有限数记 0。总开关开启却没有勾选任何星级时在 `#autoSellError` 报「至少勾选一个星级」且不提交；否则调用 `api('set_auto_sell', { config, request_id: requestId() })`，成功后用 `response.state` 更新存档、关弹窗、重绘并 toast，失败把 `error.message` 显示在弹窗内，`finally` 恢复保存按钮。 |  |
+| <a id="u-6b6487cb0e"></a>L1714 | 回调 | 　↳ `TIERS.some(fn) callback(tier)` | （内联小回调） |  |
+| <a id="u-8b5ce61b67"></a>L1738–1767 | 函数 | `openOddsModal()` | 打开当前卡池（`S.selectedSeries`）的概率表弹窗：用 `poolOdds` 给出的五档概率和 `getPoolCards(series)` 中各星级的款数生成 `.odds-table`，标题为「概率表 · `poolName(series)`」，说明里带每抽价格 `costFor(series)` 和「每抽独立、单款概率 = 星级概率 ÷ 款数」，下方注明特殊款式的概率（取自目录的 `finish_odds`）、六星红卡和棱彩卡的默认款式名（猩红、殿堂，其他星级为素面）、默认款式单抽和十连以上的平均磨损，特殊款式的平均和最高磨损，以及钢印号的范围、特殊含义的号更难出、小号只给特殊款式、小号概率（取自目录的 `serial`）和 0000 不会抽到。纯前端计算不请求接口；由抽卡页 `#oddsBtn` 和「我的」页的概率一行打开。 | → [`getPoolCards`](#u-576191fd74) [`poolOdds`](#u-4f7a7745a5) [`rarityBadge`](#u-a487352a9e) [`formatPercent`](#u-79c9a4d7e5) [`openModal`](#u-b41e3c59d4) [`poolName`](#u-7d5c6cebc2) …+3<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-2fc284c1e8"></a>L1743 | 回调 | ↳ `TIERS.map(fn) callback(tier)` | （内联小回调） |  |
+| <a id="u-56a4e6f22b"></a>L1743 | 回调 | 　↳ `cards.filter(fn) callback(card)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-56eee6fed8"></a>L1744–1753 | 回调 | ↳ `TIERS.map(fn) callback(tier, index)` | 生成概率表的一行：品质徽标 `rarityBadge(tier)`、该品质款数、品质概率 `formatPercent(odds[index])` 和单款概率 `formatPercent(probability / count)`；该品质款数为 0 时两个概率列都显示「—」。 |  |
+| <a id="u-40fa59d327"></a>L1769–1823 | 函数 | `openBindModal()` | 打开「绑定账号」弹窗：表单 `#bindForm` 含邮箱、密码、确认密码，用于把当前游客存档绑定为可用邮箱密码登录的账号；`S.state` 为空时不弹。由「我的」页 `#bindButton` 触发，该按钮只对未注册的游客显示。 | → [`openModal`](#u-b41e3c59d4) [`api`](#u-0f535106f4) [`applyServerState`](#u-cf35d38d65) [`closeModal`](#u-c16042f357) [`renderHeader`](#u-19dc1a6f2a) [`renderActiveView`](#u-a4ff2f4890) …+1<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-cb90344443"></a>L1789–1822 | 回调 | ↳ `async body.querySelector('#bindForm').addEventListener('submit') …(event)` | 绑定表单提交：校验邮箱和密码非空、两次密码一致、密码不少于 8 个字符，错误显示在 `#bindError`。通过后调用 `api('register', { email, password, player: S.state.player })`，再 `api('state', {})` 刷新存档，关弹窗、重绘头部与当前视图并 toast「账号已绑定。」；失败显示 `error.message`，`finally` 重新启用 `#bindSubmit`。 |  |
+| <a id="u-5daaaa0983"></a>L1825–1834 | 函数 | `async maybeReloadAfterError()` | 异步的「出错后重新拉状态」辅助：`S.state` 为空直接返回，否则 POST `./api/state`，用 `applyServerState` 更新后调用 `renderHeader()` 和 `renderActiveView()`；请求失败被静默吞掉（保留原错误提示，不走 `handleApiError`）。目前仓库内没有任何调用点，属于遗留的未使用函数，功能与 `refreshState` 基本重复。 | → [`applyServerState`](#u-cf35d38d65) [`api`](#u-0f535106f4) [`renderHeader`](#u-19dc1a6f2a) [`renderActiveView`](#u-a4ff2f4890) |
+| <a id="u-55020e2135"></a>L1836–1857 | 函数 | `openDrawConfirm(mode, count = 1)` | 打开抽卡二次确认弹层 `#drawConfirm`：`S.state` 为空或 `S.busy` 时不动作；`mode === 'single'` 固定 1 抽，否则取 `count`（至少 1）。余额不足总价（`costFor()` × 抽数）时 toast「缘元不足，还差 N」，混盒池且 `mixedLeft()` 小于抽数时 toast「混盒池剩余次数不足。」并返回。校验通过后把 `{ mode, count }` 写入 `S.pendingDraw`，填写标题「抽 N 盒」、卡池名、消耗和抽完剩余，关闭余额气泡，显示弹层并聚焦 `#drawConfirmOk`，同时调 `preloadReveal()` 预取 3D 开盒的代码；由 `#singleBtn`、`#tenBtn`、`#manyBtn` 点击触发。 | → [`costFor`](#u-d88c6f15a3) [`showToast`](#u-6a38c61a56) [`mixedLeft`](#u-d3fd294cbc) [`poolName`](#u-7d5c6cebc2) [`closeBalancePopover`](#u-5e89d31737) [`preloadReveal`](#u-d8757ed9a2)<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-e8a5008071"></a>L1859–1862 | 函数 | `closeDrawConfirm()` | 关闭抽卡确认弹层：把 `S.pendingDraw` 置为 `null` 并给 `#drawConfirm` 加 `hidden` 类。被关闭/取消按钮、点击遮罩、Esc、`confirmPendingDraw`、`setView`（切到非 `draw` 视图时）和 `showEntry` 调用。 | ← [`paintView`](#u-100747231a) [`showEntry`](#u-df75140a8b) [`confirmPendingDraw`](#u-85ecc277aa) [`initEvents`](#u-5ba59c1f2e) [`closeTopLayer`](#u-467f2f6106) |
+| <a id="u-85ecc277aa"></a>L1864–1870 | 函数 | `confirmPendingDraw()` | `#drawConfirmOk` 的点击处理：取出 `S.pendingDraw`，为空或 `S.busy` 时返回；先 `closeDrawConfirm()`，再调用 `performDraw`——`mode === 'many'` 时传 `{ count: pending.count }`（十连/百连），否则 `performDraw(pending.mode)`（单抽），由后者 POST `./api/draw`。 | → [`closeDrawConfirm`](#u-e8a5008071) [`performDraw`](#u-88bcf033c5) |
+| <a id="u-0698664b21"></a>L1872–1874 | 函数 | `nativeFullscreenElement()` | 返回当前浏览器原生全屏元素：`document.fullscreenElement \|\| document.webkitFullscreenElement \|\| null`，兼容 WebKit 前缀；全屏相关函数用它判断是否处于原生全屏。 | ← [`syncFullscreenUi`](#u-d7ad873734) [`enterImmersive`](#u-4cc5ae2d0c) [`leaveFullscreenForEntry`](#u-daa1bbfe4f) [`toggleFullscreen`](#u-31eb6e5e02) |
+| <a id="u-d7ad873734"></a>L1876–1888 | 函数 | `syncFullscreenUi()` | 把全屏状态同步到界面：处于原生全屏时移除 `<html>` 的 `immersive` 类；原生全屏或沉浸模式任一生效就给 `<html>` 切上 `expanded-view` 类（供 CSS 调整顶栏等布局）；并更新 `#fullscreenButton` 的 `aria-pressed`、`aria-label`、`title`（「进入全屏」/「退出全屏」/「退出沉浸模式」）。在 `fullscreenchange`、`webkitfullscreenchange` 事件、`initEvents` 初始化以及各全屏切换函数末尾调用。 | → [`nativeFullscreenElement`](#u-0698664b21)<br>← [`enterImmersive`](#u-4cc5ae2d0c) [`exitImmersive`](#u-87a7d48339) [`leaveFullscreenForEntry`](#u-daa1bbfe4f) [`toggleFullscreen`](#u-31eb6e5e02) [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-4cc5ae2d0c"></a>L1890–1895 | 函数 | `enterImmersive()` | 原生全屏不可用或请求失败时的降级方案：若已处于原生全屏或 `<html>` 已有 `immersive` 类则不动作；否则给 `<html>` 加 `immersive` 类（纯 CSS 的伪全屏布局），调用 `syncFullscreenUi()` 并 toast「浏览器未开启全屏，已切换到沉浸模式。再点一次可退出。」。 | → [`nativeFullscreenElement`](#u-0698664b21) [`syncFullscreenUi`](#u-d7ad873734) [`showToast`](#u-6a38c61a56)<br>← [`toggleFullscreen`](#u-31eb6e5e02) [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-87a7d48339"></a>L1897–1900 | 函数 | `exitImmersive()` | 退出沉浸模式：移除 `<html>` 的 `immersive` 类并调用 `syncFullscreenUi()`。由 `toggleFullscreen`（沉浸模式下再次点击全屏按钮）和全局 Esc 处理调用。 | → [`syncFullscreenUi`](#u-d7ad873734)<br>← [`toggleFullscreen`](#u-31eb6e5e02) [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-daa1bbfe4f"></a>L1902–1914 | 函数 | `leaveFullscreenForEntry()` | 回到登录入口页时强制收起全屏：移除 `<html>` 的 `immersive` 类，若处于原生全屏则尽力调用 `document.exitFullscreen` / `webkitExitFullscreen`（同步异常和 Promise 拒绝都被吞掉），最后 `syncFullscreenUi()`。只被 `showEntry` 调用。 | → [`nativeFullscreenElement`](#u-0698664b21) [`syncFullscreenUi`](#u-d7ad873734)<br>← [`showEntry`](#u-df75140a8b) |
+| <a id="u-2667dd8757"></a>L1908 | 回调 | ↳ `result.catch(fn) callback()` | （内联小回调） |  |
+| <a id="u-31eb6e5e02"></a>L1916–1942 | 函数 | `async toggleFullscreen()` | `#fullscreenButton` 的点击处理（async），用模块级标志 `fullscreenPending` 防止重入。已在沉浸模式则 `exitImmersive()`；要进入全屏但缺少 `requestFullscreen`/`exitFullscreen`（含 `webkit` 前缀）或 `document.fullscreenEnabled === false` 时降级为 `enterImmersive()`；否则对 `document.documentElement` 进入或退出原生全屏。进入失败时降级到沉浸模式，退出失败且仍在全屏时 toast「请用系统返回键或 Esc 退出全屏。」，`finally` 中复位标志并 `syncFullscreenUi()`。 | → [`exitImmersive`](#u-87a7d48339) [`nativeFullscreenElement`](#u-0698664b21) [`enterImmersive`](#u-4cc5ae2d0c) [`showToast`](#u-6a38c61a56) [`syncFullscreenUi`](#u-d7ad873734) |
+| <a id="u-5ba59c1f2e"></a>L1944–2173 | 函数 | `initEvents()` | 一次性绑定整个页面的事件，只在 `boot()` 中调用一次。覆盖：登录/注册页签与表单提交、游客进入、找回密码；全屏按钮与 `fullscreenchange` 系列事件；抽卡结果 `#results`、仓库 `#inventoryList`、图鉴 `#collectionGrid`、展示位 `#collectionShowcase` 的事件委托；抽卡确认弹层；余额气泡、主题切换（「我的」页与登录页各一个，没自己选过时还跟随系统明暗变化）、导航栏、「我的」页各行与二级页返回按钮；首页轮播的指针拖拽翻页；公告/活动列表；卡池按钮、单抽/十连/百连、自动售卖、概率、本池图鉴入口 `#drawCodexBtn`（把图鉴切到当前卡池再打开）、绑定账号、删除游客、退出登录；通用模态框与全局 Esc。同时启动两个永不清除的 `setInterval`（每 5500ms 轮播自动翻页、每 1000ms 调 `updateRotationCountdown` 刷新卡池轮换倒计时）；函数体内还定义了局部函数 `openResultViewer`（打开某条抽卡结果的 3D 检视器）和 `endGuideDrag`（结束轮播拖拽并决定翻到哪张）。 | → [`setAuthMode`](#u-95437af8ea) [`enterImmersive`](#u-4cc5ae2d0c) [`syncFullscreenUi`](#u-d7ad873734) [`setView`](#u-74df01ae01) [`openResultViewer`](#u-ba53c49240) [`openInventoryViewer`](#u-44a73ac2ed) …+26<br>← [`boot`](#u-3b6d41e442) |
+| <a id="u-f98fcab215"></a>L1945 | 回调 | ↳ `refs.authLoginTab.addEventListener('click') callback()` | （内联小回调） |  |
+| <a id="u-ac60678aaa"></a>L1946 | 回调 | ↳ `refs.authRegisterTab.addEventListener('click') callback()` | （内联小回调） |  |
+| <a id="u-02cefc9eb3"></a>L1954–1956 | 回调 | ↳ `document.addEventListener('webkitfullscreenerror') callback(event)` | `document` 的 `webkitfullscreenerror` 回调：出错目标是 `document.documentElement` 或 `document` 时调用 `enterImmersive()`，即 WebKit 拒绝全屏请求后自动降级到沉浸模式。 |  |
+| <a id="u-ba53c49240"></a>L1959–1971 | 函数 | ↳ `openResultViewer(index)` | `initEvents` 内的局部函数：按下标取 `S.lastResults[index]`，用 `result.key` 在 `S.cardMap` 查卡牌，然后 `openItemViewer(card, result.drawn, …)` 打开 3D 通行证查看器。`result.auto_sold > 0` 时传 `owned: false` 且备注「本张开出后已自动售卖」，否则不带备注；`boxLabel` 为「第 N 抽」（取 `draw_number`，缺省 1）。结果或卡牌不存在时静默返回。 | → [`openItemViewer`](#u-fddfb5dd40)<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-04e5d5ed94"></a>L1973 | 回调 | ↳ `refs.drawWarehouseBtn.addEventListener('click') callback()` | （内联小回调） |  |
+| <a id="u-217bdcacc7"></a>L1974–1977 | 回调 | ↳ `refs.results.addEventListener('click') callback(event)` | `#results`（抽卡结果列表）的点击委托：点中 `.pass-tile` 时用其 `data-result-index` 调 `openResultViewer` 打开该结果的 3D 查看器。 |  |
+| <a id="u-e62c21ed56"></a>L1978–1984 | 回调 | ↳ `refs.results.addEventListener('keydown') callback(event)` | `#results` 的 `keydown` 委托（键盘可达性）：焦点在 `.pass-tile` 上按 `Enter` 或空格时 `preventDefault()` 并调用 `openResultViewer(Number(card.dataset.resultIndex))`，其他按键忽略。 |  |
+| <a id="u-0b86787155"></a>L1985–1988 | 回调 | ↳ `refs.inventoryList.addEventListener('click') callback(event)` | `#inventoryList`（仓库列表）的点击委托：点中 `.pass-tile` 时用其 `data-instance-id` 调 `openInventoryViewer`。 |  |
+| <a id="u-150dd244e7"></a>L1989–1995 | 回调 | ↳ `refs.inventoryList.addEventListener('keydown') callback(event)` | `#inventoryList` 的 `keydown` 委托：焦点在 `.pass-tile` 上按 `Enter` 或空格时 `preventDefault()` 并调用 `openInventoryViewer(card.dataset.instanceId)`。 |  |
+| <a id="u-4f81aefc96"></a>L1996–1999 | 回调 | ↳ `refs.collectionGrid.addEventListener('click') callback(event)` | `#collectionGrid`（图鉴网格）的点击委托：点中形态按钮 `.dex-form` 时以其 `data-card-key` 调 `openCodexFormViewer`（有持有实例则展示成色最好的一张，否则以「图鉴预览」方式打开）。 |  |
+| <a id="u-4a07ed85e2"></a>L2000–2009 | 回调 | ↳ `refs.collectionShowcase.addEventListener('click') callback(event)` | `#collectionShowcase`（图鉴页展示位面板）的点击委托，按最近的 `[data-showcase-action]` 分发：`view`→`openShowcaseViewer()`，`pick`→`openShowcasePicker()`，`share`→`copyShowcaseLink()`，`reset`→`saveShowcase(null)`（POST `./api/showcase` 恢复自动展示），`draw`→`setView('draw')`。 |  |
+| <a id="u-8d1c2d868d"></a>L2011 | 回调 | ↳ `button.addEventListener('click') callback()` | （内联小回调） |  |
+| <a id="u-a107f6dda8"></a>L2015–2017 | 回调 | ↳ `refs.drawConfirm.addEventListener('click') callback(event)` | `#drawConfirm` 的点击回调：仅当 `event.target` 就是遮罩层本身时调用 `closeDrawConfirm()`，点击弹层内部内容不会关闭。 |  |
+| <a id="u-c42e611272"></a>L2019 | 回调 | ↳ `refs.balanceButton.addEventListener('click') callback()` | （内联小回调） |  |
+| <a id="u-76a1e8eb2d"></a>L2022–2024 | 回调 | ↳ `systemDark.addEventListener('change') callback()` | 系统明暗变了：玩家没自己选过主题就跟着换，不写进存储。 |  |
+| <a id="u-6cc8d2c01f"></a>L2025–2027 | 回调 | ↳ `document.addEventListener('click') callback(event)` | `document` 级点击回调：点击位置不在 `#balanceWrap` 内时调用 `closeBalancePopover()`，实现余额气泡「点外部即关闭」。 |  |
+| <a id="u-1314878990"></a>L2029–2031 | 回调 | ↳ `refs.navLinks.forEach(fn) callback(link)` | 遍历导航栏的 `.tab-link`，点击时切换到对应视图。 |  |
+| <a id="u-2be41e1834"></a>L2030 | 回调 | 　↳ `link.addEventListener('click') callback()` | （内联小回调） |  |
+| <a id="u-e54100f5f5"></a>L2032–2040 | 回调 | ↳ `refs.viewMe.addEventListener('click') callback(event)` | 「我的」页点击委托：带 `data-view` 的行切换视图，带 `data-action` 的行分别打开编辑资料、签到与低保、自动售卖、概率表弹窗，`app` 一行交给 `updater.open()` 下载安装包或检查更新。 |  |
+| <a id="u-d7a9a2a661"></a>L2042–2054 | 函数 | ↳ `endGuideDrag(cancelled, event)` | 首页轮播拖拽的收尾函数（`initEvents` 内的局部箭头函数）。没有进行中的 `guideDrag` 或传入事件的 `pointerId` 不匹配时忽略；否则清空 `guideDrag`、移除 `.guide-carousel` 的 `dragging` 类。未取消且拖拽已激活时：位移 `\|dx\|` 达到 `Math.max(42, 视口宽度 × 0.14)` 就向左拖翻下一张、向右拖翻上一张，并把 `guideAutoHoldUntil` 设为当前时间 +6500ms 以暂停自动轮播；最后 `showGuideSlide(target)` 翻页或回弹归位。 | → [`showGuideSlide`](#u-ae26eb9a7f)<br>← [`initEvents`](#u-5ba59c1f2e) |
+| <a id="u-c455e02cbe"></a>L2055–2067 | 回调 | ↳ `refs.guideViewport.addEventListener('pointerdown') callback(event)` | `.guide-carousel-viewport` 的 `pointerdown` 回调：仅在已登录（`S.state`）、`S.view === 'guide'` 且没有进行中拖拽时开始记录；忽略鼠标非左键以及落在 `button, a` 上的按下（保留按钮点击）。初始化模块级 `guideDrag = { id, startX, startY, dx: 0, width, active: false }`，其中 `width` 取视口的 `getBoundingClientRect().width`。 |  |
+| <a id="u-0c4198aac5"></a>L2068–2085 | 回调 | ↳ `window.addEventListener('pointermove') callback(event)` | `window` 的 `pointermove` 回调（以 `{ passive: false }` 注册）：只处理与 `guideDrag.id` 匹配的指针。拖拽未激活时，纵向位移大于横向且超过 10px 判定为页面滚动并 `endGuideDrag(true, event)` 取消；横向不足 6px 不处理，达到后置 `drag.active = true` 并给 `.guide-carousel` 加 `dragging` 类。激活后更新 `drag.dx`，把 `#guideTrack` 的 `transform` 设为 `translateX(calc(-当前页×100% + dx px))` 实现跟手，并在事件可取消时 `preventDefault()`。 |  |
+| <a id="u-98f262a236"></a>L2086–2091 | 回调 | ↳ `window.addEventListener('pointerup') callback(event)` | `window` 的 `pointerup` 回调：对匹配 `guideDrag.id` 的指针用抬起位置更新最终 `drag.dx`，再调用 `endGuideDrag(false, event)` 结算是否翻页。 |  |
+| <a id="u-4782631b78"></a>L2092–2094 | 回调 | ↳ `window.addEventListener('pointercancel') callback(event)` | `window` 的 `pointercancel` 回调：指针与当前 `guideDrag` 匹配时调用 `endGuideDrag(true, event)` 取消拖拽并让轮播回到当前页。 |  |
+| <a id="u-af25ce7fdc"></a>L2095–2097 | 回调 | ↳ `window.addEventListener('blur') callback()` | `window` 的 `blur` 回调：窗口失焦时若有进行中的轮播拖拽，就 `endGuideDrag(true)` 取消，避免拖拽状态卡住。 |  |
+| <a id="u-af10f48754"></a>L2098–2105 | 回调 | ↳ `refs.guideTrack.addEventListener('click') callback(event)` | `#guideTrack` 的点击委托：点中带 `data-slide-index` 的轮播按钮后取 `GUIDE_SLIDES[index]`；`slide.action` 有值时 `setView(slide.action)` 跳到对应视图，否则 `openGuideInfo(slide.title, slide.detail \|\| slide.desc)` 弹出说明模态框。 |  |
+| <a id="u-f28712d950"></a>L2106–2111 | 回调 | ↳ `refs.noticeList.addEventListener('click') callback(event)` | `#noticeList` 的点击委托：按 `data-notice-index` 取 `GUIDE_NOTICES` 中的公告，调用 `openGuideInfo` 弹出标题为「`kind` · `title`」、正文为 `notice.detail` 的详情。 |  |
+| <a id="u-abe3d06136"></a>L2112–2118 | 回调 | ↳ `refs.eventList.addEventListener('click') callback(event)` | `#eventList` 的点击委托：按 `data-event-index` 取 `GUIDE_EVENTS` 中的活动，`action` 为 `welfare` 时调用 `openWelfare`，其余调用 `openGuideInfo` 展示 `period` 与 `detail`。 |  |
+| <a id="u-4fdfe33446"></a>L2122–2127 | 回调 | ↳ `window.setInterval(fn) callback()` | 每 5500ms 触发一次的首页轮播自动翻页回调：仅当已登录且 `S.view === 'guide'`、没有进行中的拖拽、当前时间已过 `guideAutoHoldUntil`、且 `#modal` 未打开时，调用 `showGuideSlide(S.guideSlide + 1)`（内部取模循环）。定时器从不清除。 |  |
+| <a id="u-3fd34ce336"></a>L2130–2134 | 回调 | ↳ `refs.poolList.addEventListener('click') callback(event)` | `#poolList` 的点击委托：点中 `button[data-series]` 卡池页签时调用 `selectPool(Number(button.dataset.series))`（`0` 为混盒池，其余为每日精选的期号）。 |  |
+| <a id="u-890d3ce928"></a>L2136 | 回调 | ↳ `refs.singleBtn.addEventListener('click') callback()` | （内联小回调） |  |
+| <a id="u-a1c5792770"></a>L2137 | 回调 | ↳ `refs.tenBtn.addEventListener('click') callback()` | （内联小回调） |  |
+| <a id="u-a9bf143a88"></a>L2138 | 回调 | ↳ `refs.manyBtn.addEventListener('click') callback()` | （内联小回调） |  |
+| <a id="u-1b8887bac6"></a>L2142–2146 | 回调 | ↳ `refs.drawCodexBtn.addEventListener('click') callback()` | `#drawCodexBtn`（抽卡页的图鉴入口）点击回调：把 `S.collectionIssue` 设为当前卡池期号 `String(S.selectedSeries)`，置 `S.collectionSelectBuilt = false` 让期号下拉重建并选中该期，然后 `setView('collection')`。 |  |
+| <a id="u-87a3943257"></a>L2148–2150 | 回调 | ↳ `refs.bindButton.addEventListener('click') callback()` | `#bindButton` 点击回调：用 `openBindModal()` 打开游客绑定邮箱账号的弹窗。 |  |
+| <a id="u-fc7140dd79"></a>L2151–2153 | 回调 | ↳ `refs.deleteGuestButton.addEventListener('click') callback()` | `#deleteGuestButton` 点击回调：用 `openDeleteGuestModal()` 打开删除游客存档的确认弹窗。 |  |
+| <a id="u-f8815063b8"></a>L2156–2159 | 回调 | ↳ `refs.collectionIssue.addEventListener('change') callback()` | `#collectionIssue` 下拉框的 `change` 回调：把选中值写入 `S.collectionIssue`（`'0'` 表示全部来源）并调用 `renderCollectionView()` 按期号重新渲染图鉴。 |  |
+| <a id="u-cf66775a7f"></a>L2162–2164 | 回调 | ↳ `refs.modal.addEventListener('click') callback(event)` | `#modal` 的点击回调：仅当 `event.target` 是遮罩层本身时调用 `closeModal()`（隐藏并清空 `#modalBody`），点击弹窗内容不关闭。 |  |
+| <a id="u-0e408fbca6"></a>L2165–2172 | 回调 | ↳ `document.addEventListener('keydown') callback(event)` | `document` 级 `keydown` 回调，只处理 `Escape`：先用 `closeTopLayer` 关掉最上面的一层；没有可关的且处于沉浸模式时，`preventDefault()` 后 `exitImmersive()`。 |  |
+| <a id="u-467f2f6106"></a>L2176–2184 | 函数 | `closeTopLayer()` | 关掉最上面的一层并返回是否关了：依次检查抽卡确认框、通用弹窗、余额浮层、股市（下单抽屉、全屏图表、手机上的个股详情）、抽卡结果面板。Esc 和返回键共用。 | → [`closeDrawConfirm`](#u-e8a5008071) [`closeModal`](#u-c16042f357) [`closeBalancePopover`](#u-5e89d31737) [`closeDrawResults`](#u-716b42d1c1)<br>← [`initEvents`](#u-5ba59c1f2e) [`handleBack`](#u-4c95745e9e) |
+| <a id="u-4c95745e9e"></a>L2187–2198 | 函数 | `handleBack()` | 返回的统一处理，安卓 APP 的返回键（挂在 `window.arkBack` 上）和浏览器后退（`catchBrowserBack`）都走这里：依次关闭 3D 检视器、点开盒动画的 `.rv-skip`（第一次跳过，第二次关闭）、关掉最上面的一层，再从二级页回到来源页、从其他页回到首页。返回 `false` 表示已在首页或未登录，由 APP 或浏览器自己处理。 | → [`closeCardViewer`](#u-4f019740cb) [`closeTopLayer`](#u-467f2f6106) [`setView`](#u-74df01ae01)<br>← [`catchBrowserBack`](#u-f7cce6fa52) |
+| <a id="u-f7cce6fa52"></a>L2204–2217 | 函数 | `catchBrowserBack()` | 让手机浏览器的后退手势先走 `handleBack`：登录后第一次点击时往历史里压一条记录，后退时拦下来处理，处理了就再压一条，没处理就让下一次后退真正离开。APP 里由外壳处理返回，不启用。 | → [`handleBack`](#u-4c95745e9e) [`arm`](#u-93f4e5e5ca)<br>← [`boot`](#u-3b6d41e442) |
+| <a id="u-93f4e5e5ca"></a>L2206–2210 | 函数 | ↳ `arm()` | 往浏览器历史里压一条记录，已经压过就跳过。 | ← [`catchBrowserBack`](#u-f7cce6fa52) |
+| <a id="u-77cc1774c3"></a>L2211–2214 | 回调 | ↳ `window.addEventListener('popstate') callback()` | 浏览器后退时触发：交给 `handleBack`，处理了就重新压一条记录。 |  |
+| <a id="u-c47807b88f"></a>L2216 | 回调 | ↳ `document.addEventListener('click') callback()` | （内联小回调） |  |
+| <a id="u-716b42d1c1"></a>L2219–2222 | 函数 | `closeDrawResults()` | 关闭抽卡结果面板：置 `S.resultsOpen = false` 并给 `#drawResultsPanel` 加 `hidden` 类，不清空 `S.lastResults`。由 `#drawResultsClose` 点击和全局 Esc 调用。 | ← [`closeTopLayer`](#u-467f2f6106) |
+| <a id="u-409682aed3"></a>L2224–2245 | 函数 | `async cleanupLegacyWorkers()` | 尽力清理旧版离线缓存残留：注销 scope 含 `/_v024/minigames/pass/` 的所有 Service Worker 注册，并删除名称匹配 `/pelican\|ri-pass/i` 的 Cache Storage 条目；两步各自 try/catch，失败静默。在 `boot()` 中不 `await` 地调用。 | ← [`boot`](#u-3b6d41e442) |
+| <a id="u-ff65e322c3"></a>L2229 | 回调 | ↳ `registrations .filter(fn) callback(registration)` | （内联小回调） |  |
+| <a id="u-c584bb3a6e"></a>L2230 | 回调 | ↳ `registrations .filter((registration) => registration.scope.…(registration)` | （内联小回调） |  |
+| <a id="u-cacc0bda84"></a>L2239 | 回调 | ↳ `keys .filter(fn) callback(key)` | （内联小回调） |  |
+| <a id="u-4752d2dadb"></a>L2240 | 回调 | ↳ `keys .filter((key) => /pelican\|ri-pass/i.test(key)) .map(fn…(key)` | （内联小回调） |  |
+| <a id="u-3b6d41e442"></a>L2247–2313 | 函数 | `async boot()` | 页面启动入口（async）：把 `handleBack` 挂到 `window.arkBack`，在安卓 APP 里给 `<html>` 加 `in-app` 类；用 `applyTheme(readStoredTheme(), false)` 定主题（玩家选过的优先，否则跟随系统），用 `createTabGlide` 建导航滑块 `moveTab`，`ensureDeviceId()` 生成/同步设备 ID（localStorage `ark-device-id` 与 cookie `ark_device_id`），再依次创建股市 `marketView`、抽卡页待机盒子 `drawStage`、首页 `homeView` 和更新 `updater` 四个控制器，然后 `initEvents()`、浏览器里 `catchBrowserBack()`、`cleanupLegacyWorkers()`。随后 POST `./api/session` 探测会话：`probe.authenticated` 为真则 `loadSession()` 进入游戏；否则按 `probe.reason`（`guest_device`、`device_missing`、`expired`）选提示文案并 `showEntry(message)` 显示登录页。请求抛错时也显示登录页，且状态码不是 401 时再 toast 错误信息（缺省「无法连接服务器。」）。最后调用 `updater.check()` 检查更新。 | → [`applyTheme`](#u-79655338b2) [`readStoredTheme`](#u-5eac867fe3) [`createTabGlide`](#u-b23458d59f) [`ensureDeviceId`](#u-e7b5c91688) [`createMarketView`](#u-94ef03f7dd) [`createDrawStage`](#u-bcef969d5c) …+10<br>← [`boot()`](#u-aaac409f83) |
+| <a id="u-e65ad20b75"></a>L2261 | 函数 | ↳ `onAuthError(error)` | `createMarketView` 的回调：把 401 等错误交给 `handleApiError`，回到登录页。 | → [`handleApiError`](#u-0e4d096012) |
+| <a id="u-e835b64057"></a>L2269 | 函数 | ↳ `onAuthError(error)` | `createHomeView` 的回调：把 401 等错误交给 `handleApiError`，回到登录页。 | → [`handleApiError`](#u-0e4d096012) |
+| <a id="u-f8f16711c7"></a>L2270–2272 | 函数 | ↳ `openMarket(symbol)` | `createHomeView` 的回调：切到股市视图，传了标的代码时等页面画好再选中它。 | → [`setView`](#u-74df01ae01) |
+| <a id="u-86909d0e53"></a>L2271 | 函数 | 　↳ `after()` | 切到股市页之后选中传入的标的，没传就不动。 | ← [`swap`](#u-aca98de728) |
+| <a id="u-b1bf4cb37f"></a>L2273 | 函数 | ↳ `openView(view)` | `createHomeView` 的回调：按名字切换视图。 | → [`setView`](#u-74df01ae01) |
+| <a id="u-b19ced6191"></a>L2284 | 函数 | ↳ `canPrompt()` | 给 `createUpdater` 的判断：请求进行中，或有弹窗、抽卡确认框、开卡动画、3D 检视器打开时，不弹更新提示。 | → [`isCardViewerOpen`](#u-4dd1514a1e) |
+| <a id="u-8acf68b697"></a>L2289–2293 | 回调 | ↳ `window.addEventListener('pageshow') callback(event)` | 浏览器从缓存里恢复主站页面时（多半是从农庄退回来），重新套用明暗主题并刷新余额和状态。 |  |
+| <a id="u-aaac409f83"></a>L2315 | 语句 | `boot()` | 模块顶层语句：脚本加载后立即调用 `boot()` 启动整个前端，未 `await` 也没有 `.catch`。`boot` 内只有会话探测 `api('session')` / `loadSession()` 包在 try/catch 里；`readStoredTheme()`、`ensureDeviceId()`、`initEvents()`、`cleanupLegacyWorkers()` 在 try 之外，其中 `initEvents()` 若同步抛错（例如某个 `refs` 元素缺失）会成为未处理的 Promise 拒绝，页面停在启动画面。 | → [`boot`](#u-3b6d41e442) |
 
 ### `public/_v024/minigames/pass/avatar.js` <a id="f-b0f5c85047"></a>
 
 > 头像组件：有上传就用图片，否则显示一个字。导出 `avatarElement` 和 `avatarHtml`，被 `app.js`、`profile-edit.js`、`farm.js`、`market.js`、`showcase.js` 使用。
 
 - 类型 js · 25 行 · 868 字节 · blob `84aea885bb` · 解析：acorn (module) · 索引单元 4
-- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/farm.js`](#f-0a49d755a6)、[`public/_v024/minigames/pass/market.js`](#f-010ff28e7d)、[`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)
+- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/market.js`](#f-010ff28e7d)、[`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)
 
 **导出**：[`avatarElement`](#u-03d8ab0c66)、[`avatarHtml`](#u-a09ab1c6cc)
 
@@ -342,8 +358,8 @@
 |---|---|---|---|---|
 | <a id="u-00c901fb9d"></a>L2 | const | `TOKEN` | 头像编号的合法格式，不符合就不拼图片地址。 |  |
 | <a id="u-1f9703d756"></a>L4–7 | 函数 | `glyphOf(label)` | 没有头像图片时显示的字：显示名去掉 `PASS-` 后的第一个字符，空的用「缘」。 | ← [`avatarElement`](#u-03d8ab0c66) |
-| <a id="u-03d8ab0c66"></a>L9–23 | 函数 | `avatarElement({ label, avatar } = {}, glyph = glyphOf(label))` | 创建头像元素 `.avatar`：底下是一个字，有合法编号时上面盖 `./api/avatar/<编号>` 的图片，图片加载失败会自己移除露出字。`glyph` 可以指定显示的字。 | → [`glyphOf`](#u-1f9703d756)<br>← [`renderHeader`](#u-e89c24d99a) [`avatarHtml`](#u-a09ab1c6cc) [`showFace`](#u-cc8ebc5e38) |
-| <a id="u-a09ab1c6cc"></a>L25 | 函数 | `avatarHtml(owner, glyph)` | `avatarElement` 的 HTML 字符串版，供拼接模板的地方使用；文字已由 DOM 转义。 | → [`avatarElement`](#u-03d8ab0c66)<br>← [`friendRow`](#u-e9d6dafff1) [`renderSocial`](#u-2aa7a99956) [`list`](#u-a07f05bc5e) [`load`](#u-b5f37e92d0) |
+| <a id="u-03d8ab0c66"></a>L9–23 | 函数 | `avatarElement({ label, avatar } = {}, glyph = glyphOf(label))` | 创建头像元素 `.avatar`：底下是一个字，有合法编号时上面盖 `./api/avatar/<编号>` 的图片，图片加载失败会自己移除露出字。`glyph` 可以指定显示的字。 | → [`glyphOf`](#u-1f9703d756)<br>← [`renderHeader`](#u-19dc1a6f2a) [`avatarHtml`](#u-a09ab1c6cc) [`showFace`](#u-cc8ebc5e38) |
+| <a id="u-a09ab1c6cc"></a>L25 | 函数 | `avatarHtml(owner, glyph)` | `avatarElement` 的 HTML 字符串版，供拼接模板的地方使用；文字已由 DOM 转义。 | → [`avatarElement`](#u-03d8ab0c66)<br>← [`list`](#u-a07f05bc5e) [`load`](#u-b5f37e92d0) |
 
 ### `public/_v024/minigames/pass/box-art.js` <a id="f-d0ed9ca401"></a>
 
@@ -373,7 +389,7 @@
 | <a id="u-027392d403"></a>L28–35 | 函数 | `hueOf(hex)` | 求 `#rrggbb` 颜色的色相（0–360 度）；三通道最大差小于 12 时当作灰色，返回 -1。`coatOf` 用它推算盒色、挑横条色。 | → [`channels`](#u-5186af03a0)<br>← [`coatOf`](#u-d8d126a0b1) [`pick`](#u-351739b519) |
 | <a id="u-b910ca4d98"></a>L37–44 | 函数 | `fromHsl(hue, saturation, light)` | 把 HSL 转成 `#rrggbb`：`hue` 是角度，`saturation` 和 `light` 是 0–1。`coatOf` 用它按期色的色相生成饱和度、亮度固定的盒色。 | → [`part`](#u-8f5d55a1da)<br>← [`coatOf`](#u-d8d126a0b1) |
 | <a id="u-8f5d55a1da"></a>L38–42 | 函数 | ↳ `part(n)` | `fromHsl` 的内部函数：按 HSL 公式算一个通道，返回两位十六进制；`n` 取 0、8、4 分别对应红、绿、蓝。 | ← [`fromHsl`](#u-b910ca4d98) |
-| <a id="u-d8d126a0b1"></a>L47–62 | 函数 | `coatOf(pool, slot = 1)` | 决定一盒的镭射纸色和横条色，返回 `{ base, stripe }`。混盒池（`pool.number` 为 0）按 `slot`（从 1 起）在 `MIX` 八色里轮换；`KNOWN` 有的期数直接用实物色；其余按 `pool.tint` 的色相推算，黄色和灰白期色另有固定盒色。本文件各盒面函数和 `unbox.js` 用它上色，`app.js`、`draw-stage.js` 取 `base` 写进 CSS 变量 `--coat`。 | → [`pick`](#u-351739b519) [`hueOf`](#u-027392d403) [`fromHsl`](#u-b910ca4d98)<br>← [`renderPoolBar`](#u-a0c4c0dd9b) [`packFront`](#u-b59c662c74) [`packRear`](#u-09ba85b917) [`packSide`](#u-7258fc6c51) [`packTop`](#u-a31b66b479) [`caseTop`](#u-4679867d5c) …+7 |
+| <a id="u-d8d126a0b1"></a>L47–62 | 函数 | `coatOf(pool, slot = 1)` | 决定一盒的镭射纸色和横条色，返回 `{ base, stripe }`。混盒池（`pool.number` 为 0）按 `slot`（从 1 起）在 `MIX` 八色里轮换；`KNOWN` 有的期数直接用实物色；其余按 `pool.tint` 的色相推算，黄色和灰白期色另有固定盒色。本文件各盒面函数和 `unbox.js` 用它上色，`app.js`、`draw-stage.js` 取 `base` 写进 CSS 变量 `--coat`。 | → [`pick`](#u-351739b519) [`hueOf`](#u-027392d403) [`fromHsl`](#u-b910ca4d98)<br>← [`renderPoolBar`](#u-718c50b5f9) [`packFront`](#u-b59c662c74) [`packRear`](#u-09ba85b917) [`packSide`](#u-7258fc6c51) [`packTop`](#u-a31b66b479) [`caseTop`](#u-4679867d5c) …+7 |
 | <a id="u-351739b519"></a>L48–55 | 函数 | ↳ `pick(base, seed)` | `coatOf` 的内部函数：给定盒色 `base`，从 `STRIPES` 里筛出色相拉得开的颜色，按 `seed` 取模选一种，返回 `{ base, stripe }`。 | → [`hueOf`](#u-027392d403)<br>← [`coatOf`](#u-d8d126a0b1) |
 | <a id="u-818c8ad5f3"></a>L50–53 | 回调 | 　↳ `STRIPES.filter(fn) callback(color)` | `pick` 的筛选条件：横条色与盒色在色环上相差超过 60 度才保留；盒色是灰色（色相 -1）时全部保留。 |  |
 | <a id="u-d33f14a4ca"></a>L65–72 | 函数 | `artFonts()` | 等 `Pass Print`、`Pass Narrow`、`Pass Print SC` 三种印刷字体加载好，最多等 1.5 秒；超时或加载失败也照常完成，画布改用后备字体。`reveal.js` 搭 3D 盒子时和 `draw-stage.js` 画待机盒面前会等它。 | ← [`passFront`](#u-4a542f33a8) [`show`](#u-68c3fdfb96) [`build`](#u-7cedb25832) |
@@ -475,7 +491,7 @@
 | <a id="u-3f5f636fbb"></a>L14 | 函数 | `svg(path)` | 用一段路径生成 24×24 的线条图标。 | ← [`ICON`](#u-ff14665642) |
 | <a id="u-ff14665642"></a>L15–21 | const | `ICON` 键：`back` `share` `flip` `light` `close` | 检视器用到的图标：返回、分享、翻面、对光、看磨损。 | → [`svg`](#u-3f5f636fbb) |
 | <a id="u-1e86c9215d"></a>L22 | 函数 | `pad(value, width)` | 把值转成字符串并用 `0` 左补到 `width` 位（无默认值），`null`/`undefined` 按空串处理；用于钢印号（4 位）和期号（2 位）。 | ← [`factsOf`](#u-b3ad742021) [`openCardViewer`](#u-948ae8fe66) [`share`](#u-6954a9ddbd) |
-| <a id="u-5224422c24"></a>L24 | 函数 | `passSeed(key, serial)` | 导出：用「卡片 `key`#钢印号」经 `seedOf` 算磨损伤痕的种子，使开盒、仓库和展示页看到的划痕一致。 | → [`seedOf`](#u-76b85625dc)<br>← [`passTile`](#u-2e96995f24) [`renderCodexShowcase`](#u-a9259abc26) [`performDraw`](#u-ef948df574) [`openCardViewer`](#u-948ae8fe66) [`load`](#u-b5f37e92d0) |
+| <a id="u-5224422c24"></a>L24 | 函数 | `passSeed(key, serial)` | 导出：用「卡片 `key`#钢印号」经 `seedOf` 算磨损伤痕的种子，使开盒、仓库和展示页看到的划痕一致。 | → [`seedOf`](#u-76b85625dc)<br>← [`passTile`](#u-ef2aaf27de) [`renderCodexShowcase`](#u-57127f5d58) [`performDraw`](#u-88bcf033c5) [`openCardViewer`](#u-948ae8fe66) [`load`](#u-b5f37e92d0) |
 | <a id="u-a024272b55"></a>L26 | let | `active` | 当前打开的检视器句柄 `{ close }`，没开时为 `null`；保证同时只有一个。 |  |
 | <a id="u-1044598766"></a>L29–52 | 函数 | `flatStage(stage, art)` | 没有 WebGL2 时的平面版：正反两张画布各叠一层 `flatMarks` 划痕（背面种子 +977，原画读不到、两面是同一块画布时正面留空底），按磨损加褐化和降饱和滤镜，点击翻面。返回 `{ flat, flip, snapshot, dispose }`。 | → [`flatMarks`](#u-fa4d6a8735)<br>← [`flat`](#u-b890e5ae58) |
 | <a id="u-fbc3c41949"></a>L40 | 函数 | ↳ `flip()` | 切换平面版的 `back` 类实现翻面。 |  |
@@ -486,7 +502,7 @@
 | <a id="u-b3ad742021"></a>L57–64 | 函数 | `factsOf({ card, context, owned })` | 组装信息面板的三项 [标签, 值]：期数（无期号记为「混盒」）、阶段、来自（`context.boxLabel`，否则按是否拥有写「仓库」或「图鉴」）。 | → [`pad`](#u-1e86c9215d)<br>← [`openCardViewer`](#u-948ae8fe66) |
 | <a id="u-05632446c9"></a>L66–75 | 函数 | `wearBlock(item)` | 生成磨损区 HTML：等级名、磨损值（0–5 制，六位小数）、百分比，以及按 `WEAR_GRADES` 分段的刻度条和指针。没有藏品时只返回「看到的是全新的样子」提示。 | → [`wearGrade`](#u-3c49528f13)<br>← [`openCardViewer`](#u-948ae8fe66) |
 | <a id="u-b657ee9eb8"></a>L70 | 回调 | ↳ `WEAR_GRADES.slice(1).map(fn) callback({ low })` | （内联小回调） |  |
-| <a id="u-948ae8fe66"></a>L78–245 | 函数 | `openCardViewer({ card, item = null, context = {}, onClose = null } = {})` | 导出的检视器入口：`card` 为空返回 `null`，否则静默关掉旧检视器，在 `body` 上建全屏对话框（先垫原画，系统栏变深），再异步加载 3D 模型摆出通行证，失败改平面版。`item` 带 `instance_id` 或 `serial_number` 才算真实藏品并显示钢印与磨损；款式由 `finishOf` 从藏品记录取得，没有藏品时是素面；款式名和 `--tier` 颜色按 `toneOf` 查，棱彩版另有一套，并用 `PRISM_TINTS` 写入星级标签的渐变底色 `--badge`。标题和背后的大字用中文名，英文名 `card.title` 只传给 `passArt` 印卡背。返回 `{ close, back }`。 | → [`passSeed`](#u-5224422c24) [`finishOf`](#u-32864b3f78) [`toneOf`](#u-540abeec03) [`spanOf`](#u-0c89370fef) [`esc`](#u-85e4202962) [`pad`](#u-1e86c9215d) …+8<br>← [`openItemViewer`](#u-24476dec06) [`openShowcase`](#u-83635c53b2) |
+| <a id="u-948ae8fe66"></a>L78–245 | 函数 | `openCardViewer({ card, item = null, context = {}, onClose = null } = {})` | 导出的检视器入口：`card` 为空返回 `null`，否则静默关掉旧检视器，在 `body` 上建全屏对话框（先垫原画，系统栏变深），再异步加载 3D 模型摆出通行证，失败改平面版。`item` 带 `instance_id` 或 `serial_number` 才算真实藏品并显示钢印与磨损；款式由 `finishOf` 从藏品记录取得，没有藏品时是素面；款式名和 `--tier` 颜色按 `toneOf` 查，棱彩版另有一套，并用 `PRISM_TINTS` 写入星级标签的渐变底色 `--badge`。标题和背后的大字用中文名，英文名 `card.title` 只传给 `passArt` 印卡背。返回 `{ close, back }`。 | → [`passSeed`](#u-5224422c24) [`finishOf`](#u-32864b3f78) [`toneOf`](#u-540abeec03) [`spanOf`](#u-0c89370fef) [`esc`](#u-85e4202962) [`pad`](#u-1e86c9215d) …+8<br>← [`openItemViewer`](#u-fddfb5dd40) [`openShowcase`](#u-83635c53b2) |
 | <a id="u-80ccd84ffe"></a>L121 | 回调 | ↳ `factsOf({ card, context, owned }).map(fn) callback([label, value])` | （内联小回调） |  |
 | <a id="u-58cddbbc4c"></a>L128 | 函数 | ↳ `find(selector)` | 在外壳内按选择器取节点。 | ← [`openCardViewer`](#u-948ae8fe66) [`toast`](#u-8326ced32a) [`press`](#u-f99f99cb18) [`onClose`](#u-de6787023e) [`flat`](#u-b890e5ae58) |
 | <a id="u-8149c53f5c"></a>L131–133 | 回调 | ↳ `poster.addEventListener('error') callback()` | 原画读不到时改用 `./media/cards/<id>.jpg`，只换一次。 |  |
@@ -507,21 +523,21 @@
 | <a id="u-b890e5ae58"></a>L228–231 | 函数 | 　↳ `flat()` | 切到平面版 `flatStage` 并禁用「对光」「看磨损」按钮；建 3D 舞台失败或画面丢失时调用。 | → [`flatStage`](#u-1044598766) [`find`](#u-58cddbbc4c)<br>← [`openCardViewer`](#u-948ae8fe66) |
 | <a id="u-bf2f85934b"></a>L233 | 函数 | 　↳ `onZoom(on)` | 3D 舞台放大或还原时同步「看磨损」按钮的按下状态（作为 `onZoom` 传给 `createInspect`）。 | → [`press`](#u-f99f99cb18) |
 | <a id="u-4152fc4c3c"></a>L239–243 | 回调 | ↳ `(async () => { const [{ createInspect }, { passArt }] = awa…(error)` | 检视器异步加载流程的主体：备好贴图、建 3D 舞台并移除垫图；其间已关闭则放弃，建不起来就改平面版并停用对光和看磨损。 |  |
-| <a id="u-4dd1514a1e"></a>L247 | 函数 | `isCardViewerOpen()` | 导出：当前是否有检视器打开；`app.js` 据此决定此时能否弹更新提示。 | ← [`canPrompt`](#u-76b8ea517c) |
-| <a id="u-4f019740cb"></a>L250–254 | 函数 | `closeCardViewer()` | 导出的返回入口：检视器打开时走它的 `back`（先收分享面板，再关检视器）并返回 `true`，否则返回 `false`。`app.js` 的 `handleBack` 用它让返回键先处理检视器。 | ← [`handleBack`](#u-2be7f1aa8e) |
+| <a id="u-4dd1514a1e"></a>L247 | 函数 | `isCardViewerOpen()` | 导出：当前是否有检视器打开；`app.js` 据此决定此时能否弹更新提示。 | ← [`canPrompt`](#u-b19ced6191) |
+| <a id="u-4f019740cb"></a>L250–254 | 函数 | `closeCardViewer()` | 导出的返回入口：检视器打开时走它的 `back`（先收分享面板，再关检视器）并返回 `true`，否则返回 `false`。`app.js` 的 `handleBack` 用它让返回键先处理检视器。 | ← [`handleBack`](#u-4c95745e9e) |
 
 ### `public/_v024/minigames/pass/copy.js` <a id="f-38d015bce4"></a>
 
 > 复制文字的公用函数 `copyText`，http 网页和安卓外壳里没有剪贴板接口时用老办法。`app.js`、`farm.js`、`share-card.js`、`showcase.js` 都用它。
 
 - 类型 js · 28 行 · 912 字节 · blob `98709dbe77` · 解析：acorn (module) · 索引单元 1
-- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/farm.js`](#f-0a49d755a6)、[`public/_v024/minigames/pass/share-card.js`](#f-584053fb2b)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)
+- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/share-card.js`](#f-584053fb2b)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)
 
 **导出**：[`copyText`](#u-7a8eabff69)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-7a8eabff69"></a>L2–28 | 函数 | `async copyText(text)` | 复制文字，返回是否成功：安全上下文里用剪贴板接口，不可用或没权限时临时放一个看不见的文本框，选中后用 `execCommand` 复制，再把焦点还回去。 | ← [`copyShowcaseLink`](#u-e03dabd05e) [`createFarmView`](#u-17d65e6a7a) [`openShare`](#u-a90ba77157) [`load`](#u-b5f37e92d0) |
+| <a id="u-7a8eabff69"></a>L2–28 | 函数 | `async copyText(text)` | 复制文字，返回是否成功：安全上下文里用剪贴板接口，不可用或没权限时临时放一个看不见的文本框，选中后用 `execCommand` 复制，再把焦点还回去。 | ← [`copyShowcaseLink`](#u-9499236145) [`openShare`](#u-a90ba77157) [`load`](#u-b5f37e92d0) |
 
 ### `public/_v024/minigames/pass/draw-stage.js` <a id="f-ee77c81558"></a>
 
@@ -541,184 +557,627 @@
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-bcef969d5c"></a>L5–56 | 函数 | `createDrawStage(host)` | 创建抽卡页待机盒子的控制器，`host` 是 `#drawBox`，返回 `{ show, hide }`。先用 `packUrl` 垫平面盒面，再按需加载 `unbox.js` 换成可转动的 3D 盒子；系统要求减少动态效果、加载失败或 WebGL 画面丢失时一直用平面盒面。内部用 `ticket` 丢弃切换卡池时过期的加载。由 `app.js` 的 `boot()` 创建。 | ← [`boot`](#u-f4d63666b2) |
+| <a id="u-bcef969d5c"></a>L5–56 | 函数 | `createDrawStage(host)` | 创建抽卡页待机盒子的控制器，`host` 是 `#drawBox`，返回 `{ show, hide }`。先用 `packUrl` 垫平面盒面，再按需加载 `unbox.js` 换成可转动的 3D 盒子；系统要求减少动态效果、加载失败或 WebGL 画面丢失时一直用平面盒面。内部用 `ticket` 丢弃切换卡池时过期的加载。由 `app.js` 的 `boot()` 创建。 | ← [`boot`](#u-3b6d41e442) |
 | <a id="u-97fb25e332"></a>L12–16 | 函数 | ↳ `drop()` | 放弃 3D、退回平面盒面：标记 `failed`（之后不再尝试 3D），清掉 `viewer`，去掉宿主的 `live` 类。画面丢失时由 `createShowcase` 回调，`show` 出错时也会调用。 | ← [`show`](#u-68c3fdfb96) |
 | <a id="u-68c3fdfb96"></a>L19–47 | 函数 | ↳ `async show(pool)` | 切到 `pool` 这一期的盒子；与当前同一期时只恢复播放。写入光晕颜色 `--coat` 和 `aria-label`，等 `artFonts()` 后把平面盒面写进 `--pack`，再加载 `unbox.js`，用 `createShowcase` 建舞台（只建一次）、加 `live` 类并 `setPool(pool)`；期间已离开抽卡页则马上暂停，出错就释放舞台并 `drop()`。由 `renderDrawShowcase` 调用。 | → [`coatOf`](#u-d8d126a0b1) [`artFonts`](#u-d33f14a4ca) [`packUrl`](#u-f907049fda) [`drop`](#u-97fb25e332) |
 | <a id="u-e9f0efc152"></a>L50–53 | 函数 | ↳ `hide()` | 标记盒子不可见并暂停 3D 绘制，不占显卡。`setView` 离开抽卡页时和 `performDraw` 播放开盒动画前调用，下次 `show` 时恢复。 |  |
 
-### `public/_v024/minigames/pass/farm-art.js` <a id="f-c5d71731a4"></a>
+### `public/_v024/minigames/pass/farm/js/app.js` <a id="f-265954f7fd"></a>
 
-> 农庄画面素材模块：导出图标路径 `artUrl`/`art`、内联图标 `icon`、秧苗 `SPROUTS`、远景 `SCENE`、牧场场景 `yard` 和鱼塘场景 `pool`；由 `farm.js` 引用。
+> 农庄页的主程序：登录与接口、换页、弹窗、按钮操作、好友串门、定时同步、进度条、全屏和返回键。
 
-- 类型 js · 67 行 · 7,557 字节 · blob `1b7e7c1799` · 解析：acorn (module) · 索引单元 20
-- 被引用：[`public/_v024/minigames/pass/farm.js`](#f-0a49d755a6)
-
-**导出**：[`artUrl`](#u-c0170715bb)、[`art`](#u-c0623856d3)、[`icon`](#u-841cb3ce7e)、[`SPROUTS`](#u-bf39db8db5)、[`SCENE`](#u-c7166d44b8)、[`yard`](#u-1a3f807879)、[`pool`](#u-d31f3f0c7b)
+- 类型 js · 805 行 · 30,438 字节 · blob `d41af1f861` · 解析：acorn (module) · 索引单元 99
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-d0c16c87d5"></a>L2 | const | `SVG_ART` | 列出 `farm/` 目录里用手绘 SVG 的图标 id（四种牲畜、三种鱼、`corn`、`nuomi`、`wool`、`pearl`、`zhenzhulianggao`、`nuomituanzi`、`tangzifanqie`）；不在集合里的按 webp 取图。 |  |
-| <a id="u-c0170715bb"></a>L4 | 函数 | `artUrl(id)` | `artUrl(id)`：拼出 `./farm/<id>` 的图片相对路径，扩展名按 `SVG_ART` 决定用 `svg` 还是 `webp`。 | ← [`art`](#u-c0623856d3) |
-| <a id="u-c0623856d3"></a>L5 | 函数 | `art(id, className = '')` | `art(id, className)`：返回农庄图标的 `<img>` 标签字符串（空 `alt`、不可拖动），`className` 默认空。 | → [`artUrl`](#u-c0170715bb)<br>← [`soil`](#u-a157462e0b) [`renderField`](#u-ba70f43472) [`penCard`](#u-ed0ff9c540) [`pondCard`](#u-73cac010e1) [`guestCard`](#u-cd4f256a95) [`renderStore`](#u-9219742817) …+1 |
-| <a id="u-8bd5bd912a"></a>L7–13 | const | `ICONS` 键：`杂草` `害虫` `缺水` `fert` `lock` | 内联图标的 path 数据：田地的三种问题（杂草、害虫、缺水，键就是服务器给的 `plot.issue` 中文名）、施肥闪电 `fert` 和锁 `lock`。 |  |
-| <a id="u-841cb3ce7e"></a>L14 | 函数 | `icon(name)` | `icon(name)`：用 `ICONS[name]` 拼出 24×24 的 `<svg class="icon">` 字符串；名字不存在时内容会是 `undefined`。 | ← [`soil`](#u-a157462e0b) [`renderField`](#u-ba70f43472) |
-| <a id="u-2587a1e15c"></a>L16 | const | `LEAF` | 一丛秧苗的三片叶子 path，供 `SPROUTS` 重复摆放。 |  |
-| <a id="u-c982aeed55"></a>L17 | const | `SPOTS` | 一块田里 6 棵秧苗的坐标，两排各三棵。 |  |
-| <a id="u-bf39db8db5"></a>L19 | const | `SPROUTS` | 整块田的秧苗 SVG：按 `SPOTS` 摆 6 个 `.fm-leaf`；大小随外层 CSS 变量 `--done`（生长进度）缩放，摆动动画在 `farm.css`。 |  |
-| <a id="u-4b83a36b66"></a>L19 | 回调 | ↳ `SPOTS.map(fn) callback([x, y])` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-12745239cd"></a>L21 | 函数 | `tree(x, y, s)` | `tree(x, y, s)`：生成一棵树（树干、三团树冠和一处高光）的 SVG 片段，平移到 `(x, y)` 并缩放 `s`。 | ← [`SCENE`](#u-c7166d44b8) [`yard`](#u-1a3f807879) |
-| <a id="u-217d18cab8"></a>L22 | const | `fence` | 背景篱笆的 22 根尖头木桩 path，按 40 单位等距排开。 |  |
-| <a id="u-f624b382c8"></a>L22 | 回调 | ↳ `Array.from({ length: 22 }) callback(_, i)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-c7166d44b8"></a>L24–32 | const | `SCENE` | 田地上方的远景 SVG `.fm-scene`：太阳、云、远山近坡、五棵树、农舍和篱笆；只给 class，颜色全部由 CSS 决定，以支持亮暗两套。 | → [`tree`](#u-12745239cd) |
-| <a id="u-0d1c708008"></a>L34 | 函数 | `tuft(x, y, s = 1)` | 一丛草的 SVG，参数是位置和大小，牧场场景用。 | ← [`yard`](#u-1a3f807879) |
-| <a id="u-ba3c8ee613"></a>L35 | const | `rails` | 牧场围栏的 12 根立柱。 |  |
-| <a id="u-5d1be5c266"></a>L35 | 回调 | ↳ `Array.from({ length: 12 }) callback(_, i)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-1a3f807879"></a>L37–51 | 函数 | `yard({ corn = false, vacant = false } = {})` | 一栏牧场的场景 SVG：远山、谷仓、树、围栏、草地和食槽。`corn` 为真时食槽里有玉米，`vacant` 为真时立一块「空栏」牌子；颜色来自 CSS。 | → [`tree`](#u-12745239cd) [`tuft`](#u-0d1c708008)<br>← [`penCard`](#u-ed0ff9c540) |
-| <a id="u-3469f8a029"></a>L53 | 函数 | `weed(x, y, s, h = 1)` | 一丛水草的 SVG，参数是位置、大小和高度倍率。 | ← [`pool`](#u-d31f3f0c7b) |
-| <a id="u-9161298014"></a>L54 | 函数 | `pad(x, y, s)` | 一片荷叶的 SVG，参数是位置和大小。 | ← [`pool`](#u-d31f3f0c7b) |
-| <a id="u-d31f3f0c7b"></a>L56–67 | 函数 | `pool({ empty = false } = {})` | 一口鱼塘的剖面场景 SVG：岸边芦苇、水面荷叶、光柱、水草、卵石和沙底。`empty` 为真时多一朵荷花，否则有上升的气泡；颜色来自 CSS。 | → [`weed`](#u-3469f8a029) [`pad`](#u-9161298014)<br>← [`pondCard`](#u-73cac010e1) |
+| <a id="u-a4baba1225"></a>L5–805 | 语句 | `(IIFE)()` | 整页脚本的闭包：保存农庄状态和界面状态，定义全部函数，最后调用 init。 | → [`init`](#u-2534c6dfb2) |
+| <a id="u-8bbc44c340"></a>L5–805 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c6c85031b7"></a>L28–30 | 函数 | 　↳ `nowMs()` | 返回按服务端校准过的当前时间，也挂成 window.YYZ_NOW 给各页用。 | ← [`updateLive`](#u-069c4648e0) |
+| <a id="u-c6fbf67da4"></a>L37–41 | 函数 | 　↳ `hashView()` | 从地址的 # 后面读出当前页面，旧的 pond 转到养殖页，认不出就回总览。 | ← [`go`](#u-dec742e7bd) [`bindEvents`](#u-563822a0d6) [`init`](#u-2534c6dfb2) |
+| <a id="u-6faeacd5b9"></a>L43–54 | 函数 | 　↳ `toast(message)` | 弹出一条提示，最多同时留 4 条，2.6 秒后淡出。 | ← [`applyActionPayload`](#u-b04a1cb372) [`refreshState`](#u-9cbba0532c) [`loadSocial`](#u-d223e1074a) [`openInbox`](#u-9886883a41) [`runServerAction`](#u-8e452555c1) [`confirmed`](#u-85b7c64d68) …+5 |
+| <a id="u-f0b6c675c5"></a>L50–53 | 回调 | 　　↳ `window.setTimeout(fn) callback()` | 到时间后让提示条淡出，再从页面移除。 |  |
+| <a id="u-24eddb4e00"></a>L52 | 回调 | 　　　↳ `window.setTimeout(fn) callback()` | （内联小回调） |  |
+| <a id="u-2a9c9adde6"></a>L60–69 | 函数 | 　↳ `readCookieValue(name)` | 按名字读一个 Cookie 的值，读不到返回空字符串。 | ← [`ensureDeviceId`](#u-c5cb032ecf) |
+| <a id="u-c5cb032ecf"></a>L71–93 | 函数 | 　↳ `ensureDeviceId()` | 取得设备号：先用本地存储，再用 Cookie，都没有就随机生成，并写回两处，和主站共用。 | → [`readCookieValue`](#u-2a9c9adde6) [`valid`](#u-714c83ef82)<br>← [`api`](#u-6d1a9cc596) |
+| <a id="u-714c83ef82"></a>L76 | 函数 | 　　↳ `valid(value)` | 检查设备号是不是 32 到 128 位的小写十六进制。 | ← [`ensureDeviceId`](#u-c5cb032ecf) |
+| <a id="u-8891200b8d"></a>L83 | 回调 | 　　↳ `[...bytes].map(fn) callback(b)` | （内联小回调） |  |
+| <a id="u-94c6cd9ac4"></a>L95–97 | 函数 | 　↳ `leave()` | 回到主站页面。 | ← [`goBack`](#u-dce4375041) |
+| <a id="u-dce4375041"></a>L100–106 | 函数 | 　↳ `goBack()` | 安卓返回键的处理：依次关弹窗、退出串门、回总览、回主站，总是返回 true。 | → [`closeModal`](#u-a6a859add5) [`handleAction`](#u-13c2482a86) [`go`](#u-dec742e7bd) [`leave`](#u-94c6cd9ac4) |
+| <a id="u-6d1a9cc596"></a>L108–138 | 函数 | 　↳ `async api(path, body)` | 向主站接口发 POST，带上设备号和玩家号；401 时跳回主站登录，其他错误抛出中文提示。 | → [`ensureDeviceId`](#u-c5cb032ecf)<br>← [`refreshState`](#u-9cbba0532c) [`loadSocial`](#u-d223e1074a) [`openInbox`](#u-9886883a41) [`runServerAction`](#u-8e452555c1) [`handleAction`](#u-13c2482a86) [`poll`](#u-67af847a55) …+1 |
+| <a id="u-0001967dcc"></a>L140–153 | 函数 | 　↳ `applyPayload(payload)` | 用接口返回更新时钟差、农庄状态、玩家号、名字和未读数。 | ← [`applyActionPayload`](#u-b04a1cb372) [`refreshState`](#u-9cbba0532c) [`handleAction`](#u-13c2482a86) [`poll`](#u-67af847a55) [`init`](#u-2534c6dfb2) |
+| <a id="u-461177dc71"></a>L155–159 | 函数 | 　↳ `hydrateIcons(root)` | 给带 data-icon 的元素填入对应的 SVG 图标。 | ← [`renderModal`](#u-5a762b02a6) [`init`](#u-2534c6dfb2) |
+| <a id="u-ab1f982e39"></a>L156–158 | 回调 | 　　↳ `root.querySelectorAll('[data-icon]').forEach(fn) callback(el)` | 按元素的 data-icon 名称写入图标。 |  |
+| <a id="u-27315a5020"></a>L161–191 | 函数 | 　↳ `syncHeader()` | 刷新顶栏的余额、季节天气、仓库种类数、未读消息、掌柜名和农庄号。 | ← [`render`](#u-7dbdef212a) [`refreshState`](#u-9cbba0532c) [`openInbox`](#u-9886883a41) [`poll`](#u-67af847a55) |
+| <a id="u-e0e7262fdc"></a>L173–175 | 回调 | 　　↳ `Object.keys(state.inventory).filter(fn) callback(id)` | 只算有库存而且目录里有的货品。 |  |
+| <a id="u-3a3e96d81d"></a>L193–200 | 函数 | 　↳ `updateNav()` | 标出当前页面对应的导航按钮。 | ← [`render`](#u-7dbdef212a) |
+| <a id="u-bdcd14c077"></a>L194–199 | 回调 | 　　↳ `document.querySelectorAll('.rail-item').forEach(fn) callback(btn)` | 切换单个导航按钮的选中样式和 aria-current。 |  |
+| <a id="u-23e86ff4a0"></a>L202–209 | 函数 | 　↳ `renderView()` | 按当前页面调用对应的 U 函数，返回页面 HTML。 | ← [`render`](#u-7dbdef212a) |
+| <a id="u-7dbdef212a"></a>L211–217 | 函数 | 　↳ `render()` | 重画顶栏、页面内容、导航选中态和进度条；还没有农庄状态时不动。 | → [`syncHeader`](#u-27315a5020) [`renderView`](#u-23e86ff4a0) [`updateNav`](#u-3a3e96d81d) [`updateLive`](#u-069c4648e0)<br>← [`go`](#u-dec742e7bd) [`applyActionPayload`](#u-b04a1cb372) [`refreshState`](#u-9cbba0532c) [`loadSocial`](#u-d223e1074a) [`openInbox`](#u-9886883a41) [`handleAction`](#u-13c2482a86) …+3 |
+| <a id="u-5a762b02a6"></a>L219–228 | 函数 | 　↳ `renderModal()` | 按当前弹窗名画出仓库、收件箱或庄园手册，没有弹窗就清空。 | → [`hydrateIcons`](#u-461177dc71)<br>← [`openModal`](#u-13c70da22a) [`closeModal`](#u-a6a859add5) [`applyActionPayload`](#u-b04a1cb372) [`handleAction`](#u-13c2482a86) |
+| <a id="u-13c70da22a"></a>L230–233 | 函数 | 　↳ `openModal(name)` | 打开指定弹窗。 | → [`renderModal`](#u-5a762b02a6)<br>← [`openInbox`](#u-9886883a41) [`handleAction`](#u-13c2482a86) |
+| <a id="u-a6a859add5"></a>L235–239 | 函数 | 　↳ `closeModal()` | 关闭当前弹窗。 | → [`renderModal`](#u-5a762b02a6)<br>← [`goBack`](#u-dce4375041) [`go`](#u-dec742e7bd) [`handleAction`](#u-13c2482a86) [`bindEvents`](#u-563822a0d6) |
+| <a id="u-dec742e7bd"></a>L241–253 | 函数 | 　↳ `go(view)` | 切换页面：关掉弹窗后改地址的 #；已经在该页时直接重画并回到顶部，好友页会重新载入。 | → [`closeModal`](#u-a6a859add5) [`hashView`](#u-c6fbf67da4) [`loadSocial`](#u-d223e1074a) [`render`](#u-7dbdef212a)<br>← [`goBack`](#u-dce4375041) [`bindEvents`](#u-563822a0d6) |
+| <a id="u-13a6a94451"></a>L255–261 | 函数 | 　↳ `resetScroll()` | 不带滚动动画地把正文滚回顶部。 | ← [`handleAction`](#u-13c2482a86) [`bindEvents`](#u-563822a0d6) [`init`](#u-2534c6dfb2) |
+| <a id="u-b04a1cb372"></a>L263–271 | 函数 | 　↳ `applyActionPayload(payload, keepModal)` | 处理操作结果：弹出提示和最多 3 条事件，更新状态并重画，需要时连弹窗一起刷新。 | → [`toast`](#u-6faeacd5b9) [`applyPayload`](#u-0001967dcc) [`render`](#u-7dbdef212a) [`renderModal`](#u-5a762b02a6)<br>← [`runServerAction`](#u-8e452555c1) |
+| <a id="u-4fb1f225d9"></a>L266 | 回调 | 　　↳ `payload.events.slice(0, 3).forEach(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-a385441f5e"></a>L273–276 | 函数 | 　↳ `readIndex(el)` | 读按钮上的 data-index，不是数字就返回 -1。 | ← [`handleAction`](#u-13c2482a86) |
+| <a id="u-9cbba0532c"></a>L278–285 | 函数 | 　↳ `refreshState()` | 重新拉取农庄状态，操作失败后用来对齐；好友页只刷新顶栏。 | → [`api`](#u-6d1a9cc596) [`applyPayload`](#u-0001967dcc) [`toast`](#u-6faeacd5b9) [`render`](#u-7dbdef212a) [`syncHeader`](#u-27315a5020)<br>← [`runServerAction`](#u-8e452555c1) |
+| <a id="u-f758362d72"></a>L279–284 | 回调 | 　　↳ `api('farm/state').then(fn) callback(payload)` | 套用拉到的状态，弹出最多 3 条事件，再重画页面。 |  |
+| <a id="u-d478f99ea2"></a>L281 | 回调 | 　　　↳ `payload.events.slice(0, 3).forEach(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-d223e1074a"></a>L287–298 | 函数 | 　↳ `async loadSocial()` | 载入好友、收到的申请和发出的申请，正在载入时不重复请求。 | → [`api`](#u-6d1a9cc596) [`toast`](#u-6faeacd5b9) [`render`](#u-7dbdef212a)<br>← [`go`](#u-dec742e7bd) [`bindEvents`](#u-563822a0d6) [`init`](#u-2534c6dfb2) |
+| <a id="u-9886883a41"></a>L300–316 | 函数 | 　↳ `async openInbox()` | 打开收件箱：请求已读接口，把未读清零，并同步好友页的数据。 | → [`api`](#u-6d1a9cc596) [`openModal`](#u-13c70da22a) [`syncHeader`](#u-27315a5020) [`render`](#u-7dbdef212a) [`toast`](#u-6faeacd5b9)<br>← [`handleAction`](#u-13c2482a86) |
+| <a id="u-8e452555c1"></a>L318–332 | 函数 | 　↳ `async runServerAction(action, payload, el, keepModal)` | 提交一次农庄操作，期间禁用按钮并挡住重复点击；失败时提示并重新拉取状态。 | → [`api`](#u-6d1a9cc596) [`applyActionPayload`](#u-b04a1cb372) [`toast`](#u-6faeacd5b9) [`refreshState`](#u-9cbba0532c)<br>← [`handleAction`](#u-13c2482a86) |
+| <a id="u-7dd8c04ec5"></a>L327 | 回调 | 　　↳ `refreshState().catch(fn) callback()` | （内联小回调） |  |
+| <a id="u-85b7c64d68"></a>L342–349 | 函数 | 　↳ `confirmed(action, el)` | 清地、清栏、清塘和删好友要在 3 秒内对同一目标点两次才放行，第一次只提示。 | → [`toast`](#u-6faeacd5b9)<br>← [`handleAction`](#u-13c2482a86) |
+| <a id="u-13c2482a86"></a>L351–502 | 函数 | 　↳ `async handleAction(action, el)` | 所有 data-action 按钮的入口：先处理弹窗、选种、好友、串门和摘菜，其余按对照表转成农庄操作提交。 | → [`confirmed`](#u-85b7c64d68) [`openModal`](#u-13c70da22a) [`openInbox`](#u-9886883a41) [`closeModal`](#u-a6a859add5) [`renderModal`](#u-5a762b02a6) [`render`](#u-7dbdef212a) …+6<br>← [`goBack`](#u-dce4375041) [`bindEvents`](#u-563822a0d6) |
+| <a id="u-e575338f91"></a>L466 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-39b26958d5"></a>L467 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-09daa7a004"></a>L468 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-7b495ad1d9"></a>L469 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-2a5f8b6c98"></a>L470 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-d2be5d6504"></a>L471 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-1f46fb2fcd"></a>L472 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-328de34dcd"></a>L473 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-745b599c0e"></a>L474 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-c0a19c2857"></a>L475 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-94beb92c47"></a>L476 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-c1bbe20336"></a>L477 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-28eedc8d8a"></a>L478 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-caf39c2fb3"></a>L479 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-434d6865ad"></a>L480 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-a6aa8cee65"></a>L481 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-c7f32c8095"></a>L482 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-28ea0f0e0e"></a>L483 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-7d3af2fc1e"></a>L484 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-06af8ab3d3"></a>L485 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-eb7ce8e0ed"></a>L486 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-54117a8209"></a>L487 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-85a9828dec"></a>L488 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-cb99c6471c"></a>L489 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-46681760ef"></a>L490 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-f0628e65d6"></a>L491 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-076e628233"></a>L492 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-166f5afc75"></a>L493 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-0ea9cf1412"></a>L494 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-24aa488531"></a>L495 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-88ca2c70be"></a>L496 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-90ced316ff"></a>L497 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-069c4648e0"></a>L504–596 | 函数 | 　↳ `updateLive()` | 每秒更新当前页面的进度条和倒计时，客人到点或加工完成时提前同步一次。 | → [`nowMs`](#u-c6c85031b7) [`poll`](#u-67af847a55)<br>← [`render`](#u-7dbdef212a) [`poll`](#u-67af847a55) |
+| <a id="u-e2a3425e83"></a>L510–521 | 回调 | 　　↳ `state.plots.forEach(fn) callback(p, index)` | 更新一块田的成长进度和剩余时间文字。 |  |
+| <a id="u-1183d69494"></a>L525–536 | 回调 | 　　↳ `state.pens.forEach(fn) callback(pen, index)` | 更新生产中畜栏的进度条和倒计时。 |  |
+| <a id="u-2460feca74"></a>L540–553 | 回调 | 　　↳ `state.ponds.forEach(fn) callback(pond, index)` | 更新一口鱼塘的成长进度、倒计时和水质条。 |  |
+| <a id="u-da951263bf"></a>L557–575 | 回调 | 　　↳ `state.orders.forEach(fn) callback(order, index)` | 更新客人的耐心或用餐进度，快到点时标记要同步。 |  |
+| <a id="u-9e36c5f864"></a>L594 | 回调 | 　　↳ `window.setTimeout(fn) callback()` | （内联小回调） |  |
+| <a id="u-aada030e99"></a>L594 | 回调 | 　　　↳ `poll().catch(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a9db5d6fc5"></a>L598–606 | 函数 | 　↳ `innLayoutSig(farm)` | 把客栈等级、各客位的客人和点单、营业批次拼成一串，用来判断客位布局有没有变。 | ← [`poll`](#u-67af847a55) |
+| <a id="u-287d1314e5"></a>L603–605 | 回调 | 　　↳ `orders.map(fn) callback(o)` | 把一个客位的阶段、客人、点单数量和是否老饕拼成短串，空位用下划线。 |  |
+| <a id="u-67af847a55"></a>L608–648 | 函数 | 　↳ `async poll()` | 每 5 秒同步农庄：页面隐藏或正在操作时跳过，有事件或客位变化才重画，串门时一并刷新对方农庄，有新来信就提示。 | → [`innLayoutSig`](#u-a9db5d6fc5) [`api`](#u-6d1a9cc596) [`applyPayload`](#u-0001967dcc) [`toast`](#u-6faeacd5b9) [`render`](#u-7dbdef212a) [`syncHeader`](#u-27315a5020) …+1<br>← [`updateLive`](#u-069c4648e0) [`bindEvents`](#u-563822a0d6) |
+| <a id="u-ab4924b5d1"></a>L621 | 回调 | 　　↳ `events.slice(0, 3).forEach(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-8c09339ce6"></a>L632–637 | 回调 | 　　↳ `api('farm/visit', { player: ui.visit.owner.id }).then(fn) c…(visit)` | 仍在串门时，用新的拜访数据重画。 |  |
+| <a id="u-23f765f75a"></a>L637 | 回调 | 　　↳ `api('farm/visit', { player: ui.visit.owner.id }).then(funct…()` | （内联小回调） |  |
+| <a id="u-6a4fd3ccd1"></a>L653–655 | 函数 | 　↳ `nativeFullscreenElement()` | 返回当前全屏元素，兼容 webkit 前缀。 | ← [`syncFullscreenUi`](#u-53d04366f1) [`enterImmersive`](#u-a92e6397a4) [`toggleFullscreen`](#u-03b4ec2d14) |
+| <a id="u-53d04366f1"></a>L657–670 | 函数 | 　↳ `syncFullscreenUi()` | 按全屏或沉浸状态更新根节点类名和全屏按钮的文字。 | → [`nativeFullscreenElement`](#u-6a4fd3ccd1)<br>← [`enterImmersive`](#u-a92e6397a4) [`exitImmersive`](#u-3df3d9fee7) [`toggleFullscreen`](#u-03b4ec2d14) [`bindEvents`](#u-563822a0d6) |
+| <a id="u-a92e6397a4"></a>L672–677 | 函数 | 　↳ `enterImmersive()` | 浏览器不能全屏时改用沉浸模式，并提示怎么退出。 | → [`nativeFullscreenElement`](#u-6a4fd3ccd1) [`syncFullscreenUi`](#u-53d04366f1) [`toast`](#u-6faeacd5b9)<br>← [`toggleFullscreen`](#u-03b4ec2d14) [`bindEvents`](#u-563822a0d6) |
+| <a id="u-3df3d9fee7"></a>L679–682 | 函数 | 　↳ `exitImmersive()` | 退出沉浸模式并刷新按钮。 | → [`syncFullscreenUi`](#u-53d04366f1)<br>← [`toggleFullscreen`](#u-03b4ec2d14) |
+| <a id="u-03b4ec2d14"></a>L684–710 | 函数 | 　↳ `async toggleFullscreen()` | 切换全屏：沉浸中就退出，不支持或被拒绝时改用沉浸模式，处理中忽略重复点击。 | → [`exitImmersive`](#u-3df3d9fee7) [`nativeFullscreenElement`](#u-6a4fd3ccd1) [`enterImmersive`](#u-a92e6397a4) [`toast`](#u-6faeacd5b9) [`syncFullscreenUi`](#u-53d04366f1) |
+| <a id="u-563822a0d6"></a>L712–765 | 函数 | 　↳ `bindEvents()` | 绑定全页点击、全屏、Esc、换页、切回前台、返回缓存和主题变化事件。 | → [`closeModal`](#u-a6a859add5) [`go`](#u-dec742e7bd) [`handleAction`](#u-13c2482a86) [`enterImmersive`](#u-a92e6397a4) [`syncFullscreenUi`](#u-53d04366f1) [`hashView`](#u-c6fbf67da4) …+4<br>← [`init`](#u-2534c6dfb2) |
+| <a id="u-1f41626524"></a>L713–728 | 回调 | 　　↳ `document.addEventListener('click') callback(event)` | 点击总入口：点遮罩关弹窗，点导航换页，点带 data-action 的按钮执行操作。 |  |
+| <a id="u-112392bf94"></a>L734–736 | 回调 | 　　↳ `document.addEventListener('webkitfullscreenerror') callback(event)` | webkit 全屏失败时改用沉浸模式。 |  |
+| <a id="u-46638d88c7"></a>L739–741 | 回调 | 　　↳ `document.addEventListener('keydown') callback(event)` | 按 Esc 关闭弹窗。 |  |
+| <a id="u-f18c2099a2"></a>L743–752 | 回调 | 　　↳ `window.addEventListener('hashchange') callback()` | 地址的 # 变化时换页：关弹窗、清掉串门、需要时载入好友，再重画并回到顶部。 |  |
+| <a id="u-ec73855e8f"></a>L754–756 | 回调 | 　　↳ `document.addEventListener('visibilitychange') callback()` | 页面切回前台时立刻同步一次。 |  |
+| <a id="u-05bab0a915"></a>L757–761 | 回调 | 　　↳ `window.addEventListener('pageshow') callback(event)` | 从浏览器缓存返回时重新套用主题并同步。 |  |
+| <a id="u-878c9e6636"></a>L762–764 | 回调 | 　　↳ `window.addEventListener('storage') callback(event)` | 别的标签页改了主题时跟着切换。 |  |
+| <a id="u-2534c6dfb2"></a>L767–802 | 函数 | 　↳ `async init()` | 启动农庄：设好返回键、图标和事件，载入状态并画首屏，支持用 visit 参数直接串门，再开启每秒刷新和每 5 秒同步；载入失败时给出返回链接。 | → [`hashView`](#u-c6fbf67da4) [`hydrateIcons`](#u-461177dc71) [`bindEvents`](#u-563822a0d6) [`api`](#u-6d1a9cc596) [`applyPayload`](#u-0001967dcc) [`render`](#u-7dbdef212a) …+3<br>← [`(IIFE)()`](#u-a4baba1225) |
 
-### `public/_v024/minigames/pass/farm.js` <a id="f-0a49d755a6"></a>
+### `public/_v024/minigames/pass/farm/js/art-assets.js` <a id="f-940375dd4f"></a>
 
-> 农庄页前端模块：导出 `createFarmView`，渲染田地、牧场、鱼塘、客栈、仓房、好友六个页签，通过 `farm/*` 接口发动作并按服务器时间走倒计时，到点的状态由 `settle` 先在本地推进；规则与数值都在服务端。由 `app.js` 创建和控制。
+> 把食材、菜品、动物和鱼的文字印章换成图片，没有图的保留文字。
 
-- 类型 js · 686 行 · 35,623 字节 · blob `ce417559b1` · 解析：acorn (module) · 索引单元 124
-- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)
-- 引用：[`app/farm-engine.js`](02-backend.md#f-59335ec287)、[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)、[`public/_v024/minigames/pass/copy.js`](#f-38d015bce4)、[`public/_v024/minigames/pass/farm-art.js`](#f-c5d71731a4)
-
-**导入**
-
-| 位置 | 模块 | 绑定 | 解析到 |
-|---|---|---|---|
-| <a id="u-0fa75c97c6"></a>L7 | `./avatar.js?v=20261228-63` | `avatarHtml` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
-| <a id="u-d911a6d8f5"></a>L8 | `./copy.js?v=20261228-63` | `copyText` | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) |
-| <a id="u-f80f83117b"></a>L9 | `./farm-art.js?v=20261228-63` | `SCENE, SPROUTS, art, icon, pool, yard` | [`public/_v024/minigames/pass/farm-art.js`](#f-c5d71731a4) |
-
-**导出**：[`createFarmView`](#u-17d65e6a7a)
+- 类型 js · 102 行 · 4,074 字节 · blob `ad714c7b00` · 解析：acorn (module) · 索引单元 10
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-588e2e9263"></a>L11 | 函数 | `$(selector)` | `document.querySelector` 的简写。 | ← [`createFarmView`](#u-17d65e6a7a) |
-| <a id="u-ac6aa420cf"></a>L12 | const | `TABS` | 农庄页的六个页签 `[key, 中文名]`：田地、牧场、鱼塘、客栈、仓房、好友，顺序即显示顺序。 |  |
-| <a id="u-10e892642b"></a>L13 | const | `SEED_KEY` | localStorage 里记住当前所选种子的键名 `ark-farm-seed`（不区分账号）。 |  |
-| <a id="u-28db74b9f2"></a>L14 | const | `FEATURE` 键：`field` `ranch` `pond` | 有等级的三个页签的映射：`[catalog.LEVELS 的分组名, data.farm 里的经验字段, 显示名]`。 |  |
-| <a id="u-8235a7027a"></a>L15 | const | `KIND` 键：`crop` `ranch` `fish` | 仓房里货品类别 `crop`/`ranch`/`fish` 的中文名。 |  |
-| <a id="u-e158c4544f"></a>L17 | 函数 | `find(list, id)` | `find(list, id)`：在数值表数组里按 `id` 找一项。 | ← [`soil`](#u-a157462e0b) [`renderField`](#u-ba70f43472) [`penCard`](#u-ed0ff9c540) [`pondCard`](#u-73cac010e1) [`guestCard`](#u-cd4f256a95) [`askRelease`](#u-d4f588918f) …+1 |
-| <a id="u-c02cb0a08b"></a>L17 | 回调 | ↳ `list.find(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-7c965cf1b7"></a>L18 | 函数 | `amountText(value)` | `amountText(value)`：数量最多保留两位小数再转成字符串。 | ← [`guestCard`](#u-cd4f256a95) [`renderStore`](#u-9219742817) [`renderSocial`](#u-2aa7a99956) [`renderFrame`](#u-1a58395c8a) |
-| <a id="u-e078a9ba4b"></a>L19–22 | 函数 | `waitText(ms)` | `waitText(ms)`：倒计时文字，向上取整到秒且不小于 0；不足一分钟写「N 秒」，否则写 `分:秒`。 | ← [`paintTimers`](#u-cf924607c9) |
-| <a id="u-cacbf2be79"></a>L23 | 函数 | `levelOf(xp, steps)` | `levelOf(xp, steps)`：经验达到了 `steps` 里几个门槛就是几级。 | ← [`level`](#u-2b67fa0fad) [`renderField`](#u-ba70f43472) [`renderSocial`](#u-2aa7a99956) [`renderFrame`](#u-1a58395c8a) |
-| <a id="u-c239bd316f"></a>L23 | 回调 | ↳ `steps.filter(fn) callback(need)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-17d65e6a7a"></a>L25–686 | 函数 | `createFarmView({ api, esc, showToast, openModal, closeModal, onBalance, onAuthError })` | 创建农庄页控制器：持有页面状态（数值表、农庄数据、服务器时间差、当前页签、选中田块、串门对象）并绑定 `#view-farm` 的事件；`api`、弹窗、提示、余额与登录失效回调由 `app.js` 注入。返回 `show`、`hide`、`reset`、`back`。 | → [`$`](#u-588e2e9263) [`render`](#u-eb2468806b) [`loadSocial`](#u-1ccb4a2a7f) [`tapPlot`](#u-06142f3203) [`askExpand`](#u-1ec4dde8d0) [`askRelease`](#u-d4f588918f) …+9<br>← [`boot`](#u-f4d63666b2) |
-| <a id="u-bd5bece0d5"></a>L48 | 函数 | ↳ `now()` | `now()`：按服务器时间估算的当前时刻（本地时间加 `lag`）。 | ← [`plotState`](#u-0645ee827e) [`settle`](#u-ec47323176) [`paintTimers`](#u-cf924607c9) [`sync`](#u-20324896c6) [`tick`](#u-a9f9b59dd8) |
-| <a id="u-f9f1f24312"></a>L49 | 函数 | ↳ `name(id)` | `name(id)`：从 `catalog.PRODUCTS` 取产物中文名并做 HTML 转义。 | ← [`soil`](#u-a157462e0b) [`renderField`](#u-ba70f43472) [`penCard`](#u-ed0ff9c540) [`pondCard`](#u-73cac010e1) [`guestCard`](#u-cd4f256a95) [`renderStore`](#u-9219742817) …+3 |
-| <a id="u-f926dd3e53"></a>L50 | 函数 | ↳ `stock(id)` | `stock(id)`：仓房里某产物的数量，没有则为 0。 | ← [`penCard`](#u-ed0ff9c540) [`guestCard`](#u-cd4f256a95) [`renderStore`](#u-9219742817) [`renderFrame`](#u-1a58395c8a) |
-| <a id="u-0645ee827e"></a>L51 | 函数 | ↳ `plotState(plot)` | `plotState(plot)`：判断田块是 `empty`、`issue`（出了问题）、`ripe`（`now()` 已到 `readyAt`）还是 `growing`，问题优先于成熟。 | → [`now`](#u-bd5bece0d5)<br>← [`settle`](#u-ec47323176) [`soil`](#u-a157462e0b) [`renderField`](#u-ba70f43472) [`count`](#u-47c7e827d3) [`renderFrame`](#u-1a58395c8a) [`tapPlot`](#u-06142f3203) |
-| <a id="u-ec47323176"></a>L56–65 | 函数 | ↳ `settle()` | 把到点的变化先在本地推进，与服务端的规则一致：害虫等问题发作、牧场产出、鱼塘长成；选中的田块不再是生长中时取消选中。每次重画前调用，所以各处看到的状态相同。 | → [`now`](#u-bd5bece0d5) [`plotState`](#u-0645ee827e)<br>← [`render`](#u-eb2468806b) |
-| <a id="u-2b67fa0fad"></a>L66 | 函数 | ↳ `level(key)` | `level(key)`：按 `FEATURE` 映射算农场、牧场或鱼塘的当前等级。 | → [`levelOf`](#u-cacbf2be79)<br>← [`renderField`](#u-ba70f43472) [`renderFrame`](#u-1a58395c8a) [`choose`](#u-e547843062) [`sowCorn`](#u-fc61af7783) |
-| <a id="u-e483e8d0e9"></a>L71–90 | 函数 | ↳ `patch(box, items)` | `patch(box, items)`：把 `[{key, html}]` 按 key 同步到容器，HTML 没变的元素原样保留（不打断动画），多余的删掉并按序排列；被替换元素里原有焦点时，挪到新元素或其中第一个可用按钮上。 | ← [`renderField`](#u-ba70f43472) [`renderRanch`](#u-e24005817d) [`renderPond`](#u-527ca23ff4) [`renderInn`](#u-a30fd25dc5) [`renderStore`](#u-9219742817) [`renderSocial`](#u-2aa7a99956) …+1 |
-| <a id="u-1372a4417c"></a>L72 | 回调 | 　↳ `[...box.children].map(fn) callback(element)` | （内联小回调） |  |
-| <a id="u-ea243109de"></a>L73–88 | 回调 | 　↳ `items.forEach(fn) callback({ key, html }, index)` | `patch` 里逐项对齐：HTML 与元素上记的 `source` 不同才重建节点，恢复焦点（不滚动页面），再把节点插到第 `index` 位。 |  |
-| <a id="u-cf924607c9"></a>L93–102 | 函数 | ↳ `paintTimers()` | `paintTimers()`：遍历带 `data-until` 的元素，按 `data-span` 算进度写到 CSS 变量 `--done`，并更新其中 `[data-left]` 的倒计时文字（文字有变才写）。 | → [`now`](#u-bd5bece0d5) [`waitText`](#u-e078a9ba4b)<br>← [`render`](#u-eb2468806b) |
-| <a id="u-d324913b0d"></a>L103 | 函数 | ↳ `timer(until, span)` | `timer(until, span)`：拼出 `data-until`、`data-span` 属性串，供 `paintTimers` 驱动。 | ← [`soil`](#u-a157462e0b) [`renderField`](#u-ba70f43472) [`penCard`](#u-ed0ff9c540) [`pondCard`](#u-73cac010e1) [`guestCard`](#u-cd4f256a95) |
-| <a id="u-000c437b02"></a>L105 | 函数 | ↳ `progress(text)` | 和按钮一样大的进度条 HTML，文字居中；填充长度跟随外层卡片的 `--done`。 | ← [`penCard`](#u-ed0ff9c540) [`pondCard`](#u-73cac010e1) [`guestCard`](#u-cd4f256a95) |
-| <a id="u-ae5a713ab9"></a>L107 | 函数 | ↳ `gauge(label, value, action = '')` | 一行指标的 HTML：名称、进度条、百分比和可选的小操作；低于 60 时加 `low` 类变红。 | → [`bar`](#u-b8a01fafd0)<br>← [`penCard`](#u-ed0ff9c540) [`pondCard`](#u-73cac010e1) |
-| <a id="u-b8a01fafd0"></a>L108 | 函数 | ↳ `bar(part)` | `bar(part)`：进度条 `<i class="fm-bar">` 的 HTML，比例限制在 0–1。 | ← [`gauge`](#u-ae5a713ab9) [`renderFrame`](#u-1a58395c8a) |
-| <a id="u-a157462e0b"></a>L112–132 | 函数 | ↳ `soil(plot, index, visiting)` | 一块田的按钮 HTML，含秧苗或成熟作物、问题/收获/倒计时角标和来访人数；动作还没回来时加 `sending` 类。自己家与串门时的提示语不同，出问题时秧苗大小按停长那一刻的进度固定。 | → [`plotState`](#u-0645ee827e) [`find`](#u-e158c4544f) [`art`](#u-c0623856d3) [`icon`](#u-841cb3ce7e) [`name`](#u-f9f1f24312) [`timer`](#u-d324913b0d)<br>← [`fieldItems`](#u-e032ded870) |
-| <a id="u-e032ded870"></a>L134–142 | 函数 | ↳ `fieldItems(plots, visiting = false)` | 生成 `patch` 用的整片田地项：已开垦的走 `soil`，自己家没到 `maxPlots` 时末尾再加一格带价格的「开垦」。 | → [`soil`](#u-a157462e0b)<br>← [`renderField`](#u-ba70f43472) [`renderSocial`](#u-2aa7a99956) |
-| <a id="u-be5e96f379"></a>L135 | 回调 | 　↳ `plots.map(fn) callback(plot, index)` | （内联小回调） |  |
-| <a id="u-b619407874"></a>L144 | 函数 | ↳ `fieldBox()` | 田地容器 HTML：远景 `SCENE` 加 `.fm-field`。 | ← [`renderField`](#u-ba70f43472) [`renderSocial`](#u-2aa7a99956) |
-| <a id="u-ba70f43472"></a>L146–179 | 函数 | ↳ `renderField()` | 渲染田地页：上次选的种子超出当前农场等级时换回糯米；更新田块；工具区在选中生长中的田时显示倒计时与「施肥加速」（每茬一次，施过后变灰），另有带数量的全部收获/照料/播种按钮和种子栏。 | → [`find`](#u-e158c4544f) [`levelOf`](#u-cacbf2be79) [`patch`](#u-e483e8d0e9) [`fieldBox`](#u-b619407874) [`fieldItems`](#u-e032ded870) [`plotState`](#u-0645ee827e) …+6 |
-| <a id="u-47c7e827d3"></a>L153 | 函数 | 　↳ `count(state)` | `count(state)`：统计处于某状态的田块数，供批量按钮显示数量和禁用。 | → [`plotState`](#u-0645ee827e)<br>← [`renderField`](#u-ba70f43472) |
-| <a id="u-e4d2f667ee"></a>L153 | 回调 | 　　↳ `plots.filter(fn) callback(plot)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-157c0e9b18"></a>L172–176 | 回调 | 　↳ `catalog.CROPS.map(fn) callback(item)` | 生成种子栏的一个按钮：作物图、名称、价格与生长秒数；农场等级不够时禁用并显示解锁等级，当前种子标 `aria-pressed`。 |  |
-| <a id="u-ed0ff9c540"></a>L183–200 | 函数 | ↳ `penCard(pen, index)` | 一个畜栏卡片：空栏给「挑一只」，否则按状态显示收取、喂玉米（玉米不够时改成「缺玉米，去种」）或生产倒计时，标题旁有「放走」，另有洁净度一行与清扫；洁净度低于 60 时场景变脏并提示少收。 | → [`find`](#u-e158c4544f) [`yard`](#u-1a3f807879) [`name`](#u-f9f1f24312) [`stock`](#u-f926dd3e53) [`progress`](#u-000c437b02) [`timer`](#u-d324913b0d) …+2<br>← [`renderRanch`](#u-e24005817d) |
-| <a id="u-e24005817d"></a>L202–213 | 函数 | ↳ `renderRanch()` | 渲染牧场页：畜栏卡片，工具区放等宽的「全部收取」「全部清扫」（玉米库存显示在顶部状态条）。 | → [`patch`](#u-e483e8d0e9) [`penCard`](#u-ed0ff9c540) |
-| <a id="u-1c6b07b2ea"></a>L205 | 回调 | 　↳ `pens.map(fn) callback(pen, index)` | （内联小回调） |  |
-| <a id="u-2e7d148081"></a>L206 | 回调 | 　↳ `pens.filter(fn) callback(pen)` | （内联小回调） |  |
-| <a id="u-6562ddd4ee"></a>L211 | 回调 | 　↳ `pens.some(fn) callback(pen)` | （内联小回调） |  |
-| <a id="u-73cac010e1"></a>L217–237 | 函数 | ↳ `pondCard(pond, index)` | 一个鱼塘卡片：空塘给「投鱼苗」；否则标题旁写这一网预计的收获，下面是水质一行、水质低于 96 时的「增氧」，以及到点后的「起网」或倒计时与本轮一次的「撒食」。水质低于 60 时水色变浑并提示。 | → [`find`](#u-e158c4544f) [`pool`](#u-d31f3f0c7b) [`name`](#u-f9f1f24312) [`timer`](#u-d324913b0d) [`art`](#u-c0623856d3) [`gauge`](#u-ae5a713ab9) …+1<br>← [`renderPond`](#u-527ca23ff4) |
-| <a id="u-8e3c3a8f7f"></a>L226–229 | 回调 | 　↳ `Object.entries(species.yield).map(fn) callback([id, base])` | 算出一种产物预计能收几份：只有鳞肉受水质影响，与服务器起网的算法一致。 |  |
-| <a id="u-527ca23ff4"></a>L239–245 | 函数 | ↳ `renderPond()` | 渲染鱼塘页：鱼塘卡片加「全部起网」按钮（数量只算服务器已标 `ready` 的塘）。 | → [`patch`](#u-e483e8d0e9) [`pondCard`](#u-73cac010e1) |
-| <a id="u-4f59a9c50e"></a>L242 | 回调 | 　↳ `ponds.map(fn) callback(pond, index)` | （内联小回调） |  |
-| <a id="u-857927ad74"></a>L243 | 回调 | 　↳ `ponds.filter(fn) callback(pond)` | （内联小回调） |  |
-| <a id="u-cd4f256a95"></a>L249–265 | 函数 | ↳ `guestCard(order, index)` | `guestCard(order, index)`：客栈一个客位，分离店等下一位、用餐中、等菜三种；等菜时列出食材（缺的标红）、耐心倒计时和「婉拒」，食材不够时按钮改为花钱「临时采买」上菜。 | → [`find`](#u-e158c4544f) [`timer`](#u-d324913b0d) [`art`](#u-c0623856d3) [`progress`](#u-000c437b02) [`stock`](#u-f926dd3e53) [`name`](#u-f9f1f24312) …+1<br>← [`renderInn`](#u-a30fd25dc5) |
-| <a id="u-1a6af8d7ae"></a>L258 | 回调 | 　↳ `need.some(fn) callback([id, count])` | （内联小回调） |  |
-| <a id="u-422bdc8734"></a>L261 | 回调 | 　↳ `need.map(fn) callback([id, count])` | （内联小回调） |  |
-| <a id="u-a30fd25dc5"></a>L267–271 | 函数 | ↳ `renderInn()` | 渲染客栈页：各客位卡片和一句玩法提示。 | → [`patch`](#u-e483e8d0e9) [`guestCard`](#u-cd4f256a95) |
-| <a id="u-c2e24b16d5"></a>L269 | 回调 | 　↳ `data.farm.orders.map(fn) callback(order, index)` | （内联小回调） |  |
-| <a id="u-9219742817"></a>L275–286 | 函数 | ↳ `renderStore()` | 渲染仓房页：列出数量大于 0 的产物及「卖 1」「全卖」按钮（不足 1 份时禁用），空仓给提示；工具区按整数份估算全部卖掉的总价。 | → [`stock`](#u-f926dd3e53) [`patch`](#u-e483e8d0e9) [`art`](#u-c0623856d3) [`name`](#u-f9f1f24312) [`amountText`](#u-7c965cf1b7) |
-| <a id="u-aba921e595"></a>L276 | 回调 | 　↳ `Object.entries(catalog.PRODUCTS).filter(fn) callback([id])` | （内联小回调） |  |
-| <a id="u-bf6dec60f4"></a>L278–283 | 回调 | 　↳ `goods.map(fn) callback([id, product])` | 生成仓房的一行货品：图标、名称、类别与单价、数量和两个出售按钮（`data-act="sell_product"`，全卖带 `data-all`）。 |  |
-| <a id="u-cfb9936b81"></a>L284 | 回调 | 　↳ `goods.reduce(fn) callback(sum, [id, product])` | （内联小回调） |  |
-| <a id="u-e9d6dafff1"></a>L290 | 函数 | ↳ `friendRow(friend, action)` | `friendRow(friend, action)`：好友列表一行，显示头像、转义后的昵称与农庄号，右侧放传入的按钮 HTML。 | → [`avatarHtml`](#u-a09ab1c6cc)<br>← [`renderSocial`](#u-2aa7a99956) |
-| <a id="u-2aa7a99956"></a>L292–319 | 函数 | ↳ `renderSocial()` | 渲染好友页：串门中则显示对方田地、头像和返回按钮；否则在载入占位之后显示我的农庄号、关注表单、好友/关注了我/等对方回关三个列表和最近 20 条来访记录。 | → [`patch`](#u-e483e8d0e9) [`fieldBox`](#u-b619407874) [`fieldItems`](#u-e032ded870) [`avatarHtml`](#u-a09ab1c6cc) [`levelOf`](#u-cacbf2be79) [`section`](#u-cf5cbae3eb) …+3 |
-| <a id="u-cf5cbae3eb"></a>L305 | 函数 | 　↳ `section(title, rows)` | `section(title, rows)`：好友页的一个带标题列表，没有条目时返回空串。 | ← [`renderSocial`](#u-2aa7a99956) |
-| <a id="u-a370a6e3f2"></a>L312 | 回调 | 　↳ `friends.map(fn) callback(friend)` | （内联小回调） |  |
-| <a id="u-2ebb3a6089"></a>L313 | 回调 | 　↳ `followers.map(fn) callback(friend)` | （内联小回调） |  |
-| <a id="u-5d39179185"></a>L314 | 回调 | 　↳ `waiting.map(fn) callback(friend)` | （内联小回调） |  |
-| <a id="u-fd84c860bb"></a>L315 | 回调 | 　↳ `inbox.slice(0, 20).map(fn) callback(mail)` | （内联小回调） |  |
-| <a id="u-1a58395c8a"></a>L323–361 | 函数 | ↳ `renderFrame()` | `renderFrame()`：渲染页签（有可做的事时加小红点）、顶部状态条（客栈页显示口碑评级，其余显示对应等级与经验，牧场另显示玉米库存，仓房和好友页按农场算）和「今日庄务」侧栏（任务和领奖按钮）。 | → [`plotState`](#u-0645ee827e) [`patch`](#u-e483e8d0e9) [`levelOf`](#u-cacbf2be79) [`bar`](#u-b8a01fafd0) [`level`](#u-2b67fa0fad) [`amountText`](#u-7c965cf1b7) …+1<br>← [`render`](#u-eb2468806b) [`loadSocial`](#u-1ccb4a2a7f) |
-| <a id="u-05542a94bc"></a>L326 | 回调 | 　↳ `farm.plots.some(fn) callback(plot)` | （内联小回调） |  |
-| <a id="u-7b1800f1c1"></a>L327 | 回调 | 　↳ `farm.pens.some(fn) callback(pen)` | （内联小回调） |  |
-| <a id="u-2f5f00f795"></a>L328 | 回调 | 　↳ `farm.ponds.some(fn) callback(pond)` | （内联小回调） |  |
-| <a id="u-c860e2170d"></a>L331–334 | 回调 | 　↳ `TABS.map(fn) callback([key, label])` | 生成一个页签按钮：带 `data-farm-tab`、`aria-selected`，有待办时附加提示点。 |  |
-| <a id="u-f5b3e432d3"></a>L338 | 回调 | 　↳ `catalog.RATINGS.map(fn) callback(rating)` | （内联小回调） |  |
-| <a id="u-7a32e95649"></a>L353 | 回调 | 　↳ `catalog.TASKS.map(fn) callback(task)` | （内联小回调） |  |
-| <a id="u-ab899d6503"></a>L354 | 回调 | 　↳ `tasks.every(fn) callback(task)` | （内联小回调） |  |
-| <a id="u-4fe6d1f90a"></a>L358 | 回调 | 　↳ `tasks.map(fn) callback(task)` | （内联小回调） |  |
-| <a id="u-eb2468806b"></a>L364–371 | 函数 | ↳ `render()` | 页面激活且已有数据时，先用 `settle` 推进到点的状态，再重画框架和当前页签，记下 `data-tab` 并立即刷新倒计时。 | → [`settle`](#u-ec47323176) [`renderFrame`](#u-1a58395c8a) [`paintTimers`](#u-cf924607c9)<br>← [`createFarmView`](#u-17d65e6a7a) [`sync`](#u-20324896c6) [`act`](#u-677a937139) [`over`](#u-8be429f753) [`loadSocial`](#u-1ccb4a2a7f) [`tapPlot`](#u-06142f3203) …+7 |
-| <a id="u-7804714f41"></a>L375–391 | 函数 | ↳ `apply(next)` | 接收服务器返回的农庄：更新数值表、数据和版本号 `revision`；时间差取最快一次的，相差 5 秒以上才重算，免得倒计时往回跳；从问题发作、产出、成熟、客人各时刻里取最早者定下次同步时间（至少 1 秒后），并回报余额。 | ← [`sync`](#u-20324896c6) [`act`](#u-677a937139) [`tapPlot`](#u-06142f3203) |
-| <a id="u-773ab8e0ce"></a>L384 | 回调 | 　↳ `plots.filter(fn) callback(plot)` | （内联小回调） |  |
-| <a id="u-d42dbea357"></a>L384 | 回调 | 　↳ `plots.filter((plot) => plot.pending).map(fn) callback(plot)` | （内联小回调） |  |
-| <a id="u-7167d726fc"></a>L385 | 回调 | 　↳ `pens.filter(fn) callback(pen)` | （内联小回调） |  |
-| <a id="u-6e52c30259"></a>L385 | 回调 | 　↳ `pens.filter((pen) => pen.state === 'producing').map(fn) cal…(pen)` | （内联小回调） |  |
-| <a id="u-e16048f2ad"></a>L386 | 回调 | 　↳ `ponds.filter(fn) callback(pond)` | （内联小回调） |  |
-| <a id="u-80205fade9"></a>L386 | 回调 | 　↳ `ponds.filter((pond) => pond.state === 'growing').map(fn) ca…(pond)` | （内联小回调） |  |
-| <a id="u-825876bd3f"></a>L387 | 回调 | 　↳ `orders.map(fn) callback(order)` | （内联小回调） |  |
-| <a id="u-1b2db6db04"></a>L393–397 | 函数 | ↳ `fail(error, mark)` | `fail(error, mark)`：请求出错处理；账号已切换（`mark` 过期）则忽略，401 交给 `onAuthError`，其余弹错误提示。 | ← [`sync`](#u-20324896c6) [`send`](#u-53666ff617) |
-| <a id="u-20324896c6"></a>L399–417 | 函数 | ↳ `async sync()` | 拉取 `farm/state`（首次带数值表）并重画，同时只跑一个，有动作排队时不拉；等待期间做过动作或换了账号则丢弃结果；失败时把下次同步推后 8 秒，首次加载失败则把错误写在舞台区。 | → [`apply`](#u-7804714f41) [`render`](#u-eb2468806b) [`now`](#u-bd5bece0d5) [`fail`](#u-1b2db6db04)<br>← [`createFarmView`](#u-17d65e6a7a) [`tick`](#u-a9f9b59dd8) [`show`](#u-cb07f5c2af) |
-| <a id="u-53666ff617"></a>L420–439 | 函数 | ↳ `send(path, body, done, lost)` | 把动作请求串成队列依次发送，积压 24 个以上直接丢弃；账号切换后的请求和回应作废；出错后把 `syncAt` 置 0 以尽快重新同步，并调用 `lost` 让调用方收尾。 | → [`fail`](#u-1b2db6db04)<br>← [`act`](#u-677a937139) [`loadSocial`](#u-1ccb4a2a7f) [`tapPlot`](#u-06142f3203) [`openVisit`](#u-78eaf4e0ea) [`follow`](#u-03a21b293d) |
-| <a id="u-a7ff002b1c"></a>L424–438 | 回调 | 　↳ `async queue.then(fn) callback()` | 队列里的单个请求：发送前后都核对 `token`，成功调 `done`，失败走 `fail` 并调用 `lost`，最后递减 `queued`。 |  |
-| <a id="u-04f6867672"></a>L441–454 | 函数 | ↳ `float(index, text)` | 在指定田块上方飘一行结果文字，左右不超出田地，动画结束后移除；找不到该田块时改用普通提示。 | ← [`act`](#u-677a937139) |
-| <a id="u-1fca23908e"></a>L445 | 回调 | 　↳ `[land, plot].map(fn) callback(element)` | （内联小回调） |  |
-| <a id="u-4c17997194"></a>L453 | 回调 | 　↳ `label.addEventListener('animationend') callback()` | （内联小回调） |  |
-| <a id="u-677a937139"></a>L457–476 | 函数 | ↳ `act(action, body = {})` | 向 `farm/action` 发一个农庄动作。同一格或同一对象的动作没回来之前不重复发（卖货除外），田地动作会先把那格标成发送中。 | → [`send`](#u-53666ff617) [`apply`](#u-7804714f41) [`over`](#u-8be429f753) [`float`](#u-04f6867672) [`render`](#u-eb2468806b)<br>← [`createFarmView`](#u-17d65e6a7a) [`tapPlot`](#u-06142f3203) [`choose`](#u-e547843062) [`ask`](#u-b5db4908cf) |
-| <a id="u-8be429f753"></a>L464–468 | 函数 | 　↳ `over()` | 动作结束后的收尾：去掉进行中的标记，记下结束时间（`tapPlot` 用它挡住误点）并重画。 | → [`render`](#u-eb2468806b)<br>← [`act`](#u-677a937139) |
-| <a id="u-6d4b5095af"></a>L469–474 | 回调 | 　↳ `send('farm/action') callback(next)` | 动作成功后应用新数据并收尾；田地页的单格操作用飘字显示结果，其余用提示条。 |  |
-| <a id="u-1ccb4a2a7f"></a>L478–489 | 函数 | ↳ `loadSocial()` | `loadSocial()`：拉取好友与来访数据，有未读时随后标记已读。 | → [`send`](#u-53666ff617) [`render`](#u-eb2468806b) [`renderFrame`](#u-1a58395c8a)<br>← [`createFarmView`](#u-17d65e6a7a) |
-| <a id="u-4019ab2de6"></a>L479–488 | 回调 | 　↳ `send('farm/social') callback(next)` | 保存好友数据并重画；有未读来访就再发一次标记已读的请求，并清掉页签红点。 |  |
-| <a id="u-44b2dd7415"></a>L483–486 | 回调 | 　　↳ `send('farm/inbox_read') callback()` | 标记已读后清掉 `data.unread`，重画框架以去掉页签红点。 |  |
-| <a id="u-06142f3203"></a>L491–519 | 函数 | ↳ `tapPlot(index)` | 点田块：动作还没回来或刚结束不到 350ms 的那格不处理。串门时尝试摘取，自己家则按状态播种、处理问题、收获，生长中的切换选中。 | → [`send`](#u-53666ff617) [`apply`](#u-7804714f41) [`render`](#u-eb2468806b) [`openVisit`](#u-78eaf4e0ea) [`plotState`](#u-0645ee827e) [`act`](#u-677a937139)<br>← [`createFarmView`](#u-17d65e6a7a) |
-| <a id="u-7b7464c504"></a>L498–504 | 回调 | 　↳ `send('farm/steal') callback #2(next)` | 摘取成功：应用新数据并重画，提示结果。 |  |
-| <a id="u-4aef8bf19b"></a>L504–507 | 回调 | 　↳ `send('farm/steal') callback #3()` | 摘取失败：去掉标记，还在串门就重新拉一次对方的田地。 |  |
-| <a id="u-e547843062"></a>L521–538 | 函数 | ↳ `choose(kind, index)` | 弹窗挑选要养的动物或要投的鱼苗，列出说明、周期产出和价格，等级不够的禁用；选中后关弹窗并发 `buy_animal` 或 `stock_pond`，动物会放进点的那一栏。 | → [`level`](#u-2b67fa0fad) [`name`](#u-f9f1f24312) [`art`](#u-c0623856d3) [`act`](#u-677a937139)<br>← [`createFarmView`](#u-17d65e6a7a) |
-| <a id="u-9fb60b29a3"></a>L525–530 | 回调 | 　↳ `list.map(fn) callback(item)` | 生成弹窗里的一个动物或鱼种条目：图标、名称、简介、产出秒数与数量、喂食量和购买按钮。 |  |
-| <a id="u-96d10390be"></a>L527 | 回调 | 　　↳ `Object.entries(item.yield).map(fn) callback([id, count])` | （内联小回调） |  |
-| <a id="u-aa6cc0db3c"></a>L532–536 | 回调 | 　↳ `button.addEventListener('click') callback()` | 点选条目：关闭弹窗，把动物买进 `index` 号栏，或向 `index` 号塘投苗。 |  |
-| <a id="u-b5db4908cf"></a>L541–548 | 函数 | ↳ `ask(title, text, label, action, body)` | 弹出「取消 / 确定」的确认框，确定后发出指定动作。 | → [`act`](#u-677a937139)<br>← [`askRelease`](#u-d4f588918f) [`askExpand`](#u-1ec4dde8d0) |
-| <a id="u-f106d78c13"></a>L544–547 | 回调 | 　↳ `document.querySelector('#modalBody [data-yes]').addEventLis…()` | 确认后关闭弹窗并发出动作。 |  |
-| <a id="u-d4f588918f"></a>L550–556 | 函数 | ↳ `askRelease(index)` | 放走动物前的确认：说明花掉的缘元不退，正在生产或有产物没收时提醒会一起放弃，确定后发 `release_pen`。 | → [`find`](#u-e158c4544f) [`name`](#u-f9f1f24312) [`ask`](#u-b5db4908cf)<br>← [`createFarmView`](#u-17d65e6a7a) |
-| <a id="u-1ec4dde8d0"></a>L558–562 | 函数 | ↳ `askExpand()` | 开垦新田前的确认，写明价格和是第几块田。 | → [`ask`](#u-b5db4908cf)<br>← [`createFarmView`](#u-17d65e6a7a) |
-| <a id="u-fc61af7783"></a>L565–573 | 函数 | ↳ `sowCorn()` | 从牧场的「缺玉米，去种」跳到田地并选好玉米种子；等级不够时提示要几级。 | → [`find`](#u-e158c4544f) [`level`](#u-2b67fa0fad) [`pickSeed`](#u-230bd1dadc) [`render`](#u-eb2468806b)<br>← [`createFarmView`](#u-17d65e6a7a) |
-| <a id="u-230bd1dadc"></a>L575–579 | 函数 | ↳ `pickSeed(id)` | 选中一种种子，存到本机并重画。 | → [`render`](#u-eb2468806b)<br>← [`createFarmView`](#u-17d65e6a7a) [`sowCorn`](#u-fc61af7783) |
-| <a id="u-78eaf4e0ea"></a>L581–587 | 函数 | ↳ `openVisit(player)` | 去某位好友的农庄，拉取田地后显示。 | → [`send`](#u-53666ff617) [`render`](#u-eb2468806b)<br>← [`createFarmView`](#u-17d65e6a7a) [`tapPlot`](#u-06142f3203) |
-| <a id="u-51e523ef1e"></a>L583–586 | 回调 | 　↳ `send('farm/visit') callback(next)` | 拿到好友田地后记为 `visit` 并重画。 |  |
-| <a id="u-935aee11e2"></a>L591–619 | 回调 | ↳ `root.addEventListener('click') callback(event)` | 农庄页统一的点击分发：切页签（离开串门）、点田块、开垦、放走动物、去种玉米、选种子、`data-act` 动作、打开挑选弹窗、串门与返回、关注/取关、复制农庄号（复制不了时提示长按）。 |  |
-| <a id="u-743cecd4d5"></a>L617 | 回调 | 　↳ `copyText(social.player).then(fn) callback(done)` | （内联小回调） |  |
-| <a id="u-c7d80516d7"></a>L620–623 | 回调 | ↳ `root.addEventListener('submit') callback(event)` | 关注表单提交：阻止默认跳转，按输入的农庄号关注。 |  |
-| <a id="u-8881d6feac"></a>L624–626 | 回调 | ↳ `document.addEventListener('visibilitychange') callback()` | 页面从后台切回且农庄页激活时立即同步一次。 |  |
-| <a id="u-03a21b293d"></a>L628–634 | 函数 | ↳ `follow(player, on)` | `follow(player, on)`：发 `farm/follow` 关注或取消关注。 | → [`send`](#u-53666ff617) [`render`](#u-eb2468806b)<br>← [`createFarmView`](#u-17d65e6a7a) |
-| <a id="u-ac2a2aeece"></a>L629–633 | 回调 | 　↳ `send('farm/follow') callback(next)` | 用返回的好友数据重画并显示结果提示。 |  |
-| <a id="u-1b9b976135"></a>L636–641 | 函数 | ↳ `leaveVisit()` | `leaveVisit()`：退出串门回到自己的农庄；本来没在串门返回 `false`。 | → [`render`](#u-eb2468806b)<br>← [`createFarmView`](#u-17d65e6a7a) [`back`](#u-1b8c58abce) |
-| <a id="u-cb92fd3008"></a>L644–646 | 回调 | ↳ `root.addEventListener('pointerdown') callback()` | 记下按下的时刻，按住期间 `tick` 不重画。 |  |
-| <a id="u-9e3515dccd"></a>L647–649 | 回调 | ↳ `window.addEventListener(type) callback()` | 松手后稍等再清掉按下标记，让这次点击先落在原来的元素上。 |  |
-| <a id="u-e1c58b8787"></a>L647–649 | 回调 | 　↳ `setTimeout(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-a9f9b59dd8"></a>L651–655 | 函数 | ↳ `tick()` | 每 500 毫秒一次：页面可见且没有按住时重画（刷新倒计时与状态），到了 `syncAt` 就同步；首次加载失败也靠它重试。 | → [`render`](#u-eb2468806b) [`now`](#u-bd5bece0d5) [`sync`](#u-20324896c6) |
-| <a id="u-cb07f5c2af"></a>L658–664 | 函数 | ↳ `show()` | `show()`：激活农庄页，先画已有数据、同步一次并启动 500 毫秒定时器；已激活时什么都不做。 | → [`render`](#u-eb2468806b) [`sync`](#u-20324896c6) |
-| <a id="u-0519fd6afa"></a>L665–670 | 函数 | ↳ `hide()` | `hide()`：停用并清定时器，同时退出串门、取消选中田块。 |  |
-| <a id="u-cc9cf3b095"></a>L672–682 | 函数 | ↳ `reset()` | 切换账号时停用页面、让在途请求作废并允许马上重新同步、清空农庄与好友数据和各种进行中的标记、回到田地页签并清空各容器。 |  |
-| <a id="u-1b8c58abce"></a>L684 | 函数 | ↳ `back()` | `back()`：给返回键用，仅在农庄页激活且正在串门时退回自己家并返回 `true`。 | → [`leaveVisit`](#u-1b9b976135) |
+| <a id="u-3540e998d3"></a>L6–102 | 语句 | `(IIFE)()` | 在字形印章之上接入食材、菜品、动物和鱼的图片，脚本位置决定图片地址。 |  |
+| <a id="u-fe274268b9"></a>L6–102 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-fba0d05a87"></a>L61 | 函数 | 　↳ `url(file)` | 拼出素材图片的完整地址。 | ← [`artToken`](#u-c8184ac71b) [`creature`](#u-df655947bf) |
+| <a id="u-c8184ac71b"></a>L63–67 | 函数 | 　↳ `artToken(file, placeholder, alt, cls, color)` | 生成带图片的印章 HTML，并标明是正式图还是线描占位图。 | → [`url`](#u-fba0d05a87)<br>← [`A.token`](#u-ab43a7e705) [`A.dish`](#u-79f021c0da) |
+| <a id="u-ab43a7e705"></a>L69–74 | 函数 | 　↳ `A.token(id, cls)` | 货品印章：有图用图，没有就退回文字印章。 | → [`artToken`](#u-c8184ac71b) |
+| <a id="u-79f021c0da"></a>L76–84 | 函数 | 　↳ `A.dish(id, cls)` | 菜品图：没有图时改用第一种用料的印章。 | → [`artToken`](#u-c8184ac71b) |
+| <a id="u-85cfdab39f"></a>L77 | 回调 | 　　↳ `D.DISHES.find(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-df655947bf"></a>L86–95 | 函数 | 　↳ `creature(kind, cls, fallback)` | 动物或鱼的图片徽章，带读屏名称，没有图就用传入的文字徽章。 | → [`url`](#u-fba0d05a87)<br>← [`A.animalBadge`](#u-0f02d46847) [`A.fishBadge`](#u-b8b52d2191) |
+| <a id="u-0f02d46847"></a>L97 | 函数 | 　↳ `A.animalBadge(kind, cls)` | 动物徽章，优先用图片。 | → [`creature`](#u-df655947bf) |
+| <a id="u-b8b52d2191"></a>L98 | 函数 | 　↳ `A.fishBadge(kind, cls)` | 鱼徽章，优先用图片。 | → [`creature`](#u-df655947bf) |
+
+### `public/_v024/minigames/pass/farm/js/art-creatures.js` <a id="f-d89bc04ea5"></a>
+
+> 动物和鱼的文字徽章，作为缺图时的后备。
+
+- 类型 js · 33 行 · 1,308 字节 · blob `a7a07b2321` · 解析：acorn (module) · 索引单元 4
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-568f307d0a"></a>L5–33 | 语句 | `(IIFE)()` | 定义动物和鱼的文字徽章，图片缺失时由 art-assets.js 退回使用。 |  |
+| <a id="u-863c567b74"></a>L5–33 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-094c30c333"></a>L21–24 | 函数 | 　↳ `animalBadge(kind, cls)` | 生成动物的文字徽章，认不出的按鸡处理。 |  |
+| <a id="u-65057e88fd"></a>L26–29 | 函数 | 　↳ `fishBadge(kind, cls)` | 生成鱼的文字徽章，认不出的按鲤鱼处理。 |  |
+
+### `public/_v024/minigames/pass/farm/js/art-hero.js` <a id="f-e5b5065e44"></a>
+
+> 总览页「四时农庄图」用的夜景 SVG，挂成 YYZ_ART.heroMap。
+
+- 类型 js · 171 行 · 9,250 字节 · blob `33a273f405` · 解析：acorn (module) · 索引单元 3
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-0a4fb36260"></a>L4–171 | 语句 | `(IIFE)()` | 保存总览页夜景农庄图的 SVG，并挂到 YYZ_ART。 |  |
+| <a id="u-b7aa48dc28"></a>L4–171 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c77cca2ba0"></a>L170 | 函数 | 　↳ `window.YYZ_ART.heroMap()` | 返回四时农庄图的 SVG 字符串。 |  |
+
+### `public/_v024/minigames/pass/farm/js/art-icons.js` <a id="f-1b5b007c90"></a>
+
+> 农庄各页用的线条图标，以及按货品字和颜色画的文字印章。
+
+- 类型 js · 54 行 · 4,465 字节 · blob `ddd354cee5` · 解析：acorn (module) · 索引单元 4
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-d0f10ca70f"></a>L1–54 | 语句 | `(IIFE)()` | 定义全部线条图标，并建立 YYZ_ART 的图标和印章函数。 |  |
+| <a id="u-a22830c480"></a>L1–54 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-5e51d326ae"></a>L42–45 | 函数 | 　↳ `icon(name, cls)` | 按名字返回 SVG 图标，找不到时用总览图标。 |  |
+| <a id="u-35bfddb0b1"></a>L47–51 | 函数 | 　↳ `token(productId, cls)` | 按货品的字和颜色生成文字印章，货品不存在时返回空字符串。 |  |
+
+### `public/_v024/minigames/pass/farm/js/art-inn.js` <a id="f-a4d88b093b"></a>
+
+> 客栈出餐台背后的夜景 SVG，挂成 YYZ_ART.innScene。
+
+- 类型 js · 176 行 · 9,486 字节 · blob `60c366bfa0` · 解析：acorn (module) · 索引单元 3
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-04dcd85948"></a>L4–176 | 语句 | `(IIFE)()` | 保存客栈出餐台夜景的 SVG，并挂到 YYZ_ART。 |  |
+| <a id="u-3ee5476215"></a>L4–176 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f3d2b94944"></a>L175 | 函数 | 　↳ `window.YYZ_ART.innScene()` | 返回客栈夜景的 SVG 字符串。 |  |
+
+### `public/_v024/minigames/pass/farm/js/data.js` <a id="f-3e5e698b92"></a>
+
+> 网页端数值表和查询函数，由 tools/sync-farm.mjs 从 data/farm-catalog.json 生成，不要手改。
+
+- 类型 js · 1,288 行 · 24,928 字节 · blob `13102beaed` · 解析：acorn (module) · 索引单元 6
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/sync-farm.mjs`](10-deploy-meta.md#f-d3c24d9802)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-c8f6a0c5e5"></a>L1–1288 | 语句 | `(IIFE)()` | 由 sync-farm.mjs 从 farm-catalog.json 生成的数值表，连同查询函数挂到 YYZ_DATA。 |  |
+| <a id="u-863d60f5ca"></a>L1–1288 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-54215a7276"></a>L1274 | 函数 | 　↳ `byId(list, id)` | 按 id 在列表里找一项，找不到返回 null。 |  |
+| <a id="u-ddae0abe80"></a>L1275 | 函数 | 　↳ `getLevel(xp, thresholds)` | 按经验和门槛表算出等级。 |  |
+| <a id="u-c2e137c9b5"></a>L1276–1285 | 函数 | 　↳ `getRating(rep)` | 按客栈声望算出评级、下一阶名称和进度，声望低于本阶时进度可为负。 |  |
+| <a id="u-1640b4847f"></a>L1286 | 函数 | 　↳ `productName(id)` | 返回货品名称，没有就返回 id。 |  |
+
+### `public/_v024/minigames/pass/farm/js/engine-farm.js` <a id="f-1f5f7807f9"></a>
+
+> 农场与加工台规则：播种、照料、施肥、收获、加工队列、清空、扩建和升级。由 `app/farm.js` 在服务端执行，网页端 `pass/farm/js/` 有一份由 `tools/sync-farm.mjs` 同步的相同文件。
+
+- 类型 js · 379 行 · 16,673 字节 · blob `82376f941a` · 解析：acorn (module) · 索引单元 30
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 内容完全相同的副本：[`app/farm-engine/engine-farm.js`](02-backend.md#f-47338bda5b)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-af4a3cde90"></a>L5–379 | 语句 | `(IIFE)()` | 把农场和加工台的规则挂到 `window.YYZ_ENGINE` 上；依赖 `engine-state.js` 先加载。 |  |
+| <a id="u-6977361747"></a>L5–379 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3e1e8b1c4b"></a>L12–14 | 函数 | 　↳ `farmLevel(state)` | 返回当前农场等级。 | ← [`E.plant`](#u-4ba8b7a0a9) |
+| <a id="u-e2acd44cc8"></a>L16–26 | 函数 | 　↳ `scheduleIssue(p, crop, now)` | 播种时按 `CONFIG.issueChance` 决定这一茬会不会出问题：在生长 35%–75% 处预排杂草、害虫或缺水，离成熟不到一秒的不排。 | ← [`E.plant`](#u-4ba8b7a0a9) |
+| <a id="u-4ba8b7a0a9"></a>L28–46 | 函数 | 　↳ `E.plant(state, index, seedId, now)` | 播种：地要空着，种子存在、农场等级和缘元够；扣种子钱、加 2 农场经验、排好可能的问题并记庄务「播种」。 | → [`farmLevel`](#u-3e1e8b1c4b) [`scheduleIssue`](#u-e2acd44cc8) |
+| <a id="u-f66a14a2cd"></a>L48–60 | 函数 | 　↳ `finishIssue(state, p, now)` | 处理完问题后的收尾：成熟时间按停下时剩余的时长重算，清掉问题字段，加 2 农场经验和 1 缘元，记庄务「照料」。 | ← [`E.fixPlot`](#u-5c1590b152) [`E.careAll`](#u-16a2763d51) |
+| <a id="u-5c1590b152"></a>L62–68 | 函数 | 　↳ `E.fixPlot(state, index, now)` | 处理一块地的问题，没有问题时返回失败提示。 | → [`finishIssue`](#u-f66a14a2cd) |
+| <a id="u-716243b9c4"></a>L71–86 | 函数 | 　↳ `E.fertilize(state, index, now)` | 施肥：扣 `CONFIG.fertilizerCost`，剩余时间减半并取消预排的问题；每茬只能一次，有问题、已成熟或缘元不够都会被拒。 |  |
+| <a id="u-6b39e0c410"></a>L88–105 | 函数 | 　↳ `harvestPlot(state, index, now)` | 真正收一块地：产量按田地升级和天气季节修正，经 `E.addGain` 分品质入仓，加经验、记庄务并清空这块地；不可收时返回 `null`。 | ← [`E.harvest`](#u-2e1e76739d) [`E.harvestAll`](#u-4cebfb2d4c) |
+| <a id="u-84b2d397b8"></a>L107–115 | 函数 | 　↳ `gainText(r)` | 把收获结果拼成提示文字，带上精良、优质和变异的份数。 | ← [`E.harvest`](#u-2e1e76739d) |
+| <a id="u-2e1e76739d"></a>L117–132 | 函数 | 　↳ `E.harvest(state, index, now)` | 收获一块地，未成熟或有问题时返回提示；成功时带上各品质份数。服务端另外叠加好友祈福的增产。 | → [`harvestPlot`](#u-6b39e0c410) [`gainText`](#u-84b2d397b8) |
+| <a id="u-16a2763d51"></a>L134–144 | 函数 | 　↳ `E.careAll(state, now)` | 一键照料：处理所有有问题的地，返回块数。 | → [`finishIssue`](#u-f66a14a2cd) |
+| <a id="u-68c5aab264"></a>L136–141 | 回调 | 　　↳ `state.plots.forEach(fn) callback(p)` | 对有作物又有问题的地调用 `finishIssue` 并计数。 |  |
+| <a id="u-4cebfb2d4c"></a>L146–155 | 函数 | 　↳ `E.harvestAll(state, now)` | 一键收获所有成熟且没问题的地，提示里列出每块的产量。 | → [`harvestPlot`](#u-6b39e0c410) |
+| <a id="u-fc06a93908"></a>L148–152 | 回调 | 　　↳ `state.plots.forEach(fn) callback(p, index)` | 跳过不可收的地，其余调用 `harvestPlot` 并记下名称与份数。 |  |
+| <a id="u-e45e8b9a23"></a>L158–161 | 函数 | 　↳ `E.processQueueList(state)` | 取加工队列，存档里没有时补一个空数组。 | ← [`rescheduleEstimates`](#u-dd56227fba) [`E.processItem`](#u-b5d743c7d0) [`E.tickProcessQueue`](#u-99c0e81d99) |
+| <a id="u-dd56227fba"></a>L163–169 | 函数 | 　↳ `rescheduleEstimates(state)` | 从正在生产的第一单起，依次重算后面各单的开始和完成时间。 | → [`E.processQueueList`](#u-e45e8b9a23)<br>← [`E.processItem`](#u-b5d743c7d0) |
+| <a id="u-b5d743c7d0"></a>L172–225 | 函数 | 　↳ `E.processItem(state, productId, count, now)` | 把原料排进加工台：队列最多 `PROCESSING.maxJobs` 单，份数不超过库存；原料立刻扣掉，优质、精良标签优先投入并随单 1:1 传给半成品。每份 4 秒，一单在 1 秒到 30 分钟之间；高级占比高的排前面，但不打断正在生产的第一单。 | → [`E.processQueueList`](#u-e45e8b9a23) [`rescheduleEstimates`](#u-dd56227fba)<br>← [`E.processAllQueued`](#u-52fc5dd24b) |
+| <a id="u-52fc5dd24b"></a>L228–248 | 函数 | 　↳ `E.processAllQueued(state, now)` | 一键排产：把仓库里所有能加工的原料按高级占比从高到低逐个排进队列，满了就停在已排的批数。 | → [`rank`](#u-3caf6a36d0) [`E.processItem`](#u-b5d743c7d0) |
+| <a id="u-6ced8bfc5d"></a>L230–233 | 回调 | 　　↳ `Object.keys(D.PRODUCTS).filter(fn) callback(id)` | 挑出有加工去向且仓库里有货的原料。 |  |
+| <a id="u-3caf6a36d0"></a>L235–239 | 函数 | 　　↳ `rank(id)` | 一种原料的高级占比，优质算两分、精良算一分，除以库存。 | ← [`E.processAllQueued`](#u-52fc5dd24b) |
+| <a id="u-55ec9e1b22"></a>L240 | 回调 | 　　↳ `ids.sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-99c0e81d99"></a>L251–276 | 函数 | 　↳ `E.tickProcessQueue(state, now, events)` | 按完成时间逐单结算到当前时刻，离线期间能连续完成多单；半成品和品质标签入库，按份数记庄务「加工」。 | → [`E.processQueueList`](#u-e45e8b9a23) |
+| <a id="u-c1332e4ba4"></a>L278–295 | 函数 | 　↳ `E.clearPlot(state, index)` | 清空一块地，连同访客和祈福一起清掉，不退任何钱。 |  |
+| <a id="u-5687632cad"></a>L297–306 | 函数 | 　↳ `E.clearPen(state, index)` | 清空一个畜栏，不退幼崽的钱。 |  |
+| <a id="u-2802ec4d3e"></a>L308–320 | 函数 | 　↳ `E.clearPond(state, index)` | 清空一口鱼塘并恢复默认水质，不退鱼苗的钱。 |  |
+| <a id="u-22f00f0ca5"></a>L323–334 | 函数 | 　↳ `startBuild(state, kind, index, now)` | 按 `EXPAND` 的价格和等级要求开工扩建：扣钱并往 `state.builds` 加一条带完工时间的记录。 | ← [`E.expand`](#u-f096cafa67) |
+| <a id="u-f096cafa67"></a>L336–345 | 函数 | 　↳ `E.expand(state, kind, now)` | 扩建田地、畜栏或鱼塘，只认 `plot`、`pen`、`pond`；已有数加施工中的数到上限就拒绝，价格按已扩建次数取。 | → [`startBuild`](#u-22f00f0ca5) |
+| <a id="u-194814e98f"></a>L341 | 回调 | 　　↳ `state.builds.filter(fn) callback(b)` | （内联小回调） |  |
+| <a id="u-c5835e3a9e"></a>L348–376 | 函数 | 　↳ `E.startUpgrade(state, kind, now)` | 开始一项升级：检查没在施工、没到顶、等级（客栈看评级）和缘元够，然后扣钱并设完工时间。 |  |
+
+### `public/_v024/minigames/pass/farm/js/engine-inn.js` <a id="f-81ee7900c4"></a>
+
+> 客栈与仓库规则：上菜和小费、庄务奖励、出售、游商报价与收购。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件。
+
+- 类型 js · 245 行 · 11,159 字节 · blob `f06a202ee6` · 解析：acorn (module) · 索引单元 12
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 内容完全相同的副本：[`app/farm-engine/engine-inn.js`](02-backend.md#f-84177ca8d6)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-cc4cc991a8"></a>L6–245 | 语句 | `(IIFE)()` | 把客栈、庄务奖励、出售和游商的规则挂到 `window.YYZ_ENGINE` 上。 |  |
+| <a id="u-7166536e5c"></a>L6–245 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-fbbd9ca759"></a>L15–108 | 函数 | 　↳ `E.serveOrder(state, index, now, dishId)` | 给一位等待中的客人上一道菜或配饮。先校验口味范围、食材和本轮同一道菜的次数上限，再扣食材；收入为菜价加小费，按食材品质、客栈评级、老饕和「精细」事件加成，上得越快小费越高。菜和饮料都齐了就进入用餐。 |  |
+| <a id="u-8384c2d340"></a>L110–116 | 函数 | 　↳ `E.claimDaily(state)` | 全部庄务完成后领一次额外奖励 `E.TASK_BONUS`。 |  |
+| <a id="u-c26588a10f"></a>L119–128 | 函数 | 　↳ `E.claimTask(state, taskKey)` | 领取单项庄务的奖励，必须已完成且没领过。 |  |
+| <a id="u-fcbc59c319"></a>L121 | 回调 | 　　↳ `tasks.find(fn) callback(x)` | （内联小回调） |  |
+| <a id="u-e4fa62d62d"></a>L130–153 | 函数 | 　↳ `E.sellProduct(state, productId, count)` | 按常价卖出半成品、牧产和水产，原料不收；优质、精良标签先算，按占比加价。 |  |
+| <a id="u-11e9e16b29"></a>L156–178 | 函数 | 　↳ `E.rollMerchantOffers(state)` | 生成游商这次的报价：从原料、牧产、水产里不重复地抽 `minOffers`–`maxOffers` 种，价格是常价的 140%–230% 再加 1，每种限量 `stockPerOffer`。 | ← [`E.ensureMerchant`](#u-bf8d310a55) |
+| <a id="u-dfc008f2de"></a>L158–161 | 回调 | 　　↳ `Object.keys(D.PRODUCTS).filter(fn) callback(id)` | 挑出原料、牧产和水产里有售价的货品。 |  |
+| <a id="u-bf8d310a55"></a>L180–209 | 函数 | 　↳ `E.ensureMerchant(state, now)` | 推进游商的到访和离开：到点就来并生成报价，待满 `durationMs` 就走，隔 `intervalMs` 再来；状态有变返回 `true`。 | → [`E.rollMerchantOffers`](#u-11e9e16b29)<br>← [`E.sellToMerchant`](#u-5b5e8970e3) |
+| <a id="u-db920e9ff9"></a>L211–213 | 函数 | 　↳ `E.merchantActive(state, now)` | 游商此刻是否在庄里。 | ← [`E.sellToMerchant`](#u-5b5e8970e3) |
+| <a id="u-5b5e8970e3"></a>L215–242 | 函数 | 　↳ `E.sellToMerchant(state, productId, count, now)` | 把货卖给游商：份数受库存和剩余额度限制，品质标签按剩余库存裁剪，不另外加价。 | → [`E.ensureMerchant`](#u-bf8d310a55) [`E.merchantActive`](#u-db920e9ff9) |
+
+### `public/_v024/minigames/pass/farm/js/engine-pond.js` <a id="f-8c94478873"></a>
+
+> 鱼塘规则：投苗、撒食、增氧、起网，以及畜栏鱼塘合并的一键照料和一键收取。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件。
+
+- 类型 js · 156 行 · 6,720 字节 · blob `33d1f606df` · 解析：acorn (module) · 索引单元 18
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 内容完全相同的副本：[`app/farm-engine/engine-pond.js`](02-backend.md#f-08cf591515)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-80616faefb"></a>L6–156 | 语句 | `(IIFE)()` | 把鱼塘和合并养殖页的一键操作挂到 `window.YYZ_ENGINE` 上。 |  |
+| <a id="u-52a3d201b3"></a>L6–156 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e5111073e2"></a>L13–15 | 函数 | 　↳ `getPond(state, index)` | 按序号取鱼塘，没有时返回 `null`。 | ← [`E.stockPond`](#u-ab70734c31) [`E.feedPond`](#u-51f475fbc1) [`E.oxygenatePond`](#u-0d9b3ba074) [`harvestPond`](#u-adf38379de) [`E.harvestPond`](#u-d08665e3c5) |
+| <a id="u-c733b644d4"></a>L17–19 | 函数 | 　↳ `pondLevel(state)` | 返回当前鱼塘等级。 | ← [`E.stockPond`](#u-ab70734c31) |
+| <a id="u-ab70734c31"></a>L21–41 | 函数 | 　↳ `E.stockPond(state, index, speciesId, now)` | 往空塘投鱼苗：检查鱼塘等级和缘元，扣钱并设成熟时间，水质从 90 开始。 | → [`getPond`](#u-e5111073e2) [`pondLevel`](#u-c733b644d4) |
+| <a id="u-51f475fbc1"></a>L43–56 | 函数 | 　↳ `E.feedPond(state, index, now)` | 撒食：扣 `CONFIG.feedPondCost`，剩余生长时间缩到 72%，水质加 12；每轮一次。 | → [`getPond`](#u-e5111073e2)<br>← [`E.livestockCareAll`](#u-13bf691470) |
+| <a id="u-0d9b3ba074"></a>L58–67 | 函数 | 　↳ `E.oxygenatePond(state, index)` | 增氧：扣 `CONFIG.oxygenCost`，水质加 25；已到 96 就不用。记庄务「撒食增氧」。 | → [`getPond`](#u-e5111073e2) |
+| <a id="u-adf38379de"></a>L69–98 | 函数 | 　↳ `harvestPond(state, index, now)` | 真正起一口塘：按鱼种的各项产出逐个入仓，加鱼塘经验、记庄务并清空鱼塘；没长成返回 `null`。 | → [`getPond`](#u-e5111073e2)<br>← [`E.harvestPond`](#u-d08665e3c5) [`E.harvestAllPonds`](#u-2629b0160b) |
+| <a id="u-eba22cade6"></a>L77–93 | 回调 | 　　↳ `Object.keys(species.yield).forEach(fn) callback(id)` | 算一种产出的份数：按鱼塘升级和天气季节修正，鳞肉在水质低于 60 时少一份、不低于 90 时多一份，入仓后拼提示文字。 |  |
+| <a id="u-d08665e3c5"></a>L100–106 | 函数 | 　↳ `E.harvestPond(state, index, now)` | 起一口塘，没鱼或没长成时返回提示。 | → [`getPond`](#u-e5111073e2) [`harvestPond`](#u-adf38379de)<br>← [`E.livestockHarvestAll`](#u-ba30915a62) |
+| <a id="u-2629b0160b"></a>L108–118 | 函数 | 　↳ `E.harvestAllPonds(state, now)` | 起所有长成的鱼塘，提示里列出每塘的产出。 | → [`harvestPond`](#u-adf38379de) |
+| <a id="u-fd1f9c4639"></a>L110–115 | 回调 | 　　↳ `state.ponds.forEach(fn) callback(pond, index)` | 对长成的塘调用 `harvestPond` 并收集文字。 |  |
+| <a id="u-13bf691470"></a>L121–133 | 函数 | 　↳ `E.livestockCareAll(state, now)` | 一键照料：给饿着的栏喂食、清扫洁净度低于 70 的栏、给没撒过食的塘撒食；玉米或缘元不够的自动跳过。 | → [`E.feedPond`](#u-51f475fbc1) |
+| <a id="u-188e6ac3e7"></a>L123–126 | 回调 | 　　↳ `state.pens.forEach(fn) callback(pen, i)` | 对一个畜栏依次尝试喂食和清扫，成功才计数。 |  |
+| <a id="u-549f86747d"></a>L127–129 | 回调 | 　　↳ `state.ponds.forEach(fn) callback(pond, i)` | 给正在生长且没撒过食的塘撒食，成功才计数。 |  |
+| <a id="u-ba30915a62"></a>L135–153 | 函数 | 　↳ `E.livestockHarvestAll(state, now)` | 一键收取所有可收的畜栏和鱼塘，返回各收了几处。 | → [`E.harvestPond`](#u-d08665e3c5) |
+| <a id="u-d5b8a9b81f"></a>L137–142 | 回调 | 　　↳ `state.pens.forEach(fn) callback(pen, i)` | 对可收取的畜栏调用 `E.collectPen`。 |  |
+| <a id="u-9ccb83faa7"></a>L144–149 | 回调 | 　　↳ `state.ponds.forEach(fn) callback(pond, i)` | 对可起网的鱼塘调用 `E.harvestPond`。 |  |
+
+### `public/_v024/minigames/pass/farm/js/engine-ranch.js` <a id="f-ebb9d9d8fd"></a>
+
+> 牧场规则：买幼崽、喂玉米、收取和清扫。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件。
+
+- 类型 js · 139 行 · 5,885 字节 · blob `267d1bf5d5` · 解析：acorn (module) · 索引单元 14
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 内容完全相同的副本：[`app/farm-engine/engine-ranch.js`](02-backend.md#f-17c9d52cc8)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-22d8f29898"></a>L5–139 | 语句 | `(IIFE)()` | 把牧场的规则挂到 `window.YYZ_ENGINE` 上。 |  |
+| <a id="u-e81b7a9235"></a>L5–139 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-413bf8b7a9"></a>L11–13 | 函数 | 　↳ `getPen(state, index)` | 按序号取畜栏，没有时返回 `null`。 | ← [`collectPen`](#u-b119c0d89c) [`E.feedPen`](#u-8aab75034a) [`E.collectPen`](#u-7c976b32a3) [`E.cleanPen`](#u-15b3a8f324) |
+| <a id="u-b119c0d89c"></a>L15–35 | 函数 | 　↳ `collectPen(state, index)` | 真正收一栏：产量按牧场升级和天气季节修正，洁净度低于 60 少收一份，分品质入仓、加牧场经验，之后回到待喂食、洁净度减 8；不可收时返回 `null`。 | → [`getPen`](#u-413bf8b7a9)<br>← [`E.collectPen`](#u-7c976b32a3) [`E.collectAllPens`](#u-abdf3a0f2d) |
+| <a id="u-20dfa66508"></a>L37–46 | 函数 | 　↳ `gainText(r)` | 把收取结果拼成提示文字，栏舍脏时说明少收了一份。 | ← [`E.collectPen`](#u-7c976b32a3) |
+| <a id="u-8aab75034a"></a>L48–75 | 函数 | 　↳ `E.feedPen(state, index, now)` | 喂一栏：扣玉米（先用无标签的，再用精良、优质）、设出产时间、洁净度加 25，记庄务「喂食」。 | → [`getPen`](#u-413bf8b7a9) |
+| <a id="u-7c976b32a3"></a>L77–83 | 函数 | 　↳ `E.collectPen(state, index)` | 收取一栏，空着或还没出产时返回提示。 | → [`getPen`](#u-413bf8b7a9) [`collectPen`](#u-b119c0d89c) [`gainText`](#u-20dfa66508) |
+| <a id="u-15b3a8f324"></a>L85–92 | 函数 | 　↳ `E.cleanPen(state, index)` | 把一栏的洁净度恢复到 100，记庄务「清扫」。 | → [`getPen`](#u-413bf8b7a9) |
+| <a id="u-abdf3a0f2d"></a>L94–104 | 函数 | 　↳ `E.collectAllPens(state)` | 收取所有可收的畜栏，提示里列出产出。 | → [`collectPen`](#u-b119c0d89c) |
+| <a id="u-acb1fa6848"></a>L96–101 | 回调 | 　　↳ `state.pens.forEach(fn) callback(pen, index)` | 对可收取的栏调用 `collectPen` 并记下名称与份数。 |  |
+| <a id="u-c1718efd1a"></a>L106–117 | 函数 | 　↳ `E.cleanAllPens(state)` | 把所有不干净的栏恢复到 100，按栏数记庄务。 |  |
+| <a id="u-dbdc44ceda"></a>L108–113 | 回调 | 　　↳ `state.pens.forEach(fn) callback(pen)` | 洁净度不满的栏设为 100 并计数。 |  |
+| <a id="u-8d4fef422b"></a>L119–136 | 函数 | 　↳ `E.buyAnimal(state, animalId)` | 买幼崽放进第一个空栏：检查牧场等级、空位和缘元，入栏后是待喂食状态。 |  |
+| <a id="u-6a82351f97"></a>L124 | 回调 | 　　↳ `state.pens.findIndex(fn) callback(pen)` | （内联小回调） |  |
+
+### `public/_v024/minigames/pass/farm/js/engine-state.js` <a id="f-ecb0ed234b"></a>
+
+> 农庄引擎的基础：初始存档、每日庄务与天气季节、品质与变异、客人点单、营业批次和时间推进 `E.tick`。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件，只用来算倒计时和加成。
+
+- 类型 js · 818 行 · 32,947 字节 · blob `fd44939c6d` · 解析：acorn (module) · 索引单元 82
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 内容完全相同的副本：[`app/farm-engine/engine-state.js`](02-backend.md#f-8630b70415)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-ccaf15cf95"></a>L6–818 | 语句 | `(IIFE)()` | 农庄引擎的基础部分：建立 `window.YYZ_ENGINE`，挂上存档、庄务、天气、客人点单和时间推进的函数。 |  |
+| <a id="u-6eacd9ab0d"></a>L6–818 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ed1dfb689c"></a>L17–20 | 函数 | 　↳ `E.dayKey(ts)` | 返回庄务日期的键，按本地时间每天 04:00 换日；服务端的 `loadEngine` 会换成北京时间的算法。 | ← [`E.ensureDaily`](#u-1ec34f38d0) |
+| <a id="u-577af6e722"></a>L23–30 | 函数 | 　↳ `seedOf(str)` | 把字符串散列成 32 位种子（FNV-1a）。 | ← [`E.dayRandom`](#u-171b983ff1) [`E.rollDailyClimate`](#u-d7e7deac50) |
+| <a id="u-8a48682d53"></a>L31–39 | 函数 | 　↳ `mulberry(seed)` | 用种子建一个确定性随机数生成器（mulberry32）。 | ← [`E.dayRandom`](#u-171b983ff1) |
+| <a id="u-e634d832d5"></a>L33–38 | 回调 | 　　↳ `(returned fn)()` | 返回下一个 0–1 的伪随机数。 |  |
+| <a id="u-171b983ff1"></a>L40–42 | 函数 | 　↳ `E.dayRandom(key, salt)` | 按日期键和用途取一个确定性随机数生成器，同一天所有人抽到一样的结果。 | → [`mulberry`](#u-8a48682d53) [`seedOf`](#u-577af6e722)<br>← [`E.rollDailyTasks`](#u-3c966df104) [`E.rollDailyClimate`](#u-d7e7deac50) |
+| <a id="u-5cf174f88b"></a>L45–47 | 函数 | 　↳ `E.product(id)` | 按编号取货品，只认 `PRODUCTS` 自己的键，否则返回 `null`，防止传入 `__proto__` 之类。 |  |
+| <a id="u-6afe6bf7f6"></a>L50–53 | 函数 | 　↳ `E.toCount(value)` | 把玩家传来的份数变成正整数，不合格的一律按 1。 |  |
+| <a id="u-2c66b36d18"></a>L55–57 | 函数 | 　↳ `E.addItem(state, id, count)` | 给仓库里的一种货加份数。 | ← [`E.addGain`](#u-783393a986) |
+| <a id="u-189ba852df"></a>L59–64 | 函数 | 　↳ `E.hasItems(state, need)` | 仓库是否够一份需求表。 | ← [`E.hasNeed`](#u-f328073014) |
+| <a id="u-db74326cd7"></a>L67–69 | 函数 | 　↳ `E.mutantCount(state, id)` | 某种变异材料的数量。 | ← [`E.hasNeed`](#u-f328073014) |
+| <a id="u-f328073014"></a>L71–79 | 函数 | 　↳ `E.hasNeed(state, dish)` | 能不能做这道菜：普通食材和变异材料都要够。 | → [`E.hasItems`](#u-189ba852df) [`E.mutantCount`](#u-db74326cd7)<br>← [`E.makeableDishes`](#u-e784b79e99) [`E.makeableFoods`](#u-5e19345083) [`E.makeableDrinks`](#u-a8e4fc7e1f) |
+| <a id="u-3a19c25e28"></a>L81–102 | 函数 | 　↳ `E.takeNeed(state, dish)` | 做菜时扣食材，优质、精良先用；返回用掉的份数和按占比算出的品质加成百分比。 |  |
+| <a id="u-c760decaa9"></a>L105–115 | 函数 | 　↳ `E.qualitySplit(total, rand)` | 把一批收成逐份掷成普通、精良、优质，大约是 70%、22%、8%。 | ← [`E.addGain`](#u-783393a986) |
+| <a id="u-783393a986"></a>L118–136 | 函数 | 　↳ `E.addGain(state, id, total, rareBonusPct)` | 收成入仓：加库存、记品质标签，再按 `CONFIG.mutationChance` 加稀有加成独立判一次变异，成功时多给一些变异材料。 | → [`E.qualitySplit`](#u-c760decaa9) [`E.addItem`](#u-2c66b36d18) |
+| <a id="u-6da16b237c"></a>L139–147 | 函数 | 　↳ `E.climate(state)` | 把当天天气和季节的作物、畜产、稀有修正相加。 |  |
+| <a id="u-a6047bc6ca"></a>L150–160 | 函数 | 　↳ `E.upgradeBonus(state, kind)` | 累加某项升级到当前等级为止的产量和稀有加成。 |  |
+| <a id="u-90be24b268"></a>L162–164 | 函数 | 　↳ `E.emptyPlot()` | 一块空地的初始字段。 | ← [`E.createInitialState`](#u-2f56000ea4) [`E.tick`](#u-d994896132) |
+| <a id="u-ba1b0063f8"></a>L166–168 | 函数 | 　↳ `E.emptyPen(id)` | 一个空畜栏的初始字段。 | ← [`E.createInitialState`](#u-2f56000ea4) [`E.tick`](#u-d994896132) |
+| <a id="u-e9fafcc184"></a>L170–172 | 函数 | 　↳ `E.emptyPond(id)` | 一口空鱼塘的初始字段，水质 90。 | ← [`E.tick`](#u-d994896132) |
+| <a id="u-3c966df104"></a>L178–199 | 函数 | 　↳ `E.rollDailyTasks(key)` | 抽当天的庄务：四件容易、两件中等，一成概率把最后一件换成困难的；按日期确定，所有人一样。 | → [`E.dayRandom`](#u-171b983ff1) [`pick`](#u-418be9791e)<br>← [`E.ensureDaily`](#u-1ec34f38d0) |
+| <a id="u-27d60caa13"></a>L181 | 回调 | 　　↳ `pool.filter(fn) callback(t)` | （内联小回调） |  |
+| <a id="u-ad251654f1"></a>L182 | 回调 | 　　↳ `pool.filter(fn) callback(t)` | （内联小回调） |  |
+| <a id="u-ebbdae1026"></a>L183 | 回调 | 　　↳ `pool.filter(fn) callback(t)` | （内联小回调） |  |
+| <a id="u-418be9791e"></a>L184–191 | 函数 | 　　↳ `pick(arr, n)` | 从列表里不重复地抽 `n` 件。 | ← [`E.rollDailyTasks`](#u-3c966df104) |
+| <a id="u-326b38f67b"></a>L196–198 | 回调 | 　　↳ `chosen.map(fn) callback(t)` | 把庄务定义转成存档里的记录，进度从 0 开始，奖励按难度取 `E.TASK_REWARD`。 |  |
+| <a id="u-d7e7deac50"></a>L201–217 | 函数 | 　↳ `E.rollDailyClimate(key)` | 算当天的季节和天气：季节每 `CONFIG.seasonDays` 天轮换，天气按日期确定性抽取。 | → [`E.dayRandom`](#u-171b983ff1) [`seedOf`](#u-577af6e722)<br>← [`E.ensureDaily`](#u-1ec34f38d0) |
+| <a id="u-29967495a8"></a>L219–229 | 函数 | 　↳ `E.tasks(state)` | 把当天庄务转成界面用的列表，带进度、是否完成和是否已领。 | ← [`E.allTasksDone`](#u-1f685c612b) |
+| <a id="u-9a1ce74c87"></a>L221–228 | 回调 | 　　↳ `(daily.tasks \|\| []).map(fn) callback(t)` | 单件庄务的显示数据，进度不超过目标。 |  |
+| <a id="u-1f685c612b"></a>L231–234 | 函数 | 　↳ `E.allTasksDone(state)` | 当天庄务是否全部完成。 | → [`E.tasks`](#u-29967495a8) |
+| <a id="u-24815dc0a6"></a>L233 | 回调 | 　　↳ `list.every(fn) callback(t)` | （内联小回调） |  |
+| <a id="u-0a9185dd1c"></a>L236–247 | 函数 | 　↳ `E.progressTask(state, key, n)` | 给某件庄务加进度，不超过目标；没有这件或已满时返回 0。 | ← [`E.tick`](#u-d994896132) |
+| <a id="u-d78e9bd898"></a>L249–254 | 函数 | 　↳ `E.plotStatus(p, now)` | 一块地的状态：`empty`、`issue`、`ready` 或 `growing`。 |  |
+| <a id="u-c69b3b2926"></a>L256–260 | 函数 | 　↳ `E.plotRemaining(p, now)` | 一块地离成熟还有多少毫秒；出了问题时按停下那一刻算，不再减少。 | ← [`E.plotProgress`](#u-486a84597f) |
+| <a id="u-9ceb124b18"></a>L263–295 | 函数 | 　↳ `E.settlePlotIssueState(p, now, events, index)` | 推进一块地的问题：到点就让问题出现并停止生长，成熟之后不再触发；存档里停在 0 秒的异常问题直接解除，最后标记是否已成熟。有变化返回 `true`。 | ← [`E.hydrate`](#u-d90d3b5b0d) [`E.tick`](#u-d994896132) |
+| <a id="u-486a84597f"></a>L297–302 | 函数 | 　↳ `E.plotProgress(p, now)` | 一块地的生长进度，0 到 1。 | → [`E.plotRemaining`](#u-c69b3b2926) |
+| <a id="u-44e29a5b61"></a>L304–308 | 函数 | 　↳ `E.orderRemaining(order, now)` | 客人当前阶段的剩余时间：等待时是耐心，用餐时是吃完的时间。 | ← [`E.orderProgress`](#u-3f97c4f220) |
+| <a id="u-3f97c4f220"></a>L310–314 | 函数 | 　↳ `E.orderProgress(order, now)` | 客人当前阶段剩余时间的占比，用来画进度条。 | → [`E.orderRemaining`](#u-44e29a5b61) |
+| <a id="u-9a000407db"></a>L316–329 | 函数 | 　↳ `E.feedBatch(state, now)` | 按经过的时间降低鱼塘水质，有变化返回 `true`。 | ← [`E.hydrate`](#u-d90d3b5b0d) [`E.tick`](#u-d994896132) |
+| <a id="u-4177b2bc4d"></a>L318–327 | 回调 | 　　↳ `state.ponds.forEach(fn) callback(p)` | 每过一个 `CONFIG.waterTickMs` 水质减 1，最低 35。 |  |
+| <a id="u-a8a00282c6"></a>L332–351 | 函数 | 　↳ `E.makeOrder(slot, spec, now)` | 由点单要求生成一位在座客人的记录，耐心从现在开始计。 | ← [`E.fillSlot`](#u-220063802c) |
+| <a id="u-d12fa9f290"></a>L354–356 | 函数 | 　↳ `E.isDrink(dish)` | 是否是饮料：带 `drink` 标记或分类为「饮品」。 | ← [`E.makeableFoods`](#u-5e19345083) [`E.makeableDrinks`](#u-a8e4fc7e1f) |
+| <a id="u-e784b79e99"></a>L359–361 | 函数 | 　↳ `E.makeableDishes(state)` | 当前食材能做的所有菜和饮料。 | → [`E.hasNeed`](#u-f328073014)<br>← [`E.rollOrderSpec`](#u-f51f722967) |
+| <a id="u-81b7909065"></a>L360 | 回调 | 　　↳ `D.DISHES.filter(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-5e19345083"></a>L363–365 | 函数 | 　↳ `E.makeableFoods(state)` | 当前食材能做的菜，不含饮料。 | → [`E.isDrink`](#u-d12fa9f290) [`E.hasNeed`](#u-f328073014)<br>← [`E.rollOrderSpec`](#u-f51f722967) [`E.startBatch`](#u-c6234f259f) |
+| <a id="u-7e94974440"></a>L364 | 回调 | 　　↳ `D.DISHES.filter(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-a8e4fc7e1f"></a>L367–369 | 函数 | 　↳ `E.makeableDrinks(state)` | 当前食材能做的饮料。 | → [`E.isDrink`](#u-d12fa9f290) [`E.hasNeed`](#u-f328073014)<br>← [`E.rollOrderSpec`](#u-f51f722967) |
+| <a id="u-fe4bfaf344"></a>L368 | 回调 | 　　↳ `D.DISHES.filter(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-9d13f1fbc8"></a>L372–387 | 函数 | 　↳ `E.pickWeightedDish(list, r, counts)` | 按菜品 `weight` 加权抽一道，本轮已经抽到过的降权。 | → [`w`](#u-c5838aa2f2)<br>← [`E.rollOrderSpec`](#u-f51f722967) |
+| <a id="u-c5838aa2f2"></a>L373–378 | 函数 | 　　↳ `w(d)` | 一道菜的抽取权重：基础权重除以（1 加出现次数的两倍）。 | ← [`E.pickWeightedDish`](#u-9d13f1fbc8) |
+| <a id="u-f51f722967"></a>L389–444 | 函数 | 　↳ `E.rollOrderSpec(state, rand, counts)` | 生成一位客人的要求，只围绕现在做得出来的菜：可能指定品类或某种食材，小概率是老饕（要多道、要精细或没耐心），并有 `INN.drinkChance` 的概率配一杯饮料；一道都做不出时返回 `null`。 | → [`E.makeableFoods`](#u-5e19345083) [`E.makeableDishes`](#u-e784b79e99) [`E.pickWeightedDish`](#u-9d13f1fbc8) [`E.innBonus`](#u-aa13834206) [`E.makeableDrinks`](#u-a8e4fc7e1f)<br>← [`E.startBatch`](#u-c6234f259f) |
+| <a id="u-be5751a2a9"></a>L447–451 | 函数 | 　↳ `E.dishMatchesPref(dish, pref)` | 一道菜是否合客人的口味：没有要求、品类相同或含指定食材。 |  |
+| <a id="u-a1edb06f22"></a>L453–455 | 函数 | 　↳ `E.initialOrders(now)` | 初始客人列表，固定为空，要点「开始营业」才来人。 |  |
+| <a id="u-026184ffa8"></a>L457–459 | 函数 | 　↳ `E.minDishesToOpen()` | 开张至少需要几道能做的菜，默认 5。 | ← [`E.startBatch`](#u-c6234f259f) |
+| <a id="u-3836e25067"></a>L461–467 | 函数 | 　↳ `E.batchDishCap(state)` | 一轮营业里同一道菜最多能上几次，按客人数的 35% 向上取整，至少 3 次。 |  |
+| <a id="u-c6234f259f"></a>L469–493 | 函数 | 　↳ `E.startBatch(state, now)` | 开始一轮营业：上一轮要已结束，能做的菜要够数；随机定 10–15 位客人，全部要求先排好，再把客位坐满。 | → [`E.makeableFoods`](#u-5e19345083) [`E.minDishesToOpen`](#u-026184ffa8) [`E.rollOrderSpec`](#u-f51f722967) [`E.innSlots`](#u-eb414340fe) [`E.fillSlot`](#u-220063802c) |
+| <a id="u-eb414340fe"></a>L495–500 | 函数 | 　↳ `E.innSlots(state)` | 当前客位数，客栈升级后变多。 | ← [`E.startBatch`](#u-c6234f259f) |
+| <a id="u-aa13834206"></a>L502–513 | 函数 | 　↳ `E.innBonus(state)` | 累加客栈升级带来的耐心、小费和老饕概率加成。 | ← [`E.rollOrderSpec`](#u-f51f722967) [`E.fillSlot`](#u-220063802c) |
+| <a id="u-220063802c"></a>L515–532 | 函数 | 　↳ `E.fillSlot(state, slot, now)` | 从队伍里叫下一位客人坐到指定客位，尽量不和在座的人重复，耐心按客栈升级延长；没人排队就空出客位。 | → [`E.innBonus`](#u-aa13834206) [`E.makeOrder`](#u-a8a00282c6)<br>← [`E.startBatch`](#u-c6234f259f) [`E.tick`](#u-d994896132) |
+| <a id="u-041d7496de"></a>L522–524 | 回调 | 　　↳ `state.orders.forEach(fn) callback(o, i)` | 记下其他客位上还没离开的客人编号。 |  |
+| <a id="u-1406798c46"></a>L525 | 回调 | 　　↳ `D.CUSTOMERS.filter(fn) callback(c)` | （内联小回调） |  |
+| <a id="u-77aac63fcb"></a>L534–537 | 函数 | 　↳ `E.batchFinished(state)` | 本轮是否已接待完但仍标着营业中。 |  |
+| <a id="u-2c7d183b22"></a>L540–543 | 函数 | 　↳ `E.upgradeDef(kind, level)` | 取某项升级指定等级的定义，没有时返回 `null`。 |  |
+| <a id="u-f077c8dbd2"></a>L542 | 回调 | 　　↳ `list.find(fn) callback(u)` | （内联小回调） |  |
+| <a id="u-2f56000ea4"></a>L545–590 | 函数 | 　↳ `E.createInitialState(now)` | 生成一座新农庄：带几块种着东西的地、几样存货和养着的牲口鱼群，缘元为 `CONFIG.startYuan`（服务端会换成玩家自己的余额）。 | → [`E.emptyPlot`](#u-90be24b268) [`E.emptyPen`](#u-ba1b0063f8) [`E.ensureDaily`](#u-1ec34f38d0)<br>← [`E.hydrate`](#u-d90d3b5b0d) |
+| <a id="u-1ec34f38d0"></a>L592–625 | 函数 | 　↳ `E.ensureDaily(state, now)` | 换日时重抽庄务、天气和季节并重置营业批次；同时补齐存档里缺少的字段。 | → [`E.dayKey`](#u-ed1dfb689c) [`E.rollDailyClimate`](#u-d7e7deac50) [`E.rollDailyTasks`](#u-3c966df104)<br>← [`E.createInitialState`](#u-2f56000ea4) [`E.hydrate`](#u-d90d3b5b0d) |
+| <a id="u-a67407897c"></a>L627–646 | 函数 | 　↳ `E.levels(state)` | 算出农场、牧场、鱼塘的等级与经验进度，以及客栈评级。 |  |
+| <a id="u-2500cb0798"></a>L630–643 | 回调 | 　　↳ `['farm', 'ranch', 'pond'].forEach(fn) callback(key)` | 按一条线的经验和门槛算等级、本级起点、下一级和进度。 |  |
+| <a id="u-d90d3b5b0d"></a>L648–674 | 函数 | 　↳ `E.hydrate(raw, now)` | 网页端拿到存档后的整理：不合格就新建一座，否则补字段并把田地、栏、塘和加工推进到现在。 | → [`E.createInitialState`](#u-2f56000ea4) [`E.ensureDaily`](#u-1ec34f38d0) [`E.settlePlotIssueState`](#u-9ceb124b18) [`E.feedBatch`](#u-9a000407db) |
+| <a id="u-fbcad9e1bd"></a>L655–657 | 回调 | 　　↳ `state.plots.forEach(fn) callback(p)` | 推进一块地的问题和成熟标记，不记事件。 |  |
+| <a id="u-1cd30ee56f"></a>L659–661 | 回调 | 　　↳ `state.pens.forEach(fn) callback(p)` | 到点的畜栏改为可收取。 |  |
+| <a id="u-588b818715"></a>L663–665 | 回调 | 　　↳ `state.ponds.forEach(fn) callback(p)` | 到点的鱼塘改为可起网。 |  |
+| <a id="u-05bebbab3a"></a>L677–699 | 函数 | 　↳ `E.settleBatchPenalty(state, b)` | 一轮营业结束时按流失客人的比例扣掉部分收入并降低客栈口碑，缘元不会扣到负数，每轮只结算一次。 | ← [`E.tick`](#u-d994896132) |
+| <a id="u-d994896132"></a>L701–815 | 函数 | 　↳ `E.tick(state, now)` | 把整座农庄推进到 `now`：田地、畜栏、鱼塘、扩建、升级、水质、加工、游商和客人依次结算，返回是否有变化和给玩家看的事件。 | → [`E.settlePlotIssueState`](#u-9ceb124b18) [`E.emptyPlot`](#u-90be24b268) [`E.emptyPen`](#u-ba1b0063f8) [`E.emptyPond`](#u-e9fafcc184) [`E.feedBatch`](#u-9a000407db) [`E.fillSlot`](#u-220063802c) …+2 |
+| <a id="u-aa86716dd3"></a>L705–712 | 回调 | 　　↳ `state.plots.forEach(fn) callback(p, index)` | 推进一块地，刚成熟时记一条事件。 |  |
+| <a id="u-53b120cfe8"></a>L714–720 | 回调 | 　　↳ `state.pens.forEach(fn) callback(p, index)` | 畜栏到点改为可收取并记事件。 |  |
+| <a id="u-7af0b25927"></a>L722–728 | 回调 | 　　↳ `state.ponds.forEach(fn) callback(p, index)` | 鱼塘到点改为可起网并记事件。 |  |
+| <a id="u-b56698537e"></a>L749–761 | 回调 | 　　↳ `['field', 'ranch', 'pond', 'inn'].forEach(fn) callback(kind)` | 升级到点就加一级并记事件，计时器异常时清零。 |  |
+| <a id="u-172ea5b00d"></a>L773–811 | 回调 | 　　↳ `state.orders.forEach(fn) callback(order, slot)` | 推进一位客人：耐心耗尽或吃完就离席，隔 `CONFIG.nextGuestMs` 叫下一位；全部走完时结束本轮并结算流失。 |  |
+| <a id="u-ccfabb0aaf"></a>L793 | 回调 | 　　　↳ `state.orders.some(fn) callback(o)` | （内联小回调） |  |
+| <a id="u-7f44c86d3c"></a>L794 | 回调 | 　　　↳ `state.orders.some(fn) callback(o)` | （内联小回调） |  |
+
+### `public/_v024/minigames/pass/farm/js/ui-farm.js` <a id="f-bdf962131f"></a>
+
+> 农场页：田块、选种、施肥照料、收获、扩建和田地升级。
+
+- 类型 js · 168 行 · 11,050 字节 · blob `4b7dba356d` · 解析：acorn (module) · 索引单元 11
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-854c0947ac"></a>L4–168 | 语句 | `(IIFE)()` | 农场页的闭包，定义田块卡片和整页渲染。 |  |
+| <a id="u-4628c105d8"></a>L4–168 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-fe7a025523"></a>L12 | 函数 | 　↳ `nowSynced()` | 取按服务端校准的当前时间。 | ← [`U.farm`](#u-9159d3a01b) |
+| <a id="u-1795624091"></a>L13–19 | 函数 | 　↳ `growText(ms)` | 把成长时间写成「几分钟」或「几秒」。 | ← [`U.farm`](#u-9159d3a01b) |
+| <a id="u-3eee2f9444"></a>L21–25 | 函数 | 　↳ `issueAction(issue)` | 把杂草、害虫、缺水换成除草、杀虫、浇水的按钮文字。 | ← [`plotCard`](#u-2113cb7c4e) |
+| <a id="u-2113cb7c4e"></a>L27–70 | 函数 | 　↳ `plotCard(state, p, index, now)` | 画一块田：空地、生长、待照料或成熟，附进度、祈福信息和对应按钮。 | → [`issueAction`](#u-3eee2f9444)<br>← [`U.farm`](#u-9159d3a01b) |
+| <a id="u-c05c70d0cd"></a>L44 | 回调 | 　　↳ `visitors.reduce(fn) callback(sum, item)` | （内联小回调） |  |
+| <a id="u-9159d3a01b"></a>L72–167 | 函数 | 　↳ `U.farm(state, ui)` | 画农场页：田垄、种子行囊、扩建、田地升级和农事手记；选中的种子没解锁时换回第一种。 | → [`nowSynced`](#u-fe7a025523) [`growText`](#u-1795624091) [`plotCard`](#u-2113cb7c4e) |
+| <a id="u-23388f9633"></a>L83–90 | 回调 | 　　↳ `D.CROPS.forEach(fn) callback(c)` | 画一张种子卡，写明价钱和成长时间，等级不够时锁住。 |  |
+| <a id="u-bf3807954d"></a>L93–95 | 回调 | 　　↳ `state.plots.forEach(fn) callback(p, index)` | 逐块拼出田块卡片。 |  |
+| <a id="u-0f5249c231"></a>L97 | 回调 | 　　↳ `(state.builds \|\| []).filter(fn) callback(b)` | （内联小回调） |  |
+
+### `public/_v024/minigames/pass/farm/js/ui-friends.js` <a id="f-3c971efc14"></a>
+
+> 画好友页、串门摘菜页和收件箱，头像和名字都经过转义。
+
+- 类型 js · 196 行 · 12,314 字节 · blob `fd0c42b419` · 解析：acorn (module) · 索引单元 17
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-d8f8c21182"></a>L5–196 | 语句 | `(IIFE)()` | 好友页、串门页和收件箱的闭包。 |  |
+| <a id="u-7318e952d0"></a>L5–196 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c0e1a747c3"></a>L13–17 | 函数 | 　↳ `avatar(name, token)` | 头像：先显示名字首字，有上传头像就盖在上面，图片坏了自动移除。 | ← [`friendRow`](#u-be1103f1f6) [`U.inbox`](#u-60665aa974) |
+| <a id="u-cbbf605077"></a>L19–28 | 函数 | 　↳ `formatTime(ms)` | 把时间写成月日时分，没有时间返回空。 | ← [`U.inbox`](#u-60665aa974) |
+| <a id="u-d8e4d55a8e"></a>L30–35 | 函数 | 　↳ `plotStatus(plot, now)` | 判断好友田块是空田、待照料、成熟还是生长中，并给出文字。 | ← [`visitView`](#u-4b61572a0f) |
+| <a id="u-73da125b30"></a>L37–43 | 函数 | 　↳ `visitorText(plot)` | 列出一块田的访客和各自留下的祈福百分比。 | ← [`visitView`](#u-4b61572a0f) |
+| <a id="u-c20f729b5d"></a>L40–42 | 回调 | 　　↳ `visitors.map(fn) callback(item)` | 把一位访客写成「名字 +百分比」。 |  |
+| <a id="u-be1103f1f6"></a>L45–60 | 函数 | 　↳ `friendRow(row, mode)` | 画一行好友或申请，按类型给出串门删除、同意拒绝或撤回按钮。 | → [`avatar`](#u-c0e1a747c3)<br>← [`U.friends`](#u-cd73b3b9f3) [`listBlock`](#u-b33b96b561) |
+| <a id="u-4b61572a0f"></a>L62–113 | 函数 | 　↳ `visitView(visit, ui)` | 画串门页：对方各项等级、每块田的状态与访客、能不能摘，以及串门规矩。 | → [`plotStatus`](#u-d8e4d55a8e) [`visitorText`](#u-73da125b30)<br>← [`U.friends`](#u-cd73b3b9f3) |
+| <a id="u-0d1c2fa833"></a>L71–94 | 回调 | 　　↳ `visit.plots.forEach(fn) callback(plot)` | 画好友的一块田，按成熟、是否摘过、访客是否已满决定显示按钮还是说明。 |  |
+| <a id="u-f5e0dbd019"></a>L74 | 回调 | 　　　↳ `visitors.some(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-cd73b3b9f3"></a>L115–169 | 函数 | 　↳ `U.friends(state, ui)` | 画好友页：我的农庄号、添加好友、摘菜记录入口、收到的申请、好友和已发申请；正在串门时改画串门页。 | → [`visitView`](#u-4b61572a0f) [`friendRow`](#u-be1103f1f6) [`listBlock`](#u-b33b96b561) |
+| <a id="u-b33b96b561"></a>L127–131 | 函数 | 　　↳ `listBlock(title, rows, mode, empty)` | 画一栏好友列表，没有人时显示空提示。 | → [`friendRow`](#u-be1103f1f6)<br>← [`U.friends`](#u-cd73b3b9f3) |
+| <a id="u-682e0480b6"></a>L129 | 回调 | 　　　↳ `rows.map(fn) callback(row)` | （内联小回调） |  |
+| <a id="u-200206c7e8"></a>L163 | 回调 | 　　↳ `incoming.map(fn) callback(row)` | （内联小回调） |  |
+| <a id="u-60665aa974"></a>L171–195 | 函数 | 　↳ `U.inbox(state, ui)` | 画收件箱抽屉，列出谁摘了哪块田的什么、留下多少祈福。 | → [`avatar`](#u-c0e1a747c3) [`formatTime`](#u-cbbf605077) |
+| <a id="u-6fb25e1efe"></a>L174–180 | 回调 | 　　↳ `items.forEach(fn) callback(item)` | 画一封来信，名字和作物名都转义。 |  |
+
+### `public/_v024/minigames/pass/farm/js/ui-inn.js` <a id="f-a36b20c172"></a>
+
+> 客栈页：客位点单、选菜上菜、营业批次、升级、评级和今日菜单。
+
+- 类型 js · 251 行 · 15,140 字节 · blob `027eb718a6` · 解析：acorn (module) · 索引单元 27
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-035f18685c"></a>L6–251 | 语句 | `(IIFE)()` | 客栈页的闭包，定义点单、客位、营业批次、升级和整页渲染。 |  |
+| <a id="u-98322e19c0"></a>L6–251 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2b4eccd2d2"></a>L15 | 函数 | 　↳ `nowSynced()` | 取按服务端校准的当前时间。 | ← [`innUpgradePanel`](#u-ed210e25ae) [`U.inn`](#u-e76d1de92e) |
+| <a id="u-5fe4daf052"></a>L17–19 | 函数 | 　↳ `needLabel(dish)` | 把一道菜的用料写成「名称数量」并用点隔开。 | ← [`menuHtml`](#u-5aa42cf3e3) |
+| <a id="u-87b3a6d9ae"></a>L18 | 回调 | 　　↳ `U.needRows(dish).map(fn) callback(n)` | （内联小回调） |  |
+| <a id="u-7375feda81"></a>L21–29 | 函数 | 　↳ `eventBadge(order)` | 老饕客人的徽章，按多点、讲究品质、性子急写不同文字。 | ← [`slotHtml`](#u-16a5c78ed4) |
+| <a id="u-75354765db"></a>L31–33 | 函数 | 　↳ `prefLabel(order)` | 返回客人的口味要求文字，没有要求就写「随便来点」。 | ← [`slotHtml`](#u-16a5c78ed4) |
+| <a id="u-196dc4800d"></a>L36–45 | 函数 | 　↳ `makeableRows(state, order)` | 列出符合客人口味、库存够做的主菜。 | ← [`dishPicker`](#u-89b49a5cda) |
+| <a id="u-9a7d56e6f1"></a>L38–43 | 回调 | 　　↳ `D.DISHES.forEach(fn) callback(dish)` | 排除饮品、不合口味和缺料的菜。 |  |
+| <a id="u-277744b1eb"></a>L48–50 | 函数 | 　↳ `makeableDrinkRows(state, order)` | 列出库存能做的配饮，客人指定了就只留那一种。 | ← [`dishPicker`](#u-89b49a5cda) |
+| <a id="u-cbdd248511"></a>L49 | 回调 | 　　↳ `E.makeableDrinks(state).filter(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-5aa42cf3e3"></a>L52–70 | 函数 | 　↳ `menuHtml(state)` | 画今日菜单，标出每道菜的价钱、用料、可做还是缺料。 | → [`needLabel`](#u-5fe4daf052)<br>← [`U.inn`](#u-e76d1de92e) |
+| <a id="u-bf165605ff"></a>L54–64 | 回调 | 　　↳ `D.DISHES.forEach(fn) callback(dish)` | 画一行菜单，附变异和饮品标记。 |  |
+| <a id="u-0064819fc6"></a>L56–58 | 回调 | 　　　↳ `Object.keys(dish.needMutant).map(fn) callback(id)` | 把所需变异材料写成「变异名称×数量」。 |  |
+| <a id="u-c31516b6da"></a>L66 | 回调 | 　　↳ `D.DISHES.filter(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-a5fb2b9723"></a>L66 | 回调 | 　　↳ `D.DISHES.filter(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-89b49a5cda"></a>L72–97 | 函数 | 　↳ `dishPicker(state, order, index)` | 画客人的选菜按钮，分主菜和配饮两组，显示本轮已上次数。 | → [`makeableRows`](#u-196dc4800d) [`chipHtml`](#u-80f1268bb8) [`makeableDrinkRows`](#u-277744b1eb)<br>← [`slotHtml`](#u-16a5c78ed4) |
+| <a id="u-80f1268bb8"></a>L76–81 | 函数 | 　　↳ `chipHtml(dish, extraCls)` | 画一个上菜按钮，本轮达到同菜上限时禁用。 | ← [`dishPicker`](#u-89b49a5cda) |
+| <a id="u-2ffcd66a84"></a>L85 | 回调 | 　　↳ `foods.map(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-04a9727603"></a>L92 | 回调 | 　　↳ `drinks.map(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-16a5c78ed4"></a>L99–131 | 函数 | 　↳ `slotHtml(state, order, index, now)` | 画一个客位：空位、用餐中，或等菜的客人连同点单、立绘和耐心条。 | → [`eventBadge`](#u-7375feda81) [`prefLabel`](#u-75354765db) [`dishPicker`](#u-89b49a5cda)<br>← [`U.inn`](#u-e76d1de92e) |
+| <a id="u-61d9acabcd"></a>L133–166 | 函数 | 　↳ `batchPanel(state)` | 画营业批次面板：未开张、进行中或已结束，附可做菜数、流失和怠工惩罚。 | → [`openBtn`](#u-1a55a9cc3d)<br>← [`U.inn`](#u-e76d1de92e) |
+| <a id="u-1a55a9cc3d"></a>L140 | 函数 | 　　↳ `openBtn(label)` | 生成开张按钮，可做的菜不够时禁用。 | ← [`batchPanel`](#u-61d9acabcd) |
+| <a id="u-ed210e25ae"></a>L168–195 | 函数 | 　↳ `innUpgradePanel(state)` | 画客栈升级面板：当前加成、施工倒计时，或下一级的费用与评级条件。 | → [`nowSynced`](#u-2b4eccd2d2)<br>← [`U.inn`](#u-e76d1de92e) |
+| <a id="u-e76d1de92e"></a>L197–250 | 函数 | 　↳ `U.inn(state)` | 画客栈页：出餐台和各客位，旁边是营业批次、升级、评级和今日菜单。 | → [`nowSynced`](#u-2b4eccd2d2) [`slotHtml`](#u-16a5c78ed4) [`batchPanel`](#u-61d9acabcd) [`innUpgradePanel`](#u-ed210e25ae) [`menuHtml`](#u-5aa42cf3e3) |
+| <a id="u-a5230d6aa9"></a>L201 | 回调 | 　　↳ `state.orders.filter(fn) callback(o)` | （内联小回调） |  |
+| <a id="u-e8662638f6"></a>L202 | 回调 | 　　↳ `D.RATINGS.find(fn) callback(r)` | （内联小回调） |  |
+
+### `public/_v024/minigames/pass/farm/js/ui-modals.js` <a id="f-e86196e316"></a>
+
+> 仓库抽屉（含游商收购）和庄园手册。
+
+- 类型 js · 154 行 · 9,809 字节 · blob `6e3ee7a428` · 解析：acorn (module) · 索引单元 15
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-76b9425299"></a>L5–154 | 语句 | `(IIFE)()` | 仓库抽屉和庄园手册的闭包。 |  |
+| <a id="u-bf541d55ca"></a>L5–154 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9f6a81752c"></a>L11–19 | 函数 | 　↳ `qualityLine(state, id)` | 写出一种货品里精良、优质、变异各有多少，都没有就写「全部普通」。 | ← [`bagRow`](#u-fa9c2ec6cb) |
+| <a id="u-fa9c2ec6cb"></a>L21–37 | 函数 | 　↳ `bagRow(state, id)` | 画仓库里的一行货品；农作物只标「游商高价收」，其余可以卖 1 份或全卖。 | → [`qualityLine`](#u-9f6a81752c)<br>← [`U.warehouse`](#u-0fd9c0a74f) |
+| <a id="u-01bbfb9958"></a>L39–62 | 函数 | 　↳ `merchantPanel(state)` | 画游商面板：在庄时列出收购价、剩余额度和卖出按钮，不在时显示下次到访时间。 | ← [`U.warehouse`](#u-0fd9c0a74f) |
+| <a id="u-7acc6bb966"></a>L46–55 | 回调 | 　　↳ `(m.offers \|\| []).forEach(fn) callback(o)` | 画一条游商收购，额度用完的跳过，没有库存时按钮禁用。 |  |
+| <a id="u-0fd9c0a74f"></a>L64–107 | 函数 | 　↳ `U.warehouse(state, ui)` | 画仓库抽屉：种类、估值和变异材料汇总，分类标签，游商面板和货品列表。 | → [`bagRow`](#u-fa9c2ec6cb) [`merchantPanel`](#u-01bbfb9958) |
+| <a id="u-95d48338ce"></a>L66 | 回调 | 　　↳ `Object.keys(state.inventory).filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-ab2959d926"></a>L67–70 | 回调 | 　　↳ `Object.keys(state.inventory).reduce(fn) callback(sum, id)` | 按直售单价累加库存估值。 |  |
+| <a id="u-aa0a60e385"></a>L71 | 回调 | 　　↳ `Object.keys(state.mutant \|\| {}).reduce(fn) callback(sum, id)` | （内联小回调） |  |
+| <a id="u-3a3bac16b8"></a>L80–82 | 回调 | 　　↳ `tabs.forEach(fn) callback(t)` | 画一个分类标签。 |  |
+| <a id="u-403f2e6a66"></a>L84–88 | 回调 | 　　↳ `Object.keys(D.PRODUCTS).forEach(fn) callback(id)` | 列出有库存且符合当前分类的货品。 |  |
+| <a id="u-841cfa685d"></a>L109–153 | 函数 | 　↳ `U.guide()` | 画庄园手册：经营流程、五张玩法说明和存档说明。 |  |
+| <a id="u-f2c38ab788"></a>L126–129 | 回调 | 　　↳ `loop.forEach(fn) callback(step, idx)` | 画流程里的一步，后面接箭头。 |  |
+| <a id="u-9f404c40c9"></a>L131–137 | 回调 | 　　↳ `cards.forEach(fn) callback(c)` | 画一张玩法说明卡。 |  |
+
+### `public/_v024/minigames/pass/farm/js/ui-overview.js` <a id="f-f1fca7abfe"></a>
+
+> 总览页：农庄图、天时加成、今日庄务和各系统入口。
+
+- 类型 js · 251 行 · 12,742 字节 · blob `e35754c512` · 解析：acorn (module) · 索引单元 21
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-08421a46e0"></a>L4–251 | 语句 | `(IIFE)()` | 总览页的闭包，定义各项概况、任务、入口卡和整页渲染。 |  |
+| <a id="u-0a3e255f9a"></a>L4–251 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4d89046d7d"></a>L13–34 | 函数 | 　↳ `farmSummary(state, now)` | 统计可收、待照料、生长中和空着的田，生成概况文字。 | ← [`U.overview`](#u-6224614226) |
+| <a id="u-67889a882f"></a>L15–21 | 回调 | 　　↳ `state.plots.forEach(fn) callback(p)` | 按状态给田块计数。 |  |
+| <a id="u-f73acabc2a"></a>L36–54 | 函数 | 　↳ `ranchSummary(state)` | 统计畜栏可收、待喂和在产的数量，生成概况文字。 | ← [`U.overview`](#u-6224614226) |
+| <a id="u-02cbab2fee"></a>L38–43 | 回调 | 　　↳ `state.pens.forEach(fn) callback(p)` | 按状态给畜栏计数。 |  |
+| <a id="u-01dd5554a6"></a>L56–71 | 函数 | 　↳ `pondSummary(state)` | 统计鱼塘可起网和生长中的数量，生成概况文字。 | ← [`U.overview`](#u-6224614226) |
+| <a id="u-b5fa500d5d"></a>L58–62 | 回调 | 　　↳ `state.ponds.forEach(fn) callback(p)` | 按状态给鱼塘计数。 |  |
+| <a id="u-cd582df39e"></a>L73–84 | 函数 | 　↳ `innSummary(state)` | 统计等菜和用餐的客人，生成概况文字。 | ← [`U.overview`](#u-6224614226) |
+| <a id="u-8d46a2aa45"></a>L75–79 | 回调 | 　　↳ `state.orders.forEach(fn) callback(o)` | 按阶段给客人计数。 |  |
+| <a id="u-e4fc251b7c"></a>L86–136 | 函数 | 　↳ `taskPanel(state)` | 画今日庄务：天气、每项任务的进度与领赏按钮，以及全部完成的总奖励。 | ← [`U.overview`](#u-6224614226) |
+| <a id="u-2d88373526"></a>L93–110 | 回调 | 　　↳ `tasks.forEach(fn) callback(t)` | 画一项任务，写明难度和进度，按状态显示领赏、已领或奖励数。 |  |
+| <a id="u-8ffe8dd578"></a>L138–143 | 函数 | 　↳ `pin(key, title, line, icon)` | 画农庄图上的一个地点按钮，点了跳到对应页面。 | ← [`U.overview`](#u-6224614226) |
+| <a id="u-cb02f2419b"></a>L145–154 | 函数 | 　↳ `systemCard(o)` | 画一张系统入口卡，点了跳到对应页面。 | ← [`U.overview`](#u-6224614226) |
+| <a id="u-d440e66fea"></a>L156–175 | 函数 | 　↳ `climateCard(state)` | 画天时与加成卡：季节、天气的修正和田、栏、塘的升级加成。 | → [`pct`](#u-636af336ec)<br>← [`U.overview`](#u-6224614226) |
+| <a id="u-636af336ec"></a>L160 | 函数 | 　　↳ `pct(n)` | 把数字写成带正负号的百分比。 | ← [`climateCard`](#u-d440e66fea) |
+| <a id="u-6224614226"></a>L177–250 | 函数 | 　↳ `U.overview(state)` | 画总览页：农庄图、天时卡、今日庄务、四张入口卡和经营循环条。 | → [`farmSummary`](#u-4d89046d7d) [`ranchSummary`](#u-f73acabc2a) [`pondSummary`](#u-01dd5554a6) [`innSummary`](#u-cd582df39e) [`pin`](#u-8ffe8dd578) [`systemCard`](#u-cb02f2419b) …+2 |
+| <a id="u-9b0cac4a02"></a>L184 | 回调 | 　　↳ `D.CROPS.filter(fn) callback(c)` | （内联小回调） |  |
+| <a id="u-5d6824559b"></a>L217 | 回调 | 　　↳ `state.pens.filter(fn) callback(p)` | （内联小回调） |  |
+| <a id="u-af9e2e03fe"></a>L217 | 回调 | 　　↳ `state.ponds.filter(fn) callback(p)` | （内联小回调） |  |
+| <a id="u-af3875d639"></a>L236–239 | 回调 | 　　↳ `loop.forEach(fn) callback(step, index)` | 画循环条的一步，后面接箭头。 |  |
+
+### `public/_v024/minigames/pass/farm/js/ui-process.js` <a id="f-e39a12c103"></a>
+
+> 加工台页：生产中工单、排队列表和原料排产。
+
+- 类型 js · 142 行 · 8,194 字节 · blob `977ddb172b` · 解析：acorn (module) · 索引单元 11
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-60fdaa7b6f"></a>L4–142 | 语句 | `(IIFE)()` | 加工台页的闭包。 |  |
+| <a id="u-c93e0ad6d3"></a>L4–142 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0f8ea96a60"></a>L9 | 函数 | 　↳ `nowSynced()` | 取按服务端校准的当前时间。 | ← [`U.processDesk`](#u-0da7cad183) |
+| <a id="u-7ab2e2c6b8"></a>L11–20 | 函数 | 　↳ `tagText(fine, premium, total)` | 把优质、精良、普通的份数写成一行文字。 | ← [`runningCard`](#u-46e1121171) [`queueRows`](#u-5cf7013883) |
+| <a id="u-2a4a437c66"></a>L22–30 | 函数 | 　↳ `tagPills(fine, premium, total)` | 把优质、精良、普通的份数画成彩色小标签。 | ← [`recipeRows`](#u-8da82773b0) |
+| <a id="u-46e1121171"></a>L32–54 | 函数 | 　↳ `runningCard(head, now)` | 画正在生产的工单：原料、产出、进度和品质标签，没有工单时显示空闲。 | → [`tagText`](#u-7ab2e2c6b8)<br>← [`U.processDesk`](#u-0da7cad183) |
+| <a id="u-5cf7013883"></a>L56–69 | 函数 | 　↳ `queueRows(queue)` | 画排队中的工单，跳过正在生产的第一单。 | → [`tagText`](#u-7ab2e2c6b8)<br>← [`U.processDesk`](#u-0da7cad183) |
+| <a id="u-eb06e543f7"></a>L59–68 | 回调 | 　　↳ `rest.map(fn) callback(j, idx)` | 画一条排队工单，标出产出品质、是否高级优先和用时。 |  |
+| <a id="u-8da82773b0"></a>L71–98 | 函数 | 　↳ `recipeRows(state)` | 列出库存里能加工的原料，给出排 1 份、最多 10 份和全部的按钮。 | → [`tagPills`](#u-2a4a437c66)<br>← [`U.processDesk`](#u-0da7cad183) |
+| <a id="u-9be6334189"></a>L75–95 | 回调 | 　　↳ `Object.keys(D.PRODUCTS).forEach(fn) callback(id)` | 画一种原料，不能加工或没有库存的跳过。 |  |
+| <a id="u-0da7cad183"></a>L100–141 | 函数 | 　↳ `U.processDesk(state)` | 画加工台页：规则条、生产线与排队列表、一键排产和原料列表。 | → [`nowSynced`](#u-0f8ea96a60) [`runningCard`](#u-46e1121171) [`queueRows`](#u-5cf7013883) [`recipeRows`](#u-8da82773b0) |
+
+### `public/_v024/minigames/pass/farm/js/ui-ranch.js` <a id="f-c6698cbf1d"></a>
+
+> 养殖页：畜栏、鱼塘、买幼崽、投鱼苗和扩建。
+
+- 类型 js · 144 行 · 10,935 字节 · blob `b59a71559d` · 解析：acorn (module) · 索引单元 15
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-6f760ac66f"></a>L4–144 | 语句 | `(IIFE)()` | 养殖页的闭包。 |  |
+| <a id="u-4f8aaeeb09"></a>L4–144 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-8e6865e957"></a>L14–26 | 函数 | 　↳ `expandButton(state, kind, name)` | 画扩栏或扩塘按钮，写明价钱；等级不够或到上限时禁用。 | ← [`U.livestock`](#u-bdeba8999e) |
+| <a id="u-3fadc23ffd"></a>L17 | 回调 | 　　↳ `state.builds.filter(fn) callback(b)` | （内联小回调） |  |
+| <a id="u-bdeba8999e"></a>L28–143 | 函数 | 　↳ `U.livestock(state, ui)` | 画养殖页：畜栏和鱼塘合在一张网格里，旁边是概况、一键照料收获、买幼崽、选鱼苗和扩建。 | → [`landCard`](#u-f4edcb518f) [`fishCard`](#u-f9ffb40246) [`expandButton`](#u-8e6865e957) |
+| <a id="u-f4edcb518f"></a>L33–57 | 函数 | 　　↳ `landCard(pen, index)` | 画一个畜栏：空栏，或动物、进度、洁净度与收取、喂食、清扫、清空按钮。 | ← [`U.livestock`](#u-bdeba8999e) |
+| <a id="u-f9ffb40246"></a>L59–82 | 函数 | 　　↳ `fishCard(pond, index)` | 画一口鱼塘：空塘可投苗，养着鱼时显示进度、水质与起网、撒食、清塘按钮。 | ← [`U.livestock`](#u-bdeba8999e) |
+| <a id="u-5f5308996e"></a>L85 | 回调 | 　　↳ `state.pens.forEach(fn) callback(pen, i)` | （内联小回调） |  |
+| <a id="u-125ae05097"></a>L86 | 回调 | 　　↳ `state.ponds.forEach(fn) callback(pond, i)` | （内联小回调） |  |
+| <a id="u-eb4c9c070c"></a>L88 | 回调 | 　　↳ `state.pens.filter(fn) callback(p)` | （内联小回调） |  |
+| <a id="u-bc6e97c7c9"></a>L88 | 回调 | 　　↳ `state.ponds.filter(fn) callback(p)` | （内联小回调） |  |
+| <a id="u-08a9c532dd"></a>L89 | 回调 | 　　↳ `state.pens.filter(fn) callback(p)` | （内联小回调） |  |
+| <a id="u-375859d87f"></a>L89 | 回调 | 　　↳ `state.ponds.filter(fn) callback(p)` | （内联小回调） |  |
+| <a id="u-0612e1c644"></a>L92–97 | 回调 | 　　↳ `D.ANIMALS.forEach(fn) callback(a)` | 画一个买幼崽按钮，等级不够时锁住。 |  |
+| <a id="u-16fe89c6c9"></a>L99–104 | 回调 | 　　↳ `D.SPECIES.forEach(fn) callback(sp)` | 画一个选鱼苗按钮，等级不够时锁住。 |  |
+
+### `public/_v024/minigames/pass/farm/js/ui-shared.js` <a id="f-3de28b8e31"></a>
+
+> 各页共用的转义、时间格式、图标印章和标题头。
+
+- 类型 js · 61 行 · 1,873 字节 · blob `74c6ea4af7` · 解析：acorn (module) · 索引单元 10
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-8f4f16ea32"></a>L4–61 | 语句 | `(IIFE)()` | 各页共用函数的闭包，建立 YYZ_UI。 |  |
+| <a id="u-932101edf3"></a>L4–61 | 回调 | ↳ `(IIFE)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-6949899e43"></a>L11–18 | 函数 | 　↳ `U.esc(value)` | 把文字转义成可以放进 HTML 和属性的内容，包括单双引号。 | ← [`U.viewHead`](#u-cf50d41f9f) |
+| <a id="u-f669b8b9fb"></a>L20–26 | 函数 | 　↳ `U.fmtTime(ms)` | 把毫秒写成「分:秒」，到点或没有时间时是 00:00。 |  |
+| <a id="u-d55e1a457e"></a>L28–30 | 函数 | 　↳ `U.icon(name, cls)` | 返回指定图标，转调 YYZ_ART。 |  |
+| <a id="u-84c4ed80bd"></a>L32–34 | 函数 | 　↳ `U.token(id, cls)` | 返回货品印章，转调 YYZ_ART。 |  |
+| <a id="u-cf50d41f9f"></a>L36–50 | 函数 | 　↳ `U.viewHead(options)` | 画页面标题头，内容全部转义；没给印章文字时写「掌柜 · 玩家名」。 | → [`U.esc`](#u-6949899e43) |
+| <a id="u-9c428b63bb"></a>L38–40 | 回调 | 　　↳ `(options.stats \|\| []).forEach(fn) callback(stat)` | 画标题头里的一个数据小牌。 |  |
+| <a id="u-ea36cf4677"></a>L52–58 | 函数 | 　↳ `U.needRows(dish)` | 把一道菜的用料整理成编号、名称和数量的列表。 |  |
+| <a id="u-e7a5bec72b"></a>L54–56 | 回调 | 　　↳ `Object.keys(dish.need).forEach(fn) callback(id)` | 取出一种用料的名称和数量。 |  |
 
 ### `public/_v024/minigames/pass/foley.js` <a id="f-dd3658b1c8"></a>
 
@@ -785,7 +1244,7 @@
 | <a id="u-41aed313fa"></a>L21–29 | 函数 | `sparkline(bars, tone)` | 把 K 线收盘价画成一条带底色的 SVG 走势线，少于两根时返回空串。 | ← [`renderMarket`](#u-42eb12ea7d) |
 | <a id="u-f74fbdb85c"></a>L23 | 回调 | ↳ `bars.map(fn) callback(bar)` | （内联小回调） |  |
 | <a id="u-08743241fc"></a>L26 | 回调 | ↳ `closes.map(fn) callback(value, index)` | （内联小回调） |  |
-| <a id="u-c3534b4ef9"></a>L31–177 | 函数 | `createHomeView({ api, esc, showToast, onBalance, onAuthError, openMarket, openView, openCard, recentCards, codexPr…)` | 创建首页卡片控制器：黄历、签到与低保、图鉴进度、行情摘要和最近抽到。所需能力由 `app.js` 注入，返回 `show`、`hide`、`refreshWelfare`。用 `token` 作废离开页面后才返回的请求。 | → [`$`](#u-ee7cc4fb4b) [`claim`](#u-82b940600d)<br>← [`boot`](#u-f4d63666b2) |
+| <a id="u-c3534b4ef9"></a>L31–177 | 函数 | `createHomeView({ api, esc, showToast, onBalance, onAuthError, openMarket, openView, openCard, recentCards, codexPr…)` | 创建首页卡片控制器：黄历、签到与低保、图鉴进度、行情摘要和最近抽到。所需能力由 `app.js` 注入，返回 `show`、`hide`、`refreshWelfare`。用 `token` 作废离开页面后才返回的请求。 | → [`$`](#u-ee7cc4fb4b) [`claim`](#u-82b940600d)<br>← [`boot`](#u-3b6d41e442) |
 | <a id="u-e3cd071250"></a>L48–55 | 函数 | ↳ `renderAlmanac()` | 按北京时间显示日期、周几和当天的宜忌。 | → [`pickTwo`](#u-2eab274b64)<br>← [`show`](#u-2aae6af703) |
 | <a id="u-a94e447c43"></a>L54 | 回调 | 　↳ `[['宜', GOOD, seed * 31], ['忌', BAD, seed * 17]] .map(fn) ca…([label, list, key])` | （内联小回调） |  |
 | <a id="u-f997562619"></a>L57–62 | 函数 | ↳ `renderWelfare({ checkin, relief })` | 渲染签到按钮（写明能领多少，已签到则禁用）；符合条件时才出现领低保按钮。 | ← [`loadWelfare`](#u-eb32b50d00) [`claim`](#u-82b940600d) |
@@ -948,7 +1407,7 @@
 | <a id="u-4cae3364ce"></a>L54–61 | 函数 | `sparkline(points)` | 把当日走势点画成列表里的迷你折线 SVG 片段，虚线为开盘价；少于两个点返回空串。 | → [`y`](#u-837c415e1c)<br>← [`patchSymbols`](#u-f5ff22e6c4) |
 | <a id="u-837c415e1c"></a>L58 | 函数 | ↳ `y(value)` | 把走势值换算成迷你图的纵坐标。 | ← [`sparkline`](#u-4cae3364ce) |
 | <a id="u-736108751a"></a>L59 | 回调 | ↳ `points.map(fn) callback(value, index)` | （内联小回调） |  |
-| <a id="u-94ef03f7dd"></a>L63–914 | 函数 | `createMarketView({ api, esc, requestId, showToast, openModal, closeModal, onBalance, onAuthError })` | 创建股市页面控制器：缓存节点、读取看盘偏好、维护状态 `V`、绑定全部事件，返回供 `app.js` 使用的 `show`、`select`、`back`、`hide`、`reset`、`redraw`。 | → [`$`](#u-9e6aaeb034) [`readPrefs`](#u-aff7d959fa) [`createChart`](#u-1902a66651) [`renderTools`](#u-ada15cc6e4) [`toggleSheet`](#u-90a9c52319) [`savePrefs`](#u-d0033c5299) …+4<br>← [`boot`](#u-f4d63666b2) |
+| <a id="u-94ef03f7dd"></a>L63–914 | 函数 | `createMarketView({ api, esc, requestId, showToast, openModal, closeModal, onBalance, onAuthError })` | 创建股市页面控制器：缓存节点、读取看盘偏好、维护状态 `V`、绑定全部事件，返回供 `app.js` 使用的 `show`、`select`、`back`、`hide`、`reset`、`redraw`。 | → [`$`](#u-9e6aaeb034) [`readPrefs`](#u-aff7d959fa) [`createChart`](#u-1902a66651) [`renderTools`](#u-ada15cc6e4) [`toggleSheet`](#u-90a9c52319) [`savePrefs`](#u-d0033c5299) …+4<br>← [`boot`](#u-3b6d41e442) |
 | <a id="u-054eac9173"></a>L142 | 函数 | ↳ `isLine()` | 当前是否为分时图。 | ← [`tf`](#u-7e5957dfc8) [`renderChart`](#u-58f4b5ecf1) [`load`](#u-f1d664cf7d) [`renderTools`](#u-ada15cc6e4) [`reloadSeries`](#u-6bbb825795) |
 | <a id="u-7e5957dfc8"></a>L143 | 函数 | ↳ `tf()` | 当前周期对应的 K 线秒数，分时图取 60。 | → [`isLine`](#u-054eac9173)<br>← [`renderChart`](#u-58f4b5ecf1) [`load`](#u-f1d664cf7d) [`reloadSeries`](#u-6bbb825795) |
 | <a id="u-b88c9cd28f"></a>L144 | 函数 | ↳ `quote()` | 返回当前选中标的的报价。 | ← [`renderQuote`](#u-86a4d8cbf5) [`renderChart`](#u-58f4b5ecf1) [`renderSpot`](#u-d4d627b2d8) [`renderEstimate`](#u-5ef4b38feb) [`renderPanel`](#u-43ea30d4a6) |
@@ -1098,10 +1557,10 @@
 | <a id="u-702368cae3"></a>L3 | const | `root` | `<html>` 元素，过渡方向写在它的 `data-go` 上，由 `ui.css` 决定动画。 |  |
 | <a id="u-c20e65275f"></a>L4 | const | `still` | 系统「减少动态效果」的媒体查询；命中时页面直接切换、导航滑块不动画。 |  |
 | <a id="u-9ca50dce44"></a>L5 | let | `current` | 正在进行的那次过渡的标记，用来判断收尾时有没有被新的过渡顶替。 |  |
-| <a id="u-e6cf71f419"></a>L8–28 | 函数 | `glide(update, go = 'fade')` | 带过渡地换页面内容。`update` 负责换内容，`go` 是方向（`next`、`prev`、`in`、`out`、`fade`）；支持 View Transitions 的浏览器先截下旧画面，新旧两张一起动，内容换得慢也不卡；不支持时只让新页面滑入。页面在后台或系统要求减少动态效果时直接换。 | ← [`setView`](#u-f98eaaa20d) |
+| <a id="u-e6cf71f419"></a>L8–28 | 函数 | `glide(update, go = 'fade')` | 带过渡地换页面内容。`update` 负责换内容，`go` 是方向（`next`、`prev`、`in`、`out`、`fade`）；支持 View Transitions 的浏览器先截下旧画面，新旧两张一起动，内容换得慢也不卡；不支持时只让新页面滑入。页面在后台或系统要求减少动态效果时直接换。 | ← [`setView`](#u-74df01ae01) |
 | <a id="u-d1cdb149bd"></a>L16–18 | 函数 | ↳ `done()` | 过渡结束后去掉方向标记，被新的过渡顶替时不动。 |  |
 | <a id="u-0517d872cb"></a>L22 | 回调 | ↳ `run.ready.catch(fn) callback()` | （内联小回调） |  |
-| <a id="u-b23458d59f"></a>L31–59 | 函数 | `createTabGlide(bar)` | 给导航栏加一个跟着当前页滑动的底块 `.tab-glide`，返回一个函数，把当前页的按钮传给它就滑过去；导航栏尺寸变化时重新对位。 | → [`place`](#u-0f80f8e532)<br>← [`boot`](#u-f4d63666b2) |
+| <a id="u-b23458d59f"></a>L31–59 | 函数 | `createTabGlide(bar)` | 给导航栏加一个跟着当前页滑动的底块 `.tab-glide`，返回一个函数，把当前页的按钮传给它就滑过去；导航栏尺寸变化时重新对位。 | → [`place`](#u-0f80f8e532)<br>← [`boot`](#u-3b6d41e442) |
 | <a id="u-0f80f8e532"></a>L38–43 | 函数 | ↳ `place()` | 把底块放到当前按钮的位置和宽度，按钮还没有宽度时跳过。 | ← [`createTabGlide`](#u-b23458d59f) |
 | <a id="u-2e864e9184"></a>L45–58 | 回调 | ↳ `(returned fn)(next)` | 把底块滑到新的按钮下面：先直接就位，再从旧位置播一段动画，中途按距离拉长一点；第一次定位、位置没变或减少动态效果时不播。 |  |
 | <a id="u-2a4649239a"></a>L52 | 回调 | 　↳ `glider.getAnimations().forEach(fn) callback(animation)` | （内联小回调） |  |
@@ -1109,7 +1568,7 @@
 | <a id="u-be391b83a4"></a>L63 | let | `themeDark` | 当前主题是不是深色，由 `setSystemBars` 写入。 |  |
 | <a id="u-88e924e47c"></a>L64 | let | `covered` | 是否有全屏深色画面盖着，由 `coverSystemBars` 写入。 |  |
 | <a id="u-be4973176a"></a>L66–70 | 函数 | `paintBars()` | 按主题和是否被深色画面盖住，设置浏览器地址栏颜色（`theme-color`，跳过按系统明暗写死的那种）和安卓 APP 的系统栏。 | ← [`setSystemBars`](#u-ec9fb715c5) [`coverSystemBars`](#u-77334cd7ea) |
-| <a id="u-ec9fb715c5"></a>L73–76 | 函数 | `setSystemBars(dark)` | 系统栏跟随主题，由 `app.js` 的 `applyTheme` 调用。 | → [`paintBars`](#u-be4973176a)<br>← [`applyTheme`](#u-29c9c9725a) |
+| <a id="u-ec9fb715c5"></a>L73–76 | 函数 | `setSystemBars(dark)` | 系统栏跟随主题，由 `app.js` 的 `applyTheme` 调用。 | → [`paintBars`](#u-be4973176a)<br>← [`applyTheme`](#u-79655338b2) |
 | <a id="u-77334cd7ea"></a>L79–82 | 函数 | `coverSystemBars(on)` | 检视、开盒这类全屏深色画面打开时让系统栏也变深，关掉时传假换回来。 | → [`paintBars`](#u-be4973176a)<br>← [`openCardViewer`](#u-948ae8fe66) [`close`](#u-864199f92a) [`playReveal`](#u-22f3b6a6f3) |
 
 ### `public/_v024/minigames/pass/pass-glow.js` <a id="f-cbf964e954"></a>
@@ -1256,14 +1715,14 @@
 | <a id="u-b4ea5d3d19"></a>L4 | const | `TIER_NAME` 键：`common` `rare` `epic` `legendary` `ultimate` | 导出：品质键到界面文字的映射，是 2–6 颗星；界面上不写品质名，读屏文字用它的长度报几星。 |  |
 | <a id="u-38d2fe4af7"></a>L5 | const | `TIER_COLOR` 键：`common` `rare` `epic` `legendary` `ultimate` `prism` | 导出：各品质的十六进制颜色，另有棱彩版 6 星的 `prism`（近白）；按 `toneOf` 的结果查，用于盒子漏出的光、通行证背面和检视器的 `--tier`。 |  |
 | <a id="u-adc321c78f"></a>L7 | const | `PRISM_TINTS` | 棱彩版从粉到紫的六个颜色，检视器的星级标签（`--badge`）和分享图上的星级文字用它做渐变。 |  |
-| <a id="u-540abeec03"></a>L9 | 函数 | `toneOf(card)` | 导出：查 `FINISHES`、`TIER_COLOR` 用的键，棱彩版 6 星返回 `prism`，其余返回品质，没有卡时返回 `common`。 | ← [`passTile`](#u-2e96995f24) [`renderCodexShowcase`](#u-a9259abc26) [`performDraw`](#u-ef948df574) [`openCardViewer`](#u-948ae8fe66) [`passArt`](#u-d7edbcfde2) [`build`](#u-7cedb25832) …+2 |
-| <a id="u-4ea3ec30db"></a>L10 | 函数 | `tierClass(card, rarity = card?.rarity \|\| 'common')` | 导出：品质对应的 CSS 类名 `r-<品质>`，棱彩版后面再加 `prism`；`rarity` 可以另给，缺省取卡的品质。 | ← [`recentCards`](#u-7eafef08b8) [`renderDrawShowcase`](#u-a7cecee580) [`passTile`](#u-2e96995f24) [`renderCodexShowcase`](#u-a9259abc26) [`captionOf`](#u-42984584d9) [`reveal`](#u-091c546b03) …+5 |
-| <a id="u-51b91523a2"></a>L11 | 函数 | `rankOf(rarity)` | 导出：返回品质序号，0 为普通、3 为传说，未知品质按 0。 | ← [`bestInstanceFor`](#u-9af495c580) [`renderInventoryView`](#u-df8e27ef2b) [`openShowcasePicker`](#u-0984ef0dcc) [`passArt`](#u-d7edbcfde2) [`buzz`](#u-c3c647dc43) [`dealAll`](#u-3ec6290f0b) …+2 |
+| <a id="u-540abeec03"></a>L9 | 函数 | `toneOf(card)` | 导出：查 `FINISHES`、`TIER_COLOR` 用的键，棱彩版 6 星返回 `prism`，其余返回品质，没有卡时返回 `common`。 | ← [`passTile`](#u-ef2aaf27de) [`renderCodexShowcase`](#u-57127f5d58) [`performDraw`](#u-88bcf033c5) [`openCardViewer`](#u-948ae8fe66) [`passArt`](#u-d7edbcfde2) [`build`](#u-7cedb25832) …+2 |
+| <a id="u-4ea3ec30db"></a>L10 | 函数 | `tierClass(card, rarity = card?.rarity \|\| 'common')` | 导出：品质对应的 CSS 类名 `r-<品质>`，棱彩版后面再加 `prism`；`rarity` 可以另给，缺省取卡的品质。 | ← [`recentCards`](#u-b7424fb135) [`renderDrawShowcase`](#u-a61bb1bc87) [`passTile`](#u-ef2aaf27de) [`renderCodexShowcase`](#u-57127f5d58) [`captionOf`](#u-42984584d9) [`reveal`](#u-091c546b03) …+5 |
+| <a id="u-51b91523a2"></a>L11 | 函数 | `rankOf(rarity)` | 导出：返回品质序号，0 为普通、3 为传说，未知品质按 0。 | ← [`bestInstanceFor`](#u-64eec326e8) [`renderInventoryView`](#u-3234810b9f) [`openShowcasePicker`](#u-b1af76feb7) [`passArt`](#u-d7edbcfde2) [`buzz`](#u-c3c647dc43) [`dealAll`](#u-3ec6290f0b) …+2 |
 | <a id="u-d4d49f181f"></a>L14–21 | const | `FINISHES` 键：`common` `rare` `epic` `legendary` `ultimate` `prism` | 各品质的款式名，每档五个：第一个是默认款式（6 星红色版叫猩红，棱彩版叫殿堂，其余叫素面），后面四个是特殊款式（普通：流光、珠光、星点、柔晕；稀有：镭射、立体、光栅、水纹；史诗：碎冰、极光、星河、棱镜；传说：日冕、熔金、流火、虹彩；6 星红色版：赤冕、熔岩、业火、红莲；6 星棱彩版 `prism`：虹光、星尘、流彩、幻晶）。顺序与 `pass-model.js`、`pass-glow.js` 着色器里 `finish` 的取值一致。 |  |
-| <a id="u-32864b3f78"></a>L27–32 | 函数 | `finishOf(rarity, item, seed)` | 取一张通行证的款式序号：没有 `item`（图鉴预览）是素面；有 `item.finish` 就用它，超出范围当素面；早先抽到、没记款式的卡，普通是素面，稀有以上按种子算，和当时看到的一样。 | ← [`passTile`](#u-2e96995f24) [`renderCodexShowcase`](#u-a9259abc26) [`performDraw`](#u-ef948df574) [`openCardViewer`](#u-948ae8fe66) [`load`](#u-b5f37e92d0) |
+| <a id="u-32864b3f78"></a>L27–32 | 函数 | `finishOf(rarity, item, seed)` | 取一张通行证的款式序号：没有 `item`（图鉴预览）是素面；有 `item.finish` 就用它，超出范围当素面；早先抽到、没记款式的卡，普通是素面，稀有以上按种子算，和当时看到的一样。 | ← [`passTile`](#u-ef2aaf27de) [`renderCodexShowcase`](#u-57127f5d58) [`performDraw`](#u-88bcf033c5) [`openCardViewer`](#u-948ae8fe66) [`load`](#u-b5f37e92d0) |
 | <a id="u-9d66f8f0a3"></a>L34 | 注释 | `---------- 磨损 ----------` |  |  |
 | <a id="u-8883aae4f9"></a>L37–44 | const | `WEAR_GRADES` | 导出：磨损等级表，`low` 为该级下限（磨损值 0–1，越小越新），从「崭新」到「战痕累累」共六级。 |  |
-| <a id="u-3c49528f13"></a>L45 | 函数 | `wearGrade(wear)` | 导出：按磨损值返回等级名，取下限不超过它的最高一级。 | ← [`passTile`](#u-2e96995f24) [`renderCodexShowcase`](#u-a9259abc26) [`wearBlock`](#u-05632446c9) [`share`](#u-6954a9ddbd) [`load`](#u-b5f37e92d0) |
+| <a id="u-3c49528f13"></a>L45 | 函数 | `wearGrade(wear)` | 导出：按磨损值返回等级名，取下限不超过它的最高一级。 | ← [`passTile`](#u-ef2aaf27de) [`renderCodexShowcase`](#u-57127f5d58) [`wearBlock`](#u-05632446c9) [`share`](#u-6954a9ddbd) [`load`](#u-b5f37e92d0) |
 | <a id="u-71d57bba85"></a>L45 | 回调 | ↳ `WEAR_GRADES.filter(fn) callback(grade)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-76b85625dc"></a>L48–52 | 函数 | `seedOf(text)` | 导出：对字符串做 FNV-1a 式散列并对 1000003 取模，得到固定的伤痕种子。 | ← [`passSeed`](#u-5224422c24) |
 | <a id="u-0ba59621b4"></a>L54–62 | 函数 | `randomOf(seed)` | 按种子造一个确定性伪随机数生成器，返回的函数每次给出 [0, 1) 的数。 | ← [`drawMarks`](#u-5abf0acf5a) |
@@ -1311,7 +1770,7 @@
 | <a id="u-f7c8123011"></a>L63–66 | 回调 | ↳ `canvas.addEventListener('wheel') callback(event)` | 滚轮缩放裁剪图，阻止弹窗跟着滚动。 |  |
 | <a id="u-044cbc98d1"></a>L68 | 函数 | ↳ `export()` | 导出裁好的头像：JPEG 的 Base64，不带 `data:` 前缀。 |  |
 | <a id="u-884dac983a"></a>L71–82 | 函数 | `async readPicture(file)` | 把选中的文件读成图片并等解码完成；打不开或尺寸为空时抛错，临时地址总会释放。 | ← [`openProfileEditor`](#u-1b1f7e4b0e) |
-| <a id="u-1b1f7e4b0e"></a>L84–162 | 函数 | `openProfileEditor({ api, esc, openModal, closeModal, modalBody, state, glyph, onSaved })` | 打开「编辑资料」弹窗：选图裁剪、恢复默认、改昵称，保存时只提交改过的头像。接口、弹窗和提示由 `app.js` 注入，成功后调用 `onSaved`。 | → [`$`](#u-88300779d5) [`showFace`](#u-cc8ebc5e38) [`mountCropper`](#u-d019423b23) [`readPicture`](#u-884dac983a)<br>← [`openProfileModal`](#u-29748deb93) |
+| <a id="u-1b1f7e4b0e"></a>L84–162 | 函数 | `openProfileEditor({ api, esc, openModal, closeModal, modalBody, state, glyph, onSaved })` | 打开「编辑资料」弹窗：选图裁剪、恢复默认、改昵称，保存时只提交改过的头像。接口、弹窗和提示由 `app.js` 注入，成功后调用 `onSaved`。 | → [`$`](#u-88300779d5) [`showFace`](#u-cc8ebc5e38) [`mountCropper`](#u-d019423b23) [`readPicture`](#u-884dac983a)<br>← [`openProfileModal`](#u-b638041355) |
 | <a id="u-88300779d5"></a>L103 | 函数 | ↳ `$(selector)` | 在弹窗内容里按选择器取元素。 | ← [`openProfileEditor`](#u-1b1f7e4b0e) |
 | <a id="u-cc8ebc5e38"></a>L107 | 函数 | ↳ `showFace(avatar)` | 把头像框换回当前头像或默认的字。 | → [`avatarElement`](#u-03d8ab0c66)<br>← [`openProfileEditor`](#u-1b1f7e4b0e) |
 | <a id="u-d972c95832"></a>L110–112 | 回调 | ↳ `face.addEventListener('zoom') callback(event)` | 画布上缩放后同步滑块的值。 |  |
@@ -1345,7 +1804,7 @@
 | <a id="u-a20151fd50"></a>L8 | const | `BOX_TIMEOUT` | 3D 开盒最多加载 8 秒，超时改用盒墙。 |  |
 | <a id="u-78b3bc7d7e"></a>L10–13 | const | `PACE` 键：`few` `many` | 连抽逐张翻开的节奏，按 2 星到 6 星排列：`speed` 是翻卡时长倍率，`charge` 是翻开前抖多久，`hold` 是亮相后停多久（毫秒）。十张以内用 `few`，更多用 `many`。 |  |
 | <a id="u-1a8f2f865c"></a>L15 | 函数 | `loadBox()` | 按需导入 `unbox.js`，它会连带体积较大的 three.js。 | ← [`preloadReveal`](#u-d8757ed9a2) [`build`](#u-7cedb25832) |
-| <a id="u-d8757ed9a2"></a>L18–20 | 函数 | `preloadReveal()` | 提前取回 3D 开盒的代码，由 `app.js` 在单抽确认框弹出时调用；失败不提示，正式播放时会再试。 | → [`loadBox`](#u-1a8f2f865c)<br>← [`openDrawConfirm`](#u-0624015be4) |
+| <a id="u-d8757ed9a2"></a>L18–20 | 函数 | `preloadReveal()` | 提前取回 3D 开盒的代码，由 `app.js` 在单抽确认框弹出时调用；失败不提示，正式播放时会再试。 | → [`loadBox`](#u-1a8f2f865c)<br>← [`openDrawConfirm`](#u-55020e2135) |
 | <a id="u-8e528e1709"></a>L19 | 回调 | ↳ `loadBox().catch(fn) callback()` | （内联小回调） |  |
 | <a id="u-c3c647dc43"></a>L22–24 | 函数 | `buzz(card)` | 4 星以上出现时让手机振动，5 星、6 星振两下且更久。 | → [`rankOf`](#u-51b91523a2)<br>← [`reveal`](#u-091c546b03) [`openAll`](#u-aa970b523e) |
 | <a id="u-68afc30a35"></a>L27–81 | 函数 | `createShell(pool, count, esc)` | 搭好全屏外壳并返回各区域的节点，以及更新品质统计、进度文字和切换阶段的方法；绑定声音开关和 Esc（等于点跳过）。跳过和主按钮的行为由 `playBox` 或 `playWall` 设置。 | → [`raysUrl`](#u-5e2d082e7b) [`find`](#u-45eb654c21) [`showSound`](#u-0f734f4734)<br>← [`playReveal`](#u-22f3b6a6f3) |
@@ -1415,7 +1874,7 @@
 | <a id="u-88c6fe0419"></a>L400–417 | 回调 | ↳ `Promise(fn) callback(resolve)` | 绑定卡墙的主按钮和跳过按钮，直到玩家关闭才完成。`waiting` 为假直接 `finish()`，否则进入 `sealed` 阶段等玩家撕开。主按钮在 `sealed` 时开始拆、`opening` 时直接摊开、`done` 时关闭；跳过按钮在完成前摊开、完成后关闭。 |  |
 | <a id="u-12412eec54"></a>L401–406 | 函数 | 　↳ `ui.next.onclick()` | 盒墙主按钮：依阶段全部拆开、跳过动画或关闭。 | → [`openAll`](#u-aa970b523e) [`finish`](#u-d6323f242f) |
 | <a id="u-8de217e561"></a>L407–410 | 函数 | 　↳ `ui.skip.onclick()` | 盒墙的跳过按钮：已完成时关闭，否则直接拆完。 | → [`finish`](#u-d6323f242f) |
-| <a id="u-22f3b6a6f3"></a>L428–442 | 函数 | `async playReveal(cards, { esc, pool })` | 导出：播放开盒动画，看完或跳过后返回。先用 `playBox` 撕盒子出卡，连抽结束或 3D 不可用时再交给 `playWall`。无卡或开启减少动态效果时直接返回；期间系统栏变深，结束时移除外壳并还原。由 `app.js` 调用。 | → [`createShell`](#u-68afc30a35) [`coverSystemBars`](#u-77334cd7ea) [`playBox`](#u-380dc45078) [`playWall`](#u-698bdf2a87)<br>← [`performDraw`](#u-ef948df574) |
+| <a id="u-22f3b6a6f3"></a>L428–442 | 函数 | `async playReveal(cards, { esc, pool })` | 导出：播放开盒动画，看完或跳过后返回。先用 `playBox` 撕盒子出卡，连抽结束或 3D 不可用时再交给 `playWall`。无卡或开启减少动态效果时直接返回；期间系统栏变深，结束时移除外壳并还原。由 `app.js` 调用。 | → [`createShell`](#u-68afc30a35) [`coverSystemBars`](#u-77334cd7ea) [`playBox`](#u-380dc45078) [`playWall`](#u-698bdf2a87)<br>← [`performDraw`](#u-88bcf033c5) |
 
 ### `public/_v024/minigames/pass/share-card.js` <a id="f-584053fb2b"></a>
 
@@ -1603,7 +2062,7 @@
 | <a id="u-475ef38e11"></a>L6–13 | const | `FAILURES` 键：`network` `blocked` `cancelled` `storage` `conflict` `install` | APP 回报的失败原因对应的提示文字：网络、未授权、取消、空间不足、签名冲突、安装失败。 |  |
 | <a id="u-4fcb35e800"></a>L16–23 | 函数 | `snoozed(id)` | 判断某个更新在 24 小时内是否点过「稍后」。 | ← [`check`](#u-9b092b0115) |
 | <a id="u-bf6513cd69"></a>L25–27 | 函数 | `snooze(id)` | 记下某个更新点了「稍后」以及时间。 | ← [`prompt`](#u-a60279e048) |
-| <a id="u-63f95a6d4d"></a>L29–155 | 函数 | `createUpdater({ esc, showToast, openModal, closeModal, canPrompt })` | 创建更新控制器：控制登录页和「我的」页的下载入口，检查安装包和页面是否有新版并弹提示，处理 APP 回传的安装结果。返回 `check` 和 `open`。没有版本接口的 1.0.0 外壳按版本 1 处理。 | → [`check`](#u-9b092b0115)<br>← [`boot`](#u-f4d63666b2) |
+| <a id="u-63f95a6d4d"></a>L29–155 | 函数 | `createUpdater({ esc, showToast, openModal, closeModal, canPrompt })` | 创建更新控制器：控制登录页和「我的」页的下载入口，检查安装包和页面是否有新版并弹提示，处理 APP 回传的安装结果。返回 `check` 和 `open`。没有版本接口的 1.0.0 外壳按版本 1 处理。 | → [`check`](#u-9b092b0115)<br>← [`boot`](#u-3b6d41e442) |
 | <a id="u-2782a398cf"></a>L39 | 函数 | ↳ `outdated()` | 在 APP 里且服务器版本号更高时返回真。 | ← [`render`](#u-6da89ee05d) [`check`](#u-9b092b0115) [`open`](#u-f18125e10f) |
 | <a id="u-6da89ee05d"></a>L41–48 | 函数 | ↳ `render()` | 按发布情况显示下载入口：没发布或苹果设备时隐藏；在 APP 里隐藏登录页链接，「我的」页改为「检查更新」并标出新版本。 | → [`outdated`](#u-2782a398cf)<br>← [`loadRelease`](#u-65b914411e) |
 | <a id="u-65b914411e"></a>L50–55 | 函数 | ↳ `async loadRelease()` | 请求 `./api/app_release` 并刷新下载入口。 | → [`render`](#u-6da89ee05d)<br>← [`check`](#u-9b092b0115) [`open`](#u-f18125e10f) |

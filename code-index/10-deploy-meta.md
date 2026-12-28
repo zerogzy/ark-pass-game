@@ -12,7 +12,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`.gitignore`](#f-a5cc2925ca) | 19 | 19 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.e… |
 | [`CLAUDE.md`](#f-2d5d10cfc5) | 34 | 3 | 给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-ind… |
 | [`NOTICE.md`](#f-392074a183) | 6 | 1 | 权利声明文件，共四条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；代… |
-| [`README.md`](#f-8ec9a00bfd) | 283 | 19 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 1062 张通行证、2–6 星和两个卡池的固定概率、278 张 6 星卡（139 名有五星… |
+| [`README.md`](#f-8ec9a00bfd) | 293 | 19 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 1062 张通行证、2–6 星和两个卡池的固定概率、278 张 6 星卡（139 名有五星… |
 | [`android/AndroidManifest.xml`](#f-b6e80bbb65) | 30 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
 | [`android/assets/offline.html`](#f-80750b0a06) | 21 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
 | [`android/build.mjs`](#f-d790f97635) | 81 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本… |
@@ -27,18 +27,22 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`android/src/app/arkpass/MainActivity.java`](#f-ce7a1418fa) | 265 | 1 | 安卓外壳的唯一界面：用 WebView 打开打包时写入的游戏网址，处理系统栏留空与明暗、返回键、外部链接、断网页、登录 Cookie 保存、网页选图、图片分享与存相册，并把在线更… |
 | [`android/src/app/arkpass/ShareProvider.java`](#f-ab6fbcb9a8) | 98 | 1 | 把网页传来的分享图交给系统分享面板，或存进相册。 |
 | [`android/src/app/arkpass/Updater.java`](#f-bf98112844) | 152 | 1 | APP 的在线更新：引导授权、下载安装包、调起系统安装并回报结果。 |
-| [`deploy/ark-game.nginx.conf`](#f-7899303cbe) | 78 | 11 | 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `serv… |
+| [`deploy/ark-game.nginx.conf`](#f-7899303cbe) | 80 | 11 | 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `serv… |
 | [`deploy/ark-game.service`](#f-d0262d13f3) | 20 | 3 | API 进程的 systemd 单元文件，由 `deploy/bootstrap.sh` 安装为 `/etc/systemd/system/ark-game.service` 并… |
 | [`deploy/bootstrap.sh`](#f-f6fa93b13c) | 58 | 11 | 一键部署脚本（可重复执行），在目标 Linux 服务器上以 root 运行 `sudo bash deploy/bootstrap.sh`，前提是完整仓库已放在 `/opt/ar… |
 | [`package-lock.json`](#f-fa288d1472) | 1,080 | 120 | npm 自动生成的依赖锁文件（`lockfileVersion` 3，1080 行），把 `package.json` 的两个直接依赖连同全部传递依赖锁定到确定版本和完整性哈希，… |
 | [`package.json`](#f-7030d0b2f7) | 19 | 16 | 服务端的 npm 清单：包名 `ark-game-server`、版本 `0.1.0`、`private`、ES Module（`type` 为 `module`）、要求 Nod… |
 | [`test/account.test.mjs`](#f-1c8d3be68c) | 249 | 92 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、6 星的张数与概率、款式概率、磨损分布、特殊款式不自动售卖，以及钢印号的分布… |
-| [`test/dev.test.mjs`](#f-74e3acff70) | 79 | 28 | 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面、图片、接口转发、登录状态和越界路径；`npm test` 运行。 |
-| [`test/farm.test.mjs`](#f-2992658507) | 291 | 81 | 农庄测试：用固定时钟和随机源直接测引擎规则，用临时数据库测 `app/farm.js` 的存取与串门，`npm test` 运行。 |
+| [`test/dev.test.mjs`](#f-74e3acff70) | 90 | 30 | 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面、图片、接口转发、登录状态和越界路径；`npm test` 运行。 |
+| [`test/farm-engine.test.mjs`](#f-03ffc72a11) | 403 | 71 | 农庄规则引擎的测试：不经过接口，直接用 `app/farm.js` 载入的引擎检查各项规则，并确认网页端的文件已同步。`npm test` 运行。 |
+| [`test/farm.test.mjs`](#f-2992658507) | 300 | 76 | 农庄接口的测试：存取、好友、串门、旧存档升级、防刷钱和怪参数，用临时数据库。`npm test` 运行。 |
+| [`test/fixtures/farm-v1-saves.json`](#f-0b96e445b8) | 9 | 222 | 旧版农庄的存档样本，由升级前的引擎生成，供 `test/farm.test.mjs` 检查升级；不含真实玩家数据。 |
 | [`test/market-engine.test.mjs`](#f-ee7c61ab26) | 156 | 35 | 行情引擎的性质测试，不用数据库：单跳上限、涨跌对称、不穿仓、强平价一致、盯盘等级单调、汇率系数有界、散户一边倒时仍无正期望、囤股估值和财报夜日程。 |
 | [`test/market.test.mjs`](#f-0e40c5d9ad) | 320 | 59 | 股市流程测试：在系统临时目录建库，跑初始化与当日走势、下单、撤单、容量限制、随机交易守恒、囤股买卖、自动卖出、匿名、注销、拆股、每周结算、签到与低保，结束后删除临时目录。 |
 | [`test/release.test.mjs`](#f-bf40e70210) | 59 | 30 | `app/release.js` 的测试：未发布、缺文件、正常发布、下载、越界路径和损坏的发布信息。 |
 | [`test/seeded.mjs`](#f-c3eaed9d23) | 10 | 2 | 测试共用的可复现随机源，不用于线上行情。 |
+| [`test/upgrade.test.mjs`](#f-6c48c7e7e7) | 84 | 33 | 旧数据库升级、定时清理和停服的测试，用临时数据库和真正的服务端进程。`npm test` 运行。 |
+| [`tools/sync-farm.mjs`](#f-d3c24d9802) | 127 | 46 | 把农庄的规则引擎和数值表从服务端同步到网页端，并按深色样式生成浅色主题 `light.css`；加 `--check` 只检查。 |
 
 ## 逐文件索引
 
@@ -109,30 +113,30 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `README.md` <a id="f-8ec9a00bfd"></a>
 
-> 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 1062 张通行证、2–6 星和两个卡池的固定概率、278 张 6 星卡（139 名有五星卡的干员，红色和白色棱彩各一张）、仓库、图鉴、3D 卡面检视、默认款式（素面，6 星红卡叫猩红、棱彩卡叫殿堂）与小概率特殊款式（每个星级四种，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥和客栈点菜规则、串门和数值所在的 `data/farm-catalog.json`，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明。
+> 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 1062 张通行证、2–6 星和两个卡池的固定概率、278 张 6 星卡（139 名有五星卡的干员，红色和白色棱彩各一张）、仓库、图鉴、3D 卡面检视、默认款式（素面，6 星红卡叫猩红、棱彩卡叫殿堂）与小概率特殊款式（每个星级四种，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥、加工与客栈、每天 04:00 换庄务天气、加好友要对方同意、旧存档自动升级，以及改数值、引擎或样式后要运行 `tools/sync-farm.mjs`，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明。
 
-- 类型 markdown · 283 行 · 17,895 字节 · blob `231b4fc994` · 解析：Markdown 标题 · 索引单元 19
-- 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/build-cards.mjs`](06-design-code.md#f-9302ab176e)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/account.test.mjs`](#f-1c8d3be68c)
+- 类型 markdown · 293 行 · 18,794 字节 · blob `0295fd1edc` · 解析：Markdown 标题 · 索引单元 19
+- 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/build-cards.mjs`](06-design-code.md#f-9302ab176e)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
 
-- <a id="u-175d58d8fa"></a>L1–283 `# 缘缘庄通行证 · Ark Pass Game`
+- <a id="u-175d58d8fa"></a>L1–293 `# 缘缘庄通行证 · Ark Pass Game`
   - <a id="u-046c57aca3"></a>L7–35 `## 功能`
   - <a id="u-aed1f759bf"></a>L36–43 `## 技术栈`
-  - <a id="u-596bdb39e1"></a>L44–68 `## 仓库结构`
-  - <a id="u-ace642e2b9"></a>L69–109 `## 快速搭建`
-    - <a id="u-80f7e0f2ac"></a>L96–109 `### 首次运行行为`
-  - <a id="u-c4cc41671c"></a>L110–125 `## 本地运行（开发）`
-  - <a id="u-3688596a3a"></a>L126–145 `## 模拟股市`
-  - <a id="u-5cd87b37d0"></a>L146–154 `## 农庄`
-  - <a id="u-a99feb4baa"></a>L155–161 `## 签到与低保`
-  - <a id="u-558bbcfc43"></a>L162–195 `## 安卓 APP`
-    - <a id="u-155ede0e92"></a>L174–188 `### 发布与在线更新`
-    - <a id="u-12e9fe1414"></a>L189–195 `### 注意`
-  - <a id="u-35036d8c5f"></a>L196–210 `## 管理命令`
-  - <a id="u-c323332c63"></a>L211–273 `## 设计/卡面脚本`
-    - <a id="u-f46499e503"></a>L238–258 `### 做卡`
-    - <a id="u-c53df9b4b0"></a>L259–273 `### 加新干员`
-  - <a id="u-794d3fabad"></a>L274–280 `## 数据与隐私`
-  - <a id="u-88ed604c87"></a>L281–283 `## 权利声明`
+  - <a id="u-596bdb39e1"></a>L44–71 `## 仓库结构`
+  - <a id="u-33eddb8b65"></a>L72–112 `## 快速搭建`
+    - <a id="u-e2f10d39e7"></a>L99–112 `### 首次运行行为`
+  - <a id="u-9bb75898fb"></a>L113–128 `## 本地运行（开发）`
+  - <a id="u-b73ab0ce1f"></a>L129–148 `## 模拟股市`
+  - <a id="u-09db47e9c1"></a>L149–164 `## 农庄`
+  - <a id="u-5c7346e1e8"></a>L165–171 `## 签到与低保`
+  - <a id="u-cfeeff44dd"></a>L172–205 `## 安卓 APP`
+    - <a id="u-92ba5aa353"></a>L184–198 `### 发布与在线更新`
+    - <a id="u-0e18c12f08"></a>L199–205 `### 注意`
+  - <a id="u-40b857d8ed"></a>L206–220 `## 管理命令`
+  - <a id="u-2fb6c4bca2"></a>L221–283 `## 设计/卡面脚本`
+    - <a id="u-d6f878e017"></a>L248–268 `### 做卡`
+    - <a id="u-adffe024ed"></a>L269–283 `### 加新干员`
+  - <a id="u-ab11ed645b"></a>L284–290 `## 数据与隐私`
+  - <a id="u-835a193aa6"></a>L291–293 `## 权利声明`
 
 ### `android/AndroidManifest.xml` <a id="f-b6e80bbb65"></a>
 
@@ -359,24 +363,24 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `deploy/ark-game.nginx.conf` <a id="f-7899303cbe"></a>
 
-> 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `server` 块：监听 80 端口，以 `/opt/ark-game/public` 为根提供前端静态文件，把 `/_v024/minigames/pass/api/` 反向代理到 `127.0.0.1:3010/api/`、把 `/healthz` 反向代理到后端健康检查，并按文件类别设置缓存策略（外壳目录下一层的 HTML、JS、CSS、manifest、SVG 文件 `no-store`，`media/` 素材缓存 7 天）。不含 HTTPS 配置，`server_name _` 是占位符（README 让用 `sed` 换成自己的域名），后端端口 `3010` 写死，改 `ARK_PORT` 时要同步改这里。
+> 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `server` 块：监听 80 端口，以 `/opt/ark-game/public` 为根提供前端静态文件，把 `/_v024/minigames/pass/api/` 反向代理到 `127.0.0.1:3010/api/`、把 `/healthz` 反向代理到后端健康检查，并按文件类别设置缓存策略（外壳目录下一层和农庄页的 HTML、JS、CSS、manifest、SVG 文件 `no-store`，`media/` 与 `farm/assets/` 素材缓存 7 天）。不含 HTTPS 配置，`server_name _` 是占位符（README 让用 `sed` 换成自己的域名），后端端口 `3010` 写死，改 `ARK_PORT` 时要同步改这里。
 
-- 类型 nginx · 78 行 · 2,249 字节 · blob `0017985568` · 解析：nginx 花括号/分号 · 索引单元 11
+- 类型 nginx · 80 行 · 2,419 字节 · blob `6e77c27e9f` · 解析：nginx 花括号/分号 · 索引单元 11
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/dev.js`](02-backend.md#f-533c6ec596)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-3b7e3ca2aa"></a>L1–78 | 区块 | `server` <br>`listen 80` `server_name _` `root /opt/ark-game/public` `index index.html` `charset utf-8` `client_max_body_size 2m` `access_log /var/log/nginx/ark-game.access.log` `error_log /var/log/nginx/ark-game.error.log` `gzip on` `gzip_min_length 512` `gzip_comp_level 5` `gzip_vary on` `gzip_proxied any` `gzip_types text/css application/javascript application/json application/manifest+json ima…` | 整个站点唯一的 `server` 块：`listen 80`（没有 TLS）、`server_name _`（占位，README 让替换成自己的域名）、`root /opt/ark-game/public`、`charset utf-8`、`client_max_body_size 2m`（与后端 `config.bodyLimit` 默认的 2 MiB 一致）、访问/错误日志写到 `/var/log/nginx/ark-game.access.log` 和 `ark-game.error.log`。开启 gzip（响应不小于 512 字节、压缩级别 5，覆盖 CSS、JS、JSON、manifest、SVG），内含 10 个 `location`：API 反代、健康检查、外壳文件（HTML、JS、CSS、manifest、SVG）禁缓存、`media/` 长缓存、其余静态文件、根路径跳转、兜底 404 和隐藏文件拒绝访问。 |
+| <a id="u-3b7e3ca2aa"></a>L1–80 | 区块 | `server` <br>`listen 80` `server_name _` `root /opt/ark-game/public` `index index.html` `charset utf-8` `client_max_body_size 2m` `access_log /var/log/nginx/ark-game.access.log` `error_log /var/log/nginx/ark-game.error.log` `gzip on` `gzip_min_length 512` `gzip_comp_level 5` `gzip_vary on` `gzip_proxied any` `gzip_types text/css application/javascript application/json application/manifest+json ima…` | 整个站点唯一的 `server` 块：`listen 80`（没有 TLS）、`server_name _`（占位，README 让替换成自己的域名）、`root /opt/ark-game/public`、`charset utf-8`、`client_max_body_size 2m`（与后端 `config.bodyLimit` 默认的 2 MiB 一致）、访问/错误日志写到 `/var/log/nginx/ark-game.access.log` 和 `ark-game.error.log`。开启 gzip（响应不小于 512 字节、压缩级别 5，覆盖 CSS、JS、JSON、manifest、SVG），内含 10 个 `location`：API 反代、健康检查、外壳和农庄页的文件（HTML、JS、CSS、manifest、SVG）禁缓存、`media/` 与 `farm/assets/` 长缓存、其余静态文件、根路径跳转、兜底 404 和隐藏文件拒绝访问。 |
 | <a id="u-f19090b782"></a>L24–34 | 区块 | ↳ `location /_v024/minigames/pass/api/` <br>`proxy_pass http://127.0.0.1:3010/api/` `proxy_http_version 1.1` `proxy_set_header Host $host` `proxy_set_header X-Real-IP $remote_addr` `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for` `proxy_set_header X-Forwarded-Proto $scheme` `proxy_connect_timeout 5s` `proxy_read_timeout 60s` `proxy_send_timeout 60s` | 把公开路径 `/_v024/minigames/pass/api/*` 去掉页面前缀后反向代理到 `http://127.0.0.1:3010/api/*`；之所以带前缀，是因为前端 `app.js`、`showcase.js` 用相对路径 `./api/...` 发请求。使用 HTTP/1.1，转发 `Host`、`X-Real-IP`、`X-Forwarded-For`、`X-Forwarded-Proto`：后端开启了 `trustProxy`，靠这些头得到真实 `req.ip`（限流、会话记录用），`app/auth.js` 的 `isSecureRequest` 靠 `X-Forwarded-Proto` 决定 Cookie 是否加 `Secure`。连接超时 5 秒，读、写超时各 60 秒；端口 `3010` 写死，需与 `ARK_PORT` 一致。 |
 | <a id="u-6c866c4c4f"></a>L36–40 | 区块 | ↳ `location = /healthz` <br>`proxy_pass http://127.0.0.1:3010/healthz` `proxy_set_header Host $host` `proxy_set_header X-Forwarded-Proto $scheme` | 精确匹配 `/healthz`，反向代理到后端的 `GET /healthz`（`app/server.js` 返回 `{ ok: true }`），只转发 `Host` 和 `X-Forwarded-Proto`。供外部探活或监控确认 API 进程在线。 |
 | <a id="u-420c03d21b"></a>L44–47 | 区块 | ↳ `location = /_v024/minigames/pass/` <br>`add_header Cache-Control "no-store"` `try_files /_v024/minigames/pass/index.html =404` | 精确匹配游戏入口目录 URL `/_v024/minigames/pass/`，用 `try_files` 直接返回同目录的 `index.html`（文件不存在则 404），并加 `Cache-Control: no-store`。UI 壳文件名不带内容哈希，禁止缓存是为了重新部署后浏览器下一次请求就能拿到新版。 |
-| <a id="u-0afd62271e"></a>L49–52 | 区块 | ↳ `location ~ ^/_v024/minigames/pass/[\w-]+\.(html\|js\|css\|webmanifest\|svg)$` <br>`add_header Cache-Control "no-store"` `try_files $uri =404` | 正则匹配外壳目录下一层的 HTML、JS、CSS、manifest 和 SVG 文件，返回 `Cache-Control: no-store`，重新部署后刷新就能看到新版；用文件类型匹配，新增同类文件不用再改配置。`media/`、`fonts/` 等子目录和 PNG 图标不走这条。 |
-| <a id="u-11a3f11630"></a>L54–57 | 区块 | ↳ `location ~* ^/_v024/minigames/pass/media/` <br>`add_header Cache-Control "public, max-age=604800"` `try_files $uri =404` | 不区分大小写地匹配 `/_v024/minigames/pass/media/` 下的运行时图片素材（`card-faces/`、`card-art/`、`cards/`、`thumbs/`、`showcase/` 等目录），加 `Cache-Control: public, max-age=604800`（7 天）后按 `try_files $uri =404` 提供。素材文件名不带哈希，同名替换图片后客户端最长要 7 天才会更新。 |
-| <a id="u-00b284939e"></a>L59–61 | 区块 | ↳ `location /_v024/` <br>`try_files $uri $uri/ =404` | `/_v024/` 前缀下其余静态文件的通用规则：`try_files $uri $uri/ =404`，从 `/opt/ark-game/public` 直接读文件，不加任何缓存头。`card-viewer.js`、`card-viewer.css`、`showcase.html`、`showcase.js`、`showcase.css` 这些没被前面正则覆盖的前端文件都走这里。 |
-| <a id="u-068866de96"></a>L63–65 | 区块 | ↳ `location /assets/` <br>`try_files $uri =404` | 把 `/assets/*` 作为 `public/assets/` 下的静态文件提供，找不到返回 404。当前仓库的 `public/` 下并没有 `assets/` 目录，`app/` 和 `public/` 的代码里也没有引用 `/assets/` 的地方，这条规则目前不会命中任何文件。 |
-| <a id="u-2f86702552"></a>L67–69 | 区块 | ↳ `location = /` <br>`return 302 /_v024/minigames/pass/` | 精确匹配站点根路径 `/`，返回 302 跳转到游戏入口 `/_v024/minigames/pass/`。 |
-| <a id="u-cc8bfd9948"></a>L71–73 | 区块 | ↳ `location /` <br>`return 404` | 兜底规则：没有被其它 `location` 匹配的路径一律返回 404，避免 `root` 目录下预期之外的内容被访问到。 |
-| <a id="u-2b06173c1d"></a>L75–77 | 区块 | ↳ `location ~ /\.` <br>`deny all` | 正则 `/\.` 匹配路径里任何以点开头的文件或目录（如 `.git`、`.env`），`deny all` 返回 403。它在声明顺序上排在最后，nginx 按顺序取第一个命中的正则 `location`，所以已被前面 UI 壳文件正则或 `media/` 正则命中的路径不会走到这条规则。 |
+| <a id="u-a937e36db2"></a>L51–54 | 区块 | ↳ `location ~ ^/_v024/minigames/pass/(farm/((css\|js)/)?)?[\w-]+\.(html\|js\|css\|webm…` <br>`add_header Cache-Control "no-store"` `try_files $uri =404` | 主页面和农庄页的 HTML、JS、CSS、manifest、SVG：游戏目录下一层，以及 `farm/`、`farm/css/`、`farm/js/`，都加 `Cache-Control: no-store`，重新部署后马上生效。访问 `farm/` 时先由兜底规则找到 `farm/index.html`，再落到这里。 |
+| <a id="u-e8a94b8112"></a>L56–59 | 区块 | ↳ `location ~* ^/_v024/minigames/pass/(media\|farm/assets)/` <br>`add_header Cache-Control "public, max-age=604800"` `try_files $uri =404` | 卡面等素材 `media/` 和农庄图片 `farm/assets/`，浏览器缓存 7 天。 |
+| <a id="u-3429f750d7"></a>L61–63 | 区块 | ↳ `location /_v024/` <br>`try_files $uri $uri/ =404` | `/_v024/` 前缀下其余静态文件的通用规则：`try_files $uri $uri/ =404`，从 `/opt/ark-game/public` 直接读文件，不加任何缓存头。`card-viewer.js`、`card-viewer.css`、`showcase.html`、`showcase.js`、`showcase.css` 这些没被前面正则覆盖的前端文件都走这里。 |
+| <a id="u-aa7aae829c"></a>L65–67 | 区块 | ↳ `location /assets/` <br>`try_files $uri =404` | 把 `/assets/*` 作为 `public/assets/` 下的静态文件提供，找不到返回 404。当前仓库的 `public/` 下并没有 `assets/` 目录，`app/` 和 `public/` 的代码里也没有引用 `/assets/` 的地方，这条规则目前不会命中任何文件。 |
+| <a id="u-d0334146bb"></a>L69–71 | 区块 | ↳ `location = /` <br>`return 302 /_v024/minigames/pass/` | 精确匹配站点根路径 `/`，返回 302 跳转到游戏入口 `/_v024/minigames/pass/`。 |
+| <a id="u-6bbc375616"></a>L73–75 | 区块 | ↳ `location /` <br>`return 404` | 兜底规则：没有被其它 `location` 匹配的路径一律返回 404，避免 `root` 目录下预期之外的内容被访问到。 |
+| <a id="u-37338c9c5f"></a>L77–79 | 区块 | ↳ `location ~ /\.` <br>`deny all` | 正则 `/\.` 匹配路径里任何以点开头的文件或目录（如 `.git`、`.env`），`deny all` 返回 403。它在声明顺序上排在最后，nginx 按顺序取第一个命中的正则 `location`，所以已被前面 UI 壳文件正则或 `media/` 正则命中的路径不会走到这条规则。 |
 
 ### `deploy/ark-game.service` <a id="f-d0262d13f3"></a>
 
@@ -686,7 +690,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面、图片、接口转发、登录状态和越界路径；`npm test` 运行。
 
-- 类型 js · 79 行 · 3,510 字节 · blob `9c37bdde86` · 解析：acorn (module) · 索引单元 28
+- 类型 js · 90 行 · 4,087 字节 · blob `18eb61cc20` · 解析：acorn (module) · 索引单元 30
 - 引用：[`app/dev.js`](02-backend.md#f-533c6ec596)
 
 **导入**
@@ -715,111 +719,431 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-0aa824b36b"></a>L34 | 回调 | ↳ `Promise(fn) callback(resolve)` | （内联小回调） |  |
 | <a id="u-e612e54225"></a>L34 | 回调 | 　↳ `child.stdout.on('data') callback(text)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-bfeaad09b5"></a>L35 | 回调 | ↳ `once(child, 'exit').then(fn) callback()` | （内联小回调） |  |
-| <a id="u-bbc9878bde"></a>L39–45 | 函数 | `async get(url, options = {})` | 发一个请求并收完响应，返回状态码、响应头和内容。不用 `fetch`，因为它会先化简路径里的 `..`。 | ← [`test('打开根路径跳到游戏，页面和图片都能取到')`](#u-5d7dda488f) [`test('接口转发到服务端，登录状态能带上')`](#u-d036a2dc0e) [`post`](#u-9c514362f9) [`test('走不出 public 目录，奇怪的路径也不会让它停掉')`](#u-84a54f23ff) |
+| <a id="u-bbc9878bde"></a>L39–45 | 函数 | `async get(url, options = {})` | 发一个请求并收完响应，返回状态码、响应头和内容。不用 `fetch`，因为它会先化简路径里的 `..`。 | ← [`test('打开根路径跳到游戏，页面和图片都能取到')`](#u-5d7dda488f) [`test('农庄页有没有斜杠都能打开，图片能取到')`](#u-9a856c2b2f) [`test('接口转发到服务端，登录状态能带上')`](#u-3e8ac46c6d) [`post`](#u-20c14c0641) [`test('走不出 public 目录，奇怪的路径也不会让它停掉')`](#u-81986270fc) |
 | <a id="u-723b80d374"></a>L46 | const | `HOME` | 游戏页面的路径。 |  |
 | <a id="u-5d7dda488f"></a>L48–59 | 语句 | `test('打开根路径跳到游戏，页面和图片都能取到')` | 核对根路径跳转到游戏页面，页面和图片都是 200，`Content-Type` 正确。 | → [`get`](#u-bbc9878bde) |
 | <a id="u-f395e7a854"></a>L48–59 | 回调 | ↳ `async test('打开根路径跳到游戏，页面和图片都能取到') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-d036a2dc0e"></a>L61–71 | 语句 | `test('接口转发到服务端，登录状态能带上')` | 核对目录接口能取到，游客登录后带着 Cookie 能读存档。 | → [`get`](#u-bbc9878bde) [`post`](#u-9c514362f9) |
-| <a id="u-3c0214c57e"></a>L61–71 | 回调 | ↳ `async test('接口转发到服务端，登录状态能带上') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-9c514362f9"></a>L65 | 函数 | 　↳ `post(name, headers = {})` | 带设备号向接口发一个空的 POST 请求。 | → [`get`](#u-bbc9878bde)<br>← [`test('接口转发到服务端，登录状态能带上')`](#u-d036a2dc0e) |
-| <a id="u-84a54f23ff"></a>L73–79 | 语句 | `test('走不出 public 目录，奇怪的路径也不会让它停掉')` | 核对各种越界路径、点开头的文件和目录都是 404，解码失败是 400，之后服务仍然正常。 | → [`get`](#u-bbc9878bde) |
-| <a id="u-b20f08ce3e"></a>L73–79 | 回调 | ↳ `async test('走不出 public 目录，奇怪的路径也不会让它停掉') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9a856c2b2f"></a>L61–70 | 语句 | `test('农庄页有没有斜杠都能打开，图片能取到')` | 不带末尾斜杠的 `farm` 会 301 到 `farm/`，带斜杠的返回农庄页，页里的图片也能取到。 | → [`get`](#u-bbc9878bde) |
+| <a id="u-3744c6706b"></a>L61–70 | 回调 | ↳ `async test('农庄页有没有斜杠都能打开，图片能取到') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3e8ac46c6d"></a>L72–82 | 语句 | `test('接口转发到服务端，登录状态能带上')` | 核对目录接口能取到，游客登录后带着 Cookie 能读存档。 | → [`get`](#u-bbc9878bde) [`post`](#u-20c14c0641) |
+| <a id="u-f235051076"></a>L72–82 | 回调 | ↳ `async test('接口转发到服务端，登录状态能带上') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-20c14c0641"></a>L76 | 函数 | 　↳ `post(name, headers = {})` | 带设备号向接口发一个空的 POST 请求。 | → [`get`](#u-bbc9878bde)<br>← [`test('接口转发到服务端，登录状态能带上')`](#u-3e8ac46c6d) |
+| <a id="u-81986270fc"></a>L84–90 | 语句 | `test('走不出 public 目录，奇怪的路径也不会让它停掉')` | 核对各种越界路径、点开头的文件和目录都是 404，解码失败是 400，之后服务仍然正常。 | → [`get`](#u-bbc9878bde) |
+| <a id="u-3ca00ab350"></a>L84–90 | 回调 | ↳ `async test('走不出 public 目录，奇怪的路径也不会让它停掉') callback()` | （与所在语句同范围，说明见其上级） |  |
 
-### `test/farm.test.mjs` <a id="f-2992658507"></a>
+### `test/farm-engine.test.mjs` <a id="f-03ffc72a11"></a>
 
-> 农庄测试：用固定时钟和随机源直接测引擎规则，用临时数据库测 `app/farm.js` 的存取与串门，`npm test` 运行。
+> 农庄规则引擎的测试：不经过接口，直接用 `app/farm.js` 载入的引擎检查各项规则，并确认网页端的文件已同步。`npm test` 运行。
 
-- 类型 js · 291 行 · 13,510 字节 · blob `d27db90b5d` · 解析：acorn (module) · 索引单元 81
-- 引用：[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/farm-engine.js`](02-backend.md#f-59335ec287)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/state.js`](02-backend.md#f-607e749407)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`test/seeded.mjs`](#f-c3eaed9d23)
+- 类型 js · 403 行 · 22,548 字节 · blob `e235e94d63` · 解析：acorn (module) · 索引单元 71
+- 被引用：[`test/farm.test.mjs`](#f-2992658507)
+- 引用：[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`test/farm.test.mjs`](#f-2992658507)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-35f0d4639f"></a>L4 | `node:assert/strict` | `assert` | 外部模块 |
-| <a id="u-33e86f399d"></a>L5 | `node:fs` | `fs` | 外部模块 |
-| <a id="u-6a7002d140"></a>L6 | `node:os` | `os` | 外部模块 |
-| <a id="u-49c57556ad"></a>L7 | `node:path` | `path` | 外部模块 |
-| <a id="u-c332fa89c8"></a>L8 | `node:test` | `after, test` | 外部模块 |
+| <a id="u-f458bb58aa"></a>L5 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-819686b8b4"></a>L6 | `node:child_process` | `spawnSync` | 外部模块 |
+| <a id="u-110f36e7e8"></a>L7 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-f06332bfb7"></a>L8 | `node:os` | `os` | 外部模块 |
+| <a id="u-5efbbdeb08"></a>L9 | `node:path` | `path` | 外部模块 |
+| <a id="u-cb652e6d7d"></a>L10 | `node:test` | `after, test` | 外部模块 |
+| <a id="u-a90d5eaf71"></a>L11 | `node:url` | `fileURLToPath` | 外部模块 |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-6bbcc4e38c"></a>L10 | const | `dir` | 测试用临时目录，存放本次的 SQLite 数据库。 |  |
-| <a id="u-c63d0050b3"></a>L11 | 语句 | `process.env.ARK_DB_PATH =` | 在导入后端模块前把数据库指向临时目录，避免碰到真实存档。 |  |
-| <a id="u-a0803aef24"></a>L13 | const | `{ ACTIONS, advance, catalog, createFarm, normalizeFarm }` | 从农庄引擎取出被测的动作表、推进函数、数值表和存档函数。 |  |
+| <a id="u-2012265077"></a>L13 | const | `dir` | 本次测试的临时目录。 |  |
+| <a id="u-a5707e391e"></a>L14 | 语句 | `process.env.ARK_DB_PATH =` | 在导入后端模块前把数据库指向临时目录，避免碰到真实存档。 |  |
+| <a id="u-d97e9dcc02"></a>L16 | const | `{ catalog, farmEngine: E }` | 导入数值表和规则引擎。 |  |
+| <a id="u-145ce6c0d2"></a>L17 | const | `{ closeDb }` | 导入关库函数，测试结束时用。 |  |
+| <a id="u-52ae3d74fc"></a>L18 | const | `{ CONFIG: C, INN: I }` | 通用配置和客栈设置的简写。 |  |
+| <a id="u-a1c847b538"></a>L20–23 | 语句 | `after(fn)` | 全部测试结束后关闭数据库并删除临时目录。 |  |
+| <a id="u-b17e8906f0"></a>L20–23 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-069b201b25"></a>L25 | 函数 | `ok(cond, name)` | `assert.ok` 的简写。 | ← [`invariant`](#u-8cb3dabb05) [`test('从初始存档走一遍：任务、季节、收获、加工、扩建、升级、一整轮营业和领赏')`](#u-eff25697b8) [`test('成熟卡 0 秒根因修复：离线/超时跨过成熟点后不得触发排期问题；历史卡死存档自动修复')`](#u-1335f42692) [`test('作物成熟时间拉长且逐类差异化')`](#u-e5fd062a83) [`test('吃完统一等待 5 秒离开')`](#u-bedb78853a) [`test('至少 5 道菜库存才能营业 + 同一道菜每轮限量')`](#u-3db68862e9) …+6 |
+| <a id="u-8cb3dabb05"></a>L28–35 | 函数 | `invariant(st, label)` | 检查库存、品质、变异和缘元都是非负整数，带品质的份数不超过库存。 | → [`ok`](#u-069b201b25)<br>← [`test('从初始存档走一遍：任务、季节、收获、加工、扩建、升级、一整轮营业和领赏')`](#u-eff25697b8) [`test('原料直售关闭 + 游商到访高价收购')`](#u-679bf9fcf3) [`test('加工队列高级优先排序（不打断首单，新高级单插到低级单前）')`](#u-8cb70ac7d8) [`test('喂养优先消耗低级（普通）玉米且保持品质标签守恒')`](#u-64cd8cfe66) [`test('合并养殖：一键照料、一键收获全部、撒食自动增氧')`](#u-eecf2dae00) |
+| <a id="u-16fc3af689"></a>L37–40 | 语句 | `test('网页端的引擎、数值表和浅色样式都已同步')` | 运行 `tools/sync-farm.mjs --check`，网页端的引擎、数值表或浅色样式没同步就失败。 |  |
+| <a id="u-1129ab04e4"></a>L37–40 | 回调 | ↳ `test('网页端的引擎、数值表和浅色样式都已同步') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-eff25697b8"></a>L42–184 | 语句 | `test('从初始存档走一遍：任务、季节、收获、加工、扩建、升级、一整轮营业和领赏')` | 按顺序走一遍主要规则：换日、庄务、季节、收获品质、加工、变异菜、扩建上限、升级、整轮营业和领赏。 | → [`ok`](#u-069b201b25) [`invariant`](#u-8cb3dabb05) [`D_buildMs`](#u-03a8cdbb3e) [`matches`](#u-f16d5d1d55) |
+| <a id="u-2bf28011dd"></a>L42–184 | 回调 | ↳ `test('从初始存档走一遍：任务、季节、收获、加工、扩建、升级、一整轮营业和领赏') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-5bac5060f7"></a>L52 | 回调 | 　↳ `tA.every(fn) callback(t)` | （内联小回调） |  |
+| <a id="u-2af6d6497b"></a>L53 | 回调 | 　↳ `catalog.TASK_POOL.map(fn) callback(t)` | （内联小回调） |  |
+| <a id="u-8a31157e9a"></a>L60 | 回调 | 　↳ `[...poolKeys].filter(fn) callback(k)` | （内联小回调） |  |
+| <a id="u-a6c2b96eb2"></a>L75 | 回调 | 　↳ `runs.slice(1, -1).every(fn) callback(r)` | （内联小回调） |  |
+| <a id="u-24050bccf5"></a>L114 | 回调 | 　↳ `catalog.DISHES.find(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-03a8cdbb3e"></a>L127 | 函数 | 　↳ `D_buildMs()` | 测试里取田地扩建要用的施工时间。 | ← [`test('从初始存档走一遍：任务、季节、收获、加工、扩建、升级、一整轮营业和领赏')`](#u-eff25697b8) |
+| <a id="u-9b43bec506"></a>L145 | 回调 | 　↳ `st.orders.findIndex(fn) callback(o)` | （内联小回调） |  |
+| <a id="u-0444ba69a0"></a>L148 | 回调 | 　↳ `catalog.DISHES.find(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-f16d5d1d55"></a>L152–156 | 函数 | 　↳ `matches(d, pref)` | 测试里自己判断一道菜合不合客人的口味。 | ← [`test('从初始存档走一遍：任务、季节、收获、加工、扩建、升级、一整轮营业和领赏')`](#u-eff25697b8) |
+| <a id="u-a71286c442"></a>L159–167 | 回调 | 　↳ `st.orders.forEach(fn) callback(o, idx)` | 给每位等待的客人上能做的菜和配饮。 |  |
+| <a id="u-95ce7c6586"></a>L161 | 回调 | 　　↳ `catalog.DISHES.find(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-c7654eb3a6"></a>L164 | 回调 | 　　↳ `catalog.DISHES.find(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-927660cd1f"></a>L175 | 回调 | 　↳ `st.daily.tasks.forEach(fn) callback(t2)` | （内联小回调） |  |
+| <a id="u-2e06fc0a38"></a>L180 | 回调 | 　↳ `st.daily.tasks.forEach(fn) callback(t2)` | （内联小回调） |  |
+| <a id="u-1335f42692"></a>L186–224 | 语句 | `test('成熟卡 0 秒根因修复：离线/超时跨过成熟点后不得触发排期问题；历史卡死存档自动修复')` | 离线跨过成熟点时不再触发问题，处理问题后按剩余时间恢复，旧的卡死存档能收；施肥只减半且每茬一次。 | → [`ok`](#u-069b201b25) |
+| <a id="u-b8c546c9f5"></a>L186–224 | 回调 | ↳ `test('成熟卡 0 秒根因修复：离线/超时跨过成熟点后不得触发排期问题；历史卡死存档自动修复') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e5fd062a83"></a>L226–229 | 语句 | `test('作物成熟时间拉长且逐类差异化')` | 作物至少要两分钟成熟，后面的比前面的慢。 | → [`ok`](#u-069b201b25) |
+| <a id="u-59047442e1"></a>L226–229 | 回调 | ↳ `test('作物成熟时间拉长且逐类差异化') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-5dc739baa8"></a>L227 | 回调 | 　↳ `catalog.CROPS.map(fn) callback(c)` | （内联小回调） |  |
+| <a id="u-f2d9492b94"></a>L228 | 回调 | 　↳ `gs.every(fn) callback(g)` | （内联小回调） |  |
+| <a id="u-cb7905027e"></a>L228 | 回调 | 　↳ `gs.every(fn) callback(g, i)` | （内联小回调） |  |
+| <a id="u-bedb78853a"></a>L231–246 | 语句 | `test('吃完统一等待 5 秒离开')` | 菜上齐后用餐 5 秒再离席，进度条准确。 | → [`ok`](#u-069b201b25) |
+| <a id="u-c9e837ca40"></a>L231–246 | 回调 | ↳ `test('吃完统一等待 5 秒离开') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1707a3249c"></a>L237 | 回调 | 　↳ `s6.orders.findIndex(fn) callback(o)` | （内联小回调） |  |
+| <a id="u-c543a28a8e"></a>L240 | 回调 | 　↳ `catalog.DISHES.find(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-3db68862e9"></a>L248–274 | 语句 | `test('至少 5 道菜库存才能营业 + 同一道菜每轮限量')` | 能做的菜不到五道不能开张，同一道菜达到本轮上限后不能再上。 | → [`ok`](#u-069b201b25) |
+| <a id="u-7570442caa"></a>L248–274 | 回调 | ↳ `test('至少 5 道菜库存才能营业 + 同一道菜每轮限量') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-95bed79b14"></a>L259 | 回调 | 　↳ `catalog.DISHES.filter(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-2bb62c3117"></a>L260 | 回调 | 　↳ `normalDishes.forEach(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-a2e4e745a8"></a>L276–295 | 语句 | `test('流失客人按流失比例扣收益、降客栈等级进度（可为负），且只结算一次')` | 全程不接待时扣收入和口碑，口碑可以是负数，只结算一次。 | → [`ok`](#u-069b201b25) |
+| <a id="u-7ebf390eb3"></a>L276–295 | 回调 | ↳ `test('流失客人按流失比例扣收益、降客栈等级进度（可为负），且只结算一次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9955021fc1"></a>L280 | 回调 | 　↳ `catalog.DISHES.filter(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-422f242a2e"></a>L281 | 回调 | 　↳ `normalDishes.forEach(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-679bf9fcf3"></a>L297–318 | 语句 | `test('原料直售关闭 + 游商到访高价收购')` | 原料不能按常价卖，游商在时能卖、离开后不能卖，成交的库存、额度和缘元都对得上。 | → [`ok`](#u-069b201b25) [`invariant`](#u-8cb3dabb05) |
+| <a id="u-8bf2317661"></a>L297–318 | 回调 | ↳ `test('原料直售关闭 + 游商到访高价收购') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-51ca78bbbf"></a>L309 | 回调 | 　↳ `m.offers.find(fn) callback(o)` | （内联小回调） |  |
+| <a id="u-2673c35413"></a>L321–348 | 语句 | `test('饮料扩充（>=6 种饮品）与随菜点单（配饮需求与上菜扣减）')` | 至少有六种饮料；客人常带配饮，菜和配饮都上齐才开始用餐，上错饮料会被拒绝。 | → [`ok`](#u-069b201b25) |
+| <a id="u-40160bc384"></a>L321–348 | 回调 | ↳ `test('饮料扩充（>=6 种饮品）与随菜点单（配饮需求与上菜扣减）') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0ef997d56e"></a>L322 | 回调 | 　↳ `catalog.DISHES.filter(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-b5d2e5da4c"></a>L331 | 回调 | 　↳ `catalog.DISHES.find(fn) callback(x)` | （内联小回调） |  |
+| <a id="u-b3ab424831"></a>L340 | 回调 | 　↳ `drinks.find(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-8e65555510"></a>L344 | 回调 | 　↳ `drinks.find(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-8cb70ac7d8"></a>L350–374 | 语句 | `test('加工队列高级优先排序（不打断首单，新高级单插到低级单前）')` | 排产时高级占比高的插到前面但不打断第一单，离线后一次结算全部单子，标签不串。 | → [`ok`](#u-069b201b25) [`invariant`](#u-8cb3dabb05) |
+| <a id="u-5aff73c995"></a>L350–374 | 回调 | ↳ `test('加工队列高级优先排序（不打断首单，新高级单插到低级单前）') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-b2b01b3297"></a>L362 | 回调 | 　↳ `pq.map(fn) callback(j)` | （内联小回调） |  |
+| <a id="u-64cd8cfe66"></a>L376–388 | 语句 | `test('喂养优先消耗低级（普通）玉米且保持品质标签守恒')` | 喂食先用没有标签的玉米，标签份数不变。 | → [`ok`](#u-069b201b25) [`penCleanRaised`](#u-8ae07d2c47) [`invariant`](#u-8cb3dabb05) |
+| <a id="u-bd673198d2"></a>L376–388 | 回调 | ↳ `test('喂养优先消耗低级（普通）玉米且保持品质标签守恒') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-8ae07d2c47"></a>L386 | 函数 | 　↳ `penCleanRaised(s, i)` | 某一栏的洁净度是否比喂食前高。 | ← [`test('喂养优先消耗低级（普通）玉米且保持品质标签守恒')`](#u-64cd8cfe66) |
+| <a id="u-eecf2dae00"></a>L390–403 | 语句 | `test('合并养殖：一键照料、一键收获全部、撒食自动增氧')` | 畜栏和鱼塘的一键照料、一键收取能同时处理两边。 | → [`ok`](#u-069b201b25) [`invariant`](#u-8cb3dabb05) |
+| <a id="u-84834ce8ea"></a>L390–403 | 回调 | ↳ `test('合并养殖：一键照料、一键收获全部、撒食自动增氧') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-6fe2330873"></a>L395 | 回调 | 　↳ `sl.ponds.some(fn) callback(p)` | （内联小回调） |  |
+
+### `test/farm.test.mjs` <a id="f-2992658507"></a>
+
+> 农庄接口的测试：存取、好友、串门、旧存档升级、防刷钱和怪参数，用临时数据库。`npm test` 运行。
+
+- 类型 js · 300 行 · 17,910 字节 · blob `39c2044f97` · 解析：acorn (module) · 索引单元 76
+- 被引用：[`test/farm-engine.test.mjs`](#f-03ffc72a11)
+- 引用：[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/state.js`](02-backend.md#f-607e749407)、[`test/farm-engine.test.mjs`](#f-03ffc72a11)、[`test/fixtures/farm-v1-saves.json`](#f-0b96e445b8)、[`test/seeded.mjs`](#f-c3eaed9d23)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-cc5727c0b9"></a>L5 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-38596b7e0b"></a>L6 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-4cd0392356"></a>L7 | `node:os` | `os` | 外部模块 |
+| <a id="u-330228e530"></a>L8 | `node:path` | `path` | 外部模块 |
+| <a id="u-77f90e5b03"></a>L9 | `node:test` | `after, test` | 外部模块 |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-44deb4e4c6"></a>L11 | const | `dir` | 测试用临时目录，存放本次的 SQLite 数据库。 |  |
+| <a id="u-4402ea63c0"></a>L12 | 语句 | `process.env.ARK_DB_PATH =` | 在导入后端模块前把数据库指向临时目录，避免碰到真实存档。 |  |
 | <a id="u-e5933dfabc"></a>L14 | const | `farm` | 动态导入农庄存取与好友模块 `app/farm.js`。 |  |
 | <a id="u-ce759cb910"></a>L15 | const | `{ closeDb, one, query }` | 动态导入数据库的 `closeDb`、`one`、`query`。 |  |
 | <a id="u-1eaba3c8dd"></a>L16 | const | `{ publicState }` | 动态导入 `publicState`，用来验证主站状态不含农庄。 |  |
 | <a id="u-7a1a06bb68"></a>L17 | const | `{ seeded }` | 动态导入的可复现随机源。 |  |
-| <a id="u-2d77ba5ab6"></a>L19–22 | 语句 | `after(fn)` | 全部测试结束后关闭数据库并删除临时目录。 |  |
-| <a id="u-3cda57d993"></a>L19–22 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-357d45080c"></a>L24 | const | `START` | 固定的测试起始时刻：2027-01-04 02:00 UTC（北京时间 10 点）。 |  |
-| <a id="u-86d8e10ba6"></a>L25 | 函数 | `calm()` | 恒返回 0.99 的随机源，使作物不变异、不出问题。 |  |
-| <a id="u-8f103d1aa7"></a>L26 | 函数 | `newGame(extra = {})` | 构造一局引擎用的 game：新农庄、钱包 1000、固定时钟和 `calm` 随机源，可用 `extra` 覆盖。 | ← [`test('种植：扣种子钱，到点成熟，收获进仓库')`](#u-f731d8e3a8) [`test('一键播种：缘元不够时能种几块种几块')`](#u-3a4d5b9722) [`test('杂草从出现那一刻起停止生长，离线多久都一样')`](#u-7e5bf7a8cd) [`test('施肥：剩下的时间减半，每茬一次，下一茬重新计')`](#u-965bc7b3d1) [`test('牧场和鱼塘走完一轮')`](#u-ff4c5c8993) [`test('放走动物：腾出畜栏，不退钱，任何状态都可以')`](#u-b3622060b6) …+6 |
-| <a id="u-a70083bfc2"></a>L27 | 函数 | `run(game, action, body = {})` | 按动作名调用 `ACTIONS` 执行一次农庄操作。 | ← [`test('种植：扣种子钱，到点成熟，收获进仓库')`](#u-f731d8e3a8) [`test('一键播种：缘元不够时能种几块种几块')`](#u-3a4d5b9722) [`test('杂草从出现那一刻起停止生长，离线多久都一样')`](#u-7e5bf7a8cd) [`test('施肥：剩下的时间减半，每茬一次，下一茬重新计')`](#u-965bc7b3d1) [`test('牧场和鱼塘走完一轮')`](#u-ff4c5c8993) [`test('放走动物：腾出畜栏，不退钱，任何状态都可以')`](#u-b3622060b6) …+5 |
-| <a id="u-f6fa5df592"></a>L28–31 | 函数 | `pass(game, ms)` | 把测试时钟拨快 `ms` 毫秒并调用 `advance`，返回期间事件。 | ← [`test('种植：扣种子钱，到点成熟，收获进仓库')`](#u-f731d8e3a8) [`test('杂草从出现那一刻起停止生长，离线多久都一样')`](#u-7e5bf7a8cd) [`test('施肥：剩下的时间减半，每茬一次，下一茬重新计')`](#u-965bc7b3d1) [`test('牧场和鱼塘走完一轮')`](#u-ff4c5c8993) [`test('放走动物：腾出畜栏，不退钱，任何状态都可以')`](#u-b3622060b6) [`test('客栈：食材齐用仓库，不齐高价采买，客人等久了会走')`](#u-e2e3fd40bc) …+3 |
-| <a id="u-4f4c88c1e3"></a>L32 | 函数 | `session(id)` | 由玩家编号构造最小会话对象。 | ← [`test('存取：钱包与主站共用，主站状态不带农庄')`](#u-b264c9b4bb) [`test('串门：互关才能摘，每人每茬一次，对方收到来信和祈福')`](#u-5daaf7e6b7) |
-| <a id="u-22915a65f3"></a>L33–35 | 函数 | `async addPlayer(id, balance = 100)` | 向临时库插入一个指定余额（默认 100）的玩家。 | ← [`test('存取：钱包与主站共用，主站状态不带农庄')`](#u-b264c9b4bb) [`test('串门：互关才能摘，每人每茬一次，对方收到来信和祈福')`](#u-5daaf7e6b7) |
-| <a id="u-4ae33f2a11"></a>L36 | 函数 | `async stateOf(id)` | 读出并解析某玩家存库的 `state_json`。 | ← [`test('存取：钱包与主站共用，主站状态不带农庄')`](#u-b264c9b4bb) |
-| <a id="u-f731d8e3a8"></a>L38–49 | 语句 | `test('种植：扣种子钱，到点成熟，收获进仓库')` | 验证播种扣钱、未熟不能收、等级与非法序号被拒，成熟后收获入库并清空田块。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592) |
-| <a id="u-8c3c515874"></a>L38–49 | 回调 | ↳ `test('种植：扣种子钱，到点成熟，收获进仓库') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-2835da6c00"></a>L42 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-5db62d6af0"></a>L43 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-b75170bf34"></a>L44 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-3a4d5b9722"></a>L51–57 | 语句 | `test('一键播种：缘元不够时能种几块种几块')` | 验证钱只够 3 块时 `plant_all` 种 3 块，再种时报缘元不够。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) |
-| <a id="u-9cd041ffb0"></a>L51–57 | 回调 | ↳ `test('一键播种：缘元不够时能种几块种几块') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-a658f3bead"></a>L55 | 回调 | 　↳ `game.farm.plots.filter(fn) callback(plot)` | （内联小回调） |  |
-| <a id="u-6236bb098e"></a>L56 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-7e5bf7a8cd"></a>L59–68 | 语句 | `test('杂草从出现那一刻起停止生长，离线多久都一样')` | 验证杂草在预定时刻起让作物停长，离线一小时后照料仍剩原来的 13 秒。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592) |
-| <a id="u-19c8a284be"></a>L59–68 | 回调 | ↳ `test('杂草从出现那一刻起停止生长，离线多久都一样') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-749af81d07"></a>L60 | 函数 | 　↳ `random()` | 恒返回 0 的随机源，让播种必定预定杂草且在最早时刻出现。 |  |
-| <a id="u-965bc7b3d1"></a>L70–81 | 语句 | `test('施肥：剩下的时间减半，每茬一次，下一茬重新计')` | 验证施肥让剩下的时间减半、每茬只能一次、没到时间不能收，下一茬可以再施。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592) |
-| <a id="u-57ddef8f46"></a>L70–81 | 回调 | ↳ `test('施肥：剩下的时间减半，每茬一次，下一茬重新计') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-9af3475cd2"></a>L75 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-f9ecfcc244"></a>L76 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-ff4c5c8993"></a>L83–98 | 语句 | `test('牧场和鱼塘走完一轮')` | 验证买鸡喂食与投鱼撒食的完整一轮：撒食缩短时间、到点事件、收蛋、玉米不足和起网产出。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592) |
-| <a id="u-4d04d02c4b"></a>L83–98 | 回调 | ↳ `test('牧场和鱼塘走完一轮') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-2ec322084f"></a>L91 | 回调 | 　↳ `pass(game, 40000).map(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-c5d4d89ecd"></a>L94 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-b3622060b6"></a>L100–118 | 语句 | `test('放走动物：腾出畜栏，不退钱，任何状态都可以')` | 放走动物的测试：买进指定畜栏、已占用时报错；待喂食和已喂食两种状态下放走都腾空畜栏，且缘元和仓库不变；空栏再放走报错。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592) |
-| <a id="u-d20436159a"></a>L100–118 | 回调 | ↳ `test('放走动物：腾出畜栏，不退钱，任何状态都可以') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-a8acb09580"></a>L105 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-720d645c1a"></a>L113 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-e2e3fd40bc"></a>L120–132 | 语句 | `test('客栈：食材齐用仓库，不齐高价采买，客人等久了会走')` | 验证上菜：食材齐时扣库存并赚钱，缺料时花钱采买而净亏；超时客人离开并换上新客。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592) |
-| <a id="u-0f98602c2d"></a>L120–132 | 回调 | ↳ `test('客栈：食材齐用仓库，不齐高价采买，客人等久了会走') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-f372516fe5"></a>L129 | 回调 | 　↳ `pass(game, 58000).some(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-1da0f7fe3a"></a>L131 | 回调 | 　↳ `game.farm.orders.every(fn) callback(order)` | （内联小回调） |  |
-| <a id="u-4c9d47c5c9"></a>L134–170 | 语句 | `test('客人只点做得出来的菜，耐心够现做一份，邻座不重样')` | 1 级农场、没有牲口和库存时，客人只会点三道做得出来的菜，三桌互不重样，耐心比现做时间多留余地；等级到顶、牲口齐全后所有菜都会出现。 | → [`newGame`](#u-8f103d1aa7) [`nextGuests`](#u-c43f6ae5ee) |
-| <a id="u-5967c472d2"></a>L134–170 | 回调 | ↳ `test('客人只点做得出来的菜，耐心够现做一份，邻座不重样') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-c43f6ae5ee"></a>L140–149 | 函数 | 　↳ `nextGuests()` | 婉拒所有在等的客人并推进时间，返回新来的三位，同时断言菜不重样。 | → [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592)<br>← [`test('客人只点做得出来的菜，耐心够现做一份，邻座不重样')`](#u-4c9d47c5c9) |
-| <a id="u-bfd6845745"></a>L141 | 回调 | 　　↳ `game.farm.orders.forEach(fn) callback(order, index)` | （内联小回调） |  |
-| <a id="u-e88c60722e"></a>L143 | 回调 | 　　↳ `game.farm.orders.map(fn) callback(order)` | （内联小回调） |  |
-| <a id="u-a313985943"></a>L144–148 | 回调 | 　　↳ `game.farm.orders.map(fn) callback(order)` | 确认客人在等菜，并记下出现过的菜。 |  |
-| <a id="u-b8c3c58eda"></a>L154 | 回调 | 　↳ `catalog.DISHES.find(fn) callback(dish)` | （内联小回调） |  |
-| <a id="u-0f1701e545"></a>L155 | 回调 | 　↳ `catalog.CROPS.find(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-dc48fd92bf"></a>L172–181 | 语句 | `test('婉拒客人：不扣东西，吃饭中的不能婉拒')` | 婉拒不扣缘元和食材；重复婉拒、吃饭中的客人和不存在的客位都会报错。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) |
-| <a id="u-3fd3691d96"></a>L172–181 | 回调 | ↳ `test('婉拒客人：不扣东西，吃饭中的不能婉拒') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-a0bf9cf848"></a>L177 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-9fa464f367"></a>L179 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-fb2c0c2be9"></a>L180 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-db83261cf2"></a>L183–198 | 语句 | `test('卖货没有每日上限，庄务奖励每天领一次')` | 验证卖货没有每日上限，庄务奖励当天只能领一次、第二天能再领。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592) |
-| <a id="u-170200f660"></a>L183–198 | 回调 | ↳ `test('卖货没有每日上限，庄务奖励每天领一次') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-d5ce7922f3"></a>L194 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-596530b7ba"></a>L201–215 | 函数 | `mash(game, steps, check)` | 随机挑动作和参数乱点 `steps` 次，只允许抛 `HttpError`，每步检查缘元是非负整数、库存不为负，再调用 `check`。 | → [`any`](#u-b952646698) [`run`](#u-a70083bfc2)<br>← [`test('随便怎么操作一整天，缘元和库存都不会变成负数或小数')`](#u-39643341e6) [`test('时间不走就赚不到钱：手头的东西处理完，再怎么操作缘元都不增加')`](#u-b41ce53db4) |
-| <a id="u-b952646698"></a>L203 | 函数 | ↳ `any(list)` | 用种子随机源从列表中任取一项。 | ← [`mash`](#u-596530b7ba) |
-| <a id="u-a707736168"></a>L212 | 回调 | ↳ `Object.values(game.farm.inventory).every(fn) callback(count)` | （内联小回调） |  |
-| <a id="u-39643341e6"></a>L217–223 | 语句 | `test('随便怎么操作一整天，缘元和库存都不会变成负数或小数')` | 随机操作一整天，确认缘元和库存始终合法，农场经验确实涨了。 | → [`newGame`](#u-8f103d1aa7) [`mash`](#u-596530b7ba) [`pass`](#u-f6fa5df592) |
-| <a id="u-e0c5e3db29"></a>L217–223 | 回调 | ↳ `test('随便怎么操作一整天，缘元和库存都不会变成负数或小数') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-08a2e44e6e"></a>L219–221 | 回调 | 　↳ `mash(game) callback(step)` | 每三步把时钟推进 1 秒。 |  |
-| <a id="u-b41ce53db4"></a>L225–237 | 语句 | `test('时间不走就赚不到钱：手头的东西处理完，再怎么操作缘元都不增加')` | 防刷钱：满级、缘元充足、时钟不动，先把手头的东西处理完，之后再怎么操作缘元都不能增加；用五个种子各跑一遍。 | → [`newGame`](#u-8f103d1aa7) [`mash`](#u-596530b7ba) |
-| <a id="u-8104ed7235"></a>L225–237 | 回调 | ↳ `test('时间不走就赚不到钱：手头的东西处理完，再怎么操作缘元都不增加') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-8148859814"></a>L232–235 | 回调 | 　↳ `mash(game) callback()` | 断言缘元不比上一步多，并记下当前值。 |  |
-| <a id="u-67c4685b0a"></a>L239–248 | 语句 | `test('旧存档补齐字段，去掉重复记账的 yuan')` | 验证 `normalizeFarm` 删掉 `yuan`、补齐田块与字段并保留经验，种子存档里的占位农庄会换成新农庄。 |  |
-| <a id="u-c942bb1a4d"></a>L239–248 | 回调 | ↳ `test('旧存档补齐字段，去掉重复记账的 yuan') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-b264c9b4bb"></a>L250–263 | 语句 | `test('存取：钱包与主站共用，主站状态不带农庄')` | 验证农庄与主站共用余额、`publicState` 不带农庄，非法动作名和序号被拒绝。 | → [`addPlayer`](#u-22915a65f3) [`session`](#u-4f4c88c1e3) [`stateOf`](#u-4ae33f2a11) |
-| <a id="u-fa547ec19b"></a>L250–263 | 回调 | ↳ `async test('存取：钱包与主站共用，主站状态不带农庄') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-5daaf7e6b7"></a>L265–291 | 语句 | `test('串门：互关才能摘，每人每茬一次，对方收到来信和祈福')` | 验证串门流程：互关才能访问和摘取、未熟与重复摘被拒、来信未读与已读、主人收获后得到同比例祈福、取关后失去权限。 | → [`addPlayer`](#u-22915a65f3) [`session`](#u-4f4c88c1e3) |
-| <a id="u-71cca280dd"></a>L265–291 | 回调 | ↳ `async test('串门：互关才能摘，每人每茬一次，对方收到来信和祈福') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9d2f65b610"></a>L18 | const | `{ catalog }` | 取出数值表。 |  |
+| <a id="u-3c3ab6d6ca"></a>L19 | const | `OLD_SAVES` | 旧引擎生成的存档样本。 |  |
+| <a id="u-22c7d414a6"></a>L21–24 | 语句 | `after(fn)` | 全部测试结束后关闭数据库并删除临时目录。 |  |
+| <a id="u-0e7e789afd"></a>L21–24 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-771fa7dff2"></a>L26 | const | `START` | 固定的测试起始时刻：2027-01-04 02:00 UTC（北京时间 10 点）。 |  |
+| <a id="u-bf2dd68761"></a>L27 | const | `HOUR` | 一小时的毫秒数。 |  |
+| <a id="u-db9a55f85a"></a>L28 | 函数 | `session(id)` | 由玩家编号构造最小会话对象。 | ← [`addPlayer`](#u-22915a65f3) |
+| <a id="u-a0af9986ed"></a>L29 | 函数 | `async stateOf(id)` | 读出并解析某玩家存库的 `state_json`。 | ← [`patchFarm`](#u-05a7bfa42a) [`test('第一次打开就有一座农庄；缘元与主站共用，存档里不另记一份，主站状态不带农庄')`](#u-3383a2064c) [`test('串门：成熟才能摘，每人每茬一次，最多三人；对方收到来信，下一茬有祈福')`](#u-de5b460d48) [`test('拜访会把好友的农庄推进到现在，怠工扣掉的钱也记进好友的余额')`](#u-214f6373c4) [`test('旧存档：没有版本号的占位数据新开一座，其余的能接着玩，不出错也不凭空多出钱')`](#u-52ba434d9c) [`test('时间不走就赚不到钱：手头的东西处理完，再怎么操作缘元都不增加')`](#u-ecd2759d04) …+1 |
+| <a id="u-702289c916"></a>L30 | 函数 | `act(me, action, body = {}, now = START)` | 替一个玩家执行农庄动作，默认在固定的起始时刻。 | ← [`test('第一次打开就有一座农庄；缘元与主站共用，存档里不另记一份，主站状态不带农庄')`](#u-3383a2064c) [`test('串门：成熟才能摘，每人每茬一次，最多三人；对方收到来信，下一茬有祈福')`](#u-de5b460d48) [`test('拜访会把好友的农庄推进到现在，怠工扣掉的钱也记进好友的余额')`](#u-214f6373c4) [`test('旧存档：没有版本号的占位数据新开一座，其余的能接着玩，不出错也不凭空多出钱')`](#u-52ba434d9c) [`test('时间不走就赚不到钱：手头的东西处理完，再怎么操作缘元都不增加')`](#u-ecd2759d04) [`test('放走动物、清塘、清地都不退钱；施肥只减半，每茬一次')`](#u-d57060edbc) …+1 |
+| <a id="u-78a0785732"></a>L32 | let | `seq` | 测试玩家的序号。 |  |
+| <a id="u-22915a65f3"></a>L33–38 | 函数 | `async addPlayer(balance = 1000, extra = {})` | 向临时库插入一个玩家，可指定余额和其他存档字段，返回会话对象。 | → [`session`](#u-db9a55f85a)<br>← [`test('第一次打开就有一座农庄；缘元与主站共用，存档里不另记一份，主站状态不带农庄')`](#u-3383a2064c) [`test('农庄里的名字用通行证的昵称')`](#u-c86bc28ad0) [`test('好友：先申请再同意，对方也申请过就直接成为好友，可以拒绝、撤回和删除')`](#u-43f8edbbd2) [`test('好友和申请合计有上限')`](#u-c43b10052c) [`test('串门：成熟才能摘，每人每茬一次，最多三人；对方收到来信，下一茬有祈福')`](#u-de5b460d48) [`test('拜访会把好友的农庄推进到现在，怠工扣掉的钱也记进好友的余额')`](#u-214f6373c4) …+5 |
+| <a id="u-05a7bfa42a"></a>L40–44 | 函数 | `async patchFarm(me, change)` | 直接改一个玩家存档里的农庄或存档本身。 | → [`stateOf`](#u-a0af9986ed)<br>← [`test('第一次打开就有一座农庄；缘元与主站共用，存档里不另记一份，主站状态不带农庄')`](#u-3383a2064c) [`test('串门：成熟才能摘，每人每茬一次，最多三人；对方收到来信，下一茬有祈福')`](#u-de5b460d48) [`test('拜访会把好友的农庄推进到现在，怠工扣掉的钱也记进好友的余额')`](#u-214f6373c4) [`test('时间不走就赚不到钱：手头的东西处理完，再怎么操作缘元都不增加')`](#u-ecd2759d04) [`test('奇怪的参数只会得到提示，不会报 500，也刷不出东西')`](#u-7562a286be) |
+| <a id="u-c704d800e3"></a>L45–48 | 函数 | `async befriend(a, b)` | 让两个玩家通过申请和同意成为好友。 | ← [`test('串门：成熟才能摘，每人每茬一次，最多三人；对方收到来信，下一茬有祈福')`](#u-de5b460d48) [`test('拜访会把好友的农庄推进到现在，怠工扣掉的钱也记进好友的余额')`](#u-214f6373c4) |
+| <a id="u-0e3114f107"></a>L51–57 | 函数 | `checkFarm(state, label)` | 检查存档里的库存、品质、变异和缘元都合法，且货品编号都认识。 | ← [`test('串门：成熟才能摘，每人每茬一次，最多三人；对方收到来信，下一茬有祈福')`](#u-de5b460d48) [`test('旧存档：没有版本号的占位数据新开一座，其余的能接着玩，不出错也不凭空多出钱')`](#u-52ba434d9c) [`test('时间不走就赚不到钱：手头的东西处理完，再怎么操作缘元都不增加')`](#u-ecd2759d04) [`test('奇怪的参数只会得到提示，不会报 500，也刷不出东西')`](#u-7562a286be) |
+| <a id="u-3383a2064c"></a>L59–75 | 语句 | `test('第一次打开就有一座农庄；缘元与主站共用，存档里不另记一份，主站状态不带农庄')` | 第一次打开就建好农庄；缘元扣在主站余额上，存档的农庄里没有 `yuan`，`publicState` 不带农庄。 | → [`addPlayer`](#u-22915a65f3) [`act`](#u-702289c916) [`stateOf`](#u-a0af9986ed) [`patchFarm`](#u-05a7bfa42a) |
+| <a id="u-370888a8fe"></a>L59–75 | 回调 | ↳ `async test('第一次打开就有一座农庄；缘元与主站共用，存档里不另记一份，主站状态不带农庄') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-fb9369c62e"></a>L73 | 回调 | 　↳ `patchFarm(me) callback(_, saved)` | （内联小回调） |  |
+| <a id="u-c86bc28ad0"></a>L77–84 | 语句 | `test('农庄里的名字用通行证的昵称')` | 农庄和好友列表显示通行证昵称，没设昵称时显示默认编号。 | → [`addPlayer`](#u-22915a65f3) |
+| <a id="u-17dd1e0ed3"></a>L77–84 | 回调 | ↳ `async test('农庄里的名字用通行证的昵称') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-43f8edbbd2"></a>L86–112 | 语句 | `test('好友：先申请再同意，对方也申请过就直接成为好友，可以拒绝、撤回和删除')` | 好友申请的完整流程：自己、不存在、重复申请会被拒；互相申请直接成为好友；可以拒绝、撤回、删除，被拒后只能由对方来加。 | → [`addPlayer`](#u-22915a65f3) |
+| <a id="u-13735b4d45"></a>L86–112 | 回调 | ↳ `async test('好友：先申请再同意，对方也申请过就直接成为好友，可以拒绝、撤回和删除') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-5cde7b8023"></a>L89 | 回调 | 　↳ `assert.rejects(farm.sendFriendRequest(a, { player: 'RI…) ca…(error)` | （内联小回调） |  |
+| <a id="u-0f9dbcafdc"></a>L94 | 回调 | 　↳ `assert.rejects(farm.visitFarm(a, { player: b.player_id…) ca…(error)` | （内联小回调） |  |
+| <a id="u-7221f8c5ba"></a>L95 | 回调 | 　↳ `assert.rejects(farm.respondFriendRequest(a, { player: …) ca…(error)` | （内联小回调） |  |
+| <a id="u-1849e09e86"></a>L111 | 回调 | 　↳ `assert.rejects(farm.visitFarm(a, { player: b.player_id…) ca…(error)` | （内联小回调） |  |
+| <a id="u-c43b10052c"></a>L114–123 | 语句 | `test('好友和申请合计有上限')` | 好友加申请到上限后，不能再申请也不能再同意。 | → [`addPlayer`](#u-22915a65f3) |
+| <a id="u-fb2cab385e"></a>L114–123 | 回调 | ↳ `async test('好友和申请合计有上限') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-de5b460d48"></a>L125–165 | 语句 | `test('串门：成熟才能摘，每人每茬一次，最多三人；对方收到来信，下一茬有祈福')` | 只能摘成熟的，每人每茬一次、最多三人；主人收到来信，收获时扣掉摘走的，下一茬带祈福；来访者看不到库存和其他访客编号。 | → [`addPlayer`](#u-22915a65f3) [`befriend`](#u-c704d800e3) [`act`](#u-702289c916) [`patchFarm`](#u-05a7bfa42a) [`stateOf`](#u-a0af9986ed) [`checkFarm`](#u-0e3114f107) |
+| <a id="u-37d41190c2"></a>L125–165 | 回调 | ↳ `async test('串门：成熟才能摘，每人每茬一次，最多三人；对方收到来信，下一茬有祈福') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-64daff0331"></a>L130 | 回调 | 　↳ `patchFarm(host) callback(save)` | （内联小回调） |  |
+| <a id="u-f21449ad2f"></a>L133 | 回调 | 　↳ `assert.rejects(farm.stealFarm(guests[0], { player: hos…) ca…(error)` | （内联小回调） |  |
+| <a id="u-0e2208cfec"></a>L139 | 回调 | 　↳ `assert.rejects(farm.stealFarm(guests[0], { player: hos…) ca…(error)` | （内联小回调） |  |
+| <a id="u-214f6373c4"></a>L167–179 | 语句 | `test('拜访会把好友的农庄推进到现在，怠工扣掉的钱也记进好友的余额')` | 好友来访会把主人的营业推进到结束，流失扣的缘元写进主人余额。 | → [`addPlayer`](#u-22915a65f3) [`befriend`](#u-c704d800e3) [`patchFarm`](#u-05a7bfa42a) [`act`](#u-702289c916) [`stateOf`](#u-a0af9986ed) |
+| <a id="u-4c4ff3ab8e"></a>L167–179 | 回调 | ↳ `async test('拜访会把好友的农庄推进到现在，怠工扣掉的钱也记进好友的余额') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a89b67099b"></a>L172 | 回调 | 　↳ `patchFarm(host) callback(save)` | （内联小回调） |  |
+| <a id="u-52ba434d9c"></a>L181–217 | 语句 | `test('旧存档：没有版本号的占位数据新开一座，其余的能接着玩，不出错也不凭空多出钱')` | 每份旧存档都能升级：库存按茬数换算且只换一次，作物、祈福、动物和经验不变；再把所有动作随机点一遍，不报 500、不出坏数据。 | → [`addPlayer`](#u-22915a65f3) [`checkFarm`](#u-0e3114f107) [`stateOf`](#u-a0af9986ed) [`act`](#u-702289c916) [`pick`](#u-c7942ff40f) |
+| <a id="u-4a3273ff5e"></a>L181–217 | 回调 | ↳ `async test('旧存档：没有版本号的占位数据新开一座，其余的能接着玩，不出错也不凭空多出钱') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-6a5003e1c5"></a>L194 | 回调 | 　↳ `catalog.CROPS.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-18fdf64b94"></a>L198 | 回调 | 　↳ `save.plots.map(fn) callback(plot)` | （内联小回调） |  |
+| <a id="u-c2f05d9f19"></a>L198 | 回调 | 　↳ `old.farm.plots.map(fn) callback(plot)` | （内联小回调） |  |
+| <a id="u-f9ed7f525f"></a>L199 | 回调 | 　↳ `save.plots.map(fn) callback(plot)` | （内联小回调） |  |
+| <a id="u-03ce79335d"></a>L199 | 回调 | 　↳ `old.farm.plots.map(fn) callback(plot)` | （内联小回调） |  |
+| <a id="u-dfbc705f38"></a>L200 | 回调 | 　↳ `save.pens.map(fn) callback(pen)` | （内联小回调） |  |
+| <a id="u-b80bc3e595"></a>L200 | 回调 | 　↳ `old.farm.pens.map(fn) callback(pen)` | （内联小回调） |  |
+| <a id="u-c7942ff40f"></a>L207 | 函数 | 　↳ `pick(list)` | 从列表里随机取一项。 | ← [`test('旧存档：没有版本号的占位数据新开一座，其余的能接着玩，不出错也不凭空多出钱')`](#u-52ba434d9c) [`test('时间不走就赚不到钱：手头的东西处理完，再怎么操作缘元都不增加')`](#u-ecd2759d04) |
+| <a id="u-4728065fe8"></a>L213 | 回调 | 　↳ `act(me, farm.FARM_ACTIONS[i % farm.FARM_ACTIONS.length], { …(error)` | （内联小回调） |  |
+| <a id="u-6a3cbbfd22"></a>L219–226 | 语句 | `test('今天领过庄务奖励的旧存档，升级后不能再领一次')` | 当天已领庄务奖励的旧存档升级后不能再领，前一天领的不受影响。 | → [`addPlayer`](#u-22915a65f3) |
+| <a id="u-f8b371493d"></a>L219–226 | 回调 | ↳ `async test('今天领过庄务奖励的旧存档，升级后不能再领一次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ecd2759d04"></a>L228–254 | 语句 | `test('时间不走就赚不到钱：手头的东西处理完，再怎么操作缘元都不增加')` | 防刷钱：满级、缘元充足、时钟不动，庄务都已领、仓库清空，随机执行全部动作，缘元只减不增；用三个种子各跑一遍。 | → [`addPlayer`](#u-22915a65f3) [`patchFarm`](#u-05a7bfa42a) [`pick`](#u-c7942ff40f) [`act`](#u-702289c916) [`checkFarm`](#u-0e3114f107) [`stateOf`](#u-a0af9986ed) |
+| <a id="u-e7ca73ef88"></a>L228–254 | 回调 | ↳ `async test('时间不走就赚不到钱：手头的东西处理完，再怎么操作缘元都不增加') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-15853a4234"></a>L231 | 函数 | 　↳ `pick(list)` | 从列表里随机取一项。 |  |
+| <a id="u-0e1e687773"></a>L234–240 | 回调 | 　↳ `patchFarm(me) callback(save)` | 把存档改成满级、游商收所有原料、庄务已领、仓库为空。 |  |
+| <a id="u-3012f9f0bc"></a>L236 | 回调 | 　　↳ `Object.keys(catalog.PRODUCTS).slice(0, 15).map(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-5b3c81f9af"></a>L247 | 回调 | 　↳ `act(me, pick(farm.FARM_ACTIONS), body).catch(fn) callback(error)` | （内联小回调） |  |
+| <a id="u-d57060edbc"></a>L256–270 | 语句 | `test('放走动物、清塘、清地都不退钱；施肥只减半，每茬一次')` | 买动物、投鱼、播种后清掉都不退钱；施肥只减半剩余时间，每茬一次，下一茬重新计。 | → [`addPlayer`](#u-22915a65f3) [`act`](#u-702289c916) |
+| <a id="u-c2780dffcb"></a>L256–270 | 回调 | ↳ `async test('放走动物、清塘、清地都不退钱；施肥只减半，每茬一次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7562a286be"></a>L272–300 | 语句 | `test('奇怪的参数只会得到提示，不会报 500，也刷不出东西')` | 把各种怪参数传给每个动作和好友接口，只允许返回 4xx，库存不会变多，存档保持合法。 | → [`addPlayer`](#u-22915a65f3) [`patchFarm`](#u-05a7bfa42a) [`stateOf`](#u-a0af9986ed) [`act`](#u-702289c916) [`checkFarm`](#u-0e3114f107) [`total`](#u-fbd5294ad4) |
+| <a id="u-48c7f05e5d"></a>L272–300 | 回调 | ↳ `async test('奇怪的参数只会得到提示，不会报 500，也刷不出东西') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e0309fb664"></a>L275–278 | 回调 | 　↳ `patchFarm(me) callback(save)` | 给每种货 5 份，并让游商在场。 |  |
+| <a id="u-fbd5294ad4"></a>L280 | 函数 | 　↳ `total(state)` | 仓库和加工队列里的总份数。 | ← [`test('奇怪的参数只会得到提示，不会报 500，也刷不出东西')`](#u-7562a286be) |
+| <a id="u-ad65a54d3c"></a>L280 | 回调 | 　　↳ `Object.values(state.farm.inventory).reduce(fn) callback(sum, n)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-b939f63c10"></a>L280 | 回调 | 　　↳ `(state.farm.processQueue \|\| []).reduce(fn) callback(sum, job)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9141bcc0d9"></a>L286 | 回调 | 　↳ `act(me, action, body).catch(fn) callback(error)` | （内联小回调） |  |
+| <a id="u-d98537f2c5"></a>L294 | 回调 | 　↳ `assert.rejects(farm.farmAction(me, { action }, START)) call…(error)` | （内联小回调） |  |
+| <a id="u-388801ac76"></a>L297 | 回调 | 　↳ `call(me, { player, index: 0, action: 'accept' }, START).cat…(error)` | （内联小回调） |  |
+
+### `test/fixtures/farm-v1-saves.json` <a id="f-0b96e445b8"></a>
+
+> 旧版农庄的存档样本，由升级前的引擎生成，供 `test/farm.test.mjs` 检查升级；不含真实玩家数据。
+
+- 类型 json · 9 行 · 52,277 字节 · blob `e0b7f92c99` · 解析：JSON.parse + 结构推断 · 索引单元 222
+- 被引用：[`test/farm.test.mjs`](#f-2992658507)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-0fd0b7fda9"></a>L1–9 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-2490f66364"></a>`$` | array | 1 | 长度 7 | 旧引擎（v1）生成的七份农庄存档样本，供升级测试使用。 |
+| <a id="u-54b89dc89c"></a>`$[]` | object | 7 | 4 个键 | 一份样本：`name` 说明场景，`now` 是存档时刻，`balance` 是主站余额，`farm` 是旧农庄。 |
+| <a id="u-4b4940f0a0"></a>`$[].name` | string | 7 | `刚开张`×1 `各阶段作物牧场鱼塘，有访客`×1 `收完带祈福的空地`×1 `偷来的零头`×1 `玩了一段时间 3`×1 `玩了一段时间 11`×1 `种子里没有版本号的占位数据`×1 |  |
+| <a id="u-9067e7e687"></a>`$[].now` | number | 7 | `1799028000000`×2 `1799028030000`×3 `1799046134189`×1 `1799046080951`×1 |  |
+| <a id="u-23566b7c41"></a>`$[].balance` | number | 7 | `5000`×1 `318`×1 `319`×2 `5`×1 `691`×1 `100`×1 |  |
+| <a id="u-52f8ff32a5"></a>`$[].farm` | object | 7 | 14–35 个键 |  |
+| <a id="u-7e25ff5300"></a>`$[].farm.version` | number | 6 | `1`×6 |  |
+| <a id="u-c274cc1da3"></a>`$[].farm.farmXp` | number | 6 | `0`×2 `610`×1 `618`×1 `9388`×1 `9182`×1 |  |
+| <a id="u-65fb4b30fe"></a>`$[].farm.ranchXp` | number | 6 | `0`×2 `300`×2 `709`×1 `608`×1 |  |
+| <a id="u-a369507495"></a>`$[].farm.pondXp` | number | 6 | `0`×2 `100`×2 `244`×1 `364`×1 |  |
+| <a id="u-1ff83ffd2c"></a>`$[].farm.innRep` | number | 6 | `0`×4 `993`×1 `908`×1 |  |
+| <a id="u-7461b7cf0d"></a>`$[].farm.served` | number | 6 | `0`×4 `51`×1 `47`×1 |  |
+| <a id="u-299631b6e1"></a>`$[].farm.plots` | array | 7 | 长度 4–12（共 61 项） |  |
+| <a id="u-8504235cdc"></a>`$[].farm.plots[]` | object×57 null×4 | 61 | 10 个键 |  |
+| <a id="u-cfc4af8a69"></a>`$[].farm.plots[].crop` | null×28 string×29 | 57 | `nuomi`×6 `tomato`×3 `ginseng`×2 `corn`×3 `potato`×2 `chili`×5 `gourd`×7 `rice`×1 |  |
+| <a id="u-e168fcea2e"></a>`$[].farm.plots[].plantedAt` | number | 57 | `0`×28 `1799028000000`×9 `1799045976865`×3 `1799046070378`×2 `1799046095992`×5 `1799045742611`×7 `1799045987211`×1 `1799045840828`×1 `1799045834230`×1 |  |
+| <a id="u-35967682d6"></a>`$[].farm.plots[].readyAt` | number | 57 | 例：`0` `1799028020000` `1799028028000`（不同值 20）；范围 0–1799046157992 |  |
+| <a id="u-b630ad6c44"></a>`$[].farm.plots[].issue` | null×52 string×5 | 57 | `杂草`×1 `害虫`×3 `缺水`×1 |  |
+| <a id="u-45965b9daa"></a>`$[].farm.plots[].pending` | null×55 string×2 | 57 | `杂草`×2 |  |
+| <a id="u-3e2a856b17"></a>`$[].farm.plots[].issueAt` | number | 57 | `0`×55 `1799028031500`×2 |  |
+| <a id="u-d11649838a"></a>`$[].farm.plots[].stoppedAt` | number | 57 | `0`×52 `1799028007000`×1 `1799045990014`×1 `1799046088562`×1 `1799045989591`×1 `1799045989677`×1 |  |
+| <a id="u-7d487b4bc4"></a>`$[].farm.plots[].fertilized` | boolean | 57 | `false`×53 `true`×4 |  |
+| <a id="u-014517a2a3"></a>`$[].farm.plots[].visitors` | array | 57 | 长度 0–2（共 4 项） |  |
+| <a id="u-f01495659a"></a>`$[].farm.plots[].blessingPct` | number | 57 | `0`×56 `10`×1 |  |
+| <a id="u-a56d7ec0d0"></a>`$[].farm.inventory` | object | 6 | 6–13 个键 |  |
+| <a id="u-8ea330d064"></a>`$[].farm.inventory.nuomi` | number | 6 | `2`×2 `3.8`×1 `2.2`×1 `193`×1 `175`×1 |  |
+| <a id="u-0141aa3366"></a>`$[].farm.inventory.tomato` | number | 6 | `2`×3 `2.2`×1 `20`×1 `83`×1 |  |
+| <a id="u-8db3f73c37"></a>`$[].farm.inventory.corn` | number | 6 | `1`×2 `6`×2 `70`×1 `88`×1 |  |
+| <a id="u-8cb6de1ad3"></a>`$[].farm.inventory.milk` | number | 6 | `1`×4 `10`×1 `12`×1 |  |
+| <a id="u-5059f6bee0"></a>`$[].farm.inventory.egg` | number | 6 | `2`×4 `5`×1 `44`×1 |  |
+| <a id="u-290ed73e3f"></a>`$[].farm.inventory.scale` | number | 6 | `2`×4 `40`×1 `29`×1 |  |
+| <a id="u-9ed56a6903"></a>`$[].farm.pens` | array | 6 | 长度 4（共 24 项） |  |
+| <a id="u-4d131cb65f"></a>`$[].farm.pens[]` | object | 24 | 5 个键 |  |
+| <a id="u-4fb2d00f68"></a>`$[].farm.pens[].id` | number | 24 | `1`×6 `2`×6 `3`×6 `4`×6 |  |
+| <a id="u-02f762e78a"></a>`$[].farm.pens[].animalId` | null×8 string×16 | 24 | `hen`×5 `cow`×7 `sheep`×2 `bee`×2 |  |
+| <a id="u-86a92f3671"></a>`$[].farm.pens[].state` | string | 24 | `empty`×8 `ready`×2 `producing`×3 `hungry`×11 |  |
+| <a id="u-bffb289f7c"></a>`$[].farm.pens[].readyAt` | number | 24 | `0`×19 `1799028028000`×2 `1799028055000`×2 `1799046086421`×1 |  |
+| <a id="u-65b0b851a3"></a>`$[].farm.pens[].clean` | number | 24 | `100`×24 |  |
+| <a id="u-ae268d9e37"></a>`$[].farm.ponds` | array | 6 | 长度 3（共 18 项） |  |
+| <a id="u-047c94a2d0"></a>`$[].farm.ponds[]` | object | 18 | 8 个键 |  |
+| <a id="u-45b7357693"></a>`$[].farm.ponds[].id` | number | 18 | `1`×6 `2`×6 `3`×6 |  |
+| <a id="u-cfaf163007"></a>`$[].farm.ponds[].speciesId` | null×13 string×5 | 18 | `carp`×3 `koi`×2 |  |
+| <a id="u-a783ebe4de"></a>`$[].farm.ponds[].state` | string | 18 | `empty`×13 `growing`×4 `ready`×1 |  |
+| <a id="u-a88be37924"></a>`$[].farm.ponds[].readyAt` | number | 18 | `0`×13 `1799028050000`×2 `1799028057600`×2 `1799046028512`×1 |  |
+| <a id="u-e7261a15c2"></a>`$[].farm.ponds[].stockedAt` | number | 18 | `0`×13 `1799028000000`×4 `1799045978512`×1 |  |
+| <a id="u-4575ea4268"></a>`$[].farm.ponds[].quality` | number | 18 | `90`×13 `89`×4 `86`×1 |  |
+| <a id="u-0ebff9e584"></a>`$[].farm.ponds[].fed` | boolean | 18 | `false`×16 `true`×2 |  |
+| <a id="u-3ec8d97156"></a>`$[].farm.ponds[].lastWaterAt` | number | 18 | `0`×13 `1799028025000`×4 `1799046078512`×1 |  |
+| <a id="u-7e49d416bf"></a>`$[].farm.daily` | object | 6 | 6 个键 |  |
+| <a id="u-dc94e0e5c1"></a>`$[].farm.daily.key` | string | 6 | `2027-01-04`×6 |  |
+| <a id="u-c8568d8f4c"></a>`$[].farm.daily.crop` | number | 6 | `0`×3 `1`×1 `619`×1 `632`×1 |  |
+| <a id="u-640cff986e"></a>`$[].farm.daily.ranch` | number | 6 | `0`×4 `67`×1 `64`×1 |  |
+| <a id="u-08bf139896"></a>`$[].farm.daily.pond` | number | 6 | `0`×4 `24`×1 `35`×1 |  |
+| <a id="u-3f95b041a3"></a>`$[].farm.daily.inn` | number | 6 | `0`×4 `51`×1 `47`×1 |  |
+| <a id="u-8e1e5caabf"></a>`$[].farm.daily.claimed` | boolean | 6 | `false`×4 `true`×2 |  |
+| <a id="u-8339788cfa"></a>`$[].farm.orders` | array | 6 | 长度 3（共 18 项） |  |
+| <a id="u-2b15f2813e"></a>`$[].farm.orders[]` | object | 18 | 11 个键 |  |
+| <a id="u-dd49d6f0db"></a>`$[].farm.orders[].slot` | number | 18 | `0`×6 `1`×6 `2`×6 |  |
+| <a id="u-6e022dc87e"></a>`$[].farm.orders[].customerId` | string | 18 | `yifeng`×6 `peilika`×6 `laiwanting`×6 |  |
+| <a id="u-02fdf59096"></a>`$[].farm.orders[].dishId` | string | 18 | `nuomilianggao`×4 `fanqiechaodan`×5 `xiangjianlinrou`×4 `tangzifanqie`×1 `hongjiaotudou`×1 `zhenzhulianggao`×1 `nuomituanzi`×1 `linroushuijiao`×1 |  |
+| <a id="u-104a1607a9"></a>`$[].farm.orders[].phase` | string | 18 | `waiting`×17 `leaving`×1 |  |
+| <a id="u-784ac5c0e3"></a>`$[].farm.orders[].arrivedAt` | number | 18 | `1799028000000`×12 `1799046115539`×1 `1799046089776`×1 `1799046134189`×1 `1799046073291`×1 `1799046064317`×1 `1799046011140`×1 |  |
+| <a id="u-c8578eab56"></a>`$[].farm.orders[].patienceMs` | number | 18 | `52000`×4 `44000`×4 `58000`×4 `60000`×5 `115000`×1 |  |
+| <a id="u-3aabb9a43a"></a>`$[].farm.orders[].patienceEnd` | number | 18 | `1799028052000`×4 `1799028044000`×4 `1799028058000`×4 `1799046175539`×1 `1799046149776`×1 `1799046194189`×1 `1799046133291`×1 `1799046124317`×1 `1799046126140`×1 |  |
+| <a id="u-cb574190c4"></a>`$[].farm.orders[].eatEnd` | number | 18 | `0`×18 |  |
+| <a id="u-053901a280"></a>`$[].farm.orders[].nextAt` | number | 18 | `0`×17 `1799046136989`×1 |  |
+| <a id="u-1ecfb14326"></a>`$[].farm.orders[].usedBuy` | boolean | 18 | `false`×18 |  |
+| <a id="u-fc36c9b8b1"></a>`$[].farm.orders[].reward` | number | 18 | `0`×18 |  |
+| <a id="u-074c8c0074"></a>`$[].farm.inbox` | array | 6 | 长度 0–1（共 2 项） |  |
+| <a id="u-8dd1d2dcaf"></a>`$[].farm.lastSeen` | number | 6 | `1799028000000`×2 `1799028030000`×2 `1799046134189`×1 `1799046080951`×1 |  |
+| <a id="u-41ec85c4fd"></a>`$[].farm.plots[].visitors[]` | object | 4 | 4 个键 |  |
+| <a id="u-906a278e9d"></a>`$[].farm.plots[].visitors[].player` | string | 4 | `RI-FRIEND0001`×3 `RI-FRIEND0002`×1 |  |
+| <a id="u-f8adebd254"></a>`$[].farm.plots[].visitors[].label` | string | 4 | `来客`×3 `来客二`×1 |  |
+| <a id="u-f09c0c6098"></a>`$[].farm.plots[].visitors[].pct` | number | 4 | `5`×2 `10`×2 |  |
+| <a id="u-9e0614138c"></a>`$[].farm.plots[].visitors[].at` | number | 4 | `1799028030000`×4 |  |
+| <a id="u-491996120d"></a>`$[].farm.inbox[]` | object | 2 | 9 个键 |  |
+| <a id="u-dff6fa1279"></a>`$[].farm.inbox[].id` | string | 2 | `a`×2 |  |
+| <a id="u-6617e2cbd2"></a>`$[].farm.inbox[].from` | string | 2 | `RI-FRIEND0001`×2 |  |
+| <a id="u-a291ff786e"></a>`$[].farm.inbox[].fromLabel` | string | 2 | `来客`×2 |  |
+| <a id="u-bed47371d2"></a>`$[].farm.inbox[].fieldNo` | number | 2 | `1`×2 |  |
+| <a id="u-5b0635e559"></a>`$[].farm.inbox[].crop` | string | 2 | `nuomi`×2 |  |
+| <a id="u-535b277fca"></a>`$[].farm.inbox[].pct` | number | 2 | `7`×2 |  |
+| <a id="u-a75c62e2c0"></a>`$[].farm.inbox[].amount` | number | 2 | `0.14`×2 |  |
+| <a id="u-f356f99f30"></a>`$[].farm.inbox[].at` | number | 2 | `1799028030000`×2 |  |
+| <a id="u-3f3319f7b1"></a>`$[].farm.inbox[].read` | boolean | 2 | `false`×2 |  |
+| <a id="u-479f730bd4"></a>`$[].farm.inventory.gourd` | number | 2 | `142`×1 `145`×1 |  |
+| <a id="u-345424c852"></a>`$[].farm.inventory.cane` | number | 2 | `109`×1 `107`×1 |  |
+| <a id="u-fdfdfe63a2"></a>`$[].farm.inventory.potato` | number | 2 | `93`×1 `52`×1 |  |
+| <a id="u-9552d16c84"></a>`$[].farm.inventory.chili` | number | 2 | `58`×1 `0`×1 |  |
+| <a id="u-da66c7553f"></a>`$[].farm.inventory.rice` | number | 2 | `49`×1 `0`×1 |  |
+| <a id="u-b1bf6a157d"></a>`$[].farm.inventory.ginseng` | number | 2 | `67`×1 `38`×1 |  |
+| <a id="u-7ce1ad1c90"></a>`$[].farm.inventory.pearl` | number | 2 | `0`×1 `1`×1 |  |
+| <a id="u-438e71aa6f"></a>`$[].farm.period` | number | 1 | `1798120200`×1 |  |
+| <a id="u-f3906f0959"></a>`$[].farm.next_at` | number | 1 | `1798120800`×1 |  |
+| <a id="u-a79a66145a"></a>`$[].farm.step` | number | 1 | `600`×1 |  |
+| <a id="u-aed6be8681"></a>`$[].farm.grow_sec` | number | 1 | `7200`×1 |  |
+| <a id="u-121a68b846"></a>`$[].farm.hold_cooldown` | number | 1 | `600`×1 |  |
+| <a id="u-6a6aa828e3"></a>`$[].farm.sow_types` | number | 1 | `7`×1 |  |
+| <a id="u-ff5a4faaa5"></a>`$[].farm.closed` | boolean | 1 | `false`×1 |  |
+| <a id="u-62a0f03c5e"></a>`$[].farm.market_open` | boolean | 1 | `true`×1 |  |
+| <a id="u-e1bc605cdb"></a>`$[].farm.reopen_at` | null | 1 |  |  |
+| <a id="u-2d53ad5d38"></a>`$[].farm.closes_at` | null | 1 |  |  |
+| <a id="u-74fda883ed"></a>`$[].farm.period_times` | array | 1 | 长度 12 |  |
+| <a id="u-2157211ee8"></a>`$[].farm.period_times[]` | number | 12 | `1798113600`×1 `1798114200`×1 `1798114800`×1 `1798115400`×1 `1798116000`×1 `1798116600`×1 `1798117200`×1 `1798117800`×1 `1798118400`×1 `1798119000`×1 `1798119600`×1 `1798120200`×1 |  |
+| <a id="u-c8c33d920c"></a>`$[].farm.period_times36` | array | 1 | 长度 36 |  |
+| <a id="u-bd624b0df1"></a>`$[].farm.period_times36[]` | number | 36 | 例：`1798099200` `1798099800` `1798100400`（不同值 36）；范围 1798099200–1798120200 |  |
+| <a id="u-c1421088a9"></a>`$[].farm.event` | object | 1 | 7 个键 |  |
+| <a id="u-cd7237ebad"></a>`$[].farm.event.code` | string | 1 | `furnace_duel`×1 |  |
+| <a id="u-d0057b8521"></a>`$[].farm.event.tag` | string | 1 | `本期观察`×1 |  |
+| <a id="u-781791617b"></a>`$[].farm.event.tone` | string | 1 | `hot`×1 |  |
+| <a id="u-d115a5bb8c"></a>`$[].farm.event.title` | string | 1 | `年泡泡 · 望泡泡`×1 |  |
+| <a id="u-b531260d05"></a>`$[].farm.event.desc` | string | 1 | `本期关注品种，报价按常规规则变化。`×1 |  |
+| <a id="u-bc996991b0"></a>`$[].farm.event.crops` | array | 1 | 长度 2 |  |
+| <a id="u-ba4f3d39c6"></a>`$[].farm.event.crops[]` | number | 2 | `0`×1 `6`×1 |  |
+| <a id="u-186a48a42d"></a>`$[].farm.event.tight_spread` | boolean | 1 | `false`×1 |  |
+| <a id="u-118b41a8c1"></a>`$[].farm.recent_majors` | array | 1 | 长度 1 |  |
+| <a id="u-7de766dff6"></a>`$[].farm.recent_majors[]` | object | 1 | 6 个键 |  |
+| <a id="u-8e59f0f1cd"></a>`$[].farm.recent_majors[].period` | number | 1 | `1797750000`×1 |  |
+| <a id="u-859c5d786b"></a>`$[].farm.recent_majors[].code` | string | 1 | `rally_sui_harvest`×1 |  |
+| <a id="u-36ade0e38f"></a>`$[].farm.recent_majors[].kind` | string | 1 | `rally`×1 |  |
+| <a id="u-e00398d0e9"></a>`$[].farm.recent_majors[].tag` | string | 1 | `特大利好 · 期货沸腾`×1 |  |
+| <a id="u-df825e91da"></a>`$[].farm.recent_majors[].title` | string | 1 | `大荒岁兽丰年大典 · 龙泡泡期货全线大涨`×1 |  |
+| <a id="u-0ad38a4947"></a>`$[].farm.recent_majors[].crops` | array | 1 | 长度 5 |  |
+| <a id="u-b09ba92a9c"></a>`$[].farm.recent_majors[].crops[]` | number | 5 | `0`×1 `1`×1 `2`×1 `3`×1 `5`×1 |  |
+| <a id="u-34f158d651"></a>`$[].farm.news_feed` | array | 1 | 长度 10 |  |
+| <a id="u-f195ea421c"></a>`$[].farm.news_feed[]` | object | 10 | 5–7 个键 |  |
+| <a id="u-77cd32504a"></a>`$[].farm.news_feed[].period` | number | 10 | `1798120200`×1 `1798119600`×1 `1798119000`×1 `1798118400`×1 `1798117800`×1 `1798117200`×1 `1798116600`×1 `1798116000`×1 `1798115400`×1 `1798114800`×1 |  |
+| <a id="u-1a5f2f0a0f"></a>`$[].farm.news_feed[].tag` | string | 10 | `动态`×3 `快讯`×1 `突发利空 · 获利回吐`×1 `研报`×1 `小幅利好 · 期货`×2 `小幅利空 · 期货`×1 `突发利空 · 虫害预警`×1 |  |
+| <a id="u-731821f402"></a>`$[].farm.news_feed[].text` | string | 10 | `望轻摇折扇点评大盘：世人只看眼前一子，不顾十步之外强平线`×1 `黍泡泡继续在 280 至 360 券间慢步耕耘，稳健度全场独一档`×1 `大荒炉火系期货大户集中平仓，年泡泡与余泡泡快速杀跌`×1 `无胄盟被传暗中分析酒馆胜率榜，官方对此未作任何回应`×1 `分析师指出喀兰常规振幅全场最低，适合作为压舱石底仓`×1 `某玩家在资金池借满万币冲杠杆，旁边围观群众齐刷刷捏把汗`×1 `大荒早市年泡泡精品货源偏紧，现货报价小幅上调`×1 `文创展销热度回落，夕泡泡期货温和回调`×1 `大荒局部田块突发虫害防治加码，黍泡泡罕见回调`×1 `大荒南区商队集中补货，年/夕/令泡泡小幅飘红`×1 |  |
+| <a id="u-42c923fb4d"></a>`$[].farm.news_feed[].tone` | string | 10 | `daily`×5 `swan`×2 `mild_up`×2 `mild_down`×1 |  |
+| <a id="u-00271978ad"></a>`$[].farm.news_feed[].crops` | array | 10 | 长度 1–3（共 16 项） |  |
+| <a id="u-5e38bd84c1"></a>`$[].farm.news_feed[].crops[]` | number | 16 | `6`×1 `4`×2 `0`×4 `5`×2 `3`×1 `13`×1 `9`×1 `14`×1 `1`×2 `2`×1 |  |
+| <a id="u-2c6e36dd5e"></a>`$[].farm.news_feed[].tier` | string | 5 | `breaking`×2 `mild`×3 |  |
+| <a id="u-66c2bad9fb"></a>`$[].farm.news_feed[].kind` | string | 5 | `down`×3 `up`×2 |  |
+| <a id="u-cad189c092"></a>`$[].farm.macro_pulse` | object | 1 | 3 个键 |  |
+| <a id="u-08ce0f0267"></a>`$[].farm.macro_pulse.shop` | number | 1 | `10`×1 |  |
+| <a id="u-ea33725bd8"></a>`$[].farm.macro_pulse.energy` | number | 1 | `0`×1 |  |
+| <a id="u-d9e2f2cfad"></a>`$[].farm.macro_pulse.arena` | number | 1 | `0`×1 |  |
+| <a id="u-a762fe3dcd"></a>`$[].farm.prices` | array | 1 | 长度 15 |  |
+| <a id="u-60c20425c5"></a>`$[].farm.prices[]` | object | 15 | 38 个键 |  |
+| <a id="u-d6bb1cb3a5"></a>`$[].farm.prices[].type` | number | 15 | 例：`0` `1` `2`（不同值 15）；范围 0–14 |  |
+| <a id="u-4a55c4936c"></a>`$[].farm.prices[].code` | string | 15 | 例：`NM-01` `NM-02` `NM-03`（不同值 15） |  |
+| <a id="u-d7719955c2"></a>`$[].farm.prices[].category` | string | 15 | `futures`×7 `equity`×7 `index`×1 |  |
+| <a id="u-35ebc37d41"></a>`$[].farm.prices[].buy` | number | 15 | 例：`277` `392` `262`（不同值 14）；范围 73–1442 |  |
+| <a id="u-463250cad9"></a>`$[].farm.prices[].sell` | number | 15 | 例：`275` `391` `261`（不同值 14）；范围 72–1439 |  |
+| <a id="u-23d9d6ac1b"></a>`$[].farm.prices[].mark_price` | number | 15 | 例：`275` `392` `262`（不同值 15）；范围 72–1439 |  |
+| <a id="u-1e147cb4f9"></a>`$[].farm.prices[].anchor_price` | number | 15 | 例：`275` `392` `262`（不同值 15）；范围 72–1439 |  |
+| <a id="u-5a87e64032"></a>`$[].farm.prices[].anchor_series` | array | 15 | 长度 145（共 2175 项） |  |
+| <a id="u-fd54ea840e"></a>`$[].farm.prices[].anchor_series[]` | number | 2175 | 例：`279` `277` `265`（不同值 >40）；范围 62–1945 |  |
+| <a id="u-904b4da166"></a>`$[].farm.prices[].anchor_end` | number | 15 | `1798120200`×15 |  |
+| <a id="u-95d3347c40"></a>`$[].farm.prices[].twap_price` | number | 15 | 例：`290` `397` `259`（不同值 15）；范围 74–1443 |  |
+| <a id="u-b079cf54de"></a>`$[].farm.prices[].seed` | number | 15 | `0`×15 |  |
+| <a id="u-5681be7153"></a>`$[].farm.prices[].spread` | number | 15 | `2`×2 `1`×12 `3`×1 |  |
+| <a id="u-d5488310d9"></a>`$[].farm.prices[].history` | array | 15 | 长度 12（共 180 项） |  |
+| <a id="u-75b653f46c"></a>`$[].farm.prices[].history[]` | number | 180 | 例：`257` `263` `287`（不同值 >40）；范围 67–1586 |  |
+| <a id="u-ec48e19768"></a>`$[].farm.prices[].history36` | array | 15 | 长度 36（共 540 项） |  |
+| <a id="u-393ddf22fb"></a>`$[].farm.prices[].history36[]` | number | 540 | 例：`231` `237` `239`（不同值 >40）；范围 67–1762 |  |
+| <a id="u-de6da0e061"></a>`$[].farm.prices[].flow_hist36` | array | 15 | 长度 36（共 540 项） |  |
+| <a id="u-4a125ee7bd"></a>`$[].farm.prices[].flow_hist36[]` | number | 540 | 例：`0` `394` `-27004243`（不同值 >40）；范围 -40653111–4902086 |  |
+| <a id="u-8a53bf282a"></a>`$[].farm.prices[].day_open` | number | 15 | 例：`231` `321` `291`（不同值 15）；范围 78–1224 |  |
+| <a id="u-6b4a8816eb"></a>`$[].farm.prices[].day_chg_pct` | number | 15 | 例：`19` `21.8` `-10.3`（不同值 15）；范围 -35.9–38.5 |  |
+| <a id="u-26e2942c95"></a>`$[].farm.prices[].limit_state` | string | 15 | ``×15 |  |
+| <a id="u-f725b96d83"></a>`$[].farm.prices[].flow_buy` | number | 15 | `0`×12 `289854964`×1 `11206`×1 `322`×1 |  |
+| <a id="u-2eb7c15330"></a>`$[].farm.prices[].flow_sell` | number | 15 | `0`×14 `523256715`×1 |  |
+| <a id="u-099213aa91"></a>`$[].farm.prices[].flow_eff_net` | number | 15 | `0`×13 `-17182`×1 `11231`×1 |  |
+| <a id="u-ff6d8e4810"></a>`$[].farm.prices[].flow_prev_net` | number | 15 | `0`×11 `1928`×1 `760`×1 `3504`×1 `129360`×1 |  |
+| <a id="u-78d2e3e649"></a>`$[].farm.prices[].flow_est_bps` | number | 15 | `0`×12 `-600`×1 `600`×1 `1`×1 |  |
+| <a id="u-cd3a64c072"></a>`$[].farm.prices[].mark_flow_est_bps` | number | 15 | `0`×13 `-2`×1 `1`×1 |  |
+| <a id="u-237b1b6abd"></a>`$[].farm.prices[].flow_prev_bps` | number | 15 | `0`×13 `13`×1 `1`×1 |  |
+| <a id="u-53c16ab62f"></a>`$[].farm.prices[].flow_max_bps` | number | 15 | `600`×15 |  |
+| <a id="u-286416caa1"></a>`$[].farm.prices[].catalyst_bps` | number | 15 | `0`×15 |  |
+| <a id="u-0c011dd224"></a>`$[].farm.prices[].flow_depth` | number | 15 | `4500000`×6 `5000000`×1 `8000000`×1 `3500000`×1 `7000000`×2 `6000000`×2 `5500000`×1 `12000000`×1 |  |
+| <a id="u-edeee92cd1"></a>`$[].farm.prices[].slip_free_pct` | number | 15 | `0.6`×15 |  |
+| <a id="u-046082c7f5"></a>`$[].farm.prices[].slip_slope` | number | 15 | `760`×15 |  |
+| <a id="u-e907f9e78d"></a>`$[].farm.prices[].slip_cap` | number | 15 | `350`×15 |  |
+| <a id="u-be9ee1893a"></a>`$[].farm.prices[].ma5` | number | 15 | 例：`299.4` `402.8` `253.8`（不同值 14）；范围 73.6–1440.6 |  |
+| <a id="u-ec3e0d7519"></a>`$[].farm.prices[].ma12` | number | 15 | 例：`292.1` `404.2` `250.3`（不同值 15）；范围 71.7–1472.8 |  |
+| <a id="u-5fc7ed2390"></a>`$[].farm.prices[].pos_pct` | number | 15 | `48`×1 `54`×2 `81`×1 `0`×6 `5`×1 `38`×1 `4`×1 `100`×1 `96`×1 |  |
+| <a id="u-828bbb1203"></a>`$[].farm.prices[].streak` | number | 15 | `-4`×2 `-3`×2 `4`×1 `-1`×4 `-5`×1 `-2`×3 `1`×2 |  |
+| <a id="u-2d413fb781"></a>`$[].farm.prices[].trend_label` | string | 15 | `震荡偏弱`×4 `空头波段回调`×1 `多头波段拉升`×1 `超跌筑底 · 看企稳`×5 `窄幅横盘蓄势`×2 `震荡偏强`×2 |  |
+| <a id="u-9f0f2a56fc"></a>`$[].farm.prices[].trend_tone` | string | 15 | `down`×5 `up`×3 `mint`×5 `flat`×2 |  |
+| <a id="u-ab3c2fc0da"></a>`$[].farm.prices[].reasons` | array | 15 | 长度 1–3（共 28 项） |  |
+| <a id="u-bc21f7a699"></a>`$[].farm.prices[].reasons[]` | string | 28 | 例：`连跌 4 期，短线卖压释放中` `本期盘面催化：本期观察` `连跌 3 期，短线卖压释放中`（不同值 19） |  |
+| <a id="u-85207101c5"></a>`$[].farm.tickets` | number | 1 | `0`×1 |  |
+| <a id="u-c8dbe0b39a"></a>`$[].farm.remainder` | number | 1 | `0`×1 |  |
+| <a id="u-7704ade0ef"></a>`$[].farm.stock` | array | 1 | 长度 15 |  |
+| <a id="u-4ace6ee4e9"></a>`$[].farm.stock[]` | number | 15 | `0`×15 |  |
+| <a id="u-50fac014ab"></a>`$[].farm.limits` | object | 1 | 5 个键 |  |
+| <a id="u-2df7eb17fc"></a>`$[].farm.limits.open` | array | 1 | 长度 0 |  |
+| <a id="u-4203558534"></a>`$[].farm.limits.recent` | array | 1 | 长度 0 |  |
+| <a id="u-1cc6250e36"></a>`$[].farm.limits.reserved_tickets` | number | 1 | `0`×1 |  |
+| <a id="u-b43cdc9a8f"></a>`$[].farm.limits.reserved_qty` | array | 1 | 长度 15 |  |
+| <a id="u-807e080fca"></a>`$[].farm.limits.reserved_qty[]` | number | 15 | `0`×15 |  |
+| <a id="u-1d51cd05d9"></a>`$[].farm.limits.max_open` | number | 1 | `30`×1 |  |
+| <a id="u-77deae4dca"></a>`$[].farm.sellable` | array | 1 | 长度 15 |  |
+| <a id="u-0f2e967e74"></a>`$[].farm.sellable[]` | number | 15 | `0`×15 |  |
+| <a id="u-4d9759be6a"></a>`$[].farm.unlock_at` | array | 1 | 长度 15 |  |
+| <a id="u-5de580c153"></a>`$[].farm.unlock_at[]` | number | 15 | `0`×15 |  |
+| <a id="u-01d26ef905"></a>`$[].farm.available_tickets` | number | 1 | `0`×1 |  |
+| <a id="u-680792529a"></a>`$[].farm.basis` | array | 1 | 长度 15 |  |
+| <a id="u-7cdd2349aa"></a>`$[].farm.basis[]` | number | 15 | `0`×15 |  |
+| <a id="u-f6e96ab748"></a>`$[].farm.bought` | number | 1 | `0`×1 |  |
+| <a id="u-0fe02a73a7"></a>`$[].farm.sown` | number | 1 | `0`×1 |  |
+| <a id="u-1a9724ee7e"></a>`$[].farm.free_seed` | boolean | 1 | `true`×1 |  |
+| <a id="u-9928767d70"></a>`$[].farm.converted` | number | 1 | `0`×1 |  |
+| <a id="u-0d76691b06"></a>`$[].farm.exchanged` | number | 1 | `0`×1 |  |
+| <a id="u-b518eb668c"></a>`$[].farm.limit` | number | 1 | `0`×1 |  |
+| <a id="u-2ff3f0b2fc"></a>`$[].farm.dividends` | array | 1 | 长度 0 |  |
+| <a id="u-82aa066ff0"></a>`$[].farm.karlan_div_hr` | number | 1 | `2`×1 |  |
+| <a id="u-36536afe9d"></a>`$[].farm.shareholders` | array | 1 | 长度 15 |  |
+| <a id="u-d98897cce1"></a>`$[].farm.shareholders[]` | object | 15 | 2 个键 |  |
+| <a id="u-baa65a92fa"></a>`$[].farm.shareholders[].total_qty` | number | 15 | 例：`13856530` `9300` `49935`（不同值 15）；范围 605–32835251 |  |
+| <a id="u-7a47b5d119"></a>`$[].farm.shareholders[].top` | array | 15 | 长度 3（共 45 项） |  |
+| <a id="u-6718ae29f6"></a>`$[].farm.shareholders[].top[]` | object | 45 | 7 个键 |  |
+| <a id="u-bbee2913ac"></a>`$[].farm.shareholders[].top[].rank` | number | 45 | `1`×15 `2`×15 `3`×15 |  |
+| <a id="u-8691c85399"></a>`$[].farm.shareholders[].top[].title` | string | 45 | `头号大仓`×7 `二号大仓`×7 `三号大仓`×7 `董事长`×7 `副董事长`×7 `核心股东`×7 `头号基民`×1 `二号基民`×1 `三号基民`×1 |  |
+| <a id="u-2a6206b341"></a>`$[].farm.shareholders[].top[].player` | string | 45 | 例：`RI-CBE3522B58` `RI-E11F7D99BE` `RI-89F6C38A4F`（不同值 33） |  |
+| <a id="u-84d170eaa5"></a>`$[].farm.shareholders[].top[].name` | string | 45 | 例：`宫之辉 不是给` `清` `能天使老公`（不同值 33） |  |
+| <a id="u-8929041294"></a>`$[].farm.shareholders[].top[].qty` | number | 45 | 例：`12262226` `1329566` `112287`（不同值 >40）；范围 100–16668358 |  |
+| <a id="u-6f49779f32"></a>`$[].farm.shareholders[].top[].pct` | number | 45 | 例：`88.5` `9.6` `0.8`（不同值 40）；范围 0–97.4 |  |
+| <a id="u-721195d1d5"></a>`$[].farm.shareholders[].top[].is_me` | boolean | 45 | `false`×45 |  |
 
 ### `test/market-engine.test.mjs` <a id="f-ee7c61ab26"></a>
 
@@ -1003,4 +1327,114 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 |---|---|---|---|---|
 | <a id="u-b145cf7dfa"></a>L2–10 | 函数 | `seeded(seed)` | 按整数种子创建 mulberry32 伪随机数函数，结果可复现。 | ← [`test('单跳不超过上限，加最高手续费仍小于维持保证金率')`](#u-0612311aff) [`test('同样的历史下，涨和跌严格对称（期望为 0）')`](#u-a9f855ed02) [`test('死扛到强平也不会穿仓')`](#u-4aa30a2cf7) [`test('散户一边倒时诱多诱空的比例会偏，但跟着买和反着买都没有正期望')`](#u-ca3fff55f9) [`test('财报夜每天两场，按北京时间 12:30 和 20:30 开始')`](#u-0a0ea21423) |
 | <a id="u-b125b4b76e"></a>L4–9 | 回调 | ↳ `(returned fn)()` | 推进内部状态并返回下一个 [0, 1) 伪随机数。 |  |
+
+### `test/upgrade.test.mjs` <a id="f-6c48c7e7e7"></a>
+
+> 旧数据库升级、定时清理和停服的测试，用临时数据库和真正的服务端进程。`npm test` 运行。
+
+- 类型 js · 84 行 · 4,864 字节 · blob `04987a5d96` · 解析：acorn (module) · 索引单元 33
+- 引用：[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/server.js`](02-backend.md#f-75230ab44c)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-052a4a1613"></a>L4 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-913b3ef452"></a>L5 | `node:child_process` | `spawn` | 外部模块 |
+| <a id="u-373377c187"></a>L6 | `node:events` | `once` | 外部模块 |
+| <a id="u-2f4d68bed3"></a>L7 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-4eb97f934d"></a>L8 | `node:os` | `os` | 外部模块 |
+| <a id="u-42f3e9e303"></a>L9 | `node:path` | `path` | 外部模块 |
+| <a id="u-d2bfb820a4"></a>L10 | `node:test` | `after, test` | 外部模块 |
+| <a id="u-9a8d226224"></a>L11 | `better-sqlite3` | `Database` | 外部模块 |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-7feff59165"></a>L13 | const | `dir` | 本次测试的临时目录。 |  |
+| <a id="u-7984aa7892"></a>L14 | const | `file` | 临时数据库文件。 |  |
+| <a id="u-f4cd99b962"></a>L15 | 语句 | `process.env.ARK_DB_PATH =` | 在导入后端模块前把数据库指向临时文件，避免碰到真实存档。 |  |
+| <a id="u-7482444a90"></a>L16 | const | `schema` | 建表脚本的内容。 |  |
+| <a id="u-89d85aa153"></a>L19 | const | `old` | 直接打开的临时数据库，用来造一份升级前的数据。 |  |
+| <a id="u-09157392b5"></a>L20 | 语句 | `old.exec(schema)` | 先按现在的脚本建表。 |  |
+| <a id="u-2f8b4d61c7"></a>L21 | 语句 | `old.exec('DROP TABLE friends; DROP TABLE friend_requests; DELETE FROM schema_mi…` | 删掉好友表和迁移记录，回到升级前的样子。 |  |
+| <a id="u-6871493dba"></a>L22 | 语句 | `for (… of ['RI-A', 'RI-B', 'RI-C', 'RI-D'])` | 插入四个玩家。 |  |
+| <a id="u-626882aaf5"></a>L23 | 语句 | `for (… of [['RI-B', 'RI-A'], ['RI-A', 'RI-B'], ['…)` | 插入一对互相关注和两条单向关注。 |  |
+| <a id="u-490042f28b"></a>L24 | 语句 | `old.close()` | 关掉造数据用的连接，之后由 `app/db.js` 打开并升级。 |  |
+| <a id="u-0921f71ce7"></a>L26 | const | `{ closeDb, query }` | 导入数据库模块，导入时就会执行升级。 |  |
+| <a id="u-2481d9776a"></a>L27 | const | `{ runMaintenance }` | 导入清理函数。 |  |
+| <a id="u-e5884989f6"></a>L29–32 | 语句 | `after(fn)` | 全部测试结束后关闭数据库并删除临时目录。 |  |
+| <a id="u-3122bf69d2"></a>L29–32 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2169e7076a"></a>L34–46 | 语句 | `test('互相关注变成好友，单向关注变成待处理的申请，只搬一次')` | 互相关注变成好友、单向关注变成待处理申请；删掉后再执行一次建表脚本，不会重新出现。 |  |
+| <a id="u-c949108ba6"></a>L34–46 | 回调 | ↳ `async test('互相关注变成好友，单向关注变成待处理的申请，只搬一次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-b0255d0fbe"></a>L48–64 | 语句 | `test('定时清理只清过期的登录、找回码和去重记录，不碰玩家')` | 只删过期会话、用过或过期的找回码和七天前的去重记录；没有任何账号时游客也都还在。 |  |
+| <a id="u-42893fd5b0"></a>L48–64 | 回调 | ↳ `async test('定时清理只清过期的登录、找回码和去重记录，不碰玩家') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-54aa619def"></a>L56 | 回调 | 　↳ `(await query('SELECT token_hash FROM sessions')).map(fn) ca…(row)` | （内联小回调） |  |
+| <a id="u-18587c7d3f"></a>L57 | 回调 | 　↳ `(await query('SELECT request_id FROM idempotency ORDER BY r…(row)` | （内联小回调） |  |
+| <a id="u-d499554a41"></a>L62 | 回调 | 　↳ `(await query('SELECT code_hash FROM recovery_codes')).map(f…(row)` | （内联小回调） |  |
+| <a id="u-e63cc96d90"></a>L67–84 | 语句 | `test('停服时关接口、停行情、关数据库，然后正常退出')` | 真正启动一次服务端并触发 `SIGTERM`：以 0 退出、没有报错，数据库的 WAL 文件已合并。 |  |
+| <a id="u-84369f5863"></a>L67–84 | 回调 | ↳ `async test('停服时关接口、停行情、关数据库，然后正常退出') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-998d70e31b"></a>L76 | 回调 | 　↳ `child.stdout.on('data') callback(text)` | （内联小回调） |  |
+| <a id="u-febf2f5129"></a>L77 | 回调 | 　↳ `child.stderr.on('data') callback(text)` | （内联小回调） |  |
+
+### `tools/sync-farm.mjs` <a id="f-d3c24d9802"></a>
+
+> 把农庄的规则引擎和数值表从服务端同步到网页端，并按深色样式生成浅色主题 `light.css`；加 `--check` 只检查。
+
+- 类型 js · 127 行 · 6,688 字节 · blob `22e493fe3a` · 解析：acorn (module) · 索引单元 46
+- 被引用：[`README.md`](#f-8ec9a00bfd)、[`public/_v024/minigames/pass/farm/css/light.css`](05-frontend-css.md#f-93d8930022)、[`test/farm-engine.test.mjs`](#f-03ffc72a11)
+- 引用：[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`public/_v024/minigames/pass/farm/css/base.css`](05-frontend-css.md#f-54cda42fda)、[`public/_v024/minigames/pass/farm/css/light.css`](05-frontend-css.md#f-93d8930022)、[`public/_v024/minigames/pass/farm/js/data.js`](03-frontend-js.md#f-3e5e698b92)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-f48bd53153"></a>L11 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-f2141ed359"></a>L12 | `node:path` | `path` | 外部模块 |
+| <a id="u-31925ff4b6"></a>L13 | `node:url` | `fileURLToPath` | 外部模块 |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-b54400ce3a"></a>L15 | const | `root` | 仓库根目录，由本文件的位置推出。 |  |
+| <a id="u-cade304b7a"></a>L16 | const | `engineDir` | 服务端引擎目录 `app/farm-engine/`。 |  |
+| <a id="u-21069f48f2"></a>L17 | const | `farmDir` | 网页端农庄目录 `pass/farm/`。 |  |
+| <a id="u-72eed75678"></a>L18 | const | `cssDir` | 网页端农庄的样式目录。 |  |
+| <a id="u-e40bb96dec"></a>L19 | 函数 | `read(file)` | 读文件并统一成 LF 换行。 | ← [`dataJs`](#u-a41f48180a) [`lightCss`](#u-9bbcacc612) [`targets`](#u-731d6df7ea) [`stale`](#u-669a8aa216) |
+| <a id="u-1caf7a731a"></a>L21 | 注释 | `---------- 数值表 ----------` |  |  |
+| <a id="u-a41f48180a"></a>L23–28 | 函数 | `dataJs(old)` | 把 `data/farm-catalog.json` 填进 `data.js` 的 `DATA` 那一段，其余代码不动。 | → [`read`](#u-e40bb96dec)<br>← [`targets`](#u-731d6df7ea) |
+| <a id="u-de20823099"></a>L30 | 注释 | `---------- 浅色主题 ----------` |  |  |
+| <a id="u-1207ac403a"></a>L33 | const | `KEEP_DARK` | 浅色主题里不翻颜色的选择器：夜景插画和上面的字、图标、印章。 |  |
+| <a id="u-cddeca207e"></a>L34 | const | `DARK_SCENES` | 两块夜景所在的容器，浅色主题下把颜色变量重设回深色值。 |  |
+| <a id="u-55c6b8c2d9"></a>L36 | const | `CLEARS` | 匹配去掉底色、边框或阴影的声明，这些没有颜色也要写进浅色样式。 |  |
+| <a id="u-22a831e01f"></a>L37 | const | `COLOR` | 匹配十六进制和 `rgb`/`rgba` 颜色。 |  |
+| <a id="u-88c62f8063"></a>L39–47 | 函数 | `parseColor(text)` | 把颜色文字解析成红绿蓝和不透明度。 | ← [`lightValue`](#u-a2bebc9160) |
+| <a id="u-fb6ce9ec56"></a>L41 | 回调 | ↳ `[...text.slice(1)].map(fn) callback(c)` | （内联小回调） |  |
+| <a id="u-ef5309fa9d"></a>L42 | 回调 | ↳ `hex.match(/../g).map(fn) callback(part)` | （内联小回调） |  |
+| <a id="u-446187829f"></a>L48 | 函数 | `printColor([r, g, b], a)` | 把颜色写回文字，不透明时用十六进制。 | ← [`lightValue`](#u-a2bebc9160) |
+| <a id="u-4211fb32b8"></a>L48 | 回调 | ↳ `[r, g, b].map(fn) callback(n)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-82819f7abb"></a>L51–61 | 函数 | `flip([r, g, b])` | 保持色相、把明暗翻过来：深底变浅底、浅字变深字，浅底的饱和度压得更低。 | ← [`lightValue`](#u-a2bebc9160) |
+| <a id="u-958a882632"></a>L60 | 回调 | ↳ `[r, g, b].map(fn) callback(n)` | （内联小回调） |  |
+| <a id="u-a2bebc9160"></a>L63–70 | 函数 | `lightValue(property, value)` | 把一条声明里的颜色换成浅色版；文字阴影减淡，黑色投影减轻，其他阴影和滤镜颜色不变。 | → [`parseColor`](#u-88c62f8063) [`printColor`](#u-446187829f) [`flip`](#u-82819f7abb)<br>← [`lightRules`](#u-27b3ee514d) |
+| <a id="u-5dad90b227"></a>L64–69 | 回调 | ↳ `value.replace(COLOR) callback(text)` | 逐个处理匹配到的颜色。 |  |
+| <a id="u-09da9fb26f"></a>L72–76 | 函数 | `lightSelector(selector)` | 给选择器加上 `html[data-theme="light"]` 前缀，`:root` 和 `html` 开头的直接合并。 | ← [`lightRules`](#u-27b3ee514d) |
+| <a id="u-984da05e60"></a>L72–76 | 回调 | ↳ `selector.split(',').map(fn) callback(part)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-27b3ee514d"></a>L79–104 | 函数 | `lightRules(css)` | 逐条读样式规则，挑出带颜色的声明写成浅色版；`@media` 照样套着，保留名单里的跳过。 | → [`lightValue`](#u-a2bebc9160) [`lightSelector`](#u-09da9fb26f)<br>← [`lightCss`](#u-9bbcacc612) |
+| <a id="u-f37869b46f"></a>L94–99 | 回调 | ↳ `body.split(';').map((line) => line.trim()).filter(Boolean).…(line)` | 处理一条声明，颜色没变且不是去底色的就略过。 |  |
+| <a id="u-5162fc533d"></a>L94 | 回调 | ↳ `body.split(';').map(fn) callback(line)` | （内联小回调） |  |
+| <a id="u-9bbcacc612"></a>L106–112 | 函数 | `lightCss()` | 按 `farm/index.html` 引用样式的顺序拼出整份 `light.css`。 | → [`read`](#u-e40bb96dec) [`lightRules`](#u-27b3ee514d)<br>← [`targets`](#u-731d6df7ea) |
+| <a id="u-20f5a552f3"></a>L107 | 回调 | ↳ `[...read(path.join(farmDir, 'index.html')).matchAll(/href="…(match)` | （内联小回调） |  |
+| <a id="u-da373a90bf"></a>L107 | 回调 | ↳ `[...read(path.join(farmDir, 'index.html')).matchAll(/href="…(name)` | （内联小回调） |  |
+| <a id="u-8e993758a8"></a>L109 | 回调 | ↳ `dark.split('\n').filter(fn) callback(line)` | （内联小回调） |  |
+| <a id="u-c84ad5c8ee"></a>L109 | 回调 | ↳ `dark.split('\n').filter((line) => line.search(COLOR) > 0 &&…(line)` | （内联小回调） |  |
+| <a id="u-49fde8196d"></a>L110 | 回调 | ↳ `order.map(fn) callback(name)` | （内联小回调） |  |
+| <a id="u-27078a7b03"></a>L114 | 注释 | `---------- 写文件 ----------` |  |  |
+| <a id="u-0ef9c21d0a"></a>L116 | const | `checkOnly` | 是否只检查不写。 |  |
+| <a id="u-6c913bdf6e"></a>L117 | const | `dataFile` | 网页端数值表文件。 |  |
+| <a id="u-731d6df7ea"></a>L118–122 | const | `targets` | 所有要生成的文件和它们应有的内容。 | → [`read`](#u-e40bb96dec) [`dataJs`](#u-a41f48180a) [`lightCss`](#u-9bbcacc612) |
+| <a id="u-f7c7762805"></a>L119 | 回调 | ↳ `fs.readdirSync(engineDir).map(fn) callback(name)` | （内联小回调） |  |
+| <a id="u-669a8aa216"></a>L123 | const | `stale` | 与应有内容不一致的文件。 | → [`read`](#u-e40bb96dec) |
+| <a id="u-cff6281598"></a>L123 | 回调 | ↳ `targets.filter(fn) callback([file, text])` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3208f3818f"></a>L124 | 语句 | `if (!checkOnly)` | 不是只检查时，把不一致的写进去。 |  |
+| <a id="u-00d136159b"></a>L125 | 语句 | `for (… of stale)` | 列出不一致或已更新的文件。 |  |
+| <a id="u-f1b0ef3619"></a>L126 | 语句 | `if (!stale.length)` | 全部一致时说一声。 |  |
+| <a id="u-3949eb489f"></a>L127 | 语句 | `if (checkOnly && stale.length)` | 只检查且有不一致时以 1 退出。 |  |
 

@@ -175,7 +175,7 @@
   }
 
   U.overview = function (state) {
-    const now = Date.now();
+    const now = window.YYZ_NOW();
     const levels = E.levels(state);
     const farm = farmSummary(state, now);
     const ranch = ranchSummary(state);
@@ -186,7 +186,6 @@
     const head = U.viewHead({
       eyebrow: 'YUANYUANZHUANG · ESTATE OVERVIEW',
       title: '庄园总览',
-      seal: '掌柜 · 祀',
       sub: '田里种的，圈里养的，塘里游的，灶上做的，都汇进这一座庄子。',
       stats: [
         { label: '农场', value: 'Lv.' + levels.farm.level },

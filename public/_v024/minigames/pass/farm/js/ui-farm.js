@@ -9,7 +9,7 @@
   const A = window.YYZ_ART;
   const U = window.YYZ_UI;
   const C = D.CONFIG;
-  const nowSynced = () => (window.YYZ_NOW ? window.YYZ_NOW() : Date.now());
+  const nowSynced = () => window.YYZ_NOW();
   function growText(ms) {
     if (ms >= 60000) {
       const m = ms / 60000;
@@ -34,7 +34,7 @@
       return '<article class="plot plot-empty" data-plot-index="' + index + '">' +
         '<div class="plot-top"><span class="plot-no">NO. ' + String(index + 1).padStart(2, '0') + '</span><span class="plot-badge">空地</span></div>' +
         '<div class="plot-art"><span class="plot-plus">' + U.icon('plus') + '</span></div>' +
-        '<div class="plot-info"><h3>等一株好苗</h3><p>选中右侧种子，再点这里播种</p></div>' +
+        '<div class="plot-info"><h3>等一株好苗</h3><p>选好种子，再点这里播种</p></div>' +
         '<div class="plot-actions"><button class="btn btn-primary btn-sm btn-wide" type="button" data-action="plant-plot" data-index="' + index + '">' + U.icon('plus') + '播种</button></div>' +
       '</article>';
     }
@@ -52,7 +52,7 @@
     } else if (status === 'issue') {
       action = '<button class="btn btn-warm btn-sm btn-wide" type="button" data-action="fix-plot" data-index="' + index + '">' + U.icon(p.issue === '害虫' ? 'bug' : p.issue === '缺水' ? 'drop' : 'weed') + issueAction(p.issue) + '</button>';
     } else {
-      action = '<button class="btn btn-ghost btn-sm btn-wide" type="button" data-action="fertilize-plot" data-index="' + index + '">' + U.icon('spark') + '施肥 ' + C.fertilizerCost + '</button>';
+      action = '<button class="btn btn-ghost btn-sm btn-wide" type="button" data-action="fertilize-plot" data-index="' + index + '"' + (p.fertilized ? ' disabled' : '') + '>' + U.icon('spark') + (p.fertilized ? '已施肥' : '施肥 ' + C.fertilizerCost) + '</button>';
     }
 
     let info = '生长中 · 稍等片刻';
@@ -83,7 +83,7 @@
     D.CROPS.forEach(function (c) {
       const product = D.PRODUCTS[c.id];
       const locked = level < c.level;
-      seeds += '<button class="seed-card ' + (ui.seed === c.id ? 'is-selected' : '') + (locked ? ' is-locked' : '') + '" type="button" data-action="select-seed" data-seed="' + c.id + '"' + (locked ? ' disabled' : '') + ' title="' + U.esc(product.name + ' · 成本 ' + c.cost + ' · ' + Math.round(c.growMs / 1000) + ' 秒 · 产量 ' + c.yield) + '">' +
+      seeds += '<button class="seed-card ' + (ui.seed === c.id ? 'is-selected' : '') + (locked ? ' is-locked' : '') + '" type="button" data-action="select-seed" data-seed="' + c.id + '"' + (locked ? ' disabled' : '') + ' title="' + U.esc(product.name + ' · ' + growText(c.growMs) + '成熟 · 每茬 ' + c.yield + ' 份') + '">' +
         '<span class="seed-token">' + U.token(c.id) + '</span>' +
         '<span class="seed-copy"><b>' + U.esc(product.name) + '</b><small>' + (locked ? 'Lv.' + c.level + ' 解锁' : c.cost + ' 缘元 · ' + growText(c.growMs)) + '</small></span>' +
       '</button>';
@@ -123,7 +123,6 @@
     const head = U.viewHead({
       eyebrow: 'FARM NOTES · 01 / 农场',
       title: '农场',
-      seal: '掌柜 · 祀',
       sub: '选种、照料、收获；让每一寸土地都不负四时。',
       stats: [
         { label: '农场等级', value: 'Lv.' + level },
@@ -156,7 +155,7 @@
         '<div class="panel-head compact"><div><span class="panel-kicker">FARM JOURNAL</span><h2 class="panel-title">农事手记</h2></div></div>' +
         '<ul class="note-list">' +
           '<li><b>杂草 / 害虫 / 缺水</b><span>暂停生长，处理后 +2 经验、+1 缘元。</span></li>' +
-          '<li><b>施肥</b><span>' + C.fertilizerCost + ' 缘元立刻成熟，每块地每次只施一次。</span></li>' +
+          '<li><b>施肥</b><span>' + C.fertilizerCost + ' 缘元让剩余时间减半，这一茬不再出状况；每茬只能施一次。</span></li>' +
           '<li><b>品质</b><span>收获按普通/精良/优质入仓，精良 +15%、优质 +35% 收益加成。</span></li>' +
           '<li><b>变异</b><span>收获时约 ' + C.mutationChance + '% 概率额外收获变异材料，用于客栈特殊菜品。</span></li>' +
           '<li><b>扩建</b><span>等级 + 金钱 + ' + Math.round(D.EXPAND.plot.buildMs / 1000) + ' 秒施工后新增田垄。</span></li>' +

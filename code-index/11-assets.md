@@ -1,6 +1,6 @@
 # 图片素材（按目录）
 
-共 4,494 张图片，分布在 11 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
+共 4,506 张图片，分布在 14 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
 
 [← 返回索引首页](README.md)
 
@@ -9,7 +9,10 @@
 | [`design/card3d-all`](#g-eddf8d8231) | 4 | 1,319,449 | jpg×3 png×1 | 0 | 4 |
 | [`design/card3d/assets`](#g-77aa487ae1) | 10 | 4,631,811 | jpg×2 webp×6 png×2 | 3 | 7 |
 | [`design/card3d`](#g-59ef245e54) | 30 | 63,693,098 | png×30 | 0 | 30 |
-| [`public/_v024/minigames/pass/farm`](#g-f7fb94183c) | 25 | 312,780 | webp×25 | 0 | 25 |
+| [`public/_v024/minigames/pass/farm/assets/art/creatures`](#g-7b46522147) | 7 | 49,454 | webp×7 | 0 | 7 |
+| [`public/_v024/minigames/pass/farm/assets/art/dishes`](#g-46cdee277a) | 12 | 142,530 | webp×12 | 0 | 12 |
+| [`public/_v024/minigames/pass/farm/assets/art/ingredients`](#g-ba78f6fb01) | 15 | 175,422 | webp×15 | 0 | 15 |
+| [`public/_v024/minigames/pass/farm/assets/customers`](#g-6329da2559) | 3 | 174,724 | webp×3 | 0 | 3 |
 | [`public/_v024/minigames/pass`](#g-e6f970a1ef) | 2 | 152,323 | png×2 | 2 | 0 |
 | [`public/_v024/minigames/pass/media/card-art`](#g-e13e9665c7) | 1062 | 210,012,226 | webp×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/card-depth`](#g-c3dc03e02e) | 794 | 10,879,456 | webp×794 | 0 | 794 |
@@ -51,16 +54,49 @@
 - 引用来源：仓库内没有找到对它们的引用
 - 未被引用的文件（30）：`card3d-desktop-back.png` `card3d-desktop-front.png` `card3d-desktop-holo.png` `card3d-mobile-back.png` `card3d-mobile-front.png` `card3d-v2-desktop-back.png` `card3d-v2-desktop-front.png` `card3d-v2-desktop-holo.png` `card3d-v2-mobile-back.png` `card3d-v2-mobile-front.png` `card3d-v3-desktop-back.png` `card3d-v3-desktop-front.png` `card3d-v3-desktop-holo.png` `card3d-v3-mobile-back.png` `card3d-v3-mobile-front.png` `card3d-v4-desktop-back.png` `card3d-v4-desktop-front.png` `card3d-v4-desktop-holo.png` `card3d-v4-mobile-back.png` `card3d-v4-mobile-front.png` `card3d-v5-desktop-back.png` `card3d-v5-desktop-front.png` `card3d-v5-desktop-holo.png` `card3d-v5-mobile-back.png` `card3d-v5-mobile-front.png` `card3d-v6-desktop-back.png` `card3d-v6-desktop-front.png` `card3d-v6-desktop-holo.png` `card3d-v6-mobile-back.png` `card3d-v6-mobile-front.png`
 
-## `public/_v024/minigames/pass/farm` <a id="g-f7fb94183c"></a>
+## `public/_v024/minigames/pass/farm/assets/art/creatures` <a id="g-7b46522147"></a>
 
-> 农庄图标素材：12 个手绘 SVG（牲畜、鱼、玉米、糯米、羊毛、珍珠、珍珠糯米糕）和 25 张 webp（其余作物与产物、其余菜品、三位客人的半身像），文件名即数值表里的 id，由 `farm-art.js` 的 `artUrl` 取用。
+> 动物和鱼的线描图，用在养殖页的徽章上。
 
-- 数量 25 · 总字节 312,780 · 格式 webp×25
-- 尺寸分布：200x200×22、320x320×3
-- 命名形态（数字记作 #）：`baiguawanzi.webp`×1、`cane.webp`×1、`canejuice.webp`×1、`chili.webp`×1、`cornjuice.webp`×1、`egg.webp`×1
-- 首尾文件名：`baiguawanzi.webp` `cane.webp` `canejuice.webp` … `xiangjianlinrou.webp` `yifeng.webp`
+- 数量 7 · 总字节 49,454 · 格式 webp×7
+- 尺寸分布：256x256×7
+- 命名形态（数字记作 #）：`bee.webp`×1、`carp.webp`×1、`cow.webp`×1、`hen.webp`×1、`koi.webp`×1、`perch.webp`×1
+- 首尾文件名：`bee.webp` `carp.webp` `cow.webp` … `perch.webp` `sheep.webp`
 - 引用来源：仓库内没有找到对它们的引用
-- 未被引用的文件（25）：`baiguawanzi.webp` `cane.webp` `canejuice.webp` `chili.webp` `cornjuice.webp` `egg.webp` `fanqiechaodan.webp` `ginseng.webp` `gourd.webp` `honey.webp` `hongjiaotudou.webp` `laiwanting.webp` `linroushuijiao.webp` `milk.webp` `nuomilianggao.webp` `peilika.webp` `potato.webp` `rice.webp` `scale.webp` `shouganmian.webp` `shouzhuafan.webp` `suanlatang.webp` `tomato.webp` `xiangjianlinrou.webp` `yifeng.webp`
+- 未被引用的文件（7）：`bee.webp` `carp.webp` `cow.webp` `hen.webp` `koi.webp` `perch.webp` `sheep.webp`
+
+## `public/_v024/minigames/pass/farm/assets/art/dishes` <a id="g-46cdee277a"></a>
+
+> 客栈菜品和饮品的图，用在今日菜单里。
+
+- 数量 12 · 总字节 142,530 · 格式 webp×12
+- 尺寸分布：256x256×12
+- 命名形态（数字记作 #）：`baiguawanzi.webp`×1、`canejuice.webp`×1、`cornjuice.webp`×1、`fanqiechaodan.webp`×1、`hongjiaotudou.webp`×1、`linroushuijiao.webp`×1
+- 首尾文件名：`baiguawanzi.webp` `canejuice.webp` `cornjuice.webp` … `xiangjianlinrou.webp` `zhenzhulianggao.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（12）：`baiguawanzi.webp` `canejuice.webp` `cornjuice.webp` `fanqiechaodan.webp` `hongjiaotudou.webp` `linroushuijiao.webp` `nuomilianggao.webp` `shouganmian.webp` `shouzhuafan.webp` `suanlatang.webp` `xiangjianlinrou.webp` `zhenzhulianggao.webp`
+
+## `public/_v024/minigames/pass/farm/assets/art/ingredients` <a id="g-ba78f6fb01"></a>
+
+> 农作物、牧产和水产的图，用作各页的货品印章。
+
+- 数量 15 · 总字节 175,422 · 格式 webp×15
+- 尺寸分布：256x256×15
+- 命名形态（数字记作 #）：`cane.webp`×1、`chili.webp`×1、`corn.webp`×1、`egg.webp`×1、`ginseng.webp`×1、`gourd.webp`×1
+- 首尾文件名：`cane.webp` `chili.webp` `corn.webp` … `tomato.webp` `wool.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（15）：`cane.webp` `chili.webp` `corn.webp` `egg.webp` `ginseng.webp` `gourd.webp` `honey.webp` `milk.webp` `nuomi.webp` `pearl.webp` `potato.webp` `rice.webp` `scale.webp` `tomato.webp` `wool.webp`
+
+## `public/_v024/minigames/pass/farm/assets/customers` <a id="g-6329da2559"></a>
+
+> 客栈三位客人的立绘，在客位上显示。
+
+- 数量 3 · 总字节 174,724 · 格式 webp×3
+- 尺寸分布：426x640×1、386x640×1、534x640×1
+- 命名形态（数字记作 #）：`laiwanting.webp`×1、`peilika.webp`×1、`yifeng.webp`×1
+- 首尾文件名：`laiwanting.webp` `peilika.webp` `yifeng.webp` … `peilika.webp` `yifeng.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（3）：`laiwanting.webp` `peilika.webp` `yifeng.webp`
 
 ## `public/_v024/minigames/pass` <a id="g-e6f970a1ef"></a>
 
@@ -111,7 +147,7 @@
 - 尺寸分布：187x375×400、137x136×7
 - 命名形态（数字记作 #）：`char_#_chen#.jpg`×2、`char_#_amiya.jpg`×1、`char_#_kalts.jpg`×1、`char_#_#fce.jpg`×1、`char_#_chen.jpg`×1、`char_#_huang.jpg`×1
 - 首尾文件名：`char_002_amiya.jpg` `char_003_kalts.jpg` `char_009_12fce.jpg` … `char_502_nblade.jpg` `char_503_rang.jpg`
-- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L494)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L132)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L221)`（407 张）
+- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L491)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L132)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L221)`（407 张）
 
 ## `public/_v024/minigames/pass/media/showcase` <a id="g-a7128e5d40"></a>
 

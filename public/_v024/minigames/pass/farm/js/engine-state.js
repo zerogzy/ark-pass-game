@@ -41,6 +41,17 @@
     return mulberry(seedOf(String(key) + '|' + String(salt || '')));
   };
 
+  // 编号是玩家传来的，只认表里自己的键，不能摸到 constructor、__proto__ 这些。
+  E.product = function (id) {
+    return Object.prototype.hasOwnProperty.call(D.PRODUCTS, id) ? D.PRODUCTS[id] : null;
+  };
+
+  // 玩家传来的份数：不是正整数就按 1 份算，绝不让 NaN 进库存。
+  E.toCount = function (value) {
+    const n = Math.floor(Number(value));
+    return Number.isFinite(n) && n > 0 ? n : 1;
+  };
+
   E.addItem = function (state, id, count) {
     state.inventory[id] = (state.inventory[id] || 0) + count;
   };
@@ -149,7 +160,7 @@
   };
 
   E.emptyPlot = function () {
-    return { crop: null, plantedAt: 0, readyAt: 0, issue: null, pending: null, issueAt: 0, stoppedAt: 0, notifyReady: false };
+    return { crop: null, plantedAt: 0, readyAt: 0, issue: null, pending: null, issueAt: 0, stoppedAt: 0, notifyReady: false, fertilized: false };
   };
 
   E.emptyPen = function (id) {

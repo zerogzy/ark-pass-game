@@ -22,7 +22,6 @@
   let label = '';
   let dead = false;
   let syncing = false;
-  let lastUnread = 0;
   let clockOffset = 0; // 服务端时间 - 本地时间（毫秒），所有进度条统一用服务端时间口径
   let lastPollAt = 0;
 
@@ -93,6 +92,19 @@
     return deviceIdCache;
   }
 
+  function leave() {
+    location.href = '../';
+  }
+
+  /** 安卓返回键：先关弹窗，再离开好友的田，再回总览，最后回主站。 */
+  function goBack() {
+    if (ui.modal) closeModal();
+    else if (ui.view === 'friends' && ui.visit) handleAction('friend-back');
+    else if (state && ui.view !== 'overview') go('overview');
+    else leave();
+    return true;
+  }
+
   async function api(path, body) {
     const headers = { 'Content-Type': 'application/json', 'X-RI-Device': ensureDeviceId() };
     if (me) headers['X-RI-Player'] = me;
@@ -132,16 +144,12 @@
       clockOffset = clockOffset === 0 ? skew : clockOffset * 0.5 + skew * 0.5;
     }
     if (payload.farm) state = payload.farm;
-    if (payload.balance != null && state) state.yuan = Number(payload.balance);
     if (payload.player) me = payload.player;
     if (payload.label) {
       label = payload.label;
       window.YYZ_PLAYER_LABEL = label;
     }
     if (payload.inboxUnread != null) ui.inboxUnread = Number(payload.inboxUnread);
-    if (payload.farm && payload.farm.inbox && payload.inboxUnread == null) {
-      ui.inboxUnread = payload.farm.inbox.filter(function (item) { return !item.read; }).length;
-    }
   }
 
   function hydrateIcons(root) {
@@ -155,7 +163,7 @@
     const coin = document.getElementById('topCoin');
     if (coin) coin.textContent = state.yuan;
     const topWeather = document.querySelector('.topbar-center .top-weather');
-    if (topWeather && state.daily) {
+    if (topWeather) {
       const sName = state.daily.season && state.daily.season.name ? state.daily.season.name + ' · ' : '';
       const wName = state.daily.weather && state.daily.weather.name ? state.daily.weather.name : '晴';
       topWeather.textContent = sName + wName;
@@ -173,7 +181,7 @@
     }
     const profile = document.getElementById('topProfile');
     if (profile) {
-      const name = label || 'PASS-OWNER';
+      const name = label;
       const title = profile.querySelector('b');
       const small = profile.querySelector('small');
       if (title) title.textContent = '掌柜 · ' + name;
@@ -193,7 +201,7 @@
 
   function renderView() {
     if (ui.view === 'farm') return U.farm(state, ui);
-    if (ui.view === 'ranch' || ui.view === 'pond') return U.livestock(state, ui);
+    if (ui.view === 'ranch') return U.livestock(state, ui);
     if (ui.view === 'process') return U.processDesk(state, ui);
     if (ui.view === 'inn') return U.inn(state);
     if (ui.view === 'friends') return U.friends ? U.friends(state, ui) : U.overview(state);
@@ -262,17 +270,6 @@
     if (keepModal && ui.modal) renderModal();
   }
 
-  function handleActionPayload(payload, keepModal) {
-    const before = ui.inboxUnread;
-    applyActionPayload(payload, keepModal);
-    if (payload && payload.farm && Array.isArray(payload.farm.inbox)) {
-      const unread = payload.farm.inbox.filter(function (item) { return !item.read; }).length;
-      ui.inboxUnread = payload.inboxUnread != null ? Number(payload.inboxUnread) : unread;
-    }
-    syncHeader();
-    return before !== ui.inboxUnread;
-  }
-
   function readIndex(el) {
     const n = Number(el && el.dataset ? el.dataset.index : NaN);
     return Number.isFinite(n) ? n : -1;
@@ -306,7 +303,6 @@
       ui.inbox = result.inbox || [];
       state.inbox = ui.inbox;
       ui.inboxUnread = 0;
-      lastUnread = 0;
       openModal('inbox');
       syncHeader();
       if (ui.view === 'friends' && ui.friendData) {
@@ -325,7 +321,7 @@
     if (el) el.disabled = true;
     try {
       const result = await api('farm/action', Object.assign({ action: action }, payload || {}));
-      handleActionPayload(result, keepModal);
+      applyActionPayload(result, keepModal);
     } catch (error) {
       toast(error.message || '操作失败，请稍后再试。');
       await refreshState().catch(function () { /* offline */ });
@@ -335,7 +331,25 @@
     }
   }
 
+  // 清空和删好友没有退路，三秒内点第二下才算数。
+  const CONFIRM = {
+    'clear-plot': '再点一次清理这块地，种子不退钱。',
+    'clear-pen': '再点一次清空这一栏，动物和没收的产出都不退。',
+    'clear-pond': '再点一次清空这口塘，鱼苗不退钱。',
+    'friend-remove': '再点一次确认。',
+  };
+  let armed = { key: '', at: 0 };
+  function confirmed(action, el) {
+    if (!CONFIRM[action]) return true;
+    const key = action + '|' + (el.dataset.index || el.dataset.player || '');
+    const again = armed.key === key && Date.now() - armed.at < 3000;
+    armed = again ? { key: '', at: 0 } : { key: key, at: Date.now() };
+    if (!again) toast(CONFIRM[action]);
+    return again;
+  }
+
   async function handleAction(action, el) {
+    if (!confirmed(action, el)) return;
     if (action === 'open-warehouse') {
       openModal('warehouse');
       return;
@@ -389,7 +403,6 @@
         const input = document.getElementById('friendCode');
         code = String(el.dataset.player || (input ? input.value : '')).trim().toUpperCase();
         if (!code) { toast('请填写对方的农庄号。'); return; }
-        if (input) input.value = '';
       } else {
         code = String(el.dataset.player || '').trim().toUpperCase();
       }
@@ -430,7 +443,7 @@
       el.disabled = true;
       try {
         const result = await api('farm/steal', { player: code, index: readIndex(el) });
-        applyPayload({ farm: result.farm, balance: result.balance });
+        applyPayload(result);
         if (result.visit) ui.visit = result.visit;
         toast(result.message || '摘到了作物。');
         render();
@@ -523,7 +536,7 @@
       });
     }
 
-    if (ui.view === 'pond' || ui.view === 'ranch') {
+    if (ui.view === 'ranch') {
       state.ponds.forEach(function (pond, index) {
         if (!pond.speciesId) return;
         const card = workspace.querySelector('[data-pond-index="' + index + '"]');
@@ -593,12 +606,14 @@
   }
 
   async function poll() {
-    if (dead || document.hidden || syncing) return;
+    if (dead || document.hidden || syncing || ui.busy) return;
     syncing = true;
     lastPollAt = Date.now();
     try {
       const prevInnSig = state ? innLayoutSig(state) : '';
       const payload = await api('farm/state');
+      // 等回应的时候玩家又点了别的，以那次操作的结果为准。
+      if (ui.busy) return;
       const events = Array.isArray(payload.events) ? payload.events : [];
       const before = ui.inboxUnread;
       applyPayload(payload);
@@ -621,15 +636,12 @@
           }
         }).catch(function () { /* page poll is best effort */ });
       }
-      if (ui.inboxUnread > before && before >= 0) {
+      if (ui.inboxUnread > before) {
         const newest = state.inbox && state.inbox[0];
         if (newest) toast(newest.fromLabel + ' 来你的田里摘了菜。');
       }
-      lastUnread = ui.inboxUnread;
     } catch (error) {
-      if (error.status !== 401) {
-        // Polling is best-effort; keep the current page usable.
-      }
+      // 定时同步失败不打扰玩家，下一次再试。
     } finally {
       syncing = false;
     }
@@ -743,7 +755,12 @@
       if (document.visibilityState === 'visible') poll();
     });
     window.addEventListener('pageshow', function (event) {
-      if (event.persisted) poll();
+      if (!event.persisted) return;
+      window.applyFarmTheme();
+      poll();
+    });
+    window.addEventListener('storage', function (event) {
+      if (event.key === 'ark-theme') window.applyFarmTheme();
     });
   }
 
@@ -752,14 +769,13 @@
     if (location.hash !== '#' + ui.view) {
       history.replaceState(null, '', location.pathname + location.search + '#' + ui.view);
     }
+    window.arkBack = goBack;
     hydrateIcons(document);
     bindEvents();
     workspace.innerHTML = '<div class="farm-loading">正在打开农庄…</div>';
     try {
       const payload = await api('farm/state');
       applyPayload(payload);
-      lastUnread = ui.inboxUnread;
-      // The shop/seed UI is static data; the server sends the current save.
       render();
       if (ui.view === 'friends') loadSocial();
       const visitCode = new URLSearchParams(location.search).get('visit');

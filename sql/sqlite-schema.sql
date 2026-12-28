@@ -80,6 +80,7 @@ CREATE TABLE IF NOT EXISTS idempotency (
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (player_id, request_id)
 );
+CREATE INDEX IF NOT EXISTS idx_idempotency_created ON idempotency(created_at);
 
 CREATE TABLE IF NOT EXISTS pass_serials (
   card_key TEXT NOT NULL PRIMARY KEY,
@@ -109,7 +110,7 @@ INSERT OR IGNORE INTO schema_migrations (version) VALUES ('002_draw');
 INSERT OR IGNORE INTO schema_migrations (version) VALUES ('003_device_guest');
 INSERT OR IGNORE INTO schema_migrations (version) VALUES ('004_sqlite');
 
--- 农庄好友。互相关注才能串门；农庄存档本身在 players.state_json 的 farm 字段。
+-- 旧版农庄的关注关系，现在只在升级时读一次，搬进下面的 friends 和 friend_requests。农庄存档本身在 players.state_json 的 farm 字段。
 
 CREATE TABLE IF NOT EXISTS follows (
   follower_id TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE,
@@ -119,6 +120,39 @@ CREATE TABLE IF NOT EXISTS follows (
   CHECK (follower_id <> followee_id)
 );
 CREATE INDEX IF NOT EXISTS idx_follows_followee ON follows(followee_id);
+
+-- 农庄好友：一对好友只存一行，编号小的在前。成为好友要先申请、对方同意，同意后申请就删掉。
+
+CREATE TABLE IF NOT EXISTS friends (
+  player_a TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE,
+  player_b TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (player_a, player_b),
+  CHECK (player_a < player_b)
+);
+CREATE INDEX IF NOT EXISTS idx_friends_b ON friends(player_b);
+
+-- status：pending 等对方处理，rejected 被拒绝（申请人不能再申请，要由对方来加）。
+CREATE TABLE IF NOT EXISTS friend_requests (
+  from_id TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE,
+  to_id TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE,
+  status TEXT NOT NULL DEFAULT 'pending',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (from_id, to_id),
+  CHECK (from_id <> to_id)
+);
+CREATE INDEX IF NOT EXISTS idx_friend_requests_to ON friend_requests(to_id, status);
+
+-- 互相关注的直接成为好友，单向关注变成等对方同意的申请。只搬一次。
+INSERT OR IGNORE INTO friends (player_a, player_b, created_at)
+  SELECT f.follower_id, f.followee_id, MAX(f.created_at, b.created_at)
+  FROM follows f JOIN follows b ON b.follower_id = f.followee_id AND b.followee_id = f.follower_id
+  WHERE f.follower_id < f.followee_id AND NOT EXISTS (SELECT 1 FROM schema_migrations WHERE version = '007_farm_friends');
+INSERT OR IGNORE INTO friend_requests (from_id, to_id, created_at)
+  SELECT f.follower_id, f.followee_id, f.created_at FROM follows f
+  WHERE NOT EXISTS (SELECT 1 FROM follows b WHERE b.follower_id = f.followee_id AND b.followee_id = f.follower_id)
+    AND NOT EXISTS (SELECT 1 FROM schema_migrations WHERE version = '007_farm_friends');
+INSERT OR IGNORE INTO schema_migrations (version) VALUES ('007_farm_friends');
 
 -- 模拟股市。资金池与持仓赔付的单位是「厘」（1 缘元 = 1000 厘），保证金是整数缘元。
 

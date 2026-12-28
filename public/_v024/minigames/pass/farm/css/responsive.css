@@ -39,9 +39,9 @@
     height: calc(100vh - var(--topbar-h) - 64px);
     padding: 16px 18px 26px;
   }
-  .farm-layout, .ranch-layout, .pond-layout, .inn-layout { grid-template-columns: minmax(0, 1fr); }
-  .farm-side, .ranch-side, .pond-side, .inn-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .farm-notes, .ranch-side .tip-card, .pond-side .tip-card { grid-column: 1 / -1; }
+  .farm-layout, .inn-layout { grid-template-columns: minmax(0, 1fr); }
+  .farm-side, .inn-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .farm-notes { grid-column: 1 / -1; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .task-panel { min-height: 0; }
   .system-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -61,8 +61,8 @@
   .top-btn em { display: none; }
   .climate-grid { grid-template-columns: 1fr; }
   .climate-card { min-height: 0; }
-  .fullscreen-btn { width: 34px; height: 34px; }
-  .fullscreen-btn .icon { width: 16px; height: 16px; }
+  .fullscreen-btn { display: none; }
+  .toast-root { bottom: calc(76px + env(safe-area-inset-bottom)); }
   .top-profile { display: none; }
   .top-coin { height: 34px; padding: 0 9px; }
   .top-coin-label { display: none; }
@@ -74,7 +74,7 @@
   .page-sub { font-size: 11px; line-height: 1.55; }
   .eyebrow { font-size: 9px; word-break: break-word; white-space: normal; }
   .head-stats { justify-content: flex-start; gap: 5px; padding-bottom: 0; }
-  .stat-chip { height: 31px; padding: 0 8px; gap: 5px; border-radius: 9px; }
+  .stat-chip { align-items: center; height: 31px; padding: 0 8px; gap: 5px; border-radius: 9px; }
   .stat-chip em { font-size: 9px; }
   .stat-chip b { font-size: 10.5px; }
   .title-seal { font-size: 9px; padding: 2px 6px; }
@@ -90,7 +90,6 @@
   .pin-copy em { display: none; }
   .pin-farm { left: 7%; top: 73%; }
   .pin-ranch { left: 37%; top: 82%; }
-  .pin-pond { left: 68%; top: 83%; }
   .pin-inn { left: 43%; top: 36%; }
   .map-caption { display: none; }
   .task-panel { padding: 14px; border-radius: 18px; }
@@ -109,9 +108,11 @@
   .panel-actions { gap: 5px; }
   .panel-actions .btn { min-height: 30px; }
 
-  .farm-layout, .ranch-layout, .pond-layout, .inn-layout { display: flex; flex-direction: column; gap: 12px; }
-  .farm-side, .ranch-side, .pond-side, .inn-side { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+  .farm-layout, .inn-layout { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+  .farm-side, .inn-side { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: 100%; }
   .farm-side { display: contents; }
+  .farm-layout > *, .farm-side > *, .inn-layout > * { min-width: 0; }
+  .farm-side .upgrade-panel { order: 3; }
   .seeds-panel { order: 1; }
   .farm-board { order: 2; }
   .farm-notes { order: 3; }
@@ -120,22 +121,14 @@
   .plot-art::before { left: calc(50% - 46px); }
   .plot-art::after { right: calc(50% - 42px); }
   .plot-crop .glyph-token { width: 51px; height: 51px; font-size: 26px; }
-  .farm-board-foot, .pond-board-foot, .ranch-board-foot { align-items: flex-start; flex-direction: column; gap: 4px; padding: 9px 12px 11px; }
+  .farm-board-foot { align-items: flex-start; flex-direction: column; gap: 4px; padding: 9px 12px 11px; }
   .seed-grid { padding: 0 10px 9px; }
   .seed-card { min-height: 54px; }
   .seed-copy small { font-size: 8px; }
   .seeds-foot { padding: 10px 11px 12px; }
-
-  .pen-grid { grid-template-columns: minmax(0, 1fr); padding: 0 11px 11px; }
   .pen-card { min-height: 205px; }
-  .pen-art { width: 106px; height: 100px; }
-  .pen-art .creature-badge { width: 62px; height: 62px; font-size: 30px; }
-  .ranch-board .panel-head, .pond-board .panel-head, .inn-stage-panel .panel-head { padding-bottom: 9px; }
-
-  .pond-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 0 11px 11px; }
+  .inn-stage-panel .panel-head { padding-bottom: 9px; }
   .pond-card { min-height: 394px; }
-  .pond-water { height: 140px; }
-  .pond-actions { padding: 9px 11px 12px; }
 
   .inn-stage { aspect-ratio: auto; min-height: 0; margin: 0 10px 11px; border-radius: 15px; background: #091610; }
   .inn-scene-svg, .inn-stage::after { display: none; }
@@ -183,6 +176,7 @@
 }
 
 @media (max-width: 420px) {
+  .brand-copy { display: none; }
   .top-coin b { font-size: 13px; }
   .system-grid { grid-template-columns: minmax(0, 1fr); }
   .system-card { min-height: 142px; }

@@ -3,11 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#08130f">
   <meta name="description" content="缘缘庄 · 农庄小记：农场、牧场、鱼塘与客栈。">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <title>缘缘庄 · 农庄小记</title>
-  <link rel="stylesheet" href="styles.css?v=20261229-55">
+  <script>
+    // 明暗跟主站走：选过就用选的，没选过跟随系统。规则和主站 app.js 的 readStoredTheme() 一致。
+    window.applyFarmTheme = () => {
+      let theme = null;
+      try { theme = localStorage.getItem('ark-theme'); } catch { /* 读不到就跟随系统 */ }
+      if (theme !== 'light' && theme !== 'dark') {
+        const night = window.ArkApp?.isNight?.() ?? matchMedia('(prefers-color-scheme: dark)').matches;
+        theme = night ? 'dark' : 'light';
+      }
+      const dark = theme === 'dark';
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#08130f' : '#f4f7f2';
+      window.ArkApp?.setDark?.(dark);
+    };
+    applyFarmTheme();
+    document.documentElement.classList.toggle('in-app', Boolean(window.ArkApp));
+  </script>
+  <link rel="stylesheet" href="css/base.css?v=20261228-63">
+  <link rel="stylesheet" href="css/overview.css?v=20261228-63">
+  <link rel="stylesheet" href="css/farm.css?v=20261228-63">
+  <link rel="stylesheet" href="css/ranch.css?v=20261228-63">
+  <link rel="stylesheet" href="css/inn.css?v=20261228-63">
+  <link rel="stylesheet" href="css/overlays.css?v=20261228-63">
+  <link rel="stylesheet" href="css/friends.css?v=20261228-63">
+  <link rel="stylesheet" href="css/process.css?v=20261228-63">
+  <link rel="stylesheet" href="css/responsive.css?v=20261228-63">
+  <link rel="stylesheet" href="css/farm-compact.css?v=20261228-63">
+  <link rel="stylesheet" href="css/ui-refresh.css?v=20261228-63">
+  <link rel="stylesheet" href="css/light.css?v=20261228-63">
 </head>
 <body>
   <header class="topbar">
@@ -22,20 +51,19 @@
     <div class="topbar-center" aria-label="庄园状态">
       <span class="top-status"><i></i>庄园经营中</span>
       <span class="top-divider"></span>
-      <span id="topWorldDate">第一年 · 冬月十八</span>
-      <span class="top-weather">晴 · 薄霜</span>
+      <span class="top-weather"></span>
     </div>
 
     <div class="topbar-actions">
       <div class="top-coin" title="通用货币：缘元">
         <span class="top-icon" data-icon="coin"></span>
         <span class="top-coin-label">缘元</span>
-        <b id="topCoin">860</b>
+        <b id="topCoin"></b>
       </div>
       <button class="top-btn" type="button" data-action="open-warehouse" aria-label="打开仓库">
         <span data-icon="warehouse"></span>
         <em>仓库</em>
-        <i class="top-badge" id="topBag">12</i>
+        <i class="top-badge" id="topBag"></i>
       </button>
       <button class="top-btn top-btn-help" type="button" data-action="open-guide" aria-label="打开庄园手册">
         <span data-icon="book"></span>
@@ -44,7 +72,7 @@
       <button class="top-btn top-btn-help" type="button" data-action="open-inbox" aria-label="打开收件箱">
         <span data-icon="mail"></span>
         <em>消息</em>
-        <i class="top-badge" id="topInbox"></i>
+        <i class="top-badge" id="topInbox" hidden></i>
       </button>
       <button class="fullscreen-btn" id="fullscreenButton" type="button" aria-pressed="false" aria-label="进入全屏" title="进入全屏">
         <span data-icon="fullscreen"></span>
@@ -101,26 +129,25 @@
 
   <noscript>请启用 JavaScript 以进入农庄。</noscript>
 
-  <script src="js/data.js?v=20261229-55"></script>
-  <script src="js/engine-state.js?v=20261229-55"></script>
-  <script src="js/engine-farm.js?v=20261229-55"></script>
-  <script src="js/engine-ranch.js?v=20261229-55"></script>
-  <script src="js/engine-pond.js?v=20261229-55"></script>
-  <script src="js/engine-inn.js?v=20261229-55"></script>
-  <script src="js/art-icons.js?v=20261229-55"></script>
-  <script src="js/art-creatures.js?v=20261229-55"></script>
-  <script src="js/art-assets.js?v=20261229-55"></script>
-  <script src="js/art-hero.js?v=20261229-55"></script>
-  <script src="js/art-inn.js?v=20261229-55"></script>
-  <script src="js/ui-shared.js?v=20261229-55"></script>
-  <script src="js/ui-overview.js?v=20261229-55"></script>
-  <script src="js/ui-farm.js?v=20261229-55"></script>
-  <script src="js/ui-ranch.js?v=20261229-55"></script>
-<script src="js/ui-process.js?v=20261229-55"></script>
-  <script src="js/ui-pond.js?v=20261229-55"></script>
-  <script src="js/ui-inn.js?v=20261229-55"></script>
-  <script src="js/ui-modals.js?v=20261229-55"></script>
-  <script src="js/ui-friends.js?v=20261229-55"></script>
-  <script src="js/app.js?v=20261229-55"></script>
+  <script src="js/data.js?v=20261228-63"></script>
+  <script src="js/engine-state.js?v=20261228-63"></script>
+  <script src="js/engine-farm.js?v=20261228-63"></script>
+  <script src="js/engine-ranch.js?v=20261228-63"></script>
+  <script src="js/engine-pond.js?v=20261228-63"></script>
+  <script src="js/engine-inn.js?v=20261228-63"></script>
+  <script src="js/art-icons.js?v=20261228-63"></script>
+  <script src="js/art-creatures.js?v=20261228-63"></script>
+  <script src="js/art-assets.js?v=20261228-63"></script>
+  <script src="js/art-hero.js?v=20261228-63"></script>
+  <script src="js/art-inn.js?v=20261228-63"></script>
+  <script src="js/ui-shared.js?v=20261228-63"></script>
+  <script src="js/ui-overview.js?v=20261228-63"></script>
+  <script src="js/ui-farm.js?v=20261228-63"></script>
+  <script src="js/ui-ranch.js?v=20261228-63"></script>
+  <script src="js/ui-process.js?v=20261228-63"></script>
+  <script src="js/ui-inn.js?v=20261228-63"></script>
+  <script src="js/ui-modals.js?v=20261228-63"></script>
+  <script src="js/ui-friends.js?v=20261228-63"></script>
+  <script src="js/app.js?v=20261228-63"></script>
 </body>
 </html>
