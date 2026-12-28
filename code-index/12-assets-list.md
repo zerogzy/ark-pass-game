@@ -14,8 +14,8 @@
 - **R6**：`data/card-assets.json :: $.*.face`
 - **R7**：`design/card3d-all/card-assets.json :: $.*.face`
 - **R8**：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L503)`
-- **R9**：`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L139)`
-- **R10**：`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L229)`
+- **R9**：`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L140)`
+- **R10**：`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L230)`
 - **R11**：`app/catalog.js :: 模板 ./media/thumbs/${operator.id}_${stage}.jpg (L78)`
 - **R12**：`public/_v024/minigames/pass/index.html :: html:img[src]`
 

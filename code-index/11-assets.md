@@ -147,7 +147,7 @@
 - 尺寸分布：187x375×400、137x136×7
 - 命名形态（数字记作 #）：`char_#_chen#.jpg`×2、`char_#_amiya.jpg`×1、`char_#_kalts.jpg`×1、`char_#_#fce.jpg`×1、`char_#_chen.jpg`×1、`char_#_huang.jpg`×1
 - 首尾文件名：`char_002_amiya.jpg` `char_003_kalts.jpg` `char_009_12fce.jpg` … `char_502_nblade.jpg` `char_503_rang.jpg`
-- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L503)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L139)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L229)`（407 张）
+- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L503)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L140)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L230)`（407 张）
 
 ## `public/_v024/minigames/pass/media/showcase` <a id="g-a7128e5d40"></a>
 

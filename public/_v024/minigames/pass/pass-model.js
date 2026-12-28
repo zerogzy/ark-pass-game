@@ -1,8 +1,8 @@
 // 通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { labelArt, passFront, passLayers, passPair, passRear, passWhole, strapArt } from './box-art.js?v=20261229-74';
-import { colorOf, marksOf, rankOf } from './pass-traits.js?v=20261229-74';
+import { labelArt, passFront, passLayers, passPair, passRear, passWhole, stampWords, strapArt } from './box-art.js?v=20261229-75';
+import { colorOf, marksOf, rankOf } from './pass-traits.js?v=20261229-75';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -75,13 +75,13 @@ void main() { coord = uv; plane = normalMatrix * normal; gl_Position = projectio
 // prism 是棱彩大隐藏：白底原画上有几道棱镜分出来的彩光，转动时跟着移动，默认款式殿堂也有；特殊款式只有幻晶，白底上加光看不出来，所以它的光是乘上去的颜色。
 // 着色器分三份编译，每份只带自己用得到的款式：棱彩版（PRISM）、5 星以上（HIGH）、其余。都写在一起编译要慢一倍，头一次打开会卡。
 // split 表示已经分层（box-art.js 的 passLayers）：整幅立绘按深度图 relief 各浮各的，没有固定的凸起区域，一直到文字栏都是立体的；
-// 文字栏的底（art 的下面一截，连同倒影）跟着画面一起错开，画面渐渐换成它（BAR 那一段），两者之间没有分层的缝；
-// 文字栏上的字（words）浮在卡面前面一点，歪过去时整片错开，在文字栏上落一道淡影，下面这一截也是立体的；
+// 深色的卡不切画面：立绘画到卡底，没有单独一块文字栏，下面也不压暗；棱彩版的画面到文字栏渐渐换成白纸。
+// 文字栏上的字（words）是最上面的一层，做成 2.5D：像一块块有厚度的字浮在卡面上，歪过去时顶面错开、露出侧壁，影子留在卡面上；分不分层的卡都有（worded）。
 // 只有边框和品质标在 cover 里，盖在最前面不动。总的高低差由 depth 决定。
 // 光栅卡往两侧转过去会翻到 pair 那张；没有 pair 的翻成同一张的银蓝单色版。
 // 磨掉的地方露出塑料底，特效也跟着没了。
 const PRINT_FRAGMENT = `
-uniform sampler2D art, marks, figure, relief, cover, words, strips, pair; uniform float foil, tier, finish, wear, seed, time, depth, split, paired, lens, rear; uniform vec3 ground;
+uniform sampler2D art, marks, figure, relief, cover, words, strips, pair; uniform float foil, tier, finish, wear, seed, time, depth, split, paired, lens, rear, worded, shelf;
 varying vec2 coord; varying vec3 plane;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 71.7))) * 4375.5); }
 vec2 hash2(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 4358.5); }
@@ -259,6 +259,8 @@ vec4 smallType(vec2 at) {
 vec3 screen(vec3 under, vec3 light) { return 1. - (1. - under) * (1. - clamp(light, 0., 1.)); }
 /** 画面在 at 这里浮起多高，.35 是贴着卡面不动的那一层。 */
 float heightAt(vec2 at) { return textureLod(relief, at, 0.).r; }
+/** 卡面上的一点在 words 里的位置（shelf 是文字栏占卡面多高）。整层缩小一点，错开时碰不到边框。 */
+vec2 wordAt(vec2 at) { return vec2((at.x - .5) / .97 + .5, ((at.y - shelf * .5) / .97 + shelf * .5) / shelf); }
 void main() {
   vec2 p = (coord - .5) * vec2(1.8, 3.6);
   float rim = rimOf(p);
@@ -318,8 +320,7 @@ void main() {
       base = mix(base, vec3(PAPER), sink);
       person = body.a * textureLod(relief, at, 0.).g * (1. - sink); // 棱彩版的深度图里另存了人物蒙版
     #else
-      // 深色的卡不切画面，没有单独一块文字栏：画面和人物的腿一直铺到卡底，只是越往下越暗一些，字才看得清（数同 box-art.js 的 DUSK）。暗下去的位置跟着画面走，不是盖在前面的一层。
-      base = mix(base, ground, .7 * (1. - smoothstep(.07, .35, mix(coord.y, at.y, body.a))));
+      // 深色的卡不切画面，没有单独一块文字栏：画面和人物的腿一直铺到卡底，下面也不压暗。
       person = body.a * raised;
     #endif
     #ifdef HIGH
@@ -331,31 +332,38 @@ void main() {
     #endif
     vec4 type = smallType(vec2(coord.x * 700., (1. - coord.y) * 1400.));
     vec4 front = texture2D(cover, coord);
-    // 文字栏上的字比卡面高出一点，歪过去时整片错开；它的影子落在后面，偏向右下，歪得越多离得越远。
-    #ifdef PRISM
-      float shelf = .2171;
-    #else
-      float shelf = .2;
-    #endif
-    vec2 lift = coord - lean * .11, fell = coord - lean * .02 + vec2(-.0045, .003); // 错开得不多，字不会跑到边框外面
-    vec4 word = texture2D(words, vec2(lift.x, lift.y / shelf)) * step(lift.y, shelf);
-    float shade = textureLod(words, vec2(fell.x, fell.y / shelf), 2.5).a * step(fell.y, shelf);
-    float halo = textureLod(words, vec2(lift.x, lift.y / shelf), 4.5).a * step(lift.y, shelf); // 字周围再暗一圈，底下是画面也看得清
-    veil = max(max(front.a, type.a), word.a);
+    veil = max(front.a, type.a);
     #ifdef PRISM
       // 文字栏上的彩光淡一些，和印出来的卡面一样。
       empty = mix(1. - body.a, 1., sink);
       float amount = mix((1. - person) * (1. - .55 * body.a), .4, sink);
       base *= 1. - (1. - moved) * amount;
     #endif
-    #ifdef PRISM
-      base *= 1. - shade * .2;
-    #else
-      base *= 1. - min(1., shade * .6 + halo * .5);
-    #endif
-    base = base * (1. - word.a) + word.rgb;
     base = base * (1. - front.a) + front.rgb;
     base = mix(base, type.rgb, type.a);
+  }
+  if (worded > .5) {
+    // 文字栏上的字是最上面的一层，做成 2.5D：一块块有厚度的字浮在卡面上。歪过去时顶面错开得最多，侧壁跟在后面，影子留在卡面上，离字越来越远；
+    // 正着看也露出一点偏右下的侧壁和影子。名字那一块浮得高，最下面一行钢印号贴着边框，浮得低一些。
+    float tip = length(plane.xy);
+    vec2 rise = plane.xy / max(tip, .001) * tanh(tip / .35) * vec2(.026, .0085) * mix(.45, 1., smoothstep(.062, .1, coord.y));
+    vec2 thick = vec2(.0028, -.002);
+    // 取图的密度由卡面坐标直接给：下面要在循环里取，让显卡自己推算层级，部分手机会画出虚线。
+    vec2 wide = dFdx(coord) / vec2(.97, .97 * shelf), tall = dFdy(coord) / vec2(.97, .97 * shelf);
+    vec4 word = textureGrad(words, wordAt(coord - rise), wide, tall), side = vec4(0.);
+    for (float layer = .25; layer < 1.01; layer += .25) side = max(side, textureGrad(words, wordAt(coord - rise * (1. - .45 * layer) - thick * layer), wide, tall));
+    float shade = max(textureLod(words, wordAt(coord - thick * 2.2), 1.5).a * .7, textureLod(words, wordAt(coord - thick * 2.8), 3.2).a * .45);
+    #ifdef PRISM
+      // 白纸上的深色字：影子淡一些，侧壁是比字浅的灰蓝。
+      base *= 1. - shade * .4;
+      base = base * (1. - side.a) + mix(side.rgb, vec3(.56, .59, .68) * side.a, .62);
+    #else
+      // 字的四周压一圈暗边，底下的画面再亮也看得清；只贴着字，不是一片阴影。
+      base *= (1. - shade) * (1. - .78 * smoothstep(.04, .42, textureLod(words, wordAt(coord - rise), 2.2).a));
+      base = base * (1. - side.a) + side.rgb * .3;
+    #endif
+    base = base * (1. - word.a) + word.rgb;
+    veil = max(veil, max(word.a, side.a));
   }
   float ridge = 0.;
   #ifndef PRISM
@@ -501,9 +509,10 @@ function print(parent, shape, art, rear = false) {
   const extra = (canvas) => (canvas ? textureOf(canvas) : null);
   const figure = extra(layers?.figure);
   const cover = extra(layers?.cover);
-  const words = extra(layers?.words);
+  const words = rear ? null : extra(art.words);
+  if (words) words.premultiplyAlpha = true;
   const relief = extra(layers?.relief);
-  for (const texture of layers ? [figure, cover, words] : []) texture.premultiplyAlpha = true;
+  for (const texture of layers ? [figure, cover] : []) texture.premultiplyAlpha = true;
   // 错开后边上会露出立绘以外的地方，用镜像接上。
   for (const texture of layers ? [figure, relief] : []) texture.wrapS = texture.wrapT = THREE.MirroredRepeatWrapping;
   const base = textureOf(rear ? art.rear : layers?.back || art.front);
@@ -514,7 +523,8 @@ function print(parent, shape, art, rear = false) {
       relief: { value: relief },
       cover: { value: cover },
       words: { value: words },
-      ground: { value: new THREE.Vector3(...(layers?.ground || [0, 0, 0])) },
+      worded: { value: words ? 1 : 0 },
+      shelf: { value: words ? art.words.height / 1400 : 0.2 },
       strips: { value: extra(layers?.strips) },
       pair: { value: lens ? extra(art.pair) : null },
       split: { value: layers ? 1 : 0 },
@@ -585,14 +595,36 @@ export async function passArt(card) {
   const tier = rankOf(card.rarity);
   const finish = card.finish || 0;
   const lens = isLens(tier, finish);
-  // 大隐藏的默认款式也有立体感，也要分层。不分层的也不切画面，拼成一张画面铺到卡底的；精一的立绘是从成品卡面抠的，下面没有画面，光栅卡要和另一张对得上，这两种用原来的卡面。
+  // 大隐藏的默认款式也有立体感，也要分层。不分层的由 passWhole 把字拆出来、画面铺到卡底；精一的立绘是从成品卡面抠的，下面没有画面，不给它立绘，文字栏留着。
+  // 光栅卡要和另一张对得上，用原来的卡面，字不拆。
   const split = front && (finish || tier > 3) && !lens;
   const [layers, pair, whole] = await Promise.all([
     split ? passLayers(front, card.cutout, tier > 0, card.prism) : null,
     lens ? passPair(card) : null,
-    front && !split && !lens && !/_1\.webp/.test(card.cutout || '_1.webp') ? passWhole(front, card.cutout) : null,
+    front && !split && !lens ? passWhole(front, /_1\.webp/.test(card.cutout || '') ? null : card.cutout) : null,
   ]);
-  return { front: whole || front || rear, rear, layers, pair, tier, color, prism: Boolean(card.prism), finish, wear: clamp(Number(card.wear) || 0), seed: card.seed || 0 };
+  const words = layers?.words || whole?.words || null;
+  const face = whole?.front || front || rear;
+  let bare = Boolean(whole?.words); // 正面的画布上还没有字
+  return {
+    front: face,
+    rear,
+    layers,
+    pair,
+    words,
+    tier,
+    color,
+    prism: Boolean(card.prism),
+    finish,
+    wear: clamp(Number(card.wear) || 0),
+    seed: card.seed || 0,
+    /** 没有 3D 时用的平面正面：字直接印在卡面上。 */
+    flat() {
+      if (bare) stampWords(face, words);
+      bare = false;
+      return face;
+    },
+  };
 }
 
 /** 按 passArt() 的结果搭出通行证。userData 里 faces 是两面的材质，fitting 是挂带。 */

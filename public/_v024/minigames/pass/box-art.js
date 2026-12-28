@@ -765,12 +765,21 @@ function adornBar(ctx, dark, tint) {
   ctx.restore();
 }
 
-/** 画面铺到卡底以后下面压暗多少：最暗处掺进多少文字栏的底色，从卡底往上多高开始、到多高压到最暗（占卡面高度的比例）。pass-model.js 的着色器里是同一组数。 */
-const DUSK = [0.7, 0.35, 0.07];
+/** 把一条文字栏上的字抹掉：深色文字栏上的字是亮的，每一点取周围最暗的颜色；棱彩版（open）反过来。bar 是只有文字栏那么高的画布。 */
+function rubbed(bar, open) {
+  const plain = surface(bar.width, bar.height);
+  plain.drawImage(bar, 0, 0);
+  plain.globalCompositeOperation = open ? 'lighten' : 'darken';
+  for (const reach of [7, 14]) {
+    for (let turn = 0; turn < 8; turn += 1) plain.drawImage(bar, Math.round(reach * Math.cos(turn * Math.PI / 4)), Math.round(reach * Math.sin(turn * Math.PI / 4)));
+  }
+  plain.globalCompositeOperation = 'source-over';
+  return plain;
+}
 
 /**
- * 把文字栏拆成底和字。在垫倒影之前的文字栏上找（BARS），那时候底是平的，字才分得干净：深色文字栏上的字是亮的，每一点取周围最暗的颜色就把字抹掉了，
- * 棱彩版（open）反过来；再和原来的比，差出来的就是字。返回 plain（抹掉字的底）、words（字，只有文字栏那么高）和 ground（底色，0–1 的三个数）。
+ * 把文字栏拆成底和字。在垫倒影之前的文字栏上找（BARS），那时候底是平的，字才分得干净：先把字抹掉（rubbed），再和原来的比，差出来的就是字。
+ * 返回 plain（抹掉字的底）和 words（字，只有文字栏那么高）。
  */
 function splitBar(face, open) {
   const to = (open ? BAR_LIGHT : BAR_DARK)[1];
@@ -778,20 +787,11 @@ function splitBar(face, open) {
   const bare = BARS.get(face);
   const bar = surface(700, tall);
   bar.drawImage(bare || face, 0, bare ? 0 : to, 700, tall, 0, 0, 700, tall);
-  const plain = surface(700, tall);
-  plain.drawImage(bar.canvas, 0, 0);
-  plain.globalCompositeOperation = open ? 'lighten' : 'darken';
-  for (const reach of [7, 14]) {
-    for (let turn = 0; turn < 8; turn += 1) plain.drawImage(bar.canvas, Math.round(reach * Math.cos(turn * Math.PI / 4)), Math.round(reach * Math.sin(turn * Math.PI / 4)));
-  }
-  plain.globalCompositeOperation = 'source-over';
+  const plain = rubbed(bar.canvas, open);
   // 浓淡取刚好够的那么多，盖回原来的底上和卡面一模一样。
   const printed = bar.getImageData(0, 0, 700, tall);
   const ink = printed.data;
   const under = plain.getImageData(0, 0, 700, tall).data;
-  // 文字栏的底色：名字和钢印号之间那块没有字的地方。
-  const ground = [0, 0, 0];
-  for (let y = 1280 - to; y < 1320 - to; y += 4) for (let x = 200; x < 500; x += 10) for (let c = 0; c < 3; c += 1) ground[c] += under[(y * 700 + x) * 4 + c] / (255 * 300);
   for (let i = 0; i < ink.length; i += 4) {
     let most = 0;
     let share = 0;
@@ -810,12 +810,17 @@ function splitBar(face, open) {
   words.globalCompositeOperation = 'destination-in';
   words.fillRect(18, 0, 664, 1382 - to);
   // 最上面十几行没有字，只有画面变暗剩下的一点渐变，会被当成字留下一道浅色的横带：从上沿起渐渐才算。
-  const rise = words.createLinearGradient(0, 4, 0, 18);
+  words.fillStyle = riseOf(words);
+  words.fillRect(0, 0, 700, tall);
+  return { plain: plain.canvas, words: words.canvas };
+}
+
+/** 文字栏最上面十几行从透明到不透明的渐变，拆字和抹字都从这里渐渐开始。 */
+function riseOf(ctx) {
+  const rise = ctx.createLinearGradient(0, 4, 0, 18);
   rise.addColorStop(0, 'rgba(0,0,0,0)');
   rise.addColorStop(1, '#000');
-  words.fillStyle = rise;
-  words.fillRect(0, 0, 700, tall);
-  return { plain: plain.canvas, words: words.canvas, ground };
+  return rise;
 }
 
 /** 卡面上从文字栏上面一段起往下渐渐擦掉（那里是渐渐变黑的画面和文字栏的黑底），留给铺到卡底的画面。 */
@@ -863,10 +868,9 @@ function frameOf(face, ...rest) {
 
 /**
  * 把卡面拆成可以错开的几层：figure 是没印字的立绘（透明处露出底），back 是补好洞的底，
- * cover 是盖在最前面不动的边框和品质标，words 是文字栏上的字（只有文字栏那么高），strips 用来描出画面上的小字，relief 是深度图（越亮越靠前，media/card-depth/），
- * ground 是文字栏的底色（0–1 的三个数）。
- * 深色的卡不切画面，没有单独一块文字栏：立绘本来就画到卡底，画面和人物的腿一直铺下去，着色器只把下面压暗一些（DUSK），字挂在最上面一层，
- * 歪过去时整片错开，落一道淡影；所以 back 在文字栏的位置不要卡面上那块黑底，用上面画面的颜色接着铺。立绘没画到卡底的（精一是从成品卡面抠的），下面就只有这层底色。
+ * cover 是盖在最前面不动的边框和品质标，words 是文字栏上的字（只有文字栏那么高），strips 用来描出画面上的小字，relief 是深度图（越亮越靠前，media/card-depth/）。
+ * 深色的卡不切画面，没有单独一块文字栏，下面也不压暗：立绘本来就画到卡底，画面和人物的腿一直铺下去；所以 back 在文字栏的位置不要卡面上那块黑底，
+ * 用上面画面的颜色接着铺。立绘没画到卡底的（精一是从成品卡面抠的），下面就只有这层底色。字是最上面的一层，由着色器做成有厚度的样子。
  * 棱彩版下面是白纸，画面到文字栏渐渐淡掉。
  * 立绘读不到或不是 1:2 的，figure 用整张卡面（文字栏上的字抹掉）；raised 为假（普通卡）时不读深度图，整幅在同一层。
  */
@@ -875,7 +879,7 @@ export async function passLayers(face, cutout, raised, open = false) {
   const usable = image && Math.abs(image.width / image.height - 0.5) <= 0.01;
   const figure = spread(usable ? image : face);
   image?.close();
-  const { plain, words, ground } = splitBar(face, open);
+  const { plain, words } = splitBar(face, open);
   if (!usable) figure.drawImage(plain, 0, (open ? BAR_LIGHT : BAR_DARK)[1]);
   // 棱彩版的底就是白纸，不用补。
   const back = open ? null : backOf(face, figure.canvas);
@@ -884,48 +888,54 @@ export async function passLayers(face, cutout, raised, open = false) {
   depth.fillRect(0, 0, 196, 392);
   if (relief) depth.drawImage(relief, 0, 0, 196, 392);
   relief?.close();
-  return { figure: figure.canvas, back: back?.canvas, cover: frameOf(face, [574, 71, 93, 46]), words, strips: typeStrips(face), relief: depth.canvas, ground };
+  return { figure: figure.canvas, back: back?.canvas, cover: frameOf(face, [574, 71, 93, 46]), words, strips: typeStrips(face), relief: depth.canvas };
 }
 
 /**
- * 不分层的深色卡面也不切画面：把立绘铺到卡底，下面压暗一些，字和边框放在最上面，拼成一张图，和分了层的卡正着看是一个样子（压暗的数在 DUSK，影子的数对着 pass-model.js 的着色器）。
- * 上面大半张还是卡面本身。立绘读不到或不是 1:2 的，或者卡面不是主图，原样返回。
+ * 不分层的深色卡面：把字拆出来单独一层（字由着色器做成有厚度的样子，放在最上面），返回 { front, words }，front 是没有字的卡面。
+ * 给了画到卡底的立绘 cutout 就不切画面：铺到卡底，上面大半张还是卡面本身，最后盖回边框，和分了层的卡正着看是一个样子；
+ * 没给、读不到或不是 1:2 的，文字栏留着，只把上面的字抹掉（直接改 face）。卡面不是主图（BARS 里没有）时原样返回，words 为 null。
  */
 export async function passWhole(face, cutout) {
-  const image = BARS.has(face) && cutout ? await readBitmap(cutout) : null;
+  if (!BARS.has(face)) return { front: face, words: null };
+  const { words } = splitBar(face, false);
+  const to = BAR_DARK[1];
+  const image = cutout ? await readBitmap(cutout) : null;
   if (!image || Math.abs(image.width / image.height - 0.5) > 0.01) {
     image?.close();
-    return face;
+    const bar = surface(700, 1400 - to);
+    bar.drawImage(face, 0, to, 700, 1400 - to, 0, 0, 700, 1400 - to);
+    // 只换掉字和它周围几个像素：抹过的底比原来略暗，整块换上去会看出一个方框。
+    const near = surface(700, 1400 - to);
+    for (let turn = 0; turn < 8; turn += 1) for (const reach of [3, 6]) near.drawImage(words, Math.round(reach * Math.cos(turn * Math.PI / 4)), Math.round(reach * Math.sin(turn * Math.PI / 4)));
+    const clean = rubbed(bar.canvas, false);
+    clean.globalCompositeOperation = 'destination-in';
+    clean.drawImage(near.canvas, 0, 0);
+    face.getContext('2d').drawImage(clean.canvas, 0, to);
+    return { front: face, words };
   }
   const figure = spread(image);
   image.close();
-  const { words, ground } = splitBar(face, false);
   const whole = backOf(face, figure.canvas);
   whole.drawImage(figure.canvas, 0, 0);
   const top = surface(700, 1400);
   top.drawImage(face, 0, 0);
   wipeBar(top);
   whole.drawImage(top.canvas, 0, 0);
-  // 压暗：和着色器里的 smoothstep 一样的曲线。
-  const [most, high, low] = DUSK;
-  const tone = ground.map((part) => Math.round(part * 255)).join(',');
-  const dusk = whole.createLinearGradient(0, 1400 * (1 - high), 0, 1400 * (1 - low));
-  for (let step = 0; step <= 8; step += 1) dusk.addColorStop(step / 8, `rgba(${tone},${most * (step / 8) ** 2 * (3 - step / 4)})`);
-  whole.fillStyle = dusk;
-  whole.fillRect(0, 1400 * (1 - high), 700, 1400 * high);
-  // 字后面先落两层影子（影子单独画：把字放到画布外面，只让影子落进来），再放字。
-  const to = BAR_DARK[1];
-  for (const [blur, alpha, x, y] of [[26, 0.5, 0, 0], [5, 0.6, 3, 4]]) {
-    whole.shadowColor = `rgba(0,0,0,${alpha})`;
-    whole.shadowBlur = blur;
-    whole.shadowOffsetX = 2000 + x;
-    whole.shadowOffsetY = y;
-    whole.drawImage(words, -2000, to);
-  }
-  whole.shadowColor = 'transparent';
-  whole.drawImage(words, 0, to);
   whole.drawImage(frameOf(face), 0, 0);
-  return whole.canvas;
+  return { front: whole.canvas, words };
+}
+
+/** 没有 3D 的平面版：把字连同一道影子直接印在卡面 front 上。 */
+export function stampWords(front, words) {
+  const ctx = front.getContext('2d');
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,.7)';
+  ctx.shadowBlur = 5;
+  ctx.shadowOffsetX = 3;
+  ctx.shadowOffsetY = 4;
+  ctx.drawImage(words, 0, 1400 - words.height);
+  ctx.restore();
 }
 
 /** 把卡面图铺满到贴图画布，给了 serial 就印上钢印号（0 也是有效的号），文字栏垫上倒影和 tint 颜色的底光；图片读不到时返回 null。 */

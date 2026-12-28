@@ -1062,7 +1062,7 @@
 | <a id="u-e912649605"></a>`$.auto_sell_cfg.protect_serial_lte` | number | 1 | `10`×1 |  |  |
 | <a id="u-597ea03473"></a>`$.auto_sell_cfg.protect_heavy` | boolean | 1 | `false`×1 |  |  |
 | <a id="u-d2212332c3"></a>`$.auto_sell_cfg.keep_last` | boolean | 1 | `false`×1 |  |  |
-| <a id="u-978915db97"></a>`$.relief` | object | 1 | 8 个键 | 原版救济金状态 `{eligible: false, claimed: false, claimed_this_week: false, amount: 1000, threshold: 20, locked_funds: 0, week: 2026-W52, next_reset_at: 1798387200}`，是抓取当周的静态快照；当前代码不读写；现在的每周低保由 `app/welfare.js` 实现，标记写在 `relief_week`，与这个字段无关。 | welfare.js: 39,89,90,91；app.js: 1131,1132,1134,1141,1142；box-art.js: 874,885,886,887；home.js: 57,61；pass-model.js: 84,261,296,319,505,508,514 |
+| <a id="u-978915db97"></a>`$.relief` | object | 1 | 8 个键 | 原版救济金状态 `{eligible: false, claimed: false, claimed_this_week: false, amount: 1000, threshold: 20, locked_funds: 0, week: 2026-W52, next_reset_at: 1798387200}`，是抓取当周的静态快照；当前代码不读写；现在的每周低保由 `app/welfare.js` 实现，标记写在 `relief_week`，与这个字段无关。 | welfare.js: 39,89,90,91；app.js: 1131,1132,1134,1141,1142；box-art.js: 878,889,890,891；home.js: 57,61；pass-model.js: 84,261,298,321,514,517,523 |
 | <a id="u-f0e3e373b1"></a>`$.relief.eligible` | boolean | 1 | `false`×1 |  |  |
 | <a id="u-8a2fba453c"></a>`$.relief.claimed` | boolean | 1 | `false`×1 |  | welfare.js: 90；app.js: 1132,1142 |
 | <a id="u-35b093b8b6"></a>`$.relief.claimed_this_week` | boolean | 1 | `false`×1 |  |  |

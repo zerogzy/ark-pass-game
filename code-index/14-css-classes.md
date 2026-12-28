@@ -25,7 +25,7 @@
 | `auth-tab` | ui.css:116 ui.css:117 | index.html:89 index.html:90 |  |
 | `auth-tabs` | ui.css:112 ui.css:113 ui.css:114 ui.css:115 | index.html:88 |  |
 | `avatar` | market.css:346 market.css:347 showcase.css:28 showcase.css:29 ui.css:462 ui.css:463 …+2 |  | avatar.js:11 avatar.js:16 ui-friends.js:15 profile-edit.js:88 |
-| `back` | card-viewer.css:97 |  | card-viewer.js:41 card-viewer.js:103 |
+| `back` | card-viewer.css:97 |  | card-viewer.js:42 card-viewer.js:104 |
 | `bag-copy` | light.css:236 light.css:237 overlays.css:45 overlays.css:46 overlays.css:47 responsive.css:211 …+1 |  | ui-modals.js:32 |
 | `bag-count` | light.css:238 light.css:239 overlays.css:48 overlays.css:49 overlays.css:50 |  | ui-modals.js:34 |
 | `bag-empty` | light.css:241 light.css:242 light.css:243 overlays.css:53 overlays.css:54 overlays.css:55 …+1 |  | ui-friends.js:181 ui-modals.js:89 |
@@ -68,7 +68,7 @@
 | `btn-warm` | base.css:373 base.css:374 light.css:60 light.css:61 |  | ui-farm.js:53 ui-ranch.js:47 ui-ranch.js:74 |
 | `btn-wide` | base.css:378 |  | ui-farm.js:38 ui-farm.js:51 ui-farm.js:53 ui-farm.js:55 ui-farm.js:117 ui-farm.js:119 …+4 |
 | `build-note` | base.css:177 base.css:188 light.css:30 |  | ui-farm.js:105 ui-farm.js:115 ui-inn.js:175 |
-| `card-viewer-open` | style.css:795 |  | card-viewer.js:130 card-viewer.js:162 |
+| `card-viewer-open` | style.css:795 |  | card-viewer.js:131 card-viewer.js:163 |
 | `climate-card` | overview.css:13 responsive.css:63 |  | ui-overview.js:164 |
 | `climate-desc` | light.css:81 overview.css:19 |  | ui-overview.js:168 |
 | `climate-grid` | light.css:82 light.css:83 light.css:84 overview.css:20 overview.css:21 overview.css:22 …+2 |  | ui-overview.js:169 |
@@ -83,28 +83,28 @@
 | `content` | draw.css:4 draw.css:131 draw.css:153 style.css:266 style.css:563 style.css:649 …+5 | index.html:150 | app.js:176 market.js:610 motion.js:68 |
 | `creature-animal` | base.css:406 base.css:408 |  | art-assets.js:92 art-creatures.js:23 |
 | `creature-badge` | base.css:394 base.css:407 base.css:440 base.css:444 base.css:454 base.css:459 …+1 |  | art-assets.js:92 art-creatures.js:23 art-creatures.js:28 |
-| `cv` | card-viewer.css:2 card-viewer.css:18 card-viewer.css:24 card-viewer.css:32 card-viewer.css:33 card-viewer.css:34 …+8 |  | card-viewer.js:96 |
-| `cv-crimson` | card-viewer.css:18 card-viewer.css:104 |  | card-viewer.js:96 |
-| `cv-facts` | card-viewer.css:78 card-viewer.css:79 card-viewer.css:80 card-viewer.css:81 card-viewer.css:82 card-viewer.css:126 |  | card-viewer.js:103 |
+| `cv` | card-viewer.css:2 card-viewer.css:18 card-viewer.css:24 card-viewer.css:32 card-viewer.css:33 card-viewer.css:34 …+8 |  | card-viewer.js:97 |
+| `cv-crimson` | card-viewer.css:18 card-viewer.css:104 |  | card-viewer.js:97 |
+| `cv-facts` | card-viewer.css:78 card-viewer.css:79 card-viewer.css:80 card-viewer.css:81 card-viewer.css:82 card-viewer.css:126 |  | card-viewer.js:104 |
 | `cv-flat` | card-viewer.css:96 card-viewer.css:97 card-viewer.css:98 card-viewer.css:99 card-viewer.css:100 card-viewer.css:129 |  | card-viewer.js:32 |
-| `cv-head` | card-viewer.css:38 card-viewer.css:39 card-viewer.css:40 card-viewer.css:41 card-viewer.css:106 |  | card-viewer.js:103 |
-| `cv-hint` | card-viewer.css:49 card-viewer.css:107 card-viewer.css:116 card-viewer.css:122 |  | card-viewer.js:103 |
-| `cv-info` | card-viewer.css:57 card-viewer.css:58 card-viewer.css:66 card-viewer.css:109 card-viewer.css:110 card-viewer.css:119 …+2 |  | card-viewer.js:103 |
-| `cv-note` | card-viewer.css:83 |  | card-viewer.js:68 card-viewer.js:103 card-viewer.js:125 |
-| `cv-poster` | card-viewer.css:48 card-viewer.css:129 |  | card-viewer.js:103 card-viewer.js:133 |
-| `cv-prism` | card-viewer.css:24 card-viewer.css:105 |  | card-viewer.js:96 |
-| `cv-scale` | card-viewer.css:75 card-viewer.css:76 card-viewer.css:77 |  | card-viewer.js:72 |
-| `cv-serial` | card-viewer.css:67 card-viewer.css:68 card-viewer.css:69 |  | card-viewer.js:103 card-viewer.js:121 |
-| `cv-share` | card-viewer.css:88 card-viewer.css:89 card-viewer.css:129 |  | card-viewer.js:192 card-viewer.js:203 share-card.js:57 |
+| `cv-head` | card-viewer.css:38 card-viewer.css:39 card-viewer.css:40 card-viewer.css:41 card-viewer.css:106 |  | card-viewer.js:104 |
+| `cv-hint` | card-viewer.css:49 card-viewer.css:107 card-viewer.css:116 card-viewer.css:122 |  | card-viewer.js:104 |
+| `cv-info` | card-viewer.css:57 card-viewer.css:58 card-viewer.css:66 card-viewer.css:109 card-viewer.css:110 card-viewer.css:119 …+2 |  | card-viewer.js:104 |
+| `cv-note` | card-viewer.css:83 |  | card-viewer.js:69 card-viewer.js:104 card-viewer.js:126 |
+| `cv-poster` | card-viewer.css:48 card-viewer.css:129 |  | card-viewer.js:104 card-viewer.js:134 |
+| `cv-prism` | card-viewer.css:24 card-viewer.css:105 |  | card-viewer.js:97 |
+| `cv-scale` | card-viewer.css:75 card-viewer.css:76 card-viewer.css:77 |  | card-viewer.js:73 |
+| `cv-serial` | card-viewer.css:67 card-viewer.css:68 card-viewer.css:69 |  | card-viewer.js:104 card-viewer.js:122 |
+| `cv-share` | card-viewer.css:88 card-viewer.css:89 card-viewer.css:129 |  | card-viewer.js:193 card-viewer.js:204 share-card.js:57 |
 | `cv-share-acts` | card-viewer.css:92 card-viewer.css:93 card-viewer.css:94 |  | share-card.js:58 |
 | `cv-share-view` | card-viewer.css:90 card-viewer.css:91 card-viewer.css:129 |  | share-card.js:58 share-card.js:79 |
-| `cv-stage` | card-viewer.css:42 card-viewer.css:43 card-viewer.css:44 card-viewer.css:45 |  | card-viewer.js:103 card-viewer.js:132 |
-| `cv-tier` | card-viewer.css:64 card-viewer.css:65 |  | card-viewer.js:103 |
-| `cv-title` | card-viewer.css:62 card-viewer.css:63 |  | card-viewer.js:103 |
-| `cv-toast` | card-viewer.css:84 card-viewer.css:85 |  | card-viewer.js:103 card-viewer.js:147 card-viewer.js:149 |
-| `cv-tools` | card-viewer.css:50 card-viewer.css:51 card-viewer.css:52 card-viewer.css:53 card-viewer.css:54 card-viewer.css:108 …+1 |  | card-viewer.js:103 |
-| `cv-wear` | card-viewer.css:70 card-viewer.css:71 card-viewer.css:72 card-viewer.css:73 card-viewer.css:74 card-viewer.css:125 |  | card-viewer.js:72 |
-| `cv-word` | card-viewer.css:46 card-viewer.css:111 card-viewer.css:116 |  | card-viewer.js:103 |
+| `cv-stage` | card-viewer.css:42 card-viewer.css:43 card-viewer.css:44 card-viewer.css:45 |  | card-viewer.js:104 card-viewer.js:133 |
+| `cv-tier` | card-viewer.css:64 card-viewer.css:65 |  | card-viewer.js:104 |
+| `cv-title` | card-viewer.css:62 card-viewer.css:63 |  | card-viewer.js:104 |
+| `cv-toast` | card-viewer.css:84 card-viewer.css:85 |  | card-viewer.js:104 card-viewer.js:148 card-viewer.js:150 |
+| `cv-tools` | card-viewer.css:50 card-viewer.css:51 card-viewer.css:52 card-viewer.css:53 card-viewer.css:54 card-viewer.css:108 …+1 |  | card-viewer.js:104 |
+| `cv-wear` | card-viewer.css:70 card-viewer.css:71 card-viewer.css:72 card-viewer.css:73 card-viewer.css:74 card-viewer.css:125 |  | card-viewer.js:73 |
+| `cv-word` | card-viewer.css:46 card-viewer.css:111 card-viewer.css:116 |  | card-viewer.js:104 |
 | `danger` | style.css:973 style.css:974 |  | market-chart.js:133 |
 | `danger-solid` | style.css:975 style.css:976 |  | app.js:1515 |
 | `delete-guest-target` | style.css:977 style.css:985 style.css:986 style.css:987 |  | app.js:1515 |
@@ -121,7 +121,7 @@
 | `dex-source-list` | style.css:887 |  |  |
 | `dex-source-title` | style.css:909 style.css:910 style.css:911 ui.css:442 ui.css:443 |  | app.js:1104 |
 | `dex-state` | style.css:948 style.css:949 ui.css:446 |  | app.js:1093 |
-| `dialog` | base.css:526 light.css:72 responsive.css:165 |  | card-viewer.js:98 ui-friends.js:183 ui-modals.js:92 ui-modals.js:139 reveal.js:30 share-card.js:58 |
+| `dialog` | base.css:526 light.css:72 responsive.css:165 |  | card-viewer.js:99 ui-friends.js:183 ui-modals.js:92 ui-modals.js:139 reveal.js:30 share-card.js:58 |
 | `dialog-body` | base.css:542 responsive.css:168 |  | ui-modals.js:144 |
 | `dialog-close` | base.css:513 base.css:524 base.css:543 light.css:70 light.css:71 responsive.css:169 |  | ui-modals.js:142 |
 | `dialog-head` | base.css:539 responsive.css:166 |  | ui-modals.js:140 |
@@ -171,7 +171,7 @@
 | `event-panel` | ui.css:259 | index.html:200 |  |
 | `expanded-view` | style.css:676 |  | app.js:1894 app.js:664 |
 | `eyebrow` | base.css:285 light.css:44 responsive.css:75 |  | ui-shared.js:44 |
-| `f` | light.css:320 process.css:67 |  | box-art.js:19 box-art.js:24 card-viewer.js:190 index.html:22 art-hero.js:7 art-inn.js:7 …+4 |
+| `f` | light.css:320 process.css:67 |  | box-art.js:19 box-art.js:24 card-viewer.js:191 index.html:22 art-hero.js:7 art-inn.js:7 …+4 |
 | `farm-board` | farm-compact.css:29 farm.css:7 responsive.css:117 |  | ui-farm.js:134 |
 | `farm-board-foot` | farm-compact.css:41 farm.css:149 farm.css:160 farm.css:161 light.css:147 light.css:148 …+1 |  | ui-farm.js:143 |
 | `farm-layout` | farm.css:1 responsive.css:42 responsive.css:111 responsive.css:114 |  | ui-farm.js:166 |
@@ -320,7 +320,7 @@
 | `lack` | draw.css:93 draw.css:94 |  | app.js:843 |
 | `land` | light.css:168 ranch.css:26 |  | ui-ranch.js:36 ui-ranch.js:51 |
 | `link-btn` | market.css:417 style.css:304 style.css:312 ui.css:131 ui.css:150 ui.css:151 …+1 | index.html:103 index.html:104 index.html:177 index.html:185 index.html:195 index.html:205 …+1 |  |
-| `live` | card-viewer.css:45 draw.css:64 |  | card-viewer.js:250 draw-stage.js:15 draw-stage.js:39 |
+| `live` | card-viewer.css:45 draw.css:64 |  | card-viewer.js:251 draw-stage.js:15 draw-stage.js:39 |
 | `live-tag` | inn.css:10 inn.css:22 light.css:194 light.css:195 |  | ui-inn.js:239 ui-ranch.js:140 |
 | `locked` | style.css:945 style.css:946 style.css:949 |  | app.js:1093 |
 | `loop-band` | light.css:118 light.css:125 overview.css:289 overview.css:321 |  | ui-overview.js:244 |
@@ -484,7 +484,7 @@
 | `modal-note` | style.css:511 style.css:784 ui.css:453 ui.css:482 |  | app.js:1124 app.js:1390 app.js:1515 app.js:1686 app.js:1764 app.js:1782 …+6 |
 | `muted` | style.css:287 | index.html:179 index.html:242 index.html:388 index.html:403 | app.js:1135 home.js:103 home.js:113 market-chart.js:132 |
 | `my-farm-id` | friends.css:40 friends.css:47 friends.css:255 light.css:271 |  | ui-friends.js:148 |
-| `n` | light.css:321 process.css:68 |  | card-viewer.js:103 ui-process.js:28 |
+| `n` | light.css:321 process.css:68 |  | card-viewer.js:104 ui-process.js:28 |
 | `note-list` | farm.css:205 farm.css:213 farm.css:220 farm.css:221 light.css:158 light.css:159 …+1 |  | ui-farm.js:156 |
 | `notice-date` | style.css:342 style.css:373 ui.css:355 |  | app.js:1178 app.js:1239 |
 | `notice-list` | style.css:313 | index.html:197 |  |
@@ -550,7 +550,7 @@
 | `pond-ready` | light.css:191 ranch.css:84 |  |  |
 | `primary` | style.css:140 style.css:146 style.css:835 | index.html:76 index.html:98 index.html:300 index.html:423 index.html:472 | app.js:947 app.js:961 app.js:1135 app.js:1223 app.js:1390 app.js:1686 …+7 |
 | `prio-badge` | light.css:293 light.css:294 light.css:295 process.css:24 process.css:28 process.css:29 |  | ui-process.js:44 ui-process.js:65 ui-process.js:82 |
-| `prism` | reveal.css:25 reveal.css:48 reveal.css:96 ui.css:351 ui.css:418 ui.css:426 …+3 |  | card-viewer.js:96 pass-glow.js:6 pass-traits.js:13 pass-traits.js:17 |
+| `prism` | reveal.css:25 reveal.css:48 reveal.css:96 ui.css:351 ui.css:418 ui.css:426 …+3 |  | card-viewer.js:97 pass-glow.js:6 pass-traits.js:13 pass-traits.js:17 |
 | `process-copy` | light.css:250 light.css:251 light.css:268 overlays.css:71 overlays.css:72 overlays.css:73 …+4 |  | ui-modals.js:51 |
 | `process-empty` | light.css:252 overlays.css:75 |  | ui-modals.js:56 ui-process.js:58 ui-process.js:96 |
 | `process-guarantee` | light.css:305 process.css:43 |  | ui-process.js:52 |
@@ -675,7 +675,7 @@
 | `showcase-picker-head` | style.css:850 style.css:851 |  | app.js:1006 |
 | `showcase-picker-list` | style.css:863 style.css:955 |  | app.js:1006 |
 | `showcase-shell` | showcase.css:12 | showcase.html:14 |  |
-| `small` | style.css:149 |  | app.js:982 app.js:1135 app.js:1515 card-viewer.js:72 card-viewer.js:103 card-viewer.js:121 …+34 |
+| `small` | style.css:149 |  | app.js:982 app.js:1135 app.js:1515 card-viewer.js:73 card-viewer.js:104 card-viewer.js:122 …+34 |
 | `spot-card` | reveal.css:46 reveal.css:48 reveal.css:50 reveal.css:94 reveal.css:96 reveal.css:161 …+3 |  | reveal.js:331 |
 | `spot-face` | reveal.css:162 reveal.css:163 |  | reveal.js:331 |
 | `stat-chip` | base.css:305 base.css:316 base.css:317 base.css:318 light.css:46 light.css:47 …+4 |  | ui-shared.js:39 |
@@ -773,7 +773,7 @@
 | `visit-note` | friends.css:190 friends.css:191 |  | ui-friends.js:78 ui-friends.js:79 ui-friends.js:80 ui-friends.js:81 ui-friends.js:82 |
 | `visit-token` | friends.css:167 friends.css:168 friends.css:246 |  | ui-friends.js:87 |
 | `visit-visitors` | friends.css:181 friends.css:248 |  | ui-friends.js:91 |
-| `wide` | market.css:438 style.css:150 ui.css:128 ui.css:129 | index.html:98 index.html:101 | market.js:384 pass-glow.js:72 |
+| `wide` | market.css:438 style.css:150 ui.css:128 ui.css:129 | index.html:98 index.html:101 | market.js:384 pass-glow.js:72 pass-model.js:83 |
 | `workspace` | base.css:270 responsive.css:36 responsive.css:71 responsive.css:194 | index.html:125 | app.js:33 |
 
 ## `design/card3d-all`（108 个 class）
