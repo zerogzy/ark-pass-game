@@ -1,9 +1,9 @@
 """一条命令做卡：下载模型，按顺序调用 make-cutout.py、make-depth.py、make-people.py、make-stars.py。
 
   pip install -r design/card3d-all/requirements.txt
-  python design/card3d-all/make-cards.py                补做缺的：精一立绘、缩略图、深度图、六星卡。已有的不动
+  python design/card3d-all/make-cards.py                补做缺的：精一立绘、缩略图、深度图、大隐藏。已有的不动
   python design/card3d-all/make-cards.py --add 文件夹    登记新干员，再补做缺的（素材要求见 README 的「加新干员」）
-  python design/card3d-all/make-cards.py --all          整套换了 2–5 星卡面以后，从头全部重做
+  python design/card3d-all/make-cards.py --all          整套换了精一和精二的卡面以后，从头全部重做
 
 模型只下载用得到的，放在 .tools/card-models/，断了再运行会接着下，下完核对校验值。
 连不上 huggingface.co 时，用环境变量 HF_ENDPOINT 换成镜像的网址。
@@ -125,12 +125,12 @@ def add(folder):
     digits = stars.numerals(assets)
     left, top, right, bottom = stars.LABEL
     for number, one, stage, page, art in ready:
-        serial, tier = len(assets) + 1, (2 if one['core'] else 0) + stage - 1
+        serial = len(assets) + 1
         slug = re.sub('[^a-z0-9]+', '_', one['title'].lower()).strip('_')
         image = np.asarray(Image.open(page).convert('RGB')).astype(np.float32)
         stars.number(image, serial, digits)
         image = Image.fromarray(image.astype(np.uint8))
-        stars.relabel(image, np.ones((bottom - top, right - left), np.uint8), stars.label(tier))
+        stars.relabel(image, np.ones((bottom - top, right - left), np.uint8), one['stars'])
         kind = 'print'
         if art:
             shutil.copyfile(art, MEDIA / f"card-art/{one['id']}_2.webp")
@@ -143,7 +143,7 @@ def add(folder):
             'previewSerial': f'{serial:04d}',
         }
         image.save(face(asset), quality=93, subsampling=0)
-        print(f"登记 {one['name']} {tier + 2} 星，编号 {serial:04d}")
+        print(f"登记 {one['name']} {one['stars']} 星，编号 {serial:04d}")
     save(assets)
 
 
@@ -183,7 +183,7 @@ def fill():
 
 
 def remake():
-    """卡面整套换过以后全部重做。先删掉旧的深度图和六星卡面，各脚本看到没有才会重做；编号不变。"""
+    """卡面整套换过以后全部重做。先删掉旧的深度图和大隐藏卡面，各脚本看到没有才会重做；编号不变。"""
     for kind in SOURCES:
         fetch(kind)
     shutil.rmtree(WORK, ignore_errors=True)

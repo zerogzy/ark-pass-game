@@ -1,18 +1,18 @@
 // 开卡演出。玩家只需要撕一次封条，之后自动播放：单抽拆一盒亮出通行证；
 // 十连和百连拆整盒，一张张翻开，点一下看下一张，全部看完或点「跳过」才摊开整面卡墙。3D 盒子在 unbox.js；只做展示，结果由服务端决定。
-import { artFonts, raysUrl, wallPackUrls } from './box-art.js?v=20261228-63';
-import { coverSystemBars } from './motion.js?v=20261228-63';
-import { foley } from './foley.js?v=20261228-63';
-import { TIERS, TIER_COLOR, TIER_NAME, rankOf, tierClass, toneOf } from './pass-traits.js?v=20261228-63';
+import { artFonts, raysUrl, wallPackUrls } from './box-art.js?v=20261229-67';
+import { coverSystemBars } from './motion.js?v=20261229-67';
+import { foley } from './foley.js?v=20261229-67';
+import { colorOf, rankOf, starCount, starsOf, tierClass } from './pass-traits.js?v=20261229-67';
 
 const BOX_TIMEOUT = 8000;
-/** 连抽逐张翻开的节奏，五个数对应 2 星到 6 星：hold 是亮相后停多久，charge 是翻开前抖多久（毫秒）。 */
+/** 连抽逐张翻开的节奏，五个数对应 pass-traits.js 的五档：hold 是亮相后停多久，charge 是翻开前抖多久（毫秒）。 */
 const PACE = {
   few: { speed: [1, 1, 1, 1, 1], charge: [0, 90, 480, 900, 1300], hold: [850, 1050, 1600, 2700, 3600] },
   many: { speed: [0.36, 0.42, 0.75, 1, 1], charge: [0, 0, 220, 700, 1200], hold: [90, 220, 800, 2000, 3200] },
 };
 
-const loadBox = () => import('./unbox.js?v=20261228-63');
+const loadBox = () => import('./unbox.js?v=20261229-67');
 
 /** 提前把 3D 开盒的代码取回来，弹出确认框时就可以开始。失败了没关系，正式播放时会再试。 */
 export function preloadReveal() {
@@ -51,7 +51,7 @@ function createShell(pool, count, esc) {
     next: find('.rv-next'),
     /** 顶上按星级统计，只数已经翻开的。 */
     tally(cards) {
-      find('.rv-tally').innerHTML = [...TIERS].reverse().map((tier) => `<span class="r-${tier}"><i>${TIER_NAME[tier]}</i><b>${cards.filter((card) => card.rarity === tier).length}</b></span>`).join('');
+      find('.rv-tally').innerHTML = [6, 5, 4, 3, 2, 1].map((stars) => `<span class="s-${stars}"><i>${'★'.repeat(stars)}</i><b>${cards.filter((card) => starCount(card) === stars).length}</b></span>`).join('');
     },
     count(text) {
       find('.rv-bar small').textContent = text;
@@ -80,7 +80,7 @@ function createShell(pool, count, esc) {
   return ui;
 }
 
-const captionOf = (card, esc) => `<b class="${tierClass(card)}">${TIER_NAME[card.rarity]}</b><strong>${esc(card.name)}</strong>${card.fresh ? '<em>新点亮</em>' : ''}<small>${esc(card.sub || '')}</small>`;
+const captionOf = (card, esc) => `<b class="${tierClass(card)}">${starsOf(card)}</b><strong>${esc(card.name)}</strong>${card.fresh ? '<em>新点亮</em>' : ''}<small>${esc(card.sub || '')}</small>`;
 
 // ---------- 撕盒子 ----------
 
@@ -249,7 +249,7 @@ async function playBox(ui, cards) {
   try {
     const build = async () => {
       const [{ createUnbox }] = await Promise.all([loadBox(), artFonts()]);
-      const color = single ? TIER_COLOR[toneOf(card)] : '#fff3d6';
+      const color = single ? colorOf(card) : '#fff3d6';
       return createUnbox(view, kind, color, { open, seam, lost: () => fail(new Error('画面丢失')) }, single ? card : null);
     };
     let late = false;
@@ -342,7 +342,7 @@ async function playWall(ui, cards, waiting) {
     const box = boxes[index];
     if (box.classList.contains('opened')) return false;
     box.classList.add('opened', ...tierClass(cards[index]).split(' '));
-    box.setAttribute('aria-label', `${cards[index].name}，${TIER_NAME[cards[index].rarity].length} 星，点击放大`);
+    box.setAttribute('aria-label', `${cards[index].name}，${starCount(cards[index])} 星，点击放大`);
     return true;
   }
 
@@ -356,7 +356,7 @@ async function playWall(ui, cards, waiting) {
     ui.next.focus({ preventScroll: true });
   }
 
-  /** 按顺序一盒盒拆；十盒以内每张都放大亮相，更多时只放大 4 星以上。 */
+  /** 按顺序一盒盒拆；十盒以内每张都放大亮相，更多时只放大 6 星。 */
   function openAll() {
     ui.phase('opening', '跳过动画', `<strong>正在拆开 ${cards.length} 盒</strong>`);
     foley.play('rip');
@@ -422,7 +422,7 @@ async function playWall(ui, cards, waiting) {
 
 /**
  * 播放开盒动画，玩家看完或跳过后返回。系统设置了减少动态效果时直接跳过。
- * cards: [{ rarity, prism, name, title, sub, image, thumb, fallback, fresh, finish, serial, wear, seed }]，wear 是 0–1 的磨损值，seed 决定伤痕长在哪；
+ * cards: [{ rarity, stars, prism, name, title, sub, image, thumb, fallback, fresh, finish, serial, wear, seed }]，wear 是 0–1 的磨损值，seed 决定伤痕长在哪；
  * pool: { name, number, tint, issues, cards, operators: [{ name, editions }] }，number 为 0 表示混盒池。
  */
 export async function playReveal(cards, { esc, pool }) {

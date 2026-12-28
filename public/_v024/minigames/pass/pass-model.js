@@ -1,8 +1,8 @@
 // 通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261228-63';
-import { TIER_COLOR, marksOf, rankOf, toneOf } from './pass-traits.js?v=20261228-63';
+import { labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261229-67';
+import { colorOf, marksOf, rankOf } from './pass-traits.js?v=20261229-67';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -492,15 +492,16 @@ function makeStrap(parent, wear) {
   }
 }
 
-/** 备好通行证两面的贴图。card: { rarity, prism, finish, name, title, sub, image, fallback, cutout, pair, serial, wear, seed }，title 是印在卡背上的英文名，finish 不给就是素面，wear 不给就是全新的。 */
+/** 备好通行证两面的贴图。card: { rarity, stars, prism, finish, name, title, sub, image, fallback, cutout, pair, serial, wear, seed }，title 是印在卡背上的英文名，finish 不给就是素面，wear 不给就是全新的。 */
 export async function passArt(card) {
   const front = await passFront(card);
-  const rear = passRear(card, TIER_COLOR[toneOf(card)]);
+  const color = colorOf(card);
+  const rear = passRear(card, color);
   const tier = rankOf(card.rarity);
   const finish = card.finish || 0;
   const lens = isLens(tier, finish);
   const [layers, pair] = await Promise.all([front && (finish || card.prism) && !lens ? passLayers(front, card.cutout, tier > 0, card.prism) : null, lens ? passPair(card) : null]);
-  return { front: front || rear, rear, layers, pair, tier, prism: Boolean(card.prism), finish, wear: clamp(Number(card.wear) || 0), seed: card.seed || 0 };
+  return { front: front || rear, rear, layers, pair, tier, color, prism: Boolean(card.prism), finish, wear: clamp(Number(card.wear) || 0), seed: card.seed || 0 };
 }
 
 /** 按 passArt() 的结果搭出通行证。userData 里 faces 是两面的材质，fitting 是挂带。 */

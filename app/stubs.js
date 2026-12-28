@@ -4,14 +4,14 @@
  * instead of missing fields so the UI can render its empty states.
  */
 
-import { getCards } from './catalog.js';
+import { getPoolKeys } from './catalog.js';
 
 export function emptyOverview() {
   return {
     pass_stats: {
       total_minted: 0,
       styles_minted: 0,
-      total_styles: getCards().length,
+      total_styles: getPoolKeys(0).length,
       active_total: 0,
       retired_total: 0,
       active_firsts: 0,

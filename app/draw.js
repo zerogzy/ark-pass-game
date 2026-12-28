@@ -2,8 +2,8 @@ import crypto from 'node:crypto';
 import { withTransaction } from './db.js';
 import { HttpError } from './errors.js';
 import {
-  FINISH_KINDS, FINISH_ODDS, SERIAL_CURVE, SERIAL_LOW, SERIAL_LUCKY, SERIAL_LUCKY_ODDS, SERIAL_RANGE, TIERS, ULTIMATE_ODDS,
-  getCard, getPoolKeys, lowSerialOdds,
+  FINISH_KINDS, FINISH_ODDS, HIDDEN_SHARE, SERIAL_CURVE, SERIAL_LOW, SERIAL_LUCKY, SERIAL_LUCKY_ODDS, SERIAL_RANGE, TIERS,
+  getCard, getPoolKeys, hiddenCardsOf, lowSerialOdds,
 } from './catalog.js';
 import { applyDynamicState, publicState } from './state.js';
 import { nowSec, sha256Hex } from './util.js';
@@ -32,22 +32,29 @@ export function rollFinish(unit = randomUnit()) {
   return unit < FINISH_ODDS ? 1 + Math.floor((unit / FINISH_ODDS) * FINISH_KINDS) : 0;
 }
 
+/** 抽中特殊款式的卡要不要换成大隐藏。换了就返回新的卡和款式（默认款式和特殊款式机会均等），没换返回 null。 */
+export function rollHidden(card, unit = randomUnit(), unit2 = randomUnit()) {
+  const hidden = hiddenCardsOf(card);
+  if (!hidden.length || unit >= HIDDEN_SHARE) return null;
+  return { card: hidden[Math.floor((unit / HIDDEN_SHARE) * hidden.length)], finish: Math.floor(unit2 * (FINISH_KINDS + 1)) };
+}
+
 /**
  * 磨损值，0 最新、1 最旧。素面单抽偏旧，十连以上成色更好一些，两种都能出到任何磨损；
- * 特殊款式不分单抽连抽，都偏新，最高 0.5。
+ * 特殊款式和大隐藏（special）不分单抽连抽，都偏新，最高 0.5。
  */
-export function rollWear(count, finish = 0, unit = randomUnit()) {
-  const wear = finish ? 0.5 * unit ** 1.5 : unit ** (count < 10 ? 0.55 : 1.3);
+export function rollWear(count, special = false, unit = randomUnit()) {
+  const wear = special ? 0.5 * unit ** 1.5 : unit ** (count < 10 ? 0.55 : 1.3);
   return Math.round(wear * 1_000_000) / 1_000_000;
 }
 
 /**
- * 钢印号，0 到 range - 1，规则见 catalog.js 的 SERIAL_RANGE。小号全部归特殊款式，
- * 所以特殊款式里小号占 lowSerialOdds / FINISH_ODDS，两类合起来正好是那条曲线，特殊款式的总概率也不变。
+ * 钢印号，0 到 range - 1，规则见 catalog.js 的 SERIAL_RANGE。小号全部归特殊款式和大隐藏（special），
+ * 所以它们里面小号占 lowSerialOdds / FINISH_ODDS，两类合起来正好是那条曲线，它们的总概率也不变。
  */
-export function rollSerial(finish, range = SERIAL_RANGE, unit = randomUnit()) {
+export function rollSerial(special, range = SERIAL_RANGE, unit = randomUnit()) {
   const odds = lowSerialOdds(range);
-  const share = finish ? odds / FINISH_ODDS : 0;
+  const share = special ? odds / FINISH_ODDS : 0;
   const below = unit < share ? (unit / share) * odds : odds + ((unit - share) / (1 - share)) * (1 - odds);
   const serial = Math.floor(range * below ** (1 / SERIAL_CURVE) + 1e-9);
   return unit < share ? Math.min(serial, SERIAL_LOW - 1) : Math.min(Math.max(serial, SERIAL_LOW), range - 1);
@@ -79,10 +86,7 @@ export function buildPool(state, series) {
     if (tier >= 0) byTier[tier].push(card);
   }
   const rawWeights = absoluteOdds(state, series);
-  const ultimate = byTier[4].length ? Math.min(rawWeights[0], series === 0 ? ULTIMATE_ODDS.mixed : ULTIMATE_ODDS.series) : 0;
-  rawWeights[0] -= ultimate;
-  rawWeights.push(ultimate);
-  const weights = rawWeights.map((w, index) => (byTier[index].length ? w : 0));
+  const weights = byTier.map((list, index) => (list.length ? rawWeights[index] || 0 : 0));
   const totalWeight = weights.reduce((a, b) => a + b, 0);
   if (!(totalWeight > 0)) throw new HttpError(500, '卡池概率数据不完整。');
   return { byTier, weights, totalWeight };
@@ -125,7 +129,7 @@ function valuation(card, item) {
   if (card.core) reasons.push('core');
   if (wear < 0.15) reasons.push(wear < 0.07 ? 'flawless' : 'near_flawless');
   if (heavy) reasons.push('heavy');
-  if (item.finish) reasons.push('finish');
+  if (item.finish || card.hidden) reasons.push('finish');
   if (item.serial_number <= 10) reasons.push('low_serial');
   return { resale, protected: reasons.length > 0 };
 }
@@ -164,7 +168,7 @@ function normalizeAutoSellConfig(input, previous) {
 
 function shouldAutoSell(cfg, card, item, ownedBefore) {
   if (!cfg || !cfg.enabled) return false;
-  if (item.finish) return false; // 特殊款式少见，不自动卖
+  if (item.finish || card.hidden) return false; // 特殊款式和大隐藏少见，不自动卖
   if (cfg.protect_serial_lte > 0 && item.serial_number <= cfg.protect_serial_lte) return false;
   if (cfg.protect_heavy && item.wear_float > 0.85) return false;
   if (cfg.keep_last && ownedBefore === 0) return false;
@@ -190,10 +194,10 @@ async function claimSerial(conn, cardKey, serial) {
 }
 
 /** 给这款卡发一个没用过的钢印号。发过的号记在 pass_stamps，卡被回收也不再发；连着 20 次没发成说明快发完了，范围扩大十倍。 */
-async function takeSerial(conn, cardKey, finish) {
+async function takeSerial(conn, cardKey, special) {
   for (let range = SERIAL_RANGE; ; range *= 10) {
     for (let tries = 0; tries < 20; tries++) {
-      const serial = rollSerial(finish, range);
+      const serial = rollSerial(special, range);
       if (keepSerial(serial) && await claimSerial(conn, cardKey, serial)) return serial;
     }
   }
@@ -296,10 +300,11 @@ async function drawCore(conn, state, body) {
   const drawsBefore = Number(state.draws || 0);
 
   for (let index = 0; index < count; index++) {
-    const card = pickFromPool(pool);
-    const finish = rollFinish();
-    const serial = await takeSerial(conn, card.key, finish);
-    const wear = rollWear(count, finish);
+    const picked = pickFromPool(pool);
+    const styled = rollFinish();
+    const { card, finish } = (styled && rollHidden(picked)) || { card: picked, finish: styled };
+    const serial = await takeSerial(conn, card.key, styled > 0);
+    const wear = rollWear(count, styled > 0);
     const value = valuation(card, { serial_number: serial, wear_float: wear, finish });
     const ownedBefore = Number(state.counts[card.key] || 0);
     const isNew = !unlockedSet.has(card.key);
@@ -392,7 +397,7 @@ export async function setAutoSell(session, body) {
   return runIdempotent(session, body, 'set_auto_sell', (conn, state) => {
     const config = normalizeAutoSellConfig(body?.config || body, state.auto_sell_cfg);
     if (config.enabled && !TIERS.some((tier) => config.tiers[tier].enabled)) {
-      throw new HttpError(400, '至少要启用一个自动回收品质。');
+      throw new HttpError(400, '至少要选一类自动回收。');
     }
     state.auto_sell_cfg = config;
     return {};

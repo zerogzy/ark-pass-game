@@ -10,19 +10,21 @@ try {
   /* The card-face pack is optional so the base catalog still boots on older data dirs. */
 }
 
-/** 五档从低到高，界面上只显示 2–6 颗星。ultimate（6 星）是有传说卡的干员另外多出来的。 */
+/**
+ * 抽取时的分档，从低到高，不等于星级。界面和卡面上的星星是干员的官方星级（card.stars，1–6）。
+ * 5 星及以下干员的精一、精二是前两档，6 星干员和阿米娅（core）的精一、精二是第三、四档，ultimate 是大隐藏。
+ */
 export const TIERS = ['common', 'rare', 'epic', 'legendary', 'ultimate'];
 
-/** 6 星的概率，从 2 星里扣，其余各档不变；卡池里没有 6 星时不扣。前四档的概率在存档的 base_odds。 */
-export const ULTIMATE_ODDS = { mixed: 0.002, series: 0.0005 };
-
-/** 每抽出特殊款式的概率，和品质无关；其余是素面。每档品质各有 FINISH_KINDS 种特殊款式，机会均等，名字在前端 pass-traits.js 的 FINISHES。 */
+/** 每抽出特殊款式的概率，和星级无关；其余是素面。每档各有 FINISH_KINDS 种特殊款式，机会均等，名字在前端 pass-traits.js 的 FINISHES。 */
 export const FINISH_ODDS = 0.1;
 export const FINISH_KINDS = 4;
+/** 大隐藏：6 星干员和阿米娅的精二抽中特殊款式后，再有这么大的机会变成大隐藏，红色和棱彩各一半。 */
+export const HIDDEN_SHARE = 0.05;
 
 /**
  * 钢印号：同一款卡从 0 到 SERIAL_RANGE - 1 里随机，不重复，发完了范围扩大十倍。
- * 抽到小于 n 的概率是 (n / 范围) 的 SERIAL_CURVE 次方，所以号码越小越难出；小于 SERIAL_LOW 的只给特殊款式。
+ * 抽到小于 n 的概率是 (n / 范围) 的 SERIAL_CURVE 次方，所以号码越小越难出；小于 SERIAL_LOW 的只给特殊款式和大隐藏。
  * 0000 抽不到，只能用 admin.js 的 give-pass 手动发。
  */
 export const SERIAL_RANGE = 10_000;
@@ -39,10 +41,10 @@ export const SERIAL_LUCKY_ODDS = 0.1;
 export const lowSerialOdds = (range = SERIAL_RANGE) => (SERIAL_LOW / range) ** SERIAL_CURVE;
 
 /** 卡面、立绘、缩略图和深度图换过之后加 1，否则浏览器会接着用旧缓存。 */
-const ART_VERSION = 7;
+const ART_VERSION = 8;
 const versioned = (url) => (url ? `${url}?v=${ART_VERSION}` : url);
 
-/** "char_002_amiya:1" -> card metadata, issue number -> card keys */
+/** "char_002_amiya:1" -> card metadata, issue number -> card keys。issueCards 只有能直接抽到的，不含大隐藏。 */
 const cards = new Map();
 const issueCards = new Map();
 const issues = [];
@@ -50,36 +52,38 @@ const issues = [];
 for (const issue of catalog) {
   const number = Number(issue.number);
   const keys = [];
+  const add = (operator, stage, rarity, more) => {
+    const key = `${operator.id}:${stage}`;
+    const assets = cardAssets[key] || {};
+    cards.set(key, {
+      key,
+      id: operator.id,
+      name: operator.name || operator.id,
+      title: operator.title || '',
+      number,
+      stage,
+      rarity,
+      prism: stage === 4,
+      core: Boolean(operator.core),
+      stars: Number(operator.stars) || 0,
+      profession: operator.profession || '',
+      team: operator.team || '',
+      tint: issue.tint || '#888888',
+      ...more,
+      ...assets,
+      face: versioned(assets.face),
+      art: versioned(assets.art),
+      thumb: versioned(`./media/thumbs/${operator.id}_${stage}.jpg`),
+    });
+    return key;
+  };
   for (const operator of issue.operators || []) {
     const editions = Math.min(2, Math.max(1, Number(operator.editions) || 1));
-    // 有传说卡的干员都有 6 星卡：stage 3 和 4，画面和精英二相同，3 的背景是红的，4 是白底的棱彩版。
-    for (let stage = 1; stage <= (operator.core && editions === 2 ? 4 : editions); stage++) {
-      const key = `${operator.id}:${stage}`;
-      // This is the same rule the original client uses: core operators occupy
-      // the top two tiers, everything else the bottom two, and stage shifts
-      // the card one tier up.
-      const rarity = stage > 2 ? 'ultimate' : TIERS[(operator.core ? 2 : 0) + stage - 1];
-      const assets = cardAssets[key] || {};
-      keys.push(key);
-      cards.set(key, {
-        key,
-        id: operator.id,
-        name: operator.name || operator.id,
-        title: operator.title || '',
-        number,
-        stage,
-        rarity,
-        prism: stage === 4,
-        core: Boolean(operator.core),
-        stars: Number(operator.stars) || 0,
-        profession: operator.profession || '',
-        team: operator.team || '',
-        tint: issue.tint || '#888888',
-        ...assets,
-        face: versioned(assets.face),
-        art: versioned(assets.art),
-        thumb: versioned(`./media/thumbs/${operator.id}_${stage}.jpg`),
-      });
+    // core 的干员占高的两档，其余占低的两档，精二比精一高一档。
+    for (let stage = 1; stage <= editions; stage++) keys.push(add(operator, stage, TIERS[(operator.core ? 2 : 0) + stage - 1]));
+    // 大隐藏，画面和精二相同，3 的背景是红的，4 是白底的棱彩版。有图但干员不是 core 的不再产出（retired），早先抽到的照样能看、能回收。
+    for (const stage of [3, 4]) {
+      if (cardAssets[`${operator.id}:${stage}`]) add(operator, stage, 'ultimate', { hidden: true, retired: !operator.core });
     }
   }
   issueCards.set(number, keys);
@@ -102,8 +106,9 @@ export function allIssueNumbers() {
   return [...issueCards.keys()];
 }
 
+/** 一个卡池里能直接抽到的卡，0 是混盒。 */
 export function getPoolKeys(series) {
-  if (series === 0) return [...cards.keys()];
+  if (series === 0) return [...issueCards.values()].flat();
   return issueCards.get(series) || [];
 }
 
@@ -111,8 +116,10 @@ export function getCard(key) {
   return cards.get(key) || null;
 }
 
-export function getCards() {
-  return [...cards.values()];
+/** 这张卡能变成的大隐藏，没有就是空数组。 */
+export function hiddenCardsOf(card) {
+  if (!card.core || card.stage !== 2) return [];
+  return [3, 4].map((stage) => cards.get(`${card.id}:${stage}`)).filter(Boolean);
 }
 
 export function getCatalogPayload() {
@@ -120,7 +127,7 @@ export function getCatalogPayload() {
     tiers: TIERS,
     finish_odds: FINISH_ODDS,
     serial: { range: SERIAL_RANGE, low: SERIAL_LOW, low_odds: lowSerialOdds() },
-    ultimate_odds: ULTIMATE_ODDS,
+    hidden_share: HIDDEN_SHARE,
     issues: issues.map((issue) => ({ ...issue })),
     cards: [...cards.values()],
   };

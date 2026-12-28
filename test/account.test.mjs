@@ -14,8 +14,8 @@ process.env.ARK_FX_ENABLED = 'false';
 
 const { createGuest, deleteGuestAccount, registerAccount, requestDeviceHash } = await import('../app/auth.js');
 const { closeDb, one, query } = await import('../app/db.js');
-const { SERIAL_LOW, TIERS, getCard, getPoolKeys, lowSerialOdds } = await import('../app/catalog.js');
-const { buildPool, draw, givePass, keepSerial, rollFinish, rollSerial, rollWear, setAutoSell } = await import('../app/draw.js');
+const { SERIAL_LOW, TIERS, getCard, getCatalogPayload, getPoolKeys, lowSerialOdds } = await import('../app/catalog.js');
+const { buildPool, draw, givePass, keepSerial, rollFinish, rollHidden, rollSerial, rollWear, setAutoSell } = await import('../app/draw.js');
 const { stopMarket } = await import('../app/market.js');
 const { clearProfile, ownerLabel, saveProfile, sendAvatar } = await import('../app/profile.js');
 const { claimCheckin, claimRelief, welfareStatus } = await import('../app/welfare.js');
@@ -119,18 +119,39 @@ test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部�
   for (const list of [single, many]) assert.ok(list.some((wear) => wear < 0.07) && list.some((wear) => wear > 0.95) && list.every((wear) => wear >= 0 && wear <= 1));
 });
 
-test('六星：每张五星卡都有红色和白色棱彩两张六星卡，素材齐全，概率从二星里扣', () => {
-  const all = getPoolKeys(0);
-  const six = all.filter((key) => getCard(key).rarity === 'ultimate');
-  const five = all.filter((key) => getCard(key).rarity === 'legendary');
-  assert.equal(five.length, 139);
-  assert.deepEqual(six.toSorted(), five.flatMap((key) => [key.replace(/:2$/, ':3'), key.replace(/:2$/, ':4')]).toSorted());
-  assert.ok(six.every((key) => getCard(key).prism === key.endsWith(':4') && getCard(key).face && getCard(key).art));
-  assert.equal(new Set(all.map((key) => getCard(key).face)).size, all.length);
-  assert.equal(getCard('char_002_amiya:3').face.includes('/0785_'), true); // 早先的六星卡编号不变
-  const near = (series, expected) => buildPool({}, series).weights.forEach((weight, tier) => assert.ok(Math.abs(weight - expected[tier]) < 1e-9, `${series} ${tier} ${weight}`));
-  near(0, [0.731, 0.21, 0.045, 0.012, 0.002]);
-  for (const series of new Set(all.map((key) => getCard(key).number))) near(series, [0.6995, 0.27, 0.0275, 0.0025, 0.0005]);
+test('卡池：784 款，按官方星级和阶段分四档，单期池没有的档不参与', () => {
+  const all = getPoolKeys(0).map(getCard);
+  assert.equal(all.length, 784);
+  assert.ok(all.every((card) => card.stage <= 2 && !card.hidden && card.stars >= 1 && card.stars <= 6));
+  // 6 星干员和阿米娅占高的两档，其余占低的两档，精二比精一高一档
+  assert.ok(all.every((card) => TIERS.indexOf(card.rarity) === (card.stars === 6 || card.id === 'char_002_amiya' ? 2 : 0) + card.stage - 1));
+  assert.equal(new Set(all.map((card) => card.face)).size, all.length);
+  const base = { 0: [0.733, 0.21, 0.045, 0.012, 0] };
+  for (const series of [0, ...new Set(all.map((card) => card.number))]) {
+    const { byTier, weights } = buildPool({}, series);
+    const expected = base[series] || [0.7, 0.27, 0.0275, 0.0025, 0];
+    weights.forEach((weight, tier) => assert.ok(Math.abs(weight - (byTier[tier].length ? expected[tier] : 0)) < 1e-9, `${series} ${tier} ${weight}`));
+  }
+});
+
+test('大隐藏：只从 6 星干员和阿米娅的精二变来，红色和棱彩各半，早先发过的都还查得到', () => {
+  const { cards, hidden_share: share } = getCatalogPayload();
+  const hidden = cards.filter((card) => card.hidden);
+  assert.equal(hidden.length, 278);
+  assert.ok(hidden.every((card) => card.rarity === 'ultimate' && card.prism === card.key.endsWith(':4') && card.face && card.art));
+  assert.equal(getCard('char_002_amiya:3').face.includes('/0785_'), true); // 卡面编号不变
+  const drawable = hidden.filter((card) => !card.retired);
+  assert.equal(drawable.length, 270);
+  const reached = new Set();
+  for (const card of getPoolKeys(0).map(getCard)) {
+    const got = [0, 0.49, 0.51, 0.99].map((part) => rollHidden(card, part * share, part));
+    assert.equal(got.every(Boolean), card.rarity === 'legendary', card.key);
+    assert.equal(rollHidden(card, share, 0), null);
+    if (!got[0]) continue;
+    assert.deepEqual(got.map((one) => [one.card.key, one.finish]), [[`${card.id}:3`, 0], [`${card.id}:3`, 2], [`${card.id}:4`, 2], [`${card.id}:4`, 4]]);
+    got.forEach((one) => reached.add(one.card.key));
+  }
+  assert.deepEqual([...reached].toSorted(), drawable.map((card) => card.key).toSorted());
 });
 
 test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%', () => {
@@ -154,14 +175,15 @@ test('抽卡：每张都记下款式，特殊款式磨损不超过 50%，也不�
   const tiers = Object.fromEntries(TIERS.map((tier) => [tier, { enabled: true, keep_wear_lt: 0 }]));
   await setAutoSell(session, { request_id: 'sell', config: { enabled: true, protect_serial_lte: 0, tiers } });
   const { results, state } = await draw(session, { request_id: 'draw', series: 0, mode: 'many', count: 1000 });
-  const special = results.filter(({ drawn }) => drawn.finish > 0);
+  const isSpecial = (item) => item.finish > 0 || getCard(item.key).hidden === true;
+  const special = results.filter(({ drawn }) => isSpecial(drawn));
   assert.ok(special.length > 50 && special.length < 160, special.length);
   for (const { drawn, auto_sold } of results) {
     assert.ok(Number.isInteger(drawn.finish) && drawn.finish >= 0 && drawn.finish <= 4);
-    assert.equal(auto_sold > 0, drawn.finish === 0);
-    if (drawn.finish) assert.ok(drawn.wear_float <= 0.5 && drawn.protected);
+    assert.equal(auto_sold > 0, !isSpecial(drawn));
+    if (isSpecial(drawn)) assert.ok(drawn.wear_float <= 0.5 && drawn.protected);
   }
-  assert.equal(state.instances.filter((item) => item.finish > 0).length, special.length);
+  assert.equal(state.instances.filter(isSpecial).length, special.length);
 });
 
 test('钢印号：越小越难出，小号只给特殊款式，两端都抽得到', () => {
@@ -206,7 +228,7 @@ test('钢印号：同一款不重复，发过的号和旧号都不再发，快�
   assert.equal((await one('SELECT COUNT(*) AS n FROM pass_stamps')).n, old + drawn.length);
   assert.ok(drawn.every(({ serial_number: serial }) => (serial > 0 && serial < 100) || serial >= 9000));
   const low = drawn.filter((item) => item.serial_number < SERIAL_LOW);
-  assert.ok(low.length > 5 && low.every((item) => item.finish > 0 && item.protected), low.length);
+  assert.ok(low.length > 5 && low.every((item) => (item.finish > 0 || getCard(item.key).hidden) && item.protected), low.length);
   assert.ok(drawn.some((item) => item.serial_number > 9999), '发完四位数后应出现五位数');
 });
 

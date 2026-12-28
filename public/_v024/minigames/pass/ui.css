@@ -4,25 +4,25 @@
    Pass Print / Pass Narrow 是盒面印刷体，界面里用来排数字和期号；宋体只留给品牌字。 */
 @font-face {
   font-family: "YYZ Serif";
-  src: url("./fonts/yyz-serif.woff2?v=20261228-63") format("woff2");
+  src: url("./fonts/yyz-serif.woff2?v=20261229-67") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Pass Print";
-  src: url("./fonts/print-latin.woff2?v=20261228-63") format("woff2");
+  src: url("./fonts/print-latin.woff2?v=20261229-67") format("woff2");
   font-weight: 500 900;
   font-display: swap;
 }
 @font-face {
   font-family: "Pass Print SC";
-  src: url("./fonts/print-sc.woff2?v=20261228-63") format("woff2");
+  src: url("./fonts/print-sc.woff2?v=20261229-67") format("woff2");
   font-weight: 400 800;
   font-display: swap;
 }
 @font-face {
   font-family: "Pass Narrow";
-  src: url("./fonts/print-narrow.woff2?v=20261228-63") format("woff2");
+  src: url("./fonts/print-narrow.woff2?v=20261229-67") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -341,9 +341,12 @@ body.game-open.theme-dark { --rise: #f0625c; --fall: #35ba86; }
 .home-card span { display: block; margin-top: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .home-empty { display: grid; place-items: center; align-content: center; gap: 12px; width: 100%; min-height: 150px; color: var(--muted); font-size: 13px; }
 .home-empty p { margin: 0; }
-.r-rare { --rarity-line: #5b8fd6; }
-.r-epic { --rarity-line: #a678e2; }
-.r-legendary { --rarity-line: #e9bf55; }
+.s-1 { --rarity-line: #9aa2ad; }
+.s-2 { --rarity-line: #c3ccd6; }
+.s-3 { --rarity-line: #5b9be2; }
+.s-4 { --rarity-line: #a678e2; }
+.s-5 { --rarity-line: #e6c85e; }
+.s-6 { --rarity-line: #f09a34; }
 .r-ultimate { --rarity-line: #f0463c; }
 .prism { --rarity-line: #dfe6f0; }
 
@@ -405,28 +408,34 @@ button.me-row:hover { color: var(--accent); }
   .result-grid,
   .inventory-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 11px; }
 }
-.r-rare { --rarity-ink: #3a75bd; }
-.r-epic { --rarity-ink: #8453c2; }
-.r-legendary { --rarity-ink: #9a6b00; }
+.s-1 { --rarity-ink: #6b7380; }
+.s-2 { --rarity-ink: #54708a; }
+.s-3 { --rarity-ink: #2f74bf; }
+.s-4 { --rarity-ink: #8453c2; }
+.s-5 { --rarity-ink: #857000; }
+.s-6 { --rarity-ink: #b05700; }
 .r-ultimate { --rarity-ink: #c9241b; }
 .prism { --rarity-ink: #4d5768; --prism: linear-gradient(90deg, #e2366a, #ec7a1c, #c79400, #12a06a, #1f80e6, #7f52dc); }
-.theme-dark .r-rare { --rarity-ink: #7bb3ff; }
-.theme-dark .r-epic { --rarity-ink: #c79bff; }
-.theme-dark .r-legendary { --rarity-ink: #f2c84b; }
+.theme-dark .s-1 { --rarity-ink: #b0b7c0; }
+.theme-dark .s-2 { --rarity-ink: #dce3ea; }
+.theme-dark .s-3 { --rarity-ink: #7bb3ff; }
+.theme-dark .s-4 { --rarity-ink: #c79bff; }
+.theme-dark .s-5 { --rarity-ink: #ffe07a; }
+.theme-dark .s-6 { --rarity-ink: #ffab3d; }
 .theme-dark .r-ultimate { --rarity-ink: #ff7168; }
 .theme-dark .prism { --rarity-ink: #f1f5fb; --prism: linear-gradient(90deg, #ff8fb4, #ffb877, #ffe27a, #7fe8bd, #86c4ff, #c3a8ff); }
 /* 棱彩版的星星是一段彩虹渐变 */
 .prism:is(.pass-tile, .showcase-panel) p b,
 .prism .showcase-meta b { background: var(--prism); -webkit-background-clip: text; background-clip: text; color: transparent; }
-/* 4 星以上的缩略图隔几秒扫过一道光 */
+/* 6 星和大隐藏的缩略图隔几秒扫过一道光 */
 .pass-tile:is(.r-epic, .r-legendary, .r-ultimate) .art::after { content: ""; position: absolute; inset: -20% -60%; background: linear-gradient(112deg, transparent 42%, rgb(255 255 255 / .16) 47%, rgb(200 190 255 / .5) 50%, rgb(255 200 220 / .18) 53%, transparent 58%); transform: translateX(-70%); animation: tile-sweep 5.5s ease-in-out infinite; pointer-events: none; }
 .pass-tile.r-legendary .art::after { background: linear-gradient(112deg, transparent 40%, rgb(255 236 170 / .2) 46%, rgb(255 226 130 / .66) 50%, rgb(255 180 90 / .22) 54%, transparent 60%); animation-duration: 4s; }
 .pass-tile.r-ultimate .art::after { background: linear-gradient(112deg, transparent 40%, rgb(255 170 150 / .2) 46%, rgb(255 110 90 / .66) 50%, rgb(255 60 40 / .22) 54%, transparent 60%); animation-duration: 3.4s; }
 .pass-tile.r-ultimate .art { box-shadow: 0 0 0 1.5px var(--rarity-line), 0 6px 22px -4px rgb(240 50 40 / .7); }
 .pass-tile.prism .art::after { background: linear-gradient(112deg, transparent 38%, rgb(255 140 180 / .4) 42%, rgb(255 200 120 / .45) 46%, rgb(150 240 190 / .45) 50%, rgb(120 190 255 / .5) 54%, rgb(190 150 255 / .35) 58%, transparent 62%); }
 .pass-tile.prism .art { box-shadow: 0 0 0 1.5px var(--rarity-line), -7px 4px 20px -4px rgb(255 130 170 / .6), 0 9px 20px -4px rgb(255 214 110 / .55), 7px 4px 20px -4px rgb(100 180 255 / .65); }
-.pass-tile.r-legendary .art { box-shadow: 0 0 0 1.5px var(--rarity-line), 0 6px 20px -4px rgb(233 180 60 / .6); }
-.pass-tile.r-epic .art { box-shadow: 0 0 0 1.5px var(--rarity-line), 0 6px 18px -6px rgb(150 100 230 / .6); }
+.pass-tile.r-legendary .art { box-shadow: 0 0 0 1.5px var(--rarity-line), 0 6px 20px -4px color-mix(in srgb, var(--rarity-line) 60%, transparent); }
+.pass-tile.r-epic .art { box-shadow: 0 0 0 1.5px var(--rarity-line), 0 6px 18px -6px color-mix(in srgb, var(--rarity-line) 50%, transparent); }
 @keyframes tile-sweep { 0%, 55% { transform: translateX(-70%); } 100% { transform: translateX(70%); } }
 
 /* ---------- 图鉴与弹窗：手机上的小字放大到能看清 ---------- */

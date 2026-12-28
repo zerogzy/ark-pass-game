@@ -1,12 +1,12 @@
-"""把成品卡面上的品质标换成星星，并从 5 星卡做出两种 6 星卡。
+"""把成品卡面上的品质标换成干员官方星级的星星，并从 6 星干员的精二做出两种大隐藏。
 
 一般不用单独跑，make-cards.py 会按顺序调用。
   pip install -r design/card3d-all/requirements.txt
   先跑 make-people.py，自动认不准的人物由它来抠；其余的用和 make-cutout.py 一样的模型：https://huggingface.co/skytnt/anime-seg 的 isnetis.onnx
-  在仓库根目录运行：python design/card3d-all/make-stars.py isnetis.onnx 临时目录 [--only-ultimate]，加上最后一项就只做 6 星卡
+  在仓库根目录运行：python design/card3d-all/make-stars.py isnetis.onnx 临时目录 [--only-ultimate]，加上最后一项就只做大隐藏
 
-1. 品质标：框和底色不动，抹掉里面的字，按品质画 2–5 颗星，直接改写 media/card-faces/ 和 media/thumbs/。重复运行结果一样。
-2. 6 星卡：有传说卡（core 的精二）的干员都有，用精二的画面，人物不变，各做两张：
+1. 品质标：抹掉里面的字，按 catalog.json 里的 stars 画 1–6 颗星，框换成同一个颜色，直接改写 media/card-faces/ 和 media/thumbs/。重复运行结果一样。
+2. 大隐藏：core 的干员（6 星和阿米娅）都有，用精二的画面，人物不变，各做两张，星星的数量也是官方星级：
    _3 背景换成红色调；_4 是棱彩版，原画的场景都留着，深色的底换成白底加几道棱镜分出来的彩光，文字栏也是白的。
    每张输出 card-faces、card-art、card-depth、thumbs 四张图，并写进两份 card-assets.json。已经有的不重做，编号也不变，要重做先删掉卡面。
 外来的整套新卡面要先跑 make-cutout.py 和 make-depth.py，再跑这个。跑完把 app/catalog.js 的 ART_VERSION 加 1。
@@ -29,12 +29,14 @@ MEDIA, WIDE, TALL, PANEL = cut.MEDIA, cut.WIDE, cut.TALL, cut.PANEL
 LABEL = (581, 78, 661, 110)
 # 蓝色的火焰和斗篷被一起认成人物的干员，蓝的部分也算背景。
 COLD = {'char_172_svrash'}
+FRAME = (575, 72, 665, 115)  # 品质标的框
 SERIAL = (1335, 1366)  # 编号所在的行
 # 棱彩版的白底、画面上小字的深浅两种颜色，和 pass-model.js 里的一致。
 PAPER, DARK, LIGHT = 0.985, np.array([0.17, 0.18, 0.24]), np.array([1, 1, 1])
-PRISM = [(238, 66, 108), (246, 128, 38), (232, 178, 0), (22, 176, 118), (36, 138, 240), (138, 92, 232)]  # 棱彩版的六颗星，一颗一个颜色
-# 2–6 星的颜色，前四个取自原来的字。
-INK = [(200, 204, 208), (150, 197, 255), (207, 175, 253), (250, 225, 150), (255, 104, 98)]
+PRISM = [(238, 66, 108), (246, 128, 38), (232, 178, 0), (22, 176, 118), (36, 138, 240), (138, 92, 232)]  # 棱彩版的星星，一颗一个颜色
+# 1–6 星的颜色，和 pass-traits.js 的 STAR_COLOR 一致；红色大隐藏的星星另用 RED。
+INK = [(188, 195, 204), (226, 232, 239), (110, 180, 255), (198, 156, 255), (255, 224, 122), (255, 171, 61)]
+RED = (255, 104, 98)
 
 
 def star(draw, x, y, size, color):
@@ -43,20 +45,25 @@ def star(draw, x, y, size, color):
     draw.polygon([(x + r * np.cos(a), y + r * np.sin(a)) for r, a in zip(reach, turn)], fill=color)
 
 
-def label(tier, colors=None):
-    """一档的星星，透明底，和 LABEL 一样大。colors 给每颗星各指定一个颜色。"""
+def label(count, colors=None):
+    """count 颗星，透明底，和 LABEL 一样大。colors 给每颗星各指定一个颜色，不给就用这个星级的颜色。"""
     left, top, right, bottom = LABEL
-    width, height, count, zoom = right - left, bottom - top, tier + 2, 8
+    width, height, zoom = right - left, bottom - top, 8
+    colors = colors or [INK[count - 1]] * count
     pitch = min(15.5, 78 / count)
-    layer = Image.new('RGBA', (width * zoom, height * zoom), (*INK[tier], 0))
+    layer = Image.new('RGBA', (width * zoom, height * zoom), (*colors[0], 0))
     draw = ImageDraw.Draw(layer)
     for n in range(count):
-        star(draw, (width / 2 + (n - (count - 1) / 2) * pitch) * zoom, (height / 2 + 0.6) * zoom, pitch * 0.5 * zoom, (*(colors[n] if colors else INK[tier]), 255))
+        star(draw, (width / 2 + (n - (count - 1) / 2) * pitch) * zoom, (height / 2 + 0.6) * zoom, pitch * 0.5 * zoom, (*colors[n], 255))
     return layer.resize((width, height), Image.LANCZOS)
 
 
 def strokes(paths):
-    """同一档的字都在同一个位置：很多张平均之后画面糊成一片，字就露出来了。"""
+    """一组卡品质标里的字都在同一个位置：很多张平均之后画面糊成一片，字就露出来了。张数太少时改为抹掉星星可能占的整条。"""
+    if len(paths) < 20:
+        mask = np.zeros((LABEL[3] - LABEL[1], LABEL[2] - LABEL[0]), np.uint8)
+        mask[7:-6, 1:-1] = 1
+        return mask
     with ThreadPoolExecutor(8) as pool:
         mean = np.mean(list(pool.map(lambda path: np.asarray(Image.open(path).convert('RGB').crop(LABEL), np.float32), paths)), 0)
     around = cv2.GaussianBlur(cv2.medianBlur(mean.clip(0, 255).astype(np.uint8), 31), (0, 0), 4).astype(np.float32)
@@ -65,12 +72,14 @@ def strokes(paths):
     return cv2.dilate(mask, np.ones((3, 3), np.uint8))
 
 
-def relabel(image, mask, stars):
-    """抹掉旧字，画上星星。直接改 image，存的时候才能沿用原来的压缩参数。"""
+def relabel(image, mask, count):
+    """抹掉旧字，画上星星和框。直接改 image，存的时候才能沿用原来的压缩参数。"""
+    stars = label(count)
     patch = np.asarray(image.crop(LABEL).convert('RGB'))
     patch = Image.fromarray(cv2.inpaint(patch, mask, 3, cv2.INPAINT_TELEA))
     patch.paste(stars, (0, 0), stars)
     image.paste(patch, LABEL[:2])
+    ImageDraw.Draw(image).rounded_rectangle(FRAME, 7, outline=tuple(int(tone * 0.7) for tone in INK[count - 1]), width=2)
 
 
 def thumb(image, target):
@@ -157,7 +166,7 @@ def drawing(name, source):
     return np.dstack([face, np.repeat(fade[:, None], WIDE, 1) * 255]).astype(np.float32)
 
 
-def ultimate(name, source, serial, digits, people, mask):
+def ultimate(name, source, serial, digits, people, count, mask):
     page = Image.open(source).convert('RGB')
     left, top, right, bottom = LABEL
     face = np.asarray(page).copy()
@@ -170,8 +179,8 @@ def ultimate(name, source, serial, digits, people, mask):
     page = Image.fromarray(result.clip(0, 255).astype(np.uint8))
     # 四周的细线和品质标的框也换成红色。
     ImageDraw.Draw(page).rounded_rectangle((14, 14, WIDE - 15, TALL - 15), 11, outline=(222, 66, 58), width=2)
-    ImageDraw.Draw(page).rounded_rectangle((575, 72, 665, 115), 7, outline=(214, 66, 60), width=2)
-    stars = label(4)
+    ImageDraw.Draw(page).rounded_rectangle(FRAME, 7, outline=(214, 66, 60), width=2)
+    stars = label(count, [RED] * count)
     page.paste(stars, LABEL[:2], stars)
     thumb(page, MEDIA / f'thumbs/{name}_3.jpg')
 
@@ -224,7 +233,7 @@ def lettering(faces):
     return np.where(alpha > 0.06, alpha, 0) * keep
 
 
-def prism(name, source, serial, digits, people, siblings):
+def prism(name, source, serial, digits, people, count, siblings):
     face = cut.read(source).astype(np.float32)
     art = drawing(name, source) / 255
     person = figure(name, source, face, people)[..., None]
@@ -254,15 +263,15 @@ def prism(name, source, serial, digits, people, siblings):
     result = result * (1 - small) + np.where(bright, DARK, LIGHT) * 255 * small
     page = Image.fromarray(result.clip(0, 255).astype(np.uint8))
 
-    # 边框是一圈彩虹渐变的细线，品质标白底，六颗星一颗一个颜色。
+    # 边框是一圈彩虹渐变的细线，品质标白底，星星一颗一个颜色。
     lines = Image.new('L', (WIDE, TALL))
     draw = ImageDraw.Draw(lines)
     draw.rounded_rectangle((14, 14, WIDE - 15, TALL - 15), 11, outline=255, width=2)
-    draw.rounded_rectangle((575, 72, 665, 115), 7, outline=255, width=2)
+    draw.rounded_rectangle(FRAME, 7, outline=255, width=2)
     y, x = np.mgrid[0:TALL, 0:WIDE]
-    ImageDraw.Draw(page).rounded_rectangle((575, 72, 665, 115), 7, fill='white')
+    ImageDraw.Draw(page).rounded_rectangle(FRAME, 7, fill='white')
     page.paste(gleam(x / WIDE * 0.7 + y / TALL * 1.3), (0, 0), lines)
-    stars = label(4, PRISM)
+    stars = label(count, PRISM[:count])
     page.paste(stars, LABEL[:2], stars)
     thumb(page, MEDIA / f'thumbs/{name}_4.jpg')
     Image.fromarray((np.dstack([drawn, alpha]) * 255).clip(0, 255).astype(np.uint8), 'RGBA').save(MEDIA / f'card-art/{name}_4.webp', quality=90, method=4)
@@ -280,12 +289,14 @@ def main():
     operators = [one for issue in catalog for one in issue['operators']]
     every = json.loads(Path('data/card-assets.json').read_text('utf8'))
     assets = {key: one for key, one in every.items() if key[-1] in '12'}
+    stars = {one['id']: one['stars'] for one in operators}
     core = {one['id'] for one in operators if one['core']}
-    tiers = [[], [], [], []]
+    # 外来的卡面上印的字分四档，印过星星的按星级，两样都相同的分成一组。
+    groups = {}
     for key, asset in assets.items():
         name, stage = key.split(':')
-        tiers[(2 if name in core else 0) + int(stage) - 1].append((name, stage, MEDIA / 'card-faces' / Path(asset['face']).name))
-    masks = [strokes([path for *_, path in tier]) for tier in tiers]
+        groups.setdefault((name in core, stage, stars[name]), []).append((name, stage, MEDIA / 'card-faces' / Path(asset['face']).name))
+    masks = {kind: strokes([path for *_, path in group]) for kind, group in groups.items()}
 
     chosen = [one['id'] for one in operators if one['core'] and one['editions'] > 1]
     sources = [MEDIA / 'card-faces' / Path(assets[f'{name}:2']['face']).name for name in chosen]
@@ -301,22 +312,20 @@ def main():
             if (MEDIA / 'card-faces' / Path(entry['face']).name).exists():
                 continue
             if stage == 3:
-                jobs.append((ultimate, name, source, serial, digits, folder, masks[3]))
+                jobs.append((ultimate, name, source, serial, digits, folder, stars[name], masks[True, '2', stars[name]]))
             else:
                 siblings = tuple(MEDIA / 'card-faces' / Path(assets[f"{one['id']}:1"]['face']).name for one in issues[name])
-                jobs.append((prism, name, source, serial, digits, folder, siblings))
+                jobs.append((prism, name, source, serial, digits, folder, stars[name], siblings))
     cut.find_people(model, list(dict.fromkeys(job[2] for job in jobs)), folder)
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda job: job[0](*job[1:]), jobs))
 
     if '--only-ultimate' not in sys.argv:
-        for tier, group in enumerate(tiers):
-            stars, mask = label(tier), masks[tier]
-
+        for kind, group in groups.items():
             def make(card):
                 name, stage, path = card
                 image = Image.open(path)
-                relabel(image, mask, stars)
+                relabel(image, masks[kind], stars[name])
                 thumb(image, MEDIA / f'thumbs/{name}_{stage}.jpg')
                 image.save(path, quality='keep')
 
@@ -326,7 +335,7 @@ def main():
     text = json.dumps(assets | made, ensure_ascii=False, indent=2) + '\n'
     for path in ('data/card-assets.json', 'design/card3d-all/card-assets.json'):
         Path(path).write_text(text, 'utf8', newline='\n')
-    print(f'{sum(map(len, tiers))} 张 2–5 星，6 星 {len(made)} 张')
+    print(f'{len(assets)} 张精一和精二，大隐藏 {len(made)} 张')
 
 
 if __name__ == '__main__':

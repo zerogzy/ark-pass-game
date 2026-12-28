@@ -64,6 +64,7 @@ export function showcasePayload(state) {
       title: card.title,
       number: card.number,
       stage: card.stage,
+      stars: card.stars,
       prism: card.prism,
       rarity: card.rarity,
       issue: card.number,

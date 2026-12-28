@@ -1,15 +1,15 @@
-﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261228-63';
-import { createMarketView } from './market.js?v=20261228-63';
-import { createHomeView } from './home.js?v=20261228-63';
-import { coatOf } from './box-art.js?v=20261228-63';
-import { createDrawStage } from './draw-stage.js?v=20261228-63';
-import { playReveal, preloadReveal } from './reveal.js?v=20261228-63';
-import { createUpdater } from './update.js?v=20261228-63';
-import { avatarElement } from './avatar.js?v=20261228-63';
-import { openProfileEditor } from './profile-edit.js?v=20261228-63';
-import { copyText } from './copy.js?v=20261228-63';
-import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261228-63';
-import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261228-63';
+﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261229-67';
+import { createMarketView } from './market.js?v=20261229-67';
+import { createHomeView } from './home.js?v=20261229-67';
+import { coatOf } from './box-art.js?v=20261229-67';
+import { createDrawStage } from './draw-stage.js?v=20261229-67';
+import { playReveal, preloadReveal } from './reveal.js?v=20261229-67';
+import { createUpdater } from './update.js?v=20261229-67';
+import { avatarElement } from './avatar.js?v=20261229-67';
+import { openProfileEditor } from './profile-edit.js?v=20261229-67';
+import { copyText } from './copy.js?v=20261229-67';
+import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261229-67';
+import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261229-67';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -73,6 +73,18 @@ const GUIDE_SLIDES = [
 ];
 
 const GUIDE_NOTICES = [
+  {
+    kind: '更新',
+    title: '星级改为官方星级，六星红卡和棱彩卡改为大隐藏',
+    date: '12.29',
+    detail: '卡面和界面上的星星改为干员的官方星级，从 1 星到 6 星；同一位干员的精一和精二星级相同，另外标明阶段。\n红色和白色棱彩的六星卡改为大隐藏：抽到六星干员或阿米娅的精二，并且出了特殊款式时，才有机会变成大隐藏，概率见抽卡页的概率说明。大隐藏不会被自动售卖。\n图鉴总数改为 784 款，不含大隐藏；抽到过的大隐藏会显示在图鉴里。\n已经拿到的通行证都还在，款式、磨损和回收价不变。',
+  },
+  {
+    kind: '更新',
+    title: '农庄换成新版，多了加工台、游商和客栈营业',
+    date: '12.29',
+    detail: '农庄搬到单独的页面，从底部导航进入。收成先在加工台做成半成品，再到客栈做菜招待客人；游商会定期上门收购。\n作物不会枯死，离线时照常生长。施肥把剩下的时间减半，每茬一次。\n旧农庄的存档会自动换过来：互相关注的变成好友，只有一方关注的变成待处理的申请。',
+  },
   {
     kind: '更新',
     title: '五星干员全部有了六星卡',
@@ -548,16 +560,6 @@ function openInventoryViewer(instanceId) {
   if (card) openItemViewer(card, item, { owned: true, boxLabel: '仓库持有' });
 }
 
-function stageLabel(card) {
-  if (!card) return '';
-  return card.stage === 2 ? '阶段二' : '阶段一';
-}
-
-function rarityBadge(rarity) {
-  const key = TIERS.includes(rarity) ? rarity : 'common';
-  return `<span class="badge rarity ${key}">${TIER_NAME[key]}</span>`;
-}
-
 function absoluteOdds(series) {
   const state = S.state || {};
   const base = state.base_odds && (series === 0 ? state.base_odds.mixed : state.base_odds.series);
@@ -570,16 +572,20 @@ function absoluteOdds(series) {
   return cleaned.map((w) => w / sum);
 }
 
-/** 五档的概率：6 星从 2 星里扣，规则和 app/draw.js 的 buildPool 一致。 */
+/** 一个卡池里各档的款数和概率。卡池里没有的档不参与，其余按比例补足，规则和 app/draw.js 的 buildPool 一致。 */
 function poolOdds(series, cards) {
-  const odds = absoluteOdds(series);
-  const ultimate = cards.some((card) => card.rarity === 'ultimate') ? S.catalog?.ultimate_odds?.[series === 0 ? 'mixed' : 'series'] || 0 : 0;
-  return [odds[0] - ultimate, ...odds.slice(1), ultimate];
+  const rows = absoluteOdds(series).map((weight, index) => {
+    const count = cards.filter((card) => card.rarity === TIERS[index]).length;
+    return { tier: TIERS[index], count, odds: count ? weight : 0 };
+  });
+  const sum = rows.reduce((total, row) => total + row.odds, 0) || 1;
+  return rows.map((row) => ({ ...row, odds: row.odds / sum }));
 }
 
+/** 一个卡池里能直接抽到的卡，0 是混盒。大隐藏不算在内。 */
 function getPoolCards(series) {
   if (!S.catalog) return [];
-  if (series === 0) return S.catalog.cards || [];
+  if (series === 0) return (S.catalog.cards || []).filter((card) => !card.hidden);
   const issue = S.issueMap.get(Number(series));
   if (!issue) return [];
   return (issue.cards || []).map((key) => S.cardMap.get(key)).filter(Boolean);
@@ -588,7 +594,7 @@ function getPoolCards(series) {
 function formatPercent(value) {
   const percent = value * 100;
   if (percent >= 1) return `${percent.toFixed(2)}%`;
-  return `${percent.toFixed(4)}%`;
+  return `${percent > 0 && percent < 0.001 ? percent.toFixed(6) : percent.toFixed(4)}%`;
 }
 
 /** 用户选过明暗就用选的，没选过跟随系统。返回 light、dark 或 null（没选过）。 */
@@ -706,11 +712,11 @@ function setBalance(balance) {
   renderHeader();
 }
 
+/** 图鉴进度，大隐藏单独计数（hidden）。 */
 function codexProgress() {
-  return {
-    unlocked: Array.isArray(S.state?.unlocked) ? S.state.unlocked.length : 0,
-    total: Array.isArray(S.catalog?.cards) ? S.catalog.cards.length : 1062,
-  };
+  const keys = Array.isArray(S.state?.unlocked) ? S.state.unlocked : [];
+  const hidden = keys.filter((key) => S.cardMap.get(key)?.hidden).length;
+  return { unlocked: keys.length - hidden, hidden, total: getPoolCards(0).length || 784 };
 }
 
 function renderMeView() {
@@ -771,7 +777,7 @@ function selectPool(series) {
 }
 
 function showcaseCards() {
-  const catalog = S.catalog && Array.isArray(S.catalog.cards) ? S.catalog.cards : [];
+  const catalog = (S.catalog?.cards || []).filter((card) => !card.retired);
   const byId = new Map();
   for (const card of catalog) {
     const existing = byId.get(card.id);
@@ -849,9 +855,9 @@ function passTile(card, item, { key, attrs, fresh = false, sold = 0, lazy = true
   const name = displayName(card, key);
   const finish = finishOf(rarity, item, passSeed(key, item.serial_number));
   return `<article class="pass-tile ${esc(tierClass(card, rarity))}" tabindex="0" role="button" ${attrs} aria-label="查看 ${esc(name)} 的 3D 通行证">
-    <div class="art">${cardFaceHtml(card, lazy)}${fresh ? '<span class="tag-new">新</span>' : ''}${finish ? `<span class="tile-finish">${FINISHES[toneOf(card || { rarity })][finish]}</span>` : ''}${sold ? `<span class="tile-sold">已回收 +${sold}</span>` : ''}</div>
+    <div class="art">${cardFaceHtml(card, lazy)}${fresh ? '<span class="tag-new">新</span>' : ''}${finish || card?.hidden ? `<span class="tile-finish">${FINISHES[toneOf({ ...card, rarity })][finish]}</span>` : ''}${sold ? `<span class="tile-sold">已回收 +${sold}</span>` : ''}</div>
     <h3 title="${esc(name)}">${esc(name)}</h3>
-    <p><b>${TIER_NAME[rarity]}</b></p>
+    <p><b>${starsOf(card)}</b><span>${stageOf(card)}</span></p>
     <p class="tile-serial"><span>${wearGrade(Number(item.wear_float) || 0)}</span><span>#${pad(Number(item.serial_number || 0), 4)}</span></p>
   </article>`;
 }
@@ -893,8 +899,7 @@ function renderDrawView() {
 function renderInventoryView() {
   if (!S.state) return;
   const instances = Array.isArray(S.state.instances) ? S.state.instances : [];
-  const unlocked = Array.isArray(S.state.unlocked) ? S.state.unlocked.length : 0;
-  const total = S.catalog && Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 1062;
+  const { unlocked, total } = codexProgress();
   refs.inventorySummary.textContent = `已点亮 ${unlocked} / ${total} · 持有 ${instances.length} 张`;
   if (!instances.length) {
     refs.inventoryList.innerHTML = '<div class="empty">还没有通行证。去“抽通行证”抽一发吧。</div>';
@@ -949,13 +954,14 @@ function renderCodexShowcase() {
     return;
   }
   const title = displayName(card, item.key);
-  const finish = FINISHES[toneOf(card)]?.[finishOf(card.rarity, item, passSeed(item.key, item.serial_number))];
-  refs.collectionShowcase.innerHTML = `<section class="showcase-panel ${esc(tierClass(card))}">
+  const rarity = item.rarity || card.rarity;
+  const finish = FINISHES[toneOf({ ...card, rarity })]?.[finishOf(rarity, item, passSeed(item.key, item.serial_number))];
+  refs.collectionShowcase.innerHTML = `<section class="showcase-panel ${esc(tierClass(card, rarity))}">
     <button class="showcase-card" type="button" data-showcase-action="view" aria-label="查看 ${esc(title)} 的 3D 通行证">${cardFaceHtml(card, true)}</button>
     <div class="showcase-copy">
       <p class="showcase-kicker">我的展示 · ${selected.custom ? '自选' : '成色最好'}</p>
       <h3>${esc(title)}</h3>
-      <p class="showcase-meta"><b>${esc(TIER_NAME[card.rarity] || '')}${finish ? ` · ${finish}` : ''}</b><span>${wearGrade(Number(item.wear_float || 0))} ${esc(wearParts(item.wear_float).percent)}</span><span>No.${pad(item.serial_number, 4)}</span></p>
+      <p class="showcase-meta"><b>${starsOf(card)} ${stageOf(card)}${finish ? ` · ${finish}` : ''}</b><span>${wearGrade(Number(item.wear_float || 0))} ${esc(wearParts(item.wear_float).percent)}</span><span>No.${pad(item.serial_number, 4)}</span></p>
       <div class="showcase-actions">
         <button class="showcase-action primary" type="button" data-showcase-action="pick">换一张</button>
         <button class="showcase-action" type="button" data-showcase-action="share">复制链接</button>
@@ -975,7 +981,7 @@ function showcaseOptionMarkup(item, currentId) {
     <span class="showcase-option-art">${cardFaceHtml(card, true)}</span>
     <span class="showcase-option-info">
       <strong>${esc(displayName(card, item.key))}</strong>
-      <small>${TIER_NAME[card.rarity]} · #${pad(item.serial_number, 4)} · 磨损 ${esc(wear.raw)} / ${esc(wear.percent)}</small>
+      <small>${starsOf(card)} ${stageOf(card)} · #${pad(item.serial_number, 4)} · 磨损 ${esc(wear.raw)} / ${esc(wear.percent)}</small>
     </span>
     <span class="showcase-option-mark">${active ? '当前展示' : '选择'}</span>
   </button>`;
@@ -1054,7 +1060,7 @@ function renderCollectionView() {
   buildCollectionSelect();
   renderCodexShowcase();
   const unlocked = new Set(Array.isArray(S.state.unlocked) ? S.state.unlocked : []);
-  const total = Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 1062;
+  const progress = codexProgress();
   const issueNumber = Number(S.collectionIssue || 0);
   const issueList = issueNumber === 0
     ? [...(S.catalog.issues || [])].sort((a, b) => Number(a.number) - Number(b.number))
@@ -1078,11 +1084,13 @@ function renderCollectionView() {
     cardCount += cards.length;
     if (!groups.length) return '';
     const pairs = groups.map((group) => {
-      const forms = group.cards.map((card) => {
+      // 大隐藏抽到过才显示。
+      const found = [3, 4].map((stage) => S.cardMap.get(`${group.id}:${stage}`)).filter((card) => card && unlocked.has(card.key));
+      const forms = [...group.cards, ...found].map((card) => {
         const owned = unlocked.has(card.key);
-        return `<button class="dex-form${owned ? '' : ' locked'}" type="button" data-card-key="${esc(card.key)}" aria-label="查看 ${esc(displayName(card, group.title))} ${TIER_NAME[card.rarity].length} 星通行证">
+        return `<button class="dex-form${owned ? '' : ' locked'}" type="button" data-card-key="${esc(card.key)}" aria-label="查看 ${esc(displayName(card, group.title))} ${stageOf(card)} ${starCount(card)} 星${card.hidden ? '大隐藏' : ''}通行证">
           <span class="dex-face">${cardFaceHtml(card, true)}</span>
-          <span class="dex-form-meta">${TIER_NAME[card.rarity]}</span>
+          <span class="dex-form-meta">${starsOf(card)} ${card.hidden ? '大隐藏' : stageOf(card)}</span>
           <span class="dex-state">${owned ? '已点亮' : '未点亮'}</span>
         </button>`;
       }).join('');
@@ -1099,7 +1107,7 @@ function renderCollectionView() {
       <div class="dex-pairs">${pairs}</div>
     </details>`;
   }).join('');
-  refs.collectionSummary.textContent = `已点亮 ${unlocked.size} / ${total} · 共 ${groupCount} 组 / ${cardCount} 张${issueNumber ? ` · 源文件 ${pad(issueNumber, 2)}` : ''}`;
+  refs.collectionSummary.textContent = `已点亮 ${progress.unlocked} / ${progress.total}${progress.hidden ? ` · 大隐藏 ${progress.hidden}` : ''} · 共 ${groupCount} 组 / ${cardCount} 张${issueNumber ? ` · 源文件 ${pad(issueNumber, 2)}` : ''}`;
   refs.collectionGrid.innerHTML = sections || '<div class="empty">没有找到这个源文件。</div>';
 }
 
@@ -1619,11 +1627,12 @@ async function performDraw(mode, extra = {}) {
       const finish = finishOf(rarity, item, seed);
       return {
         rarity,
+        stars: starCount(card),
         prism: card?.prism,
         finish,
         name: displayName(card, result.key),
         title: card?.title,
-        sub: `${finish ? `${FINISHES[toneOf(card || { rarity })][finish]} · ` : ''}#${pad(Number(item.serial_number || 0), 4)} · 磨损 ${wearParts(item.wear_float).percent}`,
+        sub: `${card?.hidden ? '大隐藏' : stageOf(card)} · ${finish || card?.hidden ? `${FINISHES[toneOf(card || { rarity })][finish]} · ` : ''}#${pad(Number(item.serial_number || 0), 4)} · 磨损 ${wearParts(item.wear_float).percent}`,
         image: cardFaceSrc(card),
         thumb: card?.thumb || '',
         fallback: cardImageFallback(card),
@@ -1656,14 +1665,15 @@ function openAutoSellModal() {
     ? S.state.auto_sell_cfg
     : DEFAULT_AUTO_SELL;
   const tiers = {};
-  for (const tier of TIERS) {
+  const kinds = TIERS.slice(0, 4); // 大隐藏不会被自动售卖
+  for (const tier of kinds) {
     const incoming = cfg.tiers && cfg.tiers[tier] ? cfg.tiers[tier] : DEFAULT_AUTO_SELL.tiers[tier];
     tiers[tier] = {
       enabled: Boolean(incoming.enabled),
       keep: Number(incoming.keep_wear_lt) || 0,
     };
   }
-  const rows = TIERS.map((tier) => {
+  const rows = kinds.map((tier) => {
     const t = tiers[tier];
     return `<div class="rule-row">
       <label class="rule-label"><input type="checkbox" data-as-enabled="${tier}" ${t.enabled ? 'checked' : ''}><span>${TIER_NAME[tier]}</span></label>
@@ -1671,11 +1681,11 @@ function openAutoSellModal() {
     </div>`;
   }).join('');
   openModal('自动售卖规则', `
-    <p class="modal-note">规则只对之后开出的通行证生效。先点亮图鉴，再按星级与磨损决定是否回收；已回收的通行证不会进入“通行证仓库”。</p>
+    <p class="modal-note">规则只对之后开出的通行证生效。先点亮图鉴，再按星级、阶段与磨损决定是否回收；已回收的通行证不会进入“通行证仓库”。特殊款式和大隐藏不会被回收。</p>
     <label class="rule-row"><span>启用自动售卖</span><input id="asEnabled" type="checkbox" ${cfg.enabled ? 'checked' : ''}></label>
     <div class="rule-group">
-      <div class="rule-group-title">按星级设置保留阈值</div>
-      <div class="rule-hint">磨损低于阈值时保留；达到或超过阈值时回收。填 0 表示这一星级全部回收。</div>
+      <div class="rule-group-title">按星级和阶段设置保留阈值</div>
+      <div class="rule-hint">磨损低于阈值时保留；达到或超过阈值时回收。填 0 表示这一类全部回收。阿米娅算在 6 星里。</div>
       ${rows}
     </div>
     <div class="rule-group">
@@ -1703,7 +1713,7 @@ function openAutoSellModal() {
       protect_heavy: Boolean(body.querySelector('#asHeavy').checked),
       keep_last: Boolean(body.querySelector('#asKeepLast').checked),
     };
-    for (const tier of TIERS) {
+    for (const tier of kinds) {
       const enabled = Boolean(body.querySelector(`[data-as-enabled="${tier}"]`).checked);
       const raw = Number(body.querySelector(`[data-as-keep="${tier}"]`).value);
       config.tiers[tier] = {
@@ -1711,8 +1721,8 @@ function openAutoSellModal() {
         keep_wear_lt: Number.isFinite(raw) ? Math.max(0, Math.min(1, raw / 5)) : 0,
       };
     }
-    if (config.enabled && !TIERS.some((tier) => config.tiers[tier].enabled)) {
-      errorNode.textContent = '启用自动售卖时，至少勾选一个星级。';
+    if (config.enabled && !kinds.some((tier) => config.tiers[tier].enabled)) {
+      errorNode.textContent = '启用自动售卖时，至少勾选一类。';
       return;
     }
     const saveButton = body.querySelector('#asSave');
@@ -1738,29 +1748,27 @@ function openAutoSellModal() {
 function openOddsModal() {
   const series = S.selectedSeries;
   const cards = getPoolCards(series);
+  const { serial, finish_odds: finishOdds, hidden_share: hiddenShare } = S.catalog; // serial 是钢印号的范围和小号概率
   const odds = poolOdds(series, cards);
-  const { serial } = S.catalog; // 钢印号的范围和小号概率
-  const counts = TIERS.map((tier) => cards.filter((card) => card.rarity === tier).length);
-  const rows = TIERS.map((tier, index) => {
-    const count = counts[index];
-    const probability = odds[index];
-    return `<tr>
-      <td>${rarityBadge(tier)}</td>
+  const top = odds[3];
+  odds.push({ tier: 'ultimate', count: top.count * 2, odds: top.odds * finishOdds * hiddenShare });
+  const rows = odds.map(({ tier, count, odds: chance }) => `<tr>
+      <td>${TIER_NAME[tier]}</td>
       <td>${count}</td>
-      <td>${count ? formatPercent(probability) : '—'}</td>
-      <td>${count ? formatPercent(probability / count) : '—'}</td>
-    </tr>`;
-  }).join('');
+      <td>${count ? formatPercent(chance) : '—'}</td>
+      <td>${count ? formatPercent(chance / count) : '—'}</td>
+    </tr>`).join('');
   openModal(`概率表 · ${poolName(series)}`, `
-    <p class="modal-note">当前卡池：${esc(poolName(series))}，每抽 ${costFor(series)} 缘元。每次抽取独立，按固定绝对概率计算，不受之前抽取结果影响；单款概率 = 星级概率 ÷ 该星级款数。</p>
+    <p class="modal-note">当前卡池：${esc(poolName(series))}，每抽 ${costFor(series)} 缘元。每次抽取独立，按固定绝对概率计算，不受之前抽取结果影响；单款概率 = 这一类的概率 ÷ 款数。</p>
     <table class="odds-table">
-      <thead><tr><th>星级</th><th>款数</th><th>星级概率（每抽）</th><th>单款概率（每抽）</th></tr></thead>
+      <thead><tr><th>星级与阶段</th><th>款数</th><th>概率（每抽）</th><th>单款概率（每抽）</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
-    <p class="odds-note">每次抽取相互独立，先按绝对概率决定星级，再在该星级的通行证中等概率抽取；不设盒位或托盘机制。图鉴与持有记录会按实际结果更新。</p>
-    <p class="odds-note">款式与星级无关：每抽有 ${formatPercent(S.catalog?.finish_odds || 0)} 的概率出特殊款式，每个星级四种，机会均等；其余是默认款式：六星红卡叫猩红，六星棱彩卡叫殿堂，其他星级叫素面。特殊款式不会被自动售卖。</p>
-    <p class="odds-note">磨损与星级无关。默认款式单抽容易出磨损高的旧卡，平均约 65%；十连以上成色更好，平均约 44%，都有机会抽到崭新或战痕累累的。特殊款式成色更好，平均约 20%，最高 50%。</p>
-    <p class="odds-note">钢印号从 0001 到 ${pad(serial.range - 1, 4)} 随机，同一款不会重复，号码越小越难出，0520、1314 这类有特殊含义的号也更难出。小于 ${pad(serial.low, 4)} 的只出现在特殊款式上，每抽约 ${(serial.low_odds * 100).toFixed(2)}%。0000 不会抽到。</p>
+    <p class="odds-note">每次抽取相互独立，先按绝对概率决定抽到哪一类，再在这一类的通行证中等概率抽取；不设盒位或托盘机制。星级是干员的官方星级，阿米娅是 5 星，概率按 6 星算。图鉴与持有记录会按实际结果更新。</p>
+    <p class="odds-note">款式与星级无关：每抽有 ${formatPercent(finishOdds)} 的概率出特殊款式，每一类四种，机会均等；其余是素面。特殊款式不会被自动售卖。</p>
+    <p class="odds-note">大隐藏：抽到 6 星干员或阿米娅的精二，并且出了特殊款式时，有 ${formatPercent(hiddenShare)} 的机会变成大隐藏，红色和白色棱彩各一半，表里 6 星精二的概率包含了它。红色的款式有猩红等五种，棱彩的有殿堂等五种，机会均等。大隐藏不会被自动售卖。</p>
+    <p class="odds-note">磨损与星级无关。素面单抽容易出磨损高的旧卡，平均约 65%；十连以上成色更好，平均约 44%，都有机会抽到崭新或战痕累累的。特殊款式和大隐藏成色更好，平均约 20%，最高 50%。</p>
+    <p class="odds-note">钢印号从 0001 到 ${pad(serial.range - 1, 4)} 随机，同一款不会重复，号码越小越难出，0520、1314 这类有特殊含义的号也更难出。小于 ${pad(serial.low, 4)} 的只出现在特殊款式和大隐藏上，每抽约 ${(serial.low_odds * 100).toFixed(2)}%。0000 不会抽到。</p>
     <div class="modal-actions"><button id="oddsClose" class="btn" type="button">关闭</button></div>
   `);
   refs.modalBody.querySelector('#oddsClose').addEventListener('click', closeModal);

@@ -32,7 +32,7 @@ PANEL = (1057, 1104)  # 底部文字栏从这里开始压暗，到这里完全�
 
 
 def cards():
-    """精一和精二的卡。六星卡由 make-stars.py 管，缩略图也在那里做。"""
+    """精一和精二的卡。大隐藏由 make-stars.py 管，缩略图也在那里做。"""
     assets = json.loads(Path('data/card-assets.json').read_text('utf8'))
     return [(*key.split(':'), MEDIA / 'card-faces' / Path(asset['face']).name) for key, asset in assets.items() if key[-1] in '12']
 

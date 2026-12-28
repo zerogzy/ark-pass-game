@@ -1,7 +1,7 @@
-﻿import { openCardViewer, passSeed } from './card-viewer.js?v=20261228-63';
-import { FINISHES, TIER_COLOR, TIER_NAME, finishOf, toneOf, wearGrade } from './pass-traits.js?v=20261228-63';
-import { avatarHtml } from './avatar.js?v=20261228-63';
-import { copyText } from './copy.js?v=20261228-63';
+﻿import { openCardViewer, passSeed } from './card-viewer.js?v=20261229-67';
+import { FINISHES, colorOf, finishOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-67';
+import { avatarHtml } from './avatar.js?v=20261229-67';
+import { copyText } from './copy.js?v=20261229-67';
 
 const content = document.querySelector('#showcaseContent');
 
@@ -59,12 +59,13 @@ async function load() {
   const item = data.item;
   const wear = Math.min(1, Math.max(0, Number(item.wear_float) || 0));
   const title = card.name || card.key;
-  const finish = FINISHES[toneOf(card)]?.[finishOf(card.rarity, item, passSeed(card.key, item.serial_number))];
-  content.innerHTML = `<section class="showcase-card" style="--tier:${TIER_COLOR[toneOf(card)] || TIER_COLOR.common}">
+  const { rarity } = item;
+  const finish = FINISHES[toneOf({ ...card, rarity })]?.[finishOf(rarity, item, passSeed(card.key, item.serial_number))];
+  content.innerHTML = `<section class="showcase-card" style="--tier:${colorOf(card, rarity)}">
     <button class="showcase-art" type="button" id="showcaseOpen3d" aria-label="查看 ${esc(title)} 的 3D 通行证"><img src="${esc(card.face || card.art || '')}" alt="" decoding="async"></button>
     <p class="showcase-kicker">${avatarHtml(data.owner)}${esc(data.owner?.label || 'PASS-OWNER')} ${data.custom ? '自选的通行证' : '成色最好的一张'}</p>
     <h1>${esc(title)}</h1>
-    <p class="showcase-details"><b>${esc(TIER_NAME[card.rarity] || '')}${finish ? ` · ${finish}` : ''}</b><span>${wearGrade(wear)} ${(wear * 100).toFixed(2)}%</span><span>No.${esc(pad(item.serial_number, 4))}</span><span>第 ${esc(pad(card.issue || card.number, 2))} 期</span></p>
+    <p class="showcase-details"><b>${starsOf(card)} ${stageOf(card)}${finish ? ` · ${finish}` : ''}</b><span>${wearGrade(wear)} ${(wear * 100).toFixed(2)}%</span><span>No.${esc(pad(item.serial_number, 4))}</span><span>第 ${esc(pad(card.issue || card.number, 2))} 期</span></p>
     <div class="showcase-actions">
       <button class="showcase-button" type="button" data-open>查看 3D</button>
       <button class="showcase-button secondary" type="button" id="showcaseCopyLink">复制链接</button>

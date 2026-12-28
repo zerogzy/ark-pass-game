@@ -15,10 +15,12 @@
   color: #f2f3f1;
   animation: rv-in .2s ease;
 }
-.rv .r-common { --g: 206 214 226; }
-.rv .r-rare { --g: 100 158 240; }
-.rv .r-epic { --g: 178 122 244; }
-.rv .r-legendary { --g: 255 190 60; }
+.rv .s-1 { --g: 188 195 204; }
+.rv .s-2 { --g: 226 232 239; }
+.rv .s-3 { --g: 100 170 250; }
+.rv .s-4 { --g: 188 140 250; }
+.rv .s-5 { --g: 255 220 110; }
+.rv .s-6 { --g: 255 162 48; }
 .rv .r-ultimate { --g: 255 64 56; }
 .rv .prism { --g: 240 245 255; }
 .rv-bar,

@@ -1,16 +1,26 @@
-// 通行证的品质与磨损：名称、颜色、等级，以及由种子画出的固定伤痕。不依赖 three.js，平面画面也能用。
-/** 五档从低到高。界面上不写品质名，只显示星星。 */
+// 通行证的星级、分档与磨损：名称、颜色、等级，以及由种子画出的固定伤痕。不依赖 three.js，平面画面也能用。
+/**
+ * 抽取时的分档，从低到高，决定概率、回收价和卡面款式，规则见 app/catalog.js 的 TIERS。
+ * 它不是星级：界面和卡面上的星星是干员的官方星级 card.stars，用 starsOf()。ultimate 是大隐藏，不能直接抽到。
+ */
 export const TIERS = ['common', 'rare', 'epic', 'legendary', 'ultimate'];
-export const TIER_NAME = { common: '★★', rare: '★★★', epic: '★★★★', legendary: '★★★★★', ultimate: '★★★★★★' };
-export const TIER_COLOR = { common: '#d5dae1', rare: '#6ea6ee', epic: '#b988f2', legendary: '#ffc64d', ultimate: '#ff4038', prism: '#f1f5fb' };
+export const TIER_NAME = { common: '5 星及以下 · 精一', rare: '5 星及以下 · 精二', epic: '6 星 · 精一', legendary: '6 星 · 精二', ultimate: '大隐藏' };
+/** 1–6 星的颜色，和 make-stars.py 印在卡面上的一致；大隐藏另用红色和棱彩色。 */
+const STAR_COLOR = ['#bcc3cc', '#e2e8ef', '#6eb4ff', '#c69cff', '#ffe07a', '#ffab3d'];
 /** 棱彩版的一段彩虹，从左到右。星级标签和分享图上的星星用。 */
 export const PRISM_TINTS = ['#ff9dbd', '#ffc08a', '#ffe88c', '#8eebc4', '#8fcaff', '#c9b1ff'];
-/** 6 星卡有红色和白色棱彩两种，棱彩版的颜色和款式另有一套：FINISHES、TIER_COLOR 用 toneOf() 的结果去查，class 用 tierClass()。card 是图鉴里的卡。 */
+/** 大隐藏有红色和白色棱彩两种，棱彩版的款式另有一套：FINISHES 用 toneOf() 的结果去查，class 用 tierClass()。card 是图鉴里的卡。 */
 export const toneOf = (card) => (card?.prism ? 'prism' : card?.rarity || 'common');
-export const tierClass = (card, rarity = card?.rarity || 'common') => `r-${rarity}${card?.prism ? ' prism' : ''}`;
+export const starCount = (card) => Math.min(6, Math.max(1, Math.round(Number(card?.stars)) || 1));
+export const starsOf = (card) => '★'.repeat(starCount(card));
+/** r- 是分档，管光效强弱；s- 是星级，管颜色；大隐藏和棱彩的颜色盖过星级。 */
+export const tierClass = (card, rarity = card?.rarity || 'common') => `r-${rarity} s-${starCount(card)}${card?.prism ? ' prism' : ''}`;
+export const colorOf = (card, rarity = card?.rarity) => (card?.prism ? '#f1f5fb' : rarity === 'ultimate' ? '#ff4038' : STAR_COLOR[starCount(card) - 1]);
+/** 精一或精二；大隐藏都是精二的画面。 */
+export const stageOf = (card) => (Number(card?.stage) > 1 ? '精二' : '精一');
 export const rankOf = (rarity) => Math.max(0, TIERS.indexOf(rarity));
 
-/** 卡面款式。第一种是默认的素面（6 星红卡叫猩红，棱彩卡叫殿堂），后面四种是小概率抽到的特殊款式；普通卡的只是简单光效。顺序对应着色器里的 finish。 */
+/** 卡面款式。第一种是默认的素面（大隐藏里红色的叫猩红，棱彩的叫殿堂），后面四种是小概率抽到的特殊款式；普通卡的只是简单光效。顺序对应着色器里的 finish。 */
 export const FINISHES = {
   common: ['素面', '流光', '珠光', '星点', '柔晕'],
   rare: ['素面', '镭射', '立体', '光栅', '水纹'],

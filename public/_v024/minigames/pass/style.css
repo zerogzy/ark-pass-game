@@ -383,20 +383,6 @@ select:focus-visible {
   overflow: hidden;
 }
 .art img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.badge {
-  display: inline-block;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  padding: 1px 6px;
-  font-size: 10px;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-.rarity.common { color: #767d88; }
-.rarity.rare { color: #3f7fc9; }
-.rarity.epic { color: #8d59c9; }
-.rarity.legendary { color: #b5850f; }
-.rarity.ultimate { color: #d3281f; }
 .tag-new {
   position: absolute;
   top: 6px;
@@ -620,11 +606,6 @@ body.theme-dark {
   --toast-error-text: #ffc9bf;
   background: var(--bg);
 }
-body.game-open.theme-dark .rarity.common { color: #b0b7ba; }
-body.game-open.theme-dark .rarity.rare { color: #7bb3ff; }
-body.game-open.theme-dark .rarity.epic { color: #c79bff; }
-body.game-open.theme-dark .rarity.legendary { color: #f2c84b; }
-body.game-open.theme-dark .rarity.ultimate { color: #ff7168; }
 .topbar { justify-content: flex-start; }
 .topbar-right { margin-left: auto; }
 

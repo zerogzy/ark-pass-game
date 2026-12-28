@@ -4,29 +4,28 @@
 
 [← 返回索引首页](README.md)
 
-## `public/_v024/minigames/pass`（763 个 class）
+## `public/_v024/minigames/pass`（762 个 class）
 
-- 只在 CSS 中出现、HTML/JS 里没找到同名词的（40）：`dex-source-list` `ghost` `green` `kind-activity` `kind-announce` `kind-update` `mk-bg-down` `mk-kind-earnings` `mk-kind-liq` `mk-kind-macro` `mk-kind-review` `mk-kind-rumor` `mk-kind-split` `mk-side-long` `mk-side-short` `num` `pen-time` `pin-farm` `pin-inn` `pin-ranch` `plot-issue` `plot-ready` `pond-empty` `pond-ready` `r-common` `r-epic` `r-legendary` `r-rare` `r-ultimate` `task-diff-1` `task-diff-2` `task-diff-3` `token` `tone-farm` `tone-inn` `tone-issue` `tone-pond` `tone-process` `tone-ranch` `tone-ready`
+- 只在 CSS 中出现、HTML/JS 里没找到同名词的（46）：`dex-source-list` `ghost` `green` `kind-activity` `kind-announce` `kind-update` `mk-bg-down` `mk-kind-earnings` `mk-kind-liq` `mk-kind-macro` `mk-kind-review` `mk-kind-rumor` `mk-kind-split` `mk-side-long` `mk-side-short` `num` `pen-time` `pin-farm` `pin-inn` `pin-ranch` `plot-issue` `plot-ready` `pond-empty` `pond-ready` `r-common` `r-epic` `r-legendary` `r-rare` `r-ultimate` `s-1` `s-2` `s-3` `s-4` `s-5` `s-6` `task-diff-1` `task-diff-2` `task-diff-3` `token` `tone-farm` `tone-inn` `tone-issue` `tone-pond` `tone-process` `tone-ranch` `tone-ready`
 - 在 HTML/JS 中出现但没有任何 CSS 规则的（2）：`me-id` `top-btn-help`
 
 | class | CSS 规则 | HTML | JS |
 |---|---|---|---|
-| `account-status` | style.css:441 ui.css:377 ui.css:457 ui.css:458 ui.css:459 | index.html:419 |  |
-| `active` | market.css:107 market.css:427 style.css:475 style.css:897 style.css:904 ui.css:115 …+6 | index.html:89 | app.js:629 app.js:631 app.js:633 app.js:749 app.js:974 app.js:1204 …+5 |
+| `account-status` | style.css:427 ui.css:380 ui.css:466 ui.css:467 ui.css:468 | index.html:419 |  |
+| `active` | market.css:107 market.css:427 style.css:461 style.css:878 style.css:885 ui.css:115 …+6 | index.html:89 | app.js:635 app.js:637 app.js:639 app.js:755 app.js:980 app.js:1212 …+5 |
 | `almanac` | ui.css:303 | index.html:163 |  |
 | `almanac-date` | ui.css:36 ui.css:304 ui.css:305 ui.css:306 | index.html:164 |  |
 | `almanac-lines` | ui.css:307 ui.css:308 ui.css:309 ui.css:310 ui.css:311 | index.html:165 |  |
-| `art` | style.css:379 style.css:385 style.css:412 style.css:413 style.css:816 ui.css:422 …+7 |  | app.js:851 card-viewer.js:32 art-assets.js:13 pass-model.js:79 reveal.js:299 showcase.js:63 …+1 |
+| `art` | style.css:379 style.css:385 style.css:398 style.css:399 style.css:797 ui.css:431 …+7 |  | app.js:857 card-viewer.js:31 art-assets.js:13 pass-model.js:79 reveal.js:299 showcase.js:64 …+1 |
 | `art-creature` | base.css:440 base.css:444 base.css:454 base.css:459 base.css:463 |  | art-assets.js:92 |
 | `art-token` | base.css:418 base.css:425 base.css:433 base.css:436 |  | art-assets.js:64 |
 | `at-right` | market.css:196 |  | market-chart.js:181 |
 | `auth-field` | ui.css:119 ui.css:120 ui.css:121 ui.css:122 | index.html:94 index.html:95 index.html:96 |  |
-| `auth-form` | style.css:111 style.css:112 style.css:113 style.css:122 style.css:123 ui.css:118 …+1 | index.html:93 | app.js:1380 app.js:1771 market.js:707 |
+| `auth-form` | style.css:111 style.css:112 style.css:113 style.css:122 style.css:123 ui.css:118 …+1 | index.html:93 | app.js:1388 app.js:1779 market.js:707 |
 | `auth-tab` | ui.css:116 ui.css:117 | index.html:89 index.html:90 |  |
 | `auth-tabs` | ui.css:112 ui.css:113 ui.css:114 ui.css:115 | index.html:88 |  |
-| `avatar` | market.css:346 market.css:347 showcase.css:28 showcase.css:29 ui.css:453 ui.css:454 …+2 |  | avatar.js:11 avatar.js:16 ui-friends.js:15 profile-edit.js:88 |
-| `back` | card-viewer.css:79 |  | card-viewer.js:40 card-viewer.js:100 |
-| `badge` | style.css:386 |  | app.js:558 app.js:1182 app.js:1213 app.js:1237 card-viewer.js:99 |
+| `avatar` | market.css:346 market.css:347 showcase.css:28 showcase.css:29 ui.css:462 ui.css:463 …+2 |  | avatar.js:11 avatar.js:16 ui-friends.js:15 profile-edit.js:88 |
+| `back` | card-viewer.css:79 |  | card-viewer.js:39 card-viewer.js:101 |
 | `bag-copy` | light.css:236 light.css:237 overlays.css:45 overlays.css:46 overlays.css:47 responsive.css:211 …+1 |  | ui-modals.js:32 |
 | `bag-count` | light.css:238 light.css:239 overlays.css:48 overlays.css:49 overlays.css:50 |  | ui-modals.js:34 |
 | `bag-empty` | light.css:241 light.css:242 light.css:243 overlays.css:53 overlays.css:54 overlays.css:55 …+1 |  | ui-friends.js:181 ui-modals.js:89 |
@@ -37,12 +36,12 @@
 | `bag-row` | light.css:235 overlays.css:34 overlays.css:51 responsive.css:210 |  | ui-modals.js:30 |
 | `bag-summary` | light.css:229 light.css:230 light.css:231 overlays.css:1 overlays.css:6 overlays.css:16 …+1 |  | ui-friends.js:189 ui-modals.js:98 |
 | `bag-token` | overlays.css:44 |  | ui-modals.js:31 ui-modals.js:50 ui-process.js:84 |
-| `balance-pill` | style.css:210 style.css:222 style.css:223 style.css:489 style.css:575 style.css:588 …+3 | index.html:124 |  |
+| `balance-pill` | style.css:210 style.css:222 style.css:223 style.css:475 style.css:561 style.css:574 …+3 | index.html:124 |  |
 | `balance-popover` | style.css:236 | index.html:128 |  |
 | `balance-popover-label` | style.css:250 | index.html:129 |  |
 | `balance-popover-value` | style.css:257 ui.css:36 | index.html:130 |  |
 | `balance-wrap` | style.css:209 | index.html:123 |  |
-| `bar` | reveal.css:62 reveal.css:63 |  | market-chart.js:174 reveal.js:104 |
+| `bar` | reveal.css:64 reveal.css:65 |  | market-chart.js:174 reveal.js:104 |
 | `batch-bar` | inn.css:210 inn.css:211 light.css:208 light.css:209 |  | ui-inn.js:145 |
 | `batch-done` | inn.css:209 inn.css:214 inn.css:215 inn.css:216 inn.css:217 inn.css:263 …+2 |  | ui-inn.js:155 |
 | `batch-idle` | inn.css:209 inn.css:214 inn.css:215 inn.css:216 inn.css:217 inn.css:263 …+2 |  | ui-inn.js:158 |
@@ -55,12 +54,12 @@
 | `boot-note` | style.css:101 | index.html:75 | index.html:47 |
 | `brand` | base.css:87 responsive.css:2 responsive.css:15 responsive.css:56 responsive.css:196 | index.html:43 |  |
 | `brand-copy` | base.css:100 base.css:101 base.css:102 light.css:11 light.css:12 responsive.css:58 …+2 | index.html:45 |  |
-| `brand-lockup` | style.css:181 style.css:785 | index.html:113 |  |
-| `brand-logo` | style.css:187 style.css:572 style.css:587 style.css:762 style.css:773 style.css:786 …+5 | index.html:73 index.html:84 index.html:114 |  |
-| `brand-mark` | base.css:88 responsive.css:57 style.css:100 style.css:103 style.css:573 style.css:586 …+3 | index.html:44 index.html:74 index.html:116 |  |
-| `brand-sub` | style.css:201 style.css:574 style.css:774 ui.css:186 | index.html:117 |  |
+| `brand-lockup` | style.css:181 style.css:766 | index.html:113 |  |
+| `brand-logo` | style.css:187 style.css:558 style.css:573 style.css:743 style.css:754 style.css:767 …+5 | index.html:73 index.html:84 index.html:114 |  |
+| `brand-mark` | base.css:88 responsive.css:57 style.css:100 style.css:103 style.css:559 style.css:572 …+3 | index.html:44 index.html:74 index.html:116 |  |
+| `brand-sub` | style.css:201 style.css:560 style.css:755 ui.css:186 | index.html:117 |  |
 | `brand-text` | style.css:200 | index.html:115 |  |
-| `btn` | draw.css:113 base.css:349 base.css:365 base.css:366 base.css:367 base.css:368 …+53 | index.html:76 index.html:98 index.html:101 index.html:299 index.html:300 index.html:423 …+2 | app.js:1114 app.js:1125 app.js:1163 app.js:1213 app.js:1380 app.js:1505 …+62 |
+| `btn` | draw.css:113 base.css:349 base.css:365 base.css:366 base.css:367 base.css:368 …+53 | index.html:76 index.html:98 index.html:101 index.html:299 index.html:300 index.html:423 …+2 | app.js:1122 app.js:1133 app.js:1171 app.js:1221 app.js:1388 app.js:1513 …+62 |
 | `btn-drink` | inn.css:284 inn.css:285 light.css:226 light.css:227 |  | ui-inn.js:92 |
 | `btn-ghost` | base.css:375 base.css:376 light.css:62 light.css:63 |  | ui-farm.js:55 ui-farm.js:68 ui-farm.js:103 ui-farm.js:119 ui-farm.js:138 ui-friends.js:49 …+11 |
 | `btn-green` | base.css:371 base.css:372 light.css:58 light.css:59 |  | ui-farm.js:139 ui-ranch.js:114 |
@@ -69,59 +68,58 @@
 | `btn-warm` | base.css:373 base.css:374 light.css:60 light.css:61 |  | ui-farm.js:53 ui-ranch.js:47 ui-ranch.js:74 |
 | `btn-wide` | base.css:378 |  | ui-farm.js:38 ui-farm.js:51 ui-farm.js:53 ui-farm.js:55 ui-farm.js:117 ui-farm.js:119 …+4 |
 | `build-note` | base.css:177 base.css:188 light.css:30 |  | ui-farm.js:105 ui-farm.js:115 ui-inn.js:175 |
-| `card-viewer-open` | style.css:814 |  | card-viewer.js:127 card-viewer.js:155 |
+| `card-viewer-open` | style.css:795 |  | card-viewer.js:128 card-viewer.js:156 |
 | `climate-card` | overview.css:13 responsive.css:63 |  | ui-overview.js:164 |
 | `climate-desc` | light.css:81 overview.css:19 |  | ui-overview.js:168 |
 | `climate-grid` | light.css:82 light.css:83 light.css:84 overview.css:20 overview.css:21 overview.css:22 …+2 |  | ui-overview.js:169 |
 | `climate-head` | overview.css:14 overview.css:15 |  | ui-overview.js:165 |
 | `climate-pill` | light.css:79 light.css:80 overview.css:17 overview.css:18 |  | ui-overview.js:166 |
 | `climate-tags` | overview.css:16 |  | ui-overview.js:165 |
-| `codex-showcase` | style.css:819 | index.html:409 |  |
-| `coin-mark` | draw.css:88 style.css:224 style.css:589 ui.css:51 | index.html:125 index.html:233 index.html:234 index.html:235 |  |
-| `collection-back` | style.css:724 style.css:740 style.css:741 style.css:742 style.css:756 ui.css:211 …+1 | index.html:382 index.html:397 |  |
-| `collection-grid` | style.css:426 style.css:580 style.css:818 style.css:982 style.css:985 | index.html:410 |  |
-| `common` | style.css:395 style.css:623 |  | app.js:557 app.js:848 app.js:1616 card-viewer.js:84 foley.js:8 foley.js:126 …+4 |
+| `codex-showcase` | style.css:800 | index.html:409 |  |
+| `coin-mark` | draw.css:88 style.css:224 style.css:575 ui.css:51 | index.html:125 index.html:233 index.html:234 index.html:235 |  |
+| `collection-back` | style.css:705 style.css:721 style.css:722 style.css:723 style.css:737 ui.css:211 …+1 | index.html:382 index.html:397 |  |
+| `collection-grid` | style.css:412 style.css:566 style.css:799 style.css:963 style.css:966 | index.html:410 |  |
 | `compact` | base.css:341 |  | ui-farm.js:110 ui-farm.js:148 ui-farm.js:155 ui-inn.js:66 ui-inn.js:162 ui-inn.js:188 …+3 |
-| `content` | draw.css:4 draw.css:131 draw.css:153 style.css:266 style.css:577 style.css:668 …+5 | index.html:150 | app.js:164 market.js:610 motion.js:68 |
+| `content` | draw.css:4 draw.css:131 draw.css:153 style.css:266 style.css:563 style.css:649 …+5 | index.html:150 | app.js:176 market.js:610 motion.js:68 |
 | `creature-animal` | base.css:406 base.css:408 |  | art-assets.js:92 art-creatures.js:23 |
 | `creature-badge` | base.css:394 base.css:407 base.css:440 base.css:444 base.css:454 base.css:459 …+1 |  | art-assets.js:92 art-creatures.js:23 art-creatures.js:28 |
-| `cv` | card-viewer.css:2 card-viewer.css:16 card-viewer.css:17 card-viewer.css:18 card-viewer.css:19 card-viewer.css:20 …+4 |  | card-viewer.js:93 |
-| `cv-facts` | card-viewer.css:60 card-viewer.css:61 card-viewer.css:62 card-viewer.css:63 card-viewer.css:64 card-viewer.css:106 |  | card-viewer.js:100 |
-| `cv-flat` | card-viewer.css:78 card-viewer.css:79 card-viewer.css:80 card-viewer.css:81 card-viewer.css:82 card-viewer.css:109 |  | card-viewer.js:31 |
-| `cv-head` | card-viewer.css:22 card-viewer.css:23 card-viewer.css:24 card-viewer.css:25 card-viewer.css:86 |  | card-viewer.js:100 |
-| `cv-hint` | card-viewer.css:31 card-viewer.css:87 card-viewer.css:96 card-viewer.css:102 |  | card-viewer.js:100 |
-| `cv-info` | card-viewer.css:39 card-viewer.css:40 card-viewer.css:48 card-viewer.css:89 card-viewer.css:90 card-viewer.css:99 …+2 |  | card-viewer.js:100 |
-| `cv-note` | card-viewer.css:65 |  | card-viewer.js:67 card-viewer.js:100 card-viewer.js:122 |
-| `cv-poster` | card-viewer.css:30 |  | card-viewer.js:100 card-viewer.js:130 |
-| `cv-scale` | card-viewer.css:57 card-viewer.css:58 card-viewer.css:59 |  | card-viewer.js:71 |
-| `cv-serial` | card-viewer.css:49 card-viewer.css:50 card-viewer.css:51 |  | card-viewer.js:100 card-viewer.js:118 |
-| `cv-share` | card-viewer.css:70 card-viewer.css:71 card-viewer.css:109 |  | card-viewer.js:185 card-viewer.js:196 share-card.js:57 |
+| `cv` | card-viewer.css:2 card-viewer.css:16 card-viewer.css:17 card-viewer.css:18 card-viewer.css:19 card-viewer.css:20 …+4 |  | card-viewer.js:94 |
+| `cv-facts` | card-viewer.css:60 card-viewer.css:61 card-viewer.css:62 card-viewer.css:63 card-viewer.css:64 card-viewer.css:106 |  | card-viewer.js:101 |
+| `cv-flat` | card-viewer.css:78 card-viewer.css:79 card-viewer.css:80 card-viewer.css:81 card-viewer.css:82 card-viewer.css:109 |  | card-viewer.js:30 |
+| `cv-head` | card-viewer.css:22 card-viewer.css:23 card-viewer.css:24 card-viewer.css:25 card-viewer.css:86 |  | card-viewer.js:101 |
+| `cv-hint` | card-viewer.css:31 card-viewer.css:87 card-viewer.css:96 card-viewer.css:102 |  | card-viewer.js:101 |
+| `cv-info` | card-viewer.css:39 card-viewer.css:40 card-viewer.css:48 card-viewer.css:89 card-viewer.css:90 card-viewer.css:99 …+2 |  | card-viewer.js:101 |
+| `cv-note` | card-viewer.css:65 |  | card-viewer.js:66 card-viewer.js:101 card-viewer.js:123 |
+| `cv-poster` | card-viewer.css:30 |  | card-viewer.js:101 card-viewer.js:131 |
+| `cv-scale` | card-viewer.css:57 card-viewer.css:58 card-viewer.css:59 |  | card-viewer.js:70 |
+| `cv-serial` | card-viewer.css:49 card-viewer.css:50 card-viewer.css:51 |  | card-viewer.js:101 card-viewer.js:119 |
+| `cv-share` | card-viewer.css:70 card-viewer.css:71 card-viewer.css:109 |  | card-viewer.js:186 card-viewer.js:197 share-card.js:57 |
 | `cv-share-acts` | card-viewer.css:74 card-viewer.css:75 card-viewer.css:76 |  | share-card.js:58 |
 | `cv-share-view` | card-viewer.css:72 card-viewer.css:73 card-viewer.css:109 |  | share-card.js:58 share-card.js:79 |
-| `cv-stage` | card-viewer.css:26 card-viewer.css:27 card-viewer.css:28 |  | card-viewer.js:100 card-viewer.js:129 |
-| `cv-tier` | card-viewer.css:46 card-viewer.css:47 |  | card-viewer.js:100 |
-| `cv-title` | card-viewer.css:44 card-viewer.css:45 |  | card-viewer.js:100 |
-| `cv-toast` | card-viewer.css:66 card-viewer.css:67 |  | card-viewer.js:100 card-viewer.js:140 card-viewer.js:142 |
-| `cv-tools` | card-viewer.css:32 card-viewer.css:33 card-viewer.css:34 card-viewer.css:35 card-viewer.css:36 card-viewer.css:88 …+1 |  | card-viewer.js:100 |
-| `cv-wear` | card-viewer.css:52 card-viewer.css:53 card-viewer.css:54 card-viewer.css:55 card-viewer.css:56 card-viewer.css:105 |  | card-viewer.js:71 |
-| `cv-word` | card-viewer.css:29 card-viewer.css:91 card-viewer.css:96 |  | card-viewer.js:100 |
-| `danger` | style.css:992 style.css:993 |  | market-chart.js:133 |
-| `danger-solid` | style.css:994 style.css:995 |  | app.js:1505 |
-| `delete-guest-target` | style.css:996 style.css:1004 style.css:1005 style.css:1006 |  | app.js:1505 |
-| `dex-face` | style.css:962 style.css:963 style.css:964 |  | app.js:1083 |
-| `dex-form` | style.css:949 style.css:961 style.css:964 style.css:965 style.css:968 |  | app.js:1083 app.js:1997 |
-| `dex-form-meta` | style.css:966 ui.css:437 |  | app.js:1083 |
-| `dex-forms` | style.css:948 |  | app.js:1089 |
-| `dex-pair` | style.css:938 style.css:978 |  | app.js:1089 |
-| `dex-pair-head` | style.css:945 style.css:946 style.css:947 style.css:979 ui.css:434 ui.css:437 |  | app.js:1089 |
-| `dex-pairs` | style.css:932 style.css:972 |  | app.js:1094 |
-| `dex-source` | style.css:907 style.css:927 style.css:983 |  | app.js:1094 |
-| `dex-source-count` | style.css:931 ui.css:434 |  | app.js:1094 |
-| `dex-source-head` | style.css:915 style.css:925 style.css:926 style.css:927 style.css:973 |  | app.js:1094 |
-| `dex-source-list` | style.css:906 |  |  |
-| `dex-source-title` | style.css:928 style.css:929 style.css:930 ui.css:433 ui.css:434 |  | app.js:1094 |
-| `dex-state` | style.css:967 style.css:968 ui.css:437 |  | app.js:1083 |
-| `dialog` | base.css:526 light.css:72 responsive.css:165 |  | card-viewer.js:95 ui-friends.js:183 ui-modals.js:92 ui-modals.js:139 reveal.js:30 share-card.js:58 |
+| `cv-stage` | card-viewer.css:26 card-viewer.css:27 card-viewer.css:28 |  | card-viewer.js:101 card-viewer.js:130 |
+| `cv-tier` | card-viewer.css:46 card-viewer.css:47 |  | card-viewer.js:101 |
+| `cv-title` | card-viewer.css:44 card-viewer.css:45 |  | card-viewer.js:101 |
+| `cv-toast` | card-viewer.css:66 card-viewer.css:67 |  | card-viewer.js:101 card-viewer.js:141 card-viewer.js:143 |
+| `cv-tools` | card-viewer.css:32 card-viewer.css:33 card-viewer.css:34 card-viewer.css:35 card-viewer.css:36 card-viewer.css:88 …+1 |  | card-viewer.js:101 |
+| `cv-wear` | card-viewer.css:52 card-viewer.css:53 card-viewer.css:54 card-viewer.css:55 card-viewer.css:56 card-viewer.css:105 |  | card-viewer.js:70 |
+| `cv-word` | card-viewer.css:29 card-viewer.css:91 card-viewer.css:96 |  | card-viewer.js:101 |
+| `danger` | style.css:973 style.css:974 |  | market-chart.js:133 |
+| `danger-solid` | style.css:975 style.css:976 |  | app.js:1513 |
+| `delete-guest-target` | style.css:977 style.css:985 style.css:986 style.css:987 |  | app.js:1513 |
+| `dex-face` | style.css:943 style.css:944 style.css:945 |  | app.js:1091 |
+| `dex-form` | style.css:930 style.css:942 style.css:945 style.css:946 style.css:949 |  | app.js:1091 app.js:2005 |
+| `dex-form-meta` | style.css:947 ui.css:446 |  | app.js:1091 |
+| `dex-forms` | style.css:929 |  | app.js:1097 |
+| `dex-pair` | style.css:919 style.css:959 |  | app.js:1097 |
+| `dex-pair-head` | style.css:926 style.css:927 style.css:928 style.css:960 ui.css:443 ui.css:446 |  | app.js:1097 |
+| `dex-pairs` | style.css:913 style.css:953 |  | app.js:1102 |
+| `dex-source` | style.css:888 style.css:908 style.css:964 |  | app.js:1102 |
+| `dex-source-count` | style.css:912 ui.css:443 |  | app.js:1102 |
+| `dex-source-head` | style.css:896 style.css:906 style.css:907 style.css:908 style.css:954 |  | app.js:1102 |
+| `dex-source-list` | style.css:887 |  |  |
+| `dex-source-title` | style.css:909 style.css:910 style.css:911 ui.css:442 ui.css:443 |  | app.js:1102 |
+| `dex-state` | style.css:948 style.css:949 ui.css:446 |  | app.js:1091 |
+| `dialog` | base.css:526 light.css:72 responsive.css:165 |  | card-viewer.js:96 ui-friends.js:183 ui-modals.js:92 ui-modals.js:139 reveal.js:30 share-card.js:58 |
 | `dialog-body` | base.css:542 responsive.css:168 |  | ui-modals.js:144 |
 | `dialog-close` | base.css:513 base.css:524 base.css:543 light.css:70 light.css:71 responsive.css:169 |  | ui-modals.js:142 |
 | `dialog-head` | base.css:539 responsive.css:166 |  | ui-modals.js:140 |
@@ -133,7 +131,7 @@
 | `dish-picker-empty` | inn.css:237 inn.css:274 light.css:214 ui-refresh.css:282 |  | ui-inn.js:87 ui-inn.js:94 |
 | `dish-picker-label` | inn.css:236 inn.css:273 inn.css:283 ui-refresh.css:280 |  | ui-inn.js:86 ui-inn.js:93 |
 | `dish-special` | inn.css:240 light.css:215 ui-refresh.css:193 |  | ui-inn.js:62 |
-| `dragging` | style.css:296 style.css:303 |  | app.js:2046 app.js:2080 |
+| `dragging` | style.css:296 style.css:303 |  | app.js:2054 app.js:2088 |
 | `draw-box` | draw.css:53 draw.css:54 draw.css:55 draw.css:63 draw.css:64 draw.css:65 …+1 | index.html:220 |  |
 | `draw-confirm` | draw.css:102 | index.html:459 |  |
 | `draw-confirm-actions` | draw.css:112 draw.css:113 | index.html:470 |  |
@@ -146,7 +144,7 @@
 | `draw-info` | draw.css:49 draw.css:50 draw.css:51 draw.css:118 draw.css:119 draw.css:120 …+3 | index.html:215 |  |
 | `draw-links` | draw.css:77 draw.css:78 draw.css:79 draw.css:80 draw.css:81 draw.css:133 …+3 | index.html:227 |  |
 | `draw-main` | draw.css:42 draw.css:117 draw.css:156 draw.css:157 | index.html:214 |  |
-| `draw-pool` | draw.css:21 draw.css:37 draw.css:38 draw.css:39 draw.css:138 draw.css:168 |  | app.js:749 |
+| `draw-pool` | draw.css:21 draw.css:37 draw.css:38 draw.css:39 draw.css:138 draw.css:168 |  | app.js:755 |
 | `draw-pools` | draw.css:19 draw.css:20 draw.css:155 draw.css:162 | index.html:212 |  |
 | `draw-results-panel` | draw.css:97 draw.css:98 draw.css:99 draw.css:139 draw.css:140 | index.html:238 |  |
 | `draw-roster` | draw.css:67 draw.css:123 draw.css:149 draw.css:161 draw.css:171 | index.html:221 |  |
@@ -155,7 +153,7 @@
 | `draw-view` | draw.css:5 draw.css:16 draw.css:132 draw.css:154 | index.html:211 |  |
 | `drink-group` | inn.css:282 inn.css:292 inn.css:293 light.css:225 ui-refresh.css:274 ui-refresh.css:275 |  | ui-inn.js:93 |
 | `drink-tag` | inn.css:277 inn.css:290 light.css:223 ui-refresh.css:185 |  | ui-inn.js:62 |
-| `empty` | style.css:421 |  | app.js:900 app.js:1103 engine-farm.js:302 engine-farm.js:313 engine-state.js:167 engine-state.js:171 …+7 |
+| `empty` | style.css:407 |  | app.js:905 app.js:1111 engine-farm.js:302 engine-farm.js:313 engine-state.js:167 engine-state.js:171 …+7 |
 | `entry` | ui.css:31 ui.css:63 ui.css:76 ui.css:128 ui.css:134 ui.css:144 | index.html:79 | market.js:403 market.js:430 market.js:707 |
 | `entry-brand` | ui.css:108 ui.css:109 ui.css:110 ui.css:111 ui.css:147 | index.html:83 |  |
 | `entry-card` | ui.css:107 ui.css:129 ui.css:137 ui.css:140 ui.css:146 | index.html:82 |  |
@@ -164,29 +162,28 @@
 | `entry-links` | ui.css:130 ui.css:131 | index.html:102 |  |
 | `entry-note` | ui.css:132 | index.html:106 |  |
 | `entry-theme` | ui.css:83 ui.css:84 | index.html:80 |  |
-| `epic` | style.css:397 style.css:625 |  | foley.js:8 foley.js:139 pass-model.js:79 pass-traits.js:3 |
-| `error` | style.css:566 |  | app.js:994 app.js:1028 app.js:1148 app.js:1502 app.js:1579 app.js:1841 …+17 |
-| `event-badge` | style.css:357 ui.css:354 |  | app.js:1182 app.js:1237 |
-| `event-card` | style.css:344 style.css:356 style.css:367 style.css:368 style.css:489 ui.css:352 |  | app.js:1237 |
+| `error` | style.css:552 |  | app.js:1000 app.js:1034 app.js:1156 app.js:1510 app.js:1587 app.js:1849 …+17 |
+| `event-badge` | style.css:357 ui.css:357 |  | app.js:1190 app.js:1245 |
+| `event-card` | style.css:344 style.css:356 style.css:367 style.css:368 style.css:475 ui.css:355 |  | app.js:1245 |
 | `event-list` | style.css:343 | index.html:207 |  |
 | `event-panel` | ui.css:259 | index.html:200 |  |
-| `expanded-view` | style.css:695 |  | app.js:1883 app.js:664 |
+| `expanded-view` | style.css:676 |  | app.js:1891 app.js:664 |
 | `eyebrow` | base.css:285 light.css:44 responsive.css:75 |  | ui-shared.js:44 |
-| `f` | light.css:320 process.css:67 |  | box-art.js:19 box-art.js:24 card-viewer.js:183 index.html:22 art-hero.js:7 art-inn.js:7 …+4 |
+| `f` | light.css:320 process.css:67 |  | app.js:858 box-art.js:19 box-art.js:24 card-viewer.js:184 index.html:22 art-hero.js:7 …+5 |
 | `farm-board` | farm-compact.css:29 farm.css:7 responsive.css:117 |  | ui-farm.js:134 |
 | `farm-board-foot` | farm-compact.css:41 farm.css:149 farm.css:160 farm.css:161 light.css:147 light.css:148 …+1 |  | ui-farm.js:143 |
 | `farm-layout` | farm.css:1 responsive.css:42 responsive.css:111 responsive.css:114 |  | ui-farm.js:166 |
 | `farm-loading` | friends.css:5 |  | app.js:775 app.js:799 |
 | `farm-notes` | farm-compact.css:6 responsive.css:44 responsive.css:118 |  | ui-farm.js:154 |
 | `farm-side` | farm.css:8 responsive.css:43 responsive.css:112 responsive.css:113 responsive.css:114 responsive.css:115 |  | ui-farm.js:146 |
-| `few` | reveal.css:126 reveal.css:130 |  | reveal.js:299 |
+| `few` | reveal.css:128 reveal.css:132 |  | reveal.js:299 |
 | `filter-tab` | light.css:232 light.css:233 light.css:234 overlays.css:20 overlays.css:21 overlays.css:31 …+1 |  | ui-modals.js:81 |
 | `filter-tabs` | overlays.css:18 overlays.css:19 overlays.css:20 responsive.css:213 |  | ui-modals.js:99 |
 | `fish` | light.css:169 ranch.css:27 |  | data.js:126 data.js:135 engine-inn.js:160 ui-modals.js:76 ui-ranch.js:63 ui-ranch.js:76 |
 | `flow-arrow` | light.css:300 process.css:37 |  | ui-process.js:47 |
 | `flow-node` | light.css:296 light.css:297 light.css:298 light.css:299 process.css:32 process.css:33 …+4 |  | ui-process.js:46 ui-process.js:48 |
 | `flow-token` | process.css:36 |  | ui-process.js:46 ui-process.js:48 |
-| `form-error` | style.css:124 ui.css:125 ui.css:126 ui.css:474 | index.html:97 | app.js:1380 app.js:1505 app.js:1673 app.js:1771 profile-edit.js:88 profile-edit.js:106 |
+| `form-error` | style.css:124 ui.css:125 ui.css:126 ui.css:483 | index.html:97 | app.js:1388 app.js:1513 app.js:1683 app.js:1779 profile-edit.js:88 profile-edit.js:106 |
 | `friend-add-row` | friends.css:40 friends.css:60 friends.css:73 friends.css:74 light.css:272 light.css:273 |  | ui-friends.js:154 |
 | `friend-avatar` | friends.css:117 friends.css:118 friends.css:131 light.css:276 |  | ui-friends.js:16 |
 | `friend-copy` | friends.css:132 friends.css:133 friends.css:134 |  | ui-friends.js:58 |
@@ -205,12 +202,12 @@
 | `friends-rule-panel` | friends.css:192 friends.css:201 friends.css:202 friends.css:249 light.css:280 |  | ui-friends.js:106 |
 | `friends-toolbar` | friends.css:135 friends.css:136 friends.css:145 friends.css:250 |  | ui-friends.js:103 |
 | `friends-top` | friends.css:16 friends.css:230 friends.css:236 |  | ui-friends.js:144 |
-| `fs-enter` | style.css:719 | index.html:135 |  |
-| `fs-exit` | style.css:719 | index.html:136 |  |
+| `fs-enter` | style.css:700 | index.html:135 |  |
+| `fs-exit` | style.css:700 | index.html:136 |  |
 | `fullscreen-btn` | base.css:152 base.css:165 base.css:166 base.css:167 base.css:168 base.css:169 …+19 | index.html:77 index.html:133 |  |
-| `game` | style.css:154 style.css:489 style.css:655 | index.html:110 |  |
-| `game-locked` | style.css:632 style.css:637 |  | app.js:1308 app.js:1334 |
-| `game-open` | draw.css:4 draw.css:131 draw.css:153 market.css:19 style.css:488 style.css:489 …+21 |  | app.js:1307 app.js:1333 |
+| `game` | style.css:154 style.css:475 style.css:636 | index.html:110 |  |
+| `game-locked` | style.css:613 style.css:618 |  | app.js:1316 app.js:1342 |
+| `game-open` | draw.css:4 draw.css:131 draw.css:153 market.css:19 style.css:474 style.css:475 …+16 |  | app.js:1315 app.js:1341 |
 | `ghost` | style.css:147 style.css:148 |  |  |
 | `glyph-token` | base.css:382 base.css:418 base.css:425 base.css:433 base.css:436 farm-compact.css:24 …+8 |  | art-assets.js:64 art-icons.js:50 |
 | `gold` | base.css:479 |  | pass-model.js:79 |
@@ -231,40 +228,40 @@
 | `guide-actions` | overlays.css:133 responsive.css:172 |  | ui-modals.js:149 |
 | `guide-card` | light.css:258 light.css:262 light.css:263 overlays.css:94 overlays.css:117 overlays.css:118 |  | ui-modals.js:132 |
 | `guide-card-title` | light.css:260 light.css:261 overlays.css:114 overlays.css:115 overlays.css:116 |  | ui-modals.js:134 |
-| `guide-carousel` | style.css:296 style.css:303 ui.css:254 ui.css:266 | index.html:152 | app.js:198 |
-| `guide-carousel-footer` | ui.css:296 ui.css:370 | index.html:156 |  |
+| `guide-carousel` | style.css:296 style.css:303 ui.css:254 ui.css:266 | index.html:152 | app.js:210 |
+| `guide-carousel-footer` | ui.css:296 ui.css:373 | index.html:156 |  |
 | `guide-carousel-track` | style.css:297 style.css:303 ui.css:267 | index.html:154 |  |
-| `guide-carousel-viewport` | style.css:289 style.css:296 ui.css:267 | index.html:153 | app.js:199 |
+| `guide-carousel-viewport` | style.css:289 style.css:296 ui.css:267 | index.html:153 | app.js:211 |
 | `guide-counter` | ui.css:300 | index.html:158 |  |
-| `guide-dot` | ui.css:298 ui.css:299 |  | app.js:1202 app.js:1226 |
+| `guide-dot` | ui.css:298 ui.css:299 |  | app.js:1210 app.js:1234 |
 | `guide-dots` | ui.css:297 | index.html:157 |  |
 | `guide-grid` | overlays.css:93 responsive.css:163 |  | ui-modals.js:147 |
 | `guide-icon` | light.css:259 overlays.css:102 overlays.css:113 |  | ui-modals.js:133 |
 | `guide-intro` | light.css:253 overlays.css:77 |  | ui-modals.js:145 |
-| `guide-more-head` | style.css:371 style.css:372 style.css:373 |  | app.js:1168 app.js:1182 |
-| `guide-more-item` | style.css:370 style.css:374 |  | app.js:1168 app.js:1182 |
-| `guide-more-list` | style.css:369 |  | app.js:1163 |
+| `guide-more-head` | style.css:371 style.css:372 style.css:373 |  | app.js:1176 app.js:1190 |
+| `guide-more-item` | style.css:370 style.css:374 |  | app.js:1176 app.js:1190 |
+| `guide-more-list` | style.css:369 |  | app.js:1171 |
 | `guide-note` | light.css:264 light.css:265 light.css:266 light.css:267 overlays.css:119 overlays.css:129 …+3 |  | ui-modals.js:148 |
-| `guide-slide` | ui.css:269 ui.css:283 ui.css:284 ui.css:285 ui.css:286 ui.css:289 …+6 |  | app.js:1213 |
-| `guide-slide-badge` | ui.css:288 |  | app.js:1213 |
-| `guide-slide-btn` | ui.css:291 ui.css:366 |  | app.js:1213 |
-| `guide-slide-copy` | ui.css:287 ui.css:363 |  | app.js:1213 |
-| `guide-slide-print` | ui.css:293 ui.css:294 ui.css:295 ui.css:367 ui.css:368 ui.css:369 |  | app.js:1213 |
+| `guide-slide` | ui.css:269 ui.css:283 ui.css:284 ui.css:285 ui.css:286 ui.css:289 …+6 |  | app.js:1221 |
+| `guide-slide-badge` | ui.css:288 |  | app.js:1221 |
+| `guide-slide-btn` | ui.css:291 ui.css:369 |  | app.js:1221 |
+| `guide-slide-copy` | ui.css:287 ui.css:366 |  | app.js:1221 |
+| `guide-slide-print` | ui.css:293 ui.css:294 ui.css:295 ui.css:370 ui.css:371 ui.css:372 |  | app.js:1221 |
 | `has-art` | base.css:433 base.css:463 |  | art-assets.js:64 art-assets.js:92 |
-| `hb` | reveal.css:132 reveal.css:143 |  | reveal.js:299 reveal.js:380 |
-| `hb-face` | reveal.css:133 reveal.css:145 reveal.css:146 reveal.css:150 |  | reveal.js:299 reveal.js:306 |
-| `hb-halo` | reveal.css:138 reveal.css:139 reveal.css:140 reveal.css:141 |  | reveal.js:299 |
-| `hb-name` | reveal.css:148 reveal.css:151 |  | reveal.js:299 reveal.js:304 |
-| `hb-new` | reveal.css:147 |  | reveal.js:299 reveal.js:302 |
-| `hb-pack` | reveal.css:133 reveal.css:135 reveal.css:136 reveal.css:137 reveal.css:143 reveal.css:152 …+1 |  | reveal.js:299 |
-| `hb-style` | reveal.css:149 |  | reveal.js:299 reveal.js:302 |
+| `hb` | reveal.css:134 reveal.css:145 |  | reveal.js:299 reveal.js:380 |
+| `hb-face` | reveal.css:135 reveal.css:147 reveal.css:148 reveal.css:152 |  | reveal.js:299 reveal.js:306 |
+| `hb-halo` | reveal.css:140 reveal.css:141 reveal.css:142 reveal.css:143 |  | reveal.js:299 |
+| `hb-name` | reveal.css:150 reveal.css:153 |  | reveal.js:299 reveal.js:304 |
+| `hb-new` | reveal.css:149 |  | reveal.js:299 reveal.js:302 |
+| `hb-pack` | reveal.css:135 reveal.css:137 reveal.css:138 reveal.css:139 reveal.css:145 reveal.css:154 …+1 |  | reveal.js:299 |
+| `hb-style` | reveal.css:151 |  | reveal.js:299 reveal.js:302 |
 | `head-main` | base.css:284 |  | ui-shared.js:43 |
 | `head-stats` | base.css:304 responsive.css:76 |  | ui-shared.js:48 |
 | `hero-grid` | overview.css:3 responsive.css:8 responsive.css:45 ui-refresh.css:400 |  | ui-overview.js:242 |
 | `hero-left` | overview.css:9 overview.css:10 |  | ui-overview.js:242 |
 | `hero-map` | overview.css:33 |  | art-hero.js:7 |
-| `hidden` | style.css:81 | index.html:79 index.html:96 index.html:104 index.html:110 index.html:128 index.html:211 …+13 | app.js:400 app.js:660 app.js:661 app.js:679 app.js:680 app.js:862 …+31 |
-| `hold` | reveal.css:158 |  | reveal.js:336 reveal.js:397 |
+| `hidden` | style.css:81 | index.html:79 index.html:96 index.html:104 index.html:110 index.html:128 index.html:211 …+13 | app.js:412 app.js:666 app.js:667 app.js:685 app.js:686 app.js:857 …+35 |
+| `hold` | reveal.css:160 |  | reveal.js:336 reveal.js:397 |
 | `home-card` | ui.css:339 ui.css:340 ui.css:341 |  | home.js:73 |
 | `home-codex` | ui.css:36 ui.css:315 ui.css:316 ui.css:317 | index.html:167 |  |
 | `home-empty` | ui.css:342 ui.css:343 |  | home.js:74 |
@@ -281,10 +278,10 @@
 | `home-welfare` | ui.css:312 ui.css:313 ui.css:314 | index.html:171 |  |
 | `hot` | draw.css:89 draw.css:90 draw.css:94 | index.html:234 |  |
 | `icon` | draw.css:80 base.css:68 base.css:122 base.css:168 base.css:188 base.css:239 …+42 | index.html:80 index.html:94 index.html:95 index.html:96 index.html:143 index.html:144 …+17 | art-icons.js:44 market.js:748 |
-| `icon-btn` | draw.css:99 draw.css:107 market.css:396 style.css:431 style.css:440 | index.html:244 index.html:308 index.html:453 index.html:463 |  |
+| `icon-btn` | draw.css:99 draw.css:107 market.css:396 style.css:417 style.css:426 | index.html:244 index.html:308 index.html:453 index.html:463 |  |
 | `icon-sprite` | ui.css:45 | index.html:52 |  |
-| `immersive` | base.css:170 style.css:758 style.css:762 |  | app.js:1879 app.js:1880 app.js:1891 app.js:1892 app.js:1898 app.js:1903 …+8 |
-| `in-app` | base.css:165 ui.css:159 |  | app.js:2249 index.html:26 |
+| `immersive` | base.css:170 style.css:739 style.css:743 |  | app.js:1887 app.js:1888 app.js:1899 app.js:1900 app.js:1906 app.js:1911 …+8 |
+| `in-app` | base.css:165 ui.css:159 |  | app.js:2257 index.html:26 |
 | `inbox-amount` | friends.css:217 |  | ui-friends.js:178 |
 | `inbox-copy` | friends.css:213 friends.css:214 friends.css:215 friends.css:216 |  | ui-friends.js:177 |
 | `inbox-list` | friends.css:104 friends.css:204 |  | ui-friends.js:190 |
@@ -297,7 +294,7 @@
 | `inn-stage` | inn.css:24 inn.css:35 light.css:346 responsive.css:133 responsive.css:134 ui-refresh.css:215 …+19 |  | ui-inn.js:241 |
 | `inn-stage-head` | inn.css:42 inn.css:52 inn.css:53 responsive.css:135 responsive.css:136 ui-refresh.css:314 |  | ui-inn.js:243 |
 | `inn-stage-panel` | inn.css:8 responsive.css:130 |  | ui-inn.js:236 |
-| `inventory-list` | style.css:377 ui.css:405 | index.html:391 |  |
+| `inventory-list` | style.css:377 ui.css:408 | index.html:391 |  |
 | `is-active` | base.css:241 base.css:247 light.css:38 light.css:39 light.css:234 overlays.css:32 …+1 |  | app.js:196 ui-modals.js:81 |
 | `is-detail` | market.css:407 market.css:444 market.css:445 market.css:446 |  | market.js:478 market.js:616 market.js:623 market.js:909 |
 | `is-done` | light.css:90 light.css:91 overview.css:169 overview.css:170 |  | ui-overview.js:104 |
@@ -318,13 +315,12 @@
 | `kind-activity` | style.css:340 |  |  |
 | `kind-announce` | style.css:338 |  |  |
 | `kind-update` | style.css:339 |  |  |
-| `lack` | draw.css:93 draw.css:94 |  | app.js:837 |
+| `lack` | draw.css:93 draw.css:94 |  | app.js:843 |
 | `land` | light.css:168 ranch.css:26 |  | ui-ranch.js:36 ui-ranch.js:51 |
-| `legendary` | style.css:398 style.css:626 |  | foley.js:8 foley.js:159 pass-traits.js:3 |
 | `link-btn` | market.css:417 style.css:304 style.css:312 ui.css:131 ui.css:150 ui.css:151 …+1 | index.html:103 index.html:104 index.html:177 index.html:185 index.html:195 index.html:205 …+1 |  |
 | `live` | draw.css:64 |  | draw-stage.js:15 draw-stage.js:39 |
 | `live-tag` | inn.css:10 inn.css:22 light.css:194 light.css:195 |  | ui-inn.js:239 ui-ranch.js:140 |
-| `locked` | style.css:964 style.css:965 style.css:968 |  | app.js:1083 |
+| `locked` | style.css:945 style.css:946 style.css:949 |  | app.js:1091 |
 | `loop-band` | light.css:118 light.css:125 overview.css:289 overview.css:321 |  | ui-overview.js:244 |
 | `loop-band-title` | light.css:119 overview.css:302 overview.css:303 overview.css:304 |  | ui-overview.js:245 |
 | `loop-flow` | overview.css:305 |  | ui-overview.js:246 |
@@ -365,18 +361,18 @@
 | `map-pin` | overview.css:77 overview.css:93 responsive.css:86 |  | ui-overview.js:139 |
 | `map-shade` | overview.css:40 |  | ui-overview.js:200 |
 | `market-view` | market.css:4 market.css:19 market.css:26 market.css:27 market.css:358 market.css:376 …+10 | index.html:250 |  |
-| `me` | market.css:348 |  | app.js:261 app.js:1144 app.js:1254 app.js:1267 app.js:1327 app.js:1370 …+3 |
-| `me-card` | ui.css:375 ui.css:376 ui.css:379 ui.css:381 ui.css:382 | index.html:415 |  |
-| `me-delete` | ui.css:400 ui.css:401 | index.html:443 |  |
-| `me-exit` | ui.css:396 | index.html:441 |  |
-| `me-face` | ui.css:455 ui.css:456 ui.css:457 ui.css:458 ui.css:459 | index.html:416 |  |
+| `me` | market.css:348 |  | app.js:273 app.js:1152 app.js:1262 app.js:1275 app.js:1335 app.js:1378 …+3 |
+| `me-card` | ui.css:378 ui.css:379 ui.css:382 ui.css:384 ui.css:385 | index.html:415 |  |
+| `me-delete` | ui.css:403 ui.css:404 | index.html:443 |  |
+| `me-exit` | ui.css:399 | index.html:441 |  |
+| `me-face` | ui.css:464 ui.css:465 ui.css:466 ui.css:467 ui.css:468 | index.html:416 |  |
 | `me-id` |  | index.html:418 |  |
-| `me-list` | ui.css:387 | index.html:426 index.html:433 |  |
-| `me-logout` | ui.css:397 ui.css:398 ui.css:399 | index.html:442 |  |
-| `me-row` | ui.css:388 ui.css:389 ui.css:390 ui.css:391 ui.css:392 ui.css:393 …+2 | index.html:427 index.html:428 index.html:429 index.html:430 index.html:431 index.html:434 …+1 |  |
-| `me-stats` | ui.css:36 ui.css:384 ui.css:385 ui.css:386 | index.html:424 |  |
-| `me-value` | ui.css:393 | index.html:427 index.html:428 index.html:430 index.html:439 | update.js:47 |
-| `me-view` | ui.css:374 | index.html:414 |  |
+| `me-list` | ui.css:390 | index.html:426 index.html:433 |  |
+| `me-logout` | ui.css:400 ui.css:401 ui.css:402 | index.html:442 |  |
+| `me-row` | ui.css:391 ui.css:392 ui.css:393 ui.css:394 ui.css:395 ui.css:396 …+2 | index.html:427 index.html:428 index.html:429 index.html:430 index.html:431 index.html:434 …+1 |  |
+| `me-stats` | ui.css:36 ui.css:387 ui.css:388 ui.css:389 | index.html:424 |  |
+| `me-value` | ui.css:396 | index.html:427 index.html:428 index.html:430 index.html:439 | update.js:47 |
+| `me-view` | ui.css:377 | index.html:414 |  |
 | `menu-copy` | inn.css:202 inn.css:203 inn.css:204 inn.css:205 inn.css:287 inn.css:291 …+15 |  | ui-inn.js:62 |
 | `menu-glyph` | inn.css:201 ui-refresh.css:162 ui-refresh.css:163 |  | ui-inn.js:61 |
 | `menu-grid` | inn.css:185 inn.css:262 light.css:328 light.css:329 light.css:330 light.css:331 …+9 |  | ui-inn.js:67 |
@@ -387,7 +383,7 @@
 | `menu-state` | inn.css:251 inn.css:252 light.css:216 light.css:217 responsive.css:202 ui-refresh.css:195 |  | ui-inn.js:62 |
 | `merchant-panel` | light.css:268 overlays.css:136 overlays.css:137 |  | ui-modals.js:61 |
 | `meter` | base.css:578 base.css:584 farm.css:90 farm.css:123 light.css:76 light.css:77 …+2 |  | ui-farm.js:67 ui-ranch.js:53 ui-ranch.js:78 |
-| `mix` | draw.css:37 |  | app.js:749 pass-glow.js:6 pass-glow.js:72 pass-glow.js:92 pass-model.js:79 unbox.js:102 …+1 |
+| `mix` | draw.css:37 |  | app.js:755 pass-glow.js:6 pass-glow.js:72 pass-glow.js:92 pass-model.js:79 unbox.js:101 …+1 |
 | `mk-account` | market.css:284 market.css:285 market.css:286 market.css:433 market.css:434 | index.html:372 |  |
 | `mk-back` | market.css:121 market.css:123 market.css:219 market.css:448 | index.html:274 |  |
 | `mk-bg-down` | market.css:276 |  |  |
@@ -479,30 +475,30 @@
 | `mk-up` | market.css:28 ui.css:321 |  | market-chart.js:132 |
 | `mk-wait` | market.css:308 |  | market.js:402 market.js:413 |
 | `mk-zoom` | market.css:175 market.css:462 |  | market.js:749 |
-| `modal` | style.css:501 style.css:794 ui.css:449 | index.html:449 |  |
-| `modal-actions` | style.css:524 style.css:804 style.css:989 |  | app.js:1114 app.js:1163 app.js:1380 app.js:1505 app.js:1673 app.js:1754 …+4 |
-| `modal-card` | style.css:489 style.css:511 style.css:795 ui.css:441 | index.html:450 |  |
-| `modal-head` | style.css:522 style.css:523 style.css:801 style.css:802 ui.css:33 | index.html:451 |  |
-| `modal-note` | style.css:525 style.css:803 ui.css:444 ui.css:473 |  | app.js:1114 app.js:1380 app.js:1505 app.js:1673 app.js:1754 app.js:1771 …+6 |
-| `muted` | style.css:287 | index.html:179 index.html:242 index.html:388 index.html:403 | app.js:1125 home.js:103 home.js:113 market-chart.js:132 |
+| `modal` | style.css:487 style.css:775 ui.css:458 | index.html:449 |  |
+| `modal-actions` | style.css:510 style.css:785 style.css:970 |  | app.js:1122 app.js:1171 app.js:1388 app.js:1513 app.js:1683 app.js:1761 …+4 |
+| `modal-card` | style.css:475 style.css:497 style.css:776 ui.css:450 | index.html:450 |  |
+| `modal-head` | style.css:508 style.css:509 style.css:782 style.css:783 ui.css:33 | index.html:451 |  |
+| `modal-note` | style.css:511 style.css:784 ui.css:453 ui.css:482 |  | app.js:1122 app.js:1388 app.js:1513 app.js:1683 app.js:1761 app.js:1779 …+6 |
+| `muted` | style.css:287 | index.html:179 index.html:242 index.html:388 index.html:403 | app.js:1133 home.js:103 home.js:113 market-chart.js:132 |
 | `my-farm-id` | friends.css:40 friends.css:47 friends.css:255 light.css:271 |  | ui-friends.js:148 |
-| `n` | light.css:321 process.css:68 |  | card-viewer.js:100 ui-process.js:28 pass-model.js:79 |
+| `n` | light.css:321 process.css:68 |  | card-viewer.js:101 ui-process.js:28 pass-model.js:79 |
 | `note-list` | farm.css:205 farm.css:213 farm.css:220 farm.css:221 light.css:158 light.css:159 …+1 |  | ui-farm.js:156 |
-| `notice-date` | style.css:342 style.css:373 ui.css:352 |  | app.js:1168 app.js:1229 |
+| `notice-date` | style.css:342 style.css:373 ui.css:355 |  | app.js:1176 app.js:1237 |
 | `notice-list` | style.css:313 | index.html:197 |  |
 | `notice-panel` | ui.css:258 | index.html:190 |  |
-| `notice-row` | style.css:314 style.css:328 style.css:329 style.css:489 ui.css:350 |  | app.js:1229 |
-| `notice-tag` | style.css:330 style.css:338 style.css:339 style.css:340 |  | app.js:1168 app.js:1229 |
-| `notice-title` | style.css:341 ui.css:351 |  | app.js:1229 |
+| `notice-row` | style.css:314 style.css:328 style.css:329 style.css:475 ui.css:353 |  | app.js:1237 |
+| `notice-tag` | style.css:330 style.css:338 style.css:339 style.css:340 |  | app.js:1176 app.js:1237 |
+| `notice-title` | style.css:341 ui.css:354 |  | app.js:1237 |
 | `num` | base.css:481 |  |  |
-| `odds-note` | style.css:548 ui.css:446 |  | app.js:1754 |
-| `odds-table` | style.css:544 style.css:545 style.css:546 style.css:547 |  | app.js:1754 |
-| `on` | market.css:353 market.css:472 reveal.css:60 reveal.css:71 |  | foley.js:8 foley.js:122 foley.js:225 market.js:526 market.js:528 reveal.js:178 …+2 |
-| `one` | reveal.css:127 |  | reveal.js:299 |
-| `open` | style.css:223 |  | app.js:662 app.js:1094 market.js:20 market.js:125 market.js:237 market.js:267 …+1 |
-| `opened` | reveal.css:139 reveal.css:140 reveal.css:141 reveal.css:143 reveal.css:150 reveal.css:151 …+2 |  | reveal.js:343 reveal.js:344 |
-| `out` | light.css:299 process.css:35 |  | app.js:1284 ui-process.js:48 |
-| `p` | light.css:319 process.css:66 |  | app.js:851 app.js:941 app.js:953 app.js:998 app.js:1114 app.js:1168 …+88 |
+| `odds-note` | style.css:534 ui.css:455 |  | app.js:1761 |
+| `odds-table` | style.css:530 style.css:531 style.css:532 style.css:533 |  | app.js:1761 |
+| `on` | market.css:353 market.css:472 reveal.css:62 reveal.css:73 |  | foley.js:8 foley.js:122 foley.js:225 market.js:526 market.js:528 reveal.js:178 …+2 |
+| `one` | reveal.css:129 |  | reveal.js:299 |
+| `open` | style.css:223 |  | app.js:668 app.js:1102 market.js:20 market.js:125 market.js:237 market.js:267 …+1 |
+| `opened` | reveal.css:141 reveal.css:142 reveal.css:143 reveal.css:145 reveal.css:152 reveal.css:153 …+2 |  | reveal.js:343 reveal.js:344 |
+| `out` | light.css:299 process.css:35 |  | app.js:1292 ui-process.js:48 |
+| `p` | light.css:319 process.css:66 |  | app.js:857 app.js:946 app.js:959 app.js:1004 app.js:1122 app.js:1176 …+88 |
 | `page-sub` | base.css:303 responsive.css:74 |  | ui-shared.js:46 |
 | `page-title` | base.css:287 light.css:45 responsive.css:73 |  | ui-shared.js:45 |
 | `panel` | draw.css:97 draw.css:139 base.css:321 base.css:329 friends.css:29 friends.css:144 …+20 | index.html:162 index.html:174 index.html:182 index.html:190 index.html:200 index.html:238 …+9 | ui-farm.js:109 ui-farm.js:134 ui-farm.js:147 ui-farm.js:154 ui-friends.js:121 ui-friends.js:128 …+18 |
@@ -513,17 +509,17 @@
 | `panel-pad` | base.css:339 inn.css:162 |  | ui-inn.js:225 ui-process.js:129 ui-ranch.js:113 |
 | `panel-title` | base.css:344 friends.css:98 light.css:52 overview.css:126 responsive.css:96 responsive.css:107 …+2 |  | ui-farm.js:110 ui-farm.js:136 ui-farm.js:148 ui-farm.js:155 ui-friends.js:128 ui-friends.js:147 …+14 |
 | `panel-title-row` | base.css:343 |  | ui-farm.js:136 ui-inn.js:238 ui-process.js:126 ui-ranch.js:139 |
-| `pass-tile` | style.css:411 style.css:412 style.css:413 style.css:414 style.css:415 style.css:416 …+11 |  | app.js:851 app.js:1975 app.js:1980 app.js:1986 app.js:1991 |
+| `pass-tile` | style.css:397 style.css:398 style.css:399 style.css:400 style.css:401 style.css:402 …+11 |  | app.js:857 app.js:1983 app.js:1988 app.js:1994 app.js:1999 |
 | `patience` | inn.css:147 inn.css:150 inn.css:151 responsive.css:208 responsive.css:209 |  | ui-inn.js:114 ui-inn.js:128 |
 | `patience-meter` | inn.css:148 inn.css:149 inn.css:150 |  | ui-inn.js:114 ui-inn.js:128 |
 | `pen-card` | light.css:162 light.css:163 ranch.css:1 ranch.css:15 ranch.css:57 responsive.css:129 |  | ui-ranch.js:50 |
 | `pen-time` | light.css:164 ranch.css:16 |  |  |
-| `pf-face` | ui.css:461 ui.css:462 ui.css:463 ui.css:464 |  | profile-edit.js:88 profile-edit.js:104 |
-| `pf-file` | ui.css:470 |  | profile-edit.js:88 profile-edit.js:114 profile-edit.js:121 |
-| `pf-form` | ui.css:460 ui.css:473 ui.css:474 |  | profile-edit.js:88 |
-| `pf-name` | ui.css:471 ui.css:472 |  | profile-edit.js:88 |
-| `pf-pick` | ui.css:467 ui.css:468 ui.css:469 |  | profile-edit.js:88 |
-| `pf-zoom` | ui.css:465 ui.css:466 |  | profile-edit.js:88 profile-edit.js:105 profile-edit.js:130 profile-edit.js:140 |
+| `pf-face` | ui.css:470 ui.css:471 ui.css:472 ui.css:473 |  | profile-edit.js:88 profile-edit.js:104 |
+| `pf-file` | ui.css:479 |  | profile-edit.js:88 profile-edit.js:114 profile-edit.js:121 |
+| `pf-form` | ui.css:469 ui.css:482 ui.css:483 |  | profile-edit.js:88 |
+| `pf-name` | ui.css:480 ui.css:481 |  | profile-edit.js:88 |
+| `pf-pick` | ui.css:476 ui.css:477 ui.css:478 |  | profile-edit.js:88 |
+| `pf-zoom` | ui.css:474 ui.css:475 |  | profile-edit.js:88 profile-edit.js:105 profile-edit.js:130 profile-edit.js:140 |
 | `picker-group` | inn.css:281 inn.css:282 inn.css:292 inn.css:293 light.css:225 light.css:328 …+9 |  | ui-inn.js:86 ui-inn.js:93 |
 | `pin-copy` | overview.css:110 overview.css:111 overview.css:112 responsive.css:89 responsive.css:90 |  | ui-overview.js:141 |
 | `pin-dot` | overview.css:98 overview.css:109 responsive.css:87 responsive.css:88 |  | ui-overview.js:140 |
@@ -531,7 +527,7 @@
 | `pin-inn` | overview.css:115 responsive.css:93 |  |  |
 | `pin-ranch` | overview.css:114 responsive.css:92 |  |  |
 | `plain` | light.css:295 process.css:29 |  | data.js:256 ui-process.js:65 pass-model.js:79 |
-| `player-line` | style.css:442 ui.css:378 | index.html:420 |  |
+| `player-line` | style.css:428 ui.css:381 | index.html:420 |  |
 | `plot` | farm-compact.css:31 farm-compact.css:47 farm.css:16 farm.css:31 farm.css:43 light.css:127 …+3 |  | app.js:478 engine-farm.js:327 engine-farm.js:329 engine-farm.js:333 engine-farm.js:337 engine-farm.js:338 …+6 |
 | `plot-actions` | farm-compact.css:38 farm-compact.css:39 farm.css:99 farm.css:100 farm.css:101 farm.css:146 |  | ui-farm.js:38 ui-farm.js:68 |
 | `plot-art` | farm-compact.css:32 farm.css:58 farm.css:65 farm.css:76 farm.css:77 light.css:132 …+2 |  | ui-farm.js:36 ui-farm.js:65 |
@@ -550,9 +546,9 @@
 | `pond-card` | light.css:166 light.css:189 light.css:190 ranch.css:22 ranch.css:57 ranch.css:70 …+2 |  | ui-ranch.js:62 ui-ranch.js:75 |
 | `pond-empty` | light.css:192 ranch.css:85 |  |  |
 | `pond-ready` | light.css:191 ranch.css:84 |  |  |
-| `primary` | style.css:140 style.css:146 style.css:854 | index.html:76 index.html:98 index.html:300 index.html:423 index.html:472 | app.js:941 app.js:953 app.js:1125 app.js:1213 app.js:1380 app.js:1673 …+7 |
+| `primary` | style.css:140 style.css:146 style.css:835 | index.html:76 index.html:98 index.html:300 index.html:423 index.html:472 | app.js:946 app.js:959 app.js:1133 app.js:1221 app.js:1388 app.js:1683 …+7 |
 | `prio-badge` | light.css:293 light.css:294 light.css:295 process.css:24 process.css:28 process.css:29 |  | ui-process.js:44 ui-process.js:65 ui-process.js:82 |
-| `prism` | reveal.css:23 reveal.css:46 reveal.css:94 ui.css:348 ui.css:412 ui.css:417 …+3 |  | pass-glow.js:6 pass-glow.js:92 pass-traits.js:9 pass-traits.js:10 |
+| `prism` | reveal.css:25 reveal.css:48 reveal.css:96 ui.css:351 ui.css:418 ui.css:426 …+3 |  | pass-glow.js:6 pass-glow.js:92 pass-traits.js:13 pass-traits.js:17 |
 | `process-copy` | light.css:250 light.css:251 light.css:268 overlays.css:71 overlays.css:72 overlays.css:73 …+4 |  | ui-modals.js:51 |
 | `process-empty` | light.css:252 overlays.css:75 |  | ui-modals.js:56 ui-process.js:58 ui-process.js:96 |
 | `process-guarantee` | light.css:305 process.css:43 |  | ui-process.js:52 |
@@ -575,19 +571,17 @@
 | `queue-main` | light.css:310 light.css:311 process.css:50 process.css:51 process.css:52 |  | ui-process.js:63 |
 | `queue-pos` | light.css:309 process.css:49 |  | ui-process.js:62 |
 | `queue-time` | light.css:312 process.css:53 |  | ui-process.js:66 |
-| `r-common` | reveal.css:18 reveal.css:73 reveal.css:74 |  |  |
-| `r-epic` | reveal.css:20 reveal.css:76 reveal.css:140 ui.css:345 ui.css:409 ui.css:414 …+2 |  |  |
-| `r-legendary` | reveal.css:21 reveal.css:77 reveal.css:79 reveal.css:89 reveal.css:141 reveal.css:162 …+6 |  |  |
-| `r-rare` | reveal.css:19 reveal.css:75 reveal.css:139 ui.css:344 ui.css:408 ui.css:413 |  |  |
-| `r-ultimate` | reveal.css:22 reveal.css:78 reveal.css:79 reveal.css:89 reveal.css:92 reveal.css:141 …+7 |  |  |
+| `r-common` | reveal.css:75 reveal.css:76 |  |  |
+| `r-epic` | reveal.css:78 reveal.css:142 ui.css:431 ui.css:438 |  |  |
+| `r-legendary` | reveal.css:79 reveal.css:81 reveal.css:91 reveal.css:143 reveal.css:164 ui.css:431 …+2 |  |  |
+| `r-rare` | reveal.css:77 reveal.css:141 |  |  |
+| `r-ultimate` | reveal.css:24 reveal.css:80 reveal.css:81 reveal.css:91 reveal.css:94 reveal.css:143 …+7 |  |  |
 | `rail` | base.css:207 light.css:35 light.css:324 responsive.css:16 | index.html:91 |  |
 | `rail-foot` | base.css:258 base.css:265 base.css:266 light.css:40 light.css:41 light.css:42 …+1 | index.html:118 |  |
 | `rail-ico` | base.css:238 base.css:239 responsive.css:33 | index.html:94 index.html:98 index.html:102 index.html:106 index.html:110 index.html:114 |  |
 | `rail-item` | base.css:222 base.css:240 base.css:241 base.css:247 light.css:36 light.css:37 …+5 | index.html:93 index.html:97 index.html:101 index.html:105 index.html:109 index.html:113 | app.js:194 |
 | `rail-kicker` | base.css:267 light.css:43 | index.html:119 |  |
 | `rail-nav` | base.css:221 responsive.css:31 responsive.css:189 responsive.css:190 | index.html:92 |  |
-| `rare` | style.css:396 style.css:624 |  | foley.js:8 foley.js:131 pass-model.js:79 pass-traits.js:3 |
-| `rarity` | style.css:395 style.css:396 style.css:397 style.css:398 style.css:399 style.css:623 …+4 |  | app.js:558 app.js:851 app.js:852 app.js:953 app.js:974 app.js:1083 …+9 |
 | `rating-badge` | inn.css:164 inn.css:177 light.css:196 |  | ui-inn.js:226 |
 | `rating-bar` | inn.css:178 inn.css:179 light.css:197 light.css:198 |  | ui-inn.js:227 |
 | `rating-facts` | inn.css:182 inn.css:183 light.css:201 light.css:202 responsive.css:203 |  | ui-inn.js:230 |
@@ -599,38 +593,44 @@
 | `rec-row` | light.css:314 light.css:315 process.css:57 process.css:58 |  | ui-process.js:83 |
 | `rec-tags` | process.css:64 |  | ui-process.js:87 |
 | `rec-top` | process.css:59 |  | ui-process.js:84 |
-| `recover-form` | style.css:988 style.css:989 |  | app.js:1380 |
-| `rest` | reveal.css:72 reveal.css:73 |  | reveal.js:129 |
-| `result-grid` | style.css:377 ui.css:405 | index.html:246 |  |
-| `rule-group` | style.css:527 style.css:805 |  | app.js:1125 app.js:1673 |
-| `rule-group-title` | style.css:528 style.css:806 ui.css:446 |  | app.js:1673 |
-| `rule-hint` | style.css:542 style.css:810 ui.css:446 |  | app.js:1673 |
-| `rule-label` | style.css:530 style.css:808 |  | app.js:1668 app.js:1673 |
-| `rule-row` | style.css:529 style.css:531 style.css:541 style.css:807 style.css:809 ui.css:444 |  | app.js:1125 app.js:1668 app.js:1673 |
+| `recover-form` | style.css:969 style.css:970 |  | app.js:1388 |
+| `rest` | reveal.css:74 reveal.css:75 |  | reveal.js:129 |
+| `result-grid` | style.css:377 ui.css:408 | index.html:246 |  |
+| `rule-group` | style.css:513 style.css:786 |  | app.js:1133 app.js:1683 |
+| `rule-group-title` | style.css:514 style.css:787 ui.css:455 |  | app.js:1683 |
+| `rule-hint` | style.css:528 style.css:791 ui.css:455 |  | app.js:1683 |
+| `rule-label` | style.css:516 style.css:789 |  | app.js:1678 app.js:1683 |
+| `rule-row` | style.css:515 style.css:517 style.css:527 style.css:788 style.css:790 ui.css:453 |  | app.js:1133 app.js:1678 app.js:1683 |
 | `run` | light.css:294 process.css:28 |  | ui-process.js:44 pass-model.js:79 reveal.js:222 |
 | `running-card` | light.css:291 process.css:17 |  | ui-process.js:43 |
 | `running-flow` | process.css:31 responsive.css:222 |  | ui-process.js:45 |
 | `running-head` | process.css:21 |  | ui-process.js:44 |
 | `running-total` | light.css:292 process.css:22 |  | ui-process.js:44 |
-| `rv` | reveal.css:4 reveal.css:18 reveal.css:19 reveal.css:20 reveal.css:21 reveal.css:22 …+4 |  | app.js:2188 app.js:2284 reveal.js:29 |
-| `rv-aura` | reveal.css:70 reveal.css:71 reveal.css:72 reveal.css:73 reveal.css:74 reveal.css:75 …+8 |  | reveal.js:100 reveal.js:106 reveal.js:129 reveal.js:178 reveal.js:212 |
-| `rv-bar` | reveal.css:24 reveal.css:27 reveal.css:28 reveal.css:29 reveal.css:30 reveal.css:176 |  | reveal.js:34 reveal.js:57 |
-| `rv-foot` | reveal.css:24 reveal.css:41 reveal.css:177 |  | reveal.js:34 |
-| `rv-hint` | reveal.css:98 reveal.css:99 reveal.css:100 reveal.css:101 |  | reveal.js:100 reveal.js:107 |
-| `rv-next` | reveal.css:50 reveal.css:52 reveal.css:178 |  | reveal.js:34 reveal.js:51 |
-| `rv-skip` | reveal.css:32 |  | app.js:2191 reveal.js:34 reveal.js:50 |
-| `rv-sound` | reveal.css:32 reveal.css:34 |  | reveal.js:34 reveal.js:65 |
-| `rv-spot` | reveal.css:156 reveal.css:157 reveal.css:158 |  | reveal.js:299 reveal.js:312 |
-| `rv-stage` | reveal.css:40 |  | reveal.js:34 reveal.js:48 |
-| `rv-tally` | reveal.css:24 reveal.css:35 reveal.css:36 reveal.css:37 reveal.css:38 reveal.css:39 |  | reveal.js:34 reveal.js:54 |
-| `rv-tip` | reveal.css:30 reveal.css:42 reveal.css:43 reveal.css:44 reveal.css:46 reveal.css:48 |  | reveal.js:34 reveal.js:62 |
-| `rv-track` | reveal.css:56 reveal.css:57 reveal.css:58 reveal.css:59 reveal.css:60 reveal.css:61 …+3 |  | reveal.js:34 reveal.js:49 |
-| `rv-view` | reveal.css:67 reveal.css:68 reveal.css:69 |  | reveal.js:100 reveal.js:105 |
-| `rv-wall` | reveal.css:105 reveal.css:126 reveal.css:127 reveal.css:129 reveal.css:130 |  | reveal.js:299 reveal.js:311 |
+| `rv` | reveal.css:4 reveal.css:18 reveal.css:19 reveal.css:20 reveal.css:21 reveal.css:22 …+6 |  | app.js:2196 app.js:2292 reveal.js:29 |
+| `rv-aura` | reveal.css:72 reveal.css:73 reveal.css:74 reveal.css:75 reveal.css:76 reveal.css:77 …+8 |  | reveal.js:100 reveal.js:106 reveal.js:129 reveal.js:178 reveal.js:212 |
+| `rv-bar` | reveal.css:26 reveal.css:29 reveal.css:30 reveal.css:31 reveal.css:32 reveal.css:178 |  | reveal.js:34 reveal.js:57 |
+| `rv-foot` | reveal.css:26 reveal.css:43 reveal.css:179 |  | reveal.js:34 |
+| `rv-hint` | reveal.css:100 reveal.css:101 reveal.css:102 reveal.css:103 |  | reveal.js:100 reveal.js:107 |
+| `rv-next` | reveal.css:52 reveal.css:54 reveal.css:180 |  | reveal.js:34 reveal.js:51 |
+| `rv-skip` | reveal.css:34 |  | app.js:2199 reveal.js:34 reveal.js:50 |
+| `rv-sound` | reveal.css:34 reveal.css:36 |  | reveal.js:34 reveal.js:65 |
+| `rv-spot` | reveal.css:158 reveal.css:159 reveal.css:160 |  | reveal.js:299 reveal.js:312 |
+| `rv-stage` | reveal.css:42 |  | reveal.js:34 reveal.js:48 |
+| `rv-tally` | reveal.css:26 reveal.css:37 reveal.css:38 reveal.css:39 reveal.css:40 reveal.css:41 |  | reveal.js:34 reveal.js:54 |
+| `rv-tip` | reveal.css:32 reveal.css:44 reveal.css:45 reveal.css:46 reveal.css:48 reveal.css:50 |  | reveal.js:34 reveal.js:62 |
+| `rv-track` | reveal.css:58 reveal.css:59 reveal.css:60 reveal.css:61 reveal.css:62 reveal.css:63 …+3 |  | reveal.js:34 reveal.js:49 |
+| `rv-view` | reveal.css:69 reveal.css:70 reveal.css:71 |  | reveal.js:100 reveal.js:105 |
+| `rv-wall` | reveal.css:107 reveal.css:128 reveal.css:129 reveal.css:131 reveal.css:132 |  | reveal.js:299 reveal.js:311 |
+| `s-1` | reveal.css:18 ui.css:344 ui.css:411 ui.css:419 |  |  |
+| `s-2` | reveal.css:19 ui.css:345 ui.css:412 ui.css:420 |  |  |
+| `s-3` | reveal.css:20 ui.css:346 ui.css:413 ui.css:421 |  |  |
+| `s-4` | reveal.css:21 ui.css:347 ui.css:414 ui.css:422 |  |  |
+| `s-5` | reveal.css:22 ui.css:348 ui.css:415 ui.css:423 |  |  |
+| `s-6` | reveal.css:23 ui.css:349 ui.css:416 ui.css:424 |  |  |
 | `scrim` | base.css:484 light.css:66 |  | ui-friends.js:182 ui-modals.js:91 ui-modals.js:138 |
 | `scrim-sheet` | base.css:493 |  | ui-friends.js:182 ui-modals.js:91 |
 | `scroll-mini` | light.css:342 ui-refresh.css:365 |  | ui-overview.js:128 |
-| `secondary` | showcase.css:36 |  | showcase.js:63 |
+| `secondary` | showcase.css:36 |  | showcase.js:64 |
 | `seed-card` | farm-compact.css:18 farm.css:170 farm.css:183 farm.css:188 farm.css:189 farm.css:190 …+7 |  | ui-farm.js:86 |
 | `seed-copy` | farm-compact.css:25 farm-compact.css:26 farm.css:185 farm.css:186 farm.css:187 farm.css:189 …+4 |  | ui-farm.js:88 |
 | `seed-grid` | farm-compact.css:10 farm.css:164 responsive.css:125 |  | ui-farm.js:149 |
@@ -638,7 +638,7 @@
 | `seed-token` | farm-compact.css:24 farm.css:184 |  | ui-farm.js:87 |
 | `seeds-foot` | farm-compact.css:27 farm.css:192 farm.css:203 light.css:157 responsive.css:128 |  | ui-farm.js:150 |
 | `seeds-panel` | farm-compact.css:8 farm-compact.css:9 responsive.css:116 |  | ui-farm.js:147 |
-| `select-label` | style.css:113 style.css:424 style.css:425 style.css:581 style.css:582 | index.html:405 |  |
+| `select-label` | style.css:113 style.css:410 style.css:411 style.css:567 style.css:568 | index.html:405 |  |
 | `sheet` | base.css:494 light.css:67 responsive.css:173 |  | ui-friends.js:183 ui-modals.js:92 |
 | `sheet-body` | base.css:512 responsive.css:175 |  | ui-friends.js:188 ui-modals.js:97 |
 | `sheet-close` | base.css:513 base.css:524 light.css:70 light.css:71 |  | ui-friends.js:186 ui-modals.js:95 |
@@ -646,38 +646,38 @@
 | `sheet-open` | market.css:376 market.css:394 |  | market.js:367 market.js:890 |
 | `sheet-sub` | base.css:511 |  | ui-friends.js:185 ui-modals.js:94 |
 | `sheet-title` | base.css:510 light.css:69 |  | ui-friends.js:185 ui-modals.js:94 |
-| `show` | reveal.css:157 reveal.css:158 |  | reveal.js:322 reveal.js:335 reveal.js:338 reveal.js:397 |
-| `showcase-action` | style.css:841 style.css:853 style.css:854 |  | app.js:941 app.js:953 app.js:962 |
-| `showcase-actions` | showcase.css:34 style.css:840 |  | app.js:941 app.js:953 showcase.js:63 |
-| `showcase-art` | showcase.css:24 showcase.css:25 showcase.css:26 |  | showcase.js:63 |
-| `showcase-auto-btn` | style.css:871 |  | app.js:998 |
+| `show` | reveal.css:159 reveal.css:160 |  | reveal.js:322 reveal.js:335 reveal.js:338 reveal.js:397 |
+| `showcase-action` | style.css:822 style.css:834 style.css:835 |  | app.js:946 app.js:959 app.js:968 |
+| `showcase-actions` | showcase.css:34 style.css:821 |  | app.js:946 app.js:959 showcase.js:64 |
+| `showcase-art` | showcase.css:24 showcase.css:25 showcase.css:26 |  | showcase.js:64 |
+| `showcase-auto-btn` | style.css:852 |  | app.js:1004 |
 | `showcase-brand` | showcase.css:13 showcase.css:14 | showcase.html:15 |  |
-| `showcase-button` | showcase.css:35 showcase.css:36 |  | showcase.js:63 |
-| `showcase-card` | showcase.css:21 showcase.css:22 showcase.css:30 style.css:855 style.css:866 style.css:867 |  | app.js:953 showcase.js:63 |
+| `showcase-button` | showcase.css:35 showcase.css:36 |  | showcase.js:64 |
+| `showcase-card` | showcase.css:21 showcase.css:22 showcase.css:30 style.css:836 style.css:847 style.css:848 |  | app.js:959 showcase.js:64 |
 | `showcase-content` | showcase.css:17 | showcase.html:19 |  |
-| `showcase-copy` | style.css:833 style.css:836 |  | app.js:941 app.js:953 |
-| `showcase-details` | showcase.css:31 showcase.css:32 showcase.css:33 |  | showcase.js:63 |
-| `showcase-empty` | style.css:868 style.css:971 |  | app.js:941 |
+| `showcase-copy` | style.css:814 style.css:817 |  | app.js:946 app.js:959 |
+| `showcase-details` | showcase.css:31 showcase.css:32 showcase.css:33 |  | showcase.js:64 |
+| `showcase-empty` | style.css:849 style.css:952 |  | app.js:946 |
 | `showcase-error` | showcase.css:18 showcase.css:20 |  | showcase.js:19 |
-| `showcase-kicker` | showcase.css:27 style.css:834 |  | app.js:941 app.js:953 showcase.js:63 |
+| `showcase-kicker` | showcase.css:27 style.css:815 |  | app.js:946 app.js:959 showcase.js:64 |
 | `showcase-label` | showcase.css:16 | showcase.html:17 |  |
 | `showcase-loading` | showcase.css:18 | showcase.html:20 |  |
 | `showcase-mark` | showcase.css:15 | showcase.html:16 |  |
-| `showcase-meta` | style.css:837 style.css:838 style.css:839 ui.css:419 |  | app.js:953 |
-| `showcase-option` | style.css:883 style.css:897 style.css:904 |  | app.js:974 |
-| `showcase-option-art` | style.css:898 style.css:899 style.css:977 |  | app.js:974 |
-| `showcase-option-info` | style.css:900 style.css:901 style.css:902 |  | app.js:974 |
-| `showcase-option-mark` | style.css:903 style.css:904 |  | app.js:974 |
-| `showcase-owner` | style.css:834 |  | app.js:953 |
-| `showcase-panel` | style.css:820 style.css:831 style.css:970 ui.css:419 |  | app.js:941 app.js:953 |
-| `showcase-picker-head` | style.css:869 style.css:870 |  | app.js:998 |
-| `showcase-picker-list` | style.css:882 style.css:974 |  | app.js:998 |
+| `showcase-meta` | style.css:818 style.css:819 style.css:820 ui.css:428 |  | app.js:959 |
+| `showcase-option` | style.css:864 style.css:878 style.css:885 |  | app.js:980 |
+| `showcase-option-art` | style.css:879 style.css:880 style.css:958 |  | app.js:980 |
+| `showcase-option-info` | style.css:881 style.css:882 style.css:883 |  | app.js:980 |
+| `showcase-option-mark` | style.css:884 style.css:885 |  | app.js:980 |
+| `showcase-owner` | style.css:815 |  | app.js:959 |
+| `showcase-panel` | style.css:801 style.css:812 style.css:951 ui.css:428 |  | app.js:946 app.js:959 |
+| `showcase-picker-head` | style.css:850 style.css:851 |  | app.js:1004 |
+| `showcase-picker-list` | style.css:863 style.css:955 |  | app.js:1004 |
 | `showcase-shell` | showcase.css:12 | showcase.html:14 |  |
-| `small` | style.css:149 |  | app.js:974 app.js:1125 app.js:1505 card-viewer.js:71 card-viewer.js:100 card-viewer.js:118 …+34 |
-| `spot-card` | reveal.css:44 reveal.css:46 reveal.css:48 reveal.css:92 reveal.css:94 reveal.css:159 …+3 |  | reveal.js:331 |
-| `spot-face` | reveal.css:160 reveal.css:161 |  | reveal.js:331 |
+| `small` | style.css:149 |  | app.js:980 app.js:1133 app.js:1513 card-viewer.js:70 card-viewer.js:101 card-viewer.js:119 …+34 |
+| `spot-card` | reveal.css:46 reveal.css:48 reveal.css:50 reveal.css:94 reveal.css:96 reveal.css:161 …+3 |  | reveal.js:331 |
+| `spot-face` | reveal.css:162 reveal.css:163 |  | reveal.js:331 |
 | `stat-chip` | base.css:305 base.css:316 base.css:317 base.css:318 light.css:46 light.css:47 …+4 |  | ui-shared.js:39 |
-| `success` | style.css:567 |  | app.js:698 app.js:1141 app.js:1428 app.js:1469 app.js:1534 app.js:1558 …+8 |
+| `success` | style.css:553 |  | app.js:704 app.js:1149 app.js:1436 app.js:1477 app.js:1542 app.js:1566 …+8 |
 | `sys-arrow` | light.css:113 overview.css:269 overview.css:270 |  | ui-overview.js:148 |
 | `sys-desc` | light.css:115 overview.css:274 responsive.css:100 |  | ui-overview.js:150 |
 | `sys-icon` | light.css:344 overview.css:257 overview.css:267 ui-refresh.css:368 |  | ui-overview.js:148 |
@@ -689,12 +689,12 @@
 | `sys-watermark` | overview.css:245 overview.css:255 responsive.css:103 responsive.css:183 |  | ui-overview.js:147 |
 | `system-card` | light.css:106 light.css:107 light.css:343 light.css:344 overview.css:208 overview.css:226 …+7 |  | ui-overview.js:146 |
 | `system-grid` | overview.css:202 responsive.css:47 responsive.css:97 responsive.css:181 |  | ui-overview.js:243 |
-| `tab-bar` | ui.css:157 ui.css:180 ui.css:191 ui.css:195 | index.html:142 | app.js:2251 |
+| `tab-bar` | ui.css:157 ui.css:180 ui.css:191 ui.css:195 | index.html:142 | app.js:2259 |
 | `tab-glide` | ui.css:176 ui.css:177 ui.css:182 ui.css:206 ui.css:207 ui.css:217 |  | motion.js:33 |
-| `tab-link` | ui.css:160 ui.css:169 ui.css:170 ui.css:171 ui.css:172 ui.css:173 …+10 | index.html:143 index.html:144 index.html:145 index.html:146 index.html:147 | app.js:195 |
+| `tab-link` | ui.css:160 ui.css:169 ui.css:170 ui.css:171 ui.css:172 ui.css:173 …+10 | index.html:143 index.html:144 index.html:145 index.html:146 index.html:147 | app.js:207 |
 | `tab-quotes` | market.css:407 |  | market.js:479 |
 | `tag` | base.css:466 light.css:65 |  | market.js:261 |
-| `tag-new` | style.css:400 ui.css:56 |  | app.js:851 app.js:852 |
+| `tag-new` | style.css:386 ui.css:56 |  | app.js:857 app.js:858 |
 | `tag-pill` | light.css:319 light.css:320 light.css:321 process.css:65 process.css:66 process.css:67 …+1 |  | ui-process.js:26 ui-process.js:27 ui-process.js:28 |
 | `task-claim` | overview.css:197 |  | ui-overview.js:108 |
 | `task-claimed` | light.css:104 overview.css:199 |  | ui-overview.js:98 |
@@ -715,17 +715,17 @@
 | `task-reward` | light.css:96 light.css:97 light.css:98 overview.css:177 overview.css:186 overview.css:187 …+3 |  | ui-overview.js:130 |
 | `task-reward-tag` | light.css:103 overview.css:198 |  | ui-overview.js:102 |
 | `task-weather` | light.css:85 light.css:86 overview.css:127 overview.css:139 |  | ui-overview.js:126 |
-| `theme-dark` | market.css:19 style.css:594 style.css:623 style.css:624 style.css:625 style.css:626 …+11 |  | app.js:613 |
-| `theme-light` | ui.css:84 |  | app.js:614 |
-| `theme-switch` | style.css:443 style.css:465 style.css:466 ui.css:57 | index.html:435 |  |
-| `theme-switch-thumb` | style.css:454 style.css:466 ui.css:57 | index.html:436 |  |
-| `theme-wash` | style.css:467 style.css:475 | index.html:479 |  |
-| `tile-finish` | style.css:419 |  | app.js:851 app.js:852 |
-| `tile-serial` | style.css:418 |  | app.js:851 |
-| `tile-sold` | style.css:420 |  | app.js:851 app.js:852 |
+| `theme-dark` | market.css:19 style.css:580 ui.css:76 ui.css:84 ui.css:103 ui.css:114 …+9 |  | app.js:619 |
+| `theme-light` | ui.css:84 |  | app.js:620 |
+| `theme-switch` | style.css:429 style.css:451 style.css:452 ui.css:57 | index.html:435 |  |
+| `theme-switch-thumb` | style.css:440 style.css:452 ui.css:57 | index.html:436 |  |
+| `theme-wash` | style.css:453 style.css:461 | index.html:479 |  |
+| `tile-finish` | style.css:405 |  | app.js:858 |
+| `tile-serial` | style.css:404 |  | app.js:857 |
+| `tile-sold` | style.css:406 |  | app.js:857 app.js:858 |
 | `title-row` | base.css:286 |  | ui-shared.js:45 |
 | `title-seal` | base.css:288 responsive.css:80 |  | ui-shared.js:45 |
-| `toast` | base.css:559 base.css:570 light.css:75 style.css:550 style.css:566 style.css:567 …+2 | index.html:477 | app.js:398 app.js:46 |
+| `toast` | base.css:559 base.css:570 light.css:75 style.css:536 style.css:552 style.css:553 …+2 | index.html:477 | app.js:410 app.js:46 |
 | `toast-root` | base.css:545 responsive.css:65 | index.html:128 |  |
 | `token` | friends.css:168 |  |  |
 | `tone-farm` | light.css:108 overview.css:241 |  |  |
@@ -749,17 +749,16 @@
 | `topbar` | base.css:71 base.css:86 base.css:170 light.css:10 responsive.css:14 responsive.css:55 …+13 | index.html:42 index.html:111 |  |
 | `topbar-actions` | base.css:108 responsive.css:69 responsive.css:197 | index.html:57 |  |
 | `topbar-center` | base.css:103 light.css:13 responsive.css:3 responsive.css:7 | index.html:51 | app.js:165 |
-| `topbar-left` | style.css:172 style.css:571 style.css:772 style.css:784 | index.html:112 |  |
-| `topbar-right` | style.css:172 style.css:179 style.css:571 style.css:629 style.css:772 style.css:784 | index.html:122 |  |
-| `ultimate` | style.css:399 style.css:627 |  | app.js:576 foley.js:8 foley.js:152 pass-traits.js:3 |
-| `update-notes` | ui.css:442 |  | update.js:88 |
+| `topbar-left` | style.css:172 style.css:557 style.css:753 style.css:765 | index.html:112 |  |
+| `topbar-right` | style.css:172 style.css:179 style.css:557 style.css:610 style.css:753 style.css:765 | index.html:122 |  |
+| `update-notes` | ui.css:451 |  | update.js:88 |
 | `upgrade-body` | base.css:173 inn.css:209 |  | ui-farm.js:111 ui-inn.js:189 |
 | `upgrade-desc` | base.css:174 light.css:27 |  | ui-farm.js:112 ui-inn.js:190 |
 | `upgrade-now` | base.css:175 base.css:176 light.css:28 light.css:29 |  | ui-farm.js:113 ui-inn.js:191 |
 | `upgrade-panel` | responsive.css:115 |  | ui-farm.js:109 ui-inn.js:187 |
 | `upgrade-req` | base.css:189 light.css:31 responsive.css:203 |  | ui-inn.js:185 |
-| `view` | base.css:280 style.css:270 ui.css:241 | index.html:151 index.html:211 index.html:250 index.html:380 index.html:395 index.html:414 | app.js:953 app.js:2004 ui-farm.js:166 ui-inn.js:234 ui-overview.js:241 ui-process.js:140 …+3 |
-| `view-draw` | draw.css:4 draw.css:131 draw.css:153 |  | app.js:1298 app.js:1333 |
+| `view` | base.css:280 style.css:270 ui.css:241 | index.html:151 index.html:211 index.html:250 index.html:380 index.html:395 index.html:414 | app.js:959 app.js:2012 ui-farm.js:166 ui-inn.js:234 ui-overview.js:241 ui-process.js:140 …+3 |
+| `view-draw` | draw.css:4 draw.css:131 draw.css:153 |  | app.js:1306 app.js:1341 |
 | `view-head` | base.css:283 overview.css:1 responsive.css:72 |  | ui-shared.js:42 |
 | `view-inn` | ui-refresh.css:305 ui-refresh.css:313 ui-refresh.css:314 ui-refresh.css:315 ui-refresh.css:323 ui-refresh.css:338 …+7 |  | ui-inn.js:234 |
 | `view-overview` | overview.css:1 |  | ui-overview.js:241 |
@@ -994,37 +993,37 @@
 
 | 变量 | 定义（文件:行 @选择器） | 被 var() 使用次数 |
 |---|---|---|
-| `--accent` | style.css:11 @`:root`<br>style.css:46 @`body`<br>style.css:604 @`body.theme-dark` | 46 |
-| `--accent-ink` | style.css:12 @`:root`<br>style.css:47 @`body`<br>style.css:605 @`body.theme-dark` | 6 |
+| `--accent` | style.css:11 @`:root`<br>style.css:46 @`body`<br>style.css:590 @`body.theme-dark` | 46 |
+| `--accent-ink` | style.css:12 @`:root`<br>style.css:47 @`body`<br>style.css:591 @`body.theme-dark` | 6 |
 | `--amber` | base.css:18 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>light.css:346 @`html[data-theme="light"] .map…` | 1 |
 | `--art` | **未定义** | 1 |
 | `--back` | offline.html:8 @`:root`<br>offline.html:9 @`:root` | 1 |
-| `--backdrop` | style.css:20 @`:root`<br>style.css:55 @`body`<br>style.css:613 @`body.theme-dark` | 3 |
+| `--backdrop` | style.css:20 @`:root`<br>style.css:55 @`body`<br>style.css:599 @`body.theme-dark` | 3 |
 | `--badge` | **未定义** | 1 |
 | `--bg` | gallery.css:2 @`:root`<br>base.css:2 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>light.css:346 @`html[data-theme="light"] .map…`<br>style.css:3 @`:root`<br>…共 7 处 | 10 |
 | `--bg-2` | base.css:3 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>light.css:346 @`html[data-theme="light"] .map…` | 0 |
 | `--bg-3` | base.css:4 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>light.css:346 @`html[data-theme="light"] .map…` | 0 |
 | `--blue` | viewer.css:15 @`:root`<br>viewer.css:15 @`:root` | 0 |
-| `--btn-bg` | style.css:15 @`:root`<br>style.css:50 @`body`<br>style.css:608 @`body.theme-dark` | 5 |
-| `--btn-border` | style.css:17 @`:root`<br>style.css:52 @`body`<br>style.css:610 @`body.theme-dark` | 9 |
-| `--btn-hover` | style.css:16 @`:root`<br>style.css:51 @`body`<br>style.css:609 @`body.theme-dark` | 8 |
-| `--btn-text` | style.css:18 @`:root`<br>style.css:53 @`body`<br>style.css:611 @`body.theme-dark` | 1 |
+| `--btn-bg` | style.css:15 @`:root`<br>style.css:50 @`body`<br>style.css:594 @`body.theme-dark` | 5 |
+| `--btn-border` | style.css:17 @`:root`<br>style.css:52 @`body`<br>style.css:596 @`body.theme-dark` | 9 |
+| `--btn-hover` | style.css:16 @`:root`<br>style.css:51 @`body`<br>style.css:595 @`body.theme-dark` | 8 |
+| `--btn-text` | style.css:18 @`:root`<br>style.css:53 @`body`<br>style.css:597 @`body.theme-dark` | 1 |
 | `--button` | showcase.css:6 @`:root`<br>showcase.css:8 @`:root` | 2 |
 | `--coat` | draw.css:22 @`.draw-pool`<br>ui.css:270 @`.guide-slide`<br>ui.css:283 @`.guide-slide:nth-child(2)`<br>ui.css:284 @`.guide-slide:nth-child(3)`<br>ui.css:285 @`.guide-slide:nth-child(4)`<br>…共 6 处 | 3 |
-| `--cols` | reveal.css:106 @`.rv-wall`<br>reveal.css:126 @`.rv-wall.few`<br>reveal.css:127 @`.rv-wall.one`<br>reveal.css:129 @`.rv-wall`<br>reveal.css:130 @`.rv-wall.few` | 4 |
+| `--cols` | reveal.css:108 @`.rv-wall`<br>reveal.css:128 @`.rv-wall.few`<br>reveal.css:129 @`.rv-wall.one`<br>reveal.css:131 @`.rv-wall`<br>reveal.css:132 @`.rv-wall.few` | 4 |
 | `--creature-bg` | **未定义** | 2 |
 | `--creature-ink` | **未定义** | 1 |
-| `--danger` | style.css:13 @`:root`<br>style.css:48 @`body`<br>style.css:606 @`body.theme-dark` | 16 |
+| `--danger` | style.css:13 @`:root`<br>style.css:48 @`body`<br>style.css:592 @`body.theme-dark` | 16 |
 | `--display` | style.css:30 @`:root` | 10 |
 | `--done` | **未定义** | 1 |
 | `--down` | **未定义** | 1 |
-| `--faint` | viewer.css:7 @`:root`<br>viewer.css:7 @`:root`<br>style.css:10 @`:root`<br>style.css:45 @`body`<br>style.css:603 @`body.theme-dark` | 19 |
+| `--faint` | viewer.css:7 @`:root`<br>viewer.css:7 @`:root`<br>style.css:10 @`:root`<br>style.css:45 @`body`<br>style.css:589 @`body.theme-dark` | 19 |
 | `--fall` | ui.css:323 @`body.game-open`<br>ui.css:324 @`body.game-open.theme-dark` | 1 |
-| `--field-bg` | style.css:14 @`:root`<br>style.css:49 @`body`<br>style.css:607 @`body.theme-dark` | 25 |
+| `--field-bg` | style.css:14 @`:root`<br>style.css:49 @`body`<br>style.css:593 @`body.theme-dark` | 25 |
 | `--flat` | **未定义** | 1 |
 | `--foil` | style.css:29 @`:root` | 4 |
-| `--g` | reveal.css:18 @`.rv .r-common`<br>reveal.css:19 @`.rv .r-rare`<br>reveal.css:20 @`.rv .r-epic`<br>reveal.css:21 @`.rv .r-legendary`<br>reveal.css:22 @`.rv .r-ultimate`<br>…共 6 处 | 14 |
-| `--glow` | style.css:821 @`.showcase-panel` | 3 |
+| `--g` | reveal.css:18 @`.rv .s-1`<br>reveal.css:19 @`.rv .s-2`<br>reveal.css:20 @`.rv .s-3`<br>reveal.css:21 @`.rv .s-4`<br>reveal.css:22 @`.rv .s-5`<br>…共 8 处 | 14 |
+| `--glow` | style.css:802 @`.showcase-panel` | 3 |
 | `--go` | ui.css:226 @`html[data-go]`<br>ui.css:227 @`html[data-go="next"]`<br>ui.css:228 @`html[data-go="prev"]` | 2 |
 | `--gold` | gallery.css:5 @`:root`<br>viewer.css:8 @`:root`<br>viewer.css:8 @`:root`<br>base.css:13 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>…共 6 处 | 44 |
 | `--gold-2` | base.css:14 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>light.css:346 @`html[data-theme="light"] .map…` | 2 |
@@ -1032,20 +1031,20 @@
 | `--gold-soft` | viewer.css:9 @`:root`<br>viewer.css:9 @`:root` | 4 |
 | `--green` | base.css:15 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>light.css:346 @`html[data-theme="light"] .map…` | 3 |
 | `--green-2` | base.css:16 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>light.css:346 @`html[data-theme="light"] .map…` | 0 |
-| `--gx` | reveal.css:109 @`.rv-wall`<br>reveal.css:126 @`.rv-wall.few`<br>reveal.css:129 @`.rv-wall` | 3 |
-| `--gy` | reveal.css:110 @`.rv-wall`<br>reveal.css:126 @`.rv-wall.few`<br>reveal.css:129 @`.rv-wall`<br>reveal.css:130 @`.rv-wall.few` | 2 |
+| `--gx` | reveal.css:111 @`.rv-wall`<br>reveal.css:128 @`.rv-wall.few`<br>reveal.css:131 @`.rv-wall` | 3 |
+| `--gy` | reveal.css:112 @`.rv-wall`<br>reveal.css:128 @`.rv-wall.few`<br>reveal.css:131 @`.rv-wall`<br>reveal.css:132 @`.rv-wall.few` | 2 |
 | `--h` | ui.css:88 @`.entry-fan`<br>ui.css:136 @`.entry-fan` | 6 |
-| `--hi` | reveal.css:82 @`.rv-aura::before` | 1 |
+| `--hi` | reveal.css:84 @`.rv-aura::before` | 1 |
 | `--holo` | viewer.css:13 @`:root`<br>viewer.css:13 @`:root` | 0 |
 | `--holo-pink` | viewer.css:14 @`:root`<br>viewer.css:14 @`:root` | 0 |
 | `--ink` | offline.html:8 @`:root`<br>offline.html:9 @`:root`<br>viewer.css:2 @`:root`<br>viewer.css:2 @`:root`<br>base.css:9 @`:root`<br>…共 7 处 | 8 |
 | `--ink-2` | base.css:10 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>light.css:346 @`html[data-theme="light"] .map…` | 3 |
-| `--k` | reveal.css:74 @`.rv-aura.r-common`<br>reveal.css:75 @`.rv-aura.r-rare`<br>reveal.css:76 @`.rv-aura.r-epic`<br>reveal.css:77 @`.rv-aura.r-legendary`<br>reveal.css:78 @`.rv-aura.r-ultimate` | 2 |
+| `--k` | reveal.css:76 @`.rv-aura.r-common`<br>reveal.css:77 @`.rv-aura.r-rare`<br>reveal.css:78 @`.rv-aura.r-epic`<br>reveal.css:79 @`.rv-aura.r-legendary`<br>reveal.css:80 @`.rv-aura.r-ultimate` | 2 |
 | `--key` | **未定义** | 1 |
 | `--line` | gallery.css:4 @`:root`<br>viewer.css:11 @`:root`<br>viewer.css:11 @`:root`<br>base.css:7 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>…共 11 处 | 45 |
-| `--line-soft` | viewer.css:12 @`:root`<br>viewer.css:12 @`:root`<br>style.css:7 @`:root`<br>style.css:42 @`body`<br>style.css:600 @`body.theme-dark` | 24 |
+| `--line-soft` | viewer.css:12 @`:root`<br>viewer.css:12 @`:root`<br>style.css:7 @`:root`<br>style.css:42 @`body`<br>style.css:586 @`body.theme-dark` | 24 |
 | `--line-strong` | base.css:8 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>light.css:346 @`html[data-theme="light"] .map…` | 1 |
-| `--lo` | reveal.css:83 @`.rv-aura::before` | 1 |
+| `--lo` | reveal.css:85 @`.rv-aura::before` | 1 |
 | `--long` | **未定义** | 2 |
 | `--main` | offline.html:8 @`:root`<br>offline.html:9 @`:root` | 1 |
 | `--mk-down` | market.css:6 @`.market-view`<br>market.css:21 @`body.game-open.theme-dark .ma…` | 6 |
@@ -1056,7 +1055,7 @@
 | `--muted` | gallery.css:7 @`:root`<br>viewer.css:6 @`:root`<br>viewer.css:6 @`:root`<br>base.css:11 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>…共 11 处 | 86 |
 | `--muted-2` | base.css:12 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>light.css:346 @`html[data-theme="light"] .map…` | 5 |
 | `--n` | **未定义** | 5 |
-| `--name` | reveal.css:111 @`.rv-wall`<br>reveal.css:126 @`.rv-wall.few`<br>reveal.css:127 @`.rv-wall.one` | 2 |
+| `--name` | reveal.css:113 @`.rv-wall`<br>reveal.css:128 @`.rv-wall.few`<br>reveal.css:129 @`.rv-wall.one` | 2 |
 | `--navy` | viewer.css:3 @`:root`<br>viewer.css:3 @`:root` | 0 |
 | `--on` | offline.html:8 @`:root`<br>offline.html:9 @`:root`<br>showcase.css:6 @`:root`<br>showcase.css:8 @`:root` | 2 |
 | `--pack` | **未定义** | 1 |
@@ -1064,44 +1063,44 @@
 | `--panel` | gallery.css:3 @`:root`<br>viewer.css:4 @`:root`<br>viewer.css:4 @`:root`<br>base.css:5 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>…共 9 处 | 25 |
 | `--panel-2` | base.css:6 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>light.css:346 @`html[data-theme="light"] .map…`<br>style.css:5 @`:root`<br>style.css:40 @`body`<br>…共 6 处 | 3 |
 | `--paper` | gallery.css:6 @`:root`<br>viewer.css:5 @`:root`<br>viewer.css:5 @`:root` | 4 |
-| `--prism` | ui.css:412 @`.prism`<br>ui.css:417 @`.theme-dark .prism` | 1 |
-| `--px` | reveal.css:108 @`.rv-wall`<br>reveal.css:129 @`.rv-wall` | 1 |
+| `--prism` | ui.css:418 @`.prism`<br>ui.css:426 @`.theme-dark .prism` | 1 |
+| `--px` | reveal.css:110 @`.rv-wall`<br>reveal.css:131 @`.rv-wall` | 1 |
 | `--radius` | base.css:25 @`:root` | 1 |
 | `--radius-sm` | base.css:26 @`:root` | 2 |
 | `--rail-w` | base.css:24 @`:root`<br>responsive.css:13 @`:root` | 2 |
-| `--rarity-ink` | ui.css:408 @`.r-rare`<br>ui.css:409 @`.r-epic`<br>ui.css:410 @`.r-legendary`<br>ui.css:411 @`.r-ultimate`<br>ui.css:412 @`.prism`<br>…共 10 处 | 2 |
-| `--rarity-line` | ui.css:344 @`.r-rare`<br>ui.css:345 @`.r-epic`<br>ui.css:346 @`.r-legendary`<br>ui.css:347 @`.r-ultimate`<br>ui.css:348 @`.prism` | 8 |
+| `--rarity-ink` | ui.css:411 @`.s-1`<br>ui.css:412 @`.s-2`<br>ui.css:413 @`.s-3`<br>ui.css:414 @`.s-4`<br>ui.css:415 @`.s-5`<br>…共 16 处 | 2 |
+| `--rarity-line` | ui.css:344 @`.s-1`<br>ui.css:345 @`.s-2`<br>ui.css:346 @`.s-3`<br>ui.css:347 @`.s-4`<br>ui.css:348 @`.s-5`<br>…共 8 处 | 10 |
 | `--rays` | **未定义** | 2 |
 | `--red` | base.css:20 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>light.css:346 @`html[data-theme="light"] .map…` | 0 |
 | `--rise` | ui.css:323 @`body.game-open`<br>ui.css:324 @`body.game-open.theme-dark` | 1 |
-| `--rows` | reveal.css:107 @`.rv-wall`<br>reveal.css:126 @`.rv-wall.few`<br>reveal.css:127 @`.rv-wall.one`<br>reveal.css:129 @`.rv-wall`<br>reveal.css:130 @`.rv-wall.few` | 2 |
+| `--rows` | reveal.css:109 @`.rv-wall`<br>reveal.css:128 @`.rv-wall.few`<br>reveal.css:129 @`.rv-wall.one`<br>reveal.css:131 @`.rv-wall`<br>reveal.css:132 @`.rv-wall.few` | 2 |
 | `--run` | **未定义** | 2 |
 | `--rust` | base.css:19 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>light.css:346 @`html[data-theme="light"] .map…` | 0 |
 | `--sans` | base.css:21 @`:root` | 10 |
 | `--seal` | style.css:32 @`:root` | 4 |
 | `--seal-ink` | style.css:33 @`:root` | 4 |
 | `--serif` | base.css:22 @`:root`<br>style.css:31 @`:root` | 27 |
-| `--shadow` | base.css:27 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>style.css:19 @`:root`<br>style.css:54 @`body`<br>style.css:612 @`body.theme-dark` | 8 |
+| `--shadow` | base.css:27 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>style.css:19 @`:root`<br>style.css:54 @`body`<br>style.css:598 @`body.theme-dark` | 8 |
 | `--soft` | offline.html:8 @`:root`<br>offline.html:9 @`:root` | 1 |
-| `--t` | reveal.css:74 @`.rv-aura.r-common`<br>reveal.css:75 @`.rv-aura.r-rare`<br>reveal.css:76 @`.rv-aura.r-epic`<br>reveal.css:77 @`.rv-aura.r-legendary`<br>reveal.css:78 @`.rv-aura.r-ultimate` | 1 |
+| `--t` | reveal.css:76 @`.rv-aura.r-common`<br>reveal.css:77 @`.rv-aura.r-rare`<br>reveal.css:78 @`.rv-aura.r-epic`<br>reveal.css:79 @`.rv-aura.r-legendary`<br>reveal.css:80 @`.rv-aura.r-ultimate` | 1 |
 | `--tab-h` | ui.css:30 @`:root`<br>ui.css:194 @`:root`<br>ui.css:215 @`:root` | 3 |
 | `--teal` | base.css:17 @`:root`<br>light.css:3 @`html[data-theme="light"]`<br>light.css:346 @`html[data-theme="light"] .map…` | 0 |
-| `--text` | showcase.css:6 @`:root`<br>showcase.css:8 @`:root`<br>style.css:8 @`:root`<br>style.css:43 @`body`<br>style.css:601 @`body.theme-dark` | 60 |
+| `--text` | showcase.css:6 @`:root`<br>showcase.css:8 @`:root`<br>style.css:8 @`:root`<br>style.css:43 @`body`<br>style.css:587 @`body.theme-dark` | 60 |
 | `--tier` | **未定义** | 6 |
-| `--toast-bg` | style.css:21 @`:root`<br>style.css:56 @`body`<br>style.css:614 @`body.theme-dark` | 1 |
-| `--toast-border` | style.css:22 @`:root`<br>style.css:57 @`body`<br>style.css:615 @`body.theme-dark` | 1 |
-| `--toast-error-border` | style.css:26 @`:root`<br>style.css:61 @`body`<br>style.css:619 @`body.theme-dark` | 1 |
-| `--toast-error-text` | style.css:27 @`:root`<br>style.css:62 @`body`<br>style.css:620 @`body.theme-dark` | 1 |
-| `--toast-success-border` | style.css:24 @`:root`<br>style.css:59 @`body`<br>style.css:617 @`body.theme-dark` | 1 |
-| `--toast-success-text` | style.css:25 @`:root`<br>style.css:60 @`body`<br>style.css:618 @`body.theme-dark` | 1 |
-| `--toast-text` | style.css:23 @`:root`<br>style.css:58 @`body`<br>style.css:616 @`body.theme-dark` | 1 |
+| `--toast-bg` | style.css:21 @`:root`<br>style.css:56 @`body`<br>style.css:600 @`body.theme-dark` | 1 |
+| `--toast-border` | style.css:22 @`:root`<br>style.css:57 @`body`<br>style.css:601 @`body.theme-dark` | 1 |
+| `--toast-error-border` | style.css:26 @`:root`<br>style.css:61 @`body`<br>style.css:605 @`body.theme-dark` | 1 |
+| `--toast-error-text` | style.css:27 @`:root`<br>style.css:62 @`body`<br>style.css:606 @`body.theme-dark` | 1 |
+| `--toast-success-border` | style.css:24 @`:root`<br>style.css:59 @`body`<br>style.css:603 @`body.theme-dark` | 1 |
+| `--toast-success-text` | style.css:25 @`:root`<br>style.css:60 @`body`<br>style.css:604 @`body.theme-dark` | 1 |
+| `--toast-text` | style.css:23 @`:root`<br>style.css:58 @`body`<br>style.css:602 @`body.theme-dark` | 1 |
 | `--token-bg` | **未定义** | 2 |
 | `--tone` | light.css:108 @`html[data-theme="light"] .ton…`<br>light.css:109 @`html[data-theme="light"] .ton…`<br>light.css:110 @`html[data-theme="light"] .ton…`<br>light.css:111 @`html[data-theme="light"] .ton…`<br>overview.css:241 @`.tone-farm`<br>…共 11 处 | 10 |
 | `--tone-line` | light.css:108 @`html[data-theme="light"] .ton…`<br>light.css:109 @`html[data-theme="light"] .ton…`<br>light.css:110 @`html[data-theme="light"] .ton…`<br>light.css:111 @`html[data-theme="light"] .ton…`<br>overview.css:241 @`.tone-farm`<br>…共 8 处 | 2 |
 | `--tone-soft` | light.css:108 @`html[data-theme="light"] .ton…`<br>light.css:109 @`html[data-theme="light"] .ton…`<br>light.css:110 @`html[data-theme="light"] .ton…`<br>light.css:111 @`html[data-theme="light"] .ton…`<br>overview.css:241 @`.tone-farm`<br>…共 8 处 | 3 |
 | `--topbar-h` | base.css:23 @`:root`<br>responsive.css:13 @`:root` | 6 |
 | `--up` | **未定义** | 1 |
-| `--w` | reveal.css:113 @`.rv-wall` | 16 |
+| `--w` | reveal.css:115 @`.rv-wall` | 16 |
 | `--x` | **未定义** | 1 |
 | `--y` | **未定义** | 1 |
 | `--zoom` | ui.css:226 @`html[data-go]`<br>ui.css:229 @`html[data-go="in"]`<br>ui.css:230 @`html[data-go="out"]` | 1 |
@@ -1120,24 +1119,24 @@
 | `toastOut` | base.css:576 | `.toast.is-out`@base.css:570 |
 | `dotPulse` | inn.css:254 | `.guest-dots i`@inn.css:158 |
 | `mk-flash` | market.css:354 | `.mk-flash.on`@market.css:353 |
-| `rv-in` | reveal.css:53 | `.rv`@reveal.css:16 |
-| `rv-swipe` | reveal.css:102 | `.rv-hint i`@reveal.css:100 |
-| `hb-pulse` | reveal.css:167 | `.rv-aura::before`@reveal.css:87 |
-| `hb-spin` | reveal.css:168 | `:is(.rv-aura.r-legendary, .rv-aura.r-ul…`@reveal.css:89<br>`.spot-card:is(.r-legendary, .r-ultimate…`@reveal.css:162 |
-| `hb-rise` | reveal.css:169 | `.opened .hb-face`@reveal.css:150 |
-| `hb-pop` | reveal.css:170 | `.rv-track .on`@reveal.css:60<br>`.spot-card`@reveal.css:159 |
-| `hb-strip` | reveal.css:171 | `.opened .hb-pack i:first-child`@reveal.css:153 |
-| `hb-drop` | reveal.css:172 | `.opened .hb-pack`@reveal.css:152 |
-| `theme-wash` | style.css:478 | `.theme-wash.active`@style.css:476 |
-| `theme-pan` | style.css:483 | `.theme-wash.active`@style.css:476 |
-| `confirmIn` | style.css:744 | `.draw-confirm-card`@draw.css:103 |
+| `rv-in` | reveal.css:55 | `.rv`@reveal.css:16 |
+| `rv-swipe` | reveal.css:104 | `.rv-hint i`@reveal.css:102 |
+| `hb-pulse` | reveal.css:169 | `.rv-aura::before`@reveal.css:89 |
+| `hb-spin` | reveal.css:170 | `:is(.rv-aura.r-legendary, .rv-aura.r-ul…`@reveal.css:91<br>`.spot-card:is(.r-legendary, .r-ultimate…`@reveal.css:164 |
+| `hb-rise` | reveal.css:171 | `.opened .hb-face`@reveal.css:152 |
+| `hb-pop` | reveal.css:172 | `.rv-track .on`@reveal.css:62<br>`.spot-card`@reveal.css:161 |
+| `hb-strip` | reveal.css:173 | `.opened .hb-pack i:first-child`@reveal.css:155 |
+| `hb-drop` | reveal.css:174 | `.opened .hb-pack`@reveal.css:154 |
+| `theme-wash` | style.css:464 | `.theme-wash.active`@style.css:462 |
+| `theme-pan` | style.css:469 | `.theme-wash.active`@style.css:462 |
+| `confirmIn` | style.css:725 | `.draw-confirm-card`@draw.css:103 |
 | `fan-out` | ui.css:105 | `.entry-fan i`@ui.css:101 |
 | `fan-breathe` | ui.css:106 | `.entry-fan i`@ui.css:101 |
 | `tab-pop` | ui.css:174 | `.tab-link.active .icon`@ui.css:173 |
 | `toast-in` | ui.css:223 | `.toast`@ui.css:222 |
 | `page-out` | ui.css:238 | `html[data-go]::view-transition-old(page)`@ui.css:236 |
 | `page-in` | ui.css:239 | `html[data-go]::view-transition-new(page)`@ui.css:237<br>`html[data-go] .content > .view`@ui.css:241 |
-| `tile-sweep` | ui.css:430 | `.pass-tile:is(.r-epic, .r-legendary, .r…`@ui.css:422 |
+| `tile-sweep` | ui.css:439 | `.pass-tile:is(.r-epic, .r-legendary, .r…`@ui.css:431 |
 
 ## 媒体查询断点
 
@@ -1179,25 +1178,25 @@
 | `market.css` | `@media (max-width: 1100px)` | 1 | 357 |
 | `market.css` | `@media (max-width: 760px)` | 1 | 403 |
 | `market.css` | `@media (prefers-reduced-motion: reduce)` | 1 | 471 |
-| `reveal.css` | `@container (max-aspect-ratio: 1/1)` | 1 | 128 |
-| `reveal.css` | `@media (hover: hover)` | 1 | 142 |
-| `reveal.css` | `@media (orientation: landscape) and (max-height: 520px)` | 1 | 175 |
+| `reveal.css` | `@container (max-aspect-ratio: 1/1)` | 1 | 130 |
+| `reveal.css` | `@media (hover: hover)` | 1 | 144 |
+| `reveal.css` | `@media (orientation: landscape) and (max-height: 520px)` | 1 | 177 |
 | `showcase.css` | `@media (prefers-color-scheme: dark)` | 1 | 7 |
-| `style.css` | `@media (max-width: 760px)` | 3 | 569 693 749 |
-| `style.css` | `@media (max-width: 520px)` | 4 | 585 697 753 793 |
-| `style.css` | `@media (max-height: 560px)` | 1 | 765 |
-| `style.css` | `@media (max-width: 340px)` | 1 | 783 |
-| `style.css` | `@media (max-width: 720px)` | 1 | 969 |
-| `style.css` | `@media (max-width: 430px)` | 1 | 976 |
+| `style.css` | `@media (max-width: 760px)` | 3 | 555 674 730 |
+| `style.css` | `@media (max-width: 520px)` | 4 | 571 678 734 774 |
+| `style.css` | `@media (max-height: 560px)` | 1 | 746 |
+| `style.css` | `@media (max-width: 340px)` | 1 | 764 |
+| `style.css` | `@media (max-width: 720px)` | 1 | 950 |
+| `style.css` | `@media (max-width: 430px)` | 1 | 957 |
 | `ui.css` | `@media (min-width: 900px)` | 1 | 133 |
 | `ui.css` | `@media (min-width: 560px) and (max-width: 899px)` | 1 | 139 |
 | `ui.css` | `@media (max-height: 520px) and (max-width: 899px)` | 1 | 143 |
 | `ui.css` | `@media (min-width: 761px)` | 1 | 179 |
 | `ui.css` | `@media (min-width: 761px) and (max-width: 1000px)` | 1 | 185 |
 | `ui.css` | `@media (min-width: 761px) and (max-height: 560px)` | 1 | 190 |
-| `ui.css` | `@media (max-width: 760px)` | 2 | 193 359 |
+| `ui.css` | `@media (max-width: 760px)` | 2 | 193 362 |
 | `ui.css` | `@media (max-width: 760px) and (max-height: 560px)` | 1 | 214 |
 | `ui.css` | `@supports not (view-transition-name: none)` | 1 | 240 |
-| `ui.css` | `@media (max-width: 1000px)` | 1 | 356 |
-| `ui.css` | `@media (max-width: 520px)` | 3 | 380 404 443 |
+| `ui.css` | `@media (max-width: 1000px)` | 1 | 359 |
+| `ui.css` | `@media (max-width: 520px)` | 3 | 383 407 452 |
 

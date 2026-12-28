@@ -16,10 +16,10 @@
 | [`public/_v024/minigames/pass`](#g-e6f970a1ef) | 2 | 152,323 | png×2 | 2 | 0 |
 | [`public/_v024/minigames/pass/media/card-art`](#g-e13e9665c7) | 1062 | 210,012,226 | webp×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/card-depth`](#g-c3dc03e02e) | 794 | 10,879,456 | webp×794 | 0 | 794 |
-| [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 1062 | 283,288,988 | jpg×1062 | 1062 | 0 |
+| [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 1062 | 283,830,993 | jpg×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/cards`](#g-ed7c37d9c0) | 407 | 15,797,832 | jpg×407 | 407 | 0 |
 | [`public/_v024/minigames/pass/media/showcase`](#g-a7128e5d40) | 36 | 7,074,380 | webp×36 | 0 | 36 |
-| [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 24,825,382 | jpg×1062 | 1062 | 0 |
+| [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 24,846,666 | jpg×1062 | 1062 | 0 |
 
 ## `design/card3d-all` <a id="g-eddf8d8231"></a>
 
@@ -131,9 +131,9 @@
 
 ## `public/_v024/minigames/pass/media/card-faces` <a id="g-3e819efeb5"></a>
 
-> 成品卡面目录：1062 张 700×1400 JPEG（约 273 MB），每个卡牌 key 一张（56 期 × 14 张，加 278 张 6 星）。画面是立绘加 `RHODES ISLAND` 与 `PASS ARCHIVE / 期号` 顶栏、左侧竖字、星星标（`make-stars.py` 画的）、「精英一/二阶段 E1/E2」、大写英文干员名、`NO.` 预览编号与条码；精一是各自的精一立绘，共用同一张深蓝底图，精二是满幅插画，6 星是精二画面，`_e3` 配红色背景，`_e4` 是白底，保留原画场景，加几道棱镜彩光。文件名 `{previewSerial 4 位}_issue-{期号 2 位}_{title 的 ASCII slug}_e{stage}.jpg`，沿用早先 `design/card3d-all/render-cards*.mjs` 的命名，现在的图是外部成套换入的，不是那几个脚本的产物；slug 只保留字母数字，所以 14 个 `title` 为西里尔字母的干员（如 `Роса`）共 38 个文件（含其中 5 名的 6 星卡）的 slug 为空（形如 `0029_issue-03__e1.jpg`）。由 `data/card-assets.json` 的 `face` 字段引用，前端 `cardFaceSrc()`/`cardFaceHtml()` 用它显示抽卡结果与仓库的小卡片、图鉴、个人展示和自定义展示选项，3D 卡的正面和光栅卡的另一面也用它；`make-cutout.py` 从它抠精一立绘、缩出缩略图。图上的编号是预览序号，`box-art.js` 的 `stampSerial` 会换成真实钢印号；nginx 对 `media/` 缓存 7 天，换图后要把 `app/catalog.js` 的 `ART_VERSION` 加 1。
+> 成品卡面目录：1062 张 700×1400 JPEG（约 273 MB），每个卡牌 key 一张（56 期 × 14 张，加 278 张大隐藏）。画面是立绘加 `RHODES ISLAND` 与 `PASS ARCHIVE / 期号` 顶栏、左侧竖字、官方星级的星星标（`make-stars.py` 画的）、「精英一/二阶段 E1/E2」、大写英文干员名、`NO.` 预览编号与条码；精一是各自的精一立绘，共用同一张深蓝底图，精二是满幅插画，大隐藏是精二画面，`_e3` 配红色背景，`_e4` 是白底，保留原画场景，加几道棱镜彩光。文件名 `{previewSerial 4 位}_issue-{期号 2 位}_{title 的 ASCII slug}_e{stage}.jpg`，沿用早先 `design/card3d-all/render-cards*.mjs` 的命名，现在的图是外部成套换入的，不是那几个脚本的产物；slug 只保留字母数字，所以 14 个 `title` 为西里尔字母的干员（如 `Роса`）共 38 个文件（含其中 5 名的 6 星卡）的 slug 为空（形如 `0029_issue-03__e1.jpg`）。由 `data/card-assets.json` 的 `face` 字段引用，前端 `cardFaceSrc()`/`cardFaceHtml()` 用它显示抽卡结果与仓库的小卡片、图鉴、个人展示和自定义展示选项，3D 卡的正面和光栅卡的另一面也用它；`make-cutout.py` 从它抠精一立绘、缩出缩略图。图上的编号是预览序号，`box-art.js` 的 `stampSerial` 会换成真实钢印号；nginx 对 `media/` 缓存 7 天，换图后要把 `app/catalog.js` 的 `ART_VERSION` 加 1。
 
-- 数量 1062 · 总字节 283,288,988 · 格式 jpg×1062
+- 数量 1062 · 总字节 283,830,993 · 格式 jpg×1062
 - 尺寸分布：700x1400×1062
 - 命名形态（数字记作 #）：`#_issue-#__e#.jpg`×38、`#_issue-#_amiya_e#.jpg`×4、`#_issue-#_w_e#.jpg`×4、`#_issue-#_weedy_e#.jpg`×4、`#_issue-#_phantom_e#.jpg`×4、`#_issue-#_eyjafjalla_e#.jpg`×4
 - 首尾文件名：`0001_issue-01_amiya_e1.jpg` `0002_issue-01_amiya_e2.jpg` `0003_issue-01_w_e1.jpg` … `1061_issue-56__e4.jpg` `1062_issue-56_mechanist_e4.jpg`
@@ -147,7 +147,7 @@
 - 尺寸分布：187x375×400、137x136×7
 - 命名形态（数字记作 #）：`char_#_chen#.jpg`×2、`char_#_amiya.jpg`×1、`char_#_kalts.jpg`×1、`char_#_#fce.jpg`×1、`char_#_chen.jpg`×1、`char_#_huang.jpg`×1
 - 首尾文件名：`char_002_amiya.jpg` `char_003_kalts.jpg` `char_009_12fce.jpg` … `char_502_nblade.jpg` `char_503_rang.jpg`
-- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L491)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L132)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L221)`（407 张）
+- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L503)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L133)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L223)`（407 张）
 
 ## `public/_v024/minigames/pass/media/showcase` <a id="g-a7128e5d40"></a>
 
@@ -164,11 +164,11 @@
 
 > 每个卡牌 key 一张的小缩略图，1062 张 180×360 的 JPEG，命名 `{干员id}_{stage}.jpg`，由 `design/card3d-all/make-cutout.py` 和 `make-stars.py` 从 `media/card-faces/` 缩小而来，画面和成品卡面一致。`app/catalog.js` 把带版本号的地址放在 `card.thumb`，前端 `performDraw()` 传给开盒动画：连抽进度条和张数多的卡墙用它代替大图；卡片没有 `face` 时 `cardFaceSrc()` 也用它。
 
-- 数量 1062 · 总字节 24,825,382 · 格式 jpg×1062
+- 数量 1062 · 总字节 24,846,666 · 格式 jpg×1062
 - 尺寸分布：180x360×1062
 - 命名形态（数字记作 #）：`char_#_chen#_#.jpg`×8、`char_#_amiya_#.jpg`×4、`char_#_kalts_#.jpg`×4、`char_#_chen_#.jpg`×4、`char_#_huang_#.jpg`×4、`char_#_skadi#_#.jpg`×4
 - 首尾文件名：`char_002_amiya_1.jpg` `char_002_amiya_2.jpg` `char_002_amiya_3.jpg` … `char_502_nblade_1.jpg` `char_503_rang_1.jpg`
-- 引用来源：`app/catalog.js :: 模板 ./media/thumbs/${operator.id}_${stage}.jpg (L81)`（1062 张）；`public/_v024/minigames/pass/index.html :: html:img[src]`（5 张）
+- 引用来源：`app/catalog.js :: 模板 ./media/thumbs/${operator.id}_${stage}.jpg (L76)`（1062 张）；`public/_v024/minigames/pass/index.html :: html:img[src]`（5 张）
 
 ## 内容完全相同的图片
 
