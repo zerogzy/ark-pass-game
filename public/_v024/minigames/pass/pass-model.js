@@ -1,8 +1,8 @@
 // 通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261229-68';
-import { colorOf, marksOf, rankOf } from './pass-traits.js?v=20261229-68';
+import { labelArt, passFront, passLayers, passPair, passRear, passWhole, strapArt } from './box-art.js?v=20261229-74';
+import { colorOf, marksOf, rankOf } from './pass-traits.js?v=20261229-74';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -71,15 +71,17 @@ void main() { coord = uv; plane = normalMatrix * normal; gl_Position = projectio
 // finish 是款式，名字在 pass-traits.js 的 FINISHES：0 是默认款式，只有塑料的一点反光，稀有以上再加一圈品质色的边框；
 // 1–4 是特殊款式：普通是一层淡淡的光，稀有是镭射膜、立体或光栅，史诗是整面的光效。
 // 5 星：日冕是人物背后的一轮太阳，流火是从下面烧上来的火，虹彩是绕着人物转的彩光，另有流动的金边；第 2 种已经取消。
-// 红色大隐藏只有默认款式猩红，它不是素的：血像绸子一样顺着背景不停往下流。
+// 红色大隐藏只有默认款式猩红，它不是素的：背景压成深红，一道道红光像瀑布一样慢慢淌下来，在文字栏上面积成一层雾，人物带一圈轮廓光。
 // prism 是棱彩大隐藏：白底原画上有几道棱镜分出来的彩光，转动时跟着移动，默认款式殿堂也有；特殊款式只有幻晶，白底上加光看不出来，所以它的光是乘上去的颜色。
 // 着色器分三份编译，每份只带自己用得到的款式：棱彩版（PRISM）、5 星以上（HIGH）、其余。都写在一起编译要慢一倍，头一次打开会卡。
-// split 表示已经分层（box-art.js 的 passLayers）：整幅立绘按深度图 relief 各浮各的，没有固定的凸起区域；越靠近底部的文字栏起伏越小，
-// 到文字栏上沿正好贴平（heightAt），画面和文字栏连成一整面。总的高低差由 depth 决定。cover 盖在最前面，不跟着动。
+// split 表示已经分层（box-art.js 的 passLayers）：整幅立绘按深度图 relief 各浮各的，没有固定的凸起区域，一直到文字栏都是立体的；
+// 文字栏的底（art 的下面一截，连同倒影）跟着画面一起错开，画面渐渐换成它（BAR 那一段），两者之间没有分层的缝；
+// 文字栏上的字（words）浮在卡面前面一点，歪过去时整片错开，在文字栏上落一道淡影，下面这一截也是立体的；
+// 只有边框和品质标在 cover 里，盖在最前面不动。总的高低差由 depth 决定。
 // 光栅卡往两侧转过去会翻到 pair 那张；没有 pair 的翻成同一张的银蓝单色版。
 // 磨掉的地方露出塑料底，特效也跟着没了。
 const PRINT_FRAGMENT = `
-uniform sampler2D art, marks, figure, relief, cover, strips, pair; uniform float foil, tier, finish, wear, seed, time, depth, split, paired, lens, rear;
+uniform sampler2D art, marks, figure, relief, cover, words, strips, pair; uniform float foil, tier, finish, wear, seed, time, depth, split, paired, lens, rear; uniform vec3 ground;
 varying vec2 coord; varying vec3 plane;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 71.7))) * 4375.5); }
 vec2 hash2(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 4358.5); }
@@ -192,15 +194,15 @@ vec3 iris(vec2 p, float tilt) {
   float halo = 1. - smoothstep(0., .05, abs(fract(r * 1.6 - time * .12) - .5) * .5);
   return rainbow(around / 6.2832 + r * .45 - time * .05 + tilt) * smoothstep(.1, .8, r) * (swirl * .42 + halo * .2);
 }
-/** 猩红：血贴着背景一股股往下流，宽窄、快慢一直在变，没有固定的形状。x 是盖住多少，y 是液面高低，用来算反光。 */
-vec2 stream(vec2 q) {
-  // 每一处横坐标流得快慢不一样，往下推的前沿就是一股一股的。
-  float lag = noise(vec2(q.x * 3.4 + seed, 2.)) * 1.5;
-  float sway = noise(vec2(q.x * 1.4 + seed, q.y * .8 + time * .2)) + .35 * noise(vec2(q.x * 3.6, q.y * 1.9 + time * .5 + seed));
-  float broad = noise(vec2(q.x * 2.6 + sway * 1.2 + seed, q.y * .72 + lag + time * .3));
-  float fold = noise(vec2(q.x * 5.6 + sway * 2.6, q.y * 1.15 + lag * 1.6 + time * .62 + seed));
-  float fine = noise(vec2(q.x * 9. + sway * 5., q.y * 3.2 + lag * 2. + time * 1.9));
-  return vec2(smoothstep(.34, .56, broad + (fold - .5) * .3 + abs(q.x) * .08 + smoothstep(-.6, 1.8, q.y) * .12), broad * .62 + fold * .34 + fine * .13);
+/** 猩红：往下淌的红光。x 是光幕有多亮，y 是光幕之间有多暗，z 是积在文字栏上面的雾。 */
+vec3 cascade(vec2 q, float tilt) {
+  float t = time * .1;
+  // 先把位置扭一下，光幕有宽有窄、弯着往下走，不是直上直下的条纹。
+  vec2 bend = vec2(fbm(vec2(q.x * 1.1 + seed, q.y * .5 + t * .6)), noise(vec2(q.x * .9 + 7., q.y * .4 + t * .4 + seed))) - .5;
+  vec2 at = vec2(q.x * 2.2 + bend.x * 1.7 + tilt * .6, q.y * .46 + t * 1.5 + bend.y * .6) + seed;
+  float sheet = fbm(at) + (noise(vec2(at.x * 2.7 + 3., at.y * 1.4 + t * 2.)) - .5) * .2;
+  float mist = fbm(vec2(q.x * 1.6 - t * .8 + seed, q.y * 2.6 + t * .5)) * exp(-max(0., q.y + 1.05) * 1.9);
+  return vec3(smoothstep(.44, .8, sheet), 1. - smoothstep(.24, .56, sheet), clamp(mist * 1.5, 0., 1.));
 }
 #endif
 #ifdef PRISM
@@ -255,8 +257,8 @@ vec4 smallType(vec2 at) {
   return vec4(ink, min(1., over) * step(.98, plain.a));
 }
 vec3 screen(vec3 under, vec3 light) { return 1. - (1. - under) * (1. - clamp(light, 0., 1.)); }
-/** 画面在 at 这里浮起多高，.35 是贴着卡面不动的那一层。越靠近底部的文字栏起伏越小，到文字栏上沿正好贴平：画面和文字栏是连着的一整面，中间没有错开的缝。 */
-float heightAt(vec2 at) { return .35 + (textureLod(relief, at, 0.).r - .35) * smoothstep(.235, .45, at.y); }
+/** 画面在 at 这里浮起多高，.35 是贴着卡面不动的那一层。 */
+float heightAt(vec2 at) { return textureLod(relief, at, 0.).r; }
 void main() {
   vec2 p = (coord - .5) * vec2(1.8, 3.6);
   float rim = rimOf(p);
@@ -275,8 +277,7 @@ void main() {
   #ifdef PRISM
     // 分了层的从白纸开始，画面、小字和文字栏一层层放上去，最后再照上彩光；背面在色块上直接铺。
     vec2 spot = vec2(coord.x, 2. - coord.y * 2.);
-    vec3 still = beams(spot, 0.), moved = beams(spot, tilt);
-    float fall = smoothstep(1000., 1104., spot.y * 700.);
+    vec3 moved = beams(spot, tilt);
     if (split > .5) base = vec3(PAPER);
     else base *= mix(vec3(1.), moved, step(96., spot.x * 700.));
   #endif
@@ -311,9 +312,14 @@ void main() {
       // 立体：远处蒙一层淡淡的蓝雾，越远越浓，前后分得更开。
       if (tier > .5 && tier < 1.5 && finish > 1.5 && finish < 2.5) base = mix(base, base * .72 + vec3(.06, .12, .2), (1. - smoothstep(.05, .5, level)) * .5);
     #endif
+    // 棱彩版：画面渐渐换成白纸，位置跟着画面走（box-art.js 的 BAR_LIGHT）。
     #ifdef PRISM
-      person = body.a * textureLod(relief, at, 0.).g; // 棱彩版的深度图里另存了人物蒙版
+      float sink = clamp((.2943 - at.y) / .0772, 0., 1.);
+      base = mix(base, vec3(PAPER), sink);
+      person = body.a * textureLod(relief, at, 0.).g * (1. - sink); // 棱彩版的深度图里另存了人物蒙版
     #else
+      // 深色的卡不切画面，没有单独一块文字栏：画面和人物的腿一直铺到卡底，只是越往下越暗一些，字才看得清（数同 box-art.js 的 DUSK）。暗下去的位置跟着画面走，不是盖在前面的一层。
+      base = mix(base, ground, .7 * (1. - smoothstep(.07, .35, mix(coord.y, at.y, body.a))));
       person = body.a * raised;
     #endif
     #ifdef HIGH
@@ -321,18 +327,33 @@ void main() {
       if (finish > .5 && (finish < 1.5 || (finish > 2.5 && finish < 3.5))) {
         vec2 toward = finish < 1.5 ? normalize(vec2(0., .55) - deep) * vec2(.03, .015) : vec2(0., -.017);
         edge = person * (1. - textureLod(figure, at + toward, 4.).a) * (finish < 1.5 ? 1. : 1. - smoothstep(-.9, .9, p.y));
-      }
+      } else if (tier > 3.5 && finish < .5) edge = person * (1. - textureLod(figure, at + vec2(0., .016), 4.).a); // 猩红：光从上面淌下来
     #endif
     vec4 type = smallType(vec2(coord.x * 700., (1. - coord.y) * 1400.));
     vec4 front = texture2D(cover, coord);
-    veil = max(front.a, type.a);
+    // 文字栏上的字比卡面高出一点，歪过去时整片错开；它的影子落在后面，偏向右下，歪得越多离得越远。
     #ifdef PRISM
-      // cover 上已经印着不动的彩光，只补上移动后的差别。
-      empty = 1. - body.a;
-      float amount = (1. - person) * (1. - .55 * body.a) * (1. - .6 * fall);
-      base *= 1. - (1. - moved) * amount;
-      front.rgb *= mix(vec3(1.), (1. - (1. - moved) * .4) / (1. - (1. - still) * .4), fall);
+      float shelf = .2171;
+    #else
+      float shelf = .2;
     #endif
+    vec2 lift = coord - lean * .11, fell = coord - lean * .02 + vec2(-.0045, .003); // 错开得不多，字不会跑到边框外面
+    vec4 word = texture2D(words, vec2(lift.x, lift.y / shelf)) * step(lift.y, shelf);
+    float shade = textureLod(words, vec2(fell.x, fell.y / shelf), 2.5).a * step(fell.y, shelf);
+    float halo = textureLod(words, vec2(lift.x, lift.y / shelf), 4.5).a * step(lift.y, shelf); // 字周围再暗一圈，底下是画面也看得清
+    veil = max(max(front.a, type.a), word.a);
+    #ifdef PRISM
+      // 文字栏上的彩光淡一些，和印出来的卡面一样。
+      empty = mix(1. - body.a, 1., sink);
+      float amount = mix((1. - person) * (1. - .55 * body.a), .4, sink);
+      base *= 1. - (1. - moved) * amount;
+    #endif
+    #ifdef PRISM
+      base *= 1. - shade * .2;
+    #else
+      base *= 1. - min(1., shade * .6 + halo * .5);
+    #endif
+    base = base * (1. - word.a) + word.rgb;
     base = base * (1. - front.a) + front.rgb;
     base = mix(base, type.rgb, type.a);
   }
@@ -405,15 +426,19 @@ void main() {
     light *= (.7 + .3 * ink) * fresh;
     rgb = screen(rgb, mix(light, light * mix(.04, .14, slant), person) + backlit * edge * open * fresh);
   } else if (tier > 3.5 && rear < .5) {
-    // 猩红：血贴着背景不停往下流，只在正面，薄的地方透出原画。血是湿的，一道道亮光顺着流，转动时也跟着走。
-    vec2 flow = stream(deep);
-    float wet = flow.x * (1. - person) * open * fresh;
-    vec2 lie = (vec2(stream(deep + vec2(.02, 0.)).y, stream(deep + vec2(0., .04)).y) - flow.y) / vec2(.02, .04) * .8;
-    vec3 facing = normalize(vec3(-lie, 1.)), sun = normalize(vec3(-.4 - plane.x * 1.8, .45 - plane.y * 1.6, .8));
-    vec3 blood = mix(vec3(.13, 0., .008), vec3(.66, .012, .03), smoothstep(.3, 1., dot(facing, sun)));
-    rgb = mix(rgb * mix(vec3(1.), vec3(.6, .06, .06), wet), blood, wet * .8);
-    float gloss = max(0., dot(facing, normalize(sun + vec3(0., 0., 1.))));
-    rgb += (vec3(1., .3, .27) * pow(gloss, 14.) * .36 + vec3(1., .7, .66) * pow(gloss, 44.) * .2) * wet;
+    // 猩红：只在正面。背景压成深红，红光一道道淌下来，薄薄一层，底下的原画都看得见；人物不盖，只在朝上的轮廓打一圈光。
+    vec3 fall = cascade(deep, tilt);
+    float room = (1. - person) * open * fresh;
+    // 背景先按明暗换成从近黑到朱红的一套红，各张卡亮度不同也是同一种气氛；光幕之间再暗下去。
+    float tone = dot(rgb, vec3(.3, .59, .11));
+    vec3 dyed = mix(mix(vec3(.045, 0., .012), vec3(.8, .03, .075), smoothstep(0., .62, tone)), vec3(1., .44, .32), smoothstep(.62, 1., tone));
+    rgb = mix(rgb, dyed, .64 * room) * (1. - (.16 + .46 * fall.y) * room);
+    float high = mix(.6, 1., smoothstep(-1., 1.5, deep.y)); // 越往上越亮，光是从上面下来的
+    vec3 glow = mix(vec3(.78, 0., .05), vec3(1., .3, .13), fall.x * fall.x) * fall.x * high * (.6 + .4 * wave) + mix(vec3(.8, .01, .07), vec3(1., .42, .3), fall.z) * fall.z * .7;
+    // 歪过去时扫过一道红金色的光，背景里亮的地方跟着泛金，像烫了一层金箔。
+    glow += mix(vec3(1., .08, .08), vec3(1., .74, .36), shine) * shine * .22;
+    glow += vec3(1., .7, .32) * smoothstep(.4, .9, tone) * pow(.5 + .5 * cos((band - .63) * 6.2832), 3.) * .5;
+    rgb = screen(rgb, glow * room + vec3(1., .36, .24) * edge * open * fresh * (.6 + .4 * fall.x));
   }
   #else
   if (special) {
@@ -432,10 +457,10 @@ void main() {
     #ifdef PRISM
     vec3 trim = .3 + .62 * rainbow(band * 1.1 + time * .05);
     #else
-    vec3 trim = tier > 3.5 ? mix(vec3(.62, .05, .05), vec3(1., .5, .4), wave) : tier > 2.5 ? mix(vec3(.72, .45, .12), vec3(1., .9, .58), wave) : mix(vec3(.62, .7, .8), rainbow(band * 1.7), tier > 1.5 ? .6 : .3);
+    vec3 trim = tier > 3.5 ? mix(vec3(.58, .03, .06), vec3(1., .6, .3), wave) : tier > 2.5 ? mix(vec3(.72, .45, .12), vec3(1., .9, .58), wave) : mix(vec3(.62, .7, .8), rainbow(band * 1.7), tier > 1.5 ? .6 : .3);
     #endif
     float around = atan(p.y * .5, p.x);
-    float run = special && tier > 2.5 ? pow(.5 + .5 * cos(around - time * 1.1), 26.) + pow(.5 + .5 * cos(around - time * 1.1 + 3.1416), 26.) : 0.;
+    float run = (special || tier > 3.5) && tier > 2.5 ? pow(.5 + .5 * cos(around - time * 1.1), 26.) + pow(.5 + .5 * cos(around - time * 1.1 + 3.1416), 26.) : 0.;
     rgb = mix(rgb, trim * (.62 + .6 * lit) + run, frame * fresh * (tier > 1.5 ? .92 : .6));
   }
 
@@ -476,8 +501,9 @@ function print(parent, shape, art, rear = false) {
   const extra = (canvas) => (canvas ? textureOf(canvas) : null);
   const figure = extra(layers?.figure);
   const cover = extra(layers?.cover);
+  const words = extra(layers?.words);
   const relief = extra(layers?.relief);
-  for (const texture of layers ? [figure, cover] : []) texture.premultiplyAlpha = true;
+  for (const texture of layers ? [figure, cover, words] : []) texture.premultiplyAlpha = true;
   // 错开后边上会露出立绘以外的地方，用镜像接上。
   for (const texture of layers ? [figure, relief] : []) texture.wrapS = texture.wrapT = THREE.MirroredRepeatWrapping;
   const base = textureOf(rear ? art.rear : layers?.back || art.front);
@@ -487,6 +513,8 @@ function print(parent, shape, art, rear = false) {
       figure: { value: figure },
       relief: { value: relief },
       cover: { value: cover },
+      words: { value: words },
+      ground: { value: new THREE.Vector3(...(layers?.ground || [0, 0, 0])) },
       strips: { value: extra(layers?.strips) },
       pair: { value: lens ? extra(art.pair) : null },
       split: { value: layers ? 1 : 0 },
@@ -551,15 +579,20 @@ function makeStrap(parent, wear) {
 
 /** 备好通行证两面的贴图。card: { rarity, stars, prism, finish, name, title, sub, image, fallback, cutout, pair, serial, wear, seed }，title 是印在卡背上的英文名，finish 不给就是素面，wear 不给就是全新的。 */
 export async function passArt(card) {
-  const front = await passFront(card);
   const color = colorOf(card);
+  const front = await passFront(card, color);
   const rear = passRear(card, color);
   const tier = rankOf(card.rarity);
   const finish = card.finish || 0;
   const lens = isLens(tier, finish);
-  // 大隐藏的默认款式也有立体感，也要分层。
-  const [layers, pair] = await Promise.all([front && (finish || tier > 3) && !lens ? passLayers(front, card.cutout, tier > 0, card.prism) : null, lens ? passPair(card) : null]);
-  return { front: front || rear, rear, layers, pair, tier, color, prism: Boolean(card.prism), finish, wear: clamp(Number(card.wear) || 0), seed: card.seed || 0 };
+  // 大隐藏的默认款式也有立体感，也要分层。不分层的也不切画面，拼成一张画面铺到卡底的；精一的立绘是从成品卡面抠的，下面没有画面，光栅卡要和另一张对得上，这两种用原来的卡面。
+  const split = front && (finish || tier > 3) && !lens;
+  const [layers, pair, whole] = await Promise.all([
+    split ? passLayers(front, card.cutout, tier > 0, card.prism) : null,
+    lens ? passPair(card) : null,
+    front && !split && !lens && !/_1\.webp/.test(card.cutout || '_1.webp') ? passWhole(front, card.cutout) : null,
+  ]);
+  return { front: whole || front || rear, rear, layers, pair, tier, color, prism: Boolean(card.prism), finish, wear: clamp(Number(card.wear) || 0), seed: card.seed || 0 };
 }
 
 /** 按 passArt() 的结果搭出通行证。userData 里 faces 是两面的材质，fitting 是挂带。 */

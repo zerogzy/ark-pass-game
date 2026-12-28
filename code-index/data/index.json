@@ -1,16 +1,12 @@
 {
  "meta": {
-  "generatedAt": "2026-12-28T20:15:52.333Z",
-  "commit": "be9ef523ed6622b24c71b7100cdc1bdc11539dd1",
+  "generatedAt": "2026-12-28T23:15:11.416Z",
+  "commit": "e6f6bcee38dbe1554f892c8f15121dc0555bd375",
   "branch": "main",
   "uncommitted": [
-   "M README.md",
    "M android/build.mjs",
-   "M app/admin.js",
-   "M app/catalog.js",
-   "M app/draw.js",
    "M public/_v024/minigames/pass/app.js",
-   "M public/_v024/minigames/pass/card-viewer.css",
+   "M public/_v024/minigames/pass/box-art.js",
    "M public/_v024/minigames/pass/card-viewer.js",
    "M public/_v024/minigames/pass/draw-stage.js",
    "M public/_v024/minigames/pass/farm/index.html",
@@ -19,7 +15,6 @@
    "M public/_v024/minigames/pass/pass-glow.js",
    "M public/_v024/minigames/pass/pass-inspect.js",
    "M public/_v024/minigames/pass/pass-model.js",
-   "M public/_v024/minigames/pass/pass-traits.js",
    "M public/_v024/minigames/pass/profile-edit.js",
    "M public/_v024/minigames/pass/reveal.js",
    "M public/_v024/minigames/pass/share-card.js",
@@ -27,8 +22,7 @@
    "M public/_v024/minigames/pass/showcase.html",
    "M public/_v024/minigames/pass/showcase.js",
    "M public/_v024/minigames/pass/ui.css",
-   "M public/_v024/minigames/pass/unbox.js",
-   "M test/account.test.mjs"
+   "M public/_v024/minigames/pass/unbox.js"
   ],
   "selfDir": "code-index",
   "tools": {
@@ -41,9 +35,9 @@
    "files": 4695,
    "images": 4506,
    "nonImages": 189,
-   "textLines": 122432,
-   "units": 9046,
-   "unitsToDescribe": 3223,
+   "textLines": 122653,
+   "units": 9057,
+   "unitsToDescribe": 3233,
    "unitKinds": {
     "envvar": 10,
     "pattern": 19,
@@ -57,10 +51,10 @@
     "rule": 3023,
     "atrule": 110,
     "import": 274,
-    "const": 363,
+    "const": 367,
     "stmt": 306,
-    "fn": 1285,
-    "cb": 1024,
+    "fn": 1291,
+    "cb": 1025,
     "let": 39,
     "class": 5,
     "method": 57,
@@ -166,10 +160,10 @@
    "mode": "100644",
    "oid": "e3c93ba0cd73569d61a825bd372d738817848b75",
    "blobBytes": 19396,
-   "bytes": 19690,
+   "bytes": 19396,
    "eol": {
     "index": "lf",
-    "worktree": "crlf"
+    "worktree": "lf"
    },
    "lines": 294,
    "parser": "Markdown 标题",
@@ -262,7 +256,7 @@
    "type": "js",
    "ext": "mjs",
    "mode": "100644",
-   "oid": "6ac6cd362bd4f165c5ad0b7d6697a7f44e521ac3",
+   "oid": "c486fa65f17f3f890897cac066ae246948aba1b0",
    "blobBytes": 5554,
    "bytes": 5554,
    "eol": {
@@ -281,7 +275,7 @@
    "references": [
     "android/AndroidManifest.xml"
    ],
-   "hash": "f841d1f0e786"
+   "hash": "7eaf81afaba5"
   },
   {
    "path": "android/res/drawable/icon_back.xml",
@@ -3525,9 +3519,9 @@
    "type": "js",
    "ext": "js",
    "mode": "100644",
-   "oid": "388b7fafa2dcabf8e93337819c6fcf04a12e958b",
-   "blobBytes": 93740,
-   "bytes": 93740,
+   "oid": "c82e6deb1d961bebeab28dbe2e8a163e03fd7ef7",
+   "blobBytes": 94260,
+   "bytes": 94260,
    "eol": {
     "index": "lf",
     "worktree": "lf"
@@ -3560,7 +3554,7 @@
     "public/_v024/minigames/pass/showcase.html",
     "public/_v024/minigames/pass/update.js"
    ],
-   "hash": "bbcf4e00df94"
+   "hash": "1cd01820818e"
   },
   {
    "path": "public/_v024/minigames/pass/avatar.js",
@@ -3594,18 +3588,18 @@
    "type": "js",
    "ext": "js",
    "mode": "100644",
-   "oid": "5c1fcdcc608f16aaf9cc02960e423274a740c533",
-   "blobBytes": 33226,
-   "bytes": 33226,
+   "oid": "9f7d4c798ef32b1bbd70fdb54a3de029265574c8",
+   "blobBytes": 43316,
+   "bytes": 43316,
    "eol": {
     "index": "lf",
     "worktree": "lf"
    },
-   "lines": 790,
+   "lines": 971,
    "parser": "acorn (module)",
    "uncovered": [],
-   "unitCount": 90,
-   "describeCount": 68,
+   "unitCount": 101,
+   "describeCount": 78,
    "referencedBy": [
     "design/card3d-all/make-cutout.py",
     "public/_v024/minigames/pass/app.js",
@@ -3615,9 +3609,10 @@
     "public/_v024/minigames/pass/unbox.js"
    ],
    "references": [
+    "public/_v024/minigames/pass/pass-model.js",
     "public/_v024/minigames/pass/unbox.js"
    ],
-   "hash": "61ecebb918b0"
+   "hash": "10e7a46b625f"
   },
   {
    "path": "public/_v024/minigames/pass/card-viewer.css",
@@ -3649,7 +3644,7 @@
    "type": "js",
    "ext": "js",
    "mode": "100644",
-   "oid": "1acaf9c2cbba66eaa1d0ad7ceb7dd4f1395b57ea",
+   "oid": "be8f5bdf1c6e6197f186c08103f8b80f5b46768d",
    "blobBytes": 12609,
    "bytes": 12609,
    "eol": {
@@ -3673,7 +3668,7 @@
     "public/_v024/minigames/pass/pass-traits.js",
     "public/_v024/minigames/pass/share-card.js"
    ],
-   "hash": "5f8df9e810a0"
+   "hash": "f4ac4cc71df0"
   },
   {
    "path": "public/_v024/minigames/pass/copy.js",
@@ -3706,7 +3701,7 @@
    "type": "js",
    "ext": "js",
    "mode": "100644",
-   "oid": "0d0232ebaff2b50057975ce3d7f70d44adf75697",
+   "oid": "33f5f53aa6d0925f618aa3000b204e242410c3e8",
    "blobBytes": 1821,
    "bytes": 1821,
    "eol": {
@@ -3726,7 +3721,7 @@
     "public/_v024/minigames/pass/reveal.js",
     "public/_v024/minigames/pass/unbox.js"
    ],
-   "hash": "cd067f80dcfe"
+   "hash": "8be212ecdc6f"
   },
   {
    "path": "public/_v024/minigames/pass/draw.css",
@@ -4620,7 +4615,7 @@
    "type": "html",
    "ext": "html",
    "mode": "100644",
-   "oid": "4989e1e7b08a23fb6b79316db26dd249ad35a94b",
+   "oid": "4b9c8ca57d10d7ffb912b6eff20f9bb4b382cc6e",
    "blobBytes": 6757,
    "bytes": 6757,
    "eol": {
@@ -4667,7 +4662,7 @@
     "public/_v024/minigames/pass/farm/js/ui-shared.js",
     "public/_v024/minigames/pass/favicon.svg"
    ],
-   "hash": "e4ffaca51b67"
+   "hash": "3e59e899d9a7"
   },
   {
    "path": "public/_v024/minigames/pass/farm/js/app.js",
@@ -5390,7 +5385,7 @@
    "type": "html",
    "ext": "html",
    "mode": "100644",
-   "oid": "d8c0019296c4208d5faa1cf0754abdc2d29b62fa",
+   "oid": "a4f040742e7fafed136ca75165d0c29e60a8b4e1",
    "blobBytes": 29303,
    "bytes": 29303,
    "eol": {
@@ -5419,7 +5414,7 @@
     "public/_v024/minigames/pass/style.css",
     "public/_v024/minigames/pass/ui.css"
    ],
-   "hash": "9c4a20780e2b"
+   "hash": "c81fbc0e8ff9"
   },
   {
    "path": "public/_v024/minigames/pass/manifest.webmanifest",
@@ -5497,7 +5492,7 @@
    "type": "js",
    "ext": "js",
    "mode": "100644",
-   "oid": "ddd22b8821f629ea6117ab824cea8230ac5d2db8",
+   "oid": "4b201f09f1c2b131075caf32e6e710b3fe51e221",
    "blobBytes": 41906,
    "bytes": 41906,
    "eol": {
@@ -5516,7 +5511,7 @@
     "public/_v024/minigames/pass/avatar.js",
     "public/_v024/minigames/pass/market-chart.js"
    ],
-   "hash": "bc90d1667c09"
+   "hash": "af80468a6b5b"
   },
   {
    "path": "public/_v024/minigames/pass/media/card-art/char_002_amiya_1.webp",
@@ -86457,14 +86452,14 @@
    "type": "js",
    "ext": "js",
    "mode": "100644",
-   "oid": "d47300eab47771304eb88214f00219c72c72f995",
-   "blobBytes": 7682,
-   "bytes": 7822,
+   "oid": "5fc7ec27044866cfec36550f94a331b2b2c1a136",
+   "blobBytes": 8298,
+   "bytes": 8445,
    "eol": {
     "index": "lf",
     "worktree": "crlf"
    },
-   "lines": 140,
+   "lines": 147,
    "parser": "acorn (module)",
    "uncovered": [],
    "unitCount": 10,
@@ -86477,7 +86472,7 @@
     "public/_v024/minigames/pass/pass-traits.js",
     "public/_v024/minigames/pass/vendor/three.module.min.js"
    ],
-   "hash": "faa39ed2c3a1"
+   "hash": "eb9bd68d0ba7"
   },
   {
    "path": "public/_v024/minigames/pass/pass-inspect.js",
@@ -86485,7 +86480,7 @@
    "type": "js",
    "ext": "js",
    "mode": "100644",
-   "oid": "9016356546f57ca48aa4192bc7c41f48d8c35856",
+   "oid": "4701a829e954cc623314cfd9717b04c0b50bfb62",
    "blobBytes": 7648,
    "bytes": 7648,
    "eol": {
@@ -86506,7 +86501,7 @@
     "public/_v024/minigames/pass/pass-model.js",
     "public/_v024/minigames/pass/pass-traits.js"
    ],
-   "hash": "1e25eb7c58dd"
+   "hash": "f96da73df8bb"
   },
   {
    "path": "public/_v024/minigames/pass/pass-model.js",
@@ -86514,14 +86509,14 @@
    "type": "js",
    "ext": "js",
    "mode": "100644",
-   "oid": "5fe677b4c54b28f7b259411244c7f7b77ef169c1",
-   "blobBytes": 40653,
-   "bytes": 40653,
+   "oid": "a50aeb2397b453e1828e99ca3ed42c79d6adce37",
+   "blobBytes": 43223,
+   "bytes": 43223,
    "eol": {
     "index": "lf",
     "worktree": "lf"
    },
-   "lines": 732,
+   "lines": 765,
    "parser": "acorn (module)",
    "uncovered": [],
    "unitCount": 46,
@@ -86529,6 +86524,7 @@
    "referencedBy": [
     "design/card3d-all/make-depth.py",
     "design/card3d-all/make-stars.py",
+    "public/_v024/minigames/pass/box-art.js",
     "public/_v024/minigames/pass/card-viewer.js",
     "public/_v024/minigames/pass/pass-inspect.js",
     "public/_v024/minigames/pass/unbox.js"
@@ -86542,7 +86538,7 @@
     "public/_v024/minigames/pass/unbox.js",
     "public/_v024/minigames/pass/vendor/three.module.min.js"
    ],
-   "hash": "12934728cfec"
+   "hash": "811b4fb548eb"
   },
   {
    "path": "public/_v024/minigames/pass/pass-traits.js",
@@ -86585,7 +86581,7 @@
    "type": "js",
    "ext": "js",
    "mode": "100644",
-   "oid": "ebde813832fc81b54f67a25926425a1dbeca5709",
+   "oid": "96a554f328cd85f80b462d886524a2c32db073f8",
    "blobBytes": 6481,
    "bytes": 6481,
    "eol": {
@@ -86603,7 +86599,7 @@
    "references": [
     "public/_v024/minigames/pass/avatar.js"
    ],
-   "hash": "65fb88770e69"
+   "hash": "e2762a47bf03"
   },
   {
    "path": "public/_v024/minigames/pass/reveal.css",
@@ -86637,7 +86633,7 @@
    "type": "js",
    "ext": "js",
    "mode": "100644",
-   "oid": "a5c934db9379e0fc00f5be5cd317945d932cfe82",
+   "oid": "342454c7f8e98a89aae6d72804905d13d4064aff",
    "blobBytes": 17214,
    "bytes": 17214,
    "eol": {
@@ -86661,7 +86657,7 @@
     "public/_v024/minigames/pass/pass-traits.js",
     "public/_v024/minigames/pass/unbox.js"
    ],
-   "hash": "f8d82b1bcccf"
+   "hash": "7a6b0b2a99bd"
   },
   {
    "path": "public/_v024/minigames/pass/share-card.js",
@@ -86669,7 +86665,7 @@
    "type": "js",
    "ext": "js",
    "mode": "100644",
-   "oid": "3e1c8ecbe947fbc20251b20f496883e18f375b18",
+   "oid": "3ef6adde921d8e0e32757469ae9951d629fe4e2a",
    "blobBytes": 4939,
    "bytes": 4939,
    "eol": {
@@ -86687,7 +86683,7 @@
    "references": [
     "public/_v024/minigames/pass/copy.js"
    ],
-   "hash": "4b364ee35b87"
+   "hash": "89a0dd1d758a"
   },
   {
    "path": "public/_v024/minigames/pass/showcase.css",
@@ -86695,7 +86691,7 @@
    "type": "css",
    "ext": "css",
    "mode": "100644",
-   "oid": "f24925b747b7521d6da34ca03adcc0ca69e15f17",
+   "oid": "47aaca9fb79f73fdef49af768c7f1a78924ae618",
    "blobBytes": 3868,
    "bytes": 3868,
    "eol": {
@@ -86717,7 +86713,7 @@
     "public/_v024/minigames/pass/fonts/yyz-serif.woff2",
     "public/_v024/minigames/pass/showcase.html"
    ],
-   "hash": "d3b633cca83e"
+   "hash": "f7b265e9d271"
   },
   {
    "path": "public/_v024/minigames/pass/showcase.html",
@@ -86725,7 +86721,7 @@
    "type": "html",
    "ext": "html",
    "mode": "100644",
-   "oid": "46794b626e4b7ebcc42d8315feeab7291deecaaa",
+   "oid": "b930f11c6a1cb1c2dd96f13fef4d0fdd5fe9b8bb",
    "blobBytes": 1115,
    "bytes": 1115,
    "eol": {
@@ -86748,7 +86744,7 @@
     "public/_v024/minigames/pass/showcase.css",
     "public/_v024/minigames/pass/showcase.js"
    ],
-   "hash": "7fa67205131d"
+   "hash": "56ff40487941"
   },
   {
    "path": "public/_v024/minigames/pass/showcase.js",
@@ -86756,7 +86752,7 @@
    "type": "js",
    "ext": "js",
    "mode": "100644",
-   "oid": "5630b941815ef1b61c331efa70e02875f0dab0dd",
+   "oid": "f076379ba936f280fde12ca67b8bea63aff414de",
    "blobBytes": 3766,
    "bytes": 3766,
    "eol": {
@@ -86778,7 +86774,7 @@
     "public/_v024/minigames/pass/copy.js",
     "public/_v024/minigames/pass/pass-traits.js"
    ],
-   "hash": "ca02886330ae"
+   "hash": "a5712ec6d880"
   },
   {
    "path": "public/_v024/minigames/pass/style.css",
@@ -86810,7 +86806,7 @@
    "type": "css",
    "ext": "css",
    "mode": "100644",
-   "oid": "2e431c53530f2f87454c71391d866690ac244a82",
+   "oid": "e3f14a43aba3eb4f340b735767ed13f765e0e8aa",
    "blobBytes": 28519,
    "bytes": 28519,
    "eol": {
@@ -86835,7 +86831,7 @@
     "public/_v024/minigames/pass/motion.js",
     "public/_v024/minigames/pass/style.css"
    ],
-   "hash": "4ce289b1843a"
+   "hash": "5bfa5eea5e45"
   },
   {
    "path": "public/_v024/minigames/pass/unbox.js",
@@ -86843,7 +86839,7 @@
    "type": "js",
    "ext": "js",
    "mode": "100644",
-   "oid": "590f8f29aa4dd573e286dd9cfa9f1b10f309e140",
+   "oid": "9f31e98185a824ab4b050d193bee6726ddf8cc31",
    "blobBytes": 31248,
    "bytes": 31248,
    "eol": {
@@ -86868,7 +86864,7 @@
     "public/_v024/minigames/pass/pass-model.js",
     "public/_v024/minigames/pass/vendor/three.module.min.js"
    ],
-   "hash": "0fed35f51e30"
+   "hash": "4a193c525032"
   },
   {
    "path": "public/_v024/minigames/pass/update.js",
@@ -88321,8 +88317,8 @@
    "parent": null,
    "describe": true,
    "initType": "literal",
-   "value": "'1.15.0'",
-   "hash": "1ff157e2f830"
+   "value": "'1.21.0'",
+   "hash": "8249fe3a5339"
   },
   {
    "id": "android/build.mjs#const:VERSION_CODE@14",
@@ -88334,8 +88330,8 @@
    "parent": null,
    "describe": true,
    "initType": "literal",
-   "value": "21",
-   "hash": "5c615ab61592"
+   "value": "27",
+   "hash": "828282bcc334"
   },
   {
    "id": "android/build.mjs#const:MIN_SDK@15",
@@ -134229,23 +134225,23 @@
       1142
      ],
      "public/_v024/minigames/pass/box-art.js": [
-      700,
-      746,
-      747,
-      748
+      874,
+      885,
+      886,
+      887
      ],
      "public/_v024/minigames/pass/home.js": [
       57,
       61
      ],
      "public/_v024/minigames/pass/pass-model.js": [
-      82,
-      259,
-      295,
-      315,
-      479,
-      482,
-      488
+      84,
+      261,
+      296,
+      319,
+      505,
+      508,
+      514
      ]
     }
    }
@@ -158030,10 +158026,10 @@
    }
   },
   {
-   "id": "public/_v024/minigames/pass/app.js#import:./card-viewer.js?v=20261229-68@1",
+   "id": "public/_v024/minigames/pass/app.js#import:./card-viewer.js?v=20261229-74@1",
    "file": "public/_v024/minigames/pass/app.js",
    "kind": "import",
-   "name": "./card-viewer.js?v=20261229-68",
+   "name": "./card-viewer.js?v=20261229-74",
    "start": 1,
    "end": 1,
    "parent": null,
@@ -158058,10 +158054,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/app.js#import:./market.js?v=20261229-68@2",
+   "id": "public/_v024/minigames/pass/app.js#import:./market.js?v=20261229-74@2",
    "file": "public/_v024/minigames/pass/app.js",
    "kind": "import",
-   "name": "./market.js?v=20261229-68",
+   "name": "./market.js?v=20261229-74",
    "start": 2,
    "end": 2,
    "parent": null,
@@ -158074,10 +158070,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/app.js#import:./home.js?v=20261229-68@3",
+   "id": "public/_v024/minigames/pass/app.js#import:./home.js?v=20261229-74@3",
    "file": "public/_v024/minigames/pass/app.js",
    "kind": "import",
-   "name": "./home.js?v=20261229-68",
+   "name": "./home.js?v=20261229-74",
    "start": 3,
    "end": 3,
    "parent": null,
@@ -158090,10 +158086,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/app.js#import:./box-art.js?v=20261229-68@4",
+   "id": "public/_v024/minigames/pass/app.js#import:./box-art.js?v=20261229-74@4",
    "file": "public/_v024/minigames/pass/app.js",
    "kind": "import",
-   "name": "./box-art.js?v=20261229-68",
+   "name": "./box-art.js?v=20261229-74",
    "start": 4,
    "end": 4,
    "parent": null,
@@ -158106,10 +158102,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/app.js#import:./draw-stage.js?v=20261229-68@5",
+   "id": "public/_v024/minigames/pass/app.js#import:./draw-stage.js?v=20261229-74@5",
    "file": "public/_v024/minigames/pass/app.js",
    "kind": "import",
-   "name": "./draw-stage.js?v=20261229-68",
+   "name": "./draw-stage.js?v=20261229-74",
    "start": 5,
    "end": 5,
    "parent": null,
@@ -158122,10 +158118,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/app.js#import:./reveal.js?v=20261229-68@6",
+   "id": "public/_v024/minigames/pass/app.js#import:./reveal.js?v=20261229-74@6",
    "file": "public/_v024/minigames/pass/app.js",
    "kind": "import",
-   "name": "./reveal.js?v=20261229-68",
+   "name": "./reveal.js?v=20261229-74",
    "start": 6,
    "end": 6,
    "parent": null,
@@ -158142,10 +158138,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/app.js#import:./update.js?v=20261229-68@7",
+   "id": "public/_v024/minigames/pass/app.js#import:./update.js?v=20261229-74@7",
    "file": "public/_v024/minigames/pass/app.js",
    "kind": "import",
-   "name": "./update.js?v=20261229-68",
+   "name": "./update.js?v=20261229-74",
    "start": 7,
    "end": 7,
    "parent": null,
@@ -158158,10 +158154,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/app.js#import:./avatar.js?v=20261229-68@8",
+   "id": "public/_v024/minigames/pass/app.js#import:./avatar.js?v=20261229-74@8",
    "file": "public/_v024/minigames/pass/app.js",
    "kind": "import",
-   "name": "./avatar.js?v=20261229-68",
+   "name": "./avatar.js?v=20261229-74",
    "start": 8,
    "end": 8,
    "parent": null,
@@ -158174,10 +158170,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/app.js#import:./profile-edit.js?v=20261229-68@9",
+   "id": "public/_v024/minigames/pass/app.js#import:./profile-edit.js?v=20261229-74@9",
    "file": "public/_v024/minigames/pass/app.js",
    "kind": "import",
-   "name": "./profile-edit.js?v=20261229-68",
+   "name": "./profile-edit.js?v=20261229-74",
    "start": 9,
    "end": 9,
    "parent": null,
@@ -158190,10 +158186,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/app.js#import:./copy.js?v=20261229-68@10",
+   "id": "public/_v024/minigames/pass/app.js#import:./copy.js?v=20261229-74@10",
    "file": "public/_v024/minigames/pass/app.js",
    "kind": "import",
-   "name": "./copy.js?v=20261229-68",
+   "name": "./copy.js?v=20261229-74",
    "start": 10,
    "end": 10,
    "parent": null,
@@ -158206,10 +158202,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/app.js#import:./motion.js?v=20261229-68@11",
+   "id": "public/_v024/minigames/pass/app.js#import:./motion.js?v=20261229-74@11",
    "file": "public/_v024/minigames/pass/app.js",
    "kind": "import",
-   "name": "./motion.js?v=20261229-68",
+   "name": "./motion.js?v=20261229-74",
    "start": 11,
    "end": 11,
    "parent": null,
@@ -158230,10 +158226,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/app.js#import:./pass-traits.js?v=20261229-68@12",
+   "id": "public/_v024/minigames/pass/app.js#import:./pass-traits.js?v=20261229-74@12",
    "file": "public/_v024/minigames/pass/app.js",
    "kind": "import",
-   "name": "./pass-traits.js?v=20261229-68",
+   "name": "./pass-traits.js?v=20261229-74",
    "start": 12,
    "end": 12,
    "parent": null,
@@ -158345,7 +158341,7 @@
    "describe": true,
    "initType": "array",
    "length": 10,
-   "hash": "927384fad107"
+   "hash": "6cbf0e58414f"
   },
   {
    "id": "public/_v024/minigames/pass/app.js#const:GUIDE_EVENTS@138",
@@ -163392,7 +163388,7 @@
    "docStart": 64,
    "doc": "* 画之前先等印刷体就位；等不到就用系统字体。",
    "calledBy": [
-    "public/_v024/minigames/pass/box-art.js#fn:passFront@752",
+    "public/_v024/minigames/pass/box-art.js#fn:passFront@932",
     "public/_v024/minigames/pass/draw-stage.js#fn:show@19",
     "public/_v024/minigames/pass/reveal.js#fn:build@250"
    ],
@@ -163448,10 +163444,15 @@
     "public/_v024/minigames/pass/box-art.js#fn:strapArt@588",
     "public/_v024/minigames/pass/box-art.js#fn:labelArt@610",
     "public/_v024/minigames/pass/box-art.js#fn:passRear@623",
-    "public/_v024/minigames/pass/box-art.js#fn:spread@668",
-    "public/_v024/minigames/pass/box-art.js#fn:typeStrips@686",
-    "public/_v024/minigames/pass/box-art.js#fn:passLayers@699",
-    "public/_v024/minigames/pass/box-art.js#fn:raysUrl@766"
+    "public/_v024/minigames/pass/box-art.js#fn:spread@674",
+    "public/_v024/minigames/pass/box-art.js#fn:typeStrips@692",
+    "public/_v024/minigames/pass/box-art.js#fn:adornBar@706",
+    "public/_v024/minigames/pass/box-art.js#fn:splitBar@775",
+    "public/_v024/minigames/pass/box-art.js#fn:backOf@834",
+    "public/_v024/minigames/pass/box-art.js#fn:frameOf@853",
+    "public/_v024/minigames/pass/box-art.js#fn:passLayers@873",
+    "public/_v024/minigames/pass/box-art.js#fn:passWhole@894",
+    "public/_v024/minigames/pass/box-art.js#fn:raysUrl@947"
    ],
    "hash": "25db7c411b60"
   },
@@ -164347,7 +164348,7 @@
     "public/_v024/minigames/pass/box-art.js#fn:type@91"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@515"
+    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@543"
    ],
    "hash": "36bbb60bf6bf"
   },
@@ -164371,7 +164372,7 @@
     "public/_v024/minigames/pass/box-art.js#fn:type@91"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@515"
+    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@543"
    ],
    "hash": "81d6157c9339"
   },
@@ -164396,7 +164397,7 @@
     "public/_v024/minigames/pass/box-art.js#fn:tower@239"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:passArt@553"
+    "public/_v024/minigames/pass/pass-model.js#fn:passArt@581"
    ],
    "hash": "7b130e4b3ab0"
   },
@@ -164441,7 +164442,7 @@
     "public/_v024/minigames/pass/box-art.js#fn:type@91"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/box-art.js#fn:passFront@752"
+    "public/_v024/minigames/pass/box-art.js#fn:passFront@932"
    ],
    "hash": "04eb2726ee53"
   },
@@ -164458,8 +164459,8 @@
    "async": true,
    "bodyAt": "657:30",
    "calledBy": [
-    "public/_v024/minigames/pass/box-art.js#fn:passPair@680",
-    "public/_v024/minigames/pass/box-art.js#fn:passFront@752"
+    "public/_v024/minigames/pass/box-art.js#fn:passPair@686",
+    "public/_v024/minigames/pass/box-art.js#fn:passFront@932"
    ],
    "hash": "e45110611da6"
   },
@@ -164502,7 +164503,8 @@
    "docStart": 664,
    "doc": "* 在后台线程解码图片，大图不会卡住动画；读不到时返回 null。",
    "calledBy": [
-    "public/_v024/minigames/pass/box-art.js#fn:passLayers@699"
+    "public/_v024/minigames/pass/box-art.js#fn:passLayers@873",
+    "public/_v024/minigames/pass/box-art.js#fn:passWhole@894"
    ],
    "hash": "153c18d86e03"
   },
@@ -164552,152 +164554,363 @@
    "doc": "* 在后台线程解码图片，大图不会卡住动画；读不到时返回 null。"
   },
   {
-   "id": "public/_v024/minigames/pass/box-art.js#fn:spread@668",
+   "id": "public/_v024/minigames/pass/box-art.js#const:BAR_DARK@668",
+   "file": "public/_v024/minigames/pass/box-art.js",
+   "kind": "const",
+   "name": "BAR_DARK",
+   "start": 668,
+   "end": 668,
+   "parent": null,
+   "describe": true,
+   "initType": "array",
+   "length": 2,
+   "docStart": 667,
+   "doc": "* 卡面上画面渐渐换成文字栏的那一段，从哪一行到哪一行（卡面高 1400）：深色文字栏是 76%–80%，棱彩版的白色文字栏更长。pass-model.js 的着色器里是同一组数。",
+   "hash": "5ef494d4aa1f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/box-art.js#const:BAR_LIGHT@669",
+   "file": "public/_v024/minigames/pass/box-art.js",
+   "kind": "const",
+   "name": "BAR_LIGHT",
+   "start": 669,
+   "end": 669,
+   "parent": null,
+   "describe": true,
+   "initType": "array",
+   "length": 2,
+   "hash": "293afc5500af"
+  },
+  {
+   "id": "public/_v024/minigames/pass/box-art.js#const:BARS@671",
+   "file": "public/_v024/minigames/pass/box-art.js",
+   "kind": "const",
+   "name": "BARS",
+   "start": 671,
+   "end": 671,
+   "parent": null,
+   "describe": true,
+   "initType": "new",
+   "value": "new WeakMap()",
+   "docStart": 670,
+   "doc": "* 卡面画布 → 垫倒影之前的文字栏（从 to 那一行起），passLayers 从它上面把字拆出来。",
+   "hash": "8b0360b923c0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/box-art.js#fn:spread@674",
    "file": "public/_v024/minigames/pass/box-art.js",
    "kind": "fn",
    "name": "spread",
-   "start": 668,
-   "end": 677,
+   "start": 674,
+   "end": 683,
    "parent": null,
    "describe": true,
    "sig": "spread(image)",
-   "bodyAt": "668:23",
-   "docStart": 667,
+   "bodyAt": "674:23",
+   "docStart": 673,
    "doc": "* 把图片或画布铺满到卡面大小的画布。",
    "calls": [
     "public/_v024/minigames/pass/box-art.js#fn:surface@76"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/box-art.js#fn:passPair@680",
-    "public/_v024/minigames/pass/box-art.js#fn:passLayers@699",
-    "public/_v024/minigames/pass/box-art.js#fn:passFront@752"
+    "public/_v024/minigames/pass/box-art.js#fn:passPair@686",
+    "public/_v024/minigames/pass/box-art.js#fn:passLayers@873",
+    "public/_v024/minigames/pass/box-art.js#fn:passWhole@894",
+    "public/_v024/minigames/pass/box-art.js#fn:passFront@932"
    ],
    "hash": "258431832e6f"
   },
   {
-   "id": "public/_v024/minigames/pass/box-art.js#fn:passPair@680",
+   "id": "public/_v024/minigames/pass/box-art.js#fn:passPair@686",
    "file": "public/_v024/minigames/pass/box-art.js",
    "kind": "fn",
    "name": "passPair",
-   "start": 680,
-   "end": 683,
+   "start": 686,
+   "end": 689,
    "parent": null,
    "describe": true,
    "sig": "async passPair({ pair })",
    "async": true,
    "exported": true,
-   "bodyAt": "680:44",
+   "bodyAt": "686:44",
    "decl": "const",
-   "docStart": 679,
+   "docStart": 685,
    "doc": "* 光栅卡倾斜时露出的另一张卡面；没有就返回 null。",
    "calls": [
     "public/_v024/minigames/pass/box-art.js#fn:readImage@657",
-    "public/_v024/minigames/pass/box-art.js#fn:spread@668"
+    "public/_v024/minigames/pass/box-art.js#fn:spread@674"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:passArt@553"
+    "public/_v024/minigames/pass/pass-model.js#fn:passArt@581"
    ],
    "hash": "9ba68e8e65aa"
   },
   {
-   "id": "public/_v024/minigames/pass/box-art.js#fn:typeStrips@686",
+   "id": "public/_v024/minigames/pass/box-art.js#fn:typeStrips@692",
    "file": "public/_v024/minigames/pass/box-art.js",
    "kind": "fn",
    "name": "typeStrips",
-   "start": 686,
-   "end": 692,
+   "start": 692,
+   "end": 698,
    "parent": null,
    "describe": true,
    "sig": "typeStrips(face)",
-   "bodyAt": "686:26",
-   "docStart": 685,
+   "bodyAt": "692:26",
+   "docStart": 691,
    "doc": "* 卡面顶上一行小字和左侧竖字所在的两条，竖的那条转成横的放在下面。着色器拿它和没印字的立绘比，把字描出来。",
    "calls": [
     "public/_v024/minigames/pass/box-art.js#fn:surface@76"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/box-art.js#fn:passLayers@699"
+    "public/_v024/minigames/pass/box-art.js#fn:passLayers@873"
    ],
    "hash": "04b843119e29"
   },
   {
-   "id": "public/_v024/minigames/pass/box-art.js#fn:passLayers@699",
+   "id": "public/_v024/minigames/pass/box-art.js#fn:adornBar@706",
+   "file": "public/_v024/minigames/pass/box-art.js",
+   "kind": "fn",
+   "name": "adornBar",
+   "start": 706,
+   "end": 766,
+   "parent": null,
+   "describe": true,
+   "sig": "adornBar(ctx, dark, tint)",
+   "bodyAt": "706:35",
+   "docStart": 700,
+   "doc": "* * 文字栏的空白处垫一层倒影：把文字栏上面那一截画面倒过来、糊成大块的颜色，淡淡地映在上面，像画面的光漫到了台面上。倒影从画面开始变暗的地方接上， * 随着变暗慢慢显出来，到文字栏上沿最清楚，再往下越来越淡，中间没有一道黑边。最底下再托一层星级颜色 tint 的微光。 * 深色的文字栏是提亮上去的，字不受影响；dark 为真（棱彩版的白底）改成压上去的淡彩，不加底光。 * 垫之前的文字栏另记在 BARS 里，passLayers 拆字时要用。分了层的卡不用这一层：它的画面一直铺到卡底。",
+   "calls": [
+    "public/_v024/minigames/pass/box-art.js#fn:surface@76"
+   ],
+   "calledBy": [
+    "public/_v024/minigames/pass/box-art.js#fn:passFront@932"
+   ],
+   "hash": "890290f94491"
+  },
+  {
+   "id": "public/_v024/minigames/pass/box-art.js#const:DUSK@769",
+   "file": "public/_v024/minigames/pass/box-art.js",
+   "kind": "const",
+   "name": "DUSK",
+   "start": 769,
+   "end": 769,
+   "parent": null,
+   "describe": true,
+   "initType": "array",
+   "length": 3,
+   "docStart": 768,
+   "doc": "* 画面铺到卡底以后下面压暗多少：最暗处掺进多少文字栏的底色，从卡底往上多高开始、到多高压到最暗（占卡面高度的比例）。pass-model.js 的着色器里是同一组数。",
+   "hash": "f11f1236030c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/box-art.js#fn:splitBar@775",
+   "file": "public/_v024/minigames/pass/box-art.js",
+   "kind": "fn",
+   "name": "splitBar",
+   "start": 775,
+   "end": 819,
+   "parent": null,
+   "describe": true,
+   "sig": "splitBar(face, open)",
+   "bodyAt": "775:30",
+   "docStart": 771,
+   "doc": "* * 把文字栏拆成底和字。在垫倒影之前的文字栏上找（BARS），那时候底是平的，字才分得干净：深色文字栏上的字是亮的，每一点取周围最暗的颜色就把字抹掉了， * 棱彩版（open）反过来；再和原来的比，差出来的就是字。返回 plain（抹掉字的底）、words（字，只有文字栏那么高）和 ground（底色，0–1 的三个数）。",
+   "calls": [
+    "public/_v024/minigames/pass/box-art.js#fn:surface@76"
+   ],
+   "calledBy": [
+    "public/_v024/minigames/pass/box-art.js#fn:passLayers@873",
+    "public/_v024/minigames/pass/box-art.js#fn:passWhole@894"
+   ],
+   "hash": "7ce0ab601e80"
+  },
+  {
+   "id": "public/_v024/minigames/pass/box-art.js#fn:wipeBar@822",
+   "file": "public/_v024/minigames/pass/box-art.js",
+   "kind": "fn",
+   "name": "wipeBar",
+   "start": 822,
+   "end": 831,
+   "parent": null,
+   "describe": true,
+   "sig": "wipeBar(ctx)",
+   "bodyAt": "822:22",
+   "docStart": 821,
+   "doc": "* 卡面上从文字栏上面一段起往下渐渐擦掉（那里是渐渐变黑的画面和文字栏的黑底），留给铺到卡底的画面。",
+   "calledBy": [
+    "public/_v024/minigames/pass/box-art.js#fn:backOf@834",
+    "public/_v024/minigames/pass/box-art.js#fn:passWhole@894"
+   ],
+   "hash": "cde72709b66c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/box-art.js#fn:backOf@834",
+   "file": "public/_v024/minigames/pass/box-art.js",
+   "kind": "fn",
+   "name": "backOf",
+   "start": 834,
+   "end": 850,
+   "parent": null,
+   "describe": true,
+   "sig": "backOf(face, figure)",
+   "bodyAt": "834:30",
+   "docStart": 833,
+   "doc": "* 深色卡面的底：挖掉人物和文字栏那块黑底，从越来越小的缩略图里取周围画面的颜色垫在洞下面。figure 是铺满卡面的立绘。",
+   "calls": [
+    "public/_v024/minigames/pass/box-art.js#fn:surface@76",
+    "public/_v024/minigames/pass/box-art.js#fn:wipeBar@822"
+   ],
+   "calledBy": [
+    "public/_v024/minigames/pass/box-art.js#fn:passLayers@873",
+    "public/_v024/minigames/pass/box-art.js#fn:passWhole@894"
+   ],
+   "hash": "256e4b3c3cdd"
+  },
+  {
+   "id": "public/_v024/minigames/pass/box-art.js#fn:frameOf@853",
+   "file": "public/_v024/minigames/pass/box-art.js",
+   "kind": "fn",
+   "name": "frameOf",
+   "start": 853,
+   "end": 862,
+   "parent": null,
+   "describe": true,
+   "sig": "frameOf(face, ...rest)",
+   "bodyAt": "853:32",
+   "docStart": 852,
+   "doc": "* 卡面最外面一圈边框，rest 是另外要留下的地方（品质标）。",
+   "calls": [
+    "public/_v024/minigames/pass/box-art.js#fn:surface@76"
+   ],
+   "calledBy": [
+    "public/_v024/minigames/pass/box-art.js#fn:passLayers@873",
+    "public/_v024/minigames/pass/box-art.js#fn:passWhole@894"
+   ],
+   "hash": "2cb9a7d548b8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/box-art.js#fn:passLayers@873",
    "file": "public/_v024/minigames/pass/box-art.js",
    "kind": "fn",
    "name": "passLayers",
-   "start": 699,
-   "end": 749,
+   "start": 873,
+   "end": 888,
    "parent": null,
    "describe": true,
    "sig": "async passLayers(face, cutout, raised, open = false)",
    "async": true,
    "exported": true,
-   "bodyAt": "699:69",
-   "docStart": 694,
-   "doc": "* * 把卡面拆成可以错开的几层：figure 是没印字的立绘（透明处露出底），back 是补好洞的底， * cover 是盖在最前面不动的边框、品质标和底部文字栏，strips 用来描出画面上的小字，relief 是深度图（越亮越靠前，media/card-depth/）。 * 立绘读不到或不是 1:2 的，figure 用整张卡面；raised 为假（普通卡）时不读深度图，整幅在同一层。",
+   "bodyAt": "873:69",
+   "docStart": 864,
+   "doc": "* * 把卡面拆成可以错开的几层：figure 是没印字的立绘（透明处露出底），back 是补好洞的底， * cover 是盖在最前面不动的边框和品质标，words 是文字栏上的字（只有文字栏那么高），strips 用来描出画面上的小字，relief 是深度图（越亮越靠前，media/card-depth/）， * ground 是文字栏的底色（0–1 的三个数）。 * 深色的卡不切画面，没有单独一块文字栏：立绘本来就画到卡底，画面和人物的腿一直铺下去，着色器只把下面压暗一些（DUSK），字挂在最上面一层， * 歪过去时整片错开，落一道淡影；所以 back 在文字栏的位置不要卡面上那块黑底，…",
    "calls": [
     "public/_v024/minigames/pass/box-art.js#fn:readBitmap@665",
-    "public/_v024/minigames/pass/box-art.js#fn:spread@668",
+    "public/_v024/minigames/pass/box-art.js#fn:spread@674",
+    "public/_v024/minigames/pass/box-art.js#fn:splitBar@775",
+    "public/_v024/minigames/pass/box-art.js#fn:backOf@834",
     "public/_v024/minigames/pass/box-art.js#fn:surface@76",
-    "public/_v024/minigames/pass/box-art.js#fn:typeStrips@686"
+    "public/_v024/minigames/pass/box-art.js#fn:frameOf@853",
+    "public/_v024/minigames/pass/box-art.js#fn:typeStrips@692"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:passArt@553"
+    "public/_v024/minigames/pass/pass-model.js#fn:passArt@581"
    ],
-   "hash": "1baaf2bb58ff"
+   "hash": "fa6deafa8f73"
   },
   {
-   "id": "public/_v024/minigames/pass/box-art.js#fn:passFront@752",
+   "id": "public/_v024/minigames/pass/box-art.js#fn:passWhole@894",
+   "file": "public/_v024/minigames/pass/box-art.js",
+   "kind": "fn",
+   "name": "passWhole",
+   "start": 894,
+   "end": 929,
+   "parent": null,
+   "describe": true,
+   "sig": "async passWhole(face, cutout)",
+   "async": true,
+   "exported": true,
+   "bodyAt": "894:46",
+   "docStart": 890,
+   "doc": "* * 不分层的深色卡面也不切画面：把立绘铺到卡底，下面压暗一些，字和边框放在最上面，拼成一张图，和分了层的卡正着看是一个样子（压暗的数在 DUSK，影子的数对着 pass-model.js 的着色器）。 * 上面大半张还是卡面本身。立绘读不到或不是 1:2 的，或者卡面不是主图，原样返回。",
+   "calls": [
+    "public/_v024/minigames/pass/box-art.js#fn:readBitmap@665",
+    "public/_v024/minigames/pass/box-art.js#fn:spread@674",
+    "public/_v024/minigames/pass/box-art.js#fn:splitBar@775",
+    "public/_v024/minigames/pass/box-art.js#fn:backOf@834",
+    "public/_v024/minigames/pass/box-art.js#fn:surface@76",
+    "public/_v024/minigames/pass/box-art.js#fn:wipeBar@822",
+    "public/_v024/minigames/pass/box-art.js#fn:frameOf@853"
+   ],
+   "calledBy": [
+    "public/_v024/minigames/pass/pass-model.js#fn:passArt@581"
+   ],
+   "hash": "e6c3d1f49739"
+  },
+  {
+   "id": "public/_v024/minigames/pass/box-art.js#cb:ground.map(fn) callback@911",
+   "file": "public/_v024/minigames/pass/box-art.js",
+   "kind": "cb",
+   "name": "ground.map(fn) callback",
+   "start": 911,
+   "end": 911,
+   "parent": "public/_v024/minigames/pass/box-art.js#fn:passWhole@894",
+   "describe": false,
+   "sig": "ground.map(fn) callback(part)",
+   "bodyAt": "911:36"
+  },
+  {
+   "id": "public/_v024/minigames/pass/box-art.js#fn:passFront@932",
    "file": "public/_v024/minigames/pass/box-art.js",
    "kind": "fn",
    "name": "passFront",
-   "start": 752,
-   "end": 762,
+   "start": 932,
+   "end": 943,
    "parent": null,
    "describe": true,
-   "sig": "async passFront(card)",
+   "sig": "async passFront(card, tint)",
    "async": true,
    "exported": true,
-   "bodyAt": "752:38",
-   "docStart": 751,
-   "doc": "* 把卡面图铺满到贴图画布，给了 serial 就印上钢印号（0 也是有效的号）；图片读不到时返回 null。",
+   "bodyAt": "932:44",
+   "docStart": 931,
+   "doc": "* 把卡面图铺满到贴图画布，给了 serial 就印上钢印号（0 也是有效的号），文字栏垫上倒影和 tint 颜色的底光；图片读不到时返回 null。",
    "calls": [
     "public/_v024/minigames/pass/box-art.js#fn:artFonts@65",
     "public/_v024/minigames/pass/box-art.js#fn:readImage@657",
-    "public/_v024/minigames/pass/box-art.js#fn:spread@668",
-    "public/_v024/minigames/pass/box-art.js#fn:stampSerial@652"
+    "public/_v024/minigames/pass/box-art.js#fn:spread@674",
+    "public/_v024/minigames/pass/box-art.js#fn:stampSerial@652",
+    "public/_v024/minigames/pass/box-art.js#fn:adornBar@706"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:passArt@553"
+    "public/_v024/minigames/pass/pass-model.js#fn:passArt@581"
    ],
-   "hash": "b06f45130afe"
+   "hash": "6666e1b2ec25"
   },
   {
-   "id": "public/_v024/minigames/pass/box-art.js#let:rays@765",
+   "id": "public/_v024/minigames/pass/box-art.js#let:rays@946",
    "file": "public/_v024/minigames/pass/box-art.js",
    "kind": "let",
    "name": "rays",
-   "start": 765,
-   "end": 765,
+   "start": 946,
+   "end": 946,
    "parent": null,
    "describe": true,
    "initType": "none",
-   "docStart": 764,
+   "docStart": 945,
    "doc": "* 金色光芒画成一张静态图再旋转，比实时渐变加遮罩省得多。",
    "hash": "b12d0a2c0a16"
   },
   {
-   "id": "public/_v024/minigames/pass/box-art.js#fn:raysUrl@766",
+   "id": "public/_v024/minigames/pass/box-art.js#fn:raysUrl@947",
    "file": "public/_v024/minigames/pass/box-art.js",
    "kind": "fn",
    "name": "raysUrl",
-   "start": 766,
-   "end": 790,
+   "start": 947,
+   "end": 971,
    "parent": null,
    "describe": true,
    "sig": "raysUrl()",
    "exported": true,
-   "bodyAt": "766:26",
+   "bodyAt": "947:26",
    "calls": [
     "public/_v024/minigames/pass/box-art.js#fn:surface@76"
    ],
@@ -166053,10 +166266,10 @@
    "keyframeStep": true
   },
   {
-   "id": "public/_v024/minigames/pass/card-viewer.js#import:./pass-traits.js?v=20261229-68@7",
+   "id": "public/_v024/minigames/pass/card-viewer.js#import:./pass-traits.js?v=20261229-74@7",
    "file": "public/_v024/minigames/pass/card-viewer.js",
    "kind": "import",
-   "name": "./pass-traits.js?v=20261229-68",
+   "name": "./pass-traits.js?v=20261229-74",
    "start": 7,
    "end": 7,
    "parent": null,
@@ -166115,10 +166328,10 @@
    "doc": "* * 通行证检视：仓库、图鉴、抽卡结果和公开展示页共用。 * * 用的是开盒时那张立体通行证（pass-model.js）。拖动旋转，点一下翻面，双指或滚轮放大； * 放大后拖动是平移，用来看磨损。没有 WebGL2 时换成平面版，仍能翻面和看到划痕。"
   },
   {
-   "id": "public/_v024/minigames/pass/card-viewer.js#import:./motion.js?v=20261229-68@8",
+   "id": "public/_v024/minigames/pass/card-viewer.js#import:./motion.js?v=20261229-74@8",
    "file": "public/_v024/minigames/pass/card-viewer.js",
    "kind": "import",
-   "name": "./motion.js?v=20261229-68",
+   "name": "./motion.js?v=20261229-74",
    "start": 8,
    "end": 8,
    "parent": null,
@@ -166131,10 +166344,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/card-viewer.js#import:./share-card.js?v=20261229-68@9",
+   "id": "public/_v024/minigames/pass/card-viewer.js#import:./share-card.js?v=20261229-74@9",
    "file": "public/_v024/minigames/pass/card-viewer.js",
    "kind": "import",
-   "name": "./share-card.js?v=20261229-68",
+   "name": "./share-card.js?v=20261229-74",
    "start": 9,
    "end": 9,
    "parent": null,
@@ -166162,7 +166375,7 @@
     "public/_v024/minigames/pass/card-viewer.js#stmt:window.requestIdleCallback || ((run) => setTimeout(run, 150…(fn)@13",
     "public/_v024/minigames/pass/card-viewer.js#fn:openCardViewer@79"
    ],
-   "hash": "53f9e632e449"
+   "hash": "83143d8439fd"
   },
   {
    "id": "public/_v024/minigames/pass/card-viewer.js#stmt:window.requestIdleCallback || ((run) => setTimeout(run, 150…(fn)@13",
@@ -167020,10 +167233,10 @@
    "hash": "1da3958a0b6c"
   },
   {
-   "id": "public/_v024/minigames/pass/draw-stage.js#import:./box-art.js?v=20261229-68@3",
+   "id": "public/_v024/minigames/pass/draw-stage.js#import:./box-art.js?v=20261229-74@3",
    "file": "public/_v024/minigames/pass/draw-stage.js",
    "kind": "import",
-   "name": "./box-art.js?v=20261229-68",
+   "name": "./box-art.js?v=20261229-74",
    "start": 3,
    "end": 3,
    "parent": null,
@@ -167060,7 +167273,7 @@
    "calledBy": [
     "public/_v024/minigames/pass/app.js#fn:boot@2258"
    ],
-   "hash": "1eb3902b37ed"
+   "hash": "599e0439ab22"
   },
   {
    "id": "public/_v024/minigames/pass/draw-stage.js#fn:drop@12",
@@ -167099,7 +167312,7 @@
     "public/_v024/minigames/pass/box-art.js#fn:packUrl@583",
     "public/_v024/minigames/pass/draw-stage.js#fn:drop@12"
    ],
-   "hash": "c2a3854fc239!"
+   "hash": "4e806d04bcfe!"
   },
   {
    "id": "public/_v024/minigames/pass/draw-stage.js#fn:hide@50",
@@ -186191,10 +186404,10 @@
    "hash": "0e369d5e1a7b"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/base.css?v=20261229-68@28",
+   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/base.css?v=20261229-74@28",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] css/base.css?v=20261229-68",
+   "name": "link[rel=stylesheet] css/base.css?v=20261229-74",
    "start": 28,
    "end": 28,
    "parent": null,
@@ -186202,10 +186415,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/overview.css?v=20261229-68@29",
+   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/overview.css?v=20261229-74@29",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] css/overview.css?v=20261229-68",
+   "name": "link[rel=stylesheet] css/overview.css?v=20261229-74",
    "start": 29,
    "end": 29,
    "parent": null,
@@ -186213,10 +186426,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/farm.css?v=20261229-68@30",
+   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/farm.css?v=20261229-74@30",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] css/farm.css?v=20261229-68",
+   "name": "link[rel=stylesheet] css/farm.css?v=20261229-74",
    "start": 30,
    "end": 30,
    "parent": null,
@@ -186224,10 +186437,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/ranch.css?v=20261229-68@31",
+   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/ranch.css?v=20261229-74@31",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] css/ranch.css?v=20261229-68",
+   "name": "link[rel=stylesheet] css/ranch.css?v=20261229-74",
    "start": 31,
    "end": 31,
    "parent": null,
@@ -186235,10 +186448,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/inn.css?v=20261229-68@32",
+   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/inn.css?v=20261229-74@32",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] css/inn.css?v=20261229-68",
+   "name": "link[rel=stylesheet] css/inn.css?v=20261229-74",
    "start": 32,
    "end": 32,
    "parent": null,
@@ -186246,10 +186459,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/overlays.css?v=20261229-68@33",
+   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/overlays.css?v=20261229-74@33",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] css/overlays.css?v=20261229-68",
+   "name": "link[rel=stylesheet] css/overlays.css?v=20261229-74",
    "start": 33,
    "end": 33,
    "parent": null,
@@ -186257,10 +186470,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/friends.css?v=20261229-68@34",
+   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/friends.css?v=20261229-74@34",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] css/friends.css?v=20261229-68",
+   "name": "link[rel=stylesheet] css/friends.css?v=20261229-74",
    "start": 34,
    "end": 34,
    "parent": null,
@@ -186268,10 +186481,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/process.css?v=20261229-68@35",
+   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/process.css?v=20261229-74@35",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] css/process.css?v=20261229-68",
+   "name": "link[rel=stylesheet] css/process.css?v=20261229-74",
    "start": 35,
    "end": 35,
    "parent": null,
@@ -186279,10 +186492,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/responsive.css?v=20261229-68@36",
+   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/responsive.css?v=20261229-74@36",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] css/responsive.css?v=20261229-68",
+   "name": "link[rel=stylesheet] css/responsive.css?v=20261229-74",
    "start": 36,
    "end": 36,
    "parent": null,
@@ -186290,10 +186503,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/farm-compact.css?v=20261229-68@37",
+   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/farm-compact.css?v=20261229-74@37",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] css/farm-compact.css?v=20261229-68",
+   "name": "link[rel=stylesheet] css/farm-compact.css?v=20261229-74",
    "start": 37,
    "end": 37,
    "parent": null,
@@ -186301,10 +186514,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/ui-refresh.css?v=20261229-68@38",
+   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/ui-refresh.css?v=20261229-74@38",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] css/ui-refresh.css?v=20261229-68",
+   "name": "link[rel=stylesheet] css/ui-refresh.css?v=20261229-74",
    "start": 38,
    "end": 38,
    "parent": null,
@@ -186312,10 +186525,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/light.css?v=20261229-68@39",
+   "id": "public/_v024/minigames/pass/farm/index.html#head:link[rel=stylesheet] css/light.css?v=20261229-74@39",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] css/light.css?v=20261229-68",
+   "name": "link[rel=stylesheet] css/light.css?v=20261229-74",
    "start": 39,
    "end": 39,
    "parent": null,
@@ -186521,10 +186734,10 @@
    "hash": "4e58fcc140f0"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/data.js?v=20261229-68@132",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/data.js?v=20261229-74@132",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/data.js?v=20261229-68",
+   "name": "script js/data.js?v=20261229-74",
    "start": 132,
    "end": 132,
    "parent": null,
@@ -186532,10 +186745,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/engine-state.js?v=20261229-68@133",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/engine-state.js?v=20261229-74@133",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/engine-state.js?v=20261229-68",
+   "name": "script js/engine-state.js?v=20261229-74",
    "start": 133,
    "end": 133,
    "parent": null,
@@ -186543,10 +186756,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/engine-farm.js?v=20261229-68@134",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/engine-farm.js?v=20261229-74@134",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/engine-farm.js?v=20261229-68",
+   "name": "script js/engine-farm.js?v=20261229-74",
    "start": 134,
    "end": 134,
    "parent": null,
@@ -186554,10 +186767,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/engine-ranch.js?v=20261229-68@135",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/engine-ranch.js?v=20261229-74@135",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/engine-ranch.js?v=20261229-68",
+   "name": "script js/engine-ranch.js?v=20261229-74",
    "start": 135,
    "end": 135,
    "parent": null,
@@ -186565,10 +186778,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/engine-pond.js?v=20261229-68@136",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/engine-pond.js?v=20261229-74@136",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/engine-pond.js?v=20261229-68",
+   "name": "script js/engine-pond.js?v=20261229-74",
    "start": 136,
    "end": 136,
    "parent": null,
@@ -186576,10 +186789,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/engine-inn.js?v=20261229-68@137",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/engine-inn.js?v=20261229-74@137",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/engine-inn.js?v=20261229-68",
+   "name": "script js/engine-inn.js?v=20261229-74",
    "start": 137,
    "end": 137,
    "parent": null,
@@ -186587,10 +186800,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/art-icons.js?v=20261229-68@138",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/art-icons.js?v=20261229-74@138",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/art-icons.js?v=20261229-68",
+   "name": "script js/art-icons.js?v=20261229-74",
    "start": 138,
    "end": 138,
    "parent": null,
@@ -186598,10 +186811,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/art-creatures.js?v=20261229-68@139",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/art-creatures.js?v=20261229-74@139",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/art-creatures.js?v=20261229-68",
+   "name": "script js/art-creatures.js?v=20261229-74",
    "start": 139,
    "end": 139,
    "parent": null,
@@ -186609,10 +186822,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/art-assets.js?v=20261229-68@140",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/art-assets.js?v=20261229-74@140",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/art-assets.js?v=20261229-68",
+   "name": "script js/art-assets.js?v=20261229-74",
    "start": 140,
    "end": 140,
    "parent": null,
@@ -186620,10 +186833,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/art-hero.js?v=20261229-68@141",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/art-hero.js?v=20261229-74@141",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/art-hero.js?v=20261229-68",
+   "name": "script js/art-hero.js?v=20261229-74",
    "start": 141,
    "end": 141,
    "parent": null,
@@ -186631,10 +186844,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/art-inn.js?v=20261229-68@142",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/art-inn.js?v=20261229-74@142",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/art-inn.js?v=20261229-68",
+   "name": "script js/art-inn.js?v=20261229-74",
    "start": 142,
    "end": 142,
    "parent": null,
@@ -186642,10 +186855,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-shared.js?v=20261229-68@143",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-shared.js?v=20261229-74@143",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/ui-shared.js?v=20261229-68",
+   "name": "script js/ui-shared.js?v=20261229-74",
    "start": 143,
    "end": 143,
    "parent": null,
@@ -186653,10 +186866,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-overview.js?v=20261229-68@144",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-overview.js?v=20261229-74@144",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/ui-overview.js?v=20261229-68",
+   "name": "script js/ui-overview.js?v=20261229-74",
    "start": 144,
    "end": 144,
    "parent": null,
@@ -186664,10 +186877,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-farm.js?v=20261229-68@145",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-farm.js?v=20261229-74@145",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/ui-farm.js?v=20261229-68",
+   "name": "script js/ui-farm.js?v=20261229-74",
    "start": 145,
    "end": 145,
    "parent": null,
@@ -186675,10 +186888,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-ranch.js?v=20261229-68@146",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-ranch.js?v=20261229-74@146",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/ui-ranch.js?v=20261229-68",
+   "name": "script js/ui-ranch.js?v=20261229-74",
    "start": 146,
    "end": 146,
    "parent": null,
@@ -186686,10 +186899,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-process.js?v=20261229-68@147",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-process.js?v=20261229-74@147",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/ui-process.js?v=20261229-68",
+   "name": "script js/ui-process.js?v=20261229-74",
    "start": 147,
    "end": 147,
    "parent": null,
@@ -186697,10 +186910,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-inn.js?v=20261229-68@148",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-inn.js?v=20261229-74@148",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/ui-inn.js?v=20261229-68",
+   "name": "script js/ui-inn.js?v=20261229-74",
    "start": 148,
    "end": 148,
    "parent": null,
@@ -186708,10 +186921,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-modals.js?v=20261229-68@149",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-modals.js?v=20261229-74@149",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/ui-modals.js?v=20261229-68",
+   "name": "script js/ui-modals.js?v=20261229-74",
    "start": 149,
    "end": 149,
    "parent": null,
@@ -186719,10 +186932,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-friends.js?v=20261229-68@150",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/ui-friends.js?v=20261229-74@150",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/ui-friends.js?v=20261229-68",
+   "name": "script js/ui-friends.js?v=20261229-74",
    "start": 150,
    "end": 150,
    "parent": null,
@@ -186730,10 +186943,10 @@
    "tag": "script"
   },
   {
-   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/app.js?v=20261229-68@151",
+   "id": "public/_v024/minigames/pass/farm/index.html#script:script js/app.js?v=20261229-74@151",
    "file": "public/_v024/minigames/pass/farm/index.html",
    "kind": "script",
-   "name": "script js/app.js?v=20261229-68",
+   "name": "script js/app.js?v=20261229-74",
    "start": 151,
    "end": 151,
    "parent": null,
@@ -194451,10 +194664,10 @@
    "text": "缘缘庄通行证"
   },
   {
-   "id": "public/_v024/minigames/pass/index.html#head:link[rel=icon] ./favicon.svg?v=20261229-68@9",
+   "id": "public/_v024/minigames/pass/index.html#head:link[rel=icon] ./favicon.svg?v=20261229-74@9",
    "file": "public/_v024/minigames/pass/index.html",
    "kind": "head",
-   "name": "link[rel=icon] ./favicon.svg?v=20261229-68",
+   "name": "link[rel=icon] ./favicon.svg?v=20261229-74",
    "start": 9,
    "end": 9,
    "parent": null,
@@ -194462,10 +194675,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/index.html#head:link[rel=apple-touch-icon] ./icon-180.png?v=20261229-68@10",
+   "id": "public/_v024/minigames/pass/index.html#head:link[rel=apple-touch-icon] ./icon-180.png?v=20261229-74@10",
    "file": "public/_v024/minigames/pass/index.html",
    "kind": "head",
-   "name": "link[rel=apple-touch-icon] ./icon-180.png?v=20261229-68",
+   "name": "link[rel=apple-touch-icon] ./icon-180.png?v=20261229-74",
    "start": 10,
    "end": 10,
    "parent": null,
@@ -194473,10 +194686,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/index.html#head:link[rel=manifest] ./manifest.webmanifest?v=20261229-68@11",
+   "id": "public/_v024/minigames/pass/index.html#head:link[rel=manifest] ./manifest.webmanifest?v=20261229-74@11",
    "file": "public/_v024/minigames/pass/index.html",
    "kind": "head",
-   "name": "link[rel=manifest] ./manifest.webmanifest?v=20261229-68",
+   "name": "link[rel=manifest] ./manifest.webmanifest?v=20261229-74",
    "start": 11,
    "end": 11,
    "parent": null,
@@ -194484,10 +194697,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/index.html#head:link[rel=stylesheet] ./style.css?v=20261229-68@12",
+   "id": "public/_v024/minigames/pass/index.html#head:link[rel=stylesheet] ./style.css?v=20261229-74@12",
    "file": "public/_v024/minigames/pass/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] ./style.css?v=20261229-68",
+   "name": "link[rel=stylesheet] ./style.css?v=20261229-74",
    "start": 12,
    "end": 12,
    "parent": null,
@@ -194495,10 +194708,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/index.html#head:link[rel=stylesheet] ./market.css?v=20261229-68@13",
+   "id": "public/_v024/minigames/pass/index.html#head:link[rel=stylesheet] ./market.css?v=20261229-74@13",
    "file": "public/_v024/minigames/pass/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] ./market.css?v=20261229-68",
+   "name": "link[rel=stylesheet] ./market.css?v=20261229-74",
    "start": 13,
    "end": 13,
    "parent": null,
@@ -194506,10 +194719,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/index.html#head:link[rel=stylesheet] ./ui.css?v=20261229-68@14",
+   "id": "public/_v024/minigames/pass/index.html#head:link[rel=stylesheet] ./ui.css?v=20261229-74@14",
    "file": "public/_v024/minigames/pass/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] ./ui.css?v=20261229-68",
+   "name": "link[rel=stylesheet] ./ui.css?v=20261229-74",
    "start": 14,
    "end": 14,
    "parent": null,
@@ -194517,10 +194730,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/index.html#head:link[rel=stylesheet] ./draw.css?v=20261229-68@15",
+   "id": "public/_v024/minigames/pass/index.html#head:link[rel=stylesheet] ./draw.css?v=20261229-74@15",
    "file": "public/_v024/minigames/pass/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] ./draw.css?v=20261229-68",
+   "name": "link[rel=stylesheet] ./draw.css?v=20261229-74",
    "start": 15,
    "end": 15,
    "parent": null,
@@ -194528,10 +194741,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/index.html#head:link[rel=stylesheet] ./reveal.css?v=20261229-68@16",
+   "id": "public/_v024/minigames/pass/index.html#head:link[rel=stylesheet] ./reveal.css?v=20261229-74@16",
    "file": "public/_v024/minigames/pass/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] ./reveal.css?v=20261229-68",
+   "name": "link[rel=stylesheet] ./reveal.css?v=20261229-74",
    "start": 16,
    "end": 16,
    "parent": null,
@@ -194539,10 +194752,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/index.html#head:link[rel=stylesheet] ./card-viewer.css?v=20261229-68@17",
+   "id": "public/_v024/minigames/pass/index.html#head:link[rel=stylesheet] ./card-viewer.css?v=20261229-74@17",
    "file": "public/_v024/minigames/pass/index.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] ./card-viewer.css?v=20261229-68",
+   "name": "link[rel=stylesheet] ./card-viewer.css?v=20261229-74",
    "start": 17,
    "end": 17,
    "parent": null,
@@ -194827,7 +195040,7 @@
    "classes": [
     "boot"
    ],
-   "hash": "74dda731dc49"
+   "hash": "09bce3e05919"
   },
   {
    "id": "public/_v024/minigames/pass/index.html#block:button#bootRetry.btn.primary@76",
@@ -194861,7 +195074,7 @@
     "entry",
     "hidden"
    ],
-   "hash": "c38739b8c9ec"
+   "hash": "4be69f9eb9a5"
   },
   {
    "id": "public/_v024/minigames/pass/index.html#block:button#entryTheme.entry-theme@80",
@@ -195090,7 +195303,7 @@
     "game",
     "hidden"
    ],
-   "hash": "af0f2d52f59a"
+   "hash": "9555e296b3a3"
   },
   {
    "id": "public/_v024/minigames/pass/index.html#block:header.topbar@111",
@@ -195105,7 +195318,7 @@
    "classes": [
     "topbar"
    ],
-   "hash": "699a99a70550"
+   "hash": "a2adfb6eaeec"
   },
   {
    "id": "public/_v024/minigames/pass/index.html#block:div#balanceWrap.balance-wrap@123",
@@ -197086,10 +197299,10 @@
    "hash": "771543aeba2d"
   },
   {
-   "id": "public/_v024/minigames/pass/index.html#script:script ./app.js?v=20261229-68 [type=module]@481",
+   "id": "public/_v024/minigames/pass/index.html#script:script ./app.js?v=20261229-74 [type=module]@481",
    "file": "public/_v024/minigames/pass/index.html",
    "kind": "script",
-   "name": "script ./app.js?v=20261229-68 [type=module]",
+   "name": "script ./app.js?v=20261229-74 [type=module]",
    "start": 481,
    "end": 481,
    "parent": null,
@@ -202420,10 +202633,10 @@
    "decls": 1
   },
   {
-   "id": "public/_v024/minigames/pass/market.js#import:./avatar.js?v=20261229-68@8",
+   "id": "public/_v024/minigames/pass/market.js#import:./avatar.js?v=20261229-74@8",
    "file": "public/_v024/minigames/pass/market.js",
    "kind": "import",
-   "name": "./avatar.js?v=20261229-68",
+   "name": "./avatar.js?v=20261229-74",
    "start": 8,
    "end": 8,
    "parent": null,
@@ -202438,10 +202651,10 @@
    "doc": "* * 模拟股市页面：轮询行情、行情列表、个股详情、下单和持仓管理。图表本身在 market-chart.js。 * 所有价格、盈亏和费用以服务器返回为准，这里只做展示和下单前的预估。 * * 版面：宽屏三栏（列表 / 图表 / 下单）；中屏下单收进抽屉；手机分「列表」和「详情」两级， * 根元素上的 is-detail 与 tab-quotes 决定手机当前显示哪一块。"
   },
   {
-   "id": "public/_v024/minigames/pass/market.js#import:./market-chart.js?v=20261229-68@9",
+   "id": "public/_v024/minigames/pass/market.js#import:./market-chart.js?v=20261229-74@9",
    "file": "public/_v024/minigames/pass/market.js",
    "kind": "import",
-   "name": "./market-chart.js?v=20261229-68",
+   "name": "./market-chart.js?v=20261229-74",
    "start": 9,
    "end": 9,
    "parent": null,
@@ -205437,7 +205650,7 @@
     }
    ],
    "docStart": 1,
-   "doc": "通行证背后的光和飘动的光点。默认款式和 3 星只有一圈柔光；4 星以上的特殊款式（pass-traits.js 的 FINISHES）各有各的样子，红色大隐藏是暗红色的，棱彩版是彩虹色，不带光点。 检视和开盒亮相共用。"
+   "doc": "通行证背后的光和飘动的光点。默认款式和 3 星只有一圈柔光（红色大隐藏例外：背后有往下淌的红光和慢慢落下的火星）；4 星以上的特殊款式（pass-traits.js 的 FINISHES）各有各的样子，红色大隐藏是暗红色的，棱彩版是彩虹色，不带光点。 检视和开盒亮相共用。"
   },
   {
    "id": "public/_v024/minigames/pass/pass-glow.js#const:FLAT_VERTEX@5",
@@ -205458,48 +205671,48 @@
    "kind": "const",
    "name": "AURA_FRAGMENT",
    "start": 6,
-   "end": 65,
+   "end": 70,
    "parent": null,
    "describe": true,
    "initType": "template",
    "value": "` uniform vec3 tint; uniform float tier, finish, prism, time, power, burst; var…",
-   "hash": "88cfeb3f611f"
+   "hash": "cfb9521b5ebf"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-glow.js#const:MOTE_VERTEX@67",
+   "id": "public/_v024/minigames/pass/pass-glow.js#const:MOTE_VERTEX@72",
    "file": "public/_v024/minigames/pass/pass-glow.js",
    "kind": "const",
    "name": "MOTE_VERTEX",
-   "start": 67,
-   "end": 85,
+   "start": 72,
+   "end": 90,
    "parent": null,
    "describe": true,
    "initType": "template",
    "value": "` attribute vec4 born; uniform float time, scale, flow, burst; varying float li…",
-   "docStart": 66,
+   "docStart": 71,
    "doc": "flow：0 往上飘，1 往下落，2 绕着卡转，3 火星，往上窜得快。",
    "hash": "afa329e80c84"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-glow.js#const:MOTE_FRAGMENT@86",
+   "id": "public/_v024/minigames/pass/pass-glow.js#const:MOTE_FRAGMENT@91",
    "file": "public/_v024/minigames/pass/pass-glow.js",
    "kind": "const",
    "name": "MOTE_FRAGMENT",
-   "start": 86,
-   "end": 92,
+   "start": 91,
+   "end": 97,
    "parent": null,
    "describe": true,
    "initType": "template",
-   "value": "` uniform vec3 tint; uniform float power; varying float life; void main() { vec…",
-   "hash": "f57436ec6ec3"
+   "value": "` uniform vec3 tint; uniform float power, pale; varying float life; void main()…",
+   "hash": "6b96a8f23d23"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-glow.js#const:FLOW@93",
+   "id": "public/_v024/minigames/pass/pass-glow.js#const:FLOW@98",
    "file": "public/_v024/minigames/pass/pass-glow.js",
    "kind": "const",
    "name": "FLOW",
-   "start": 93,
-   "end": 93,
+   "start": 98,
+   "end": 98,
    "parent": null,
    "describe": true,
    "initType": "object",
@@ -205508,84 +205721,84 @@
     "3",
     "4"
    ],
-   "hash": "4d26985487ab"
+   "hash": "1dd058904116"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@96",
+   "id": "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@101",
    "file": "public/_v024/minigames/pass/pass-glow.js",
    "kind": "fn",
    "name": "makeGlow",
-   "start": 96,
-   "end": 140,
+   "start": 101,
+   "end": 147,
    "parent": null,
    "describe": true,
    "sig": "makeGlow({ tier, finish, prism }, color)",
    "exported": true,
-   "bodyAt": "96:57",
-   "docStart": 95,
+   "bodyAt": "101:57",
+   "docStart": 100,
    "doc": "* 一张卡的背景光。art 来自 passArt()，color 是品质色；普通的素面卡没有，返回 null。用完要 dispose()。",
    "calls": [
-    "public/_v024/minigames/pass/pass-glow.js#fn:glowing@103"
+    "public/_v024/minigames/pass/pass-glow.js#fn:glowing@108"
    ],
    "calledBy": [
     "public/_v024/minigames/pass/pass-inspect.js#method:Inspect.constructor@16",
     "public/_v024/minigames/pass/unbox.js#method:Unbox.hang@276",
     "public/_v024/minigames/pass/unbox.js#method:Unbox.warm@302"
    ],
-   "hash": "17868e5779ca"
+   "hash": "53d63edf70ea"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-glow.js#fn:glowing@103",
+   "id": "public/_v024/minigames/pass/pass-glow.js#fn:glowing@108",
    "file": "public/_v024/minigames/pass/pass-glow.js",
    "kind": "fn",
    "name": "glowing",
-   "start": 103,
-   "end": 105,
-   "parent": "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@96",
+   "start": 108,
+   "end": 110,
+   "parent": "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@101",
    "describe": true,
    "sig": "glowing(vertexShader, fragmentShader, extra)",
-   "bodyAt": "103:59",
+   "bodyAt": "108:59",
    "decl": "const",
    "calledBy": [
-    "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@96"
+    "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@101"
    ],
    "hash": "76f2c40560a2"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-glow.js#fn:tick@127",
+   "id": "public/_v024/minigames/pass/pass-glow.js#fn:tick@134",
    "file": "public/_v024/minigames/pass/pass-glow.js",
    "kind": "fn",
    "name": "tick",
-   "start": 127,
-   "end": 131,
-   "parent": "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@96",
+   "start": 134,
+   "end": 138,
+   "parent": "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@101",
    "describe": true,
    "sig": "tick(now, level = 1, flash = 1)",
-   "bodyAt": "127:36",
+   "bodyAt": "134:36",
    "property": true,
-   "docStart": 126,
+   "docStart": 133,
    "doc": "* 每帧调用：now 是秒，level 是亮度 0–1，flash 是亮相闪光放到哪了，1 表示放完。",
    "hash": "a03ee3cb437f!"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-glow.js#fn:dispose@132",
+   "id": "public/_v024/minigames/pass/pass-glow.js#fn:dispose@139",
    "file": "public/_v024/minigames/pass/pass-glow.js",
    "kind": "fn",
    "name": "dispose",
-   "start": 132,
-   "end": 138,
-   "parent": "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@96",
+   "start": 139,
+   "end": 145,
+   "parent": "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@101",
    "describe": true,
    "sig": "dispose()",
-   "bodyAt": "132:14",
+   "bodyAt": "139:14",
    "property": true,
    "hash": "d9ae4da3a156!"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-inspect.js#import:./pass-model.js?v=20261229-68@2",
+   "id": "public/_v024/minigames/pass/pass-inspect.js#import:./pass-model.js?v=20261229-74@2",
    "file": "public/_v024/minigames/pass/pass-inspect.js",
    "kind": "import",
-   "name": "./pass-model.js?v=20261229-68",
+   "name": "./pass-model.js?v=20261229-74",
    "start": 2,
    "end": 2,
    "parent": null,
@@ -205608,10 +205821,10 @@
    "doc": "检视用的舞台：拖动旋转、点一下翻面、双指或滚轮放大。背景光在 pass-glow.js。"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-inspect.js#import:./pass-traits.js?v=20261229-68@3",
+   "id": "public/_v024/minigames/pass/pass-inspect.js#import:./pass-traits.js?v=20261229-74@3",
    "file": "public/_v024/minigames/pass/pass-inspect.js",
    "kind": "import",
-   "name": "./pass-traits.js?v=20261229-68",
+   "name": "./pass-traits.js?v=20261229-74",
    "start": 3,
    "end": 3,
    "parent": null,
@@ -205628,10 +205841,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/pass-inspect.js#import:./pass-glow.js?v=20261229-68@4",
+   "id": "public/_v024/minigames/pass/pass-inspect.js#import:./pass-glow.js?v=20261229-74@4",
    "file": "public/_v024/minigames/pass/pass-inspect.js",
    "kind": "import",
-   "name": "./pass-glow.js?v=20261229-68",
+   "name": "./pass-glow.js?v=20261229-74",
    "start": 4,
    "end": 4,
    "parent": null,
@@ -205644,10 +205857,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/pass-inspect.js#import:./foley.js?v=20261229-68@5",
+   "id": "public/_v024/minigames/pass/pass-inspect.js#import:./foley.js?v=20261229-74@5",
    "file": "public/_v024/minigames/pass/pass-inspect.js",
    "kind": "import",
-   "name": "./foley.js?v=20261229-68",
+   "name": "./foley.js?v=20261229-74",
    "start": 5,
    "end": 5,
    "parent": null,
@@ -205754,8 +205967,8 @@
    "sig": "Inspect.constructor(stage, art, { color, onZoom, onReady, lost })",
    "bodyAt": "16:60",
    "calls": [
-    "public/_v024/minigames/pass/pass-model.js#fn:makePass@566",
-    "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@96"
+    "public/_v024/minigames/pass/pass-model.js#fn:makePass@599",
+    "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@101"
    ],
    "hash": "df2e94167b59!"
   },
@@ -206052,10 +206265,10 @@
    "doc": "通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#import:./box-art.js?v=20261229-68@4",
+   "id": "public/_v024/minigames/pass/pass-model.js#import:./box-art.js?v=20261229-74@4",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "import",
-   "name": "./box-art.js?v=20261229-68",
+   "name": "./box-art.js?v=20261229-74",
    "start": 4,
    "end": 4,
    "parent": null,
@@ -206082,16 +206295,20 @@
      "imported": "passRear"
     },
     {
+     "local": "passWhole",
+     "imported": "passWhole"
+    },
+    {
      "local": "strapArt",
      "imported": "strapArt"
     }
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#import:./pass-traits.js?v=20261229-68@5",
+   "id": "public/_v024/minigames/pass/pass-model.js#import:./pass-traits.js?v=20261229-74@5",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "import",
-   "name": "./pass-traits.js?v=20261229-68",
+   "name": "./pass-traits.js?v=20261229-74",
    "start": 5,
    "end": 5,
    "parent": null,
@@ -206130,9 +206347,9 @@
     "public/_v024/minigames/pass/pass-inspect.js#method:Inspect.move@102",
     "public/_v024/minigames/pass/pass-inspect.js#method:Inspect.up@128",
     "public/_v024/minigames/pass/pass-model.js#fn:ease@8",
-    "public/_v024/minigames/pass/pass-model.js#fn:passArt@553",
-    "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@604",
-    "public/_v024/minigames/pass/pass-model.js#method:Stage.render@700",
+    "public/_v024/minigames/pass/pass-model.js#fn:passArt@581",
+    "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@637",
+    "public/_v024/minigames/pass/pass-model.js#method:Stage.render@733",
     "public/_v024/minigames/pass/unbox.js#fn:settle@9",
     "public/_v024/minigames/pass/unbox.js#fn:spring@11",
     "public/_v024/minigames/pass/unbox.js#fn:part@16",
@@ -206186,9 +206403,9 @@
    "bodyAt": "13:37",
    "decl": "const",
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:print@463",
-    "public/_v024/minigames/pass/pass-model.js#fn:extra@476",
-    "public/_v024/minigames/pass/pass-model.js#fn:textile@525",
+    "public/_v024/minigames/pass/pass-model.js#fn:print@488",
+    "public/_v024/minigames/pass/pass-model.js#fn:extra@501",
+    "public/_v024/minigames/pass/pass-model.js#fn:textile@553",
     "public/_v024/minigames/pass/unbox.js#fn:foilMaterial@80",
     "public/_v024/minigames/pass/unbox.js#fn:makeBox@150"
    ],
@@ -206208,9 +206425,9 @@
    "bodyAt": "19:55",
    "calledBy": [
     "public/_v024/minigames/pass/pass-model.js#fn:block@33",
-    "public/_v024/minigames/pass/pass-model.js#fn:print@463",
-    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@515",
-    "public/_v024/minigames/pass/pass-model.js#fn:makePass@566",
+    "public/_v024/minigames/pass/pass-model.js#fn:print@488",
+    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@543",
+    "public/_v024/minigames/pass/pass-model.js#fn:makePass@599",
     "public/_v024/minigames/pass/unbox.js#fn:makeBox@150",
     "public/_v024/minigames/pass/unbox.js#fn:lid@180"
    ],
@@ -206229,8 +206446,8 @@
    "exported": true,
    "bodyAt": "26:39",
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@515",
-    "public/_v024/minigames/pass/pass-model.js#fn:makePass@566",
+    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@543",
+    "public/_v024/minigames/pass/pass-model.js#fn:makePass@599",
     "public/_v024/minigames/pass/unbox.js#fn:makeBox@150",
     "public/_v024/minigames/pass/unbox.js#fn:lid@180"
    ],
@@ -206252,7 +206469,7 @@
     "public/_v024/minigames/pass/pass-model.js#fn:add@19"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@515",
+    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@543",
     "public/_v024/minigames/pass/unbox.js#fn:makeBox@150"
    ],
    "hash": "30bab38190ca"
@@ -206290,7 +206507,7 @@
     "public/_v024/minigames/pass/pass-model.js#fn:roundedRect@39"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:makePass@566"
+    "public/_v024/minigames/pass/pass-model.js#fn:makePass@599"
    ],
    "hash": "ef264ec0aa62"
   },
@@ -206308,220 +206525,221 @@
    "hash": "3b55d215a1b9"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#const:PRINT_FRAGMENT@81",
+   "id": "public/_v024/minigames/pass/pass-model.js#const:PRINT_FRAGMENT@83",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "const",
    "name": "PRINT_FRAGMENT",
-   "start": 81,
-   "end": 455,
+   "start": 83,
+   "end": 480,
    "parent": null,
    "describe": true,
    "initType": "template",
-   "value": "` uniform sampler2D art, marks, figure, relief, cover, strips, pair; uniform fl…",
+   "value": "` uniform sampler2D art, marks, figure, relief, cover, words, strips, pair; uni…",
    "docStart": 70,
-   "doc": "印刷面，从下往上：底图、立绘、不动的边框和文字栏、品质特效、磨损。特效只上在背景上，人物身上正看几乎没有，倾斜时也只泛出很淡的一层。 finish 是款式，名字在 pass-traits.js 的 FINISHES：0 是默认款式，只有塑料的一点反光，稀有以上再加一圈品质色的边框； 1–4 是特殊款式：普通是一层淡淡的光，稀有是镭射膜、立体或光栅，史诗是整面的光效。 5 星：日冕是人物背后的一轮太阳，流火是从下面烧上来的火，虹彩是绕着人物转的彩光，另有流动的金边；第 2 种已经取消。 红色大隐藏只有默认款式猩红，它不是素的：血像绸子一样顺着背景不停往下流。 prism 是棱彩大隐藏：白底原画…",
-   "hash": "2ff39283cc1c"
+   "doc": "印刷面，从下往上：底图、立绘、不动的边框和文字栏、品质特效、磨损。特效只上在背景上，人物身上正看几乎没有，倾斜时也只泛出很淡的一层。 finish 是款式，名字在 pass-traits.js 的 FINISHES：0 是默认款式，只有塑料的一点反光，稀有以上再加一圈品质色的边框； 1–4 是特殊款式：普通是一层淡淡的光，稀有是镭射膜、立体或光栅，史诗是整面的光效。 5 星：日冕是人物背后的一轮太阳，流火是从下面烧上来的火，虹彩是绕着人物转的彩光，另有流动的金边；第 2 种已经取消。 红色大隐藏只有默认款式猩红，它不是素的：背景压成深红，一道道红光像瀑布一样慢慢淌下来，在文字栏上面积成一层雾…",
+   "hash": "9cfcc81070d0"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#fn:isLens@458",
+   "id": "public/_v024/minigames/pass/pass-model.js#fn:isLens@483",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "fn",
    "name": "isLens",
-   "start": 458,
-   "end": 458,
+   "start": 483,
+   "end": 483,
    "parent": null,
    "describe": true,
    "sig": "isLens(tier, finish)",
-   "bodyAt": "458:33",
+   "bodyAt": "483:33",
    "decl": "const",
-   "docStart": 457,
+   "docStart": 482,
    "doc": "* 稀有的光栅卡是两张图叠印在一起，不再分前后层。",
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:print@463",
-    "public/_v024/minigames/pass/pass-model.js#fn:passArt@553"
+    "public/_v024/minigames/pass/pass-model.js#fn:print@488",
+    "public/_v024/minigames/pass/pass-model.js#fn:passArt@581"
    ],
    "hash": "7ee9f530d17f"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#fn:depthOf@460",
+   "id": "public/_v024/minigames/pass/pass-model.js#fn:depthOf@485",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "fn",
    "name": "depthOf",
-   "start": 460,
-   "end": 460,
+   "start": 485,
+   "end": 485,
    "parent": null,
    "describe": true,
    "sig": "depthOf(tier, finish)",
-   "bodyAt": "460:35",
+   "bodyAt": "485:35",
    "decl": "const",
-   "docStart": 459,
+   "docStart": 484,
    "doc": "* 画面最前和最后之间的高低差：立体卡最高，史诗以上次之，其余稀有卡只有一点；普通卡和默认款式是平的，大隐藏的默认款式也有立体感。",
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:print@463"
+    "public/_v024/minigames/pass/pass-model.js#fn:print@488"
    ],
    "hash": "71cc4683fb36"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#fn:print@463",
+   "id": "public/_v024/minigames/pass/pass-model.js#fn:print@488",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "fn",
    "name": "print",
-   "start": 463,
-   "end": 512,
+   "start": 488,
+   "end": 540,
    "parent": null,
    "describe": true,
    "sig": "print(parent, shape, art, rear = false)",
-   "bodyAt": "463:49",
-   "docStart": 462,
+   "bodyAt": "488:49",
+   "docStart": 487,
    "doc": "* 把一面印刷贴到通行证外形上；rear 为真时朝背面。返回材质，检视时要改它的 time。",
    "calls": [
-    "public/_v024/minigames/pass/pass-model.js#fn:isLens@458",
-    "public/_v024/minigames/pass/pass-model.js#fn:extra@476",
+    "public/_v024/minigames/pass/pass-model.js#fn:isLens@483",
+    "public/_v024/minigames/pass/pass-model.js#fn:extra@501",
     "public/_v024/minigames/pass/pass-model.js#fn:textureOf@13",
-    "public/_v024/minigames/pass/pass-model.js#fn:depthOf@460",
+    "public/_v024/minigames/pass/pass-model.js#fn:depthOf@485",
     "public/_v024/minigames/pass/pass-traits.js#fn:marksOf@145",
     "public/_v024/minigames/pass/pass-model.js#fn:add@19"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:makePass@566"
+    "public/_v024/minigames/pass/pass-model.js#fn:makePass@599"
    ],
-   "hash": "307db605babe"
+   "hash": "18446d3036de"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#fn:extra@476",
+   "id": "public/_v024/minigames/pass/pass-model.js#fn:extra@501",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "fn",
    "name": "extra",
-   "start": 476,
-   "end": 476,
-   "parent": "public/_v024/minigames/pass/pass-model.js#fn:print@463",
+   "start": 501,
+   "end": 501,
+   "parent": "public/_v024/minigames/pass/pass-model.js#fn:print@488",
    "describe": true,
    "sig": "extra(canvas)",
-   "bodyAt": "476:29",
+   "bodyAt": "501:29",
    "decl": "const",
    "calls": [
     "public/_v024/minigames/pass/pass-model.js#fn:textureOf@13"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:print@463"
+    "public/_v024/minigames/pass/pass-model.js#fn:print@488"
    ],
    "hash": "eb89d1be0115"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@515",
+   "id": "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@543",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "fn",
    "name": "makeStrap",
-   "start": 515,
-   "end": 550,
+   "start": 543,
+   "end": 578,
    "parent": null,
    "describe": true,
    "sig": "makeStrap(parent, wear)",
-   "bodyAt": "515:33",
-   "docStart": 514,
+   "bodyAt": "543:33",
+   "docStart": 542,
    "doc": "* 挂带、扣环和布标，跟着通行证一起抽出来。织带前后两层夹着卡顶的横梁下来，在长孔里兜个弯接上。wear 越高，织带越灰。",
    "calls": [
     "public/_v024/minigames/pass/pass-model.js#fn:pivot@26",
     "public/_v024/minigames/pass/pass-model.js#fn:add@19",
-    "public/_v024/minigames/pass/pass-model.js#fn:point@518",
+    "public/_v024/minigames/pass/pass-model.js#fn:point@546",
     "public/_v024/minigames/pass/pass-model.js#fn:block@33",
-    "public/_v024/minigames/pass/pass-model.js#fn:textile@525",
+    "public/_v024/minigames/pass/pass-model.js#fn:textile@553",
     "public/_v024/minigames/pass/box-art.js#fn:strapArt@588",
     "public/_v024/minigames/pass/box-art.js#fn:labelArt@610"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:makePass@566"
+    "public/_v024/minigames/pass/pass-model.js#fn:makePass@599"
    ],
    "hash": "df3f0397b5c8"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#fn:point@518",
+   "id": "public/_v024/minigames/pass/pass-model.js#fn:point@546",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "fn",
    "name": "point",
-   "start": 518,
-   "end": 518,
-   "parent": "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@515",
+   "start": 546,
+   "end": 546,
+   "parent": "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@543",
    "describe": true,
    "sig": "point([x, y])",
-   "bodyAt": "518:28",
+   "bodyAt": "546:28",
    "decl": "const",
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@515"
+    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@543"
    ],
    "hash": "7ef27fcde987"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#fn:textile@525",
+   "id": "public/_v024/minigames/pass/pass-model.js#fn:textile@553",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "fn",
    "name": "textile",
-   "start": 525,
-   "end": 529,
-   "parent": "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@515",
+   "start": 553,
+   "end": 557,
+   "parent": "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@543",
    "describe": true,
    "sig": "textile(canvas)",
-   "bodyAt": "525:30",
+   "bodyAt": "553:30",
    "decl": "const",
    "calls": [
     "public/_v024/minigames/pass/pass-model.js#fn:textureOf@13"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@515"
+    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@543"
    ],
    "hash": "846f60e65e1b"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#fn:passArt@553",
+   "id": "public/_v024/minigames/pass/pass-model.js#fn:passArt@581",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "fn",
    "name": "passArt",
-   "start": 553,
-   "end": 563,
+   "start": 581,
+   "end": 596,
    "parent": null,
    "describe": true,
    "sig": "async passArt(card)",
    "async": true,
    "exported": true,
-   "bodyAt": "553:36",
-   "docStart": 552,
+   "bodyAt": "581:36",
+   "docStart": 580,
    "doc": "* 备好通行证两面的贴图。card: { rarity, stars, prism, finish, name, title, sub, image, fallback, cutout, pair, serial, wear, seed }，title 是印在卡背上的英文名，finish 不给就是素面，wear 不给就是全新的。",
    "calls": [
-    "public/_v024/minigames/pass/box-art.js#fn:passFront@752",
     "public/_v024/minigames/pass/pass-traits.js#fn:colorOf@18",
+    "public/_v024/minigames/pass/box-art.js#fn:passFront@932",
     "public/_v024/minigames/pass/box-art.js#fn:passRear@623",
     "public/_v024/minigames/pass/pass-traits.js#fn:rankOf@21",
-    "public/_v024/minigames/pass/pass-model.js#fn:isLens@458",
-    "public/_v024/minigames/pass/box-art.js#fn:passLayers@699",
-    "public/_v024/minigames/pass/box-art.js#fn:passPair@680",
+    "public/_v024/minigames/pass/pass-model.js#fn:isLens@483",
+    "public/_v024/minigames/pass/box-art.js#fn:passLayers@873",
+    "public/_v024/minigames/pass/box-art.js#fn:passPair@686",
+    "public/_v024/minigames/pass/box-art.js#fn:passWhole@894",
     "public/_v024/minigames/pass/pass-model.js#fn:clamp@7"
    ],
    "calledBy": [
     "public/_v024/minigames/pass/unbox.js#method:Unbox.prepare@403",
     "public/_v024/minigames/pass/unbox.js#fn:createUnbox@664"
    ],
-   "hash": "822b05c0007d"
+   "hash": "465ffe80e95c"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#fn:makePass@566",
+   "id": "public/_v024/minigames/pass/pass-model.js#fn:makePass@599",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "fn",
    "name": "makePass",
-   "start": 566,
-   "end": 577,
+   "start": 599,
+   "end": 610,
    "parent": null,
    "describe": true,
    "sig": "makePass(art)",
    "exported": true,
-   "bodyAt": "566:30",
-   "docStart": 565,
+   "bodyAt": "599:30",
+   "docStart": 598,
    "doc": "* 按 passArt() 的结果搭出通行证。userData 里 faces 是两面的材质，fitting 是挂带。",
    "calls": [
     "public/_v024/minigames/pass/pass-model.js#fn:passShape@55",
     "public/_v024/minigames/pass/pass-model.js#fn:add@19",
-    "public/_v024/minigames/pass/pass-model.js#fn:print@463",
+    "public/_v024/minigames/pass/pass-model.js#fn:print@488",
     "public/_v024/minigames/pass/pass-model.js#fn:pivot@26",
-    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@515"
+    "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@543"
    ],
    "calledBy": [
     "public/_v024/minigames/pass/pass-inspect.js#method:Inspect.constructor@16",
@@ -206531,21 +206749,21 @@
    "hash": "f0d6dfc5f371"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#fn:release@580",
+   "id": "public/_v024/minigames/pass/pass-model.js#fn:release@613",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "fn",
    "name": "release",
-   "start": 580,
-   "end": 589,
+   "start": 613,
+   "end": 622,
    "parent": null,
    "describe": true,
    "sig": "release(group)",
    "exported": true,
-   "bodyAt": "580:31",
-   "docStart": 579,
+   "bodyAt": "613:31",
+   "docStart": 612,
    "doc": "* 移出场景并释放几何、材质和贴图。",
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@720",
+    "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@753",
     "public/_v024/minigames/pass/unbox.js#method:Unbox.clearOld@310",
     "public/_v024/minigames/pass/unbox.js#method:Unbox.present@374",
     "public/_v024/minigames/pass/unbox.js#method:Unbox.show@453",
@@ -206555,305 +206773,305 @@
    "hash": "54d2c084f500"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#cb:group?.traverse(fn) callback@582",
+   "id": "public/_v024/minigames/pass/pass-model.js#cb:group?.traverse(fn) callback@615",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "cb",
    "name": "group?.traverse(fn) callback",
-   "start": 582,
-   "end": 588,
-   "parent": "public/_v024/minigames/pass/pass-model.js#fn:release@580",
+   "start": 615,
+   "end": 621,
+   "parent": "public/_v024/minigames/pass/pass-model.js#fn:release@613",
    "describe": true,
    "sig": "group?.traverse(fn) callback(object)",
-   "bodyAt": "582:30",
+   "bodyAt": "615:30",
    "hash": "002283bc4046"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#fn:nextFrame@594",
+   "id": "public/_v024/minigames/pass/pass-model.js#fn:nextFrame@627",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "fn",
    "name": "nextFrame",
-   "start": 594,
-   "end": 600,
+   "start": 627,
+   "end": 633,
    "parent": null,
    "describe": true,
    "sig": "nextFrame()",
-   "bodyAt": "594:24",
+   "bodyAt": "627:24",
    "decl": "const",
-   "docStart": 593,
+   "docStart": 626,
    "doc": "* 等下一帧；页面在后台时没有下一帧，最多等 100 毫秒。",
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#method:Stage.prime@654"
+    "public/_v024/minigames/pass/pass-model.js#method:Stage.prime@687"
    ],
    "hash": "b80e7b881ef7"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#cb:Promise(fn) callback@594",
+   "id": "public/_v024/minigames/pass/pass-model.js#cb:Promise(fn) callback@627",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "cb",
    "name": "Promise(fn) callback",
-   "start": 594,
-   "end": 600,
-   "parent": "public/_v024/minigames/pass/pass-model.js#fn:nextFrame@594",
+   "start": 627,
+   "end": 633,
+   "parent": "public/_v024/minigames/pass/pass-model.js#fn:nextFrame@627",
    "describe": false,
    "sig": "Promise(fn) callback(resolve)",
-   "bodyAt": "594:49",
-   "via": "public/_v024/minigames/pass/pass-model.js#fn:nextFrame@594",
-   "docStart": 593,
+   "bodyAt": "627:49",
+   "via": "public/_v024/minigames/pass/pass-model.js#fn:nextFrame@627",
+   "docStart": 626,
    "doc": "* 等下一帧；页面在后台时没有下一帧，最多等 100 毫秒。"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#cb:requestAnimationFrame(fn) callback@596",
+   "id": "public/_v024/minigames/pass/pass-model.js#cb:requestAnimationFrame(fn) callback@629",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "cb",
    "name": "requestAnimationFrame(fn) callback",
-   "start": 596,
-   "end": 599,
-   "parent": "public/_v024/minigames/pass/pass-model.js#cb:Promise(fn) callback@594",
+   "start": 629,
+   "end": 632,
+   "parent": "public/_v024/minigames/pass/pass-model.js#cb:Promise(fn) callback@627",
    "describe": true,
    "sig": "requestAnimationFrame(fn) callback()",
-   "bodyAt": "596:30",
+   "bodyAt": "629:30",
    "hash": "f7f7ac68378a"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#class:Stage@603",
+   "id": "public/_v024/minigames/pass/pass-model.js#class:Stage@636",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "class",
    "name": "Stage",
-   "start": 603,
-   "end": 732,
+   "start": 636,
+   "end": 765,
    "parent": null,
    "describe": true,
    "sig": "class Stage",
    "exported": true,
-   "bodyAt": "603:19",
-   "docStart": 602,
+   "bodyAt": "636:19",
+   "docStart": 635,
    "doc": "* 画布、镜头、补间和按需绘制，拆盒、待机盒子和检视共用。子类实现 draw(now)，返回真表示还要继续画。",
    "hash": "7e0e3b2247b1!"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@604",
+   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@637",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "method",
    "name": "Stage.constructor",
-   "start": 604,
-   "end": 633,
-   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@603",
+   "start": 637,
+   "end": 666,
+   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@636",
    "describe": true,
    "sig": "Stage.constructor(stage, lost)",
-   "bodyAt": "604:27",
+   "bodyAt": "637:27",
    "calls": [
     "public/_v024/minigames/pass/pass-model.js#fn:clamp@7"
    ],
    "hash": "963c273df924!"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#cb:canvas.addEventListener('webglcontextlost') callback@615",
+   "id": "public/_v024/minigames/pass/pass-model.js#cb:canvas.addEventListener('webglcontextlost') callback@648",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "cb",
    "name": "canvas.addEventListener('webglcontextlost') callback",
-   "start": 615,
-   "end": 620,
-   "parent": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@604",
+   "start": 648,
+   "end": 653,
+   "parent": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@637",
    "describe": true,
    "sig": "canvas.addEventListener('webglcontextlost') callback(event)",
-   "bodyAt": "615:59",
+   "bodyAt": "648:59",
    "hash": "6f7e1bfbb3fe"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#cb:ResizeObserver(fn) callback@627",
+   "id": "public/_v024/minigames/pass/pass-model.js#cb:ResizeObserver(fn) callback@660",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "cb",
    "name": "ResizeObserver(fn) callback",
-   "start": 627,
-   "end": 627,
-   "parent": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@604",
+   "start": 660,
+   "end": 660,
+   "parent": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@637",
    "describe": false,
    "sig": "ResizeObserver(fn) callback()",
-   "bodyAt": "627:45"
+   "bodyAt": "660:45"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#fn:stage.onpointerdown@630",
+   "id": "public/_v024/minigames/pass/pass-model.js#fn:stage.onpointerdown@663",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "fn",
    "name": "stage.onpointerdown",
-   "start": 630,
-   "end": 630,
-   "parent": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@604",
+   "start": 663,
+   "end": 663,
+   "parent": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@637",
    "describe": true,
    "sig": "stage.onpointerdown(event)",
-   "bodyAt": "630:37",
+   "bodyAt": "663:37",
    "assigned": true,
    "hash": "ae876594334f!"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#fn:stage.onpointermove@631",
+   "id": "public/_v024/minigames/pass/pass-model.js#fn:stage.onpointermove@664",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "fn",
    "name": "stage.onpointermove",
-   "start": 631,
-   "end": 631,
-   "parent": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@604",
+   "start": 664,
+   "end": 664,
+   "parent": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@637",
    "describe": true,
    "sig": "stage.onpointermove(event)",
-   "bodyAt": "631:37",
+   "bodyAt": "664:37",
    "assigned": true,
    "hash": "41128701d6e2!"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#fn:stage.onlostpointercapture@632",
+   "id": "public/_v024/minigames/pass/pass-model.js#fn:stage.onlostpointercapture@665",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "fn",
    "name": "stage.onlostpointercapture",
-   "start": 632,
-   "end": 632,
-   "parent": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@604",
+   "start": 665,
+   "end": 665,
+   "parent": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@637",
    "describe": true,
    "sig": "stage.onlostpointercapture(event)",
-   "bodyAt": "632:88",
+   "bodyAt": "665:88",
    "assigned": true,
    "hash": "025fd4228424!"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.resize@635",
+   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.resize@668",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "method",
    "name": "Stage.resize",
-   "start": 635,
-   "end": 642,
-   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@603",
+   "start": 668,
+   "end": 675,
+   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@636",
    "describe": true,
    "sig": "Stage.resize()",
-   "bodyAt": "635:11",
+   "bodyAt": "668:11",
    "hash": "e96d63b2fe93!"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.fit@645",
+   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.fit@678",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "method",
    "name": "Stage.fit",
-   "start": 645,
-   "end": 648,
-   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@603",
+   "start": 678,
+   "end": 681,
+   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@636",
    "describe": true,
    "sig": "Stage.fit(width, height)",
-   "bodyAt": "645:21",
-   "docStart": 644,
+   "bodyAt": "678:21",
+   "docStart": 677,
    "doc": "* 镜头退到多远才能完整看到 width × height 的范围。",
    "hash": "e5d684c4f8b5!"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.prime@654",
+   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.prime@687",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "method",
    "name": "Stage.prime",
-   "start": 654,
-   "end": 679,
-   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@603",
+   "start": 687,
+   "end": 712,
+   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@636",
    "describe": true,
    "sig": "async Stage.prime()",
    "async": true,
-   "bodyAt": "654:16",
-   "docStart": 650,
+   "bodyAt": "687:16",
+   "docStart": 683,
    "doc": "* * 着色器在后台编译好，贴图一帧传一张，再空画一遍，之后动起来就不会卡；都好了返回真，期间关掉了返回假。 * 不支持后台编译的浏览器会在空画时卡一下，那时画面还没露出来。",
    "calls": [
-    "public/_v024/minigames/pass/pass-model.js#fn:nextFrame@594"
+    "public/_v024/minigames/pass/pass-model.js#fn:nextFrame@627"
    ],
    "hash": "5a9f1d958502!"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#cb:scene.traverse(fn) callback@662",
+   "id": "public/_v024/minigames/pass/pass-model.js#cb:scene.traverse(fn) callback@695",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "cb",
    "name": "scene.traverse(fn) callback",
-   "start": 662,
-   "end": 665,
-   "parent": "public/_v024/minigames/pass/pass-model.js#method:Stage.prime@654",
+   "start": 695,
+   "end": 698,
+   "parent": "public/_v024/minigames/pass/pass-model.js#method:Stage.prime@687",
    "describe": true,
    "sig": "scene.traverse(fn) callback({ material })",
-   "bodyAt": "662:39",
+   "bodyAt": "695:39",
    "hash": "8ea030742cee"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.request@681",
+   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.request@714",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "method",
    "name": "Stage.request",
-   "start": 681,
-   "end": 683,
-   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@603",
+   "start": 714,
+   "end": 716,
+   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@636",
    "describe": true,
    "sig": "Stage.request()",
-   "bodyAt": "681:12",
+   "bodyAt": "714:12",
    "hash": "d9a015dc39ba!"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.animate@685",
+   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.animate@718",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "method",
    "name": "Stage.animate",
-   "start": 685,
-   "end": 692,
-   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@603",
+   "start": 718,
+   "end": 725,
+   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@636",
    "describe": true,
    "sig": "Stage.animate(ms, update)",
-   "bodyAt": "685:22",
+   "bodyAt": "718:22",
    "hash": "17692667c5e4!"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#cb:Promise(fn) callback@688",
+   "id": "public/_v024/minigames/pass/pass-model.js#cb:Promise(fn) callback@721",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "cb",
    "name": "Promise(fn) callback",
-   "start": 688,
-   "end": 691,
-   "parent": "public/_v024/minigames/pass/pass-model.js#method:Stage.animate@685",
+   "start": 721,
+   "end": 724,
+   "parent": "public/_v024/minigames/pass/pass-model.js#method:Stage.animate@718",
    "describe": true,
    "sig": "Promise(fn) callback(resolve)",
-   "bodyAt": "688:36",
+   "bodyAt": "721:36",
    "hash": "e77bae2535e2"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.stop@694",
+   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.stop@727",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "method",
    "name": "Stage.stop",
-   "start": 694,
-   "end": 698,
-   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@603",
+   "start": 727,
+   "end": 731,
+   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@636",
    "describe": true,
    "sig": "Stage.stop()",
-   "bodyAt": "694:9",
+   "bodyAt": "727:9",
    "hash": "1a4f9b9d5160!"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.render@700",
+   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.render@733",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "method",
    "name": "Stage.render",
-   "start": 700,
-   "end": 718,
-   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@603",
+   "start": 733,
+   "end": 751,
+   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@636",
    "describe": true,
    "sig": "Stage.render(now)",
-   "bodyAt": "700:14",
+   "bodyAt": "733:14",
    "calls": [
     "public/_v024/minigames/pass/pass-model.js#fn:clamp@7"
    ],
    "hash": "9b238d954c2c!"
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@720",
+   "id": "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@753",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "method",
    "name": "Stage.dispose",
-   "start": 720,
-   "end": 731,
-   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@603",
+   "start": 753,
+   "end": 764,
+   "parent": "public/_v024/minigames/pass/pass-model.js#class:Stage@636",
    "describe": true,
    "sig": "Stage.dispose()",
-   "bodyAt": "720:12",
+   "bodyAt": "753:12",
    "calls": [
-    "public/_v024/minigames/pass/pass-model.js#fn:release@580"
+    "public/_v024/minigames/pass/pass-model.js#fn:release@613"
    ],
    "hash": "0558735bf830!"
   },
@@ -206868,12 +207086,12 @@
    "describe": false
   },
   {
-   "id": "public/_v024/minigames/pass/pass-model.js#comment:---------- 舞台 ----------@591",
+   "id": "public/_v024/minigames/pass/pass-model.js#comment:---------- 舞台 ----------@624",
    "file": "public/_v024/minigames/pass/pass-model.js",
    "kind": "comment",
    "name": "---------- 舞台 ----------",
-   "start": 591,
-   "end": 591,
+   "start": 624,
+   "end": 624,
    "parent": null,
    "describe": false
   },
@@ -207070,7 +207288,7 @@
    ],
    "calledBy": [
     "public/_v024/minigames/pass/card-viewer.js#fn:openCardViewer@79",
-    "public/_v024/minigames/pass/pass-model.js#fn:passArt@553",
+    "public/_v024/minigames/pass/pass-model.js#fn:passArt@581",
     "public/_v024/minigames/pass/reveal.js#fn:build@250",
     "public/_v024/minigames/pass/showcase.js#fn:load@35"
    ],
@@ -207121,7 +207339,7 @@
     "public/_v024/minigames/pass/app.js#fn:bestInstanceFor@526",
     "public/_v024/minigames/pass/app.js#fn:renderInventoryView@900",
     "public/_v024/minigames/pass/app.js#fn:openShowcasePicker@992",
-    "public/_v024/minigames/pass/pass-model.js#fn:passArt@553",
+    "public/_v024/minigames/pass/pass-model.js#fn:passArt@581",
     "public/_v024/minigames/pass/reveal.js#fn:buzz@22",
     "public/_v024/minigames/pass/reveal.js#fn:dealAll@164",
     "public/_v024/minigames/pass/reveal.js#fn:open@202",
@@ -207483,7 +207701,7 @@
     "public/_v024/minigames/pass/pass-traits.js#fn:stroke@132"
    ],
    "calledBy": [
-    "public/_v024/minigames/pass/pass-model.js#fn:print@463"
+    "public/_v024/minigames/pass/pass-model.js#fn:print@488"
    ],
    "hash": "2310a6257d14"
   },
@@ -207548,10 +207766,10 @@
    "describe": false
   },
   {
-   "id": "public/_v024/minigames/pass/profile-edit.js#import:./avatar.js?v=20261229-68@6",
+   "id": "public/_v024/minigames/pass/profile-edit.js#import:./avatar.js?v=20261229-74@6",
    "file": "public/_v024/minigames/pass/profile-edit.js",
    "kind": "import",
-   "name": "./avatar.js?v=20261229-68",
+   "name": "./avatar.js?v=20261229-74",
    "start": 6,
    "end": 6,
    "parent": null,
@@ -209509,10 +209727,10 @@
    "decls": 1
   },
   {
-   "id": "public/_v024/minigames/pass/reveal.js#import:./box-art.js?v=20261229-68@3",
+   "id": "public/_v024/minigames/pass/reveal.js#import:./box-art.js?v=20261229-74@3",
    "file": "public/_v024/minigames/pass/reveal.js",
    "kind": "import",
-   "name": "./box-art.js?v=20261229-68",
+   "name": "./box-art.js?v=20261229-74",
    "start": 3,
    "end": 3,
    "parent": null,
@@ -209535,10 +209753,10 @@
    "doc": "开卡演出。玩家只需要撕一次封条，之后自动播放：单抽拆一盒亮出通行证； 十连和百连拆整盒，一张张翻开，点一下看下一张，全部看完或点「跳过」才摊开整面卡墙。3D 盒子在 unbox.js；只做展示，结果由服务端决定。"
   },
   {
-   "id": "public/_v024/minigames/pass/reveal.js#import:./motion.js?v=20261229-68@4",
+   "id": "public/_v024/minigames/pass/reveal.js#import:./motion.js?v=20261229-74@4",
    "file": "public/_v024/minigames/pass/reveal.js",
    "kind": "import",
-   "name": "./motion.js?v=20261229-68",
+   "name": "./motion.js?v=20261229-74",
    "start": 4,
    "end": 4,
    "parent": null,
@@ -209551,10 +209769,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/reveal.js#import:./foley.js?v=20261229-68@5",
+   "id": "public/_v024/minigames/pass/reveal.js#import:./foley.js?v=20261229-74@5",
    "file": "public/_v024/minigames/pass/reveal.js",
    "kind": "import",
-   "name": "./foley.js?v=20261229-68",
+   "name": "./foley.js?v=20261229-74",
    "start": 5,
    "end": 5,
    "parent": null,
@@ -209567,10 +209785,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/reveal.js#import:./pass-traits.js?v=20261229-68@6",
+   "id": "public/_v024/minigames/pass/reveal.js#import:./pass-traits.js?v=20261229-74@6",
    "file": "public/_v024/minigames/pass/reveal.js",
    "kind": "import",
-   "name": "./pass-traits.js?v=20261229-68",
+   "name": "./pass-traits.js?v=20261229-74",
    "start": 6,
    "end": 6,
    "parent": null,
@@ -209645,7 +209863,7 @@
     "public/_v024/minigames/pass/reveal.js#fn:preloadReveal@18",
     "public/_v024/minigames/pass/reveal.js#fn:build@250"
    ],
-   "hash": "e4a42f923dea"
+   "hash": "ff66b71d9f78"
   },
   {
    "id": "public/_v024/minigames/pass/reveal.js#fn:preloadReveal@18",
@@ -209715,7 +209933,7 @@
    "docStart": 26,
    "doc": "* 搭好全屏外壳。next / skip 由具体演法填。",
    "calls": [
-    "public/_v024/minigames/pass/box-art.js#fn:raysUrl@766",
+    "public/_v024/minigames/pass/box-art.js#fn:raysUrl@947",
     "public/_v024/minigames/pass/reveal.js#fn:find@44",
     "public/_v024/minigames/pass/reveal.js#fn:showSound@66"
    ],
@@ -210850,10 +211068,10 @@
    "describe": false
   },
   {
-   "id": "public/_v024/minigames/pass/share-card.js#import:./copy.js?v=20261229-68@3",
+   "id": "public/_v024/minigames/pass/share-card.js#import:./copy.js?v=20261229-74@3",
    "file": "public/_v024/minigames/pass/share-card.js",
    "kind": "import",
-   "name": "./copy.js?v=20261229-68",
+   "name": "./copy.js?v=20261229-74",
    "start": 3,
    "end": 3,
    "parent": null,
@@ -211098,7 +211316,7 @@
    "end": 36,
    "parent": null,
    "describe": true,
-   "hash": "d3b633cca83e"
+   "hash": "f7b265e9d271"
   },
   {
    "id": "public/_v024/minigames/pass/showcase.css#atrule:@font-face@2",
@@ -211574,10 +211792,10 @@
    "text": "缘缘庄通行证 · 展示"
   },
   {
-   "id": "public/_v024/minigames/pass/showcase.html#head:link[rel=icon] ./favicon.svg?v=20261229-68@9",
+   "id": "public/_v024/minigames/pass/showcase.html#head:link[rel=icon] ./favicon.svg?v=20261229-74@9",
    "file": "public/_v024/minigames/pass/showcase.html",
    "kind": "head",
-   "name": "link[rel=icon] ./favicon.svg?v=20261229-68",
+   "name": "link[rel=icon] ./favicon.svg?v=20261229-74",
    "start": 9,
    "end": 9,
    "parent": null,
@@ -211585,10 +211803,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/showcase.html#head:link[rel=stylesheet] ./showcase.css?v=20261229-68@10",
+   "id": "public/_v024/minigames/pass/showcase.html#head:link[rel=stylesheet] ./showcase.css?v=20261229-74@10",
    "file": "public/_v024/minigames/pass/showcase.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] ./showcase.css?v=20261229-68",
+   "name": "link[rel=stylesheet] ./showcase.css?v=20261229-74",
    "start": 10,
    "end": 10,
    "parent": null,
@@ -211596,10 +211814,10 @@
    "tag": "link"
   },
   {
-   "id": "public/_v024/minigames/pass/showcase.html#head:link[rel=stylesheet] ./card-viewer.css?v=20261229-68@11",
+   "id": "public/_v024/minigames/pass/showcase.html#head:link[rel=stylesheet] ./card-viewer.css?v=20261229-74@11",
    "file": "public/_v024/minigames/pass/showcase.html",
    "kind": "head",
-   "name": "link[rel=stylesheet] ./card-viewer.css?v=20261229-68",
+   "name": "link[rel=stylesheet] ./card-viewer.css?v=20261229-74",
    "start": 11,
    "end": 11,
    "parent": null,
@@ -211640,7 +211858,7 @@
    "classes": [
     "showcase-shell"
    ],
-   "hash": "fe69eb9f9549"
+   "hash": "5a101b7a2771"
   },
   {
    "id": "public/_v024/minigames/pass/showcase.html#block:header.showcase-brand@15",
@@ -211655,7 +211873,7 @@
    "classes": [
     "showcase-brand"
    ],
-   "hash": "f9d63d351aaa"
+   "hash": "0aa9067e85d7"
   },
   {
    "id": "public/_v024/minigames/pass/showcase.html#block:section#showcaseContent.showcase-content@19",
@@ -211674,10 +211892,10 @@
    "hash": "fb158936d51d"
   },
   {
-   "id": "public/_v024/minigames/pass/showcase.html#script:script ./showcase.js?v=20261229-68 [type=module]@23",
+   "id": "public/_v024/minigames/pass/showcase.html#script:script ./showcase.js?v=20261229-74 [type=module]@23",
    "file": "public/_v024/minigames/pass/showcase.html",
    "kind": "script",
-   "name": "script ./showcase.js?v=20261229-68 [type=module]",
+   "name": "script ./showcase.js?v=20261229-74 [type=module]",
    "start": 23,
    "end": 23,
    "parent": null,
@@ -211705,10 +211923,10 @@
    "describe": false
   },
   {
-   "id": "public/_v024/minigames/pass/showcase.js#import:./card-viewer.js?v=20261229-68@1",
+   "id": "public/_v024/minigames/pass/showcase.js#import:./card-viewer.js?v=20261229-74@1",
    "file": "public/_v024/minigames/pass/showcase.js",
    "kind": "import",
-   "name": "./card-viewer.js?v=20261229-68",
+   "name": "./card-viewer.js?v=20261229-74",
    "start": 1,
    "end": 1,
    "parent": null,
@@ -211725,10 +211943,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/showcase.js#import:./pass-traits.js?v=20261229-68@2",
+   "id": "public/_v024/minigames/pass/showcase.js#import:./pass-traits.js?v=20261229-74@2",
    "file": "public/_v024/minigames/pass/showcase.js",
    "kind": "import",
-   "name": "./pass-traits.js?v=20261229-68",
+   "name": "./pass-traits.js?v=20261229-74",
    "start": 2,
    "end": 2,
    "parent": null,
@@ -211765,10 +211983,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/showcase.js#import:./avatar.js?v=20261229-68@3",
+   "id": "public/_v024/minigames/pass/showcase.js#import:./avatar.js?v=20261229-74@3",
    "file": "public/_v024/minigames/pass/showcase.js",
    "kind": "import",
-   "name": "./avatar.js?v=20261229-68",
+   "name": "./avatar.js?v=20261229-74",
    "start": 3,
    "end": 3,
    "parent": null,
@@ -211781,10 +211999,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/showcase.js#import:./copy.js?v=20261229-68@4",
+   "id": "public/_v024/minigames/pass/showcase.js#import:./copy.js?v=20261229-74@4",
    "file": "public/_v024/minigames/pass/showcase.js",
    "kind": "import",
-   "name": "./copy.js?v=20261229-68",
+   "name": "./copy.js?v=20261229-74",
    "start": 4,
    "end": 4,
    "parent": null,
@@ -216164,7 +216382,7 @@
    "end": 46,
    "parent": null,
    "describe": true,
-   "hash": "25ed13a17392"
+   "hash": "b5d1deda4582"
   },
   {
    "id": "public/_v024/minigames/pass/ui.css#section:品牌印章与缘元@48",
@@ -220418,10 +220636,10 @@
    "doc": "3D 盒子：撕开盒顶的易撕条就自动开盖出卡，十连和百连拆整盒，再一张张落下来翻开；抽卡页的待机盒子也用同一个模型。 只负责画面和手势，结果由服务端决定；需要 WebGL2，不支持时抛错，由调用方换成平面版。"
   },
   {
-   "id": "public/_v024/minigames/pass/unbox.js#import:./box-art.js?v=20261229-68@4",
+   "id": "public/_v024/minigames/pass/unbox.js#import:./box-art.js?v=20261229-74@4",
    "file": "public/_v024/minigames/pass/unbox.js",
    "kind": "import",
-   "name": "./box-art.js?v=20261229-68",
+   "name": "./box-art.js?v=20261229-74",
    "start": 4,
    "end": 4,
    "parent": null,
@@ -220486,10 +220704,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/unbox.js#import:./pass-model.js?v=20261229-68@5",
+   "id": "public/_v024/minigames/pass/unbox.js#import:./pass-model.js?v=20261229-74@5",
    "file": "public/_v024/minigames/pass/unbox.js",
    "kind": "import",
-   "name": "./pass-model.js?v=20261229-68",
+   "name": "./pass-model.js?v=20261229-74",
    "start": 5,
    "end": 5,
    "parent": null,
@@ -220538,10 +220756,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/unbox.js#import:./pass-glow.js?v=20261229-68@6",
+   "id": "public/_v024/minigames/pass/unbox.js#import:./pass-glow.js?v=20261229-74@6",
    "file": "public/_v024/minigames/pass/unbox.js",
    "kind": "import",
-   "name": "./pass-glow.js?v=20261229-68",
+   "name": "./pass-glow.js?v=20261229-74",
    "start": 6,
    "end": 6,
    "parent": null,
@@ -220554,10 +220772,10 @@
    ]
   },
   {
-   "id": "public/_v024/minigames/pass/unbox.js#import:./foley.js?v=20261229-68@7",
+   "id": "public/_v024/minigames/pass/unbox.js#import:./foley.js?v=20261229-74@7",
    "file": "public/_v024/minigames/pass/unbox.js",
    "kind": "import",
-   "name": "./foley.js?v=20261229-68",
+   "name": "./foley.js?v=20261229-74",
    "start": 7,
    "end": 7,
    "parent": null,
@@ -221007,8 +221225,8 @@
    "docStart": 275,
    "doc": "* 换上一张通行证和它的背景光，光先压暗，翻到正面再亮。",
    "calls": [
-    "public/_v024/minigames/pass/pass-model.js#fn:makePass@566",
-    "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@96"
+    "public/_v024/minigames/pass/pass-model.js#fn:makePass@599",
+    "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@101"
    ],
    "hash": "8dac0e270151!"
   },
@@ -221056,8 +221274,8 @@
    "docStart": 301,
    "doc": "* 趁玩家还没撕开，先搭好第一张并在后台编译着色器，出卡时不会卡一下。lamp 一直留着，着色器才不会被回收。",
    "calls": [
-    "public/_v024/minigames/pass/pass-model.js#fn:makePass@566",
-    "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@96"
+    "public/_v024/minigames/pass/pass-model.js#fn:makePass@599",
+    "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@101"
    ],
    "hash": "8b5dd714fac1!"
   },
@@ -221075,7 +221293,7 @@
    "docStart": 309,
    "doc": "* 收走上一张。",
    "calls": [
-    "public/_v024/minigames/pass/pass-model.js#fn:release@580"
+    "public/_v024/minigames/pass/pass-model.js#fn:release@613"
    ],
    "hash": "8f7d7bc5b3aa!"
   },
@@ -221210,7 +221428,7 @@
    "calls": [
     "public/_v024/minigames/pass/pass-model.js#fn:ease@8",
     "public/_v024/minigames/pass/unbox.js#fn:part@16",
-    "public/_v024/minigames/pass/pass-model.js#fn:release@580",
+    "public/_v024/minigames/pass/pass-model.js#fn:release@613",
     "public/_v024/minigames/pass/unbox.js#fn:spring@11"
    ],
    "hash": "dd4178538510!"
@@ -221255,7 +221473,7 @@
    "docStart": 402,
    "doc": "* 提前备好一张卡的贴图，交给 present / deal。连抽时卡背不印名字，翻开才知道是谁。",
    "calls": [
-    "public/_v024/minigames/pass/pass-model.js#fn:passArt@553"
+    "public/_v024/minigames/pass/pass-model.js#fn:passArt@581"
    ],
    "hash": "8641b11187b1!"
   },
@@ -221348,7 +221566,7 @@
    "docStart": 452,
    "doc": "* 跳过时直接展示通行证正面。",
    "calls": [
-    "public/_v024/minigames/pass/pass-model.js#fn:release@580",
+    "public/_v024/minigames/pass/pass-model.js#fn:release@613",
     "public/_v024/minigames/pass/pass-model.js#fn:ease@8"
    ],
    "hash": "f74f68ce940a!"
@@ -221542,7 +221760,7 @@
    "sig": "Unbox.dispose()",
    "bodyAt": "653:12",
    "calls": [
-    "public/_v024/minigames/pass/pass-model.js#fn:release@580"
+    "public/_v024/minigames/pass/pass-model.js#fn:release@613"
    ],
    "hash": "1dbaea4f980c!"
   },
@@ -221562,7 +221780,7 @@
    "docStart": 663,
    "doc": "* 建好拆盒舞台。kind 为 pack 时要给 card，会一并备好通行证两面的贴图；stage 需要已经在页面上。",
    "calls": [
-    "public/_v024/minigames/pass/pass-model.js#fn:passArt@553",
+    "public/_v024/minigames/pass/pass-model.js#fn:passArt@581",
     "public/_v024/minigames/pass/unbox.js#class:Unbox@257"
    ],
    "hash": "9e9e92ee2470!"
@@ -221643,7 +221861,7 @@
    "bodyAt": "689:23",
    "decl": "const",
    "calls": [
-    "public/_v024/minigames/pass/pass-model.js#fn:release@580",
+    "public/_v024/minigames/pass/pass-model.js#fn:release@613",
     "public/_v024/minigames/pass/unbox.js#fn:makeBox@150"
    ],
    "calledBy": [
@@ -241904,7 +242122,7 @@
    },
    {
     "file": "public/_v024/minigames/pass/app.js",
-    "source": "./card-viewer.js?v=20261229-68",
+    "source": "./card-viewer.js?v=20261229-74",
     "specifiers": [
      {
       "local": "closeCardViewer",
@@ -241924,12 +242142,12 @@
      }
     ],
     "line": 1,
-    "unit": "public/_v024/minigames/pass/app.js#import:./card-viewer.js?v=20261229-68@1",
+    "unit": "public/_v024/minigames/pass/app.js#import:./card-viewer.js?v=20261229-74@1",
     "target": "public/_v024/minigames/pass/card-viewer.js"
    },
    {
     "file": "public/_v024/minigames/pass/app.js",
-    "source": "./market.js?v=20261229-68",
+    "source": "./market.js?v=20261229-74",
     "specifiers": [
      {
       "local": "createMarketView",
@@ -241937,12 +242155,12 @@
      }
     ],
     "line": 2,
-    "unit": "public/_v024/minigames/pass/app.js#import:./market.js?v=20261229-68@2",
+    "unit": "public/_v024/minigames/pass/app.js#import:./market.js?v=20261229-74@2",
     "target": "public/_v024/minigames/pass/market.js"
    },
    {
     "file": "public/_v024/minigames/pass/app.js",
-    "source": "./home.js?v=20261229-68",
+    "source": "./home.js?v=20261229-74",
     "specifiers": [
      {
       "local": "createHomeView",
@@ -241950,12 +242168,12 @@
      }
     ],
     "line": 3,
-    "unit": "public/_v024/minigames/pass/app.js#import:./home.js?v=20261229-68@3",
+    "unit": "public/_v024/minigames/pass/app.js#import:./home.js?v=20261229-74@3",
     "target": "public/_v024/minigames/pass/home.js"
    },
    {
     "file": "public/_v024/minigames/pass/app.js",
-    "source": "./box-art.js?v=20261229-68",
+    "source": "./box-art.js?v=20261229-74",
     "specifiers": [
      {
       "local": "coatOf",
@@ -241963,12 +242181,12 @@
      }
     ],
     "line": 4,
-    "unit": "public/_v024/minigames/pass/app.js#import:./box-art.js?v=20261229-68@4",
+    "unit": "public/_v024/minigames/pass/app.js#import:./box-art.js?v=20261229-74@4",
     "target": "public/_v024/minigames/pass/box-art.js"
    },
    {
     "file": "public/_v024/minigames/pass/app.js",
-    "source": "./draw-stage.js?v=20261229-68",
+    "source": "./draw-stage.js?v=20261229-74",
     "specifiers": [
      {
       "local": "createDrawStage",
@@ -241976,12 +242194,12 @@
      }
     ],
     "line": 5,
-    "unit": "public/_v024/minigames/pass/app.js#import:./draw-stage.js?v=20261229-68@5",
+    "unit": "public/_v024/minigames/pass/app.js#import:./draw-stage.js?v=20261229-74@5",
     "target": "public/_v024/minigames/pass/draw-stage.js"
    },
    {
     "file": "public/_v024/minigames/pass/app.js",
-    "source": "./reveal.js?v=20261229-68",
+    "source": "./reveal.js?v=20261229-74",
     "specifiers": [
      {
       "local": "playReveal",
@@ -241993,12 +242211,12 @@
      }
     ],
     "line": 6,
-    "unit": "public/_v024/minigames/pass/app.js#import:./reveal.js?v=20261229-68@6",
+    "unit": "public/_v024/minigames/pass/app.js#import:./reveal.js?v=20261229-74@6",
     "target": "public/_v024/minigames/pass/reveal.js"
    },
    {
     "file": "public/_v024/minigames/pass/app.js",
-    "source": "./update.js?v=20261229-68",
+    "source": "./update.js?v=20261229-74",
     "specifiers": [
      {
       "local": "createUpdater",
@@ -242006,12 +242224,12 @@
      }
     ],
     "line": 7,
-    "unit": "public/_v024/minigames/pass/app.js#import:./update.js?v=20261229-68@7",
+    "unit": "public/_v024/minigames/pass/app.js#import:./update.js?v=20261229-74@7",
     "target": "public/_v024/minigames/pass/update.js"
    },
    {
     "file": "public/_v024/minigames/pass/app.js",
-    "source": "./avatar.js?v=20261229-68",
+    "source": "./avatar.js?v=20261229-74",
     "specifiers": [
      {
       "local": "avatarElement",
@@ -242019,12 +242237,12 @@
      }
     ],
     "line": 8,
-    "unit": "public/_v024/minigames/pass/app.js#import:./avatar.js?v=20261229-68@8",
+    "unit": "public/_v024/minigames/pass/app.js#import:./avatar.js?v=20261229-74@8",
     "target": "public/_v024/minigames/pass/avatar.js"
    },
    {
     "file": "public/_v024/minigames/pass/app.js",
-    "source": "./profile-edit.js?v=20261229-68",
+    "source": "./profile-edit.js?v=20261229-74",
     "specifiers": [
      {
       "local": "openProfileEditor",
@@ -242032,12 +242250,12 @@
      }
     ],
     "line": 9,
-    "unit": "public/_v024/minigames/pass/app.js#import:./profile-edit.js?v=20261229-68@9",
+    "unit": "public/_v024/minigames/pass/app.js#import:./profile-edit.js?v=20261229-74@9",
     "target": "public/_v024/minigames/pass/profile-edit.js"
    },
    {
     "file": "public/_v024/minigames/pass/app.js",
-    "source": "./copy.js?v=20261229-68",
+    "source": "./copy.js?v=20261229-74",
     "specifiers": [
      {
       "local": "copyText",
@@ -242045,12 +242263,12 @@
      }
     ],
     "line": 10,
-    "unit": "public/_v024/minigames/pass/app.js#import:./copy.js?v=20261229-68@10",
+    "unit": "public/_v024/minigames/pass/app.js#import:./copy.js?v=20261229-74@10",
     "target": "public/_v024/minigames/pass/copy.js"
    },
    {
     "file": "public/_v024/minigames/pass/app.js",
-    "source": "./motion.js?v=20261229-68",
+    "source": "./motion.js?v=20261229-74",
     "specifiers": [
      {
       "local": "createTabGlide",
@@ -242066,12 +242284,12 @@
      }
     ],
     "line": 11,
-    "unit": "public/_v024/minigames/pass/app.js#import:./motion.js?v=20261229-68@11",
+    "unit": "public/_v024/minigames/pass/app.js#import:./motion.js?v=20261229-74@11",
     "target": "public/_v024/minigames/pass/motion.js"
    },
    {
     "file": "public/_v024/minigames/pass/app.js",
-    "source": "./pass-traits.js?v=20261229-68",
+    "source": "./pass-traits.js?v=20261229-74",
     "specifiers": [
      {
       "local": "FINISHES",
@@ -242119,12 +242337,12 @@
      }
     ],
     "line": 12,
-    "unit": "public/_v024/minigames/pass/app.js#import:./pass-traits.js?v=20261229-68@12",
+    "unit": "public/_v024/minigames/pass/app.js#import:./pass-traits.js?v=20261229-74@12",
     "target": "public/_v024/minigames/pass/pass-traits.js"
    },
    {
     "file": "public/_v024/minigames/pass/card-viewer.js",
-    "source": "./pass-traits.js?v=20261229-68",
+    "source": "./pass-traits.js?v=20261229-74",
     "specifiers": [
      {
       "local": "FINISHES",
@@ -242176,12 +242394,12 @@
      }
     ],
     "line": 7,
-    "unit": "public/_v024/minigames/pass/card-viewer.js#import:./pass-traits.js?v=20261229-68@7",
+    "unit": "public/_v024/minigames/pass/card-viewer.js#import:./pass-traits.js?v=20261229-74@7",
     "target": "public/_v024/minigames/pass/pass-traits.js"
    },
    {
     "file": "public/_v024/minigames/pass/card-viewer.js",
-    "source": "./motion.js?v=20261229-68",
+    "source": "./motion.js?v=20261229-74",
     "specifiers": [
      {
       "local": "coverSystemBars",
@@ -242189,12 +242407,12 @@
      }
     ],
     "line": 8,
-    "unit": "public/_v024/minigames/pass/card-viewer.js#import:./motion.js?v=20261229-68@8",
+    "unit": "public/_v024/minigames/pass/card-viewer.js#import:./motion.js?v=20261229-74@8",
     "target": "public/_v024/minigames/pass/motion.js"
    },
    {
     "file": "public/_v024/minigames/pass/card-viewer.js",
-    "source": "./share-card.js?v=20261229-68",
+    "source": "./share-card.js?v=20261229-74",
     "specifiers": [
      {
       "local": "openShare",
@@ -242202,12 +242420,12 @@
      }
     ],
     "line": 9,
-    "unit": "public/_v024/minigames/pass/card-viewer.js#import:./share-card.js?v=20261229-68@9",
+    "unit": "public/_v024/minigames/pass/card-viewer.js#import:./share-card.js?v=20261229-74@9",
     "target": "public/_v024/minigames/pass/share-card.js"
    },
    {
     "file": "public/_v024/minigames/pass/draw-stage.js",
-    "source": "./box-art.js?v=20261229-68",
+    "source": "./box-art.js?v=20261229-74",
     "specifiers": [
      {
       "local": "artFonts",
@@ -242223,12 +242441,12 @@
      }
     ],
     "line": 3,
-    "unit": "public/_v024/minigames/pass/draw-stage.js#import:./box-art.js?v=20261229-68@3",
+    "unit": "public/_v024/minigames/pass/draw-stage.js#import:./box-art.js?v=20261229-74@3",
     "target": "public/_v024/minigames/pass/box-art.js"
    },
    {
     "file": "public/_v024/minigames/pass/market.js",
-    "source": "./avatar.js?v=20261229-68",
+    "source": "./avatar.js?v=20261229-74",
     "specifiers": [
      {
       "local": "avatarHtml",
@@ -242236,12 +242454,12 @@
      }
     ],
     "line": 8,
-    "unit": "public/_v024/minigames/pass/market.js#import:./avatar.js?v=20261229-68@8",
+    "unit": "public/_v024/minigames/pass/market.js#import:./avatar.js?v=20261229-74@8",
     "target": "public/_v024/minigames/pass/avatar.js"
    },
    {
     "file": "public/_v024/minigames/pass/market.js",
-    "source": "./market-chart.js?v=20261229-68",
+    "source": "./market-chart.js?v=20261229-74",
     "specifiers": [
      {
       "local": "createChart",
@@ -242273,7 +242491,7 @@
      }
     ],
     "line": 9,
-    "unit": "public/_v024/minigames/pass/market.js#import:./market-chart.js?v=20261229-68@9",
+    "unit": "public/_v024/minigames/pass/market.js#import:./market-chart.js?v=20261229-74@9",
     "target": "public/_v024/minigames/pass/market-chart.js"
    },
    {
@@ -242291,7 +242509,7 @@
    },
    {
     "file": "public/_v024/minigames/pass/pass-inspect.js",
-    "source": "./pass-model.js?v=20261229-68",
+    "source": "./pass-model.js?v=20261229-74",
     "specifiers": [
      {
       "local": "Stage",
@@ -242307,12 +242525,12 @@
      }
     ],
     "line": 2,
-    "unit": "public/_v024/minigames/pass/pass-inspect.js#import:./pass-model.js?v=20261229-68@2",
+    "unit": "public/_v024/minigames/pass/pass-inspect.js#import:./pass-model.js?v=20261229-74@2",
     "target": "public/_v024/minigames/pass/pass-model.js"
    },
    {
     "file": "public/_v024/minigames/pass/pass-inspect.js",
-    "source": "./pass-traits.js?v=20261229-68",
+    "source": "./pass-traits.js?v=20261229-74",
     "specifiers": [
      {
       "local": "LOW",
@@ -242324,12 +242542,12 @@
      }
     ],
     "line": 3,
-    "unit": "public/_v024/minigames/pass/pass-inspect.js#import:./pass-traits.js?v=20261229-68@3",
+    "unit": "public/_v024/minigames/pass/pass-inspect.js#import:./pass-traits.js?v=20261229-74@3",
     "target": "public/_v024/minigames/pass/pass-traits.js"
    },
    {
     "file": "public/_v024/minigames/pass/pass-inspect.js",
-    "source": "./pass-glow.js?v=20261229-68",
+    "source": "./pass-glow.js?v=20261229-74",
     "specifiers": [
      {
       "local": "makeGlow",
@@ -242337,12 +242555,12 @@
      }
     ],
     "line": 4,
-    "unit": "public/_v024/minigames/pass/pass-inspect.js#import:./pass-glow.js?v=20261229-68@4",
+    "unit": "public/_v024/minigames/pass/pass-inspect.js#import:./pass-glow.js?v=20261229-74@4",
     "target": "public/_v024/minigames/pass/pass-glow.js"
    },
    {
     "file": "public/_v024/minigames/pass/pass-inspect.js",
-    "source": "./foley.js?v=20261229-68",
+    "source": "./foley.js?v=20261229-74",
     "specifiers": [
      {
       "local": "foley",
@@ -242350,7 +242568,7 @@
      }
     ],
     "line": 5,
-    "unit": "public/_v024/minigames/pass/pass-inspect.js#import:./foley.js?v=20261229-68@5",
+    "unit": "public/_v024/minigames/pass/pass-inspect.js#import:./foley.js?v=20261229-74@5",
     "target": "public/_v024/minigames/pass/foley.js"
    },
    {
@@ -242368,7 +242586,7 @@
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
-    "source": "./box-art.js?v=20261229-68",
+    "source": "./box-art.js?v=20261229-74",
     "specifiers": [
      {
       "local": "labelArt",
@@ -242391,17 +242609,21 @@
       "imported": "passRear"
      },
      {
+      "local": "passWhole",
+      "imported": "passWhole"
+     },
+     {
       "local": "strapArt",
       "imported": "strapArt"
      }
     ],
     "line": 4,
-    "unit": "public/_v024/minigames/pass/pass-model.js#import:./box-art.js?v=20261229-68@4",
+    "unit": "public/_v024/minigames/pass/pass-model.js#import:./box-art.js?v=20261229-74@4",
     "target": "public/_v024/minigames/pass/box-art.js"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
-    "source": "./pass-traits.js?v=20261229-68",
+    "source": "./pass-traits.js?v=20261229-74",
     "specifiers": [
      {
       "local": "colorOf",
@@ -242417,12 +242639,12 @@
      }
     ],
     "line": 5,
-    "unit": "public/_v024/minigames/pass/pass-model.js#import:./pass-traits.js?v=20261229-68@5",
+    "unit": "public/_v024/minigames/pass/pass-model.js#import:./pass-traits.js?v=20261229-74@5",
     "target": "public/_v024/minigames/pass/pass-traits.js"
    },
    {
     "file": "public/_v024/minigames/pass/profile-edit.js",
-    "source": "./avatar.js?v=20261229-68",
+    "source": "./avatar.js?v=20261229-74",
     "specifiers": [
      {
       "local": "avatarElement",
@@ -242430,12 +242652,12 @@
      }
     ],
     "line": 6,
-    "unit": "public/_v024/minigames/pass/profile-edit.js#import:./avatar.js?v=20261229-68@6",
+    "unit": "public/_v024/minigames/pass/profile-edit.js#import:./avatar.js?v=20261229-74@6",
     "target": "public/_v024/minigames/pass/avatar.js"
    },
    {
     "file": "public/_v024/minigames/pass/reveal.js",
-    "source": "./box-art.js?v=20261229-68",
+    "source": "./box-art.js?v=20261229-74",
     "specifiers": [
      {
       "local": "artFonts",
@@ -242451,12 +242673,12 @@
      }
     ],
     "line": 3,
-    "unit": "public/_v024/minigames/pass/reveal.js#import:./box-art.js?v=20261229-68@3",
+    "unit": "public/_v024/minigames/pass/reveal.js#import:./box-art.js?v=20261229-74@3",
     "target": "public/_v024/minigames/pass/box-art.js"
    },
    {
     "file": "public/_v024/minigames/pass/reveal.js",
-    "source": "./motion.js?v=20261229-68",
+    "source": "./motion.js?v=20261229-74",
     "specifiers": [
      {
       "local": "coverSystemBars",
@@ -242464,12 +242686,12 @@
      }
     ],
     "line": 4,
-    "unit": "public/_v024/minigames/pass/reveal.js#import:./motion.js?v=20261229-68@4",
+    "unit": "public/_v024/minigames/pass/reveal.js#import:./motion.js?v=20261229-74@4",
     "target": "public/_v024/minigames/pass/motion.js"
    },
    {
     "file": "public/_v024/minigames/pass/reveal.js",
-    "source": "./foley.js?v=20261229-68",
+    "source": "./foley.js?v=20261229-74",
     "specifiers": [
      {
       "local": "foley",
@@ -242477,12 +242699,12 @@
      }
     ],
     "line": 5,
-    "unit": "public/_v024/minigames/pass/reveal.js#import:./foley.js?v=20261229-68@5",
+    "unit": "public/_v024/minigames/pass/reveal.js#import:./foley.js?v=20261229-74@5",
     "target": "public/_v024/minigames/pass/foley.js"
    },
    {
     "file": "public/_v024/minigames/pass/reveal.js",
-    "source": "./pass-traits.js?v=20261229-68",
+    "source": "./pass-traits.js?v=20261229-74",
     "specifiers": [
      {
       "local": "colorOf",
@@ -242506,12 +242728,12 @@
      }
     ],
     "line": 6,
-    "unit": "public/_v024/minigames/pass/reveal.js#import:./pass-traits.js?v=20261229-68@6",
+    "unit": "public/_v024/minigames/pass/reveal.js#import:./pass-traits.js?v=20261229-74@6",
     "target": "public/_v024/minigames/pass/pass-traits.js"
    },
    {
     "file": "public/_v024/minigames/pass/share-card.js",
-    "source": "./copy.js?v=20261229-68",
+    "source": "./copy.js?v=20261229-74",
     "specifiers": [
      {
       "local": "copyText",
@@ -242519,12 +242741,12 @@
      }
     ],
     "line": 3,
-    "unit": "public/_v024/minigames/pass/share-card.js#import:./copy.js?v=20261229-68@3",
+    "unit": "public/_v024/minigames/pass/share-card.js#import:./copy.js?v=20261229-74@3",
     "target": "public/_v024/minigames/pass/copy.js"
    },
    {
     "file": "public/_v024/minigames/pass/showcase.js",
-    "source": "./card-viewer.js?v=20261229-68",
+    "source": "./card-viewer.js?v=20261229-74",
     "specifiers": [
      {
       "local": "openCardViewer",
@@ -242536,12 +242758,12 @@
      }
     ],
     "line": 1,
-    "unit": "public/_v024/minigames/pass/showcase.js#import:./card-viewer.js?v=20261229-68@1",
+    "unit": "public/_v024/minigames/pass/showcase.js#import:./card-viewer.js?v=20261229-74@1",
     "target": "public/_v024/minigames/pass/card-viewer.js"
    },
    {
     "file": "public/_v024/minigames/pass/showcase.js",
-    "source": "./pass-traits.js?v=20261229-68",
+    "source": "./pass-traits.js?v=20261229-74",
     "specifiers": [
      {
       "local": "FINISHES",
@@ -242573,12 +242795,12 @@
      }
     ],
     "line": 2,
-    "unit": "public/_v024/minigames/pass/showcase.js#import:./pass-traits.js?v=20261229-68@2",
+    "unit": "public/_v024/minigames/pass/showcase.js#import:./pass-traits.js?v=20261229-74@2",
     "target": "public/_v024/minigames/pass/pass-traits.js"
    },
    {
     "file": "public/_v024/minigames/pass/showcase.js",
-    "source": "./avatar.js?v=20261229-68",
+    "source": "./avatar.js?v=20261229-74",
     "specifiers": [
      {
       "local": "avatarHtml",
@@ -242586,12 +242808,12 @@
      }
     ],
     "line": 3,
-    "unit": "public/_v024/minigames/pass/showcase.js#import:./avatar.js?v=20261229-68@3",
+    "unit": "public/_v024/minigames/pass/showcase.js#import:./avatar.js?v=20261229-74@3",
     "target": "public/_v024/minigames/pass/avatar.js"
    },
    {
     "file": "public/_v024/minigames/pass/showcase.js",
-    "source": "./copy.js?v=20261229-68",
+    "source": "./copy.js?v=20261229-74",
     "specifiers": [
      {
       "local": "copyText",
@@ -242599,7 +242821,7 @@
      }
     ],
     "line": 4,
-    "unit": "public/_v024/minigames/pass/showcase.js#import:./copy.js?v=20261229-68@4",
+    "unit": "public/_v024/minigames/pass/showcase.js#import:./copy.js?v=20261229-74@4",
     "target": "public/_v024/minigames/pass/copy.js"
    },
    {
@@ -242617,7 +242839,7 @@
    },
    {
     "file": "public/_v024/minigames/pass/unbox.js",
-    "source": "./box-art.js?v=20261229-68",
+    "source": "./box-art.js?v=20261229-74",
     "specifiers": [
      {
       "local": "CASE",
@@ -242677,12 +242899,12 @@
      }
     ],
     "line": 4,
-    "unit": "public/_v024/minigames/pass/unbox.js#import:./box-art.js?v=20261229-68@4",
+    "unit": "public/_v024/minigames/pass/unbox.js#import:./box-art.js?v=20261229-74@4",
     "target": "public/_v024/minigames/pass/box-art.js"
    },
    {
     "file": "public/_v024/minigames/pass/unbox.js",
-    "source": "./pass-model.js?v=20261229-68",
+    "source": "./pass-model.js?v=20261229-74",
     "specifiers": [
      {
       "local": "Stage",
@@ -242726,12 +242948,12 @@
      }
     ],
     "line": 5,
-    "unit": "public/_v024/minigames/pass/unbox.js#import:./pass-model.js?v=20261229-68@5",
+    "unit": "public/_v024/minigames/pass/unbox.js#import:./pass-model.js?v=20261229-74@5",
     "target": "public/_v024/minigames/pass/pass-model.js"
    },
    {
     "file": "public/_v024/minigames/pass/unbox.js",
-    "source": "./pass-glow.js?v=20261229-68",
+    "source": "./pass-glow.js?v=20261229-74",
     "specifiers": [
      {
       "local": "makeGlow",
@@ -242739,12 +242961,12 @@
      }
     ],
     "line": 6,
-    "unit": "public/_v024/minigames/pass/unbox.js#import:./pass-glow.js?v=20261229-68@6",
+    "unit": "public/_v024/minigames/pass/unbox.js#import:./pass-glow.js?v=20261229-74@6",
     "target": "public/_v024/minigames/pass/pass-glow.js"
    },
    {
     "file": "public/_v024/minigames/pass/unbox.js",
-    "source": "./foley.js?v=20261229-68",
+    "source": "./foley.js?v=20261229-74",
     "specifiers": [
      {
       "local": "foley",
@@ -242752,7 +242974,7 @@
      }
     ],
     "line": 7,
-    "unit": "public/_v024/minigames/pass/unbox.js#import:./foley.js?v=20261229-68@7",
+    "unit": "public/_v024/minigames/pass/unbox.js#import:./foley.js?v=20261229-74@7",
     "target": "public/_v024/minigames/pass/foley.js"
    },
    {
@@ -248115,8 +248337,8 @@
     "args": [
      "WebGL2 不可用"
     ],
-    "line": 611,
-    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@604"
+    "line": 644,
+    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@637"
    },
    {
     "file": "public/_v024/minigames/pass/profile-edit.js",
@@ -252528,9 +252750,9 @@
     "target": "canvas",
     "type": "webglcontextlost",
     "handler": "(inline)",
-    "line": 615,
-    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@604",
-    "handlerUnit": "public/_v024/minigames/pass/pass-model.js#cb:canvas.addEventListener('webglcontextlost') callback@615"
+    "line": 648,
+    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@637",
+    "handlerUnit": "public/_v024/minigames/pass/pass-model.js#cb:canvas.addEventListener('webglcontextlost') callback@648"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
@@ -252538,8 +252760,8 @@
     "target": "stage",
     "type": "pointerdown",
     "handler": "(inline)",
-    "line": 630,
-    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@604"
+    "line": 663,
+    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@637"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
@@ -252547,8 +252769,8 @@
     "target": "stage",
     "type": "pointermove",
     "handler": "(inline)",
-    "line": 631,
-    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@604"
+    "line": 664,
+    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@637"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
@@ -252556,8 +252778,8 @@
     "target": "stage",
     "type": "pointerup",
     "handler": "stage.onpointercancel = stage.onlostpointercaptur…",
-    "line": 632,
-    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@604"
+    "line": 665,
+    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@637"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
@@ -252565,8 +252787,8 @@
     "target": "stage",
     "type": "pointercancel",
     "handler": "stage.onlostpointercapture = (event) => this.up(e…",
-    "line": 632,
-    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@604"
+    "line": 665,
+    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@637"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
@@ -252574,8 +252796,8 @@
     "target": "stage",
     "type": "lostpointercapture",
     "handler": "(inline)",
-    "line": 632,
-    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@604"
+    "line": 665,
+    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@637"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
@@ -252583,8 +252805,8 @@
     "target": "this.stage",
     "type": "pointerdown",
     "handler": "this.stage.onpointermove = this.stage.onpointerup…",
-    "line": 726,
-    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@720"
+    "line": 759,
+    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@753"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
@@ -252592,8 +252814,8 @@
     "target": "this.stage",
     "type": "pointermove",
     "handler": "this.stage.onpointerup = this.stage.onpointercanc…",
-    "line": 726,
-    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@720"
+    "line": 759,
+    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@753"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
@@ -252601,8 +252823,8 @@
     "target": "this.stage",
     "type": "pointerup",
     "handler": "this.stage.onpointercancel = this.stage.onlostpoi…",
-    "line": 726,
-    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@720"
+    "line": 759,
+    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@753"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
@@ -252610,8 +252832,8 @@
     "target": "this.stage",
     "type": "pointercancel",
     "handler": "this.stage.onlostpointercapture = null",
-    "line": 726,
-    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@720"
+    "line": 759,
+    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@753"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
@@ -252619,8 +252841,8 @@
     "target": "this.stage",
     "type": "lostpointercapture",
     "handler": "null",
-    "line": 726,
-    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@720"
+    "line": 759,
+    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@753"
    },
    {
     "file": "public/_v024/minigames/pass/profile-edit.js",
@@ -253419,43 +253641,43 @@
     "file": "public/_v024/minigames/pass/pass-model.js",
     "fn": "setTimeout",
     "delay": "100",
-    "line": 595,
-    "unit": "public/_v024/minigames/pass/pass-model.js#cb:Promise(fn) callback@594"
+    "line": 628,
+    "unit": "public/_v024/minigames/pass/pass-model.js#cb:Promise(fn) callback@627"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
     "fn": "requestAnimationFrame",
     "delay": "",
-    "line": 596,
-    "unit": "public/_v024/minigames/pass/pass-model.js#cb:Promise(fn) callback@594"
+    "line": 629,
+    "unit": "public/_v024/minigames/pass/pass-model.js#cb:Promise(fn) callback@627"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
     "fn": "clearTimeout",
     "delay": "",
-    "line": 597,
-    "unit": "public/_v024/minigames/pass/pass-model.js#cb:requestAnimationFrame(fn) callback@596"
+    "line": 630,
+    "unit": "public/_v024/minigames/pass/pass-model.js#cb:requestAnimationFrame(fn) callback@629"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
     "fn": "cancelAnimationFrame",
     "delay": "",
-    "line": 656,
-    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.prime@654"
+    "line": 689,
+    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.prime@687"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
     "fn": "requestAnimationFrame",
     "delay": "",
-    "line": 682,
-    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.request@681"
+    "line": 715,
+    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.request@714"
    },
    {
     "file": "public/_v024/minigames/pass/pass-model.js",
     "fn": "cancelAnimationFrame",
     "delay": "",
-    "line": 724,
-    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@720"
+    "line": 757,
+    "unit": "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@753"
    },
    {
     "file": "public/_v024/minigames/pass/reveal.js",
@@ -254499,21 +254721,21 @@
    },
    {
     "file": "public/_v024/minigames/pass/card-viewer.js",
-    "ref": "./pass-inspect.js?v=20261229-68",
+    "ref": "./pass-inspect.js?v=20261229-74",
     "line": 11,
     "unit": "public/_v024/minigames/pass/card-viewer.js#fn:loadStage@11",
     "target": "public/_v024/minigames/pass/pass-inspect.js"
    },
    {
     "file": "public/_v024/minigames/pass/card-viewer.js",
-    "ref": "./pass-model.js?v=20261229-68",
+    "ref": "./pass-model.js?v=20261229-74",
     "line": 11,
     "unit": "public/_v024/minigames/pass/card-viewer.js#fn:loadStage@11",
     "target": "public/_v024/minigames/pass/pass-model.js"
    },
    {
     "file": "public/_v024/minigames/pass/draw-stage.js",
-    "ref": "./unbox.js?v=20261229-68",
+    "ref": "./unbox.js?v=20261229-74",
     "line": 35,
     "unit": "public/_v024/minigames/pass/draw-stage.js#fn:show@19",
     "target": "public/_v024/minigames/pass/unbox.js"
@@ -254778,8 +255000,15 @@
     "unresolved": true
    },
    {
+    "file": "public/_v024/minigames/pass/pass-model.js",
+    "ref": "_1.webp",
+    "line": 593,
+    "unit": "public/_v024/minigames/pass/pass-model.js#fn:passArt@581",
+    "unresolved": true
+   },
+   {
     "file": "public/_v024/minigames/pass/reveal.js",
-    "ref": "./unbox.js?v=20261229-68",
+    "ref": "./unbox.js?v=20261229-74",
     "line": 15,
     "unit": "public/_v024/minigames/pass/reveal.js#fn:loadBox@15",
     "target": "public/_v024/minigames/pass/unbox.js"
@@ -255317,8 +255546,8 @@
    {
     "file": "public/_v024/minigames/pass/box-art.js",
     "pattern": "url(\"${ctx.canvas.toDataURL('image/png')}\")",
-    "line": 788,
-    "unit": "public/_v024/minigames/pass/box-art.js#fn:raysUrl@766"
+    "line": 969,
+    "unit": "public/_v024/minigames/pass/box-art.js#fn:raysUrl@947"
    },
    {
     "file": "public/_v024/minigames/pass/card-viewer.js",
@@ -260432,7 +260661,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "css/base.css?v=20261229-68",
+    "url": "css/base.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 28,
     "target": "public/_v024/minigames/pass/farm/css/base.css"
@@ -260441,7 +260670,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "css/overview.css?v=20261229-68",
+    "url": "css/overview.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 29,
     "target": "public/_v024/minigames/pass/farm/css/overview.css"
@@ -260450,7 +260679,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "css/farm.css?v=20261229-68",
+    "url": "css/farm.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 30,
     "target": "public/_v024/minigames/pass/farm/css/farm.css"
@@ -260459,7 +260688,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "css/ranch.css?v=20261229-68",
+    "url": "css/ranch.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 31,
     "target": "public/_v024/minigames/pass/farm/css/ranch.css"
@@ -260468,7 +260697,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "css/inn.css?v=20261229-68",
+    "url": "css/inn.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 32,
     "target": "public/_v024/minigames/pass/farm/css/inn.css"
@@ -260477,7 +260706,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "css/overlays.css?v=20261229-68",
+    "url": "css/overlays.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 33,
     "target": "public/_v024/minigames/pass/farm/css/overlays.css"
@@ -260486,7 +260715,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "css/friends.css?v=20261229-68",
+    "url": "css/friends.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 34,
     "target": "public/_v024/minigames/pass/farm/css/friends.css"
@@ -260495,7 +260724,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "css/process.css?v=20261229-68",
+    "url": "css/process.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 35,
     "target": "public/_v024/minigames/pass/farm/css/process.css"
@@ -260504,7 +260733,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "css/responsive.css?v=20261229-68",
+    "url": "css/responsive.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 36,
     "target": "public/_v024/minigames/pass/farm/css/responsive.css"
@@ -260513,7 +260742,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "css/farm-compact.css?v=20261229-68",
+    "url": "css/farm-compact.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 37,
     "target": "public/_v024/minigames/pass/farm/css/farm-compact.css"
@@ -260522,7 +260751,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "css/ui-refresh.css?v=20261229-68",
+    "url": "css/ui-refresh.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 38,
     "target": "public/_v024/minigames/pass/farm/css/ui-refresh.css"
@@ -260531,7 +260760,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "css/light.css?v=20261229-68",
+    "url": "css/light.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 39,
     "target": "public/_v024/minigames/pass/farm/css/light.css"
@@ -260554,7 +260783,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/data.js?v=20261229-68",
+    "url": "js/data.js?v=20261229-74",
     "line": 132,
     "target": "public/_v024/minigames/pass/farm/js/data.js"
    },
@@ -260562,7 +260791,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/engine-state.js?v=20261229-68",
+    "url": "js/engine-state.js?v=20261229-74",
     "line": 133,
     "target": "public/_v024/minigames/pass/farm/js/engine-state.js"
    },
@@ -260570,7 +260799,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/engine-farm.js?v=20261229-68",
+    "url": "js/engine-farm.js?v=20261229-74",
     "line": 134,
     "target": "public/_v024/minigames/pass/farm/js/engine-farm.js"
    },
@@ -260578,7 +260807,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/engine-ranch.js?v=20261229-68",
+    "url": "js/engine-ranch.js?v=20261229-74",
     "line": 135,
     "target": "public/_v024/minigames/pass/farm/js/engine-ranch.js"
    },
@@ -260586,7 +260815,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/engine-pond.js?v=20261229-68",
+    "url": "js/engine-pond.js?v=20261229-74",
     "line": 136,
     "target": "public/_v024/minigames/pass/farm/js/engine-pond.js"
    },
@@ -260594,7 +260823,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/engine-inn.js?v=20261229-68",
+    "url": "js/engine-inn.js?v=20261229-74",
     "line": 137,
     "target": "public/_v024/minigames/pass/farm/js/engine-inn.js"
    },
@@ -260602,7 +260831,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/art-icons.js?v=20261229-68",
+    "url": "js/art-icons.js?v=20261229-74",
     "line": 138,
     "target": "public/_v024/minigames/pass/farm/js/art-icons.js"
    },
@@ -260610,7 +260839,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/art-creatures.js?v=20261229-68",
+    "url": "js/art-creatures.js?v=20261229-74",
     "line": 139,
     "target": "public/_v024/minigames/pass/farm/js/art-creatures.js"
    },
@@ -260618,7 +260847,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/art-assets.js?v=20261229-68",
+    "url": "js/art-assets.js?v=20261229-74",
     "line": 140,
     "target": "public/_v024/minigames/pass/farm/js/art-assets.js"
    },
@@ -260626,7 +260855,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/art-hero.js?v=20261229-68",
+    "url": "js/art-hero.js?v=20261229-74",
     "line": 141,
     "target": "public/_v024/minigames/pass/farm/js/art-hero.js"
    },
@@ -260634,7 +260863,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/art-inn.js?v=20261229-68",
+    "url": "js/art-inn.js?v=20261229-74",
     "line": 142,
     "target": "public/_v024/minigames/pass/farm/js/art-inn.js"
    },
@@ -260642,7 +260871,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/ui-shared.js?v=20261229-68",
+    "url": "js/ui-shared.js?v=20261229-74",
     "line": 143,
     "target": "public/_v024/minigames/pass/farm/js/ui-shared.js"
    },
@@ -260650,7 +260879,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/ui-overview.js?v=20261229-68",
+    "url": "js/ui-overview.js?v=20261229-74",
     "line": 144,
     "target": "public/_v024/minigames/pass/farm/js/ui-overview.js"
    },
@@ -260658,7 +260887,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/ui-farm.js?v=20261229-68",
+    "url": "js/ui-farm.js?v=20261229-74",
     "line": 145,
     "target": "public/_v024/minigames/pass/farm/js/ui-farm.js"
    },
@@ -260666,7 +260895,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/ui-ranch.js?v=20261229-68",
+    "url": "js/ui-ranch.js?v=20261229-74",
     "line": 146,
     "target": "public/_v024/minigames/pass/farm/js/ui-ranch.js"
    },
@@ -260674,7 +260903,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/ui-process.js?v=20261229-68",
+    "url": "js/ui-process.js?v=20261229-74",
     "line": 147,
     "target": "public/_v024/minigames/pass/farm/js/ui-process.js"
    },
@@ -260682,7 +260911,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/ui-inn.js?v=20261229-68",
+    "url": "js/ui-inn.js?v=20261229-74",
     "line": 148,
     "target": "public/_v024/minigames/pass/farm/js/ui-inn.js"
    },
@@ -260690,7 +260919,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/ui-modals.js?v=20261229-68",
+    "url": "js/ui-modals.js?v=20261229-74",
     "line": 149,
     "target": "public/_v024/minigames/pass/farm/js/ui-modals.js"
    },
@@ -260698,7 +260927,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/ui-friends.js?v=20261229-68",
+    "url": "js/ui-friends.js?v=20261229-74",
     "line": 150,
     "target": "public/_v024/minigames/pass/farm/js/ui-friends.js"
    },
@@ -260706,7 +260935,7 @@
     "file": "public/_v024/minigames/pass/farm/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "js/app.js?v=20261229-68",
+    "url": "js/app.js?v=20261229-74",
     "line": 151,
     "target": "public/_v024/minigames/pass/farm/js/app.js"
    },
@@ -260714,7 +260943,7 @@
     "file": "public/_v024/minigames/pass/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "./favicon.svg?v=20261229-68",
+    "url": "./favicon.svg?v=20261229-74",
     "rel": "icon",
     "line": 9,
     "target": "public/_v024/minigames/pass/favicon.svg"
@@ -260723,7 +260952,7 @@
     "file": "public/_v024/minigames/pass/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "./icon-180.png?v=20261229-68",
+    "url": "./icon-180.png?v=20261229-74",
     "rel": "apple-touch-icon",
     "line": 10,
     "target": "public/_v024/minigames/pass/icon-180.png"
@@ -260732,7 +260961,7 @@
     "file": "public/_v024/minigames/pass/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "./manifest.webmanifest?v=20261229-68",
+    "url": "./manifest.webmanifest?v=20261229-74",
     "rel": "manifest",
     "line": 11,
     "target": "public/_v024/minigames/pass/manifest.webmanifest"
@@ -260741,7 +260970,7 @@
     "file": "public/_v024/minigames/pass/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "./style.css?v=20261229-68",
+    "url": "./style.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 12,
     "target": "public/_v024/minigames/pass/style.css"
@@ -260750,7 +260979,7 @@
     "file": "public/_v024/minigames/pass/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "./market.css?v=20261229-68",
+    "url": "./market.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 13,
     "target": "public/_v024/minigames/pass/market.css"
@@ -260759,7 +260988,7 @@
     "file": "public/_v024/minigames/pass/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "./ui.css?v=20261229-68",
+    "url": "./ui.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 14,
     "target": "public/_v024/minigames/pass/ui.css"
@@ -260768,7 +260997,7 @@
     "file": "public/_v024/minigames/pass/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "./draw.css?v=20261229-68",
+    "url": "./draw.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 15,
     "target": "public/_v024/minigames/pass/draw.css"
@@ -260777,7 +261006,7 @@
     "file": "public/_v024/minigames/pass/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "./reveal.css?v=20261229-68",
+    "url": "./reveal.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 16,
     "target": "public/_v024/minigames/pass/reveal.css"
@@ -260786,7 +261015,7 @@
     "file": "public/_v024/minigames/pass/index.html",
     "tag": "link",
     "attr": "href",
-    "url": "./card-viewer.css?v=20261229-68",
+    "url": "./card-viewer.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 17,
     "target": "public/_v024/minigames/pass/card-viewer.css"
@@ -260795,7 +261024,7 @@
     "file": "public/_v024/minigames/pass/index.html",
     "tag": "img",
     "attr": "src",
-    "url": "./favicon.svg?v=20261229-68",
+    "url": "./favicon.svg?v=20261229-74",
     "line": 73,
     "target": "public/_v024/minigames/pass/favicon.svg"
    },
@@ -260857,7 +261086,7 @@
     "file": "public/_v024/minigames/pass/index.html",
     "tag": "img",
     "attr": "src",
-    "url": "./favicon.svg?v=20261229-68",
+    "url": "./favicon.svg?v=20261229-74",
     "line": 84,
     "target": "public/_v024/minigames/pass/favicon.svg"
    },
@@ -260893,7 +261122,7 @@
     "file": "public/_v024/minigames/pass/index.html",
     "tag": "img",
     "attr": "src",
-    "url": "./favicon.svg?v=20261229-68",
+    "url": "./favicon.svg?v=20261229-74",
     "line": 114,
     "target": "public/_v024/minigames/pass/favicon.svg"
    },
@@ -261062,7 +261291,7 @@
     "file": "public/_v024/minigames/pass/index.html",
     "tag": "script",
     "attr": "src",
-    "url": "./app.js?v=20261229-68",
+    "url": "./app.js?v=20261229-74",
     "line": 481,
     "target": "public/_v024/minigames/pass/app.js"
    },
@@ -261070,7 +261299,7 @@
     "file": "public/_v024/minigames/pass/showcase.html",
     "tag": "link",
     "attr": "href",
-    "url": "./favicon.svg?v=20261229-68",
+    "url": "./favicon.svg?v=20261229-74",
     "rel": "icon",
     "line": 9,
     "target": "public/_v024/minigames/pass/favicon.svg"
@@ -261079,7 +261308,7 @@
     "file": "public/_v024/minigames/pass/showcase.html",
     "tag": "link",
     "attr": "href",
-    "url": "./showcase.css?v=20261229-68",
+    "url": "./showcase.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 10,
     "target": "public/_v024/minigames/pass/showcase.css"
@@ -261088,7 +261317,7 @@
     "file": "public/_v024/minigames/pass/showcase.html",
     "tag": "link",
     "attr": "href",
-    "url": "./card-viewer.css?v=20261229-68",
+    "url": "./card-viewer.css?v=20261229-74",
     "rel": "stylesheet",
     "line": 11,
     "target": "public/_v024/minigames/pass/card-viewer.css"
@@ -261104,7 +261333,7 @@
     "file": "public/_v024/minigames/pass/showcase.html",
     "tag": "img",
     "attr": "src",
-    "url": "./favicon.svg?v=20261229-68",
+    "url": "./favicon.svg?v=20261229-74",
     "line": 16,
     "target": "public/_v024/minigames/pass/favicon.svg"
    },
@@ -261119,7 +261348,7 @@
     "file": "public/_v024/minigames/pass/showcase.html",
     "tag": "script",
     "attr": "src",
-    "url": "./showcase.js?v=20261229-68",
+    "url": "./showcase.js?v=20261229-74",
     "line": 23,
     "target": "public/_v024/minigames/pass/showcase.js"
    }
@@ -268528,56 +268757,56 @@
   "cssUrls": [
    {
     "file": "public/_v024/minigames/pass/showcase.css",
-    "url": "./fonts/yyz-serif.woff2?v=20261229-68",
+    "url": "./fonts/yyz-serif.woff2?v=20261229-74",
     "prop": "src",
     "line": 2,
     "target": "public/_v024/minigames/pass/fonts/yyz-serif.woff2"
    },
    {
     "file": "public/_v024/minigames/pass/showcase.css",
-    "url": "./fonts/print-latin.woff2?v=20261229-68",
+    "url": "./fonts/print-latin.woff2?v=20261229-74",
     "prop": "src",
     "line": 3,
     "target": "public/_v024/minigames/pass/fonts/print-latin.woff2"
    },
    {
     "file": "public/_v024/minigames/pass/showcase.css",
-    "url": "./fonts/print-sc.woff2?v=20261229-68",
+    "url": "./fonts/print-sc.woff2?v=20261229-74",
     "prop": "src",
     "line": 4,
     "target": "public/_v024/minigames/pass/fonts/print-sc.woff2"
    },
    {
     "file": "public/_v024/minigames/pass/showcase.css",
-    "url": "./fonts/print-narrow.woff2?v=20261229-68",
+    "url": "./fonts/print-narrow.woff2?v=20261229-74",
     "prop": "src",
     "line": 5,
     "target": "public/_v024/minigames/pass/fonts/print-narrow.woff2"
    },
    {
     "file": "public/_v024/minigames/pass/ui.css",
-    "url": "./fonts/yyz-serif.woff2?v=20261229-68",
+    "url": "./fonts/yyz-serif.woff2?v=20261229-74",
     "prop": "src",
     "line": 7,
     "target": "public/_v024/minigames/pass/fonts/yyz-serif.woff2"
    },
    {
     "file": "public/_v024/minigames/pass/ui.css",
-    "url": "./fonts/print-latin.woff2?v=20261229-68",
+    "url": "./fonts/print-latin.woff2?v=20261229-74",
     "prop": "src",
     "line": 13,
     "target": "public/_v024/minigames/pass/fonts/print-latin.woff2"
    },
    {
     "file": "public/_v024/minigames/pass/ui.css",
-    "url": "./fonts/print-sc.woff2?v=20261229-68",
+    "url": "./fonts/print-sc.woff2?v=20261229-74",
     "prop": "src",
     "line": 19,
     "target": "public/_v024/minigames/pass/fonts/print-sc.woff2"
    },
    {
     "file": "public/_v024/minigames/pass/ui.css",
-    "url": "./fonts/print-narrow.woff2?v=20261229-68",
+    "url": "./fonts/print-narrow.woff2?v=20261229-74",
     "prop": "src",
     "line": 25,
     "target": "public/_v024/minigames/pass/fonts/print-narrow.woff2"
@@ -294072,6 +294301,24 @@
     "line": 3
    },
    {
+    "from": "public/_v024/minigames/pass/box-art.js",
+    "to": "public/_v024/minigames/pass/pass-model.js",
+    "kind": "mention:basename",
+    "line": 667
+   },
+   {
+    "from": "public/_v024/minigames/pass/box-art.js",
+    "to": "public/_v024/minigames/pass/pass-model.js",
+    "kind": "mention:basename",
+    "line": 768
+   },
+   {
+    "from": "public/_v024/minigames/pass/box-art.js",
+    "to": "public/_v024/minigames/pass/pass-model.js",
+    "kind": "mention:basename",
+    "line": 891
+   },
+   {
     "from": "public/_v024/minigames/pass/card-viewer.js",
     "to": "public/_v024/minigames/pass/pass-model.js",
     "kind": "mention:basename",
@@ -294249,13 +294496,25 @@
     "from": "public/_v024/minigames/pass/pass-model.js",
     "to": "design/card3d-all/make-stars.py",
     "kind": "mention:basename",
-    "line": 213
+    "line": 215
    },
    {
     "from": "public/_v024/minigames/pass/pass-model.js",
     "to": "design/card3d-all/make-depth.py",
     "kind": "mention:basename",
-    "line": 287
+    "line": 288
+   },
+   {
+    "from": "public/_v024/minigames/pass/pass-model.js",
+    "to": "public/_v024/minigames/pass/box-art.js",
+    "kind": "mention:basename",
+    "line": 315
+   },
+   {
+    "from": "public/_v024/minigames/pass/pass-model.js",
+    "to": "public/_v024/minigames/pass/box-art.js",
+    "kind": "mention:basename",
+    "line": 321
    },
    {
     "from": "public/_v024/minigames/pass/pass-traits.js",
@@ -296386,6 +296645,24 @@
     "via": "basename"
    },
    {
+    "from": "public/_v024/minigames/pass/box-art.js",
+    "to": "public/_v024/minigames/pass/pass-model.js",
+    "line": 667,
+    "via": "basename"
+   },
+   {
+    "from": "public/_v024/minigames/pass/box-art.js",
+    "to": "public/_v024/minigames/pass/pass-model.js",
+    "line": 768,
+    "via": "basename"
+   },
+   {
+    "from": "public/_v024/minigames/pass/box-art.js",
+    "to": "public/_v024/minigames/pass/pass-model.js",
+    "line": 891,
+    "via": "basename"
+   },
+   {
     "from": "public/_v024/minigames/pass/card-viewer.js",
     "to": "public/_v024/minigames/pass/pass-model.js",
     "line": 4,
@@ -296562,13 +296839,25 @@
    {
     "from": "public/_v024/minigames/pass/pass-model.js",
     "to": "design/card3d-all/make-stars.py",
-    "line": 213,
+    "line": 215,
     "via": "basename"
    },
    {
     "from": "public/_v024/minigames/pass/pass-model.js",
     "to": "design/card3d-all/make-depth.py",
-    "line": 287,
+    "line": 288,
+    "via": "basename"
+   },
+   {
+    "from": "public/_v024/minigames/pass/pass-model.js",
+    "to": "public/_v024/minigames/pass/box-art.js",
+    "line": 315,
+    "via": "basename"
+   },
+   {
+    "from": "public/_v024/minigames/pass/pass-model.js",
+    "to": "public/_v024/minigames/pass/box-art.js",
+    "line": 321,
     "via": "basename"
    },
    {
@@ -299333,10 +299622,10 @@
       "public/_v024/minigames/pass/market.js:767",
       "public/_v024/minigames/pass/pass-glow.js:5",
       "public/_v024/minigames/pass/pass-glow.js:6",
-      "public/_v024/minigames/pass/pass-glow.js:67",
-      "public/_v024/minigames/pass/pass-glow.js:86",
+      "public/_v024/minigames/pass/pass-glow.js:72",
+      "public/_v024/minigames/pass/pass-glow.js:91",
       "public/_v024/minigames/pass/pass-model.js:67",
-      "public/_v024/minigames/pass/pass-model.js:81",
+      "public/_v024/minigames/pass/pass-model.js:83",
       "public/_v024/minigames/pass/share-card.js:58",
       "public/_v024/minigames/pass/unbox.js:26",
       "public/_v024/minigames/pass/unbox.js:38",
@@ -299481,9 +299770,9 @@
      "js": [
       "public/_v024/minigames/pass/app.js:755",
       "public/_v024/minigames/pass/pass-glow.js:6",
-      "public/_v024/minigames/pass/pass-glow.js:67",
-      "public/_v024/minigames/pass/pass-glow.js:86",
-      "public/_v024/minigames/pass/pass-model.js:81",
+      "public/_v024/minigames/pass/pass-glow.js:72",
+      "public/_v024/minigames/pass/pass-glow.js:91",
+      "public/_v024/minigames/pass/pass-model.js:83",
       "public/_v024/minigames/pass/unbox.js:101",
       "public/_v024/minigames/pass/unbox.js:109"
      ]
@@ -300614,7 +300903,7 @@
       "public/_v024/minigames/pass/farm/js/ui-process.js:140",
       "public/_v024/minigames/pass/farm/js/ui-ranch.js:138",
       "public/_v024/minigames/pass/market-chart.js:174",
-      "public/_v024/minigames/pass/pass-model.js:81"
+      "public/_v024/minigames/pass/pass-model.js:83"
      ]
     },
     "view-head": {
@@ -301204,7 +301493,8 @@
      "html": [],
      "js": [
       "public/_v024/minigames/pass/farm/js/ui-friends.js:183",
-      "public/_v024/minigames/pass/farm/js/ui-modals.js:92"
+      "public/_v024/minigames/pass/farm/js/ui-modals.js:92",
+      "public/_v024/minigames/pass/pass-model.js:83"
      ]
     },
     "sheet-head": {
@@ -304147,7 +304437,7 @@
      "html": [],
      "js": [
       "public/_v024/minigames/pass/farm/js/ui-process.js:44",
-      "public/_v024/minigames/pass/pass-model.js:81",
+      "public/_v024/minigames/pass/pass-model.js:83",
       "public/_v024/minigames/pass/reveal.js:222"
      ]
     },
@@ -304160,7 +304450,7 @@
      "js": [
       "public/_v024/minigames/pass/farm/js/data.js:256",
       "public/_v024/minigames/pass/farm/js/ui-process.js:65",
-      "public/_v024/minigames/pass/pass-model.js:81"
+      "public/_v024/minigames/pass/pass-model.js:83"
      ]
     },
     "flow-node": {
@@ -304438,8 +304728,8 @@
       "public/_v024/minigames/pass/market.js:707",
       "public/_v024/minigames/pass/market.js:731",
       "public/_v024/minigames/pass/pass-glow.js:6",
-      "public/_v024/minigames/pass/pass-glow.js:86",
-      "public/_v024/minigames/pass/pass-model.js:81",
+      "public/_v024/minigames/pass/pass-glow.js:91",
+      "public/_v024/minigames/pass/pass-model.js:83",
       "public/_v024/minigames/pass/profile-edit.js:88",
       "public/_v024/minigames/pass/reveal.js:34",
       "public/_v024/minigames/pass/reveal.js:331",
@@ -304466,7 +304756,7 @@
       "public/_v024/minigames/pass/farm/js/art-inn.js:7",
       "public/_v024/minigames/pass/farm/js/ui-process.js:27",
       "public/_v024/minigames/pass/pass-glow.js:6",
-      "public/_v024/minigames/pass/pass-model.js:81",
+      "public/_v024/minigames/pass/pass-model.js:83",
       "public/_v024/minigames/pass/reveal.js:299"
      ]
     },
@@ -306422,7 +306712,7 @@
      ],
      "js": [
       "public/_v024/minigames/pass/market.js:384",
-      "public/_v024/minigames/pass/pass-glow.js:67"
+      "public/_v024/minigames/pass/pass-glow.js:72"
      ]
     },
     "rv": {
@@ -307472,7 +307762,7 @@
       "public/_v024/minigames/pass/market.js:237",
       "public/_v024/minigames/pass/market.js:267",
       "public/_v024/minigames/pass/market.js:659",
-      "public/_v024/minigames/pass/pass-model.js:81"
+      "public/_v024/minigames/pass/pass-model.js:83"
      ]
     },
     "balance-popover": {
@@ -307754,7 +308044,7 @@
       "public/_v024/minigames/pass/app.js:858",
       "public/_v024/minigames/pass/card-viewer.js:33",
       "public/_v024/minigames/pass/farm/js/art-assets.js:13",
-      "public/_v024/minigames/pass/pass-model.js:81",
+      "public/_v024/minigames/pass/pass-model.js:83",
       "public/_v024/minigames/pass/reveal.js:299",
       "public/_v024/minigames/pass/showcase.js:65",
       "public/_v024/minigames/pass/unbox.js:38"
@@ -307845,7 +308135,7 @@
       "public/_v024/minigames/pass/farm/js/ui-farm.js:33",
       "public/_v024/minigames/pass/farm/js/ui-friends.js:31",
       "public/_v024/minigames/pass/farm/js/ui-overview.js:19",
-      "public/_v024/minigames/pass/pass-model.js:81",
+      "public/_v024/minigames/pass/pass-model.js:83",
       "public/_v024/minigames/pass/profile-edit.js:77"
      ]
     },

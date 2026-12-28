@@ -1,4 +1,4 @@
-// 通行证背后的光和飘动的光点。默认款式和 3 星只有一圈柔光；4 星以上的特殊款式（pass-traits.js 的 FINISHES）各有各的样子，红色大隐藏是暗红色的，棱彩版是彩虹色，不带光点。
+// 通行证背后的光和飘动的光点。默认款式和 3 星只有一圈柔光（红色大隐藏例外：背后有往下淌的红光和慢慢落下的火星）；4 星以上的特殊款式（pass-traits.js 的 FINISHES）各有各的样子，红色大隐藏是暗红色的，棱彩版是彩虹色，不带光点。
 // 检视和开盒亮相共用。
 import * as THREE from './vendor/three.module.min.js';
 
@@ -51,6 +51,11 @@ void main() {
       color = mix(color, rainbow(angle * .48 + far), beam * .8);
     }
   }
+  if (tier > 3.5 && prism < .5) {
+    // 猩红：背后也有一道道往下淌的光
+    float fall = noise(vec2(p.x * 3. + noise(vec2(p.x * 1.5, p.y + time * .1)) * 1.6, p.y * .7 + time * .22));
+    glow = soft * .44 + smoothstep(.45, .85, fall) * soft * .5;
+  }
   if (prism > .5) color = mix(rainbow(angle / 6.2832 + far * .7 - time * .05), vec3(1.), (finish < .5 ? .58 : .45) + .25 * soft);
   else if (tier > 3.5) {
     float heat = max(color.r, max(color.g, color.b));
@@ -84,13 +89,13 @@ void main() {
   gl_PointSize = scale * (.5 + born.z) * (1. + 1.4 * (1. - burst)) / -place.z;
 }`;
 const MOTE_FRAGMENT = `
-uniform vec3 tint; uniform float power; varying float life;
+uniform vec3 tint; uniform float power, pale; varying float life;
 void main() {
   vec2 p = abs(gl_PointCoord - .5) * 2.;
   float star = max(0., 1. - length(p)) * .5 + pow(max(0., 1. - p.x), 9.) * (1. - p.y) + pow(max(0., 1. - p.y), 9.) * (1. - p.x);
-  gl_FragColor = vec4(mix(tint, vec3(1.), .5), clamp(star * life * power, 0., 1.));
+  gl_FragColor = vec4(mix(tint, vec3(1.), pale), clamp(star * life * power, 0., 1.));
 }`;
-const FLOW = { 2: [0, 1, 0, 2, 0], 3: [0, 0, 1, 3, 2], 4: [0, 0, 1, 3, 2] };
+const FLOW = { 2: [0, 1, 0, 2, 0], 3: [0, 0, 1, 3, 2], 4: [1, 0, 1, 3, 2] };
 
 /** 一张卡的背景光。art 来自 passArt()，color 是品质色；普通的素面卡没有，返回 null。用完要 dispose()。 */
 export function makeGlow({ tier, finish, prism }, color) {
@@ -106,8 +111,10 @@ export function makeGlow({ tier, finish, prism }, color) {
   const aura = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), glowing(FLAT_VERTEX, AURA_FRAGMENT, { tier: { value: tier }, finish: { value: finish } }));
   aura.position.z = -1.6;
   group.add(aura);
-  if (tier > 1 && finish && !prism) {
-    const count = tier > 2 ? 120 : 52;
+  // 红色大隐藏的默认款式也有光点：橙红的火星慢慢往下落。
+  const ember = tier > 3 && !finish && !prism;
+  if (tier > 1 && (finish || ember) && !prism) {
+    const count = ember ? 48 : tier > 2 ? 120 : 52;
     const position = new Float32Array(count * 3);
     const born = new Float32Array(count * 4);
     for (let i = 0; i < count; i++) {
@@ -117,7 +124,7 @@ export function makeGlow({ tier, finish, prism }, color) {
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.BufferAttribute(position, 3));
     geometry.setAttribute('born', new THREE.BufferAttribute(born, 4));
-    const motes = new THREE.Points(geometry, glowing(MOTE_VERTEX, MOTE_FRAGMENT, { scale: { value: tier > 2 ? 110 : 84 }, flow: { value: FLOW[tier][finish] } }));
+    const motes = new THREE.Points(geometry, glowing(MOTE_VERTEX, MOTE_FRAGMENT, { scale: { value: tier > 2 ? 110 : 84 }, flow: { value: FLOW[tier][finish] }, pale: { value: ember ? 0.12 : 0.5 }, ...(ember ? { tint: { value: new THREE.Color(1, 0.3, 0.1) } } : {}) }));
     motes.frustumCulled = false;
     group.add(motes);
   }

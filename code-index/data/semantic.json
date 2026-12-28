@@ -22,7 +22,7 @@
   },
   ".env.example#envvar:ARK_DAILY_RESET_HOUR@7": {
    "desc": "每日卡池轮换倒计时的整点小时（按北京时间，取值 0–23，默认 4 即 04:00），读成 `config.dailyResetHour`。只被 `app/state.js` 的 `applyDynamicState` 用来通过 `nextDailyResetShanghai` 计算下发给前端的 `state.reset_at`，该函数会把值夹到 0–23、无效时回退 4；同一处的 `state.day` 仍按北京时间 0 点切日，不随这个变量变化。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "cc8cb66df8a7"
   },
   ".env.example#envvar:ARK_LOG_LEVEL@8": {
@@ -83,12 +83,12 @@
   "android/build.mjs#const:VERSION_NAME@13": {
    "desc": "APP 的版本名，写进 APK、浏览器标识（`ArkPassApp/` 后面的部分）、输出文件名和 `release.json`；发新版时手动修改。",
    "verified": "author",
-   "hash": "1ff157e2f830"
+   "hash": "8249fe3a5339"
   },
   "android/build.mjs#const:VERSION_CODE@14": {
    "desc": "APP 的版本号，发新版时要加 1，否则 APP 和系统都不认为是更新。",
    "verified": "author",
-   "hash": "5c615ab61592"
+   "hash": "828282bcc334"
   },
   "android/build.mjs#const:MIN_SDK@15": {
    "desc": "支持的最低安卓版本 API 26（安卓 8.0），传给 `aapt2 link` 和 D8。",
@@ -857,7 +857,7 @@
   },
   "app/draw.js#fn:absoluteOdds@69": {
    "desc": "返回四档稀有度的归一化概率数组（和为 1，顺序同 `TIERS`）：`series === 0` 读 `state.base_odds.mixed`，否则读 `state.base_odds.series`；不是长度为 4 的数组时用默认 `[73.3, 21, 4.5, 1.2]`（混池）或 `[70, 27, 2.75, 0.25]`（单期池）。非有限或非正的权重按 0 处理，总和不大于 0 时退回内置的默认概率。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "06f7da0e9cd4"
   },
   "app/draw.js#fn:buildPool@81": {
@@ -917,7 +917,7 @@
   },
   "app/draw.js#fn:draw@363": {
    "desc": "导出的抽卡入口，供 `server.js` 的 `POST /api/draw` 调用：以动作名 `'draw'` 走 `runIdempotent`，在其中执行 `drawCore`。请求体为 `{ request_id, series, mode?, count? }`，响应为 `{ results, new_unlocked, first_reward, cost, state }`。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "bdad699fcedf"
   },
   "app/draw.js#fn:givePass@368": {
@@ -3067,7 +3067,7 @@
   },
   "app/server.js#stmt:app.post('/api/state')@97": {
    "desc": "`POST /api/state`：要求有效会话（否则 `requireSession` 抛 401；`X-RI-Player` 头与会话玩家不一致时抛 412），返回 `stateForSession` 加工后的完整存档 JSON。它不会再为匿名访客自动创建游客存档。前端 `loadSession()`、`refreshState()` 以及绑定账号后的刷新都调用它。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "a2609763b39a"
   },
   "app/server.js#stmt:app.post('/api/guest')@102": {
@@ -3107,17 +3107,17 @@
   },
   "app/server.js#stmt:app.post('/api/draw')@144": {
    "desc": "`POST /api/draw`：要求有效会话，把请求体交给 `draw.js` 的 `draw(session, body)`；该函数靠 `request_id` 做幂等，在事务内扣费、生成通行证实例并更新 `players.state_json`。成功返回 `{ results, new_unlocked, first_reward, cost, state }`；缺 `request_id`、卡池未开放、余额不足等返回 400，同一 `request_id` 内容不一致返回 409。由前端 `performDraw()` 调用。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "6f45eb2e11d6"
   },
   "app/server.js#stmt:app.post('/api/set_auto_sell')@149": {
    "desc": "`POST /api/set_auto_sell`：要求有效会话，调用 `setAutoSell(session, body)`，把规范化后的自动回收配置写入存档的 `auto_sell_cfg`（同样需要 `request_id` 做幂等），返回 `{ state }`。启用自动回收却没有勾选任何品质时返回 400「至少要启用一个自动回收品质。」。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "a7cbfb0ac428"
   },
   "app/server.js#stmt:app.post('/api/showcase')@154": {
    "desc": "`POST /api/showcase`：要求有效会话，调用 `setShowcase(session, body)` 设置或清除「我的展示」。`instance_id` 为空（`null`、空串或缺省）时删除 `state.showcase`，否则必须是玩家持有的实例（不存在返回 404，非数字返回 400）；写回 `players.state_json` 并把 `version` 加 1，返回 `{ showcase }`。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "912620c30565"
   },
   "app/server.js#stmt:app.get('/api/public_showcase/:player')@159": {
@@ -3227,7 +3227,7 @@
   },
   "app/server.js#stmt:app.post('/api/login')@249": {
    "desc": "`POST /api/login`：先按 IP 走 `login` 桶限流（默认 300 秒 60 次，超限 429），再用请求体的 `email`、`password` 调 `login()`，成功后把新会话令牌写入 Cookie 并返回 `{ ok: true }`。`login()` 会删除旧 Cookie 对应的 `sessions` 行并新建会话；缺邮箱或密码返回 400，邮箱或密码错误返回 401，账号没有绑定存档返回 500。响应里不带存档，前端随后再调 `/api/state`。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "4b4fa9de2845"
   },
   "app/server.js#stmt:app.post('/api/register')@257": {
@@ -3272,7 +3272,7 @@
   },
   "app/server.js#stmt:app.post('/api/lungmen')@307": {
    "desc": "`POST /api/lungmen`：街市（城市模块）的占位接口，要求有效会话。请求体 `action` 缺省或为 `state` 时返回 `{ me: { player } }`，其他动作一律抛 `HttpError(501, '街市功能尚未开放。')`。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "21c2e8ecadb8"
   },
   "app/server.js#stmt:app.post('/api/:action')@317": {
@@ -3317,7 +3317,7 @@
   },
   "app/showcase.js#fn:ownedInstances@7": {
    "desc": "从存档取出有效的持有实例：`state.instances` 不是数组时返回 `[]`，否则过滤出「是对象、有 `key`、`instance_id` 能转成有限数字」的项。被 `bestInstance`、`selectedInstance`、`setShowcase` 共用。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "9b23170e7bfe"
   },
   "app/showcase.js#fn:bestInstance@13": {
@@ -3332,7 +3332,7 @@
   },
   "app/showcase.js#fn:selectedInstance@29": {
    "desc": "决定展示哪一张实例：`state.showcase.instance_id` 是有限数字且该实例仍在仓库中时返回 `{ item, custom: true }`；否则（未设置或已不再持有）回退为 `{ item: bestInstance(state), custom: false }`，此时 `item` 可能是 `null`。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "20a35c3b03cc"
   },
   "app/showcase.js#fn:showcasePayload@39": {
@@ -3342,12 +3342,12 @@
   },
   "app/showcase.js#fn:setShowcase@79": {
    "desc": "`POST /api/showcase` 的处理函数：在事务中设置或清除当前会话玩家的展示通行证，返回 `{ showcase }`（即 `showcasePayload` 的结果）。`body.instance_id` 为 `null`、空串或缺省时删除 `state.showcase`（恢复自动选最佳），否则必须是该玩家持有的实例。它不走幂等表，不需要 `request_id`。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "9603f49d14ff"
   },
   "app/showcase.js#cb:withTransaction(fn) callback@80": {
    "desc": "事务体：读 `players.state_json`（无行抛 404「玩家存档不存在。」）；`instance_id` 不是有限数字抛 400「展示通行证参数错误。」，不在持有实例中抛 404「没有找到这张通行证，请刷新仓库后重试。」；写入 `state.showcase = { instance_id }` 或删除该字段后执行 `UPDATE players SET state_json = ?, version = version + 1`，返回 `{ showcase: showcasePayload(state) }`。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "780855faae43"
   },
   "app/showcase.js#fn:getPublicShowcase@106": {
@@ -3457,17 +3457,17 @@
   },
   "app/util.js#fn:maskEmail@62": {
    "desc": "邮箱打码用于展示：保留本地部分的第一个字符，其余替换成 `***`，域名原样保留（如 `a***@example.com`）；入参为空、非字符串或 `@` 不在有效位置时返回空串。被 `app/state.js` 的 `applyDynamicState` 用来填充 `state.account.email_hint`。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "edf084d56050"
   },
   "app/util.js#fn:dayStringShanghai@71": {
    "desc": "把 Unix 秒转换成 Asia/Shanghai 的日期串 `YYYY-MM-DD`（实现是固定加 8 小时后取 ISO 日期，按自然日零点切换，与每日重置小时无关）。被 `app/state.js` 用来写 `state.day`。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "0da72d195e9e"
   },
   "app/util.js#fn:nextDailyResetShanghai@77": {
    "desc": "计算给定时刻之后下一次每日重置的 Unix 秒：重置点为上海时间 `resetHour` 点整（默认 4，非法值回退 4，并取整后夹到 0~23）；若当前时刻正好等于或已过当天重置点则返回次日的。被 `app/state.js` 以 `config.dailyResetHour` 调用，写入 `state.reset_at`。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "3b88c809b8cc"
   },
   "app/util.js#fn:sleep@86": {
@@ -3767,7 +3767,7 @@
   },
   "data/seed-state.json#path:$@1": {
    "desc": "新游客存档的模板对象，共 57 个顶层字段。`app/state.js` 模块加载时经 `config.seedPath` 读入为 `seedState`，`newGuestState(playerId, now)` 用 `structuredClone` 复制后交给 `applyDynamicState` 填入 `player`、`account`、`server_time`、`day`、`reset_at`，再由 `app/auth.js` 的 `createGuest` 序列化写入 `players.state_json`。其中只有抽卡相关的十来个字段被当前代码读写，其余是原版游戏状态快照的遗留内容，仅随 `/api/state` 原样下发。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "8bcdf3565a84"
   },
   "data/seed-state.json#path:$.player@1": {
@@ -3967,7 +3967,7 @@
   },
   "data/seed-state.json#path:$.battlegrounds@1": {
    "desc": "原版战棋玩法的状态与配置（`mmr: 1000`、奖金表 `prizes_casual`/`prizes_bounty`、24 个 `heroes`、阵营 `nations`、赛季 `season`「四邦争锋·初代战棋」等）。唯一的代码接触点是 `app/state.js` 的 `applyDynamicState`：当它是对象时把 `battlegrounds.now` 设为当前 Unix 秒；其余内容无人读取。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "6dd503fd3dfa"
   },
   "data/seed-state.json#path:$.lm_program@1": {
@@ -6799,7 +6799,7 @@
   "public/_v024/minigames/pass/app.js#const:GUIDE_NOTICES@75": {
    "desc": "引导页「系统公告」的静态数据，字段 `kind`（公告/更新/活动，决定 `kind-*` 样式类）、`title`、`date`、`detail`。`renderGuideView` 渲染到 `#noticeList`，点击某行用 `openGuideInfo` 弹出详情，`openNoticeMore` 用它生成全量公告弹窗。",
    "verified": "author",
-   "hash": "927384fad107"
+   "hash": "6cbf0e58414f"
   },
   "public/_v024/minigames/pass/app.js#const:GUIDE_EVENTS@138": {
    "desc": "引导页「活动」卡片的 3 条静态数据，字段 `badge`、`title`、`period`、`detail` 和可选的 `action`。第一条「每日签到与低保」的 `action` 为 `welfare`，点击打开 `openWelfare`；冬日签到和幸运轮盘仍写明入口筹备中，没有后端功能。`renderGuideView` 渲染到 `#eventList`，`openEventMore` 的「活动」弹窗也读它。",
@@ -6888,7 +6888,7 @@
   },
   "public/_v024/minigames/pass/app.js#fn:applyServerState@303": {
    "desc": "把服务端返回的玩家状态写入 `S.state`（空值写成 `null`），并在 `next.server_time`（Unix 秒）为正有限数时更新 `S.serverClockOffset = server_time - Date.now() / 1000`，供轮换倒计时校正本地时钟。`loadSession`、`refreshState`、`performDraw`、保存自动售卖规则、绑定账号、`maybeReloadAfterError` 等每次拿到新状态后都调用它；它本身不触发渲染。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "f516a5845605"
   },
   "public/_v024/minigames/pass/app.js#fn:nextDailyResetFallback@311": {
@@ -6968,12 +6968,12 @@
   },
   "public/_v024/minigames/pass/app.js#fn:costFor@466": {
    "desc": "返回指定卡池的单抽价格（缘元）：`series === 0`（混盒池）取 `S.state.costs.mixed`，缺省 10；其它期取 `S.state.costs.series`，缺省 25；`series` 默认 `S.selectedSeries`。`renderActions`、`openDrawConfirm`、`openOddsModal` 用它计算按钮文案、总价和余额校验。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "76956574e8f1"
   },
   "public/_v024/minigames/pass/app.js#fn:mixedLeft@471": {
    "desc": "返回混盒池剩余可抽次数：`S.state.mixed_max_draws - S.state.mixed_draws`（不小于 0）；`mixed_max_draws` 为 0 或缺失表示不限次，返回 `Infinity`；未登录返回 0。`renderActions` 据此禁用单抽/十连/百连按钮，`openDrawConfirm` 据此拦截次数不足的抽卡。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "684f7210297e"
   },
   "public/_v024/minigames/pass/app.js#fn:poolName@478": {
@@ -7013,7 +7013,7 @@
   },
   "public/_v024/minigames/pass/app.js#fn:ownedInstances@522": {
    "desc": "返回 `S.state.instances`（玩家当前持有的通行证实例数组）；`S.state` 为空或该字段不是数组时返回 `[]`。是 `bestInstanceFor`、`latestShowcaseSlot`、`openShowcasePicker`、`openInventoryViewer` 取仓库数据的统一入口。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "6fd470d3fa22"
   },
   "public/_v024/minigames/pass/app.js#fn:bestInstanceFor@526": {
@@ -7028,7 +7028,7 @@
   },
   "public/_v024/minigames/pass/app.js#fn:latestShowcaseSlot@543": {
    "desc": "读取 `S.state.showcase.instance_id`（玩家自定义的公开展示实例），在 `ownedInstances()` 中找到对应实例并返回。未设置、不是有限数、或该实例已不在仓库（例如被售出）时返回 `null`，调用方据此回退到自动展示。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "5f597ea56d71"
   },
   "public/_v024/minigames/pass/app.js#fn:openItemViewer@551": {
@@ -7043,7 +7043,7 @@
   },
   "public/_v024/minigames/pass/app.js#fn:absoluteOdds@563": {
    "desc": "返回指定卡池四档稀有度（顺序同 `TIERS`）的归一化概率数组（和为 1）。优先取服务端下发的 `S.state.base_odds.mixed`（`series === 0`）或 `.series` 的 4 元权重，缺失时用内置默认 `[73.3, 21, 4.5, 1.2]`（混盒池）/ `[70, 27, 2.75, 0.25]`（期数池）；非数或非正权重按 0 处理，总和不大于 0 时返回硬编码小数。仅被 `openOddsModal` 使用。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "560a2a0f32ba"
   },
   "public/_v024/minigames/pass/app.js#fn:poolOdds@576": {
@@ -7183,12 +7183,12 @@
   },
   "public/_v024/minigames/pass/app.js#fn:poolNumbers@761": {
    "desc": "返回当前可选的卡池编号数组 `[0, ...featured]`：0 代表混盒池，其后是 `S.state.featured` 里转成整数的期号。`selectPool` 用它校验入参是否合法。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "5139b5e98489"
   },
   "public/_v024/minigames/pass/app.js#fn:selectPool@768": {
    "desc": "切换当前卡池：`S.busy` 为真、`S.state` 为空或编号不在 `poolNumbers()` 中时忽略；否则写 `S.selectedSeries`，清空 `S.lastResults`、`S.lastCost` 并把 `S.resultsOpen` 置假（收起上一次结果），然后 `renderDrawView()`。由 `#poolList` 上对 `button[data-series]` 的点击委托调用。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "245d6c32901e"
   },
   "public/_v024/minigames/pass/app.js#fn:showcaseCards@779": {
@@ -7493,7 +7493,7 @@
   },
   "public/_v024/minigames/pass/app.js#fn:logout@1559": {
    "desc": "退出登录（菜单 `#logoutButton`）：`S.busy` 防重入，`api('logout')` 的失败被 `.catch` 吞掉；`finally` 中无论结果都清空 `S.state`、`showEntry()` 回登录页并 toast「已退出账号。」。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "f81fb80f9dea!"
   },
   "public/_v024/minigames/pass/app.js#fn:openModal@1572": {
@@ -7513,7 +7513,7 @@
   },
   "public/_v024/minigames/pass/app.js#fn:refreshState@1592": {
    "desc": "重新调用 `api('state', {})` 拉取存档，`applyServerState` 后 `renderHeader()` 并 `renderActiveView()`；失败交给 `handleApiError`（401 会回登录页）。`S.state` 为空时不执行；被每日卡池轮换倒计时归零（`updateRotationCountdown`）、`saveShowcase` 成功后以及抽卡遇到 409 时调用。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "598a0ca5cd51"
   },
   "public/_v024/minigames/pass/app.js#fn:performDraw@1603": {
@@ -7558,12 +7558,12 @@
   },
   "public/_v024/minigames/pass/app.js#cb:body.querySelector('#bindForm').addEventListener('submit') callback@1800": {
    "desc": "绑定表单提交：校验邮箱和密码非空、两次密码一致、密码不少于 8 个字符，错误显示在 `#bindError`。通过后调用 `api('register', { email, password, player: S.state.player })`，再 `api('state', {})` 刷新存档，关弹窗、重绘头部与当前视图并 toast「账号已绑定。」；失败显示 `error.message`，`finally` 重新启用 `#bindSubmit`。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "1d0d2df62733"
   },
   "public/_v024/minigames/pass/app.js#fn:maybeReloadAfterError@1836": {
    "desc": "异步的「出错后重新拉状态」辅助：`S.state` 为空直接返回，否则 POST `./api/state`，用 `applyServerState` 更新后调用 `renderHeader()` 和 `renderActiveView()`；请求失败被静默吞掉（保留原错误提示，不走 `handleApiError`）。目前仓库内没有任何调用点，属于遗留的未使用函数，功能与 `refreshState` 基本重复。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "917392906796!"
   },
   "public/_v024/minigames/pass/app.js#fn:openDrawConfirm@1847": {
@@ -7688,7 +7688,7 @@
   },
   "public/_v024/minigames/pass/app.js#cb:refs.guideViewport.addEventListener('pointerdown') callback@2066": {
    "desc": "`.guide-carousel-viewport` 的 `pointerdown` 回调：仅在已登录（`S.state`）、`S.view === 'guide'` 且没有进行中拖拽时开始记录；忽略鼠标非左键以及落在 `button, a` 上的按下（保留按钮点击）。初始化模块级 `guideDrag = { id, startX, startY, dx: 0, width, active: false }`，其中 `width` 取视口的 `getBoundingClientRect().width`。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "8a5f3abad4bd"
   },
   "public/_v024/minigames/pass/app.js#cb:window.addEventListener('pointermove') callback@2079": {
@@ -8171,37 +8171,87 @@
    "verified": "author",
    "hash": "153c18d86e03"
   },
-  "public/_v024/minigames/pass/box-art.js#fn:spread@668": {
+  "public/_v024/minigames/pass/box-art.js#const:BAR_DARK@668": {
+   "desc": "深色文字栏的卡面上，画面渐渐换成文字栏的那一段从哪一行到哪一行（卡面高 1400）：1064 到 1120，即 76%–80%。`adornBar` 和 `passLayers` 用；`pass-model.js` 着色器里的 `sink` 是同一组数换算成的。",
+   "verified": "author",
+   "hash": "5ef494d4aa1f"
+  },
+  "public/_v024/minigames/pass/box-art.js#const:BAR_LIGHT@669": {
+   "desc": "棱彩版（白色文字栏）的同一段：988 到 1096，比深色的长。用处同 `BAR_DARK`。",
+   "verified": "author",
+   "hash": "293afc5500af"
+  },
+  "public/_v024/minigames/pass/box-art.js#const:BARS@671": {
+   "desc": "卡面画布到垫倒影之前的文字栏（一块画布，从文字栏上沿那一行起）的弱引用表。`adornBar` 写入，`passLayers` 从它上面拆出文字栏上的字。",
+   "verified": "author",
+   "hash": "8b0360b923c0"
+  },
+  "public/_v024/minigames/pass/box-art.js#fn:spread@674": {
    "desc": "把图片、位图或画布按铺满方式画到 700×1400 画布，返回绘图上下文。",
    "verified": "author",
    "hash": "258431832e6f"
   },
-  "public/_v024/minigames/pass/box-art.js#fn:passPair@680": {
+  "public/_v024/minigames/pass/box-art.js#fn:passPair@686": {
    "desc": "读取光栅卡倾斜时露出的另一张卡面（`card.pair`），返回画布；没有或读不到返回 `null`。",
    "verified": "author",
    "hash": "9ba68e8e65aa"
   },
-  "public/_v024/minigames/pass/box-art.js#fn:typeStrips@686": {
+  "public/_v024/minigames/pass/box-art.js#fn:typeStrips@692": {
    "desc": "从卡面上取出顶部一行小字和左侧竖字所在的两条，拼成 700×56 的画布，竖的那条转成横的；着色器拿它和没印字的立绘相减描出小字。",
    "verified": "author",
    "hash": "04b843119e29"
   },
-  "public/_v024/minigames/pass/box-art.js#fn:passLayers@699": {
-   "desc": "把卡面拆成可以错开的几层，返回 `{ figure, back, cover, strips, relief }`：没印字的立绘、补好洞的底、盖在最前面不动的边框、品质标和文字栏、描小字用的两条、深度图。深度图地址由立绘地址换目录得来，共用同一个版本号；`raised` 为假（普通卡）时不读深度图；`open` 为真（棱彩版）时底是白纸，不做 `back`，返回里没有这一层。立绘读不到或不是 1:2 时 `figure` 用整张卡面；没有深度图时用一块均匀的灰，整幅一起浮起来。",
+  "public/_v024/minigames/pass/box-art.js#fn:adornBar@706": {
+   "desc": "给卡面的文字栏垫装饰：把文字栏上面那一截画面一半一半地缩小再放大，糊成一片颜色、提鲜一点并往星级颜色 `tint` 上靠，上下颠倒后淡淡地映在文字栏上；从画面开始变暗的地方接上，到文字栏上沿最清楚，再往下越来越淡，中间没有黑边。深色文字栏用提亮的方式叠上去，字不受影响，最底下再托一层 `tint` 颜色的微光；`dark` 为真（棱彩版的白底）改成压上去的淡彩，不加底光。垫之前的文字栏记进 `BARS`。只由 `passFront` 调用；分了层的卡看不到这层装饰（深色的卡画面一直铺到卡底，棱彩版下面是白纸），只有不分层的卡面看得到。",
    "verified": "author",
-   "hash": "1baaf2bb58ff"
+   "hash": "890290f94491"
   },
-  "public/_v024/minigames/pass/box-art.js#fn:passFront@752": {
-   "desc": "先等印刷字体就绪，再依次尝试 `card.image`、`card.fallback`，读到后按铺满方式画到 700×1400 画布并返回；给了 `card.serial`（0 也算）且用的是主图时经 `stampSerial` 印钢印号，棱彩版用深色字（备用图不印）。两张都读不到返回 `null`。",
+  "public/_v024/minigames/pass/box-art.js#const:DUSK@769": {
+   "desc": "画面铺到卡底以后下面压暗多少，三个数：最暗处掺进多少文字栏的底色、从卡底往上多高开始压暗、到多高压到最暗（后两个是占卡面高度的比例）。`passWhole` 按它画渐变；`pass-model.js` 的着色器里写的是同一组数，改一处要改另一处。",
    "verified": "author",
-   "hash": "b06f45130afe"
+   "hash": "f11f1236030c"
   },
-  "public/_v024/minigames/pass/box-art.js#let:rays@765": {
+  "public/_v024/minigames/pass/box-art.js#fn:splitBar@775": {
+   "desc": "把文字栏拆成底和字，返回 `{ plain, words, ground }`。在垫倒影之前的文字栏（取自 `BARS`，没有就直接用卡面）上，每一点取周围最暗（`open` 为真的棱彩版取最亮）的颜色把字抹掉得到 `plain`；再和原来的比，差出来的就是字，浓淡取刚好够的那么多，放进只有文字栏那么高的 `words`（贴着卡边的一圈是边框，不算字；最上面十几行只有画面变暗剩下的渐变，从上沿起渐渐才算，免得留下一道浅色的横带；差得很少的是噪点，不算字）；`ground` 是抹掉字以后名字和钢印号之间那块空白的平均颜色（0–1 的三个数）。`passLayers` 和 `passWhole` 共用。",
+   "verified": "author",
+   "hash": "7ce0ab601e80"
+  },
+  "public/_v024/minigames/pass/box-art.js#fn:wipeBar@822": {
+   "desc": "在一张卡面大小的画布上，从深色文字栏上面一段起往下渐渐擦成透明（那里是渐渐变黑的画面和文字栏的黑底），留给铺到卡底的画面。`backOf` 和 `passWhole` 用。",
+   "verified": "author",
+   "hash": "cde72709b66c"
+  },
+  "public/_v024/minigames/pass/box-art.js#fn:backOf@834": {
+   "desc": "深色卡面的底：卡面挖掉立绘（`figure`，铺满卡面的画布）和文字栏那块黑底（`wipeBar`），再从越来越小的缩略图里取周围画面的颜色垫在洞下面，返回画布的绘图环境。`passLayers` 和 `passWhole` 用。",
+   "verified": "author",
+   "hash": "256e4b3c3cdd"
+  },
+  "public/_v024/minigames/pass/box-art.js#fn:frameOf@853": {
+   "desc": "从卡面上取最外面一圈边框，其余透明；`rest` 是另外要留下的矩形（品质标）。返回画布。`passLayers` 用它做 `cover`，`passWhole` 用它把边框盖回最上面。",
+   "verified": "author",
+   "hash": "2cb9a7d548b8"
+  },
+  "public/_v024/minigames/pass/box-art.js#fn:passLayers@873": {
+   "desc": "把卡面拆成可以错开的几层，返回 `{ figure, back, cover, words, strips, relief, ground }`：没印字的立绘、补好洞的底、盖在最前面不动的边框和品质标（`frameOf`）、文字栏上的字、描小字用的两条、深度图、文字栏的底色。字和底色由 `splitBar` 拆出来。深色的卡不切画面，没有单独一块文字栏：`back` 由 `backOf` 做，文字栏那块黑底连同上面渐渐变黑的一段都去掉，和挖掉人物留下的洞一样由周围画面的颜色补上；立绘画到卡底的，画面和腿就一直铺下去，着色器只把下面压暗一些、让字挂在最上面一层。深度图地址由立绘地址换目录得来，共用同一个版本号；`raised` 为假（普通卡）时不读深度图；`open` 为真（棱彩版）时底是白纸，不做 `back`，返回里没有这一层。立绘读不到或不是 1:2 时 `figure` 用整张卡面，并把文字栏上的字抹掉；没有深度图时用一块均匀的灰，整幅一起浮起来。",
+   "verified": "author",
+   "hash": "fa6deafa8f73"
+  },
+  "public/_v024/minigames/pass/box-art.js#fn:passWhole@894": {
+   "desc": "导出：给不分层的深色卡面拼一张不切画面的图，和分了层的卡正着看是一个样子。用 `backOf` 做底、铺上立绘，上面大半张再盖回卡面本身（文字栏上面一段起渐渐擦掉，`wipeBar`），下面按 `DUSK` 用文字栏的底色压暗一些，字（`splitBar`）先落两层影子再放上去，最后盖回边框（`frameOf`）。立绘读不到或不是 1:2 的，或者卡面不是主图（`BARS` 里没有），原样返回卡面。由 `pass-model.js` 的 `passArt` 调用。",
+   "verified": "author",
+   "hash": "e6c3d1f49739"
+  },
+  "public/_v024/minigames/pass/box-art.js#fn:passFront@932": {
+   "desc": "先等印刷字体就绪，再依次尝试 `card.image`、`card.fallback`，读到后按铺满方式画到 700×1400 画布并返回；给了 `card.serial`（0 也算）且用的是主图时经 `stampSerial` 印钢印号，棱彩版用深色字（备用图不印）；用主图时再经 `adornBar` 给文字栏垫上倒影和 `tint` 颜色的底光。两张都读不到返回 `null`。",
+   "verified": "author",
+   "hash": "6666e1b2ec25"
+  },
+  "public/_v024/minigames/pass/box-art.js#let:rays@946": {
    "desc": "金色光芒图的 `url(...)` 缓存，只画一次。",
    "verified": "author",
    "hash": "b12d0a2c0a16"
   },
-  "public/_v024/minigames/pass/box-art.js#fn:raysUrl@766": {
+  "public/_v024/minigames/pass/box-art.js#fn:raysUrl@947": {
    "desc": "画一张 22 道放射光的静态图并返回可用于 CSS 的 `url(...)`；旋转静态图比实时渐变加遮罩省。结果有缓存。",
    "verified": "author",
    "hash": "4bbd667d190f"
@@ -8234,7 +8284,7 @@
   "public/_v024/minigames/pass/card-viewer.js#fn:loadStage@11": {
    "desc": "按需并行导入 `pass-inspect.js` 和 `pass-model.js`（连带 three.js），打开检视器时才加载，返回两个模块。",
    "verified": "author",
-   "hash": "53f9e632e449"
+   "hash": "83143d8439fd"
   },
   "public/_v024/minigames/pass/card-viewer.js#stmt:window.requestIdleCallback || ((run) => setTimeout(run, 150…(fn)@13": {
    "desc": "浏览器空闲时（最多等 6 秒，不支持 `requestIdleCallback` 就等 1.5 秒）先调 `loadStage` 把检视舞台和模型代码取回来，点开第一张卡不用再等；取不到就忽略。",
@@ -8434,7 +8484,7 @@
   "public/_v024/minigames/pass/draw-stage.js#fn:createDrawStage@5": {
    "desc": "创建抽卡页待机盒子的控制器，`host` 是 `#drawBox`，返回 `{ show, hide }`。先用 `packUrl` 垫平面盒面，再按需加载 `unbox.js` 换成可转动的 3D 盒子；系统要求减少动态效果、加载失败或 WebGL 画面丢失时一直用平面盒面。内部用 `ticket` 丢弃切换卡池时过期的加载。由 `app.js` 的 `boot()` 创建。",
    "verified": "author",
-   "hash": "1eb3902b37ed"
+   "hash": "599e0439ab22"
   },
   "public/_v024/minigames/pass/draw-stage.js#fn:drop@12": {
    "desc": "放弃 3D、退回平面盒面：标记 `failed`（之后不再尝试 3D），清掉 `viewer`，去掉宿主的 `live` 类。画面丢失时由 `createShowcase` 回调，`show` 出错时也会调用。",
@@ -8444,7 +8494,7 @@
   "public/_v024/minigames/pass/draw-stage.js#fn:show@19": {
    "desc": "切到 `pool` 这一期的盒子；与当前同一期时只恢复播放。写入光晕颜色 `--coat` 和 `aria-label`，等 `artFonts()` 后把平面盒面写进 `--pack`，再加载 `unbox.js`，用 `createShowcase` 建舞台（只建一次）、加 `live` 类并 `setPool(pool)`；期间已离开抽卡页则马上暂停，出错就释放舞台并 `drop()`。由 `renderDrawShowcase` 调用。",
    "verified": "author",
-   "hash": "c2a3854fc239!"
+   "hash": "4e806d04bcfe!"
   },
   "public/_v024/minigames/pass/draw-stage.js#fn:hide@50": {
    "desc": "标记盒子不可见并暂停 3D 绘制，不占显卡。`setView` 离开抽卡页时和 `performDraw` 播放开盒动画前调用，下次 `show` 时恢复。",
@@ -10769,12 +10819,12 @@
   "public/_v024/minigames/pass/index.html#block:div#boot.boot@72": {
    "desc": "启动加载屏，是页面打开时唯一可见的顶层区域（`#entry` 和 `#game` 初始都带 `hidden`），居中显示图标、「缘缘庄通行证」和「正在载入」，`aria-live=\"polite\"`。`boot()` 探测完登录态后由 `showGame()` 或 `showEntry()` 隐藏。主脚本反复下载失败时显示「重新加载」按钮 `#bootRetry`。",
    "verified": "author",
-   "hash": "74dda731dc49"
+   "hash": "09bce3e05919"
   },
   "public/_v024/minigames/pass/index.html#block:section#entry.entry.hidden@79": {
    "desc": "登录/注册入口界面（`role=\"dialog\"`），跟随明暗主题：上方 `.entry-hero` 是一把扇形摊开的通行证，下方 `.entry-card` 里有图标与站名、登录/注册切换标签 `#authLoginTab`、`#authRegisterTab`（调 `setAuthMode`）、表单 `#authForm`、游客进入按钮 `#guestButton`（`enterGuest`，请求 `./api/guest`）、找回密码按钮 `#recoverLink`（`openRecoverModal`）和安卓 APP 下载链接 `#entryApp`（由 `update.js` 控制显示）；右上角 `#entryTheme` 切换明暗。由 `showEntry(error)` 显示：会话探测未登录、接口返回 401、退出账号或注销游客后都会回到这里，同时重置为登录模式、清空密码框并退出全屏；`showGame()` 把它隐藏。",
    "verified": "author",
-   "hash": "c38739b8c9ec"
+   "hash": "4be69f9eb9a5"
   },
   "public/_v024/minigames/pass/index.html#block:form#authForm.auth-form@93": {
    "desc": "邮箱密码表单，带 `novalidate`，校验全部由 `app.js` 的 `submitAuth` 完成：邮箱（`#authEmail`，`maxlength=\"254\"`）和密码（`#authPassword`，`maxlength=\"128\"`）不能为空，注册模式下还要求两次密码一致且不少于 8 个字符。登录模式调 `./api/login` 后 `loadSession()`；注册模式先调 `./api/guest` 建游客存档，再用其 `player` 调 `./api/register`。错误文案写入 `#authError`（`role=\"alert\"`），提交期间 `#authSubmit` 被禁用。",
@@ -10784,12 +10834,12 @@
   "public/_v024/minigames/pass/index.html#block:section#game.game.hidden@110": {
    "desc": "登录后的游戏主壳，初始 `hidden`，内含顶栏 `header.topbar`、导航栏 `nav.tab-bar` 和视图容器 `main.content`。`showGame()` 去掉它的 `hidden`，并给 `body` 加 `game-open`、给 `<html>` 加 `game-locked`（CSS 借此把页面变成固定 `100dvh`、禁止整页滚动的应用外壳）；`showEntry()` 再把它隐藏并移除这些类。",
    "verified": "author",
-   "hash": "af0f2d52f59a"
+   "hash": "9555e296b3a3"
   },
   "public/_v024/minigames/pass/index.html#block:header.topbar@111": {
    "desc": "游戏顶栏：左侧是品牌区（图标、「缘缘庄通行证」和 `YUANYUANZHUANG PASS`），右侧依次是余额胶囊 `#balanceWrap` 和全屏按钮 `#fullscreenButton`（安卓 APP 里隐藏）。余额由 `renderHeader()` 根据 `S.state` 更新；`body.game-open` 下顶栏的上内边距会加上 `env(safe-area-inset-top)`。",
    "verified": "author",
-   "hash": "699a99a70550"
+   "hash": "a2adfb6eaeec"
   },
   "public/_v024/minigames/pass/index.html#block:div#balanceWrap.balance-wrap@123": {
    "desc": "余额按钮和余额浮层的定位容器（`position: relative`，浮层相对它绝对定位在右下方）。`initEvents()` 里的 `document` 级 `click` 监听用它判断点击是否落在外面：点到 `#balanceWrap` 之外就调 `closeBalancePopover()`。",
@@ -12047,41 +12097,41 @@
    "hash": "a9917881cca1"
   },
   "public/_v024/minigames/pass/pass-glow.js#const:AURA_FRAGMENT@6": {
-   "desc": "背景光片元着色器：中心向外的柔光，默认款式和前两档只有这一层；第三档的特殊款式按 `finish` 分为光芒、极光、星河旋臂、六道分色光，第四档以上分为双层放射光（日冕）、火舌（流火）、旋转彩环（虹彩），红色大隐藏把颜色换成深红、中心略亮，棱彩版（`prism`）换成绕圈流动的彩虹色，掺了一些白，默认款式时掺得更多。`burst` 小于 1 时再叠加亮相的一闪：中心闪光、往外荡的光环，第三档以上多一圈光芒。",
+   "desc": "背景光片元着色器：中心向外的柔光，默认款式和前两档只有这一层；第三档的特殊款式按 `finish` 分为光芒、极光、星河旋臂、六道分色光，第四档以上分为双层放射光（日冕）、火舌（流火）、旋转彩环（虹彩），红色大隐藏把颜色换成深红、中心略亮，另加一道道往下淌的光，棱彩版（`prism`）换成绕圈流动的彩虹色，掺了一些白，默认款式时掺得更多。`burst` 小于 1 时再叠加亮相的一闪：中心闪光、往外荡的光环，第三档以上多一圈光芒。",
    "verified": "author",
-   "hash": "88cfeb3f611f"
+   "hash": "cfb9521b5ebf"
   },
-  "public/_v024/minigames/pass/pass-glow.js#const:MOTE_VERTEX@67": {
+  "public/_v024/minigames/pass/pass-glow.js#const:MOTE_VERTEX@72": {
    "desc": "光点顶点着色器：每个点按 `born` 里的起点、相位和速度循环运动，`flow` 决定往上飘、往下落、绕着卡转还是像火星往上窜；亮相时（`burst`）从中心往外散开并放大，点大小随距离缩放；把明暗 `life` 传给片元着色器。",
    "verified": "author",
    "hash": "afa329e80c84"
   },
-  "public/_v024/minigames/pass/pass-glow.js#const:MOTE_FRAGMENT@86": {
-   "desc": "光点片元着色器：在点精灵里画带十字星芒的亮点，颜色是 `tint` 掺一半白。",
+  "public/_v024/minigames/pass/pass-glow.js#const:MOTE_FRAGMENT@91": {
+   "desc": "光点片元着色器：在点精灵里画带十字星芒的亮点，颜色是 `tint` 按 `pale` 掺白（平时一半，红色大隐藏的火星只掺一点）。",
    "verified": "author",
-   "hash": "f57436ec6ec3"
+   "hash": "6b96a8f23d23"
   },
-  "public/_v024/minigames/pass/pass-glow.js#const:FLOW@93": {
-   "desc": "史诗（2）、传说（3）和 6 星（4）的各款式（首位是素面）各自用哪种光点动法，数字含义见 `MOTE_VERTEX` 的 `flow`。",
+  "public/_v024/minigames/pass/pass-glow.js#const:FLOW@98": {
+   "desc": "史诗（2）、传说（3）和大隐藏（4）的各款式（首位是默认款式）各自用哪种光点动法，数字含义见 `MOTE_VERTEX` 的 `flow`；红色大隐藏的默认款式是往下落。",
    "verified": "author",
-   "hash": "4d26985487ab"
+   "hash": "1dd058904116"
   },
-  "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@96": {
-   "desc": "按分档、款式和是否棱彩版建一组背景光，最低一档的素面卡返回 `null`。含一块光晕平面，第三档以上的特殊款式再加一群光点（第三档 52 个，再往上 120 个），棱彩版不带光点；返回 `group`、`tick`、`dispose`。由 `pass-inspect.js` 和 `unbox.js` 使用。",
+  "public/_v024/minigames/pass/pass-glow.js#fn:makeGlow@101": {
+   "desc": "按分档、款式和是否棱彩版建一组背景光，最低一档的素面卡返回 `null`。含一块光晕平面，第三档以上的特殊款式再加一群光点（第三档 52 个，再往上 120 个）；红色大隐藏的默认款式猩红也有 48 个橙红的火星慢慢往下落；棱彩版不带光点。返回 `group`、`tick`、`dispose`。由 `pass-inspect.js` 和 `unbox.js` 使用。",
    "verified": "author",
-   "hash": "17868e5779ca"
+   "hash": "53d63edf70ea"
   },
-  "public/_v024/minigames/pass/pass-glow.js#fn:glowing@103": {
+  "public/_v024/minigames/pass/pass-glow.js#fn:glowing@108": {
    "desc": "用给定着色器和 uniforms 造一个叠加混合、透明、不写深度的发光材质，颜色、时间、亮度、亮相进度共用同一份 uniforms，另带是否棱彩版的 `prism`。",
    "verified": "author",
    "hash": "76f2c40560a2"
   },
-  "public/_v024/minigames/pass/pass-glow.js#fn:tick@127": {
+  "public/_v024/minigames/pass/pass-glow.js#fn:tick@134": {
    "desc": "每帧更新时间、亮度和亮相闪光的进度（1 表示放完）。",
    "verified": "author",
    "hash": "a03ee3cb437f!"
   },
-  "public/_v024/minigames/pass/pass-glow.js#fn:dispose@132": {
+  "public/_v024/minigames/pass/pass-glow.js#fn:dispose@139": {
    "desc": "从场景移除并释放几何和材质。",
    "verified": "author",
    "hash": "d9ae4da3a156!"
@@ -12256,152 +12306,152 @@
    "verified": "author",
    "hash": "3b55d215a1b9"
   },
-  "public/_v024/minigames/pass/pass-model.js#const:PRINT_FRAGMENT@81": {
-   "desc": "通行证印刷面片元着色器，从下往上是底图、立绘、不动的前景、特效、磨损。分层时（`split`）用固定步数的对半查找，在 `heightAt` 给出的高度上找出错开到当前像素的画面，整幅立绘各处按自己的深度错开；`heightAt` 取深度图 `relief`，越靠近底部的文字栏起伏越小，到文字栏上沿正好贴平，画面和文字栏连成一整面。取图的密度由深度图的坡度直接算出来，侧着看人物不发虚；取图都写明层级或密度，否则部分手机显卡会画出虚线；再按坡向加明暗和影子，远处略暗，立体款式在远处另蒙一层蓝雾。`cover` 盖在最前面不动，小字由 `smallType` 描出来，两者记在 `veil` 里，第四档以上的特效不盖它们。特效主要上在背景上，人物身上正看几乎不加光，倾斜时也只泛出很淡的一层。光栅卡（`lens`）向两侧转过一定角度后竖条纹翻到 `pair` 那张，没有就翻成银蓝单色，品质标不翻。`finish` 为 0 是默认款式，第二档以上加一圈边框；1–4 是特殊款式。着色器按宏分三份编译，每份只带自己用得到的款式，免得编译变慢。不带宏的一份给前三档：`simple`（流光、珠光、星点、柔晕）、`rare`（镭射和水纹；立体和光栅不加光）、`epic`（碎冰、极光、星河、棱镜）。`HIGH` 给第四档和红色大隐藏：日冕 `corona` 是人物背后的一轮太阳和往外流的光；流火 `flames` 是从文字栏后面烧上来、两侧窜得高的火和火星，热气让背景微微晃动，画面下半截可以烧到人物身前一点；虹彩 `iris` 是绕着人物转的彩光；日冕和流火还在人物朝光的一侧打一道光，特殊款式另有流动的金边。红色大隐藏没有特殊款式，边框是红的；它的默认款式猩红由 `stream` 画出顺着背景不停往下流的血，按液面坡度算出湿的反光，只在正面，薄的地方透出原画。棱彩版用宏 `PRISM` 编译：分层时从白纸开始放立绘，再乘上 `beams` 的彩光，倾斜时两组光带往相反方向移动，文字栏只补上移动后的差别，背面的色块上也照一层；人物蒙版取自深度图的绿色通道，彩光和款式都避开人物。特殊款式只有幻晶，由 `prismatic` 给出颜色和浓淡，空白处先退成白色再上色，画了东西的地方减半，不盖住星星；边框是彩虹渐变。最后按 `wear` 和 `seed` 画磨损。",
+  "public/_v024/minigames/pass/pass-model.js#const:PRINT_FRAGMENT@83": {
+   "desc": "通行证印刷面片元着色器，从下往上是底图、立绘、不动的前景、特效、磨损。分层时（`split`）用固定步数的对半查找，在 `heightAt` 给出的高度上找出错开到当前像素的画面，整幅立绘各处按自己的深度错开；`heightAt` 取深度图 `relief`，一直到文字栏都是立体的；深色的卡不切画面，没有单独一块文字栏：画面和人物的腿一直铺到卡底，只按错开后的位置越往下越往文字栏的底色 `ground` 压暗一些（数同 `box-art.js` 的 `DUSK`），暗下去的位置跟着画面走，不是盖在前面的一层；棱彩版的画面按错开后的位置渐渐换成白纸（`sink`）。文字栏上的字（`words`）比卡面高出一点，歪过去时整片错开（幅度小，不会跑到边框外），在后面落一道偏向右下的淡影，周围再暗一圈，底下是画面也看得清。取图的密度由深度图的坡度直接算出来，侧着看人物不发虚；取图都写明层级或密度，否则部分手机显卡会画出虚线；再按坡向加明暗和影子，远处略暗，立体款式在远处另蒙一层蓝雾。`cover`（边框和品质标）盖在最前面不动，小字由 `smallType` 描出来，它们和文字栏上的字都记在 `veil` 里，第四档以上的特效不盖它们。特效主要上在背景上，人物身上正看几乎不加光，倾斜时也只泛出很淡的一层。光栅卡（`lens`）向两侧转过一定角度后竖条纹翻到 `pair` 那张，没有就翻成银蓝单色，品质标不翻。`finish` 为 0 是默认款式，第二档以上加一圈边框；1–4 是特殊款式。着色器按宏分三份编译，每份只带自己用得到的款式，免得编译变慢。不带宏的一份给前三档：`simple`（流光、珠光、星点、柔晕）、`rare`（镭射和水纹；立体和光栅不加光）、`epic`（碎冰、极光、星河、棱镜）。`HIGH` 给第四档和红色大隐藏：日冕 `corona` 是人物背后的一轮太阳和往外流的光；流火 `flames` 是从文字栏后面烧上来、两侧窜得高的火和火星，热气让背景微微晃动，画面下半截可以烧到人物身前一点；虹彩 `iris` 是绕着人物转的彩光；日冕和流火还在人物朝光的一侧打一道光，特殊款式另有流动的金边。红色大隐藏没有特殊款式，边框是红金色、带流动的光；它的默认款式猩红只在正面：背景按明暗换成从近黑到朱红的一套红，原画都看得见，`cascade` 给出一道道往下淌的红光、光幕之间的暗处和积在文字栏上面的雾，歪过去时扫过一道红金色的光、背景亮处泛金，人物不盖，只在朝上的轮廓打一圈光。棱彩版用宏 `PRISM` 编译：分层时从白纸开始放立绘，再乘上 `beams` 的彩光，倾斜时两组光带往相反方向移动，文字栏上的彩光淡一些，背面的色块上也照一层；人物蒙版取自深度图的绿色通道，彩光和款式都避开人物。特殊款式只有幻晶，由 `prismatic` 给出颜色和浓淡，空白处先退成白色再上色，画了东西的地方减半，不盖住星星；边框是彩虹渐变。最后按 `wear` 和 `seed` 画磨损。",
    "verified": "author",
-   "hash": "2ff39283cc1c"
+   "hash": "9cfcc81070d0"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:isLens@458": {
+  "public/_v024/minigames/pass/pass-model.js#fn:isLens@483": {
    "desc": "判断是不是光栅卡：稀有品质、`finish` 为 3。",
    "verified": "author",
    "hash": "7ee9f530d17f"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:depthOf@460": {
+  "public/_v024/minigames/pass/pass-model.js#fn:depthOf@485": {
    "desc": "画面最前和最后之间的高低差：立体款式最高（1），6 星精二和大隐藏 0.95（大隐藏的默认款式也有），6 星精一 0.85，镭射和水纹 0.6；光栅、最低一档和其余默认款式为 0。",
    "verified": "author",
    "hash": "71cc4683fb36"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:print@463": {
-   "desc": "把一面印刷贴到通行证外形上，`rear` 为真时左右翻转、调换绕向并朝背面。按 `art` 的分档、款式、磨损、种子配置着色器、`passLayers` 的各层贴图、光栅的另一张图和伤痕图（背面光效弱一档、种子错开，大隐藏的背面不降档）；棱彩版定义 `PRISM` 宏和白底亮度 `PAPER`、关掉金属感 `foil`，第四档以上定义 `HIGH`；立绘和深度图在边上镜像延伸。返回材质供更新 `time`。",
+  "public/_v024/minigames/pass/pass-model.js#fn:print@488": {
+   "desc": "把一面印刷贴到通行证外形上，`rear` 为真时左右翻转、调换绕向并朝背面。按 `art` 的分档、款式、磨损、种子配置着色器、`passLayers` 的各层贴图（含文字栏上的字 `words`）和文字栏的底色 `ground`、光栅的另一张图和伤痕图（背面光效弱一档、种子错开，大隐藏的背面不降档）；棱彩版定义 `PRISM` 宏和白底亮度 `PAPER`、关掉金属感 `foil`，第四档以上定义 `HIGH`；立绘和深度图在边上镜像延伸。返回材质供更新 `time`。",
    "verified": "author",
-   "hash": "307db605babe"
+   "hash": "18446d3036de"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:extra@476": {
+  "public/_v024/minigames/pass/pass-model.js#fn:extra@501": {
    "desc": "把画布转成贴图，没有画布时返回 `null`。",
    "verified": "author",
    "hash": "eb89d1be0115"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@515": {
+  "public/_v024/minigames/pass/pass-model.js#fn:makeStrap@543": {
    "desc": "搭出扣环、扣针、黑色挂带、侧面布标（`labelArt`）和顶上一道圆柱折边，加到 `parent`。挂带是前后两层贴着 `strapArt` 的织带，中间的芯到卡顶上面为止，两层夹着卡顶的横梁往下，在长孔里由半个圆筒兜个弯接上，花纹接着前面那层往下织。`wear` 越高织带和布标越发灰黄。由 `makePass` 调用。",
    "verified": "author",
    "hash": "df3f0397b5c8"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:point@518": {
+  "public/_v024/minigames/pass/pass-model.js#fn:point@546": {
    "desc": "把二维坐标变成曲线用的三维点。",
    "verified": "author",
    "hash": "7ef27fcde987"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:textile@525": {
+  "public/_v024/minigames/pass/pass-model.js#fn:textile@553": {
    "desc": "把画布做成双面布料材质（sRGB），按磨损程度向灰黄色调色；用于挂带和布标。",
    "verified": "author",
    "hash": "846f60e65e1b"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:passArt@553": {
-   "desc": "导出：备好通行证两面画布，`card.title` 是印在卡背上的英文名；返回 `{ front, rear, layers, pair, tier, color, prism, finish, wear, seed }`，`color` 是 `colorOf` 给出的星级颜色，卡背和背景光用。等字体和卡面图就绪，卡面读不到时正面用卡背代替；款式取 `card.finish`，不给就是素面。特殊款式（光栅除外）和大隐藏的所有款式都用 `passLayers` 拆出人物层，普通卡不读深度图；光栅卡用 `passPair` 取另一张卡面；`wear` 限制在 0–1，缺省为全新。",
+  "public/_v024/minigames/pass/pass-model.js#fn:passArt@581": {
+   "desc": "导出：备好通行证两面画布，`card.title` 是印在卡背上的英文名；返回 `{ front, rear, layers, pair, tier, color, prism, finish, wear, seed }`，`color` 是 `colorOf` 给出的星级颜色，卡背和背景光用。等字体和卡面图就绪（星级颜色也传给 `passFront` 做文字栏的底光），卡面读不到时正面用卡背代替；款式取 `card.finish`，不给就是素面。特殊款式（光栅除外）和大隐藏的所有款式都用 `passLayers` 拆出人物层，普通卡不读深度图；不分层的卡面交给 `passWhole` 拼成画面铺到卡底的一张，放在 `front` 里（精一的立绘下面没有画面、光栅卡要和另一张对得上，这两种用原来的卡面）；光栅卡用 `passPair` 取另一张卡面；`wear` 限制在 0–1，缺省为全新。",
    "verified": "author",
-   "hash": "822b05c0007d"
+   "hash": "465ffe80e95c"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:makePass@566": {
+  "public/_v024/minigames/pass/pass-model.js#fn:makePass@599": {
    "desc": "导出：按 `passArt()` 的结果搭出带厚度倒角的通行证（机身随磨损发黄变糙）、正反印刷面和挂带；`userData` 存 `art`、挂带转轴 `fitting` 和两面材质 `faces`。",
    "verified": "author",
    "hash": "f0d6dfc5f371"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:release@580": {
+  "public/_v024/minigames/pass/pass-model.js#fn:release@613": {
    "desc": "导出：把一个组从场景移除，并释放其中网格的几何体、普通贴图、着色器里的贴图和材质；传空值时什么也不做。",
    "verified": "author",
    "hash": "54d2c084f500"
   },
-  "public/_v024/minigames/pass/pass-model.js#cb:group?.traverse(fn) callback@582": {
+  "public/_v024/minigames/pass/pass-model.js#cb:group?.traverse(fn) callback@615": {
    "desc": "释放单个网格的几何体、`map` 贴图、uniforms 里的所有贴图和材质；非网格对象跳过。",
    "verified": "author",
    "hash": "002283bc4046"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:nextFrame@594": {
+  "public/_v024/minigames/pass/pass-model.js#fn:nextFrame@627": {
    "desc": "等下一帧的 Promise；页面在后台时没有下一帧，最多等 100 毫秒。`Stage.prime` 用它把准备工作拆到各帧里。",
    "verified": "author",
    "hash": "b80e7b881ef7"
   },
-  "public/_v024/minigames/pass/pass-model.js#cb:requestAnimationFrame(fn) callback@596": {
+  "public/_v024/minigames/pass/pass-model.js#cb:requestAnimationFrame(fn) callback@629": {
    "desc": "下一帧到了：取消 100 毫秒的兜底计时并放行。",
    "verified": "author",
    "hash": "f7f7ac68378a"
   },
-  "public/_v024/minigames/pass/pass-model.js#class:Stage@603": {
+  "public/_v024/minigames/pass/pass-model.js#class:Stage@636": {
    "desc": "导出的 3D 舞台基类：管理画布、WebGL2 渲染器、镜头、灯光、单个补间、尺寸监听、按需绘制、露面前的准备（`prime`）和指针事件，`Unbox`、`Showcase`、`Inspect` 都继承它。子类实现 `draw(now, damping)`（返回真表示继续画）和 `down`/`move`/`up`；不支持 WebGL2 时抛错。",
    "verified": "author",
    "hash": "7e0e3b2247b1!"
   },
-  "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@604": {
+  "public/_v024/minigames/pass/pass-model.js#method:Stage.constructor@637": {
    "desc": "在 `stage` 元素里建好场景、镜头、灯光和透明画布，像素比限制在 1.5 到 2，绑定尺寸监听和指针事件；不支持 WebGL2 时抛错。画面丢失时先销毁自己再调 `lost()`。",
    "verified": "author",
    "hash": "963c273df924!"
   },
-  "public/_v024/minigames/pass/pass-model.js#cb:canvas.addEventListener('webglcontextlost') callback@615": {
+  "public/_v024/minigames/pass/pass-model.js#cb:canvas.addEventListener('webglcontextlost') callback@648": {
    "desc": "WebGL 画面丢失时释放舞台并通知调用方；主动释放引起的不处理。",
    "verified": "author",
    "hash": "6f7e1bfbb3fe"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:stage.onpointerdown@630": {
+  "public/_v024/minigames/pass/pass-model.js#fn:stage.onpointerdown@663": {
    "desc": "把按下事件交给 `down`。",
    "verified": "author",
    "hash": "ae876594334f!"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:stage.onpointermove@631": {
+  "public/_v024/minigames/pass/pass-model.js#fn:stage.onpointermove@664": {
    "desc": "把移动事件交给 `move`。",
    "verified": "author",
    "hash": "41128701d6e2!"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:stage.onlostpointercapture@632": {
+  "public/_v024/minigames/pass/pass-model.js#fn:stage.onlostpointercapture@665": {
    "desc": "抬起、取消和失去捕获都交给 `up`。",
    "verified": "author",
    "hash": "025fd4228424!"
   },
-  "public/_v024/minigames/pass/pass-model.js#method:Stage.resize@635": {
+  "public/_v024/minigames/pass/pass-model.js#method:Stage.resize@668": {
    "desc": "按舞台元素当前大小更新画布尺寸和镜头宽高比，并请求重画；构造时调一次，之后由 ResizeObserver 触发。",
    "verified": "author",
    "hash": "e96d63b2fe93!"
   },
-  "public/_v024/minigames/pass/pass-model.js#method:Stage.fit@645": {
+  "public/_v024/minigames/pass/pass-model.js#method:Stage.fit@678": {
    "desc": "返回镜头要退到多远，才能在当前宽高比下完整看到 `width` × `height` 的范围；子类的 `draw` 用它定镜头距离。",
    "verified": "author",
    "hash": "e5d684c4f8b5!"
   },
-  "public/_v024/minigames/pass/pass-model.js#method:Stage.prime@654": {
+  "public/_v024/minigames/pass/pass-model.js#method:Stage.prime@687": {
    "desc": "露面前的准备：暂停绘制，用 `compileAsync` 在后台编译着色器，把用到的贴图一帧传一张，再空画一遍，之后动起来不会卡。都好了返回真，期间舞台被销毁返回假。",
    "verified": "author",
    "hash": "5a9f1d958502!"
   },
-  "public/_v024/minigames/pass/pass-model.js#cb:scene.traverse(fn) callback@662": {
+  "public/_v024/minigames/pass/pass-model.js#cb:scene.traverse(fn) callback@695": {
    "desc": "遍历场景，收集材质的 `map` 和着色器参数里的所有贴图，供 `prime` 逐张上传。",
    "verified": "author",
    "hash": "8ea030742cee"
   },
-  "public/_v024/minigames/pass/pass-model.js#method:Stage.request@681": {
+  "public/_v024/minigames/pass/pass-model.js#method:Stage.request@714": {
    "desc": "请求下一帧绘制；已经排了一帧、已销毁或已暂停时不重复请求。",
    "verified": "author",
    "hash": "d9a015dc39ba!"
   },
-  "public/_v024/minigames/pass/pass-model.js#method:Stage.animate@685": {
+  "public/_v024/minigames/pass/pass-model.js#method:Stage.animate@718": {
    "desc": "开始一段 `ms` 毫秒的补间，每帧用 0 到 1 的进度调用 `update`，播完或被打断都会兑现返回的 Promise。同时只有一段，新的会先停掉旧的；已销毁时直接兑现，不播放。",
    "verified": "author",
    "hash": "17692667c5e4!"
   },
-  "public/_v024/minigames/pass/pass-model.js#cb:Promise(fn) callback@688": {
+  "public/_v024/minigames/pass/pass-model.js#cb:Promise(fn) callback@721": {
    "desc": "记录补间参数并请求绘制，结束时由 `render` 或 `stop` 完成它。",
    "verified": "author",
    "hash": "e77bae2535e2"
   },
-  "public/_v024/minigames/pass/pass-model.js#method:Stage.stop@694": {
+  "public/_v024/minigames/pass/pass-model.js#method:Stage.stop@727": {
    "desc": "中止当前补间并兑现它的 Promise，不会补调最后一次 `update`；没有补间时什么也不做。",
    "verified": "author",
    "hash": "1a4f9b9d5160!"
   },
-  "public/_v024/minigames/pass/pass-model.js#method:Stage.render@700": {
+  "public/_v024/minigames/pass/pass-model.js#method:Stage.render@733": {
    "desc": "每帧的绘制入口：推进补间，按帧间隔算出与帧率无关的阻尼系数，调用子类 `draw` 后渲染；还有补间或 `draw` 返回真就继续请求下一帧，否则停下来。",
    "verified": "author",
    "hash": "9b238d954c2c!"
   },
-  "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@720": {
+  "public/_v024/minigames/pass/pass-model.js#method:Stage.dispose@753": {
    "desc": "销毁舞台：停掉补间、动画帧和尺寸监听，解绑指针事件，释放盒子和通行证，销毁渲染器并移除画布；重复调用无效。画面丢失和 `reveal.js`、`draw-stage.js` 收尾时调用。",
    "verified": "author",
    "hash": "0558735bf830!"
@@ -12729,7 +12779,7 @@
   "public/_v024/minigames/pass/reveal.js#fn:loadBox@15": {
    "desc": "按需导入 `unbox.js`，它会连带体积较大的 three.js。",
    "verified": "author",
-   "hash": "e4a42f923dea"
+   "hash": "ff66b71d9f78"
   },
   "public/_v024/minigames/pass/reveal.js#fn:preloadReveal@18": {
    "desc": "提前取回 3D 开盒的代码，由 `app.js` 在单抽确认框弹出时调用；失败不提示，正式播放时会再试。",
@@ -13039,17 +13089,17 @@
   "public/_v024/minigames/pass/showcase.css#section:公开展示页（showcase.html），明暗跟随系统。Pass Print 等字体给立体卡背的印刷字用。@1": {
    "desc": "公开展示页的全部样式：四种印刷字体的声明；明暗两组颜色变量跟随系统；页眉、居中的展示卡（卡面带品质色光晕）、头像与说明文字和两个按钮。",
    "verified": "author",
-   "hash": "d3b633cca83e"
+   "hash": "f7b265e9d271"
   },
   "public/_v024/minigames/pass/showcase.html#block:main.showcase-shell@14": {
    "desc": "公开展示页的整页容器，撑满一屏，含品牌页眉和内容区 `#showcaseContent`。",
    "verified": "author",
-   "hash": "fe69eb9f9549"
+   "hash": "5a101b7a2771"
   },
   "public/_v024/minigames/pass/showcase.html#block:header.showcase-brand@15": {
    "desc": "展示页页眉：左侧图标加站名、右侧「我也要抽」，都链接回 `./`。",
    "verified": "author",
-   "hash": "f9d63d351aaa"
+   "hash": "0aa9067e85d7"
   },
   "public/_v024/minigames/pass/showcase.html#block:section#showcaseContent.showcase-content@19": {
    "desc": "展示页的内容容器（`aria-live=\"polite\"`），初始只有一行「正在读取展示…」。`showcase.js` 的 `load()` 读取查询参数 `u`，请求 `./api/public_showcase/{玩家号}` 后把它的 `innerHTML` 整体替换为 `.showcase-card`（卡名、期数、钢印号、磨损、展示号，以及 `#showcaseOpen3d` 和 `#showcaseCopyLink` 两个按钮），并在 120ms 后自动打开 3D 检视器。缺少 `u`、网络失败、接口报错或展示为空时，由 `renderError()` 换成 `.showcase-error` 提示。",
@@ -13083,7 +13133,7 @@
   },
   "public/_v024/minigames/pass/showcase.js#fn:openShowcase@22": {
    "desc": "用接口返回的 `data` 打开 3D 检视器：`data.card` 缺失时不做事，否则调用 `openCardViewer({ card, item, context })`，其中 `context` 固定为 `owned: true`、`boxLabel: '公开展示位'`、`note: '来自 <owner.label> 的公开分享'`（无 `owner.label` 时用 `PASS-OWNER`），不传 `onClose`。被「打开 3D 展示」按钮和 `load` 末尾的自动打开定时器调用。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "54dad6b77caf"
   },
   "public/_v024/minigames/pass/showcase.js#fn:load@35": {
@@ -13214,7 +13264,7 @@
   "public/_v024/minigames/pass/ui.css#section:界面层：字体、品牌印章与缘元、导航栏、首页、我的。 在 style.css 与 market.css 之后加载，配色变量定义在 style…@1": {
    "desc": "文件开头：说明加载顺序与配色原则，声明 `YYZ Serif`、`Pass Print`、`Pass Print SC`、`Pass Narrow` 四个本地字体，定义手机导航栏高度变量 `--tab-h`，并指定品牌字和数字用的字体。",
    "verified": "author",
-   "hash": "25ed13a17392"
+   "hash": "b5d1deda4582"
   },
   "public/_v024/minigames/pass/ui.css#section:品牌印章与缘元@48": {
    "desc": "品牌图标 `.brand-logo`：用图片时去掉底色，用文字时（「我的」页头像）是朱砂底的方印；缘元图标 `.coin-mark` 画成带方孔的铜钱（方孔用 `--panel` 填色），「新」角标 `.tag-new` 用印章色，并让深色模式开关打开时的圆钮与底色分得开。",
@@ -13943,7 +13993,7 @@
   },
   "sql/001_init.sql#column:idempotency.response_json@66": {
    "desc": "首次执行时返回给客户端的完整响应 JSON（`{...extras, state}`，含整份存档状态）。重放请求时 `runIdempotent` 直接 `JSON.parse` 后原样返回；为空时视为仍在处理并抛 409。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "f96da928c2ab"
   },
   "sql/001_init.sql#column:idempotency.created_at@67": {
@@ -14093,7 +14143,7 @@
   },
   "sql/sqlite-schema.sql#column:players.state_json@15": {
    "desc": "整份玩家状态的 JSON 文本（`balance`、`instances`、`counts`、`unlocked`、`auto_sell_cfg`、`showcase` 等字段），新游客的初值是 `data/seed-state.json` 的深拷贝经 `applyDynamicState` 处理后序列化的结果，约 7.6 万字符。`POST /api/state` 经 `sessionByToken` 读出后返回；`runIdempotent`（抽卡、设置自动回收）和 `setShowcase` 在 `BEGIN IMMEDIATE` 事务里整体读出、修改、整体覆盖写回；`getPublicShowcase` 只读。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "4f538a129712"
   },
   "sql/sqlite-schema.sql#column:players.version@16": {
@@ -14333,7 +14383,7 @@
   },
   "sql/sqlite-schema.sql#column:idempotency.response_json@79": {
    "desc": "首次处理时返回给客户端的完整响应 JSON（`{...extras, state}`，包含整份玩家状态，所以单行体积不小于 `state_json`）。重放请求命中后经 `JSON.parse` 原样返回；若为 `NULL` 则抛 `HttpError(409, '请求正在处理，请稍后重试。')`。当前代码总是写入非空值，`NULL` 分支只是为预留的「处理中」行准备的。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "b92174f29b69"
   },
   "sql/sqlite-schema.sql#column:idempotency.created_at@80": {
@@ -16241,7 +16291,7 @@
   "android/build.mjs": {
    "summary": "安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `release.json`。需要 JDK 17 以上和安卓 SDK 35；签名密码从 `ARK_KEYSTORE_PASSWORD` 读取，签名文件不存在时会新建。在系统临时目录里打包，因为 `aapt2` 不认中文路径。",
    "verified": "author",
-   "hash": "f841d1f0e786"
+   "hash": "7eaf81afaba5"
   },
   "android/res/drawable/icon_back.xml": {
    "summary": "安卓自适应桌面图标的背景层：铺满整个画布的朱红渐变，前景是 `icon_card.xml` 的通行证。",
@@ -16435,7 +16485,7 @@
   },
   "app/util.js": {
    "summary": "后端通用小工具集合，无状态、无数据库依赖：Unix 秒时间、随机玩家编号/令牌、SHA-256、Cookie 解析、邮箱与密码格式校验、邮箱打码，以及按 Asia/Shanghai（固定 UTC+8）计算日期串和下一次每日重置时间。被 `app/auth.js`、`app/state.js`、`app/draw.js`、`app/server.js`、`app/admin.js` 引用；其中 `sleep` 目前在 `app/` 内没有调用方。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "6c7342d211ca"
   },
   "app/welfare.js": {
@@ -16460,7 +16510,7 @@
   },
   "data/seed-state.json": {
    "summary": "新游客存档的模板（单行 JSON，约 83 KB，57 个顶层字段）：`app/state.js` 启动时读入为 `seedState`，`newGuestState()` 用 `structuredClone` 深拷贝并经 `applyDynamicState` 填入 `player`、`account`、`server_time`、`day`、`reset_at` 后，由 `app/auth.js` 的 `createGuest` 写入 `players.state_json`，之后 `/api/state`、`/api/draw`、`/api/set_auto_sell`、`/api/showcase` 都在这份 JSON 上读改写。它沿用原版（上游）游戏状态响应的完整形状，是约 2026-12-24 的一次快照：只有 `balance`、`costs`、`base_odds`、`featured`、`mixed_max_draws`、`mixed_draws`、`auto_sell_cfg`、`instances`、`counts`、`unlocked`、`draws` 等抽卡相关字段被当前代码使用，`farm`、`hideout`、`polish`、`battlegrounds`、`earners` 等大块内容只是原样下发的遗留数据。修改此文件只影响之后新建的游客存档，不会回写已有存档；运行时还会出现种子里没有的 `showcase` 字段（由 `setShowcase` 写入）。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "54a79b462a18"
   },
   "deploy/ark-game.nginx.conf": {
@@ -16707,7 +16757,7 @@
   "public/_v024/minigames/pass/app.js": {
    "summary": "「缘缘庄通行证」抽卡小游戏的前端主脚本（ES module），由 `public/_v024/minigames/pass/index.html` 末尾的 `<script type=\"module\" src=\"./app.js?v=…\">` 加载，import `./card-viewer.js` 的 `openCardViewer`、`closeCardViewer` 与 `isCardViewerOpen`、`./home.js` 的 `createHomeView`、`./market.js` 的 `createMarketView`、`./box-art.js` 的 `coatOf`、`./draw-stage.js` 的 `createDrawStage`、`./reveal.js` 的 `playReveal` 与 `preloadReveal`、`./update.js` 的 `createUpdater`、`./copy.js` 的 `copyText`、`./motion.js` 的 `glide`、`createTabGlide` 与 `setSystemBars`、`./avatar.js` 的 `avatarElement`、`./profile-edit.js` 的 `openProfileEditor`，以及 `./pass-traits.js` 的星级、款式和磨损等级，自身没有导出。模块加载时把 DOM 节点缓存进 `refs`、建立全局状态 `S`，文件末尾调用 `boot()`：读取主题、生成设备 ID、绑定事件，再探测 `./api/session` 决定进入登录页还是游戏。它负责登录/注册/游客入口、首页（轮播、公告、活动，卡片部分交给 `home.js`）、「我的」页、签到与低保弹窗、抽卡（单抽/十连/百连）、仓库、图鉴与展示位、自动售卖和概率表弹窗、主题与全屏，以及安卓 APP 的返回键（`window.arkBack`）；所有后端交互经 `api()` 以 POST 发往 `./api/<action>`，卡池资料经 `loadCatalog()` 取自 `./api/catalog`。",
    "verified": "author",
-   "hash": "bbcf4e00df94"
+   "hash": "1cd01820818e"
   },
   "public/_v024/minigames/pass/avatar.js": {
    "summary": "头像组件：有上传就用图片，否则显示一个字。导出 `avatarElement` 和 `avatarHtml`，被 `app.js`、`profile-edit.js`、`farm.js`、`market.js`、`showcase.js` 使用。",
@@ -16715,9 +16765,9 @@
    "hash": "fe4f716bb56d"
   },
   "public/_v024/minigames/pass/box-art.js": {
-   "summary": "盒子、挂带、布标和通行证两面的印刷面，全部用 canvas 现画（通行证正面用卡面图）。导出盒子尺寸 `PACK`/`CASE`/`TEAR`、盒色 `coatOf`、各盒面与盒墙图、`strapArt`/`labelArt`/`passRear`/`passFront`、把卡面拆成几层的 `passLayers`、光栅另一面的 `passPair`、`artFonts` 和 `raysUrl`；被 `unbox.js`、`pass-model.js`、`reveal.js`、`draw-stage.js`、`app.js` 导入。",
+   "summary": "盒子、挂带、布标和通行证两面的印刷面，全部用 canvas 现画（通行证正面用卡面图）。导出盒子尺寸 `PACK`/`CASE`/`TEAR`、盒色 `coatOf`、各盒面与盒墙图、`strapArt`/`labelArt`/`passRear`/`passFront`、把卡面拆成几层的 `passLayers`、给不分层的卡面拼出画面铺到卡底那一张的 `passWhole`、光栅另一面的 `passPair`、`artFonts` 和 `raysUrl`；被 `unbox.js`、`pass-model.js`、`reveal.js`、`draw-stage.js`、`app.js` 导入。",
    "verified": "author",
-   "hash": "61ecebb918b0"
+   "hash": "10e7a46b625f"
   },
   "public/_v024/minigames/pass/card-viewer.css": {
    "summary": "通行证检视器样式表（`.cv` 前缀），由 `index.html` 和 `showcase.html` 用 `<link>` 引入。全屏深色展台（大隐藏另有自己的底色）、准备立体画面时先弹出来的垫图、圆形按钮、工具条、信息面板和磨损刻度、分享面板、无 WebGL 的平面翻面版，含宽屏、横屏手机、矮屏和减少动态效果适配。",
@@ -16727,7 +16777,7 @@
   "public/_v024/minigames/pass/card-viewer.js": {
    "summary": "通行证检视器：仓库、图鉴、抽卡结果和公开展示页共用。先弹出一张垫图，检视舞台 `pass-inspect.js` 和立体模型 `pass-model.js`（空闲时预取）在后台备好后淡入接上，画面丢失时重摆一次，失败时用平面版；分享面板在 `share-card.js`。导出 `openCardViewer`、`closeCardViewer`、`isCardViewerOpen`、`passSeed`；被 `app.js` 和 `showcase.js` 导入。",
    "verified": "author",
-   "hash": "5f8df9e810a0"
+   "hash": "f4ac4cc71df0"
   },
   "public/_v024/minigames/pass/copy.js": {
    "summary": "复制文字的公用函数 `copyText`，http 网页和安卓外壳里没有剪贴板接口时用老办法。`app.js`、`farm.js`、`share-card.js`、`showcase.js` 都用它。",
@@ -16737,7 +16787,7 @@
   "public/_v024/minigames/pass/draw-stage.js": {
    "summary": "抽卡页待机盒子的脚本（ES module），导出 `createDrawStage`，由 `app.js` 在 `boot()` 中用 `#drawBox` 创建。先垫一张 `box-art.js` 画的平面盒面，再按需加载 `unbox.js` 换成能拖着转的 3D 盒子；不支持 WebGL、加载失败或系统要求减少动态效果时一直用平面盒面。样式在 `draw.css` 的 `.draw-box`。",
    "verified": "author",
-   "hash": "cd067f80dcfe"
+   "hash": "8be212ecdc6f"
   },
   "public/_v024/minigames/pass/draw.css": {
    "summary": "抽卡页的样式，由 `index.html` 在 `ui.css` 之后、`reveal.css` 之前加载：卡池按钮、待机盒子与说明、本池卡面、次要入口、抽卡按钮、结果面板和抽卡确认框，以及平板、手机、矮屏和横屏的布局。类名大多以 `draw-` 开头。",
@@ -16807,7 +16857,7 @@
   "public/_v024/minigames/pass/farm/index.html": {
    "summary": "农庄页的骨架：先定明暗主题，再放顶栏、导航、正文和弹窗容器，按顺序加载样式、数值、规则引擎和各页脚本。",
    "verified": "author",
-   "hash": "e4ffaca51b67"
+   "hash": "3e59e899d9a7"
   },
   "public/_v024/minigames/pass/farm/js/app.js": {
    "summary": "农庄页的主程序：登录与接口、换页、弹窗、按钮操作、好友串门、定时同步、进度条、全屏和返回键。",
@@ -16952,7 +17002,7 @@
   "public/_v024/minigames/pass/index.html": {
    "summary": "主应用的单页骨架，线上由 nginx 在 `/_v024/minigames/pass/` 以 `Cache-Control: no-store` 提供。它静态声明了全部顶层区域：启动屏 `#boot`、登录入口 `#entry`、游戏主壳 `#game`（顶栏、导航栏、六个视图）、通用弹窗 `#modal`、抽卡确认框 `#drawConfirm`、`#toast` 和 `#themeWash`，不含内联样式；`body` 开头有一段内联脚本（先定明暗，并在主脚本下载失败时自动重载），随后内联了一份 SVG 图标库。所有动态内容由文件末尾的模块脚本 `./app.js` 通过 `refs` 表按 id 抓取节点后填充，股市视图由 `./market.js` 填充，首页卡片由 `./home.js` 填充，下载与更新入口由 `./update.js` 控制，样式依次来自 `./style.css`、`./market.css`、`./ui.css`、`./draw.css`、`./reveal.css` 和 `./card-viewer.css`；manifest、样式、脚本的 URL 都带版本戳 `?v=<版本>`，改前端时要更新，`./update.js` 靠 `app.js` 的版本戳判断页面是否有新版。",
    "verified": "author",
-   "hash": "9c4a20780e2b"
+   "hash": "c81fbc0e8ff9"
   },
   "public/_v024/minigames/pass/manifest.webmanifest": {
    "summary": "Web App Manifest（PWA 清单），由 `index.html` 的 `<link rel=\"manifest\" href=\"./manifest.webmanifest?v=<版本>\">` 引用，让浏览器把主应用添加到主屏幕后以 `standalone` 方式运行。内容只有应用名称、`start_url`、显示模式、两个颜色和三个图标（一个 SVG、两个 PNG），是纯静态文件，仓库内没有任何代码读取它。项目没有配套的 service worker，`app.js` 的 `cleanupLegacyWorkers()` 反而会在启动时注销本路径下遗留的 SW。",
@@ -16972,7 +17022,7 @@
   "public/_v024/minigames/pass/market.js": {
    "summary": "模拟股市页面脚本（ES module），由 `app.js` 导入 `createMarketView` 并注入 `api`、提示和弹窗等能力。负责每 2 秒轮询行情、行情列表（筛选、排序、自选、当日走势）、个股报价与消息、囤股和杠杆下单、持仓与历史、资讯和榜单；图表交给 `market-chart.js`。宽屏三栏，1100px 以下下单收进抽屉，760px 以下分列表和详情两级。周期、指标和自选存在本机。",
    "verified": "author",
-   "hash": "bc90d1667c09"
+   "hash": "af80468a6b5b"
   },
   "public/_v024/minigames/pass/motion.js": {
    "summary": "页面切换过渡 `glide`、导航滑块 `createTabGlide`，以及系统栏颜色 `setSystemBars`、`coverSystemBars`。",
@@ -16980,19 +17030,19 @@
    "hash": "7e1ea1d2a6d8"
   },
   "public/_v024/minigames/pass/pass-glow.js": {
-   "summary": "通行证背后的光晕和飘动的光点，以及亮相时的一闪；默认款式和前两档只有柔光，第三档的特殊款式有四种、第四档有三种，红色大隐藏是深红色的，棱彩版是掺白的彩虹色、不带光点。导出 `makeGlow`，检视（`pass-inspect.js`）和开盒（`unbox.js`）共用。",
+   "summary": "通行证背后的光晕和飘动的光点，以及亮相时的一闪；默认款式和前两档只有柔光，第三档的特殊款式有四种、第四档有三种，红色大隐藏是深红色的，背后有往下淌的光和慢慢落下的火星，棱彩版是掺白的彩虹色、不带光点。导出 `makeGlow`，检视（`pass-inspect.js`）和开盒（`unbox.js`）共用。",
    "verified": "author",
-   "hash": "faa39ed2c3a1"
+   "hash": "eb9bd68d0ba7"
   },
   "public/_v024/minigames/pass/pass-inspect.js": {
    "summary": "检视用的 3D 舞台：`Inspect` 在 `Stage` 上实现准备好才露面、拖动旋转、翻面、缩放平移、对光、卡顿时自动降清晰度和分享用的拍照，背景光来自 `pass-glow.js`。导出 `createInspect`，只由 `card-viewer.js` 按需导入。",
    "verified": "author",
-   "hash": "1e25eb7c58dd"
+   "hash": "f96da73df8bb"
   },
   "public/_v024/minigames/pass/pass-model.js": {
-   "summary": "通行证立体模型与公共 3D 工具：外形、正反印刷着色器（默认款式和各档的特殊款式、按深度图分层的立体、光栅翻图、猩红流动的血、棱彩版随角度移动的彩光和磨损）、挂带、资源释放和画布舞台基类 `Stage`（含露面前后台编译和上传贴图的 `prime`）。导出 `passArt`、`makePass`、`release`、`Stage` 及 `clamp` 等小工具，由 `unbox.js` 和 `pass-inspect.js` 共用。",
+   "summary": "通行证立体模型与公共 3D 工具：外形、正反印刷着色器（默认款式和各档的特殊款式、按深度图分层的立体、光栅翻图、猩红往下淌的红光、棱彩版随角度移动的彩光和磨损）、挂带、资源释放和画布舞台基类 `Stage`（含露面前后台编译和上传贴图的 `prime`）。导出 `passArt`、`makePass`、`release`、`Stage` 及 `clamp` 等小工具，由 `unbox.js` 和 `pass-inspect.js` 共用。",
    "verified": "author",
-   "hash": "12934728cfec"
+   "hash": "811b4fb548eb"
   },
   "public/_v024/minigames/pass/pass-traits.js": {
    "summary": "通行证星级、分档与磨损的纯数据和绘制，不依赖 three.js：官方星级的文字和颜色（`starsOf`、`colorOf`）、阶段（`stageOf`）、抽取分档的名称和序号、各档的款式名和取款式的 `finishOf`（取消了的款式在这里换掉）、区分红色与棱彩大隐藏的 `toneOf` 和 `tierClass`、棱彩渐变色 `PRISM_TINTS`、检视时通行证的位置（`ROOM`、`LOW`、`seatOf`）、磨损等级、固定种子和划痕图。由 `app.js`、`card-viewer.js`、`pass-model.js`、`reveal.js`、`showcase.js` 等使用。",
@@ -17002,7 +17052,7 @@
   "public/_v024/minigames/pass/profile-edit.js": {
    "summary": "「编辑资料」弹窗：在本机把图片裁成 256 像素的正方形再上传，并修改昵称。导出 `openProfileEditor`，由 `app.js` 在「我的」页调用；头像显示用 `avatar.js`，样式在 `ui.css` 的 `.pf-*`。",
    "verified": "author",
-   "hash": "65fb88770e69"
+   "hash": "e2762a47bf03"
   },
   "public/_v024/minigames/pass/reveal.css": {
    "summary": "开盒动画的样式，由 `index.html` 在 `draw.css` 之后加载：全屏外壳、连抽进度、3D 画布的光晕与撕条提示、摊开全部结果的卡墙、放大亮相和关键帧，并为横屏手机压缩上下两条。类名以 `rv-`、`hb-`、`spot-` 开头。",
@@ -17012,27 +17062,27 @@
   "public/_v024/minigames/pass/reveal.js": {
    "summary": "开盒演出：撕一次封条后自动播放，单抽亮出一张，连抽一张张翻开，翻完或点跳过后在卡墙摊开全部结果；3D 部分按需加载 `unbox.js`，不可用时用平面版。只做展示。导出 `playReveal`、`preloadReveal`，由 `app.js` 调用。",
    "verified": "author",
-   "hash": "f8d82b1bcccf"
+   "hash": "7a6b0b2a99bd"
   },
   "public/_v024/minigames/pass/share-card.js": {
    "summary": "分享通行证：把当前这张画成图片，再走系统分享、保存或复制文字。只由 `card-viewer.js` 使用。",
    "verified": "author",
-   "hash": "4b364ee35b87"
+   "hash": "89a0dd1d758a"
   },
   "public/_v024/minigames/pass/showcase.css": {
    "summary": "公开展示页 `showcase.html` 的样式表，含字体声明、跟随系统的明暗配色和居中的展示布局。检视器样式另在 `card-viewer.css`。",
    "verified": "author",
-   "hash": "d3b633cca83e"
+   "hash": "f7b265e9d271"
   },
   "public/_v024/minigames/pass/showcase.html": {
    "summary": "公开展示页骨架：打开 `showcase.html?u=<玩家号>` 查看某玩家的展示通行证，链接由 `app.js` 的 `copyShowcaseLink` 生成。引入 `showcase.css`、`card-viewer.css` 和模块脚本 `showcase.js`。",
    "verified": "author",
-   "hash": "7fa67205131d"
+   "hash": "56ff40487941"
   },
   "public/_v024/minigames/pass/showcase.js": {
    "summary": "展示页入口脚本：按地址参数 `u` 请求 `./api/public_showcase/<u>`，渲染展示卡片，支持复制链接，并调用 `card-viewer.js` 的 `openCardViewer` 打开 3D 检视（渲染后自动弹一次）；无导出。",
    "verified": "author",
-   "hash": "ca02886330ae"
+   "hash": "a5712ec6d880"
   },
   "public/_v024/minigames/pass/style.css": {
    "summary": "「缘缘庄通行证」主界面的基础样式表，只被 `index.html` 引入，其后由 `market.css`、`ui.css`、`draw.css` 等补充或覆盖；公开展示页和 3D 检视器各有自己的样式文件。前半部分定义明暗两套配色变量和镭射渐变 `--foil`，以及表单、按钮、顶栏、公告、小卡片 `.pass-tile`、图鉴、弹窗与提示的基础样式。后半部分是主界面锁定滚动的布局、全屏按钮、手机与横屏适配，以及图鉴和个人展示面板。抽卡页样式在 `draw.css`，不在这里。",
@@ -17042,12 +17092,12 @@
   "public/_v024/minigames/pass/ui.css": {
    "summary": "界面层样式，在 `style.css` 和 `market.css` 之后加载并覆盖它们。包含四个本地字体、品牌图标与铜钱、登录页、导航栏与滑块、页面切换过渡、盒面风格的首页轮播与首页各卡片、「我的」页、头像与编辑资料弹窗、小卡片的星级颜色与光效。配色变量定义在 `style.css`，抽卡页在 `draw.css`，开盒动画在 `reveal.css`。",
    "verified": "author",
-   "hash": "4ce289b1843a"
+   "hash": "5bfa5eea5e45"
   },
   "public/_v024/minigames/pass/unbox.js": {
    "summary": "3D 盒子：单盒撕易撕条、自动开盖出卡，整盒撕开后逐张发卡翻面，以及抽卡页的待机盒子（`Showcase`）；舞台基类和通行证模型来自 `pass-model.js`，背景光来自 `pass-glow.js`。导出 `createUnbox`（`reveal.js` 按需导入）和 `createShowcase`（`draw-stage.js` 按需导入）。",
    "verified": "author",
-   "hash": "0fed35f51e30"
+   "hash": "4a193c525032"
   },
   "public/_v024/minigames/pass/update.js": {
    "summary": "在线更新脚本（ES module），由 `app.js` 导入 `createUpdater`。负责安卓安装包的下载入口与新版提示、旧页面的刷新提示，以及和安卓外壳（`window.ArkApp`、`window.arkUpdate`）的配合。真正的下载安装由外壳的 `Updater` 完成。",
@@ -17151,226 +17201,6 @@
   }
  },
  "removed": {
-  "public/_v024/minigames/pass/style.css#section:Arknights-inspired draw confirmation · 第2部分@2013": {
-   "desc": "抽卡确认弹层的下半部分样式：`.draw-confirm-desc` 说明文字，`.draw-confirm-grid` 为“卡池/次数/消耗”三格（列宽 `1.25fr .7fr .9fr`，靠 1px `gap` 加容器底色形成分隔线，`strong` 用 `overflow-wrap: anywhere` 防溢出），`.draw-confirm-note` 为扣费提示。`.draw-confirm-actions` 右对齐放两个 `.draw-confirm-btn`（最小宽 132px、高 46px、`clip-path` 切左上 11px 角），其中 `.confirm` 是 `#f7d869→#eab93c` 金色渐变主按钮，含 hover 与 `:focus-visible`（`#f2c84b` 轮廓）状态。",
-   "verified": "author",
-   "hash": "bb41076a861d"
-  },
-  "public/_v024/minigames/pass/style.css#section:Arknights-inspired draw confirmation · 第1部分@1908": {
-   "desc": "仿明日方舟风格的抽卡确认弹层（`index.html` 的 `#drawConfirm`，由 `app.js` 的 `openDrawConfirm()`/`closeDrawConfirm()` 切换 `hidden`）的上半部分样式。`.draw-confirm` 是 `z-index: 82` 的全屏遮罩（`--backdrop` + 7px 模糊、`touch-action: none`），底色、边框和文字都用主题变量，深浅色自动跟随；`.draw-confirm-card` 宽 `min(680px, 100%)`、`max-height: calc(100dvh - 24px)`，用 `clip-path` 切掉右上/左下 28px 斜角，并以 `@keyframes confirmIn`（.18s 上浮 10px + 缩放淡入）入场，`::before` 画右上金色斜条，`::after` 是 128px 的半透明 `PASS` 水印。另含头部 `.draw-confirm-head`、品牌 `.draw-confirm-brand`/`.draw-confirm-brand-icon`（26px 金色方块）、主体 `.draw-confirm-main`、`.draw-confirm-kicker` 和 32px 的 `h2` 标题。",
-   "verified": "author",
-   "hash": "a315a14e4833"
-  },
-  "public/_v024/minigames/pass/style.css#section:shorter desktop screens for the 6-card layout@1850": {
-   "desc": "桌面 6 卡布局在矮屏（`min-width: 1301px` 且 `max-height: 900px`）下的压缩：抽卡页 `.content` 上内边距 14px，卡池栏与标签高 44px，并收紧 `.draw-copy`、`.draw-title`、`.draw-count`、`.draw-pool-info`、`.draw-hero-bottom` 的间距。此处另写的 `.content` 下内边距 18px、`.draw-fan` 最小高 360px、`.draw-slat` 高 `clamp(340px, 48vh, 500px)` 实际不生效：都被后面 `min-width: 1301px` 的 `body.game-open.view-draw` 规则（下内边距 14px、`min-height: 0`、`height: calc(100% - 16px)`）覆盖，卡面尺寸在高 ≥561px 时再由文件末尾的 `!important` 方格网格决定。",
-   "verified": "fixed",
-   "hash": "9b157e1a2b55"
-  },
-  "public/_v024/minigames/pass/style.css#section:two main operator cards on tablets / small laptops, copy and cards si…@1822": {
-   "desc": "平板/小笔记本（`521px–1300px`）抽卡页：`.draw-hero-top` 为左文案右卡面的两列 grid（`minmax(240px, 340px) minmax(0, 1fr)`），标题字号 `clamp(34px, 4.2vw, 50px)`；`.draw-fan` 改为两列 grid、隐藏 `::before`，并用 `:nth-child` 只显示前两张 `.draw-slat`，与 `app.js` 的 `renderDrawShowcase()` 在 `(max-width: 1300px)` 下只渲染 2 张卡相对应。这里给 `.draw-slat` 声明的高度 `clamp(300px, 36vw, 380px)` 实际不生效：视口高 ≥561px 时被文件末尾方格网格规则（`!important`，同时接管列宽与显隐）覆盖，高 ≤560px 时被后面矮屏规则的 `height: auto` 覆盖。",
-   "verified": "fixed",
-   "hash": "98a2078fc133"
-  },
-  "public/_v024/minigames/pass/style.css#section:draw page is fully locked; only the results sheet can scroll@1795": {
-   "desc": "`body.game-open.view-draw .content` 设为 `overflow: hidden`，使抽卡视图（`app.js` 的 `setView()` 切换 `view-draw` 类）整体不可滚动，只有结果面板自身可滚。`≤760px` 时 `.draw-results-panel` 变成贴底浮层（左右下各 8px、`max-height: 78dvh`、圆角 18px、`transform: none`）；另按 `≤900px`/`≤520px`/`≤520px 且高 ≤700px` 逐级缩小百连按钮 `.draw-many-btn`（宽 64→58→54px）及其字号，并在 `≤520px` 给标题第二个 `span` 加 `.16em` 左间距。",
-   "verified": "ok",
-   "hash": "aae0b36cb5d0"
-  },
-  "public/_v024/minigames/pass/style.css#section:short phones: keep the full draw action area inside the locked screen@1781": {
-   "desc": "矮屏手机（`max-width: 520px` 且 `max-height: 700px`）的抽卡页再压缩：隐藏 `.draw-kicker`，标题降到 30px 且两个 `span` 改为 `display: inline` 排成一行，`.draw-hero-bottom` 内边距收紧、`.draw-cta` 高 46px，保证底部抽卡按钮区留在锁定的屏幕内。此处还给 `.draw-slat` 写了 `aspect-ratio: .72`、`min-height: 180px`，但这两项被文件末尾 `≤520px` 的 `!important` 规则（`min-height: 0`、`aspect-ratio: var(--art-ratio, 1 / 1)`）覆盖，实际不生效。",
-   "verified": "fixed",
-   "hash": "4a6f45f5fb2b"
-  },
-  "public/_v024/minigames/pass/app.js#cb:TIERS.map(fn) callback@1744": {
-   "desc": "生成概率表的一行：品质徽标 `rarityBadge(tier)`、该品质款数、品质概率 `formatPercent(odds[index])` 和单款概率 `formatPercent(probability / count)`；该品质款数为 0 时两个概率列都显示「—」。",
-   "verified": "ok",
-   "hash": "0de796370e4a"
-  },
-  "public/_v024/minigames/pass/style.css#section:compact phone draw page: two main operator cards@1725": {
-   "desc": "手机端抽卡页紧凑布局：`≤760px` 时锁屏态 `.topbar` 顶部内边距收为 `max(2px, env(safe-area-inset-top))`（`html.expanded-view` 全屏态为 `max(8px, …)`）；`≤520px` 时卡池标签高 40px、标题 36px、隐藏 `.draw-lede`，`.draw-fan` 改为两列 grid（`touch-action: pan-y`）并隐藏 `::before`，只显示前两张 `.draw-slat`（`:nth-child(-n+2)`），同时压缩统计数字、`.draw-cta`（高 50px）和工具行的间距字号。注意两处声明实际不生效：`≤1300px` 的 `.draw-fan { touch-action: pan-x }` 在 `≤520px` 和 `521–1300px` 两处断点都被 `pan-y` 覆盖；`.draw-slat` 的 `aspect-ratio: .58`、高 220–340px 被文件末尾同为 `≤520px` 的 `!important` 规则（改用 `--art-ratio` 自然比例、不限高）覆盖。",
-   "verified": "fixed",
-   "hash": "464b188b618b"
-  },
-  "public/_v024/minigames/pass/app.js#cb:TIERS.map(fn) callback@1666": {
-   "desc": "为一个星级生成 `.rule-row`：启用复选框（`data-as-enabled` 为品质名，标签文字取 `TIER_NAME[tier]`）和「保留磨损 <」数字框（`data-as-keep`，`min` 0、`max` 5、`step` 0.000001，值为 `keep * 5` 保留 6 位小数，阈值为 0 时为空）。",
-   "verified": "author",
-   "hash": "b59cb4b42764"
-  },
-  "public/_v024/minigames/pass/style.css#section:draw pass interface · 第6部分@1648": {
-   "desc": "抽卡页 `@media (max-width: 520px)` 的最小屏适配：`.draw-copy`/`.draw-fan`/`.draw-hero-bottom` 内边距压到 14px 左右，`.draw-title` 降为 38px，`.draw-slat` 缩成 124×360（叠压 `margin-left: -20px`），`.draw-cta` 高度 52px、文字 13px，`.draw-utility-btn` 最小高 28px、字号 10px，卡池页签 `.draw-pool-tab` 12px、`.draw-pool-note` 10px。后半文件还有更细的手机/横屏规则会继续覆盖这些值。",
-   "verified": "ok",
-   "hash": "af63aa8ed872"
-  },
-  "public/_v024/minigames/pass/style.css#section:draw pass interface · 第5部分@1542": {
-   "desc": "`.draw-results-panel`（`#drawResultsPanel`）是固定在屏幕底部居中的抽卡结果浮层：`bottom: 18px`、`z-index: 66`、宽 `min(1120px, calc(100vw - 32px))`、`max-height: min(72dvh, 720px)`，内部纵向滚动并 `overscroll-behavior: contain`，显示/隐藏由 `app.js` 切换 `.hidden`。其后以 `body.game-open.theme-dark` 覆盖整套 `.draw-*`：深蓝黑渐变的 `.draw-hero` 与蓝/金光晕（`ui.css` 再改成暖黑底和朱砂光晕）、半透明统计卡、`.draw-cta.primary` 的 `#f4d35c → #d7a52b` 金色渐变、暗金描边的次按钮和工具按钮等。断点：`max-width: 1300px` 主视觉改单列且 `.draw-fan` 可横向滚动（卡面固定 160×470）；`max-width: 900px` 卡池栏换行、标题 50px、底栏改单列且 `.draw-cta` 等分宽度；`max-width: 760px` 标题 42px、卡面 136×396——但主视觉部分（`.draw-hero-top`/`.draw-copy`/`.draw-title`/`.draw-fan`/`.draw-slat`）的这些断点值随后被后半覆盖：在 521–1300px 改回左右两栏并把 `.draw-fan` 变成只显示两张卡的网格、标题改 `clamp(34px, 4.2vw, 50px)`，在 ≤520px 再改成两列网格，横向滚动与固定卡面尺寸实际不生效。",
-   "verified": "author",
-   "hash": "abf1f80040ee"
-  },
-  "public/_v024/minigames/pass/style.css#section:draw pass interface · 第4部分@1436": {
-   "desc": "抽卡底栏的统计文字与操作按钮：`.draw-stat-hint`（「点此进入图鉴」金色小字）、`.draw-stat > span` 标签、`.draw-stat strong` 22px 等宽数字（内部 `b` 为当前值、`i` 为灰色分母）。`.draw-actions`/`.draw-cta-row` 右对齐排列三枚按钮：68×58 的百连按钮 `.draw-many-btn`（`#manyBtn`，含 `.draw-many-glyph`「×100」和 `.draw-many-label`，禁用时 `opacity: .58`），170×58 的 `.draw-cta`（`#singleBtn` 用 `.primary` 金色实底、`#tenBtn` 用 `.secondary` 描边，`small`+`span` 两行文字，禁用时 `opacity: .42`）。`.draw-utility-row` 内的 `.draw-utility-btn`（`#oddsBtn`「查看概率」、`#autoSellBtn`）在 `[aria-pressed=\"true\"]`（自动售卖开启，由 `renderActions()` 设置）时变金色；最后 `.draw-hint`（`#drawHint`）是右对齐的状态提示。",
-   "verified": "ok",
-   "hash": "a7ea7c00980b"
-  },
-  "public/_v024/minigames/pass/style.css#section:draw pass interface · 第3部分@1335": {
-   "desc": "抽卡主视觉的卡面条与底栏：`.draw-slat` 由 `renderDrawShowcase()` 生成（桌面 6 张、`max-width: 1300px` 时只渲染 2 张），基础规则用 `--slat-w: clamp(150px, 11.5vw, 184px)`、`--slat-h: clamp(430px, 33.5vw, 535px)` 定尺寸、负的 `--slat-overlap` 左外边距相互叠压，并以 `clip-path: polygon(8% 0, 100% 1.6%, 92% 100%, 0 98.4%)` 裁成平行四边形；`nth-child(2n/3n)` 交替三种深色径向底，`img` 铺满并加饱和/投影滤镜，`::after` 做底部压暗渐变，`.draw-slat-edge` 画左侧高光，`.draw-slat-name` 为带金色短线前缀的干员名。注意尺寸与叠压基本不生效：文件末尾在宽 ≥521px 且高 ≥561px 时用 `!important` 把卡面改成 `--grid-card: clamp(150px, 28vh, 270px)` 的正方形网格（`margin-left: 0`、`img` 改 `object-fit: contain`，≥1301px 为 3×2、否则 2×1），手机宽度则由后面两处 `≤520px` 断点改成两列按 `--art-ratio` 自适应。`.draw-hero-bottom` 是 `1fr auto` 的底部操作条，左侧 `.draw-stats`（两列、最宽 500px）里的 `.draw-stat-card` 统计卡用 `color-mix()` 混出淡金底，`.draw-stat-link`（`#drawCodexBtn`「图鉴点亮」可点击卡）有 hover 和 `:focus-visible` 样式。",
-   "verified": "fixed",
-   "hash": "a43f2e81dab2"
-  },
-  "public/_v024/minigames/pass/app.js#cb:window.setTimeout(fn) callback@1321": {
-   "desc": "退场动画 200ms 到期后的收尾：给 `refs.menuBackdrop`、`refs.menuDrawer` 加 `hidden` 并移除 `closing`，把 `menuCloseTimer` 置回 `null`。",
-   "verified": "ok",
-   "hash": "6ae4016c3b93"
-  },
-  "public/_v024/minigames/pass/app.js#fn:closeMenu@1301": {
-   "desc": "关闭抽屉菜单：入口先无条件清掉未触发的 `menuCloseTimer`；`immediate` 为真时立即给遮罩和抽屉加 `hidden`，否则加 `closing` 类播放退场动画并用 `menuCloseTimer` 在 200ms 后再隐藏，两条路径都把 `aria-hidden` 设为 `true` 并移除 `body` 的 `menu-open`。非立即模式下抽屉已 `hidden` 或已带 `closing` 时直接返回，但此时计时器已被清掉——退场期间重复调用（如 `#bindButton` 点击先 `closeMenu()`、`openBindModal` 里又调一次）会取消收尾，抽屉停在 `closing` 而不再加 `hidden`，直到 `openMenu` 或立即模式复位。`showEntry` 用立即模式，其余调用（关闭按钮、遮罩、导航链接、Esc、`showGame`、`openDrawConfirm`、`openBindModal`）走动画。",
-   "verified": "fixed",
-   "hash": "881304410c44"
-  },
-  "public/_v024/minigames/pass/style.css#section:top navigation@1292": {
-   "desc": "顶栏横向导航样式：把 `.topbar` 改为 `justify-content: flex-start` 并让 `.topbar-right` 用 `margin-left: auto` 靠右，`.top-nav`（间距 26px）内的 `.top-nav-link` 为无边框文字按钮，`.active` 时变 `--gold` 并用 `::after` 画 2px 底部指示条，另有暗色主题下的文字颜色覆盖。当前 `index.html` 没有 `.top-nav` 元素（页面切换走抽屉里的 `.drawer-link`），且 `max-width: 1000px` 时该导航被隐藏，因此实际生效的只有前两条对顶栏布局的调整。",
-   "verified": "ok",
-   "hash": "3cb06280e910"
-  },
-  "public/_v024/minigames/pass/app.js#fn:openMenu@1283": {
-   "desc": "打开左侧抽屉菜单：先 `closeBalancePopover()` 并取消尚未触发的 `menuCloseTimer`，移除 `#menuBackdrop`/`#menuDrawer` 的 `hidden`、`closing` 类，把抽屉 `aria-hidden` 设为 `false`，给 `body` 加 `menu-open`。通过把两者 `style.animation` 置 `none`、读一次 `offsetWidth` 强制回流再清空，保证关闭中途重开也能重播入场动画；绑定在 `#avatarButton` 点击上。",
-   "verified": "ok",
-   "hash": "8be87907bf34!"
-  },
-  "public/_v024/minigames/pass/style.css#section:draw pass interface · 第2部分@1232": {
-   "desc": "抽卡主视觉上半区：`.draw-hero::after` 在左下画 850px 金色光晕；`.draw-hero-top` 为 `minmax(320px, 440px) minmax(0, 1fr)` 两列栅格，这里写的 `min-height: clamp(470px, 35vw, 560px)` 在各宽度都被后面的断点规则归零。左列文案 `.draw-copy`：`.draw-kicker`（`::before` 发光小圆点）、两行大标题 `.draw-title`（`clamp(52px, 4.1vw, 65px)`，第二个 `span` 透明度 .82）、`.draw-lede`（宽 350px）、`.draw-count`（42px 金色总卡数 `#drawTotalCount`）以及带圆圈图标的 `.draw-pool-info` 文字链接（当前 HTML 没有该元素）。右列 `.draw-fan`（`#drawShowcase`）的基础规则把精选卡面靠右下对齐、`::before` 画模糊椭圆投影，但文件末尾在宽 ≥521px 且高 ≥561px 时用 `!important` 把它改成居中网格并隐藏 `::before`，≤520px 也由后面的手机断点改成两列网格。",
-   "verified": "fixed",
-   "hash": "a4148bf4e3fd"
-  },
-  "public/_v024/minigames/pass/card-viewer.css#section:final stock thickness: clearly readable at the normal inspection angle@1166": {
-   "desc": "卡片厚度的最终取值：`.viewer .rig { --card-t: 12px; }`，`max-width: 700px` 时为 `8px`。它靠层叠顺序覆盖前两段设的 `8px`/`10px`（移动端 `5px`/`6px`），要调厚度只需改这里。",
-   "verified": "ok",
-   "hash": "8ec86b298e8a"
-  },
-  "public/_v024/minigames/pass/card-viewer.css#section:make the card stock edge visibly three-dimensional@1141": {
-   "desc": "强化卡片侧壁质感：把 `--card-t` 提到 `10px`（移动端 `6px`），`.card-side` 去掉边框，改用 `#e9d6a4`/`#8f794a`/`#171f2d`/`#0c121c` 四色、5px 一个周期的循环条纹（前三色各 1px、末色 2px）模拟纸板叠层（左右侧壁条纹方向 `90deg`、上下侧壁 `0deg`），并加金色内描边与内阴影。",
-   "verified": "fixed",
-   "hash": "2e0dbb0d26a9"
-  },
-  "public/_v024/minigames/pass/style.css#section:draw pass interface · 第1部分@1123": {
-   "desc": "抽卡页（`#view-draw`）顶部卡池栏与主视觉外框：`.draw-pool-bar`（底部分隔线、`min-height: 50px`），`.draw-pool-tabs`（`#poolList`，可横向滚动且隐藏滚动条）中的 `.draw-pool-tab` 页签由 `renderPoolBar()` 生成，其 `.dot` 圆点颜色取内联自定义属性 `--tab-tint`（各期 `tint`，缺省回退 `--gold`）并用 `color-mix()` 做辉光，`.active` 为金色文字 + `::after` 底部 2px 指示条。右侧 `.draw-pool-meta` 包含「通行证仓库」按钮 `.draw-pool-warehouse`（`#drawWarehouseBtn`）和轮换提示 `.draw-pool-note`（`#drawPoolNote`，等宽数字）。`.draw-hero` 是圆角 26px 的主视觉卡片（亮色为米白渐变），`::before` 在右上画 980px 的径向光晕（`::after` 的定位在下一段）。",
-   "verified": "author",
-   "hash": "d68cc93518ea"
-  },
-  "public/_v024/minigames/pass/style.css#section:dark theme (default) · 第2部分@1097": {
-   "desc": "暗色主题第 2 部分：卡图占位底色（`.art`、`.inv-art`、`.dex-art` 为 `#111213`），四档稀有度文字提亮（`common #b0b7ba`、`rare #7bb3ff`、`epic #c79bff`、`legendary #f2c84b`），`.result-sold` 和结果/仓库/图鉴卡片阴影加深，`.link-btn:hover` 改浅金；首页 `.notice-tag.kind-*` 三种标签统一成金字 + 12% 金色底，`.event-card:hover` 与 `.event-badge` 换深色。末尾两条让顶栏左右两区分居两端。",
-   "verified": "author",
-   "hash": "445ba1fcfb21"
-  },
-  "public/_v024/minigames/pass/app.js#cb:group.cards.map(fn) callback@1081": {
-   "desc": "为单张卡生成 `<button class=\"dex-form\" data-card-key>`：卡的 `key` 不在 `unlocked` 集合时加 `locked` 类并显示「未点亮」，否则「已点亮」；内含 `cardFaceHtml(card, true)` 懒加载卡面和星级（`TIER_NAME`）。",
-   "verified": "author",
-   "hash": "e8593e7ced77"
-  },
-  "public/_v024/minigames/pass/card-viewer.css#section:true card slab: visible edge thickness, and a clean back face@1058": {
-   "desc": "把卡片做成有厚度的实体板：`.viewer .rig` 定义 `--card-w: 350px`、`--card-h: 700px`、`--card-t: 8px` 并据此设显式宽高；正面 `translateZ(calc(var(--card-t) / 2))`、背面 `rotateY(180deg)` 后同样前推半个厚度，四个 `.card-side.side-left/right/top/bottom` 以厚度为宽或高、平移到边缘再 `rotateY(±90deg)`/`rotateX(±90deg)` 围成侧壁。同时去掉 `.card-face` 的 `box-shadow`，提亮 `.back`、`.back-pattern`、`.back-slot` 的背景；`max-width: 700px` 时变量改为 `210px`/`420px`/`5px`。",
-   "verified": "ok",
-   "hash": "91044b1fb0f4"
-  },
-  "public/_v024/minigames/pass/app.js#fn:fallbackCopy@1019": {
-   "desc": "剪贴板的降级复制方案：创建一个移出屏幕的只读 `<textarea>`（`position:fixed; left:-9999px`），填入文本并 `select()` 后执行 `document.execCommand('copy')`，随后移除节点。返回是否复制成功的布尔值，抛错也算失败。",
-   "verified": "author",
-   "hash": "14b3f39db8ae"
-  },
-  "public/_v024/minigames/pass/style.css#section:dark theme (default) · 第1部分@1002": {
-   "desc": "暗色（黑金）主题第 1 部分，选择器前缀 `body.game-open.theme-dark`；`theme-dark` 由 `app.js` 的 `applyTheme()` 切换，默认即暗色（仅当 `localStorage` 的 `ark-theme` 为 `light` 时才是亮色）。先整体覆盖配色变量（`--bg:#0c0a08`、`--panel:#14110d`、`--line:#352d1e`、`--text:#f4ead2`、`--gold:#e9bf55`、`--btn-*`、`--toast-*` 等，与 `:root` 一致），再逐个修正写死了亮色值的组件：品牌标、`.tag-new` 和徽标文字改深色，`.coin-mark`、`.balance-pill.open`，`.hero*` 与 `.guide-carousel`/`.guide-slide*`/`.guide-dot`/`.guide-counter` 换成深棕金渐变和金色光斑，以及旧托盘的 `.pool-btn`、`.box` 各状态。",
-   "verified": "author",
-   "hash": "d88cd1969251"
-  },
-  "public/_v024/minigames/pass/card-viewer.css#section:bottom view controls · 第3部分@996": {
-   "desc": "混合了三类规则。(1) 第二个 `@media (max-width: 700px)`：再缩小挂绳，把卡片正面文字（`.front-topline`、`.front-rarity`、`.front-titleplate strong` 17px、`.front-serial b` 8px 等）按 210px 卡宽缩放，并隐藏 `.pool-line`、`.info-rule`。(2) 接入运行时用的 `.viewer` 作用域覆盖：`.viewer` 的径向渐变背景、`.front-hero.art-print` 让立绘 `object-fit: cover` 铺满卡面、`.front-rarity.rarity-common/rare/epic/legendary` 四档配色、`.stage` 的 `cursor: grab`/`touch-action: none` 与 `.stage.dragging`（拖动时关掉 `.rig` 过渡）、图鉴预览时置灰的 `.wear-block.cv-no-wear` 和未拥有时的 `.unlock-chip.cv-off`、提示气泡 `.cv-toast`/`.cv-toast.show`（`bottom:82px`，由 `showToast` 显示 1.8 秒）。(3) 移动端让 `.viewer-body` 可纵向滚动（`overscroll-behavior: contain`、底部留 86px），以及卡名 `strong`/`h1` 单行省略号。",
-   "verified": "author",
-   "hash": "e82b53cfd77d"
-  },
-  "public/_v024/minigames/pass/style.css#section:menu drawer · 第2部分@971": {
-   "desc": "主题切换动效与抽屉导航：`.theme-wash`（`#themeWash`）是 `z-index: 70`、不拦截点击的全屏覆盖层，加 `.active` 时同时跑 `@keyframes theme-wash`（透明度 0→.82→0）和 `theme-pan`（背景位置对角平移），时长 .92s；渐变底色由 `app.js` 的 `animateThemeWash()` 内联写入并在 980ms 后移除 `.active`。`body.game-open` 及其下 `.game`、`.topbar`、`.panel`、`.guide-carousel`、`.menu-drawer`、`.modal-card` 等容器统一加 .55s 的背景/边框/文字过渡，让明暗切换平滑。其余为 `.drawer-nav`/`.drawer-link`（带 `::after` 的「›」箭头，`setView()` 切换 `.active` 高亮当前页）、`.drawer-actions`（绑定/注销/退出按钮整行左对齐）和未使用的 `.drawer-note`。",
-   "verified": "ok",
-   "hash": "bbcda382469e"
-  },
-  "public/_v024/minigames/pass/card-viewer.css#section:bottom view controls · 第2部分@894": {
-   "desc": "`@media (max-width: 700px)` 的移动端总覆盖：顶栏缩到 62px；`.viewer-body` 从两列 grid 改为纵向 flex（`.stage` 固定 476px 高，信息面板排在其下）；`.rig` 缩为 210px 宽并重设三种模式的倾角（holo 为 `rotateY(-24deg) scale(1.025)`）；挂绳、背面各元素、信息面板的字号与间距整体缩小。同时隐藏 `.result-count`、`.drag-hint`、`.info-panel::after`、`.info-foot`、`.info-note` 和 `.dock-btn kbd`，控制坞改为左右各 12px 的通栏且按钮 `flex: 1 1 0` 等分；`.backdrop-desktop`/`.backdrop-mobile` 的切换因模板无对应元素而不生效。",
-   "verified": "ok",
-   "hash": "7d900e1aeb6c"
-  },
-  "public/_v024/minigames/pass/app.js#cb:sorted.map(fn) callback@885": {
-   "desc": "单张仓库卡片的模板 `article.inv-card`：带 `data-instance-id`，由 `#inventoryList` 的点击/回车委托交给 `openInventoryViewer`。内容为懒加载卡图、名称、稀有度徽章（优先实例自带 `item.rarity`）加阶段、`#序列号（4 位补零）· 磨损 {wearText}`。",
-   "verified": "ok",
-   "hash": "2acf7975ed63"
-  },
-  "public/_v024/minigames/pass/style.css#section:menu drawer · 第1部分@868": {
-   "desc": "主菜单抽屉（`#menuBackdrop` + `#menuDrawer`）上半部分：`.menu-backdrop` 全屏遮罩（`z-index: 40`），`.menu-drawer` 固定在左侧（`z-index: 45`、宽 `min(320px, 88vw)`、纵向 flex）。进出场用四个 `@keyframes`：`menuDrawerIn/Out`（`translateX(-102%)` 滑入滑出）和 `menuBackdropIn/Out`（淡入淡出）；`:not(.hidden)` 时自动播 .24s/.2s 进场，`app.js` 的 `closeMenu()` 加 `.closing` 播 .18s 退场并 `pointer-events: none`，200ms 后再加 `.hidden`。还包含 `.drawer-head`（缩小版品牌）、通用 `×` 关闭按钮 `.icon-btn`（弹窗和结果面板也用）、账号信息块 `.drawer-account`/`.account-status`/`.player-line`、暗色模式行 `.drawer-theme`（`margin-top: auto` 贴底）及开关 `.theme-switch`（44×24，`[aria-checked=\"true\"]` 时变 `--gold` 且 `.theme-switch-thumb` 右移 20px，该属性由 `applyTheme()` 设置）。",
-   "verified": "ok",
-   "hash": "7f67dc2bb7dc"
-  },
-  "public/_v024/minigames/pass/card-viewer.css#section:bottom view controls · 第1部分@846": {
-   "desc": "底部控制坞 `.control-dock`：绝对定位 `left:28px; right:438px; bottom:22px`（右侧让出信息面板的宽度，使按钮组在舞台正下方居中），`z-index:14`。`.dock-actions` 是毛玻璃圆角容器，`.dock-btn` 对应翻转/对光检视/分享三个按钮（各带 15px 描边 SVG 图标；`kbd` 快捷键标的样式在模板里只有翻转按钮的 `F` 用到）。`.dock-btn.active` 的浅色高亮由 `card-viewer.js` 的 `applyMode` 按当前模式切换（`back` 时点亮翻转、`holo` 时点亮对光检视，分享按钮不会高亮）。",
-   "verified": "author",
-   "hash": "76360b9f6e8c"
-  },
-  "public/_v024/minigames/pass/card-viewer.css#section:information panel · 第2部分@830": {
-   "desc": "磨损条指针 `.wear-track i`（2px 宽白色发光竖线，`left` 同样写死 `.83%`，不随 `wear_float` 变化）、刻度行 `.wear-range`（两端 `0.000001` 与 `5.000000`，中间 `em` 说明）以及面板底部 `.info-foot`：左侧带近白色圆点的持有状态 `.unlock-chip`，右侧灰色说明 `.info-note`。",
-   "verified": "author",
-   "hash": "a6037a059552"
-  },
-  "public/_v024/minigames/pass/app.js#fn:renderDrawStats@829": {
-   "desc": "刷新抽卡页的统计数字：`#drawStatDraws` 写 `S.state.draws`（累计抽数），`#drawStatDex` 写 `S.state.unlocked.length`（已点亮款数），`#drawStatDexMax` 和 `#drawTotalCount` 写目录卡总数（缺省 784），最后调用 `updateRotationCountdown()`。",
-   "verified": "ok",
-   "hash": "ea0c40a5a0af"
-  },
-  "public/_v024/minigames/pass/market.js#fn:closeSheet@820": {
-   "desc": "收起下单抽屉并返回是否真的收了，供 Esc 和返回键使用。",
-   "verified": "author",
-   "hash": "9880d0904f4f!"
-  },
-  "public/_v024/minigames/pass/app.js#fn:applyRatio@819": {
-   "desc": "当图片的 `naturalWidth` / `naturalHeight` 都大于 0 时，把 CSS 变量 `--art-ratio: {宽} / {高}` 设到所在的 `.draw-slat` 上，让样式按原图比例排版。图片已加载完成则立即执行，否则作为一次性 `load` 监听触发（因此回退图加载后也会生效）。",
-   "verified": "ok",
-   "hash": "9c3cf9634e35"
-  },
-  "public/_v024/minigames/pass/market.js#fn:select@816": {
-   "desc": "供首页跳转使用：切换到指定标的，已是当前标的则不动。",
-   "verified": "author",
-   "hash": "abd32d968912!"
-  },
-  "public/_v024/minigames/pass/app.js#cb:showcaseCards().slice(0, limit).map(fn) callback@805": {
-   "desc": "单张展示条的模板：`<article class=\"draw-slat\">`，图片先用高清 `./media/showcase/{id}_{stage}.webp`，`onerror` 时一次性回退到 `./media/thumbs/{id}_{stage}.jpg`，另含装饰用 `.draw-slat-edge` 和显示卡名的 `.draw-slat-name`；`loading=\"eager\"`，卡名经 `esc` 转义。",
-   "verified": "ok",
-   "hash": "9ad456d87b90"
-  },
-  "public/_v024/minigames/pass/app.js#fn:issueTint@724": {
-   "desc": "`renderPoolBar` 内的助手：在 `S.catalog.issues` 中找到该期的 `tint`，仅当它匹配 `#` 加 3~8 位十六进制时采用，否则用默认 `#f2c84b`，返回可直接拼进标签小圆点的属性串 ` style=\"--tab-tint:…\"`。",
-   "verified": "ok",
-   "hash": "3a9733a84829"
-  },
-  "public/_v024/minigames/pass/card-viewer.css#section:information panel · 第1部分@720": {
-   "desc": "右侧信息面板 `.info-panel`：半透明深色渐变加 `backdrop-filter: blur(22px)`，用 `clip-path` 切掉右上角 20px，`::before` 是左上近白色短线，`::after` 是写死的装饰大字 `02`。内部依次为 `.info-topline`、`.info-badges`（近白色 `.rarity-badge`、蓝色 `.stage-badge`）、46px 卡名 `h1`（`#cvInfoName`）、`.name-en`、来源行 `.pool-line`、分隔线 `.info-rule`、2×2 属性格 `.facts`（靠 1px gap 透出底色当网格线）和磨损区 `.wear-block`（数值行 `.wear-head`、绿→黄→红渐变的 `.wear-track`）。注意 `.wear-track span` 的宽度写死为 `.83%`，JS 不会按实际磨损值更新它。",
-   "verified": "author",
-   "hash": "4c56c5fecb66"
-  },
-  "public/_v024/minigames/pass/box-art.js#fn:fade@695": {
-   "desc": "在人物轮廓上乘一道线性渐变，`stops` 是位置和不透明度；`passLayers` 用它让四边和下方文字区逐渐并回底层。",
-   "verified": "author",
-   "hash": "c6162247354d"
-  },
-  "public/_v024/minigames/pass/farm.js#fn:back@684": {
-   "desc": "`back()`：给返回键用，仅在农庄页激活且正在串门时退回自己家并返回 `true`。",
-   "verified": "author",
-   "hash": "21b081eb1969!"
-  },
-  "public/_v024/minigames/pass/card-viewer.css#section:stage footer@682": {
-   "desc": "舞台底部的提示元素：左下角 `.state-chip`（即 `#cvStateChip`，带近白色左边线，显示 `FRONT / 正面` 等当前模式，文案由 `applyMode` 更新）和底部居中的 `.drag-hint`（「按住拖动 · 旋转检视 · 双击翻面」，含圆形图标 `.mouse-mark` 和分隔点 `.hint-dot`）。",
-   "verified": "author",
-   "hash": "96b06d95086f"
-  },
-  "public/_v024/minigames/pass/farm.js#fn:reset@672": {
-   "desc": "切换账号时停用页面、让在途请求作废并允许马上重新同步、清空农庄与好友数据和各种进行中的标记、回到田地页签并清空各容器。",
-   "verified": "author",
-   "hash": "a3c5a8d5d6b9!"
-  },
   "public/_v024/minigames/pass/farm.js#fn:hide@665": {
    "desc": "`hide()`：停用并清定时器，同时退出串门、取消选中田块。",
    "verified": "author",
@@ -18256,6 +18086,11 @@
    "verified": "author",
    "hash": "8b99c8c13041"
   },
+  "tools/code-style.mjs#stmt:if (process.argv[1] && path.resolve(process.argv[1]) …)@216": {
+   "desc": "直接运行时的入口：带 `--tighten` 就收紧旧账，否则打印检查结果，不通过时退出码为 1。",
+   "verified": "author",
+   "hash": "9031be0be56c"
+  },
   "public/_v024/minigames/pass/index.html#block:button#singleBtn.draw-cta.primary@214": {
    "desc": "单抽主按钮，点击调 `openDrawConfirm('single')`。`renderActions()` 把 `#singleLabel` 写成 `单抽 · {cost}`（`costFor()`：取 `S.state.costs`，缺省混盒池 10、精选池 25），并在请求进行中、余额不足一抽或混盒池次数用完时禁用它。",
    "verified": "ok",
@@ -18270,6 +18105,11 @@
    "desc": "一键播种：把空田种上同一种作物，钱不够时能种几块种几块（至少尝试 1 块，买不起则由 `plant` 报错），逐块调用 `plant`。",
    "verified": "author",
    "hash": "47cc9dd3f640!"
+  },
+  "tools/code-style.mjs#cb:Object.entries(debt).filter(([key]) => first || old?.[key] …(fn) callback@205": {
+   "desc": "算出一个项目的新记录值：首次取现状，之后 `blankPct` 取较大值、其他取较小值。",
+   "verified": "author",
+   "hash": "a92109105890"
   },
   "test/farm.test.mjs#fn:any@203": {
    "desc": "用种子随机源从列表中任取一项。",
@@ -18300,6 +18140,11 @@
    "desc": "模块加载或备图失败的兜底：记日志、保留原画，并停用翻面、对光、看磨损三个按钮。",
    "verified": "author",
    "hash": "eed946cbbd23"
+  },
+  "tools/code-style.mjs#fn:tighten@198": {
+   "desc": "重写旧账文件：首次建立时记下全部现状，之后只收紧已有条目，不新增也不放宽。",
+   "verified": "author",
+   "hash": "c382497c1300"
   },
   "app/server.js#stmt:app.post('/api/farm/inbox_read')@197": {
    "desc": "`POST /api/farm/inbox_read`：把来访记录标为已读，由 `readInbox` 处理；同样不传请求体。",
@@ -18356,6 +18201,11 @@
    "verified": "author",
    "hash": "9508d010ad12"
   },
+  "tools/code-style.mjs#cb:files.flatMap(fn) callback@181": {
+   "desc": "检查一个文件，把它的问题拼成一段说明；没有问题就不输出。",
+   "verified": "author",
+   "hash": "aae9f20c2e41"
+  },
   "public/_v024/minigames/pass/box-art.js#cb:pool.operators.forEach(fn) callback@179": {
    "desc": "背面名单的一行：序号、干员名，以及有一种还是两种形态。",
    "verified": "author",
@@ -18365,6 +18215,11 @@
    "desc": "标记来访记录已读的处理函数，忽略请求体。",
    "verified": "author",
    "hash": "211dc88847c6!"
+  },
+  "tools/code-style.mjs#fn:report@179": {
+   "desc": "检查整个仓库，返回按文件列出原因和改法的说明，没有问题时返回空字符串。旧文件降到 400 行以内时提示收紧记录，旧账被放宽也会报。",
+   "verified": "author",
+   "hash": "178e5dc727b2"
   },
   "public/_v024/minigames/pass/unbox.js#fn:poseBox@176": {
    "desc": "按撕条、封条飞走和开盖三个进度摆好盒子的可动部件。",
@@ -18406,6 +18261,11 @@
    "verified": "author",
    "hash": "a46239941f6a"
   },
+  "tools/code-style.mjs#cb:files.map(fn) callback@170": {
+   "desc": "为一个文件组出路径、现在的度量结果和上次提交时的度量结果（没改动或是新文件时为 `null`）。",
+   "verified": "author",
+   "hash": "57d2f60ba5ca"
+  },
   "public/_v024/minigames/pass/market.css#section:模拟股市：窄屏@169": {
    "desc": "1180px 以下标的列表改为横向滚动，760px 以下改为单列并调整行布局和输入框字号。",
    "verified": "author",
@@ -18445,6 +18305,11 @@
    "desc": "接口 `/api/farm/steal`：互关后摘好友指定田块的一部分作物，向对方收件箱插入来信（截到上限），保存双方；返回提示、对方视图和自己的最新农庄。",
    "verified": "author",
    "hash": "742affb006ec!"
+  },
+  "tools/code-style.mjs#fn:scan@159": {
+   "desc": "列出仓库里已跟踪和未忽略的代码文件，返回度量结果、现在的旧账和 `HEAD` 里的旧账；有改动的文件附上次提交时的度量结果。不在 git 仓库里会抛错。",
+   "verified": "author",
+   "hash": "4c4a2e090a61"
   },
   "test/account.test.mjs#stmt:test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%')@157": {
    "desc": "用固定随机数抽四万次款式，核对素面约九成、四种特殊款式各约 2.5%，并检查分界处的取值；再核对单抽和百连的特殊款式磨损都不超过 0.5、平均约 0.2。",
@@ -18496,6 +18361,11 @@
    "verified": "author",
    "hash": "ffb9c4d44410"
   },
+  "tools/code-style.mjs#fn:readHead@143": {
+   "desc": "用一次 `git cat-file --batch` 取回多个文件在 `HEAD` 里的内容，返回路径到文本的 Map，不存在的跳过。",
+   "verified": "author",
+   "hash": "1db6c950fd74"
+  },
   "app/farm-engine.js#fn:advance@141": {
    "desc": "把农庄惰性推进到 `game.now`：跨日重置计数，让到点的作物出问题、畜产和鱼成熟、水质下降、客人离席与换新客；直接改 `farm`，返回事件列表 `[{ type, text }]`。",
    "verified": "author",
@@ -18520,6 +18390,11 @@
    "desc": "生成 `patch` 用的整片田地项：已开垦的走 `soil`，自己家没到 `maxPlots` 时末尾再加一格带价格的「开垦」。",
    "verified": "author",
    "hash": "10da4e5711ee"
+  },
+  "tools/code-style.mjs#fn:git@132": {
+   "desc": "在仓库根目录运行 git，返回输出的 Buffer；失败时返回 `null`。",
+   "verified": "author",
+   "hash": "3c934f90c4a9"
   },
   "test/account.test.mjs#fn:near@131": {
    "desc": "断言某个卡池各档的概率和预期一致。",
@@ -18571,6 +18446,11 @@
    "verified": "author",
    "hash": "98f285f02bd6"
   },
+  "tools/code-style.mjs#fn:debtOf@123": {
+   "desc": "从度量结果算出该文件的超标项目，没有超标就是空对象。",
+   "verified": "author",
+   "hash": "f40c5aeecf32"
+  },
   "test/account.test.mjs#stmt:test('六星：12 位干员各有红色和白色棱彩两张，概率从二星里扣，没有六星卡的卡池和原来一样')@122": {
    "desc": "核对 6 星卡共 24 张、其中棱彩版 12 张，卡面各不相同且都有立绘，对应的精二是 5 星；再核对混盒池、有 6 星卡的单期池和没有 6 星卡的单期池的五档概率。",
    "verified": "author",
@@ -18611,10 +18491,20 @@
    "verified": "author",
    "hash": "b785e3cba1b2!"
   },
+  "tools/code-style.mjs#cb:Object.entries(now).flatMap(fn) callback@116": {
+   "desc": "逐个文件、逐个项目比较：`blankPct` 变小、其他项目变大都算放宽。",
+   "verified": "author",
+   "hash": "a54fdcda4988"
+  },
   "app/catalog.js#fn:getCards@114": {
    "desc": "返回全部卡片元数据组成的新数组（元素仍是 `cards` 里的原对象）。`stubs.js` 用它的长度当总款数。",
    "verified": "author",
    "hash": "6977a7b9978f"
+  },
+  "tools/code-style.mjs#fn:loosened@114": {
+   "desc": "比较现在和上次提交的旧账，返回被放宽或新增的条目说明；没有上次的记录时返回空数组。",
+   "verified": "author",
+   "hash": "3e1b42e077e6"
   },
   "app/farm.js#fn:farmSocial@113": {
    "desc": "好友页接口：返回当前玩家的好友、待回关、关注者列表和收件箱，不保存农庄推进结果。",
@@ -18746,6 +18636,11 @@
    "verified": "author",
    "hash": "f57642ce584f"
   },
+  "tools/code-style.mjs#fn:count@89": {
+   "desc": "写出违规行数，旧文件附上原有的行数。",
+   "verified": "author",
+   "hash": "9a3c8875d130"
+  },
   "public/_v024/minigames/pass/reveal.css#section:光芒图是金色的，6 星转成红色。@88": {
    "desc": "把 5 星用的金色光芒图用滤镜转成红色，给 6 星的光晕和放大亮相用。",
    "verified": "author",
@@ -18801,15 +18696,30 @@
    "verified": "author",
    "hash": "ab73aef6d19a"
   },
+  "tools/code-style.mjs#fn:checkFile@74": {
+   "desc": "检查一个文件并返回问题说明数组：总行数、超长行、多语句行、空行占比，以及与上次提交相比是否净删空行。`allowed` 是旧账，`before` 是上次提交时的度量结果；净删代码时，允许少掉的空行为所减代码行数的一半。",
+   "verified": "author",
+   "hash": "e4635f8072a1"
+  },
   "public/_v024/minigames/pass/farm.js#fn:patch@71": {
    "desc": "`patch(box, items)`：把 `[{key, html}]` 按 key 同步到容器，HTML 没变的元素原样保留（不打断动画），多余的删掉并按序排列；被替换元素里原有焦点时，挪到新元素或其中第一个可用按钮上。",
    "verified": "author",
    "hash": "a82acdee84bb"
   },
+  "tools/code-style.mjs#fn:at@71": {
+   "desc": "把行号列表写成「第 … 行」，最多列 8 个。",
+   "verified": "author",
+   "hash": "07ba44b83a0a"
+  },
   "test/farm.test.mjs#stmt:test('施肥：剩下的时间减半，每茬一次，下一茬重新计')@70": {
    "desc": "验证施肥让剩下的时间减半、每茬只能一次、没到时间不能收，下一茬可以再施。",
    "verified": "author",
    "hash": "0f4c37d7f6b9"
+  },
+  "test/code-style.test.mjs#stmt:test('检查器：旧账只能收紧，不能放宽')@68": {
+   "desc": "`loosened` 对收紧的记录不报，对调高行数、调低空行占比、新增条目各报一条。",
+   "verified": "author",
+   "hash": "a0c21f500413"
   },
   "public/_v024/minigames/pass/box-art.js#fn:waves@67": {
    "desc": "在画布的一段高度内画青海波纹：一排排错开的三层同心半圆，左右各留 30 像素。",
@@ -18846,6 +18756,11 @@
    "verified": "author",
    "hash": "778470a47317!"
   },
+  "tools/code-style.mjs#fn:pick@60": {
+   "desc": "返回满足条件的行的行号（从 1 起）。",
+   "verified": "author",
+   "hash": "e5868ff0552b"
+  },
   "test/farm.test.mjs#stmt:test('杂草从出现那一刻起停止生长，离线多久都一样')@59": {
    "desc": "验证杂草在预定时刻起让作物停长，离线一小时后照料仍剩原来的 13 秒。",
    "verified": "author",
@@ -18855,6 +18770,11 @@
    "desc": "菜畦 `.fm-plot` 的样式：整格可点，按成熟、出问题、选中、发送中、待开垦改变外观；秧苗、成熟作物、角标、倒计时、来访人数和飘字；还有下方的批量按钮、选中田块条和种子栏 `.fm-seeds`。",
    "verified": "author",
    "hash": "3dbf97c6dfc5"
+  },
+  "tools/code-style.mjs#fn:measure@57": {
+   "desc": "度量一个文件：后缀、总行数、空行数，以及超长行和多语句行的行号。",
+   "verified": "author",
+   "hash": "dbd03eef3021"
   },
   "public/_v024/minigames/pass/farm.js#fn:settle@56": {
    "desc": "把到点的变化先在本地推进，与服务端的规则一致：害虫等问题发作、牧场产出、鱼塘长成；选中的田块不再是生长中时取消选中。每次重画前调用，所以各处看到的状态相同。",
@@ -18951,6 +18871,11 @@
    "verified": "author",
    "hash": "3c42e32c4d52"
   },
+  "test/code-style.test.mjs#stmt:test('检查器：拦住并行和超长行')@47": {
+   "desc": "能指出挤了多条语句的行和超过 160 字符的行；`for` 括号里和字符串里的分号不误报。",
+   "verified": "author",
+   "hash": "32b90821becd"
+  },
   "public/_v024/minigames/pass/market.js#fn:average@46": {
    "desc": "计算指定位置的收盘价移动平均，数据不足时返回 `null`。",
    "verified": "author",
@@ -18965,6 +18890,11 @@
    "desc": "写一行左对齐的粗黑印刷字，可指定颜色、字重和最大宽度；写完把 `fillStyle` 恢复成印刷黑，后面可以直接画色块。",
    "verified": "author",
    "hash": "2f8f041a3762"
+  },
+  "test/code-style.test.mjs#stmt:test('检查器：正常删代码时，跟着少的空行不算')@41": {
+   "desc": "连同所带空行删掉 10 行代码，不算凑行数。",
+   "verified": "author",
+   "hash": "f45d1a690a9b"
   },
   "app/market.js#const:POOL_CEILING_MULT@40": {
    "desc": "资金池未锁定余额超过初始资金的 4 倍时，多余部分会被 `savePool` 销毁。",
@@ -18985,6 +18915,11 @@
    "desc": "新建一座版本 1 的农庄存档：经验与口碑清零，初始田块、库存、畜栏、鱼塘、当日记录、客人订单和空收件箱。",
    "verified": "author",
    "hash": "cb1906ea95ae"
+  },
+  "tools/code-style.mjs#fn:isCrowded@38": {
+   "desc": "判断一行是否挤了多条语句：不计圆括号、方括号里的分号，花括号外有 2 个以上，或总共有 4 个以上。只查 js、mjs、cjs、css、java。",
+   "verified": "author",
+   "hash": "f7a8fb2b1c27"
   },
   "public/_v024/minigames/pass/farm-art.js#fn:yard@37": {
    "desc": "一栏牧场的场景 SVG：远山、谷仓、树、围栏、草地和食槽。`corn` 为真时食槽里有玉米，`vacant` 为真时立一块「空栏」牌子；颜色来自 CSS。",
@@ -19036,6 +18971,11 @@
    "verified": "author",
    "hash": "28bf2edb05e6"
   },
+  "tools/code-style.mjs#fn:stripLine@32": {
+   "desc": "去掉一行里的字符串和注释，避免把其中的分号算成语句。",
+   "verified": "author",
+   "hash": "9f885b2b601e"
+  },
   "design/card3d-all/make-stars.py#assign:SCALE@31": {
    "desc": "棱彩版鳞片的宽度（像素），`pearl` 用它换算坐标；要和 `pass-model.js` 着色器里 `pearl()` 的除数一致。",
    "verified": "author",
@@ -19045,6 +18985,11 @@
    "desc": "生成一口空鱼塘（`state` 为 empty、水质 90、未撒食）。",
    "verified": "author",
    "hash": "8c5099d2b0c2"
+  },
+  "test/code-style.test.mjs#stmt:test('检查器：拦住删空行')@31": {
+   "desc": "删光空行报占比 0%；把一个空行换成代码、总行数不变，也会报少了 1 个空行。",
+   "verified": "author",
+   "hash": "e37c896eb768"
   },
   "public/_v024/minigames/pass/box-art.js#fn:text@30": {
    "desc": "在画布上居中写一行字，可设字体、字重、字距和最大宽度；带字距时往右补半格保证真正居中。",
@@ -19066,10 +19011,20 @@
    "verified": "author",
    "hash": "56e34240cc0e"
   },
+  "tools/code-style.mjs#fn:blankPct@29": {
+   "desc": "度量结果的空行占比（%），向下取到一位小数。",
+   "verified": "author",
+   "hash": "fcd86d58d46e"
+  },
   "test/farm.test.mjs#fn:pass@28": {
    "desc": "把测试时钟拨快 `ms` 毫秒并调用 `advance`，返回期间事件。",
    "verified": "author",
    "hash": "c8ca13a2cf72"
+  },
+  "tools/code-style.mjs#fn:splitLines@28": {
+   "desc": "去掉末尾一个换行后按行切开，兼容 CRLF。",
+   "verified": "author",
+   "hash": "03b85b8c29de"
   },
   "public/_v024/minigames/pass/ui.css#section:印章与铜钱@27": {
    "desc": "把品牌标 `.brand-logo` 画成朱砂印章，把余额旁的 `.coin-mark` 画成方孔铜钱，新卡角标 `.tag-new` 也用印章色；深浅色主题共用。",
@@ -19090,6 +19045,16 @@
    "desc": "构造一局引擎用的 game：新农庄、钱包 1000、固定时钟和 `calm` 随机源，可用 `extra` 覆盖。",
    "verified": "author",
    "hash": "107b70b6a6b3"
+  },
+  "tools/code-style.mjs#const:GENERATED@26": {
+   "desc": "跳过由 `tools/sync-farm.mjs` 生成的农庄网页端文件：引擎副本、`data.js` 和 `light.css`。",
+   "verified": "author",
+   "hash": "4ae1a930dc00"
+  },
+  "test/code-style.test.mjs#stmt:test('检查器：旧文件只许减、不许增')@26": {
+   "desc": "记录为 500 行的旧文件，500 行通过，501 行报「不许增」。",
+   "verified": "author",
+   "hash": "9543ed866fd5"
   },
   "public/_v024/minigames/pass/app.js#const:POOL_SLOGANS@25": {
    "desc": "按卡池期号写死的抽卡页标语表：键 `0` 是混盒池，`27`/`3`/`41`/`51`/`6` 是对应精选期；每项含两行主标题 `title` 和副文案 `lede`。只被 `poolSlogan()` 读取，最终由 `renderDrawShowcase` 写入 `#drawTitleA`、`#drawTitleB`、`#drawLede`；未收录的期号走通用模板。",
@@ -19131,6 +19096,11 @@
    "verified": "author",
    "hash": "3a230bb82c78"
   },
+  "tools/code-style.mjs#const:CODE@24": {
+   "desc": "要检查的代码文件后缀：js、mjs、cjs、css、html、py、java、sh。",
+   "verified": "author",
+   "hash": "8a1042120bb2"
+  },
   "public/_v024/minigames/pass/farm.js#fn:levelOf@23": {
    "desc": "`levelOf(xp, steps)`：经验达到了 `steps` 里几个门槛就是几级。",
    "verified": "author",
@@ -19140,6 +19110,11 @@
    "desc": "导出的数值取整工具：保留三位小数，非数字按 0 处理；库存和摘取份额用它避免浮点误差。",
    "verified": "author",
    "hash": "0b345103e3c2"
+  },
+  "tools/code-style.mjs#const:BASELINE@23": {
+   "desc": "旧文件超标记录的仓库相对路径。",
+   "verified": "author",
+   "hash": "d7a9d024b8f2"
   },
   "public/_v024/minigames/pass/showcase.js#fn:fallbackCopy@22": {
    "desc": "剪贴板降级方案：创建一个移出屏幕（`position:fixed;left:-9999px`、`opacity:0`）的只读 `textarea` 挂到 `document.body`，填入 `text`、选中后执行 `document.execCommand('copy')`，随后移除该节点，返回是否复制成功的布尔值（抛异常视为 `false`）。只被「复制展示链接」按钮的回调调用：只要 Clipboard 路径没成功——`navigator.clipboard` 不存在、非安全上下文，或 `writeText` 抛错/被拒——都会走到这里。",
@@ -19171,6 +19146,16 @@
    "verified": "author",
    "hash": "09befb572bf1"
   },
+  "tools/code-style.mjs#const:MIN_BLANK_PCT@21": {
+   "desc": "空行占比下限：CSS 为 2%，其他代码为 4%；HTML 不查。",
+   "verified": "author",
+   "hash": "80cdb90bb66b"
+  },
+  "test/code-style.test.mjs#stmt:test('检查器：400 行通过，401 行不通过')@21": {
+   "desc": "排版正常的 400 行文件没有问题，401 行报超出 1 行。",
+   "verified": "author",
+   "hash": "ca217333125a"
+  },
   "public/_v024/minigames/pass/card-viewer.js#cb:String(value ?? '').replace(/[&<>\"']/g) callback@20": {
    "desc": "`esc` 内 `replace` 的替换回调：按查表把命中的单个字符 `ch` 映射成 `&amp;`、`&lt;`、`&gt;`、`&quot;`、`&#39;` 之一并返回。",
    "verified": "ok",
@@ -19190,6 +19175,11 @@
    "desc": "整块田的秧苗 SVG：按 `SPOTS` 摆 6 个 `.fm-leaf`；大小随外层 CSS 变量 `--done`（生长进度）缩放，摆动动画在 `farm.css`。",
    "verified": "author",
    "hash": "1d1472eb798e"
+  },
+  "tools/code-style.mjs#const:NEAR_LIMIT@19": {
+   "desc": "现在或上次提交时超过 360 行的文件，与上次提交比较空行数。",
+   "verified": "author",
+   "hash": "c96616b954a2"
   },
   "public/_v024/minigames/pass/app.js#const:TIER_LABEL@18": {
    "desc": "稀有度键到中文名的映射（`common` 普通、`rare` 稀有、`epic` 史诗、`legendary` 传说）。用于稀有度徽章 `rarityBadge`、自动售卖规则行和图鉴形态说明文案。",
@@ -19261,6 +19251,11 @@
    "verified": "author",
    "hash": "fcdc27260613"
   },
+  "tools/code-style.mjs#const:LAYOUT_FROM@17": {
+   "desc": "现在或上次提交时超过 300 行的文件才查排版（行宽、并行、空行）。",
+   "verified": "author",
+   "hash": "f93461195985"
+  },
   "test/account.test.mjs#const:{ TIERS, getCard, getPoolKeys }@16": {
    "desc": "从 `app/catalog.js` 取档位列表和查卡、取卡池的函数。",
    "verified": "author",
@@ -19301,6 +19296,11 @@
    "verified": "author",
    "hash": "ea5d31569f52"
   },
+  "tools/code-style.mjs#const:MAX_WIDTH@15": {
+   "desc": "单行字符数上限，160。",
+   "verified": "author",
+   "hash": "d493e6410342"
+  },
   "app/farm.js#fn:labelOf@14": {
    "desc": "用玩家编号后四位生成显示名 `PASS-XXXX`。",
    "verified": "author",
@@ -19315,6 +19315,11 @@
    "desc": "常量 200：最多关注的农庄数，也是 `socialOf` 里“关注我但未回关”列表的查询上限。",
    "verified": "author",
    "hash": "b45e597d0ab6"
+  },
+  "tools/code-style.mjs#const:MAX_LINES@14": {
+   "desc": "单文件总行数上限，400，空行也算。",
+   "verified": "author",
+   "hash": "c20b4cd6b101"
   },
   "public/_v024/minigames/pass/card-viewer.js#const:BASE_TILT@13": {
    "desc": "三种模式下卡片的基准倾角（单位度）`{x, y, z}`：`front` 为 6/-14/-1.2，`back` 为 5/-14/-1.2，`holo` 为 7/-27/-2。`applyMode` 在 `resetTilt` 为真时把局部变量 `tilt` 复位成对应值，作为下一次拖拽计算的起点；与 `card-viewer.css` 中 `.viewer[data-mode] .rig` 的默认姿态大致对应。",
@@ -19341,6 +19346,11 @@
    "verified": "author",
    "hash": "2ceeb30b49ad"
   },
+  "test/code-style.test.mjs#stmt:test('单文件不超过 400 行，没有压缩排版')@13": {
+   "desc": "对整个仓库调用 `report`；有问题就抛错，并把 `error.stack` 换成说明文字，失败时只输出原因、不带调用栈。",
+   "verified": "author",
+   "hash": "cd4352b4dd41"
+  },
   "public/_v024/minigames/pass/farm.js#const:TABS@12": {
    "desc": "农庄页的六个页签 `[key, 中文名]`：田地、牧场、鱼塘、客栈、仓房、好友，顺序即显示顺序。",
    "verified": "author",
@@ -19361,6 +19371,11 @@
    "verified": "author",
    "hash": "7c8c8c8a7afe"
   },
+  "test/code-style.test.mjs#fn:js@11": {
+   "desc": "把行数组拼成 `a.js` 的内容，交给 `measure` 得到度量结果。",
+   "verified": "author",
+   "hash": "42ed3fc29a6c"
+  },
   "public/_v024/minigames/pass/box-art.js#const:BLOCK@10": {
    "desc": "盒面粗黑印刷字的字体列表，全用系统字体。",
    "verified": "author",
@@ -19370,6 +19385,11 @@
    "desc": "中止时清掉定时器并立刻结束等待。",
    "verified": "author",
    "hash": "f82d7c97f3b1"
+  },
+  "test/code-style.test.mjs#fn:normal@10": {
+   "desc": "造一份排版正常的假代码：共 `total` 行，每 10 行里 9 行语句、1 行空行，返回行数组。",
+   "verified": "author",
+   "hash": "7f158d60c5f7"
   },
   "public/_v024/minigames/pass/box-art.js#const:SANS@9": {
    "desc": "画布文字的黑体字体栈，用于卡背上可能超出子集的干员名和编号。",
@@ -19650,6 +19670,36 @@
    "desc": "文件头说明：一般由 `make-cards.py` 调用；依赖、模型来源、运行命令（先跑 `make-people.py`），两件事（换星星；给每名有传说卡的干员做红色 `_3` 和棱彩 `_4`（保留原画场景，白底加彩光）两种 6 星卡），已有的 6 星卡不重做、编号也不变，以及整套换卡面时的先后顺序和要加 1 的 `ART_VERSION`。",
    "verified": "author",
    "hash": "018ec0b9b6d1"
+  },
+  "tools/code-style-baseline.json#path:$.*.crowded@1": {
+   "desc": "允许保留的一行挤了多条语句的行数。",
+   "verified": "author",
+   "hash": "0ffbafc2863b"
+  },
+  "tools/code-style-baseline.json#path:$.*.blankPct@1": {
+   "desc": "空行占比（%）的下限，只有低于常规下限的旧文件才有。",
+   "verified": "author",
+   "hash": "993e53a48df9"
+  },
+  "tools/code-style-baseline.json#path:$.*.lines@1": {
+   "desc": "总行数上限，只有超过 400 行的旧文件才有。",
+   "verified": "author",
+   "hash": "0ffbafc2863b"
+  },
+  "tools/code-style-baseline.json#path:$.*.long@1": {
+   "desc": "允许保留的超过 160 字符的行数。",
+   "verified": "author",
+   "hash": "0ffbafc2863b"
+  },
+  "tools/code-style-baseline.json#path:$.*@1": {
+   "desc": "一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。",
+   "verified": "author",
+   "hash": "21a824b61b97"
+  },
+  "tools/code-style-baseline.json#path:$@1": {
+   "desc": "旧文件的超标记录：键是仓库相对路径，值是该文件允许保留的超标量。由 `tools/code-style.mjs --tighten` 写出，`report` 读取。",
+   "verified": "author",
+   "hash": "21a824b61b97"
   }
  },
  "removedFiles": {
@@ -19757,6 +19807,21 @@
    "summary": "菜品「珍珠糯米糕」的 SVG 图标，用在客栈客人点单卡片上。",
    "verified": "author",
    "hash": "97129ad9037e"
+  },
+  "test/code-style.test.mjs": {
+   "summary": "代码行数规范的测试：检查整个仓库，并验证检查器能拦住超行数、删空行、并行、超长行和放宽旧账。",
+   "verified": "author",
+   "hash": "8b470ec394d6"
+  },
+  "tools/code-style-baseline.json": {
+   "summary": "代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。",
+   "verified": "author",
+   "hash": "695063e82df8"
+  },
+  "tools/code-style.mjs": {
+   "summary": "代码行数规范的检查器：单文件不超过 400 行，并拦截靠删空行、并行、超长行凑行数的做法；旧文件按 `tools/code-style-baseline.json` 只减不增。由 `test/code-style.test.mjs` 调用，也可直接运行。",
+   "verified": "author",
+   "hash": "768e4d463807"
   }
  }
 }
