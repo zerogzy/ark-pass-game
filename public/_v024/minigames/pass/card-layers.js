@@ -8,7 +8,7 @@ import { rubbed, splitBar, typeset } from './card-words.js?v=20261229-85';
 /** 立绘的深度图在哪。 */
 export const depthUrl = (cutout) => cutout.replace('/card-art/', '/card-depth/');
 
-/** 用 AI 放大两倍的立绘（design/card3d-all/make-hd.py 做的，不进仓库），没有这张返回 null。 */
+/** 用 AI 放大两倍的立绘（design/card3d-all/make-hd.py 做的），没有这张返回 null。 */
 export async function readFine(cutout) {
   const image = cutout ? await readBitmap(cutout.replace('/card-art/', '/card-hd/')) : null;
   if (!image) return null;

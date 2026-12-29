@@ -2790,7 +2790,6 @@
 | [`design/card3d-all/make-figure.py`](06-design-code.md#f-c82105049c):9 | [`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34) | 文件名 |
 | [`design/card3d-all/make-figure.py`](06-design-code.md#f-c82105049c):10 | [`app/catalog.js`](02-backend.md#f-46d4d69acf) | 完整路径 |
 | [`design/card3d-all/make-figure.py`](06-design-code.md#f-c82105049c):105 | [`data/card-assets.json`](08-data.md#f-38644af639) | 完整路径 |
-| [`design/card3d-all/make-hd.py`](06-design-code.md#f-1390dad634):7 | [`.gitignore`](10-deploy-meta.md#f-a5cc2925ca) | 完整路径 |
 | [`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357):1 | [`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f) | 文件名 |
 | [`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357):4 | [`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c) | 完整路径 |
 | [`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357):6 | [`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f) | 文件名 |
@@ -3131,6 +3130,7 @@
 指仓库内没有任何 import / 资源引用 / 文本提及指向它。入口文件、说明文档、手动运行的脚本出现在这里是正常的。
 
 - [`.env.example`](10-deploy-meta.md#f-d4dae00d11)
+- [`.gitignore`](10-deploy-meta.md#f-a5cc2925ca)
 - [`CLAUDE.md`](10-deploy-meta.md#f-2d5d10cfc5)
 - [`NOTICE.md`](10-deploy-meta.md#f-392074a183)
 - [`README.md`](10-deploy-meta.md#f-8ec9a00bfd)

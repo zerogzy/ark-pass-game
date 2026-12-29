@@ -1,6 +1,6 @@
 # 文件清单
 
-全部 4,766 个文件（提交 `3fc90b2012`（main），加上 118 个文件的未提交改动）。
+全部 5,828 个文件（提交 `91d64c2578`（main），加上 1066 个文件的未提交改动）。
 
 [← 返回索引首页](README.md)
 
@@ -9,25 +9,25 @@
 | 类别 | 文件数 | 字节 | 文本行数 |
 |---|---|---|---|
 | 后端 app/ | 31 | 252,861 | 6,089 |
-| 前端（不含素材） | 169 | 4,140,592 | 20,213 |
-| 前端图片素材 | 4419 | 615,712,917 | 0 |
+| 前端（不含素材） | 169 | 4,140,577 | 20,213 |
+| 前端图片素材 | 5481 | 1,129,482,213 | 0 |
 | 运行时数据 data/ | 4 | 390,555 | 7,647 |
 | 数据库 sql/ | 5 | 16,319 | 406 |
 | 部署 deploy/ | 3 | 5,072 | 177 |
-| 设计脚本与数据 design/ | 50 | 178,748,987 | 83,906 |
+| 设计脚本与数据 design/ | 50 | 178,748,957 | 83,906 |
 | 设计用图片 | 45 | 69,866,522 | 0 |
-| 仓库根元文件 | 40 | 341,545 | 4,782 |
-| **合计** | **4766** | **869,475,370** | **123,220** |
+| 仓库根元文件 | 40 | 341,540 | 4,781 |
+| **合计** | **5828** | **1,383,244,616** | **123,219** |
 
 ## 非图片文件（逐个）
 
 | 文件 | 类型 | 行数 | 字节 | 单元 | 小结 |
 |---|---|---|---|---|---|
 | [`.env.example`](10-deploy-meta.md#f-d4dae00d11) | env | 14 | 555 | 10 | 环境变量样例文件，对应服务器上的 `/etc/ark-game.env`（root 属主、权限 600，由 systemd 的 `EnvironmentFile` 加载）；共 10 个变量，前 7 个与 `deploy… |
-| [`.gitignore`](10-deploy-meta.md#f-a5cc2925ca) | gitignore | 20 | 277 | 20 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.env`、`*.pw`、所有 SQLite… |
+| [`.gitignore`](10-deploy-meta.md#f-a5cc2925ca) | gitignore | 19 | 234 | 19 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.env`、`*.pw`、所有 SQLite… |
 | [`CLAUDE.md`](10-deploy-meta.md#f-2d5d10cfc5) | markdown | 34 | 2,522 | 3 | 给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-index/` 以外的任何文件，都要在同一次任… |
 | [`NOTICE.md`](10-deploy-meta.md#f-392074a183) | markdown | 7 | 732 | 1 | 权利声明文件，共五条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；农庄的作物、食材、动物和鱼用 Z-Imag… |
-| [`README.md`](10-deploy-meta.md#f-8ec9a00bfd) | markdown | 307 | 20,601 | 20 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来… |
+| [`README.md`](10-deploy-meta.md#f-8ec9a00bfd) | markdown | 307 | 20,639 | 20 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来… |
 | [`android/AndroidManifest.xml`](10-deploy-meta.md#f-b6e80bbb65) | other | 30 | 1,336 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
 | [`android/assets/offline.html`](10-deploy-meta.md#f-80750b0a06) | html | 21 | 1,162 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
 | [`android/build.mjs`](10-deploy-meta.md#f-d790f97635) | js | 81 | 5,554 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `relea… |
@@ -99,7 +99,7 @@
 | [`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34) | python | 186 | 10,357 | 27 | 离线脚本：精一只有成品卡面，用它求出共用底图（存成 `e1-ground.png`），把人物抠成透明立绘写到 `media/card-art/`。人物识别用 anime-seg，可分几份同时跑；`--only-new`… |
 | [`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb) | python | 96 | 4,928 | 19 | 离线脚本：用 Depth Anything V2 Small 给稀有及以上的卡面生成 196×392 的深度图，写到 `media/card-depth/`，文件名与立绘相同，可分几份同时跑；人物保持高度、旁边的背景缓… |
 | [`design/card3d-all/make-figure.py`](06-design-code.md#f-c82105049c) | python | 126 | 6,367 | 25 | 离线脚本：下载官方的精一全身立绘，按特征点对到成品卡面上人物的位置，换掉 `make-cutout.py` 抠出来的、没有腿脚的 `media/card-art/<id>_1.webp`，这样画面才能铺到卡底。也可以给… |
-| [`design/card3d-all/make-hd.py`](06-design-code.md#f-1390dad634) | python | 94 | 4,484 | 21 | 用 Real-ESRGAN 把立绘放大两倍，给「AI 超分」画质用。要显卡，做出来的图不进仓库。 |
+| [`design/card3d-all/make-hd.py`](06-design-code.md#f-1390dad634) | python | 94 | 4,454 | 21 | 用 Real-ESRGAN 把立绘放大两倍，给「AI 超分」画质用。要显卡；做出来的图在 `media/card-hd/`，随仓库提交，已有的会跳过。 |
 | [`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357) | python | 137 | 12,080 | 18 | 离线脚本：用 SAM 2.1 按手工指定的点，重新抠 39 名 `make-stars.py` 自动认不准的干员，结果放进临时目录，要在 `make-stars.py` 之前运行。卡面位置和尺寸复用 `make-cut… |
 | [`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f) | python | 334 | 18,572 | 40 | 离线脚本：把精一和精二成品卡面上的品质标换成官方星级的 1–6 颗星；再给每名 `core` 干员从精二卡面做出红色背景（人物从头到脚保持原色）和白色棱彩两种大隐藏，并更新两份 `card-assets.json`。卡… |
 | [`design/card3d-all/manifest.csv`](07-design-data.md#f-8804eb764f) | csv | 785 | 169,413 | 13 | `manifest.json` 的 CSV 版本，由 `render-cards.mjs` 同时写出：带 UTF-8 BOM，1 行表头加 784 行数据，12 列（`serial,issue,key,id,title… |
@@ -134,7 +134,7 @@
 | [`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401) | js | 602 | 25,228 | 70 | 包装盒的印刷面，全部用 canvas 现画。导出盒子尺寸 `PACK`/`CASE`/`TEAR`、盒色 `coatOf`、各盒面与盒墙图和 `raysUrl`，以及给 `card-face.js`、`card-wor… |
 | [`public/_v024/minigames/pass/card-badge.js`](03-frontend-js.md#f-474d50e5f4) | js | 83 | 3,965 | 15 | 卡面右上角的品质标：`badgeArt` 按官方星级画几颗星、圆角框和底板，大小和位置照印在卡面上的来、颜色更亮，单独一层，由 `pass-letters.js` 的着色器做成立体的；另外记下旧品质标要抹掉的地方（`P… |
 | [`public/_v024/minigames/pass/card-face.js`](03-frontend-js.md#f-2ba62f7a15) | js | 59 | 2,477 | 15 | 卡面图：把图铺成 700×1400 的画布（`spread`、`readFace`、`readBitmap`，`fetchEarly` 提前取图），读卡的正面（`passFront`），并记下成品卡面上文字栏的位置 `… |
-| [`public/_v024/minigames/pass/card-layers.js`](03-frontend-js.md#f-352a7c0ce1) | js | 221 | 10,345 | 25 | 把成品卡面拆开：去掉文字栏，抹掉印的字、星星和卡顶左侧的小字，画面铺到卡底。`passLayers` 给所有的卡用，要前后错开的再分成立绘、底、边框和深度图几层；`wholeFace` 合成不错开的一整张；`passP… |
+| [`public/_v024/minigames/pass/card-layers.js`](03-frontend-js.md#f-352a7c0ce1) | js | 221 | 10,330 | 25 | 把成品卡面拆开：去掉文字栏，抹掉印的字、星星和卡顶左侧的小字，画面铺到卡底。`passLayers` 给所有的卡用，要前后错开的再分成立绘、底、边框和深度图几层；`wholeFace` 合成不错开的一整张；`passP… |
 | [`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd) | css | 142 | 11,161 | 106 | 通行证检视器样式表（`.cv` 前缀），由 `index.html` 和 `showcase.html` 用 `<link>` 引入。全屏深色展台（大隐藏另有自己的底色）、准备立体画面时先弹出来的垫图、圆形按钮、工具条… |
 | [`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72) | js | 327 | 15,123 | 60 | 通行证检视器：仓库、图鉴、抽卡结果和公开展示页共用。先弹出一张带扫光的垫图，检视舞台 `pass-inspect.js` 和备贴图的 `pass-press.js` 在后台备好后淡入接上，画面丢失时重摆一次，失败时用平… |
 | [`public/_v024/minigames/pass/card-words.js`](03-frontend-js.md#f-0b8303225a) | js | 200 | 10,617 | 20 | 卡面上的字：`splitBar` 从成品卡面上拆出原字，`typeset` 用字体在 `FINE` 倍大的画布上重新排一遍（卡底的放大，卡顶和左侧的照原样），按 `GROUPS` 分成七块，`rubbed` 抹掉原字，… |
@@ -269,6 +269,7 @@
 | [`public/_v024/minigames/pass/media/card-art`](11-assets.md#g-e13e9665c7) | 1062 | 232,903,338 | 没有边框和文字的干员立绘目录，1062 张 WebP，命名 `{干员id}_{stage}.webp`，每张卡一张，全都从头到脚画到卡底。407 张精一是官方的全身立绘，由 `design/card3d-all/mak… |
 | [`public/_v024/minigames/pass/media/card-depth`](11-assets.md#g-c3dc03e02e) | 790 | 14,265,554 | 稀有及以上卡面的深度图，灰度无损 WebP，人物轮廓外是有上限的缓坡，196×392，共 790 张（精二 377 张、精一史诗 135 张、大隐藏 278 张；大隐藏的取自精二，绿色通道另存人物蒙版，从头到脚），文件… |
 | [`public/_v024/minigames/pass/media/card-faces`](11-assets.md#g-3e819efeb5) | 1062 | 283,891,927 | 成品卡面目录：1062 张 700×1400 JPEG（约 273 MB），每个卡牌 key 一张（56 期 × 14 张，加 278 张大隐藏）。画面是立绘加 `RHODES ISLAND` 与 `PASS ARCH… |
+| [`public/_v024/minigames/pass/media/card-hd`](11-assets.md#g-6e2bb24659) | 1062 | 513,769,296 | 「AI 超分」画质用的放大立绘，和 `card-art/` 里的文件同名，每张 1400×2800，由 `design/card3d-all/make-hd.py` 生成。只有选了这一档，点开卡片时才由 `card-l… |
 | [`public/_v024/minigames/pass/media/cards`](11-assets.md#g-ed7c37d9c0) | 407 | 15,797,832 | 按干员（不分阶段）存放的原始低清卡面，407 张 JPEG、命名 `{干员id}.jpg`，与 `data/catalog.json` 的 407 个干员一一对应：400 张是 187×375 的源站通行证小图（带 `… |
 | [`public/_v024/minigames/pass/media/showcase`](11-assets.md#g-a7128e5d40) | 36 | 7,074,380 | 旧版抽卡页横幅用的高清立绘：36 张 WebP，全部是精二（`{干员id}_2.webp`），透明底全身立绘、长边 900px。抽卡页重做后改用 `media/card-faces` 的成品卡面，当前代码里已经没有任何… |
 | [`public/_v024/minigames/pass/media/thumbs`](11-assets.md#g-3b47fcdf48) | 1062 | 61,779,886 | 每个卡牌 key 一张的小图，1062 张 420×840 的 WebP，圆角外和挂绳孔透明，不印钢印号，命名 `{干员id}_{stage}.webp`，由 `tools/make-thumbs.mjs` 用 3D … |

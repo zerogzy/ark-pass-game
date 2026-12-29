@@ -1,6 +1,6 @@
 # 代码索引 · 缘缘庄通行证（ark-pass-game）
 
-这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `3fc90b2012`（main），加上 118 个文件的未提交改动。
+这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `91d64c2578`（main），加上 1066 个文件的未提交改动。
 
 「有没有漏」不靠人看，靠程序比对：见 **[完整性证据](EVIDENCE.md)**（当前：校验 21/21 通过，变异自测 17/17 被检出）。
 
@@ -47,9 +47,9 @@ app/server.js（Fastify，44 条路由）
 | 安卓 APP | `android/` 是 WebView 外壳，界面仍从服务器加载，所以网页更新后不用重装。网页通过 `window.ArkApp` 调 APP（状态栏颜色、断网重试、读系统明暗、分享图片、存进相册；分享的文件由 `ShareProvider.java` 提供），APP 的返回键调网页的 `window.arkBack()`。用 `android/build.mjs` 打包，网址和签名文件由参数传入，不进仓库。在线更新：`update.js` 查 `GET /api/app_release`，有新版就提示，确认后由 `Updater.java` 下载 `/api/app_download` 并调起系统安装；`update.js` 同时检查页面自身是否过期 | [部署与元文件](10-deploy-meta.md) |
 | 农庄的文件 | 规则引擎 `app/farm-engine/`：`engine-state.js` 存档与结算、`engine-farm.js` 田块与加工台、`engine-ranch.js` 畜栏、`engine-pond.js` 鱼塘、`engine-inn.js` 客栈，网页 `farm/js/` 里有同名副本，和数值表 `data.js` 一样由 `tools/sync-farm.mjs` 同步。页面脚本：`app.js` 总控，`ui-shared.js` 共用零件（海报、面板、格子卡、升级面板），`ui-overview.js`、`ui-farm.js`、`ui-ranch.js`（畜栏和鱼塘）、`ui-process.js`、`ui-inn.js`、`ui-friends.js` 各管一页，`ui-modals.js` 仓库和手册，`ui-live.js` 只更新走着的倒计时、进度条和植株的样子；图标在 `art-icons.js`（导航用的直接写在 `index.html` 里，脚本没到就能看见），图片对照在 `art-assets.js`。田里按进度换三张图：嫩芽、植株、挂果。样式 `farm/css/`：`frame.css` 外框、导航和按钮，`parts.css` 各页共用的零件，`pages.css` 各页自己的部分，`sheets.css` 弹层，窄屏的调整写在各自文件里。作物、食材、动物和鱼的图由 `design/farm/draw-art.py` 用 Z-Image-Turbo 画、`cut-art.py` 抠底，在 `assets/art/` 的 `ingredients`、`plots`、`creatures` | [前端脚本](03-frontend-js.md)、[前端样式](05-frontend-css.md) |
 | 测试 | `npm test` 运行 `test/` 下的股市测试（引擎性质 + 临时库流程）、农庄引擎、接口与旧存档迁移测试、仓库筛选与回收测试、清理与停服测试、本地预览测试、安装包发布测试和代码行数规范测试（检查器 `tools/code-style.mjs`） | [部署与元文件](10-deploy-meta.md) |
-| 素材 | `media/` 下 6 个目录共 4,419 张（卡面 1062、立绘 1062、缩略图 1062、小卡图 407、展示图 36，以及稀有以上卡面的深度图 `card-depth/`）；另有设计用图 121 张 | [图片素材](11-assets.md) |
+| 素材 | `media/` 下 7 个目录共 5,481 张（卡面 1062、立绘 1062、缩略图 1062、小卡图 407、展示图 36，以及稀有以上卡面的深度图 `card-depth/`、「AI 超分」画质用的放大立绘 `card-hd/`）；另有设计用图 121 张 | [图片素材](11-assets.md) |
 | 设计流水线（离线） | `build-cards.mjs` → `resolve-art.mjs` → `resolve-print.mjs` → `render-cards*.mjs`（Playwright 截图）→ `manifest.csv/json`；产出的文件名与 `media/card-faces/` 一一同名，但现在的卡面是另外成套换入的。其余素材由 `make-cards.py` 一条命令做：默认缺什么补什么，`--add` 登记新干员，`--all` 在整套换卡面后全部重做，模型自动下载到 `.tools/card-models/`。它依次调用 `make-cutout.py`（从精一卡面抠出 `media/card-art/` 的立绘；推算出的共用底图存在 `e1-ground.png`）、`make-figure.py`（下载官方全身立绘，按特征点对到卡面上的位置，换掉抠出来的精一立绘；原图放在 `.tools/card-source/`，不进仓库）、`make-depth.py`（用立绘生成 `media/card-depth/`）、`make-people.py`（重抠自动认不准的人物）和 `make-stars.py`（把品质标画成官方星级的星星，给 6 星干员和阿米娅做红色和白色棱彩两种大隐藏），最后用 `tools/make-thumbs.mjs` 画小图（借 `tools/browser.mjs` 无头打开本机的 Edge 或 Chrome）。图标只有 `design/icon/make-icon.mjs` 一份定义，网页和安卓的各种格式都由它生成；上面的人像 `texas.webp` 由 `make-face.py` 从立绘裁出、放大、抠图。「AI 超分」的立绘由 `make-hd.py` 用 Real-ESRGAN 单独做，`make-cards.py` 不管它。重做过已有的图要把 `app/catalog.js` 的 `ART_VERSION` 加 1 | [设计脚本](06-design-code.md)、[设计数据](07-design-data.md) |
-| 部署 | `deploy/bootstrap.sh` 安装 systemd 单元与 nginx 配置，环境变量放 `/etc/ark-game.env`。带 `?v=` 版本戳的脚本、样式长期缓存，网页和不带戳的不缓存；`media/card-hd/` 要单独传到服务器 | [部署与元文件](10-deploy-meta.md) |
+| 部署 | `deploy/bootstrap.sh` 安装 systemd 单元与 nginx 配置，环境变量放 `/etc/ark-game.env`。带 `?v=` 版本戳的脚本、样式长期缓存，网页和不带戳的不缓存 | [部署与元文件](10-deploy-meta.md) |
 
 一次典型的访问：`boot()` → `POST /api/session` 探测会话 →（未登录则停在入场画面，登录或以游客进入）→ `POST /api/state` 取存档、`GET /api/catalog` 取卡池 → `POST /api/draw` 抽卡 → 点开卡片进入 3D 检视器。完整的「前端调用 ↔ 后端路由」对照见 [交叉引用 · HTTP 路由](13-xref.md#http-路由)。
 
@@ -73,9 +73,9 @@ app/server.js（Fastify，44 条路由）
 
 | 项 | 数量 |
 |---|---|
-| 文件 | 4,766（图片 4,540 + 非图片 226） |
-| 文本行 | 123,220 |
-| 索引单元 | 9,086，其中附文字说明 3,733 |
+| 文件 | 5,828（图片 5,602 + 非图片 226） |
+| 文本行 | 123,219 |
+| 索引单元 | 9,085，其中附文字说明 3,734 |
 | HTTP 路由 | 44 |
 | 数据库表（SQLite） | 24 |
 | 事件绑定 / DOM 选择器调用 | 183 / 330 |
@@ -85,18 +85,18 @@ app/server.js（Fastify，44 条路由）
 
 | 文档 | 内容 | 行数 |
 |---|---|---|
-| [01-files.md](01-files.md) | 文件清单：全部文件一览 | 278 |
+| [01-files.md](01-files.md) | 文件清单：全部文件一览 | 279 |
 | [02-backend.md](02-backend.md) | 后端 app/：逐文件、逐函数 | 1,474 |
 | [03-frontend-js.md](03-frontend-js.md) | 前端脚本：app.js、card-viewer.js、showcase.js | 3,037 |
 | [04-frontend-html.md](04-frontend-html.md) | 前端页面：index.html、showcase.html、图标、PWA 清单 | 472 |
 | [05-frontend-css.md](05-frontend-css.md) | 前端样式：分段说明 + 全部规则 | 2,813 |
-| [06-design-code.md](06-design-code.md) | 设计脚本与原型页 | 1,916 |
+| [06-design-code.md](06-design-code.md) | 设计脚本与原型页 | 1,915 |
 | [07-design-data.md](07-design-data.md) | 设计数据与文档 | 393 |
 | [08-data.md](08-data.md) | 运行时数据：卡池、资源映射、种子存档 | 1,082 |
 | [09-sql.md](09-sql.md) | 数据库结构 | 358 |
-| [10-deploy-meta.md](10-deploy-meta.md) | 部署与仓库元文件 | 1,798 |
-| [11-assets.md](11-assets.md) | 图片素材：按目录 | 231 |
-| [12-assets-list.md](12-assets-list.md) | 图片素材：逐条清单 | 4,664 |
+| [10-deploy-meta.md](10-deploy-meta.md) | 部署与仓库元文件 | 1,796 |
+| [11-assets.md](11-assets.md) | 图片素材：按目录 | 243 |
+| [12-assets-list.md](12-assets-list.md) | 图片素材：逐条清单 | 5,731 |
 | [13-xref.md](13-xref.md) | 交叉引用：路由、环境变量、SQL、事件、DOM、依赖… | 3,172 |
 | [14-css-classes.md](14-css-classes.md) | CSS 类索引、变量、动画、断点 | 1,007 |
 | [EVIDENCE.md](EVIDENCE.md) | 完整性证据：校验结果、变异自测、复现方法 | — |
@@ -129,7 +129,7 @@ app/server.js（Fastify，44 条路由）
 | script | 35 | <script> |
 | 约束 | 35 | 表级约束 |
 | 表 | 33 | ✎ 数据库表 |
-| 忽略规则 | 20 | .gitignore 规则 |
+| 忽略规则 | 19 | .gitignore 规则 |
 | 索引 | 12 | ✎ 数据库索引 |
 | 步骤 | 11 | ✎ shell 脚本步骤 |
 | 环境变量 | 10 | ✎ 环境变量 |

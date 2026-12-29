@@ -18,7 +18,7 @@
 | [`design/card3d-all/make-cutout.py`](#f-c17ab7df34) | 186 | 27 | 离线脚本：精一只有成品卡面，用它求出共用底图（存成 `e1-ground.png`），把人物抠成透明立绘写到 `media/card-art/`。人物识别用 anime-seg，… |
 | [`design/card3d-all/make-depth.py`](#f-2c3ea336fb) | 96 | 19 | 离线脚本：用 Depth Anything V2 Small 给稀有及以上的卡面生成 196×392 的深度图，写到 `media/card-depth/`，文件名与立绘相同，可… |
 | [`design/card3d-all/make-figure.py`](#f-c82105049c) | 126 | 25 | 离线脚本：下载官方的精一全身立绘，按特征点对到成品卡面上人物的位置，换掉 `make-cutout.py` 抠出来的、没有腿脚的 `media/card-art/<id>_1.w… |
-| [`design/card3d-all/make-hd.py`](#f-1390dad634) | 94 | 21 | 用 Real-ESRGAN 把立绘放大两倍，给「AI 超分」画质用。要显卡，做出来的图不进仓库。 |
+| [`design/card3d-all/make-hd.py`](#f-1390dad634) | 94 | 21 | 用 Real-ESRGAN 把立绘放大两倍，给「AI 超分」画质用。要显卡；做出来的图在 `media/card-hd/`，随仓库提交，已有的会跳过。 |
 | [`design/card3d-all/make-people.py`](#f-7deb328357) | 137 | 18 | 离线脚本：用 SAM 2.1 按手工指定的点，重新抠 39 名 `make-stars.py` 自动认不准的干员，结果放进临时目录，要在 `make-stars.py` 之前运行… |
 | [`design/card3d-all/make-stars.py`](#f-65bb56b07f) | 334 | 40 | 离线脚本：把精一和精二成品卡面上的品质标换成官方星级的 1–6 颗星；再给每名 `core` 干员从精二卡面做出红色背景（人物从头到脚保持原色）和白色棱彩两种大隐藏，并更新两份 … |
 | [`design/card3d-all/render-cards-fast.mjs`](#f-1567f6a653) | 73 | 32 | `render-cards.mjs` 的并发「快速」变体：同样用 Playwright 逐期打开 `render.html?issue=N` 并把 `.render-card` … |
@@ -391,11 +391,10 @@
 
 ### `design/card3d-all/make-hd.py` <a id="f-1390dad634"></a>
 
-> 用 Real-ESRGAN 把立绘放大两倍，给「AI 超分」画质用。要显卡，做出来的图不进仓库。
+> 用 Real-ESRGAN 把立绘放大两倍，给「AI 超分」画质用。要显卡；做出来的图在 `media/card-hd/`，随仓库提交，已有的会跳过。
 
-- 类型 python · 94 行 · 4,484 字节 · blob `4779f50194` · 解析：python ast · 索引单元 21
+- 类型 python · 94 行 · 4,454 字节 · blob `6200e1d81d` · 解析：python ast · 索引单元 21
 - 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`public/_v024/minigames/pass/card-layers.js`](03-frontend-js.md#f-352a7c0ce1)
-- 引用：[`.gitignore`](10-deploy-meta.md#f-a5cc2925ca)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|

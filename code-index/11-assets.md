@@ -1,6 +1,6 @@
 # 图片素材（按目录）
 
-共 4,540 张图片，分布在 18 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
+共 5,602 张图片，分布在 19 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
 
 [← 返回索引首页](README.md)
 
@@ -21,6 +21,7 @@
 | [`public/_v024/minigames/pass/media/card-art`](#g-e13e9665c7) | 1062 | 232,903,338 | webp×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/card-depth`](#g-c3dc03e02e) | 790 | 14,265,554 | webp×790 | 135 | 655 |
 | [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 1062 | 283,891,927 | jpg×1062 | 1062 | 0 |
+| [`public/_v024/minigames/pass/media/card-hd`](#g-6e2bb24659) | 1062 | 513,769,296 | webp×1062 | 0 | 1062 |
 | [`public/_v024/minigames/pass/media/cards`](#g-ed7c37d9c0) | 407 | 15,797,832 | jpg×407 | 407 | 0 |
 | [`public/_v024/minigames/pass/media/showcase`](#g-a7128e5d40) | 36 | 7,074,380 | webp×36 | 0 | 36 |
 | [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 61,779,886 | webp×1062 | 1062 | 0 |
@@ -185,6 +186,17 @@
 - 命名形态（数字记作 #）：`#_issue-#__e#.jpg`×38、`#_issue-#_amiya_e#.jpg`×4、`#_issue-#_w_e#.jpg`×4、`#_issue-#_weedy_e#.jpg`×4、`#_issue-#_phantom_e#.jpg`×4、`#_issue-#_eyjafjalla_e#.jpg`×4
 - 首尾文件名：`0001_issue-01_amiya_e1.jpg` `0002_issue-01_amiya_e2.jpg` `0003_issue-01_w_e1.jpg` … `1061_issue-56__e4.jpg` `1062_issue-56_mechanist_e4.jpg`
 - 引用来源：`data/card-assets.json :: $.*.face`（1062 张）；`design/card3d-all/card-assets.json :: $.*.face`（1062 张）
+
+## `public/_v024/minigames/pass/media/card-hd` <a id="g-6e2bb24659"></a>
+
+> 「AI 超分」画质用的放大立绘，和 `card-art/` 里的文件同名，每张 1400×2800，由 `design/card3d-all/make-hd.py` 生成。只有选了这一档，点开卡片时才由 `card-layers.js` 的 `readFine` 加载；缺了哪张，那张卡就按「高清」显示。
+
+- 数量 1062 · 总字节 513,769,296 · 格式 webp×1062
+- 尺寸分布：1400x2800×1062
+- 命名形态（数字记作 #）：`char_#_chen#_#.webp`×8、`char_#_amiya_#.webp`×4、`char_#_kalts_#.webp`×4、`char_#_chen_#.webp`×4、`char_#_huang_#.webp`×4、`char_#_skadi#_#.webp`×4
+- 首尾文件名：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_002_amiya_3.webp` … `char_502_nblade_1.webp` `char_503_rang_1.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（1062）：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_002_amiya_3.webp` `char_002_amiya_4.webp` `char_003_kalts_1.webp` `char_003_kalts_2.webp` `char_003_kalts_3.webp` `char_003_kalts_4.webp` `char_009_12fce_1.webp` `char_010_chen_1.webp` `char_010_chen_2.webp` `char_010_chen_3.webp` `char_010_chen_4.webp` `char_017_huang_1.webp` `char_017_huang_2.webp` `char_017_huang_3.webp` `char_017_huang_4.webp` `char_1011_lava2_1.webp` `char_1011_lava2_2.webp` `char_1012_skadi2_1.webp` `char_1012_skadi2_2.webp` `char_1012_skadi2_3.webp` `char_1012_skadi2_4.webp` `char_1013_chen2_1.webp` `char_1013_chen2_2.webp` `char_1013_chen2_3.webp` `char_1013_chen2_4.webp` `char_1014_nearl2_1.webp` `char_1014_nearl2_2.webp` `char_1014_nearl2_3.webp` `char_1014_nearl2_4.webp` `char_1015_aglna2_1.webp` `char_1015_aglna2_2.webp` `char_1015_aglna2_3.webp` `char_1015_aglna2_4.webp` `char_1016_agoat2_1.webp` `char_1016_agoat2_2.webp` `char_1016_agoat2_3.webp` `char_1016_agoat2_4.webp` `char_1019_siege2_1.webp` …
 
 ## `public/_v024/minigames/pass/media/cards` <a id="g-ed7c37d9c0"></a>
 

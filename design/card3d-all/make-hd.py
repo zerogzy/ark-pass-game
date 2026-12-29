@@ -4,7 +4,7 @@
   模型：https://github.com/xinntao/Real-ESRGAN 的 Releases 里的 RealESRGAN_x4plus_anime_6B.pth（BSD-3-Clause）
   在仓库根目录运行：python design/card3d-all/make-hd.py RealESRGAN_x4plus_anime_6B.pth [文件名开头 …]
 
-已经有的会跳过，中断了接着跑就行。全部约几百 MB，不进仓库（.gitignore），部署时单独传到服务器；没有这些图时，「AI 超分」和「高清」显示的一样。
+已经有的会跳过，中断了接着跑就行。全部约 493 MB，随仓库一起提交；缺了哪张，那张卡在「AI 超分」下就和「高清」显示的一样。
 """
 import sys
 import time

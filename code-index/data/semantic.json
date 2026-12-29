@@ -5488,7 +5488,7 @@
   "design/card3d-all/make-hd.py#stmt:\"\"\"「我的 → 卡片画质 → AI 超分」用的高清立绘：把 media/card-art/ 每张立绘用 Real-ESRGAN 的动漫模型@1": {
    "desc": "文件开头的说明：做什么用、装哪些包、模型去哪下载、怎么运行。",
    "verified": "author",
-   "hash": "e98052d06b49"
+   "hash": "b4db41b88cec"
   },
   "design/card3d-all/make-hd.py#assign:MEDIA@20": {
    "desc": "素材根目录 `public/_v024/minigames/pass/media`，要在仓库根目录运行。",
@@ -8719,7 +8719,7 @@
   "public/_v024/minigames/pass/card-layers.js#fn:readFine@12": {
    "desc": "取一张立绘的 AI 放大版：把地址里的 `card-art` 换成 `card-hd`，铺满 1400×2800 的画布；服务器上没有这张时返回 `null`。",
    "verified": "author",
-   "hash": "4e1de35f1b63"
+   "hash": "24f348fd1e7e"
   },
   "public/_v024/minigames/pass/card-layers.js#fn:readFigure@22": {
    "desc": "读取立绘并铺满到 700×1400 的画布，返回绘图环境；没给地址、读不到或不是 1:2 的返回 `null`。",
@@ -18666,6 +18666,11 @@
    "verified": "author",
    "hash": "fe6665d8c284"
   },
+  "public/_v024/minigames/pass/media/card-hd/#assets": {
+   "desc": "「AI 超分」画质用的放大立绘，和 `card-art/` 里的文件同名，每张 1400×2800，由 `design/card3d-all/make-hd.py` 生成。只有选了这一档，点开卡片时才由 `card-layers.js` 的 `readFine` 加载；缺了哪张，那张卡就按「高清」显示。",
+   "verified": "author",
+   "hash": "569ef4e276b2"
+  },
   "public/_v024/minigames/pass/media/cards/#assets": {
    "desc": "按干员（不分阶段）存放的原始低清卡面，407 张 JPEG、命名 `{干员id}.jpg`，与 `data/catalog.json` 的 407 个干员一一对应：400 张是 187×375 的源站通行证小图（带 `RHODES ISLAND` 侧标和彩色姓名牌的模糊扫描），另 7 张最新干员（`char_4169_caledo`、`char_4170_hdbell`、`char_4230_mcnist`、`char_4244_tocka`、`char_4245_alga`、`char_4246_dminon`、`char_4247_oxi`）只有 137×136 的头像占位图。在线上只作最后一级兜底：`app.js` 的 `cardImageFallback(card)` 返回 `./media/cards/${card.id}.jpg`，被 `cardFaceHtml` 写进 `<img>` 的 `onerror`，卡面加载失败时才换成它，抽卡结果也把它作为备用图；`design/card3d-all/resolve-art.mjs` 也把它当作素材解析失败时的回退地址。",
    "verified": "author",
@@ -18689,9 +18694,9 @@
    "hash": "b763e2172b3f"
   },
   ".gitignore": {
-   "summary": "Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.env`、`*.pw`、所有 SQLite 数据库及其 WAL 伴生文件（`*.sqlite`、`*.sqlite-*`、`data/*.sqlite*`、`data/*.sqlite-*`）、`backups/`、`reference/`、`.tools/`（做卡用的模型和临时文件）、`__pycache__/`。还忽略安卓打包产物和签名文件（`android/build/`、发布目录 `data/app/`、`*.keystore`、`*.apk`）。AI 放大的立绘 `media/card-hd/` 有几百 MB，也不进仓库。另外忽略合并后的预览包 `design/card3d-all/ark-pass-card-v6.1-previews.zip`，仓库里只提交它的两个分卷 `.part-00` 和 `.part-01`。",
+   "summary": "Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.env`、`*.pw`、所有 SQLite 数据库及其 WAL 伴生文件（`*.sqlite`、`*.sqlite-*`、`data/*.sqlite*`、`data/*.sqlite-*`）、`backups/`、`reference/`、`.tools/`（做卡用的模型和临时文件）、`__pycache__/`。还忽略安卓打包产物和签名文件（`android/build/`、发布目录 `data/app/`、`*.keystore`、`*.apk`）。另外忽略合并后的预览包 `design/card3d-all/ark-pass-card-v6.1-previews.zip`，仓库里只提交它的两个分卷 `.part-00` 和 `.part-01`。",
    "verified": "author",
-   "hash": "daf4ef9d3c2f"
+   "hash": "c84ba7d11cca"
   },
   "CLAUDE.md": {
    "summary": "给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-index/` 以外的任何文件，都要在同一次任务里运行 `code-index/tools/update.mjs` 更新索引，直到显示「索引已是最新」。",
@@ -18704,9 +18709,9 @@
    "hash": "b39010f08148"
   },
   "README.md": {
-   "summary": "项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来、仓库、图鉴、3D 卡面检视、默认款式（素面，红色大隐藏叫猩红、棱彩大隐藏叫殿堂）与小概率特殊款式（6 星精二三种，其余三类各四种，大隐藏另有自己的，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥、加工与客栈、每天 04:00 换庄务天气、加好友要对方同意、旧存档自动升级，以及改数值、引擎或样式后要运行 `tools/sync-farm.mjs`，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途（含画农庄图的 `design/farm/`）、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明；「AI 超分用的立绘」一节说明用 `make-hd.py` 做放大的立绘、单独传到服务器；做卡一节说明小图由 `tools/make-thumbs.mjs` 画（要 Node 22 和 Edge 或 Chrome）；仓库目录结构里也列出改着色器时对比耗时和画面的 `tools/shader-bench.mjs`。",
+   "summary": "项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来、仓库、图鉴、3D 卡面检视、默认款式（素面，红色大隐藏叫猩红、棱彩大隐藏叫殿堂）与小概率特殊款式（6 星精二三种，其余三类各四种，大隐藏另有自己的，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥、加工与客栈、每天 04:00 换庄务天气、加好友要对方同意、旧存档自动升级，以及改数值、引擎或样式后要运行 `tools/sync-farm.mjs`，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途（含画农庄图的 `design/farm/`）、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明；「AI 超分用的立绘」一节说明放大的立绘在 `media/card-hd/`、随仓库一起下载，换立绘或加卡后用 `make-hd.py` 补做；做卡一节说明小图由 `tools/make-thumbs.mjs` 画（要 Node 22 和 Edge 或 Chrome）；仓库目录结构里也列出改着色器时对比耗时和画面的 `tools/shader-bench.mjs`。",
    "verified": "author",
-   "hash": "149c8a702724"
+   "hash": "272e04d9b5c7"
   },
   "android/AndroidManifest.xml": {
    "summary": "安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。",
@@ -19064,9 +19069,9 @@
    "hash": "42574af68f67"
   },
   "design/card3d-all/make-hd.py": {
-   "summary": "用 Real-ESRGAN 把立绘放大两倍，给「AI 超分」画质用。要显卡，做出来的图不进仓库。",
+   "summary": "用 Real-ESRGAN 把立绘放大两倍，给「AI 超分」画质用。要显卡；做出来的图在 `media/card-hd/`，随仓库提交，已有的会跳过。",
    "verified": "author",
-   "hash": "c56e8a1e0940"
+   "hash": "a69ed69b1e3b"
   },
   "design/card3d-all/make-people.py": {
    "summary": "离线脚本：用 SAM 2.1 按手工指定的点，重新抠 39 名 `make-stars.py` 自动认不准的干员，结果放进临时目录，要在 `make-stars.py` 之前运行。卡面位置和尺寸复用 `make-cutout.py`，网站运行时用不到。",
@@ -19242,7 +19247,7 @@
   "public/_v024/minigames/pass/card-layers.js": {
    "summary": "把成品卡面拆开：去掉文字栏，抹掉印的字、星星和卡顶左侧的小字，画面铺到卡底。`passLayers` 给所有的卡用，要前后错开的再分成立绘、底、边框和深度图几层；`wholeFace` 合成不错开的一整张；`passPair` 备好光栅卡翻出来的另一张。由 `pass-art.js` 的 `composeArt` 调用；`depthUrl` 给出深度图的地址，`readFine` 取 AI 放大的立绘。",
    "verified": "author",
-   "hash": "2b544632fc0d"
+   "hash": "c8bff6cd44b9"
   },
   "public/_v024/minigames/pass/card-viewer.css": {
    "summary": "通行证检视器样式表（`.cv` 前缀），由 `index.html` 和 `showcase.html` 用 `<link>` 引入。全屏深色展台（大隐藏另有自己的底色）、准备立体画面时先弹出来的垫图、圆形按钮、工具条、信息面板和磨损刻度、分享面板、无 WebGL 的平面翻面版，含宽屏、横屏手机、矮屏和减少动态效果适配。",
@@ -19866,15 +19871,15 @@
    "verified": "author",
    "hash": "039e632fadf5"
   },
-  "public/_v024/minigames/pass/farm/css/inn.css#section:饮品与随菜点单样式@276": {
-   "desc": "饮品标记、饮品行底色、客人要的配饮文字、配饮一组和绿色的上杯按钮。",
-   "verified": "author",
-   "hash": "9f06f3f20784"
-  },
   "public/_v024/minigames/pass/farm/css/base.css#section:── 标题头 ──@276": {
    "desc": "每页顶部标题头：英文眉题、大标题、红色印章、副标题和右侧数据小牌。",
    "verified": "author",
    "hash": "52a607612798"
+  },
+  "public/_v024/minigames/pass/farm/css/inn.css#section:饮品与随菜点单样式@276": {
+   "desc": "饮品标记、饮品行底色、客人要的配饮文字、配饮一组和绿色的上杯按钮。",
+   "verified": "author",
+   "hash": "9f06f3f20784"
   },
   "public/_v024/minigames/pass/farm/css/light.css#section:friends.css@270": {
    "desc": "friends.css 的浅色版：农庄号与输入框、好友行、串门卡片、规矩面板、收件箱和祈福标签。",
@@ -19886,15 +19891,15 @@
    "verified": "author",
    "hash": "23ae5d7ea49e"
   },
-  "public/_v024/minigames/pass/farm/css/inn.css#section:字号调大后压缩部分留白，让排版整齐紧凑@259": {
-   "desc": "收紧面板头、菜单、批次说明和选菜器的留白，并给不足、惩罚、负进度等提示上色。",
-   "verified": "author",
-   "hash": "b943301e41c1"
-  },
   "public/_v024/minigames/pass/card-viewer.js#cb:(async () => { const [{ createInspect }, { passArt }] = awa…(fn) callback@259": {
    "desc": "检视器异步加载流程的主体：备好贴图、建 3D 舞台并移除垫图；其间已关闭则放弃，建不起来就改平面版并停用对光和看磨损。",
    "verified": "author",
    "hash": "eed946cbbd23"
+  },
+  "public/_v024/minigames/pass/farm/css/inn.css#section:字号调大后压缩部分留白，让排版整齐紧凑@259": {
+   "desc": "收紧面板头、菜单、批次说明和选菜器的留白，并给不足、惩罚、负进度等提示上色。",
+   "verified": "author",
+   "hash": "b943301e41c1"
   },
   "public/_v024/minigames/pass/card-viewer.js#cb:show(fn) callback@254": {
    "desc": "画面第一次被浏览器收走时：放开「对光」「看磨损」按钮，0.5 秒后若检视器还开着就重新 `show` 一次，再丢就换平面版。",
@@ -19931,15 +19936,15 @@
    "verified": "author",
    "hash": "1317a35c67d8"
   },
-  "public/_v024/minigames/pass/intro.css#section:进游戏的过场@214": {
-   "desc": "过场 `.in-wipe`：三层斜切色块依次盖过来、再依次揭开，中间是徽记；减少动态效果时关掉所有动画。",
-   "verified": "author",
-   "hash": "bd4d5c353c17"
-  },
   "public/_v024/minigames/pass/farm/css/ui-refresh.css#section:── 4. 客栈出餐舞台：三栏严格对齐，底部绝不越界（>1024px 桌面/宽屏） ──@214": {
    "desc": "宽屏出餐台固定高度三栏对齐，气泡、选菜、立绘和耐心条各有高度上限，内容不会溢出。",
    "verified": "author",
    "hash": "65e4b1daa4e8"
+  },
+  "public/_v024/minigames/pass/intro.css#section:进游戏的过场@214": {
+   "desc": "过场 `.in-wipe`：三层斜切色块依次盖过来、再依次揭开，中间是徽记；减少动态效果时关掉所有动画。",
+   "verified": "author",
+   "hash": "bd4d5c353c17"
   },
   "public/_v024/minigames/pass/farm/css/inn.css#section:v41：营业批次 / 选菜器 / 老饕@208": {
    "desc": "营业批次进度、老饕徽章、选菜按钮、变异菜标记、可做与缺料状态，以及空位三个点的跳动动画。",
@@ -20016,15 +20021,15 @@
    "verified": "author",
    "hash": "ca9caa31df75"
   },
-  "public/_v024/minigames/pass/pass-model.js#cb:canvas.addEventListener('webglcontextlost') callback@160": {
-   "desc": "WebGL 画面丢失时释放舞台并通知调用方；主动释放引起的不处理。",
-   "verified": "author",
-   "hash": "6f7e1bfbb3fe"
-  },
   "public/_v024/minigames/pass/farm/js/ui-overview.js#fn:pct@160": {
    "desc": "把数字写成带正负号的百分比。",
    "verified": "author",
    "hash": "bc4a000e5616"
+  },
+  "public/_v024/minigames/pass/pass-model.js#cb:canvas.addEventListener('webglcontextlost') callback@160": {
+   "desc": "WebGL 画面丢失时释放舞台并通知调用方；主动释放引起的不处理。",
+   "verified": "author",
+   "hash": "6f7e1bfbb3fe"
   },
   "public/_v024/minigames/pass/app.js#let:fullscreenPending@158": {
    "desc": "`toggleFullscreen` 的防重入标志：等待 `requestFullscreen`/`exitFullscreen` 的 Promise 期间为 `true`，此时再点全屏按钮直接忽略，在 `finally` 中复位为 `false`。",
@@ -20056,15 +20061,15 @@
    "verified": "author",
    "hash": "99de3feb5fd1"
   },
-  "public/_v024/minigames/pass/farm/js/ui-overview.js#fn:pin@138": {
-   "desc": "画农庄图上的一个地点按钮，点了跳到对应页面。",
-   "verified": "author",
-   "hash": "b85a9ce385d0"
-  },
   "public/_v024/minigames/pass/card-viewer.js#cb:poster.addEventListener('error') callback@138": {
    "desc": "原画读不到时改用 `./media/cards/<id>.jpg`，只换一次。",
    "verified": "author",
    "hash": "d2d7f157f0c5"
+  },
+  "public/_v024/minigames/pass/farm/js/ui-overview.js#fn:pin@138": {
+   "desc": "画农庄图上的一个地点按钮，点了跳到对应页面。",
+   "verified": "author",
+   "hash": "b85a9ce385d0"
   },
   "public/_v024/minigames/pass/farm/css/overlays.css#section:游商面板（沿用 process-panel 家族样式）@135": {
    "desc": "游商面板的价格数字和按钮大小，以及农作物行「游商高价收」标签。",
@@ -20086,20 +20091,20 @@
    "verified": "author",
    "hash": "622b1fe6b9af"
   },
-  "public/_v024/minigames/pass/farm/js/ui-modals.js#cb:loop.forEach(fn) callback@126": {
-   "desc": "画流程里的一步，后面接箭头。",
+  "design/icon/make-icon.mjs#stmt:for (… of Object.entries(androidFiles()))@126": {
+   "desc": "写出安卓的四个矢量文件。",
    "verified": "author",
-   "hash": "c695033babb8"
+   "hash": "b0cfc3dfba15"
   },
   "public/_v024/minigames/pass/farm/css/light.css#section:farm.css@126": {
    "desc": "farm.css 的浅色版：田块各状态、种子卡和农事手记。",
    "verified": "author",
    "hash": "9155c35a57ae"
   },
-  "design/icon/make-icon.mjs#stmt:for (… of Object.entries(androidFiles()))@126": {
-   "desc": "写出安卓的四个矢量文件。",
+  "public/_v024/minigames/pass/farm/js/ui-modals.js#cb:loop.forEach(fn) callback@126": {
+   "desc": "画流程里的一步，后面接箭头。",
    "verified": "author",
-   "hash": "b0cfc3dfba15"
+   "hash": "c695033babb8"
   },
   "design/icon/make-icon.mjs#stmt:fs.writeFileSync(path.join(web, 'emblem.svg'))@125": {
    "desc": "写出透明底的 `emblem.svg`。",
@@ -20141,30 +20146,30 @@
    "verified": "author",
    "hash": "a718391ff399"
   },
-  "app/farm-engine.js#fn:allowance@99": {
-   "desc": "今天农庄还能净赚多少缘元：`dailyIncome` 减当日 `net`，不低于 0；当天花过钱时可大于上限值。",
+  "public/_v024/minigames/pass/farm/js/ui-inn.js#fn:slotHtml@99": {
+   "desc": "画一个客位：空位、用餐中，或等菜的客人连同点单、立绘和耐心条。",
    "verified": "author",
-   "hash": "bf2c9e696fd7"
+   "hash": "564c443fcee1"
   },
   "public/_v024/minigames/pass/farm/js/ui-ranch.js#cb:D.SPECIES.forEach(fn) callback@99": {
    "desc": "画一个选鱼苗按钮，等级不够时锁住。",
    "verified": "author",
    "hash": "5d0807416291"
   },
-  "public/_v024/minigames/pass/farm/js/ui-inn.js#fn:slotHtml@99": {
-   "desc": "画一个客位：空位、用餐中，或等菜的客人连同点单、立绘和耐心条。",
+  "app/farm-engine.js#fn:allowance@99": {
+   "desc": "今天农庄还能净赚多少缘元：`dailyIncome` 减当日 `net`，不低于 0；当天花过钱时可大于上限值。",
    "verified": "author",
-   "hash": "564c443fcee1"
-  },
-  "app/farm-engine.js#fn:spend@98": {
-   "desc": "扣缘元：钱包不足时以 `message` 抛错，否则从钱包扣除。",
-   "verified": "author",
-   "hash": "771e07d3e347"
+   "hash": "bf2c9e696fd7"
   },
   "public/_v024/minigames/pass/box-art.js#fn:carton@98": {
    "desc": "画盒子正反面共用的部分：盒色铺底、细边框、黄条、下方写着期号和「通行认证 / 挂饰」的标签框，以及版权行；返回画布上下文供继续绘制。",
    "verified": "author",
    "hash": "fe2787aa4245"
+  },
+  "app/farm-engine.js#fn:spend@98": {
+   "desc": "扣缘元：钱包不足时以 `message` 抛错，否则从钱包扣除。",
+   "verified": "author",
+   "hash": "771e07d3e347"
   },
   "design/icon/make-icon.mjs#fn:androidFiles@97": {
    "desc": "生成安卓的四个文件：图标底板、图标主体、单色图标（卡面和挂绳孔用奇偶规则镂空）和启动图。",
@@ -20176,395 +20181,395 @@
    "verified": "author",
    "hash": "8ce7838fd25c"
   },
-  "public/_v024/minigames/pass/box-art.js#fn:issueOf@95": {
-   "desc": "盒面标签上的期号：单期池为两位期数，混盒池为 `MIX`。",
-   "verified": "author",
-   "hash": "f12cf9fe10bb"
-  },
   "design/icon/make-icon.mjs#fn:card@95": {
    "desc": "安卓版徽记的全部路径。",
    "verified": "author",
    "hash": "8637d3dd883f"
   },
-  "tools/sync-farm.mjs#cb:body.split(';').map((line) => line.trim()).filter(Boolean).…(fn) callback@94": {
-   "desc": "处理一条声明，颜色没变且不是去底色的就略过。",
+  "public/_v024/minigames/pass/box-art.js#fn:issueOf@95": {
+   "desc": "盒面标签上的期号：单期池为两位期数，混盒池为 `MIX`。",
    "verified": "author",
-   "hash": "91c8c1e82921"
+   "hash": "f12cf9fe10bb"
   },
   "design/icon/make-icon.mjs#fn:inked@94": {
    "desc": "一条填色的安卓路径。",
    "verified": "author",
    "hash": "acd23c43f9b1"
   },
-  "public/_v024/minigames/pass/farm.js#fn:paintTimers@93": {
-   "desc": "`paintTimers()`：遍历带 `data-until` 的元素，按 `data-span` 算进度写到 CSS 变量 `--done`，并更新其中 `[data-left]` 的倒计时文字（文字有变才写）。",
+  "tools/sync-farm.mjs#cb:body.split(';').map((line) => line.trim()).filter(Boolean).…(fn) callback@94": {
+   "desc": "处理一条声明，颜色没变且不是去底色的就略过。",
    "verified": "author",
-   "hash": "0e8a11a740d5"
-  },
-  "public/_v024/minigames/pass/index.html#block:form#authForm.auth-form@93": {
-   "desc": "邮箱密码表单，带 `novalidate`，校验全部由 `app.js` 的 `submitAuth` 完成：邮箱（`#authEmail`，`maxlength=\"254\"`）和密码（`#authPassword`，`maxlength=\"128\"`）不能为空，注册模式下还要求两次密码一致且不少于 8 个字符。登录模式调 `./api/login` 后 `loadSession()`；注册模式先调 `./api/guest` 建游客存档，再用其 `player` 调 `./api/register`。错误文案写入 `#authError`（`role=\"alert\"`），提交期间 `#authSubmit` 被禁用。",
-   "verified": "author",
-   "hash": "271b6a574cce"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-overview.js#cb:tasks.forEach(fn) callback@93": {
-   "desc": "画一项任务，写明难度和进度，按状态显示领赏、已领或奖励数。",
-   "verified": "author",
-   "hash": "a98a8f00eca7"
+   "hash": "91c8c1e82921"
   },
   "public/_v024/minigames/pass/farm/js/ui-farm.js#cb:state.plots.forEach(fn) callback@93": {
    "desc": "逐块拼出田块卡片。",
    "verified": "author",
    "hash": "254e2e99a390"
   },
-  "app/farm-engine.js#fn:requireLevel@92": {
-   "desc": "等级门槛检查：按经验算出的等级不足 `level` 时抛错，提示某处达到几级才能做某事。",
+  "public/_v024/minigames/pass/farm/js/ui-overview.js#cb:tasks.forEach(fn) callback@93": {
+   "desc": "画一项任务，写明难度和进度，按状态显示领赏、已领或奖励数。",
    "verified": "author",
-   "hash": "94a4c760603a"
+   "hash": "a98a8f00eca7"
   },
-  "public/_v024/minigames/pass/index.html#block:section#view-guide.view@92": {
-   "desc": "首页（引导页）视图，是唯一初始不带 `hidden` 的视图，也是 `loadSession()` 后默认进入的 `S.view = 'guide'`。上方是推荐轮播 `section.guide-carousel`，下方 `.guide-grid` 并排放系统公告和活动两个面板；内容全部由 `renderGuideView()` 用前端常量 `GUIDE_SLIDES`、`GUIDE_NOTICES`、`GUIDE_EVENTS` 生成，不请求接口。",
-   "verified": "ok",
-   "hash": "886dba55b4c6"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-ranch.js#cb:D.ANIMALS.forEach(fn) callback@92": {
-   "desc": "画一个买幼崽按钮，等级不够时锁住。",
+  "public/_v024/minigames/pass/index.html#block:form#authForm.auth-form@93": {
+   "desc": "邮箱密码表单，带 `novalidate`，校验全部由 `app.js` 的 `submitAuth` 完成：邮箱（`#authEmail`，`maxlength=\"254\"`）和密码（`#authPassword`，`maxlength=\"128\"`）不能为空，注册模式下还要求两次密码一致且不少于 8 个字符。登录模式调 `./api/login` 后 `loadSession()`；注册模式先调 `./api/guest` 建游客存档，再用其 `player` 调 `./api/register`。错误文案写入 `#authError`（`role=\"alert\"`），提交期间 `#authSubmit` 被禁用。",
    "verified": "author",
-   "hash": "af525b8cf762"
+   "hash": "271b6a574cce"
+  },
+  "public/_v024/minigames/pass/farm.js#fn:paintTimers@93": {
+   "desc": "`paintTimers()`：遍历带 `data-until` 的元素，按 `data-span` 算进度写到 CSS 变量 `--done`，并更新其中 `[data-left]` 的倒计时文字（文字有变才写）。",
+   "verified": "author",
+   "hash": "0e8a11a740d5"
   },
   "public/_v024/minigames/pass/farm/index.html#block:nav.rail-nav@92": {
    "desc": "总览、农场、养殖、加工台、客栈、好友六个页面按钮，用 data-nav 切换。",
    "verified": "author",
    "hash": "abc1e28dd962"
   },
-  "app/farm-engine.js#fn:ratingOf@91": {
-   "desc": "按口碑 `rep` 对照 `RATINGS` 门槛，返回从 0 开始的客栈评级序号，用于上菜收入加成。",
+  "public/_v024/minigames/pass/farm/js/ui-ranch.js#cb:D.ANIMALS.forEach(fn) callback@92": {
+   "desc": "画一个买幼崽按钮，等级不够时锁住。",
    "verified": "author",
-   "hash": "de6eeb3c8730"
+   "hash": "af525b8cf762"
   },
-  "public/_v024/minigames/pass/card-layers.js#fn:passWhole@91": {
-   "desc": "导出：处理不分层的深色卡面，字单独一层，返回 `{ front, words }`，`front` 是没有字的卡面，`words` 是 `typeset` 按 `text`（`{ title, elite, serial }`）重新排的字，交给着色器做成最上面一层有厚度的字。给了画到卡底的立绘 `cutout` 就不切画面：用 `backOf` 做底、铺上立绘，上面大半张再盖回卡面本身（文字栏上面一段起渐渐擦掉，`wipeBar`），最后盖回边框（`frameOf`），和分了层的卡正着看是一个样子；没给、读不到或不是 1:2 的，文字栏留着，只把原来的字和它周围几个像素换成 `rubbed` 抹过的底（直接改 `face`，整块换会看出一个方框）。卡面不是主图（`BARS` 里没有）时原样返回，`words` 为 `null`。由 `pass-model.js` 的 `passArt` 调用。",
-   "verified": "author",
-   "hash": "9dcde2d85d21"
+  "public/_v024/minigames/pass/index.html#block:section#view-guide.view@92": {
+   "desc": "首页（引导页）视图，是唯一初始不带 `hidden` 的视图，也是 `loadSession()` 后默认进入的 `S.view = 'guide'`。上方是推荐轮播 `section.guide-carousel`，下方 `.guide-grid` 并排放系统公告和活动两个面板；内容全部由 `renderGuideView()` 用前端常量 `GUIDE_SLIDES`、`GUIDE_NOTICES`、`GUIDE_EVENTS` 生成，不请求接口。",
+   "verified": "ok",
+   "hash": "886dba55b4c6"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:extra@91": {
-   "desc": "把画布转成贴图，没有画布时返回 `null`。",
+  "app/farm-engine.js#fn:requireLevel@92": {
+   "desc": "等级门槛检查：按经验算出的等级不足 `level` 时抛错，提示某处达到几级才能做某事。",
    "verified": "author",
-   "hash": "eb89d1be0115"
+   "hash": "94a4c760603a"
   },
   "public/_v024/minigames/pass/farm/index.html#block:aside.rail@91": {
    "desc": "主导航栏，桌面在左侧，手机在底部。",
    "verified": "author",
    "hash": "c990b7210b16"
   },
+  "public/_v024/minigames/pass/pass-model.js#fn:extra@91": {
+   "desc": "把画布转成贴图，没有画布时返回 `null`。",
+   "verified": "author",
+   "hash": "eb89d1be0115"
+  },
+  "public/_v024/minigames/pass/card-layers.js#fn:passWhole@91": {
+   "desc": "导出：处理不分层的深色卡面，字单独一层，返回 `{ front, words }`，`front` 是没有字的卡面，`words` 是 `typeset` 按 `text`（`{ title, elite, serial }`）重新排的字，交给着色器做成最上面一层有厚度的字。给了画到卡底的立绘 `cutout` 就不切画面：用 `backOf` 做底、铺上立绘，上面大半张再盖回卡面本身（文字栏上面一段起渐渐擦掉，`wipeBar`），最后盖回边框（`frameOf`），和分了层的卡正着看是一个样子；没给、读不到或不是 1:2 的，文字栏留着，只把原来的字和它周围几个像素换成 `rubbed` 抹过的底（直接改 `face`，整块换会看出一个方框）。卡面不是主图（`BARS` 里没有）时原样返回，`words` 为 `null`。由 `pass-model.js` 的 `passArt` 调用。",
+   "verified": "author",
+   "hash": "9dcde2d85d21"
+  },
+  "app/farm-engine.js#fn:ratingOf@91": {
+   "desc": "按口碑 `rep` 对照 `RATINGS` 门槛，返回从 0 开始的客栈评级序号，用于上菜收入加成。",
+   "verified": "author",
+   "hash": "de6eeb3c8730"
+  },
   "public/_v024/minigames/pass/style.css#section:启动与登录@90": {
    "desc": "启动页 `.boot` 的整屏居中布局、品牌字 `.brand-mark`，以及表单 `.auth-form` 的标签、输入框和错误提示 `.form-error`。启动屏的图标在 `ui.css` 的「启动」段，账号面板的外观在 `intro.css`。",
    "verified": "author",
    "hash": "33e3797fa2da"
-  },
-  "tools/code-style.mjs#fn:count@89": {
-   "desc": "写出违规行数，旧文件附上原有的行数。",
-   "verified": "author",
-   "hash": "9a3c8875d130"
-  },
-  "public/_v024/minigames/pass/style.css#section:dark login / boot@89": {
-   "desc": "启动页与登录页样式：`.boot`（`#boot`「正在载入」全屏居中）、`.brand-mark` 品牌字，`.entry`（`#entry` 全屏居中，底色用 `--bg`）与 `.entry-card`（宽 `min(380px, 100%)`、圆角 16px）、`.kicker` 小标题、`.sub` 副文案。`.auth-tabs`/`.auth-tab.active` 是登录/注册页签（`app.js` 切换 `active`，激活项底边为 `--gold`）；`.auth-form` 的输入框样式与图鉴下拉 `.select-label select` 共用同一条规则；`.form-error` 预留 `min-height: 16px` 用 `--danger` 显示错误；`.entry-separator` 用 `::before/::after` 画「或」两侧横线，`.entry-note` 为底部说明小字。",
-   "verified": "author",
-   "hash": "f57642ce584f"
   },
   "public/_v024/minigames/pass/reveal.css#section:光芒图是金色的，6 星转成红色，棱彩版转成淡紫。@89": {
    "desc": "5 星那张金色的光芒图，在 6 星的光晕和放大亮相里用滤镜转色：红色版转成红色，棱彩版转成淡紫。",
    "verified": "author",
    "hash": "e5fcdb8bde1e"
   },
-  "public/_v024/minigames/pass/reveal.css#section:光芒图是金色的，6 星转成红色。@88": {
-   "desc": "把 5 星用的金色光芒图用滤镜转成红色，给 6 星的光晕和放大亮相用。",
+  "public/_v024/minigames/pass/style.css#section:dark login / boot@89": {
+   "desc": "启动页与登录页样式：`.boot`（`#boot`「正在载入」全屏居中）、`.brand-mark` 品牌字，`.entry`（`#entry` 全屏居中，底色用 `--bg`）与 `.entry-card`（宽 `min(380px, 100%)`、圆角 16px）、`.kicker` 小标题、`.sub` 副文案。`.auth-tabs`/`.auth-tab.active` 是登录/注册页签（`app.js` 切换 `active`，激活项底边为 `--gold`）；`.auth-form` 的输入框样式与图鉴下拉 `.select-label select` 共用同一条规则；`.form-error` 预留 `min-height: 16px` 用 `--danger` 显示错误；`.entry-separator` 用 `::before/::after` 画「或」两侧横线，`.entry-note` 为底部说明小字。",
    "verified": "author",
-   "hash": "8259ed674409"
+   "hash": "f57642ce584f"
+  },
+  "tools/code-style.mjs#fn:count@89": {
+   "desc": "写出违规行数，旧文件附上原有的行数。",
+   "verified": "author",
+   "hash": "9a3c8875d130"
   },
   "design/icon/make-icon.mjs#fn:vector@88": {
    "desc": "包上安卓矢量图的外壳和「不要手改」的注释。",
    "verified": "author",
    "hash": "f0591d480bb1"
   },
-  "public/_v024/minigames/pass/box-art.js#fn:bars@87": {
-   "desc": "从上往下画一叠粗细不同的横条，作盒子背面的装饰条和条码。",
+  "public/_v024/minigames/pass/reveal.css#section:光芒图是金色的，6 星转成红色。@88": {
+   "desc": "把 5 星用的金色光芒图用滤镜转成红色，给 6 星的光晕和放大亮相用。",
    "verified": "author",
-   "hash": "e6040be1a356"
-  },
-  "public/_v024/minigames/pass/pass-model.js#fn:extra@87": {
-   "desc": "把画布转成贴图，没有画布时返回 `null`。",
-   "verified": "author",
-   "hash": "eb89d1be0115"
+   "hash": "8259ed674409"
   },
   "design/icon/make-icon.mjs#fn:trace@87": {
    "desc": "把一组点写成安卓 `pathData`。",
    "verified": "author",
    "hash": "e79c61417f32"
   },
-  "app/farm-engine.js#cb:steps.forEach(fn) callback@86": {
-   "desc": "遍历经验门槛，`xp` 达标就把等级记为该档序号加一。",
+  "public/_v024/minigames/pass/pass-model.js#fn:extra@87": {
+   "desc": "把画布转成贴图，没有画布时返回 `null`。",
    "verified": "author",
-   "hash": "b5a4d6e03af8"
+   "hash": "eb89d1be0115"
   },
-  "public/_v024/minigames/pass/ui.css#section:一把通行证，下半截藏在登录面板后面@86": {
-   "desc": "登录页的一把扇形通行证 `.entry-fan`（进场展开后轻轻浮动）和登录面板 `.entry-card`：手机上是贴底的圆角面板，宽屏是右侧的卡片。面板里有图标与站名、带滑块的登录/注册页签、带图标的输入框 `.auth-field`、主按钮和底部链接 `.entry-links`。",
+  "public/_v024/minigames/pass/box-art.js#fn:bars@87": {
+   "desc": "从上往下画一叠粗细不同的横条，作盒子背面的装饰条和条码。",
    "verified": "author",
-   "hash": "e9352bfd08dc"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-overview.js#fn:taskPanel@86": {
-   "desc": "画今日庄务：天气、每项任务的进度与领赏按钮，以及全部完成的总奖励。",
-   "verified": "author",
-   "hash": "c1588c607d3d"
-  },
-  "public/_v024/minigames/pass/farm/js/art-assets.js#fn:creature@86": {
-   "desc": "动物或鱼的图片徽章，带读屏名称，没有图就用传入的文字徽章。",
-   "verified": "author",
-   "hash": "f3d466bd927b"
+   "hash": "e6040be1a356"
   },
   "design/icon/make-icon.mjs#fn:seat@86": {
    "desc": "把 512 画布上的点换算到安卓画布。",
    "verified": "author",
    "hash": "5a6401a9f63a"
   },
+  "public/_v024/minigames/pass/farm/js/art-assets.js#fn:creature@86": {
+   "desc": "动物或鱼的图片徽章，带读屏名称，没有图就用传入的文字徽章。",
+   "verified": "author",
+   "hash": "f3d466bd927b"
+  },
+  "public/_v024/minigames/pass/farm/js/ui-overview.js#fn:taskPanel@86": {
+   "desc": "画今日庄务：天气、每项任务的进度与领赏按钮，以及全部完成的总奖励。",
+   "verified": "author",
+   "hash": "c1588c607d3d"
+  },
+  "public/_v024/minigames/pass/ui.css#section:一把通行证，下半截藏在登录面板后面@86": {
+   "desc": "登录页的一把扇形通行证 `.entry-fan`（进场展开后轻轻浮动）和登录面板 `.entry-card`：手机上是贴底的圆角面板，宽屏是右侧的卡片。面板里有图标与站名、带滑块的登录/注册页签、带图标的输入框 `.auth-field`、主按钮和底部链接 `.entry-links`。",
+   "verified": "author",
+   "hash": "e9352bfd08dc"
+  },
+  "app/farm-engine.js#cb:steps.forEach(fn) callback@86": {
+   "desc": "遍历经验门槛，`xp` 达标就把等级记为该档序号加一。",
+   "verified": "author",
+   "hash": "b5a4d6e03af8"
+  },
   "design/icon/make-icon.mjs#const:DROID@85": {
    "desc": "徽记缩进安卓 108×108 画布的比例，翼尖留在系统裁切的圆里。",
    "verified": "author",
    "hash": "9265b4d005be"
-  },
-  "app/farm-engine.js#fn:levelOf@84": {
-   "desc": "按经验门槛表 `steps` 算等级（从 1 起），取经验达到的最后一档。",
-   "verified": "author",
-   "hash": "cb734c3db592"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-modals.js#cb:Object.keys(D.PRODUCTS).forEach(fn) callback@84": {
-   "desc": "列出有库存且符合当前分类的货品。",
-   "verified": "author",
-   "hash": "5065fcf6f174"
   },
   "public/_v024/minigames/pass/farm/index.html#block:div#topProfile.top-profile@84": {
    "desc": "掌柜名片，显示玩家名和农庄号，由 syncHeader 填写。",
    "verified": "author",
    "hash": "2f6bac3ca61f"
   },
-  "test/farm.test.mjs#stmt:test('牧场和鱼塘走完一轮')@83": {
-   "desc": "验证买鸡喂食与投鱼撒食的完整一轮：撒食缩短时间、到点事件、收蛋、玉米不足和起网产出。",
+  "public/_v024/minigames/pass/farm/js/ui-modals.js#cb:Object.keys(D.PRODUCTS).forEach(fn) callback@84": {
+   "desc": "列出有库存且符合当前分类的货品。",
    "verified": "author",
-   "hash": "6aa0c6405950"
+   "hash": "5065fcf6f174"
   },
-  "design/card3d-all/make-stars.py#fn:thumb@83": {
-   "desc": "存一张 180×360 的缩略图。",
+  "app/farm-engine.js#fn:levelOf@84": {
+   "desc": "按经验门槛表 `steps` 算等级（从 1 起），取经验达到的最后一档。",
    "verified": "author",
-   "hash": "c2d51c066a27"
+   "hash": "cb734c3db592"
   },
   "public/_v024/minigames/pass/farm/js/ui-farm.js#cb:D.CROPS.forEach(fn) callback@83": {
    "desc": "画一张种子卡，写明价钱和成长时间，等级不够时锁住。",
    "verified": "author",
    "hash": "bc90332ed91d"
   },
-  "app/farm.js#fn:requireMutual@82": {
-   "desc": "检查两人在 `follows` 表里互相关注，否则抛 403。",
+  "design/card3d-all/make-stars.py#fn:thumb@83": {
+   "desc": "存一张 180×360 的缩略图。",
    "verified": "author",
-   "hash": "2a259354a9df"
+   "hash": "c2d51c066a27"
   },
-  "public/_v024/minigames/pass/reveal.css#section:出卡瞬间的品质闪光@82": {
-   "desc": "出卡瞬间的闪光层 `.rv-optics`：中心光团、横向光线、扩散光环、折射光束和闪片；普通和稀有品质会隐藏其中一部分。",
+  "test/farm.test.mjs#stmt:test('牧场和鱼塘走完一轮')@83": {
+   "desc": "验证买鸡喂食与投鱼撒食的完整一轮：撒食缩短时间、到点事件、收蛋、玉米不足和起网产出。",
    "verified": "author",
-   "hash": "5a3fea8f1482"
+   "hash": "6aa0c6405950"
   },
   "public/_v024/minigames/pass/index.html#block:section#entry.entry.hidden@82": {
    "desc": "入场画面的空容器（`role=\"dialog\"`）：里面的画布、大标题、载入条和账号面板由 `intro.js` 在被导入时放进来，`data-phase` 依次是 `load`、`title`、`auth`。会话探测未登录、接口返回 401、退出账号或注销游客后由 `showEntry()` 显示，进入游戏时由 `intro.leave()` 隐藏。",
    "verified": "author",
    "hash": "50e105af1f8f"
   },
-  "public/_v024/minigames/pass/showcase.js#cb:import('./pass-still.js?v=20261229-84').then(fn) callback #0@81": {
-   "desc": "关掉检视器后，用 `sharpen` 把页面上的大图换成按屏幕分辨率现画的。",
+  "public/_v024/minigames/pass/reveal.css#section:出卡瞬间的品质闪光@82": {
+   "desc": "出卡瞬间的闪光层 `.rv-optics`：中心光团、横向光线、扩散光环、折射光束和闪片；普通和稀有品质会隐藏其中一部分。",
    "verified": "author",
-   "hash": "8ca8901390be"
+   "hash": "5a3fea8f1482"
+  },
+  "app/farm.js#fn:requireMutual@82": {
+   "desc": "检查两人在 `follows` 表里互相关注，否则抛 403。",
+   "verified": "author",
+   "hash": "2a259354a9df"
   },
   "public/_v024/minigames/pass/showcase.js#cb:import('./pass-still.js?v=20261229-83').then(fn) callback #0@81": {
    "desc": "`pass-still.js` 加载好后调用 `sharpen`，把这张藏品的分档、星级、款式、名字、原画、钢印号、磨损和伤痕种子交给它。",
    "verified": "author",
    "hash": "bb30c590ca2b"
   },
+  "public/_v024/minigames/pass/showcase.js#cb:import('./pass-still.js?v=20261229-84').then(fn) callback #0@81": {
+   "desc": "关掉检视器后，用 `sharpen` 把页面上的大图换成按屏幕分辨率现画的。",
+   "verified": "author",
+   "hash": "8ca8901390be"
+  },
   "public/_v024/minigames/pass/farm/js/ui-modals.js#cb:tabs.forEach(fn) callback@80": {
    "desc": "画一个分类标签。",
    "verified": "author",
    "hash": "1482528cb501"
-  },
-  "public/_v024/minigames/pass/index.html#block:button#avatarButton.avatar@79": {
-   "desc": "顶栏右侧的圆形头像按钮，点击调 `openMenu()` 打开左侧主菜单抽屉。内部 `#avatarGlyph` 由 `renderHeader()` 填字：已绑定邮箱的账号显示 `S.state.account.email_hint` 的首字符（转大写），游客显示「缘」。",
-   "verified": "ok",
-   "hash": "23174f79e49f"
   },
   "tools/sync-farm.mjs#fn:lightRules@79": {
    "desc": "逐条读样式规则，挑出带颜色的声明写成浅色版；`@media` 照样套着，保留名单里的跳过。",
    "verified": "author",
    "hash": "1ba7ddd2e7dd"
   },
-  "public/_v024/minigames/pass/pass-inspect.js#method:Inspect.dress@78": {
-   "desc": "按品质加特效：稀有及以上加背景光平面，史诗加 44 个、传说加 110 个上浮光点；记进 `glows` 供更新时间和释放。",
-   "verified": "author",
-   "hash": "a4c9e719b029!"
-  },
-  "public/_v024/minigames/pass/pass-model.js#fn:print@78": {
-   "desc": "把一面印刷贴到通行证外形上，`rear` 为真时左右翻转、调换绕向并朝背面。按 `art` 的分档、款式、磨损、种子配置着色器、`passLayers` 的各层贴图、文字栏上的字 `art.words`（只在正面，有字时 `worded` 为 1，`shelf` 是它占卡面多高，按画布的宽高比算，字的画布是卡面的两倍大）、光栅的另一张图和伤痕图（背面光效弱一档、种子错开，大隐藏的背面不降档）；棱彩版定义 `PRISM` 宏和白底亮度 `PAPER`、关掉金属感 `foil`，第四档以上定义 `HIGH`；立绘和深度图在边上镜像延伸。磨损图 `worn` 先空着，头一次画之前由 `bakeWear` 算好。返回材质供更新 `time`。",
-   "verified": "author",
-   "hash": "08fd987eca76"
+  "public/_v024/minigames/pass/index.html#block:button#avatarButton.avatar@79": {
+   "desc": "顶栏右侧的圆形头像按钮，点击调 `openMenu()` 打开左侧主菜单抽屉。内部 `#avatarGlyph` 由 `renderHeader()` 填字：已绑定邮箱的账号显示 `S.state.account.email_hint` 的首字符（转大写），游客显示「缘」。",
+   "verified": "ok",
+   "hash": "23174f79e49f"
   },
   "public/_v024/minigames/pass/farm/css/light.css#section:overview.css@78": {
    "desc": "overview.css 的浅色版：天时卡、今日庄务、四张系统入口卡和循环条；农庄图保持夜景不在此列。",
    "verified": "author",
    "hash": "aab7771974dd"
   },
-  "public/_v024/minigames/pass/market.css#section:模拟股市：下单与战绩@77": {
-   "desc": "玩法切换、囤股与杠杆表单、分段按钮、预估列表、提交按钮、当前持股卡片和累计盈亏卡片（`.mk-watch`）的样式。",
+  "public/_v024/minigames/pass/pass-model.js#fn:print@78": {
+   "desc": "把一面印刷贴到通行证外形上，`rear` 为真时左右翻转、调换绕向并朝背面。按 `art` 的分档、款式、磨损、种子配置着色器、`passLayers` 的各层贴图、文字栏上的字 `art.words`（只在正面，有字时 `worded` 为 1，`shelf` 是它占卡面多高，按画布的宽高比算，字的画布是卡面的两倍大）、光栅的另一张图和伤痕图（背面光效弱一档、种子错开，大隐藏的背面不降档）；棱彩版定义 `PRISM` 宏和白底亮度 `PAPER`、关掉金属感 `foil`，第四档以上定义 `HIGH`；立绘和深度图在边上镜像延伸。磨损图 `worn` 先空着，头一次画之前由 `bakeWear` 算好。返回材质供更新 `time`。",
    "verified": "author",
-   "hash": "ab73aef6d19a"
+   "hash": "08fd987eca76"
   },
-  "public/_v024/minigames/pass/market.css#section:模拟股市：下单与盯盘@77": {
-   "desc": "玩法切换、囤股与杠杆表单、分段按钮、预估列表、提交按钮、当前持股卡片和量化盯盘卡片的样式。",
+  "public/_v024/minigames/pass/pass-inspect.js#method:Inspect.dress@78": {
+   "desc": "按品质加特效：稀有及以上加背景光平面，史诗加 44 个、传说加 110 个上浮光点；记进 `glows` 供更新时间和释放。",
    "verified": "author",
-   "hash": "bbdd5332b617"
+   "hash": "a4c9e719b029!"
   },
   "public/_v024/minigames/pass/farm/index.html#block:button#fullscreenButton.fullscreen-btn@77": {
    "desc": "进入或退出全屏的按钮，由 app.js 更新按下状态和文字。",
    "verified": "author",
    "hash": "5da256ef286b"
   },
-  "public/_v024/minigames/pass/pass-art.js#fn:flatRear@76": {
-   "desc": "`passArt` 返回的方法：没有 3D 时用的平面卡背，用 `rearFlat` 把底和字合成一张，只做一次。`card-viewer.js` 的 `flatStage` 调用。",
+  "public/_v024/minigames/pass/market.css#section:模拟股市：下单与盯盘@77": {
+   "desc": "玩法切换、囤股与杠杆表单、分段按钮、预估列表、提交按钮、当前持股卡片和量化盯盘卡片的样式。",
    "verified": "author",
-   "hash": "87079ac2cf42!"
+   "hash": "bbdd5332b617"
+  },
+  "public/_v024/minigames/pass/market.css#section:模拟股市：下单与战绩@77": {
+   "desc": "玩法切换、囤股与杠杆表单、分段按钮、预估列表、提交按钮、当前持股卡片和累计盈亏卡片（`.mk-watch`）的样式。",
+   "verified": "author",
+   "hash": "ab73aef6d19a"
   },
   "public/_v024/minigames/pass/farm/js/ui-inn.js#fn:chipHtml@76": {
    "desc": "画一个上菜按钮，本轮达到同菜上限时禁用。",
    "verified": "author",
    "hash": "0293acf22586"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:depthOf@75": {
-   "desc": "画面最前和最后之间的高低差：立体款式最高（1），6 星精二和大隐藏 0.95（大隐藏的默认款式也有），6 星精一 0.85，镭射和水纹 0.6；光栅、最低一档和其余默认款式为 0。",
+  "public/_v024/minigames/pass/pass-art.js#fn:flatRear@76": {
+   "desc": "`passArt` 返回的方法：没有 3D 时用的平面卡背，用 `rearFlat` 把底和字合成一张，只做一次。`card-viewer.js` 的 `flatStage` 调用。",
    "verified": "author",
-   "hash": "71cc4683fb36"
-  },
-  "public/_v024/minigames/pass/index.html#block:div#boot.boot@75": {
-   "desc": "启动加载屏，是页面打开时唯一可见的顶层区域（`#entry` 和 `#game` 初始都带 `hidden`），居中显示图标、「缘缘庄通行证」和「正在载入」，`aria-live=\"polite\"`。主脚本跑起来后由 `intro.start()` 换成载入画面。主脚本反复下载失败时显示「重新加载」按钮 `#bootRetry`。",
-   "verified": "author",
-   "hash": "4c414d3e1e54"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-process.js#cb:Object.keys(D.PRODUCTS).forEach(fn) callback@75": {
-   "desc": "画一种原料，不能加工或没有库存的跳过。",
-   "verified": "author",
-   "hash": "c2a8aa6be43d"
+   "hash": "87079ac2cf42!"
   },
   "public/_v024/minigames/pass/farm/js/ui-overview.js#cb:state.orders.forEach(fn) callback@75": {
    "desc": "按阶段给客人计数。",
    "verified": "author",
    "hash": "ee44a767017f"
   },
-  "tools/code-style.mjs#fn:checkFile@74": {
-   "desc": "检查一个文件并返回问题说明数组：总行数、超长行、多语句行、空行占比，以及与上次提交相比是否净删空行。`allowed` 是旧账，`before` 是上次提交时的度量结果；净删代码时，允许少掉的空行为所减代码行数的一半。",
+  "public/_v024/minigames/pass/farm/js/ui-process.js#cb:Object.keys(D.PRODUCTS).forEach(fn) callback@75": {
+   "desc": "画一种原料，不能加工或没有库存的跳过。",
    "verified": "author",
-   "hash": "e4635f8072a1"
+   "hash": "c2a8aa6be43d"
+  },
+  "public/_v024/minigames/pass/index.html#block:div#boot.boot@75": {
+   "desc": "启动加载屏，是页面打开时唯一可见的顶层区域（`#entry` 和 `#game` 初始都带 `hidden`），居中显示图标、「缘缘庄通行证」和「正在载入」，`aria-live=\"polite\"`。主脚本跑起来后由 `intro.start()` 换成载入画面。主脚本反复下载失败时显示「重新加载」按钮 `#bootRetry`。",
+   "verified": "author",
+   "hash": "4c414d3e1e54"
+  },
+  "public/_v024/minigames/pass/pass-model.js#fn:depthOf@75": {
+   "desc": "画面最前和最后之间的高低差：立体款式最高（1），6 星精二和大隐藏 0.95（大隐藏的默认款式也有），6 星精一 0.85，镭射和水纹 0.6；光栅、最低一档和其余默认款式为 0。",
+   "verified": "author",
+   "hash": "71cc4683fb36"
   },
   "design/icon/make-icon.mjs#const:TILE@74": {
    "desc": "切掉左上和右下两角的底板外形。",
    "verified": "author",
    "hash": "e9a730f8258a"
   },
-  "public/_v024/minigames/pass/warehouse.js#fn:drawMore@73": {
-   "desc": "把下一页接到列表后面。",
+  "tools/code-style.mjs#fn:checkFile@74": {
+   "desc": "检查一个文件并返回问题说明数组：总行数、超长行、多语句行、空行占比，以及与上次提交相比是否净删空行。`allowed` 是旧账，`before` 是上次提交时的度量结果；净删代码时，允许少掉的空行为所减代码行数的一半。",
    "verified": "author",
-   "hash": "2f999930fd8b"
-  },
-  "public/_v024/minigames/pass/pass-model.js#fn:isLens@73": {
-   "desc": "判断是不是光栅卡：稀有品质、`finish` 为 3。",
-   "verified": "author",
-   "hash": "7ee9f530d17f"
+   "hash": "e4635f8072a1"
   },
   "public/_v024/minigames/pass/farm/js/ui-overview.js#fn:innSummary@73": {
    "desc": "统计等菜和用餐的客人，生成概况文字。",
    "verified": "author",
    "hash": "40b7c01b3d29"
   },
-  "tools/sync-farm.mjs#fn:lightSelector@72": {
-   "desc": "给选择器加上 `html[data-theme=\"light\"]` 前缀，`:root` 和 `html` 开头的直接合并。",
+  "public/_v024/minigames/pass/pass-model.js#fn:isLens@73": {
+   "desc": "判断是不是光栅卡：稀有品质、`finish` 为 3。",
    "verified": "author",
-   "hash": "26f2fa9f5c18"
+   "hash": "7ee9f530d17f"
   },
-  "public/_v024/minigames/pass/farm/js/ui-inn.js#fn:dishPicker@72": {
-   "desc": "画客人的选菜按钮，分主菜和配饮两组，显示本轮已上次数。",
+  "public/_v024/minigames/pass/warehouse.js#fn:drawMore@73": {
+   "desc": "把下一页接到列表后面。",
    "verified": "author",
-   "hash": "beac25bbe2c9"
+   "hash": "2f999930fd8b"
   },
   "design/icon/make-icon.mjs#const:deco@72": {
    "desc": "准星的 SVG，很淡的白线。",
    "verified": "author",
    "hash": "fa4526747b04"
   },
-  "tools/code-style.mjs#fn:at@71": {
-   "desc": "把行号列表写成「第 … 行」，最多列 8 个。",
+  "public/_v024/minigames/pass/farm/js/ui-inn.js#fn:dishPicker@72": {
+   "desc": "画客人的选菜按钮，分主菜和配饮两组，显示本轮已上次数。",
    "verified": "author",
-   "hash": "07ba44b83a0a"
+   "hash": "beac25bbe2c9"
   },
-  "public/_v024/minigames/pass/farm.js#fn:patch@71": {
-   "desc": "`patch(box, items)`：把 `[{key, html}]` 按 key 同步到容器，HTML 没变的元素原样保留（不打断动画），多余的删掉并按序排列；被替换元素里原有焦点时，挪到新元素或其中第一个可用按钮上。",
+  "tools/sync-farm.mjs#fn:lightSelector@72": {
+   "desc": "给选择器加上 `html[data-theme=\"light\"]` 前缀，`:root` 和 `html` 开头的直接合并。",
    "verified": "author",
-   "hash": "a82acdee84bb"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-process.js#fn:recipeRows@71": {
-   "desc": "列出库存里能加工的原料，给出排 1 份、最多 10 份和全部的按钮。",
-   "verified": "author",
-   "hash": "3ceaf411cf92"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-friends.js#cb:visit.plots.forEach(fn) callback@71": {
-   "desc": "画好友的一块田，按成熟、是否摘过、访客是否已满决定显示按钮还是说明。",
-   "verified": "author",
-   "hash": "56a06e8bca67"
+   "hash": "26f2fa9f5c18"
   },
   "design/icon/make-icon.mjs#const:RING@71": {
    "desc": "底板上准星的路径：断开的圆环和四边的短线。",
    "verified": "author",
    "hash": "553912b2a7a1"
   },
-  "test/farm.test.mjs#stmt:test('施肥：剩下的时间减半，每茬一次，下一茬重新计')@70": {
-   "desc": "验证施肥让剩下的时间减半、每茬只能一次、没到时间不能收，下一茬可以再施。",
+  "public/_v024/minigames/pass/farm/js/ui-friends.js#cb:visit.plots.forEach(fn) callback@71": {
+   "desc": "画好友的一块田，按成熟、是否摘过、访客是否已满决定显示按钮还是说明。",
    "verified": "author",
-   "hash": "0f4c37d7f6b9"
+   "hash": "56a06e8bca67"
+  },
+  "public/_v024/minigames/pass/farm/js/ui-process.js#fn:recipeRows@71": {
+   "desc": "列出库存里能加工的原料，给出排 1 份、最多 10 份和全部的按钮。",
+   "verified": "author",
+   "hash": "3ceaf411cf92"
+  },
+  "public/_v024/minigames/pass/farm.js#fn:patch@71": {
+   "desc": "`patch(box, items)`：把 `[{key, html}]` 按 key 同步到容器，HTML 没变的元素原样保留（不打断动画），多余的删掉并按序排列；被替换元素里原有焦点时，挪到新元素或其中第一个可用按钮上。",
+   "verified": "author",
+   "hash": "a82acdee84bb"
+  },
+  "tools/code-style.mjs#fn:at@71": {
+   "desc": "把行号列表写成「第 … 行」，最多列 8 个。",
+   "verified": "author",
+   "hash": "07ba44b83a0a"
   },
   "public/_v024/minigames/pass/farm/css/base.css#section:── 顶栏 ──@70": {
    "desc": "顶栏：品牌图标与站名、庄园状态和天气、余额胶囊、仓库/玩法/消息/返回按钮与角标、全屏按钮（APP 里隐藏）和沉浸模式的顶栏。",
    "verified": "author",
    "hash": "b0b8146825c7"
   },
-  "public/_v024/minigames/pass/farm/css/ranch.css#section:鱼塘卡片@69": {
-   "desc": "鱼塘卡片的水色底、悬停、可起网和空塘的边框。",
+  "test/farm.test.mjs#stmt:test('施肥：剩下的时间减半，每茬一次，下一茬重新计')@70": {
+   "desc": "验证施肥让剩下的时间减半、每茬只能一次、没到时间不能收，下一茬可以再施。",
    "verified": "author",
-   "hash": "3d053e24e6a2"
+   "hash": "0f4c37d7f6b9"
   },
   "design/icon/make-icon.mjs#fn:polygons@69": {
    "desc": "把一组多边形写成 SVG 标签。",
    "verified": "author",
    "hash": "443081fac441"
   },
-  "test/code-style.test.mjs#stmt:test('检查器：旧账只能收紧，不能放宽')@68": {
-   "desc": "`loosened` 对收紧的记录不报，对调高行数、调低空行占比、新增条目各报一条。",
+  "public/_v024/minigames/pass/farm/css/ranch.css#section:鱼塘卡片@69": {
+   "desc": "鱼塘卡片的水色底、悬停、可起网和空塘的边框。",
    "verified": "author",
-   "hash": "a0c21f500413"
+   "hash": "3d053e24e6a2"
   },
   "design/icon/make-icon.mjs#fn:text@68": {
    "desc": "把一组点写成 SVG `points` 的文字，最多两位小数。",
    "verified": "author",
    "hash": "8a79042db254"
   },
-  "public/_v024/minigames/pass/box-art.js#fn:waves@67": {
-   "desc": "在画布的一段高度内画青海波纹：一排排错开的三层同心半圆，左右各留 30 像素。",
+  "test/code-style.test.mjs#stmt:test('检查器：旧账只能收紧，不能放宽')@68": {
+   "desc": "`loosened` 对收紧的记录不报，对调高行数、调低空行占比、新增条目各报一条。",
    "verified": "author",
-   "hash": "3299b1bbe91b"
+   "hash": "a0c21f500413"
   },
   "public/_v024/minigames/pass/farm/js/ui-modals.js#cb:Object.keys(state.inventory).reduce(fn) callback@67": {
    "desc": "按直售单价累加库存估值。",
    "verified": "author",
    "hash": "f4d2af1179a4"
+  },
+  "public/_v024/minigames/pass/box-art.js#fn:waves@67": {
+   "desc": "在画布的一段高度内画青海波纹：一排排错开的三层同心半圆，左右各留 30 像素。",
+   "verified": "author",
+   "hash": "3299b1bbe91b"
   },
   "public/_v024/minigames/pass/farm.js#fn:level@66": {
    "desc": "`level(key)`：按 `FEATURE` 映射算农场、牧场或鱼塘的当前等级。",
@@ -20581,20 +20586,20 @@
    "verified": "author",
    "hash": "cf946dff954e"
   },
-  "design/card3d-all/make-depth.py#fn:flatten_slope@63": {
-   "desc": "限制深度图的陡度：按 `REACH` 算出最陡处的错开率，超过 0.85 就以 `STILL` 为中心把整张压平。错开率到 1 时会有两处画面抢同一个像素，侧着看边缘会扯开。返回灰度图。",
+  "public/_v024/minigames/pass/farm/js/art-assets.js#fn:artToken@63": {
+   "desc": "生成带图片的印章 HTML，并标明是正式图还是线描占位图。",
    "verified": "author",
-   "hash": "e15d1b87c471"
+   "hash": "0416de28e6e5"
   },
   "tools/sync-farm.mjs#fn:lightValue@63": {
    "desc": "把一条声明里的颜色换成浅色版；文字阴影减淡，黑色投影减轻，其他阴影和滤镜颜色不变。",
    "verified": "author",
    "hash": "38f756a47472"
   },
-  "public/_v024/minigames/pass/farm/js/art-assets.js#fn:artToken@63": {
-   "desc": "生成带图片的印章 HTML，并标明是正式图还是线描占位图。",
+  "design/card3d-all/make-depth.py#fn:flatten_slope@63": {
+   "desc": "限制深度图的陡度：按 `REACH` 算出最陡处的错开率，超过 0.85 就以 `STILL` 为中心把整张压平。错开率到 1 时会有两处画面抢同一个像素，侧着看边缘会扯开。返回灰度图。",
    "verified": "author",
-   "hash": "0416de28e6e5"
+   "hash": "e15d1b87c471"
   },
   "public/_v024/minigames/pass/farm/js/ui-friends.js#fn:visitView@62": {
    "desc": "画串门页：对方各项等级、每块田的状态与访客、能不能摘，以及串门规矩。",
@@ -20606,310 +20611,310 @@
    "verified": "author",
    "hash": "56b510948c51"
   },
-  "tools/code-style.mjs#fn:pick@60": {
-   "desc": "返回满足条件的行的行号（从 1 起）。",
+  "public/_v024/minigames/pass/pass-model.js#fn:passShape@60": {
+   "desc": "生成通行证外形：圆角长方形，顶部开一条穿挂带的长孔，比挂带宽一圈；尺寸要和着色器里的 `rimOf` 一致。",
    "verified": "author",
-   "hash": "e5868ff0552b"
-  },
-  "test/farm.test.mjs#fn:random@60": {
-   "desc": "恒返回 0 的随机源，让播种必定预定杂草且在最早时刻出现。",
-   "verified": "author",
-   "hash": "778470a47317!"
-  },
-  "public/_v024/minigames/pass/index.html#block:div#authConfirmWrap.hidden@60": {
-   "desc": "「确认密码」输入框 `#authConfirm` 及其标签的包裹层，初始 `hidden`，只在注册模式显示。`setAuthMode()` 根据 `S.authMode === 'register'` 切换它的 `hidden`；`submitAuth` 在注册时把 `#authConfirm` 的值与密码比对，`showEntry()` 会清空它。",
-   "verified": "ok",
-   "hash": "ac229e05314f"
-  },
-  "public/_v024/minigames/pass/card-viewer.css#section:header@60": {
-   "desc": "顶栏 `.viewer-head`：绝对定位、高 84px、`z-index:12`，`::before` 是向下多延伸 50px 的黑色渐隐遮罩。包含左侧胶囊返回键 `.back-link`（近白色 `.back-chevron`）、绝对居中的 `.head-center`（`.head-kicker` 即 `#cvModeLabel` 的模式文案加标题 `strong`）、右侧 `.head-right` 里的 `.result-count`（文案 `3D VIEW`）和 38px 圆形 `.close-button`；两个按钮带 `backdrop-filter: blur(12px)`，其 `data-close` 点击由 `card-viewer.js` 绑定为关闭检视器。",
-   "verified": "author",
-   "hash": "567963be1846"
+   "hash": "ef264ec0aa62"
   },
   "public/_v024/minigames/pass/box-art.js#fn:frame@60": {
    "desc": "按给定内缩和线宽画一圈方框。",
    "verified": "author",
    "hash": "73f93c63188f"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:passShape@60": {
-   "desc": "生成通行证外形：圆角长方形，顶部开一条穿挂带的长孔，比挂带宽一圈；尺寸要和着色器里的 `rimOf` 一致。",
+  "public/_v024/minigames/pass/card-viewer.css#section:header@60": {
+   "desc": "顶栏 `.viewer-head`：绝对定位、高 84px、`z-index:12`，`::before` 是向下多延伸 50px 的黑色渐隐遮罩。包含左侧胶囊返回键 `.back-link`（近白色 `.back-chevron`）、绝对居中的 `.head-center`（`.head-kicker` 即 `#cvModeLabel` 的模式文案加标题 `strong`）、右侧 `.head-right` 里的 `.result-count`（文案 `3D VIEW`）和 38px 圆形 `.close-button`；两个按钮带 `backdrop-filter: blur(12px)`，其 `data-close` 点击由 `card-viewer.js` 绑定为关闭检视器。",
    "verified": "author",
-   "hash": "ef264ec0aa62"
+   "hash": "567963be1846"
   },
-  "test/farm.test.mjs#stmt:test('杂草从出现那一刻起停止生长，离线多久都一样')@59": {
-   "desc": "验证杂草在预定时刻起让作物停长，离线一小时后照料仍剩原来的 13 秒。",
-   "verified": "author",
-   "hash": "93ee56724de6"
+  "public/_v024/minigames/pass/index.html#block:div#authConfirmWrap.hidden@60": {
+   "desc": "「确认密码」输入框 `#authConfirm` 及其标签的包裹层，初始 `hidden`，只在注册模式显示。`setAuthMode()` 根据 `S.authMode === 'register'` 切换它的 `hidden`；`submitAuth` 在注册时把 `#authConfirm` 的值与密码比对，`showEntry()` 会清空它。",
+   "verified": "ok",
+   "hash": "ac229e05314f"
   },
-  "public/_v024/minigames/pass/ui.css#section:启动与登录@59": {
-   "desc": "启动页的图标、站名和重试按钮，以及登录页 `.entry` 的上下两行布局和明暗两套彩色柔光背景；右上角的明暗切换按钮 `.entry-theme` 按主题显示太阳或月亮。",
+  "test/farm.test.mjs#fn:random@60": {
+   "desc": "恒返回 0 的随机源，让播种必定预定杂草且在最早时刻出现。",
    "verified": "author",
-   "hash": "e04d8e5ce2d7"
+   "hash": "778470a47317!"
   },
-  "public/_v024/minigames/pass/farm/js/ui-ranch.js#fn:fishCard@59": {
-   "desc": "画一口鱼塘：空塘可投苗，养着鱼时显示进度、水质与起网、撒食、清塘按钮。",
+  "tools/code-style.mjs#fn:pick@60": {
+   "desc": "返回满足条件的行的行号（从 1 起）。",
    "verified": "author",
-   "hash": "121107f92263"
+   "hash": "e5868ff0552b"
   },
   "public/_v024/minigames/pass/farm/js/ui-process.js#cb:rest.map(fn) callback@59": {
    "desc": "画一条排队工单，标出产出品质、是否高级优先和用时。",
    "verified": "author",
    "hash": "b2009f2d9790"
   },
-  "public/_v024/minigames/pass/farm.css#section:菜畦：整格都能点，状态标签不会压到别的格子@58": {
-   "desc": "菜畦 `.fm-plot` 的样式：整格可点，按成熟、出问题、选中、发送中、待开垦改变外观；秧苗、成熟作物、角标、倒计时、来访人数和飘字；还有下方的批量按钮、选中田块条和种子栏 `.fm-seeds`。",
+  "public/_v024/minigames/pass/farm/js/ui-ranch.js#fn:fishCard@59": {
+   "desc": "画一口鱼塘：空塘可投苗，养着鱼时显示进度、水质与起网、撒食、清塘按钮。",
    "verified": "author",
-   "hash": "3dbf97c6dfc5"
+   "hash": "121107f92263"
   },
-  "public/_v024/minigames/pass/farm/js/ui-overview.js#cb:state.ponds.forEach(fn) callback@58": {
-   "desc": "按状态给鱼塘计数。",
+  "public/_v024/minigames/pass/ui.css#section:启动与登录@59": {
+   "desc": "启动页的图标、站名和重试按钮，以及登录页 `.entry` 的上下两行布局和明暗两套彩色柔光背景；右上角的明暗切换按钮 `.entry-theme` 按主题显示太阳或月亮。",
    "verified": "author",
-   "hash": "fee0b34987ba"
+   "hash": "e04d8e5ce2d7"
+  },
+  "test/farm.test.mjs#stmt:test('杂草从出现那一刻起停止生长，离线多久都一样')@59": {
+   "desc": "验证杂草在预定时刻起让作物停长，离线一小时后照料仍剩原来的 13 秒。",
+   "verified": "author",
+   "hash": "93ee56724de6"
   },
   "public/_v024/minigames/pass/farm/css/overlays.css#section:v41：品质标签 / 加工面板@58": {
    "desc": "货品品质小字、仓库里的加工与游商面板行，以及庄园手册的流程条、说明卡和注意事项。",
    "verified": "author",
    "hash": "c7eb96dbc175"
   },
-  "tools/code-style.mjs#fn:measure@57": {
-   "desc": "度量一个文件：后缀、总行数、空行数，以及超长行和多语句行的行号。",
+  "public/_v024/minigames/pass/farm/js/ui-overview.js#cb:state.ponds.forEach(fn) callback@58": {
+   "desc": "按状态给鱼塘计数。",
    "verified": "author",
-   "hash": "dbd03eef3021"
+   "hash": "fee0b34987ba"
   },
-  "public/_v024/minigames/pass/ui.css#section:启动@57": {
-   "desc": "启动屏 `.boot` 的居中排版、图标和「重新加载」按钮大小，以及文字链接 `.link-btn` 的下划线。",
+  "public/_v024/minigames/pass/farm.css#section:菜畦：整格都能点，状态标签不会压到别的格子@58": {
+   "desc": "菜畦 `.fm-plot` 的样式：整格可点，按成熟、出问题、选中、发送中、待开垦改变外观；秧苗、成熟作物、角标、倒计时、来访人数和飘字；还有下方的批量按钮、选中田块条和种子栏 `.fm-seeds`。",
    "verified": "author",
-   "hash": "8df90b97e156"
+   "hash": "3dbf97c6dfc5"
   },
   "public/_v024/minigames/pass/intro.js#stmt:$('#entry').innerHTML =@57": {
    "desc": "模块被导入时把画布、角标、明暗按钮、大标题、载入条和账号面板放进 `#entry`，`app.js` 随后才去取里面的元素。",
    "verified": "author",
    "hash": "79e68b8146f5"
   },
-  "public/_v024/minigames/pass/farm-art.js#fn:pool@56": {
-   "desc": "一口鱼塘的剖面场景 SVG：岸边芦苇、水面荷叶、光柱、水草、卵石和沙底。`empty` 为真时多一朵荷花，否则有上升的气泡；颜色来自 CSS。",
+  "public/_v024/minigames/pass/ui.css#section:启动@57": {
+   "desc": "启动屏 `.boot` 的居中排版、图标和「重新加载」按钮大小，以及文字链接 `.link-btn` 的下划线。",
    "verified": "author",
-   "hash": "1585d6ba053f"
+   "hash": "8df90b97e156"
   },
-  "public/_v024/minigames/pass/farm.js#fn:settle@56": {
-   "desc": "把到点的变化先在本地推进，与服务端的规则一致：害虫等问题发作、牧场产出、鱼塘长成；选中的田块不再是生长中时取消选中。每次重画前调用，所以各处看到的状态相同。",
+  "tools/code-style.mjs#fn:measure@57": {
+   "desc": "度量一个文件：后缀、总行数、空行数，以及超长行和多语句行的行号。",
    "verified": "author",
-   "hash": "000cbc63082e"
-  },
-  "public/_v024/minigames/pass/card-words.js#const:WORDS_TOP@56": {
-   "desc": "重新排的文字栏的字从卡面的哪一行开始（卡面高 1400）：`typeset` 的画布对应卡面从这一行到卡底的一截。",
-   "verified": "author",
-   "hash": "409a7551d2a5"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-process.js#fn:queueRows@56": {
-   "desc": "画排队中的工单，跳过正在生产的第一单。",
-   "verified": "author",
-   "hash": "5a12d46d38b8"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-overview.js#fn:pondSummary@56": {
-   "desc": "统计鱼塘可起网和生长中的数量，生成概况文字。",
-   "verified": "author",
-   "hash": "c208c8b3adf6"
+   "hash": "dbd03eef3021"
   },
   "public/_v024/minigames/pass/farm/js/ui-inn.js#cb:Object.keys(dish.needMutant).map(fn) callback@56": {
    "desc": "把所需变异材料写成「变异名称×数量」。",
    "verified": "author",
    "hash": "f8bb3dd03d9b"
   },
+  "public/_v024/minigames/pass/farm/js/ui-overview.js#fn:pondSummary@56": {
+   "desc": "统计鱼塘可起网和生长中的数量，生成概况文字。",
+   "verified": "author",
+   "hash": "c208c8b3adf6"
+  },
+  "public/_v024/minigames/pass/farm/js/ui-process.js#fn:queueRows@56": {
+   "desc": "画排队中的工单，跳过正在生产的第一单。",
+   "verified": "author",
+   "hash": "5a12d46d38b8"
+  },
+  "public/_v024/minigames/pass/card-words.js#const:WORDS_TOP@56": {
+   "desc": "重新排的文字栏的字从卡面的哪一行开始（卡面高 1400）：`typeset` 的画布对应卡面从这一行到卡底的一截。",
+   "verified": "author",
+   "hash": "409a7551d2a5"
+  },
+  "public/_v024/minigames/pass/farm.js#fn:settle@56": {
+   "desc": "把到点的变化先在本地推进，与服务端的规则一致：害虫等问题发作、牧场产出、鱼塘长成；选中的田块不再是生长中时取消选中。每次重画前调用，所以各处看到的状态相同。",
+   "verified": "author",
+   "hash": "000cbc63082e"
+  },
+  "public/_v024/minigames/pass/farm-art.js#fn:pool@56": {
+   "desc": "一口鱼塘的剖面场景 SVG：岸边芦苇、水面荷叶、光柱、水草、卵石和沙底。`empty` 为真时多一朵荷花，否则有上升的气泡；颜色来自 CSS。",
+   "verified": "author",
+   "hash": "1585d6ba053f"
+  },
   "public/_v024/minigames/pass/farm/css/ranch.css#section:合并养殖页精修：卡片高度自然紧凑，不被旧牧场/鱼塘 min-height 撑高@55": {
    "desc": "让养殖卡片高度随内容、去掉最小高度，并定义幼崽和鱼苗的选项按钮。",
    "verified": "author",
    "hash": "127ec03e58d0"
-  },
-  "app/farm.js#fn:farmState@54": {
-   "desc": "接口 `/api/farm/state`：读取并推进当前玩家农庄后保存；`body.catalog` 为真时附带数值表。",
-   "verified": "author",
-   "hash": "bd79e500570d!"
-  },
-  "deploy/ark-game.nginx.conf#block:location ~* ^/_v024/minigames/pass/media/@54": {
-   "desc": "不区分大小写地匹配 `/_v024/minigames/pass/media/` 下的运行时图片素材（`card-faces/`、`card-art/`、`cards/`、`thumbs/`、`showcase/` 等目录），加 `Cache-Control: public, max-age=604800`（7 天）后按 `try_files $uri =404` 提供。素材文件名不带哈希，同名替换图片后客户端最长要 7 天才会更新。",
-   "verified": "ok",
-   "hash": "0c7c2c208b0d"
-  },
-  "public/_v024/minigames/pass/farm-art.js#fn:pad@54": {
-   "desc": "一片荷叶的 SVG，参数是位置和大小。",
-   "verified": "author",
-   "hash": "179d6c65d5ce"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-shared.js#cb:Object.keys(dish.need).forEach(fn) callback@54": {
-   "desc": "取出一种用料的名称和数量。",
-   "verified": "author",
-   "hash": "b104f2efe302"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-inn.js#cb:D.DISHES.forEach(fn) callback@54": {
-   "desc": "画一行菜单，附变异和饮品标记。",
-   "verified": "author",
-   "hash": "5277559a2c69"
   },
   "public/_v024/minigames/pass/farm/css/responsive.css#section:(文件开头) · 第2部分@54": {
    "desc": "720px 以下的手机布局：顶栏只留图标、隐藏全屏按钮、提示条抬到底部导航上方，各页卡片、客位、弹层缩小重排。",
    "verified": "author",
    "hash": "93bd3c667796"
   },
-  "public/_v024/minigames/pass/farm-art.js#fn:weed@53": {
-   "desc": "一丛水草的 SVG，参数是位置、大小和高度倍率。",
+  "public/_v024/minigames/pass/farm/js/ui-inn.js#cb:D.DISHES.forEach(fn) callback@54": {
+   "desc": "画一行菜单，附变异和饮品标记。",
    "verified": "author",
-   "hash": "59db6dbe5367"
+   "hash": "5277559a2c69"
+  },
+  "public/_v024/minigames/pass/farm/js/ui-shared.js#cb:Object.keys(dish.need).forEach(fn) callback@54": {
+   "desc": "取出一种用料的名称和数量。",
+   "verified": "author",
+   "hash": "b104f2efe302"
+  },
+  "public/_v024/minigames/pass/farm-art.js#fn:pad@54": {
+   "desc": "一片荷叶的 SVG，参数是位置和大小。",
+   "verified": "author",
+   "hash": "179d6c65d5ce"
+  },
+  "deploy/ark-game.nginx.conf#block:location ~* ^/_v024/minigames/pass/media/@54": {
+   "desc": "不区分大小写地匹配 `/_v024/minigames/pass/media/` 下的运行时图片素材（`card-faces/`、`card-art/`、`cards/`、`thumbs/`、`showcase/` 等目录），加 `Cache-Control: public, max-age=604800`（7 天）后按 `try_files $uri =404` 提供。素材文件名不带哈希，同名替换图片后客户端最长要 7 天才会更新。",
+   "verified": "ok",
+   "hash": "0c7c2c208b0d"
+  },
+  "app/farm.js#fn:farmState@54": {
+   "desc": "接口 `/api/farm/state`：读取并推进当前玩家农庄后保存；`body.catalog` 为真时附带数值表。",
+   "verified": "author",
+   "hash": "bd79e500570d!"
   },
   "public/_v024/minigames/pass/market.js#fn:showReadout@53": {
    "desc": "在图下方文字里显示某根 K 线的时间、开高低收和涨跌幅，附带复盘文案。",
    "verified": "author",
    "hash": "a5b01538c430"
   },
-  "public/_v024/minigames/pass/farm/js/ui-shared.js#fn:U.needRows@52": {
-   "desc": "把一道菜的用料整理成编号、名称和数量的列表。",
+  "public/_v024/minigames/pass/farm-art.js#fn:weed@53": {
+   "desc": "一丛水草的 SVG，参数是位置、大小和高度倍率。",
    "verified": "author",
-   "hash": "746745e4fbab!"
+   "hash": "59db6dbe5367"
   },
   "public/_v024/minigames/pass/farm/js/ui-inn.js#fn:menuHtml@52": {
    "desc": "画今日菜单，标出每道菜的价钱、用料、可做还是缺料。",
    "verified": "author",
    "hash": "eb62a422f315"
   },
-  "deploy/ark-game.nginx.conf#block:location ~ ^/_v024/minigames/pass/(farm/((css|js)/)?)?[\\w-]+\\.(html|js|css|webm…@51": {
-   "desc": "主页面和农庄页的 HTML、JS、CSS、manifest、SVG：游戏目录下一层，以及 `farm/`、`farm/css/`、`farm/js/`，都加 `Cache-Control: no-store`，重新部署后马上生效。访问 `farm/` 时先由兜底规则找到 `farm/index.html`，再落到这里。",
+  "public/_v024/minigames/pass/farm/js/ui-shared.js#fn:U.needRows@52": {
+   "desc": "把一道菜的用料整理成编号、名称和数量的列表。",
    "verified": "author",
-   "hash": "37d1fbbbaa94"
-  },
-  "public/_v024/minigames/pass/farm.js#fn:plotState@51": {
-   "desc": "`plotState(plot)`：判断田块是 `empty`、`issue`（出了问题）、`ripe`（`now()` 已到 `readyAt`）还是 `growing`，问题优先于成熟。",
-   "verified": "author",
-   "hash": "d8e22d67e512"
-  },
-  "test/farm.test.mjs#stmt:test('一键播种：缘元不够时能种几块种几块')@51": {
-   "desc": "验证钱只够 3 块时 `plant_all` 种 3 块，再种时报缘元不够。",
-   "verified": "author",
-   "hash": "33f1bb3523d8"
-  },
-  "public/_v024/minigames/pass/reveal.css#section:单抽：3D 画布与品质光晕@51": {
-   "desc": "单抽区块的标题注释，样式在后面几段。",
-   "verified": "author",
-   "hash": "903f2a178c4f"
-  },
-  "public/_v024/minigames/pass/card-viewer.js#let:activeViewer@51": {
-   "desc": "模块级单例，保存当前打开的检视器句柄 `{ host, close }`，无检视器时为 `null`。`openCardViewer` 开新窗前先用它静默关掉旧的并在末尾赋值，`close` 里置回 `null`，`closeCardViewer` 通过它关闭当前检视器。",
-   "verified": "ok",
-   "hash": "15e5e408b00d"
-  },
-  "public/_v024/minigames/pass/card-face.js#fn:adornBar@51": {
-   "desc": "给卡面的文字栏垫装饰：把文字栏上面那一截画面一半一半地缩小再放大，糊成一片颜色、提鲜一点并往星级颜色 `tint` 上靠，上下颠倒后淡淡地映在文字栏上；从画面开始变暗的地方接上，到文字栏上沿最清楚，再往下越来越淡，中间没有黑边。深色文字栏用提亮的方式叠上去，字不受影响，最底下再托一层 `tint` 颜色的微光；`dark` 为真（棱彩版的白底）改成压上去的淡彩，不加底光。垫之前的文字栏记进 `BARS`。只由 `passFront` 调用；分了层的卡看不到这层装饰（深色的卡画面一直铺到卡底，棱彩版下面是白纸），只有不分层的卡面看得到。",
-   "verified": "author",
-   "hash": "890290f94491"
+   "hash": "746745e4fbab!"
   },
   "tools/sync-farm.mjs#fn:flip@51": {
    "desc": "保持色相、把明暗翻过来：深底变浅底、浅字变深字，浅底的饱和度压得更低。",
    "verified": "author",
    "hash": "bcda17119062"
   },
+  "public/_v024/minigames/pass/card-face.js#fn:adornBar@51": {
+   "desc": "给卡面的文字栏垫装饰：把文字栏上面那一截画面一半一半地缩小再放大，糊成一片颜色、提鲜一点并往星级颜色 `tint` 上靠，上下颠倒后淡淡地映在文字栏上；从画面开始变暗的地方接上，到文字栏上沿最清楚，再往下越来越淡，中间没有黑边。深色文字栏用提亮的方式叠上去，字不受影响，最底下再托一层 `tint` 颜色的微光；`dark` 为真（棱彩版的白底）改成压上去的淡彩，不加底光。垫之前的文字栏记进 `BARS`。只由 `passFront` 调用；分了层的卡看不到这层装饰（深色的卡画面一直铺到卡底，棱彩版下面是白纸），只有不分层的卡面看得到。",
+   "verified": "author",
+   "hash": "890290f94491"
+  },
+  "public/_v024/minigames/pass/card-viewer.js#let:activeViewer@51": {
+   "desc": "模块级单例，保存当前打开的检视器句柄 `{ host, close }`，无检视器时为 `null`。`openCardViewer` 开新窗前先用它静默关掉旧的并在末尾赋值，`close` 里置回 `null`，`closeCardViewer` 通过它关闭当前检视器。",
+   "verified": "ok",
+   "hash": "15e5e408b00d"
+  },
+  "public/_v024/minigames/pass/reveal.css#section:单抽：3D 画布与品质光晕@51": {
+   "desc": "单抽区块的标题注释，样式在后面几段。",
+   "verified": "author",
+   "hash": "903f2a178c4f"
+  },
+  "test/farm.test.mjs#stmt:test('一键播种：缘元不够时能种几块种几块')@51": {
+   "desc": "验证钱只够 3 块时 `plant_all` 种 3 块，再种时报缘元不够。",
+   "verified": "author",
+   "hash": "33f1bb3523d8"
+  },
+  "public/_v024/minigames/pass/farm.js#fn:plotState@51": {
+   "desc": "`plotState(plot)`：判断田块是 `empty`、`issue`（出了问题）、`ripe`（`now()` 已到 `readyAt`）还是 `growing`，问题优先于成熟。",
+   "verified": "author",
+   "hash": "d8e22d67e512"
+  },
+  "deploy/ark-game.nginx.conf#block:location ~ ^/_v024/minigames/pass/(farm/((css|js)/)?)?[\\w-]+\\.(html|js|css|webm…@51": {
+   "desc": "主页面和农庄页的 HTML、JS、CSS、manifest、SVG：游戏目录下一层，以及 `farm/`、`farm/css/`、`farm/js/`，都加 `Cache-Control: no-store`，重新部署后马上生效。访问 `farm/` 时先由兜底规则找到 `farm/index.html`，再落到这里。",
+   "verified": "author",
+   "hash": "37d1fbbbaa94"
+  },
   "public/_v024/minigames/pass/farm.js#fn:stock@50": {
    "desc": "`stock(id)`：仓房里某产物的数量，没有则为 0。",
    "verified": "author",
    "hash": "688694813a41"
-  },
-  "deploy/ark-game.nginx.conf#block:location ~ ^/_v024/minigames/pass/[\\w-]+\\.(html|js|css|webmanifest|svg)$@49": {
-   "desc": "正则匹配外壳目录下一层的 HTML、JS、CSS、manifest 和 SVG 文件，返回 `Cache-Control: no-store`，重新部署后刷新就能看到新版；用文件类型匹配，新增同类文件不用再改配置。`media/`、`fonts/` 等子目录和 PNG 图标不走这条。",
-   "verified": "author",
-   "hash": "0a6294e47a7b"
-  },
-  "public/_v024/minigames/pass/farm.js#fn:name@49": {
-   "desc": "`name(id)`：从 `catalog.PRODUCTS` 取产物中文名并做 HTML 转义。",
-   "verified": "author",
-   "hash": "9af6190eca92"
-  },
-  "deploy/ark-game.nginx.conf#block:location ~ ^/_v024/minigames/pass/(index\\.html|app\\.js|style\\.css|market\\.js|ma…@49": {
-   "desc": "匹配页面外壳文件 `index.html`、`app.js`、`style.css`、`market.js`、`market.css`、manifest 和 favicon，返回 `Cache-Control: no-store`，保证重新部署后立即生效。",
-   "verified": "author",
-   "hash": "ab8df75a9ccd"
-  },
-  "deploy/ark-game.nginx.conf#block:location ~ ^/_v024/minigames/pass/(index\\.html|app\\.js|style\\.css|manifest\\.web…@49": {
-   "desc": "正则匹配入口目录下的五个 UI 壳文件 `index.html`、`app.js`、`style.css`、`manifest.webmanifest`、`favicon.svg`，加 `Cache-Control: no-store` 后按 `try_files $uri =404` 提供。同目录的 `card-viewer.js`、`card-viewer.css`、`showcase.html`、`showcase.js`、`showcase.css` 不在这个正则里，会落到 `location /_v024/`，没有显式缓存头（其中 JS/CSS 靠引用处的 `?v=` 查询串换版本）。",
-   "verified": "ok",
-   "hash": "33dd07a0de14"
-  },
-  "public/_v024/minigames/pass/box-art.js#fn:fitted@49": {
-   "desc": "把一行字按给定的宽和高拉伸后画出，用于挂带和布标上的窄体字。",
-   "verified": "author",
-   "hash": "86749920944c"
   },
   "design/icon/make-icon.mjs#fn:add@49": {
    "desc": "往徽记里加一个多边形。",
    "verified": "author",
    "hash": "9c8c396b4bc3"
   },
-  "public/_v024/minigames/pass/farm.js#fn:now@48": {
-   "desc": "`now()`：按服务器时间估算的当前时刻（本地时间加 `lag`）。",
+  "public/_v024/minigames/pass/box-art.js#fn:fitted@49": {
+   "desc": "把一行字按给定的宽和高拉伸后画出，用于挂带和布标上的窄体字。",
    "verified": "author",
-   "hash": "3c42e32c4d52"
+   "hash": "86749920944c"
   },
-  "public/_v024/minigames/pass/market.css#section:模拟股市：报价与 K 线@48": {
-   "desc": "报价行、多空比条、财报夜与宏观提示、周期按钮、K 线画布和读数文字的样式。",
-   "verified": "author",
-   "hash": "8d0ae201f1e3"
+  "deploy/ark-game.nginx.conf#block:location ~ ^/_v024/minigames/pass/(index\\.html|app\\.js|style\\.css|manifest\\.web…@49": {
+   "desc": "正则匹配入口目录下的五个 UI 壳文件 `index.html`、`app.js`、`style.css`、`manifest.webmanifest`、`favicon.svg`，加 `Cache-Control: no-store` 后按 `try_files $uri =404` 提供。同目录的 `card-viewer.js`、`card-viewer.css`、`showcase.html`、`showcase.js`、`showcase.css` 不在这个正则里，会落到 `location /_v024/`，没有显式缓存头（其中 JS/CSS 靠引用处的 `?v=` 查询串换版本）。",
+   "verified": "ok",
+   "hash": "33dd07a0de14"
   },
-  "public/_v024/minigames/pass/ui.css#section:品牌印章与缘元@48": {
-   "desc": "品牌图标 `.brand-logo`：用图片时去掉底色，用文字时（「我的」页头像）是朱砂底的方印；缘元图标 `.coin-mark` 画成带方孔的铜钱（方孔用 `--panel` 填色），「新」角标 `.tag-new` 用印章色，并让深色模式开关打开时的圆钮与底色分得开。",
+  "deploy/ark-game.nginx.conf#block:location ~ ^/_v024/minigames/pass/(index\\.html|app\\.js|style\\.css|market\\.js|ma…@49": {
+   "desc": "匹配页面外壳文件 `index.html`、`app.js`、`style.css`、`market.js`、`market.css`、manifest 和 favicon，返回 `Cache-Control: no-store`，保证重新部署后立即生效。",
    "verified": "author",
-   "hash": "000672c22217"
+   "hash": "ab8df75a9ccd"
   },
-  "tools/sync-farm.mjs#fn:printColor@48": {
-   "desc": "把颜色写回文字，不透明时用十六进制。",
+  "public/_v024/minigames/pass/farm.js#fn:name@49": {
+   "desc": "`name(id)`：从 `catalog.PRODUCTS` 取产物中文名并做 HTML 转义。",
    "verified": "author",
-   "hash": "b9cccb76b5f2"
+   "hash": "9af6190eca92"
   },
-  "public/_v024/minigames/pass/farm/js/ui-inn.js#fn:makeableDrinkRows@48": {
-   "desc": "列出库存能做的配饮，客人指定了就只留那一种。",
+  "deploy/ark-game.nginx.conf#block:location ~ ^/_v024/minigames/pass/[\\w-]+\\.(html|js|css|webmanifest|svg)$@49": {
+   "desc": "正则匹配外壳目录下一层的 HTML、JS、CSS、manifest 和 SVG 文件，返回 `Cache-Control: no-store`，重新部署后刷新就能看到新版；用文件类型匹配，新增同类文件不用再改配置。`media/`、`fonts/` 等子目录和 PNG 图标不走这条。",
    "verified": "author",
-   "hash": "76161d1f676c"
+   "hash": "0a6294e47a7b"
   },
   "public/_v024/minigames/pass/farm/css/ui-refresh.css#section:── 2. 任务模块（今日庄务）：固定头尾 + 清单独立内滚 ──@48": {
    "desc": "今日庄务面板头尾固定、任务清单在框内滚动，底部加渐隐；960px 以下另设高度。",
    "verified": "author",
    "hash": "02bae986c422"
   },
-  "test/code-style.test.mjs#stmt:test('检查器：拦住并行和超长行')@47": {
-   "desc": "能指出挤了多条语句的行和超过 160 字符的行；`for` 括号里和字符串里的分号不误报。",
+  "public/_v024/minigames/pass/farm/js/ui-inn.js#fn:makeableDrinkRows@48": {
+   "desc": "列出库存能做的配饮，客人指定了就只留那一种。",
    "verified": "author",
-   "hash": "32b90821becd"
+   "hash": "76161d1f676c"
   },
-  "public/_v024/minigames/pass/farm/js/art-icons.js#fn:token@47": {
-   "desc": "按货品的字和颜色生成文字印章，货品不存在时返回空字符串。",
+  "tools/sync-farm.mjs#fn:printColor@48": {
+   "desc": "把颜色写回文字，不透明时用十六进制。",
    "verified": "author",
-   "hash": "456cbee2706c!"
+   "hash": "b9cccb76b5f2"
+  },
+  "public/_v024/minigames/pass/ui.css#section:品牌印章与缘元@48": {
+   "desc": "品牌图标 `.brand-logo`：用图片时去掉底色，用文字时（「我的」页头像）是朱砂底的方印；缘元图标 `.coin-mark` 画成带方孔的铜钱（方孔用 `--panel` 填色），「新」角标 `.tag-new` 用印章色，并让深色模式开关打开时的圆钮与底色分得开。",
+   "verified": "author",
+   "hash": "000672c22217"
+  },
+  "public/_v024/minigames/pass/market.css#section:模拟股市：报价与 K 线@48": {
+   "desc": "报价行、多空比条、财报夜与宏观提示、周期按钮、K 线画布和读数文字的样式。",
+   "verified": "author",
+   "hash": "8d0ae201f1e3"
+  },
+  "public/_v024/minigames/pass/farm.js#fn:now@48": {
+   "desc": "`now()`：按服务器时间估算的当前时刻（本地时间加 `lag`）。",
+   "verified": "author",
+   "hash": "3c42e32c4d52"
   },
   "design/icon/make-icon.mjs#fn:emblem@47": {
    "desc": "徽记的全部多边形，按先后叠放：六片翼刃各两个切面、卡框两半、卡面、挂绳孔、晶体四个切面；返回 `{ fill, points }` 的数组。",
    "verified": "author",
    "hash": "c74fd63e9dad"
   },
-  "public/_v024/minigames/pass/market.js#fn:average@46": {
-   "desc": "计算指定位置的收盘价移动平均，数据不足时返回 `null`。",
+  "public/_v024/minigames/pass/farm/js/art-icons.js#fn:token@47": {
+   "desc": "按货品的字和颜色生成文字印章，货品不存在时返回空字符串。",
    "verified": "author",
-   "hash": "2b4e8f41749d"
+   "hash": "456cbee2706c!"
+  },
+  "test/code-style.test.mjs#stmt:test('检查器：拦住并行和超长行')@47": {
+   "desc": "能指出挤了多条语句的行和超过 160 字符的行；`for` 括号里和字符串里的分号不误报。",
+   "verified": "author",
+   "hash": "32b90821becd"
   },
   "public/_v024/minigames/pass/farm/js/ui-modals.js#cb:(m.offers || []).forEach(fn) callback@46": {
    "desc": "画一条游商收购，额度用完的跳过，没有库存时按钮禁用。",
    "verified": "author",
    "hash": "a0fcc80c09bf"
   },
+  "public/_v024/minigames/pass/market.js#fn:average@46": {
+   "desc": "计算指定位置的收盘价移动平均，数据不足时返回 `null`。",
+   "verified": "author",
+   "hash": "2b4e8f41749d"
+  },
   "design/icon/make-icon.mjs#fn:mirror@45": {
    "desc": "把一组点左右镜像。",
    "verified": "author",
    "hash": "d143e4222806"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:roundedRect@44": {
-   "desc": "生成圆角长方形的 three.js 外形。",
-   "verified": "author",
-   "hash": "3d031bac7647"
-  },
   "design/icon/make-icon.mjs#const:INNER@44": {
    "desc": "卡框的内缘，里面是深色卡面。",
    "verified": "author",
    "hash": "7994424fbd89"
+  },
+  "public/_v024/minigames/pass/pass-model.js#fn:roundedRect@44": {
+   "desc": "生成圆角长方形的 three.js 外形。",
+   "verified": "author",
+   "hash": "3d031bac7647"
   },
   "design/icon/make-icon.mjs#const:OUTER@43": {
    "desc": "卡框的外缘。",
@@ -20921,1113 +20926,1358 @@
    "verified": "ok",
    "hash": "7c386f7653ae"
   },
-  "test/code-style.test.mjs#stmt:test('检查器：正常删代码时，跟着少的空行不算')@41": {
-   "desc": "连同所带空行删掉 10 行代码，不算凑行数。",
-   "verified": "author",
-   "hash": "f45d1a690a9b"
-  },
   "public/_v024/minigames/pass/box-art.js#fn:stamp@41": {
    "desc": "写一行左对齐的粗黑印刷字，可指定颜色、字重和最大宽度；写完把 `fillStyle` 恢复成印刷黑，后面可以直接画色块。",
    "verified": "author",
    "hash": "2f8f041a3762"
   },
-  "public/_v024/minigames/pass/farm.css#section:田地@40": {
-   "desc": "田地外框 `.fm-land`（天空到草地的渐变）、远景 `.fm-scene` 里各图形的颜色，以及三列菜畦网格 `.fm-field`。",
+  "test/code-style.test.mjs#stmt:test('检查器：正常删代码时，跟着少的空行不算')@41": {
+   "desc": "连同所带空行删掉 10 行代码，不算凑行数。",
    "verified": "author",
-   "hash": "029e19558b3d"
-  },
-  "app/market.js#const:POOL_CEILING_MULT@40": {
-   "desc": "资金池未锁定余额超过初始资金的 4 倍时，多余部分会被 `savePool` 销毁。",
-   "verified": "author",
-   "hash": "779e12209cef"
+   "hash": "f45d1a690a9b"
   },
   "public/_v024/minigames/pass/farm/js/ui-friends.js#cb:visitors.map(fn) callback@40": {
    "desc": "把一位访客写成「名字 +百分比」。",
    "verified": "author",
    "hash": "268b623cc2ff"
   },
-  "tools/sync-farm.mjs#fn:parseColor@39": {
-   "desc": "把颜色文字解析成红绿蓝和不透明度。",
+  "app/market.js#const:POOL_CEILING_MULT@40": {
+   "desc": "资金池未锁定余额超过初始资金的 4 倍时，多余部分会被 `savePool` 销毁。",
    "verified": "author",
-   "hash": "13bd3f286b12"
+   "hash": "779e12209cef"
   },
-  "public/_v024/minigames/pass/farm/js/ui-modals.js#fn:merchantPanel@39": {
-   "desc": "画游商面板：在庄时列出收购价、剩余额度和卖出按钮，不在时显示下次到访时间。",
+  "public/_v024/minigames/pass/farm.css#section:田地@40": {
+   "desc": "田地外框 `.fm-land`（天空到草地的渐变）、远景 `.fm-scene` 里各图形的颜色，以及三列菜畦网格 `.fm-field`。",
    "verified": "author",
-   "hash": "a3cc35154764"
+   "hash": "029e19558b3d"
   },
   "design/icon/make-icon.mjs#fn:cardOf@39": {
    "desc": "算出卡的外形：上面两角切掉，下面收成尖。",
    "verified": "author",
    "hash": "ca1abbce95ad"
   },
-  "tools/code-style.mjs#fn:isCrowded@38": {
-   "desc": "判断一行是否挤了多条语句：不计圆括号、方括号里的分号，花括号外有 2 个以上，或总共有 4 个以上。只查 js、mjs、cjs、css、java。",
+  "public/_v024/minigames/pass/farm/js/ui-modals.js#fn:merchantPanel@39": {
+   "desc": "画游商面板：在庄时列出收购价、剩余额度和卖出按钮，不在时显示下次到访时间。",
    "verified": "author",
-   "hash": "f7a8fb2b1c27"
+   "hash": "a3cc35154764"
   },
-  "app/farm-engine.js#fn:createFarm@38": {
-   "desc": "新建一座版本 1 的农庄存档：经验与口碑清零，初始田块、库存、畜栏、鱼塘、当日记录、客人订单和空收件箱。",
+  "tools/sync-farm.mjs#fn:parseColor@39": {
+   "desc": "把颜色文字解析成红绿蓝和不透明度。",
    "verified": "author",
-   "hash": "cb1906ea95ae"
-  },
-  "test/farm.test.mjs#stmt:test('种植：扣种子钱，到点成熟，收获进仓库')@38": {
-   "desc": "验证播种扣钱、未熟不能收、等级与非法序号被拒，成熟后收获入库并清空田块。",
-   "verified": "author",
-   "hash": "4919f2296abc"
-  },
-  "public/_v024/minigames/pass/pass-model.js#fn:block@38": {
-   "desc": "导出：往组里加一个 w × h × d 的长方体网格并返回。",
-   "verified": "author",
-   "hash": "30bab38190ca"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-shared.js#cb:(options.stats || []).forEach(fn) callback@38": {
-   "desc": "画标题头里的一个数据小牌。",
-   "verified": "author",
-   "hash": "bcb21922a9ca"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-overview.js#cb:state.pens.forEach(fn) callback@38": {
-   "desc": "按状态给畜栏计数。",
-   "verified": "author",
-   "hash": "588d69d770a2"
+   "hash": "13bd3f286b12"
   },
   "public/_v024/minigames/pass/farm/js/ui-inn.js#cb:D.DISHES.forEach(fn) callback@38": {
    "desc": "排除饮品、不合口味和缺料的菜。",
    "verified": "author",
    "hash": "5731d693aaa4"
   },
-  "public/_v024/minigames/pass/farm-art.js#fn:yard@37": {
-   "desc": "一栏牧场的场景 SVG：远山、谷仓、树、围栏、草地和食槽。`corn` 为真时食槽里有玉米，`vacant` 为真时立一块「空栏」牌子；颜色来自 CSS。",
+  "public/_v024/minigames/pass/farm/js/ui-overview.js#cb:state.pens.forEach(fn) callback@38": {
+   "desc": "按状态给畜栏计数。",
    "verified": "author",
-   "hash": "db02f96c912e"
+   "hash": "588d69d770a2"
   },
-  "tools/sync-farm.mjs#const:COLOR@37": {
-   "desc": "匹配十六进制和 `rgb`/`rgba` 颜色。",
+  "public/_v024/minigames/pass/farm/js/ui-shared.js#cb:(options.stats || []).forEach(fn) callback@38": {
+   "desc": "画标题头里的一个数据小牌。",
    "verified": "author",
-   "hash": "fb99c04931a8"
+   "hash": "bcb21922a9ca"
   },
-  "test/farm-engine.test.mjs#stmt:test('网页端的引擎、数值表和浅色样式都已同步')@37": {
-   "desc": "运行 `tools/sync-farm.mjs --check`，网页端的引擎、数值表或浅色样式没同步就失败。",
+  "public/_v024/minigames/pass/pass-model.js#fn:block@38": {
+   "desc": "导出：往组里加一个 w × h × d 的长方体网格并返回。",
    "verified": "author",
-   "hash": "b08565bbc938"
+   "hash": "30bab38190ca"
   },
-  "public/_v024/minigames/pass/pass-back.js#fn:labelArt@37": {
-   "desc": "导出：画缝在挂带侧面的米白布标，返回画布（按 640×180 排版，两倍大）：横向织纹、罗德岛塔徽、系列名、`ARKNIGHTS AUTHORIZATION` 和官网地址。由 `pass-model.js` 贴到挂带上。",
+  "test/farm.test.mjs#stmt:test('种植：扣种子钱，到点成熟，收获进仓库')@38": {
+   "desc": "验证播种扣钱、未熟不能收、等级与非法序号被拒，成熟后收获入库并清空田块。",
    "verified": "author",
-   "hash": "d3b405e69d95"
+   "hash": "4919f2296abc"
+  },
+  "app/farm-engine.js#fn:createFarm@38": {
+   "desc": "新建一座版本 1 的农庄存档：经验与口碑清零，初始田块、库存、畜栏、鱼塘、当日记录、客人订单和空收件箱。",
+   "verified": "author",
+   "hash": "cb1906ea95ae"
+  },
+  "tools/code-style.mjs#fn:isCrowded@38": {
+   "desc": "判断一行是否挤了多条语句：不计圆括号、方括号里的分号，花括号外有 2 个以上，或总共有 4 个以上。只查 js、mjs、cjs、css、java。",
+   "verified": "author",
+   "hash": "f7a8fb2b1c27"
   },
   "public/_v024/minigames/pass/farm/js/ui-friends.js#fn:visitorText@37": {
    "desc": "列出一块田的访客和各自留下的祈福百分比。",
    "verified": "author",
    "hash": "4eb21c615b40"
   },
-  "app/farm-engine.js#fn:initialOrders@36": {
-   "desc": "按 `INITIAL_ORDERS` 生成新农庄开张时的几位客人，耐心时长用各自配置的值。",
+  "public/_v024/minigames/pass/pass-back.js#fn:labelArt@37": {
+   "desc": "导出：画缝在挂带侧面的米白布标，返回画布（按 640×180 排版，两倍大）：横向织纹、罗德岛塔徽、系列名、`ARKNIGHTS AUTHORIZATION` 和官网地址。由 `pass-model.js` 贴到挂带上。",
    "verified": "author",
-   "hash": "2b003dd89e2d"
+   "hash": "d3b405e69d95"
   },
-  "tools/sync-farm.mjs#const:CLEARS@36": {
-   "desc": "匹配去掉底色、边框或阴影的声明，这些没有颜色也要写进浅色样式。",
+  "test/farm-engine.test.mjs#stmt:test('网页端的引擎、数值表和浅色样式都已同步')@37": {
+   "desc": "运行 `tools/sync-farm.mjs --check`，网页端的引擎、数值表或浅色样式没同步就失败。",
    "verified": "author",
-   "hash": "c12cc2c38544"
+   "hash": "b08565bbc938"
   },
-  "public/_v024/minigames/pass/farm/js/ui-shared.js#fn:U.viewHead@36": {
-   "desc": "画页面标题头，内容全部转义；没给印章文字时写「掌柜 · 玩家名」。",
+  "tools/sync-farm.mjs#const:COLOR@37": {
+   "desc": "匹配十六进制和 `rgb`/`rgba` 颜色。",
    "verified": "author",
-   "hash": "eabab3cb1ea6!"
+   "hash": "fb99c04931a8"
   },
-  "public/_v024/minigames/pass/farm/js/ui-overview.js#fn:ranchSummary@36": {
-   "desc": "统计畜栏可收、待喂和在产的数量，生成概况文字。",
+  "public/_v024/minigames/pass/farm-art.js#fn:yard@37": {
+   "desc": "一栏牧场的场景 SVG：远山、谷仓、树、围栏、草地和食槽。`corn` 为真时食槽里有玉米，`vacant` 为真时立一块「空栏」牌子；颜色来自 CSS。",
    "verified": "author",
-   "hash": "c04358d14986"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-inn.js#fn:makeableRows@36": {
-   "desc": "列出符合客人口味、库存够做的主菜。",
-   "verified": "author",
-   "hash": "bfb167d18a82"
+   "hash": "db02f96c912e"
   },
   "design/icon/make-icon.mjs#const:SLOT@36": {
    "desc": "挂绳孔的四个角。",
    "verified": "author",
    "hash": "6d735162e541"
   },
-  "public/_v024/minigames/pass/farm-art.js#const:rails@35": {
-   "desc": "牧场围栏的 12 根立柱。",
+  "public/_v024/minigames/pass/farm/js/ui-inn.js#fn:makeableRows@36": {
+   "desc": "列出符合客人口味、库存够做的主菜。",
    "verified": "author",
-   "hash": "a37b602297a8"
+   "hash": "bfb167d18a82"
   },
-  "public/_v024/minigames/pass/card-viewer.js#fn:wearMood@35": {
-   "desc": "按 0~5 刻度的磨损数值返回成色文案：`<0.5` 为 `接近全新`，`<2` 为 `轻微磨损`，`<4` 为 `自然磨损`，否则 `明显磨损`。入参是 `wearParts(...).rawNumber`，结果显示在信息面板 `.wear-head` 的 `<b>` 里（无藏品时该处显示 `图鉴预览`）。",
-   "verified": "ok",
-   "hash": "bf179a193c7e"
+  "public/_v024/minigames/pass/farm/js/ui-overview.js#fn:ranchSummary@36": {
+   "desc": "统计畜栏可收、待喂和在产的数量，生成概况文字。",
+   "verified": "author",
+   "hash": "c04358d14986"
+  },
+  "public/_v024/minigames/pass/farm/js/ui-shared.js#fn:U.viewHead@36": {
+   "desc": "画页面标题头，内容全部转义；没给印章文字时写「掌柜 · 玩家名」。",
+   "verified": "author",
+   "hash": "eabab3cb1ea6!"
+  },
+  "tools/sync-farm.mjs#const:CLEARS@36": {
+   "desc": "匹配去掉底色、边框或阴影的声明，这些没有颜色也要写进浅色样式。",
+   "verified": "author",
+   "hash": "c12cc2c38544"
+  },
+  "app/farm-engine.js#fn:initialOrders@36": {
+   "desc": "按 `INITIAL_ORDERS` 生成新农庄开张时的几位客人，耐心时长用各自配置的值。",
+   "verified": "author",
+   "hash": "2b003dd89e2d"
   },
   "design/icon/make-icon.mjs#const:GEM@35": {
    "desc": "卡心晶体的中心和半宽、半高。",
    "verified": "author",
    "hash": "0652cf384569"
   },
-  "public/_v024/minigames/pass/farm-art.js#fn:tuft@34": {
-   "desc": "一丛草的 SVG，参数是位置和大小，牧场场景用。",
-   "verified": "author",
-   "hash": "aef565e324de"
+  "public/_v024/minigames/pass/card-viewer.js#fn:wearMood@35": {
+   "desc": "按 0~5 刻度的磨损数值返回成色文案：`<0.5` 为 `接近全新`，`<2` 为 `轻微磨损`，`<4` 为 `自然磨损`，否则 `明显磨损`。入参是 `wearParts(...).rawNumber`，结果显示在信息面板 `.wear-head` 的 `<b>` 里（无藏品时该处显示 `图鉴预览`）。",
+   "verified": "ok",
+   "hash": "bf179a193c7e"
   },
-  "public/_v024/minigames/pass/reveal.js#cb:picked.map(fn) callback@34": {
-   "desc": "单张牌的模板：牌背、牌面、新卡标签和名称，用 `--deal` 错开发牌时间。",
+  "public/_v024/minigames/pass/farm-art.js#const:rails@35": {
+   "desc": "牧场围栏的 12 根立柱。",
    "verified": "author",
-   "hash": "d8dac2077490"
+   "hash": "a37b602297a8"
   },
   "tools/sync-farm.mjs#const:DARK_SCENES@34": {
    "desc": "两块夜景所在的容器，浅色主题下把颜色变量重设回深色值。",
    "verified": "author",
    "hash": "ee55a0598a6a"
   },
-  "app/farm-engine.js#fn:makeOrder@33": {
-   "desc": "生成一位等候中的客人订单：客位、顾客、菜品、到达时间和耐心截止时间 `patienceEnd`，其余字段清零。",
+  "public/_v024/minigames/pass/reveal.js#cb:picked.map(fn) callback@34": {
+   "desc": "单张牌的模板：牌背、牌面、新卡标签和名称，用 `--deal` 错开发牌时间。",
    "verified": "author",
-   "hash": "bcc853ce1292"
+   "hash": "d8dac2077490"
   },
-  "public/_v024/minigames/pass/pass-inspect.js#cb:this.animate(900) callback@33": {
-   "desc": "入场动画：通行证从下方升起，同时从侧后方转到正面。",
+  "public/_v024/minigames/pass/farm-art.js#fn:tuft@34": {
+   "desc": "一丛草的 SVG，参数是位置和大小，牧场场景用。",
    "verified": "author",
-   "hash": "fc133dc6be08"
-  },
-  "tools/sync-farm.mjs#const:KEEP_DARK@33": {
-   "desc": "浅色主题里不翻颜色的选择器：夜景插画和上面的字、图标、印章。",
-   "verified": "author",
-   "hash": "dae366d0e85c"
+   "hash": "aef565e324de"
   },
   "public/_v024/minigames/pass/farm/js/ui-ranch.js#fn:landCard@33": {
    "desc": "画一个畜栏：空栏，或动物、进度、洁净度与收取、喂食、清扫、清空按钮。",
    "verified": "author",
    "hash": "672a99d72792"
   },
-  "tools/code-style.mjs#fn:stripLine@32": {
-   "desc": "去掉一行里的字符串和注释，避免把其中的分号算成语句。",
+  "tools/sync-farm.mjs#const:KEEP_DARK@33": {
+   "desc": "浅色主题里不翻颜色的选择器：夜景插画和上面的字、图标、印章。",
    "verified": "author",
-   "hash": "9f885b2b601e"
+   "hash": "dae366d0e85c"
   },
-  "app/farm-engine.js#fn:emptyDay@32": {
-   "desc": "生成当天的计数记录：日期 `key`、四类庄务次数和 `claimed` 是否已领奖。",
+  "public/_v024/minigames/pass/pass-inspect.js#cb:this.animate(900) callback@33": {
+   "desc": "入场动画：通行证从下方升起，同时从侧后方转到正面。",
    "verified": "author",
-   "hash": "28bf2edb05e6"
+   "hash": "fc133dc6be08"
   },
-  "public/_v024/minigames/pass/reveal.js#cb:layer.addEventListener('animationend') callback@32": {
-   "desc": "闪光层自身的淡出动画结束后移除它；子元素的动画结束事件不处理。",
+  "app/farm-engine.js#fn:makeOrder@33": {
+   "desc": "生成一位等候中的客人订单：客位、顾客、菜品、到达时间和耐心截止时间 `patienceEnd`，其余字段清零。",
    "verified": "author",
-   "hash": "62e3752fe8d9"
+   "hash": "bcc853ce1292"
   },
   "public/_v024/minigames/pass/farm/js/ui-process.js#fn:runningCard@32": {
    "desc": "画正在生产的工单：原料、产出、进度和品质标签，没有工单时显示空闲。",
    "verified": "author",
    "hash": "e611f3ceb392"
   },
-  "design/card3d-all/make-stars.py#assign:COLD@31": {
-   "desc": "蓝色火焰和斗篷会被认成人物的干员，这些蓝色部分也按背景换成红色。",
+  "public/_v024/minigames/pass/reveal.js#cb:layer.addEventListener('animationend') callback@32": {
+   "desc": "闪光层自身的淡出动画结束后移除它；子元素的动画结束事件不处理。",
    "verified": "author",
-   "hash": "d8f4e58bf3be"
+   "hash": "62e3752fe8d9"
   },
-  "test/code-style.test.mjs#stmt:test('检查器：拦住删空行')@31": {
-   "desc": "删光空行报占比 0%；把一个空行换成代码、总行数不变，也会报少了 1 个空行。",
+  "app/farm-engine.js#fn:emptyDay@32": {
+   "desc": "生成当天的计数记录：日期 `key`、四类庄务次数和 `claimed` 是否已领奖。",
    "verified": "author",
-   "hash": "e37c896eb768"
+   "hash": "28bf2edb05e6"
   },
-  "app/farm-engine.js#fn:emptyPond@31": {
-   "desc": "生成一口空鱼塘（`state` 为 empty、水质 90、未撒食）。",
+  "tools/code-style.mjs#fn:stripLine@32": {
+   "desc": "去掉一行里的字符串和注释，避免把其中的分号算成语句。",
    "verified": "author",
-   "hash": "8c5099d2b0c2"
-  },
-  "design/card3d-all/make-stars.py#assign:SCALE@31": {
-   "desc": "棱彩版鳞片的宽度（像素），`pearl` 用它换算坐标；要和 `pass-model.js` 着色器里 `pearl()` 的除数一致。",
-   "verified": "author",
-   "hash": "587c7567bb5a"
-  },
-  "public/_v024/minigames/pass/pass-model.js#fn:pivot@31": {
-   "desc": "导出：在 `parent` 下建一个位于 (x, y, z) 的空组并返回，当作转轴或挂点。",
-   "verified": "author",
-   "hash": "9db339c74fe9"
+   "hash": "9f885b2b601e"
   },
   "public/_v024/minigames/pass/farm/js/ui-inn.js#fn:prefLabel@31": {
    "desc": "返回客人的口味要求文字，没有要求就写「随便来点」。",
    "verified": "author",
    "hash": "50c4c91d8250"
   },
-  "app/farm-engine.js#fn:emptyPen@30": {
-   "desc": "生成一个空畜栏（`state` 为 empty、洁净度 100）。",
+  "public/_v024/minigames/pass/pass-model.js#fn:pivot@31": {
+   "desc": "导出：在 `parent` 下建一个位于 (x, y, z) 的空组并返回，当作转轴或挂点。",
    "verified": "author",
-   "hash": "b2b786067c64"
+   "hash": "9db339c74fe9"
   },
-  "public/_v024/minigames/pass/box-art.js#fn:text@30": {
-   "desc": "在画布上居中写一行字，可设字体、字重、字距和最大宽度；带字距时往右补半格保证真正居中。",
+  "design/card3d-all/make-stars.py#assign:SCALE@31": {
+   "desc": "棱彩版鳞片的宽度（像素），`pearl` 用它换算坐标；要和 `pass-model.js` 着色器里 `pearl()` 的除数一致。",
    "verified": "author",
-   "hash": "ea32ac0f4284"
+   "hash": "587c7567bb5a"
   },
-  "public/_v024/minigames/pass/farm/js/ui-friends.js#fn:plotStatus@30": {
-   "desc": "判断好友田块是空田、待照料、成熟还是生长中，并给出文字。",
+  "app/farm-engine.js#fn:emptyPond@31": {
+   "desc": "生成一口空鱼塘（`state` 为 empty、水质 90、未撒食）。",
    "verified": "author",
-   "hash": "b1656419f114"
+   "hash": "8c5099d2b0c2"
+  },
+  "test/code-style.test.mjs#stmt:test('检查器：拦住删空行')@31": {
+   "desc": "删光空行报占比 0%；把一个空行换成代码、总行数不变，也会报少了 1 个空行。",
+   "verified": "author",
+   "hash": "e37c896eb768"
+  },
+  "design/card3d-all/make-stars.py#assign:COLD@31": {
+   "desc": "蓝色火焰和斗篷会被认成人物的干员，这些蓝色部分也按背景换成红色。",
+   "verified": "author",
+   "hash": "d8f4e58bf3be"
   },
   "design/icon/make-icon.mjs#const:BLADES@30": {
    "desc": "左侧三片翼刃的四个点：尖、根部上角、根部下角、下缘的缺口；右侧由 `mirror` 镜像。",
    "verified": "author",
    "hash": "a56fc7ed7fb6"
   },
-  "tools/code-style.mjs#fn:blankPct@29": {
-   "desc": "度量结果的空行占比（%），向下取到一位小数。",
+  "public/_v024/minigames/pass/farm/js/ui-friends.js#fn:plotStatus@30": {
+   "desc": "判断好友田块是空田、待照料、成熟还是生长中，并给出文字。",
    "verified": "author",
-   "hash": "fcd86d58d46e"
+   "hash": "b1656419f114"
   },
-  "app/farm-engine.js#fn:emptyPlot@29": {
-   "desc": "生成一块空田；`blessingPct` 是下一茬的祈福加成百分比，`fertilized` 记这一茬施过肥没有，`visitors` 记录本茬摘过的好友。",
+  "public/_v024/minigames/pass/box-art.js#fn:text@30": {
+   "desc": "在画布上居中写一行字，可设字体、字重、字距和最大宽度；带字距时往右补半格保证真正居中。",
    "verified": "author",
-   "hash": "56e34240cc0e"
+   "hash": "ea32ac0f4284"
+  },
+  "app/farm-engine.js#fn:emptyPen@30": {
+   "desc": "生成一个空畜栏（`state` 为 empty、洁净度 100）。",
+   "verified": "author",
+   "hash": "b2b786067c64"
   },
   "public/_v024/minigames/pass/card-viewer.js#fn:wearParts@29": {
    "desc": "把藏品的 `wear_float`（0~1）换算成展示用磨损值：先钳到 `[0,1]`（非数字当 0），乘 5 后再钳到 `[0.000001, 5]`。返回 `{ raw: 六位小数字符串, percent: 'xx.xx%'（raw/5）, rawNumber: 数值 }`，`rawNumber` 供 `wearMood` 和分享回调使用。",
    "verified": "ok",
    "hash": "5474a3a2bdac"
   },
-  "tools/code-style.mjs#fn:splitLines@28": {
-   "desc": "去掉末尾一个换行后按行切开，兼容 CRLF。",
+  "app/farm-engine.js#fn:emptyPlot@29": {
+   "desc": "生成一块空田；`blessingPct` 是下一茬的祈福加成百分比，`fertilized` 记这一茬施过肥没有，`visitors` 记录本茬摘过的好友。",
    "verified": "author",
-   "hash": "03b85b8c29de"
+   "hash": "56e34240cc0e"
   },
-  "test/farm.test.mjs#fn:pass@28": {
-   "desc": "把测试时钟拨快 `ms` 毫秒并调用 `advance`，返回期间事件。",
+  "tools/code-style.mjs#fn:blankPct@29": {
+   "desc": "度量结果的空行占比（%），向下取到一位小数。",
    "verified": "author",
-   "hash": "c8ca13a2cf72"
+   "hash": "fcd86d58d46e"
   },
   "design/icon/make-icon.mjs#const:CENTER@28": {
    "desc": "徽记的中心点，缩放和放进安卓画布时以它为准。",
    "verified": "author",
    "hash": "1b1c1a78d1e0"
   },
-  "public/_v024/minigames/pass/market.css#section:模拟股市：标的列表@27": {
-   "desc": "标的列表按钮的布局、选中状态（左侧一条 `--accent` 竖线）与涨跌小字。",
+  "test/farm.test.mjs#fn:pass@28": {
+   "desc": "把测试时钟拨快 `ms` 毫秒并调用 `advance`，返回期间事件。",
    "verified": "author",
-   "hash": "37d071d2904e"
+   "hash": "c8ca13a2cf72"
+  },
+  "tools/code-style.mjs#fn:splitLines@28": {
+   "desc": "去掉末尾一个换行后按行切开，兼容 CRLF。",
+   "verified": "author",
+   "hash": "03b85b8c29de"
   },
   "public/_v024/minigames/pass/ui.css#section:印章与铜钱@27": {
    "desc": "把品牌标 `.brand-logo` 画成朱砂印章，把余额旁的 `.coin-mark` 画成方孔铜钱，新卡角标 `.tag-new` 也用印章色；深浅色主题共用。",
    "verified": "author",
    "hash": "db4aecdfbee6"
   },
-  "test/code-style.test.mjs#stmt:test('检查器：旧文件只许减、不许增')@26": {
-   "desc": "记录为 500 行的旧文件，500 行通过，501 行报「不许增」。",
+  "public/_v024/minigames/pass/market.css#section:模拟股市：标的列表@27": {
+   "desc": "标的列表按钮的布局、选中状态（左侧一条 `--accent` 竖线）与涨跌小字。",
    "verified": "author",
-   "hash": "9543ed866fd5"
-  },
-  "tools/code-style.mjs#const:GENERATED@26": {
-   "desc": "跳过由 `tools/sync-farm.mjs` 生成的农庄网页端文件：引擎副本、`data.js` 和 `light.css`。",
-   "verified": "author",
-   "hash": "4ae1a930dc00"
-  },
-  "test/farm.test.mjs#fn:newGame@26": {
-   "desc": "构造一局引擎用的 game：新农庄、钱包 1000、固定时钟和 `calm` 随机源，可用 `extra` 覆盖。",
-   "verified": "author",
-   "hash": "107b70b6a6b3"
-  },
-  "public/_v024/minigames/pass/reveal.js#cb:Array.from({ length: 14 }) callback@26": {
-   "desc": "按序号算出一颗闪片的位置、上升距离、延迟和旋转角度。",
-   "verified": "author",
-   "hash": "dab509a1b0f0"
-  },
-  "public/_v024/minigames/pass/card-badge.js#fn:steep@26": {
-   "desc": "把颜色压深 `much`（0–1）：用乘方压，越深越浓，不掺黑，所以不发灰；用在背光的棱面上。",
-   "verified": "author",
-   "hash": "bd1aa9738408"
-  },
-  "tools/make-thumbs.html#stmt:ctx.imageSmoothingQuality =@26": {
-   "desc": "缩小时用最好的插值。",
-   "verified": "author",
-   "hash": "915864d22247"
+   "hash": "37d071d2904e"
   },
   "public/_v024/minigames/pass/farm/js/art-creatures.js#fn:fishBadge@26": {
    "desc": "生成鱼的文字徽章，认不出的按鲤鱼处理。",
    "verified": "author",
    "hash": "6f883d3e10fa!"
   },
-  "app/farm-engine.js#fn:dayOf@25": {
-   "desc": "把毫秒时间戳换成北京时间的日期字符串，用作每日数据的 `key`。",
+  "tools/make-thumbs.html#stmt:ctx.imageSmoothingQuality =@26": {
+   "desc": "缩小时用最好的插值。",
    "verified": "author",
-   "hash": "9b6b042f596b"
+   "hash": "915864d22247"
   },
-  "public/_v024/minigames/pass/farm.js#fn:createFarmView@25": {
-   "desc": "创建农庄页控制器：持有页面状态（数值表、农庄数据、服务器时间差、当前页签、选中田块、串门对象）并绑定 `#view-farm` 的事件；`api`、弹窗、提示、余额与登录失效回调由 `app.js` 注入。返回 `show`、`hide`、`reset`、`back`。",
+  "public/_v024/minigames/pass/card-badge.js#fn:steep@26": {
+   "desc": "把颜色压深 `much`（0–1）：用乘方压，越深越浓，不掺黑，所以不发灰；用在背光的棱面上。",
    "verified": "author",
-   "hash": "f4981b48dc48"
+   "hash": "bd1aa9738408"
   },
-  "test/farm.test.mjs#fn:calm@25": {
-   "desc": "恒返回 0.99 的随机源，使作物不变异、不出问题。",
+  "public/_v024/minigames/pass/reveal.js#cb:Array.from({ length: 14 }) callback@26": {
+   "desc": "按序号算出一颗闪片的位置、上升距离、延迟和旋转角度。",
    "verified": "author",
-   "hash": "e23f987678c0!"
+   "hash": "dab509a1b0f0"
   },
-  "test/farm.test.mjs#const:CAP@25": {
-   "desc": "每日净收入上限 `dailyIncome`。",
+  "test/farm.test.mjs#fn:newGame@26": {
+   "desc": "构造一局引擎用的 game：新农庄、钱包 1000、固定时钟和 `calm` 随机源，可用 `extra` 覆盖。",
    "verified": "author",
-   "hash": "a59496c9edf9"
+   "hash": "107b70b6a6b3"
   },
-  "public/_v024/minigames/pass/app.js#const:POOL_SLOGANS@25": {
-   "desc": "按卡池期号写死的抽卡页标语表：键 `0` 是混盒池，`27`/`3`/`41`/`51`/`6` 是对应精选期；每项含两行主标题 `title` 和副文案 `lede`。只被 `poolSlogan()` 读取，最终由 `renderDrawShowcase` 写入 `#drawTitleA`、`#drawTitleB`、`#drawLede`；未收录的期号走通用模板。",
-   "verified": "ok",
-   "hash": "99d5b640fd2e"
+  "tools/code-style.mjs#const:GENERATED@26": {
+   "desc": "跳过由 `tools/sync-farm.mjs` 生成的农庄网页端文件：引擎副本、`data.js` 和 `light.css`。",
+   "verified": "author",
+   "hash": "4ae1a930dc00"
+  },
+  "test/code-style.test.mjs#stmt:test('检查器：旧文件只许减、不许增')@26": {
+   "desc": "记录为 500 行的旧文件，500 行通过，501 行报「不许增」。",
+   "verified": "author",
+   "hash": "9543ed866fd5"
   },
   "tools/make-thumbs.html#const:ctx@25": {
    "desc": "小图的画笔。",
    "verified": "author",
    "hash": "3ffe8d79c229"
   },
-  "tools/code-style.mjs#const:CODE@24": {
-   "desc": "要检查的代码文件后缀：js、mjs、cjs、css、html、py、java、sh。",
-   "verified": "author",
-   "hash": "8a1042120bb2"
-  },
-  "public/_v024/minigames/pass/farm-art.js#const:SCENE@24": {
-   "desc": "田地上方的远景 SVG `.fm-scene`：太阳、云、远山近坡、五棵树、农舍和篱笆；只给 class，颜色全部由 CSS 决定，以支持亮暗两套。",
-   "verified": "author",
-   "hash": "3a230bb82c78"
-  },
-  "app/admin.js#const:[command, argument]@24": {
-   "desc": "从 `process.argv.slice(2)` 解构出子命令名 `command` 和它的第一个参数 `argument`（邮箱）；多余的命令行参数被忽略。",
+  "public/_v024/minigames/pass/app.js#const:POOL_SLOGANS@25": {
+   "desc": "按卡池期号写死的抽卡页标语表：键 `0` 是混盒池，`27`/`3`/`41`/`51`/`6` 是对应精选期；每项含两行主标题 `title` 和副文案 `lede`。只被 `poolSlogan()` 读取，最终由 `renderDrawShowcase` 写入 `#drawTitleA`、`#drawTitleB`、`#drawLede`；未收录的期号走通用模板。",
    "verified": "ok",
-   "hash": "7f6c73ef5e7b"
+   "hash": "99d5b640fd2e"
   },
-  "public/_v024/minigames/pass/card-viewer.css#section:blurred in-game draw page behind the viewer@24": {
-   "desc": "模糊背景层样式：`.backdrop`（四周外扩 34px、`blur(17px) brightness(.28) saturate(.72)` 的抽卡页底图）、默认隐藏的 `.backdrop-mobile`、叠在上面的上下压暗加暗角渐变 `.backdrop-tint`（`z-index:1`）和两层点阵 `soft-light` 颗粒 `.grain`（`z-index:2`）。当前 `card-viewer.js` 的模板里没有这些元素，背景实际由后文 1023 行 `.viewer` 的径向渐变承担，这段属于原型遗留的无效样式。",
-   "verified": "ok",
-   "hash": "1a9730e6c693"
-  },
-  "public/_v024/minigames/pass/pass-model.js#fn:add@24": {
-   "desc": "导出：建一个网格，设好前后位置 `z` 并加到父节点，返回网格。",
+  "test/farm.test.mjs#const:CAP@25": {
+   "desc": "每日净收入上限 `dailyIncome`。",
    "verified": "author",
-   "hash": "54e0b7249868"
+   "hash": "a59496c9edf9"
   },
-  "public/_v024/minigames/pass/card-badge.js#fn:lift@24": {
-   "desc": "把颜色往白里提 `much`（0–1），用在朝光的棱面、镶边和外框上。",
+  "test/farm.test.mjs#fn:calm@25": {
+   "desc": "恒返回 0.99 的随机源，使作物不变异、不出问题。",
    "verified": "author",
-   "hash": "0d3bdb57083c"
+   "hash": "e23f987678c0!"
+  },
+  "public/_v024/minigames/pass/farm.js#fn:createFarmView@25": {
+   "desc": "创建农庄页控制器：持有页面状态（数值表、农庄数据、服务器时间差、当前页签、选中田块、串门对象）并绑定 `#view-farm` 的事件；`api`、弹窗、提示、余额与登录失效回调由 `app.js` 注入。返回 `show`、`hide`、`reset`、`back`。",
+   "verified": "author",
+   "hash": "f4981b48dc48"
+  },
+  "app/farm-engine.js#fn:dayOf@25": {
+   "desc": "把毫秒时间戳换成北京时间的日期字符串，用作每日数据的 `key`。",
+   "verified": "author",
+   "hash": "9b6b042f596b"
   },
   "tools/make-thumbs.html#stmt:small.height =@24": {
    "desc": "设定缩小后画布的高度，720 像素。",
    "verified": "author",
    "hash": "d6c510485a98"
   },
-  "tools/code-style.mjs#const:BASELINE@23": {
-   "desc": "旧文件超标记录的仓库相对路径。",
+  "public/_v024/minigames/pass/card-badge.js#fn:lift@24": {
+   "desc": "把颜色往白里提 `much`（0–1），用在朝光的棱面、镶边和外框上。",
    "verified": "author",
-   "hash": "d7a9d024b8f2"
+   "hash": "0d3bdb57083c"
   },
-  "app/farm-engine.js#fn:round3@23": {
-   "desc": "导出的数值取整工具：保留三位小数，非数字按 0 处理；库存和摘取份额用它避免浮点误差。",
+  "public/_v024/minigames/pass/pass-model.js#fn:add@24": {
+   "desc": "导出：建一个网格，设好前后位置 `z` 并加到父节点，返回网格。",
    "verified": "author",
-   "hash": "0b345103e3c2"
+   "hash": "54e0b7249868"
   },
-  "public/_v024/minigames/pass/farm.js#fn:levelOf@23": {
-   "desc": "`levelOf(xp, steps)`：经验达到了 `steps` 里几个门槛就是几级。",
-   "verified": "author",
-   "hash": "84d5b519916e"
+  "public/_v024/minigames/pass/card-viewer.css#section:blurred in-game draw page behind the viewer@24": {
+   "desc": "模糊背景层样式：`.backdrop`（四周外扩 34px、`blur(17px) brightness(.28) saturate(.72)` 的抽卡页底图）、默认隐藏的 `.backdrop-mobile`、叠在上面的上下压暗加暗角渐变 `.backdrop-tint`（`z-index:1`）和两层点阵 `soft-light` 颗粒 `.grain`（`z-index:2`）。当前 `card-viewer.js` 的模板里没有这些元素，背景实际由后文 1023 行 `.viewer` 的径向渐变承担，这段属于原型遗留的无效样式。",
+   "verified": "ok",
+   "hash": "1a9730e6c693"
   },
-  "public/_v024/minigames/pass/card-face.js#fn:stampSerial@23": {
-   "desc": "给卡面图换钢印号：把号码上方 76×28 的空白底色复制下来盖住样卡编号，再用窄体字写上补零到 4 位的 `serial`；字是米白色，`dark` 为真（棱彩版的白底）时改用深色。由 `passFront` 调用，字体要先就绪。",
-   "verified": "author",
-   "hash": "2da0540b7043"
+  "app/admin.js#const:[command, argument]@24": {
+   "desc": "从 `process.argv.slice(2)` 解构出子命令名 `command` 和它的第一个参数 `argument`（邮箱）；多余的命令行参数被忽略。",
+   "verified": "ok",
+   "hash": "7f6c73ef5e7b"
   },
-  "tools/make-thumbs.html#stmt:small.width =@23": {
-   "desc": "设定缩小后画布的宽度，360 像素。",
+  "public/_v024/minigames/pass/farm-art.js#const:SCENE@24": {
+   "desc": "田地上方的远景 SVG `.fm-scene`：太阳、云、远山近坡、五棵树、农舍和篱笆；只给 class，颜色全部由 CSS 决定，以支持亮暗两套。",
    "verified": "author",
-   "hash": "b3534066e827"
+   "hash": "3a230bb82c78"
   },
-  "public/_v024/minigames/pass/card-face.js#fn:readImage@23": {
-   "desc": "读取并解码一张图片；地址为空或读不到时返回 `null`，不抛错。",
+  "tools/code-style.mjs#const:CODE@24": {
+   "desc": "要检查的代码文件后缀：js、mjs、cjs、css、html、py、java、sh。",
    "verified": "author",
-   "hash": "e45110611da6"
+   "hash": "8a1042120bb2"
   },
   "design/icon/make-icon.mjs#const:COLOR@23": {
    "desc": "图标用到的颜色：底板两块深色、线条、镂空处、左右两侧翼刃的明暗两档和晶体的四个切面。",
    "verified": "author",
    "hash": "a119504d01c4"
   },
-  "public/_v024/minigames/pass/farm-art.js#const:fence@22": {
-   "desc": "背景篱笆的 22 根尖头木桩 path，按 40 单位等距排开。",
+  "public/_v024/minigames/pass/card-face.js#fn:readImage@23": {
+   "desc": "读取并解码一张图片；地址为空或读不到时返回 `null`，不抛错。",
    "verified": "author",
-   "hash": "f9156f53a628"
+   "hash": "e45110611da6"
   },
-  "public/_v024/minigames/pass/showcase.js#fn:fallbackCopy@22": {
-   "desc": "剪贴板降级方案：创建一个移出屏幕（`position:fixed;left:-9999px`、`opacity:0`）的只读 `textarea` 挂到 `document.body`，填入 `text`、选中后执行 `document.execCommand('copy')`，随后移除该节点，返回是否复制成功的布尔值（抛异常视为 `false`）。只被「复制展示链接」按钮的回调调用：只要 Clipboard 路径没成功——`navigator.clipboard` 不存在、非安全上下文，或 `writeText` 抛错/被拒——都会走到这里。",
-   "verified": "fixed",
-   "hash": "90a75bb613f7"
-  },
-  "public/_v024/minigames/pass/card-badge.js#fn:css@22": {
-   "desc": "把三个 0–1 的数拼回 `rgb(...)` 颜色。",
+  "tools/make-thumbs.html#stmt:small.width =@23": {
+   "desc": "设定缩小后画布的宽度，360 像素。",
    "verified": "author",
-   "hash": "6d06942e59d0"
+   "hash": "b3534066e827"
   },
-  "public/_v024/minigames/pass/card-badge.js#fn:mix@22": {
-   "desc": "把颜色 `color` 往灰度 `other` 混 `much` 那么多，返回 `rgb()`；`star` 用它把迎光的半边往白里提亮。",
+  "public/_v024/minigames/pass/card-face.js#fn:stampSerial@23": {
+   "desc": "给卡面图换钢印号：把号码上方 76×28 的空白底色复制下来盖住样卡编号，再用窄体字写上补零到 4 位的 `serial`；字是米白色，`dark` 为真（棱彩版的白底）时改用深色。由 `passFront` 调用，字体要先就绪。",
    "verified": "author",
-   "hash": "f09062bce778"
+   "hash": "2da0540b7043"
   },
-  "tools/make-thumbs.html#const:small@22": {
-   "desc": "缩小后的画布。",
+  "public/_v024/minigames/pass/farm.js#fn:levelOf@23": {
+   "desc": "`levelOf(xp, steps)`：经验达到了 `steps` 里几个门槛就是几级。",
    "verified": "author",
-   "hash": "805c69d4f496"
+   "hash": "84d5b519916e"
+  },
+  "app/farm-engine.js#fn:round3@23": {
+   "desc": "导出的数值取整工具：保留三位小数，非数字按 0 处理；库存和摘取份额用它避免浮点误差。",
+   "verified": "author",
+   "hash": "0b345103e3c2"
+  },
+  "tools/code-style.mjs#const:BASELINE@23": {
+   "desc": "旧文件超标记录的仓库相对路径。",
+   "verified": "author",
+   "hash": "d7a9d024b8f2"
   },
   "public/_v024/minigames/pass/farm/js/ui-process.js#fn:tagPills@22": {
    "desc": "把优质、精良、普通的份数画成彩色小标签。",
    "verified": "author",
    "hash": "6dbac357967b"
   },
-  "test/code-style.test.mjs#stmt:test('检查器：400 行通过，401 行不通过')@21": {
-   "desc": "排版正常的 400 行文件没有问题，401 行报超出 1 行。",
+  "tools/make-thumbs.html#const:small@22": {
+   "desc": "缩小后的画布。",
    "verified": "author",
-   "hash": "ca217333125a"
+   "hash": "805c69d4f496"
   },
-  "tools/code-style.mjs#const:MIN_BLANK_PCT@21": {
-   "desc": "空行占比下限：CSS 为 2%，其他代码为 4%；HTML 不查。",
+  "public/_v024/minigames/pass/card-badge.js#fn:mix@22": {
+   "desc": "把颜色 `color` 往灰度 `other` 混 `much` 那么多，返回 `rgb()`；`star` 用它把迎光的半边往白里提亮。",
    "verified": "author",
-   "hash": "80cdb90bb66b"
+   "hash": "f09062bce778"
   },
-  "app/farm-engine.js#fn:find@21": {
-   "desc": "在列表中按 `id` 查找条目，找不到返回 undefined。",
+  "public/_v024/minigames/pass/card-badge.js#fn:css@22": {
+   "desc": "把三个 0–1 的数拼回 `rgb(...)` 颜色。",
    "verified": "author",
-   "hash": "09befb572bf1"
+   "hash": "6d06942e59d0"
   },
-  "public/_v024/minigames/pass/farm-art.js#fn:tree@21": {
-   "desc": "`tree(x, y, s)`：生成一棵树（树干、三团树冠和一处高光）的 SVG 片段，平移到 `(x, y)` 并缩放 `s`。",
+  "public/_v024/minigames/pass/showcase.js#fn:fallbackCopy@22": {
+   "desc": "剪贴板降级方案：创建一个移出屏幕（`position:fixed;left:-9999px`、`opacity:0`）的只读 `textarea` 挂到 `document.body`，填入 `text`、选中后执行 `document.execCommand('copy')`，随后移除该节点，返回是否复制成功的布尔值（抛异常视为 `false`）。只被「复制展示链接」按钮的回调调用：只要 Clipboard 路径没成功——`navigator.clipboard` 不存在、非安全上下文，或 `writeText` 抛错/被拒——都会走到这里。",
+   "verified": "fixed",
+   "hash": "90a75bb613f7"
+  },
+  "public/_v024/minigames/pass/farm-art.js#const:fence@22": {
+   "desc": "背景篱笆的 22 根尖头木桩 path，按 40 单位等距排开。",
    "verified": "author",
-   "hash": "95c7b12f5718"
-  },
-  "public/_v024/minigames/pass/reveal.js#fn:flash@21": {
-   "desc": "在舞台最底层放一次品质闪光，包含光环、光束和 14 颗闪片；会先移除上一次的，播完自动移除。",
-   "verified": "author",
-   "hash": "ed52ae79dad4"
-  },
-  "public/_v024/minigames/pass/showcase.html#block:footer.showcase-footer@21": {
-   "desc": "展示页页脚，只有一行静态文字 `RHODES ISLAND · FAN PASS ARCHIVE`（上边框分隔、小号字距加宽），没有脚本操作它。",
-   "verified": "ok",
-   "hash": "650d7da9af6c"
-  },
-  "public/_v024/minigames/pass/card-badge.js#fn:channels@21": {
-   "desc": "把 `#rrggbb` 拆成三个 0–1 的数，供 `lift`、`steep` 使用。",
-   "verified": "author",
-   "hash": "537a997a7a6c"
-  },
-  "tools/make-thumbs.html#stmt:camera.position.z =@21": {
-   "desc": "相机放在卡的正前方。",
-   "verified": "author",
-   "hash": "fce5c52c7c8f"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-inn.js#fn:eventBadge@21": {
-   "desc": "老饕客人的徽章，按多点、讲究品质、性子急写不同文字。",
-   "verified": "author",
-   "hash": "3d58b1bfa7db"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-farm.js#fn:issueAction@21": {
-   "desc": "把杂草、害虫、缺水换成除草、杀虫、浇水的按钮文字。",
-   "verified": "author",
-   "hash": "b04565e5c012"
+   "hash": "f9156f53a628"
   },
   "public/_v024/minigames/pass/farm/js/art-creatures.js#fn:animalBadge@21": {
    "desc": "生成动物的文字徽章，认不出的按鸡处理。",
    "verified": "author",
    "hash": "5b8718e3d20d!"
   },
-  "public/_v024/minigames/pass/card-viewer.js#cb:String(value ?? '').replace(/[&<>\"']/g) callback@20": {
-   "desc": "`esc` 内 `replace` 的替换回调：按查表把命中的单个字符 `ch` 映射成 `&amp;`、`&lt;`、`&gt;`、`&quot;`、`&#39;` 之一并返回。",
+  "public/_v024/minigames/pass/farm/js/ui-farm.js#fn:issueAction@21": {
+   "desc": "把杂草、害虫、缺水换成除草、杀虫、浇水的按钮文字。",
+   "verified": "author",
+   "hash": "b04565e5c012"
+  },
+  "public/_v024/minigames/pass/farm/js/ui-inn.js#fn:eventBadge@21": {
+   "desc": "老饕客人的徽章，按多点、讲究品质、性子急写不同文字。",
+   "verified": "author",
+   "hash": "3d58b1bfa7db"
+  },
+  "tools/make-thumbs.html#stmt:camera.position.z =@21": {
+   "desc": "相机放在卡的正前方。",
+   "verified": "author",
+   "hash": "fce5c52c7c8f"
+  },
+  "public/_v024/minigames/pass/card-badge.js#fn:channels@21": {
+   "desc": "把 `#rrggbb` 拆成三个 0–1 的数，供 `lift`、`steep` 使用。",
+   "verified": "author",
+   "hash": "537a997a7a6c"
+  },
+  "public/_v024/minigames/pass/showcase.html#block:footer.showcase-footer@21": {
+   "desc": "展示页页脚，只有一行静态文字 `RHODES ISLAND · FAN PASS ARCHIVE`（上边框分隔、小号字距加宽），没有脚本操作它。",
    "verified": "ok",
-   "hash": "476d54a08c8a"
+   "hash": "650d7da9af6c"
+  },
+  "public/_v024/minigames/pass/reveal.js#fn:flash@21": {
+   "desc": "在舞台最底层放一次品质闪光，包含光环、光束和 14 颗闪片；会先移除上一次的，播完自动移除。",
+   "verified": "author",
+   "hash": "ed52ae79dad4"
+  },
+  "public/_v024/minigames/pass/farm-art.js#fn:tree@21": {
+   "desc": "`tree(x, y, s)`：生成一棵树（树干、三团树冠和一处高光）的 SVG 片段，平移到 `(x, y)` 并缩放 `s`。",
+   "verified": "author",
+   "hash": "95c7b12f5718"
+  },
+  "app/farm-engine.js#fn:find@21": {
+   "desc": "在列表中按 `id` 查找条目，找不到返回 undefined。",
+   "verified": "author",
+   "hash": "09befb572bf1"
+  },
+  "tools/code-style.mjs#const:MIN_BLANK_PCT@21": {
+   "desc": "空行占比下限：CSS 为 2%，其他代码为 4%；HTML 不查。",
+   "verified": "author",
+   "hash": "80cdb90bb66b"
+  },
+  "test/code-style.test.mjs#stmt:test('检查器：400 行通过，401 行不通过')@21": {
+   "desc": "排版正常的 400 行文件没有问题，401 行报超出 1 行。",
+   "verified": "author",
+   "hash": "ca217333125a"
   },
   "tools/make-thumbs.html#const:camera@20": {
    "desc": "正交相机，正好框住一张卡。",
    "verified": "author",
    "hash": "36c4cd257c46"
   },
-  "tools/code-style.mjs#const:NEAR_LIMIT@19": {
-   "desc": "现在或上次提交时超过 360 行的文件，与上次提交比较空行数。",
-   "verified": "author",
-   "hash": "c96616b954a2"
-  },
-  "public/_v024/minigames/pass/farm-art.js#const:SPROUTS@19": {
-   "desc": "整块田的秧苗 SVG：按 `SPOTS` 摆 6 个 `.fm-leaf`；大小随外层 CSS 变量 `--done`（生长进度）缩放，摆动动画在 `farm.css`。",
-   "verified": "author",
-   "hash": "1d1472eb798e"
-  },
-  "public/_v024/minigames/pass/farm.js#fn:waitText@19": {
-   "desc": "`waitText(ms)`：倒计时文字，向上取整到秒且不小于 0；不足一分钟写「N 秒」，否则写 `分:秒`。",
-   "verified": "author",
-   "hash": "4e9f791aef81"
-  },
-  "public/_v024/minigames/pass/app.js#const:TIER_RANK@19": {
-   "desc": "稀有度排序权重（`common`=0 … `legendary`=3），查不到的稀有度由调用方按 `-1` 处理。`bestInstanceFor`、`renderInventoryView`、`openShowcasePicker` 用它把高稀有度排在前面。",
+  "public/_v024/minigames/pass/card-viewer.js#cb:String(value ?? '').replace(/[&<>\"']/g) callback@20": {
+   "desc": "`esc` 内 `replace` 的替换回调：按查表把命中的单个字符 `ch` 映射成 `&amp;`、`&lt;`、`&gt;`、`&quot;`、`&#39;` 之一并返回。",
    "verified": "ok",
-   "hash": "b32cbdd7ff90"
-  },
-  "tools/make-thumbs.html#stmt:renderer.setSize(WIDTH * 2)@19": {
-   "desc": "先按两倍大画。",
-   "verified": "author",
-   "hash": "ea6823bab65c"
+   "hash": "476d54a08c8a"
   },
   "public/_v024/minigames/pass/farm/js/ui-friends.js#fn:formatTime@19": {
    "desc": "把时间写成月日时分，没有时间返回空。",
    "verified": "author",
    "hash": "150471027b0d"
   },
-  "design/icon/make-face.py#assign:FACE@18": {
-   "desc": "脸在 1024×1024 立绘里的裁切框，330×330 像素。",
+  "tools/make-thumbs.html#stmt:renderer.setSize(WIDTH * 2)@19": {
+   "desc": "先按两倍大画。",
    "verified": "author",
-   "hash": "f48f780a411a"
+   "hash": "ea6823bab65c"
   },
-  "test/account.test.mjs#const:{ buildPool, draw, givePass, keepSerial, rollFinish, rollSerial, rollWear, setA…@18": {
-   "desc": "从 `app/draw.js` 动态导入抽卡、手动发卡、自动售卖设置、卡池概率，以及款式、钢印号和磨损的随机函数。",
-   "verified": "author",
-   "hash": "37aa786f261a"
-  },
-  "app/farm-engine.js#fn:fail@18": {
-   "desc": "抛出 `HttpError`（默认状态码 400），引擎里所有条件不满足时都用它中止动作。",
-   "verified": "author",
-   "hash": "8779c24ff5fa"
-  },
-  "public/_v024/minigames/pass/farm.js#fn:amountText@18": {
-   "desc": "`amountText(value)`：数量最多保留两位小数再转成字符串。",
-   "verified": "author",
-   "hash": "2102f8975e44"
-  },
-  "test/account.test.mjs#const:{ buildPool, draw, rollFinish, rollSerial, rollWear, setAutoSell }@18": {
-   "desc": "从 `app/draw.js` 动态导入抽卡、自动售卖设置、卡池概率，以及款式、钢印号和磨损的随机函数。",
-   "verified": "author",
-   "hash": "db25d8b621d0"
-  },
-  "android/build.mjs#const:[site, keystore]@18": {
-   "desc": "命令行参数：游戏网址和签名文件路径。",
-   "verified": "author",
-   "hash": "0b65d5a353b2"
-  },
-  "public/_v024/minigames/pass/app.js#const:TIER_LABEL@18": {
-   "desc": "稀有度键到中文名的映射（`common` 普通、`rare` 稀有、`epic` 史诗、`legendary` 传说）。用于稀有度徽章 `rarityBadge`、自动售卖规则行和图鉴形态说明文案。",
+  "public/_v024/minigames/pass/app.js#const:TIER_RANK@19": {
+   "desc": "稀有度排序权重（`common`=0 … `legendary`=3），查不到的稀有度由调用方按 `-1` 处理。`bestInstanceFor`、`renderInventoryView`、`openShowcasePicker` 用它把高稀有度排在前面。",
    "verified": "ok",
-   "hash": "72098dff4970"
+   "hash": "b32cbdd7ff90"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:textureOf@18": {
-   "desc": "导出：把画布变成贴图，并开 8 倍各向异性过滤让斜看时更清楚。",
+  "public/_v024/minigames/pass/farm.js#fn:waitText@19": {
+   "desc": "`waitText(ms)`：倒计时文字，向上取整到秒且不小于 0；不足一分钟写「N 秒」，否则写 `分:秒`。",
    "verified": "author",
-   "hash": "524ee320a2da"
+   "hash": "4e9f791aef81"
   },
-  "public/_v024/minigames/pass/card-layers.js#fn:typeStrips@18": {
-   "desc": "从卡面上取出顶部一行小字和左侧竖字所在的两条，拼成 700×56 的画布，竖的那条转成横的；着色器拿它和没印字的立绘相减描出小字。",
+  "public/_v024/minigames/pass/farm-art.js#const:SPROUTS@19": {
+   "desc": "整块田的秧苗 SVG：按 `SPOTS` 摆 6 个 `.fm-leaf`；大小随外层 CSS 变量 `--done`（生长进度）缩放，摆动动画在 `farm.css`。",
    "verified": "author",
-   "hash": "04b843119e29"
+   "hash": "1d1472eb798e"
   },
-  "tools/sync-farm.mjs#const:cssDir@18": {
-   "desc": "网页端农庄的样式目录。",
+  "tools/code-style.mjs#const:NEAR_LIMIT@19": {
+   "desc": "现在或上次提交时超过 360 行的文件，与上次提交比较空行数。",
    "verified": "author",
-   "hash": "4da56c753d5a"
+   "hash": "c96616b954a2"
   },
   "public/_v024/minigames/pass/farm/css/ranch.css#section:合并养殖页：统一槽位网格与简洁卡片@18": {
    "desc": "养殖页的两栏布局、槽位网格、卡片各部分、概况数字、入栏投苗分组和扩建按钮；1280px 以下网格两列，960px 以下改单栏。",
    "verified": "author",
    "hash": "a51fd4fbe38a"
   },
-  "tools/code-style.mjs#const:LAYOUT_FROM@17": {
-   "desc": "现在或上次提交时超过 300 行的文件才查排版（行宽、并行、空行）。",
+  "tools/sync-farm.mjs#const:cssDir@18": {
+   "desc": "网页端农庄的样式目录。",
    "verified": "author",
-   "hash": "f93461195985"
+   "hash": "4da56c753d5a"
   },
-  "app/catalog.js#const:ULTIMATE_ODDS@17": {
-   "desc": "6 星的概率：混盒池 0.002，单期池 0.0005。由 `draw.js` 的 `buildPool` 从 2 星里扣，卡池里没有 6 星时不扣；同时经 `getCatalogPayload` 下发给前端概率表。",
+  "public/_v024/minigames/pass/card-layers.js#fn:typeStrips@18": {
+   "desc": "从卡面上取出顶部一行小字和左侧竖字所在的两条，拼成 700×56 的画布，竖的那条转成横的；着色器拿它和没印字的立绘相减描出小字。",
    "verified": "author",
-   "hash": "fcdc27260613"
+   "hash": "04b843119e29"
   },
-  "test/account.test.mjs#const:{ SERIAL_LOW, TIERS, getCard, getPoolKeys, lowSerialOdds }@17": {
-   "desc": "从 `app/catalog.js` 动态导入星级列表、查卡、取卡池的函数，以及钢印小号的界线和概率。",
+  "public/_v024/minigames/pass/pass-model.js#fn:textureOf@18": {
+   "desc": "导出：把画布变成贴图，并开 8 倍各向异性过滤让斜看时更清楚。",
    "verified": "author",
-   "hash": "6e7886c74eb2"
+   "hash": "524ee320a2da"
   },
-  "public/_v024/minigames/pass/farm-art.js#const:SPOTS@17": {
-   "desc": "一块田里 6 棵秧苗的坐标，两排各三棵。",
-   "verified": "author",
-   "hash": "5f7c6a16062d"
-  },
-  "public/_v024/minigames/pass/farm.js#fn:find@17": {
-   "desc": "`find(list, id)`：在数值表数组里按 `id` 找一项。",
-   "verified": "author",
-   "hash": "09befb572bf1"
-  },
-  "public/_v024/minigames/pass/farm-art.js#const:TILE@17": {
-   "desc": "田块的等距 SVG 字符串 `.fm-soil`：菱形地面 `.fm-top`、左右两侧土层 `.fm-side`（右侧加 `dark`）和几道垄线 `.fm-ridge`，颜色由 `farm.css` 控制。",
-   "verified": "author",
-   "hash": "ff0bf7129800"
-  },
-  "test/account.test.mjs#const:{ draw, rollFinish, rollWear, setAutoSell }@17": {
-   "desc": "从 `app/draw.js` 取被测的抽卡、款式、磨损和自动售卖设置函数。",
-   "verified": "author",
-   "hash": "2c3da0cc0336"
-  },
-  "public/_v024/minigames/pass/app.js#const:TIERS@17": {
-   "desc": "四档稀有度键的有序数组 `['common', 'rare', 'epic', 'legendary']`（由低到高）。`rarityBadge` 用它校验稀有度（非法值按 `common`），`openAutoSellModal` 与 `openOddsModal` 按此顺序生成各档规则行和概率行，下标与概率数组一一对应。",
+  "public/_v024/minigames/pass/app.js#const:TIER_LABEL@18": {
+   "desc": "稀有度键到中文名的映射（`common` 普通、`rare` 稀有、`epic` 史诗、`legendary` 传说）。用于稀有度徽章 `rarityBadge`、自动售卖规则行和图鉴形态说明文案。",
    "verified": "ok",
-   "hash": "436e31d67e90"
+   "hash": "72098dff4970"
   },
-  "test/account.test.mjs#const:{ buildPool, draw, rollFinish, rollWear, setAutoSell }@17": {
-   "desc": "从 `app/draw.js` 取被测的建池、抽卡、款式、磨损和自动售卖设置函数。",
+  "android/build.mjs#const:[site, keystore]@18": {
+   "desc": "命令行参数：游戏网址和签名文件路径。",
    "verified": "author",
-   "hash": "89dafe83eee8"
+   "hash": "0b65d5a353b2"
   },
-  "public/_v024/minigames/pass/card-badge.js#const:GOLD@17": {
-   "desc": "红色大隐藏的星星镶的金边和外框里的金色。",
+  "test/account.test.mjs#const:{ buildPool, draw, rollFinish, rollSerial, rollWear, setAutoSell }@18": {
+   "desc": "从 `app/draw.js` 动态导入抽卡、自动售卖设置、卡池概率，以及款式、钢印号和磨损的随机函数。",
    "verified": "author",
-   "hash": "0044d2fd3686"
+   "hash": "db25d8b621d0"
   },
-  "tools/make-thumbs.html#const:renderer@17": {
-   "desc": "透明底、抗锯齿的渲染器。",
+  "public/_v024/minigames/pass/farm.js#fn:amountText@18": {
+   "desc": "`amountText(value)`：数量最多保留两位小数再转成字符串。",
    "verified": "author",
-   "hash": "5a2dd3f62585"
+   "hash": "2102f8975e44"
+  },
+  "app/farm-engine.js#fn:fail@18": {
+   "desc": "抛出 `HttpError`（默认状态码 400），引擎里所有条件不满足时都用它中止动作。",
+   "verified": "author",
+   "hash": "8779c24ff5fa"
+  },
+  "test/account.test.mjs#const:{ buildPool, draw, givePass, keepSerial, rollFinish, rollSerial, rollWear, setA…@18": {
+   "desc": "从 `app/draw.js` 动态导入抽卡、手动发卡、自动售卖设置、卡池概率，以及款式、钢印号和磨损的随机函数。",
+   "verified": "author",
+   "hash": "37aa786f261a"
+  },
+  "design/icon/make-face.py#assign:FACE@18": {
+   "desc": "脸在 1024×1024 立绘里的裁切框，330×330 像素。",
+   "verified": "author",
+   "hash": "f48f780a411a"
   },
   "public/_v024/minigames/pass/farm/js/ui-inn.js#fn:needLabel@17": {
    "desc": "把一道菜的用料写成「名称数量」并用点隔开。",
    "verified": "author",
    "hash": "71fef7494176"
   },
-  "design/farm/draw-art.py#assign:SIDE@16": {
-   "desc": "出图边长 640 像素。",
+  "tools/make-thumbs.html#const:renderer@17": {
+   "desc": "透明底、抗锯齿的渲染器。",
    "verified": "author",
-   "hash": "8b31ec0b5553"
+   "hash": "5a2dd3f62585"
   },
-  "app/farm-engine.js#const:ISSUES@16": {
-   "desc": "作物可能出现的三种问题：杂草、害虫、缺水。`plant` 从中随机抽一种。",
+  "public/_v024/minigames/pass/card-badge.js#const:GOLD@17": {
+   "desc": "红色大隐藏的星星镶的金边和外框里的金色。",
    "verified": "author",
-   "hash": "ad9531291c3a"
+   "hash": "0044d2fd3686"
   },
-  "public/_v024/minigames/pass/farm-art.js#const:LEAF@16": {
-   "desc": "一丛秧苗的三片叶子 path，供 `SPROUTS` 重复摆放。",
+  "test/account.test.mjs#const:{ buildPool, draw, rollFinish, rollWear, setAutoSell }@17": {
+   "desc": "从 `app/draw.js` 取被测的建池、抽卡、款式、磨损和自动售卖设置函数。",
    "verified": "author",
-   "hash": "508817cee940"
+   "hash": "89dafe83eee8"
   },
-  "test/account.test.mjs#const:{ rollWear }@16": {
-   "desc": "动态导入的磨损生成函数。",
-   "verified": "author",
-   "hash": "fccab1c4590d"
-  },
-  "public/_v024/minigames/pass/showcase.js#fn:wearParts@16": {
-   "desc": "把 `item.wear_float`（0~1）换算成展示文本：钳到 `[0,1]` 后乘 5，再钳到 `[0.000001, 5]`，返回 `{ raw: 六位小数字符串, percent: 'xx.xx%' }`。与 `card-viewer.js` 的同名函数算法一致，只是不返回 `rawNumber`。",
+  "public/_v024/minigames/pass/app.js#const:TIERS@17": {
+   "desc": "四档稀有度键的有序数组 `['common', 'rare', 'epic', 'legendary']`（由低到高）。`rarityBadge` 用它校验稀有度（非法值按 `common`），`openAutoSellModal` 与 `openOddsModal` 按此顺序生成各档规则行和概率行，下标与概率数组一一对应。",
    "verified": "ok",
-   "hash": "928f5ccd69af"
+   "hash": "436e31d67e90"
   },
-  "test/account.test.mjs#const:{ TIERS }@16": {
-   "desc": "从 `app/catalog.js` 取品质列表，给自动售卖测试按品质开关用。",
+  "test/account.test.mjs#const:{ draw, rollFinish, rollWear, setAutoSell }@17": {
+   "desc": "从 `app/draw.js` 取被测的抽卡、款式、磨损和自动售卖设置函数。",
    "verified": "author",
-   "hash": "c2c8d001e3f0"
+   "hash": "2c3da0cc0336"
   },
-  "test/account.test.mjs#const:{ TIERS, getCard, getPoolKeys }@16": {
-   "desc": "从 `app/catalog.js` 取档位列表和查卡、取卡池的函数。",
+  "public/_v024/minigames/pass/farm-art.js#const:TILE@17": {
+   "desc": "田块的等距 SVG 字符串 `.fm-soil`：菱形地面 `.fm-top`、左右两侧土层 `.fm-side`（右侧加 `dark`）和几道垄线 `.fm-ridge`，颜色由 `farm.css` 控制。",
    "verified": "author",
-   "hash": "833e233fa271"
+   "hash": "ff0bf7129800"
   },
-  "public/_v024/minigames/pass/card-layers.js#fn:wipeBar@16": {
-   "desc": "在一张卡面大小的画布上，从深色文字栏上面一段起往下渐渐擦成透明（那里是渐渐变黑的画面和文字栏的黑底），留给铺到卡底的画面。`backOf` 和 `passWhole` 用。",
+  "public/_v024/minigames/pass/farm.js#fn:find@17": {
+   "desc": "`find(list, id)`：在数值表数组里按 `id` 找一项。",
    "verified": "author",
-   "hash": "cde72709b66c"
+   "hash": "09befb572bf1"
+  },
+  "public/_v024/minigames/pass/farm-art.js#const:SPOTS@17": {
+   "desc": "一块田里 6 棵秧苗的坐标，两排各三棵。",
+   "verified": "author",
+   "hash": "5f7c6a16062d"
+  },
+  "test/account.test.mjs#const:{ SERIAL_LOW, TIERS, getCard, getPoolKeys, lowSerialOdds }@17": {
+   "desc": "从 `app/catalog.js` 动态导入星级列表、查卡、取卡池的函数，以及钢印小号的界线和概率。",
+   "verified": "author",
+   "hash": "6e7886c74eb2"
+  },
+  "app/catalog.js#const:ULTIMATE_ODDS@17": {
+   "desc": "6 星的概率：混盒池 0.002，单期池 0.0005。由 `draw.js` 的 `buildPool` 从 2 星里扣，卡池里没有 6 星时不扣；同时经 `getCatalogPayload` 下发给前端概率表。",
+   "verified": "author",
+   "hash": "fcdc27260613"
+  },
+  "tools/code-style.mjs#const:LAYOUT_FROM@17": {
+   "desc": "现在或上次提交时超过 300 行的文件才查排版（行宽、并行、空行）。",
+   "verified": "author",
+   "hash": "f93461195985"
   },
   "tools/make-thumbs.html#const:canvas@16": {
    "desc": "画 3D 的画布。",
    "verified": "author",
    "hash": "f7a84bbcf695"
   },
-  "tools/code-style.mjs#const:MAX_WIDTH@15": {
-   "desc": "单行字符数上限，160。",
+  "public/_v024/minigames/pass/card-layers.js#fn:wipeBar@16": {
+   "desc": "在一张卡面大小的画布上，从深色文字栏上面一段起往下渐渐擦成透明（那里是渐渐变黑的画面和文字栏的黑底），留给铺到卡底的画面。`backOf` 和 `passWhole` 用。",
    "verified": "author",
-   "hash": "d493e6410342"
+   "hash": "cde72709b66c"
   },
-  "app/farm-engine.js#const:{ CONFIG: C, FRIEND_RULES: FRIENDS, PRODUCTS, CROPS, ANIMALS, SPECIES, DISHES, …@15": {
-   "desc": "从 `catalog` 解构出各张表，其中 `CONFIG` 简写为 `C`、`FRIEND_RULES` 简写为 `FRIENDS`。",
+  "test/account.test.mjs#const:{ TIERS, getCard, getPoolKeys }@16": {
+   "desc": "从 `app/catalog.js` 取档位列表和查卡、取卡池的函数。",
    "verified": "author",
-   "hash": "ea5d31569f52"
+   "hash": "833e233fa271"
   },
-  "public/_v024/minigames/pass/farm.js#const:KIND@15": {
-   "desc": "仓房里货品类别 `crop`/`ranch`/`fish` 的中文名。",
+  "test/account.test.mjs#const:{ TIERS }@16": {
+   "desc": "从 `app/catalog.js` 取品质列表，给自动售卖测试按品质开关用。",
    "verified": "author",
-   "hash": "46c40b2a5470"
+   "hash": "c2c8d001e3f0"
   },
-  "public/_v024/minigames/pass/card-badge.js#const:TINTS@15": {
-   "desc": "1–6 星各自的颜色，和界面上的星级（`pass-traits.js`）同一个色相，更浓更亮，印在画面上才不发灰。",
-   "verified": "author",
-   "hash": "69ae3d88ac2b"
+  "public/_v024/minigames/pass/showcase.js#fn:wearParts@16": {
+   "desc": "把 `item.wear_float`（0~1）换算成展示文本：钳到 `[0,1]` 后乘 5，再钳到 `[0.000001, 5]`，返回 `{ raw: 六位小数字符串, percent: 'xx.xx%' }`。与 `card-viewer.js` 的同名函数算法一致，只是不返回 `rawNumber`。",
+   "verified": "ok",
+   "hash": "928f5ccd69af"
   },
-  "tools/make-thumbs.html#const:[WIDTH, HEIGHT]@15": {
-   "desc": "小图的宽高，360×720。",
+  "test/account.test.mjs#const:{ rollWear }@16": {
+   "desc": "动态导入的磨损生成函数。",
    "verified": "author",
-   "hash": "624c67b2142e"
+   "hash": "fccab1c4590d"
   },
-  "public/_v024/minigames/pass/pass-back.js#fn:strapArt@15": {
-   "desc": "导出：画黑色挂带，返回画布（按 400×1000 排版，两倍大）：点状平纹、两侧缝线、中间偏左一块米白斜纹和竖排的 `RHODES ISLAND`。由 `pass-model.js` 贴在通行证挂带的正反两面。",
+  "public/_v024/minigames/pass/farm-art.js#const:LEAF@16": {
+   "desc": "一丛秧苗的三片叶子 path，供 `SPROUTS` 重复摆放。",
    "verified": "author",
-   "hash": "974ba6edd45a"
+   "hash": "508817cee940"
   },
-  "public/_v024/minigames/pass/farm/js/ui-overview.js#cb:state.plots.forEach(fn) callback@15": {
-   "desc": "按状态给田块计数。",
+  "app/farm-engine.js#const:ISSUES@16": {
+   "desc": "作物可能出现的三种问题：杂草、害虫、缺水。`plant` 从中随机抽一种。",
    "verified": "author",
-   "hash": "449c0ff700be"
+   "hash": "ad9531291c3a"
+  },
+  "design/farm/draw-art.py#assign:SIDE@16": {
+   "desc": "出图边长 640 像素。",
+   "verified": "author",
+   "hash": "8b31ec0b5553"
   },
   "public/_v024/minigames/pass/farm/js/ui-inn.js#fn:nowSynced@15": {
    "desc": "取按服务端校准的当前时间。",
    "verified": "author",
    "hash": "21adbcc487e6"
   },
-  "tools/code-style.mjs#const:MAX_LINES@14": {
-   "desc": "单文件总行数上限，400，空行也算。",
+  "public/_v024/minigames/pass/farm/js/ui-overview.js#cb:state.plots.forEach(fn) callback@15": {
+   "desc": "按状态给田块计数。",
    "verified": "author",
-   "hash": "c20b4cd6b101"
+   "hash": "449c0ff700be"
   },
-  "app/farm.js#const:LIST_MAX@14": {
-   "desc": "常量 200：最多关注的农庄数，也是 `socialOf` 里“关注我但未回关”列表的查询上限。",
+  "public/_v024/minigames/pass/pass-back.js#fn:strapArt@15": {
+   "desc": "导出：画黑色挂带，返回画布（按 400×1000 排版，两倍大）：点状平纹、两侧缝线、中间偏左一块米白斜纹和竖排的 `RHODES ISLAND`。由 `pass-model.js` 贴在通行证挂带的正反两面。",
    "verified": "author",
-   "hash": "b45e597d0ab6"
+   "hash": "974ba6edd45a"
   },
-  "public/_v024/minigames/pass/farm.js#const:FEATURE@14": {
-   "desc": "有等级的三个页签的映射：`[catalog.LEVELS 的分组名, data.farm 里的经验字段, 显示名]`。",
+  "tools/make-thumbs.html#const:[WIDTH, HEIGHT]@15": {
+   "desc": "小图的宽高，360×720。",
    "verified": "author",
-   "hash": "8e20c152e590"
+   "hash": "624c67b2142e"
   },
-  "app/farm.js#fn:labelOf@14": {
-   "desc": "用玩家编号后四位生成显示名 `PASS-XXXX`。",
+  "public/_v024/minigames/pass/card-badge.js#const:TINTS@15": {
+   "desc": "1–6 星各自的颜色，和界面上的星级（`pass-traits.js`）同一个色相，更浓更亮，印在画面上才不发灰。",
    "verified": "author",
-   "hash": "f8ee6c336243"
+   "hash": "69ae3d88ac2b"
+  },
+  "public/_v024/minigames/pass/farm.js#const:KIND@15": {
+   "desc": "仓房里货品类别 `crop`/`ranch`/`fish` 的中文名。",
+   "verified": "author",
+   "hash": "46c40b2a5470"
+  },
+  "app/farm-engine.js#const:{ CONFIG: C, FRIEND_RULES: FRIENDS, PRODUCTS, CROPS, ANIMALS, SPECIES, DISHES, …@15": {
+   "desc": "从 `catalog` 解构出各张表，其中 `CONFIG` 简写为 `C`、`FRIEND_RULES` 简写为 `FRIENDS`。",
+   "verified": "author",
+   "hash": "ea5d31569f52"
+  },
+  "tools/code-style.mjs#const:MAX_WIDTH@15": {
+   "desc": "单行字符数上限，160。",
+   "verified": "author",
+   "hash": "d493e6410342"
   },
   "public/_v024/minigames/pass/farm/js/ui-ranch.js#fn:expandButton@14": {
    "desc": "画扩栏或扩塘按钮，写明价钱；等级不够或到上限时禁用。",
    "verified": "author",
    "hash": "8645bd7683ce"
   },
-  "test/code-style.test.mjs#stmt:test('单文件不超过 400 行，没有压缩排版')@13": {
-   "desc": "对整个仓库调用 `report`；有问题就抛错，并把 `error.stack` 换成说明文字，失败时只输出原因、不带调用栈。",
+  "app/farm.js#fn:labelOf@14": {
+   "desc": "用玩家编号后四位生成显示名 `PASS-XXXX`。",
    "verified": "author",
-   "hash": "cd4352b4dd41"
+   "hash": "f8ee6c336243"
   },
-  "app/farm.js#const:{ FRIEND_RULES: FRIENDS }@13": {
-   "desc": "从数值表取好友规则 `FRIEND_RULES`，这里用到收件箱上限。",
+  "public/_v024/minigames/pass/farm.js#const:FEATURE@14": {
+   "desc": "有等级的三个页签的映射：`[catalog.LEVELS 的分组名, data.farm 里的经验字段, 显示名]`。",
    "verified": "author",
-   "hash": "2ceeb30b49ad"
+   "hash": "8e20c152e590"
   },
-  "public/_v024/minigames/pass/farm.js#const:SEED_KEY@13": {
-   "desc": "localStorage 里记住当前所选种子的键名 `ark-farm-seed`（不区分账号）。",
+  "app/farm.js#const:LIST_MAX@14": {
+   "desc": "常量 200：最多关注的农庄数，也是 `socialOf` 里“关注我但未回关”列表的查询上限。",
    "verified": "author",
-   "hash": "127368a7f2e1"
+   "hash": "b45e597d0ab6"
   },
-  "test/farm.test.mjs#const:{ ACTIONS, advance, catalog, createFarm, normalizeFarm }@13": {
-   "desc": "从农庄引擎取出被测的动作表、推进函数、数值表和存档函数。",
+  "tools/code-style.mjs#const:MAX_LINES@14": {
+   "desc": "单文件总行数上限，400，空行也算。",
    "verified": "author",
-   "hash": "083d5ff9ccd5"
-  },
-  "test/farm.test.mjs#const:{ ACTIONS, advance, allowance, catalog, createFarm, normalizeFarm }@13": {
-   "desc": "设好数据库环境变量后动态导入农庄引擎的函数和数值表。",
-   "verified": "author",
-   "hash": "91d1223f8ef2"
-  },
-  "public/_v024/minigames/pass/card-viewer.js#const:BASE_TILT@13": {
-   "desc": "三种模式下卡片的基准倾角（单位度）`{x, y, z}`：`front` 为 6/-14/-1.2，`back` 为 5/-14/-1.2，`holo` 为 7/-27/-2。`applyMode` 在 `resetTilt` 为真时把局部变量 `tilt` 复位成对应值，作为下一次拖拽计算的起点；与 `card-viewer.css` 中 `.viewer[data-mode] .rig` 的默认姿态大致对应。",
-   "verified": "ok",
-   "hash": "4097961375be"
-  },
-  "public/_v024/minigames/pass/pass-model.js#fn:ease@13": {
-   "desc": "导出的平滑缓动：先限制在 0 到 1，再按两端平缓的曲线映射。",
-   "verified": "author",
-   "hash": "619123a757fe"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-overview.js#fn:farmSummary@13": {
-   "desc": "统计可收、待照料、生长中和空着的田，生成概况文字。",
-   "verified": "author",
-   "hash": "77bf9ecccc27"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-farm.js#fn:growText@13": {
-   "desc": "把成长时间写成「几分钟」或「几秒」。",
-   "verified": "author",
-   "hash": "8e1358760870"
+   "hash": "c20b4cd6b101"
   },
   "public/_v024/minigames/pass/card-viewer.js#stmt:window.requestIdleCallback || ((run) => setTimeout(run, 150…(fn)@13": {
    "desc": "浏览器空闲时（最多等 6 秒，不支持 `requestIdleCallback` 就等 1.5 秒）先调 `loadStage` 把检视舞台和模型代码取回来，点开第一张卡不用再等；取不到就忽略。",
    "verified": "author",
    "hash": "d0eab140fd85"
   },
-  "public/_v024/minigames/pass/farm.js#const:TABS@12": {
-   "desc": "农庄页的六个页签 `[key, 中文名]`：田地、牧场、鱼塘、客栈、仓房、好友，顺序即显示顺序。",
+  "public/_v024/minigames/pass/farm/js/ui-farm.js#fn:growText@13": {
+   "desc": "把成长时间写成「几分钟」或「几秒」。",
    "verified": "author",
-   "hash": "31bde927d08f"
+   "hash": "8e1358760870"
   },
-  "public/_v024/minigames/pass/pass-model.js#fn:clamp@12": {
-   "desc": "导出：把数值限制在 `low` 到 `high` 之间，默认 0 到 1；动画进度、手势、缩放和像素比都用它。",
+  "public/_v024/minigames/pass/farm/js/ui-overview.js#fn:farmSummary@13": {
+   "desc": "统计可收、待照料、生长中和空着的田，生成概况文字。",
    "verified": "author",
-   "hash": "444f5a06b8cc"
+   "hash": "77bf9ecccc27"
   },
-  "public/_v024/minigames/pass/pass-inspect.js#const:RATIO_MIN@12": {
-   "desc": "自动降清晰度时像素比的下限（0.75）。",
+  "public/_v024/minigames/pass/pass-model.js#fn:ease@13": {
+   "desc": "导出的平滑缓动：先限制在 0 到 1，再按两端平缓的曲线映射。",
    "verified": "author",
-   "hash": "0b6ad15c550a"
+   "hash": "619123a757fe"
   },
-  "public/_v024/minigames/pass/farm/js/ui-farm.js#fn:nowSynced@12": {
-   "desc": "取按服务端校准的当前时间。",
+  "public/_v024/minigames/pass/card-viewer.js#const:BASE_TILT@13": {
+   "desc": "三种模式下卡片的基准倾角（单位度）`{x, y, z}`：`front` 为 6/-14/-1.2，`back` 为 5/-14/-1.2，`holo` 为 7/-27/-2。`applyMode` 在 `resetTilt` 为真时把局部变量 `tilt` 复位成对应值，作为下一次拖拽计算的起点；与 `card-viewer.css` 中 `.viewer[data-mode] .rig` 的默认姿态大致对应。",
+   "verified": "ok",
+   "hash": "4097961375be"
+  },
+  "test/farm.test.mjs#const:{ ACTIONS, advance, allowance, catalog, createFarm, normalizeFarm }@13": {
+   "desc": "设好数据库环境变量后动态导入农庄引擎的函数和数值表。",
    "verified": "author",
-   "hash": "21adbcc487e6"
+   "hash": "91d1223f8ef2"
+  },
+  "test/farm.test.mjs#const:{ ACTIONS, advance, catalog, createFarm, normalizeFarm }@13": {
+   "desc": "从农庄引擎取出被测的动作表、推进函数、数值表和存档函数。",
+   "verified": "author",
+   "hash": "083d5ff9ccd5"
+  },
+  "public/_v024/minigames/pass/farm.js#const:SEED_KEY@13": {
+   "desc": "localStorage 里记住当前所选种子的键名 `ark-farm-seed`（不区分账号）。",
+   "verified": "author",
+   "hash": "127368a7f2e1"
+  },
+  "app/farm.js#const:{ FRIEND_RULES: FRIENDS }@13": {
+   "desc": "从数值表取好友规则 `FRIEND_RULES`，这里用到收件箱上限。",
+   "verified": "author",
+   "hash": "2ceeb30b49ad"
+  },
+  "test/code-style.test.mjs#stmt:test('单文件不超过 400 行，没有压缩排版')@13": {
+   "desc": "对整个仓库调用 `report`；有问题就抛错，并把 `error.stack` 换成说明文字，失败时只输出原因、不带调用栈。",
+   "verified": "author",
+   "hash": "cd4352b4dd41"
   },
   "public/_v024/minigames/pass/farm/css/overview.css#section:v41：天时与经营加成速览（填平 6 任务撑高后的左栏高度） · 第1部分@12": {
    "desc": "天时与加成卡、四时农庄图、图上标题和三个地点标记。",
    "verified": "author",
    "hash": "31ac6f3c4b7d"
   },
-  "test/code-style.test.mjs#fn:js@11": {
-   "desc": "把行数组拼成 `a.js` 的内容，交给 `measure` 得到度量结果。",
+  "public/_v024/minigames/pass/farm/js/ui-farm.js#fn:nowSynced@12": {
+   "desc": "取按服务端校准的当前时间。",
    "verified": "author",
-   "hash": "42ed3fc29a6c"
+   "hash": "21adbcc487e6"
   },
-  "public/_v024/minigames/pass/card-viewer.js#const:STAGE_NAME@11": {
-   "desc": "卡的阶段编号到中文名的映射（1 精英一，2 和 6 星卡的 3、4 都是精英二），`factsOf` 用它填「阶段」。",
+  "public/_v024/minigames/pass/pass-inspect.js#const:RATIO_MIN@12": {
+   "desc": "自动降清晰度时像素比的下限（0.75）。",
    "verified": "author",
-   "hash": "7c8c8c8a7afe"
+   "hash": "0b6ad15c550a"
   },
-  "public/_v024/minigames/pass/farm.js#const:COLUMNS@11": {
-   "desc": "田地每行 3 块，用来由田块序号算 `--col`、`--row` 和总行数。",
+  "public/_v024/minigames/pass/pass-model.js#fn:clamp@12": {
+   "desc": "导出：把数值限制在 `low` 到 `high` 之间，默认 0 到 1；动画进度、手势、缩放和像素比都用它。",
    "verified": "author",
-   "hash": "6e7213e94b30"
+   "hash": "444f5a06b8cc"
   },
-  "public/_v024/minigames/pass/farm/js/ui-process.js#fn:tagText@11": {
-   "desc": "把优质、精良、普通的份数写成一行文字。",
+  "public/_v024/minigames/pass/farm.js#const:TABS@12": {
+   "desc": "农庄页的六个页签 `[key, 中文名]`：田地、牧场、鱼塘、客栈、仓房、好友，顺序即显示顺序。",
    "verified": "author",
-   "hash": "f38831331836"
+   "hash": "31bde927d08f"
   },
   "public/_v024/minigames/pass/farm/js/ui-modals.js#fn:qualityLine@11": {
    "desc": "写出一种货品里精良、优质、变异各有多少，都没有就写「全部普通」。",
    "verified": "author",
    "hash": "1cae24b5fc3f"
   },
-  "test/code-style.test.mjs#fn:normal@10": {
-   "desc": "造一份排版正常的假代码：共 `total` 行，每 10 行里 9 行语句、1 行空行，返回行数组。",
+  "public/_v024/minigames/pass/farm/js/ui-process.js#fn:tagText@11": {
+   "desc": "把优质、精良、普通的份数写成一行文字。",
    "verified": "author",
-   "hash": "7f158d60c5f7"
+   "hash": "f38831331836"
   },
-  "public/_v024/minigames/pass/reveal.js#cb:signal.addEventListener('abort') callback@10": {
-   "desc": "中止时清掉定时器并立刻结束等待。",
+  "public/_v024/minigames/pass/farm.js#const:COLUMNS@11": {
+   "desc": "田地每行 3 块，用来由田块序号算 `--col`、`--row` 和总行数。",
    "verified": "author",
-   "hash": "f82d7c97f3b1"
+   "hash": "6e7213e94b30"
+  },
+  "public/_v024/minigames/pass/card-viewer.js#const:STAGE_NAME@11": {
+   "desc": "卡的阶段编号到中文名的映射（1 精英一，2 和 6 星卡的 3、4 都是精英二），`factsOf` 用它填「阶段」。",
+   "verified": "author",
+   "hash": "7c8c8c8a7afe"
+  },
+  "test/code-style.test.mjs#fn:js@11": {
+   "desc": "把行数组拼成 `a.js` 的内容，交给 `measure` 得到度量结果。",
+   "verified": "author",
+   "hash": "42ed3fc29a6c"
   },
   "public/_v024/minigames/pass/box-art.js#const:BLOCK@10": {
    "desc": "盒面粗黑印刷字的字体列表，全用系统字体。",
    "verified": "author",
    "hash": "d6df77ceb13d"
   },
-  "public/_v024/minigames/pass/pass-inspect.js#const:FRAME@9": {
-   "desc": "检视器待机时的最小帧间隔（约 31 帧每秒），用于省电。",
+  "public/_v024/minigames/pass/reveal.js#cb:signal.addEventListener('abort') callback@10": {
+   "desc": "中止时清掉定时器并立刻结束等待。",
    "verified": "author",
-   "hash": "e92525d9428c"
+   "hash": "f82d7c97f3b1"
   },
-  "public/_v024/minigames/pass/box-art.js#const:SANS@9": {
-   "desc": "画布文字的黑体字体栈，用于卡背上可能超出子集的干员名和编号。",
+  "test/code-style.test.mjs#fn:normal@10": {
+   "desc": "造一份排版正常的假代码：共 `total` 行，每 10 行里 9 行语句、1 行空行，返回行数组。",
    "verified": "author",
-   "hash": "0f4419422be1"
-  },
-  "public/_v024/minigames/pass/farm/js/ui-process.js#fn:nowSynced@9": {
-   "desc": "取按服务端校准的当前时间。",
-   "verified": "author",
-   "hash": "21adbcc487e6"
+   "hash": "7f158d60c5f7"
   },
   "public/_v024/minigames/pass/farm/css/ui-refresh.css#section:── 1. 细金滚动条（覆盖 farm-compact.css 的全局隐藏规则） ──@9": {
    "desc": "给庄务、菜单、选菜、排队、原料、仓库几个清单恢复细金滚动条。",
    "verified": "author",
    "hash": "377d8f5896ed"
   },
-  "public/_v024/minigames/pass/warehouse.js#const:PAGE@8": {
-   "desc": "一次先画 90 摞，滑到底再接着画。",
+  "public/_v024/minigames/pass/farm/js/ui-process.js#fn:nowSynced@9": {
+   "desc": "取按服务端校准的当前时间。",
    "verified": "author",
-   "hash": "07b52bc70bc4"
+   "hash": "21adbcc487e6"
   },
-  "public/_v024/minigames/pass/card-viewer.js#const:MODE_COPY@8": {
-   "desc": "三种检视模式 `front`/`back`/`holo` 的界面文案，每项是 `[顶栏 kicker 文案, 舞台状态角标文案]`（如 `holo` → `['HOLO INSPECTION · 对光检视','HOLO / 对光']`）。`applyMode` 把 `[0]` 写入 `#cvModeLabel`、`[1]` 写入 `#cvStateChip`，初始模板也直接用 `MODE_COPY.front`。",
+  "public/_v024/minigames/pass/box-art.js#const:SANS@9": {
+   "desc": "画布文字的黑体字体栈，用于卡背上可能超出子集的干员名和编号。",
    "verified": "author",
-   "hash": "da23fe4cfeec"
+   "hash": "0f4419422be1"
   },
-  "public/_v024/minigames/pass/reveal.js#fn:wait@8": {
-   "desc": "可中断的等待：到时间或 `signal` 触发中止时都会正常结束，不抛错。",
+  "public/_v024/minigames/pass/pass-inspect.js#const:FRAME@9": {
+   "desc": "检视器待机时的最小帧间隔（约 31 帧每秒），用于省电。",
    "verified": "author",
-   "hash": "4d5530708445"
-  },
-  "public/_v024/minigames/pass/unbox.js#const:LACQUER@8": {
-   "desc": "纸盒材质的漆红色，与 `box-art.js` 里盒面底色一致。",
-   "verified": "author",
-   "hash": "75cc468bc754"
-  },
-  "public/_v024/minigames/pass/box-art.js#const:SERIF@8": {
-   "desc": "画布文字的宋体字体栈，首选标题子集字体 `YYZ Serif`。",
-   "verified": "author",
-   "hash": "3ef0dd7f75ba"
-  },
-  "public/_v024/minigames/pass/card-face.js#const:BARS@8": {
-   "desc": "卡面画布到垫倒影之前的文字栏（一块画布，从文字栏上沿那一行起）的弱引用表。`adornBar` 写入，`passLayers` 从它上面拆出文字栏上的字。",
-   "verified": "author",
-   "hash": "374d9a858f57"
+   "hash": "e92525d9428c"
   },
   "public/_v024/minigames/pass/card-badge.js#const:[PACE, SIZE]@8": {
    "desc": "两颗星的间距，和一颗星的半径。",
    "verified": "author",
    "hash": "78976a2b049d"
   },
-  "public/_v024/minigames/pass/farm-art.js#const:ICONS@7": {
-   "desc": "内联图标的 path 数据：田地的三种问题（杂草、害虫、缺水，键就是服务器给的 `plot.issue` 中文名）、施肥闪电 `fert` 和锁 `lock`。",
+  "public/_v024/minigames/pass/card-face.js#const:BARS@8": {
+   "desc": "卡面画布到垫倒影之前的文字栏（一块画布，从文字栏上沿那一行起）的弱引用表。`adornBar` 写入，`passLayers` 从它上面拆出文字栏上的字。",
    "verified": "author",
-   "hash": "5a11c3a0b728"
+   "hash": "374d9a858f57"
   },
-  "public/_v024/minigames/pass/card-viewer.js#const:STAGE_LABEL@7": {
-   "desc": "精英阶段编号到中文名的映射：`1` → `精英一阶段`，`2` → `精英二阶段`。仅用于卡片正面 `.front-stage` 文案，`card.stage` 不在表里时回退到 `STAGE_LABEL[1]`。",
-   "verified": "ok",
-   "hash": "e8cb2b15f3b6"
-  },
-  "public/_v024/minigames/pass/unbox.js#const:TAU@7": {
-   "desc": "一整圈的弧度。",
+  "public/_v024/minigames/pass/box-art.js#const:SERIF@8": {
+   "desc": "画布文字的宋体字体栈，首选标题子集字体 `YYZ Serif`。",
    "verified": "author",
-   "hash": "db4c152c047a"
+   "hash": "3ef0dd7f75ba"
   },
-  "public/_v024/minigames/pass/box-art.js#const:MIX_TINTS@7": {
-   "desc": "混盒池的八种盒色，按盒号轮换；数组长度也决定盒墙贴图的张数。",
+  "public/_v024/minigames/pass/unbox.js#const:LACQUER@8": {
+   "desc": "纸盒材质的漆红色，与 `box-art.js` 里盒面底色一致。",
    "verified": "author",
-   "hash": "1c19913d768a"
+   "hash": "75cc468bc754"
   },
-  "app/showcase.js#const:TIER_RANK@7": {
-   "desc": "稀有度到排序权重的映射（`common` 0、`rare` 1、`epic` 2、`legendary` 3）。`bestInstance` 的比较函数用它在磨损相同时让稀有度更高的实例排在前面。",
-   "verified": "ok",
-   "hash": "b32cbdd7ff90"
-  },
-  "public/_v024/minigames/pass/card-badge.js#const:BADGE@7": {
-   "desc": "新画的品质标在卡面上的位置和大小 `[左, 上, 宽, 高]`，比印的大一圈。",
+  "public/_v024/minigames/pass/reveal.js#fn:wait@8": {
+   "desc": "可中断的等待：到时间或 `signal` 触发中止时都会正常结束，不抛错。",
    "verified": "author",
-   "hash": "b94ca9f8b793"
+   "hash": "4d5530708445"
+  },
+  "public/_v024/minigames/pass/card-viewer.js#const:MODE_COPY@8": {
+   "desc": "三种检视模式 `front`/`back`/`holo` 的界面文案，每项是 `[顶栏 kicker 文案, 舞台状态角标文案]`（如 `holo` → `['HOLO INSPECTION · 对光检视','HOLO / 对光']`）。`applyMode` 把 `[0]` 写入 `#cvModeLabel`、`[1]` 写入 `#cvStateChip`，初始模板也直接用 `MODE_COPY.front`。",
+   "verified": "author",
+   "hash": "da23fe4cfeec"
+  },
+  "public/_v024/minigames/pass/warehouse.js#const:PAGE@8": {
+   "desc": "一次先画 90 摞，滑到底再接着画。",
+   "verified": "author",
+   "hash": "07b52bc70bc4"
   },
   "public/_v024/minigames/pass/card-badge.js#const:[RIGHT, TOP, HIGH]@7": {
    "desc": "品质标的位置：右边对齐到哪里、离卡顶多远、多高（卡面 700×1400）；宽度随星星的颗数变。",
    "verified": "author",
    "hash": "9a847266fa68"
   },
+  "public/_v024/minigames/pass/card-badge.js#const:BADGE@7": {
+   "desc": "新画的品质标在卡面上的位置和大小 `[左, 上, 宽, 高]`，比印的大一圈。",
+   "verified": "author",
+   "hash": "b94ca9f8b793"
+  },
+  "app/showcase.js#const:TIER_RANK@7": {
+   "desc": "稀有度到排序权重的映射（`common` 0、`rare` 1、`epic` 2、`legendary` 3）。`bestInstance` 的比较函数用它在磨损相同时让稀有度更高的实例排在前面。",
+   "verified": "ok",
+   "hash": "b32cbdd7ff90"
+  },
+  "public/_v024/minigames/pass/box-art.js#const:MIX_TINTS@7": {
+   "desc": "混盒池的八种盒色，按盒号轮换；数组长度也决定盒墙贴图的张数。",
+   "verified": "author",
+   "hash": "1c19913d768a"
+  },
+  "public/_v024/minigames/pass/unbox.js#const:TAU@7": {
+   "desc": "一整圈的弧度。",
+   "verified": "author",
+   "hash": "db4c152c047a"
+  },
+  "public/_v024/minigames/pass/card-viewer.js#const:STAGE_LABEL@7": {
+   "desc": "精英阶段编号到中文名的映射：`1` → `精英一阶段`，`2` → `精英二阶段`。仅用于卡片正面 `.front-stage` 文案，`card.stage` 不在表里时回退到 `STAGE_LABEL[1]`。",
+   "verified": "ok",
+   "hash": "e8cb2b15f3b6"
+  },
+  "public/_v024/minigames/pass/farm-art.js#const:ICONS@7": {
+   "desc": "内联图标的 path 数据：田地的三种问题（杂草、害虫、缺水，键就是服务器给的 `plot.issue` 中文名）、施肥闪电 `fert` 和锁 `lock`。",
+   "verified": "author",
+   "hash": "5a11c3a0b728"
+  },
   "public/_v024/minigames/pass/reveal.js#const:HOLD_MS@6": {
    "desc": "翻开前的蓄光时长，毫秒：史诗 420，传说 900，其余不停顿。",
    "verified": "author",
    "hash": "2af9de8f3917"
-  },
-  "public/_v024/minigames/pass/pass-traits.js#const:TIER_COLOR@5": {
-   "desc": "导出：各品质的十六进制颜色，另有棱彩版 6 星的 `prism`（近白）；按 `toneOf` 的结果查，用于盒子漏出的光、通行证背面和检视器的 `--tier`。",
-   "verified": "author",
-   "hash": "e11055a1449d"
-  },
-  "public/_v024/minigames/pass/farm-art.js#fn:art@5": {
-   "desc": "`art(id, className)`：返回农庄图标的 `<img>` 标签字符串（空 `alt`、不可拖动），`className` 默认空。",
-   "verified": "author",
-   "hash": "5c00d454605b"
-  },
-  "public/_v024/minigames/pass/market.js#const:TF_LABEL@5": {
-   "desc": "K 线周期（秒）到按钮文字的映射。",
-   "verified": "author",
-   "hash": "7bb6f0b01289"
-  },
-  "public/_v024/minigames/pass/reveal.js#const:FLIP_MS@5": {
-   "desc": "普通牌翻开后到下一张的间隔，毫秒。",
-   "verified": "author",
-   "hash": "ee8a3cdd87a4"
   },
   "public/_v024/minigames/pass/farm/js/art-creatures.js#stmt:(IIFE)()@5": {
    "desc": "定义动物和鱼的文字徽章，图片缺失时由 art-assets.js 退回使用。",
    "verified": "author",
    "hash": "bbcd5841fb95"
   },
-  "public/_v024/minigames/pass/farm-art.js#fn:artUrl@4": {
-   "desc": "`artUrl(id)`：拼出 `./farm/<id>` 的图片相对路径，扩展名按 `SVG_ART` 决定用 `svg` 还是 `webp`。",
+  "public/_v024/minigames/pass/reveal.js#const:FLIP_MS@5": {
+   "desc": "普通牌翻开后到下一张的间隔，毫秒。",
    "verified": "author",
-   "hash": "2aeb3bd6a5ea"
+   "hash": "ee8a3cdd87a4"
   },
-  "public/_v024/minigames/pass/showcase.js#const:STAGE_LABEL@4": {
-   "desc": "精英阶段编号到中文名的映射（`1` → `精英一阶段`，`2` → `精英二阶段`），与 `card-viewer.js` 中同名常量内容相同但各自独立定义。用于 `.showcase-details` 的第一个标签，`card.stage` 不在表里时回退为 `通行证`。",
-   "verified": "ok",
-   "hash": "e8cb2b15f3b6"
-  },
-  "public/_v024/minigames/pass/reveal.js#const:DEAL_MS@4": {
-   "desc": "每张牌依次发出的间隔，毫秒。",
+  "public/_v024/minigames/pass/market.js#const:TF_LABEL@5": {
+   "desc": "K 线周期（秒）到按钮文字的映射。",
    "verified": "author",
-   "hash": "ca5deafba805"
+   "hash": "7bb6f0b01289"
   },
-  "public/_v024/minigames/pass/box-art.js#const:LACQUER@4": {
-   "desc": "盒身的漆红底色，与 `unbox.js` 里纸盒材质的颜色一致。",
+  "public/_v024/minigames/pass/farm-art.js#fn:art@5": {
+   "desc": "`art(id, className)`：返回农庄图标的 `<img>` 标签字符串（空 `alt`、不可拖动），`className` 默认空。",
    "verified": "author",
-   "hash": "3572d4cc4fd7"
+   "hash": "5c00d454605b"
   },
-  "public/_v024/minigames/pass/pass-letters.js#fn:number@4": {
-   "desc": "把数字写成着色器里的小数，保留五位。",
+  "public/_v024/minigames/pass/pass-traits.js#const:TIER_COLOR@5": {
+   "desc": "导出：各品质的十六进制颜色，另有棱彩版 6 星的 `prism`（近白）；按 `toneOf` 的结果查，用于盒子漏出的光、通行证背面和检视器的 `--tier`。",
    "verified": "author",
-   "hash": "972156b69ba9"
-  },
-  "public/_v024/minigames/pass/farm/js/art-inn.js#stmt:(IIFE)()@4": {
-   "desc": "保存客栈出餐台夜景的 SVG，并挂到 YYZ_ART。",
-   "verified": "author",
-   "hash": "66b7ac96e450"
+   "hash": "e11055a1449d"
   },
   "public/_v024/minigames/pass/farm/js/art-hero.js#stmt:(IIFE)()@4": {
    "desc": "保存总览页夜景农庄图的 SVG，并挂到 YYZ_ART。",
    "verified": "author",
    "hash": "9b4e362bcefd"
   },
-  "public/_v024/minigames/pass/reveal.js#const:MAX_CARDS@3": {
-   "desc": "开卡动画最多展示的张数。",
+  "public/_v024/minigames/pass/farm/js/art-inn.js#stmt:(IIFE)()@4": {
+   "desc": "保存客栈出餐台夜景的 SVG，并挂到 YYZ_ART。",
    "verified": "author",
-   "hash": "c9592f384590"
+   "hash": "66b7ac96e450"
   },
-  "public/_v024/minigames/pass/box-art.js#const:GOLD@3": {
-   "desc": "卡背边框、文字和波纹共用的金色。",
+  "public/_v024/minigames/pass/pass-letters.js#fn:number@4": {
+   "desc": "把数字写成着色器里的小数，保留五位。",
    "verified": "author",
-   "hash": "45a840dc4a8b"
+   "hash": "972156b69ba9"
+  },
+  "public/_v024/minigames/pass/box-art.js#const:LACQUER@4": {
+   "desc": "盒身的漆红底色，与 `unbox.js` 里纸盒材质的颜色一致。",
+   "verified": "author",
+   "hash": "3572d4cc4fd7"
+  },
+  "public/_v024/minigames/pass/reveal.js#const:DEAL_MS@4": {
+   "desc": "每张牌依次发出的间隔，毫秒。",
+   "verified": "author",
+   "hash": "ca5deafba805"
+  },
+  "public/_v024/minigames/pass/showcase.js#const:STAGE_LABEL@4": {
+   "desc": "精英阶段编号到中文名的映射（`1` → `精英一阶段`，`2` → `精英二阶段`），与 `card-viewer.js` 中同名常量内容相同但各自独立定义。用于 `.showcase-details` 的第一个标签，`card.stage` 不在表里时回退为 `通行证`。",
+   "verified": "ok",
+   "hash": "e8cb2b15f3b6"
+  },
+  "public/_v024/minigames/pass/farm-art.js#fn:artUrl@4": {
+   "desc": "`artUrl(id)`：拼出 `./farm/<id>` 的图片相对路径，扩展名按 `SVG_ART` 决定用 `svg` 还是 `webp`。",
+   "verified": "author",
+   "hash": "2aeb3bd6a5ea"
   },
   "public/_v024/minigames/pass/pass-letters.js#const:WORDS_AT@3": {
    "desc": "GLSL 文本：`wordAt`，把卡面上的一点换算成在文字图 `words` 里的位置，整层缩小一点，字错开时碰不到边框。拼在着色器 `main` 前面。",
    "verified": "author",
    "hash": "6bed9fcd66ab"
   },
-  "public/_v024/minigames/pass/farm-art.js#const:SVG_ART@2": {
-   "desc": "列出 `farm/` 目录里用手绘 SVG 的图标 id（四种牲畜、三种鱼、`corn`、`nuomi`、`wool`、`pearl`、`zhenzhulianggao`、`nuomituanzi`、`tangzifanqie`）；不在集合里的按 webp 取图。",
+  "public/_v024/minigames/pass/box-art.js#const:GOLD@3": {
+   "desc": "卡背边框、文字和波纹共用的金色。",
    "verified": "author",
-   "hash": "ee6486f49782"
+   "hash": "45a840dc4a8b"
   },
-  "public/_v024/minigames/pass/reveal.js#const:RANK@2": {
-   "desc": "品质的高低排序，用来挑最好的牌和决定背景光颜色。",
+  "public/_v024/minigames/pass/reveal.js#const:MAX_CARDS@3": {
+   "desc": "开卡动画最多展示的张数。",
    "verified": "author",
-   "hash": "9748f8acf050"
+   "hash": "c9592f384590"
   },
   "public/_v024/minigames/pass/farm/css/light.css#section:base.css@2": {
    "desc": "base.css 的浅色版：颜色变量、页面底色、顶栏、导航、面板、按钮、弹层和进度条。",
    "verified": "author",
    "hash": "bf512f15afb5"
   },
-  "public/_v024/minigames/pass/farm/assets/art/LICENSE-fluent-emoji.txt#file:(整个文件)@1": {
-   "desc": "微软 Fluent Emoji 的 MIT 许可全文，开头写明哪些图改自它：`creatures/` 里的动物和鱼，以及 `ingredients/` 里的玉米、糯米、珍珠、羊毛。",
+  "public/_v024/minigames/pass/reveal.js#const:RANK@2": {
+   "desc": "品质的高低排序，用来挑最好的牌和决定背景光颜色。",
    "verified": "author",
-   "hash": "888325a547b1"
+   "hash": "9748f8acf050"
   },
-  "design/icon/make-face.py#stmt:\"\"\"图标用的人像：从德克萨斯的精二立绘里裁出脸，放大 4 倍再抠掉背景，写成 design/icon/texas.webp。 pip in@1": {
-   "desc": "文件说明：这个脚本从德克萨斯的精二立绘里裁出脸、放大 4 倍、抠掉背景，写成 `design/icon/texas.webp`；列出要装的 Python 包、要下载的两个模型和运行命令。",
+  "public/_v024/minigames/pass/farm-art.js#const:SVG_ART@2": {
+   "desc": "列出 `farm/` 目录里用手绘 SVG 的图标 id（四种牲畜、三种鱼、`corn`、`nuomi`、`wool`、`pearl`、`zhenzhulianggao`、`nuomituanzi`、`tangzifanqie`）；不在集合里的按 webp 取图。",
    "verified": "author",
-   "hash": "25f7de9363ae"
+   "hash": "ee6486f49782"
   },
-  "design/card3d-all/make-people.py#stmt:\"\"\"make-stars.py 用 anime-seg 自动认人物，少数画面会认错：深色的人物没认全，或者整张背景都当成人物。这里按指定的@1": {
-   "desc": "文件头说明：`make-stars.py` 自动认人物会认错少数画面，这个脚本用 SAM 2.1 按指定位置重新抠；写明依赖、模型来源和许可、运行命令，以及它要用和 `make-stars.py` 相同的临时目录、画面编码会留在里面供下次使用。",
+  "android/res/drawable/icon_mono.xml#file:(整个文件)@1": {
+   "desc": "单色图标：带翼通行证的白色剪影，卡心和挂绳孔镂空；安卓 13 起系统按壁纸给它上色。由 `design/icon/make-icon.mjs` 生成。",
    "verified": "author",
-   "hash": "352e7fe32cf1"
+   "hash": "0fe22cb7cb88"
   },
-  "tools/code-style-baseline.json#path:$@1": {
-   "desc": "旧文件的超标记录：键是仓库相对路径，值是该文件允许保留的超标量。由 `tools/code-style.mjs --tighten` 写出，`report` 读取。",
+  "android/res/drawable/splash.xml#file:(整个文件)@1": {
+   "desc": "安卓 11 及以下的启动底图：`ink` 底色（浅色或深色随系统），中间放 200dp 的 `splash_icon`。",
    "verified": "author",
-   "hash": "21a824b61b97"
+   "hash": "c0b0a2111560"
   },
-  "tools/code-style-baseline.json#path:$.*@1": {
-   "desc": "一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。",
+  "android/res/drawable/splash_icon.xml#file:(整个文件)@1": {
+   "desc": "启动图中间的图案：切掉两角的深色底板上放带翼通行证的徽记。由 `design/icon/make-icon.mjs` 生成。",
    "verified": "author",
-   "hash": "21a824b61b97"
+   "hash": "b6c465fd3e3e"
   },
-  "tools/code-style-baseline.json#path:$.*.long@1": {
-   "desc": "允许保留的超过 160 字符的行数。",
+  "public/_v024/minigames/pass/emblem.svg#file:(整个文件)@1": {
+   "desc": "透明底的徽记：带翼的通行证，两侧各三片金属翼，卡心一颗琥珀色晶体。用在入场画面的角标、进游戏的过场和没有名字的头像。由 `design/icon/make-icon.mjs` 生成。",
    "verified": "author",
-   "hash": "0ffbafc2863b"
+   "hash": "60fe09ad88f8"
   },
-  "tools/code-style-baseline.json#path:$.*.lines@1": {
-   "desc": "总行数上限，只有超过 400 行的旧文件才有。",
+  "public/_v024/minigames/pass/farm/css/base.css#section:(文件开头)@1": {
+   "desc": "深色主题的颜色、圆角、字体变量，加页面底色、细网点底纹、标题与焦点框、滚动条和图标的基础样式。",
+   "verified": "author",
+   "hash": "7503e96cc2b3"
+  },
+  "public/_v024/minigames/pass/farm/css/farm-compact.css#section:Phone compaction for the playable farm page (keeps the desktop layout…@1": {
+   "desc": "全页隐藏滚动条，并在 820px 以下把农场页压紧：种子改成横滑一排、田块两列、字号和间距缩小、隐藏农事手记。",
+   "verified": "author",
+   "hash": "dc7d514a6538"
+  },
+  "public/_v024/minigames/pass/farm/css/farm.css#section:(文件开头) · 第1部分@1": {
+   "desc": "农场页两栏布局、田块网格与卡片、作物图和进度条，以及成熟田块的绿色底。",
+   "verified": "author",
+   "hash": "80e4eebbadab"
+  },
+  "public/_v024/minigames/pass/farm/css/friends.css#section:Friends, visits and the farm inbox. · 第1部分@1": {
+   "desc": "农庄加载提示、返回主站箭头、好友页顶部三块卡片、农庄号与输入框、空列表、标题计数和列表外框。",
+   "verified": "author",
+   "hash": "a6732880478b"
+  },
+  "public/_v024/minigames/pass/farm/css/inn.css#section:(文件开头)@1": {
+   "desc": "客栈两栏布局、夜景出餐台、客位（气泡、立绘、耐心条、空位动画）、评级面板和今日菜单的基础样式。",
+   "verified": "author",
+   "hash": "0e0861eec22d"
+  },
+  "public/_v024/minigames/pass/farm/css/light.css#section:由 tools/sync-farm.mjs 照着其他样式生成，不要手改。@1": {
+   "desc": "文件头注释，标明本文件由 sync-farm.mjs 生成，不要手改。",
+   "verified": "author",
+   "hash": "a59e6584de9d"
+  },
+  "public/_v024/minigames/pass/farm/css/overlays.css#section:(文件开头)@1": {
+   "desc": "仓库抽屉里的汇总数字、分类标签、货品行和空状态。",
+   "verified": "author",
+   "hash": "54b76a1bf308"
+  },
+  "public/_v024/minigames/pass/farm/css/overview.css#section:(文件开头)@1": {
+   "desc": "总览页标题头间距和上半部左右两栏的布局。",
+   "verified": "author",
+   "hash": "0a5481b36bbe"
+  },
+  "public/_v024/minigames/pass/farm/css/process.css#section:加工台独立页面样式：黑金墨绿主题，信息层级清晰@1": {
+   "desc": "加工台页的两栏布局、规则条、空闲提示、生产中工单与进度、排队列表、原料行、品质标签，960px 以下改单栏。",
+   "verified": "author",
+   "hash": "2c14411d45d7"
+  },
+  "public/_v024/minigames/pass/farm/css/ranch.css#section:(文件开头)@1": {
+   "desc": "畜栏卡片的底色光晕、悬停和倒计时文字。",
+   "verified": "author",
+   "hash": "b12b6b0fdc30"
+  },
+  "public/_v024/minigames/pass/farm/css/responsive.css#section:(文件开头) · 第1部分@1": {
+   "desc": "1260、1100px 两档收窄顶栏和总览；960px 以下导航改到底部，各页改单栏。",
+   "verified": "author",
+   "hash": "2a38016267dc"
+  },
+  "public/_v024/minigames/pass/farm/css/ui-refresh.css#section:界面收口与清单滑动重构（最后加载，统一覆盖旧面板规则）： * 1) 任务模块 / 今日菜单模块：头部固定 + 清单框内独立滚动 + 底部栏…@1": {
+   "desc": "文件头注释，说明本文件最后加载，用来统一清单滚动、出餐台对齐和面板收口。",
+   "verified": "author",
+   "hash": "b83b43562222"
+  },
+  "public/_v024/minigames/pass/favicon.svg#file:(整个文件)@1": {
+   "desc": "站点图标，画布是 512×512 的 `viewBox`：左上和右下切角的深色底板，中间是带翼的通行证，卡心一颗琥珀色晶体。由 `design/icon/make-icon.mjs` 生成，和安卓图标、`emblem.svg` 是同一份图形。",
+   "verified": "author",
+   "hash": "2968407d73a8"
+  },
+  "public/_v024/minigames/pass/intro.css#section:入场：载入画面、标题画面、账号面板和进游戏时的斜切过场。#entry 的 data-phase 是 load、title 或 auth。 …@1": {
+   "desc": "文件开头：说明三个阶段和设计口径，定义 `.entry` 铺满全屏、纸色、墨色、琥珀色和缓动曲线，深色主题另一套。",
+   "verified": "author",
+   "hash": "a6c3fdbc721a"
+  },
+  "public/_v024/minigames/pass/ui.css#section:界面层：字体、徽记与缘元、导航栏、首页、我的。 在 style.css 与 market.css 之后加载，配色变量定义在 style.c…@1": {
+   "desc": "文件开头：说明加载顺序与配色原则，声明 `YYZ Serif`、`Pass Print`、`Pass Print SC`、`Pass Narrow` 四个本地字体，定义手机导航栏高度变量 `--tab-h`，并指定品牌字和数字用的字体；宋体只用在头像里的字上。",
+   "verified": "author",
+   "hash": "67b2a4862db3"
+  },
+  "public/_v024/minigames/pass/ui.css#section:界面层：字体、品牌印章与缘元、导航栏、首页、我的。 在 style.css 与 market.css 之后加载，配色变量定义在 style…@1": {
+   "desc": "文件开头：说明加载顺序与配色原则，声明 `YYZ Serif`、`Pass Print`、`Pass Print SC`、`Pass Narrow` 四个本地字体，定义手机导航栏高度变量 `--tab-h`，并指定品牌字和数字用的字体；宋体只用在头像里的字上。",
+   "verified": "author",
+   "hash": "b90fad8f11f9"
+  },
+  "design/card3d-all/make-cutout.py#stmt:\"\"\"精一卡面共用一张底图。把人物从成品卡面里抠出来，做成没印字、带透明的立绘；顺便给精一、精二的卡面做缩略图。 3D 检视要把人物和底分开@1": {
+   "desc": "文件头说明：为什么要抠图、怎么抠，抠出来的没有腿脚，随后由 `make-figure.py` 换成官方全身立绘；一般由 `make-cards.py` 调用；依赖、模型来源和许可、运行命令，分份参数和 `--only-new`（用存好的底图，只补缺的）的用法，以及输入输出和换卡面后的步骤。",
+   "verified": "author",
+   "hash": "7ee515d70fff"
+  },
+  "design/card3d-all/make-cards.py#stmt:\"\"\"一条命令做卡：下载模型，按顺序调用 make-cutout.py、make-depth.py、make-people.py、make-@1": {
+   "desc": "文件头说明：安装依赖的命令，三种用法（默认补做缺的、`--add` 登记新干员、`--all` 全部重做），模型的存放位置、续传和校验，以及用 `HF_ENDPOINT` 换镜像。",
+   "verified": "author",
+   "hash": "5b370f22dd29"
+  },
+  "public/_v024/minigames/pass/card-viewer.css#section:通行证检视：深色展台，底色带一点品质色（--tier），信息收在下面的面板里。@1": {
+   "desc": "检视器的外框和舞台：全屏深色展台 `.cv`（背景带一点 `--tier` 的颜色），左右上角的返回与分享圆钮 `.cv-head`，舞台 `.cv-stage`（画布先透明，加上 `live` 后 0.22 秒淡入，盖住垫图），以及背后的大字 `.cv-word`。",
+   "verified": "author",
+   "hash": "e9c0a241c38c"
+  },
+  "design/card3d-all/make-stars.py#stmt:\"\"\"把成品卡面上的品质标换成星星，并从传说卡做出究极卡。 pip install numpy pillow opencv-python-h@1": {
+   "desc": "文件说明：把成品卡面上的品质标换成星星，并从 5 星卡做出红色的 6 星卡；写明依赖、人物识别模型、运行方法、两步各写哪些文件，以及和 `make-cutout.py`、`make-depth.py` 的先后顺序。",
+   "verified": "author",
+   "hash": "3758734f2403"
+  },
+  "public/_v024/minigames/pass/reveal.css#section:开盒动画：外壳、单抽的光晕与闪光、十连 / 百连的盒墙。@1": {
+   "desc": "文件说明注释：开盒动画的外壳、单抽光晕与闪光、盒墙。",
+   "verified": "author",
+   "hash": "596b5d3fef3d"
+  },
+  "public/_v024/minigames/pass/ui.css#section:黑金国风界面层：标题字体、印章与铜钱、导航栏、首页、我的、手机股市。 在 style.css 与 market.css 之后加载，配色变量…@1": {
+   "desc": "文件说明与公共部分：用 `@font-face` 加载标题字体 `YYZ Serif`，定义导航栏高度变量 `--tab-h`（宽屏为 0），把各处标题和品牌名换成宋体，按钮文字不可选中，并给 SVG 图标 `.icon` 定下线条样式。",
+   "verified": "author",
+   "hash": "1327a05a5804"
+  },
+  "public/_v024/minigames/pass/ui.css#section:黑金国风界面层：标题字体、印章与铜钱、导航栏、首页、我的、手机股市、开卡动画。 在 style.css 与 market.css 之后加载…@1": {
+   "desc": "文件说明与公共部分：用 `@font-face` 加载标题字体 `YYZ Serif`，定义导航栏高度变量 `--tab-h`（宽屏为 0），把各处标题和品牌名换成宋体，按钮文字不可选中，并给 SVG 图标 `.icon` 定下线条样式。",
+   "verified": "author",
+   "hash": "91416f5d7364"
+  },
+  "public/_v024/minigames/pass/ui.css#section:界面层：字体、品牌印章与缘元、导航栏、首页、我的、手机股市。 在 style.css 与 market.css 之后加载，配色变量定义在 …@1": {
+   "desc": "界面层的开头：用 `@font-face` 注册四个本地字体（`YYZ Serif` 品牌宋体，`Pass Print`、`Pass Print SC`、`Pass Narrow` 盒面印刷体），定义底部导航高度变量 `--tab-h`，规定品牌字用宋体、余额和统计数字用 `--display`，以及线性图标 `.icon` 的通用描边样式。",
+   "verified": "author",
+   "hash": "4043a88bf88f"
+  },
+  "public/_v024/minigames/pass/showcase.css#section:(文件开头)@1": {
+   "desc": "公开展示页的全部样式：`:root` 深色变量（`--ink`、`--panel`、`--text`、`--muted`、`--faint`、`--gold`、`--line`）与 `body` 径向渐变背景；`.showcase-shell`（最宽 980px）内含品牌栏 `.showcase-brand`、内容区 `.showcase-content`、页脚 `.showcase-footer`，以及 `.showcase-loading`/`.showcase-error` 状态文本。`showcase.js` 渲染的 `.showcase-card` 是两列 grid：左侧 `.showcase-copy`（`.showcase-kicker`、`h1`、`.showcase-details`、`.showcase-owner`、`.showcase-actions` 里的金色 `.showcase-button` 与深色 `.secondary`），右侧 1:2 的卡图框 `.showcase-art-frame`（最宽 235px）。`@media (max-width: 680px)` 下改为单列，卡图 `order:-1` 提到文案上方并缩到 `min(170px, 52vw)`。",
+   "verified": "ok",
+   "hash": "5374d9d00037"
+  },
+  "public/_v024/minigames/pass/market.css#section:模拟股市：涨跌色与布局@1": {
+   "desc": "定义股市页的红涨绿跌与两条均线颜色（深色主题各有一套更亮的值），并用网格安排标的、K 线、下单和持仓四块；另含涨跌、危险、空状态几个文字小类。",
+   "verified": "author",
+   "hash": "55cba48ed5b3"
+  },
+  "public/_v024/minigames/pass/card-viewer.js#const:RARITY_LABEL@1": {
+   "desc": "稀有度键（`common`/`rare`/`epic`/`legendary`）到 `[中文名, 英文大写名]` 的映射，如 `legendary` → `['传说','LEGENDARY']`。`openCardViewer` 用 `[0]` 渲染卡面的 `.front-rarity` 和信息面板的 `.rarity-badge`，用 `[1]` 渲染徽章里的英文小字；键不存在时回退为 `[card.rarity, 大写的 card.rarity]`。",
+   "verified": "ok",
+   "hash": "7ea5f9d0f7ad"
+  },
+  "public/_v024/minigames/pass/card-viewer.css#section:(文件开头)@1": {
+   "desc": "`:host` 定义检视器调色板变量与字体栈（实际只有 `--gold`、`--gold-soft`、`--ink`、`--paper` 被 `var()` 引用，`--navy`、`--panel`、`--holo`、`--blue` 等未使用），并让 Shadow DOM 宿主 `div.card-viewer-host` 以 `position:fixed; inset:0; z-index:99999; background:#05070c` 盖住整页。随后是 `box-sizing` 重置、`button` 继承字体，以及根容器 `.viewer`（`100vw`×`100vh`、`overflow:hidden`、`isolation:isolate`）。`html, body` 规则因样式表挂在 shadow root 内而匹配不到元素，是独立原型页的遗留。",
+   "verified": "ok",
+   "hash": "e2a4820c1795"
+  },
+  "public/_v024/minigames/pass/showcase.css#section:公开展示页（showcase.html），配色与主站深色一致。Pass Print 等字体给立体卡背的印刷字用。@1": {
+   "desc": "公开展示页全部样式：声明 `YYZ Serif` 和三种 Pass 印刷字体、深色配色变量、品牌页眉、展示卡两栏布局、按钮与页脚；宽度≤680px 时改单列、卡图置顶。",
+   "verified": "author",
+   "hash": "9f7d6a6d999b"
+  },
+  "public/_v024/minigames/pass/reveal.css#section:开盒动画：外壳、3D 盒子的光晕与撕条提示、出卡闪光、十连 / 百连的盒墙。@1": {
+   "desc": "文件头注释，说明本文件的范围：开盒动画的外壳、3D 盒子的光晕与撕条提示、出卡闪光、十连和百连的盒墙。",
+   "verified": "author",
+   "hash": "17096e2c8cec"
+  },
+  "public/_v024/minigames/pass/farm.css#section:农庄：田地是等距田块，牧场、鱼塘、客栈是卡片。场景用自己的颜色（--fs-*），面板沿用 style.css 的变量。@1": {
+   "desc": "农庄页基础样式：`.farm-view` 定义场景色变量 `--fs-*`（`.theme-dark` 另给一套）和主栏加 290px 侧栏的两列网格，以及页签 `.fm-tabs`、等级条 `.fm-rank`、通用进度条 `.fm-bar`（长度取 `--done`）和提示文字 `.fm-tip`。",
+   "verified": "author",
+   "hash": "1c20cfc0c339"
+  },
+  "public/_v024/minigames/pass/card-viewer.css#section:通行证检视：全屏深色舞台，底色和开盒界面一致。只有品质色跟着卡走（--tier）。@1": {
+   "desc": "检视器主体样式：`.cv` 全屏深色网格舞台，包括顶栏、3D 画布区（上下渐隐遮罩、加载前的半透明原画 `.cv-poster`）、工具按钮、信息面板、磨损刻度条、提示气泡和无 WebGL 的翻面版 `.cv-flat`；品质色取 `--tier`。宽度≥900px 时改为右侧 360px 信息栏。",
+   "verified": "author",
+   "hash": "218ffbdfff2a"
+  },
+  "data/catalog.json#path:$[].operators[].ultimate@1": {
+   "desc": "可选，值为 `true` 的干员另有一张 6 星卡（stage 3）。目前是 12 位人气较高的 5 星卡干员；增减后要运行 `design/card3d-all/make-stars.py` 生成图片和 `card-assets.json` 记录，并改 `test/account.test.mjs` 里的张数。",
+   "verified": "author",
+   "hash": "8e7fbe5e3d7f"
+  },
+  "design/card3d-all/make-stars.py#stmt:\"\"\"把成品卡面上的品质标换成星星，并从 5 星卡做出两种 6 星卡。 pip install numpy pillow opencv-py@1": {
+   "desc": "文件头说明：依赖、模型来源、运行命令（先跑 `make-people.py`），两件事（换星星；给每名有传说卡的干员做红色 `_3` 和棱彩 `_4`（保留原画场景，白底加彩光）两种 6 星卡），已有的 6 星卡不重做、编号也不变，以及整套换卡面时的先后顺序和要加 1 的 `ART_VERSION`。",
+   "verified": "author",
+   "hash": "01e2b2991dd9"
+  },
+  "design/card3d-all/make-cutout.py#stmt:\"\"\"精一卡面共用一张底图。把人物从成品卡面里抠出来，做成没印字、带透明的立绘；顺便给所有卡面做缩略图。 3D 检视要把人物和底分开才能前后@1": {
+   "desc": "文件说明：精一卡面共用一张底图，把人物从成品卡面里抠成没印字、带透明的立绘，并给所有卡面做缩略图；写明依赖、人物识别模型（anime-seg，Apache-2.0）的下载地址、运行方法和分份参数，以及换卡面后还要重做深度图、把 `ART_VERSION` 加 1。",
+   "verified": "author",
+   "hash": "45ab62f70ed6"
+  },
+  "public/_v024/minigames/pass/farm/zhenzhulianggao.svg#file:(整个文件)@1": {
+   "desc": "手绘图标「珍珠糯米糕」：青色盘子上四块各顶一颗珍珠的小糕，旁边一片叶子。",
+   "verified": "author",
+   "hash": "97129ad9037e"
+  },
+  "public/_v024/minigames/pass/farm/wool.svg#file:(整个文件)@1": {
+   "desc": "手绘图标「羊毛」：缠成团的米白色毛线球。",
+   "verified": "author",
+   "hash": "02040b62ba20"
+  },
+  "public/_v024/minigames/pass/farm/tangzifanqie.svg#file:(整个文件)@1": {
+   "desc": "菜品「糖渍番茄」的图标：瓷碗里几片撒了糖的番茄和一片薄荷叶。",
+   "verified": "author",
+   "hash": "9e60943d940c"
+  },
+  "public/_v024/minigames/pass/farm/sheep.svg#file:(整个文件)@1": {
+   "desc": "手绘图标「湖羊」：一身蓬松白毛、深色脸的绵羊。",
+   "verified": "author",
+   "hash": "c1575f787c3a"
+  },
+  "public/_v024/minigames/pass/farm/perch.svg#file:(整个文件)@1": {
+   "desc": "手绘图标「河鲈」：橄榄绿、带深色竖纹的鱼。",
+   "verified": "author",
+   "hash": "a16291df6686"
+  },
+  "public/_v024/minigames/pass/farm/pearl.svg#file:(整个文件)@1": {
+   "desc": "手绘图标「珍珠」：张开的贝壳里托着一颗珍珠。",
+   "verified": "author",
+   "hash": "93fad5f93d27"
+  },
+  "public/_v024/minigames/pass/farm/nuomituanzi.svg#file:(整个文件)@1": {
+   "desc": "菜品「糯米团子」的图标：木盘和绿叶上三个撒了芝麻的白团子。",
+   "verified": "author",
+   "hash": "54e3406df4cf"
+  },
+  "public/_v024/minigames/pass/farm/nuomi.svg#file:(整个文件)@1": {
+   "desc": "手绘图标「糯米」：盛满米粒的麻布袋，脚边散落几粒。",
+   "verified": "author",
+   "hash": "e566cb57c4f7"
+  },
+  "public/_v024/minigames/pass/farm/koi.svg#file:(整个文件)@1": {
+   "desc": "手绘图标「锦鲤」：白底带橘红花斑和一块黑斑的鱼。",
+   "verified": "author",
+   "hash": "ba4bb31ad1e2"
+  },
+  "public/_v024/minigames/pass/farm/hen.svg#file:(整个文件)@1": {
+   "desc": "手绘图标「芦花鸡」：红冠、橙喙的米白色母鸡。",
+   "verified": "author",
+   "hash": "f18365c50f06"
+  },
+  "public/_v024/minigames/pass/farm/cow.svg#file:(整个文件)@1": {
+   "desc": "手绘图标「奶牛」：黑白花、粉鼻、颈挂铃铛的奶牛。",
+   "verified": "author",
+   "hash": "e46adf55603a"
+  },
+  "public/_v024/minigames/pass/farm/corn.svg#file:(整个文件)@1": {
+   "desc": "手绘图标「玉米」：剥开绿叶露出玉米粒的玉米棒。",
+   "verified": "author",
+   "hash": "dfe7529cacd8"
+  },
+  "public/_v024/minigames/pass/farm/carp.svg#file:(整个文件)@1": {
+   "desc": "手绘图标「青鲤」：青绿色带鳞纹的鱼，头朝左。",
+   "verified": "author",
+   "hash": "2d9f979497eb"
+  },
+  "public/_v024/minigames/pass/farm/bee.svg#file:(整个文件)@1": {
+   "desc": "手绘图标「蜂箱」：分层的草编蜂巢加两只蜜蜂。",
+   "verified": "author",
+   "hash": "64acc0f97518"
+  },
+  "public/_v024/minigames/pass/farm.css#section:农庄：田地是三列菜畦，牧场、鱼塘、客栈是卡片。场景用自己的颜色（--fs-*），面板沿用 style.css 的变量。@1": {
+   "desc": "农庄页的亮暗两套场景配色 `--fs-*`、两栏布局，以及页签、等级状态和 `.fm-tip` 等公用小件。",
+   "verified": "author",
+   "hash": "f28bea193973"
+  },
+  "design/card3d-all/make-stars.py#stmt:\"\"\"把成品卡面上的品质标换成星星，并从 5 星卡做出两种 6 星卡。 一般不用单独跑，make-cards.py 会按顺序调用。 pip@1": {
+   "desc": "文件头说明：一般由 `make-cards.py` 调用；依赖、模型来源、运行命令（先跑 `make-people.py`），两件事（换星星；给每名有传说卡的干员做红色 `_3` 和棱彩 `_4`（保留原画场景，白底加彩光）两种 6 星卡），已有的 6 星卡不重做、编号也不变，以及整套换卡面时的先后顺序和要加 1 的 `ART_VERSION`。",
+   "verified": "author",
+   "hash": "018ec0b9b6d1"
+  },
+  "tools/code-style-baseline.json#path:$.*.crowded@1": {
+   "desc": "允许保留的一行挤了多条语句的行数。",
    "verified": "author",
    "hash": "0ffbafc2863b"
   },
@@ -22036,285 +22286,40 @@
    "verified": "author",
    "hash": "993e53a48df9"
   },
-  "tools/code-style-baseline.json#path:$.*.crowded@1": {
-   "desc": "允许保留的一行挤了多条语句的行数。",
+  "tools/code-style-baseline.json#path:$.*.lines@1": {
+   "desc": "总行数上限，只有超过 400 行的旧文件才有。",
    "verified": "author",
    "hash": "0ffbafc2863b"
   },
-  "design/card3d-all/make-stars.py#stmt:\"\"\"把成品卡面上的品质标换成星星，并从 5 星卡做出两种 6 星卡。 一般不用单独跑，make-cards.py 会按顺序调用。 pip@1": {
-   "desc": "文件头说明：一般由 `make-cards.py` 调用；依赖、模型来源、运行命令（先跑 `make-people.py`），两件事（换星星；给每名有传说卡的干员做红色 `_3` 和棱彩 `_4`（保留原画场景，白底加彩光）两种 6 星卡），已有的 6 星卡不重做、编号也不变，以及整套换卡面时的先后顺序和要加 1 的 `ART_VERSION`。",
+  "tools/code-style-baseline.json#path:$.*.long@1": {
+   "desc": "允许保留的超过 160 字符的行数。",
    "verified": "author",
-   "hash": "018ec0b9b6d1"
+   "hash": "0ffbafc2863b"
   },
-  "public/_v024/minigames/pass/farm.css#section:农庄：田地是三列菜畦，牧场、鱼塘、客栈是卡片。场景用自己的颜色（--fs-*），面板沿用 style.css 的变量。@1": {
-   "desc": "农庄页的亮暗两套场景配色 `--fs-*`、两栏布局，以及页签、等级状态和 `.fm-tip` 等公用小件。",
+  "tools/code-style-baseline.json#path:$.*@1": {
+   "desc": "一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。",
    "verified": "author",
-   "hash": "f28bea193973"
+   "hash": "21a824b61b97"
   },
-  "public/_v024/minigames/pass/farm/bee.svg#file:(整个文件)@1": {
-   "desc": "手绘图标「蜂箱」：分层的草编蜂巢加两只蜜蜂。",
+  "tools/code-style-baseline.json#path:$@1": {
+   "desc": "旧文件的超标记录：键是仓库相对路径，值是该文件允许保留的超标量。由 `tools/code-style.mjs --tighten` 写出，`report` 读取。",
    "verified": "author",
-   "hash": "64acc0f97518"
+   "hash": "21a824b61b97"
   },
-  "public/_v024/minigames/pass/farm/carp.svg#file:(整个文件)@1": {
-   "desc": "手绘图标「青鲤」：青绿色带鳞纹的鱼，头朝左。",
+  "design/card3d-all/make-people.py#stmt:\"\"\"make-stars.py 用 anime-seg 自动认人物，少数画面会认错：深色的人物没认全，或者整张背景都当成人物。这里按指定的@1": {
+   "desc": "文件头说明：`make-stars.py` 自动认人物会认错少数画面，这个脚本用 SAM 2.1 按指定位置重新抠；写明依赖、模型来源和许可、运行命令，以及它要用和 `make-stars.py` 相同的临时目录、画面编码会留在里面供下次使用。",
    "verified": "author",
-   "hash": "2d9f979497eb"
+   "hash": "352e7fe32cf1"
   },
-  "public/_v024/minigames/pass/farm/corn.svg#file:(整个文件)@1": {
-   "desc": "手绘图标「玉米」：剥开绿叶露出玉米粒的玉米棒。",
+  "design/icon/make-face.py#stmt:\"\"\"图标用的人像：从德克萨斯的精二立绘里裁出脸，放大 4 倍再抠掉背景，写成 design/icon/texas.webp。 pip in@1": {
+   "desc": "文件说明：这个脚本从德克萨斯的精二立绘里裁出脸、放大 4 倍、抠掉背景，写成 `design/icon/texas.webp`；列出要装的 Python 包、要下载的两个模型和运行命令。",
    "verified": "author",
-   "hash": "dfe7529cacd8"
+   "hash": "25f7de9363ae"
   },
-  "public/_v024/minigames/pass/farm/cow.svg#file:(整个文件)@1": {
-   "desc": "手绘图标「奶牛」：黑白花、粉鼻、颈挂铃铛的奶牛。",
+  "public/_v024/minigames/pass/farm/assets/art/LICENSE-fluent-emoji.txt#file:(整个文件)@1": {
+   "desc": "微软 Fluent Emoji 的 MIT 许可全文，开头写明哪些图改自它：`creatures/` 里的动物和鱼，以及 `ingredients/` 里的玉米、糯米、珍珠、羊毛。",
    "verified": "author",
-   "hash": "e46adf55603a"
-  },
-  "public/_v024/minigames/pass/farm/hen.svg#file:(整个文件)@1": {
-   "desc": "手绘图标「芦花鸡」：红冠、橙喙的米白色母鸡。",
-   "verified": "author",
-   "hash": "f18365c50f06"
-  },
-  "public/_v024/minigames/pass/farm/koi.svg#file:(整个文件)@1": {
-   "desc": "手绘图标「锦鲤」：白底带橘红花斑和一块黑斑的鱼。",
-   "verified": "author",
-   "hash": "ba4bb31ad1e2"
-  },
-  "public/_v024/minigames/pass/farm/nuomi.svg#file:(整个文件)@1": {
-   "desc": "手绘图标「糯米」：盛满米粒的麻布袋，脚边散落几粒。",
-   "verified": "author",
-   "hash": "e566cb57c4f7"
-  },
-  "public/_v024/minigames/pass/farm/nuomituanzi.svg#file:(整个文件)@1": {
-   "desc": "菜品「糯米团子」的图标：木盘和绿叶上三个撒了芝麻的白团子。",
-   "verified": "author",
-   "hash": "54e3406df4cf"
-  },
-  "public/_v024/minigames/pass/farm/pearl.svg#file:(整个文件)@1": {
-   "desc": "手绘图标「珍珠」：张开的贝壳里托着一颗珍珠。",
-   "verified": "author",
-   "hash": "93fad5f93d27"
-  },
-  "public/_v024/minigames/pass/farm/perch.svg#file:(整个文件)@1": {
-   "desc": "手绘图标「河鲈」：橄榄绿、带深色竖纹的鱼。",
-   "verified": "author",
-   "hash": "a16291df6686"
-  },
-  "public/_v024/minigames/pass/farm/sheep.svg#file:(整个文件)@1": {
-   "desc": "手绘图标「湖羊」：一身蓬松白毛、深色脸的绵羊。",
-   "verified": "author",
-   "hash": "c1575f787c3a"
-  },
-  "public/_v024/minigames/pass/farm/tangzifanqie.svg#file:(整个文件)@1": {
-   "desc": "菜品「糖渍番茄」的图标：瓷碗里几片撒了糖的番茄和一片薄荷叶。",
-   "verified": "author",
-   "hash": "9e60943d940c"
-  },
-  "public/_v024/minigames/pass/farm/wool.svg#file:(整个文件)@1": {
-   "desc": "手绘图标「羊毛」：缠成团的米白色毛线球。",
-   "verified": "author",
-   "hash": "02040b62ba20"
-  },
-  "public/_v024/minigames/pass/farm/zhenzhulianggao.svg#file:(整个文件)@1": {
-   "desc": "手绘图标「珍珠糯米糕」：青色盘子上四块各顶一颗珍珠的小糕，旁边一片叶子。",
-   "verified": "author",
-   "hash": "97129ad9037e"
-  },
-  "design/card3d-all/make-cutout.py#stmt:\"\"\"精一卡面共用一张底图。把人物从成品卡面里抠出来，做成没印字、带透明的立绘；顺便给所有卡面做缩略图。 3D 检视要把人物和底分开才能前后@1": {
-   "desc": "文件说明：精一卡面共用一张底图，把人物从成品卡面里抠成没印字、带透明的立绘，并给所有卡面做缩略图；写明依赖、人物识别模型（anime-seg，Apache-2.0）的下载地址、运行方法和分份参数，以及换卡面后还要重做深度图、把 `ART_VERSION` 加 1。",
-   "verified": "author",
-   "hash": "45ab62f70ed6"
-  },
-  "design/card3d-all/make-stars.py#stmt:\"\"\"把成品卡面上的品质标换成星星，并从 5 星卡做出两种 6 星卡。 pip install numpy pillow opencv-py@1": {
-   "desc": "文件头说明：依赖、模型来源、运行命令（先跑 `make-people.py`），两件事（换星星；给每名有传说卡的干员做红色 `_3` 和棱彩 `_4`（保留原画场景，白底加彩光）两种 6 星卡），已有的 6 星卡不重做、编号也不变，以及整套换卡面时的先后顺序和要加 1 的 `ART_VERSION`。",
-   "verified": "author",
-   "hash": "01e2b2991dd9"
-  },
-  "data/catalog.json#path:$[].operators[].ultimate@1": {
-   "desc": "可选，值为 `true` 的干员另有一张 6 星卡（stage 3）。目前是 12 位人气较高的 5 星卡干员；增减后要运行 `design/card3d-all/make-stars.py` 生成图片和 `card-assets.json` 记录，并改 `test/account.test.mjs` 里的张数。",
-   "verified": "author",
-   "hash": "8e7fbe5e3d7f"
-  },
-  "public/_v024/minigames/pass/card-viewer.css#section:通行证检视：全屏深色舞台，底色和开盒界面一致。只有品质色跟着卡走（--tier）。@1": {
-   "desc": "检视器主体样式：`.cv` 全屏深色网格舞台，包括顶栏、3D 画布区（上下渐隐遮罩、加载前的半透明原画 `.cv-poster`）、工具按钮、信息面板、磨损刻度条、提示气泡和无 WebGL 的翻面版 `.cv-flat`；品质色取 `--tier`。宽度≥900px 时改为右侧 360px 信息栏。",
-   "verified": "author",
-   "hash": "218ffbdfff2a"
-  },
-  "public/_v024/minigames/pass/farm.css#section:农庄：田地是等距田块，牧场、鱼塘、客栈是卡片。场景用自己的颜色（--fs-*），面板沿用 style.css 的变量。@1": {
-   "desc": "农庄页基础样式：`.farm-view` 定义场景色变量 `--fs-*`（`.theme-dark` 另给一套）和主栏加 290px 侧栏的两列网格，以及页签 `.fm-tabs`、等级条 `.fm-rank`、通用进度条 `.fm-bar`（长度取 `--done`）和提示文字 `.fm-tip`。",
-   "verified": "author",
-   "hash": "1c20cfc0c339"
-  },
-  "public/_v024/minigames/pass/reveal.css#section:开盒动画：外壳、3D 盒子的光晕与撕条提示、出卡闪光、十连 / 百连的盒墙。@1": {
-   "desc": "文件头注释，说明本文件的范围：开盒动画的外壳、3D 盒子的光晕与撕条提示、出卡闪光、十连和百连的盒墙。",
-   "verified": "author",
-   "hash": "17096e2c8cec"
-  },
-  "public/_v024/minigames/pass/showcase.css#section:公开展示页（showcase.html），配色与主站深色一致。Pass Print 等字体给立体卡背的印刷字用。@1": {
-   "desc": "公开展示页全部样式：声明 `YYZ Serif` 和三种 Pass 印刷字体、深色配色变量、品牌页眉、展示卡两栏布局、按钮与页脚；宽度≤680px 时改单列、卡图置顶。",
-   "verified": "author",
-   "hash": "9f7d6a6d999b"
-  },
-  "public/_v024/minigames/pass/card-viewer.css#section:(文件开头)@1": {
-   "desc": "`:host` 定义检视器调色板变量与字体栈（实际只有 `--gold`、`--gold-soft`、`--ink`、`--paper` 被 `var()` 引用，`--navy`、`--panel`、`--holo`、`--blue` 等未使用），并让 Shadow DOM 宿主 `div.card-viewer-host` 以 `position:fixed; inset:0; z-index:99999; background:#05070c` 盖住整页。随后是 `box-sizing` 重置、`button` 继承字体，以及根容器 `.viewer`（`100vw`×`100vh`、`overflow:hidden`、`isolation:isolate`）。`html, body` 规则因样式表挂在 shadow root 内而匹配不到元素，是独立原型页的遗留。",
-   "verified": "ok",
-   "hash": "e2a4820c1795"
-  },
-  "public/_v024/minigames/pass/card-viewer.js#const:RARITY_LABEL@1": {
-   "desc": "稀有度键（`common`/`rare`/`epic`/`legendary`）到 `[中文名, 英文大写名]` 的映射，如 `legendary` → `['传说','LEGENDARY']`。`openCardViewer` 用 `[0]` 渲染卡面的 `.front-rarity` 和信息面板的 `.rarity-badge`，用 `[1]` 渲染徽章里的英文小字；键不存在时回退为 `[card.rarity, 大写的 card.rarity]`。",
-   "verified": "ok",
-   "hash": "7ea5f9d0f7ad"
-  },
-  "public/_v024/minigames/pass/market.css#section:模拟股市：涨跌色与布局@1": {
-   "desc": "定义股市页的红涨绿跌与两条均线颜色（深色主题各有一套更亮的值），并用网格安排标的、K 线、下单和持仓四块；另含涨跌、危险、空状态几个文字小类。",
-   "verified": "author",
-   "hash": "55cba48ed5b3"
-  },
-  "public/_v024/minigames/pass/showcase.css#section:(文件开头)@1": {
-   "desc": "公开展示页的全部样式：`:root` 深色变量（`--ink`、`--panel`、`--text`、`--muted`、`--faint`、`--gold`、`--line`）与 `body` 径向渐变背景；`.showcase-shell`（最宽 980px）内含品牌栏 `.showcase-brand`、内容区 `.showcase-content`、页脚 `.showcase-footer`，以及 `.showcase-loading`/`.showcase-error` 状态文本。`showcase.js` 渲染的 `.showcase-card` 是两列 grid：左侧 `.showcase-copy`（`.showcase-kicker`、`h1`、`.showcase-details`、`.showcase-owner`、`.showcase-actions` 里的金色 `.showcase-button` 与深色 `.secondary`），右侧 1:2 的卡图框 `.showcase-art-frame`（最宽 235px）。`@media (max-width: 680px)` 下改为单列，卡图 `order:-1` 提到文案上方并缩到 `min(170px, 52vw)`。",
-   "verified": "ok",
-   "hash": "5374d9d00037"
-  },
-  "public/_v024/minigames/pass/ui.css#section:界面层：字体、品牌印章与缘元、导航栏、首页、我的、手机股市。 在 style.css 与 market.css 之后加载，配色变量定义在 …@1": {
-   "desc": "界面层的开头：用 `@font-face` 注册四个本地字体（`YYZ Serif` 品牌宋体，`Pass Print`、`Pass Print SC`、`Pass Narrow` 盒面印刷体），定义底部导航高度变量 `--tab-h`，规定品牌字用宋体、余额和统计数字用 `--display`，以及线性图标 `.icon` 的通用描边样式。",
-   "verified": "author",
-   "hash": "4043a88bf88f"
-  },
-  "public/_v024/minigames/pass/ui.css#section:黑金国风界面层：标题字体、印章与铜钱、导航栏、首页、我的、手机股市、开卡动画。 在 style.css 与 market.css 之后加载…@1": {
-   "desc": "文件说明与公共部分：用 `@font-face` 加载标题字体 `YYZ Serif`，定义导航栏高度变量 `--tab-h`（宽屏为 0），把各处标题和品牌名换成宋体，按钮文字不可选中，并给 SVG 图标 `.icon` 定下线条样式。",
-   "verified": "author",
-   "hash": "91416f5d7364"
-  },
-  "public/_v024/minigames/pass/ui.css#section:黑金国风界面层：标题字体、印章与铜钱、导航栏、首页、我的、手机股市。 在 style.css 与 market.css 之后加载，配色变量…@1": {
-   "desc": "文件说明与公共部分：用 `@font-face` 加载标题字体 `YYZ Serif`，定义导航栏高度变量 `--tab-h`（宽屏为 0），把各处标题和品牌名换成宋体，按钮文字不可选中，并给 SVG 图标 `.icon` 定下线条样式。",
-   "verified": "author",
-   "hash": "1327a05a5804"
-  },
-  "public/_v024/minigames/pass/reveal.css#section:开盒动画：外壳、单抽的光晕与闪光、十连 / 百连的盒墙。@1": {
-   "desc": "文件说明注释：开盒动画的外壳、单抽光晕与闪光、盒墙。",
-   "verified": "author",
-   "hash": "596b5d3fef3d"
-  },
-  "design/card3d-all/make-stars.py#stmt:\"\"\"把成品卡面上的品质标换成星星，并从传说卡做出究极卡。 pip install numpy pillow opencv-python-h@1": {
-   "desc": "文件说明：把成品卡面上的品质标换成星星，并从 5 星卡做出红色的 6 星卡；写明依赖、人物识别模型、运行方法、两步各写哪些文件，以及和 `make-cutout.py`、`make-depth.py` 的先后顺序。",
-   "verified": "author",
-   "hash": "3758734f2403"
-  },
-  "public/_v024/minigames/pass/card-viewer.css#section:通行证检视：深色展台，底色带一点品质色（--tier），信息收在下面的面板里。@1": {
-   "desc": "检视器的外框和舞台：全屏深色展台 `.cv`（背景带一点 `--tier` 的颜色），左右上角的返回与分享圆钮 `.cv-head`，舞台 `.cv-stage`（画布先透明，加上 `live` 后 0.22 秒淡入，盖住垫图），以及背后的大字 `.cv-word`。",
-   "verified": "author",
-   "hash": "e9c0a241c38c"
-  },
-  "design/card3d-all/make-cards.py#stmt:\"\"\"一条命令做卡：下载模型，按顺序调用 make-cutout.py、make-depth.py、make-people.py、make-@1": {
-   "desc": "文件头说明：安装依赖的命令，三种用法（默认补做缺的、`--add` 登记新干员、`--all` 全部重做），模型的存放位置、续传和校验，以及用 `HF_ENDPOINT` 换镜像。",
-   "verified": "author",
-   "hash": "5b370f22dd29"
-  },
-  "design/card3d-all/make-cutout.py#stmt:\"\"\"精一卡面共用一张底图。把人物从成品卡面里抠出来，做成没印字、带透明的立绘；顺便给精一、精二的卡面做缩略图。 3D 检视要把人物和底分开@1": {
-   "desc": "文件头说明：为什么要抠图、怎么抠，抠出来的没有腿脚，随后由 `make-figure.py` 换成官方全身立绘；一般由 `make-cards.py` 调用；依赖、模型来源和许可、运行命令，分份参数和 `--only-new`（用存好的底图，只补缺的）的用法，以及输入输出和换卡面后的步骤。",
-   "verified": "author",
-   "hash": "7ee515d70fff"
-  },
-  "public/_v024/minigames/pass/ui.css#section:界面层：字体、品牌印章与缘元、导航栏、首页、我的。 在 style.css 与 market.css 之后加载，配色变量定义在 style…@1": {
-   "desc": "文件开头：说明加载顺序与配色原则，声明 `YYZ Serif`、`Pass Print`、`Pass Print SC`、`Pass Narrow` 四个本地字体，定义手机导航栏高度变量 `--tab-h`，并指定品牌字和数字用的字体；宋体只用在头像里的字上。",
-   "verified": "author",
-   "hash": "b90fad8f11f9"
-  },
-  "public/_v024/minigames/pass/ui.css#section:界面层：字体、徽记与缘元、导航栏、首页、我的。 在 style.css 与 market.css 之后加载，配色变量定义在 style.c…@1": {
-   "desc": "文件开头：说明加载顺序与配色原则，声明 `YYZ Serif`、`Pass Print`、`Pass Print SC`、`Pass Narrow` 四个本地字体，定义手机导航栏高度变量 `--tab-h`，并指定品牌字和数字用的字体；宋体只用在头像里的字上。",
-   "verified": "author",
-   "hash": "67b2a4862db3"
-  },
-  "public/_v024/minigames/pass/intro.css#section:入场：载入画面、标题画面、账号面板和进游戏时的斜切过场。#entry 的 data-phase 是 load、title 或 auth。 …@1": {
-   "desc": "文件开头：说明三个阶段和设计口径，定义 `.entry` 铺满全屏、纸色、墨色、琥珀色和缓动曲线，深色主题另一套。",
-   "verified": "author",
-   "hash": "a6c3fdbc721a"
-  },
-  "public/_v024/minigames/pass/favicon.svg#file:(整个文件)@1": {
-   "desc": "站点图标，画布是 512×512 的 `viewBox`：左上和右下切角的深色底板，中间是带翼的通行证，卡心一颗琥珀色晶体。由 `design/icon/make-icon.mjs` 生成，和安卓图标、`emblem.svg` 是同一份图形。",
-   "verified": "author",
-   "hash": "2968407d73a8"
-  },
-  "public/_v024/minigames/pass/farm/css/ui-refresh.css#section:界面收口与清单滑动重构（最后加载，统一覆盖旧面板规则）： * 1) 任务模块 / 今日菜单模块：头部固定 + 清单框内独立滚动 + 底部栏…@1": {
-   "desc": "文件头注释，说明本文件最后加载，用来统一清单滚动、出餐台对齐和面板收口。",
-   "verified": "author",
-   "hash": "b83b43562222"
-  },
-  "public/_v024/minigames/pass/farm/css/responsive.css#section:(文件开头) · 第1部分@1": {
-   "desc": "1260、1100px 两档收窄顶栏和总览；960px 以下导航改到底部，各页改单栏。",
-   "verified": "author",
-   "hash": "2a38016267dc"
-  },
-  "public/_v024/minigames/pass/farm/css/ranch.css#section:(文件开头)@1": {
-   "desc": "畜栏卡片的底色光晕、悬停和倒计时文字。",
-   "verified": "author",
-   "hash": "b12b6b0fdc30"
-  },
-  "public/_v024/minigames/pass/farm/css/process.css#section:加工台独立页面样式：黑金墨绿主题，信息层级清晰@1": {
-   "desc": "加工台页的两栏布局、规则条、空闲提示、生产中工单与进度、排队列表、原料行、品质标签，960px 以下改单栏。",
-   "verified": "author",
-   "hash": "2c14411d45d7"
-  },
-  "public/_v024/minigames/pass/farm/css/overview.css#section:(文件开头)@1": {
-   "desc": "总览页标题头间距和上半部左右两栏的布局。",
-   "verified": "author",
-   "hash": "0a5481b36bbe"
-  },
-  "public/_v024/minigames/pass/farm/css/overlays.css#section:(文件开头)@1": {
-   "desc": "仓库抽屉里的汇总数字、分类标签、货品行和空状态。",
-   "verified": "author",
-   "hash": "54b76a1bf308"
-  },
-  "public/_v024/minigames/pass/farm/css/light.css#section:由 tools/sync-farm.mjs 照着其他样式生成，不要手改。@1": {
-   "desc": "文件头注释，标明本文件由 sync-farm.mjs 生成，不要手改。",
-   "verified": "author",
-   "hash": "a59e6584de9d"
-  },
-  "public/_v024/minigames/pass/farm/css/inn.css#section:(文件开头)@1": {
-   "desc": "客栈两栏布局、夜景出餐台、客位（气泡、立绘、耐心条、空位动画）、评级面板和今日菜单的基础样式。",
-   "verified": "author",
-   "hash": "0e0861eec22d"
-  },
-  "public/_v024/minigames/pass/farm/css/friends.css#section:Friends, visits and the farm inbox. · 第1部分@1": {
-   "desc": "农庄加载提示、返回主站箭头、好友页顶部三块卡片、农庄号与输入框、空列表、标题计数和列表外框。",
-   "verified": "author",
-   "hash": "a6732880478b"
-  },
-  "public/_v024/minigames/pass/farm/css/farm.css#section:(文件开头) · 第1部分@1": {
-   "desc": "农场页两栏布局、田块网格与卡片、作物图和进度条，以及成熟田块的绿色底。",
-   "verified": "author",
-   "hash": "80e4eebbadab"
-  },
-  "public/_v024/minigames/pass/farm/css/farm-compact.css#section:Phone compaction for the playable farm page (keeps the desktop layout…@1": {
-   "desc": "全页隐藏滚动条，并在 820px 以下把农场页压紧：种子改成横滑一排、田块两列、字号和间距缩小、隐藏农事手记。",
-   "verified": "author",
-   "hash": "dc7d514a6538"
-  },
-  "public/_v024/minigames/pass/farm/css/base.css#section:(文件开头)@1": {
-   "desc": "深色主题的颜色、圆角、字体变量，加页面底色、细网点底纹、标题与焦点框、滚动条和图标的基础样式。",
-   "verified": "author",
-   "hash": "7503e96cc2b3"
-  },
-  "public/_v024/minigames/pass/emblem.svg#file:(整个文件)@1": {
-   "desc": "透明底的徽记：带翼的通行证，两侧各三片金属翼，卡心一颗琥珀色晶体。用在入场画面的角标、进游戏的过场和没有名字的头像。由 `design/icon/make-icon.mjs` 生成。",
-   "verified": "author",
-   "hash": "60fe09ad88f8"
-  },
-  "android/res/drawable/splash_icon.xml#file:(整个文件)@1": {
-   "desc": "启动图中间的图案：切掉两角的深色底板上放带翼通行证的徽记。由 `design/icon/make-icon.mjs` 生成。",
-   "verified": "author",
-   "hash": "b6c465fd3e3e"
-  },
-  "android/res/drawable/splash.xml#file:(整个文件)@1": {
-   "desc": "安卓 11 及以下的启动底图：`ink` 底色（浅色或深色随系统），中间放 200dp 的 `splash_icon`。",
-   "verified": "author",
-   "hash": "c0b0a2111560"
-  },
-  "android/res/drawable/icon_mono.xml#file:(整个文件)@1": {
-   "desc": "单色图标：带翼通行证的白色剪影，卡心和挂绳孔镂空；安卓 13 起系统按壁纸给它上色。由 `design/icon/make-icon.mjs` 生成。",
-   "verified": "author",
-   "hash": "0fe22cb7cb88"
+   "hash": "888325a547b1"
   }
  },
  "removedFiles": {
