@@ -1,0 +1,84 @@
+/* 战斗里会动的东西：指向、受击、跳数字、横幅、碎片、引导。都只动位移、缩放、透明度。 */
+
+.ex-layer { position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
+.ex-edge { position: absolute; inset: 0; z-index: 9; border: 6px solid #d8283f; opacity: 0; pointer-events: none; }
+
+.ex-body > canvas:first-child { animation: ex-sway 2.6s ease-in-out infinite alternate; }
+.ex-foe:nth-child(2) .ex-body > canvas:first-child { animation-delay: -.9s; }
+.ex-foe:nth-child(3) .ex-body > canvas:first-child { animation-delay: -1.7s; }
+@keyframes ex-sway { from { transform: translate(-2px, 0); } to { transform: translate(2px, -4px); } }
+.ex-body > .ex-flash { opacity: 0; }
+.ex-body { opacity: 0; transition: opacity .2s; }
+.ex-body.is-ready { opacity: 1; }
+.ex-body.is-gone > canvas:not(.ex-shard) { visibility: hidden; }
+.ex-shard { position: absolute; will-change: transform; }
+.ex-foe.is-dead { pointer-events: none; }
+.ex-foe.is-dead .ex-under, .ex-foe.is-dead .ex-intent { visibility: hidden; }
+.ex-foe.is-dead .ex-figure::before { opacity: 0; transition: opacity .4s; }
+
+/* 选中要打人的牌：能打的敌人脚下亮起一块，瞄准的那位再放大一点 */
+.is-aiming .ex-foe .ex-figure::before { background: #fff; opacity: .8; }
+.ex-foe.is-hot .ex-figure { scale: 1.05; transform-origin: 50% 100%; }
+.ex-foe.is-hot .ex-figure::before { background: #ff4d6a; opacity: 1; }
+.ex-foe.is-hot .ex-under strong { background: #c9243f; }
+
+/* 预计打掉的一段先变白，右边写数字 */
+.ex-guess { position: absolute; right: -4px; bottom: calc(100% + 3px); padding: 0 7px; background: #fff; color: #b4203f; font: 800 17px/24px var(--display); font-style: normal; white-space: nowrap; }
+.ex-guess:empty { display: none; }
+.is-kill .ex-guess { background: #c9243f; color: #fff; }
+.has-guess .ex-hp-now { transform: translateX(calc((var(--after) - 1) * 100%)); }
+.has-guess .ex-hp-lose { background: #fff; transition: none; }
+
+.ex-aim { position: fixed; inset: 0; z-index: 20; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.ex-aim.is-on { opacity: 1; }
+.ex-aim path:first-child { fill: none; stroke: #c9243f; stroke-width: 11; stroke-dasharray: 18 9; }
+.ex-aim path:last-child { fill: #c9243f; }
+.is-dragging { opacity: .96; }
+
+.ex-pop { position: absolute; display: inline-flex; align-items: center; gap: 4px; color: #fff; white-space: nowrap; }
+.ex-pop b { font: 800 40px/1 var(--display); text-shadow: 0 0 1px #17181b, 2px 2px 0 #17181b, -2px 2px 0 #17181b, 2px -2px 0 #17181b, -2px -2px 0 #17181b, 0 3px 0 #17181b; }
+.ex-pop .pl-icon { width: 28px; height: 28px; fill: currentColor; stroke: #17181b; }
+.ex-pop.is-hit { color: #ff5a72; }
+.ex-pop.is-block { color: #8fc6ff; }
+.ex-pop.is-heal { color: #63e0a0; }
+.ex-pop.is-burn { color: #ff9a4a; }
+.ex-pop:is(.is-gain, .is-curse, .is-word) b { padding: 4px 12px; background: #17181b; font-size: 16px; text-shadow: none; }
+.ex-pop.is-gain { color: #ffd27a; }
+.ex-pop.is-curse { color: #ff9db0; }
+.ex-badge { position: absolute; margin: -24px; }
+
+.ex-burst { --tone: #ff3d5c; position: absolute; }
+.ex-burst.is-block { --tone: #5aa9f2; }
+.ex-burst.is-burn { --tone: #ff8a30; }
+.ex-burst i { position: absolute; }
+.ex-burst i:first-child { inset: -58px; background: var(--tone); clip-path: polygon(50% 0, 58% 34%, 88% 12%, 68% 42%, 100% 50%, 68% 60%, 86% 90%, 56% 68%, 48% 100%, 40% 66%, 12% 86%, 32% 56%, 0 46%, 32% 38%, 16% 10%, 43% 33%); }
+.ex-burst i:last-child { inset: -9px -96px; background: #fff; clip-path: polygon(0 50%, 40% 0, 100% 50%, 40% 100%); }
+
+.ex-card.is-flying { position: absolute; z-index: 2; margin: 0; transform-origin: 50% 50%; will-change: transform; }
+
+/* ---------- 横幅 ---------- */
+
+.ex-banner { position: absolute; top: 26%; right: 0; left: 0; height: 172px; color: #fff; }
+.ex-banner > i { position: absolute; inset: 0; background: linear-gradient(100deg, #17181b 0 16%, transparent 16%), linear-gradient(112deg, transparent 40%, rgb(255 255 255 / .22) 54%, transparent 70%), linear-gradient(200deg, #c43a5c, #6b1f3c); clip-path: polygon(0 14%, 100% 0, 100% 86%, 0 100%); }
+.ex-banner img { position: absolute; right: 6%; bottom: 12px; width: auto; height: 118%; clip-path: inset(-20% 0 0 0); }
+.ex-banner span { position: absolute; top: 50%; left: 8%; z-index: 1; display: grid; justify-items: start; gap: 8px; max-width: 62%; translate: 0 -50%; }
+.ex-banner b { font: 800 34px/1.2 "Pass Print SC", var(--display); text-shadow: 0 2px 0 #17181b; }
+.ex-banner em { font-size: 15px; font-style: normal; }
+.ex-banner.is-signature { top: 20%; height: 140px; }
+.ex-banner.is-phase b { font-size: 26px; }
+
+/* ---------- 第一场的引导 ---------- */
+
+.ex-coach { position: fixed; inset: 0; z-index: 80; }
+.ex-coach > i { position: absolute; border-radius: 14px; box-shadow: 0 0 0 200vmax rgb(12 6 9 / .62), 0 0 0 3px #fff; pointer-events: none; }
+.ex-coach > p { position: absolute; left: 50%; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; width: min(320px, calc(100vw - 32px)); padding: 18px; border-radius: 16px; background: var(--panel); box-shadow: var(--shadow); translate: -50% 0; }
+.ex-coach b { grid-column: 1 / -1; font-size: 17px; text-align: center; }
+
+@media (max-width: 760px) {
+  .ex-banner { height: 140px; }
+  .ex-banner b { font-size: 27px; }
+  .ex-banner.is-signature { height: 116px; }
+  .ex-banner.is-phase b { font-size: 20px; }
+  .ex-banner img { right: 0; }
+  .ex-pop b { font-size: 34px; }
+}

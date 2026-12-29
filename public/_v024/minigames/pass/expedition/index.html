@@ -12,6 +12,16 @@
   <link rel="stylesheet" href="../theme.css?v=20261229-85">
   <link rel="stylesheet" href="../play/shell.css?v=20261229-85">
   <link rel="stylesheet" href="../play/parts.css?v=20261229-85">
+  <link rel="stylesheet" href="css/frame.css?v=20261229-85">
+  <link rel="stylesheet" href="css/card.css?v=20261229-85">
+  <link rel="stylesheet" href="css/lobby.css?v=20261229-85">
+  <link rel="stylesheet" href="css/squad.css?v=20261229-85">
+  <link rel="stylesheet" href="css/map.css?v=20261229-85">
+  <link rel="stylesheet" href="css/battle.css?v=20261229-85">
+  <link rel="stylesheet" href="css/battle-fx.css?v=20261229-85">
+  <link rel="stylesheet" href="css/rooms.css?v=20261229-85">
+  <link rel="stylesheet" href="css/library.css?v=20261229-85">
+  <link rel="preload" as="image" href="../media/play/expedition.webp?v=20261229-85">
   <link rel="modulepreload" href="../play/shell.js?v=20261229-85">
   <link rel="modulepreload" href="../play/host.js?v=20261229-85">
   <link rel="modulepreload" href="../play/net.js?v=20261229-85">
@@ -19,6 +29,36 @@
   <link rel="modulepreload" href="../play/icons.js?v=20261229-85">
   <link rel="modulepreload" href="../play/sound.js?v=20261229-85">
   <link rel="modulepreload" href="../foley-synth.js?v=20261229-85">
+  <link rel="modulepreload" href="../avatar.js?v=20261229-85">
+  <link rel="modulepreload" href="../tile-window.js?v=20261229-85">
+  <link rel="modulepreload" href="js/app.js?v=20261229-85">
+  <link rel="modulepreload" href="js/art.js?v=20261229-85">
+  <link rel="modulepreload" href="js/battle.js?v=20261229-85">
+  <link rel="modulepreload" href="js/board.js?v=20261229-85">
+  <link rel="modulepreload" href="js/card.js?v=20261229-85">
+  <link rel="modulepreload" href="js/coach.js?v=20261229-85">
+  <link rel="modulepreload" href="js/echo.js?v=20261229-85">
+  <link rel="modulepreload" href="js/foe.js?v=20261229-85">
+  <link rel="modulepreload" href="js/fx.js?v=20261229-85">
+  <link rel="modulepreload" href="js/hand.js?v=20261229-85">
+  <link rel="modulepreload" href="js/hud.js?v=20261229-85">
+  <link rel="modulepreload" href="js/icons.js?v=20261229-85">
+  <link rel="modulepreload" href="js/library.js?v=20261229-85">
+  <link rel="modulepreload" href="js/lobby.js?v=20261229-85">
+  <link rel="modulepreload" href="js/map.js?v=20261229-85">
+  <link rel="modulepreload" href="js/offer.js?v=20261229-85">
+  <link rel="modulepreload" href="js/player.js?v=20261229-85">
+  <link rel="modulepreload" href="js/relic-icons.js?v=20261229-85">
+  <link rel="modulepreload" href="js/result.js?v=20261229-85">
+  <link rel="modulepreload" href="js/rooms.js?v=20261229-85">
+  <link rel="modulepreload" href="js/roster.js?v=20261229-85">
+  <link rel="modulepreload" href="js/rules.js?v=20261229-85">
+  <link rel="modulepreload" href="js/scenes.js?v=20261229-85">
+  <link rel="modulepreload" href="js/squad.js?v=20261229-85">
+  <link rel="modulepreload" href="js/store.js?v=20261229-85">
+  <link rel="modulepreload" href="js/tip.js?v=20261229-85">
+  <link rel="modulepreload" href="js/views.js?v=20261229-85">
+  <link rel="modulepreload" href="js/words.js?v=20261229-85">
 </head>
 <body>
   <header class="pl-top">
@@ -29,17 +69,30 @@
     </a>
     <div class="pl-top-right">
       <span class="pl-coins" title="缘元"><i class="coin-mark" aria-hidden="true"></i><b data-balance>0</b></span>
+      <button class="pl-top-btn" type="button" id="rules" aria-label="规则"></button>
       <button class="pl-top-btn" type="button" data-sound aria-label="声音"></button>
     </div>
   </header>
+
+  <header class="ex-hud" id="hud" hidden></header>
 
   <main class="pl-stage" id="stage" tabindex="-1">
     <div class="pl-skel is-poster"></div>
     <div class="pl-skel is-block"></div>
     <div class="pl-skel is-block"></div>
   </main>
+  <section class="ex-battle" id="battle" aria-label="战斗" hidden></section>
+  <footer class="ex-go" id="go" hidden></footer>
+  <div class="ex-layer" id="layer"></div>
+
+  <nav class="pl-tabs" id="tabs" aria-label="远征">
+    <i aria-hidden="true"></i>
+    <button class="pl-tab" type="button" data-tab="lobby"><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg><span>远征</span></button>
+    <button class="pl-tab" type="button" data-tab="codex"><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.500 16.500 4l3 13.500L12 19zM9 5.500 4.500 7.500 9 20l3-1"/></svg><span>图录</span></button>
+    <button class="pl-tab" type="button" data-tab="rank"><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M7.500 20v-7h9v7M10 13V8.500h4V13M12 5.500V4"/></svg><span>榜单</span></button>
+  </nav>
 
   <noscript>请启用 JavaScript 以进入游戏。</noscript>
-  <script type="module" src="../play/shell.js?v=20261229-85"></script>
+  <script type="module" src="js/app.js?v=20261229-85"></script>
 </body>
 </html>

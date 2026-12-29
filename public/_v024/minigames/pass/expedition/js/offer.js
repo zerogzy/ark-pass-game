@@ -1,0 +1,69 @@
+// 三选一：手机上中间一张大牌，底下几张小的点着换；宽屏直接把大牌摆成一排。战利品和首领的收藏品都用它。
+import { esc, openSheet, sound } from '../../play/shell.js?v=20261229-85';
+import { cardHtml } from './card.js?v=20261229-85';
+import { icon } from './icons.js?v=20261229-85';
+import { game } from './store.js?v=20261229-85';
+import { relicMark } from './views.js?v=20261229-85';
+
+const stage = document.querySelector('#stage');
+const foot = document.querySelector('#go');
+let send = () => undefined;
+let chosen = 0;
+
+const TITLES = { battle: '作战胜利', elite: '强敌退散', boss: '首领倒下' };
+
+function headHtml({ kind, supply, relic }) {
+  return `<header class="ex-loot"><h1>${TITLES[kind]}</h1><div>
+    <span>${icon('supply')}<b>+${supply}</b></span>
+    ${relic ? `<button type="button" data-relic>${relicMark(relic)}<b>${esc(relic.name)}</b></button>` : ''}
+  </div></header>`;
+}
+
+function cardsHtml(cards) {
+  const big = (card, index) => cardHtml(card, { tag: 'button', cls: index === chosen ? 'is-on' : '', attrs: `data-pick="${index}"` });
+  return `<div class="ex-offer" style="--count:${cards.length}">${cards.map(big).join('')}</div>
+    <div class="ex-minis">${cards.map(big).join('')}</div>`;
+}
+
+const relicsHtml = (relics) => `<div class="ex-offer is-relics">${relics.map((relic, index) => (
+  `<button class="${index === chosen ? 'is-on' : ''}" type="button" data-pick="${index}">${relicMark(relic)}<b>${esc(relic.name)}</b><span>${esc(relic.text)}</span></button>`
+)).join('')}</div>`;
+
+/** 换选中的那张，只换高亮，不重画。 */
+function choose(index) {
+  if (index === chosen) return;
+  chosen = index;
+  sound.play('flip');
+  for (const node of stage.querySelectorAll('[data-pick]')) node.classList.toggle('is-on', Number(node.dataset.pick) === index);
+}
+
+const onScreen = () => stage.classList.contains('ex-reward');
+const taking = () => (game.run.reward.cards ? 'card' : 'relic');
+
+stage.addEventListener('click', (event) => {
+  if (!onScreen()) return;
+  const pick = event.target.closest('[data-pick]');
+  if (pick) choose(Number(pick.dataset.pick));
+  else if (event.target.closest('[data-relic]')) {
+    const { relic } = game.run.reward;
+    openSheet({ title: relic.name, body: `<div class="ex-relic-big">${relicMark(relic)}<p>${esc(relic.text)}</p></div>` });
+  }
+});
+foot.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-take]');
+  if (!button || !onScreen()) return;
+  if (button.dataset.take === 'skip') send({ type: `skip_${taking()}` }, 'tap');
+  else send({ type: `take_${taking()}`, index: chosen }, 'draw');
+});
+
+export function showReward(act) {
+  send = act;
+  chosen = 0;
+  const { reward } = game.run;
+  stage.className = 'pl-stage ex-reward is-fresh';
+  stage.scrollTop = 0;
+  stage.innerHTML = headHtml(reward) + (reward.cards ? cardsHtml(reward.cards) : relicsHtml(reward.relics));
+  foot.hidden = false;
+  foot.innerHTML = `<button class="btn" type="button" data-take="skip">不要</button>
+    <button class="btn primary" type="button" data-take="take">${reward.cards ? '拿这张' : '拿这件'}</button>`;
+}
