@@ -1,6 +1,6 @@
 // 印刷着色器里的立体字和立体星星，拼进 pass-print.js。字由 card-words.js 的 typeset 排好，星星由 card-badge.js 画好。
-import { PATCH } from './card-badge.js?v=20261229-85';
-import { FINE, GROUPS, SHEET_HIGH } from './card-words.js?v=20261229-85';
+import { PATCH } from './card-badge.js?v=20261230-86';
+import { FINE, GROUPS, SHEET_HIGH } from './card-words.js?v=20261230-86';
 
 const vec = (...values) => `vec${values.length}(${values.map((value) => value.toFixed(5)).join(', ')})`;
 

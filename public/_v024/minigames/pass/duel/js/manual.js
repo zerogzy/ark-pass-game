@@ -1,7 +1,7 @@
 // 规则：每条配一块小棋盘，循环演一遍。
-import { esc, isStill, openSheet } from '../../play/shell.js?v=20261229-85';
-import { store } from './data.js?v=20261229-85';
-import { backHtml, dressPiece, jobIcon, pieceHtml } from './piece.js?v=20261229-85';
+import { esc, isStill, openSheet } from '../../play/shell.js?v=20261230-86';
+import { store } from './data.js?v=20261230-86';
+import { backHtml, dressPiece, jobIcon, pieceHtml } from './piece.js?v=20261230-86';
 
 const AMIYA = 'char_002_amiya:1';
 const CHEN = 'char_010_chen:1';

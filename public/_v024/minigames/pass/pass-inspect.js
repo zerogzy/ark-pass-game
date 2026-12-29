@@ -1,11 +1,11 @@
 // 检视用的舞台：拖动旋转、点一下翻面、双指或滚轮放大。背景光在 pass-glow.js。
-import { Stage, clamp, ease, makePass } from './pass-model.js?v=20261229-85';
-import { LOW, ROOM } from './pass-traits.js?v=20261229-85';
-import { makeGlow } from './pass-glow.js?v=20261229-85';
-import { borrow } from './pass-pool.js?v=20261229-85';
-import { sharpenFace } from './pass-print.js?v=20261229-85';
-import { quality } from './quality.js?v=20261229-85';
-import { foley } from './foley.js?v=20261229-85';
+import { Stage, clamp, ease, makePass } from './pass-model.js?v=20261230-86';
+import { LOW, ROOM } from './pass-traits.js?v=20261230-86';
+import { makeGlow } from './pass-glow.js?v=20261230-86';
+import { borrow } from './pass-pool.js?v=20261230-86';
+import { sharpenFace } from './pass-print.js?v=20261230-86';
+import { quality } from './quality.js?v=20261230-86';
+import { foley } from './foley.js?v=20261230-86';
 
 const ZOOM_MAX = 3.4;
 /** 两帧隔得比这久算卡，连着卡就把画面降一档清晰度，每个 CSS 像素最低降到 PICTURE_MIN 个点。字不降。 */

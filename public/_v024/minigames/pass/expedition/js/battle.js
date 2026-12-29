@@ -1,17 +1,17 @@
 // 战斗画面的总控：搭出场面、接手牌和点击、把动作发出去、播事件，最后按服务器的局面校准。
-import { esc, pushBack, sound, toast } from '../../play/shell.js?v=20261229-85';
-import { bust } from './art.js?v=20261229-85';
-import { createBoard } from './board.js?v=20261229-85';
-import { cardElement } from './card.js?v=20261229-85';
-import { coach } from './coach.js?v=20261229-85';
-import { barHtml, createFoe, foeLines, statusName } from './foe.js?v=20261229-85';
-import { centerOf, fly, forgetSpots, spotOf, useLayer } from './fx.js?v=20261229-85';
-import { createHand } from './hand.js?v=20261229-85';
-import { icon } from './icons.js?v=20261229-85';
-import { createPlayer } from './player.js?v=20261229-85';
-import { act, game, getGuide, isStale, report } from './store.js?v=20261229-85';
-import { closeTip, showTip } from './tip.js?v=20261229-85';
-import { showCards } from './views.js?v=20261229-85';
+import { esc, pushBack, sound, toast } from '../../play/shell.js?v=20261230-86';
+import { bust } from './art.js?v=20261230-86';
+import { createBoard } from './board.js?v=20261230-86';
+import { cardElement } from './card.js?v=20261230-86';
+import { coach } from './coach.js?v=20261230-86';
+import { barHtml, createFoe, foeLines, statusName } from './foe.js?v=20261230-86';
+import { centerOf, fly, forgetSpots, spotOf, useLayer } from './fx.js?v=20261230-86';
+import { createHand } from './hand.js?v=20261230-86';
+import { icon } from './icons.js?v=20261230-86';
+import { createPlayer } from './player.js?v=20261230-86';
+import { act, game, getGuide, isStale, report } from './store.js?v=20261230-86';
+import { closeTip, showTip } from './tip.js?v=20261230-86';
+import { showCards } from './views.js?v=20261230-86';
 
 const root = document.querySelector('#battle');
 const pileHtml = (name, label) => `<button class="ex-pile" type="button" data-pile="${name}" aria-label="${label}">${icon(name)}<b>0</b></button>`;

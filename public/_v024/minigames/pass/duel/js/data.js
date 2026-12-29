@@ -1,7 +1,7 @@
 // 对弈的数据：牌表、干员资料、大厅内容。各页都从 store 里取，取数据和刷新也在这里。
-import { api, setBalance } from '../../play/shell.js?v=20261229-85';
+import { api, setBalance } from '../../play/shell.js?v=20261230-86';
 
-const V = 'v=20261229-85';
+const V = 'v=20261230-86';
 export const JOBS = {
   pioneer: '先锋', warrior: '近卫', tank: '重装', sniper: '狙击', caster: '术师', medic: '医疗', support: '辅助', special: '特种',
 };

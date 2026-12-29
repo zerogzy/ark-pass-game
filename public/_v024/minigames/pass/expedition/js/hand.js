@@ -1,7 +1,7 @@
 // 手牌：扇形排在底下。按住左右滑可以挨张看，抬起放大；往上拖打出，要选目标的牵一条线到敌人身上。
-import { sound } from '../../play/shell.js?v=20261229-85';
-import { cardElement, cardFace } from './card.js?v=20261229-85';
-import { centerOf, fly, move } from './fx.js?v=20261229-85';
+import { sound } from '../../play/shell.js?v=20261230-86';
+import { cardElement, cardFace } from './card.js?v=20261230-86';
+import { centerOf, fly, move } from './fx.js?v=20261230-86';
 
 /** 往上拖过这么多像素才算要打出去。 */
 const LIFT = 34;

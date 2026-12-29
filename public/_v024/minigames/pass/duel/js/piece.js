@@ -1,5 +1,5 @@
 // 一张牌的样子：半身像铺满，四边的点数，职业和星级。手牌、棋子、牌组里都用它，大小由外面的格子定，字号跟着格子走。
-import { JOBS, bust, info } from './data.js?v=20261229-85';
+import { JOBS, bust, info } from './data.js?v=20261230-86';
 
 const JOB_PATHS = {
   pioneer: 'M6 12.500 12 6.500l6 6M6 18.500l6-6 6 6',

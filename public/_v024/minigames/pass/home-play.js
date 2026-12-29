@@ -19,7 +19,7 @@ export function createPlayCards({ root, api, esc }) {
   root.innerHTML = CARDS.map(({ view, title, line, print }) => `
     <button class="play-card is-${view}" type="button" data-home-view="${view}">
       <span class="play-card-print" aria-hidden="true">${print}</span>
-      <span class="play-card-cast"><img src="./media/play/${view}.webp?v=20261229-85" alt="" decoding="async" draggable="false"></span>
+      <span class="play-card-cast"><img src="./media/play/${view}.webp?v=20261230-86" alt="" decoding="async" draggable="false"></span>
       <strong>${title}</strong>
       <span class="play-card-line">${esc(line)}</span>
     </button>`).join('');

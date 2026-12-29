@@ -1,10 +1,10 @@
 // 按先后播放服务器给的事件。数值以事件里写的为准，播完由 battle.js 用最新局面校准。
-import { sound, toast } from '../../play/shell.js?v=20261229-85';
-import { bust } from './art.js?v=20261229-85';
-import { banner, move, pop, shake, span, spotOf } from './fx.js?v=20261229-85';
-import { icon } from './icons.js?v=20261229-85';
-import { relicIcon } from './relic-icons.js?v=20261229-85';
-import { statusName } from './foe.js?v=20261229-85';
+import { sound, toast } from '../../play/shell.js?v=20261230-86';
+import { bust } from './art.js?v=20261230-86';
+import { banner, move, pop, shake, span, spotOf } from './fx.js?v=20261230-86';
+import { icon } from './icons.js?v=20261230-86';
+import { relicIcon } from './relic-icons.js?v=20261230-86';
+import { statusName } from './foe.js?v=20261230-86';
 
 const GOOD = ['strength', 'regen', 'thorns'];
 

@@ -1,9 +1,9 @@
 // 结算：大字海报说走到了哪里，得分一条条滚出来，最后是缘元和解锁。
-import { isStill, rollNumber, sound } from '../../play/shell.js?v=20261229-85';
-import { bust } from './art.js?v=20261229-85';
-import { icon } from './icons.js?v=20261229-85';
-import { ACT_NAMES } from './map.js?v=20261229-85';
-import { game } from './store.js?v=20261229-85';
+import { isStill, rollNumber, sound } from '../../play/shell.js?v=20261230-86';
+import { bust } from './art.js?v=20261230-86';
+import { icon } from './icons.js?v=20261230-86';
+import { ACT_NAMES } from './map.js?v=20261230-86';
+import { game } from './store.js?v=20261230-86';
 
 const stage = document.querySelector('#stage');
 const foot = document.querySelector('#go');

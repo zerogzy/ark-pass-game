@@ -10,8 +10,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION_NAME = '1.32.0';
-const VERSION_CODE = 38;
+const VERSION_NAME = '1.33.0';
+const VERSION_CODE = 39;
 const MIN_SDK = '26';
 const TARGET_SDK = '35';
 

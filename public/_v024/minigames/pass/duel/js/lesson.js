@@ -1,8 +1,8 @@
 // 第一次进来的引导：一盘摆好的残局，三步下完，学会比大小、同数和同分怎么算。不连服务器，对手的两步是写好的。
-import { openSheet, sound } from '../../play/shell.js?v=20261229-85';
-import { info, remember } from './data.js?v=20261229-85';
-import { openMatch } from './match.js?v=20261229-85';
-import { applyEvent, playOut, winnerOf } from './rules.js?v=20261229-85';
+import { openSheet, sound } from '../../play/shell.js?v=20261230-86';
+import { info, remember } from './data.js?v=20261230-86';
+import { openMatch } from './match.js?v=20261230-86';
+import { applyEvent, playOut, winnerOf } from './rules.js?v=20261230-86';
 
 const MINE = ['char_222_bpipe:1', 'char_179_cgbird:1', 'char_124_kroos:1'];
 const FOES = ['char_103_angel:1', 'char_263_skadi:1', 'char_340_shwaz:1'];

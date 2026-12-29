@@ -1,6 +1,6 @@
 // 能带的干员和上次的队伍；自动编队在这里算。
-import { api } from '../../play/shell.js?v=20261229-85';
-import { game } from './store.js?v=20261229-85';
+import { api } from '../../play/shell.js?v=20261230-86';
+import { game } from './store.js?v=20261230-86';
 
 const KEY = 'ark-expedition-squad';
 export const SIZE = 4;
