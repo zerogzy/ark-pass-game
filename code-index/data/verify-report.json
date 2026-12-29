@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-29T22:07:35.979Z",
- "commit": "58fe5f438667d215f004a52ed436eee2de0b02be",
+ "generatedAt": "2026-12-29T22:35:58.448Z",
+ "commit": "9202723a0e8ff8c0ab4117f5911bac6b4444435e",
  "pass": false,
  "mutationsDetected": true,
  "results": [
@@ -40,9 +40,9 @@
    "numbers": {
     "HEAD文件": 6722,
     "索引": 6722,
-    "与HEAD一致": 6720,
-    "未提交改动": 2,
-    "commit": "58fe5f43"
+    "与HEAD一致": 6722,
+    "未提交改动": 0,
+    "commit": "9202723a"
    },
    "problems": [],
    "problemCount": 0
@@ -68,8 +68,8 @@
    "pass": true,
    "numbers": {
     "文本文件": 331,
-    "总行数": 135030,
-    "非空行": 131543,
+    "总行数": 135040,
+    "非空行": 131553,
     "未覆盖": 0
    },
    "problems": [],
@@ -82,7 +82,7 @@
    "pass": true,
    "numbers": {
     "JS文件(含内联脚本所在HTML)": 218,
-    "函数": 4226,
+    "函数": 4227,
     "类": 5,
     "顶层语句": 3041
    },
@@ -137,7 +137,7 @@
    "pass": true,
    "numbers": {
     "样式表": 34,
-    "规则": 3050,
+    "规则": 3051,
     "at规则": 143
    },
    "problems": [],
@@ -149,7 +149,7 @@
    "method": "不解析，去掉注释和字符串后直接数 \"{\" 的个数，应等于索引中 规则数 + 带块的 at 规则数",
    "pass": true,
    "numbers": {
-    "花括号": 3193
+    "花括号": 3194
    },
    "problems": [],
    "problemCount": 0
@@ -241,88 +241,45 @@
    "method": "读取合并后的 data/semantic.json，逐个核对 describe=true 的单元、全部非图片文件、全部素材分组",
    "pass": false,
    "numbers": {
-    "应描述单元": 5155,
+    "应描述单元": 5157,
     "建索引时经第二方复核": 677,
-    "随改动更新": 3947,
+    "随改动更新": 4471,
     "文件小结": 333,
     "素材目录": 21
    },
    "problems": [
-    "缺少描述：app/expedition/codex.js#const:KINDS@9",
-    "缺少描述：app/expedition/codex.js#fn:mergeSeen@12",
-    "缺少描述：app/expedition/codex.js#fn:noteSeen@17",
-    "缺少描述：app/expedition/codex.js#fn:faceOf@28",
-    "缺少描述：app/expedition/codex.js#fn:enemyBrief@33",
-    "缺少描述：app/expedition/codex.js#fn:codexView@39",
-    "缺少描述：app/expedition/codex.js#fn:fill@41",
-    "缺少描述：app/expedition/store.js#fn:getCodex@227",
-    "缺少描述：app/expedition/store.js#cb:withTransaction(fn) callback@228",
-    "缺少描述：design/play/make-font.py#stmt:\"\"\"裁出残响远征标题用的字体：思源黑体（Noto Sans SC，OFL 许可）取 800 粗细，只留标题会用到的字。 牌名、际遇名、敌人@1",
-    "缺少描述：design/play/make-font.py#assign:ROOT@13",
-    "缺少描述：design/play/make-font.py#assign:SOURCE@14",
-    "缺少描述：design/play/make-font.py#assign:TARGET@15",
-    "缺少描述：design/play/make-font.py#assign:CONTENT@16",
-    "缺少描述：design/play/make-font.py#assign:WEIGHT@17",
-    "缺少描述：design/play/make-font.py#assign:TITLES@18",
-    "缺少描述：design/play/make-font.py#fn:wanted@21",
-    "缺少描述：design/play/make-font.py#fn:main@32",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:战斗里会动的东西：指向、受击、跳数字、横幅、碎片、引导。都只动位移、缩放、透明度。@1",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:选中要打人的牌：能打的敌人脚下亮起一块，瞄准的那位再放大一点@15",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:预计打掉的一段先变白，右边写数字@21",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:白边垫在底下，压在暗红的残影上也看得清@30",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:横幅@57",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:第一场的引导@68",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:战斗画面的布局：敌人占上面，我方一条、费用和牌堆一条，手牌在最底下。动画和特效在 battle-fx.css。@1",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:背景：冷灰底上一块斜切的暗红，和海报同一套@5",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:第二层偏海蓝，第三层偏灰紫@14",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:敌人@27",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:人多时每位矮一些，意图跟着落到头顶@51",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:生命条@60",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:看着小，按得到：把可点的范围往外撑@75",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:我方@85",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:手牌@115",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:叠着时只露出左边一条，只放图标和数字@119",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:矮屏：把地方让给敌人和手牌@147",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/card.css#section:牌面：上面是干员，下面一块纸色印牌名和效果。所有字号跟着牌宽走；窄牌写要点，宽牌写整句。@1",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/card.css#section:数字比牌面写的高或低@78",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/card.css#section:专属牌镶一圈镭射边@90",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/frame.css#section:远征自己的外框：颜色、局内常驻条、底部按钮条、说明气泡、菜单和规则。共用的外框在 ../play/shell.css。@1",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/frame.css#section:标题字，只含远征里会出现的字，由 design/play/make-font.py 裁出@3"
+    "缺少描述：public/_v024/minigames/pass/expedition/js/app.js#let:tab@21",
+    "缺少描述：public/_v024/minigames/pass/expedition/js/foe.js#fn:heal@31",
+    "缺少描述：public/_v024/minigames/pass/expedition/js/hud.js#fn:actions.rules@37",
+    "缺少描述：public/_v024/minigames/pass/expedition/js/hud.js#fn:ACTIONS.deck@55",
+    "缺少描述：public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.energy@69",
+    "缺少描述：public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.heal@135",
+    "缺少描述：public/_v024/minigames/pass/expedition/js/rooms.js#fn:SHOP.card@52",
+    "缺少描述：public/_v024/minigames/pass/expedition/js/roster.js#const:SIZE@6",
+    "缺少描述：public/_v024/minigames/pass/expedition/js/squad.js#cb:(anonymous fn)@153",
+    "缺少文件小结：public/_v024/minigames/pass/expedition/css/library.css",
+    "缺少文件小结：public/_v024/minigames/pass/expedition/css/squad.css",
+    "缺少文件小结：public/_v024/minigames/pass/expedition/js/hud.js",
+    "缺少文件小结：public/_v024/minigames/pass/expedition/js/icons.js",
+    "缺少文件小结：public/_v024/minigames/pass/expedition/js/library.js",
+    "缺少文件小结：public/_v024/minigames/pass/expedition/js/relic-icons.js",
+    "缺少文件小结：public/_v024/minigames/pass/expedition/js/rooms.js",
+    "缺少文件小结：public/_v024/minigames/pass/expedition/js/rules.js",
+    "缺少文件小结：public/_v024/minigames/pass/expedition/js/tip.js"
    ],
-   "problemCount": 571
+   "problemCount": 18
   },
   {
    "id": "I2",
    "title": "说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码",
    "method": "每条说明都存着写下或核对它时那段源码的指纹；这里从磁盘重新读源码算指纹逐条比对，源码变了而说明没有重新核对的都会报出来。同时检查说明里没有写死行号",
-   "pass": false,
+   "pass": true,
    "numbers": {
-    "对得上": 4918,
-    "待核对": 20
+    "对得上": 5493,
+    "待核对": 0
    },
-   "problems": [
-    "app/expedition/index.js#fn:registerExpedition@18：源码已改，说明没有重新核对",
-    "app/expedition/store.js#fn:getState@65：源码已改，说明没有重新核对",
-    "app/expedition/store.js#cb:withTransaction(fn) callback@66：源码已改，说明没有重新核对",
-    "app/expedition/store.js#fn:startRun@106：源码已改，说明没有重新核对",
-    "app/expedition/store.js#cb:withTransaction(fn) callback@109：源码已改，说明没有重新核对",
-    "app/expedition/store.js#fn:settleRun@137：源码已改，说明没有重新核对",
-    "app/expedition/store.js#fn:act@176：源码已改，说明没有重新核对",
-    "app/expedition/store.js#cb:withTransaction(fn) callback@180：源码已改，说明没有重新核对",
-    "design/play/make-font.py#stmt:if __name__ == '__main__': main()@45：与 design/icon/make-title.py#stmt:if __name__ == '__main__': main()@44 内容相同，说明是照搬的",
-    "public/_v024/minigames/pass/expedition/index.html#block:header.pl-top@65：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/expedition/js/store.js#let:guide@13：与 public/_v024/minigames/pass/app.js#let:guide@154 内容相同，说明是照搬的",
-    "public/_v024/minigames/pass/fonts/OFL.txt#file:(整个文件)@1：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/play/shell.js#fn:isStill@14：源码已改，说明没有重新核对",
-    "test/expedition-api.test.mjs#stmt:test('路由都要登录，登录后能用')@224：源码已改，说明没有重新核对",
-    "app/expedition/index.js：源码已改，说明没有重新核对",
-    "app/expedition/store.js：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/expedition/index.html：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/fonts/OFL.txt：源码已改，说明没有重新核对",
-    "test/expedition-api.test.mjs：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/media/play/#assets：源码已改，说明没有重新核对"
-   ],
-   "problemCount": 20
+   "problems": [],
+   "problemCount": 0
   },
   {
    "id": "K",
@@ -383,10 +340,10 @@
    "pass": true,
    "numbers": {
     "文档": 15,
-    "应有锚点": 19204,
-    "实有锚点": 19204,
+    "应有锚点": 19207,
+    "实有锚点": 19207,
     "文件": 6722,
-    "单元": 12461
+    "单元": 12464
    },
    "problems": [],
    "problemCount": 0

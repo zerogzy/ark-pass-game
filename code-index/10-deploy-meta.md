@@ -32,7 +32,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`test/account.test.mjs`](#f-1c8d3be68c) | 277 | 101 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、卡池的分档与概率、大隐藏怎么来、款式概率、磨损分布、特殊款式不自动售卖，以及… |
 | [`test/code-style.test.mjs`](#f-3020246dc4) | 72 | 23 | 代码行数规范的测试：检查整个仓库，并验证检查器能拦住超行数、删空行、并行、超长行和放宽旧账。 |
 | [`test/dev.test.mjs`](#f-74e3acff70) | 105 | 33 | 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面（含两个新玩法页引用的文件）、图片、接口转发、登录状态和越界路径；`npm test` 运… |
-| [`test/expedition-api.test.mjs`](#f-01c3c02bc1) | 244 | 65 | 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、周榜和路由，用临时数据库。 |
+| [`test/expedition-api.test.mjs`](#f-01c3c02bc1) | 244 | 65 | 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、图录、周榜和路由，用临时数据库。 |
 | [`test/expedition-content.test.mjs`](#f-158212eb1e) | 318 | 143 | 远征内容的测试：每张牌、每件收藏品和加成真打一遍，与说明逐项比对，并检查内容数量。 |
 | [`test/expedition-engine.test.mjs`](#f-1a3672fe05) | 380 | 118 | 远征规则的测试：结算顺序、状态、意图、阶段、路线、整局流程、计分和信息不泄漏。 |
 | [`test/expedition-fair.test.mjs`](#f-9186dd5698) | 144 | 44 | 远征的公平性测试：意图数字等于实际伤害，同一回合不能无限打下去。 |
@@ -776,7 +776,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `test/expedition-api.test.mjs` <a id="f-01c3c02bc1"></a>
 
-> ⚠️（代码已改，这段说明待核对）远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、周榜和路由，用临时数据库。
+> 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、图录、周榜和路由，用临时数据库。
 
 - 类型 js · 244 行 · 13,431 字节 · blob `002abda42e` · 解析：acorn (module) · 索引单元 65
 - 引用：[`app/config.js`](02-backend.md#f-ac5176d362)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144)、[`app/expedition/index.js`](02-backend.md#f-dc8fba2760)、[`app/expedition/store.js`](02-backend.md#f-c3196939e1)、[`app/util.js`](02-backend.md#f-232b5e880d)
@@ -839,9 +839,9 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-d6f70ab469"></a>L184 | 回调 | 　↳ `owned[0].cards.some(fn) callback(item)` | （内联小回调） |  |
 | <a id="u-a8b64b8cd3"></a>L187 | 回调 | 　↳ `preview.bonuses.map(fn) callback(item)` | （内联小回调） |  |
 | <a id="u-0826419087"></a>L190 | 回调 | 　↳ `relics.every(fn) callback(relic)` | （内联小回调） |  |
-| <a id="u-d0f08713dc"></a>L194–213 | 语句 | `test('图录：见过的才给内容，打完一局还在，没见过的只有代号')` | （待补） | → [`addPlayer`](#u-e2b090048f) [`begin`](#u-752b0ac3aa) [`count`](#u-14eed0aa11) |
+| <a id="u-d0f08713dc"></a>L194–213 | 语句 | `test('图录：见过的才给内容，打完一局还在，没见过的只有代号')` | 见过的牌、收藏品和敌人才下发内容，一局结束后仍然记得；没见过的只有代号。 | → [`addPlayer`](#u-e2b090048f) [`begin`](#u-752b0ac3aa) [`count`](#u-14eed0aa11) |
 | <a id="u-68ddf446a5"></a>L194–213 | 回调 | ↳ `async test('图录：见过的才给内容，打完一局还在，没见过的只有代号') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-14eed0aa11"></a>L196 | 函数 | 　↳ `count(list)` | （待补） | ← [`test('图录：见过的才给内容，打完一局还在，没见过的只有代号')`](#u-d0f08713dc) |
+| <a id="u-14eed0aa11"></a>L196 | 函数 | 　↳ `count(list)` | 数出见过的有几个。 | ← [`test('图录：见过的才给内容，打完一局还在，没见过的只有代号')`](#u-d0f08713dc) |
 | <a id="u-04e52ae25d"></a>L196 | 回调 | 　　↳ `list.filter(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-dd8517dbac"></a>L199 | 回调 | 　↳ `empty.enemies.every(fn) callback(item)` | （内联小回调） |  |
 | <a id="u-30871fc417"></a>L199 | 回调 | 　↳ `empty.cards.every(fn) callback(item)` | （内联小回调） |  |
@@ -850,7 +850,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-062b9b1182"></a>L206 | 回调 | 　↳ `during.cards.filter((item) => item.seen).every(fn) callback(item)` | （内联小回调） |  |
 | <a id="u-ba9734b024"></a>L215–222 | 语句 | `test('入口上的一句话不超过 11 个字')` | 检查没玩过、进行中和结束后的三种文案。 | → [`addPlayer`](#u-e2b090048f) [`begin`](#u-752b0ac3aa) |
 | <a id="u-d8d19b5aa0"></a>L215–222 | 回调 | ↳ `async test('入口上的一句话不超过 11 个字') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-ddd702e717"></a>L224–244 | 语句 | `test('路由都要登录，登录后能用')` | ⚠️（代码已改，这段说明待核对）未登录全部 401，登录后各接口可用。 | → [`post`](#u-4fb156a1ad) [`addPlayer`](#u-e2b090048f) |
+| <a id="u-ddd702e717"></a>L224–244 | 语句 | `test('路由都要登录，登录后能用')` | 未登录全部 401，登录后各接口可用，包括图录。 | → [`post`](#u-4fb156a1ad) [`addPlayer`](#u-e2b090048f) |
 | <a id="u-a4dc0d0b3b"></a>L224–244 | 回调 | ↳ `async test('路由都要登录，登录后能用') callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-4fb156a1ad"></a>L227 | 函数 | 　↳ `post(name, payload, headers)` | 向测试实例发一个远征请求。 | ← [`test('路由都要登录，登录后能用')`](#u-ddd702e717) |
 

@@ -10,10 +10,10 @@
 |---|---|---|---|
 | [`public/_v024/minigames/pass/coin.svg`](#f-837682bcdb) | 12 | 1 | 缘元图标，圆形方孔的金币，主页和农庄共用。 |
 | [`public/_v024/minigames/pass/duel/index.html`](#f-30b325e992) | 45 | 29 | 九宫对弈的网页，现在是占位：顶栏和骨架，只加载共用外壳 `play/shell.js`。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开；`data-mode… |
-| [`public/_v024/minigames/pass/expedition/index.html`](#f-91ca19ca5f) | 99 | 76 | 残响远征的网页，现在是占位：顶栏和骨架，只加载共用外壳 `play/shell.js`。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开；`data-mode… |
+| [`public/_v024/minigames/pass/expedition/index.html`](#f-91ca19ca5f) | 99 | 76 | 残响远征的网页骨架：顶栏、局内常驻条、主区域、战斗区、底部操作条、特效层和分页条，内容由 `js/app.js` 起头画。平时由主站的 `play-frame.js` 嵌着显示，… |
 | [`public/_v024/minigames/pass/farm/index.html`](#f-9b1cdd7149) | 149 | 66 | 农庄页的骨架：先定明暗主题，再放顶栏、正文、导航和弹层容器，按顺序加载样式、数值、规则引擎和各页脚本。 |
-| [`public/_v024/minigames/pass/fonts/OFL.txt`](#f-15f4e6ff82) | 101 | 1 | 本目录四个字体（Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC）的版权声明与 SIL Open Font License 1.1 授权文… |
-| [`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](#f-67bffa9f37) | 261 | 1 |  |
+| [`public/_v024/minigames/pass/fonts/OFL.txt`](#f-15f4e6ff82) | 101 | 1 | 本目录各字体（Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC）的版权声明与 SIL Open Font License 1.1 授权文本… |
+| [`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](#f-67bffa9f37) | 261 | 1 | 残响远征标题用的字体，思源黑体粗体的子集，由 `design/play/make-font.py` 生成。 |
 | [`public/_v024/minigames/pass/fonts/print-latin.woff2`](#f-2b6f18994a) | 51 | 1 | 盒面与界面数字用的拉丁印刷体：Outfit 的可变字重子集，在 `ui.css` 里叫 `Pass Print`。 |
 | [`public/_v024/minigames/pass/fonts/print-narrow.woff2`](#f-4dd4c61e8b) | 22 | 1 | 盒面与挂绳用的窄体英文：Bebas Neue 的子集，在 `ui.css` 里叫 `Pass Narrow`。 |
 | [`public/_v024/minigames/pass/fonts/print-sc.woff2`](#f-81ecbd5067) | 125 | 1 | 盒面汉字用的黑体：Noto Sans SC 的可变字重子集，在 `ui.css` 里叫 `Pass Print SC`。 |
@@ -81,7 +81,7 @@
 
 ### `public/_v024/minigames/pass/expedition/index.html` <a id="f-91ca19ca5f"></a>
 
-> ⚠️（代码已改，这段说明待核对）残响远征的网页，现在是占位：顶栏和骨架，只加载共用外壳 `play/shell.js`。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开；`data-mode` 决定底色。
+> 残响远征的网页骨架：顶栏、局内常驻条、主区域、战斗区、底部操作条、特效层和分页条，内容由 `js/app.js` 起头画。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开。
 
 - 类型 html · 99 行 · 5,932 字节 · blob `33a53349bd` · 解析：parse5 · 索引单元 76
 - 被引用：[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
@@ -153,14 +153,14 @@
 | <a id="u-12d30d8705"></a>L62 | head | `link[rel=modulepreload] js/words.js?v=20261229-85` |  |
 | <a id="u-3ab0f8e5dd"></a>L63 | 结构 | `</head>` |  |
 | <a id="u-a1018571a5"></a>L64 | 结构 | `<body>` |  |
-| <a id="u-8da88ef5ab"></a>L65–76 | 区块 | `header.pl-top` | ⚠️（代码已改，这段说明待核对）顶栏：点头像和名字回主站，右边是缘元和声音开关，都由 `shell.js` 接好。 |
+| <a id="u-8da88ef5ab"></a>L65–76 | 区块 | `header.pl-top` | 顶栏：点头像和名字回主站，右边是缘元、规则和声音，局内由常驻条代替。 |
 | <a id="u-0274664835"></a>L73 | 区块 | ↳ `button#rules.pl-top-btn` |  |
-| <a id="u-7a5d3ef57d"></a>L78 | 区块 | `header#hud.ex-hud` | （待补） |
+| <a id="u-7a5d3ef57d"></a>L78 | 区块 | `header#hud.ex-hud` | 局内常驻条的空壳，内容由 `js/hud.js` 画。 |
 | <a id="u-5b57a4762a"></a>L80–84 | 区块 | `main#stage.pl-stage` | 内容区，现在只有三块骨架占位。 |
-| <a id="u-1732b1b1c3"></a>L85 | 区块 | `section#battle.ex-battle` | （待补） |
-| <a id="u-5fa8d49c71"></a>L86 | 区块 | `footer#go.ex-go` | （待补） |
-| <a id="u-d0adbc1365"></a>L87 | 区块 | `div#layer.ex-layer` | （待补） |
-| <a id="u-835fdb1e5d"></a>L89–94 | 区块 | `nav#tabs.pl-tabs` | （待补） |
+| <a id="u-1732b1b1c3"></a>L85 | 区块 | `section#battle.ex-battle` | 战斗画面的空壳，内容由 `js/battle.js` 画。 |
+| <a id="u-5fa8d49c71"></a>L86 | 区块 | `footer#go.ex-go` | 底部操作条的空壳，各页面把自己的按钮放进来。 |
+| <a id="u-d0adbc1365"></a>L87 | 区块 | `div#layer.ex-layer` | 战斗以外的画面用的特效层。 |
+| <a id="u-835fdb1e5d"></a>L89–94 | 区块 | `nav#tabs.pl-tabs` | 远征、图录、榜单三个分页的切换条。 |
 | <a id="u-e064cf1a63"></a>L96 | 区块 | `noscript` | 浏览器关掉脚本时的提示。 |
 | <a id="u-244f7f59a3"></a>L97 | script | `script js/app.js?v=20261229-85 [type=module]` |  |
 | <a id="u-1a51184ad5"></a>L98 | 结构 | `</body>` |  |
@@ -250,25 +250,25 @@
 
 ### `public/_v024/minigames/pass/fonts/OFL.txt` <a id="f-15f4e6ff82"></a>
 
-> ⚠️（代码已改，这段说明待核对）本目录四个字体（Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC）的版权声明与 SIL Open Font License 1.1 授权文本。
+> 本目录各字体（Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC）的版权声明与 SIL Open Font License 1.1 授权文本，含远征标题字体的来源。
 
 - 类型 text · 101 行 · 4,909 字节 · blob `3826bf737c` · 解析：整文件 · 索引单元 1
 - 引用：[`design/play/make-font.py`](06-design-code.md#f-48e7ccd540)、[`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](#f-67bffa9f37)、[`public/_v024/minigames/pass/fonts/print-latin.woff2`](#f-2b6f18994a)、[`public/_v024/minigames/pass/fonts/print-narrow.woff2`](#f-4dd4c61e8b)、[`public/_v024/minigames/pass/fonts/print-sc.woff2`](#f-81ecbd5067)、[`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](#f-7398ebf86a)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-5614f7aa82"></a>L1–101 | 文件 | `(整个文件)` | ⚠️（代码已改，这段说明待核对）本目录四个字体的版权与授权文本（SIL Open Font License 1.1）：开头逐个列出 Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC 的版权声明，后面是许可证全文，随字体文件一起分发。 |
+| <a id="u-5614f7aa82"></a>L1–101 | 文件 | `(整个文件)` | 本目录五个字体文件的版权与授权文本（SIL Open Font License 1.1）：开头逐个列出 Outfit、Bebas Neue、两份 Noto Sans SC 子集（其中远征标题字由 `make-font.py` 生成）和 Noto Serif SC 的来源，后面是许可证全文，随字体文件一起分发。 |
 
 ### `public/_v024/minigames/pass/fonts/expedition-sc.woff2` <a id="f-67bffa9f37"></a>
 
-> （小结待补）
+> 残响远征标题用的字体，思源黑体粗体的子集，由 `design/play/make-font.py` 生成。
 
 - 类型 other · 261 行 · 67,316 字节 · blob `2689b2a13a` · 解析：整文件 · 索引单元 1
 - 被引用：[`design/play/make-font.py`](06-design-code.md#f-48e7ccd540)、[`public/_v024/minigames/pass/expedition/css/frame.css`](05-frontend-css.md#f-a513db9ffa)、[`public/_v024/minigames/pass/expedition/index.html`](#f-91ca19ca5f)、[`public/_v024/minigames/pass/fonts/OFL.txt`](#f-15f4e6ff82)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-3a0e3c0dca"></a>L1–261 | 文件 | `(整个文件)` | （待补） |
+| <a id="u-3a0e3c0dca"></a>L1–261 | 文件 | `(整个文件)` | 残响远征的标题字体：思源黑体粗体的子集，只含标题会用到的字。 |
 
 ### `public/_v024/minigames/pass/fonts/print-latin.woff2` <a id="f-2b6f18994a"></a>
 

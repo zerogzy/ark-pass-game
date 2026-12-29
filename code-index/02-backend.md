@@ -16,7 +16,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | [`app/dev.js`](#f-533c6ec596) | 94 | 28 | 本地预览：`npm run dev` 运行，在一个进程里启动服务端，再起一个网页服务器提供 `public/` 并转发接口，路径规则和 `deploy/ark-game.ngin… |
 | [`app/draw.js`](#f-4d730287a9) | 363 | 37 | 抽卡与自动回收的服务端逻辑。导出 `draw`（`POST /api/draw`）和 `setAutoSell`（`POST /api/set_auto_sell`），以及管理命… |
 | [`app/errors.js`](#f-e9332ddcda) | 7 | 2 | 只定义并导出 `HttpError`：一个带 HTTP 状态码 `status` 的 `Error` 子类，是后端表达「可预期的业务错误」的唯一方式。`auth.js`、`dra… |
-| [`app/expedition/codex.js`](#f-752f4ee66a) | 49 | 27 |  |
+| [`app/expedition/codex.js`](#f-752f4ee66a) | 49 | 27 | 图录：记下一局里见过的牌、收藏品和敌人，拼出整本图录，没见过的不给内容。 |
 | [`app/expedition/content/balance.js`](#f-d1490a89ef) | 45 | 19 | 远征的数值表：手牌和费用、每回合抽牌保底、干员强度倍率与生命、三层敌人倍率、束缚上限、休整回复、补给与价格、拿牌概率、计分和缘元。调平衡主要改这里。 |
 | [`app/expedition/content/cards-back.js`](#f-5c6e712602) | 70 | 1 | 术师、医疗、辅助、特种的牌，外加敌人和际遇塞进来的杂音。 |
 | [`app/expedition/content/cards-front.js`](#f-2c584a0b7d) | 68 | 1 | 先锋、近卫、重装、狙击的牌，并在开头说明牌数据的写法。 |
@@ -48,8 +48,8 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | [`app/expedition/engine/values.js`](#f-962c38c450) | 62 | 25 | 数值公式：精修、强度、修正、条件和伤害，结算、预计和说明共用。 |
 | [`app/expedition/engine/view.js`](#f-f7631add98) | 231 | 64 | 发给前端的公开局面；不含随机种子、抽牌顺序和没翻开的内容。 |
 | [`app/expedition/guide.js`](#f-b0a4bf4144) | 84 | 33 | 不随局面变化的内容：图鉴、可带的干员、队伍核对和组队预览。 |
-| [`app/expedition/index.js`](#f-dc8fba2760) | 27 | 15 | 注册 7 条 `POST /api/expedition/*` 路由，并提供入口上那句话的 `expeditionSummary`。 |
-| [`app/expedition/store.js`](#f-c3196939e1) | 243 | 48 | 远征的存取：开局、执行动作、去重、结算发奖、进度和周榜。 |
+| [`app/expedition/index.js`](#f-dc8fba2760) | 27 | 15 | 注册全部 `POST /api/expedition/*` 路由（含图录），并提供入口上那句话的 `expeditionSummary`。 |
+| [`app/expedition/store.js`](#f-c3196939e1) | 243 | 48 | 远征的存取：开局、执行动作、去重、结算发奖、进度、图录和周榜。 |
 | [`app/farm-engine/engine-farm.js`](#f-47338bda5b) | 379 | 30 | 农场与加工台规则：播种、照料、施肥、收获、加工队列、清空、扩建和升级。由 `app/farm.js` 在服务端执行，网页端 `pass/farm/js/` 有一份由 `tools… |
 | [`app/farm-engine/engine-inn.js`](#f-84177ca8d6) | 245 | 12 | 客栈与仓库规则：上菜和小费、庄务奖励、出售、游商报价与收购。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件。 |
 | [`app/farm-engine/engine-pond.js`](#f-08cf591515) | 156 | 18 | 鱼塘规则：投苗、撒食、增氧、起网，以及畜栏鱼塘合并的一键照料和一键收取。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件。 |
@@ -388,7 +388,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 ### `app/expedition/codex.js` <a id="f-752f4ee66a"></a>
 
-> （小结待补）
+> 图录：记下一局里见过的牌、收藏品和敌人，拼出整本图录，没见过的不给内容。
 
 - 类型 js · 49 行 · 2,366 字节 · blob `15733b462f` · 解析：acorn (module) · 索引单元 27
 - 被引用：[`app/expedition/store.js`](#f-c3196939e1)
@@ -409,22 +409,22 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-8742e674ff"></a>L9 | const | `KINDS` | （待补） |  |
-| <a id="u-a39a07c274"></a>L12–14 | 函数 | `mergeSeen(...books)` | （待补） | ← [`noteSeen`](#u-053100942a) [`codexView`](#u-e206befa44) [`settleRun`](#u-c34af1ade6) [`getCodex`](#u-48d3a256b6) |
+| <a id="u-8742e674ff"></a>L9 | const | `KINDS` | 图录的三类：牌、收藏品、敌人。 |  |
+| <a id="u-a39a07c274"></a>L12–14 | 函数 | `mergeSeen(...books)` | 把几份“见过的”合成一份，按类去重；缺的类补成空数组。 | ← [`noteSeen`](#u-053100942a) [`codexView`](#u-e206befa44) [`settleRun`](#u-c34af1ade6) [`getCodex`](#u-48d3a256b6) |
 | <a id="u-f13e9fcac7"></a>L13 | 回调 | ↳ `KINDS.map(fn) callback(kind)` | （内联小回调） |  |
 | <a id="u-e5b68b9dd3"></a>L13 | 回调 | 　↳ `books.flatMap(fn) callback(book)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-053100942a"></a>L17–25 | 函数 | `noteSeen(run)` | （待补） | → [`mergeSeen`](#u-a39a07c274)<br>← [`startRun`](#u-6c4c3dde81) [`act`](#u-a156ac379c) |
+| <a id="u-053100942a"></a>L17–25 | 函数 | `noteSeen(run)` | 把这一局眼前露过面的牌、收藏品和敌人记到 `run.codex`：牌组、三选一、货架和场上的敌人都算，杂音牌不算。 | → [`mergeSeen`](#u-a39a07c274)<br>← [`startRun`](#u-6c4c3dde81) [`act`](#u-a156ac379c) |
 | <a id="u-9736441a05"></a>L19 | 回调 | ↳ `[deck, reward?.cards, shop?.cards].flatMap(fn) callback(list)` | （内联小回调） |  |
 | <a id="u-ba5e0d15ff"></a>L19 | 回调 | ↳ `[deck, reward?.cards, shop?.cards].flatMap((list) => list \|…(card)` | （内联小回调） |  |
 | <a id="u-9a2d4bf09e"></a>L21 | 回调 | ↳ `cards.filter(fn) callback(id)` | （内联小回调） |  |
 | <a id="u-c6873238e2"></a>L22 | 回调 | ↳ `[...relics, ...(shop?.relics \|\| [])].map(fn) callback(relic)` | （内联小回调） |  |
 | <a id="u-bcb0fccfc4"></a>L23 | 回调 | ↳ `(battle?.enemies \|\| []).map(fn) callback(enemy)` | （内联小回调） |  |
-| <a id="u-678fe48e44"></a>L28–31 | 函数 | `faceOf(def)` | （待补） | → [`getCard`](#u-f490bffee4)<br>← [`codexView`](#u-e206befa44) |
+| <a id="u-678fe48e44"></a>L28–31 | 函数 | `faceOf(def)` | 图录牌面上印哪位干员：专属牌印本人（有精二用精二），其余印借用名单里同职业的那位。 | → [`getCard`](#u-f490bffee4)<br>← [`codexView`](#u-e206befa44) |
 | <a id="u-382e63e354"></a>L30 | 回调 | ↳ `BORROWED.find(fn) callback(key)` | （内联小回调） |  |
-| <a id="u-423dd6bd69"></a>L33–36 | 函数 | `enemyBrief(id)` | （待补） | → [`getCard`](#u-f490bffee4) |
+| <a id="u-423dd6bd69"></a>L33–36 | 函数 | `enemyBrief(id)` | 一名见过的敌人在图录里的内容：立绘 key、名字、种类和招式名。 | → [`getCard`](#u-f490bffee4) |
 | <a id="u-a600a4f62f"></a>L35 | 回调 | ↳ `Object.values(moves).map(fn) callback(move)` | （内联小回调） |  |
-| <a id="u-e206befa44"></a>L39–49 | 函数 | `codexView(book)` | （待补） | → [`mergeSeen`](#u-a39a07c274) [`fill`](#u-c5381919e5) [`cardView`](#u-932762c90a) [`faceOf`](#u-678fe48e44)<br>← [`getCodex`](#u-48d3a256b6) |
-| <a id="u-c5381919e5"></a>L41–43 | 函数 | ↳ `fill(kind, ids, view, hint)` | （待补） | ← [`codexView`](#u-e206befa44) |
+| <a id="u-e206befa44"></a>L39–49 | 函数 | `codexView(book)` | 拼出整本图录：见过的带内容和 `seen: true`，没见过的只有代号、种类或是不是首领收藏品。 | → [`mergeSeen`](#u-a39a07c274) [`fill`](#u-c5381919e5) [`cardView`](#u-932762c90a) [`faceOf`](#u-678fe48e44)<br>← [`getCodex`](#u-48d3a256b6) |
+| <a id="u-c5381919e5"></a>L41–43 | 函数 | ↳ `fill(kind, ids, view, hint)` | 按编号顺序填一类图录，见过的用 `view` 展开，没见过的只给 `hint` 里的线索。 | ← [`codexView`](#u-e206befa44) |
 | <a id="u-ebe9b4c12f"></a>L41–43 | 回调 | 　↳ `ids.map(fn) callback(id)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-cde23a3bef"></a>L45 | 回调 | ↳ `fill('cards') callback #2(id)` | （内联小回调） |  |
 | <a id="u-85c3377a5e"></a>L45 | 回调 | ↳ `fill('cards') callback #3(id)` | （内联小回调） |  |
@@ -1482,7 +1482,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 ### `app/expedition/index.js` <a id="f-dc8fba2760"></a>
 
-> ⚠️（代码已改，这段说明待核对）注册 7 条 `POST /api/expedition/*` 路由，并提供入口上那句话的 `expeditionSummary`。
+> 注册全部 `POST /api/expedition/*` 路由（含图录），并提供入口上那句话的 `expeditionSummary`。
 
 - 类型 js · 27 行 · 1,191 字节 · blob `462a677dd7` · 解析：acorn (module) · 索引单元 15
 - 被引用：[`app/play/routes.js`](#f-d25a189084)、[`app/server.js`](#f-75230ab44c)、[`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1)
@@ -1503,7 +1503,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 |---|---|---|---|---|
 | <a id="u-601ee18652"></a>L7–11 | 函数 | `async call(req, handler)` | 所有路由共用：要求登录、限流（每分钟 300 次），再调用处理函数。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-53478323f0)<br>← [`registerExpedition`](#u-ae8352fb51) |
 | <a id="u-57009b118e"></a>L14–16 | 函数 | `expeditionSummary(session)` | 玩法入口上的一句话和是否高亮，内容来自 `getSummary`。 | → [`getSummary`](#u-38369d80ed) |
-| <a id="u-ae8352fb51"></a>L18–27 | 函数 | `registerExpedition(app)` | ⚠️（代码已改，这段说明待核对）在 Fastify 实例上注册远征的全部路由。 | → [`call`](#u-601ee18652)<br>← [`registerExpedition(app)`](#u-8ddb9a5dda) |
+| <a id="u-ae8352fb51"></a>L18–27 | 函数 | `registerExpedition(app)` | 在 Fastify 实例上注册远征的全部路由，包括图录 `codex`。 | → [`call`](#u-601ee18652)<br>← [`registerExpedition(app)`](#u-8ddb9a5dda) |
 | <a id="u-6ce5e9bcc9"></a>L19 | 回调 | ↳ `app.post('/api/expedition/state') callback(req)` | （内联小回调） |  |
 | <a id="u-b0889ed1e7"></a>L20 | 回调 | ↳ `app.post('/api/expedition/guide') callback(req)` | （内联小回调） |  |
 | <a id="u-a5e27bd225"></a>L21 | 回调 | ↳ `app.post('/api/expedition/roster') callback(req)` | （内联小回调） |  |
@@ -1515,7 +1515,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 ### `app/expedition/store.js` <a id="f-c3196939e1"></a>
 
-> ⚠️（代码已改，这段说明待核对）远征的存取：开局、执行动作、去重、结算发奖、进度和周榜。
+> 远征的存取：开局、执行动作、去重、结算发奖、进度、图录和周榜。
 
 - 类型 js · 243 行 · 12,068 字节 · blob `06a3f72dc6` · 解析：acorn (module) · 索引单元 48
 - 被引用：[`app/expedition/index.js`](#f-dc8fba2760)、[`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1)
@@ -1555,8 +1555,8 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-cc630fd437"></a>L43–48 | 函数 | `async loadProgress(conn, playerId, now)` | 读进度，没有就给默认值；换周后本周成绩归零。 | → [`weekKey`](#u-28d27eeb57)<br>← [`getState`](#u-6d8ec2ec76) [`startRun`](#u-6c4c3dde81) [`settleRun`](#u-c34af1ade6) [`getCodex`](#u-48d3a256b6) [`getSummary`](#u-38369d80ed) |
 | <a id="u-8b84e79c59"></a>L51–58 | 函数 | `async rewardState(conn, session, now)` | 今天领了几次，以及本周哪些深度领过首通。 | → [`rewardUsed`](#u-7437e8cd5c) [`dayStringShanghai`](#u-c34320818e) [`clearMode`](#u-48c0e18437) [`weekKey`](#u-28d27eeb57)<br>← [`getState`](#u-6d8ec2ec76) [`settleRun`](#u-c34af1ade6) |
 | <a id="u-532cca435d"></a>L60–62 | 函数 | `progressView({ depth, runs, wins, best_score, week_score, week_depth, stats })` | 进度的公开字段。 | ← [`getState`](#u-6d8ec2ec76) |
-| <a id="u-6d8ec2ec76"></a>L65–77 | 函数 | `async getState(session, body, now = nowSec())` | ⚠️（代码已改，这段说明待核对）总览接口：进度、奖励次数、进行中的一局和上一局的结算。 | → [`nowSec`](#u-7ef54d3d0b) [`withTransaction`](#u-a1db5820a4) [`loadRow`](#u-dbd2eeaede) [`progressView`](#u-532cca435d) [`loadProgress`](#u-cc630fd437) [`rewardState`](#u-8b84e79c59) …+1 |
-| <a id="u-bb013c8dc2"></a>L66–76 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | ⚠️（代码已改，这段说明待核对）在事务里读出这一局、进度和奖励次数，拼成总览。 |  |
+| <a id="u-6d8ec2ec76"></a>L65–77 | 函数 | `async getState(session, body, now = nowSec())` | 总览接口：进度、奖励次数、本周领过首通的深度、进行中的一局和上一局的结算；统计数据不下发。 | → [`nowSec`](#u-7ef54d3d0b) [`withTransaction`](#u-a1db5820a4) [`loadRow`](#u-dbd2eeaede) [`progressView`](#u-532cca435d) [`loadProgress`](#u-cc630fd437) [`rewardState`](#u-8b84e79c59) …+1 |
+| <a id="u-bb013c8dc2"></a>L66–76 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 在事务里读出这一局、进度和奖励次数，去掉统计后拼成总览。 |  |
 | <a id="u-6bf8906d30"></a>L79 | 函数 | `getRoster(session)` | 可带干员接口。 | → [`withTransaction`](#u-a1db5820a4) [`roster`](#u-71311c9c27) [`loadState`](#u-1c6b6cef17) |
 | <a id="u-b63633db59"></a>L79 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-f9f52cee18"></a>L81 | 函数 | `getPreview(session, body)` | 组队预览接口。 | → [`withTransaction`](#u-a1db5820a4) [`previewSquad`](#u-d73ac65604) [`loadState`](#u-1c6b6cef17) |
@@ -1565,17 +1565,17 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-22760b6cc7"></a>L94–103 | 函数 | `pickGuests(state, squad)` | 开局时记下没带来的干员，太多就随机留一部分。 | → [`ownedKeys`](#u-e803a019e9)<br>← [`startRun`](#u-6c4c3dde81) |
 | <a id="u-19c4acb263"></a>L95 | 回调 | ↳ `squad.map(fn) callback(member)` | （内联小回调） |  |
 | <a id="u-fcc8c07f73"></a>L97 | 回调 | ↳ `ownedKeys(state).map(getCard).sort(fn) callback(a, b)` | （内联小回调） |  |
-| <a id="u-6c4c3dde81"></a>L106–134 | 函数 | `async startRun(session, body, now = nowSec())` | ⚠️（代码已改，这段说明待核对）开局接口：同一请求编号返回同一局；核对深度和队伍后建局并记次数。 | → [`nowSec`](#u-7ef54d3d0b) [`HttpError`](#u-3d8d4af116) [`withTransaction`](#u-a1db5820a4) [`loadRow`](#u-dbd2eeaede) [`publicRun`](#u-ec2df03c25) [`loadProgress`](#u-cc630fd437) …+6 |
-| <a id="u-258e8d263d"></a>L109–133 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | ⚠️（代码已改，这段说明待核对）在事务里核对请求编号、深度和队伍，建局并存好，再记一次开局。 |  |
+| <a id="u-6c4c3dde81"></a>L106–134 | 函数 | `async startRun(session, body, now = nowSec())` | 开局接口：同一请求编号返回同一局；核对深度和队伍后建局，记下开局见到的牌、开局次数和这次的队伍。 | → [`nowSec`](#u-7ef54d3d0b) [`HttpError`](#u-3d8d4af116) [`withTransaction`](#u-a1db5820a4) [`loadRow`](#u-dbd2eeaede) [`publicRun`](#u-ec2df03c25) [`loadProgress`](#u-cc630fd437) …+6 |
+| <a id="u-258e8d263d"></a>L109–133 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 在事务里核对请求编号、深度和队伍，建局、记图录并存好，再记一次开局和上次的队伍。 |  |
 | <a id="u-a24cda97d7"></a>L126 | 回调 | 　↳ `squad.map(fn) callback(member)` | （内联小回调） |  |
-| <a id="u-c34af1ade6"></a>L137–173 | 函数 | `async settleRun(conn, session, run, now)` | ⚠️（代码已改，这段说明待核对）结算：发缘元和每周首通、解锁深度、更新统计和本周最高分。 | → [`weekKey`](#u-28d27eeb57) [`loadProgress`](#u-cc630fd437) [`payReward`](#u-1fc9ed95b5) [`dayStringShanghai`](#u-c34320818e) [`coinsOf`](#u-e14d3bd63b) [`clearMode`](#u-48c0e18437) …+3<br>← [`act`](#u-a156ac379c) |
-| <a id="u-a156ac379c"></a>L176–194 | 函数 | `async act(session, body, now = nowSec())` | ⚠️（代码已改，这段说明待核对）动作接口：核对局号和步数，重发返回上次结果，否则执行一步并保存。 | → [`nowSec`](#u-7ef54d3d0b) [`HttpError`](#u-3d8d4af116) [`sha256Hex`](#u-34351acb76) [`withTransaction`](#u-a1db5820a4) [`loadRow`](#u-dbd2eeaede) [`perform`](#u-9f6bfb6fa9) …+4 |
-| <a id="u-33c27c5291"></a>L180–193 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | ⚠️（代码已改，这段说明待核对）在事务里核对局号和步数，执行一步，结束的话先结算，然后存好。 |  |
+| <a id="u-c34af1ade6"></a>L137–173 | 函数 | `async settleRun(conn, session, run, now)` | 结算：发缘元和每周首通、解锁深度、更新统计和本周最高分，并把这一局见过的并进玩家图录。 | → [`weekKey`](#u-28d27eeb57) [`loadProgress`](#u-cc630fd437) [`payReward`](#u-1fc9ed95b5) [`dayStringShanghai`](#u-c34320818e) [`coinsOf`](#u-e14d3bd63b) [`clearMode`](#u-48c0e18437) …+3<br>← [`act`](#u-a156ac379c) |
+| <a id="u-a156ac379c"></a>L176–194 | 函数 | `async act(session, body, now = nowSec())` | 动作接口：核对局号和步数，重发返回上次结果，否则执行一步、记下见到的东西并保存。 | → [`nowSec`](#u-7ef54d3d0b) [`HttpError`](#u-3d8d4af116) [`sha256Hex`](#u-34351acb76) [`withTransaction`](#u-a1db5820a4) [`loadRow`](#u-dbd2eeaede) [`perform`](#u-9f6bfb6fa9) …+4 |
+| <a id="u-33c27c5291"></a>L180–193 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 在事务里核对局号和步数，执行一步并记图录，结束的话先结算，然后存好。 |  |
 | <a id="u-cf2f81d8f4"></a>L197–224 | 函数 | `async getRank(session, body, now = nowSec())` | 周榜接口：前 50 名和自己的名次。 | → [`nowSec`](#u-7ef54d3d0b) [`weekKey`](#u-28d27eeb57) [`query`](#u-6b241a7273) [`profileColumns`](#u-da4d0cddf4) [`view`](#u-ec3c6c0e36) |
 | <a id="u-ec3c6c0e36"></a>L215–222 | 函数 | ↳ `view(row, rank)` | 周榜一行的公开信息，不含玩家编号。 | → [`ownerLabel`](#u-3b320a2c77)<br>← [`getRank`](#u-cf2f81d8f4) |
 | <a id="u-b5e660294c"></a>L223 | 回调 | ↳ `rows.map(fn) callback(row, index)` | （内联小回调） |  |
-| <a id="u-48d3a256b6"></a>L227–233 | 函数 | `async getCodex(session, body, now = nowSec())` | （待补） | → [`nowSec`](#u-7ef54d3d0b) [`withTransaction`](#u-a1db5820a4) [`loadRow`](#u-dbd2eeaede) [`loadProgress`](#u-cc630fd437) [`codexView`](#u-e206befa44) [`mergeSeen`](#u-a39a07c274) |
-| <a id="u-40c115c521"></a>L228–232 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | （待补） |  |
+| <a id="u-48d3a256b6"></a>L227–233 | 函数 | `async getCodex(session, body, now = nowSec())` | 图录接口：以前几局见过的加上当前这一局见过的，交给 `codexView` 展开。 | → [`nowSec`](#u-7ef54d3d0b) [`withTransaction`](#u-a1db5820a4) [`loadRow`](#u-dbd2eeaede) [`loadProgress`](#u-cc630fd437) [`codexView`](#u-e206befa44) [`mergeSeen`](#u-a39a07c274) |
+| <a id="u-40c115c521"></a>L228–232 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 在事务里读出这一局和玩家统计，合并两边见过的，返回整本图录。 |  |
 | <a id="u-38369d80ed"></a>L236–243 | 函数 | `async getSummary(session)` | 玩法入口上的一句话和是否高亮。 | → [`withTransaction`](#u-a1db5820a4) [`loadRow`](#u-dbd2eeaede) [`loadProgress`](#u-cc630fd437) [`nowSec`](#u-7ef54d3d0b)<br>← [`expeditionSummary`](#u-57009b118e) |
 | <a id="u-518bb7cc1f"></a>L237–242 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 在事务里读这一局和进度，拼出入口上的一句话。 |  |
 

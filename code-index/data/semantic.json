@@ -925,6 +925,41 @@
    "verified": "ok",
    "hash": "d995ea3c22bd!"
   },
+  "app/expedition/codex.js#const:KINDS@9": {
+   "desc": "图录的三类：牌、收藏品、敌人。",
+   "verified": "author",
+   "hash": "93c79e84d3cf"
+  },
+  "app/expedition/codex.js#fn:mergeSeen@12": {
+   "desc": "把几份“见过的”合成一份，按类去重；缺的类补成空数组。",
+   "verified": "author",
+   "hash": "02640ef5020b"
+  },
+  "app/expedition/codex.js#fn:noteSeen@17": {
+   "desc": "把这一局眼前露过面的牌、收藏品和敌人记到 `run.codex`：牌组、三选一、货架和场上的敌人都算，杂音牌不算。",
+   "verified": "author",
+   "hash": "3b90a2e2696f"
+  },
+  "app/expedition/codex.js#fn:faceOf@28": {
+   "desc": "图录牌面上印哪位干员：专属牌印本人（有精二用精二），其余印借用名单里同职业的那位。",
+   "verified": "author",
+   "hash": "933352f1f87c"
+  },
+  "app/expedition/codex.js#fn:enemyBrief@33": {
+   "desc": "一名见过的敌人在图录里的内容：立绘 key、名字、种类和招式名。",
+   "verified": "author",
+   "hash": "ba76378703fe!"
+  },
+  "app/expedition/codex.js#fn:codexView@39": {
+   "desc": "拼出整本图录：见过的带内容和 `seen: true`，没见过的只有代号、种类或是不是首领收藏品。",
+   "verified": "author",
+   "hash": "b3a889b2f1fc"
+  },
+  "app/expedition/codex.js#fn:fill@41": {
+   "desc": "按编号顺序填一类图录，见过的用 `view` 展开，没见过的只给 `hint` 里的线索。",
+   "verified": "author",
+   "hash": "c7e537f457a1"
+  },
   "app/expedition/content/balance.js#const:HAND_SIZE@3": {
    "desc": "每回合抽几张牌（5）。",
    "verified": "author",
@@ -2680,6 +2715,11 @@
    "verified": "author",
    "hash": "d0bf5e81e6d4!"
   },
+  "app/expedition/index.js#fn:registerExpedition@18": {
+   "desc": "在 Fastify 实例上注册远征的全部路由，包括图录 `codex`。",
+   "verified": "author",
+   "hash": "2b901697bb18"
+  },
   "app/expedition/store.js#const:RUN_VERSION@23": {
    "desc": "局面版本，改得旧局接不上时加 1，旧局作废。",
    "verified": "author",
@@ -2730,6 +2770,16 @@
    "verified": "author",
    "hash": "1302819b88b3"
   },
+  "app/expedition/store.js#fn:getState@65": {
+   "desc": "总览接口：进度、奖励次数、本周领过首通的深度、进行中的一局和上一局的结算；统计数据不下发。",
+   "verified": "author",
+   "hash": "11487a7ad004!"
+  },
+  "app/expedition/store.js#cb:withTransaction(fn) callback@66": {
+   "desc": "在事务里读出这一局、进度和奖励次数，去掉统计后拼成总览。",
+   "verified": "author",
+   "hash": "fe5093a99dce"
+  },
   "app/expedition/store.js#fn:getRoster@79": {
    "desc": "可带干员接口。",
    "verified": "author",
@@ -2750,6 +2800,31 @@
    "verified": "author",
    "hash": "1270659b11e9"
   },
+  "app/expedition/store.js#fn:startRun@106": {
+   "desc": "开局接口：同一请求编号返回同一局；核对深度和队伍后建局，记下开局见到的牌、开局次数和这次的队伍。",
+   "verified": "author",
+   "hash": "4356e00d3045!"
+  },
+  "app/expedition/store.js#cb:withTransaction(fn) callback@109": {
+   "desc": "在事务里核对请求编号、深度和队伍，建局、记图录并存好，再记一次开局和上次的队伍。",
+   "verified": "author",
+   "hash": "f6b5caf1066e"
+  },
+  "app/expedition/store.js#fn:settleRun@137": {
+   "desc": "结算：发缘元和每周首通、解锁深度、更新统计和本周最高分，并把这一局见过的并进玩家图录。",
+   "verified": "author",
+   "hash": "afb6264b2d33"
+  },
+  "app/expedition/store.js#fn:act@176": {
+   "desc": "动作接口：核对局号和步数，重发返回上次结果，否则执行一步、记下见到的东西并保存。",
+   "verified": "author",
+   "hash": "414b1a222b7c!"
+  },
+  "app/expedition/store.js#cb:withTransaction(fn) callback@180": {
+   "desc": "在事务里核对局号和步数，执行一步并记图录，结束的话先结算，然后存好。",
+   "verified": "author",
+   "hash": "13150792c188"
+  },
   "app/expedition/store.js#fn:getRank@197": {
    "desc": "周榜接口：前 50 名和自己的名次。",
    "verified": "author",
@@ -2759,6 +2834,16 @@
    "desc": "周榜一行的公开信息，不含玩家编号。",
    "verified": "author",
    "hash": "da27a6cfbd1f"
+  },
+  "app/expedition/store.js#fn:getCodex@227": {
+   "desc": "图录接口：以前几局见过的加上当前这一局见过的，交给 `codexView` 展开。",
+   "verified": "author",
+   "hash": "14ae1884ade9!"
+  },
+  "app/expedition/store.js#cb:withTransaction(fn) callback@228": {
+   "desc": "在事务里读出这一局和玩家统计，合并两边见过的，返回整本图录。",
+   "verified": "author",
+   "hash": "a36cc1006208"
   },
   "app/expedition/store.js#fn:getSummary@236": {
    "desc": "玩法入口上的一句话和是否高亮。",
@@ -9396,6 +9481,56 @@
    "verified": "author",
    "hash": "655290bc8147"
   },
+  "design/play/make-font.py#stmt:\"\"\"裁出残响远征标题用的字体：思源黑体（Noto Sans SC，OFL 许可）取 800 粗细，只留标题会用到的字。 牌名、际遇名、敌人@1": {
+   "desc": "脚本说明：用途、字从哪里收集、什么时候要重跑、需要装什么。",
+   "verified": "author",
+   "hash": "686830a545c6"
+  },
+  "design/play/make-font.py#assign:ROOT@13": {
+   "desc": "仓库根目录。",
+   "verified": "author",
+   "hash": "f26bbea0ff28"
+  },
+  "design/play/make-font.py#assign:SOURCE@14": {
+   "desc": "源字体：Windows 自带的思源黑体可变字体。",
+   "verified": "author",
+   "hash": "dfcf82d0624c"
+  },
+  "design/play/make-font.py#assign:TARGET@15": {
+   "desc": "输出的 woff2 路径，远征页面的标题字体。",
+   "verified": "author",
+   "hash": "cf3e610310ba"
+  },
+  "design/play/make-font.py#assign:CONTENT@16": {
+   "desc": "远征内容文件所在目录，从这里收集名字和台词。",
+   "verified": "author",
+   "hash": "c2ed5877c91d"
+  },
+  "design/play/make-font.py#assign:WEIGHT@17": {
+   "desc": "固定下来的字重。",
+   "verified": "author",
+   "hash": "9a6aa2198fea"
+  },
+  "design/play/make-font.py#assign:TITLES@18": {
+   "desc": "页面里写死的标题和标点用到的字。",
+   "verified": "author",
+   "hash": "f72eafb65d34"
+  },
+  "design/play/make-font.py#fn:wanted@21": {
+   "desc": "收集标题会出现的全部字：`TITLES`，加上内容文件里 `name`、`line` 等字段的文字。",
+   "verified": "author",
+   "hash": "b4efcbcf38c5"
+  },
+  "design/play/make-font.py#fn:main@32": {
+   "desc": "按需要的字裁剪源字体、固定字重，写成 woff2。",
+   "verified": "author",
+   "hash": "d3804ba4b447"
+  },
+  "design/play/make-font.py#stmt:if __name__ == '__main__': main()@45": {
+   "desc": "直接运行脚本时执行 `main`。",
+   "verified": "author",
+   "hash": "655290bc8147"
+  },
   "design/play/make-posters.py#stmt:\"\"\"从放大过的精一立绘上裁玩法用的人物图，存到 media/play/。换人或改构图时改 POSTERS 和 PAIR 再运行。\"\"\"@1": {
    "desc": "文件说明：做什么用、换人时改哪里。",
    "verified": "author",
@@ -11421,15 +11556,2540 @@
    "verified": "author",
    "hash": "330b7949c858"
   },
+  "public/_v024/minigames/pass/expedition/css/battle-fx.css#section:战斗里会动的东西：指向、受击、跳数字、横幅、碎片、引导。都只动位移、缩放、透明度。@1": {
+   "desc": "特效层的底子：铺满屏幕不挡点击的 `.ex-layer`、我方受伤时闪一下的红边 `.ex-edge`。",
+   "verified": "author",
+   "hash": "75fab5f90f93"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle-fx.css#section:选中要打人的牌：能打的敌人脚下亮起一块，瞄准的那位再放大一点@15": {
+   "desc": "选中需要目标的牌时，能打的敌人脚下亮起，瞄准的那位放大。",
+   "verified": "author",
+   "hash": "e709a24b6fe3"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle-fx.css#section:预计打掉的一段先变白，右边写数字@21": {
+   "desc": "选中牌时预告伤害：血条上要掉的一段变浅，旁边写数字或“击倒”。",
+   "verified": "author",
+   "hash": "472c5608af57"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle-fx.css#section:白边垫在底下，压在暗红的残影上也看得清@30": {
+   "desc": "指向线的样式：白边、红线和箭头三层。",
+   "verified": "author",
+   "hash": "21430e92c157"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle-fx.css#section:横幅@57": {
+   "desc": "斜切色带的横幅，首领登场、换阶段、专属牌共用。",
+   "verified": "author",
+   "hash": "bfcf5ba18f55"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle-fx.css#section:第一场的引导@68": {
+   "desc": "第一场战斗的引导：挖出一块亮区的遮罩和说明框。",
+   "verified": "author",
+   "hash": "299894918c15"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle.css#section:战斗画面的布局：敌人占上面，我方一条、费用和牌堆一条，手牌在最底下。动画和特效在 battle-fx.css。@1": {
+   "desc": "战斗画面从上到下的弹性布局，手牌高度由 `--hand` 决定。",
+   "verified": "author",
+   "hash": "35f667d0dbce"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle.css#section:背景：冷灰底上一块斜切的暗红，和海报同一套@5": {
+   "desc": "战斗背景：浅底上一块斜切亮面和斜纹，第一层偏暗红。",
+   "verified": "author",
+   "hash": "94b4836389a2"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle.css#section:第二层偏海蓝，第三层偏灰紫@14": {
+   "desc": "第二、三层战斗背景的换色。",
+   "verified": "author",
+   "hash": "5e035625b0e9"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle.css#section:敌人@27": {
+   "desc": "敌人一排的布局、头顶的意图牌和残影立绘。",
+   "verified": "author",
+   "hash": "ba606f3d6333"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle.css#section:人多时每位矮一些，意图跟着落到头顶@51": {
+   "desc": "按敌人数量调立绘高度，以及脚下的名字和血条区。",
+   "verified": "author",
+   "hash": "4a8fb04c4ca5"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle.css#section:生命条@60": {
+   "desc": "血条、护盾和状态小牌；有护盾时血条变蓝。",
+   "verified": "author",
+   "hash": "5e544903cd76"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle.css#section:看着小，按得到：把可点的范围往外撑@75": {
+   "desc": "用伪元素撑大状态小牌的点击范围，以及各种状态的图标颜色。",
+   "verified": "author",
+   "hash": "abb9a6b5de04"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle.css#section:我方@85": {
+   "desc": "我方一条：队伍头像、血条和状态，下面是费用、牌堆和结束回合。",
+   "verified": "author",
+   "hash": "4380d71029bb"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle.css#section:手牌@115": {
+   "desc": "手牌扇形区的定位和单张牌的尺寸。",
+   "verified": "author",
+   "hash": "0e0c11d6ee2a"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle.css#section:叠着时只露出左边一条，只放图标和数字@119": {
+   "desc": "手牌挤在一起时只写要点；还有打不出、选牌中、放大等状态的样子。",
+   "verified": "author",
+   "hash": "7d37fce8a6f2"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle.css#section:矮屏：把地方让给敌人和手牌@147": {
+   "desc": "又窄又矮的屏幕上缩小手牌和放大的牌，把高度让给敌人。",
+   "verified": "author",
+   "hash": "7a1856b03649"
+  },
+  "public/_v024/minigames/pass/expedition/css/card.css#section:牌面：上面是干员，下面一块纸色印牌名和效果。所有字号跟着牌宽走；窄牌写要点，宽牌写整句。@1": {
+   "desc": "牌面的结构和配色：上半幅干员图、下半幅纸色文字区，字号用容器单位跟着牌宽变；窄牌显示要点。",
+   "verified": "author",
+   "hash": "6daae5799016"
+  },
+  "public/_v024/minigames/pass/expedition/css/card.css#section:数字比牌面写的高或低@78": {
+   "desc": "变高的数字用绿色、变低的用红色；牌够宽时改为显示整句说明。",
+   "verified": "author",
+   "hash": "ebd73f00be4a"
+  },
+  "public/_v024/minigames/pass/expedition/css/card.css#section:专属牌镶一圈镭射边@90": {
+   "desc": "专属牌的镭射描边，以及精修过的牌的样子。",
+   "verified": "author",
+   "hash": "b9a1eabeaf9c"
+  },
+  "public/_v024/minigames/pass/expedition/css/frame.css#section:远征自己的外框：颜色、局内常驻条、底部按钮条、说明气泡、菜单和规则。共用的外框在 ../play/shell.css。@1": {
+   "desc": "文件说明：这里只放远征自己的外框，共用部分在 `play/shell.css`。",
+   "verified": "author",
+   "hash": "7164d9ebb223"
+  },
+  "public/_v024/minigames/pass/expedition/css/frame.css#section:标题字，只含远征里会出现的字，由 design/play/make-font.py 裁出@3": {
+   "desc": "声明标题字体 \"Echo Print SC\"，并定下远征的颜色变量。",
+   "verified": "author",
+   "hash": "e6a1b04bba80"
+  },
+  "public/_v024/minigames/pass/expedition/css/frame.css#section:局内常驻条@35": {
+   "desc": "局内顶栏 `.ex-hud`：生命、补给、收藏品、牌组和菜单按钮。",
+   "verified": "author",
+   "hash": "d063e17f0141"
+  },
+  "public/_v024/minigames/pass/expedition/css/frame.css#section:底部按钮条@72": {
+   "desc": "底部操作条 `.ex-go` 的布局。",
+   "verified": "author",
+   "hash": "6bf22d599e21"
+  },
+  "public/_v024/minigames/pass/expedition/css/frame.css#section:说明气泡@87": {
+   "desc": "点状态、加成时弹出的说明气泡 `.ex-tip`。",
+   "verified": "author",
+   "hash": "535fdfc85ce2"
+  },
+  "public/_v024/minigames/pass/expedition/css/frame.css#section:菜单、规则、弹层里的零件@108": {
+   "desc": "菜单里的开关、规则列表等弹层零件。",
+   "verified": "author",
+   "hash": "2f88857bb2c4"
+  },
+  "public/_v024/minigames/pass/expedition/css/library.css#section:图录和榜单。@1": {
+   "desc": "图录的分类切换和格子、没见过的问号格，以及榜单行。",
+   "verified": "author",
+   "hash": "78f738bc4883"
+  },
+  "public/_v024/minigames/pass/expedition/css/lobby.css#section:大厅：大海报、深度、队伍；结算页也用这张海报。@1": {
+   "desc": "大海报的底色和布局，大厅和结算页共用。",
+   "verified": "author",
+   "hash": "be3d072b86f4"
+  },
+  "public/_v024/minigames/pass/expedition/css/lobby.css#section:右边斜切的亮面和黑斜纹@16": {
+   "desc": "海报右侧的斜切亮面、黑斜纹和立绘位置。",
+   "verified": "author",
+   "hash": "c2c4ca44aad2"
+  },
+  "public/_v024/minigames/pass/expedition/css/lobby.css#section:本周首通已经拿过的，底下一道短线@38": {
+   "desc": "深度按钮上的已领短线，以及深度说明和队伍一栏。",
+   "verified": "author",
+   "hash": "f82614633a6e"
+  },
+  "public/_v024/minigames/pass/expedition/css/lobby.css#section:结算@52": {
+   "desc": "结算页的海报、得分明细和奖励。",
+   "verified": "author",
+   "hash": "8716ef6004e8"
+  },
+  "public/_v024/minigames/pass/expedition/css/map.css#section:路线图：手机上一条竖着的路，首领横在最上面；宽屏左边是首领的大海报，右边是路。节点间距在 js/map.js 里。@1": {
+   "desc": "路线图的两栏布局、首领海报、连线和节点样式。",
+   "verified": "author",
+   "hash": "3b7c333295a7"
+  },
+  "public/_v024/minigames/pass/expedition/css/map.css#section:走不到的往后退@45": {
+   "desc": "还走不到的节点缩小变淡，能挑战的首领有动效。",
+   "verified": "author",
+   "hash": "278575f72f23"
+  },
+  "public/_v024/minigames/pass/expedition/css/rooms.css#section:不打架的节点：场景图、选项、货架，还有战斗后的三选一。@1": {
+   "desc": "房间页内容的最大宽度。",
+   "verified": "author",
+   "hash": "2c3491992d21"
+  },
+  "public/_v024/minigames/pass/expedition/css/rooms.css#section:场景图：色块、斜切亮面、黑斜纹，加一张立绘@5": {
+   "desc": "房间顶部的场景图：色块、斜切亮面、黑斜纹、立绘（两侧淡出）和标题。",
+   "verified": "author",
+   "hash": "05d19a2a3ec9"
+  },
+  "public/_v024/minigames/pass/expedition/css/rooms.css#section:有的立绘衣摆画到了图边，宽屏上会露出一条直边，两侧淡出@21": {
+   "desc": "场景人物左右两侧淡出，衣摆画到图边的立绘不露直边；全身姿势另定高度。",
+   "verified": "author",
+   "hash": "2333a8bf32d7"
+  },
+  "public/_v024/minigames/pass/expedition/css/rooms.css#section:只见其影：整个人压成一块暗色@24": {
+   "desc": "场景的几种姿势：全身、压成暗影、镜像两人；后面是际遇正文和选项按钮。",
+   "verified": "author",
+   "hash": "63ab8d39c1f0"
+  },
+  "public/_v024/minigames/pass/expedition/css/rooms.css#section:行商@49": {
+   "desc": "货架上的牌、价格、售出状态和收藏品行。",
+   "verified": "author",
+   "hash": "9fae94086aab"
+  },
+  "public/_v024/minigames/pass/expedition/css/rooms.css#section:三选一@62": {
+   "desc": "战斗奖励页：战利品一行、可选的牌或收藏品，以及窄屏的排法。",
+   "verified": "author",
+   "hash": "f15c70d2169e"
+  },
+  "public/_v024/minigames/pass/expedition/css/squad.css#section:编队：台上四位并排的全身立绘，底下可选的干员网格。@1": {
+   "desc": "编队页：台上四位立绘、带来的牌、合计、筛选条和干员网格。",
+   "verified": "author",
+   "hash": "03265c2092ac"
+  },
+  "public/_v024/minigames/pass/expedition/index.html#block:header.pl-top@65": {
+   "desc": "顶栏：点头像和名字回主站，右边是缘元、规则和声音，局内由常驻条代替。",
+   "verified": "author",
+   "hash": "f70802cb69e9"
+  },
+  "public/_v024/minigames/pass/expedition/index.html#block:header#hud.ex-hud@78": {
+   "desc": "局内常驻条的空壳，内容由 `js/hud.js` 画。",
+   "verified": "author",
+   "hash": "25b421d6db94"
+  },
   "public/_v024/minigames/pass/expedition/index.html#block:main#stage.pl-stage@80": {
    "desc": "内容区，现在只有三块骨架占位。",
    "verified": "author",
    "hash": "8d0800cfd72d"
   },
+  "public/_v024/minigames/pass/expedition/index.html#block:section#battle.ex-battle@85": {
+   "desc": "战斗画面的空壳，内容由 `js/battle.js` 画。",
+   "verified": "author",
+   "hash": "7e66fbea75ad"
+  },
+  "public/_v024/minigames/pass/expedition/index.html#block:footer#go.ex-go@86": {
+   "desc": "底部操作条的空壳，各页面把自己的按钮放进来。",
+   "verified": "author",
+   "hash": "b11a9fa55133"
+  },
+  "public/_v024/minigames/pass/expedition/index.html#block:div#layer.ex-layer@87": {
+   "desc": "战斗以外的画面用的特效层。",
+   "verified": "author",
+   "hash": "19c27ffd8098"
+  },
+  "public/_v024/minigames/pass/expedition/index.html#block:nav#tabs.pl-tabs@89": {
+   "desc": "远征、图录、榜单三个分页的切换条。",
+   "verified": "author",
+   "hash": "572aa493f6b8"
+  },
   "public/_v024/minigames/pass/expedition/index.html#block:noscript@96": {
    "desc": "浏览器关掉脚本时的提示。",
    "verified": "author",
    "hash": "330b7949c858"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#const:{ body }@18": {
+   "desc": "页面的 `body`，用来挂当前画面的 class。",
+   "verified": "author",
+   "hash": "9cb50a185659"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#const:foot@19": {
+   "desc": "底部操作条。",
+   "verified": "author",
+   "hash": "41235a14b010"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#const:layer@20": {
+   "desc": "战斗以外用的特效层。",
+   "verified": "author",
+   "hash": "f39757efb26c"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#let:place@23": {
+   "desc": "现在在哪：分页、编队或局内。",
+   "verified": "author",
+   "hash": "4314635e1264"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#let:release@24": {
+   "desc": "注销当前这一处的返回登记。",
+   "verified": "author",
+   "hash": "be0617662a74"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#let:ready@25": {
+   "desc": "第一次取到总览之前为假。",
+   "verified": "author",
+   "hash": "1340d836844e"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#const:setTab@27": {
+   "desc": "分页条的切换函数，点击时调 `openTab`。",
+   "verified": "author",
+   "hash": "b014dd889b33"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#stmt:document.querySelector('#rules').innerHTML =@28": {
+   "desc": "给规则按钮放上书本图标。",
+   "verified": "author",
+   "hash": "fb2e0402f65b"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#stmt:document.querySelector('#rules').addEventListener('click')@29": {
+   "desc": "点规则按钮打开规则弹层。",
+   "verified": "author",
+   "hash": "c3e70a183130"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#fn:enter@32": {
+   "desc": "换到另一处：注销旧的返回登记、收起底部按钮、切 `body` 的 class；离开局内时关掉战斗和常驻条。",
+   "verified": "author",
+   "hash": "0cb9261cc0e5"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#fn:openTab@47": {
+   "desc": "切到大厅、图录或榜单分页；已经在那里就不动。",
+   "verified": "author",
+   "hash": "9ff7502a8cfc"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#fn:openLobby@57": {
+   "desc": "回大厅，并在后台重新取干员名单。",
+   "verified": "author",
+   "hash": "40a6f6d5cfb4"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#fn:go@63": {
+   "desc": "从大厅进入编队页或局内。",
+   "verified": "author",
+   "hash": "34143575cdc4"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#fn:showRun@76": {
+   "desc": "按这一局的 `screen` 换画面：战斗、路线图、奖励、房间或结算；没有局就回大厅。",
+   "verified": "author",
+   "hash": "1bef78d61f4e"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#fn:onDone@98": {
+   "desc": "战斗打完，带着最后一步的事件换到下一个画面。",
+   "verified": "author",
+   "hash": "4034ab477987!"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#fn:onLost@98": {
+   "desc": "进度对不上时按最新局面重画。",
+   "verified": "author",
+   "hash": "4034ab477987!"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#fn:arrive@108": {
+   "desc": "地图上走一步之后：成功就换画面，出错就提示，进度不符时重画。",
+   "verified": "author",
+   "hash": "5f91ac55e470!"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#fn:step@119": {
+   "desc": "房间、奖励等画面发动作的统一入口：按钮防连点、放音效、进度不符时重画，成功后换画面。",
+   "verified": "author",
+   "hash": "c67559d98cd0"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#cb:guard(null) callback@121": {
+   "desc": "执行动作；进度不符时重画并提示，其他错误交给外层。",
+   "verified": "author",
+   "hash": "62c25de3ee3a"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#fn:afterResult@142": {
+   "desc": "看完结算：清掉这一局、更新总览、回大厅。",
+   "verified": "author",
+   "hash": "6051be4ecf9f"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#fn:again@147": {
+   "desc": "看完结算直接去编队页再来一局。",
+   "verified": "author",
+   "hash": "c8863345d70b!"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#stmt:setAbandon(fn)@152": {
+   "desc": "把菜单里的“放弃”接到发放弃动作上。",
+   "verified": "author",
+   "hash": "084547221338"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#stmt:onShow(fn)@156": {
+   "desc": "页面进来或回来时更新总览：第一次画大厅；在局内且进度变了就重画；在大厅就原地刷新。",
+   "verified": "author",
+   "hash": "73d6a5c9696f"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#stmt:onHide(settleBattle)@176": {
+   "desc": "页面藏起来时让战斗动画直接播完。",
+   "verified": "author",
+   "hash": "7005e7b35635"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#fn:failed@178": {
+   "desc": "第一次就没取到总览时显示错误和重试按钮。",
+   "verified": "author",
+   "hash": "81091e520770"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js#fn:stage.querySelector('.btn').onclick@182": {
+   "desc": "重试按钮：重新加载页面。",
+   "verified": "author",
+   "hash": "3136f895149f!"
+  },
+  "public/_v024/minigames/pass/expedition/js/art.js#const:MEDIA@2": {
+   "desc": "图片目录的相对路径。",
+   "verified": "author",
+   "hash": "085507a553c8"
+  },
+  "public/_v024/minigames/pass/expedition/js/art.js#const:STAMP@3": {
+   "desc": "图片地址后面的版本号。",
+   "verified": "author",
+   "hash": "685ab6db04f7"
+  },
+  "public/_v024/minigames/pass/expedition/js/art.js#fn:split@5": {
+   "desc": "把 `干员:阶段` 拆成编号和阶段数字。",
+   "verified": "author",
+   "hash": "dbddd8420aaa"
+  },
+  "public/_v024/minigames/pass/expedition/js/art.js#fn:bust@11": {
+   "desc": "半身像的地址，阶段最多到 2。",
+   "verified": "author",
+   "hash": "0572a06ddcf3"
+  },
+  "public/_v024/minigames/pass/expedition/js/art.js#fn:figure@16": {
+   "desc": "全身立绘的地址，统一用第一阶段那张。",
+   "verified": "author",
+   "hash": "f76bc07958a5"
+  },
+  "public/_v024/minigames/pass/expedition/js/art.js#const:BOSSES@19": {
+   "desc": "三层首领的立绘 key 和名字，按层排列。",
+   "verified": "author",
+   "hash": "9ee83dc7c1e0"
+  },
+  "public/_v024/minigames/pass/expedition/js/art.js#const:loading@25": {
+   "desc": "正在加载或已加载的图片，按地址缓存。",
+   "verified": "author",
+   "hash": "85fe3ba5e9a8"
+  },
+  "public/_v024/minigames/pass/expedition/js/art.js#fn:loadImage@27": {
+   "desc": "加载并解码一张图，同一地址只加载一次；失败返回 `null`，下次可重试。",
+   "verified": "author",
+   "hash": "7e62fbf286ce"
+  },
+  "public/_v024/minigames/pass/expedition/js/art.js#cb:image.decode().then(fn) callback #1@31": {
+   "desc": "解码失败时从缓存里去掉，并返回 `null`。",
+   "verified": "author",
+   "hash": "7ef02c8cbe50"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#const:root@16": {
+   "desc": "战斗画面的容器。",
+   "verified": "author",
+   "hash": "d4b515fa11ce"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:pileHtml@17": {
+   "desc": "抽牌堆、弃牌堆按钮的 HTML。",
+   "verified": "author",
+   "hash": "db2619ec614f"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:frame@19": {
+   "desc": "战斗画面的骨架：背景、敌人区、我方、费用、牌堆、手牌、指向线和特效层。",
+   "verified": "author",
+   "hash": "7f42005f76bd"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#let:scene@34": {
+   "desc": "正在进行的战斗画面，没有时为空。",
+   "verified": "author",
+   "hash": "04b0437cef7c"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:createScene@37": {
+   "desc": "搭起一场战斗：建敌人、手牌、播放器，接好点击和键盘；返回打开、播完、关闭三个方法。",
+   "verified": "author",
+   "hash": "5d0003ddb4cf"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:$@41": {
+   "desc": "在战斗容器里找元素。",
+   "verified": "author",
+   "hash": "eb775228ddeb"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:battle@44": {
+   "desc": "这一局当前的战斗数据。",
+   "verified": "author",
+   "hash": "573324f63fd4"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:alive@58": {
+   "desc": "还活着的敌人。",
+   "verified": "author",
+   "hash": "ae94943a0b87"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:alone@59": {
+   "desc": "只剩一名敌人时返回它的编号，否则为空。",
+   "verified": "author",
+   "hash": "284cacdfc85c!"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:foeAt@62": {
+   "desc": "屏幕上的位置对应哪名敌人：在敌人区内取横向最近的一位。",
+   "verified": "author",
+   "hash": "e0ec61bf54fe"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:launch@72": {
+   "desc": "播放出牌事件时，手牌里还有这张就把它扔出去。",
+   "verified": "author",
+   "hash": "54787c2261da!"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:guess@78": {
+   "desc": "选中一张牌时，在每名敌人身上预告会掉多少血、会不会倒下，并切换瞄准状态。",
+   "verified": "author",
+   "hash": "ff5d710f55c9!"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:over@89": {
+   "desc": "标出当前瞄准的敌人。",
+   "verified": "author",
+   "hash": "777f332394fb"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:throwCard@102": {
+   "desc": "从手里拿走一张牌，让它飞向目标、敌人区或我方头顶。",
+   "verified": "author",
+   "hash": "484a2db83dfe"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:sync@117": {
+   "desc": "按服务器局面校准双方数值、状态、意图、牌堆和手牌，并清掉位置缓存。",
+   "verified": "author",
+   "hash": "edf18dd9d88a"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:send@144": {
+   "desc": "发一个动作并播放返回的事件：出牌后马上能接着出，结束回合要等播完；出错时回到服务器局面并提示。",
+   "verified": "author",
+   "hash": "e05cc63d648f"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:tryPlay@176": {
+   "desc": "想打一张牌：打不出就说原因，要选牌的先进入选牌，否则直接发出。",
+   "verified": "author",
+   "hash": "362202ec3d0d"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:commit@191": {
+   "desc": "发出牌动作，发之前先把牌扔出去并扣掉显示的费用。",
+   "verified": "author",
+   "hash": "3bfd760f8b77"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:before@194": {
+   "desc": "出牌动作发出前的画面：音效、牌飞走、费用先减。",
+   "verified": "author",
+   "hash": "7736b9b900b4"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:startPick@205": {
+   "desc": "进入选牌：登记返回键、手牌进入可选状态，并提示要选几张。",
+   "verified": "author",
+   "hash": "880b5d664d23"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:stopPick@211": {
+   "desc": "退出选牌，恢复手牌和提示。",
+   "verified": "author",
+   "hash": "a31058bd51b1"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:choose@218": {
+   "desc": "选牌时点一张：选中或取消，点回原牌就放弃，选够了就出牌。",
+   "verified": "author",
+   "hash": "4f9df6617933"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:hint@232": {
+   "desc": "显示或收起手牌上方的提示。",
+   "verified": "author",
+   "hash": "f585910fafae"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:endTurn@238": {
+   "desc": "结束回合：退出选牌、收起放大的牌，再发动作。",
+   "verified": "author",
+   "hash": "4b1757ae23a9"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:before@243": {
+   "desc": "动作发出前先切成敌人回合的样子。",
+   "verified": "author",
+   "hash": "7283c4cf1373!"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:explain@248": {
+   "desc": "点状态小牌时弹说明：光环、敌人被动，或状态的层数和规则，束缚带上限。",
+   "verified": "author",
+   "hash": "fb125cc4035d"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:click@265": {
+   "desc": "战斗里的点击：给选中的牌挑目标、看状态和敌人说明、结束回合、翻牌堆，点空白处收起。",
+   "verified": "author",
+   "hash": "6f7bcde2dbce!"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:key@286": {
+   "desc": "键盘操作：数字选牌、回车打出、左右换目标、E 结束回合、Esc 取消。",
+   "verified": "author",
+   "hash": "e5ee526d5fc3!"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#cb:setInterval(fn) callback@305": {
+   "desc": "空闲时每隔几秒让随机一名敌人闪动一下。",
+   "verified": "author",
+   "hash": "e05a32c32435"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:open@313": {
+   "desc": "开场：按敌人数定立绘精度，建好敌人，播放事件并校准；头一场打开引导。",
+   "verified": "author",
+   "hash": "186d664c27b0!"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:finish@333": {
+   "desc": "让剩下的动画立刻播完。",
+   "verified": "author",
+   "hash": "e7d793474417!"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:close@334": {
+   "desc": "关掉战斗：停定时器、键盘和播放器，注销选牌和说明，清空画面。",
+   "verified": "author",
+   "hash": "5a7b396d7b8b!"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:closeBattle@348": {
+   "desc": "关掉当前战斗画面，没有就什么也不做。",
+   "verified": "author",
+   "hash": "6fad0bea28da"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:openBattle@353": {
+   "desc": "关掉旧的，打开一场新的战斗画面。",
+   "verified": "author",
+   "hash": "6a3c729ffdba"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js#fn:settleBattle@360": {
+   "desc": "让当前战斗的动画直接播完，页面藏起来时用。",
+   "verified": "author",
+   "hash": "a925b96135cb!"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js#fn:createBoard@9": {
+   "desc": "战斗里我方、费用、牌堆这些固定部分的画法，返回给播放器和战斗画面共用。",
+   "verified": "author",
+   "hash": "cf02e9a391c5"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js#fn:$@10": {
+   "desc": "在战斗容器里找元素。",
+   "verified": "author",
+   "hash": "eb775228ddeb"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js#fn:auraHtml@12": {
+   "desc": "本场生效的能力牌合成一个小标，写张数。",
+   "verified": "author",
+   "hash": "169786f98beb"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js#fn:paintMe@15": {
+   "desc": "画我方血条、护盾和状态，内容没变就不重写。",
+   "verified": "author",
+   "hash": "5def9ac80388!"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js#fn:find@22": {
+   "desc": "按编号在手牌、各牌堆和整副牌里找一张牌。",
+   "verified": "author",
+   "hash": "48310e4a91e9"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js#fn:board.meSpot@31": {
+   "desc": "我方血条的中心位置。",
+   "verified": "author",
+   "hash": "a62cbe5a56ef"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js#fn:board.paintEnergy@34": {
+   "desc": "写费用，变了就弹一下，用完时换样子。",
+   "verified": "author",
+   "hash": "dad929c9eab0!"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js#fn:board.paintPiles@40": {
+   "desc": "写抽牌堆和弃牌堆的张数。",
+   "verified": "author",
+   "hash": "98481c33b2a1!"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js#fn:board.paintEnd@45": {
+   "desc": "写结束回合按钮上的“还能打几张”，从便宜的数起，数到费用花完。",
+   "verified": "author",
+   "hash": "b5555ae5501d!"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js#fn:board.turn@59": {
+   "desc": "回到我方回合并记下回合数。",
+   "verified": "author",
+   "hash": "a9387acbd682!"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js#fn:board.foeTurn@63": {
+   "desc": "切换敌人回合的样子。",
+   "verified": "author",
+   "hash": "00be9f53d148!"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js#fn:board.hop@68": {
+   "desc": "出牌时让牌的主人头像跳一下。",
+   "verified": "author",
+   "hash": "4bd0ef51e503!"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js#fn:board.hurt@73": {
+   "desc": "我方挨打：血条晃动，真掉血时屏幕边缘闪红。",
+   "verified": "author",
+   "hash": "2b5a68642032!"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js#fn:board.badge@78": {
+   "desc": "收藏品或队伍加成生效时，在我方头顶弹出它的图标。",
+   "verified": "author",
+   "hash": "557a5e8928f2!"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js#fn:then@87": {
+   "desc": "动画放完后移除图标。",
+   "verified": "author",
+   "hash": "a6c10c2c9359!"
+  },
+  "public/_v024/minigames/pass/expedition/js/card.js#const:BRIEF_MAX@7": {
+   "desc": "牌面上最多写几条要点。",
+   "verified": "author",
+   "hash": "e645fa6be55a"
+  },
+  "public/_v024/minigames/pass/expedition/js/card.js#fn:chips@9": {
+   "desc": "牌面要点的 HTML：图标、名称和数字。",
+   "verified": "author",
+   "hash": "ee4b22f91bce"
+  },
+  "public/_v024/minigames/pass/expedition/js/card.js#fn:cardFace@14": {
+   "desc": "一张牌里面的内容：干员图、费用、牌名、要点和整句说明。",
+   "verified": "author",
+   "hash": "9ffd8db5dca1"
+  },
+  "public/_v024/minigames/pass/expedition/js/card.js#fn:classOf@30": {
+   "desc": "按种类、专属、精修拼出牌的 class。",
+   "verified": "author",
+   "hash": "ace40d0a1452"
+  },
+  "public/_v024/minigames/pass/expedition/js/card.js#fn:cardHtml@35": {
+   "desc": "整张牌的 HTML，可以指定标签、附加 class 和属性。",
+   "verified": "author",
+   "hash": "2f9abc14831b"
+  },
+  "public/_v024/minigames/pass/expedition/js/card.js#fn:cardElement@40": {
+   "desc": "把 `cardHtml` 变成元素。",
+   "verified": "author",
+   "hash": "cb27521935b5"
+  },
+  "public/_v024/minigames/pass/expedition/js/card.js#fn:refinedOf@47": {
+   "desc": "这张牌精修后的样子，用来对比。",
+   "verified": "author",
+   "hash": "cd7a42a78856"
+  },
+  "public/_v024/minigames/pass/expedition/js/coach.js#const:KEY@4": {
+   "desc": "本机存储里“已经看过引导”的键名。",
+   "verified": "author",
+   "hash": "bc36ddeb6ec5"
+  },
+  "public/_v024/minigames/pass/expedition/js/coach.js#const:STEPS@5": {
+   "desc": "引导四步：指向哪个元素、说什么。",
+   "verified": "author",
+   "hash": "dce77b002237"
+  },
+  "public/_v024/minigames/pass/expedition/js/coach.js#fn:coach@12": {
+   "desc": "第一场战斗的引导，每台设备只出现一次；点一下走一步，可以跳过或按返回关掉。",
+   "verified": "author",
+   "hash": "942edbb43093"
+  },
+  "public/_v024/minigames/pass/expedition/js/coach.js#fn:done@20": {
+   "desc": "关掉引导并注销返回登记。",
+   "verified": "author",
+   "hash": "7233344bd627"
+  },
+  "public/_v024/minigames/pass/expedition/js/coach.js#fn:show@25": {
+   "desc": "把亮框移到当前这一步的元素上，写好说明；没有下一步就结束。",
+   "verified": "author",
+   "hash": "caed964e90d2"
+  },
+  "public/_v024/minigames/pass/expedition/js/coach.js#cb:el.addEventListener('click') callback@40": {
+   "desc": "点跳过直接结束，点别处走到下一步。",
+   "verified": "author",
+   "hash": "710a6e73caa3"
+  },
+  "public/_v024/minigames/pass/expedition/js/echo.js#const:FULL@5": {
+   "desc": "立绘原图的高度，画布按它换算缩放。",
+   "verified": "author",
+   "hash": "6c4fa0eafbea"
+  },
+  "public/_v024/minigames/pass/expedition/js/echo.js#fn:paint@11": {
+   "desc": "把立绘染成残响：换色留明暗、两侧化开、背后垫两层错开的重影，另画一张受击用的白影。",
+   "verified": "author",
+   "hash": "8aaaec4583d6"
+  },
+  "public/_v024/minigames/pass/expedition/js/echo.js#fn:back@44": {
+   "desc": "在人物背后垫一层指定颜色、错开一点的剪影。",
+   "verified": "author",
+   "hash": "0523864aab9e"
+  },
+  "public/_v024/minigames/pass/expedition/js/echo.js#fn:createEcho@64": {
+   "desc": "在容器里放好人物和白影两块画布，返回它们和重画函数。",
+   "verified": "author",
+   "hash": "29523741b4bb"
+  },
+  "public/_v024/minigames/pass/expedition/js/echo.js#fn:set@69": {
+   "desc": "加载立绘并画上去，换阶段时传真换成更烫的颜色。",
+   "verified": "author",
+   "hash": "253968fe589e!"
+  },
+  "public/_v024/minigames/pass/expedition/js/echo.js#fn:shatter@78": {
+   "desc": "敌人倒下：把画面切成不规则碎片，各自飞散后移除。",
+   "verified": "author",
+   "hash": "5ac440c56ebd"
+  },
+  "public/_v024/minigames/pass/expedition/js/echo.js#fn:edge@81": {
+   "desc": "切碎时给内部的点一点随机偏移，边上的点不动。",
+   "verified": "author",
+   "hash": "0d169d95e11b"
+  },
+  "public/_v024/minigames/pass/expedition/js/echo.js#cb:Array.from({ length: rows + 1 }) callback@82": {
+   "desc": "生成切碎用的一行顶点。",
+   "verified": "author",
+   "hash": "c4e03db3577e"
+  },
+  "public/_v024/minigames/pass/expedition/js/echo.js#fn:then@105": {
+   "desc": "碎片飞完后移除。",
+   "verified": "author",
+   "hash": "41c9463d902a!"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#const:INTENT_ICON@9": {
+   "desc": "意图种类对应的图标。",
+   "verified": "author",
+   "hash": "0a84c36b95a9"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:intentHtml@12": {
+   "desc": "敌人头顶的意图：攻击写数值和次数，其余写图标和数字。",
+   "verified": "author",
+   "hash": "41535ccaeb7b"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#cb:intent.parts.map(fn) callback@14": {
+   "desc": "把意图里的一项变成 HTML。",
+   "verified": "author",
+   "hash": "649e428f5546"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:intentText@25": {
+   "desc": "意图的完整文字，用在说明气泡里。",
+   "verified": "author",
+   "hash": "ae86770ffd0c"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:all@27": {
+   "desc": "作用于全体时加上“全体”。",
+   "verified": "author",
+   "hash": "75917e75ab2c"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#cb:intent.parts.map(fn) callback@28": {
+   "desc": "把意图里的一项写成文字。",
+   "verified": "author",
+   "hash": "bdea6953aece"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:attack@29": {
+   "desc": "攻击：数值和次数。",
+   "verified": "author",
+   "hash": "72f3479734c3!"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:block@30": {
+   "desc": "护盾：加多少。",
+   "verified": "author",
+   "hash": "71626e03ba7a!"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:buff@32": {
+   "desc": "给敌方自己加的状态。",
+   "verified": "author",
+   "hash": "949c1f3803aa!"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:debuff@33": {
+   "desc": "给我方加的状态。",
+   "verified": "author",
+   "hash": "d4485082cbf5!"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:noise@34": {
+   "desc": "塞入几张杂音。",
+   "verified": "author",
+   "hash": "b64abcd4873d!"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:bound@35": {
+   "desc": "被束缚，这次不行动。",
+   "verified": "author",
+   "hash": "750e510237e6!"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:statusHtml@40": {
+   "desc": "一排状态小牌的 HTML，可以在后面接别的。",
+   "verified": "author",
+   "hash": "7abf8eba3e15"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:barHtml@45": {
+   "desc": "血条和护盾的空壳。",
+   "verified": "author",
+   "hash": "f973754b0db9"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:paintBar@48": {
+   "desc": "更新血条比例、数字和护盾。",
+   "verified": "author",
+   "hash": "ec6365e753fe"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:createFoe@58": {
+   "desc": "建一名敌人：元素、残响立绘和它的全部动画方法。",
+   "verified": "author",
+   "hash": "dd15e089f975"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:$@68": {
+   "desc": "在这名敌人里找元素。",
+   "verified": "author",
+   "hash": "8f746b220323"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.at@80": {
+   "desc": "特效落点：身体中间偏上。",
+   "verified": "author",
+   "hash": "abd4db26b1e3"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.paint@84": {
+   "desc": "画血条、状态和被动计数。",
+   "verified": "author",
+   "hash": "25fecc8fb210"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.intent@92": {
+   "desc": "换头顶的意图，变了才重画并弹一下。",
+   "verified": "author",
+   "hash": "8f6870879162"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.guess@101": {
+   "desc": "预告会掉多少血或被击倒，传空就清掉。",
+   "verified": "author",
+   "hash": "91a59822127d"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.hurt@108": {
+   "desc": "受击：爆点、晃动、白影一闪。",
+   "verified": "author",
+   "hash": "9ad1603f4179!"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.flicker@114": {
+   "desc": "空闲时的一次闪动。",
+   "verified": "author",
+   "hash": "b74a3a8a9938!"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.windup@123": {
+   "desc": "出手前先抬起再压过来。",
+   "verified": "author",
+   "hash": "7137fada1357!"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.phase@132": {
+   "desc": "换阶段：换成更烫的颜色并放横幅，返回要停多久。",
+   "verified": "author",
+   "hash": "89569042057b!"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.die@138": {
+   "desc": "倒下：清掉意图和预告，碎散消失；只执行一次。",
+   "verified": "author",
+   "hash": "463b72bf3db6!"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.word@145": {
+   "desc": "在敌人身上跳出一个词。",
+   "verified": "author",
+   "hash": "34380df91705!"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:foeLines@156": {
+   "desc": "点敌人时气泡里的内容：下一步、被动等。",
+   "verified": "author",
+   "hash": "be5b9ae331ea"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js#fn:statusName@163": {
+   "desc": "状态的中文名，没有就用代号。",
+   "verified": "author",
+   "hash": "b6970e15f2d8"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#const:EASE@6": {
+   "desc": "动画的默认缓动曲线。",
+   "verified": "author",
+   "hash": "dc3c3774ce8d"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#fn:span@8": {
+   "desc": "动画时长，快速战斗时减半。",
+   "verified": "author",
+   "hash": "96a3bc3e792c"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#fn:move@11": {
+   "desc": "播放一段元素动画；减少动态或元素不在页面上时直接执行收尾。",
+   "verified": "author",
+   "hash": "e9b6b80a051f"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#fn:centerOf@21": {
+   "desc": "元素在屏幕上的中心和大小。",
+   "verified": "author",
+   "hash": "2615589d7ec0"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#let:spots@26": {
+   "desc": "元素位置的缓存。",
+   "verified": "author",
+   "hash": "7970a6275a09"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#fn:spotOf@28": {
+   "desc": "取元素位置，量过一次就用缓存，返回副本。",
+   "verified": "author",
+   "hash": "a45f0d001238"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#fn:forgetSpots@33": {
+   "desc": "清空位置缓存，布局变了以后重新量。",
+   "verified": "author",
+   "hash": "37fe4379abfa"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#stmt:window.addEventListener('resize')@36": {
+   "desc": "窗口尺寸变了就清空位置缓存。",
+   "verified": "author",
+   "hash": "fc9b42c55acc"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#let:layer@38": {
+   "desc": "当前的特效层。",
+   "verified": "author",
+   "hash": "fd92892ded98"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#fn:useLayer@40": {
+   "desc": "指定特效画在哪一层。",
+   "verified": "author",
+   "hash": "130582db000d"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#fn:spawn@44": {
+   "desc": "在特效层的指定位置放一个元素。",
+   "verified": "author",
+   "hash": "50fb2b6f5e57"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#fn:later@53": {
+   "desc": "过一段时间移除元素。",
+   "verified": "author",
+   "hash": "de74846a636e"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#let:drift@55": {
+   "desc": "跳数字的错位计数。",
+   "verified": "author",
+   "hash": "4663d4723f2a"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#fn:pop@57": {
+   "desc": "在一处跳出数字或词，连着跳时左右错开。",
+   "verified": "author",
+   "hash": "3526769da816"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#fn:burst@72": {
+   "desc": "击中的爆点：星形加斜条；减少动态时不放。",
+   "verified": "author",
+   "hash": "4cdefa62c1fc"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#fn:shake@90": {
+   "desc": "让元素左右晃一下。",
+   "verified": "author",
+   "hash": "5ef541555200"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#fn:fly@95": {
+   "desc": "让一张牌从一处缩小飞到另一处，到了就移除。",
+   "verified": "author",
+   "hash": "52962790078f"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#fn:done@99": {
+   "desc": "飞到后移除元素并执行收尾。",
+   "verified": "author",
+   "hash": "10bdfa7ef3fd!"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js#fn:banner@110": {
+   "desc": "放一条横幅：印章、大字、台词和半身像，返回停留的毫秒数。",
+   "verified": "author",
+   "hash": "6847bb17ecba"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#const:LIFT@7": {
+   "desc": "往上滑多远算拖出手牌。",
+   "verified": "author",
+   "hash": "a2a3d310f9ff"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#const:TAP@8": {
+   "desc": "横向移动多少以内仍算点按。",
+   "verified": "author",
+   "hash": "238328bb91b0"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:createHand@14": {
+   "desc": "手牌区：扇形排列、点按放大、滑动换牌、上滑或拖到敌人打出，以及选牌；数值由外面对齐。",
+   "verified": "author",
+   "hash": "8d3897346c0c"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:measure@23": {
+   "desc": "量手牌区和一张牌的大小并记住，窗口变了再量。",
+   "verified": "author",
+   "hash": "a2c69ce2d1f4"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:cardOf@32": {
+   "desc": "按编号取牌的数据。",
+   "verified": "author",
+   "hash": "c859e7791ceb"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:place@34": {
+   "desc": "第几张牌该在什么位置、转多少度，牌多时自动挤紧。",
+   "verified": "author",
+   "hash": "2cf41fafd6eb"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:shape@42": {
+   "desc": "把位置和角度写成 CSS 变换。",
+   "verified": "author",
+   "hash": "a45243abab42"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:layout@44": {
+   "desc": "重新排全部手牌，挤到互相盖住时改写要点。",
+   "verified": "author",
+   "hash": "f908367e622f"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#cb:order.forEach(fn) callback@48": {
+   "desc": "给一张牌定位、定层级，被选中的抬高。",
+   "verified": "author",
+   "hash": "e8348a116c66"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:signature@62": {
+   "desc": "牌面会变的部分的摘要，用来判断要不要重画。",
+   "verified": "author",
+   "hash": "99abfd147c7b"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:fill@64": {
+   "desc": "更新一张牌的数据，内容变了才重写牌面。",
+   "verified": "author",
+   "hash": "eb36388d5d94"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:add@74": {
+   "desc": "加一张牌，给了起点就从那里飞进来。",
+   "verified": "author",
+   "hash": "17d038447bf5"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:remove@92": {
+   "desc": "拿走一张牌，给了终点就飞过去，返回牌的数据。",
+   "verified": "author",
+   "hash": "99f5bfb19a67"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:sync@109": {
+   "desc": "按服务器给的手牌对齐：多的拿掉、少的补上、数值重写。",
+   "verified": "author",
+   "hash": "dbdf637505cd!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:paintFocus@123": {
+   "desc": "画放大的那张牌，打不出时写上原因。",
+   "verified": "author",
+   "hash": "2d04fd526270"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:focus@130": {
+   "desc": "放大一张牌或收起；窄屏固定在正中，宽屏跟着牌的位置但不出边。",
+   "verified": "author",
+   "hash": "6598e8ac77cb"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:drawAim@150": {
+   "desc": "从放大的牌画一条弯线指到手指处，带箭头。",
+   "verified": "author",
+   "hash": "d45b83c1aaa5"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:endDrag@161": {
+   "desc": "收起指向线和拖动状态。",
+   "verified": "author",
+   "hash": "c75206976a45"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:under@171": {
+   "desc": "手指底下是第几张牌，叠着时看露出来的那一条。",
+   "verified": "author",
+   "hash": "1fc9ca73ac55"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:down@180": {
+   "desc": "按下：选牌时交给选牌，否则记下起点并放大这张。",
+   "verified": "author",
+   "hash": "cd45deb94c0d!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:slide@196": {
+   "desc": "移动：左右滑换看别的牌，往上拖出去后瞄准或跟手移动。",
+   "verified": "author",
+   "hash": "9dc94bf2c85e!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:up@222": {
+   "desc": "松手：拖到位就打出；再点同一张时，不用挑目标的直接打出，其余收起。",
+   "verified": "author",
+   "hash": "05f988188aa5!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#cb:ResizeObserver(fn) callback@246": {
+   "desc": "手牌区尺寸变了就重新量和排。",
+   "verified": "author",
+   "hash": "11529fe7c047"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:has@254": {
+   "desc": "手里有没有这张牌。",
+   "verified": "author",
+   "hash": "aafb1c78fcf9!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:focused@255": {
+   "desc": "正在放大的是哪张。",
+   "verified": "author",
+   "hash": "059d5a4f69e0!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:order@258": {
+   "desc": "手牌的顺序。",
+   "verified": "author",
+   "hash": "0db991855c87!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:pick@260": {
+   "desc": "进入或退出选牌状态。",
+   "verified": "author",
+   "hash": "b0652617ee97!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:spot@266": {
+   "desc": "放大的那张牌的位置，没有就返回空。",
+   "verified": "author",
+   "hash": "e61a9b697a22!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js#fn:destroy@267": {
+   "desc": "停止监听尺寸。",
+   "verified": "author",
+   "hash": "c1cb21bdeb0e!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#const:hud@8": {
+   "desc": "局内常驻条的容器。",
+   "verified": "author",
+   "hash": "21a68508c952"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#const:KIND@9": {
+   "desc": "战斗种类的中文名。",
+   "verified": "author",
+   "hash": "72dc81138222"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#fn:onAbandon@10": {
+   "desc": "放弃这一局时执行什么，由 `app.js` 设定。",
+   "verified": "author",
+   "hash": "fdb80c4bbd9f"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#fn:toggle@12": {
+   "desc": "菜单里一行开关的 HTML。",
+   "verified": "author",
+   "hash": "54d21dbb6010"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#fn:menuBody@15": {
+   "desc": "菜单内容：快速战斗、声音、规则、回大厅。",
+   "verified": "author",
+   "hash": "ba5f776857c8"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#fn:openMenu@22": {
+   "desc": "打开局内菜单，底下有放弃按钮。",
+   "verified": "author",
+   "hash": "e3df78016121!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#fn:actions.fast@29": {
+   "desc": "切换快速战斗。",
+   "verified": "author",
+   "hash": "e2d3ffd67f8a!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#fn:actions.sound@33": {
+   "desc": "切换声音，借用外壳的声音按钮。",
+   "verified": "author",
+   "hash": "d5ca1d6f907d!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#fn:actions.home@38": {
+   "desc": "关掉菜单并回大厅。",
+   "verified": "author",
+   "hash": "bff4e33f5965!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#fn:actions.abandon@42": {
+   "desc": "确认后放弃这一局。",
+   "verified": "author",
+   "hash": "dc2b41a7ff0f!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#const:ACTIONS@51": {
+   "desc": "常驻条上各按钮对应的动作。",
+   "verified": "author",
+   "hash": "f3b7f877f766"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#fn:ACTIONS.relics@54": {
+   "desc": "打开收藏品列表。",
+   "verified": "author",
+   "hash": "86d95ff2e195!"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#stmt:hud.addEventListener('click')@58": {
+   "desc": "点常驻条上的按钮，执行对应动作。",
+   "verified": "author",
+   "hash": "d49662141927"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#fn:setAbandon@65": {
+   "desc": "设定放弃这一局时执行什么。",
+   "verified": "author",
+   "hash": "fe697e3891fb"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#let:last@69": {
+   "desc": "上次画的局面标识，没变就只更新数字。",
+   "verified": "author",
+   "hash": "c1916d5cacde"
+  },
+  "public/_v024/minigames/pass/expedition/js/hud.js#fn:paintHud@71": {
+   "desc": "画常驻条；同一局面里只让变了的数字滚过去并闪一下颜色。",
+   "verified": "author",
+   "hash": "2a1f0ad9cb0f"
+  },
+  "public/_v024/minigames/pass/expedition/js/icons.js#const:PATHS@4": {
+   "desc": "远征自己的线条图标，按名字存 SVG 路径。",
+   "verified": "author",
+   "hash": "702e24f9fb97"
+  },
+  "public/_v024/minigames/pass/expedition/js/icons.js#fn:icon@56": {
+   "desc": "取一个图标，远征没有的用外壳的。",
+   "verified": "author",
+   "hash": "e8e70b09a645"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#const:stage@9": {
+   "desc": "页面主区域。",
+   "verified": "author",
+   "hash": "fc42427cb4f8"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#const:FOE_KIND@10": {
+   "desc": "敌人种类的中文名。",
+   "verified": "author",
+   "hash": "2b32fbef5e18"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#const:TABS@11": {
+   "desc": "图录的三个分类。",
+   "verified": "author",
+   "hash": "3bc14ade24d7"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#let:book@12": {
+   "desc": "取到的图录，切分页时留着。",
+   "verified": "author",
+   "hash": "5df7b4a9f01e"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#let:tab@13": {
+   "desc": "正在看哪一类。",
+   "verified": "author",
+   "hash": "2d93ed244336"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#const:DRAW@15": {
+   "desc": "三类格子各自的画法。",
+   "verified": "author",
+   "hash": "32c5f0b745e0"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#fn:DRAW.cards@16": {
+   "desc": "牌的格子，没见过的只剩问号和种类色。",
+   "verified": "author",
+   "hash": "6ea9191b9c21!"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#fn:DRAW.relics@19": {
+   "desc": "收藏品的格子，没见过的只剩问号。",
+   "verified": "author",
+   "hash": "ef9d77c89479!"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#fn:DRAW.enemies@22": {
+   "desc": "敌人的格子，没见过的只剩问号。",
+   "verified": "author",
+   "hash": "9378cdf23423!"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#const:LOOK@26": {
+   "desc": "点开一格时看什么。",
+   "verified": "author",
+   "hash": "2f1cec3756c3"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#fn:LOOK.relics@28": {
+   "desc": "弹出收藏品的图标和说明。",
+   "verified": "author",
+   "hash": "fda56a3b3544!"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#fn:LOOK.enemies@29": {
+   "desc": "弹出敌人的半身像、种类和招式名。",
+   "verified": "author",
+   "hash": "e03d454236e9!"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#fn:paintBook@36": {
+   "desc": "画分类切换、见过的数量和格子，见过的排在前面。",
+   "verified": "author",
+   "hash": "059b220ef25b"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#stmt:stage.addEventListener('click')@47": {
+   "desc": "图录里的点击：换分类或点开一格。",
+   "verified": "author",
+   "hash": "64ceba87bba9"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#fn:failed@57": {
+   "desc": "没取到数据时显示重试按钮。",
+   "verified": "author",
+   "hash": "fb2741c52cb1"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#fn:showCodex@62": {
+   "desc": "打开图录：先画上次的，再取最新的。",
+   "verified": "author",
+   "hash": "c88ba7f1b3b0"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#fn:rankRow@75": {
+   "desc": "榜单的一行：名次、头像、名字、深度和分数。",
+   "verified": "author",
+   "hash": "0ba51eb2d47d"
+  },
+  "public/_v024/minigames/pass/expedition/js/library.js#fn:showRank@79": {
+   "desc": "打开本周榜单；自己不在榜上时另外列出，没有人时显示空状态。",
+   "verified": "author",
+   "hash": "a414aecd5f19"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#const:stage@8": {
+   "desc": "页面主区域。",
+   "verified": "author",
+   "hash": "fc42427cb4f8"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#let:depth@9": {
+   "desc": "选中的深度，0 表示还没定。",
+   "verified": "author",
+   "hash": "1cb2b5372322"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#let:squad@10": {
+   "desc": "这次出发的四位干员。",
+   "verified": "author",
+   "hash": "fe7a9e804e37"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#let:texts@11": {
+   "desc": "每级深度的说明。",
+   "verified": "author",
+   "hash": "3760e696d017"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#fn:poster@13": {
+   "desc": "大厅海报：标题、出发或继续按钮，以及本周最好、今日奖励和通关次数。",
+   "verified": "author",
+   "hash": "404d6ee4c7e6"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#fn:depthButtons@32": {
+   "desc": "深度按钮，标出选中、未解锁和本周首通已领。",
+   "verified": "author",
+   "hash": "7a0b7ff6beb8"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#fn:depthLine@40": {
+   "desc": "一级深度的说明；没解锁的写怎么解锁。",
+   "verified": "author",
+   "hash": "59caa77c1562"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#fn:depthPanel@45": {
+   "desc": "深度一栏：首通奖励、按钮和说明。",
+   "verified": "author",
+   "hash": "245f91c30374"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#fn:runPanel@52": {
+   "desc": "有进行中的局时显示那一局的队伍、牌数和收藏品数。",
+   "verified": "author",
+   "hash": "824f1ef9e946"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#cb:game.run.squad.map(fn) callback@54": {
+   "desc": "进行中队伍里的一位干员。",
+   "verified": "author",
+   "hash": "8832ca501157"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#fn:squadPanel@59": {
+   "desc": "没有进行中的局时显示要出发的队伍，点了去编队。",
+   "verified": "author",
+   "hash": "99a80733c9ab"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#cb:Array.from({ length: 4 }) callback@61": {
+   "desc": "队伍里的一个位置，空着显示加号。",
+   "verified": "author",
+   "hash": "c6c1e4f3271b"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#fn:onGo@68": {
+   "desc": "离开大厅去别处时调用。",
+   "verified": "author",
+   "hash": "e31fc88b064d"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#fn:paint@70": {
+   "desc": "画整个大厅。",
+   "verified": "author",
+   "hash": "89d2e31b708d"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#fn:pickDepth@77": {
+   "desc": "选深度；没解锁的只提示。",
+   "verified": "author",
+   "hash": "1a19201c7988"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#fn:start@87": {
+   "desc": "出发：队伍不满先去编队，否则直接开局。",
+   "verified": "author",
+   "hash": "d68f1d22d4ad"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#stmt:stage.addEventListener('click')@96": {
+   "desc": "大厅里的点击：选深度、继续、编队或出发。",
+   "verified": "author",
+   "hash": "77c131c6fe26"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#fn:currentDepth@106": {
+   "desc": "当前选中的深度，编队页用。",
+   "verified": "author",
+   "hash": "6a1466c3560f"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#fn:showLobby@108": {
+   "desc": "打开大厅，默认选已解锁的最高深度，再补上队伍和深度说明。",
+   "verified": "author",
+   "hash": "115def79db1c"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js#cb:Promise.all([getRoster(), getGuide()]).then(fn) callback@113": {
+   "desc": "名单和说明到了以后，重画深度和队伍两栏。",
+   "verified": "author",
+   "hash": "fed887a244a9"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#const:stage@7": {
+   "desc": "页面主区域。",
+   "verified": "author",
+   "hash": "fc42427cb4f8"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#const:NODE_NAMES@8": {
+   "desc": "节点种类的中文名。",
+   "verified": "author",
+   "hash": "dc294ca1456a"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#const:ACT_NAMES@9": {
+   "desc": "三层的名字。",
+   "verified": "author",
+   "hash": "347634983528"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#const:ROWS@10": {
+   "desc": "一层有几排节点。",
+   "verified": "author",
+   "hash": "d1ccfa53eb20"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#const:GAP@12": {
+   "desc": "两排节点的间距。",
+   "verified": "author",
+   "hash": "7bcf8efcb769"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#const:EDGE@13": {
+   "desc": "最下面一排离底边的距离。",
+   "verified": "author",
+   "hash": "d85c981cf072"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#fn:onMove@14": {
+   "desc": "走完一步后调用。",
+   "verified": "author",
+   "hash": "a74a691edd8c"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#let:moving@15": {
+   "desc": "正在走，防止连点。",
+   "verified": "author",
+   "hash": "eb2c98e98704"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#fn:shift@19": {
+   "desc": "让整张图左右居中要挪多少。",
+   "verified": "author",
+   "hash": "58e5b08a0cc6"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#fn:spot@24": {
+   "desc": "一个节点画在哪，带一点固定的错位。",
+   "verified": "author",
+   "hash": "b222576916d3"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#fn:edgesHtml@30": {
+   "desc": "节点之间的连线，标出走过的和现在能走的。",
+   "verified": "author",
+   "hash": "f3ea76e37a7f"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#cb:nodes.flatMap(fn) callback@34": {
+   "desc": "从一个节点出发的全部连线。",
+   "verified": "author",
+   "hash": "974c47255890"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#fn:nodeHtml@43": {
+   "desc": "一个节点的按钮，标出能走、走过和所在位置。",
+   "verified": "author",
+   "hash": "ebbd1c6fc5dc!"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#fn:go@52": {
+   "desc": "走到点中的节点，出错时交给外面处理。",
+   "verified": "author",
+   "hash": "40664e4d488c"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#stmt:stage.addEventListener('click')@67": {
+   "desc": "点能走的节点或首领就出发。",
+   "verified": "author",
+   "hash": "4dee5907cc9f"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#fn:settle@73": {
+   "desc": "把能走的节点滚到屏幕偏下，往上能看见后面的路。",
+   "verified": "author",
+   "hash": "9042bcdf46b6"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js#fn:showMap@84": {
+   "desc": "画这一层的路线图：首领海报、连线和节点。",
+   "verified": "author",
+   "hash": "86db8230b401"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js#const:stage@8": {
+   "desc": "页面主区域。",
+   "verified": "author",
+   "hash": "fc42427cb4f8"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js#const:foot@9": {
+   "desc": "底部操作条。",
+   "verified": "author",
+   "hash": "41235a14b010"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js#fn:send@10": {
+   "desc": "发动作的函数，打开页面时设定。",
+   "verified": "author",
+   "hash": "13f87ce7a1cc"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js#let:chosen@11": {
+   "desc": "选中的是第几个。",
+   "verified": "author",
+   "hash": "4fa91c97fb1c"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js#const:TITLES@13": {
+   "desc": "三种战斗胜利后的标题。",
+   "verified": "author",
+   "hash": "f10f7208b2a9"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js#fn:headHtml@15": {
+   "desc": "战利品一行：标题、补给和掉落的收藏品。",
+   "verified": "author",
+   "hash": "a30dbd4e98b5"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js#fn:cardsHtml@22": {
+   "desc": "可选的牌；窄屏上放大选中的那张，底下是小牌。",
+   "verified": "author",
+   "hash": "a8e190d9800a"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js#fn:big@23": {
+   "desc": "一张可选的牌，选中的带标记。",
+   "verified": "author",
+   "hash": "86cbb02ae48d!"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js#fn:relicsHtml@28": {
+   "desc": "首领战后可选的收藏品。",
+   "verified": "author",
+   "hash": "0a6a05d8eb42"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js#fn:choose@33": {
+   "desc": "换选中的一项。",
+   "verified": "author",
+   "hash": "d8a2a953866b"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js#fn:onScreen@40": {
+   "desc": "现在是不是奖励页。",
+   "verified": "author",
+   "hash": "fe1f30e87fc7"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js#fn:taking@41": {
+   "desc": "这次拿的是牌还是收藏品。",
+   "verified": "author",
+   "hash": "6fd4a98a66f9"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js#stmt:stage.addEventListener('click')@43": {
+   "desc": "点一项就选中，点掉落的收藏品看说明。",
+   "verified": "author",
+   "hash": "ce587f65f58d"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js#stmt:foot.addEventListener('click')@52": {
+   "desc": "底部按钮：拿走选中的，或不要。",
+   "verified": "author",
+   "hash": "32b5e0fe0c1b"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js#fn:showReward@59": {
+   "desc": "打开奖励页，默认选第一个。",
+   "verified": "author",
+   "hash": "f258e6135138"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#const:GOOD@9": {
+   "desc": "对自己有利的状态，跳字用好的颜色。",
+   "verified": "author",
+   "hash": "340e624039c2"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:createPlayer@15": {
+   "desc": "战斗事件播放器：按服务器给的事件一件件改画面，每件返回要停多久；可以快进或停掉。",
+   "verified": "author",
+   "hash": "7180da30a3df"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:play@25": {
+   "desc": "放音效，连着响的隔开一点，快进时不出声。",
+   "verified": "author",
+   "hash": "d2d17e361e96"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:wait@31": {
+   "desc": "停一会儿；快进时立刻过去。",
+   "verified": "author",
+   "hash": "2c849635f9f1"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:wake@37": {
+   "desc": "提前结束这次等待。",
+   "verified": "author",
+   "hash": "dac247bb64c1"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:unit@43": {
+   "desc": "事件里的对象是哪名敌人，我方返回空。",
+   "verified": "author",
+   "hash": "43f9bfe8ede5"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:spot@44": {
+   "desc": "特效该落在谁身上。",
+   "verified": "author",
+   "hash": "ba643a27a16d"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:setStatus@46": {
+   "desc": "改一项状态的层数，归零就去掉。",
+   "verified": "author",
+   "hash": "fcf3bc5a4e8d"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:repaint@51": {
+   "desc": "重画我方或某名敌人。",
+   "verified": "author",
+   "hash": "ce439a8e8093"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.battle_start@54": {
+   "desc": "开场：强敌和首领放登场横幅。",
+   "verified": "author",
+   "hash": "14e8de5553bb!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.turn@61": {
+   "desc": "新的我方回合。",
+   "verified": "author",
+   "hash": "00d7f875d1aa!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.turn_end@65": {
+   "desc": "我方回合结束，换成敌人回合。",
+   "verified": "author",
+   "hash": "0d4511d2b828!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.draw@74": {
+   "desc": "抽一张牌，从抽牌堆飞进手里。",
+   "verified": "author",
+   "hash": "4bccd58c1f0e!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.draw_stop@82": {
+   "desc": "这回合不再抽牌，提示一句。",
+   "verified": "author",
+   "hash": "a21a27972deb!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.shuffle@86": {
+   "desc": "弃牌堆洗回抽牌堆。",
+   "verified": "author",
+   "hash": "91ad001f83ae!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.play@94": {
+   "desc": "打出一张牌：扣费用、牌飞出去、主人头像跳一下，专属牌另有横幅。",
+   "verified": "author",
+   "hash": "7bd5d61149ef!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.hit@106": {
+   "desc": "攻击命中：改血量和护盾、跳数字、受击动画，多段时间隔缩短。",
+   "verified": "author",
+   "hash": "b447f2689dae!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.lose@117": {
+   "desc": "不经护盾直接掉血，灼燃用自己的颜色。",
+   "verified": "author",
+   "hash": "8f050db4d0c1!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.block@127": {
+   "desc": "护盾变化，增加时跳数字。",
+   "verified": "author",
+   "hash": "46b1965a0df2!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.status@143": {
+   "desc": "状态层数变化，增加时跳出名字。",
+   "verified": "author",
+   "hash": "a6a3c3443334!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.discard@150": {
+   "desc": "一张手牌进弃牌堆，回合结束时弃得更快。",
+   "verified": "author",
+   "hash": "10a7fb5e7737!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.exhaust@156": {
+   "desc": "一张牌被消耗，往上飘走。",
+   "verified": "author",
+   "hash": "283a250f803a!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.add_card@162": {
+   "desc": "弃牌堆里被塞进一张杂音。",
+   "verified": "author",
+   "hash": "4decae6c90dd!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.aura@168": {
+   "desc": "能力牌生效，加进光环小标。",
+   "verified": "author",
+   "hash": "d690dcebd220!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.aura_fire@172": {
+   "desc": "光环触发，只停一小会儿。",
+   "verified": "author",
+   "hash": "40cde61d5713!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.relic@173": {
+   "desc": "收藏品触发，弹出它的图标。",
+   "verified": "author",
+   "hash": "ff2f49f1d97a!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.bonus@177": {
+   "desc": "队伍加成触发，弹出它的图标。",
+   "verified": "author",
+   "hash": "3ef5d4e21085!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.passive@181": {
+   "desc": "敌人被动触发，跳出名字。",
+   "verified": "author",
+   "hash": "fce2fa6d6669!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.enemy_act@185": {
+   "desc": "敌人出手的动作，后面跟着攻击时等压过来再结算。",
+   "verified": "author",
+   "hash": "87d127f5cdaa!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.bound@190": {
+   "desc": "束缚生效：我方少费用，或敌人动弹不得。",
+   "verified": "author",
+   "hash": "16f272821b1d!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.phase@195": {
+   "desc": "首领换阶段，等横幅放得差不多再继续。",
+   "verified": "author",
+   "hash": "3d57e828aaea!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.rage@196": {
+   "desc": "拖太久时全体敌人攻势上涨。",
+   "verified": "author",
+   "hash": "2123b3c5f05e!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.intent@200": {
+   "desc": "换敌人头顶的意图。",
+   "verified": "author",
+   "hash": "cf8dd58c12f2!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.death@204": {
+   "desc": "有人倒下，敌人碎散消失。",
+   "verified": "author",
+   "hash": "a203a3374b1a!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.battle_end@210": {
+   "desc": "战斗结束，停一下再换画面。",
+   "verified": "author",
+   "hash": "97f5c5050679!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:start@213": {
+   "desc": "按顺序处理事件，被停掉就不再往下。",
+   "verified": "author",
+   "hash": "944bca4275c9"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:run@223": {
+   "desc": "播放一串事件，播完才返回。",
+   "verified": "author",
+   "hash": "58837fe85dcf!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:finish@230": {
+   "desc": "快进到播完。",
+   "verified": "author",
+   "hash": "ff4fe9a9d22a!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:stop@236": {
+   "desc": "画面要拆了，剩下的不播。",
+   "verified": "author",
+   "hash": "f92188c81b0e!"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js#fn:busy@241": {
+   "desc": "是不是还在播。",
+   "verified": "author",
+   "hash": "e378bcd1817b!"
+  },
+  "public/_v024/minigames/pass/expedition/js/relic-icons.js#const:PATHS@2": {
+   "desc": "每件收藏品的线条图标，按代号存 SVG 路径。",
+   "verified": "author",
+   "hash": "d88cd6680c83"
+  },
+  "public/_v024/minigames/pass/expedition/js/relic-icons.js#fn:relicIcon@44": {
+   "desc": "取一件收藏品的图标。",
+   "verified": "author",
+   "hash": "937926f5c6ef"
+  },
+  "public/_v024/minigames/pass/expedition/js/result.js#const:stage@8": {
+   "desc": "页面主区域。",
+   "verified": "author",
+   "hash": "fc42427cb4f8"
+  },
+  "public/_v024/minigames/pass/expedition/js/result.js#const:foot@9": {
+   "desc": "底部操作条。",
+   "verified": "author",
+   "hash": "41235a14b010"
+  },
+  "public/_v024/minigames/pass/expedition/js/result.js#const:HEADS@10": {
+   "desc": "通关、倒下、放弃三种结局的标题和印章。",
+   "verified": "author",
+   "hash": "812862d3a50f"
+  },
+  "public/_v024/minigames/pass/expedition/js/result.js#fn:lineHtml@16": {
+   "desc": "得分明细的一行。",
+   "verified": "author",
+   "hash": "bd15590a8155!"
+  },
+  "public/_v024/minigames/pass/expedition/js/result.js#fn:prizes@18": {
+   "desc": "这一局拿到的东西：缘元、新解锁的深度、本周最好。",
+   "verified": "author",
+   "hash": "f8cff5e1f513"
+  },
+  "public/_v024/minigames/pass/expedition/js/result.js#fn:showResult@29": {
+   "desc": "打开结算页：海报上放队里星级最高的一位，写总分、明细和奖励。",
+   "verified": "author",
+   "hash": "45a8e12bc44d"
+  },
+  "public/_v024/minigames/pass/expedition/js/result.js#fn:foot.onclick@49": {
+   "desc": "底部按钮：再来一次或回大厅，只响应一次。",
+   "verified": "author",
+   "hash": "f769a84d7d2e!"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#const:stage@9": {
+   "desc": "页面主区域。",
+   "verified": "author",
+   "hash": "fc42427cb4f8"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:send@10": {
+   "desc": "发动作的函数，打开房间时设定。",
+   "verified": "author",
+   "hash": "13f87ce7a1cc"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:page@12": {
+   "desc": "换上某种房间的内容，新进来时回到顶部。",
+   "verified": "author",
+   "hash": "177dfe6979af"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:deckOf@17": {
+   "desc": "按编号从牌组里挑出几张牌。",
+   "verified": "author",
+   "hash": "aa75b3f3b263"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:price@21": {
+   "desc": "价格标签，售出或买不起时换样子。",
+   "verified": "author",
+   "hash": "32601cd7ec2b"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:shopHtml@24": {
+   "desc": "行商页面：牌、收藏品和删牌服务。",
+   "verified": "author",
+   "hash": "f33bb875866f!"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:short@39": {
+   "desc": "买不起就提示并返回真。",
+   "verified": "author",
+   "hash": "43ce0fedc550"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:buyCard@45": {
+   "desc": "看清楚再买一张牌。",
+   "verified": "author",
+   "hash": "a2e9fe436789"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#const:SHOP@51": {
+   "desc": "行商里能做的事。",
+   "verified": "author",
+   "hash": "92a12bce27d4"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:SHOP.relic@53": {
+   "desc": "确认后买一件收藏品。",
+   "verified": "author",
+   "hash": "c6b2db4a7d59!"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:SHOP.remove@58": {
+   "desc": "花补给删掉一张牌。",
+   "verified": "author",
+   "hash": "2d0618c4ee27!"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:restHtml@68": {
+   "desc": "休整页面：回血写实际能回多少，精修一张牌。",
+   "verified": "author",
+   "hash": "f4e6eb0ae2cf!"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#const:REST@77": {
+   "desc": "休整时能做的事。",
+   "verified": "author",
+   "hash": "951fd98272de"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:REST.heal@78": {
+   "desc": "歇一会儿，回复生命。",
+   "verified": "author",
+   "hash": "dcaf43660f2b!"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:REST.refine@79": {
+   "desc": "挑一张牌精修。",
+   "verified": "author",
+   "hash": "c7e2f524e329!"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:effect@88": {
+   "desc": "选项里一条效果的 HTML，好坏用不同颜色。",
+   "verified": "author",
+   "hash": "9ce05a1a05a0!"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:optionHtml@90": {
+   "desc": "际遇的一个选项：名字、效果或两种结果的概率，不满足条件时不能点。",
+   "verified": "author",
+   "hash": "b037a0692865!"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:outcomeHtml@99": {
+   "desc": "选完以后实际得到和失去了什么。",
+   "verified": "author",
+   "hash": "b22fd0f3b743"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:signed@101": {
+   "desc": "带正负号写数值变化。",
+   "verified": "author",
+   "hash": "8ee4c1d40d16"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#cb:events.flatMap(fn) callback@102": {
+   "desc": "把一条事件写成结果文字，与结果无关的跳过。",
+   "verified": "author",
+   "hash": "101e600ce366"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#let:outcome@114": {
+   "desc": "这次际遇的结果 HTML，没有时为空。",
+   "verified": "author",
+   "hash": "de5ed9c1c2b7"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:eventHtml@116": {
+   "desc": "际遇页面：场景、正文、结果和选项。",
+   "verified": "author",
+   "hash": "2e0ee7d39b9e!"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#const:PICKS@123": {
+   "desc": "际遇里要挑一张牌时，弹层的标题和按钮。",
+   "verified": "author",
+   "hash": "f6728b06c8da"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#const:EVENT@129": {
+   "desc": "际遇里能做的事。",
+   "verified": "author",
+   "hash": "3d4654549d72"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:EVENT.choose@130": {
+   "desc": "选一项；需要挑牌的先挑再发。",
+   "verified": "author",
+   "hash": "78fa95625ffc!"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#const:ROOMS@141": {
+   "desc": "三种房间的画法、动作和离开按钮的字。",
+   "verified": "author",
+   "hash": "64402ef7bf08"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:ROOMS.shop.leave@142": {
+   "desc": "行商随时能离开。",
+   "verified": "author",
+   "hash": "2ce16359c392!"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:ROOMS.rest.leave@143": {
+   "desc": "休整没有离开按钮。",
+   "verified": "author",
+   "hash": "e0e1e52701df!"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:ROOMS.event.leave@144": {
+   "desc": "际遇选完才出现“继续走”。",
+   "verified": "author",
+   "hash": "aa9dc08abb9e!"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:paintFoot@148": {
+   "desc": "底部放离开按钮，没有字就收起。",
+   "verified": "author",
+   "hash": "d6402aea1705"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:handle@154": {
+   "desc": "房间里的点击：离开，或执行对应动作。",
+   "verified": "author",
+   "hash": "458142412567!"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#stmt:stage.addEventListener('click')@164": {
+   "desc": "主区域的点击交给 `handle`。",
+   "verified": "author",
+   "hash": "1e1308cebae0"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#stmt:document.querySelector('#go').addEventListener('click')@165": {
+   "desc": "底部按钮的点击交给 `handle`。",
+   "verified": "author",
+   "hash": "711269823fbf"
+  },
+  "public/_v024/minigames/pass/expedition/js/rooms.js#fn:showRoom@168": {
+   "desc": "打开或刷新一个房间，际遇带上这一步的结果。",
+   "verified": "author",
+   "hash": "8d5cc8db8a01"
+  },
+  "public/_v024/minigames/pass/expedition/js/roster.js#const:KEY@5": {
+   "desc": "本机存储里上次队伍的键名。",
+   "verified": "author",
+   "hash": "4b112ec49c9d"
+  },
+  "public/_v024/minigames/pass/expedition/js/roster.js#let:cache@7": {
+   "desc": "取过的干员名单。",
+   "verified": "author",
+   "hash": "70de58693e4c"
+  },
+  "public/_v024/minigames/pass/expedition/js/roster.js#fn:getRoster@10": {
+   "desc": "能带的干员，自己的在前、借用的在后；默认用缓存，可要求重新取。",
+   "verified": "author",
+   "hash": "2b31ede847c6"
+  },
+  "public/_v024/minigames/pass/expedition/js/roster.js#fn:remembered@18": {
+   "desc": "本机记下的上次队伍，读不出来就当没有。",
+   "verified": "author",
+   "hash": "6a155ae6c439"
+  },
+  "public/_v024/minigames/pass/expedition/js/roster.js#fn:keepSquad@26": {
+   "desc": "把队伍记到本机。",
+   "verified": "author",
+   "hash": "55639fe18aa0"
+  },
+  "public/_v024/minigames/pass/expedition/js/roster.js#fn:savedSquad@29": {
+   "desc": "上次的队伍，按干员认、不看阶段，已经没有的去掉；一位都没有就自动编好。",
+   "verified": "author",
+   "hash": "bbd451432e06"
+  },
+  "public/_v024/minigames/pass/expedition/js/roster.js#fn:autoSquad@36": {
+   "desc": "自动编队：先看强度，再照顾重装、医疗和同阵营，避免职业重复。",
+   "verified": "author",
+   "hash": "70d57fd1508e"
+  },
+  "public/_v024/minigames/pass/expedition/js/roster.js#fn:strength@38": {
+   "desc": "一位干员的强度：星级、阶段，有专属牌再加分。",
+   "verified": "author",
+   "hash": "b447fa7f7a5a"
+  },
+  "public/_v024/minigames/pass/expedition/js/roster.js#fn:fit@39": {
+   "desc": "在当前队伍里加上这一位的得分。",
+   "verified": "author",
+   "hash": "41e5a62a54a0"
+  },
+  "public/_v024/minigames/pass/expedition/js/rules.js#const:STEPS@5": {
+   "desc": "规则的几条：图标、标题和一句说明。",
+   "verified": "author",
+   "hash": "b95fed737b9f"
+  },
+  "public/_v024/minigames/pass/expedition/js/rules.js#fn:showRules@14": {
+   "desc": "打开规则弹层。",
+   "verified": "author",
+   "hash": "eb842d7de362"
+  },
+  "public/_v024/minigames/pass/expedition/js/rules.js#cb:STEPS.map(fn) callback@17": {
+   "desc": "规则的一条。",
+   "verified": "author",
+   "hash": "27e88821913c"
+  },
+  "public/_v024/minigames/pass/expedition/js/scenes.js#const:SCENES@2": {
+   "desc": "每个际遇的场景：谁在场、色块颜色和姿势。",
+   "verified": "author",
+   "hash": "bfdac3a0c112"
+  },
+  "public/_v024/minigames/pass/expedition/js/scenes.js#const:SHOP@18": {
+   "desc": "行商的场景。",
+   "verified": "author",
+   "hash": "9a6aa1dc5af9"
+  },
+  "public/_v024/minigames/pass/expedition/js/scenes.js#const:REST@19": {
+   "desc": "休整的场景。",
+   "verified": "author",
+   "hash": "b7c185bbd1f1"
+  },
+  "public/_v024/minigames/pass/expedition/js/scenes.js#fn:image@21": {
+   "desc": "场景里立绘的 HTML。",
+   "verified": "author",
+   "hash": "ab77456a4ad6"
+  },
+  "public/_v024/minigames/pass/expedition/js/scenes.js#fn:scene@23": {
+   "desc": "拼出一张场景图，镜像姿势放两个人。",
+   "verified": "author",
+   "hash": "b8261e12613a"
+  },
+  "public/_v024/minigames/pass/expedition/js/scenes.js#fn:eventScene@29": {
+   "desc": "按际遇代号取场景，没有的用售货机那张。",
+   "verified": "author",
+   "hash": "b455520b0517"
+  },
+  "public/_v024/minigames/pass/expedition/js/scenes.js#fn:shopScene@30": {
+   "desc": "行商的场景图。",
+   "verified": "author",
+   "hash": "c1ff3a8e32ec"
+  },
+  "public/_v024/minigames/pass/expedition/js/scenes.js#fn:restScene@31": {
+   "desc": "休整的场景图。",
+   "verified": "author",
+   "hash": "749000d93aad"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#const:JOBS@12": {
+   "desc": "八个职业的代号和中文名，按筛选条的顺序。",
+   "verified": "author",
+   "hash": "15e75bd82edb"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#const:stage@16": {
+   "desc": "页面主区域。",
+   "verified": "author",
+   "hash": "fc42427cb4f8"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:$@17": {
+   "desc": "在主区域里找元素。",
+   "verified": "author",
+   "hash": "5b9d38f69c2c"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#let:roster@18": {
+   "desc": "能带的干员。",
+   "verified": "author",
+   "hash": "c48cc74939d1"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#let:slots@20": {
+   "desc": "四个位置，空着的是空值。",
+   "verified": "author",
+   "hash": "053a1d2feac2"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#let:active@21": {
+   "desc": "选中的是第几个位置。",
+   "verified": "author",
+   "hash": "8bcac9aacb2d"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#let:filter@22": {
+   "desc": "当前的星级和职业筛选。",
+   "verified": "author",
+   "hash": "56d3a1c3718c"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#let:shown@23": {
+   "desc": "筛选后要显示的干员。",
+   "verified": "author",
+   "hash": "be271963265d"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#let:tiles@24": {
+   "desc": "只画可见部分的干员网格。",
+   "verified": "author",
+   "hash": "5347b28dc512"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#let:preview@25": {
+   "desc": "服务器算好的生命、牌组和加成。",
+   "verified": "author",
+   "hash": "cc04f92a1739"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#let:asked@26": {
+   "desc": "请求计数，只认最后一次的结果。",
+   "verified": "author",
+   "hash": "750e2b055a70"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:onStart@27": {
+   "desc": "开局成功后调用。",
+   "verified": "author",
+   "hash": "d21aa43372db"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:members@29": {
+   "desc": "已经上场的干员。",
+   "verified": "author",
+   "hash": "783e2b129782"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:slotHtml@31": {
+   "desc": "台上一个位置：干员立绘和名字，空着显示加号。",
+   "verified": "author",
+   "hash": "a82821c53c47"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:paintSlots@39": {
+   "desc": "画台上四位，只换变了的位置。",
+   "verified": "author",
+   "hash": "ca165b87fd9e"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#cb:slots.forEach(fn) callback@41": {
+   "desc": "没换人就只改选中标记，换了人才重画这一格。",
+   "verified": "author",
+   "hash": "35866ecc978f"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:paintCards@55": {
+   "desc": "选中的这位带来的牌，空位时提示补人。",
+   "verified": "author",
+   "hash": "f57bcdb89bb5"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:paintTotals@63": {
+   "desc": "写队伍的生命、牌数和加成，不满四位不能出发。",
+   "verified": "author",
+   "hash": "083da7570734"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:refresh@74": {
+   "desc": "队伍变了：记到本机、重画，再向服务器要合计；旧请求的结果丢掉。",
+   "verified": "author",
+   "hash": "2593dbf3eb03"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:tileHtml@90": {
+   "desc": "网格里的一位干员，标出已上场和借用。",
+   "verified": "author",
+   "hash": "cfb7b02595e2"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:applyFilter@97": {
+   "desc": "按星级和职业筛选，重排网格并标出选中的筛选。",
+   "verified": "author",
+   "hash": "d16adea65d79"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:markTiles@105": {
+   "desc": "更新网格里谁已经上场。",
+   "verified": "author",
+   "hash": "d770edd5a3ec"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:toggle@110": {
+   "desc": "点一位干员：在台上就下来，不在就站到选中的位置，再跳到下一个空位。",
+   "verified": "author",
+   "hash": "b1becde2d17a"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:openCard@126": {
+   "desc": "放大看选中这位带来的一张牌。",
+   "verified": "author",
+   "hash": "4ad219758166"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#const:ACTIONS@131": {
+   "desc": "编队页里按选择器分派的点击动作，从上到下匹配。",
+   "verified": "author",
+   "hash": "f4d464130564"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#cb:(anonymous fn)@132": {
+   "desc": "选中台上的一个位置。",
+   "verified": "author",
+   "hash": "df3408c905fa"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#cb:(anonymous fn)@141": {
+   "desc": "点队伍加成看说明。",
+   "verified": "author",
+   "hash": "894a4e10daaf"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#cb:(anonymous fn)@145": {
+   "desc": "按星级筛选。",
+   "verified": "author",
+   "hash": "c7280ac944b6"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#cb:(anonymous fn)@149": {
+   "desc": "按职业筛选，再点一次取消。",
+   "verified": "author",
+   "hash": "9f4b42e54832"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#cb:(anonymous fn)@160": {
+   "desc": "用当前队伍和深度开局。",
+   "verified": "author",
+   "hash": "52b261df96b0"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:handle@166": {
+   "desc": "编队页的点击：找到第一个匹配的动作执行。",
+   "verified": "author",
+   "hash": "1132d7d1afac!"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#stmt:stage.addEventListener('click')@176": {
+   "desc": "主区域的点击交给 `handle`。",
+   "verified": "author",
+   "hash": "1e1308cebae0"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#stmt:document.querySelector('#go').addEventListener('click')@177": {
+   "desc": "底部按钮的点击交给 `handle`。",
+   "verified": "author",
+   "hash": "711269823fbf"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:starChips@179": {
+   "desc": "星级筛选按钮。",
+   "verified": "author",
+   "hash": "0f295bb6f0af"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:jobChips@182": {
+   "desc": "职业筛选按钮。",
+   "verified": "author",
+   "hash": "a60f69a9ff15"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:showSquad@184": {
+   "desc": "打开编队页：搭好骨架、取名单、放上上次的队伍并刷新合计。",
+   "verified": "author",
+   "hash": "96dd14c8bc2d"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js#fn:draw@206": {
+   "desc": "画网格里的第几位。",
+   "verified": "author",
+   "hash": "ff3529ae4f7b!"
+  },
+  "public/_v024/minigames/pass/expedition/js/store.js#const:game@5": {
+   "desc": "页面共用的状态：进度、奖励次数、本周首通、步数和这一局。",
+   "verified": "author",
+   "hash": "d68f2c64984d"
+  },
+  "public/_v024/minigames/pass/expedition/js/store.js#let:guide@13": {
+   "desc": "规则数据的请求，成功后一直留着。",
+   "verified": "author",
+   "hash": "bd5c49d748a9"
+  },
+  "public/_v024/minigames/pass/expedition/js/store.js#fn:getGuide@15": {
+   "desc": "取状态、深度等说明，只取一次；失败了下次重新取。",
+   "verified": "author",
+   "hash": "70de83a77343"
+  },
+  "public/_v024/minigames/pass/expedition/js/store.js#cb:api('expedition/guide').catch(fn) callback@16": {
+   "desc": "取失败就清掉缓存，再把错误抛出去。",
+   "verified": "author",
+   "hash": "37cc0ed6cdd5"
+  },
+  "public/_v024/minigames/pass/expedition/js/store.js#fn:loadState@24": {
+   "desc": "取总览并更新共用状态。",
+   "verified": "author",
+   "hash": "6200fb6a5e96"
+  },
+  "public/_v024/minigames/pass/expedition/js/store.js#fn:startRun@33": {
+   "desc": "开局，带请求编号，断网重发不会开出两局。",
+   "verified": "author",
+   "hash": "aa4c84e74da0"
+  },
+  "public/_v024/minigames/pass/expedition/js/store.js#fn:isStale@40": {
+   "desc": "错误是不是“进度对不上”。",
+   "verified": "author",
+   "hash": "5bfe04e19dcb"
+  },
+  "public/_v024/minigames/pass/expedition/js/store.js#fn:report@43": {
+   "desc": "统一的错误提示；登录失效不在这里提示，进度不符时说明已换成最新。",
+   "verified": "author",
+   "hash": "49c7c9b723cf"
+  },
+  "public/_v024/minigames/pass/expedition/js/store.js#fn:act@53": {
+   "desc": "执行一个动作并更新局面，可以放心重发；进度不符时先取回最新局面再抛错，结算时更新缘元和奖励次数。",
+   "verified": "author",
+   "hash": "aaf4e6aa3c2c"
+  },
+  "public/_v024/minigames/pass/expedition/js/store.js#const:FAST_KEY@71": {
+   "desc": "本机存储里“快速战斗”的键名。",
+   "verified": "author",
+   "hash": "9b04bc76c65a"
+  },
+  "public/_v024/minigames/pass/expedition/js/store.js#const:pace@73": {
+   "desc": "战斗动画快不快，记在这台设备上。",
+   "verified": "author",
+   "hash": "d06166072bcb"
+  },
+  "public/_v024/minigames/pass/expedition/js/store.js#fn:pace.set@75": {
+   "desc": "切换快速战斗并记下来。",
+   "verified": "author",
+   "hash": "08a117f9215d!"
+  },
+  "public/_v024/minigames/pass/expedition/js/tip.js#let:shown@4": {
+   "desc": "正在显示的气泡，没有时为空。",
+   "verified": "author",
+   "hash": "a5a13265ae55"
+  },
+  "public/_v024/minigames/pass/expedition/js/tip.js#fn:closeTip@6": {
+   "desc": "收起气泡并注销返回登记。",
+   "verified": "author",
+   "hash": "7f85d2acb4a7"
+  },
+  "public/_v024/minigames/pass/expedition/js/tip.js#fn:showTip@14": {
+   "desc": "在元素旁边弹出说明，再点同一个就收起，位置不出屏幕。",
+   "verified": "author",
+   "hash": "1724b89e3c8f"
+  },
+  "public/_v024/minigames/pass/expedition/js/tip.js#stmt:document.addEventListener('pointerdown')@33": {
+   "desc": "按在气泡来源以外的地方就收起。",
+   "verified": "author",
+   "hash": "b29e9b0d5d45"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:keywordRows@9": {
+   "desc": "说明里提到的状态，各写一行解释。",
+   "verified": "author",
+   "hash": "98e757a0ca3f"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#cb:statuses.filter(({ name }) => text.includes(name)).map(fn) callback@11": {
+   "desc": "一个状态的解释行。",
+   "verified": "author",
+   "hash": "f8864932c741"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:zoomCard@17": {
+   "desc": "放大看一张牌，能精修的并排显示精修后的样子，底下解释状态。",
+   "verified": "author",
+   "hash": "0ff9b026fd94"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#cb:keywordRows(card.text).then(fn) callback #0@24": {
+   "desc": "解释取到后放进弹层，取不到就算了。",
+   "verified": "author",
+   "hash": "2d993be39d17"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:grid@29": {
+   "desc": "一格格的牌，可以让一部分不能点。",
+   "verified": "author",
+   "hash": "362ae49a5a63"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:showCards@34": {
+   "desc": "弹层里看一组牌，点一张放大。",
+   "verified": "author",
+   "hash": "16c6b0315601"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:actions.pick@40": {
+   "desc": "放大点中的牌。",
+   "verified": "author",
+   "hash": "1b2f210c13ae!"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:pickCard@45": {
+   "desc": "让玩家从一组牌里挑一张，确认后返回这张牌，关掉就返回空。",
+   "verified": "author",
+   "hash": "1b6012a746e2"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#cb:Promise(fn) callback@46": {
+   "desc": "打开挑牌弹层，关掉时交出结果。",
+   "verified": "author",
+   "hash": "f928220b1843"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:actions.pick@54": {
+   "desc": "点一张牌，弹出确认；精修时并排显示前后。",
+   "verified": "author",
+   "hash": "f83ece494a53!"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:actions.ok@63": {
+   "desc": "确认就选这张，关掉两层弹层。",
+   "verified": "author",
+   "hash": "0bdb9662884c!"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:onClose@72": {
+   "desc": "弹层关掉时交出选中的牌。",
+   "verified": "author",
+   "hash": "370c6c909ad2!"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:confirmCard@78": {
+   "desc": "放大一张牌并请玩家确认，返回是否同意。",
+   "verified": "author",
+   "hash": "73f4b4b5b15a"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#cb:Promise(fn) callback@79": {
+   "desc": "打开确认弹层，关掉时交出结果。",
+   "verified": "author",
+   "hash": "461ecbb42d1c"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:actions.ok@87": {
+   "desc": "同意并关掉弹层。",
+   "verified": "author",
+   "hash": "a23dacbeedac!"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:onClose@92": {
+   "desc": "弹层关掉时交出是否同意。",
+   "verified": "author",
+   "hash": "e547352ac2e5!"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:relicMark@98": {
+   "desc": "收藏品的图标块，首领掉的用另一种底色。",
+   "verified": "author",
+   "hash": "36d4f300742b"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:relicRow@100": {
+   "desc": "收藏品的一行：图标、名字和说明，右边可以放别的。",
+   "verified": "author",
+   "hash": "e00de29b9601"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:showRelics@103": {
+   "desc": "弹层里看手上的收藏品。",
+   "verified": "author",
+   "hash": "9d4110b5b25b"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js#fn:count@104": {
+   "desc": "收藏品自己的计数，没有就不写。",
+   "verified": "author",
+   "hash": "f4b1e98cb0f1"
+  },
+  "public/_v024/minigames/pass/expedition/js/words.js#const:STATUS_NAMES@5": {
+   "desc": "各种状态的中文名。",
+   "verified": "author",
+   "hash": "7bdcb466a645"
+  },
+  "public/_v024/minigames/pass/expedition/js/words.js#const:STATUS_IDS@8": {
+   "desc": "中文名反查状态代号。",
+   "verified": "author",
+   "hash": "3a438c1f0176"
+  },
+  "public/_v024/minigames/pass/expedition/js/words.js#const:NUMBER@10": {
+   "desc": "匹配数字和后面涨跌箭头的正则片段。",
+   "verified": "author",
+   "hash": "27f46ed26d17"
+  },
+  "public/_v024/minigames/pass/expedition/js/words.js#const:RULES@11": {
+   "desc": "从说明里认出主要效果的句式，以及对应的图标和名称。",
+   "verified": "author",
+   "hash": "7ecda389f9df"
+  },
+  "public/_v024/minigames/pass/expedition/js/words.js#const:TIMES@20": {
+   "desc": "匹配“共几次”。",
+   "verified": "author",
+   "hash": "e9a22adaf12f"
+  },
+  "public/_v024/minigames/pass/expedition/js/words.js#const:STATUS@21": {
+   "desc": "匹配“几层某状态”。",
+   "verified": "author",
+   "hash": "5b9a021dfbc1"
+  },
+  "public/_v024/minigames/pass/expedition/js/words.js#fn:mark@23": {
+   "desc": "把说明里的一段变成文字，数值变过的加上箭头。",
+   "verified": "author",
+   "hash": "85f28cc88479"
+  },
+  "public/_v024/minigames/pass/expedition/js/words.js#fn:toneOf@28": {
+   "desc": "箭头对应的颜色 class。",
+   "verified": "author",
+   "hash": "97ddff097e7b"
+  },
+  "public/_v024/minigames/pass/expedition/js/words.js#fn:briefOf@31": {
+   "desc": "从说明里读出主要效果给窄牌用，带条件的句子不读。",
+   "verified": "author",
+   "hash": "6e42cc011f5c"
+  },
+  "public/_v024/minigames/pass/expedition/js/words.js#fn:sentence@56": {
+   "desc": "整句说明的 HTML，变过的数字带颜色。",
+   "verified": "author",
+   "hash": "2f8675514eec"
+  },
+  "public/_v024/minigames/pass/expedition/js/words.js#fn:amount@61": {
+   "desc": "数字的写法，多段写成“数值×次数”。",
+   "verified": "author",
+   "hash": "52cdd04bea3f"
   },
   "public/_v024/minigames/pass/farm/css/frame.css#section:农庄外框：顶栏、导航、滚动区、按钮、提示。和主站同一套样子，配色和字体在 ../theme.css。@1": {
    "desc": "农庄外框的公用部分：盒模型、状态色 `--go`、`--warn` 和它们的深色版、正文字体、整页竖排的布局，以及按钮、线条图标和输入框的基本样子；刘海和手势条的留边是 `--edge-top`、`--edge-bottom`，嵌在主页里时由 `app.js` 填。底色、文字、镭射渐变等配色来自主站的 `theme.css`。",
@@ -13390,6 +16050,16 @@
    "desc": "开盒音效的对外接口，比通用的多一个 `tear`，由 `reveal.js` 与 `unbox.js` 共用。",
    "verified": "author",
    "hash": "ed838f357083"
+  },
+  "public/_v024/minigames/pass/fonts/OFL.txt#file:(整个文件)@1": {
+   "desc": "本目录五个字体文件的版权与授权文本（SIL Open Font License 1.1）：开头逐个列出 Outfit、Bebas Neue、两份 Noto Sans SC 子集（其中远征标题字由 `make-font.py` 生成）和 Noto Serif SC 的来源，后面是许可证全文，随字体文件一起分发。",
+   "verified": "author",
+   "hash": "379946559ac1"
+  },
+  "public/_v024/minigames/pass/fonts/expedition-sc.woff2#file:(整个文件)@1": {
+   "desc": "残响远征的标题字体：思源黑体粗体的子集，只含标题会用到的字。",
+   "verified": "author",
+   "hash": "a3a3b6dae849"
   },
   "public/_v024/minigames/pass/fonts/print-latin.woff2#file:(整个文件)@1": {
    "desc": "Outfit 可变字重的拉丁子集，`ui.css` 以 `Pass Print` 加载，字重 500–900。用来排盒面上的大号期号与英文（`box-art.js` 的 `PRINT`），也是界面数字字体 `--display` 的首选。",
@@ -17030,6 +19700,11 @@
    "desc": "系统「减少动态效果」设置的查询。",
    "verified": "author",
    "hash": "2cb553f51333"
+  },
+  "public/_v024/minigames/pass/play/shell.js#fn:isStill@14": {
+   "desc": "玩家是不是要求减少动态效果。",
+   "verified": "author",
+   "hash": "2d68fc080996"
   },
   "public/_v024/minigames/pass/play/shell.js#fn:money@17": {
    "desc": "数量的短写法，过万写成万、过亿写成亿，最多两位小数。",
@@ -20701,10 +23376,25 @@
    "verified": "author",
    "hash": "377f6dbd23b6"
   },
+  "test/expedition-api.test.mjs#stmt:test('图录：见过的才给内容，打完一局还在，没见过的只有代号')@194": {
+   "desc": "见过的牌、收藏品和敌人才下发内容，一局结束后仍然记得；没见过的只有代号。",
+   "verified": "author",
+   "hash": "73676214e90c"
+  },
+  "test/expedition-api.test.mjs#fn:count@196": {
+   "desc": "数出见过的有几个。",
+   "verified": "author",
+   "hash": "930f8626ed4d"
+  },
   "test/expedition-api.test.mjs#stmt:test('入口上的一句话不超过 11 个字')@215": {
    "desc": "检查没玩过、进行中和结束后的三种文案。",
    "verified": "author",
    "hash": "152658b6d7c3"
+  },
+  "test/expedition-api.test.mjs#stmt:test('路由都要登录，登录后能用')@224": {
+   "desc": "未登录全部 401，登录后各接口可用，包括图录。",
+   "verified": "author",
+   "hash": "36a9858189c0"
   },
   "test/expedition-api.test.mjs#fn:post@227": {
    "desc": "向测试实例发一个远征请求。",
@@ -23066,78 +25756,6 @@
    "verified": "author",
    "hash": "df7f04040ec4"
   },
-  "app/expedition/index.js#fn:registerExpedition@18": {
-   "desc": "在 Fastify 实例上注册远征的全部路由。",
-   "verified": "author",
-   "hash": "fda73e550138"
-  },
-  "app/expedition/store.js#fn:getState@65": {
-   "desc": "总览接口：进度、奖励次数、进行中的一局和上一局的结算。",
-   "verified": "author",
-   "hash": "a83a7d2a7fa0!"
-  },
-  "app/expedition/store.js#cb:withTransaction(fn) callback@66": {
-   "desc": "在事务里读出这一局、进度和奖励次数，拼成总览。",
-   "verified": "author",
-   "hash": "f970eb8fce5e"
-  },
-  "app/expedition/store.js#fn:startRun@106": {
-   "desc": "开局接口：同一请求编号返回同一局；核对深度和队伍后建局并记次数。",
-   "verified": "author",
-   "hash": "015804e01778!"
-  },
-  "app/expedition/store.js#cb:withTransaction(fn) callback@109": {
-   "desc": "在事务里核对请求编号、深度和队伍，建局并存好，再记一次开局。",
-   "verified": "author",
-   "hash": "443fbb46e31b"
-  },
-  "app/expedition/store.js#fn:settleRun@137": {
-   "desc": "结算：发缘元和每周首通、解锁深度、更新统计和本周最高分。",
-   "verified": "author",
-   "hash": "bc87dea23ecc"
-  },
-  "app/expedition/store.js#fn:act@176": {
-   "desc": "动作接口：核对局号和步数，重发返回上次结果，否则执行一步并保存。",
-   "verified": "author",
-   "hash": "b0b36a546d77!"
-  },
-  "app/expedition/store.js#cb:withTransaction(fn) callback@180": {
-   "desc": "在事务里核对局号和步数，执行一步，结束的话先结算，然后存好。",
-   "verified": "author",
-   "hash": "7c39fea46f65"
-  },
-  "design/play/make-font.py#stmt:if __name__ == '__main__': main()@45": {
-   "desc": "直接运行脚本时执行 `main`。",
-   "verified": "author",
-   "hash": null,
-   "why": "与 design/icon/make-title.py#stmt:if __name__ == '__main__': main()@44 内容相同，说明是照搬的"
-  },
-  "public/_v024/minigames/pass/expedition/index.html#block:header.pl-top@65": {
-   "desc": "顶栏：点头像和名字回主站，右边是缘元和声音开关，都由 `shell.js` 接好。",
-   "verified": "author",
-   "hash": "ebe11bc0caa6"
-  },
-  "public/_v024/minigames/pass/expedition/js/store.js#let:guide@13": {
-   "desc": "首页的轮播、公告和活动，由 `createGuide` 创建。",
-   "verified": "author",
-   "hash": null,
-   "why": "与 public/_v024/minigames/pass/app.js#let:guide@154 内容相同，说明是照搬的"
-  },
-  "public/_v024/minigames/pass/fonts/OFL.txt#file:(整个文件)@1": {
-   "desc": "本目录四个字体的版权与授权文本（SIL Open Font License 1.1）：开头逐个列出 Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC 的版权声明，后面是许可证全文，随字体文件一起分发。",
-   "verified": "author",
-   "hash": "27db99aaee91"
-  },
-  "public/_v024/minigames/pass/play/shell.js#fn:isStill@14": {
-   "desc": "玩家是不是要求减少动态效果。",
-   "verified": "author",
-   "hash": "2d68fc080996!"
-  },
-  "test/expedition-api.test.mjs#stmt:test('路由都要登录，登录后能用')@224": {
-   "desc": "未登录全部 401，登录后各接口可用。",
-   "verified": "author",
-   "hash": "adeb555d10b4"
-  },
   "android/res/drawable-xxxhdpi/#assets": {
    "desc": "安卓桌面图标的两张位图，432 像素见方：`icon_front.webp` 是透明底的人像和压在身上的大字，`icon_mono.webp` 是给系统染色的单色剪影。由 `design/icon/make-icon.mjs` 生成。",
    "verified": "author",
@@ -23231,7 +25849,7 @@
   "public/_v024/minigames/pass/media/play/#assets": {
    "desc": "两个新玩法的人物图，透明底、高 960：和玩法同名的两张用在首页入口和外壳样例页，`modes.webp` 是年和斯卡蒂同框，用在首页轮播。由 `design/play/make-posters.py` 生成。",
    "verified": "author",
-   "hash": "3094fa95e8a0"
+   "hash": "7434b4f0ad74"
   },
   "public/_v024/minigames/pass/media/showcase/#assets": {
    "desc": "旧版抽卡页横幅用的高清立绘：36 张 WebP，全部是精二（`{干员id}_2.webp`），透明底全身立绘、长边 900px。抽卡页重做后改用 `media/card-faces` 的成品卡面，当前代码里已经没有任何地方引用这个目录，文件保留未删。",
@@ -23364,6 +25982,11 @@
    "summary": "只定义并导出 `HttpError`：一个带 HTTP 状态码 `status` 的 `Error` 子类，是后端表达「可预期的业务错误」的唯一方式。`auth.js`、`draw.js`、`showcase.js`、`limits.js`、`server.js` 抛出它，`server.js` 的 `setErrorHandler` 把它转成对应状态码和 `{ error: message }` 的 JSON 响应。",
    "verified": "ok",
    "hash": "aa13c890e8a4"
+  },
+  "app/expedition/codex.js": {
+   "summary": "图录：记下一局里见过的牌、收藏品和敌人，拼出整本图录，没见过的不给内容。",
+   "verified": "author",
+   "hash": "2d4a531d6b1a"
   },
   "app/expedition/content/balance.js": {
    "summary": "远征的数值表：手牌和费用、每回合抽牌保底、干员强度倍率与生命、三层敌人倍率、束缚上限、休整回复、补给与价格、拿牌概率、计分和缘元。调平衡主要改这里。",
@@ -23521,14 +26144,14 @@
    "hash": "acca3452ef52"
   },
   "app/expedition/index.js": {
-   "summary": "注册 7 条 `POST /api/expedition/*` 路由，并提供入口上那句话的 `expeditionSummary`。",
+   "summary": "注册全部 `POST /api/expedition/*` 路由（含图录），并提供入口上那句话的 `expeditionSummary`。",
    "verified": "author",
-   "hash": "4ed33fcc6062"
+   "hash": "a7dc74e3d969"
   },
   "app/expedition/store.js": {
-   "summary": "远征的存取：开局、执行动作、去重、结算发奖、进度和周榜。",
+   "summary": "远征的存取：开局、执行动作、去重、结算发奖、进度、图录和周榜。",
    "verified": "author",
-   "hash": "2bcd6f4ba484"
+   "hash": "34998b1ea269"
   },
   "app/farm-engine/engine-farm.js": {
    "summary": "农场与加工台规则：播种、照料、施肥、收获、加工队列、清空、扩建和升级。由 `app/farm.js` 在服务端执行，网页端 `pass/farm/js/` 有一份由 `tools/sync-farm.mjs` 同步的相同文件。",
@@ -23966,6 +26589,11 @@
    "verified": "author",
    "hash": "88b139698b35"
   },
+  "design/play/make-font.py": {
+   "summary": "裁出残响远征标题字体的脚本：收集会用到的字，从思源黑体里裁出粗体子集。",
+   "verified": "author",
+   "hash": "639fd97686e0"
+  },
   "design/play/make-posters.py": {
    "summary": "从 `media/card-hd` 的精一立绘裁出两张玩法入口海报，再把两位干员拼成首页轮播用的同框图，存到 `media/play/`。换人或改构图时改 `POSTERS` 和 `PAIR` 再运行。",
    "verified": "author",
@@ -24051,10 +26679,150 @@
    "verified": "author",
    "hash": "d239ea7aaaee"
   },
-  "public/_v024/minigames/pass/expedition/index.html": {
-   "summary": "残响远征的网页，现在是占位：顶栏和骨架，只加载共用外壳 `play/shell.js`。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开；`data-mode` 决定底色。",
+  "public/_v024/minigames/pass/expedition/css/battle-fx.css": {
+   "summary": "战斗里会动的东西：瞄准、伤害预告、指向线、跳数字、爆点、横幅、碎片和引导。",
    "verified": "author",
-   "hash": "401495f1f4e6"
+   "hash": "d71607c45d1b"
+  },
+  "public/_v024/minigames/pass/expedition/css/battle.css": {
+   "summary": "战斗画面的布局：背景、敌人、血条和状态、我方、手牌，以及矮屏的调整。",
+   "verified": "author",
+   "hash": "46243781fc22"
+  },
+  "public/_v024/minigames/pass/expedition/css/card.css": {
+   "summary": "牌面样式：干员图、文字区、要点和整句的切换、专属和精修的样子。",
+   "verified": "author",
+   "hash": "4b6bd733dbee"
+  },
+  "public/_v024/minigames/pass/expedition/css/frame.css": {
+   "summary": "远征自己的外框：标题字体、颜色、局内常驻条、底部操作条、说明气泡和弹层零件。",
+   "verified": "author",
+   "hash": "303b0af1db20"
+  },
+  "public/_v024/minigames/pass/expedition/css/lobby.css": {
+   "summary": "大厅的海报、深度和队伍，以及结算页的样式。",
+   "verified": "author",
+   "hash": "8ff4477607f6"
+  },
+  "public/_v024/minigames/pass/expedition/css/map.css": {
+   "summary": "路线图的样式：首领海报、连线和节点。",
+   "verified": "author",
+   "hash": "b549ad3a99a3"
+  },
+  "public/_v024/minigames/pass/expedition/css/rooms.css": {
+   "summary": "行商、休整、际遇和战斗奖励页的样式。",
+   "verified": "author",
+   "hash": "021d0fc1745c"
+  },
+  "public/_v024/minigames/pass/expedition/index.html": {
+   "summary": "残响远征的网页骨架：顶栏、局内常驻条、主区域、战斗区、底部操作条、特效层和分页条，内容由 `js/app.js` 起头画。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开。",
+   "verified": "author",
+   "hash": "0c051ad0a40a"
+  },
+  "public/_v024/minigames/pass/expedition/js/app.js": {
+   "summary": "远征页面的入口：管大厅、编队、局内之间的切换、返回键、发动作，以及进来和回来时的刷新。",
+   "verified": "author",
+   "hash": "a48149625bb5"
+  },
+  "public/_v024/minigames/pass/expedition/js/art.js": {
+   "summary": "干员图片的地址、三层首领名单和图片加载缓存。",
+   "verified": "author",
+   "hash": "a170e70c1c65"
+  },
+  "public/_v024/minigames/pass/expedition/js/battle.js": {
+   "summary": "战斗画面：搭起各部分，处理点击、键盘和选牌，发动作并按服务器局面校准。",
+   "verified": "author",
+   "hash": "b4ee38cbe88b"
+  },
+  "public/_v024/minigames/pass/expedition/js/board.js": {
+   "summary": "战斗里我方血条、费用、牌堆和结束回合按钮的画法和小动画。",
+   "verified": "author",
+   "hash": "08e7e0473642"
+  },
+  "public/_v024/minigames/pass/expedition/js/card.js": {
+   "summary": "牌面的 HTML，手牌、奖励、货架和图录共用。",
+   "verified": "author",
+   "hash": "f57362a32947"
+  },
+  "public/_v024/minigames/pass/expedition/js/coach.js": {
+   "summary": "第一场战斗的四步引导，每台设备只出现一次。",
+   "verified": "author",
+   "hash": "2a264e472f17"
+  },
+  "public/_v024/minigames/pass/expedition/js/echo.js": {
+   "summary": "把干员立绘画成残响，以及倒下时碎散的效果。",
+   "verified": "author",
+   "hash": "e86520327b90"
+  },
+  "public/_v024/minigames/pass/expedition/js/foe.js": {
+   "summary": "一名敌人：立绘、血条、意图、状态和它的全部动画。",
+   "verified": "author",
+   "hash": "ecd79d9b458c"
+  },
+  "public/_v024/minigames/pass/expedition/js/fx.js": {
+   "summary": "战斗特效的零件：动画封装、位置缓存、跳数字、爆点、晃动、飞牌和横幅。",
+   "verified": "author",
+   "hash": "60e247440a8f"
+  },
+  "public/_v024/minigames/pass/expedition/js/hand.js": {
+   "summary": "手牌区：扇形排列、放大、滑动、拖拽瞄准和选牌的手势。",
+   "verified": "author",
+   "hash": "4349a2d41bf3"
+  },
+  "public/_v024/minigames/pass/expedition/js/lobby.js": {
+   "summary": "大厅分页：海报、深度、队伍和出发。",
+   "verified": "author",
+   "hash": "11f43406e241"
+  },
+  "public/_v024/minigames/pass/expedition/js/map.js": {
+   "summary": "路线图：节点位置、连线和走一步。",
+   "verified": "author",
+   "hash": "69d67f75a4ae"
+  },
+  "public/_v024/minigames/pass/expedition/js/offer.js": {
+   "summary": "战斗后的奖励页：拿牌或拿收藏品。",
+   "verified": "author",
+   "hash": "74734e16db3b"
+  },
+  "public/_v024/minigames/pass/expedition/js/player.js": {
+   "summary": "战斗事件播放器：把服务器返回的事件一件件演出来。",
+   "verified": "author",
+   "hash": "b738a7e1d3e7"
+  },
+  "public/_v024/minigames/pass/expedition/js/result.js": {
+   "summary": "结算页：得分明细、奖励和再来一次。",
+   "verified": "author",
+   "hash": "452b17b0f911"
+  },
+  "public/_v024/minigames/pass/expedition/js/roster.js": {
+   "summary": "能带的干员名单、上次的队伍和自动编队。",
+   "verified": "author",
+   "hash": "9eed4e82fd8c"
+  },
+  "public/_v024/minigames/pass/expedition/js/scenes.js": {
+   "summary": "房间顶部的场景图：谁在场、什么颜色、什么姿势。",
+   "verified": "author",
+   "hash": "285ca81dc573"
+  },
+  "public/_v024/minigames/pass/expedition/js/squad.js": {
+   "summary": "编队页：台上四位、可选干员、筛选和开局。",
+   "verified": "author",
+   "hash": "6a1af8d5ce22"
+  },
+  "public/_v024/minigames/pass/expedition/js/store.js": {
+   "summary": "页面共用的状态和远征接口：取总览、开局、执行动作、错误提示和快速战斗开关。",
+   "verified": "author",
+   "hash": "89587b4e8b12"
+  },
+  "public/_v024/minigames/pass/expedition/js/views.js": {
+   "summary": "看牌、挑牌、确认买牌和收藏品列表这些弹层。",
+   "verified": "author",
+   "hash": "eecb6227f0c3"
+  },
+  "public/_v024/minigames/pass/expedition/js/words.js": {
+   "summary": "从牌的说明里读出要点，并给变过的数字上色。",
+   "verified": "author",
+   "hash": "67970c555060"
   },
   "public/_v024/minigames/pass/farm/css/frame.css": {
    "summary": "农庄外框：顶栏、导航、滚动区、按钮、提示和响应式布局，配色和字体来自主站的 `theme.css`。",
@@ -24182,9 +26950,14 @@
    "hash": "f9cab763025c"
   },
   "public/_v024/minigames/pass/fonts/OFL.txt": {
-   "summary": "本目录四个字体（Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC）的版权声明与 SIL Open Font License 1.1 授权文本。",
+   "summary": "本目录各字体（Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC）的版权声明与 SIL Open Font License 1.1 授权文本，含远征标题字体的来源。",
    "verified": "author",
-   "hash": "27db99aaee91"
+   "hash": "379946559ac1"
+  },
+  "public/_v024/minigames/pass/fonts/expedition-sc.woff2": {
+   "summary": "残响远征标题用的字体，思源黑体粗体的子集，由 `design/play/make-font.py` 生成。",
+   "verified": "author",
+   "hash": "a3a3b6dae849"
   },
   "public/_v024/minigames/pass/fonts/print-latin.woff2": {
    "summary": "盒面与界面数字用的拉丁印刷体：Outfit 的可变字重子集，在 `ui.css` 里叫 `Pass Print`。",
@@ -24582,9 +27355,9 @@
    "hash": "eed481ba361d"
   },
   "test/expedition-api.test.mjs": {
-   "summary": "远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、周榜和路由，用临时数据库。",
+   "summary": "远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、图录、周榜和路由，用临时数据库。",
    "verified": "author",
-   "hash": "e33b05773d38"
+   "hash": "affa36e8566e"
   },
   "test/expedition-content.test.mjs": {
    "summary": "远征内容的测试：每张牌、每件收藏品和加成真打一遍，与说明逐项比对，并检查内容数量。",
