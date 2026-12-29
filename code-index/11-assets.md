@@ -19,7 +19,7 @@
 | [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 1062 | 283,891,927 | jpg×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/cards`](#g-ed7c37d9c0) | 407 | 15,797,832 | jpg×407 | 407 | 0 |
 | [`public/_v024/minigames/pass/media/showcase`](#g-a7128e5d40) | 36 | 7,074,380 | webp×36 | 0 | 36 |
-| [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 47,025,414 | webp×1062 | 1062 | 0 |
+| [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 61,779,886 | webp×1062 | 1062 | 0 |
 
 ## `design/card3d-all` <a id="g-eddf8d8231"></a>
 
@@ -147,7 +147,7 @@
 - 尺寸分布：187x375×400、137x136×7
 - 命名形态（数字记作 #）：`char_#_chen#.jpg`×2、`char_#_amiya.jpg`×1、`char_#_kalts.jpg`×1、`char_#_#fce.jpg`×1、`char_#_chen.jpg`×1、`char_#_huang.jpg`×1
 - 首尾文件名：`char_002_amiya.jpg` `char_003_kalts.jpg` `char_009_12fce.jpg` … `char_502_nblade.jpg` `char_503_rang.jpg`
-- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L375)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L140)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L230)`（407 张）；`tools/make-thumbs.mjs :: 模板 ./media/cards/${card.id}.jpg (L47)`（407 张）
+- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L375)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L139)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L229)`（407 张）；`public/_v024/minigames/pass/showcase.js :: 模板 ./media/cards/${card.id}.jpg (L89)`（407 张）；`tools/make-thumbs.mjs :: 模板 ./media/cards/${card.id}.jpg (L47)`（407 张）
 
 ## `public/_v024/minigames/pass/media/showcase` <a id="g-a7128e5d40"></a>
 
@@ -162,10 +162,10 @@
 
 ## `public/_v024/minigames/pass/media/thumbs` <a id="g-3b47fcdf48"></a>
 
-> 每个卡牌 key 一张的小图，1062 张 360×720 的 WebP，圆角外和挂绳孔透明，不印钢印号，命名 `{干员id}_{stage}.webp`，由 `tools/make-thumbs.mjs` 用 3D 卡的同一套画法画成。`app/catalog.js` 把带版本号的地址放在 `card.thumb`；仓库、图鉴、首页、抽卡结果、开盒卡墙、展示页和看卡弹窗的垫图都用它。
+> 每个卡牌 key 一张的小图，1062 张 420×840 的 WebP，圆角外和挂绳孔透明，不印钢印号，命名 `{干员id}_{stage}.webp`，由 `tools/make-thumbs.mjs` 用 3D 卡的同一套画法画成。`app/catalog.js` 把带版本号的地址放在 `card.thumb`；仓库、图鉴、首页、抽卡结果、开盒卡墙、展示页和看卡弹窗的垫图都用它。
 
-- 数量 1062 · 总字节 47,025,414 · 格式 webp×1062
-- 尺寸分布：360x720×1062
+- 数量 1062 · 总字节 61,779,886 · 格式 webp×1062
+- 尺寸分布：420x840×1062
 - 命名形态（数字记作 #）：`char_#_chen#_#.webp`×8、`char_#_amiya_#.webp`×4、`char_#_kalts_#.webp`×4、`char_#_chen_#.webp`×4、`char_#_huang_#.webp`×4、`char_#_skadi#_#.webp`×4
 - 首尾文件名：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_002_amiya_3.webp` … `char_502_nblade_1.webp` `char_503_rang_1.webp`
 - 引用来源：`app/catalog.js :: 模板 ./media/thumbs/${operator.id}_${stage}.webp (L78)`（1062 张）

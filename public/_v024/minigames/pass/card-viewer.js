@@ -4,11 +4,11 @@
  * 用的是开盒时那张立体通行证（pass-model.js）。拖动旋转，点一下翻面，双指或滚轮放大；
  * 放大后拖动是平移，用来看磨损。没有 WebGL2 时换成平面版，仍能翻面和看到划痕。
  */
-import { FINISHES, PRISM_TINTS, WEAR_GRADES, colorOf, finishOf, flatMarks, seatOf, seedOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-82';
-import { coverSystemBars } from './motion.js?v=20261229-82';
-import { openShare } from './share-card.js?v=20261229-82';
+import { FINISHES, PRISM_TINTS, WEAR_GRADES, colorOf, finishOf, flatMarks, seatOf, seedOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-83';
+import { coverSystemBars } from './motion.js?v=20261229-83';
+import { openShare } from './share-card.js?v=20261229-83';
 
-const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261229-82'), import('./pass-art.js?v=20261229-82')]);
+const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261229-83'), import('./pass-art.js?v=20261229-83')]);
 // 空闲时先把模型代码取回来，点开第一张卡就不用等。
 (window.requestIdleCallback || ((run) => setTimeout(run, 1500)))(() => loadStage().catch(() => {}), { timeout: 6000 });
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -31,9 +31,8 @@ function flatStage(stage, art) {
   const board = document.createElement('div');
   board.className = 'cv-flat';
   board.style.filter = `sepia(${(art.wear * 0.4).toFixed(2)}) saturate(${(1 - art.wear * 0.35).toFixed(2)})`;
-  // 原画读不到时两面是同一块画布，而一个节点只能放一处，正面就留空底。
   const front = art.flat();
-  for (const [index, canvas] of [front, art.rear].entries()) {
+  for (const [index, canvas] of [front, art.flatRear()].entries()) {
     const side = document.createElement('div');
     side.append(canvas, flatMarks(art.seed + index * 977, art.wear));
     board.append(side);

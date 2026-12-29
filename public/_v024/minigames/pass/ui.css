@@ -4,25 +4,25 @@
    Pass Print / Pass Narrow 是盒面印刷体，界面里用来排数字和期号；宋体只留给头像里的字。 */
 @font-face {
   font-family: "YYZ Serif";
-  src: url("./fonts/yyz-serif.woff2?v=20261229-82") format("woff2");
+  src: url("./fonts/yyz-serif.woff2?v=20261229-83") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Pass Print";
-  src: url("./fonts/print-latin.woff2?v=20261229-82") format("woff2");
+  src: url("./fonts/print-latin.woff2?v=20261229-83") format("woff2");
   font-weight: 500 900;
   font-display: swap;
 }
 @font-face {
   font-family: "Pass Print SC";
-  src: url("./fonts/print-sc.woff2?v=20261229-82") format("woff2");
+  src: url("./fonts/print-sc.woff2?v=20261229-83") format("woff2");
   font-weight: 400 800;
   font-display: swap;
 }
 @font-face {
   font-family: "Pass Narrow";
-  src: url("./fonts/print-narrow.woff2?v=20261229-82") format("woff2");
+  src: url("./fonts/print-narrow.woff2?v=20261229-83") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -371,7 +371,7 @@ button.me-row:hover { color: var(--accent); }
 
 /* ---------- 头像与资料 ---------- */
 .avatar { position: relative; display: grid; flex: none; place-items: center; overflow: hidden; width: 36px; height: 36px; border-radius: 50%; background: var(--seal); color: var(--seal-ink); font: 600 16px/1 var(--serif); }
-.avatar-emblem { background: #12161c url("./emblem.svg?v=20261229-82") center / 76% no-repeat; }
+.avatar-emblem { background: #12161c url("./emblem.svg?v=20261229-83") center / 76% no-repeat; }
 .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .me-face { display: grid; grid-column: 1 / 3; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .me-face .avatar { width: 60px; height: 60px; font-size: 28px; }

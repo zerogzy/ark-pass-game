@@ -1,9 +1,9 @@
 // 开卡演出。玩家只需要撕一次封条，之后自动播放：单抽拆一盒亮出通行证；
 // 十连和百连拆整盒，一张张翻开，点一下看下一张，全部看完或点「跳过」才摊开整面卡墙。3D 盒子在 unbox.js；只做展示，结果由服务端决定。
-import { artFonts, raysUrl, wallPackUrls } from './box-art.js?v=20261229-82';
-import { coverSystemBars } from './motion.js?v=20261229-82';
-import { foley } from './foley.js?v=20261229-82';
-import { colorOf, rankOf, starCount, starsOf, tierClass } from './pass-traits.js?v=20261229-82';
+import { artFonts, raysUrl, wallPackUrls } from './box-art.js?v=20261229-83';
+import { coverSystemBars } from './motion.js?v=20261229-83';
+import { foley } from './foley.js?v=20261229-83';
+import { colorOf, rankOf, starCount, starsOf, tierClass } from './pass-traits.js?v=20261229-83';
 
 const BOX_TIMEOUT = 8000;
 /** 连抽逐张翻开的节奏，五个数对应 pass-traits.js 的五档：hold 是亮相后停多久，charge 是翻开前抖多久（毫秒）。 */
@@ -12,7 +12,7 @@ const PACE = {
   many: { speed: [0.36, 0.42, 0.75, 1, 1], charge: [0, 0, 220, 700, 1200], hold: [90, 220, 800, 2000, 3200] },
 };
 
-const loadBox = () => import('./unbox.js?v=20261229-82');
+const loadBox = () => import('./unbox.js?v=20261229-83');
 
 /** 提前把 3D 开盒的代码取回来，弹出确认框时就可以开始。失败了没关系，正式播放时会再试。 */
 export function preloadReveal() {
@@ -79,6 +79,10 @@ function createShell(pool, count, esc) {
   });
   return ui;
 }
+
+const fallBack = (image, src) => image.addEventListener('error', () => {
+  image.src = src;
+}, { once: true });
 
 const captionOf = (card, esc) => `<b class="${tierClass(card)}">${starsOf(card)}</b><strong>${esc(card.name)}</strong>${card.fresh ? '<em>新点亮</em>' : ''}<small>${esc(card.sub || '')}</small>`;
 
@@ -303,11 +307,7 @@ async function playWall(ui, cards, waiting) {
       <span class="hb-pack"><i></i><i></i></span>
       ${few ? `<span class="hb-name">${esc(card.name)}</span>` : ''}
     </button>`).join('')}</div><div class="rv-spot"></div>`;
-  for (const image of stage.querySelectorAll('.hb-face img')) {
-    image.addEventListener('error', () => {
-      image.src = image.dataset.fallback;
-    }, { once: true });
-  }
+  for (const image of stage.querySelectorAll('.hb-face img')) fallBack(image, image.dataset.fallback);
   const grid = stage.querySelector('.rv-wall');
   const spot = stage.querySelector('.rv-spot');
   const boxes = [...grid.children];
@@ -329,13 +329,13 @@ async function playWall(ui, cards, waiting) {
   function show(index, ms) {
     const card = cards[index];
     spot.innerHTML = `<div class="spot-card ${tierClass(card)}"><span class="spot-face"><img src="${esc(card.thumb)}" alt="" draggable="false"></span><p>${captionOf(card, esc)}</p></div>`;
-    spot.querySelector('img').addEventListener('error', (event) => {
-      event.target.src = card.fallback;
-    }, { once: true });
+    const image = spot.querySelector('img');
+    fallBack(image, card.fallback);
     spot.classList.add('show');
     spot.classList.toggle('hold', !ms);
     clearTimeout(spotTimer);
     if (ms) spotTimer = setTimeout(() => spot.classList.remove('show'), ms);
+    else import('./pass-still.js?v=20261229-83').then(({ sharpen }) => sharpen(image, card), () => {});
   }
 
   function open(index) {

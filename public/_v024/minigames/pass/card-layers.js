@@ -1,9 +1,9 @@
 // 把成品卡面拆开：画面铺到卡底、不留文字栏，印在上面的字和星星抹掉，另外做成立体的盖在最上面（pass-letters.js）。
 // 要前后错开的卡再分成立绘、补好洞的底、边框和深度图几层，交给 pass-shader.js 的着色器。
-import { surface } from './box-art.js?v=20261229-82';
-import { PRINTED } from './card-badge.js?v=20261229-82';
-import { BAR_DARK, BAR_LIGHT, readBitmap, readFace, spread } from './card-face.js?v=20261229-82';
-import { rubbed, splitBar, typeset } from './card-words.js?v=20261229-82';
+import { surface } from './box-art.js?v=20261229-83';
+import { PRINTED } from './card-badge.js?v=20261229-83';
+import { BAR_DARK, BAR_LIGHT, readBitmap, readFace, spread } from './card-face.js?v=20261229-83';
+import { rubbed, splitBar, typeset } from './card-words.js?v=20261229-83';
 
 /** 读取立绘，铺满卡面大小的画布；读不到或不是 1:2 的返回 null。立绘从头到脚一直画到卡底。 */
 async function readFigure(url) {
@@ -14,14 +14,8 @@ async function readFigure(url) {
   return figure;
 }
 
-/** 卡面顶上一行小字和左侧竖字所在的两条，竖的那条转成横的放在下面。着色器拿它和没印字的立绘比，把字描出来。 */
-function typeStrips(face) {
-  const strips = surface(700, 56);
-  strips.drawImage(face, 0, 26, 700, 28, 0, 0, 700, 28);
-  strips.setTransform(0, 1, 1, 0, 0, 28);
-  strips.drawImage(face, 17, 300, 28, 280, 0, 0, 28, 280);
-  return strips.canvas;
-}
+/** 卡顶一行小字和左侧竖字印在卡面上的地方 [左, 上, 宽, 高]，另外重新排（card-words.js 的 typeset），原来印的要抹掉。 */
+const SMALL = [[28, 28, 644, 28], [18, 304, 30, 260]];
 
 /** 卡面从 from 到 to 渐渐擦掉，to 以下擦干净，留给铺到卡底的画面。 */
 function wipe(ctx, from, to) {
@@ -90,7 +84,7 @@ function backOf(face, figure, open) {
   // 往外多挖两个像素，人物的边不会在底上留下一圈影子。
   for (let turn = 0; turn < 8; turn += 1) back.drawImage(figure, Math.round(2 * Math.cos((turn * Math.PI) / 4)), Math.round(2 * Math.sin((turn * Math.PI) / 4)));
   back.globalCompositeOperation = 'source-over';
-  back.clearRect(...PRINTED);
+  for (const spot of [PRINTED, ...SMALL]) back.clearRect(...spot);
   wipe(back, BAR_DARK[0] - 90, BAR_DARK[0] - 10);
   fillHoles(back);
   if (isAiry(figure)) liftGround(back);
@@ -109,31 +103,33 @@ function frameOf(face) {
 }
 
 /**
- * 卡面 top 上印的星星抹掉，换成底下的画面 whole。卡面上有一道反光，立绘上没有，差多少按左右两侧量出来的补上，看不出一个方框。
+ * 卡面 top 上 spot 这一块印的字或星星抹掉，换成底下的画面 whole。卡面上有一道反光，立绘上没有，差多少按两头量出来的补上，看不出一个方框。
+ * upright 为真时量上下两头（横着的一行字），否则量左右两头。
  */
-function mendBadge(top, whole) {
-  const [left, up, wide, high] = PRINTED;
+function mend(top, whole, [left, up, wide, high], upright) {
   const over = top.getImageData(left, up, wide, high);
   const under = whole.getImageData(left, up, wide, high).data;
-  const gap = (row, col, c) => {
+  const [lines, span] = upright ? [wide, high] : [high, wide];
+  const seat = (line, step) => (upright ? step * wide + line : line * wide + step) * 4;
+  const gap = (line, from, c) => {
     let sum = 0;
     let many = 0;
-    for (let y = Math.max(0, row - 3); y <= Math.min(high - 1, row + 3); y += 1) {
-      for (let x = col; x < col + 4; x += 1) {
-        const i = (y * wide + x) * 4 + c;
+    for (let near = Math.max(0, line - 3); near <= Math.min(lines - 1, line + 3); near += 1) {
+      for (let step = from; step < from + 4; step += 1) {
+        const i = seat(near, step) + c;
         sum += over.data[i] - under[i];
         many += 1;
       }
     }
     return sum / many;
   };
-  const sides = Array.from({ length: high }, (_, row) => [0, 1, 2].map((c) => [gap(row, 0, c), gap(row, wide - 4, c)]));
-  for (let y = 0; y < high; y += 1) {
-    for (let x = 0; x < wide; x += 1) {
-      const i = (y * wide + x) * 4;
+  const ends = Array.from({ length: lines }, (_, line) => [0, 1, 2].map((c) => [gap(line, 0, c), gap(line, span - 4, c)]));
+  for (let line = 0; line < lines; line += 1) {
+    for (let step = 0; step < span; step += 1) {
+      const i = seat(line, step);
       for (let c = 0; c < 3; c += 1) {
-        const [near, far] = sides[y][c];
-        over.data[i + c] = under[i + c] + near + ((far - near) * x) / (wide - 1);
+        const [near, far] = ends[line][c];
+        over.data[i + c] = under[i + c] + near + ((far - near) * step) / (span - 1);
       }
     }
   }
@@ -146,7 +142,9 @@ export function wholeFace(face, figure, open) {
   whole.drawImage(figure, 0, 0);
   const top = surface(700, 1400);
   top.drawImage(face, 0, 0);
-  mendBadge(top, whole);
+  mend(top, whole, PRINTED);
+  mend(top, whole, SMALL[0], true);
+  mend(top, whole, SMALL[1]);
   // 露出底色的卡从左侧竖字的下面就换过去，不然中间会留一截发黑的底。
   const from = (open ? BAR_LIGHT : BAR_DARK)[0];
   if (!open && isAiry(figure)) wipe(top, 580, 760);
@@ -156,7 +154,7 @@ export function wholeFace(face, figure, open) {
   return whole.canvas;
 }
 
-/** 立绘用不了的时候留着文字栏，只把上面的字和星星抹掉。plain 是抹掉字的文字栏，从 to 那一行起。 */
+/** 立绘用不了的时候留着文字栏，只把印的字和星星抹掉。plain 是抹掉字的文字栏，从 to 那一行起。 */
 function rubbedFace(face, plain, printed, to) {
   const tall = 1400 - to;
   // 只换掉字和它周围几个像素：抹过的底和原来差一点点，整块换上去会看出一个方框。
@@ -170,7 +168,7 @@ function rubbedFace(face, plain, printed, to) {
   clean.drawImage(near.canvas, 0, 0);
   const page = spread(face);
   page.drawImage(clean.canvas, 0, to);
-  page.clearRect(...PRINTED);
+  for (const spot of [PRINTED, ...SMALL]) page.clearRect(...spot);
   fillHoles(page);
   return page.canvas;
 }
@@ -178,8 +176,8 @@ function rubbedFace(face, plain, printed, to) {
 /**
  * 拆一张成品卡面。返回 front（没有字和星星的整张卡面）、words（重新排的字，见 typeset），raised 或 deep 时另有 layers。
  * deep 为真的卡要前后错开，分成几层：figure 是没印字的立绘（透明处露出底），back 是补好洞的底，cover 是盖在最前面不动的边框，
- * strips 用来描出画面上的小字，relief 是深度图（越亮越靠前，media/card-depth/），raised 为假时不读，整幅在同一层。
- * text 是 { title, elite, serial, accent }，open 为真是棱彩版。
+ * relief 是深度图（越亮越靠前，media/card-depth/），raised 为假时不读，整幅在同一层。
+ * text 见 typeset，open 为真是棱彩版。
  */
 export async function passLayers(face, cutout, { deep, raised, open = false, text = {} }) {
   const depthOf = () => readBitmap(cutout.replace('/card-art/', '/card-depth/'));
@@ -195,7 +193,7 @@ export async function passLayers(face, cutout, { deep, raised, open = false, tex
   depth.fillRect(0, 0, 196, 392);
   if (relief) depth.drawImage(relief, 0, 0, 196, 392);
   relief?.close();
-  const layers = { figure: drawn, back: backOf(face, drawn, open).canvas, cover: frameOf(face), strips: typeStrips(face), relief: depth.canvas };
+  const layers = { figure: drawn, back: backOf(face, drawn, open).canvas, cover: frameOf(face), relief: depth.canvas };
   return { front: bare || face, words, layers };
 }
 

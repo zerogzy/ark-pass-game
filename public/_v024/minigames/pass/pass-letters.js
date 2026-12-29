@@ -1,6 +1,6 @@
-// 印刷面着色器里的立体字和立体星星，拼进 pass-shader.js。字由 card-words.js 的 typeset 排好，星星由 card-badge.js 画好。
-import { PATCH } from './card-badge.js?v=20261229-82';
-import { GROUPS, SHEET_HIGH } from './card-words.js?v=20261229-82';
+// 印刷着色器里的立体字和立体星星，拼进 pass-print.js。字由 card-words.js 的 typeset 排好，星星由 card-badge.js 画好。
+import { PATCH } from './card-badge.js?v=20261229-83';
+import { FINE, GROUPS, SHEET_HIGH } from './card-words.js?v=20261229-83';
 
 const vec = (...values) => `vec${values.length}(${values.map((value) => value.toFixed(5)).join(', ')})`;
 
@@ -9,16 +9,21 @@ const SHRINK = 0.97;
 const CENTER = [350, 1240];
 
 /** 一组字从卡面坐标换到字的画布上：uv = coord * fit.xy + fit.zw；box 是它在画布上占的那一块 [左, 下, 右, 上]。 */
-function seatOf({ spot: [left, top, wide, high], at: [x, y] }) {
+function seatOf({ spot: [left, top, wide, high], at: [x, y] }, shrink = SHRINK) {
   const fit = [
-    1 / SHRINK,
-    1400 / SHRINK / SHEET_HIGH,
-    (CENTER[0] - CENTER[0] / SHRINK + x - left) / 700,
-    1 - (CENTER[1] + (1400 - CENTER[1]) / SHRINK - top + y) / SHEET_HIGH,
+    1 / shrink,
+    1400 / shrink / SHEET_HIGH,
+    (CENTER[0] - CENTER[0] / shrink + x - left) / 700,
+    1 - (CENTER[1] + (1400 - CENTER[1]) / shrink - top + y) / SHEET_HIGH,
   ];
   const box = [x / 700, 1 - (y + high) / SHEET_HIGH, (x + wide) / 700, 1 - y / SHEET_HIGH];
   return `fit = ${vec(...fit)}; box = ${vec(...box)};`;
 }
+
+/** 卡顶和左侧的小字没有挪动，不用缩。 */
+const FIXED = 1;
+/** 字的画布比两倍大的清楚几级，取糊的影子和暗边时多退这么多。 */
+const EXTRA = Math.log2(FINE / 2).toFixed(3);
 
 /** 放在 main 前面的函数。 */
 export const CARVE = `/** at 在不在 box [左, 下, 右, 上] 里。 */
@@ -26,7 +31,7 @@ bool within(vec2 at, vec4 box) { return at.x > box.x && at.y > box.y && at.x < b
 /**
  * 把 sheet 上的字或星星做成 2.5D，画在 base 上：一块块立着，顶面朝前，右边和下边露出侧壁。歪过去时顶面错开得最多，底脚留在卡面上，侧壁跟着变宽变窄。
  * fit 把卡面坐标换成 sheet 上的位置；rise 是顶面错开多少，thick 是厚度，stand 是底脚比顶面少错开多少，bevel 是边上迎光的一线多宽，都按卡面坐标。
- * trim 是侧壁的颜色，a 为 0 时用字本身加深的颜色；dusk 是背光的地方暗下去几成；blur 是 sheet 比字的画布清楚几级；halo 是四周压多重的暗边。runX、runY 是 coord 的 dFdx、dFdy。
+ * trim 是侧壁的颜色，a 为 0 时用字本身加深的颜色；dusk 是背光的地方暗下去几成；blur 是 sheet 比两倍大的画布清楚几级；halo 是四周压多重的暗边。runX、runY 是 coord 的 dFdx、dFdy。
  */
 void carve(sampler2D sheet, vec4 fit, vec2 rise, vec2 thick, float stand, vec2 bevel, vec4 trim, float dusk, float blur, float halo, float tilt, vec2 runX, vec2 runY, inout vec3 base, inout float veil) {
   // 取图的密度由卡面坐标直接给：下面要在循环里取，让显卡自己推算层级，部分手机会画出虚线。
@@ -62,7 +67,8 @@ void carve(sampler2D sheet, vec4 fit, vec2 rise, vec2 thick, float stand, vec2 b
 `;
 
 /** main 里画字和星星的一段，是卡面最上面的一层，所有的卡都有。 */
-export const WORDS = `  vec2 runX = dFdx(coord), runY = dFdy(coord);
+export const WORDS = `  // 取图取得比屏幕的密度细一些，笔画的边才利落。
+  vec2 runX = dFdx(coord) * .6, runY = dFdy(coord) * .6;
   vec2 toward = plane.xy / max(length(plane.xy), .001) * tanh(length(plane.xy) / .35);
   vec4 fit, box;
   if (worded > .5 && coord.y < .25) {
@@ -76,13 +82,30 @@ export const WORDS = `  vec2 runX = dFdx(coord), runY = dFdy(coord);
     // 四组字各在画布上单独一块，一组一组往上叠：厚度各是各的，侧壁和影子可以伸到别的字那里，中间没有分界线。
     // 字越大越厚：名字最厚，钢印号次之，小字薄一些，条码最薄，不然笔画之间会糊住。
     ${seatOf(GROUPS.name)}
-    if (within(coord * fit.xy + fit.zw, box)) carve(words, fit, rise, thick, .55, bevel, trim, 1., 0., .78, tilt, runX, runY, base, veil);
+    if (within(coord * fit.xy + fit.zw, box)) carve(words, fit, rise, thick, .55, bevel, trim, 1., ${EXTRA}, .78, tilt, runX, runY, base, veil);
     ${seatOf(GROUPS.bars)}
-    if (within(coord * fit.xy + fit.zw, box)) carve(words, fit, rise, thick * .13, .06, bevel * .5, vec4(0.), 1., 0., .78, tilt, runX, runY, base, veil);
+    if (within(coord * fit.xy + fit.zw, box)) carve(words, fit, rise, thick * .13, .06, bevel * .5, vec4(0.), 1., ${EXTRA}, .78, tilt, runX, runY, base, veil);
     ${seatOf(GROUPS.serial)}
-    if (within(coord * fit.xy + fit.zw, box)) carve(words, fit, rise, thick * .66, .55, bevel * .8, trim, 1., 0., .78, tilt, runX, runY, base, veil);
+    if (within(coord * fit.xy + fit.zw, box)) carve(words, fit, rise, thick * .66, .55, bevel * .8, trim, 1., ${EXTRA}, .78, tilt, runX, runY, base, veil);
     ${seatOf(GROUPS.small)}
-    if (within(coord * fit.xy + fit.zw, box)) carve(words, fit, rise, thick * .27, .37, bevel * .6, vec4(0.), 1., 0., .78, tilt, runX, runY, base, veil);
+    if (within(coord * fit.xy + fit.zw, box)) carve(words, fit, rise, thick * .27, .37, bevel * .6, vec4(0.), 1., ${EXTRA}, .78, tilt, runX, runY, base, veil);
+  }
+  // 卡顶的两行小字薄薄一层；左侧的竖字半透明，平着印。
+  if (worded > .5 && coord.y > .955) {
+    vec2 rise = toward * vec2(.007, .0025), thick = vec2(.0016, -.0008);
+    ${seatOf(GROUPS.crest, FIXED)}
+    if (within(coord * fit.xy + fit.zw, box)) carve(words, fit, rise, thick, .3, vec2(0.), vec4(0.), .8, ${EXTRA}, .5, max(tilt, 0.), runX, runY, base, veil);
+    ${seatOf(GROUPS.issue, FIXED)}
+    if (within(coord * fit.xy + fit.zw, box)) carve(words, fit, rise, thick, .3, vec2(0.), vec4(0.), .8, ${EXTRA}, .5, max(tilt, 0.), runX, runY, base, veil);
+  }
+  if (worded > .5 && coord.x < .09) {
+    ${seatOf(GROUPS.spine, FIXED)}
+    vec2 at = (coord - toward * vec2(.004, .002)) * fit.xy + fit.zw;
+    if (within(at, box)) {
+      vec4 mark = textureGrad(words, at, runX * fit.xy, runY * fit.xy);
+      base = base * (1. - mark.a) + mark.rgb;
+      veil = max(veil, mark.a);
+    }
   }
   // 右上角的星星和框。四个数是 card-badge.js 的 PATCH 换算成的卡面坐标，画布上半是星星和框，下半是底板。
   fit = ${vec(700 / PATCH[2], 700 / PATCH[3], -PATCH[0] / PATCH[2], 1 - (1400 - PATCH[1]) / PATCH[3] / 2)};
@@ -93,7 +116,7 @@ export const WORDS = `  vec2 runX = dFdx(coord), runY = dFdy(coord);
     vec2 rise = toward * vec2(.0095, .00475);
     vec4 plate = textureGrad(badge, (coord - rise * .75) * fit.xy + fit.zw - vec2(0., .5), runX * fit.xy, runY * fit.xy);
     base = base * (1. - plate.a) + plate.rgb;
-    carve(badge, fit, rise, vec2(.0018, -.0009), .25, vec2(0.), vec4(0.), .8, 1., 0., max(tilt, 0.), runX * .4, runY * .4, base, crest.a);
+    carve(badge, fit, rise, vec2(.0018, -.0009), .25, vec2(0.), vec4(0.), .8, 1.7, 0., max(tilt, 0.), runX * .7, runY * .7, base, crest.a);
     crest.rgb = base;
     veil = max(veil, crest.a);
     crest.a = max(crest.a, plate.a);

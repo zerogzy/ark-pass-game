@@ -1,11 +1,11 @@
-// 通行证印刷面的着色器主体。各款式的光效在 pass-effects.js，文字栏上立体字的画法在 pass-letters.js。
-import { EFFECTS } from './pass-effects.js?v=20261229-82';
-import { CARVE, WORDS } from './pass-letters.js?v=20261229-82';
+// 通行证卡面上那幅画的着色器：底图、立绘和各款式的光效（pass-effects.js）。字、星级、边框线和磨损另外画在上面，见 pass-print.js。
+import { EFFECTS } from './pass-effects.js?v=20261229-83';
 
 export const PRINT_VERTEX = `
 varying vec2 coord; varying vec3 plane;
 void main() { coord = uv; plane = normalMatrix * normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
-// 印刷面，从下往上：底图、立绘、不动的边框、立体的字和星星、品质特效、磨损。特效只上在背景上，人物身上正看几乎没有，倾斜时也只泛出很淡的一层。
+// 从下往上：底图、立绘、不动的边框、品质特效。特效只上在背景上，人物身上正看几乎没有，倾斜时也只泛出很淡的一层。
+// 这一份最费显卡，画在一张可以降清晰度的底上；字和线条不在这里，清晰度不受影响。
 // finish 是款式，名字在 pass-traits.js 的 FINISHES：0 是默认款式，只有塑料的一点反光，稀有以上再加一圈品质色的边框；
 // 1–4 是特殊款式：普通是一层淡淡的光，稀有是镭射膜、立体或光栅，史诗是整面的光效。
 // 5 星：日冕是人物背后的一轮太阳，流火是从下面烧上来的火，虹彩是绕着人物转的彩光，另有流动的金边；第 2 种已经取消。
@@ -14,61 +14,26 @@ void main() { coord = uv; plane = normalMatrix * normal; gl_Position = projectio
 // 着色器分三份编译，每份只带自己用得到的款式：棱彩版（PRISM）、5 星以上（HIGH）、其余。都写在一起编译要慢一倍，头一次打开会卡。
 // 所有的卡都不切画面：立绘画到卡底，没有单独一块文字栏，下面也不压暗。
 // split 表示已经分层（card-layers.js 的 passLayers）：整幅立绘按深度图 relief 各浮各的，没有固定的凸起区域，从上到下都是立体的；边框在 cover 里，盖在前面不动。
-// 文字（words）和右上角的星星（badge）是最上面的一层，做成 2.5D：像一块块有厚度的字浮在卡面上，歪过去时顶面错开、露出侧壁，影子留在卡面上；分不分层的卡都有。
 // 总的高低差由 depth 决定。
 // 光栅卡往两侧转过去会翻到 pair 那张；没有 pair 的翻成同一张的银蓝单色版。
-// 磨掉的地方露出塑料底，特效也跟着没了。
-export const PRINT_FRAGMENT = `
-uniform sampler2D art, marks, worn, figure, relief, cover, words, badge, strips, pair;
-uniform float foil, tier, finish, wear, seed, time, depth, split, paired, lens, rear, worded, badged;
+export const PICTURE_FRAGMENT = `
+uniform sampler2D art, figure, relief, cover, pair;
+uniform float foil, tier, finish, wear, seed, time, depth, split, paired, lens, rear;
 varying vec2 coord; varying vec3 plane;
-${EFFECTS}/** 没印字的画面，透明的地方露出底（底上印着的字还在），棱彩版露出白纸。at 是卡面像素坐标。 */
-vec4 unprinted(vec2 at) {
-  vec2 seat = vec2(at.x / 700., 1. - at.y / 1400.);
-  vec4 plain = textureLod(figure, seat, 0.);
-  #ifdef PRISM
-    vec3 ground = vec3(PAPER);
-  #else
-    vec3 ground = textureLod(art, seat, 0.).rgb;
-  #endif
-  return vec4(plain.rgb + (1. - plain.a) * ground, 1.);
-}
-/** 卡面比没印字的立绘亮出多少。row 是 at 在 strips 里的位置。 */
-float gain(vec2 at, vec2 row) {
-  return dot(textureLod(strips, vec2(row.x / 700., 1. - row.y / 56.), 0.).rgb - unprinted(at).rgb, vec3(.3333));
-}
-/** 印在画面上的小字：和立绘相减，再扣掉两侧没有字的地方量到的底光。返回颜色和浓淡。 */
-vec4 smallType(vec2 at) {
-  bool upright = at.x > 20. && at.x < 42. && at.y > 310. && at.y < 558.;
-  if (!upright && (at.y < 34. || at.y > 49. || at.x < 34. || at.x > 666.)) return vec4(0.);
-  vec4 plain = unprinted(at);
-  vec3 ink = upright ? vec3(.97, .957, .91) : at.x < 350. ? vec3(.957, .925, .83) : vec3(.95, .784, .294);
-  vec2 row = upright ? vec2(at.y - 300., at.x + 11.) : vec2(at.x, at.y - 26.);
-  float near = upright ? 19. - at.x : 31. - at.y, far = upright ? 43. - at.x : 52. - at.y;
-  vec2 across = upright ? vec2(1., 0.) : vec2(0., 1.);
-  float glow = .5 * (gain(at + across * near, row + vec2(0., near)) + gain(at + across * far, row + vec2(0., far)));
-  #ifdef PRISM
-    // 底下亮的地方印的是深色字。
-    float mark = gain(at, row) - glow;
-    if (mark < 0.) ink = vec3(.17, .18, .24); else ink = vec3(1.);
-    return vec4(ink, min(1., max(0., abs(mark) - .06) / max(.2, abs(dot(ink - plain.rgb, vec3(.3333))))));
-  #endif
-  float over = max(0., gain(at, row) - glow - .04) / max(.2, dot(ink - plain.rgb, vec3(.3333)));
-  return vec4(ink, min(1., over));
-}
-vec3 screen(vec3 under, vec3 light) { return 1. - (1. - under) * (1. - clamp(light, 0., 1.)); }
+${EFFECTS}vec3 screen(vec3 under, vec3 light) { return 1. - (1. - under) * (1. - clamp(light, 0., 1.)); }
 /** 画面在 at 这里浮起多高，.35 是贴着卡面不动的那一层。 */
 float heightAt(vec2 at) { return textureLod(relief, at, 0.).r; }
-${CARVE}void main() {
+void main() {
   vec2 p = (coord - .5) * vec2(1.8, 3.6);
   float rim = rimOf(p);
   float tilt = plane.x * .92 - plane.y * .55;
   float slant = smoothstep(.1, .42, length(plane.xy));
+  vec2 toward = plane.xy / max(length(plane.xy), .001) * tanh(length(plane.xy) / .35);
   // 正面的画面和光效一直到卡底；背面下面印着字，光效到那里为止。
   float low = max(1. - rear, smoothstep(-1.12, -.75, p.y));
   float inside = smoothstep(.02, .24, rim) * low;
   vec2 haze = vec2(0.), deep = p;
-  float edge = 0., veil = 0.; // veil：这里被边框、字或星星盖住了多少
+  float edge = 0., veil = 0.; // veil：这里被边框盖住了多少
   #ifdef HIGH
     // 流火：火上面的热气让背景微微晃动，人物不晃。
     if (finish > 2.5 && finish < 3.5) haze = (vec2(noise(vec2(p.x * 6., p.y * 4. - time * 1.5)), noise(vec2(p.x * 6. + 9., p.y * 4. - time * 1.2))) - .5) * vec2(.016, .008) * (1. - smoothstep(-.9, 1.1, p.y));
@@ -77,7 +42,7 @@ ${CARVE}void main() {
   vec3 base = under.rgb;
   float empty = 1.; // 棱彩版：这里有多少是没画东西的白底
   #ifdef PRISM
-    // 分了层的从白纸开始，画面、小字和边框一层层放上去，最后再照上彩光；背面在色块上直接铺。
+    // 分了层的从白纸开始，画面和边框一层层放上去，最后再照上彩光；背面在色块上直接铺。
     vec2 spot = vec2(coord.x, 2. - coord.y * 2.);
     vec3 moved = beams(spot, tilt);
     if (split > .5) base = vec3(PAPER);
@@ -127,16 +92,14 @@ ${CARVE}void main() {
         edge = person * (1. - textureLod(figure, at + toward, 4.).a) * (finish < 1.5 ? 1. : 1. - smoothstep(-.9, .9, p.y));
       } else if (tier > 3.5 && finish < .5) edge = person * (1. - textureLod(figure, at + vec2(0., .016), 4.).a); // 猩红：光从上面淌下来
     #endif
-    vec4 type = smallType(vec2(coord.x * 700., (1. - coord.y) * 1400.));
     vec4 front = texture2D(cover, coord);
-    veil = max(front.a, type.a);
+    veil = front.a;
     #ifdef PRISM
       // 空白处的彩光最浓，场景上淡一些，人物身上没有。
       empty = 1. - body.a;
       base *= 1. - (1. - moved) * (1. - person) * (1. - .55 * body.a);
     #endif
     base = base * (1. - front.a) + front.rgb;
-    base = mix(base, type.rgb, type.a);
   }
   float ridge = 0.;
   #ifndef PRISM
@@ -151,29 +114,17 @@ ${CARVE}void main() {
     person = 1.;
   }
   #endif
-${WORDS}  float band = coord.x * .62 + coord.y * .64 + tilt * 1.6;
+  float band = coord.x * .62 + coord.y * .64 + tilt * 1.6;
   float wave = sin(band * 7.4 + 1.7) * .5 + .5;
   float shine = pow(max(0., cos((band - .63) * 6.28)), 28.) * (tier > .5 ? 1. - person * (1. - .3 * slant) : 1.);
   float ink = smoothstep(.13, .70, max(max(base.r, base.g), base.b));
-
-  vec4 mark = texture2D(marks, coord);
-  vec3 aged = textureLod(worn, coord, 0.).rgb; // 预先算好的磨损，见 pass-wear.js
-  float fine = noise(p * 90. + seed), rough = aged.r;
-  float corner = 1. - smoothstep(0., .5, length(abs(p) - vec2(.9, 1.8)));
-  // 磨边：从卡边往里啃，角上最重；磨损很高时中间也会整块掉漆。
-  float reach = (pow(wear, 2.6) * .115 + wear * .02) * (.25 + 2.4 * rough * rough + 1.1 * corner);
-  float bare = wear < .03 ? 0. : 1. - smoothstep(reach * .7, reach + .004, rim + (fine - .5) * .02 * wear);
-  float flake = (aged.g - .5) * .25 + (fine - .5) * .08;
-  bare = max(bare, smoothstep(0., .02, flake));
-  bare = max(bare, mark.g);
-  float whole = 1. - bare;
 
   float grain = hash(floor(coord * vec2(960., 1750.))) - .5;
   vec3 metal = base * (.57 + .36 * wave) + rainbow(band * .94) * (.11 + .24 * wave) + grain * .094;
   float mask = ink * (1. - smoothstep(.93, .99, min(base.r, min(base.g, base.b)))) * (1. - person) * (1. - veil);
   vec3 rgb = mix(base, metal, mask * foil) + (.055 + .155 * foil) * shine;
 
-  float fresh = whole * (1. - wear * .55);
+  float fresh = 1. - wear * .55; // 旧了特效也淡一些
   bool special = finish > .5;
   #ifdef PRISM
   if (special) {
@@ -185,7 +136,7 @@ ${WORDS}  float band = coord.x * .62 + coord.y * .64 + tilt * 1.6;
   }
   #else
   #ifdef HIGH
-  // 能上特效的地方：离卡边一点，不盖住边框、字和星星；正面一直到卡底，上下一样，不留过渡。
+  // 能上特效的地方：离卡边一点，不盖住边框；正面一直到卡底，上下一样，不留过渡。
   float open = low * smoothstep(0., .08, rim) * (1. - veil);
   if (special) {
     vec3 light = rainbow(band * 1.3 + .2) * shine * .2 + stars(p, 46., .2, tilt) * 1.1, backlit = vec3(0.);
@@ -234,31 +185,5 @@ ${WORDS}  float band = coord.x * .62 + coord.y * .64 + tilt * 1.6;
   }
   #endif
   #endif
-  if (tier > .5) {
-    float lit = .22 + .78 * wave;
-    float frame = smoothstep(.026, .031, rim) * (1. - smoothstep(.041, .046, rim));
-    #ifdef PRISM
-    vec3 trim = .3 + .62 * rainbow(band * 1.1 + time * .05);
-    #else
-    vec3 trim = tier > 3.5 ? mix(vec3(.58, .03, .06), vec3(1., .6, .3), wave) : tier > 2.5 ? mix(vec3(.72, .45, .12), vec3(1., .9, .58), wave) : mix(vec3(.62, .7, .8), rainbow(band * 1.7), tier > 1.5 ? .6 : .3);
-    #endif
-    float around = atan(p.y * .5, p.x);
-    float run = (special || tier > 3.5) && tier > 2.5 ? pow(.5 + .5 * cos(around - time * 1.1), 26.) + pow(.5 + .5 * cos(around - time * 1.1 + 3.1416), 26.) : 0.;
-    rgb = mix(rgb, trim * (.62 + .6 * lit) + run, frame * fresh * (tier > 1.5 ? .92 : .6));
-  }
-
-  // 旧了会褪色发黄、积灰；细划痕平时很淡，对着光才亮起来。
-  float gray = dot(rgb, vec3(.3, .59, .11));
-  rgb = mix(rgb, (vec3(gray) * .82 + .13) * vec3(1.03, .99, .87), wear * .4 * (1. - .7 * veil)); // 字和星星是另外镶上去的，褪得少
-  float grime = smoothstep(.44, .82, aged.b) * wear + corner * wear * .22;
-  rgb *= 1. - grime * vec3(.32, .39, .52);
-  rgb = mix(rgb, crest.rgb, crest.a); // 右上角的星级是镶上去的，不褪色、不积灰，也不蒙扫过的光，一直是原来的颜色
-  rgb = mix(rgb, vec3(.8, .79, .75), mark.b * .34);
-  float raking = .1 + 1.3 * pow(max(0., cos((band - .63) * 6.28)), 7.);
-  rgb += mark.r * (.09 + .5 * raking) * (.35 + .65 * gray);
-  vec3 plastic = vec3(.9, .89, .85) * (.84 + .14 * wave + .08 * (fine - .5)) * (1. - grime * .5) * (1. - wear * .16);
-  float lip = smoothstep(.15, .5, bare) * (1. - smoothstep(.5, .95, bare));
-  rgb = mix(rgb, plastic, bare) - lip * .16;
-  rgb += (.13 + .15 * step(.5, tier)) * (1. - wear * .5) * pow(1. - abs(plane.z), 3.);
   gl_FragColor = vec4(rgb, 1.);
 }`;

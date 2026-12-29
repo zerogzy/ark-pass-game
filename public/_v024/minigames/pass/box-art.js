@@ -1,8 +1,8 @@
-// 包装盒、挂带、布标和卡背的印刷面，全部用 canvas 现画，不带任何图片素材。
+// 包装盒的印刷面，全部用 canvas 现画，不带任何图片素材。卡背、挂带和布标在 pass-back.js。
 // 版式照《明日方舟》通行认证盲盒的实物量出来：镭射纸盒身、黑色印刷、盒顶一条齿刀易撕条。
 // 画布里透明的地方就是没有油墨的镭射纸，颜色和虹彩由 unbox.js 的着色器或 foilFlat() 补上。
-const INK = '#17181b';
-const PAPER = '#f3f3ef';
+export const INK = '#17181b';
+export const PAPER = '#f3f3ef';
 export const PRINT = '"Pass Print", "Pass Print SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif';
 export const NARROW = '"Pass Narrow", "Pass Print SC", "Arial Narrow", Arial, sans-serif';
 const HAN = '"Pass Print SC", "PingFang SC", "Microsoft YaHei", sans-serif';
@@ -143,7 +143,7 @@ function ticks(ctx, x, y, size) {
 }
 
 /** 斜纹块：45° 斜杠，每隔 pitch 一道，裁在框里。 */
-function hatch(ctx, x, y, width, height, pitch, color = INK) {
+export function hatch(ctx, x, y, width, height, pitch, color = INK) {
   ctx.save();
   ctx.beginPath();
   ctx.rect(x, y, width, height);
@@ -236,7 +236,7 @@ function choearth(ctx, x, y, width) {
 }
 
 /** 罗德岛塔徽。 */
-function tower(ctx, x, y, width) {
+export function tower(ctx, x, y, width) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(width / 480, width / 480);
@@ -582,71 +582,7 @@ export function wallPackUrls(pool, width) {
 /** 一张平面盒面，抽卡页在 3D 画面就绪前先垫着。 */
 export const packUrl = (pool, width) => urlOf(foilFlat(packFront(pool, 1), coatOf(pool, 1).base), width, Math.round(width * PACK.height / PACK.width));
 
-// ---------- 通行证 ----------
-
-/** 黑色挂带：平纹织带，中间一块斜纹，旁边竖排 RHODES ISLAND。 */
-export function strapArt() {
-  const ctx = surface(400, 1000, '#17181a');
-  for (let y = 0; y < 1000; y += 8) {
-    for (let x = (y / 8) % 2 ? 0 : 5; x < 400; x += 10) {
-      ctx.fillStyle = '#26282b';
-      ctx.fillRect(x, y, 5, 5);
-    }
-  }
-  for (const x of [10, 382]) {
-    ctx.fillStyle = '#3a3d41';
-    for (let y = 0; y < 1000; y += 15) ctx.fillRect(x, y, 7, 9);
-  }
-  hatch(ctx, 78, 170, 104, 420, 44, PAPER);
-  ctx.save();
-  ctx.translate(222, 168);
-  ctx.rotate(Math.PI / 2);
-  type(ctx, 'RHODES ISLAND', 0, 0, 142, { font: NARROW, weight: 400, color: PAPER, width: 660 });
-  ctx.restore();
-  return ctx.canvas;
-}
-
-/** 缝在挂带侧面的米白布标。 */
-export function labelArt() {
-  const ctx = surface(640, 180, '#e6e2d6');
-  ctx.fillStyle = '#8d846e1f';
-  for (let y = 0; y < 180; y += 5) ctx.fillRect(0, y, 640, 2);
-  ctx.fillStyle = INK;
-  tower(ctx, 26, 18, 136);
-  type(ctx, '明日方舟 | 通行认证系列', 190, 70, 36, { weight: 600, width: 412 });
-  type(ctx, 'ARKNIGHTS AUTHORIZATION', 190, 112, 30, { weight: 700, width: 412 });
-  type(ctx, 'HTTPS://AK.HYPERGRYPH.COM', 190, 148, 24, { weight: 600, width: 412 });
-  return ctx.canvas;
-}
-
-/** 卡背：品质色的纯色底，叠罗德岛塔徽、斜纹和卡名。card: { name, sub }。 */
-export function passRear(card, color) {
-  const ctx = surface(700, 1400, '#e9eaec');
-  ctx.fillStyle = color;
-  ctx.globalAlpha = 0.88;
-  ctx.fillRect(96, 0, 604, 1400);
-  ctx.globalAlpha = 1;
-  hatch(ctx, 96, 1010, 604, 160, 62, '#ffffff66');
-  ctx.save();
-  ctx.translate(18, 60);
-  ctx.rotate(Math.PI / 2);
-  type(ctx, 'RHODES ISLAND', 0, 0, 96, { font: NARROW, weight: 400, width: 620 });
-  ctx.restore();
-  ctx.fillStyle = INK;
-  for (let y = 760; y < 1340; y += 11) ctx.fillRect(20, y, 56, y % 3 ? 4 : 7);
-  ctx.save();
-  ctx.globalAlpha = 0.92;
-  tower(ctx, 218, 330, 360);
-  ctx.restore();
-  // 长名字在 THE 前面折成两行，再按最长的一行缩到放得下。
-  const lines = (card.title || card.name).toUpperCase().split(/ (?=THE )/);
-  ctx.font = `800 62px ${PRINT}`;
-  const size = Math.min(62, (62 * 540) / Math.max(...lines.map((line) => ctx.measureText(line).width)));
-  lines.reverse().forEach((line, index) => type(ctx, line, 398, 890 - index * size * 1.1, size, { font: PRINT, weight: 800, align: 'center' }));
-  type(ctx, card.sub || '', 398, 944, 30, { weight: 500, align: 'center' });
-  type(ctx, '© HYPERGRYPH', 398, 1330, 26, { weight: 600, align: 'center' });
-  return ctx.canvas;
-}
+// ---------- 光芒 ----------
 
 /** 金色光芒画成一张静态图再旋转，比实时渐变加遮罩省得多。 */
 let rays;

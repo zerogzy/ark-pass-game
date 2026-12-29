@@ -1,11 +1,8 @@
-// 通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。
+// 通行证模型：外形、挂带，以及画布舞台 Stage。正反两面的印刷在 pass-print.js。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { labelArt, strapArt } from './box-art.js?v=20261229-82';
-import { isLens } from './pass-art.js?v=20261229-82';
-import { PRINT_FRAGMENT, PRINT_VERTEX } from './pass-shader.js?v=20261229-82';
-import { marksOf } from './pass-traits.js?v=20261229-82';
-import { bakeWear } from './pass-wear.js?v=20261229-82';
+import { labelArt, strapArt } from './pass-back.js?v=20261229-83';
+import { compilePictures, makeTarget, print } from './pass-print.js?v=20261229-83';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -67,73 +64,6 @@ function passShape() {
   return shape;
 }
 
-/** 画面最前和最后之间的高低差：立体卡最高，史诗以上次之，其余稀有卡只有一点；普通卡和默认款式是平的，大隐藏的默认款式也有立体感。 */
-const depthOf = (tier, finish) => (!finish && tier < 4 ? 0 : tier === 1 ? [0.6, 1, 0, 0.6][finish - 1] : [0, 0, 0.85, 0.95, 0.95][tier]);
-
-/** 把一面印刷贴到通行证外形上；rear 为真时朝背面。返回材质，检视时要改它的 time。 */
-function print(parent, shape, art, rear = false) {
-  const geometry = new THREE.ShapeGeometry(shape, 12);
-  if (rear) {
-    geometry.scale(-1, 1, 1);
-    const index = geometry.index.array;
-    for (let i = 0; i < index.length; i += 3) [index[i], index[i + 2]] = [index[i + 2], index[i]];
-  }
-  const { uv, position } = geometry.attributes;
-  for (let i = 0; i < position.count; i++) uv.setXY(i, position.getX(i) / 1.8 + 0.5, position.getY(i) / 3.6 + 0.5);
-  const { tier, finish, wear, seed } = art;
-  const grade = rear && tier < 4 ? Math.max(0, tier - 1) : tier;
-  const layers = rear ? null : art.layers;
-  const lens = !rear && isLens(tier, finish);
-  const extra = (canvas) => (canvas ? textureOf(canvas) : null);
-  const figure = extra(layers?.figure);
-  const cover = extra(layers?.cover);
-  const words = rear ? null : extra(art.words);
-  const badge = rear ? null : extra(art.badge);
-  for (const texture of [words, badge]) if (texture) texture.premultiplyAlpha = true;
-  const relief = extra(layers?.relief);
-  for (const texture of layers ? [figure, cover] : []) texture.premultiplyAlpha = true;
-  // 错开后边上会露出立绘以外的地方，用镜像接上。
-  for (const texture of layers ? [figure, relief] : []) texture.wrapS = texture.wrapT = THREE.MirroredRepeatWrapping;
-  const base = textureOf(rear ? art.rear : layers?.back || art.front);
-  const material = new THREE.ShaderMaterial({
-    uniforms: {
-      art: { value: base },
-      figure: { value: figure },
-      relief: { value: relief },
-      cover: { value: cover },
-      words: { value: words },
-      worded: { value: words ? 1 : 0 },
-      badge: { value: badge },
-      badged: { value: badge ? 1 : 0 },
-      strips: { value: extra(layers?.strips) },
-      pair: { value: lens ? extra(art.pair) : null },
-      split: { value: layers ? 1 : 0 },
-      depth: { value: rear ? 0 : depthOf(tier, finish) },
-      lens: { value: lens ? 1 : 0 },
-      paired: { value: lens && art.pair ? 1 : 0 },
-      rear: { value: rear ? 1 : 0 },
-      worn: { value: null },
-      marks: { value: textureOf(marksOf(seed + (rear ? 977 : 0), wear)) },
-      foil: { value: art.prism ? 0 : rear ? 0.2 * Math.min(1, tier) : finish ? [0, 0.06, 0.14, 0.2, 0.2][tier] : 0 },
-      tier: { value: grade },
-      finish: { value: finish },
-      wear: { value: wear },
-      seed: { value: (seed % 997) + (rear ? 41 : 0) },
-      time: { value: 0 },
-    },
-    // 棱彩版、5 星以上、其余的卡各编译一份，每份只带自己用得到的款式。
-    defines: art.prism ? { PRISM: 1, PAPER: '.985' } : grade > 2 ? { HIGH: 1 } : {},
-    vertexShader: PRINT_VERTEX,
-    fragmentShader: PRINT_FRAGMENT,
-  });
-  const face = add(parent, geometry, material, rear ? -0.042 : 0.042);
-  face.rotation.y = rear ? Math.PI : 0;
-  face.onBeforeRender = (renderer) => {
-    material.uniforms.worn.value ||= bakeWear(renderer, wear, material.uniforms.seed.value);
-  };
-  return material;
-}
-
 /** 挂带、扣环和布标，跟着通行证一起抽出来。织带前后两层夹着卡顶的横梁下来，在长孔里兜个弯接上。wear 越高，织带越灰。 */
 function makeStrap(parent, wear) {
   const metal = new THREE.MeshStandardMaterial({ color: 0x1b1b1f, metalness: 0.3, roughness: 0.35 });
@@ -172,14 +102,15 @@ function makeStrap(parent, wear) {
   fold.rotation.z = Math.PI / 2;
 }
 
-/** 按 passArt() 的结果搭出通行证。userData 里 faces 是两面的材质，fitting 是挂带。 */
+/** 按 passArt() 的结果搭出通行证。userData 里 faces 是两面画面的材质，fitting 是挂带。 */
 export function makePass(art) {
   const pass = new THREE.Group();
   const shape = passShape();
   const body = new THREE.ExtrudeGeometry(shape, { depth: 0.054, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 3, curveSegments: 10 });
   const shell = new THREE.Color(0xe3e8ec).lerp(new THREE.Color(0xb9ad93), art.wear * 0.7);
   add(pass, body, new THREE.MeshStandardMaterial({ color: shell, metalness: 0.15, roughness: 0.22 + 0.5 * art.wear }), -0.027);
-  const faces = [print(pass, shape, art), print(pass, shape, art, true)];
+  const target = makeTarget();
+  const faces = [print(pass, shape, art, target), print(pass, shape, art, target, true)];
   const fitting = pivot(pass, 0, 1.68, 0);
   makeStrap(pivot(fitting, 0, -1.68, 0), art.wear);
   pass.userData = { art, fitting, faces };
@@ -190,11 +121,13 @@ export function makePass(art) {
 export function release(group) {
   group?.removeFromParent();
   group?.traverse((object) => {
-    if (!object.isMesh) return;
-    object.geometry.dispose();
-    object.material.map?.dispose();
-    for (const { value } of Object.values(object.material.uniforms || {})) if (value?.isTexture) (value.renderTarget || value).dispose();
-    object.material.dispose();
+    for (const mesh of [object, object.userData.picture?.mesh]) {
+      if (!mesh?.isMesh) continue;
+      mesh.geometry.dispose();
+      mesh.material.map?.dispose();
+      for (const { value } of Object.values(mesh.material.uniforms || {})) if (value?.isTexture) (value.renderTarget || value).dispose();
+      mesh.material.dispose();
+    }
   });
 }
 
@@ -220,7 +153,9 @@ export class Stage {
     const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' });
     if (!context) throw new Error('WebGL2 不可用');
     this.renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
-    this.ratio = clamp(devicePixelRatio, 1.5, 2);
+    // 画布始终是屏幕的原生分辨率，字才清楚；最费显卡的卡面画面另按 detail 缩小，相当于最多两倍屏。
+    this.ratio = Math.max(1.5, devicePixelRatio);
+    this.scene.userData.detail = Math.min(1, 2 / this.ratio);
     this.renderer.setPixelRatio(this.ratio);
     canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault();
@@ -257,6 +192,14 @@ export class Stage {
     return Math.max(height / span, width / (span * this.camera.aspect));
   }
 
+  /** 在后台编译还没摆进场景的东西，连同卡面上的画面。 */
+  compile(...groups) {
+    for (const group of groups) {
+      this.renderer.compile(group, this.camera, this.scene);
+      compilePictures(this.renderer, group, this.camera).catch(() => {});
+    }
+  }
+
   /**
    * 着色器在后台编译好，贴图一帧传一张，再空画一遍，之后动起来就不会卡；都好了返回真，期间关掉了返回假。
    * 不支持后台编译的浏览器会在空画时卡一下，那时画面还没露出来。
@@ -267,11 +210,13 @@ export class Stage {
     this.frame = 0;
     const { renderer, scene, camera } = this;
     try {
-      await renderer.compileAsync(scene, camera);
+      await Promise.all([renderer.compileAsync(scene, camera), compilePictures(renderer, scene, camera)]);
       const textures = new Set();
-      scene.traverse(({ material }) => {
-        if (material?.map) textures.add(material.map);
-        for (const { value } of Object.values(material?.uniforms || {})) if (value?.isTexture) textures.add(value);
+      const collect = (value) => value?.isTexture && !value.renderTarget && textures.add(value);
+      scene.traverse(({ material, userData: { picture } }) => {
+        collect(material?.map);
+        for (const { value } of Object.values(material?.uniforms || {})) collect(value);
+        for (const { value } of Object.values(picture?.mesh.material.uniforms || {})) collect(value);
       });
       for (const texture of textures) {
         await nextFrame();

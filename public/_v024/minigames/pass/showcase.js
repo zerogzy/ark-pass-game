@@ -1,7 +1,7 @@
-﻿import { openCardViewer, passSeed } from './card-viewer.js?v=20261229-82';
-import { FINISHES, colorOf, finishOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-82';
-import { avatarHtml } from './avatar.js?v=20261229-82';
-import { copyText } from './copy.js?v=20261229-82';
+﻿import { openCardViewer, passSeed } from './card-viewer.js?v=20261229-83';
+import { FINISHES, colorOf, finishOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-83';
+import { avatarHtml } from './avatar.js?v=20261229-83';
+import { copyText } from './copy.js?v=20261229-83';
 
 const content = document.querySelector('#showcaseContent');
 
@@ -19,7 +19,7 @@ function renderError(title, message) {
   content.innerHTML = `<div class="showcase-error"><strong>${esc(title)}</strong>${esc(message)}</div>`;
 }
 
-function openShowcase(data) {
+function openShowcase(data, onClose) {
   if (!data || !data.card) return;
   openCardViewer({
     card: data.card,
@@ -29,6 +29,7 @@ function openShowcase(data) {
       boxLabel: '公开展示位',
       note: `来自 ${data.owner?.label || 'PASS-OWNER'} 的公开分享`,
     },
+    onClose,
   });
 }
 
@@ -61,7 +62,9 @@ async function load() {
   const title = card.name || card.key;
   const { rarity } = item;
   const tone = toneOf({ ...card, rarity });
-  const finish = FINISHES[tone]?.[finishOf(tone, item, passSeed(card.key, item.serial_number))];
+  const seed = passSeed(card.key, item.serial_number);
+  const style = finishOf(tone, item, seed);
+  const finish = FINISHES[tone]?.[style];
   content.innerHTML = `<section class="showcase-card" style="--tier:${colorOf(card, rarity)}">
     <button class="showcase-art" type="button" id="showcaseOpen3d" aria-label="查看 ${esc(title)} 的 3D 通行证"><img src="${esc(card.thumb || card.face || '')}" alt="" decoding="async"></button>
     <p class="showcase-kicker">${avatarHtml(data.owner)}${esc(data.owner?.label || 'PASS-OWNER')} ${data.custom ? '自选的通行证' : '成色最好的一张'}</p>
@@ -72,13 +75,32 @@ async function load() {
       <button class="showcase-button secondary" type="button" id="showcaseCopyLink">复制链接</button>
     </div>
   </section>`;
-  content.querySelector('[data-open]').addEventListener('click', () => openShowcase(data));
-  content.querySelector('#showcaseOpen3d').addEventListener('click', () => openShowcase(data));
+  // 这张图比列表小图大，检视关掉后换成按屏幕分辨率现画的，字才清楚。
+  let sharper = null;
+  const view = () => openShowcase(data, () => {
+    sharper ||= import('./pass-still.js?v=20261229-83').then(({ sharpen }) => sharpen(content.querySelector('.showcase-art img'), {
+      rarity,
+      stars: card.stars,
+      prism: card.prism,
+      finish: style,
+      name: title,
+      title: card.title,
+      image: card.face || card.art,
+      fallback: `./media/cards/${card.id}.jpg`,
+      cutout: card.art,
+      pair: card.pair,
+      serial: item.serial_number,
+      wear,
+      seed,
+    }), () => {});
+  });
+  content.querySelector('[data-open]').addEventListener('click', view);
+  content.querySelector('#showcaseOpen3d').addEventListener('click', view);
   content.querySelector('#showcaseCopyLink').addEventListener('click', async () => {
     const copied = await copyText(location.href);
     content.querySelector('#showcaseCopyLink').textContent = copied ? '已复制链接' : '复制失败';
   });
-  window.setTimeout(() => openShowcase(data), 120);
+  window.setTimeout(view, 120);
 }
 
 load();

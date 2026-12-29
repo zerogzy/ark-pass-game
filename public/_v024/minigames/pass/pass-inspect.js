@@ -1,15 +1,16 @@
 // 检视用的舞台：拖动旋转、点一下翻面、双指或滚轮放大。背景光在 pass-glow.js。
-import { Stage, clamp, makePass } from './pass-model.js?v=20261229-82';
-import { LOW, ROOM } from './pass-traits.js?v=20261229-82';
-import { makeGlow } from './pass-glow.js?v=20261229-82';
-import { foley } from './foley.js?v=20261229-82';
-
+import { Stage, clamp, makePass } from './pass-model.js?v=20261229-83';
+import { LOW, ROOM } from './pass-traits.js?v=20261229-83';
+import { makeGlow } from './pass-glow.js?v=20261229-83';
+import { foley } from './foley.js?v=20261229-83';
 
 const ZOOM_MAX = 3.4;
 const FRAME = 1000 / 31;
-/** 两帧隔得比这久算卡，连着卡就降一档清晰度，最低降到 RATIO_MIN。 */
+/** 两帧隔得比这久算卡，连着卡就把画面降一档清晰度，每个 CSS 像素最低降到 PICTURE_MIN 个点。字不降。 */
 const SLOW = 45;
-const RATIO_MIN = 0.75;
+const PICTURE_MIN = 0.75;
+/** 连着这么多帧不卡就升回一档。 */
+const CALM = 120;
 const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 class Inspect extends Stage {
@@ -25,7 +26,8 @@ class Inspect extends Stage {
     this.x = this.y = this.goalX = this.goalY = 0;
     this.swing = 0;
     this.lastDraw = 0;
-    this.slow = 0;
+    this.slow = this.calm = 0;
+    this.best = this.scene.userData.detail;
     this.pass = makePass(art);
     this.scene.add(this.pass);
     this.glow = makeGlow(art, color);
@@ -152,13 +154,26 @@ class Inspect extends Stage {
     super.render(now);
   }
 
-  /** 显卡跟不上时降低清晰度换流畅，不然拖动时特效像停住一样。 */
+  /**
+   * 显卡跟不上时只降画面的清晰度换流畅，不然拖动时特效像停住一样；字、星级和边框始终按屏幕的原生分辨率画。
+   * 缓过来再升回去；升上去又卡，说明这台设备就到这里，以后不再升。
+   */
   pace(gap) {
-    this.slow = gap > SLOW ? this.slow + 1 : Math.max(0, this.slow - 1);
-    if (this.slow < 6 || this.ratio <= RATIO_MIN) return;
-    this.slow = 0;
-    this.ratio = Math.max(RATIO_MIN, this.ratio * 0.7);
-    this.renderer.setPixelRatio(this.ratio);
+    const { userData } = this.scene;
+    const slow = gap > SLOW;
+    this.slow = slow ? this.slow + 1 : Math.max(0, this.slow - 1);
+    this.calm = slow ? 0 : this.calm + 1;
+    const least = PICTURE_MIN / this.ratio;
+    if (this.slow >= 6 && userData.detail > least) {
+      this.slow = 0;
+      userData.detail = Math.max(least, userData.detail * 0.7);
+      if (this.raised) this.best = userData.detail;
+      this.raised = false;
+    } else if (this.calm >= CALM && userData.detail < this.best) {
+      this.calm = 0;
+      userData.detail = Math.min(this.best, userData.detail / 0.7);
+      this.raised = true;
+    }
   }
 
   draw(now, damping) {
@@ -196,6 +211,9 @@ class Inspect extends Stage {
   snapshot(width, height) {
     const { pass, renderer, camera } = this;
     const { clientWidth, clientHeight } = this.stage;
+    const { userData } = this.scene;
+    const { detail } = userData;
+    userData.detail = 1;
     pass.rotation.set(0.02, -0.2, 0, 'YXZ');
     pass.position.set(0, LOW, 0);
     renderer.setPixelRatio(1);
@@ -206,6 +224,7 @@ class Inspect extends Stage {
     renderer.render(this.scene, camera);
     const canvas = Object.assign(document.createElement('canvas'), { width, height });
     canvas.getContext('2d').drawImage(renderer.domElement, 0, 0);
+    userData.detail = detail;
     renderer.setPixelRatio(this.ratio);
     renderer.setSize(clientWidth, clientHeight, false);
     this.resize();

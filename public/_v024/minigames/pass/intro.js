@@ -1,8 +1,8 @@
 // 入场：载入画面（剪影随进度灌满）→ 标题画面 → 点一下滑出账号面板；进游戏时用斜切的色块盖过去再揭开。
 // 登录、注册、游客的逻辑仍在 app.js，这里只负责画面。#entry 里的内容在引用这个模块时就放好，app.js 随后才去取里面的元素。
-import { coverSystemBars } from './motion.js?v=20261229-82';
-import { CAST, artOf, createIntroScene } from './intro-scene.js?v=20261229-82';
-import { BIG, SMALL } from './intro-title.js?v=20261229-82';
+import { coverSystemBars } from './motion.js?v=20261229-83';
+import { CAST, artOf, createIntroScene } from './intro-scene.js?v=20261229-83';
+import { BIG, SMALL } from './intro-title.js?v=20261229-83';
 
 const $ = (selector) => document.querySelector(selector);
 const quiet = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -57,7 +57,7 @@ const panel = `<div class="entry-card">
 $('#entry').innerHTML = `
   <canvas class="in-view" aria-hidden="true"></canvas>
   <div class="in-hud" aria-hidden="true">
-    <div class="in-tag"><img src="./emblem.svg?v=20261229-82" alt=""><b>YYZ</b><span>PASS<br>TERMINAL</span></div>
+    <div class="in-tag"><img src="./emblem.svg?v=20261229-83" alt=""><b>YYZ</b><span>PASS<br>TERMINAL</span></div>
     <div class="in-side">YUANYUANZHUANG PASS</div>
     <i class="in-cross in-cross-a"></i><i class="in-cross in-cross-b"></i>
   </div>
@@ -211,7 +211,7 @@ export function createIntro() {
         scene.aim({ shown: 1 });
         await pause(320);
       }
-      const wipe = Object.assign(document.createElement('div'), { className: 'in-wipe', innerHTML: '<i></i><i></i><i><img src="./emblem.svg?v=20261229-82" alt=""></i>' });
+      const wipe = Object.assign(document.createElement('div'), { className: 'in-wipe', innerHTML: '<i></i><i></i><i><img src="./emblem.svg?v=20261229-83" alt=""></i>' });
       document.body.append(wipe);
       coverSystemBars(true);
       await pause(520);

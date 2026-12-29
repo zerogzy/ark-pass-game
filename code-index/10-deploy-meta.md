@@ -48,7 +48,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`tools/browser.mjs`](#f-82ba74ceb9) | 79 | 19 | 开发工具共用：无头启动本机的 Edge 或 Chrome 打开网页并在里面执行脚本。导出 `TYPES`、`openPage`、`untilReady`，由 `shader-be… |
 | [`tools/code-style-baseline.json`](#f-e52031e5cc) | 95 | 7 | 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。 |
 | [`tools/code-style.mjs`](#f-3cfa920ff2) | 225 | 46 | 代码行数规范的检查器：单文件不超过 400 行，并拦截靠删空行、并行、超长行凑行数的做法；旧文件按 `tools/code-style-baseline.json` 只减不增。由… |
-| [`tools/make-thumbs.html`](#f-a48917567a) | 44 | 28 | 画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-art.js` 和 `pass-model.js`。 |
+| [`tools/make-thumbs.html`](#f-a48917567a) | 23 | 20 | 画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-still.js`，字体声明取自 `ui.css`。 |
 | [`tools/make-thumbs.mjs`](#f-b48060cc43) | 78 | 30 | 重画仓库、图鉴和抽卡结果里的小图，和点开的 3D 卡同一套画法。改了卡面画法或加了新卡后运行，再把 `ART_VERSION` 加 1；`--only-new` 只补缺的，`--… |
 | [`tools/shader-bench.html`](#f-d116798ec8) | 116 | 28 | 着色器新旧对比的测速页，由 `tools/shader-bench.mjs` 打开，只用于开发。 |
 | [`tools/shader-bench.mjs`](#f-98f9a24828) | 88 | 26 | 着色器新旧对比工具：用 `browser.mjs` 无头启动本机的 Edge 或 Chrome，对样本卡在同一时刻、同一角度量每帧耗时并逐像素比较。只用于开发。 |
@@ -203,7 +203,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `release.json`。需要 JDK 17 以上和安卓 SDK 35；签名密码从 `ARK_KEYSTORE_PASSWORD` 读取，签名文件不存在时会新建。在系统临时目录里打包，因为 `aapt2` 不认中文路径。
 
-- 类型 js · 81 行 · 5,554 字节 · blob `637376ce3e` · 解析：acorn (module) · 索引单元 47
+- 类型 js · 81 行 · 5,554 字节 · blob `1b548c4261` · 解析：acorn (module) · 索引单元 47
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/release.js`](02-backend.md#f-39429b437c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
 - 引用：[`android/AndroidManifest.xml`](#f-b6e80bbb65)
 
@@ -1513,7 +1513,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 开发工具共用：无头启动本机的 Edge 或 Chrome 打开网页并在里面执行脚本。导出 `TYPES`、`openPage`、`untilReady`，由 `shader-bench.mjs`、`make-thumbs.mjs` 和 `design/icon/make-icon.mjs` 使用；需要 Node 22 以上。
 
-- 类型 js · 79 行 · 3,367 字节 · blob `bd138b566e` · 解析：acorn (module) · 索引单元 19
+- 类型 js · 79 行 · 3,387 字节 · blob `a2a387fa03` · 解析：acorn (module) · 索引单元 19
 - 被引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)、[`tools/make-thumbs.mjs`](#f-b48060cc43)、[`tools/shader-bench.mjs`](#f-98f9a24828)
 
 **导入**
@@ -1527,7 +1527,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-4bad449e00"></a>L6 | const | `TYPES` 键：`.js` `.html` `.webp` `.jpg` `.woff2` | 后缀对应的 Content-Type。 |  |
+| <a id="u-4bad449e00"></a>L6 | const | `TYPES` 键：`.js` `.html` `.css` `.webp` `.jpg` `.woff2` | 开发脚本的本机静态服务用的文件类型表：脚本、样式、网页、WebP、JPEG 和字体。 |  |
 | <a id="u-07328fa082"></a>L9–21 | 函数 | `browserPath()` | 找到本机的 Edge 或 Chrome，`ARK_BROWSER` 优先；找不到就抛错。 | ← [`openPage`](#u-8c343bad1b) |
 | <a id="u-cf1c16f975"></a>L18 | 回调 | ↳ `spots.find(fn) callback(spot)` | （内联小回调） |  |
 | <a id="u-8c343bad1b"></a>L24–71 | 函数 | `async openPage(url, profile)` | 无头启动浏览器打开网址，通过调试协议连上页面，返回 `evaluate` 和 `close`。 | → [`browserPath`](#u-07328fa082)<br>← [`page`](06-design-code.md#u-e3ddcb2ba0) [`work`](#u-279f381294) [`page`](#u-75f2a340a3) |
@@ -1549,7 +1549,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。
 
-- 类型 json · 95 行 · 5,873 字节 · blob `36852431ce` · 解析：JSON.parse + 结构推断 · 索引单元 7
+- 类型 json · 95 行 · 5,873 字节 · blob `efc6f4e1f0` · 解析：JSON.parse + 结构推断 · 索引单元 7
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`tools/code-style.mjs`](#f-3cfa920ff2)
 - 引用：[`android/assets/offline.html`](#f-80750b0a06)、[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/errors.js`](02-backend.md#f-e9332ddcda)、[`app/farm-engine/engine-farm.js`](02-backend.md#f-47338bda5b)、[`app/farm-engine/engine-state.js`](02-backend.md#f-8630b70415)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/market.js`](02-backend.md#f-e2b32bc91f)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`design/card3d-all/cards-resolved-print.js`](07-design-data.md#f-c5a9674f84)、[`design/card3d-all/cards-resolved.js`](07-design-data.md#f-452fde6c62)、[`design/card3d-all/crop-print-sheets.py`](06-design-code.md#f-464fe36cd2)、[`design/card3d-all/download-print-art.mjs`](06-design-code.md#f-c276006639)、[`design/card3d-all/gallery.css`](06-design-code.md#f-f86a247b9a)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/render-cards-fast.mjs`](06-design-code.md#f-1567f6a653)、[`design/card3d-all/render-cards-print.mjs`](06-design-code.md#f-6456f9a6ca)、[`design/card3d-all/render-cards-skip.mjs`](06-design-code.md#f-8ab3360f2f)、[`design/card3d-all/render-cards.mjs`](06-design-code.md#f-7ce67e8e54)、[`design/card3d-all/render-print-sheets.mjs`](06-design-code.md#f-d590e967f6)、[`design/card3d-all/render.css`](06-design-code.md#f-dc122beb8d)、[`design/card3d-all/viewer.css`](06-design-code.md#f-5f1175c25a)、[`design/card3d/index.html`](06-design-code.md#f-2820f42f84)、[`design/card3d/viewer.css`](06-design-code.md#f-2e05c654fb)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd)、[`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72)、[`public/_v024/minigames/pass/copy.js`](03-frontend-js.md#f-38d015bce4)、[`public/_v024/minigames/pass/draw.css`](05-frontend-css.md#f-900fc6774e)、[`public/_v024/minigames/pass/farm/css/base.css`](05-frontend-css.md#f-54cda42fda)、[`public/_v024/minigames/pass/farm/css/farm-compact.css`](05-frontend-css.md#f-8787db2a5a)、[`public/_v024/minigames/pass/farm/css/farm.css`](05-frontend-css.md#f-95ce087537)、[`public/_v024/minigames/pass/farm/css/friends.css`](05-frontend-css.md#f-9344542fe9)、[`public/_v024/minigames/pass/farm/css/inn.css`](05-frontend-css.md#f-8123613e2f)、[`public/_v024/minigames/pass/farm/css/overlays.css`](05-frontend-css.md#f-0c27bd146c)、[`public/_v024/minigames/pass/farm/css/overview.css`](05-frontend-css.md#f-69fe19e06c)、[`public/_v024/minigames/pass/farm/css/process.css`](05-frontend-css.md#f-907c28e674)、[`public/_v024/minigames/pass/farm/css/ranch.css`](05-frontend-css.md#f-61f80bc776)、[`public/_v024/minigames/pass/farm/css/responsive.css`](05-frontend-css.md#f-ea88775ab2)、[`public/_v024/minigames/pass/farm/css/ui-refresh.css`](05-frontend-css.md#f-b549fb529d)、[`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd)、[`public/_v024/minigames/pass/farm/js/art-assets.js`](03-frontend-js.md#f-940375dd4f)、[`public/_v024/minigames/pass/farm/js/art-creatures.js`](03-frontend-js.md#f-d89bc04ea5)、[`public/_v024/minigames/pass/farm/js/art-hero.js`](03-frontend-js.md#f-e5b5065e44)、[`public/_v024/minigames/pass/farm/js/art-icons.js`](03-frontend-js.md#f-1b5b007c90)、[`public/_v024/minigames/pass/farm/js/ui-farm.js`](03-frontend-js.md#f-bdf962131f)、[`public/_v024/minigames/pass/farm/js/ui-friends.js`](03-frontend-js.md#f-3c971efc14)、[`public/_v024/minigames/pass/farm/js/ui-inn.js`](03-frontend-js.md#f-a36b20c172)、[`public/_v024/minigames/pass/farm/js/ui-modals.js`](03-frontend-js.md#f-e86196e316)、[`public/_v024/minigames/pass/farm/js/ui-overview.js`](03-frontend-js.md#f-f1fca7abfe)、[`public/_v024/minigames/pass/farm/js/ui-process.js`](03-frontend-js.md#f-e39a12c103)、[`public/_v024/minigames/pass/farm/js/ui-ranch.js`](03-frontend-js.md#f-c6698cbf1d)、[`public/_v024/minigames/pass/foley.js`](03-frontend-js.md#f-dd3658b1c8)、[`public/_v024/minigames/pass/home.js`](03-frontend-js.md#f-bb7b01695a)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/market-chart.js`](03-frontend-js.md#f-c4e3dc4c2d)、[`public/_v024/minigames/pass/market.css`](05-frontend-css.md#f-dfdbc2d1e1)、[`public/_v024/minigames/pass/market.js`](03-frontend-js.md#f-010ff28e7d)、[`public/_v024/minigames/pass/pass-glow.js`](03-frontend-js.md#f-cbf964e954)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)、[`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea)、[`public/_v024/minigames/pass/reveal.js`](03-frontend-js.md#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`public/_v024/minigames/pass/showcase.js`](03-frontend-js.md#f-eebb43dc84)、[`public/_v024/minigames/pass/style.css`](05-frontend-css.md#f-a56c69a095)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)、[`public/_v024/minigames/pass/unbox.js`](03-frontend-js.md#f-6db4a31dcd)、[`public/_v024/minigames/pass/vendor/three.core.min.js`](04-frontend-html.md#f-35a5a5bf60)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`test/dev.test.mjs`](#f-74e3acff70)、[`test/farm-engine.test.mjs`](#f-03ffc72a11)、[`test/farm.test.mjs`](#f-2992658507)、[`test/market.test.mjs`](#f-0e40c5d9ad)、[`test/seeded.mjs`](#f-c3eaed9d23)、[`test/upgrade.test.mjs`](#f-6c48c7e7e7)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
 
@@ -1632,11 +1632,11 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `tools/make-thumbs.html` <a id="f-a48917567a"></a>
 
-> 画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-art.js` 和 `pass-model.js`。
+> 画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-still.js`，字体声明取自 `ui.css`。
 
-- 类型 html · 44 行 · 1,651 字节 · blob `c052684677` · 解析：parse5 · 索引单元 28
+- 类型 html · 23 行 · 870 字节 · blob `962483ef5b` · 解析：parse5 · 索引单元 20
 - 被引用：[`tools/make-thumbs.mjs`](#f-b48060cc43)
-- 引用：[`tools/make-thumbs.mjs`](#f-b48060cc43)
+- 引用：[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)、[`tools/make-thumbs.mjs`](#f-b48060cc43)
 
 | 位置 | 类型 | 元素 | 说明 |
 |---|---|---|---|
@@ -1646,11 +1646,13 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-0e1294c012"></a>L4 | head | `meta charset=utf-8` |  |
 | <a id="u-7be48b61a3"></a>L5 | head | `title: 重画小图` |  |
 | <a id="u-c6fdc55e5e"></a>L6 | head | `base` |  |
-| <a id="u-8fca610d86"></a>L7 | 结构 | `</head>` |  |
-| <a id="u-cd2c370ecf"></a>L8 | 结构 | `<body>` |  |
-| <a id="u-0dd35f9389"></a>L9–42 | script | `script (inline) [type=module]` | 由 `make-thumbs.mjs` 打开的页面：用网页里画 3D 卡的同一套代码，正对着把一张卡画成小图，挂到 `window.shoot`。 |
-| <a id="u-3364564b87"></a>L43 | 结构 | `</body>` |  |
-| <a id="u-2eeac6c97e"></a>L44 | 结构 | `</html>` |  |
+| <a id="u-e064756108"></a>L7 | 注释 | `卡面上的字用的字体在这里声明` |  |
+| <a id="u-f8625114e6"></a>L8 | head | `link[rel=stylesheet] ./ui.css` |  |
+| <a id="u-ecd57f18ae"></a>L9 | 结构 | `</head>` |  |
+| <a id="u-9f8c9b7219"></a>L10 | 结构 | `<body>` |  |
+| <a id="u-65050d85d2"></a>L11–21 | script | `script (inline) [type=module]` | 由 `make-thumbs.mjs` 打开的页面：等卡面用的字体到齐，用网页里的 `pass-still.js` 正对着把一张卡画成小图，挂到 `window.shoot`，再把标题改成 `ready`。 |
+| <a id="u-58fa4dd479"></a>L22 | 结构 | `</body>` |  |
+| <a id="u-bea259c9cc"></a>L23 | 结构 | `</html>` |  |
 
 **内联脚本**
 
@@ -1658,33 +1660,23 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-9b48e8c759"></a>L11 | `/site/vendor/three.module.min.js` | `THREE` | — |
-| <a id="u-89a14feb60"></a>L12 | `/site/pass-model.js` | `makePass, release` | — |
-| <a id="u-6ec12522c6"></a>L13 | `/site/pass-art.js` | `passArt` | — |
+| <a id="u-5b3d7e89c9"></a>L13 | `/site/pass-still.js` | `THUMB_WIDTH, stillOf` | — |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-09dadd3a53"></a>L15 | const | ↳ `[WIDTH, HEIGHT]` | 小图的宽高，360×720。 |  |
-| <a id="u-84adbb984b"></a>L16 | const | ↳ `canvas` | 画 3D 的画布。 |  |
-| <a id="u-c9f01a5a72"></a>L17 | const | ↳ `renderer` | 透明底、抗锯齿的渲染器。 |  |
-| <a id="u-e22a98b0c5"></a>L19 | 语句 | ↳ `renderer.setSize(WIDTH * 2)` | 先按两倍大画。 |  |
-| <a id="u-95d97e2d7e"></a>L20 | const | ↳ `camera` | 正交相机，正好框住一张卡。 |  |
-| <a id="u-24070296c1"></a>L21 | 语句 | ↳ `camera.position.z =` | 相机放在卡的正前方。 |  |
-| <a id="u-0fc30f03a6"></a>L22 | const | ↳ `small` | 缩小后的画布。 |  |
-| <a id="u-d6ce04a393"></a>L23 | 语句 | ↳ `small.width =` | 设定缩小后画布的宽度，360 像素。 |  |
-| <a id="u-545fae5167"></a>L24 | 语句 | ↳ `small.height =` | 设定缩小后画布的高度，720 像素。 |  |
-| <a id="u-6fb30c2d60"></a>L25 | const | ↳ `ctx` | 小图的画笔。 |  |
-| <a id="u-b1d09ed592"></a>L26 | 语句 | ↳ `ctx.imageSmoothingQuality =` | 缩小时用最好的插值。 |  |
-| <a id="u-1b3321dfb8"></a>L29–40 | 语句 | ↳ `window.shoot =` | 把 `shoot` 挂到 `window`，供脚本调用。 |  |
-| <a id="u-cba81cad46"></a>L29–40 | 函数 | 　↳ `async window.shoot(card, time)` | 画一张卡：备贴图、搭模型、藏起挂带、把特效定在指定时刻，画好缩小，返回 WebP 的 data 网址；圆角外和挂绳孔是透明的。 |  |
-| <a id="u-68df3e1c1b"></a>L41 | 语句 | ↳ `document.title =` | 标题改成 `ready`，表示可以开始画。 |  |
+| <a id="u-d0be725d55"></a>L16 | 语句 | ↳ `window.shoot =` | 把 `shoot` 挂到 `window`，供脚本调用。 |  |
+| <a id="u-16fbcbce9f"></a>L16 | 函数 | 　↳ `async window.shoot(card, time)` | 画一张卡：用 `stillOf` 按 `THUMB_WIDTH` 画好，返回 WebP 的 data 网址；圆角外和挂绳孔是透明的。 |  |
+| <a id="u-c1ef562177"></a>L18 | const | ↳ `loaded` | 页面里声明的全部字体（来自 `ui.css`），都加载完才算准备好；没到齐就画，字会变成系统字体，和点开的卡对不上。 |  |
+| <a id="u-892ae87bf2"></a>L18 | 回调 | 　↳ `[...document.fonts].map(fn) callback(font)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f8d7ee0e8a"></a>L19 | 语句 | ↳ `if (!loaded.length)` | 一个字体都没读到就报错停下，免得画出字体不对的小图。 |  |
+| <a id="u-24ccc8fb02"></a>L20 | 语句 | ↳ `document.title =` | 标题改成 `ready`，表示可以开始画。 |  |
 
 ### `tools/make-thumbs.mjs` <a id="f-b48060cc43"></a>
 
 > 重画仓库、图鉴和抽卡结果里的小图，和点开的 3D 卡同一套画法。改了卡面画法或加了新卡后运行，再把 `ART_VERSION` 加 1；`--only-new` 只补缺的，`--cards` 只画点名的。
 
 - 类型 js · 78 行 · 3,592 字节 · blob `d607bb787a` · 解析：acorn (module) · 索引单元 30
-- 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`tools/make-thumbs.html`](#f-a48917567a)
+- 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/pass-still.js`](03-frontend-js.md#f-4f54f8f418)、[`tools/make-thumbs.html`](#f-a48917567a)
 - 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`tools/browser.mjs`](#f-82ba74ceb9)、[`tools/make-thumbs.html`](#f-a48917567a)
 
 **导入**

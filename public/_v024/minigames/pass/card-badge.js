@@ -1,5 +1,5 @@
 // 卡面右上角的品质标：几颗星、外面的圆角框和底板，单独画成一层，由着色器做成有厚度的样子（pass-letters.js）。
-import { surface } from './box-art.js?v=20261229-82';
+import { surface } from './box-art.js?v=20261229-83';
 
 /**
  * 印在成品卡面上的品质标占的地方 [左, 上, 宽, 高]（卡面 700×1400）。它是平的，拆层时抹掉，换成这里画的。
@@ -12,7 +12,7 @@ const [MIDDLE, LEVEL] = [621, 94.6];
 /** 连同四周留给侧壁和影子的整块地方。 */
 export const PATCH = [548, 44, 144, 100];
 /** 画布比卡面清楚几倍。 */
-const ZOOM = 5;
+const ZOOM = 8;
 
 /** 1–6 星的颜色，和界面上的星级（pass-traits.js 的 STAR_COLOR）同一个色系，更亮更艳：卡上的星星只有几个像素大，淡了就发灰。 */
 const TONES = ['#dde5ee', '#ffffff', '#52b6ff', '#cf8cff', '#ffdf3d', '#ffb02e'];

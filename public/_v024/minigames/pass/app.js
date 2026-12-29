@@ -1,18 +1,18 @@
-﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261229-82';
-import { createMarketView } from './market.js?v=20261229-82';
-import { createHomeView } from './home.js?v=20261229-82';
-import { createIntro } from './intro.js?v=20261229-82';
-import { GUIDE_EVENTS, GUIDE_NOTICES, GUIDE_SLIDES } from './guide-content.js?v=20261229-82';
-import { createWarehouse } from './warehouse.js?v=20261229-82';
-import { coatOf } from './box-art.js?v=20261229-82';
-import { createDrawStage } from './draw-stage.js?v=20261229-82';
-import { playReveal, preloadReveal } from './reveal.js?v=20261229-82';
-import { createUpdater } from './update.js?v=20261229-82';
-import { avatarElement } from './avatar.js?v=20261229-82';
-import { openProfileEditor } from './profile-edit.js?v=20261229-82';
-import { copyText } from './copy.js?v=20261229-82';
-import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261229-82';
-import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261229-82';
+﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261229-83';
+import { createMarketView } from './market.js?v=20261229-83';
+import { createHomeView } from './home.js?v=20261229-83';
+import { createIntro } from './intro.js?v=20261229-83';
+import { GUIDE_EVENTS, GUIDE_NOTICES, GUIDE_SLIDES } from './guide-content.js?v=20261229-83';
+import { createWarehouse } from './warehouse.js?v=20261229-83';
+import { coatOf } from './box-art.js?v=20261229-83';
+import { createDrawStage } from './draw-stage.js?v=20261229-83';
+import { playReveal, preloadReveal } from './reveal.js?v=20261229-83';
+import { createUpdater } from './update.js?v=20261229-83';
+import { avatarElement } from './avatar.js?v=20261229-83';
+import { openProfileEditor } from './profile-edit.js?v=20261229-83';
+import { copyText } from './copy.js?v=20261229-83';
+import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261229-83';
+import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261229-83';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 

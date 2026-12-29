@@ -3,7 +3,7 @@
  * 头一次画之前用显卡算好存成一张图，之后每帧直接取，不用每个像素反复算十二次噪声。
  */
 import * as THREE from './vendor/three.module.min.js';
-import { NOISE } from './pass-effects.js?v=20261229-82';
+import { NOISE } from './pass-effects.js?v=20261229-83';
 
 /** r 是磨边的深浅，g 是离整块掉漆还差多少，b 是积灰。g 只有阈值附近有用，放大四倍来存，边缘才够细。 */
 const WEAR_FRAGMENT = `

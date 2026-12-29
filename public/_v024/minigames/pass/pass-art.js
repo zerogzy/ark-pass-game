@@ -1,10 +1,11 @@
 // 备好一张通行证两面的贴图，立体的（pass-model.js）和平面的画面都用它。不依赖 three.js。
-import { badgeArt } from './card-badge.js?v=20261229-82';
-import { passFront } from './card-face.js?v=20261229-82';
-import { passLayers, passPair, wholeFace } from './card-layers.js?v=20261229-82';
-import { stampBadge, stampWords } from './card-words.js?v=20261229-82';
-import { passRear } from './box-art.js?v=20261229-82';
-import { colorOf, rankOf, starCount } from './pass-traits.js?v=20261229-82';
+import { badgeArt } from './card-badge.js?v=20261229-83';
+import { passFront } from './card-face.js?v=20261229-83';
+import { passLayers, passPair, wholeFace } from './card-layers.js?v=20261229-83';
+import { stampBadge, stampWords } from './card-words.js?v=20261229-83';
+import { surface } from './box-art.js?v=20261229-83';
+import { rearFlat, rearGround, rearInk } from './pass-back.js?v=20261229-83';
+import { colorOf, rankOf, starCount } from './pass-traits.js?v=20261229-83';
 
 /** 稀有的光栅卡是两张图叠印在一起，不再分前后层。 */
 export const isLens = (tier, finish) => tier === 1 && finish === 3;
@@ -19,7 +20,8 @@ const otherArt = (url) => url?.replace(/_([12])\.webp/, (_, stage) => `_${3 - st
 export async function passArt(card) {
   const color = colorOf(card);
   const { face, printed } = await passFront(card);
-  const rear = passRear(card, color);
+  const rear = rearGround(color);
+  const ink = rearInk(card);
   const tier = rankOf(card.rarity);
   const finish = card.finish || 0;
   const lens = isLens(tier, finish);
@@ -27,10 +29,11 @@ export async function passArt(card) {
   // 所有的卡都不切画面：画面铺到卡底，字和星星是最上面的一层，做成立体的。
   // 画面本身前后错开的只有特殊款式和大隐藏（大隐藏的默认款式也有立体感），光栅卡要和另一张对得上，不错开。
   const deep = Boolean(finish || tier > 3) && !lens;
-  // 文字栏上的字重新排：英文名、精英几阶段、钢印号。没给钢印号（没抽到的卡）就用卡面图文件名开头的样卡编号，给 false 就不印号。
+  // 字重新排：英文名、精英几阶段、第几期、钢印号。期数在卡面图的文件名里。没给钢印号（没抽到的卡）就用卡面图文件名开头的样卡编号，给 false 就不印号。
   const text = {
     title: card.title || card.name,
     elite: /_e1\.|_1\.webp/.test(`${card.image} ${card.cutout}`) ? 1 : 2,
+    issue: /_issue-(\d+)/.exec(card.image || '')?.[1],
     accent: tier > 3 && !open ? '#ffd596' : null,
     serial: card.serial === false ? null : card.serial ?? /(?:^|\/)(\d{4})_issue/.exec(card.image || '')?.[1],
   };
@@ -40,10 +43,14 @@ export async function passArt(card) {
   ]);
   const words = parts?.words || null;
   const badge = printed ? badgeArt(starCount(card), tier > 3, open) : null;
+  const plain = parts?.front || face;
   let flat = null;
+  let flatRear = null;
   return {
-    front: parts?.front || face || rear,
+    front: plain || rearFlat(rear, ink),
+    /** 卡背的底和印在上面的字。 */
     rear,
+    ink,
     layers: parts?.layers || null,
     pair,
     words,
@@ -57,10 +64,18 @@ export async function passArt(card) {
     /** 没有 3D 时用的平面正面：分了层的先合成一张，再把字和星星直接印上去。 */
     flat() {
       if (flat || !parts) return flat || this.front;
-      flat = this.layers && this.front === face ? wholeFace(face, this.layers.figure, open) : this.front;
+      const page = surface(1400, 2800);
+      page.scale(2, 2);
+      page.drawImage(this.layers && plain === face ? wholeFace(face, this.layers.figure, open) : plain, 0, 0);
+      flat = page.canvas;
       stampWords(flat, words);
       stampBadge(flat, badge);
       return flat;
+    },
+    /** 没有 3D 时用的平面卡背。 */
+    flatRear() {
+      flatRear ||= rearFlat(rear, ink);
+      return flatRear;
     },
   };
 }

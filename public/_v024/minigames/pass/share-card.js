@@ -1,15 +1,18 @@
 // 分享通行证：把当前这张画成一张图，能调系统分享就调，不能就保存图片或复制文字。
 // 安卓 APP 由外壳提供 ArkApp.shareImage / saveImage（1.5.0 起）。
-import { copyText } from './copy.js?v=20261229-82';
+import { copyText } from './copy.js?v=20261229-83';
 
 const WIDTH = 900;
 const HEIGHT = 1350;
+/** 按几倍画：手机屏幕多是三倍屏，一倍的图放大看字会糊。 */
+const SCALE = 2;
 const NUMERALS = '"Pass Print", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
 
 /** 画分享图。card: { title, tier, color, tints, lines: [左, 右] }，tints 有值时星级那行印成渐变；picture(宽, 高) 返回透明底的卡片画布。 */
 function paint({ title, tier, color, tints, lines }, picture) {
-  const canvas = Object.assign(document.createElement('canvas'), { width: WIDTH, height: HEIGHT });
+  const canvas = Object.assign(document.createElement('canvas'), { width: WIDTH * SCALE, height: HEIGHT * SCALE });
   const ctx = canvas.getContext('2d');
+  ctx.scale(SCALE, SCALE);
   ctx.fillStyle = '#0e1013';
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   const glow = ctx.createRadialGradient(WIDTH / 2, 520, 60, WIDTH / 2, 520, 820);
@@ -17,7 +20,7 @@ function paint({ title, tier, color, tints, lines }, picture) {
   glow.addColorStop(1, `${color}00`);
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  ctx.drawImage(picture(WIDTH, 1080), 0, 0);
+  ctx.drawImage(picture(WIDTH * SCALE, 1080 * SCALE), 0, 0, WIDTH, 1080);
   const shade = ctx.createLinearGradient(0, 980, 0, 1120);
   shade.addColorStop(0, '#0e101300');
   shade.addColorStop(1, '#0e1013');

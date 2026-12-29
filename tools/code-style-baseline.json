@@ -39,7 +39,7 @@
   "design/card3d/index.html": {"long":3},
   "design/card3d/viewer.css": {"lines":1021,"long":10,"crowded":35,"blankPct":1.1},
   "public/_v024/minigames/pass/app.js": {"lines":2195,"long":17},
-  "public/_v024/minigames/pass/box-art.js": {"lines":677,"long":7},
+  "public/_v024/minigames/pass/box-art.js": {"lines":613,"long":7},
   "public/_v024/minigames/pass/card-viewer.css": {"long":18,"crowded":34},
   "public/_v024/minigames/pass/card-viewer.js": {"long":3},
   "public/_v024/minigames/pass/copy.js": {"blankPct":0},

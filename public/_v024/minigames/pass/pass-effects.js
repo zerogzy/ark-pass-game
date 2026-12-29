@@ -8,14 +8,17 @@ float noise(vec2 p) {
 float fbm(vec2 p) { return noise(p) * .52 + noise(p * 2.1 + 7.) * .27 + noise(p * 4.3 + 3.) * .14 + noise(p * 8.7 + 1.) * .07; }
 `;
 
-export const EFFECTS = `${NOISE}vec2 hash2(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 4358.5); }
-vec3 rainbow(float t) { return .5 + .5 * cos(6.2831853 * (t + vec3(.1, .39, .67))); }
+/** 画面和印刷两份着色器都用的：噪声、彩虹色和到卡边的距离。 */
+export const BASICS = `${NOISE}vec3 rainbow(float t) { return .5 + .5 * cos(6.2831853 * (t + vec3(.1, .39, .67))); }
 /** 到卡边或挂孔边的距离，卡内为正。 */
 float rimOf(vec2 p) {
   vec2 q = abs(p) - vec2(.9, 1.8) + .061;
   float box = .061 - length(max(q, 0.)) - min(max(q.x, q.y), 0.);
   return min(box, length(vec2(max(abs(p.x) - .355, 0.), p.y - 1.7)) - .05);
 }
+`;
+
+export const EFFECTS = `${BASICS}vec2 hash2(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 4358.5); }
 #if !defined(HIGH)
 /** 碎冰纹：x 是这块碎片的编号，y 是到裂缝的距离。 */
 vec2 shard(vec2 p) {
