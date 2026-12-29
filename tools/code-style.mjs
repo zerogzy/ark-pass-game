@@ -23,7 +23,7 @@ const MIN_BLANK_PCT = { css: 2, other: 4 };
 const BASELINE = 'tools/code-style-baseline.json';
 const CODE = /\.(js|mjs|cjs|css|html|py|java|sh)$/;
 /** tools/sync-farm.mjs 生成的文件，源头另有检查。 */
-const GENERATED = /\/farm\/(js\/(engine-[\w-]+|data)\.js|css\/light\.css)$/;
+const GENERATED = /\/farm\/js\/(engine-[\w-]+|data)\.js$/;
 
 const splitLines = (text) => text.replace(/\r?\n$/, '').split(/\r?\n/);
 const blankPct = (m) => Math.floor((m.blank / m.lines) * 1000) / 10;

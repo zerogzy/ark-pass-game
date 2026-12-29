@@ -1,7 +1,7 @@
-﻿import { openCardViewer, passSeed } from './card-viewer.js?v=20261229-83';
-import { FINISHES, colorOf, finishOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-83';
-import { avatarHtml } from './avatar.js?v=20261229-83';
-import { copyText } from './copy.js?v=20261229-83';
+﻿import { openCardViewer, passSeed, warmViewer } from './card-viewer.js?v=20261229-84';
+import { FINISHES, colorOf, finishOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-84';
+import { avatarHtml } from './avatar.js?v=20261229-84';
+import { copyText } from './copy.js?v=20261229-84';
 
 const content = document.querySelector('#showcaseContent');
 
@@ -78,7 +78,7 @@ async function load() {
   // 这张图比列表小图大，检视关掉后换成按屏幕分辨率现画的，字才清楚。
   let sharper = null;
   const view = () => openShowcase(data, () => {
-    sharper ||= import('./pass-still.js?v=20261229-83').then(({ sharpen }) => sharpen(content.querySelector('.showcase-art img'), {
+    sharper ||= import('./pass-still.js?v=20261229-84').then(({ sharpen }) => sharpen(content.querySelector('.showcase-art img'), {
       rarity,
       stars: card.stars,
       prism: card.prism,
@@ -100,7 +100,8 @@ async function load() {
     const copied = await copyText(location.href);
     content.querySelector('#showcaseCopyLink').textContent = copied ? '已复制链接' : '复制失败';
   });
-  window.setTimeout(view, 120);
+  view();
 }
 
+warmViewer();
 load();

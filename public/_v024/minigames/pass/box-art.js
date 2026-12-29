@@ -1,6 +1,8 @@
 // 包装盒的印刷面，全部用 canvas 现画，不带任何图片素材。卡背、挂带和布标在 pass-back.js。
 // 版式照《明日方舟》通行认证盲盒的实物量出来：镭射纸盒身、黑色印刷、盒顶一条齿刀易撕条。
 // 画布里透明的地方就是没有油墨的镭射纸，颜色和虹彩由 unbox.js 的着色器或 foilFlat() 补上。
+import { sheet } from './sheet.js?v=20261229-84';
+
 export const INK = '#17181b';
 export const PAPER = '#f3f3ef';
 export const PRINT = '"Pass Print", "Pass Print SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif';
@@ -61,23 +63,10 @@ export function coatOf(pool, slot = 1) {
   return pick(yellow ? '#d9ae1c' : fromHsl(hue, 0.42, hue > 72 && hue < 170 ? 0.42 : 0.48), pool.number);
 }
 
-/** 画之前先等印刷体就位；等不到就用系统字体。 */
-export const artFonts = () => Promise.race([
-  Promise.all([
-    document.fonts?.load(`900 100px "Pass Print"`, '#0123456789ARKNIGHTS'),
-    document.fonts?.load(`400 100px "Pass Narrow"`, 'RHODES ISLAND'),
-    document.fonts?.load(`600 100px "Pass Print SC"`, '通行认证挂饰'),
-  ]).catch(() => {}),
-  new Promise((resolve) => setTimeout(resolve, 1500)),
-]);
-
 // ---------- 画笔 ----------
 
 export function surface(width, height, color) {
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d');
+  const ctx = sheet(width, height);
   if (color) {
     ctx.fillStyle = color;
     ctx.fillRect(0, 0, width, height);

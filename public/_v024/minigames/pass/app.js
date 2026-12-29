@@ -1,18 +1,19 @@
-﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261229-83';
-import { createMarketView } from './market.js?v=20261229-83';
-import { createHomeView } from './home.js?v=20261229-83';
-import { createIntro } from './intro.js?v=20261229-83';
-import { GUIDE_EVENTS, GUIDE_NOTICES, GUIDE_SLIDES } from './guide-content.js?v=20261229-83';
-import { createWarehouse } from './warehouse.js?v=20261229-83';
-import { coatOf } from './box-art.js?v=20261229-83';
-import { createDrawStage } from './draw-stage.js?v=20261229-83';
-import { playReveal, preloadReveal } from './reveal.js?v=20261229-83';
-import { createUpdater } from './update.js?v=20261229-83';
-import { avatarElement } from './avatar.js?v=20261229-83';
-import { openProfileEditor } from './profile-edit.js?v=20261229-83';
-import { copyText } from './copy.js?v=20261229-83';
-import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261229-83';
-import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261229-83';
+﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed, readyOnPress, warmViewer } from './card-viewer.js?v=20261229-84';
+import { createMarketView } from './market.js?v=20261229-84';
+import { createHomeView } from './home.js?v=20261229-84';
+import { createIntro } from './intro.js?v=20261229-84';
+import { cleanupLegacyWorkers } from './legacy.js?v=20261229-84';
+import { GUIDE_EVENTS, GUIDE_NOTICES, GUIDE_SLIDES } from './guide-content.js?v=20261229-84';
+import { createWarehouse } from './warehouse.js?v=20261229-84';
+import { coatOf } from './box-art.js?v=20261229-84';
+import { createDrawStage } from './draw-stage.js?v=20261229-84';
+import { playReveal, preloadReveal } from './reveal.js?v=20261229-84';
+import { createUpdater } from './update.js?v=20261229-84';
+import { avatarElement } from './avatar.js?v=20261229-84';
+import { openProfileEditor } from './profile-edit.js?v=20261229-84';
+import { copyText } from './copy.js?v=20261229-84';
+import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261229-84';
+import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261229-84';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -728,7 +729,7 @@ function passTile(card, item, { key, attrs, fresh = false, sold = 0, lazy = true
   const name = displayName(card, key);
   const tone = toneOf({ ...card, rarity });
   const finish = finishOf(tone, item, passSeed(key, item.serial_number));
-  return `<article class="pass-tile ${esc(tierClass(card, rarity))}${count > 1 ? ' stacked' : ''}" tabindex="0" role="button" ${attrs} aria-label="查看 ${esc(name)} 的 3D 通行证">
+  return `<article class="pass-tile ${esc(tierClass(card, rarity))}${count > 1 ? ' stacked' : ''}" tabindex="0" role="button" ${attrs}${count > 1 ? '' : ` data-instance-id="${esc(item.instance_id)}"`} aria-label="查看 ${esc(name)} 的 3D 通行证">
     <div class="art">${cardFaceHtml(card, lazy)}${fresh ? '<span class="tag-new">新</span>' : ''}${finish || card?.hidden ? `<span class="tile-finish">${FINISHES[tone][finish]}</span>` : ''}${sold ? `<span class="tile-sold">已回收 +${sold}</span>` : ''}</div>${count > 1 ? `<span class="tile-count">×${count}</span>` : ''}
     <h3 title="${esc(name)}">${esc(name)}</h3>
     <p><b>${starsOf(card)}</b><span>${stageOf(card)}</span></p>
@@ -1181,10 +1182,10 @@ function paintView(view) {
   if (refs.content) refs.content.scrollTop = 0;
 }
 
-/** 进游戏：入场画面的过场盖满时换成游戏界面。 */
-function showGame() {
+/** 进游戏：先在入场画面底下换好游戏界面再化开；hold 为真时停在标题画面，等人点一下。 */
+function showGame(hold) {
   S.busy = false;
-  intro.leave(() => {
+  return intro.leave(() => {
     refs.game.classList.remove('hidden');
     document.body.classList.add('game-open');
     document.documentElement.classList.add('game-locked');
@@ -1193,7 +1194,7 @@ function showGame() {
     closeModal();
     renderHeader();
     setView(S.view || 'draw', { quiet: true });
-  });
+  }, hold);
 }
 
 /** 回到入场画面。direct 为真直接打开账号面板，否则先放标题画面；有错误要说时总是打开面板。 */
@@ -1238,7 +1239,7 @@ function setAuthMode(mode) {
   refs.authError.textContent = '';
 }
 
-/** 取回存档并进游戏。loading 为真表示正在放载入画面，要等进度条走满。 */
+/** 取回存档并进游戏。loading 为真表示正在放载入画面，要等进度条走满，再停在标题画面等人点。 */
 async function loadSession(loading = false) {
   const next = await api('state', {});
   applyServerState(next);
@@ -1255,7 +1256,9 @@ async function loadSession(loading = false) {
   S.collectionSelectBuilt = false;
   S.busy = false;
   if (loading) await intro.full();
-  showGame();
+  await showGame(loading);
+  updater.check(); // 有新版本等进了主页再提示
+  warmViewer();
 }
 
 function openRecoverModal() {
@@ -1839,6 +1842,12 @@ function initEvents() {
   });
   syncFullscreenUi();
 
+  // 手指按在卡上就开始备那一张，叠成一摞的点开是列表，不用备。
+  readyOnPress((target) => {
+    const { instanceId, copy = instanceId } = target.closest?.('[data-instance-id], [data-copy]')?.dataset || {};
+    const item = copy && ownedInstances().find((entry) => String(entry.instance_id) === copy);
+    return item && { card: S.cardMap.get(item.key), item };
+  });
   function openResultViewer(index) {
   const result = Array.isArray(S.lastResults) ? S.lastResults[index] : null;
   if (!result) return;
@@ -2093,29 +2102,6 @@ function closeDrawResults() {
   refs.drawResultsPanel.classList.add('hidden');
 }
 
-async function cleanupLegacyWorkers() {
-  try {
-    if ('serviceWorker' in navigator) {
-      const registrations = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(registrations
-        .filter((registration) => registration.scope.includes('/_v024/minigames/pass/'))
-        .map((registration) => registration.unregister()));
-    }
-  } catch {
-    /* service worker cleanup is best-effort */
-  }
-  try {
-    if ('caches' in window) {
-      const keys = await caches.keys();
-      await Promise.all(keys
-        .filter((key) => /pelican|ri-pass/i.test(key))
-        .map((key) => caches.delete(key)));
-    }
-  } catch {
-    /* cache cleanup is best-effort */
-  }
-}
-
 async function boot() {
   window.arkBack = handleBack;
   document.documentElement.classList.toggle('in-app', Boolean(window.ArkApp));
@@ -2155,8 +2141,8 @@ async function boot() {
     showToast,
     openModal,
     closeModal,
-    // 有弹窗、抽卡或检视器开着时不打断
-    canPrompt: () => !S.busy && refs.modal.classList.contains('hidden') && refs.drawConfirm.classList.contains('hidden') && !document.querySelector('.rv') && !isCardViewerOpen(),
+    // 还在入场画面，或有弹窗、抽卡、检视器开着时不打断
+    canPrompt: () => !S.busy && !refs.game.classList.contains('hidden') && !refs.game.inert && refs.modal.classList.contains('hidden') && refs.drawConfirm.classList.contains('hidden') && !document.querySelector('.rv') && !isCardViewerOpen(),
   });
   initEvents();
   if (!window.ArkApp) catchBrowserBack();
@@ -2170,7 +2156,7 @@ async function boot() {
   try {
     const probe = await api('session', {});
     const member = Boolean(probe && probe.authenticated);
-    intro.progress(0.65, member);
+    intro.progress(0.65);
     if (member) {
       await loadSession(true);
     } else {

@@ -1,5 +1,5 @@
 // 入场画面的画布：一块铺满的 WebGL 平面，人物的位置和各种进度都朝目标值平滑过去。没有 WebGL2 时返回 null，由 intro.js 换成静止图。
-import { INTRO_FRAGMENT, INTRO_VERTEX } from './intro-shader.js?v=20261229-83';
+import { INTRO_FRAGMENT, INTRO_VERTEX } from './intro-shader.js?v=20261229-84';
 
 /** 上场的干员，每次随机一位。立绘用精一，剪影里的场景用精二；aside 是往旁边挪多少（占身高的比例），避开武器。 */
 export const CAST = [
@@ -58,7 +58,7 @@ export function createIntroScene(canvas) {
 
   const now = { x: 0.5, y: 0, tall: 0.9, filled: 0, shown: 0, formed: 0, slabX: 0.5, slabWide: 0 };
   const goal = { ...now };
-  const look = { x: 0, y: 0, toX: 0, toY: 0 };
+  const look = { x: 0, y: 0, toX: 0, toY: 0, led: false };
   let tone = TONES.light;
   let frame = 0;
   let last = 0;
@@ -103,6 +103,8 @@ export function createIntroScene(canvas) {
     last = stamp;
     clock += pass;
     for (const [key, pace] of Object.entries(PACE)) now[key] += (goal[key] - now[key]) * (1 - Math.exp(-pass * pace));
+    // 没有鼠标牵着时镜头自己慢慢晃，停在标题画面也一直有立体感。
+    if (!look.led) Object.assign(look, { toX: Math.sin(clock * 0.42) * 0.7, toY: Math.sin(clock * 0.31) * 0.5 });
     look.x += (look.toX - look.x) * (1 - Math.exp(-pass * 3));
     look.y += (look.toY - look.y) * (1 - Math.exp(-pass * 3));
     paint();
@@ -128,8 +130,7 @@ export function createIntroScene(canvas) {
       if (still) settle();
     },
     lookAt(x, y) {
-      look.toX = x;
-      look.toY = y;
+      Object.assign(look, { toX: x, toY: y, led: true });
     },
     start(quiet = false) {
       still = quiet;

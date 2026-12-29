@@ -1,4 +1,6 @@
 // 通行证的星级、分档与磨损：名称、颜色、等级，以及由种子画出的固定伤痕。不依赖 three.js，平面画面也能用。
+import { sheet } from './sheet.js?v=20261229-84';
+
 /**
  * 抽取时的分档，从低到高，决定概率、回收价和卡面款式，规则见 app/catalog.js 的 TIERS。
  * 它不是星级：界面和卡面上的星星是干员的官方星级 card.stars，用 starsOf()。ultimate 是大隐藏，不能直接抽到。
@@ -136,7 +138,7 @@ function stroke(ctx, points) {
 }
 
 function blank(width, height) {
-  const ctx = Object.assign(document.createElement('canvas'), { width, height }).getContext('2d');
+  const ctx = sheet(width, height);
   ctx.lineCap = ctx.lineJoin = 'round';
   return ctx;
 }

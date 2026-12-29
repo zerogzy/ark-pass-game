@@ -35,6 +35,9 @@ public final class MainActivity extends Activity {
     private static final int PICK_FILE = 21;
     private static final int DARK = Color.rgb(22, 25, 30);
     private static final int LIGHT = Color.rgb(255, 255, 255);
+    /** 网页画出来之前露的底色，和启动画面（res/values 的 ink）、网页入场动画的底色一样，三段才接得上。 */
+    private static final int PAPER_DARK = Color.rgb(14, 16, 19);
+    private static final int PAPER_LIGHT = Color.rgb(236, 238, 240);
 
     private WebView web;
     private FrameLayout root;
@@ -88,7 +91,7 @@ public final class MainActivity extends Activity {
     private void setBars(boolean dark) {
         int color = dark ? DARK : LIGHT;
         root.setBackgroundColor(color);
-        web.setBackgroundColor(color);
+        web.setBackgroundColor(dark ? PAPER_DARK : PAPER_LIGHT);
         getWindow().setStatusBarColor(color);
         getWindow().setNavigationBarColor(color);
         getWindow().getDecorView().setSystemUiVisibility(dark ? 0

@@ -1,9 +1,12 @@
 // 把成品卡面拆开：画面铺到卡底、不留文字栏，印在上面的字和星星抹掉，另外做成立体的盖在最上面（pass-letters.js）。
 // 要前后错开的卡再分成立绘、补好洞的底、边框和深度图几层，交给 pass-shader.js 的着色器。
-import { surface } from './box-art.js?v=20261229-83';
-import { PRINTED } from './card-badge.js?v=20261229-83';
-import { BAR_DARK, BAR_LIGHT, readBitmap, readFace, spread } from './card-face.js?v=20261229-83';
-import { rubbed, splitBar, typeset } from './card-words.js?v=20261229-83';
+import { surface } from './box-art.js?v=20261229-84';
+import { PRINTED } from './card-badge.js?v=20261229-84';
+import { BAR_DARK, BAR_LIGHT, readBitmap, readFace, spread } from './card-face.js?v=20261229-84';
+import { rubbed, splitBar, typeset } from './card-words.js?v=20261229-84';
+
+/** 立绘的深度图在哪。 */
+export const depthUrl = (cutout) => cutout.replace('/card-art/', '/card-depth/');
 
 /** 读取立绘，铺满卡面大小的画布；读不到或不是 1:2 的返回 null。立绘从头到脚一直画到卡底。 */
 async function readFigure(url) {
@@ -58,17 +61,22 @@ function liftGround(ctx) {
   ctx.globalCompositeOperation = 'source-over';
 }
 
-/** 透明的洞用周围的颜色补上：从越来越小的缩略图里取，垫在下面。 */
+/** 透明的洞用周围的颜色补上：一级级缩小，再从最小的开始一级级放大垫回来，越大的洞用的颜色越远。 */
 function fillHoles(ctx) {
-  const steps = [ctx.canvas];
+  const steps = [ctx];
   for (let size = 350; size >= 5; size = Math.floor(size / 2)) {
     const small = surface(size, size * 2);
-    small.drawImage(steps[steps.length - 1], 0, 0, size, size * 2);
-    steps.push(small.canvas);
+    small.drawImage(steps[steps.length - 1].canvas, 0, 0, size, size * 2);
+    steps.push(small);
   }
-  ctx.globalCompositeOperation = 'destination-over';
-  for (const small of steps.slice(1)) for (let n = 0; n < 2; n += 1) ctx.drawImage(small, 0, 0, 700, 1400);
-  ctx.globalCompositeOperation = 'source-over';
+  for (let n = steps.length - 1; n > 0; n -= 1) {
+    const [{ canvas: under }, over] = [steps[n], steps[n - 1]];
+    over.globalCompositeOperation = 'destination-over';
+    // 小图边上半透明的颜色叠两遍才够实；原图叠一遍就行。
+    if (n > 1) over.drawImage(over.canvas, 0, 0);
+    over.drawImage(under, 0, 0, over.canvas.width, over.canvas.height);
+    over.globalCompositeOperation = 'source-over';
+  }
 }
 
 /** 画面后面的底：深色的卡挖掉人物、星星和文字栏，用周围画面的颜色补上，一直铺到卡底；棱彩版是一张白纸。figure 是铺满卡面的立绘。 */
@@ -180,8 +188,7 @@ function rubbedFace(face, plain, printed, to) {
  * text 见 typeset，open 为真是棱彩版。
  */
 export async function passLayers(face, cutout, { deep, raised, open = false, text = {} }) {
-  const depthOf = () => readBitmap(cutout.replace('/card-art/', '/card-depth/'));
-  const [figure, relief] = await Promise.all([readFigure(cutout), deep && raised && cutout ? depthOf() : null]);
+  const [figure, relief] = await Promise.all([readFigure(cutout), deep && raised && cutout ? readBitmap(depthUrl(cutout)) : null]);
   const to = (open ? BAR_LIGHT : BAR_DARK)[1];
   const { plain, words: printed } = splitBar(face, open);
   const words = typeset(printed, to, text, open);

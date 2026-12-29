@@ -1,0 +1,98 @@
+/* 配色和印刷字体，主站和农庄共用这一份，在各自的样式之前加载。
+   整体是冷灰中性底，彩色只来自卡面、盒子和少量镭射装饰（--foil）。主站用 body.theme-dark 切深色，农庄用 html[data-theme]。
+   Pass Print / Pass Narrow 是盒面印刷体，界面里用来排数字和期号；宋体只留给头像里的字。 */
+@font-face {
+  font-family: "YYZ Serif";
+  src: url("./fonts/yyz-serif.woff2?v=20261229-84") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pass Print";
+  src: url("./fonts/print-latin.woff2?v=20261229-84") format("woff2");
+  font-weight: 500 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pass Print SC";
+  src: url("./fonts/print-sc.woff2?v=20261229-84") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pass Narrow";
+  src: url("./fonts/print-narrow.woff2?v=20261229-84") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* 盒子镭射膜的颜色，只用在抽卡主按钮、当前页和进度条上 */
+  --foil: linear-gradient(100deg, #8fd4ff, #c6b7ff 30%, #ffc0dc 52%, #ffe4a0 74%, #a5efcf);
+  --display: "Pass Print", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "YYZ Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, serif;
+  --seal: #c8402f;
+  --seal-ink: #fff4ec;
+}
+
+/* 深色 */
+:root,
+body.theme-dark,
+[data-theme="dark"] body {
+  color-scheme: dark;
+  --bg: #0e1013;
+  --panel: #16191e;
+  --panel-2: #1b1f25;
+  --line: #2d323a;
+  --line-soft: #23272e;
+  --text: #f2f3f1;
+  --muted: #a4abb5;
+  --faint: #828994;
+  --accent: #f2f3ef;
+  --accent-ink: #121417;
+  --danger: #f2796c;
+  --field-bg: #1e2228;
+  --btn-bg: #1f242b;
+  --btn-hover: #2a3038;
+  --btn-border: #3a414b;
+  --btn-text: #eceeec;
+  --shadow: 0 18px 50px rgba(0, 0, 0, .45);
+  --backdrop: rgba(6, 8, 11, .8);
+  --toast-bg: #22272e;
+  --toast-border: #3a414b;
+  --toast-text: #f2f3f1;
+  --toast-success-border: #2f6b55;
+  --toast-success-text: #a9ecd0;
+  --toast-error-border: #6b352d;
+  --toast-error-text: #ffc9bf;
+}
+
+/* 浅色 */
+body {
+  color-scheme: light;
+  --bg: #eceef0;
+  --panel: #ffffff;
+  --panel-2: #f5f6f8;
+  --line: #d5d9df;
+  --line-soft: #e6e9ed;
+  --text: #15171c;
+  --muted: #59606b;
+  --faint: #6c737e;
+  --accent: #17191e;
+  --accent-ink: #ffffff;
+  --danger: #b03426;
+  --field-bg: #f3f4f6;
+  --btn-bg: #ffffff;
+  --btn-hover: #eceef1;
+  --btn-border: #cbd0d7;
+  --btn-text: #22252b;
+  --shadow: 0 12px 32px rgba(18, 22, 30, .08);
+  --backdrop: rgba(18, 22, 30, .45);
+  --toast-bg: #ffffff;
+  --toast-border: #cbd0d7;
+  --toast-text: #15171c;
+  --toast-success-border: #8fcfb5;
+  --toast-success-text: #0d6b49;
+  --toast-error-border: #e0b0a6;
+  --toast-error-text: #a03325;
+}

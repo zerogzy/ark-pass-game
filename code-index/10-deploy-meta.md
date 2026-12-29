@@ -11,21 +11,17 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`.env.example`](#f-d4dae00d11) | 14 | 10 | 环境变量样例文件，对应服务器上的 `/etc/ark-game.env`（root 属主、权限 600，由 systemd 的 `EnvironmentFile` 加载）；共 1… |
 | [`.gitignore`](#f-a5cc2925ca) | 19 | 19 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.e… |
 | [`CLAUDE.md`](#f-2d5d10cfc5) | 34 | 3 | 给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-ind… |
-| [`NOTICE.md`](#f-392074a183) | 6 | 1 | 权利声明文件，共四条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；代… |
+| [`NOTICE.md`](#f-392074a183) | 7 | 1 | 权利声明文件，共五条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；农… |
 | [`README.md`](#f-8ec9a00bfd) | 296 | 19 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿… |
 | [`android/AndroidManifest.xml`](#f-b6e80bbb65) | 30 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
 | [`android/assets/offline.html`](#f-80750b0a06) | 21 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
 | [`android/build.mjs`](#f-d790f97635) | 81 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本… |
-| [`android/res/drawable/icon_back.xml`](#f-18ee9117c0) | 7 | 1 | 安卓自适应桌面图标的背景层：深色底板和很淡的准星，前景是 `icon_card.xml`。由 `design/icon/make-icon.mjs` 生成。 |
-| [`android/res/drawable/icon_card.xml`](#f-7310c85b4a) | 24 | 1 | 桌面图标的前景：带翼的通行证，卡心是琥珀色晶体。由 `design/icon/make-icon.mjs` 生成。 |
-| [`android/res/drawable/icon_mono.xml`](#f-cc2f4c56a1) | 5 | 1 | 安卓 13 起主题图标用的单色剪影。由 `design/icon/make-icon.mjs` 生成。 |
-| [`android/res/drawable/splash.xml`](#f-0fd546d69a) | 5 | 1 | 安卓 11 及以下的启动底图，底色随系统明暗。 |
-| [`android/res/drawable/splash_icon.xml`](#f-3aa1ee5a2c) | 25 | 1 | 启动图中间的图案：切角底板加徽记，由 `splash.xml` 引用；由 `design/icon/make-icon.mjs` 生成。 |
-| [`android/res/mipmap-anydpi-v26/icon.xml`](#f-26bffa6725) | 6 | 1 | 自适应桌面图标，由深色底板、带翼的通行证前景和单色剪影组成。 |
+| [`android/res/drawable/icon_back.xml`](#f-18ee9117c0) | 7 | 1 | 安卓自适应桌面图标的底层：浅底、琥珀色斜面和深色斜线，前景是 `icon_front.webp`。由 `design/icon/make-icon.mjs` 生成。 |
+| [`android/res/mipmap-anydpi-v26/icon.xml`](#f-26bffa6725) | 6 | 1 | 自适应桌面图标，由浅底和琥珀色斜面、德克萨斯面部特写的前景和单色剪影组成。 |
 | [`android/res/values-night/app.xml`](#f-342f13911d) | 6 | 1 | 系统为深色时替换的底色、状态栏图标深浅和基础主题。 |
-| [`android/res/values-v31/app.xml`](#f-6787c25368) | 11 | 1 | 安卓 12 及以上使用的主题，启动图交给系统显示。 |
+| [`android/res/values-v31/app.xml`](#f-6787c25368) | 12 | 1 | 安卓 12 及以上使用的主题：系统启动页只留纯色底，不放图标。 |
 | [`android/res/values/app.xml`](#f-4df54152c2) | 17 | 1 | APP 的文字、浅色配色和默认主题。 |
-| [`android/src/app/arkpass/MainActivity.java`](#f-ce7a1418fa) | 265 | 1 | 安卓外壳的唯一界面：用 WebView 打开打包时写入的游戏网址，处理系统栏留空与明暗、返回键、外部链接、断网页、登录 Cookie 保存、网页选图、图片分享与存相册，并把在线更… |
+| [`android/src/app/arkpass/MainActivity.java`](#f-ce7a1418fa) | 268 | 1 | 安卓外壳的唯一界面：用 WebView 打开打包时写入的游戏网址，处理系统栏留空与明暗、返回键、外部链接、断网页、登录 Cookie 保存、网页选图、图片分享与存相册，并把在线更… |
 | [`android/src/app/arkpass/ShareProvider.java`](#f-ab6fbcb9a8) | 98 | 1 | 把网页传来的分享图交给系统分享面板，或存进相册。 |
 | [`android/src/app/arkpass/Updater.java`](#f-bf98112844) | 152 | 1 | APP 的在线更新：引导授权、下载安装包、调起系统安装并回报结果。 |
 | [`deploy/ark-game.nginx.conf`](#f-7899303cbe) | 80 | 11 | 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `serv… |
@@ -46,13 +42,13 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`test/seeded.mjs`](#f-c3eaed9d23) | 10 | 2 | 测试共用的可复现随机源，不用于线上行情。 |
 | [`test/upgrade.test.mjs`](#f-6c48c7e7e7) | 84 | 33 | 旧数据库升级、定时清理和停服的测试，用临时数据库和真正的服务端进程。`npm test` 运行。 |
 | [`tools/browser.mjs`](#f-82ba74ceb9) | 79 | 19 | 开发工具共用：无头启动本机的 Edge 或 Chrome 打开网页并在里面执行脚本。导出 `TYPES`、`openPage`、`untilReady`，由 `shader-be… |
-| [`tools/code-style-baseline.json`](#f-e52031e5cc) | 95 | 7 | 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。 |
+| [`tools/code-style-baseline.json`](#f-e52031e5cc) | 80 | 7 | 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。 |
 | [`tools/code-style.mjs`](#f-3cfa920ff2) | 225 | 46 | 代码行数规范的检查器：单文件不超过 400 行，并拦截靠删空行、并行、超长行凑行数的做法；旧文件按 `tools/code-style-baseline.json` 只减不增。由… |
-| [`tools/make-thumbs.html`](#f-a48917567a) | 23 | 20 | 画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-still.js`，字体声明取自 `ui.css`。 |
+| [`tools/make-thumbs.html`](#f-a48917567a) | 23 | 20 | 画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-still.js`，字体声明取自 `theme.css`。 |
 | [`tools/make-thumbs.mjs`](#f-b48060cc43) | 78 | 30 | 重画仓库、图鉴和抽卡结果里的小图，和点开的 3D 卡同一套画法。改了卡面画法或加了新卡后运行，再把 `ART_VERSION` 加 1；`--only-new` 只补缺的，`--… |
-| [`tools/shader-bench.html`](#f-d116798ec8) | 116 | 28 | 着色器新旧对比的测速页，由 `tools/shader-bench.mjs` 打开，只用于开发。 |
+| [`tools/shader-bench.html`](#f-d116798ec8) | 116 | 29 | 着色器新旧对比的测速页，由 `tools/shader-bench.mjs` 打开，只用于开发。 |
 | [`tools/shader-bench.mjs`](#f-98f9a24828) | 88 | 26 | 着色器新旧对比工具：用 `browser.mjs` 无头启动本机的 Edge 或 Chrome，对样本卡在同一时刻、同一角度量每帧耗时并逐像素比较。只用于开发。 |
-| [`tools/sync-farm.mjs`](#f-d3c24d9802) | 127 | 46 | 把农庄的规则引擎和数值表从服务端同步到网页端，并按深色样式生成浅色主题 `light.css`；加 `--check` 只检查。 |
+| [`tools/sync-farm.mjs`](#f-d3c24d9802) | 40 | 20 | 把农庄的规则引擎和数值表从服务端同步到网页端；加 `--check` 只检查，有没同步的就以 1 退出。 |
 
 ## 逐文件索引
 
@@ -115,17 +111,18 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `NOTICE.md` <a id="f-392074a183"></a>
 
-> 权利声明文件，共四条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；代码不附带商业使用授权，二次分发或部署需遵守原素材与平台条款；仓库不包含真实账号、线上数据库、会话、服务器 IP、域名、备份或任何密钥。纯文档，不被任何代码读取。
+> 权利声明文件，共五条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；农庄的动物、鱼和几样食材改自微软的 Fluent Emoji（MIT 许可，全文在 `LICENSE-fluent-emoji.txt`）；代码不附带商业使用授权，二次分发或部署需遵守原素材与平台条款；仓库不包含真实账号、线上数据库、会话、服务器 IP、域名、备份或任何密钥。纯文档，不被任何代码读取。
 
-- 类型 markdown · 6 行 · 553 字节 · blob `ec74e15310` · 解析：Markdown 标题 · 索引单元 1
+- 类型 markdown · 7 行 · 725 字节 · blob `8baf4b9506` · 解析：Markdown 标题 · 索引单元 1
+- 引用：[`public/_v024/minigames/pass/farm/assets/art/LICENSE-fluent-emoji.txt`](04-frontend-html.md#f-194cf07798)
 
-- <a id="u-bd5eb025db"></a>L1–6 `# NOTICE / 权利声明`
+- <a id="u-bd5eb025db"></a>L1–7 `# NOTICE / 权利声明`
 
 ### `README.md` <a id="f-8ec9a00bfd"></a>
 
 > 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来、仓库、图鉴、3D 卡面检视、默认款式（素面，红色大隐藏叫猩红、棱彩大隐藏叫殿堂）与小概率特殊款式（6 星精二三种，其余三类各四种，大隐藏另有自己的，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥、加工与客栈、每天 04:00 换庄务天气、加好友要对方同意、旧存档自动升级，以及改数值、引擎或样式后要运行 `tools/sync-farm.mjs`，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明；做卡一节说明小图由 `tools/make-thumbs.mjs` 画（要 Node 22 和 Edge 或 Chrome）；仓库目录结构里也列出改着色器时对比耗时和画面的 `tools/shader-bench.mjs`。
 
-- 类型 markdown · 296 行 · 19,964 字节 · blob `c327edce62` · 解析：Markdown 标题 · 索引单元 19
+- 类型 markdown · 296 行 · 19,875 字节 · blob `d0b67b8f7d` · 解析：Markdown 标题 · 索引单元 19
 - 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/build-cards.mjs`](06-design-code.md#f-9302ab176e)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-figure.py`](06-design-code.md#f-c82105049c)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)、[`tools/code-style.mjs`](#f-3cfa920ff2)、[`tools/make-thumbs.mjs`](#f-b48060cc43)、[`tools/shader-bench.mjs`](#f-98f9a24828)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
 
 - <a id="u-175d58d8fa"></a>L1–296 `# 缘缘庄通行证 · Ark Pass Game`
@@ -203,7 +200,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `release.json`。需要 JDK 17 以上和安卓 SDK 35；签名密码从 `ARK_KEYSTORE_PASSWORD` 读取，签名文件不存在时会新建。在系统临时目录里打包，因为 `aapt2` 不认中文路径。
 
-- 类型 js · 81 行 · 5,554 字节 · blob `1b548c4261` · 解析：acorn (module) · 索引单元 47
+- 类型 js · 81 行 · 5,554 字节 · blob `a087c0cf42` · 解析：acorn (module) · 索引单元 47
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/release.js`](02-backend.md#f-39429b437c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
 - 引用：[`android/AndroidManifest.xml`](#f-b6e80bbb65)
 
@@ -264,71 +261,24 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `android/res/drawable/icon_back.xml` <a id="f-18ee9117c0"></a>
 
-> 安卓自适应桌面图标的背景层：深色底板和很淡的准星，前景是 `icon_card.xml`。由 `design/icon/make-icon.mjs` 生成。
+> 安卓自适应桌面图标的底层：浅底、琥珀色斜面和深色斜线，前景是 `icon_front.webp`。由 `design/icon/make-icon.mjs` 生成。
 
-- 类型 other · 7 行 · 626 字节 · blob `4fb28fa1e5` · 解析：整文件 · 索引单元 1
-- 被引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
+- 类型 other · 7 行 · 562 字节 · blob `21afe6d2f6` · 解析：整文件 · 索引单元 1
 - 引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-99828093db"></a>L1–7 | 文件 | `(整个文件)` | 桌面图标的底层：铺满 108×108 画布的深色底，右半略亮，叠一圈很淡的瞄准框线。由 `design/icon/make-icon.mjs` 生成。 |
-
-### `android/res/drawable/icon_card.xml` <a id="f-7310c85b4a"></a>
-
-> 桌面图标的前景：带翼的通行证，卡心是琥珀色晶体。由 `design/icon/make-icon.mjs` 生成。
-
-- 类型 other · 24 行 · 2,426 字节 · blob `d52bcc6510` · 解析：整文件 · 索引单元 1
-- 被引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
-- 引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-8f466e70e8"></a>L1–24 | 文件 | `(整个文件)` | 桌面图标的前景：带翼的通行证，两侧各三片金属翼，卡心一颗琥珀色晶体，主体放在自适应图标的安全区内。由 `design/icon/make-icon.mjs` 生成。 |
-
-### `android/res/drawable/icon_mono.xml` <a id="f-cc2f4c56a1"></a>
-
-> 安卓 13 起主题图标用的单色剪影。由 `design/icon/make-icon.mjs` 生成。
-
-- 类型 other · 5 行 · 955 字节 · blob `42fc4e1107` · 解析：整文件 · 索引单元 1
-- 被引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
-- 引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-35127476d3"></a>L1–5 | 文件 | `(整个文件)` | 单色图标：带翼通行证的白色剪影，卡心和挂绳孔镂空；安卓 13 起系统按壁纸给它上色。由 `design/icon/make-icon.mjs` 生成。 |
-
-### `android/res/drawable/splash.xml` <a id="f-0fd546d69a"></a>
-
-> 安卓 11 及以下的启动底图，底色随系统明暗。
-
-- 类型 other · 5 行 · 292 字节 · blob `ec295a1b47` · 解析：整文件 · 索引单元 1
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-4ff27aaaa8"></a>L1–5 | 文件 | `(整个文件)` | 安卓 11 及以下的启动底图：`ink` 底色（浅色或深色随系统），中间放 200dp 的 `splash_icon`。 |
-
-### `android/res/drawable/splash_icon.xml` <a id="f-3aa1ee5a2c"></a>
-
-> 启动图中间的图案：切角底板加徽记，由 `splash.xml` 引用；由 `design/icon/make-icon.mjs` 生成。
-
-- 类型 other · 25 行 · 2,512 字节 · blob `08a9d1f4f0` · 解析：整文件 · 索引单元 1
-- 被引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
-- 引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-926bd37ae7"></a>L1–25 | 文件 | `(整个文件)` | 启动图中间的图案：切掉两角的深色底板上放带翼通行证的徽记。由 `design/icon/make-icon.mjs` 生成。 |
+| <a id="u-99828093db"></a>L1–7 | 文件 | `(整个文件)` | 桌面图标的底层：108×108 的画布铺满浅灰底，右侧一块琥珀色斜面，交界压一道深色斜线。由 `design/icon/make-icon.mjs` 生成。 |
 
 ### `android/res/mipmap-anydpi-v26/icon.xml` <a id="f-26bffa6725"></a>
 
-> 自适应桌面图标，由深色底板、带翼的通行证前景和单色剪影组成。
+> 自适应桌面图标，由浅底和琥珀色斜面、德克萨斯面部特写的前景和单色剪影组成。
 
-- 类型 other · 6 行 · 305 字节 · blob `30e4336a65` · 解析：整文件 · 索引单元 1
+- 类型 other · 6 行 · 306 字节 · blob `7c9a4be978` · 解析：整文件 · 索引单元 1
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-6d945f0d3a"></a>L1–6 | 文件 | `(整个文件)` | 自适应桌面图标：背景 `icon_back`，前景 `icon_card`，主题图标用 `icon_mono`。 |
+| <a id="u-6d945f0d3a"></a>L1–6 | 文件 | `(整个文件)` | 自适应桌面图标：背景 `icon_back`，前景 `icon_front`，主题图标用 `icon_mono`。 |
 
 ### `android/res/values-night/app.xml` <a id="f-342f13911d"></a>
 
@@ -342,33 +292,33 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `android/res/values-v31/app.xml` <a id="f-6787c25368"></a>
 
-> 安卓 12 及以上使用的主题，启动图交给系统显示。
+> 安卓 12 及以上使用的主题：系统启动页只留纯色底，不放图标。
 
-- 类型 other · 11 行 · 526 字节 · blob `0e2f43a30c` · 解析：整文件 · 索引单元 1
+- 类型 other · 12 行 · 668 字节 · blob `93b10d07cc` · 解析：整文件 · 索引单元 1
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-6211293128"></a>L1–11 | 文件 | `(整个文件)` | 安卓 12 及以上的主题 `App`，继承 `Base`：启动图由系统显示，这里把窗口、状态栏、导航栏和启动页底色都设为 `ink`，状态栏图标深浅由 `light` 决定，明暗随系统。 |
+| <a id="u-6211293128"></a>L1–12 | 文件 | `(整个文件)` | 安卓 12 及以上的主题 `App`，继承 `Base`：窗口、状态栏、导航栏和系统启动页的底色都是 `ink`，启动页的大图标换成透明的，让网页的入场动画直接接上；状态栏图标深浅由 `light` 决定，明暗随系统。 |
 
 ### `android/res/values/app.xml` <a id="f-4df54152c2"></a>
 
 > APP 的文字、浅色配色和默认主题。
 
-- 类型 other · 17 行 · 910 字节 · blob `e38381be9f` · 解析：整文件 · 索引单元 1
+- 类型 other · 17 行 · 904 字节 · blob `e00e80f09f` · 解析：整文件 · 索引单元 1
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-df1e5d770e"></a>L1–17 | 文件 | `(整个文件)` | APP 的文字、颜色和默认主题：应用名「缘缘庄通行证」、返回键退出提示、允许安装应用的提示、分享失败提示、下载接口的相对地址 `update_file`，浅色时的底色 `ink` 与开关 `light`（深色版在 `values-night`），以及用 `splash` 作启动底图的主题 `App` 和它的浅色基础主题 `Base`。 |
+| <a id="u-df1e5d770e"></a>L1–17 | 文件 | `(整个文件)` | APP 的文字、颜色和默认主题：应用名「缘缘庄通行证」、返回键退出提示、允许安装应用的提示、分享失败提示、下载接口的相对地址 `update_file`，浅色时的底色 `ink` 与开关 `light`（深色版在 `values-night`），以及启动时只露纯色 `ink` 的主题 `App` 和它的浅色基础主题 `Base`。 |
 
 ### `android/src/app/arkpass/MainActivity.java` <a id="f-ce7a1418fa"></a>
 
 > 安卓外壳的唯一界面：用 WebView 打开打包时写入的游戏网址，处理系统栏留空与明暗、返回键、外部链接、断网页、登录 Cookie 保存、网页选图、图片分享与存相册，并把在线更新交给 `Updater`。
 
-- 类型 other · 265 行 · 10,256 字节 · blob `01bfe1c733` · 解析：整文件 · 索引单元 1
+- 类型 other · 268 行 · 10,563 字节 · blob `7c4be07e7a` · 解析：整文件 · 索引单元 1
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-588d316da5"></a>L1–265 | 文件 | `(整个文件)` | 安卓外壳的唯一界面：全屏 WebView 打开打包时写入的 `home_url`。`applyInsets` 给系统栏、刘海和键盘留空；`setBars` 按深浅色改系统栏和网页底色，启动时用 `settings` 里记的上次明暗，第一次跟随系统；返回键先调网页的 `window.arkBack()`，网页没处理时 2 秒内连按两次才退出；切到后台时把 Cookie 写盘以保持登录。`Bridge` 以 `ArkApp` 的名字给网页提供 `setDark`、`isNight`、`shareImage`、`saveImage`、`retry`、`versionCode` 和 `update`：图片以 Base64 的 JPEG 传入，交给 `ShareProvider` 分享或存相册（存相册要安卓 10 以上）；`update` 交给 `Updater` 下载安装，结果通过 `window.arkUpdate` 回传。`Picker` 在网页请求选文件时打开系统选图界面，结果由 `picked` 交回网页（取消也要回一次空）。`Client` 只在 APP 内打开本站地址，其他 http(s) 链接交给浏览器，主页面加载失败或返回 5xx 时显示断网页。 |
+| <a id="u-588d316da5"></a>L1–268 | 文件 | `(整个文件)` | 安卓外壳的唯一界面：全屏 WebView 打开打包时写入的 `home_url`。`applyInsets` 给系统栏、刘海和键盘留空；`setBars` 按深浅色改系统栏，网页没画出来之前露的底色用 `PAPER_DARK`、`PAPER_LIGHT`，和入场动画的底色一致，启动时用 `settings` 里记的上次明暗，第一次跟随系统；返回键先调网页的 `window.arkBack()`，网页没处理时 2 秒内连按两次才退出；切到后台时把 Cookie 写盘以保持登录。`Bridge` 以 `ArkApp` 的名字给网页提供 `setDark`、`isNight`、`shareImage`、`saveImage`、`retry`、`versionCode` 和 `update`：图片以 Base64 的 JPEG 传入，交给 `ShareProvider` 分享或存相册（存相册要安卓 10 以上）；`update` 交给 `Updater` 下载安装，结果通过 `window.arkUpdate` 回传。`Picker` 在网页请求选文件时打开系统选图界面，结果由 `picked` 交回网页（取消也要回一次空）。`Client` 只在 APP 内打开本站地址，其他 http(s) 链接交给浏览器，主页面加载失败或返回 5xx 时显示断网页。 |
 
 ### `android/src/app/arkpass/ShareProvider.java` <a id="f-ab6fbcb9a8"></a>
 
@@ -811,7 +761,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 农庄规则引擎的测试：不经过接口，直接用 `app/farm.js` 载入的引擎检查各项规则，并确认网页端的文件已同步。`npm test` 运行。
 
-- 类型 js · 403 行 · 22,548 字节 · blob `e235e94d63` · 解析：acorn (module) · 索引单元 71
+- 类型 js · 403 行 · 22,533 字节 · blob `4c7971540c` · 解析：acorn (module) · 索引单元 71
 - 被引用：[`test/farm.test.mjs`](#f-2992658507)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
 - 引用：[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`test/farm.test.mjs`](#f-2992658507)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
 
@@ -838,8 +788,8 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-b17e8906f0"></a>L20–23 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-069b201b25"></a>L25 | 函数 | `ok(cond, name)` | `assert.ok` 的简写。 | ← [`invariant`](#u-8cb3dabb05) [`test('从初始存档走一遍：任务、季节、收获、加工、扩建、升级、一整轮营业和领赏')`](#u-eff25697b8) [`test('成熟卡 0 秒根因修复：离线/超时跨过成熟点后不得触发排期问题；历史卡死存档自动修复')`](#u-1335f42692) [`test('作物成熟时间拉长且逐类差异化')`](#u-e5fd062a83) [`test('吃完统一等待 5 秒离开')`](#u-bedb78853a) [`test('至少 5 道菜库存才能营业 + 同一道菜每轮限量')`](#u-3db68862e9) …+6 |
 | <a id="u-8cb3dabb05"></a>L28–35 | 函数 | `invariant(st, label)` | 检查库存、品质、变异和缘元都是非负整数，带品质的份数不超过库存。 | → [`ok`](#u-069b201b25)<br>← [`test('从初始存档走一遍：任务、季节、收获、加工、扩建、升级、一整轮营业和领赏')`](#u-eff25697b8) [`test('原料直售关闭 + 游商到访高价收购')`](#u-679bf9fcf3) [`test('加工队列高级优先排序（不打断首单，新高级单插到低级单前）')`](#u-8cb70ac7d8) [`test('喂养优先消耗低级（普通）玉米且保持品质标签守恒')`](#u-64cd8cfe66) [`test('合并养殖：一键照料、一键收获全部、撒食自动增氧')`](#u-eecf2dae00) |
-| <a id="u-16fc3af689"></a>L37–40 | 语句 | `test('网页端的引擎、数值表和浅色样式都已同步')` | 运行 `tools/sync-farm.mjs --check`，网页端的引擎、数值表或浅色样式没同步就失败。 |  |
-| <a id="u-1129ab04e4"></a>L37–40 | 回调 | ↳ `test('网页端的引擎、数值表和浅色样式都已同步') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d37b51a3ac"></a>L37–40 | 语句 | `test('网页端的引擎和数值表都已同步')` | 检查 `farm/js/` 里的规则引擎和 `data.js` 与服务端一致：以 `--check` 运行 `tools/sync-farm.mjs`，退出码不是 0 就失败。 |  |
+| <a id="u-961e24ff32"></a>L37–40 | 回调 | ↳ `test('网页端的引擎和数值表都已同步') callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-eff25697b8"></a>L42–184 | 语句 | `test('从初始存档走一遍：任务、季节、收获、加工、扩建、升级、一整轮营业和领赏')` | 按顺序走一遍主要规则：换日、庄务、季节、收获品质、加工、变异菜、扩建上限、升级、整轮营业和领赏。 | → [`ok`](#u-069b201b25) [`invariant`](#u-8cb3dabb05) [`D_buildMs`](#u-03a8cdbb3e) [`matches`](#u-f16d5d1d55) |
 | <a id="u-2bf28011dd"></a>L42–184 | 回调 | ↳ `test('从初始存档走一遍：任务、季节、收获、加工、扩建、升级、一整轮营业和领赏') callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-5bac5060f7"></a>L52 | 回调 | 　↳ `tA.every(fn) callback(t)` | （内联小回调） |  |
@@ -1530,7 +1480,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-4bad449e00"></a>L6 | const | `TYPES` 键：`.js` `.html` `.css` `.webp` `.jpg` `.woff2` | 开发脚本的本机静态服务用的文件类型表：脚本、样式、网页、WebP、JPEG 和字体。 |  |
 | <a id="u-07328fa082"></a>L9–21 | 函数 | `browserPath()` | 找到本机的 Edge 或 Chrome，`ARK_BROWSER` 优先；找不到就抛错。 | ← [`openPage`](#u-8c343bad1b) |
 | <a id="u-cf1c16f975"></a>L18 | 回调 | ↳ `spots.find(fn) callback(spot)` | （内联小回调） |  |
-| <a id="u-8c343bad1b"></a>L24–71 | 函数 | `async openPage(url, profile)` | 无头启动浏览器打开网址，通过调试协议连上页面，返回 `evaluate` 和 `close`。 | → [`browserPath`](#u-07328fa082)<br>← [`page`](06-design-code.md#u-e3ddcb2ba0) [`work`](#u-279f381294) [`page`](#u-75f2a340a3) |
+| <a id="u-8c343bad1b"></a>L24–71 | 函数 | `async openPage(url, profile)` | 无头启动浏览器打开网址，通过调试协议连上页面，返回 `evaluate` 和 `close`。 | → [`browserPath`](#u-07328fa082)<br>← [`page`](06-design-code.md#u-5e06426398) [`work`](#u-279f381294) [`page`](#u-75f2a340a3) |
 | <a id="u-ae73a6363c"></a>L29–37 | 回调 | ↳ `Promise(fn) callback(resolve, reject)` | 等浏览器在错误输出里报出调试端口；提前退出就报错。 |  |
 | <a id="u-11e99ea3d4"></a>L31–35 | 回调 | 　↳ `child.stderr.on('data') callback(chunk)` | 攒错误输出，从中找调试端口。 |  |
 | <a id="u-473857a11f"></a>L36 | 回调 | 　↳ `child.on('exit') callback()` | （内联小回调） |  |
@@ -1549,28 +1499,28 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。
 
-- 类型 json · 95 行 · 5,873 字节 · blob `efc6f4e1f0` · 解析：JSON.parse + 结构推断 · 索引单元 7
+- 类型 json · 80 行 · 4,743 字节 · blob `604a81a8e8` · 解析：JSON.parse + 结构推断 · 索引单元 7
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`tools/code-style.mjs`](#f-3cfa920ff2)
-- 引用：[`android/assets/offline.html`](#f-80750b0a06)、[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/errors.js`](02-backend.md#f-e9332ddcda)、[`app/farm-engine/engine-farm.js`](02-backend.md#f-47338bda5b)、[`app/farm-engine/engine-state.js`](02-backend.md#f-8630b70415)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/market.js`](02-backend.md#f-e2b32bc91f)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`design/card3d-all/cards-resolved-print.js`](07-design-data.md#f-c5a9674f84)、[`design/card3d-all/cards-resolved.js`](07-design-data.md#f-452fde6c62)、[`design/card3d-all/crop-print-sheets.py`](06-design-code.md#f-464fe36cd2)、[`design/card3d-all/download-print-art.mjs`](06-design-code.md#f-c276006639)、[`design/card3d-all/gallery.css`](06-design-code.md#f-f86a247b9a)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/render-cards-fast.mjs`](06-design-code.md#f-1567f6a653)、[`design/card3d-all/render-cards-print.mjs`](06-design-code.md#f-6456f9a6ca)、[`design/card3d-all/render-cards-skip.mjs`](06-design-code.md#f-8ab3360f2f)、[`design/card3d-all/render-cards.mjs`](06-design-code.md#f-7ce67e8e54)、[`design/card3d-all/render-print-sheets.mjs`](06-design-code.md#f-d590e967f6)、[`design/card3d-all/render.css`](06-design-code.md#f-dc122beb8d)、[`design/card3d-all/viewer.css`](06-design-code.md#f-5f1175c25a)、[`design/card3d/index.html`](06-design-code.md#f-2820f42f84)、[`design/card3d/viewer.css`](06-design-code.md#f-2e05c654fb)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd)、[`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72)、[`public/_v024/minigames/pass/copy.js`](03-frontend-js.md#f-38d015bce4)、[`public/_v024/minigames/pass/draw.css`](05-frontend-css.md#f-900fc6774e)、[`public/_v024/minigames/pass/farm/css/base.css`](05-frontend-css.md#f-54cda42fda)、[`public/_v024/minigames/pass/farm/css/farm-compact.css`](05-frontend-css.md#f-8787db2a5a)、[`public/_v024/minigames/pass/farm/css/farm.css`](05-frontend-css.md#f-95ce087537)、[`public/_v024/minigames/pass/farm/css/friends.css`](05-frontend-css.md#f-9344542fe9)、[`public/_v024/minigames/pass/farm/css/inn.css`](05-frontend-css.md#f-8123613e2f)、[`public/_v024/minigames/pass/farm/css/overlays.css`](05-frontend-css.md#f-0c27bd146c)、[`public/_v024/minigames/pass/farm/css/overview.css`](05-frontend-css.md#f-69fe19e06c)、[`public/_v024/minigames/pass/farm/css/process.css`](05-frontend-css.md#f-907c28e674)、[`public/_v024/minigames/pass/farm/css/ranch.css`](05-frontend-css.md#f-61f80bc776)、[`public/_v024/minigames/pass/farm/css/responsive.css`](05-frontend-css.md#f-ea88775ab2)、[`public/_v024/minigames/pass/farm/css/ui-refresh.css`](05-frontend-css.md#f-b549fb529d)、[`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd)、[`public/_v024/minigames/pass/farm/js/art-assets.js`](03-frontend-js.md#f-940375dd4f)、[`public/_v024/minigames/pass/farm/js/art-creatures.js`](03-frontend-js.md#f-d89bc04ea5)、[`public/_v024/minigames/pass/farm/js/art-hero.js`](03-frontend-js.md#f-e5b5065e44)、[`public/_v024/minigames/pass/farm/js/art-icons.js`](03-frontend-js.md#f-1b5b007c90)、[`public/_v024/minigames/pass/farm/js/ui-farm.js`](03-frontend-js.md#f-bdf962131f)、[`public/_v024/minigames/pass/farm/js/ui-friends.js`](03-frontend-js.md#f-3c971efc14)、[`public/_v024/minigames/pass/farm/js/ui-inn.js`](03-frontend-js.md#f-a36b20c172)、[`public/_v024/minigames/pass/farm/js/ui-modals.js`](03-frontend-js.md#f-e86196e316)、[`public/_v024/minigames/pass/farm/js/ui-overview.js`](03-frontend-js.md#f-f1fca7abfe)、[`public/_v024/minigames/pass/farm/js/ui-process.js`](03-frontend-js.md#f-e39a12c103)、[`public/_v024/minigames/pass/farm/js/ui-ranch.js`](03-frontend-js.md#f-c6698cbf1d)、[`public/_v024/minigames/pass/foley.js`](03-frontend-js.md#f-dd3658b1c8)、[`public/_v024/minigames/pass/home.js`](03-frontend-js.md#f-bb7b01695a)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/market-chart.js`](03-frontend-js.md#f-c4e3dc4c2d)、[`public/_v024/minigames/pass/market.css`](05-frontend-css.md#f-dfdbc2d1e1)、[`public/_v024/minigames/pass/market.js`](03-frontend-js.md#f-010ff28e7d)、[`public/_v024/minigames/pass/pass-glow.js`](03-frontend-js.md#f-cbf964e954)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)、[`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea)、[`public/_v024/minigames/pass/reveal.js`](03-frontend-js.md#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`public/_v024/minigames/pass/showcase.js`](03-frontend-js.md#f-eebb43dc84)、[`public/_v024/minigames/pass/style.css`](05-frontend-css.md#f-a56c69a095)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)、[`public/_v024/minigames/pass/unbox.js`](03-frontend-js.md#f-6db4a31dcd)、[`public/_v024/minigames/pass/vendor/three.core.min.js`](04-frontend-html.md#f-35a5a5bf60)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`test/dev.test.mjs`](#f-74e3acff70)、[`test/farm-engine.test.mjs`](#f-03ffc72a11)、[`test/farm.test.mjs`](#f-2992658507)、[`test/market.test.mjs`](#f-0e40c5d9ad)、[`test/seeded.mjs`](#f-c3eaed9d23)、[`test/upgrade.test.mjs`](#f-6c48c7e7e7)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
+- 引用：[`android/assets/offline.html`](#f-80750b0a06)、[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/errors.js`](02-backend.md#f-e9332ddcda)、[`app/farm-engine/engine-farm.js`](02-backend.md#f-47338bda5b)、[`app/farm-engine/engine-state.js`](02-backend.md#f-8630b70415)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/market.js`](02-backend.md#f-e2b32bc91f)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`design/card3d-all/cards-resolved-print.js`](07-design-data.md#f-c5a9674f84)、[`design/card3d-all/cards-resolved.js`](07-design-data.md#f-452fde6c62)、[`design/card3d-all/crop-print-sheets.py`](06-design-code.md#f-464fe36cd2)、[`design/card3d-all/download-print-art.mjs`](06-design-code.md#f-c276006639)、[`design/card3d-all/gallery.css`](06-design-code.md#f-f86a247b9a)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/render-cards-fast.mjs`](06-design-code.md#f-1567f6a653)、[`design/card3d-all/render-cards-print.mjs`](06-design-code.md#f-6456f9a6ca)、[`design/card3d-all/render-cards-skip.mjs`](06-design-code.md#f-8ab3360f2f)、[`design/card3d-all/render-cards.mjs`](06-design-code.md#f-7ce67e8e54)、[`design/card3d-all/render-print-sheets.mjs`](06-design-code.md#f-d590e967f6)、[`design/card3d-all/render.css`](06-design-code.md#f-dc122beb8d)、[`design/card3d-all/viewer.css`](06-design-code.md#f-5f1175c25a)、[`design/card3d/index.html`](06-design-code.md#f-2820f42f84)、[`design/card3d/viewer.css`](06-design-code.md#f-2e05c654fb)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd)、[`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72)、[`public/_v024/minigames/pass/copy.js`](03-frontend-js.md#f-38d015bce4)、[`public/_v024/minigames/pass/draw.css`](05-frontend-css.md#f-900fc6774e)、[`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd)、[`public/_v024/minigames/pass/farm/js/art-icons.js`](03-frontend-js.md#f-1b5b007c90)、[`public/_v024/minigames/pass/farm/js/ui-farm.js`](03-frontend-js.md#f-bdf962131f)、[`public/_v024/minigames/pass/farm/js/ui-friends.js`](03-frontend-js.md#f-3c971efc14)、[`public/_v024/minigames/pass/farm/js/ui-inn.js`](03-frontend-js.md#f-a36b20c172)、[`public/_v024/minigames/pass/farm/js/ui-modals.js`](03-frontend-js.md#f-e86196e316)、[`public/_v024/minigames/pass/farm/js/ui-overview.js`](03-frontend-js.md#f-f1fca7abfe)、[`public/_v024/minigames/pass/farm/js/ui-process.js`](03-frontend-js.md#f-e39a12c103)、[`public/_v024/minigames/pass/farm/js/ui-ranch.js`](03-frontend-js.md#f-c6698cbf1d)、[`public/_v024/minigames/pass/foley.js`](03-frontend-js.md#f-dd3658b1c8)、[`public/_v024/minigames/pass/home.js`](03-frontend-js.md#f-bb7b01695a)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/market-chart.js`](03-frontend-js.md#f-c4e3dc4c2d)、[`public/_v024/minigames/pass/market.css`](05-frontend-css.md#f-dfdbc2d1e1)、[`public/_v024/minigames/pass/market.js`](03-frontend-js.md#f-010ff28e7d)、[`public/_v024/minigames/pass/pass-glow.js`](03-frontend-js.md#f-cbf964e954)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)、[`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea)、[`public/_v024/minigames/pass/reveal.js`](03-frontend-js.md#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`public/_v024/minigames/pass/showcase.js`](03-frontend-js.md#f-eebb43dc84)、[`public/_v024/minigames/pass/style.css`](05-frontend-css.md#f-a56c69a095)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)、[`public/_v024/minigames/pass/unbox.js`](03-frontend-js.md#f-6db4a31dcd)、[`public/_v024/minigames/pass/vendor/three.core.min.js`](04-frontend-html.md#f-35a5a5bf60)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`test/dev.test.mjs`](#f-74e3acff70)、[`test/farm-engine.test.mjs`](#f-03ffc72a11)、[`test/farm.test.mjs`](#f-2992658507)、[`test/market.test.mjs`](#f-0e40c5d9ad)、[`test/seeded.mjs`](#f-c3eaed9d23)、[`test/upgrade.test.mjs`](#f-6c48c7e7e7)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-97ef7a2ab3"></a>L1–95 | 文件 | `(整个文件)` |  |
+| <a id="u-97ef7a2ab3"></a>L1–80 | 文件 | `(整个文件)` |  |
 
 | 路径 | 类型 | 出现次数 | 取值 | 说明 |
 |---|---|---|---|---|
 | <a id="u-89838fb93d"></a>`$` | object | 1 | 映射表，键例：`android/assets/offline.html` `android/build.mjs` `app/admin.js` | 旧文件的超标记录：键是仓库相对路径，值是该文件允许保留的超标量。由 `tools/code-style.mjs --tighten` 写出，`report` 读取。 |
-| <a id="u-b632148e03"></a>`$.*` | object | 93 | 1–4 个键 | 一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
-| <a id="u-7a67728d59"></a>`$.*.long` | number | 79 | 例：`2` `3` `1`（不同值 18）；范围 1–58 | 允许保留的超过 160 字符的行数。 |
-| <a id="u-e53d7da67b"></a>`$.*.lines` | number | 23 | 例：`414` `818` `524`（不同值 22）；范围 403–2195 | 总行数上限，只有超过 400 行的旧文件才有。 |
-| <a id="u-3cd791251e"></a>`$.*.blankPct` | number | 20 | `0`×13 `3.7`×1 `2.7`×2 `1.1`×2 `1.9`×1 `1.4`×1 | 空行占比（%）的下限，只有低于常规下限的旧文件才有。 |
-| <a id="u-86614764cd"></a>`$.*.crowded` | number | 38 | 例：`3` `12` `1`（不同值 24）；范围 1–71 | 允许保留的一行挤了多条语句的行数。 |
+| <a id="u-b632148e03"></a>`$.*` | object | 78 | 1–4 个键 | 一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-7a67728d59"></a>`$.*.long` | number | 66 | 例：`2` `3` `1`（不同值 17）；范围 1–58 | 允许保留的超过 160 字符的行数。 |
+| <a id="u-e53d7da67b"></a>`$.*.lines` | number | 21 | 例：`414` `818` `524`（不同值 20）；范围 403–2181 | 总行数上限，只有超过 400 行的旧文件才有。 |
+| <a id="u-3cd791251e"></a>`$.*.blankPct` | number | 19 | `0`×13 `3.7`×1 `2.7`×2 `1.1`×2 `1.4`×1 | 空行占比（%）的下限，只有低于常规下限的旧文件才有。 |
+| <a id="u-86614764cd"></a>`$.*.crowded` | number | 27 | 例：`3` `12` `1`（不同值 17）；范围 1–71 | 允许保留的一行挤了多条语句的行数。 |
 
 ### `tools/code-style.mjs` <a id="f-3cfa920ff2"></a>
 
 > 代码行数规范的检查器：单文件不超过 400 行，并拦截靠删空行、并行、超长行凑行数的做法；旧文件按 `tools/code-style-baseline.json` 只减不增。由 `test/code-style.test.mjs` 调用，也可直接运行。
 
-- 类型 js · 225 行 · 10,179 字节 · blob `25a9a68847` · 解析：acorn (module) · 索引单元 46
+- 类型 js · 225 行 · 10,161 字节 · blob `700d4f7b08` · 解析：acorn (module) · 索引单元 46
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`test/code-style.test.mjs`](#f-3020246dc4)
 - 引用：[`test/code-style.test.mjs`](#f-3020246dc4)、[`tools/code-style-baseline.json`](#f-e52031e5cc)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
 
@@ -1594,7 +1544,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-ee804247d4"></a>L21 | const | `MIN_BLANK_PCT` 键：`css` `other` | 空行占比下限：CSS 为 2%，其他代码为 4%；HTML 不查。 |  |
 | <a id="u-ab9eab0039"></a>L23 | const | `BASELINE` | 旧文件超标记录的仓库相对路径。 |  |
 | <a id="u-f1507fd7d0"></a>L24 | const | `CODE` | 要检查的代码文件后缀：js、mjs、cjs、css、html、py、java、sh。 |  |
-| <a id="u-c53d8aec44"></a>L26 | const | `GENERATED` | 跳过由 `tools/sync-farm.mjs` 生成的农庄网页端文件：引擎副本、`data.js` 和 `light.css`。 |  |
+| <a id="u-c53d8aec44"></a>L26 | const | `GENERATED` | 跳过由 `tools/sync-farm.mjs` 生成的农庄网页端文件：引擎副本和 `data.js`。 |  |
 | <a id="u-b442d27de1"></a>L28 | 函数 | `splitLines(text)` | 去掉末尾一个换行后按行切开，兼容 CRLF。 | ← [`measure`](#u-d3b2fe8951) |
 | <a id="u-ac7484795f"></a>L29 | 函数 | `blankPct(m)` | 度量结果的空行占比（%），向下取到一位小数。 | ← [`checkFile`](#u-4235bcbb8f) [`debtOf`](#u-a7e2b6e44e) |
 | <a id="u-65cd2f8200"></a>L32–35 | 函数 | `stripLine(line)` | 去掉一行里的字符串和注释，避免把其中的分号算成语句。 | ← [`isCrowded`](#u-c6f933be03) |
@@ -1632,11 +1582,11 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `tools/make-thumbs.html` <a id="f-a48917567a"></a>
 
-> 画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-still.js`，字体声明取自 `ui.css`。
+> 画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-still.js`，字体声明取自 `theme.css`。
 
-- 类型 html · 23 行 · 870 字节 · blob `962483ef5b` · 解析：parse5 · 索引单元 20
+- 类型 html · 23 行 · 873 字节 · blob `62c8b353ad` · 解析：parse5 · 索引单元 20
 - 被引用：[`tools/make-thumbs.mjs`](#f-b48060cc43)
-- 引用：[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)、[`tools/make-thumbs.mjs`](#f-b48060cc43)
+- 引用：[`public/_v024/minigames/pass/theme.css`](05-frontend-css.md#f-d9d5bc57e5)、[`tools/make-thumbs.mjs`](#f-b48060cc43)
 
 | 位置 | 类型 | 元素 | 说明 |
 |---|---|---|---|
@@ -1647,7 +1597,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-7be48b61a3"></a>L5 | head | `title: 重画小图` |  |
 | <a id="u-c6fdc55e5e"></a>L6 | head | `base` |  |
 | <a id="u-e064756108"></a>L7 | 注释 | `卡面上的字用的字体在这里声明` |  |
-| <a id="u-f8625114e6"></a>L8 | head | `link[rel=stylesheet] ./ui.css` |  |
+| <a id="u-a61adc1450"></a>L8 | head | `link[rel=stylesheet] ./theme.css` |  |
 | <a id="u-ecd57f18ae"></a>L9 | 结构 | `</head>` |  |
 | <a id="u-9f8c9b7219"></a>L10 | 结构 | `<body>` |  |
 | <a id="u-65050d85d2"></a>L11–21 | script | `script (inline) [type=module]` | 由 `make-thumbs.mjs` 打开的页面：等卡面用的字体到齐，用网页里的 `pass-still.js` 正对着把一张卡画成小图，挂到 `window.shoot`，再把标题改成 `ready`。 |
@@ -1721,9 +1671,9 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 着色器新旧对比的测速页，由 `tools/shader-bench.mjs` 打开，只用于开发。
 
-- 类型 html · 116 行 · 4,752 字节 · blob `893447cdbc` · 解析：parse5 · 索引单元 28
+- 类型 html · 116 行 · 4,824 字节 · blob `eeae42dc87` · 解析：parse5 · 索引单元 29
 - 被引用：[`tools/shader-bench.mjs`](#f-98f9a24828)
-- 引用：[`public/_v024/minigames/pass/pass-art.js`](03-frontend-js.md#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)、[`tools/shader-bench.mjs`](#f-98f9a24828)
+- 引用：[`public/_v024/minigames/pass/pass-art.js`](03-frontend-js.md#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-press.js`](03-frontend-js.md#f-f263dd0d56)、[`tools/shader-bench.mjs`](#f-98f9a24828)
 
 | 位置 | 类型 | 元素 | 说明 |
 |---|---|---|---|
@@ -1745,7 +1695,8 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 |---|---|---|---|---|
 | <a id="u-fd0f83ff6d"></a>L11–14 | const | ↳ `THREE` 键：`old` `new` | 新旧两版各自的 three.js 模块。 |  |
 | <a id="u-7b9baef7fa"></a>L15–18 | const | ↳ `MODEL` 键：`old` `new` | 新旧两版各自的 `pass-model.js` 模块。 |  |
-| <a id="u-cc2fd43314"></a>L20 | 函数 | ↳ `async passArtOf(side)` | 找出一版脚本里备贴图的 `passArt`：现在在 `pass-art.js`，早先的版本在 `pass-model.js`。由 `build` 使用。 | ← [`build`](#u-7ec61517ca) |
+| <a id="u-cc2fd43314"></a>L20 | 函数 | ↳ `async passArtOf(side)` | 找出一版脚本里备贴图的 `passArt`：现在在 `pass-press.js`，早先的版本在 `pass-art.js`，再早在 `pass-model.js`。由 `build` 使用。 | ← [`build`](#u-7ec61517ca) |
+| <a id="u-9190c675db"></a>L20 | 回调 | 　↳ `` import(`/${side}/pass-press.js`).catch(fn) callback() `` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-a83bb7c085"></a>L21 | const | ↳ `[WIDTH, HEIGHT]` | 比像素时的画布大小，900×1700。 |  |
 | <a id="u-2dba867857"></a>L23 | const | ↳ `HEAVY` | 计时时画布长宽各放大的倍数，2，让着色器占大头。 |  |
 | <a id="u-50f390c48b"></a>L25–31 | const | ↳ `VIEWS` 键：`正面` `侧转` `放大文字栏` `放大右上角` `背面` | 五个角度：转角、俯仰、镜头距离、横移、纵移。 |  |
@@ -1805,63 +1756,37 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `tools/sync-farm.mjs` <a id="f-d3c24d9802"></a>
 
-> 把农庄的规则引擎和数值表从服务端同步到网页端，并按深色样式生成浅色主题 `light.css`；加 `--check` 只检查。
+> 把农庄的规则引擎和数值表从服务端同步到网页端；加 `--check` 只检查，有没同步的就以 1 退出。
 
-- 类型 js · 127 行 · 6,688 字节 · blob `22e493fe3a` · 解析：acorn (module) · 索引单元 46
-- 被引用：[`README.md`](#f-8ec9a00bfd)、[`public/_v024/minigames/pass/farm/css/light.css`](05-frontend-css.md#f-93d8930022)、[`test/farm-engine.test.mjs`](#f-03ffc72a11)、[`tools/code-style-baseline.json`](#f-e52031e5cc)、[`tools/code-style.mjs`](#f-3cfa920ff2)
-- 引用：[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`public/_v024/minigames/pass/farm/css/base.css`](05-frontend-css.md#f-54cda42fda)、[`public/_v024/minigames/pass/farm/css/light.css`](05-frontend-css.md#f-93d8930022)、[`public/_v024/minigames/pass/farm/js/data.js`](03-frontend-js.md#f-3e5e698b92)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)
+- 类型 js · 40 行 · 1,958 字节 · blob `5d79245a5c` · 解析：acorn (module) · 索引单元 20
+- 被引用：[`README.md`](#f-8ec9a00bfd)、[`test/farm-engine.test.mjs`](#f-03ffc72a11)、[`tools/code-style.mjs`](#f-3cfa920ff2)
+- 引用：[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`public/_v024/minigames/pass/farm/js/data.js`](03-frontend-js.md#f-3e5e698b92)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-f48bd53153"></a>L11 | `node:fs` | `fs` | 外部模块 |
-| <a id="u-f2141ed359"></a>L12 | `node:path` | `path` | 外部模块 |
-| <a id="u-31925ff4b6"></a>L13 | `node:url` | `fileURLToPath` | 外部模块 |
+| <a id="u-965807473e"></a>L10 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-6fbf5a19e1"></a>L11 | `node:path` | `path` | 外部模块 |
+| <a id="u-f0f259b325"></a>L12 | `node:url` | `fileURLToPath` | 外部模块 |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-b54400ce3a"></a>L15 | const | `root` | 仓库根目录，由本文件的位置推出。 |  |
-| <a id="u-cade304b7a"></a>L16 | const | `engineDir` | 服务端引擎目录 `app/farm-engine/`。 |  |
-| <a id="u-21069f48f2"></a>L17 | const | `farmDir` | 网页端农庄目录 `pass/farm/`。 |  |
-| <a id="u-72eed75678"></a>L18 | const | `cssDir` | 网页端农庄的样式目录。 |  |
-| <a id="u-e40bb96dec"></a>L19 | 函数 | `read(file)` | 读文件并统一成 LF 换行。 | ← [`dataJs`](#u-a41f48180a) [`lightCss`](#u-9bbcacc612) [`targets`](#u-731d6df7ea) [`stale`](#u-669a8aa216) |
-| <a id="u-1caf7a731a"></a>L21 | 注释 | `---------- 数值表 ----------` |  |  |
-| <a id="u-a41f48180a"></a>L23–28 | 函数 | `dataJs(old)` | 把 `data/farm-catalog.json` 填进 `data.js` 的 `DATA` 那一段，其余代码不动。 | → [`read`](#u-e40bb96dec)<br>← [`targets`](#u-731d6df7ea) |
-| <a id="u-de20823099"></a>L30 | 注释 | `---------- 浅色主题 ----------` |  |  |
-| <a id="u-1207ac403a"></a>L33 | const | `KEEP_DARK` | 浅色主题里不翻颜色的选择器：夜景插画和上面的字、图标、印章。 |  |
-| <a id="u-cddeca207e"></a>L34 | const | `DARK_SCENES` | 两块夜景所在的容器，浅色主题下把颜色变量重设回深色值。 |  |
-| <a id="u-55c6b8c2d9"></a>L36 | const | `CLEARS` | 匹配去掉底色、边框或阴影的声明，这些没有颜色也要写进浅色样式。 |  |
-| <a id="u-22a831e01f"></a>L37 | const | `COLOR` | 匹配十六进制和 `rgb`/`rgba` 颜色。 |  |
-| <a id="u-88c62f8063"></a>L39–47 | 函数 | `parseColor(text)` | 把颜色文字解析成红绿蓝和不透明度。 | ← [`lightValue`](#u-a2bebc9160) |
-| <a id="u-fb6ce9ec56"></a>L41 | 回调 | ↳ `[...text.slice(1)].map(fn) callback(c)` | （内联小回调） |  |
-| <a id="u-ef5309fa9d"></a>L42 | 回调 | ↳ `hex.match(/../g).map(fn) callback(part)` | （内联小回调） |  |
-| <a id="u-446187829f"></a>L48 | 函数 | `printColor([r, g, b], a)` | 把颜色写回文字，不透明时用十六进制。 | ← [`lightValue`](#u-a2bebc9160) |
-| <a id="u-4211fb32b8"></a>L48 | 回调 | ↳ `[r, g, b].map(fn) callback(n)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-82819f7abb"></a>L51–61 | 函数 | `flip([r, g, b])` | 保持色相、把明暗翻过来：深底变浅底、浅字变深字，浅底的饱和度压得更低。 | ← [`lightValue`](#u-a2bebc9160) |
-| <a id="u-958a882632"></a>L60 | 回调 | ↳ `[r, g, b].map(fn) callback(n)` | （内联小回调） |  |
-| <a id="u-a2bebc9160"></a>L63–70 | 函数 | `lightValue(property, value)` | 把一条声明里的颜色换成浅色版；文字阴影减淡，黑色投影减轻，其他阴影和滤镜颜色不变。 | → [`parseColor`](#u-88c62f8063) [`printColor`](#u-446187829f) [`flip`](#u-82819f7abb)<br>← [`lightRules`](#u-27b3ee514d) |
-| <a id="u-5dad90b227"></a>L64–69 | 回调 | ↳ `value.replace(COLOR) callback(text)` | 逐个处理匹配到的颜色。 |  |
-| <a id="u-09da9fb26f"></a>L72–76 | 函数 | `lightSelector(selector)` | 给选择器加上 `html[data-theme="light"]` 前缀，`:root` 和 `html` 开头的直接合并。 | ← [`lightRules`](#u-27b3ee514d) |
-| <a id="u-984da05e60"></a>L72–76 | 回调 | ↳ `selector.split(',').map(fn) callback(part)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-27b3ee514d"></a>L79–104 | 函数 | `lightRules(css)` | 逐条读样式规则，挑出带颜色的声明写成浅色版；`@media` 照样套着，保留名单里的跳过。 | → [`lightValue`](#u-a2bebc9160) [`lightSelector`](#u-09da9fb26f)<br>← [`lightCss`](#u-9bbcacc612) |
-| <a id="u-f37869b46f"></a>L94–99 | 回调 | ↳ `body.split(';').map((line) => line.trim()).filter(Boolean).…(line)` | 处理一条声明，颜色没变且不是去底色的就略过。 |  |
-| <a id="u-5162fc533d"></a>L94 | 回调 | ↳ `body.split(';').map(fn) callback(line)` | （内联小回调） |  |
-| <a id="u-9bbcacc612"></a>L106–112 | 函数 | `lightCss()` | 按 `farm/index.html` 引用样式的顺序拼出整份 `light.css`。 | → [`read`](#u-e40bb96dec) [`lightRules`](#u-27b3ee514d)<br>← [`targets`](#u-731d6df7ea) |
-| <a id="u-20f5a552f3"></a>L107 | 回调 | ↳ `[...read(path.join(farmDir, 'index.html')).matchAll(/href="…(match)` | （内联小回调） |  |
-| <a id="u-da373a90bf"></a>L107 | 回调 | ↳ `[...read(path.join(farmDir, 'index.html')).matchAll(/href="…(name)` | （内联小回调） |  |
-| <a id="u-8e993758a8"></a>L109 | 回调 | ↳ `dark.split('\n').filter(fn) callback(line)` | （内联小回调） |  |
-| <a id="u-c84ad5c8ee"></a>L109 | 回调 | ↳ `dark.split('\n').filter((line) => line.search(COLOR) > 0 &&…(line)` | （内联小回调） |  |
-| <a id="u-49fde8196d"></a>L110 | 回调 | ↳ `order.map(fn) callback(name)` | （内联小回调） |  |
-| <a id="u-27078a7b03"></a>L114 | 注释 | `---------- 写文件 ----------` |  |  |
-| <a id="u-0ef9c21d0a"></a>L116 | const | `checkOnly` | 是否只检查不写。 |  |
-| <a id="u-6c913bdf6e"></a>L117 | const | `dataFile` | 网页端数值表文件。 |  |
-| <a id="u-731d6df7ea"></a>L118–122 | const | `targets` | 所有要生成的文件和它们应有的内容。 | → [`read`](#u-e40bb96dec) [`dataJs`](#u-a41f48180a) [`lightCss`](#u-9bbcacc612) |
-| <a id="u-f7c7762805"></a>L119 | 回调 | ↳ `fs.readdirSync(engineDir).map(fn) callback(name)` | （内联小回调） |  |
-| <a id="u-669a8aa216"></a>L123 | const | `stale` | 与应有内容不一致的文件。 | → [`read`](#u-e40bb96dec) |
-| <a id="u-cff6281598"></a>L123 | 回调 | ↳ `targets.filter(fn) callback([file, text])` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-3208f3818f"></a>L124 | 语句 | `if (!checkOnly)` | 不是只检查时，把不一致的写进去。 |  |
-| <a id="u-00d136159b"></a>L125 | 语句 | `for (… of stale)` | 列出不一致或已更新的文件。 |  |
-| <a id="u-f1b0ef3619"></a>L126 | 语句 | `if (!stale.length)` | 全部一致时说一声。 |  |
-| <a id="u-3949eb489f"></a>L127 | 语句 | `if (checkOnly && stale.length)` | 只检查且有不一致时以 1 退出。 |  |
+| <a id="u-02921bb706"></a>L14 | const | `root` | 仓库根目录，由本文件的位置推出。 |  |
+| <a id="u-541dcb56e1"></a>L15 | const | `engineDir` | 服务端引擎目录 `app/farm-engine/`。 |  |
+| <a id="u-31e020270d"></a>L16 | const | `farmDir` | 网页端农庄目录 `pass/farm/`。 |  |
+| <a id="u-9496fb6486"></a>L17 | 函数 | `read(file)` | 读文件并统一成 LF 换行。 | ← [`dataJs`](#u-544bed75a9) [`targets`](#u-0061231cd6) [`stale`](#u-ebdbaf405e) |
+| <a id="u-08f67b0303"></a>L19 | 注释 | `---------- 数值表 ----------` |  |  |
+| <a id="u-544bed75a9"></a>L21–26 | 函数 | `dataJs(old)` | 把 `data/farm-catalog.json` 填进 `data.js` 的 `DATA` 那一段，其余代码不动。 | → [`read`](#u-9496fb6486)<br>← [`targets`](#u-0061231cd6) |
+| <a id="u-6aae2c960a"></a>L28 | 注释 | `---------- 写文件 ----------` |  |  |
+| <a id="u-ee4d4d1bd5"></a>L30 | const | `checkOnly` | 是否只检查不写。 |  |
+| <a id="u-9eb9554fa6"></a>L31 | const | `dataFile` | 网页端数值表文件。 |  |
+| <a id="u-0061231cd6"></a>L32–35 | const | `targets` | 所有要生成的文件和它们应有的内容。 | → [`read`](#u-9496fb6486) [`dataJs`](#u-544bed75a9) |
+| <a id="u-f7268ace87"></a>L33 | 回调 | ↳ `fs.readdirSync(engineDir).map(fn) callback(name)` | （内联小回调） |  |
+| <a id="u-ebdbaf405e"></a>L36 | const | `stale` | 与应有内容不一致的文件。 | → [`read`](#u-9496fb6486) |
+| <a id="u-e9e77610cc"></a>L36 | 回调 | ↳ `targets.filter(fn) callback([file, text])` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7ca8d84670"></a>L37 | 语句 | `if (!checkOnly)` | 不是只检查时，把不一致的写进去。 |  |
+| <a id="u-8336883f95"></a>L38 | 语句 | `for (… of stale)` | 列出不一致或已更新的文件。 |  |
+| <a id="u-b5e1b8b059"></a>L39 | 语句 | `if (!stale.length)` | 全部一致时说一声。 |  |
+| <a id="u-b1c84c99b2"></a>L40 | 语句 | `if (checkOnly && stale.length)` | 只检查且有不一致时以 1 退出。 |  |
 

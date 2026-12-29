@@ -1,4 +1,4 @@
-/* 入场：载入画面、标题画面、账号面板和进游戏时的斜切过场。#entry 的 data-phase 是 load、title 或 auth。
+/* 入场：载入画面、标题画面、账号面板和化开进主页的过场。#entry 的 data-phase 是 load、title 或 auth。
    人物和底纹在画布里画（intro-shader.js），这里只排界面。整套是硬切角、黑白加一个琥珀色。 */
 .entry {
   --in-paper: #eceef0;
@@ -35,12 +35,11 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 7px 14px 7px 9px;
+  padding: 9px 15px 9px 12px;
   background: #12161c;
   color: #fff;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
 }
-.in-tag img { width: 30px; height: 30px; }
 .in-tag b { font: 800 19px/1 var(--display); letter-spacing: .04em; }
 .in-tag span { padding-left: 9px; border-left: 1px solid rgb(255 255 255 / .3); font: 600 9px/1.25 var(--display); letter-spacing: .12em; }
 .in-side {
@@ -103,6 +102,7 @@
 .in-foot { display: flex; align-items: center; justify-content: space-between; height: 66px; padding: 0 5vw; font-size: 14px; letter-spacing: .06em; }
 .in-note::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 11px; background: var(--in-amber); animation: in-blink 1s steps(2) infinite; }
 .in-skip { opacity: .6; font-size: 13px; }
+.in-retry { min-height: 40px; padding: 0 18px; border: 0; background: var(--in-amber); color: #12161c; font: inherit; font-weight: 700; cursor: pointer; }
 .in-count { position: absolute; right: 5vw; bottom: calc(100% + 1vh); display: flex; align-items: baseline; color: var(--in-ink); font-family: var(--print-narrow, "Pass Narrow", "Arial Narrow", sans-serif); line-height: .82; }
 .in-count b { font-size: clamp(120px, 19vw, 300px); font-weight: 400; font-variant-numeric: tabular-nums; }
 .in-count span { margin-left: 6px; color: var(--in-amber); font-size: clamp(34px, 5vw, 76px); }
@@ -211,18 +211,22 @@
   .entry-note { display: none; }
 }
 
-/* ---------- 进游戏的过场 ---------- */
-.in-wipe { position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: none; }
-.in-wipe i { position: absolute; inset: 0 -30%; display: grid; place-items: center; transform: translateX(-170%) skewX(-14deg); animation: in-cover .42s cubic-bezier(.5, 0, .2, 1) forwards; }
-.in-wipe i:nth-child(1) { background: #ffb400; }
-.in-wipe i:nth-child(2) { background: #f2f3f1; animation-delay: .06s; }
-.in-wipe i:nth-child(3) { background: #12161c; animation-delay: .1s; }
-.in-wipe img { width: 118px; height: 118px; transform: skewX(14deg); }
-.in-wipe.off i { transform: skewX(-14deg); animation: in-reveal .46s cubic-bezier(.6, 0, .3, 1) forwards; }
-.in-wipe.off i:nth-child(1) { animation-delay: .12s; }
-.in-wipe.off i:nth-child(2) { animation-delay: .06s; }
-@keyframes in-cover { to { transform: skewX(-14deg); } }
-@keyframes in-reveal { to { transform: translateX(170%) skewX(-14deg); } }
+/* ---------- 进主页：标题错开滑走，画面推近化开，主页从底下浮上来 ---------- */
+.in-away { pointer-events: none; animation: in-melt .62s .2s cubic-bezier(.45, 0, .2, 1) both; }
+.in-away .in-view { transform: scale(1.14); transition: transform .9s cubic-bezier(.4, 0, .2, 1); }
+.in-away :is(.in-hud, .in-tap, .entry-theme) { opacity: 0; transition: opacity .22s; animation: none; }
+.in-away .in-half { opacity: 0; transition: transform .5s cubic-bezier(.6, 0, .7, .2), opacity .3s .12s; }
+.in-away .in-upper { transform: translateX(-34%) skewX(-18deg); }
+.in-away .in-lower { transform: translateX(34%) skewX(-18deg); }
+.in-away .in-plate { opacity: 0; transform: scaleX(.2); transition: transform .4s cubic-bezier(.6, 0, .7, .2), opacity .24s .1s; }
+.in-away.entry .entry-card { opacity: 0; transition: opacity .24s; }
+@keyframes in-melt { to { opacity: 0; } }
+.arriving .topbar { animation: in-from-top .7s .24s var(--in-rise) both; }
+.arriving .tab-bar { animation: in-from-foot .7s .24s var(--in-rise) both; }
+.arriving .content > .view { animation: in-from-foot .8s .24s var(--in-rise) both; }
+.arriving { --in-rise: cubic-bezier(.16, .84, .3, 1); }
+@keyframes in-from-top { from { translate: 0 -26px; } }
+@keyframes in-from-foot { from { translate: 0 30px; } }
 @media (prefers-reduced-motion: reduce) {
   .entry *,
   .entry *::before { transition-duration: .01s; transition-delay: 0s; animation: none; }

@@ -1,14 +1,16 @@
-// 入场：载入画面（剪影随进度灌满）→ 标题画面 → 点一下滑出账号面板；进游戏时用斜切的色块盖过去再揭开。
-// 登录、注册、游客的逻辑仍在 app.js，这里只负责画面。#entry 里的内容在引用这个模块时就放好，app.js 随后才去取里面的元素。
-import { coverSystemBars } from './motion.js?v=20261229-83';
-import { CAST, artOf, createIntroScene } from './intro-scene.js?v=20261229-83';
-import { BIG, SMALL } from './intro-title.js?v=20261229-83';
+// 入场：载入画面（剪影随进度灌满）→ 标题画面，停在这里等人点 → 没登录的滑出账号面板，登录过的化开进主页。
+// 登录、注册、游客的逻辑仍在 app.js，这里只负责画面。载入画面写在 index.html 里，其余内容在引用这个模块时放好，app.js 随后才去取里面的元素。
+import { CAST, artOf, createIntroScene } from './intro-scene.js?v=20261229-84';
+import { BIG, SMALL } from './intro-title.js?v=20261229-84';
 
 const $ = (selector) => document.querySelector(selector);
 const quiet = window.matchMedia('(prefers-reduced-motion: reduce)');
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-/** 载入画面最少放多久：没登录的先看一眼人物，已登录的尽快进去。 */
-const LEAST = { guest: 2300, member: 1300 };
+/** 载入画面最少放多久，网再快也让人看清剪影灌满。 */
+const LEAST = 2300;
+/** 标题落定要多久，和 intro.css 里大标题的过渡对得上；进主页的化开也按这里的时间收尾。 */
+const SETTLED = 1500;
+const MELT = 900;
 const NOTES = ['正在接通终端', '正在读取立绘', '正在核对身份', '正在同步档案', '正在整理卡册', '准备就绪'];
 
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -54,22 +56,14 @@ const panel = `<div class="entry-card">
   </div>
 </div>`;
 
-$('#entry').innerHTML = `
-  <canvas class="in-view" aria-hidden="true"></canvas>
-  <div class="in-hud" aria-hidden="true">
-    <div class="in-tag"><img src="./emblem.svg?v=20261229-83" alt=""><b>YYZ</b><span>PASS<br>TERMINAL</span></div>
+$('#entry .in-view').insertAdjacentHTML('afterend', `<div class="in-hud" aria-hidden="true">
+    <div class="in-tag"><b>YYZ</b><span>PASS<br>TERMINAL</span></div>
     <div class="in-side">YUANYUANZHUANG PASS</div>
     <i class="in-cross in-cross-a"></i><i class="in-cross in-cross-b"></i>
   </div>
   <button id="entryTheme" class="entry-theme" type="button" aria-label="切换明暗">${icon('moon')}${icon('sun')}</button>
-  ${titleArt}
-  <div class="in-load" role="status">
-    <div class="in-count" aria-hidden="true"><b>000</b><span>%</span></div>
-    <div class="in-bar"><i></i></div>
-    <div class="in-foot"><span class="in-note">${NOTES[0]}</span><span class="in-skip">点击屏幕跳过</span></div>
-  </div>
-  <div class="in-tap"><span>点击任意位置继续</span></div>
-  ${panel}`;
+  ${titleArt}`);
+$('#entry').insertAdjacentHTML('beforeend', `<div class="in-tap"><span>点击任意位置进入</span></div>${panel}`);
 
 /** 每个阶段人物站在哪、多大，色块在哪、多宽；都以画面高度为 1。wide 是画面宽高比。 */
 function seatFor(phase, wide, aside) {
@@ -98,10 +92,10 @@ export function createIntro() {
   let phase = '';
   let real = 0;
   let seen = 0;
-  let least = LEAST.guest;
   let skipped = false;
   let ticker = 0;
   let filledUp = null;
+  let onTap = null;
 
   try {
     scene = createIntroScene(refs.canvas);
@@ -127,11 +121,11 @@ export function createIntro() {
     place();
   }
 
-  /** 进度条匀速往真实进度追，最快也要放够 least 毫秒；点屏幕就不等了。 */
+  /** 进度条匀速往真实进度追，最快也要放够 LEAST 毫秒；点屏幕就不等了。 */
   function tick(stamp) {
     const pass = tick.last ? Math.min(80, stamp - tick.last) : 16;
     tick.last = stamp;
-    seen = Math.min(real, seen + (skipped || quiet.matches ? 1 : pass / least));
+    seen = Math.min(real, seen + (skipped || quiet.matches ? 1 : pass / LEAST));
     const percent = Math.round(seen * 100);
     refs.count.textContent = String(percent).padStart(3, '0');
     refs.bar.style.transform = `scaleX(${seen})`;
@@ -153,6 +147,7 @@ export function createIntro() {
   root.addEventListener('click', (event) => {
     if (event.target.closest('.entry-theme, .entry-card')) return;
     if (phase === 'load') skipped = true;
+    else if (onTap) onTap();
     else if (phase === 'title') enter('auth');
     else if (phase === 'auth' && scene?.ratio <= 0.95) enter('title');
   });
@@ -168,10 +163,8 @@ export function createIntro() {
   });
 
   return {
-    /** 打开页面时调用：换掉启动图，开始放载入画面，同时去取立绘。 */
+    /** 打开页面时调用：接着页面里的第一帧放载入画面，同时去取立绘。 */
     start() {
-      $('#boot').classList.add('hidden');
-      root.classList.remove('hidden');
       enter('load');
       place(true);
       wake();
@@ -181,10 +174,9 @@ export function createIntro() {
       Promise.all(jobs.slice(0, 2)).then(() => scene?.aim({ formed: 1 }));
       return Promise.race([Promise.all(jobs), pause(6000)]).then(() => this.progress(0.45));
     },
-    /** 真实进度，0–1，只增不减。member 为真说明已经登录，不多等。 */
-    progress(value, member = false) {
+    /** 真实进度，0–1，只增不减。 */
+    progress(value) {
       real = Math.max(real, value);
-      if (member) least = LEAST.member;
     },
     /** 等进度条走满。 */
     full() {
@@ -199,31 +191,39 @@ export function createIntro() {
       enter(direct || quiet.matches ? 'auth' : 'title');
       wake();
     },
-    /** 离开入场画面：斜切的色块盖满时执行 swap 换成游戏界面，再揭开。 */
-    async leave(swap) {
-      if (root.classList.contains('hidden') || quiet.matches) {
-        sleep();
-        root.classList.add('hidden');
+    /**
+     * 离开入场画面：swap 先在底下把主页换好，画面再推近、化开，露出来的就是已经画完的主页。
+     * hold 为真时停在标题画面让人看，点一下才走；主页趁这段时间备好，点了马上能进。
+     */
+    async leave(swap, hold = false) {
+      if (root.classList.contains('hidden')) {
         swap();
         return;
       }
-      if (scene && phase === 'load') {
-        scene.aim({ shown: 1 });
-        await pause(320);
+      const game = $('#game');
+      game.inert = true;
+      const tapped = hold ? new Promise((resolve) => { onTap = resolve; }) : null;
+      if (hold) {
+        enter('title');
+        await Promise.race([tapped, pause(SETTLED)]);
       }
-      const wipe = Object.assign(document.createElement('div'), { className: 'in-wipe', innerHTML: '<i></i><i></i><i><img src="./emblem.svg?v=20261229-83" alt=""></i>' });
-      document.body.append(wipe);
-      coverSystemBars(true);
-      await pause(520);
-      sleep();
-      root.classList.add('hidden');
       try {
         swap();
+        await tapped;
       } finally {
-        wipe.classList.add('off');
-        coverSystemBars(false);
-        setTimeout(() => wipe.remove(), 640);
+        onTap = null;
+        game.inert = false;
       }
+      if (!quiet.matches) {
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        root.classList.add('in-away');
+        game.classList.add('arriving');
+        await pause(MELT);
+      }
+      sleep();
+      root.classList.add('hidden');
+      root.classList.remove('in-away');
+      game.classList.remove('arriving');
     },
     setDark(dark) {
       scene?.setDark(dark);

@@ -1,5 +1,5 @@
 // 通行证的背面、挂带和布标，全部用 canvas 现画。盒子的印刷面在 box-art.js。
-import { INK, NARROW, PAPER, PRINT, hatch, surface, tower, type } from './box-art.js?v=20261229-83';
+import { INK, NARROW, PAPER, PRINT, hatch, surface, tower, type } from './box-art.js?v=20261229-84';
 
 /** 印着字的画布比坐标大几倍，凑近了看字也清楚。 */
 const FINE = 2;
@@ -11,8 +11,14 @@ function page(width, height, color) {
   return ctx;
 }
 
+/** 每张卡都一样的图只画一次。 */
+const once = (draw) => {
+  let canvas = null;
+  return () => (canvas ||= draw());
+};
+
 /** 黑色挂带：平纹织带，中间一块斜纹，旁边竖排 RHODES ISLAND。 */
-export function strapArt() {
+export const strapArt = once(() => {
   const ctx = page(400, 1000, '#17181a');
   for (let y = 0; y < 1000; y += 8) {
     for (let x = (y / 8) % 2 ? 0 : 5; x < 400; x += 10) {
@@ -31,10 +37,10 @@ export function strapArt() {
   type(ctx, 'RHODES ISLAND', 0, 0, 142, { font: NARROW, weight: 400, color: PAPER, width: 660 });
   ctx.restore();
   return ctx.canvas;
-}
+});
 
 /** 缝在挂带侧面的米白布标。 */
-export function labelArt() {
+export const labelArt = once(() => {
   const ctx = page(640, 180, '#e6e2d6');
   ctx.fillStyle = '#8d846e1f';
   for (let y = 0; y < 180; y += 5) ctx.fillRect(0, y, 640, 2);
@@ -44,7 +50,7 @@ export function labelArt() {
   type(ctx, 'ARKNIGHTS AUTHORIZATION', 190, 112, 30, { weight: 700, width: 412 });
   type(ctx, 'HTTPS://AK.HYPERGRYPH.COM', 190, 148, 24, { weight: 600, width: 412 });
   return ctx.canvas;
-}
+});
 
 /** 卡背的底：品质色的纯色块和斜纹，不带字。 */
 export function rearGround(color) {

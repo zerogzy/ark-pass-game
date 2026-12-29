@@ -13,13 +13,12 @@
   const VIEWS = ['overview', 'farm', 'ranch', 'process', 'inn', 'friends'];
 
   const ui = {
-    view: 'overview', modal: null, seed: 'nuomi', fry: 'carp', bagFilter: 'all',
+    view: 'overview', modal: null, seed: 'nuomi', bagFilter: 'all',
     friendData: null, visit: null, inbox: null, inboxUnread: 0,
     socialLoading: false, busy: false,
   };
   let state = null;
   let me = null;
-  let label = '';
   let dead = false;
   let syncing = false;
   let clockOffset = 0; // 服务端时间 - 本地时间（毫秒），所有进度条统一用服务端时间口径
@@ -145,10 +144,6 @@
     }
     if (payload.farm) state = payload.farm;
     if (payload.player) me = payload.player;
-    if (payload.label) {
-      label = payload.label;
-      window.YYZ_PLAYER_LABEL = label;
-    }
     if (payload.inboxUnread != null) ui.inboxUnread = Number(payload.inboxUnread);
   }
 
@@ -161,13 +156,7 @@
   function syncHeader() {
     if (!state) return;
     const coin = document.getElementById('topCoin');
-    if (coin) coin.textContent = state.yuan;
-    const topWeather = document.querySelector('.topbar-center .top-weather');
-    if (topWeather) {
-      const sName = state.daily.season && state.daily.season.name ? state.daily.season.name + ' · ' : '';
-      const wName = state.daily.weather && state.daily.weather.name ? state.daily.weather.name : '晴';
-      topWeather.textContent = sName + wName;
-    }
+    if (coin) coin.textContent = U.money(state.yuan);
     const bag = document.getElementById('topBag');
     if (bag) {
       bag.textContent = Object.keys(state.inventory).filter(function (id) {
@@ -179,19 +168,11 @@
       inbox.textContent = ui.inboxUnread > 0 ? ui.inboxUnread : '';
       inbox.hidden = ui.inboxUnread <= 0;
     }
-    const profile = document.getElementById('topProfile');
-    if (profile) {
-      const name = label;
-      const title = profile.querySelector('b');
-      const small = profile.querySelector('small');
-      if (title) title.textContent = '掌柜 · ' + name;
-      if (small) small.textContent = me ? ('农庄号 ' + me) : '农庄掌柜';
-      profile.title = me ? ('农庄号 ' + me) : name;
-    }
   }
 
   function updateNav() {
-    document.querySelectorAll('.rail-item').forEach(function (btn) {
+    document.querySelector('.tab-bar').style.setProperty('--at', VIEWS.indexOf(ui.view));
+    document.querySelectorAll('.tab-link').forEach(function (btn) {
       const active = btn.dataset.nav === ui.view;
       btn.classList.toggle('is-active', active);
       if (active) btn.setAttribute('aria-current', 'page');
@@ -208,10 +189,24 @@
     return U.overview(state);
   }
 
+  /** 重画一块地方，里面标了 data-keep 的横条和列表留在原来滚到的位置。 */
+  function repaint(root, html) {
+    const kept = {};
+    root.querySelectorAll('[data-keep]').forEach(function (el) { kept[el.dataset.keep] = [el.scrollLeft, el.scrollTop]; });
+    root.innerHTML = html;
+    root.querySelectorAll('[data-keep]').forEach(function (el) {
+      if (kept[el.dataset.keep]) [el.scrollLeft, el.scrollTop] = kept[el.dataset.keep];
+    });
+  }
+
+  let shown = '';
   function render() {
     if (!state) return;
     syncHeader();
-    workspace.innerHTML = renderView();
+    // 只有换页时才播入场动画，操作后重画不播。
+    workspace.classList.toggle('is-fresh', shown !== ui.view);
+    shown = ui.view;
+    repaint(workspace, renderView());
     updateNav();
     updateLive();
   }
@@ -221,10 +216,10 @@
       modalRoot.innerHTML = '';
       return;
     }
-    if (ui.modal === 'warehouse') modalRoot.innerHTML = U.warehouse(state, ui);
-    else if (ui.modal === 'inbox') modalRoot.innerHTML = U.inbox ? U.inbox(state, ui) : '';
+    modalRoot.classList.toggle('is-open', Boolean(modalRoot.firstElementChild)); // 已经开着的重画，不再播打开的动画
+    if (ui.modal === 'warehouse') repaint(modalRoot, U.warehouse(state, ui));
+    else if (ui.modal === 'inbox') repaint(modalRoot, U.inbox(state, ui));
     else modalRoot.innerHTML = U.guide();
-    hydrateIcons(modalRoot);
   }
 
   function openModal(name) {
@@ -376,11 +371,6 @@
       render();
       return;
     }
-    if (action === 'select-fry') {
-      ui.fry = el.dataset.fry;
-      render();
-      return;
-    }
     if (action === 'friend-back') {
       ui.visit = null;
       render();
@@ -483,7 +473,7 @@
       'ranch-collect-all': ['collect_all_pens', function () { return {}; }, false],
       'ranch-clean-all': ['clean_all_pens', function () { return {}; }, false],
       'buy-animal': ['buy_animal', function () { return { animal: el.dataset.animal }; }, false],
-      'stock-pond': ['stock_pond', function () { return { index: index, species: ui.fry }; }, false],
+      'stock-fry': ['stock_pond', function () { return { index: state.ponds.findIndex((pond) => !pond.speciesId), species: el.dataset.fry }; }, false],
       'pond-feed': ['feed_pond', function () { return { index: index }; }, false],
       'pond-oxygen': ['oxygenate_pond', function () { return { index: index }; }, false],
       'pond-harvest': ['harvest_pond', function () { return { index: index }; }, false],
@@ -505,6 +495,7 @@
     if (!workspace.innerHTML || !state) return;
     const now = nowMs();
     let dueSync = false;
+    workspace.querySelectorAll('[data-due]').forEach(function (el) { el.textContent = U.fmtTime(Number(el.dataset.due) - now); });
 
     if (ui.view === 'farm') {
       state.plots.forEach(function (p, index) {
@@ -772,7 +763,7 @@
     window.arkBack = goBack;
     hydrateIcons(document);
     bindEvents();
-    workspace.innerHTML = '<div class="farm-loading">正在打开农庄…</div>';
+    workspace.innerHTML = '<div class="farm-loading"><i class="bar is-foil is-busy"></i></div>';
     try {
       const payload = await api('farm/state');
       applyPayload(payload);
@@ -796,7 +787,7 @@
       window.setInterval(poll, 5000);
     } catch (error) {
       if (error.status === 401) return;
-      workspace.innerHTML = '<div class="farm-loading">农庄暂时打不开，请返回主站稍后再试。<br><a class="btn btn-line" href="../">返回通行证</a></div>';
+      workspace.innerHTML = '<div class="farm-loading"><p>农庄暂时打不开，稍后再试。</p><a class="btn primary" href="../">返回通行证</a></div>';
       toast(error.message || '农庄暂时打不开。');
     }
   }

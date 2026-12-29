@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 安卓 12 起由系统显示启动图，这里只指定底色 -->
+    <!-- 安卓 12 起系统会在启动时放一个大图标，换成透明的：入场动画自己就是启动画面 -->
     <style name="App" parent="Base">
         <item name="android:windowBackground">@color/ink</item>
         <item name="android:statusBarColor">@color/ink</item>
         <item name="android:navigationBarColor">@color/ink</item>
         <item name="android:windowLightStatusBar">@bool/light</item>
         <item name="android:windowSplashScreenBackground">@color/ink</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
     </style>
 </resources>

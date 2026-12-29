@@ -1,25 +1,39 @@
 # 图片素材（按目录）
 
-共 4,503 张图片，分布在 14 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
+共 4,520 张图片，分布在 17 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
 
 [← 返回索引首页](README.md)
 
 | 目录 | 数量 | 总字节 | 格式 | 已被引用 | 未被引用 |
 |---|---|---|---|---|---|
+| [`android/res/drawable-xxxhdpi`](#g-4ccc009bcf) | 2 | 32,228 | webp×2 | 0 | 2 |
 | [`design/card3d-all`](#g-eddf8d8231) | 4 | 1,319,449 | jpg×3 png×1 | 0 | 4 |
 | [`design/card3d/assets`](#g-77aa487ae1) | 10 | 4,631,811 | jpg×2 webp×6 png×2 | 3 | 7 |
 | [`design/card3d`](#g-59ef245e54) | 30 | 63,693,098 | png×30 | 0 | 30 |
-| [`public/_v024/minigames/pass/farm/assets/art/creatures`](#g-7b46522147) | 7 | 49,454 | webp×7 | 0 | 7 |
-| [`public/_v024/minigames/pass/farm/assets/art/dishes`](#g-46cdee277a) | 12 | 142,530 | webp×12 | 0 | 12 |
-| [`public/_v024/minigames/pass/farm/assets/art/ingredients`](#g-ba78f6fb01) | 15 | 175,422 | webp×15 | 0 | 15 |
+| [`design/icon`](#g-1cecd61e11) | 1 | 183,440 | webp×1 | 1 | 0 |
+| [`public/_v024/minigames/pass`](#g-e6f970a1ef) | 5 | 619,151 | webp×1 png×4 | 5 | 0 |
+| [`public/_v024/minigames/pass/farm/assets/art/creatures`](#g-7b46522147) | 7 | 40,330 | webp×7 | 0 | 7 |
+| [`public/_v024/minigames/pass/farm/assets/art/dishes`](#g-46cdee277a) | 18 | 207,878 | webp×18 | 0 | 18 |
+| [`public/_v024/minigames/pass/farm/assets/art/ingredients`](#g-ba78f6fb01) | 15 | 173,026 | webp×15 | 0 | 15 |
+| [`public/_v024/minigames/pass/farm/assets/cast`](#g-3fcd1b8b18) | 6 | 448,446 | webp×6 | 0 | 6 |
 | [`public/_v024/minigames/pass/farm/assets/customers`](#g-6329da2559) | 3 | 174,724 | webp×3 | 0 | 3 |
-| [`public/_v024/minigames/pass`](#g-e6f970a1ef) | 3 | 53,463 | png×3 | 3 | 0 |
 | [`public/_v024/minigames/pass/media/card-art`](#g-e13e9665c7) | 1062 | 232,903,338 | webp×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/card-depth`](#g-c3dc03e02e) | 790 | 14,265,554 | webp×790 | 135 | 655 |
 | [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 1062 | 283,891,927 | jpg×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/cards`](#g-ed7c37d9c0) | 407 | 15,797,832 | jpg×407 | 407 | 0 |
 | [`public/_v024/minigames/pass/media/showcase`](#g-a7128e5d40) | 36 | 7,074,380 | webp×36 | 0 | 36 |
 | [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 61,779,886 | webp×1062 | 1062 | 0 |
+
+## `android/res/drawable-xxxhdpi` <a id="g-4ccc009bcf"></a>
+
+> 安卓桌面图标的两张位图，432 像素见方：`icon_front.webp` 是透明底的人像和字栏，`icon_mono.webp` 是给系统染色的单色剪影。由 `design/icon/make-icon.mjs` 生成。
+
+- 数量 2 · 总字节 32,228 · 格式 webp×2
+- 尺寸分布：432x432×2
+- 命名形态（数字记作 #）：`icon_front.webp`×1、`icon_mono.webp`×1
+- 首尾文件名：`icon_front.webp` `icon_mono.webp` … `icon_front.webp` `icon_mono.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（2）：`icon_front.webp` `icon_mono.webp`
 
 ## `design/card3d-all` <a id="g-eddf8d8231"></a>
 
@@ -54,11 +68,31 @@
 - 引用来源：仓库内没有找到对它们的引用
 - 未被引用的文件（30）：`card3d-desktop-back.png` `card3d-desktop-front.png` `card3d-desktop-holo.png` `card3d-mobile-back.png` `card3d-mobile-front.png` `card3d-v2-desktop-back.png` `card3d-v2-desktop-front.png` `card3d-v2-desktop-holo.png` `card3d-v2-mobile-back.png` `card3d-v2-mobile-front.png` `card3d-v3-desktop-back.png` `card3d-v3-desktop-front.png` `card3d-v3-desktop-holo.png` `card3d-v3-mobile-back.png` `card3d-v3-mobile-front.png` `card3d-v4-desktop-back.png` `card3d-v4-desktop-front.png` `card3d-v4-desktop-holo.png` `card3d-v4-mobile-back.png` `card3d-v4-mobile-front.png` `card3d-v5-desktop-back.png` `card3d-v5-desktop-front.png` `card3d-v5-desktop-holo.png` `card3d-v5-mobile-back.png` `card3d-v5-mobile-front.png` `card3d-v6-desktop-back.png` `card3d-v6-desktop-front.png` `card3d-v6-desktop-holo.png` `card3d-v6-mobile-back.png` `card3d-v6-mobile-front.png`
 
+## `design/icon` <a id="g-1cecd61e11"></a>
+
+> `texas.webp`：抠好底的德克萨斯脸部特写，由 `make-face.py` 做成，`make-icon.mjs` 画图标时用。
+
+- 数量 1 · 总字节 183,440 · 格式 webp×1
+- 尺寸分布：1320x1320×1
+- 命名形态（数字记作 #）：`texas.webp`×1
+- 首尾文件名：`texas.webp` … `texas.webp`
+- 引用来源：`design/icon/make-icon.mjs :: js:string`（1 张）
+
+## `public/_v024/minigames/pass` <a id="g-e6f970a1ef"></a>
+
+> 应用图标，都由 `design/icon/make-icon.mjs` 生成：`icon-180.png`（苹果设备添加到主屏幕）、`icon-512.png` 和四周留边给系统裁形状的 `icon-mask-512.png`（给 manifest），以及不带字栏的 `favicon.png`（标签页）和 `face.webp`（顶栏头像、默认头像）。
+
+- 数量 5 · 总字节 619,151 · 格式 webp×1 png×4
+- 尺寸分布：512x512×2、240x240×1、64x64×1、180x180×1
+- 命名形态（数字记作 #）：`face.webp`×1、`favicon.png`×1、`icon-#.png`×2、`icon-mask-#.png`×1
+- 首尾文件名：`face.webp` `favicon.png` `icon-180.png` … `icon-512.png` `icon-mask-512.png`
+- 引用来源：`public/_v024/minigames/pass/farm/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/showcase.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/ui.css :: css:url()`（1 张）；`design/icon/make-icon.mjs :: js:string`（5 张）；`public/_v024/minigames/pass/farm/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/index.html :: html:link[href]`（2 张）；`public/_v024/minigames/pass/showcase.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/manifest.webmanifest :: $.icons[].src`（3 张）；`tools/shader-bench.mjs :: 模板 ${name}-${view}-${side}.png (L78)`（1 张）
+
 ## `public/_v024/minigames/pass/farm/assets/art/creatures` <a id="g-7b46522147"></a>
 
-> 动物和鱼的线描图，用在养殖页的徽章上。
+> 动物和鱼的图，改自微软 Fluent Emoji（MIT 许可），三种鱼是同一张图调的颜色。养殖页用。
 
-- 数量 7 · 总字节 49,454 · 格式 webp×7
+- 数量 7 · 总字节 40,330 · 格式 webp×7
 - 尺寸分布：256x256×7
 - 命名形态（数字记作 #）：`bee.webp`×1、`carp.webp`×1、`cow.webp`×1、`hen.webp`×1、`koi.webp`×1、`perch.webp`×1
 - 首尾文件名：`bee.webp` `carp.webp` `cow.webp` … `perch.webp` `sheep.webp`
@@ -67,25 +101,36 @@
 
 ## `public/_v024/minigames/pass/farm/assets/art/dishes` <a id="g-46cdee277a"></a>
 
-> 客栈菜品和饮品的图，用在今日菜单里。
+> 客栈菜品和饮品的图，文件名是菜的编号，用在菜单和上菜按钮上；几样饮料和变异菜由已有的图调色而来。
 
-- 数量 12 · 总字节 142,530 · 格式 webp×12
-- 尺寸分布：256x256×12
-- 命名形态（数字记作 #）：`baiguawanzi.webp`×1、`canejuice.webp`×1、`cornjuice.webp`×1、`fanqiechaodan.webp`×1、`hongjiaotudou.webp`×1、`linroushuijiao.webp`×1
+- 数量 18 · 总字节 207,878 · 格式 webp×18
+- 尺寸分布：256x256×18
+- 命名形态（数字记作 #）：`baiguawanzi.webp`×1、`canejuice.webp`×1、`cornjuice.webp`×1、`fanqiechaodan.webp`×1、`fanqieyin.webp`×1、`fengmiyin.webp`×1
 - 首尾文件名：`baiguawanzi.webp` `canejuice.webp` `cornjuice.webp` … `xiangjianlinrou.webp` `zhenzhulianggao.webp`
 - 引用来源：仓库内没有找到对它们的引用
-- 未被引用的文件（12）：`baiguawanzi.webp` `canejuice.webp` `cornjuice.webp` `fanqiechaodan.webp` `hongjiaotudou.webp` `linroushuijiao.webp` `nuomilianggao.webp` `shouganmian.webp` `shouzhuafan.webp` `suanlatang.webp` `xiangjianlinrou.webp` `zhenzhulianggao.webp`
+- 未被引用的文件（18）：`baiguawanzi.webp` `canejuice.webp` `cornjuice.webp` `fanqiechaodan.webp` `fanqieyin.webp` `fengmiyin.webp` `hongjiaotudou.webp` `linroushuijiao.webp` `mutantnuomici.webp` `mutantzhenzhu.webp` `nuomilianggao.webp` `renshencha.webp` `shouganmian.webp` `shouzhuafan.webp` `suanlatang.webp` `wugunaicha.webp` `xiangjianlinrou.webp` `zhenzhulianggao.webp`
 
 ## `public/_v024/minigames/pass/farm/assets/art/ingredients` <a id="g-ba78f6fb01"></a>
 
-> 农作物、牧产和水产的图，用作各页的货品印章。
+> 农作物、牧产和水产的图，文件名是货品编号；玉米、糯米、珍珠、羊毛改自微软 Fluent Emoji（MIT 许可）。
 
-- 数量 15 · 总字节 175,422 · 格式 webp×15
+- 数量 15 · 总字节 173,026 · 格式 webp×15
 - 尺寸分布：256x256×15
 - 命名形态（数字记作 #）：`cane.webp`×1、`chili.webp`×1、`corn.webp`×1、`egg.webp`×1、`ginseng.webp`×1、`gourd.webp`×1
 - 首尾文件名：`cane.webp` `chili.webp` `corn.webp` … `tomato.webp` `wool.webp`
 - 引用来源：仓库内没有找到对它们的引用
 - 未被引用的文件（15）：`cane.webp` `chili.webp` `corn.webp` `egg.webp` `ginseng.webp` `gourd.webp` `honey.webp` `milk.webp` `nuomi.webp` `pearl.webp` `potato.webp` `rice.webp` `scale.webp` `tomato.webp` `wool.webp`
+
+## `public/_v024/minigames/pass/farm/assets/cast` <a id="g-3fcd1b8b18"></a>
+
+> 六个页面海报上值守干员的立绘，文件名是页面名，从 `media/card-art` 的原画裁出：黍、调香师、豆苗、梅尔、余、能天使。
+
+- 数量 6 · 总字节 448,446 · 格式 webp×6
+- 尺寸分布：680x640×2、600x590×1、660x640×1、640x600×1、700x640×1
+- 命名形态（数字记作 #）：`farm.webp`×1、`friends.webp`×1、`inn.webp`×1、`overview.webp`×1、`process.webp`×1、`ranch.webp`×1
+- 首尾文件名：`farm.webp` `friends.webp` `inn.webp` … `process.webp` `ranch.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（6）：`farm.webp` `friends.webp` `inn.webp` `overview.webp` `process.webp` `ranch.webp`
 
 ## `public/_v024/minigames/pass/farm/assets/customers` <a id="g-6329da2559"></a>
 
@@ -97,16 +142,6 @@
 - 首尾文件名：`laiwanting.webp` `peilika.webp` `yifeng.webp` … `peilika.webp` `yifeng.webp`
 - 引用来源：仓库内没有找到对它们的引用
 - 未被引用的文件（3）：`laiwanting.webp` `peilika.webp` `yifeng.webp`
-
-## `public/_v024/minigames/pass` <a id="g-e6f970a1ef"></a>
-
-> 应用图标的三张 PNG，图案与 `favicon.svg` 相同，由 `design/icon/make-icon.mjs` 生成：`icon-180.png` 供苹果设备添加到主屏幕（`apple-touch-icon`），`icon-512.png` 和底色铺满、图案缩小的 `icon-mask-512.png` 供 manifest 使用，后者可被系统裁切形状。
-
-- 数量 3 · 总字节 53,463 · 格式 png×3
-- 尺寸分布：512x512×2、180x180×1
-- 命名形态（数字记作 #）：`icon-#.png`×2、`icon-mask-#.png`×1
-- 首尾文件名：`icon-180.png` `icon-512.png` `icon-mask-512.png` … `icon-512.png` `icon-mask-512.png`
-- 引用来源：`public/_v024/minigames/pass/manifest.webmanifest :: $.icons[].src`（3 张）；`public/_v024/minigames/pass/index.html :: html:link[href]`（1 张）；`tools/shader-bench.mjs :: 模板 ${name}-${view}-${side}.png (L78)`（1 张）
 
 ## `public/_v024/minigames/pass/media/card-art` <a id="g-e13e9665c7"></a>
 
@@ -147,7 +182,7 @@
 - 尺寸分布：187x375×400、137x136×7
 - 命名形态（数字记作 #）：`char_#_chen#.jpg`×2、`char_#_amiya.jpg`×1、`char_#_kalts.jpg`×1、`char_#_#fce.jpg`×1、`char_#_chen.jpg`×1、`char_#_huang.jpg`×1
 - 首尾文件名：`char_002_amiya.jpg` `char_003_kalts.jpg` `char_009_12fce.jpg` … `char_502_nblade.jpg` `char_503_rang.jpg`
-- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L375)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L139)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L229)`（407 张）；`public/_v024/minigames/pass/showcase.js :: 模板 ./media/cards/${card.id}.jpg (L89)`（407 张）；`tools/make-thumbs.mjs :: 模板 ./media/cards/${card.id}.jpg (L47)`（407 张）
+- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L376)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L53)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L201)`（407 张）；`public/_v024/minigames/pass/showcase.js :: 模板 ./media/cards/${card.id}.jpg (L89)`（407 张）；`tools/make-thumbs.mjs :: 模板 ./media/cards/${card.id}.jpg (L47)`（407 张）
 
 ## `public/_v024/minigames/pass/media/showcase` <a id="g-a7128e5d40"></a>
 

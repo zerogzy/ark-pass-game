@@ -1,154 +1,80 @@
 /*
- * 仓库侧栏与庄园手册弹窗。
- * v41：品质标签（普通/精良/优质）、变异独立库存、原材料加工面板。
+ * 弹层：仓库（含游商收购）和玩法手册。收件箱在 ui-friends.js。
  */
 (function () {
   'use strict';
 
   const D = window.YYZ_DATA;
+  const E = window.YYZ_ENGINE;
   const U = window.YYZ_UI;
+  const C = D.CONFIG;
 
-  function qualityLine(state, id) {
-    const q = (state.quality && state.quality[id]) || { fine: 0, premium: 0 };
-    const mutant = (state.mutant && state.mutant[id]) || 0;
-    const tags = [];
-    if (q.fine) tags.push('精良×' + q.fine);
-    if (q.premium) tags.push('优质×' + q.premium);
-    if (mutant) tags.push('变异×' + mutant);
-    return tags.length ? tags.join(' · ') : '全部普通';
-  }
+  /** 抽屉：手机从底下升起来，电脑从右边滑出来。 */
+  U.sheet = ({ title, meta, body, wide = false }) => `<div class="scrim" data-close-scrim="1">
+    <section class="sheet ${wide ? 'is-wide' : ''}" role="dialog" aria-modal="true" aria-label="${title}">
+      <header class="sheet-head"><h2>${title}</h2><span>${meta}</span>
+        <button class="sheet-close" type="button" data-action="close-modal" aria-label="关闭">${U.icon('close')}</button></header>
+      <div class="sheet-body" data-keep="sheet">${body}</div>
+    </section>
+  </div>`;
+
+  const TABS = { all: '全部', crop: '原料', ranch: '牧产', fish: '水产', processed: '成品' };
 
   function bagRow(state, id) {
-    const p = D.PRODUCTS[id];
-    const count = state.inventory[id] || 0;
-    const isCrop = p.kind === 'crop';
-    const priceText = isCrop ? '原料 · 游商收购' : (p.sell + ' 缘元 / 份');
-    const sellBtns = isCrop
-      ? '<span class="bag-merchant-tag">游商高价收</span>'
-      : '<button class="btn btn-line btn-sm" type="button" data-action="sell-product" data-id="' + id + '">卖 1</button>' +
-        '<button class="btn btn-ghost btn-sm" type="button" data-action="sell-product" data-id="' + id + '" data-all="1">全卖</button>';
-    return '<div class="bag-row">' +
-      U.token(id, 'bag-token') +
-      '<div class="bag-copy"><b>' + p.name + '</b><small>' + p.kindLabel + ' · ' + priceText + '</small>' +
-      '<i class="bag-quality">' + qualityLine(state, id) + '</i></div>' +
-      '<div class="bag-count"><b>' + count + '</b><small>现有</small></div>' +
-      sellBtns +
-    '</div>';
+    const product = D.PRODUCTS[id];
+    const crop = product.kind === 'crop';
+    const { fine = 0, premium = 0 } = state.quality?.[id] || {};
+    const actions = crop ? '<small>等游商来收</small>' : U.btn('卖 1', 'sell-product', { id }, { kind: 'small' }) + U.btn('全卖', 'sell-product', { id, all: 1 }, { kind: 'small' });
+    return `<li class="row">${U.token(id, 'row-art')}
+      <span class="row-copy"><b>${U.esc(product.name)}<em>×${state.inventory[id]}</em></b>${crop ? '' : U.price(product.sell)}<span class="tags">${U.quality(fine, premium, 0, state.mutant?.[id])}</span></span>
+      <span class="row-actions">${actions}</span>
+    </li>`;
   }
 
-  function merchantPanel(state) {
-    const E = window.YYZ_ENGINE;
-    const m = state.merchant || { active: false, offers: [], nextAt: 0, until: 0 };
+  function merchantBlock(state) {
     const now = window.YYZ_NOW();
-    let body = '';
-    if (E.merchantActive(state, now)) {
-      let rows = '';
-      (m.offers || []).forEach(function (o) {
-        if (o.left <= 0) return;
-        const have = state.inventory[o.id] || 0;
-        rows += '<div class="process-row merchant-row">' +
-          U.token(o.id, 'bag-token') +
-          '<div class="process-copy"><b>' + U.esc(D.productName(o.id)) + '</b><small>游商价 <em>' + o.price + '</em> 缘元/份 · 剩余额度 ' + o.left + ' · 持有 ' + have + '</small></div>' +
-          '<button class="btn btn-line btn-sm" type="button" data-action="merchant-sell" data-id="' + o.id + '"' + (!have ? ' disabled' : '') + '>卖 1</button>' +
-          '<button class="btn btn-primary btn-sm" type="button" data-action="merchant-sell" data-id="' + o.id + '" data-count="' + have + '"' + (!have ? ' disabled' : '') + '>全卖</button>' +
-        '</div>';
-      });
-      if (!rows) rows = '<p class="process-empty">本次游商收购额度已用完，等下一批游商到访。</p>';
-      body = '<p class="process-note">游商正在庄里收购！高于原售价浮动回收，停留剩余 <b>' + U.fmtTime(m.until - now) + '</b>。</p>' + rows;
-    } else {
-      body = '<p class="process-note">游商不在庄里：下次到访约 <b>' + U.fmtTime(Math.max(0, (m.nextAt || now) - now)) + '</b>。原料不再低价直售，等游商到访卖出更划算。</p>';
-    }
-    return '<div class="process-panel merchant-panel"><h3 class="process-title">游商收购</h3>' + body + '</div>';
+    const { offers = [], until = 0, nextAt = now } = state.merchant || {};
+    if (!E.merchantActive(state, now)) return `<div class="merchant"><b>游商还没到</b><span>${U.fmtTime(Math.max(0, nextAt - now))} 后来收原料</span></div>`;
+    const rows = offers.filter((offer) => offer.left > 0).map(({ id, price, left }) => {
+      const have = state.inventory[id] || 0;
+      return `<li class="row">${U.token(id, 'row-art')}
+        <span class="row-copy"><b>${U.esc(D.productName(id))}<em>×${have}</em></b>${U.price(price)}<small>还收 ${left} 份</small></span>
+        <span class="row-actions">${U.btn('卖 1', 'merchant-sell', { id }, { kind: 'small', disabled: !have })}${U.btn('全卖', 'merchant-sell', { id, count: have }, { kind: 'primary small', disabled: !have })}</span>
+      </li>`;
+    }).join('');
+    return `<div class="merchant is-here"><b>游商来了</b><span>${U.fmtTime(until - now)} 后离开</span>${rows ? `<ul class="rows">${rows}</ul>` : '<p>这一趟的收购额度用完了</p>'}</div>`;
   }
 
-  U.warehouse = function (state, ui) {
+  U.warehouse = (state, ui) => {
     const filter = ui.bagFilter || 'all';
-    const totalStacks = Object.keys(state.inventory).filter(function (id) { return state.inventory[id] > 0 && D.PRODUCTS[id]; }).length;
-    const totalValue = Object.keys(state.inventory).reduce(function (sum, id) {
-      const p = D.PRODUCTS[id];
-      return sum + (p ? p.sell * (state.inventory[id] || 0) : 0);
-    }, 0);
-    const mutantTotal = Object.keys(state.mutant || {}).reduce(function (sum, id) { return sum + (state.mutant[id] || 0); }, 0);
-    const tabs = [
-      { id: 'all', label: '全部' },
-      { id: 'crop', label: '原料' },
-      { id: 'ranch', label: '牧产' },
-      { id: 'fish', label: '水产' },
-      { id: 'processed', label: '加工' }
-    ];
-    let tabsHtml = '';
-    tabs.forEach(function (t) {
-      tabsHtml += '<button class="filter-tab ' + (filter === t.id ? 'is-active' : '') + '" type="button" data-action="filter-bag" data-filter="' + t.id + '">' + t.label + '</button>';
+    const owned = Object.keys(D.PRODUCTS).filter((id) => state.inventory[id] > 0);
+    const value = owned.reduce((sum, id) => sum + D.PRODUCTS[id].sell * state.inventory[id], 0);
+    const shown = owned.filter((id) => filter === 'all' || D.PRODUCTS[id].kind === filter);
+    const tabs = Object.entries(TABS).map(([id, label]) => `<button class="chip" type="button" data-action="filter-bag" data-filter="${id}" aria-pressed="${filter === id}">${label}</button>`).join('');
+    return U.sheet({
+      title: '仓库', meta: `${owned.length} 种 · 值 ${U.money(value)} 缘元`,
+      body: `${merchantBlock(state)}<div class="chips">${tabs}</div>
+        ${shown.length ? `<ul class="rows">${shown.map((id) => bagRow(state, id)).join('')}</ul>` : U.empty('warehouse', '这里还空着', '去田里和养殖场收一些回来')}
+        <p class="sheet-note">精良多卖 15%，优质多卖 35%。变异材料另外存着，用来做特别的菜。</p>`,
     });
-    let rows = '';
-    Object.keys(D.PRODUCTS).forEach(function (id) {
-      if ((state.inventory[id] || 0) <= 0) return;
-      if (filter !== 'all' && D.PRODUCTS[id].kind !== filter) return;
-      rows += bagRow(state, id);
-    });
-    if (!rows) rows = '<div class="bag-empty">' + U.icon('warehouse') + '<b>这里还空着</b><span>去田里、牧场和鱼塘收一点回来吧。</span></div>';
-
-    return '<div class="scrim scrim-sheet" data-close-scrim="1">' +
-      '<aside class="sheet" role="dialog" aria-modal="true" aria-label="仓库">' +
-        '<div class="sheet-head">' +
-          '<div><div class="panel-kicker">STOREHOUSE</div><h2 class="sheet-title">仓库</h2><p class="sheet-sub">田里、圈里、塘里收下的，都在这里。</p></div>' +
-          '<button class="sheet-close" type="button" data-action="close-modal" aria-label="关闭仓库">' + U.icon('close') + '</button>' +
-        '</div>' +
-        '<div class="sheet-body">' +
-          '<div class="bag-summary"><span><em>库存</em><b>' + totalStacks + ' 类</b></span><span><em>估值</em><b>' + totalValue + ' 缘元</b></span><span><em>变异材料</em><b>' + mutantTotal + ' 份</b></span></div>' +
-          '<div class="filter-tabs" role="tablist">' + tabsHtml + '</div>' +
-          merchantPanel(state) +
-          '<div class="process-panel"><h3 class="process-title">加工台</h3><p class="process-note">原料加工已移到独立的「加工台」定时批量生产，高级标签必定传递。</p><button class="btn btn-primary" type="button" data-nav="process">前往加工台</button></div>' +
-          '<div class="bag-list">' + rows + '</div>' +
-          '<p class="bag-note">品质标签（精良/优质）卖出更值钱、做菜有收益加成；变异材料是独立库存，用于制作特殊菜品。</p>' +
-        '</div>' +
-      '</aside>' +
-    '</div>';
   };
 
-  U.guide = function () {
-    const cards = [
-      { icon: 'farm', title: '农场', tag: '种', text: '选一包种子，点一块空地播种。作物按真实时间生长，收成按普通/精良/优质入仓，运气好还有额外的变异材料。', note: '杂草、害虫、缺水会暂停生长，处理后继续。' },
-      { icon: 'ranch', title: '牧场', tag: '养', text: '把幼崽放进空栏，用玉米喂养，等一轮结束后收取蛋、奶或羊毛。', note: '栏舍洁净低于 60% 会少收一份，记得清扫。' },
-      { icon: 'pond', title: '鱼塘', tag: '捕', text: '选鱼苗投塘，鱼会自己长。撒食可让本轮加快，起网收获鳞肉与珍珠。', note: '水质会随时间下降，增氧可以把它拉回来。' },
-      { icon: 'inn', title: '客栈', tag: '烹', text: '点「开始营业」随机迎来一批客人。客人只点库存能做的菜，按口味偏好给范围，自己选菜上菜。', note: '上菜越快小费越高；老饕出手更大方。原材料不能购买，要先加工。' },
-      { icon: 'users', title: '好友', tag: '访', text: '输入对方的农庄号发好友申请，对方同意后就能互相串门、摘菜，给对方下一茬留下祈福。', note: '每块地每轮最多三位访客；每次摘取 5%–10%（至少 1 份），祈福最多叠三层。' }
-    ];
-    const loop = [
-      { n: '01', label: '农场 · 种' },
-      { n: '02', label: '加工 · 备' },
-      { n: '03', label: '牧场 · 养' },
-      { n: '04', label: '鱼塘 · 捕' },
-      { n: '05', label: '客栈 · 烹' },
-      { n: '06', label: '缘元 · 再投入' }
-    ];
-    let loopHtml = '';
-    loop.forEach(function (step, idx) {
-      loopHtml += '<span class="loop-node"><b>' + step.n + '</b>' + step.label + '</span>';
-      if (idx < loop.length - 1) loopHtml += '<i>' + U.icon('chevron') + '</i>';
-    });
-    let cardHtml = '';
-    cards.forEach(function (c) {
-      cardHtml += '<div class="guide-card">' +
-        '<span class="guide-icon">' + U.icon(c.icon) + '</span>' +
-        '<div class="guide-card-title"><b>' + c.title + '</b><span>' + c.tag + '</span></div>' +
-        '<p>' + c.text + '</p><small>' + c.note + '</small>' +
-      '</div>';
-    });
-    return '<div class="scrim dialog-wrap" data-close-scrim="1">' +
-      '<div class="dialog" role="dialog" aria-modal="true" aria-label="庄园手册">' +
-        '<div class="dialog-head">' +
-          '<div><div class="dialog-kicker">FIELD MANUAL</div><h2 class="dialog-title">庄园手册</h2></div>' +
-          '<button class="dialog-close" type="button" data-action="close-modal" aria-label="关闭庄园手册">' + U.icon('close') + '</button>' +
-        '</div>' +
-        '<div class="dialog-body">' +
-          '<p class="guide-intro">欢迎回到缘缘庄。你负责把田里的收成，变成客栈里的一桌热饭。</p>' +
-          '<div class="loop-strip">' + loopHtml + '</div>' +
-          '<div class="guide-grid">' + cardHtml + '</div>' +
-          '<div class="guide-note">' + U.icon('question') + '<div><b>正经开庄了</b><span>经营进度跟随你的通行证账号保存，换设备登录也能继续。农场、牧场、鱼塘和客栈共用一个缘元钱包；田地、畜栏、鱼塘与客栈都能花钱升级获得额外收益。天气与季节每天 04:00 轮换，收成随天时起伏。</span></div></div>' +
-          '<div class="guide-actions"><button class="btn btn-primary" type="button" data-action="close-modal">知道了，去忙</button></div>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-  };
+  const GUIDE = [
+    ['farm', '农场', [
+      '选一种种子，点空地就种下，种的时候才扣钱。',
+      '杂草、害虫、缺水会让它停下来，处理好接着长，还给一点经验和缘元。',
+      `施肥 ${C.fertilizerCost} 缘元，剩下的时间减半，这一茬不再出毛病，每茬一次。`,
+      `收成分普通、精良、优质，另有约 ${C.mutationChance}% 的机会多得一份变异材料。`,
+    ]],
+    ['paw', '养殖', ['畜栏喂玉米，优先用普通的。洁净低于 60% 会少收一份，喂食时顺带清扫。', '鱼塘撒食会长得快些，顺带增氧。']],
+    ['process', '加工', ['原料先做成半成品，客栈才能用。', '优质和精良的原料先做，品质一份对一份传给成品。']],
+    ['inn', '客栈', ['凑够几道菜就能开张，客人按口味点菜，你来选上哪一道。', '上得越快小费越多，走掉的客人多了会扣钱和评级。', '老饕出手大方，也更挑剔。']],
+    ['users', '好友', ['互加好友后可以串门摘菜，每次摘 5%–10%。', '被摘的田下一茬会增产，每位访客一层，最多三层。']],
+  ];
+
+  U.guide = () => U.sheet({
+    title: '玩法手册', meta: '种 → 养 → 加工 → 上菜 → 再投入', wide: true,
+    body: `<div class="guide">${GUIDE.map(([icon, title, lines]) => `<section>${U.icon(icon)}<h3>${title}</h3><ul>${lines.map((line) => `<li>${line}</li>`).join('')}</ul></section>`).join('')}</div>
+      <p class="sheet-note">天气每天凌晨 4 点换，季节定期轮换，收成跟着变。田地、畜栏、鱼塘和客栈都能花钱升级。进度跟着通行证账号走，换设备也在。</p>`,
+  });
 })();

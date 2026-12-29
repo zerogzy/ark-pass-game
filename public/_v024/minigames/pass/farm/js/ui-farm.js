@@ -1,168 +1,77 @@
 /*
- * 农场页：3×2 田垄、种子行囊、一键照料/收获、扩建。
+ * 农场：种子一排，田垄一片，扩建和田地升级。
  */
 (function () {
   'use strict';
 
   const D = window.YYZ_DATA;
   const E = window.YYZ_ENGINE;
-  const A = window.YYZ_ART;
   const U = window.YYZ_UI;
   const C = D.CONFIG;
-  const nowSynced = () => window.YYZ_NOW();
-  function growText(ms) {
-    if (ms >= 60000) {
-      const m = ms / 60000;
-      return (Math.abs(m - Math.round(m)) < 0.01 ? String(Math.round(m)) : m.toFixed(1)) + ' 分钟';
-    }
-    return Math.round(ms / 1000) + ' 秒';
+
+  /** 田里的毛病对应哪个动作和图标。 */
+  const FIXES = { 杂草: ['除草', 'weed'], 害虫: ['杀虫', 'bug'], 缺水: ['浇水', 'drop'] };
+
+  /** 朋友摘过菜的田，下一茬会增产。 */
+  function blessing(plot) {
+    const visitors = Array.isArray(plot.visitors) ? plot.visitors : [];
+    const next = Math.round(visitors.reduce((sum, item) => sum + Number(item.pct || 0), 0));
+    if (visitors.length) return `访客 ${visitors.length}/3 · 下茬祈福 +${next}%`;
+    return Number(plot.blessingPct) > 0 ? `本茬祈福 +${Number(plot.blessingPct)}%` : '';
   }
 
-  function issueAction(issue) {
-    if (issue === '杂草') return '除草';
-    if (issue === '害虫') return '杀虫';
-    return '浇水';
-  }
-
-  function plotCard(state, p, index, now) {
-    const status = E.plotStatus(p, now);
-    const crop = p.crop ? D.byId(D.CROPS, p.crop) : null;
-    const pct = Math.round(E.plotProgress(p, now) * 100);
-    const remain = E.plotRemaining(p, now);
-
+  function plotCard(plot, index, now, seed) {
+    const status = E.plotStatus(plot, now);
+    const hook = `data-plot-index="${index}"`;
     if (status === 'empty') {
-      return '<article class="plot plot-empty" data-plot-index="' + index + '">' +
-        '<div class="plot-top"><span class="plot-no">NO. ' + String(index + 1).padStart(2, '0') + '</span><span class="plot-badge">空地</span></div>' +
-        '<div class="plot-art"><span class="plot-plus">' + U.icon('plus') + '</span></div>' +
-        '<div class="plot-info"><h3>等一株好苗</h3><p>选好种子，再点这里播种</p></div>' +
-        '<div class="plot-actions"><button class="btn btn-primary btn-sm btn-wide" type="button" data-action="plant-plot" data-index="' + index + '">' + U.icon('plus') + '播种</button></div>' +
-      '</article>';
+      return U.unit({
+        hook, index, state: 'empty', tag: '空地', art: U.token(seed.id, 'unit-art is-faint'),
+        name: '等着播种', time: `<span>会种下${U.esc(D.productName(seed.id))}</span>`,
+        action: U.btn(`播种${U.price(seed.cost)}`, 'plant-plot', { index }, { kind: 'wide' }),
+      });
     }
-
-    const badgeText = status === 'ready' ? '可收' : status === 'issue' ? p.issue : '生长中';
-    const visitors = Array.isArray(p.visitors) ? p.visitors : [];
-    const nextBless = Math.round(visitors.reduce(function (sum, item) { return sum + Number(item.pct || 0); }, 0));
-    let blessText = '';
-    if (visitors.length) blessText = '访客 ' + visitors.length + '/3 · 下一茬祈福 +' + nextBless + '%';
-    else if (Number(p.blessingPct) > 0) blessText = '本茬祈福 +' + Number(p.blessingPct) + '%';
-    const blessHtml = blessText ? '<div class="plot-bless">' + U.esc(blessText) + '</div>' : '';
-    let action = '';
-    if (status === 'ready') {
-      action = '<button class="btn btn-primary btn-sm btn-wide" type="button" data-action="harvest-plot" data-index="' + index + '">' + U.icon('basket') + '收获</button>';
-    } else if (status === 'issue') {
-      action = '<button class="btn btn-warm btn-sm btn-wide" type="button" data-action="fix-plot" data-index="' + index + '">' + U.icon(p.issue === '害虫' ? 'bug' : p.issue === '缺水' ? 'drop' : 'weed') + issueAction(p.issue) + '</button>';
-    } else {
-      action = '<button class="btn btn-ghost btn-sm btn-wide" type="button" data-action="fertilize-plot" data-index="' + index + '"' + (p.fertilized ? ' disabled' : '') + '>' + U.icon('spark') + (p.fertilized ? '已施肥' : '施肥 ' + C.fertilizerCost) + '</button>';
-    }
-
-    let info = '生长中 · 稍等片刻';
-    if (status === 'ready') info = '已成熟 · 可以收获';
-    if (status === 'issue') info = remain <= 0 ? '已成熟 · 处理问题后可收' : '已暂停 · 待处理';
-    let timeText = status === 'ready' ? '已成熟' : status === 'issue' ? (remain <= 0 ? '处理后可收' : '已暂停 · ' + U.fmtTime(remain)) : U.fmtTime(remain) + ' 后成熟';
-
-    return '<article class="plot plot-' + status + ' plot-filled" data-plot-index="' + index + '">' +
-      '<div class="plot-top"><span class="plot-no">NO. ' + String(index + 1).padStart(2, '0') + '</span><span class="plot-badge">' + U.esc(badgeText) + '</span></div>' +
-      '<div class="plot-art"><span class="plot-crop">' + A.token(crop.id) + '</span></div>' +
-      '<div class="plot-info"><h3>' + U.esc(D.productName(crop.id)) + '</h3><p>' + info + '</p></div>' + blessHtml +
-      '<div class="plot-meter"><div class="meter"><i style="width:' + pct + '%" data-plot-bar></i></div><span data-plot-time>' + timeText + '</span></div>' +
-      '<div class="plot-actions">' + action + '<button class="btn btn-ghost btn-sm" type="button" data-action="clear-plot" data-index="' + index + '" title="清理这块地（不返还种子资金）">' + U.icon('x') + '清理</button></div>' +
-    '</article>';
+    const left = E.plotRemaining(plot, now);
+    const [fix, icon] = FIXES[plot.issue] || ['照料', 'leaf'];
+    const time = { ready: '已成熟', issue: left > 0 ? `已暂停 · ${U.fmtTime(left)}` : '处理后可收', growing: `${U.fmtTime(left)} 后成熟` }[status];
+    const action = {
+      ready: () => U.btn('收获', 'harvest-plot', { index }, { kind: 'primary wide', icon: 'basket' }),
+      issue: () => U.btn(fix, 'fix-plot', { index }, { kind: 'warn wide', icon }),
+      growing: () => U.btn(plot.fertilized ? '已施肥' : `施肥${U.price(C.fertilizerCost)}`, 'fertilize-plot', { index }, { kind: 'wide', disabled: plot.fertilized }),
+    }[status]();
+    return U.unit({
+      hook, index, state: status, tag: { ready: '可收', issue: plot.issue, growing: '生长中' }[status],
+      art: U.token(plot.crop, 'unit-art'),
+      clear: { action: 'clear-plot', title: '清理这块地，种子不退钱' },
+      name: D.productName(plot.crop), time: `<span data-plot-time>${time}</span>`, note: U.esc(blessing(plot)),
+      bar: U.bar(E.plotProgress(plot, now) * 100, 'data-plot-bar'), action,
+    });
   }
 
-  U.farm = function (state, ui) {
-    const now = nowSynced();
-    const levels = E.levels(state);
-    const level = levels.farm.level;
-    let selected = D.byId(D.CROPS, ui.seed);
-    if (!selected || selected.level > level) {
-      selected = D.CROPS[0];
-      ui.seed = selected.id;
-    }
+  U.farm = (state, ui) => {
+    const now = window.YYZ_NOW();
+    const { level, xp, next, progress } = E.levels(state).farm;
+    let seed = D.byId(D.CROPS, ui.seed);
+    if (!seed || seed.level > level) seed = D.CROPS[0];
+    ui.seed = seed.id;
 
-    let seeds = '';
-    D.CROPS.forEach(function (c) {
-      const product = D.PRODUCTS[c.id];
-      const locked = level < c.level;
-      seeds += '<button class="seed-card ' + (ui.seed === c.id ? 'is-selected' : '') + (locked ? ' is-locked' : '') + '" type="button" data-action="select-seed" data-seed="' + c.id + '"' + (locked ? ' disabled' : '') + ' title="' + U.esc(product.name + ' · ' + growText(c.growMs) + '成熟 · 每茬 ' + c.yield + ' 份') + '">' +
-        '<span class="seed-token">' + U.token(c.id) + '</span>' +
-        '<span class="seed-copy"><b>' + U.esc(product.name) + '</b><small>' + (locked ? 'Lv.' + c.level + ' 解锁' : c.cost + ' 缘元 · ' + growText(c.growMs)) + '</small></span>' +
-      '</button>';
-    });
+    const seeds = D.CROPS.map((crop) => {
+      const locked = level < crop.level;
+      return `<button class="pick ${seed.id === crop.id ? 'is-on' : ''}" type="button" data-action="select-seed" data-seed="${crop.id}"${locked ? ' disabled' : ''} aria-pressed="${seed.id === crop.id}">
+        ${U.token(crop.id, 'pick-art')}<b>${U.esc(D.productName(crop.id))}</b>
+        <small>${locked ? `Lv.${crop.level} 解锁` : `${U.span(crop.growMs)} · ${crop.yield} 份`}</small>${U.price(crop.cost)}
+      </button>`;
+    }).join('');
 
-    let plots = '';
-    state.plots.forEach(function (p, index) {
-      plots += plotCard(state, p, index, now);
-    });
+    const plots = state.plots.map((plot, index) => plotCard(plot, index, now, seed)).join('')
+      + U.expandTile(state, 'plot', { name: '扩建田垄', list: state.plots, first: C.initialPlots, max: C.maxPlots, level, at: '农场' });
 
-    const buildPending = (state.builds || []).filter(function (b) { return b.kind === 'plot'; }).length;
-    const expConf = D.EXPAND.plot;
-    const nextIndex = state.plots.length + buildPending - C.initialPlots;
-    const nextCost = state.plots.length + buildPending >= C.maxPlots ? null : expConf.prices[nextIndex];
-    const nextLevel = nextCost === null ? 0 : expConf.needLevels[nextIndex];
-    const expandBtn = nextCost === null
-      ? '<button class="btn btn-ghost btn-sm" type="button" disabled>田垄已满</button>'
-      : '<button class="btn btn-line btn-sm" type="button" data-action="farm-expand" data-kind="plot"' + (level < nextLevel ? ' disabled title="需要农场 Lv.' + nextLevel + '"' : '') + '>' + U.icon('plus') + '扩建 · ' + nextCost + '（Lv.' + nextLevel + ' · ' + Math.round(expConf.buildMs / 1000) + '秒）</button>';
-    const buildingText = buildPending ? '<div class="build-note">' + U.icon('clock') + '扩建施工中，' + Math.round(expConf.buildMs / 1000) + ' 秒后新增 ' + buildPending + ' 块田</div>' : '';
-
-    const upField = (state.upgrades && state.upgrades.field) || { level: 0, busyUntil: 0 };
-    const upDef = E.upgradeDef('field', upField.level + 1);
-    const upPanel = '<section class="panel upgrade-panel">' +
-      '<div class="panel-head compact"><div><span class="panel-kicker">FIELD UPGRADE</span><h2 class="panel-title">田地升级</h2></div><span class="panel-meta">Lv.' + upField.level + ' / 5</span></div>' +
-      '<div class="upgrade-body">' +
-        '<p class="upgrade-desc">升级后全部田地产量额外提升，并增加精良/优质/变异产出概率。</p>' +
-        '<div class="upgrade-now"><span>当前加成</span><b>产量 +' + E.upgradeBonus(state, 'field').yieldPct + '% · 稀有 +' + E.upgradeBonus(state, 'field').rarePct + '%</b></div>' +
-        (upField.busyUntil
-          ? '<div class="build-note">' + U.icon('clock') + '升级施工中…</div>'
-          : upDef
-            ? '<button class="btn btn-primary btn-sm btn-wide" type="button" data-action="upgrade-start" data-kind="field"' + (level < upDef.needLevel || state.yuan < upDef.cost ? ' disabled' : '') + '>' +
-              '升到 Lv.' + upDef.level + ' · ' + upDef.cost + ' 缘元（' + (upDef.needLevel ? '需农场 Lv.' + upDef.needLevel + ' · ' : '') + Math.round(upDef.timeMs / 1000) + '秒）</button>'
-            : '<button class="btn btn-ghost btn-sm btn-wide" type="button" disabled>已升满</button>') +
-      '</div>' +
-    '</section>';
-
-    const head = U.viewHead({
-      eyebrow: 'FARM NOTES · 01 / 农场',
-      title: '农场',
-      sub: '选种、照料、收获；让每一寸土地都不负四时。',
-      stats: [
-        { label: '农场等级', value: 'Lv.' + level },
-        { label: '田垄', value: state.plots.length + ' / ' + C.maxPlots },
-        { label: '田地升级', value: 'Lv.' + upField.level, accent: true }
-      ]
-    });
-
-    const board = '<section class="panel farm-board">' +
-      '<div class="panel-head">' +
-        '<div><span class="panel-kicker">FIELD NOTES · 01</span><div class="panel-title-row"><h2 class="panel-title">田垄</h2><span class="panel-meta">' + state.plots.length + ' / ' + C.maxPlots + ' 块</span></div></div>' +
-        '<div class="panel-actions">' +
-          '<button class="btn btn-ghost btn-sm" type="button" data-action="farm-care-all">' + U.icon('leaf') + '一键照料</button>' +
-          '<button class="btn btn-green btn-sm" type="button" data-action="farm-harvest-all">' + U.icon('basket') + '一键收获</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="plot-grid">' + plots + '</div>' +
-      '<div class="farm-board-foot"><span>' + U.icon('leaf') + '问题会暂停生长；成熟后记得及时收获。</span><span>农场经验 ' + levels.farm.xp + ' / ' + (levels.farm.next || levels.farm.xp) + '</span></div>' +
-    '</section>';
-
-    const side = '<aside class="farm-side">' +
-      '<section class="panel seeds-panel">' +
-        '<div class="panel-head compact"><div><span class="panel-kicker">SEED POUCH</span><h2 class="panel-title">种子行囊</h2></div><span class="seed-selected">已选 · ' + U.esc(D.productName(selected.id)) + '</span></div>' +
-        '<div class="seed-grid">' + seeds + '</div>' +
-        '<div class="seeds-foot"><span>种子在播种时扣费</span>' + expandBtn + '</div>' +
-        buildingText +
-      '</section>' +
-      upPanel +
-      '<section class="panel farm-notes">' +
-        '<div class="panel-head compact"><div><span class="panel-kicker">FARM JOURNAL</span><h2 class="panel-title">农事手记</h2></div></div>' +
-        '<ul class="note-list">' +
-          '<li><b>杂草 / 害虫 / 缺水</b><span>暂停生长，处理后 +2 经验、+1 缘元。</span></li>' +
-          '<li><b>施肥</b><span>' + C.fertilizerCost + ' 缘元让剩余时间减半，这一茬不再出状况；每茬只能施一次。</span></li>' +
-          '<li><b>品质</b><span>收获按普通/精良/优质入仓，精良 +15%、优质 +35% 收益加成。</span></li>' +
-          '<li><b>变异</b><span>收获时约 ' + C.mutationChance + '% 概率额外收获变异材料，用于客栈特殊菜品。</span></li>' +
-          '<li><b>扩建</b><span>等级 + 金钱 + ' + Math.round(D.EXPAND.plot.buildMs / 1000) + ' 秒施工后新增田垄。</span></li>' +
-        '</ul>' +
-      '</section>' +
-    '</aside>';
-
-    return '<div class="view view-farm">' + head + '<div class="farm-layout">' + board + side + '</div></div>';
+    return U.poster({
+      page: 'farm', tag: `农场 Lv.${level}`, title: '农场', sub: '选好种子，点空地种下', progress,
+      stats: [['经验', next ? `${xp} / ${next}` : xp], ['田垄', `${state.plots.length} / ${C.maxPlots}`], ['田地', `Lv.${state.upgrades?.field?.level || 0}`]],
+    }) + U.panel({ title: '种子', meta: `已选 ${U.esc(D.productName(seed.id))}`, cls: 'picks', body: `<div class="pick-row" data-keep="seeds">${seeds}</div>` })
+      + `<div class="cols">${U.panel({
+        title: '田垄', cls: 'field', body: `<div class="units">${plots}</div>`,
+        actions: U.btn('一键照料', 'farm-care-all', null, { kind: 'small', icon: 'leaf' }) + U.btn('一键收获', 'farm-harvest-all', null, { kind: 'primary small', icon: 'basket' }),
+      })}<aside class="side">${U.upgrade(state, 'field')}</aside></div>`;
   };
 })();

@@ -34,7 +34,7 @@ function invariant(st, label) {
   ok(Number.isInteger(st.yuan) && st.yuan >= 0, `${label}：缘元 ${st.yuan}`);
 }
 
-test('网页端的引擎、数值表和浅色样式都已同步', () => {
+test('网页端的引擎和数值表都已同步', () => {
   const { status, stdout } = spawnSync(process.execPath, [fileURLToPath(new URL('../tools/sync-farm.mjs', import.meta.url)), '--check'], { encoding: 'utf8' });
   assert.equal(status, 0, `先运行 node tools/sync-farm.mjs：\n${stdout}`);
 });

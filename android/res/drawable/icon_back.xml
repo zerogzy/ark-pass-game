@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 图标底板。由 design/icon/make-icon.mjs 生成，不要手改 -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#12161C" android:pathData="M0,0H108V108H0Z" />
-    <path android:fillColor="#1A2028" android:pathData="M54,0H108V108H54Z" />
-    <path android:strokeColor="#33FFFFFF" android:strokeWidth="0.5" android:pathData="M54,22a32,32 0 0 1 32,32M54,86a32,32 0 0 1 -32,-32M0,54H20M88,54H108M54,0V16M54,92V108" />
+<!-- 图标底板：浅底和琥珀色斜带。由 design/icon/make-icon.mjs 生成，不要手改 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="768" android:viewportHeight="768">
+    <path android:fillColor="#E6EAEE" android:pathData="M0,0H768V768H0Z" />
+    <path android:fillColor="#FFB400" android:pathData="M482,0H768V768H263Z" />
+    <path android:fillColor="#14171C" android:pathData="M450,0H466L247,768H231Z" />
 </vector>

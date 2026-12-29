@@ -36,7 +36,8 @@
 | [`design/card3d-all/viewer.css`](#f-5f1175c25a) | 1,021 | 268 | 3D 检视原型的全部样式（与 `design/card3d/viewer.css` 内容完全相同，是从那里复制来的 v6 卡面 CSS 源）：定义配色变量、虚化背景、顶栏、3D … |
 | [`design/card3d/index.html`](#f-2820f42f84) | 169 | 29 | 「通行证 3D 检视」v6 视觉提案的静态原型页，只引用同目录 `./viewer.css` 和 `./assets/` 下的样例图（`backdrop-desktop.png`… |
 | [`design/card3d/viewer.css`](#f-2e05c654fb) | 1,021 | 268 | （与 `design/card3d-all/viewer.css` 内容完全相同的副本。）3D 检视原型的全部样式（与 `design/card3d/viewer.css` 内容… |
-| [`design/icon/make-icon.mjs`](#f-2cafe55db3) | 140 | 49 | 图标的唯一定义：带翼的通行证，全部自己画、不含官方标志。运行一次就重新生成网页的 `favicon.svg`、`emblem.svg`、三张 PNG 和安卓的四个矢量文件；PNG… |
+| [`design/icon/make-face.py`](#f-cf0edae3f3) | 63 | 16 | 做图标用的人像：从德克萨斯的精二立绘裁出脸，放大 4 倍再抠掉背景，写成 `texas.webp`。只在换人像时手动运行，需要另下两个 ONNX 模型。 |
+| [`design/icon/make-icon.mjs`](#f-2cafe55db3) | 105 | 28 | 图标的唯一定义：德克萨斯的面部特写，浅底加琥珀色斜面，下面压黑色字栏。运行一次就重新生成网页的 `favicon.png`、`face.webp`、三张 PNG 图标和安卓的底层… |
 | [`design/icon/make-title.py`](#f-228b098c1a) | 45 | 13 | 把入场画面的大标题转成矢量轮廓，写进 `intro-title.js`；需要 fonttools 和思源黑体的可变字体。 |
 
 ## 逐文件索引
@@ -1726,13 +1727,39 @@
 | <a id="u-22f3961a73"></a>L1019 | `.info-foot` | `@media (max-width: 700px)` | 1 |
 | <a id="u-f9c4f504ae"></a>L1020 | `.info-note` | `@media (max-width: 700px)` | 1 |
 
+### `design/icon/make-face.py` <a id="f-cf0edae3f3"></a>
+
+> 做图标用的人像：从德克萨斯的精二立绘裁出脸，放大 4 倍再抠掉背景，写成 `texas.webp`。只在换人像时手动运行，需要另下两个 ONNX 模型。
+
+- 类型 python · 63 行 · 2,156 字节 · blob `fccba0faf2` · 解析：python ast · 索引单元 16
+- 被引用：[`design/icon/make-icon.mjs`](#f-2cafe55db3)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-3c339f11c4"></a>L1–9 | 语句 | `"""图标用的人像：从德克萨斯的精二立绘里裁出脸，放大 4 倍再抠掉背景，写成 design/icon/texas.webp。 pip in` | 文件说明：这个脚本从德克萨斯的精二立绘里裁出脸、放大 4 倍、抠掉背景，写成 `design/icon/texas.webp`；列出要装的 Python 包、要下载的两个模型和运行命令。 |  |
+| <a id="u-eff65257f3"></a>L10 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-f71d5f5dc7"></a>L11 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-ea7483ab9d"></a>L13 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-72d8427040"></a>L14 | import | `import onnxruntime as ort` | （仅为副作用导入） |  |
+| <a id="u-d6272cc58d"></a>L15 | import | `from PIL import Image` | （仅为副作用导入） |  |
+| <a id="u-338fcde58d"></a>L17 | 赋值 | `OUT` | 成品位置 `design/icon/texas.webp`，相对仓库根目录。 |  |
+| <a id="u-17466faba1"></a>L18 | 赋值 | `FACE` | 脸在 1024×1024 立绘里的裁切框，330×330 像素。 |  |
+| <a id="u-e9fb92ed3d"></a>L21–24 | 函数 | `load` | 用 CPU、8 个线程载入一个 ONNX 模型。 | ← [`main`](#u-c293e72ecd) |
+| <a id="u-fc2ab8c6d5"></a>L27–30 | 函数 | `on_white` | 把透明底的图铺在白底上，返回 RGB 图；放大模型只认不透明的图。 | ← [`main`](#u-c293e72ecd) |
+| <a id="u-23aae0c607"></a>L33–34 | 函数 | `tensor` | 把图片变成模型要的输入：0–1 的浮点数，排成 1×3×高×宽，精度由 `kind` 决定。 | ← [`enlarge`](#u-fd7ac14d6e) [`cut`](#u-2f913c6980) |
+| <a id="u-d2f8156ddb"></a>L37–38 | 函数 | `picture` | 和 `tensor` 相反：把 0–1 的数组变回 8 位图片，超出范围的截掉。 | ← [`enlarge`](#u-fd7ac14d6e) [`cut`](#u-2f913c6980) |
+| <a id="u-fd7ac14d6e"></a>L41–44 | 函数 | `enlarge` | 用放大模型把图放大 4 倍；模型要半精度时按半精度喂。 | → [`picture`](#u-d2f8156ddb) [`tensor`](#u-23aae0c607)<br>← [`main`](#u-c293e72ecd) |
+| <a id="u-2f913c6980"></a>L47–54 | 函数 | `cut` | 用抠图模型抠出人物：缩到 1024 见方算出遮罩，再放大回原尺寸，把半透明的一圈收紧后写进透明通道，去掉边上带的背景色。 | → [`picture`](#u-d2f8156ddb) [`tensor`](#u-23aae0c607)<br>← [`main`](#u-c293e72ecd) |
+| <a id="u-c293e72ecd"></a>L57–59 | 函数 | `main` | 主流程：从立绘裁出脸，铺白底，放大，抠图，存成 `OUT`。三个参数依次是立绘、放大模型、抠图模型的路径。 | → [`cut`](#u-2f913c6980) [`enlarge`](#u-fd7ac14d6e) [`load`](#u-e9fb92ed3d) [`on_white`](#u-fc2ab8c6d5)<br>← [`if __name__ == '__main__': main(*sys.argv[1:4])`](#u-7b962b7cda) |
+| <a id="u-7b962b7cda"></a>L62–63 | 语句 | `if __name__ == '__main__': main(*sys.argv[1:4])` | 命令行入口，取前三个参数交给 `main`。 | → [`main`](#u-c293e72ecd) |
+
 ### `design/icon/make-icon.mjs` <a id="f-2cafe55db3"></a>
 
-> 图标的唯一定义：带翼的通行证，全部自己画、不含官方标志。运行一次就重新生成网页的 `favicon.svg`、`emblem.svg`、三张 PNG 和安卓的四个矢量文件；PNG 用本机的 Edge 或 Chrome 画（借用 `tools/browser.mjs`）。
+> 图标的唯一定义：德克萨斯的面部特写，浅底加琥珀色斜面，下面压黑色字栏。运行一次就重新生成网页的 `favicon.png`、`face.webp`、三张 PNG 图标和安卓的底层、前景、单色三个文件；位图用本机的 Edge 或 Chrome 画（借用 `tools/browser.mjs`）。
 
-- 类型 js · 140 行 · 8,153 字节 · blob `fa99ba9640` · 解析：acorn (module) · 索引单元 49
-- 被引用：[`android/res/drawable/icon_back.xml`](10-deploy-meta.md#f-18ee9117c0)、[`android/res/drawable/icon_card.xml`](10-deploy-meta.md#f-7310c85b4a)、[`android/res/drawable/icon_mono.xml`](10-deploy-meta.md#f-cc2f4c56a1)、[`android/res/drawable/splash_icon.xml`](10-deploy-meta.md#f-3aa1ee5a2c)
-- 引用：[`android/res/drawable/icon_back.xml`](10-deploy-meta.md#f-18ee9117c0)、[`android/res/drawable/icon_card.xml`](10-deploy-meta.md#f-7310c85b4a)、[`android/res/drawable/icon_mono.xml`](10-deploy-meta.md#f-cc2f4c56a1)、[`android/res/drawable/splash_icon.xml`](10-deploy-meta.md#f-3aa1ee5a2c)、[`public/_v024/minigames/pass/emblem.svg`](04-frontend-html.md#f-19b1035925)、[`public/_v024/minigames/pass/favicon.svg`](04-frontend-html.md#f-6aa6de3e21)、[`tools/browser.mjs`](10-deploy-meta.md#f-82ba74ceb9)
+- 类型 js · 105 行 · 5,925 字节 · blob `c5b83b2113` · 解析：acorn (module) · 索引单元 28
+- 被引用：[`android/res/drawable/icon_back.xml`](10-deploy-meta.md#f-18ee9117c0)
+- 引用：[`design/icon/make-face.py`](#f-cf0edae3f3)、[`public/_v024/minigames/pass/intro-title.js`](03-frontend-js.md#f-918bd933d6)、[`tools/browser.mjs`](10-deploy-meta.md#f-82ba74ceb9)
 
 **导入**
 
@@ -1743,53 +1770,32 @@
 | <a id="u-aade686ff8"></a>L14 | `node:path` | `path` | 外部模块 |
 | <a id="u-ead998a3ad"></a>L15 | `node:url` | `fileURLToPath` | 外部模块 |
 | <a id="u-8c2b7b180e"></a>L16 | `../../tools/browser.mjs` | `openPage` | [`tools/browser.mjs`](10-deploy-meta.md#f-82ba74ceb9) |
+| <a id="u-a20428be8b"></a>L17 | `../../public/_v024/minigames/pass/intro-title.js` | `BIG` | [`public/_v024/minigames/pass/intro-title.js`](03-frontend-js.md#f-918bd933d6) |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-4629b5cc6d"></a>L18 | const | `root` | 仓库根目录，由本文件的位置推出。 |  |
-| <a id="u-e3bc74ab00"></a>L19 | const | `web` | 网页素材目录 `public/_v024/minigames/pass`。 |  |
-| <a id="u-0685b1e706"></a>L20 | const | `droid` | 安卓图片资源目录 `android/res/drawable`。 |  |
-| <a id="u-c0bf03b0bc"></a>L23–27 | const | `COLOR` 键：`back` `side` `line` `hole` `left` `right` `gem` | 图标用到的颜色：底板两块深色、线条、镂空处、左右两侧翼刃的明暗两档和晶体的四个切面。 |  |
-| <a id="u-a5917b5521"></a>L28 | const | `CENTER` | 徽记的中心点，缩放和放进安卓画布时以它为准。 |  |
-| <a id="u-4c50476d41"></a>L30–34 | const | `BLADES` | 左侧三片翼刃的四个点：尖、根部上角、根部下角、下缘的缺口；右侧由 `mirror` 镜像。 |  |
-| <a id="u-517f3e8409"></a>L35 | const | `GEM` 键：`x` `y` `wide` `tall` | 卡心晶体的中心和半宽、半高。 |  |
-| <a id="u-e63d731161"></a>L36 | const | `SLOT` | 挂绳孔的四个角。 |  |
-| <a id="u-c52da2db0c"></a>L39–42 | 函数 | `cardOf(left, right, top, bottom, cut, tip)` | 算出卡的外形：上面两角切掉，下面收成尖。 | ← [`OUTER`](#u-6ec8acb729) [`INNER`](#u-79ff289ff0) |
-| <a id="u-6ec8acb729"></a>L43 | const | `OUTER` | 卡框的外缘。 | → [`cardOf`](#u-c52da2db0c) |
-| <a id="u-79ff289ff0"></a>L44 | const | `INNER` | 卡框的内缘，里面是深色卡面。 | → [`cardOf`](#u-c52da2db0c) |
-| <a id="u-58d7be7a15"></a>L45 | 函数 | `mirror(points)` | 把一组点左右镜像。 | ← [`androidFiles`](#u-ca2c453d40) |
-| <a id="u-282fb1baad"></a>L45 | 回调 | ↳ `points.map(fn) callback([x, y])` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-a6d0421352"></a>L47–66 | 函数 | `emblem()` | 徽记的全部多边形，按先后叠放：六片翼刃各两个切面、卡框两半、卡面、挂绳孔、晶体四个切面；返回 `{ fill, points }` 的数组。 | → [`add`](#u-ef1f053372)<br>← [`svg`](#u-79dc735436) [`card`](#u-466adee45c) |
-| <a id="u-ef1f053372"></a>L49 | 函数 | ↳ `add(fill, ...points)` | 往徽记里加一个多边形。 | ← [`emblem`](#u-a6d0421352) |
-| <a id="u-61712eed5d"></a>L52 | 回调 | ↳ `(anonymous fn)(points)` | （内联小回调） |  |
-| <a id="u-a572b71063"></a>L64 | 回调 | ↳ `[[top, fold, west], [top, east, fold], [west, fold, bottom]…(points, index)` | （内联小回调） |  |
-| <a id="u-5621416367"></a>L68 | 函数 | `text(points)` | 把一组点写成 SVG `points` 的文字，最多两位小数。 | ← [`polygons`](#u-98270749c1) [`svg`](#u-79dc735436) |
-| <a id="u-44d4519545"></a>L68 | 回调 | ↳ `points.map(fn) callback([x, y])` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-98270749c1"></a>L69 | 函数 | `polygons(shapes)` | 把一组多边形写成 SVG 标签。 | → [`text`](#u-5621416367)<br>← [`svg`](#u-79dc735436) |
-| <a id="u-ddec04b626"></a>L69 | 回调 | ↳ `shapes.map(fn) callback({ fill, points })` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-b2479f6940"></a>L71 | const | `RING` | 底板上准星的路径：断开的圆环和四边的短线。 |  |
-| <a id="u-4da745de89"></a>L72 | const | `deco` | 准星的 SVG，很淡的白线。 |  |
-| <a id="u-5a5bc425fb"></a>L74 | const | `TILE` | 切掉左上和右下两角的底板外形。 |  |
-| <a id="u-79dc735436"></a>L76–82 | 函数 | `svg({ plate = 'full', scale = 1 } = {})` | 拼出一张 SVG：`plate` 是 `full`（铺满）、`tile`（切角底板）或 `none`（透明底），`scale` 是徽记绕中心缩放几倍。 | → [`text`](#u-5621416367) [`polygons`](#u-98270749c1) [`emblem`](#u-a6d0421352)<br>← [`fs.writeFileSync(path.join(web, 'favicon.svg'))`](#u-e4442e30c4) [`fs.writeFileSync(path.join(web, 'emblem.svg'))`](#u-cd6c2903de) [`try`](#u-773aa4f6c6) |
-| <a id="u-b2315a93c2"></a>L85 | const | `DROID` | 徽记缩进安卓 108×108 画布的比例，翼尖留在系统裁切的圆里。 |  |
-| <a id="u-0903ee0b9f"></a>L86 | 函数 | `seat([x, y])` | 把 512 画布上的点换算到安卓画布。 | ← [`trace`](#u-278f33a0dd) |
-| <a id="u-278f33a0dd"></a>L87 | 函数 | `trace(points)` | 把一组点写成安卓 `pathData`。 | → [`seat`](#u-0903ee0b9f)<br>← [`card`](#u-466adee45c) |
-| <a id="u-b086de6f18"></a>L87 | 回调 | ↳ `points.map(fn) callback(point)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-6e8341f862"></a>L87 | 回调 | 　↳ `seat(point).map(fn) callback(n)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-eb3b63ed61"></a>L88–93 | 函数 | `vector(note, body)` | 包上安卓矢量图的外壳和「不要手改」的注释。 | ← [`androidFiles`](#u-ca2c453d40) |
-| <a id="u-c08ee529b5"></a>L94 | 函数 | `inked(fill, data, more = '')` | 一条填色的安卓路径。 | ← [`card`](#u-466adee45c) [`androidFiles`](#u-ca2c453d40) |
-| <a id="u-466adee45c"></a>L95 | 函数 | `card()` | 安卓版徽记的全部路径。 | → [`emblem`](#u-a6d0421352) [`inked`](#u-c08ee529b5) [`trace`](#u-278f33a0dd)<br>← [`androidFiles`](#u-ca2c453d40) |
-| <a id="u-716e036ef1"></a>L95 | 回调 | ↳ `emblem().map(fn) callback({ fill, points })` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-ca2c453d40"></a>L97–112 | 函数 | `androidFiles()` | 生成安卓的四个文件：图标底板、图标主体、单色图标（卡面和挂绳孔用奇偶规则镂空）和启动图。 | → [`inked`](#u-c08ee529b5) [`mirror`](#u-58d7be7a15) [`vector`](#u-eb3b63ed61) [`card`](#u-466adee45c)<br>← [`for (… of Object.entries(androidFiles()))`](#u-2b29d8b7eb) |
-| <a id="u-18ce6e5366"></a>L101 | 回调 | ↳ `BLADES.flatMap(fn) callback([tip, high, low, notch])` | （内联小回调） |  |
-| <a id="u-71dcbb3677"></a>L115–122 | 函数 | `paint(source, size)` | 给浏览器执行的表达式：把一张 SVG 画成指定大小的 PNG，返回 data 网址。 | ← [`try`](#u-773aa4f6c6) |
-| <a id="u-e4442e30c4"></a>L124 | 语句 | `fs.writeFileSync(path.join(web, 'favicon.svg'))` | 写出带切角底板的 `favicon.svg`。 | → [`svg`](#u-79dc735436) |
-| <a id="u-cd6c2903de"></a>L125 | 语句 | `fs.writeFileSync(path.join(web, 'emblem.svg'))` | 写出透明底的 `emblem.svg`。 | → [`svg`](#u-79dc735436) |
-| <a id="u-2b29d8b7eb"></a>L126 | 语句 | `for (… of Object.entries(androidFiles()))` | 写出安卓的四个矢量文件。 | → [`androidFiles`](#u-ca2c453d40) |
-| <a id="u-40664cb06f"></a>L128 | const | `profile` | 浏览器用的临时用户目录。 |  |
-| <a id="u-e3ddcb2ba0"></a>L129 | const | `page` | 无头浏览器打开的空白页，用来把 SVG 画成 PNG。 | → [`openPage`](10-deploy-meta.md#u-8c343bad1b) |
-| <a id="u-773aa4f6c6"></a>L130–139 | 语句 | `try` | 画出 `icon-180.png`、`icon-512.png` 和给系统裁形状用的 `icon-mask-512.png`，最后关浏览器、删临时目录。 | → [`svg`](#u-79dc735436) [`paint`](#u-71dcbb3677) |
-| <a id="u-cf6c496758"></a>L140 | 语句 | `console.log('图标已全部重新生成。')` | 提示已经全部生成。 |  |
+| <a id="u-8c3071f683"></a>L19 | const | `here` | 脚本所在的 `design/icon/` 目录，用来找 `texas.webp`、推出仓库根目录。 |  |
+| <a id="u-653b9ecca3"></a>L20 | const | `root` | 仓库根目录，由本文件的位置推出。 |  |
+| <a id="u-9106fb20a2"></a>L21 | const | `web` | 网页素材目录 `public/_v024/minigames/pass`。 |  |
+| <a id="u-0fcfbc2c61"></a>L22 | const | `droid` | 安卓资源目录 `android/res`。 |  |
+| <a id="u-dcdafca87f"></a>L23 | const | `texas` | 抠好底的人像 `texas.webp`，读成 data 网址，直接嵌进 SVG。 |  |
+| <a id="u-7174e65d33"></a>L25 | const | `INK` | 图标里的近黑色：字栏和斜线。 |  |
+| <a id="u-53a11e0f21"></a>L26 | const | `AMBER` | 图标里的琥珀色：右侧的斜面。 |  |
+| <a id="u-78eec96d80"></a>L28 | const | `FULL` 键：`view` `figure` `bar` `word` | 普通图标的构图：画出来的范围 512×512、人物的位置和边长、黑色字栏的上沿、字的基线。 |  |
+| <a id="u-f6a799a7bf"></a>L30 | const | `SAFE` 键：`view` `figure` `bar` `word` | 安卓前景的构图：四周多画一圈，字栏往上提，系统裁成圆形时不会切掉字；画布是可见范围的 1.5 倍。 |  |
+| <a id="u-53664b3b8e"></a>L31 | const | `MASK` 键：`...SAFE` `view` | 网页可裁切图标 `icon-mask-512.png` 的构图：和 `SAFE` 相同，只是外圈窄一些。 |  |
+| <a id="u-bc33f7f96b"></a>L33 | const | `FACE` 键：`view` `figure` | 只有脸、不带字栏的构图，给 `favicon.png` 和 `face.webp` 用。 |  |
+| <a id="u-5808279329"></a>L36–38 | const | `ground` | 图标的底：白到浅灰的渐变，右侧琥珀色斜面，交界一道深色斜线，一直画到画布外面。 |  |
+| <a id="u-5921907c14"></a>L40–49 | 函数 | `svg({ view: [x, y, size], figure, bar, word }, layers = 'all')` | 拼出一张 SVG：按构图先画底（`layers` 为 `front` 时不画，给安卓前景用），再放人像；构图里有 `bar` 的，下面压黑色字栏和白色的「缘缘庄」，字形取自 `intro-title.js` 的 `BIG`。 | ← [`jobs`](#u-02ae4134a8) |
+| <a id="u-19f0a61851"></a>L52–59 | const | `back` | 安卓图标底层 `icon_back.xml` 的内容：和 `ground` 一样的浅底、斜面和斜线，写成矢量图。 |  |
+| <a id="u-f19703da17"></a>L62–79 | 函数 | `async paint(source, size, type, mono)` | 在浏览器里运行：把 SVG 画成指定大小和格式的位图，返回 data 网址；`mono` 为真时只留形状，越黑越实，脸和字镂空，给安卓的单色图标用。 |  |
+| <a id="u-02ae4134a8"></a>L81–89 | const | `jobs` | 要出的七张位图：保存位置、SVG、边长，最后一张另带单色标记。 | → [`svg`](#u-5921907c14) |
+| <a id="u-ed0e880612"></a>L91 | 语句 | `fs.mkdirSync(path.join(droid, 'drawable-xxxhdpi'))` | 先建好安卓放位图的 `drawable-xxxhdpi` 目录。 |  |
+| <a id="u-de7c99ee1a"></a>L92 | 语句 | `fs.writeFileSync(path.join(droid, 'drawable/icon_back.xm…)` | 写出安卓图标的底层 `icon_back.xml`。 |  |
+| <a id="u-3a8885e67c"></a>L93 | const | `profile` | 浏览器用的临时用户目录。 |  |
+| <a id="u-5e06426398"></a>L94 | const | `page` | 无头浏览器打开的空白页，用来把 SVG 画成 PNG。 | → [`openPage`](10-deploy-meta.md#u-8c343bad1b) |
+| <a id="u-12113e45e8"></a>L95–104 | 语句 | `try` | 逐张画出 `jobs` 里的位图并存盘，最后关浏览器、删临时目录。 |  |
+| <a id="u-210d201799"></a>L105 | 语句 | `console.log('图标已全部重新生成。')` | 提示已经全部生成。 |  |
 
 ### `design/icon/make-title.py` <a id="f-228b098c1a"></a>
 

@@ -1,4 +1,6 @@
-// 在线更新：安卓 APP 的新版安装包，以及长时间没刷新的旧页面
+// 在线更新：安卓 APP 的新版安装包，以及长时间没刷新的旧页面。提示的样子在 update.css。
+import { CAST, artOf } from './intro-scene.js?v=20261229-84';
+
 const CHECK_GAP = 5 * 60000;
 const LATER_MS = 24 * 3600000;
 const LATER_KEY = 'ark-update-later';
@@ -63,33 +65,44 @@ export function createUpdater({ esc, showToast, openModal, closeModal, canPrompt
     return html.includes('app.js') && !html.includes(script);
   }
 
-  function prompt({ id, title, body, action, onConfirm }) {
-    openModal(title, `${body}
-      <div class="modal-actions">
-        <button class="btn" type="button" data-update="later">稍后</button>
-        <button class="btn primary" type="button" data-update="now">${action}</button>
-      </div>`);
+  /** 上面是一位干员和版本号，下面是说明和按钮。没有 action 就只给一个“知道了”。 */
+  function prompt({ id, title, kicker, hero, plain = false, body, action, onConfirm }) {
+    const actor = CAST[Math.floor(Math.random() * CAST.length)];
+    openModal(title, `<div class="up">
+      <div class="up-hero" aria-hidden="true">
+        <div class="up-actor" style="--actor:url('${artOf(actor.id).figure}')"></div>
+        <div class="up-text"><span class="up-kicker">${kicker}</span><b class="up-version${plain ? ' word' : ''}">${hero}</b></div>
+      </div>
+      <div class="up-body">${body}
+        <div class="up-actions">
+          ${action ? '<button class="in-guest" type="button" data-update="later">稍后</button>' : ''}
+          <button class="in-go" type="button" data-update="${action ? 'now' : 'later'}">${action || '知道了'}</button>
+        </div>
+      </div>
+    </div>`);
     const root = document.querySelector('#modalBody');
     root.querySelector('[data-update="later"]').addEventListener('click', () => {
       snooze(id);
       closeModal();
     });
-    root.querySelector('[data-update="now"]').addEventListener('click', (event) => onConfirm(event.currentTarget));
+    root.querySelector('[data-update="now"]')?.addEventListener('click', (event) => onConfirm(event.currentTarget));
   }
 
   function promptApp() {
+    const common = { id: `app-${release.version_code}`, title: `发现新版本 ${release.version_name}`, kicker: 'NEW VERSION', hero: esc(release.version_name) };
     if (!shell.update) {
-      openModal(`发现新版本 ${release.version_name}`, `<p class="modal-note">当前 APP 还不支持在线更新。请用手机浏览器打开 ${esc(location.host)}，在登录页下载新版安装，存档不受影响。</p>`);
+      prompt({ ...common, body: `<h4>发现新版本</h4><p class="up-fine">当前 APP 还不支持在线更新。请用手机浏览器打开 ${esc(location.host)}，在登录页下载新版安装，存档不受影响。</p>` });
       return;
     }
+    const notes = release.notes.split(/\n+/).map((line) => line.trim()).filter(Boolean);
     prompt({
-      id: `app-${release.version_code}`,
-      title: `发现新版本 ${release.version_name}`,
-      body: `<p class="modal-note update-notes">${esc(release.notes)}</p>
-        <p class="modal-note">约 ${Math.max(1, Math.round(release.size / 1024))} KB。安装时 APP 会关闭，完成后重新打开即可，存档不受影响。</p>`,
+      ...common,
+      body: `<h4>更新内容</h4><ul class="up-notes">${notes.map((line) => `<li>${esc(line)}</li>`).join('')}</ul>
+        <p class="up-fine">安装包 ${Math.max(1, Math.round(release.size / 1024))} KB，装完重新打开就好，存档不受影响。</p>`,
       action: '立即更新',
       onConfirm(button) {
         button.disabled = true;
+        button.classList.add('working');
         button.textContent = '正在下载';
         shell.update();
       },
@@ -100,8 +113,11 @@ export function createUpdater({ esc, showToast, openModal, closeModal, canPrompt
     prompt({
       id: 'page',
       title: '页面有更新',
-      body: '<p class="modal-note">刷新后就能用上新版本，存档不受影响。</p>',
-      action: '刷新',
+      kicker: 'UPDATE READY',
+      hero: '新内容<br>已上线',
+      plain: true,
+      body: '<h4>页面有更新</h4><p class="up-fine">刷新一下就能用上，几秒钟的事，存档不受影响。</p>',
+      action: '马上刷新',
       onConfirm: () => location.reload(),
     });
   }
@@ -127,6 +143,7 @@ export function createUpdater({ esc, showToast, openModal, closeModal, canPrompt
     const button = document.querySelector('[data-update="now"]');
     if (!button || !button.disabled) return;
     button.disabled = status === 'installing';
+    button.classList.remove('working');
     button.textContent = status === 'installing' ? '等待安装' : '重新下载';
   };
 

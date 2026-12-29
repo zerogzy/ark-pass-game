@@ -1,6 +1,6 @@
 // 仓库界面：按星级分类、筛选、排序，同款叠成一摞，重复的留下磨损最低的、其余回收。算法在 warehouse-list.js。
-import { DEFAULTS, GROUPS, SORTS, countGroups, filterShelf, priceOf, readShelf, sortStacks, spareOf, stackShelf } from './warehouse-list.js?v=20261229-83';
-import { wearGrade } from './pass-traits.js?v=20261229-83';
+import { DEFAULTS, GROUPS, SORTS, countGroups, filterShelf, priceOf, readShelf, sortStacks, spareOf, stackShelf } from './warehouse-list.js?v=20261229-84';
+import { wearGrade } from './pass-traits.js?v=20261229-84';
 
 const $ = (selector) => document.querySelector(selector);
 const MEMORY = 'ark-warehouse';

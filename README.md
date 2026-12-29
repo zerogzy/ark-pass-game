@@ -159,7 +159,7 @@ npm run dev
 - 加好友要对方同意。好友之间可以串门，摘走对方少量成熟作物，对方下一茬按同样比例增产。
 - 旧版农庄的存档和互相关注会自动换成新的，不用手动处理。
 
-作物、动物、鱼、菜谱和各项数值在 `data/farm-catalog.json`，规则在 `app/farm-engine/`。网页端 `pass/farm/js/` 里有一份同样的引擎和数值，`pass/farm/css/light.css` 是照着其他样式生成的浅色主题，都不要手改。改了数值、引擎或农庄样式后运行：
+作物、动物、鱼、菜谱和各项数值在 `data/farm-catalog.json`，规则在 `app/farm-engine/`。网页端 `pass/farm/js/` 里有一份同样的引擎和数值，不要手改。改了数值或引擎后运行：
 
 ```bash
 node tools/sync-farm.mjs && npm test

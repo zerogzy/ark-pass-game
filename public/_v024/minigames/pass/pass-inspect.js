@@ -1,8 +1,9 @@
 // 检视用的舞台：拖动旋转、点一下翻面、双指或滚轮放大。背景光在 pass-glow.js。
-import { Stage, clamp, makePass } from './pass-model.js?v=20261229-83';
-import { LOW, ROOM } from './pass-traits.js?v=20261229-83';
-import { makeGlow } from './pass-glow.js?v=20261229-83';
-import { foley } from './foley.js?v=20261229-83';
+import { Stage, clamp, makePass } from './pass-model.js?v=20261229-84';
+import { LOW, ROOM } from './pass-traits.js?v=20261229-84';
+import { makeGlow } from './pass-glow.js?v=20261229-84';
+import { borrow } from './pass-pool.js?v=20261229-84';
+import { foley } from './foley.js?v=20261229-84';
 
 const ZOOM_MAX = 3.4;
 const FRAME = 1000 / 31;
@@ -15,7 +16,7 @@ const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 class Inspect extends Stage {
   constructor(stage, art, { color, onZoom, onReady, lost }) {
-    super(stage, lost);
+    super(stage, lost, borrow());
     this.art = art;
     this.onZoom = onZoom;
     this.pointers = new Map();
@@ -40,14 +41,19 @@ class Inspect extends Stage {
     this.enter(onReady);
   }
 
-  /** 准备好了才露面：先正对着，和垫在下面的卡面图重合，再左右晃一下。 */
+  /** 准备好了才露面：先正对着，和垫在下面的卡面图重合，再左右晃一下。卡背晃完再备，不耽误露面。 */
   async enter(onReady) {
+    const { back } = this.pass.userData;
+    back.visible = false;
     if (!await this.prime()) return;
     onReady?.();
     foley.play('slide');
-    this.animate(1300, (t) => {
+    await this.animate(1300, (t) => {
       this.angle = 0.62 * Math.sin(t * 2 * Math.PI) * (1 - t);
     });
+    // 等不及已经翻过去的，draw() 里就让它露面了。
+    if (this.disposed || back.visible) return;
+    if (await this.upload([back])) back.visible = true;
   }
 
   // ---------- 动作 ----------
@@ -193,6 +199,7 @@ class Inspect extends Stage {
     // 放大平移时跟着偏一点角度，划痕才会随位置闪动。
     pass.rotation.set(this.pitch + this.y * 0.07 + 0.03 * Math.sin(now / 2300) * Boolean(this.swing), this.angle + this.swing * beat - this.x * 0.16, 0, 'YXZ');
     pass.position.set(this.x, this.y + LOW, 0);
+    if (Math.cos(pass.rotation.y) < 0.2) pass.userData.back.visible = true;
     const time = now / 1000;
     this.glow?.tick(time);
     for (const face of pass.userData.faces) face.uniforms.time.value = time;
@@ -232,5 +239,5 @@ class Inspect extends Stage {
   }
 }
 
-/** 摆出一张通行证。art 来自 passArt()；准备好了调用 onReady()，onZoom(on) 在放大和还原时调用，画面丢失时调用 lost()。 */
+/** 摆出一张通行证。art 来自 pass-press.js 的 passArt()；准备好了调用 onReady()，onZoom(on) 在放大和还原时调用，画面丢失时调用 lost()。 */
 export const createInspect = (stage, art, on) => new Inspect(stage, art, on);

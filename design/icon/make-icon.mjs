@@ -1,137 +1,102 @@
 #!/usr/bin/env node
 /**
- * 图标只有这一份定义：改了形状或颜色就在仓库根目录运行 node design/icon/make-icon.mjs，网页和安卓要的格式全部重新生成。
- * 画的是一张带翼的通行证：中间是有挂绳孔、尖底的卡，卡心是一块琥珀色晶体（缘元），两侧各三片硬切的翼刃。全部自己画，不含官方标志。
+ * 图标只有这一份定义：改了构图或颜色就在仓库根目录运行 node design/icon/make-icon.mjs，网页和安卓要的格式全部重新生成。
+ * 画的是德克萨斯的面部特写，浅底加一道琥珀色斜带，下面压一条黑色字栏；人物来自 texas.webp（由 make-face.py 做）。
  *
  * 输出：
- *   网页 public/_v024/minigames/pass/ 的 favicon.svg（切角底板）、emblem.svg（只有徽记，透明底）、
- *     icon-180.png、icon-512.png（铺满）、icon-mask-512.png（留出系统裁切的边）
- *   安卓 android/res/drawable/ 的 icon_back.xml、icon_card.xml、icon_mono.xml、splash_icon.xml
- * PNG 用本机的 Edge 或 Chrome 画，需要 Node 22 以上。
+ *   网页 public/_v024/minigames/pass/ 的 icon-180.png、icon-512.png、icon-mask-512.png（留出系统裁切的边），
+ *     以及不带字栏、小尺寸也看得清的 face.webp 和 favicon.png
+ *   安卓 android/res/ 的 drawable/icon_back.xml、drawable-xxxhdpi/icon_front.webp、icon_mono.webp（安卓 13 起跟随壁纸配色）
+ * 位图用本机的 Edge 或 Chrome 画，需要 Node 22 以上。
  */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openPage } from '../../tools/browser.mjs';
+import { BIG } from '../../public/_v024/minigames/pass/intro-title.js';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '../..');
 const web = path.join(root, 'public/_v024/minigames/pass');
-const droid = path.join(root, 'android/res/drawable');
+const droid = path.join(root, 'android/res');
+const texas = `data:image/webp;base64,${fs.readFileSync(path.join(here, 'texas.webp')).toString('base64')}`;
 
-/** 画布 512×512。翼刃和卡框左亮右暗，像光从左上照过来；每片翼刃再分成上下两个切面。 */
-const COLOR = {
-  back: '#12161c', side: '#1a2028', line: '#ffffff', hole: '#0c0f13',
-  left: ['#ffffff', '#c4cdd7'], right: ['#a3aebb', '#667280'],
-  gem: ['#fff3c4', '#ffc21a', '#ffab00', '#c96f00'],
-};
-const CENTER = [256, 267];
-/** 每片翼刃：尖、根部上角、根部下角、下缘的缺口。只写左边，右边镜像。 */
-const BLADES = [
-  [[44, 86], [178, 168], [178, 240], [106, 196]],
-  [[78, 206], [178, 262], [178, 322], [126, 284]],
-  [[112, 318], [178, 344], [178, 392], [146, 364]],
-];
-const GEM = { x: 256, y: 268, wide: 36, tall: 112 };
-const SLOT = [[228, 92], [284, 92], [284, 105], [228, 105]];
+const INK = '#14171c';
+const AMBER = '#ffb400';
+/** 画布以 512×512 为准，view 是实际画出来的范围。figure 是人物的位置和边长，bar 是黑色字栏的上沿，word 是字的基线。 */
+const FULL = { view: [0, 0, 512], figure: [-38, -96, 664], bar: 404, word: 489 };
+/** 系统会裁成圆形或圆角，四周多画一圈，字栏往上提，免得字被切掉。安卓的图标画布正好是可见范围的 1.5 倍。 */
+const SAFE = { view: [-128, -128, 768], figure: [-18, -86, 604], bar: 370, word: 454 };
+const MASK = { ...SAFE, view: [-64, -64, 640] };
+/** 不带字栏的脸部特写，给顶栏、标签页和默认头像。 */
+const FACE = { view: [0, 0, 512], figure: [-142, -226, 900] };
 
-/** 卡的外形：上面两角切掉，下面收成尖。 */
-const cardOf = (left, right, top, bottom, cut, tip) => [
-  [left + cut, top], [right - cut, top], [right, top + cut], [right, bottom - tip],
-  [256, bottom], [left, bottom - tip], [left, top + cut],
-];
-const OUTER = cardOf(192, 320, 76, 458, 24, 64);
-const INNER = cardOf(210, 302, 122, 433, 16, 46);
-const mirror = (points) => points.map(([x, y]) => [512 - x, y]);
+/** 浅底和琥珀色斜带，一直画到画布外面。 */
+const ground = `<linearGradient id="paper" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d0d8"/></linearGradient>
+  <path d="M-128-128H640V640H-128Z" fill="url(#paper)"/>
+  <path d="M354-128H640V640H135Z" fill="${AMBER}"/><path d="M322-128H338L119 640H103Z" fill="${INK}"/>`;
 
-function emblem() {
-  const shapes = [];
-  const add = (fill, ...points) => shapes.push({ fill, points });
-  for (const [tip, high, low, notch] of BLADES) {
-    const middle = [high[0], (high[1] + low[1]) / 2];
-    for (const [flip, tone] of [[(points) => points, COLOR.left], [mirror, COLOR.right]]) {
-      add(tone[0], ...flip([tip, high, middle]));
-      add(tone[1], ...flip([tip, middle, low, notch]));
-    }
+function svg({ view: [x, y, size], figure, bar, word }, layers = 'all') {
+  const parts = layers === 'front' ? [] : [ground];
+  parts.push(`<image href="${texas}" x="${figure[0]}" y="${figure[1]}" width="${figure[2]}" height="${figure[2]}"/>`);
+  if (bar) {
+    const scale = 0.083;
+    const left = 256 - BIG.wide * scale / 2;
+    parts.push(`<path d="M-128 ${bar}H640V640H-128Z" fill="${INK}"/><path transform="translate(${left} ${word}) scale(${scale})" fill="#fff" d="${BIG.path}"/>`);
   }
-  add(COLOR.left[0], ...OUTER);
-  add(COLOR.right[0], [256, 76], [296, 76], [320, 100], [320, 394], [256, 458]);
-  add(COLOR.hole, ...INNER);
-  add(COLOR.hole, ...SLOT);
-  const { x, y, wide, tall } = GEM;
-  const [top, bottom, fold] = [[x, y - tall], [x, y + tall], [x, y - 14]];
-  const [west, east] = [[x - wide, y - 26], [x + wide, y - 26]];
-  [[top, fold, west], [top, east, fold], [west, fold, bottom], [east, bottom, fold]].forEach((points, index) => add(COLOR.gem[index], ...points));
-  return shapes;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${size} ${size}">${parts.join('')}</svg>`;
 }
 
-const text = (points) => points.map(([x, y]) => `${+x.toFixed(2)},${+y.toFixed(2)}`).join(' ');
-const polygons = (shapes) => shapes.map(({ fill, points }) => `<polygon points="${text(points)}" fill="${fill}"/>`).join('\n  ');
-/** 底板上的准星：断开的圆环和四边的短线。 */
-const RING = '<circle cx="256" cy="262" r="206" stroke-dasharray="250 60 420 40 300 224"/><path d="M0 262H34M478 262H512M256 0V30M256 482V512"/>';
-const deco = `<g fill="none" stroke="${COLOR.line}" stroke-opacity=".2" stroke-width="3">${RING}</g>`;
-/** 切角底板，左上和右下各切掉一块。 */
-const TILE = [[84, 0], [512, 0], [512, 428], [428, 512], [0, 512], [0, 84]];
-
-function svg({ plate = 'full', scale = 1 } = {}) {
-  const clip = plate === 'tile' ? `<clipPath id="tile"><polygon points="${text(TILE)}"/></clipPath>` : '';
-  const board = `<rect width="512" height="512" fill="${COLOR.back}"/><path d="M256 0H512V512H256Z" fill="${COLOR.side}"/>${deco}`;
-  const back = plate === 'none' ? '' : `<g${clip ? ' clip-path="url(#tile)"' : ''}>${board}</g>`;
-  const place = scale === 1 ? '' : ` transform="translate(256 256) scale(${scale}) translate(${-CENTER[0]} ${-CENTER[1]})"`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${clip}\n  ${back}\n  <g${place}>${polygons(emblem())}</g>\n</svg>\n`;
-}
-
-/** 安卓图标画布 108×108，系统最多裁到中间直径 72 的圆，翼尖要留在里面。 */
-const DROID = 0.128;
-const seat = ([x, y]) => [54 + (x - CENTER[0]) * DROID, 54 + (y - CENTER[1]) * DROID];
-const trace = (points) => `M${points.map((point) => seat(point).map((n) => +n.toFixed(2)).join(',')).join('L')}Z`;
-const vector = (note, body) => `<?xml version="1.0" encoding="utf-8"?>
-<!-- ${note}。由 design/icon/make-icon.mjs 生成，不要手改 -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-${body}
+/** 安卓图标的底层：和 ground 一样的浅底和斜带，画布 108 对应 768。 */
+const back = `<?xml version="1.0" encoding="utf-8"?>
+<!-- 图标底板：浅底和琥珀色斜带。由 design/icon/make-icon.mjs 生成，不要手改 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="768" android:viewportHeight="768">
+    <path android:fillColor="#E6EAEE" android:pathData="M0,0H768V768H0Z" />
+    <path android:fillColor="${AMBER.toUpperCase()}" android:pathData="M482,0H768V768H263Z" />
+    <path android:fillColor="${INK.toUpperCase()}" android:pathData="M450,0H466L247,768H231Z" />
 </vector>
 `;
-const inked = (fill, data, more = '') => `    <path android:fillColor="${fill.toUpperCase()}"${more} android:pathData="${data}" />`;
-const card = () => emblem().map(({ fill, points }) => inked(fill, trace(points))).join('\n');
 
-function androidFiles() {
-  const board = [inked(COLOR.back, 'M0,0H108V108H0Z'), inked(COLOR.side, 'M54,0H108V108H54Z')];
-  board.push('    <path android:strokeColor="#33FFFFFF" android:strokeWidth="0.5" android:pathData="M54,22a32,32 0 0 1 32,32M54,86a32,32 0 0 1 -32,-32M0,54H20M88,54H108M54,0V16M54,92V108" />');
-  // 单色图标：翼刃、卡框和晶体是实的，卡面和挂绳孔镂空。
-  const whole = [...BLADES.flatMap(([tip, high, low, notch]) => [[tip, high, low, notch], mirror([tip, high, low, notch])]), OUTER, INNER, SLOT];
-  const { x, y, wide, tall } = GEM;
-  whole.push([[x, y - tall], [x + wide, y - 26], [x, y + tall], [x - wide, y - 26]]);
-  // 启动图是一块切角底板加徽记，浅色和深色的启动背景上都看得清。
-  const tile = 'M23,14H94V85L85,94H14V23Z';
-  return {
-    'icon_back.xml': vector('图标底板', board.join('\n')),
-    'icon_card.xml': vector('图标主体：带翼的通行证', card()),
-    'icon_mono.xml': vector('单色图标，安卓 13 起跟随壁纸配色', inked('#ffffff', whole.map(trace).join(''), ' android:fillType="evenOdd"')),
-    'splash_icon.xml': vector('启动图：切角底板加徽记', `${inked(COLOR.back, tile)}\n${card()}`),
-  };
+/** 在页面里把 SVG 画成位图。mono 为真时只留形状：越黑越实，脸和字是镂空的。 */
+async function paint(source, size, type, mono) {
+  const image = new Image(size, size);
+  image.src = `data:image/svg+xml,${encodeURIComponent(source.replace('<svg ', `<svg width="${size}" height="${size}" `))}`;
+  await image.decode();
+  const canvas = Object.assign(document.createElement('canvas'), { width: size, height: size });
+  const pen = canvas.getContext('2d');
+  pen.drawImage(image, 0, 0, size, size);
+  if (mono) {
+    const shot = pen.getImageData(0, 0, size, size);
+    for (let at = 0; at < shot.data.length; at += 4) {
+      const [r, g, b, a] = shot.data.subarray(at, at + 4);
+      const light = (r * 0.3 + g * 0.59 + b * 0.11) / 255;
+      shot.data.set([255, 255, 255, a * Math.min(1, Math.max(0, (0.52 - light) / 0.12))], at);
+    }
+    pen.putImageData(shot, 0, 0);
+  }
+  return canvas.toDataURL(type, 0.92);
 }
 
-/** 把一张 SVG 画成 PNG。 */
-const paint = (source, size) => `(async () => {
-  const image = new Image(${size}, ${size});
-  image.src = 'data:image/svg+xml,' + encodeURIComponent(${JSON.stringify(source.replace('<svg ', `<svg width="${size}" height="${size}" `))});
-  await image.decode();
-  const canvas = Object.assign(document.createElement('canvas'), { width: ${size}, height: ${size} });
-  canvas.getContext('2d').drawImage(image, 0, 0, ${size}, ${size});
-  return canvas.toDataURL('image/png');
-})()`;
+const jobs = [
+  [path.join(web, 'icon-180.png'), svg(FULL), 180],
+  [path.join(web, 'icon-512.png'), svg(FULL), 512],
+  [path.join(web, 'icon-mask-512.png'), svg(MASK), 512],
+  [path.join(web, 'favicon.png'), svg(FACE), 64],
+  [path.join(web, 'face.webp'), svg(FACE), 240],
+  [path.join(droid, 'drawable-xxxhdpi/icon_front.webp'), svg(SAFE, 'front'), 432],
+  [path.join(droid, 'drawable-xxxhdpi/icon_mono.webp'), svg(SAFE, 'front'), 432, true],
+];
 
-fs.writeFileSync(path.join(web, 'favicon.svg'), svg({ plate: 'tile' }));
-fs.writeFileSync(path.join(web, 'emblem.svg'), svg({ plate: 'none' }));
-for (const [name, body] of Object.entries(androidFiles())) fs.writeFileSync(path.join(droid, name), body);
-
+fs.mkdirSync(path.join(droid, 'drawable-xxxhdpi'), { recursive: true });
+fs.writeFileSync(path.join(droid, 'drawable/icon_back.xml'), back);
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'ark-icon-'));
 const page = await openPage('about:blank', profile);
 try {
-  const jobs = { 'icon-180.png': [svg({ scale: 0.92 }), 180], 'icon-512.png': [svg(), 512], 'icon-mask-512.png': [svg({ scale: 0.74 }), 512] };
-  for (const [name, [source, size]] of Object.entries(jobs)) {
-    const url = await page.evaluate(paint(source, size));
-    fs.writeFileSync(path.join(web, name), Buffer.from(url.split(',')[1], 'base64'));
+  for (const [file, source, size, mono = false] of jobs) {
+    const type = file.endsWith('.png') ? 'image/png' : 'image/webp';
+    const url = await page.evaluate(`(${paint})(${JSON.stringify(source)}, ${size}, '${type}', ${mono})`);
+    fs.writeFileSync(file, Buffer.from(url.split(',')[1], 'base64'));
   }
 } finally {
   await page.close();

@@ -4,13 +4,19 @@
  * 用的是开盒时那张立体通行证（pass-model.js）。拖动旋转，点一下翻面，双指或滚轮放大；
  * 放大后拖动是平移，用来看磨损。没有 WebGL2 时换成平面版，仍能翻面和看到划痕。
  */
-import { FINISHES, PRISM_TINTS, WEAR_GRADES, colorOf, finishOf, flatMarks, seatOf, seedOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-83';
-import { coverSystemBars } from './motion.js?v=20261229-83';
-import { openShare } from './share-card.js?v=20261229-83';
+import { FINISHES, PRISM_TINTS, WEAR_GRADES, colorOf, finishOf, flatMarks, seatOf, seedOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-84';
+import { coverSystemBars } from './motion.js?v=20261229-84';
+import { openShare } from './share-card.js?v=20261229-84';
 
-const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261229-83'), import('./pass-art.js?v=20261229-83')]);
-// 空闲时先把模型代码取回来，点开第一张卡就不用等。
-(window.requestIdleCallback || ((run) => setTimeout(run, 1500)))(() => loadStage().catch(() => {}), { timeout: 6000 });
+const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261229-84'), import('./pass-press.js?v=20261229-84')]);
+
+/** 进了页面、画面稳下来以后调用：趁空闲把模型代码、后台线程和着色器都备好，点开第一张卡就不用等。 */
+export function warmViewer() {
+  loadStage().then(([, { openPress }]) => {
+    openPress();
+    return import('./pass-pool.js?v=20261229-84');
+  }).then(({ warmPool }) => warmPool()).catch(() => {});
+}
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const svg = (path) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 const ICON = {
@@ -26,14 +32,76 @@ export const passSeed = (key, serial) => seedOf(`${key}#${Number(serial) || 0}`)
 
 let active = null;
 
+/** 一张卡在检视里的样子：抽到时的分档、款式、磨损和伤痕，以及 passArt() 要的那份说明 spec。 */
+function looksOf(card, item) {
+  const held = item && (item.instance_id != null || item.serial_number != null) ? item : null;
+  const rarity = held?.rarity || card.rarity || 'common'; // 干员的分档会调整，已经抽到的卡保持当时的样子
+  const wear = held ? Number(held.wear_float) || 0 : 0;
+  const seed = passSeed(card.key, held?.serial_number);
+  const tone = toneOf({ ...card, rarity });
+  const style = finishOf(tone, held, seed);
+  const spec = {
+    rarity,
+    stars: card.stars,
+    prism: card.prism,
+    finish: style,
+    name: card.name || '',
+    title: card.title,
+    sub: held ? `No.${pad(held.serial_number, 4)}` : '',
+    image: card.face || card.art,
+    serial: held?.serial_number,
+    fallback: `./media/cards/${card.id}.jpg`,
+    cutout: card.art,
+    pair: card.pair,
+    wear,
+    seed,
+  };
+  return { held, rarity, wear, tone, style, spec };
+}
+
+/** 按下去就先备着的那张卡。 */
+let early = null;
+
+/** 备一张卡的贴图；和刚才按下时备的是同一张就直接接着用。 */
+async function artFor(spec) {
+  const name = JSON.stringify(spec);
+  const ready = early;
+  early = null;
+  if (ready?.name === name) return ready.art;
+  const [, { passArt }] = await loadStage();
+  return passArt(spec);
+}
+
+/**
+ * 手指按在卡上、还没松开就开始备卡，点击算数的时候已经做了一截。find(按到的元素) 返回 { card, item }，按的不是卡返回空。
+ * 按下就滑走的是在翻列表，不备。
+ */
+export function readyOnPress(find) {
+  let timer = 0;
+  const cancel = () => clearTimeout(timer);
+  document.addEventListener('pointerdown', (event) => {
+    cancel();
+    const hit = event.isPrimary && !active && find(event.target);
+    if (!hit?.card) return;
+    timer = setTimeout(async () => {
+      const [, { passArt }] = await loadStage();
+      const { spec } = looksOf(hit.card, hit.item);
+      const name = JSON.stringify(spec);
+      if (early?.name === name || active) return;
+      early = { name, art: passArt(spec) };
+    }, 30);
+  }, { passive: true, capture: true });
+  for (const type of ['pointercancel', 'scroll']) document.addEventListener(type, cancel, { passive: true, capture: true });
+}
+
 /** 平面版：两张图叠在一起翻面，盖一层划痕。 */
-function flatStage(stage, art) {
+function flatStage(stage, art, [front, rear]) {
   const board = document.createElement('div');
   board.className = 'cv-flat';
-  board.style.filter = `sepia(${(art.wear * 0.4).toFixed(2)}) saturate(${(1 - art.wear * 0.35).toFixed(2)})`;
-  const front = art.flat();
-  for (const [index, canvas] of [front, art.flatRear()].entries()) {
+  for (const [index, canvas] of [front, rear].entries()) {
     const side = document.createElement('div');
+    // 褪色要加在每一面上：加在整块上浏览器会把两面压成一层，翻过去看到的还是正面。
+    side.style.filter = `sepia(${(art.wear * 0.4).toFixed(2)}) saturate(${(1 - art.wear * 0.35).toFixed(2)})`;
     side.append(canvas, flatMarks(art.seed + index * 977, art.wear));
     board.append(side);
   }
@@ -79,15 +147,9 @@ function wearBlock(item) {
 export function openCardViewer({ card, item = null, context = {}, onClose = null } = {}) {
   if (!card) return null;
   active?.close(false);
-  const held = item && (item.instance_id != null || item.serial_number != null) ? item : null;
+  const { held, rarity, wear, tone, style, spec } = looksOf(card, item);
   const owned = context.owned ?? Boolean(held);
-  const title = card.name || '';
-  const rarity = held?.rarity || card.rarity || 'common'; // 干员的分档会调整，已经抽到的卡保持当时的样子
-  const wear = held ? Number(held.wear_float) || 0 : 0;
-  const image = card.face || card.art;
-  const seed = passSeed(card.key, held?.serial_number);
-  const tone = toneOf({ ...card, rarity });
-  const style = finishOf(tone, held, seed);
+  const { name: title } = spec;
   const finish = FINISHES[tone][style];
   const color = colorOf(card, rarity);
   const stars = starsOf(card);
@@ -105,7 +167,7 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
       <button type="button" data-close aria-label="返回">${ICON.back}</button>
       <button type="button" data-share aria-label="分享">${ICON.share}</button>
     </header>
-    <div class="cv-stage"><span class="cv-word" style="--n:${Math.max(4, spanOf(title))}" aria-hidden="true">${esc(title)}</span><img class="cv-poster" src="${esc(card.thumb || image)}" alt=""></div>
+    <div class="cv-stage"><span class="cv-word" style="--n:${Math.max(4, spanOf(title))}" aria-hidden="true">${esc(title)}</span><div class="cv-poster"><img src="${esc(card.thumb || spec.image)}" alt=""></div></div>
     <p class="cv-hint" aria-hidden="true">拖动旋转 · 点击翻面 · 双指放大</p>
     <div class="cv-tools" role="group" aria-label="检视方式">
       <button type="button" data-tool="flip">${ICON.flip}翻面</button>
@@ -131,12 +193,12 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
   const find = (selector) => root.querySelector(selector);
   const stage = find('.cv-stage');
   const poster = find('.cv-poster');
-  // 垫图用列表里的小图，和立体的是同一套画法，摆在立体通行证要出现的位置。
+  // 垫图用列表里的小图，和立体的是同一套画法，摆在立体通行证要出现的位置；立体的没好之前有光从上面扫过。
   const seat = seatOf(stage.clientWidth, stage.clientHeight);
   for (const key of ['width', 'height', 'top']) poster.style[key] = `${seat[key]}px`;
-  if (image) new Image().src = image; // 立体的要用原画，和模型代码一起取
-  poster.addEventListener('error', () => {
-    poster.src = `./media/cards/${card.id}.jpg`;
+  const cover = poster.firstElementChild;
+  cover.addEventListener('error', () => {
+    cover.src = `./media/cards/${card.id}.jpg`;
   }, { once: true });
   const back = document.activeElement;
 
@@ -214,36 +276,17 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
   active = handle;
   root.focus({ preventScroll: true });
 
-  (async () => {
-    const [{ createInspect }, { passArt }] = await loadStage();
-    const art = await passArt({
-      rarity,
-      stars: card.stars,
-      prism: card.prism,
-      finish: style,
-      name: title,
-      title: card.title,
-      sub: held ? `No.${pad(held.serial_number, 4)}` : '',
-      image,
-      serial: held?.serial_number,
-      fallback: `./media/cards/${card.id}.jpg`,
-      cutout: card.art,
-      pair: card.pair,
-      wear,
-      seed,
-    });
+  /** 摆上立体的通行证；again 表示画面丢过一次，这是重摆。 */
+  async function mount(again = false) {
+    const [[{ createInspect }], art] = await Promise.all([loadStage(), artFor(spec)]);
     if (active !== handle) return;
-    const flat = () => {
-      viewer = flatStage(stage, art);
+    // 平面版要在页面里另做一份：后台线程交回来的是给显卡用的像素。
+    const flat = async () => {
+      const { composeArt, flatFaces } = await import('./pass-art.js?v=20261229-84');
+      const own = await composeArt(spec);
+      if (active !== handle) return;
+      viewer = flatStage(stage, own, flatFaces(own));
       for (const tool of ['light', 'close']) find(`[data-tool="${tool}"]`).disabled = true;
-    };
-    const show = (lost) => {
-      try {
-        viewer = createInspect(stage, art, { color, onZoom: (on) => press('close', on), onReady, lost });
-      } catch (error) {
-        console.warn('3D 检视不可用，改用平面版：', error.message);
-        flat();
-      }
     };
     // 立体的先淡入盖住垫图，再把垫图撤掉。
     const onReady = () => {
@@ -251,12 +294,19 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
       setTimeout(() => poster.remove(), 320);
     };
     // 浏览器中途收走画面时重摆一次，再丢就换平面版。
-    show(() => {
+    const lost = () => {
       viewer = null;
       for (const tool of ['light', 'close']) press(tool, false);
-      setTimeout(() => active === handle && show(flat), 500);
-    });
-  })().catch((error) => {
+      setTimeout(() => active === handle && (again ? flat() : mount(true)), 500);
+    };
+    try {
+      viewer = createInspect(stage, art, { color, onZoom: (on) => press('close', on), onReady, lost });
+    } catch (error) {
+      console.warn('3D 检视不可用，改用平面版：', error.message);
+      await flat();
+    }
+  }
+  mount().catch((error) => {
     // 模型代码没取回来：留着原画，翻面这些按钮先停用。
     console.warn('检视加载失败：', error.message);
     for (const button of root.querySelectorAll('[data-tool]')) button.disabled = true;

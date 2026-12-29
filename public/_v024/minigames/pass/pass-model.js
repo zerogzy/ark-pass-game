@@ -1,8 +1,8 @@
 // 通行证模型：外形、挂带，以及画布舞台 Stage。正反两面的印刷在 pass-print.js。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { labelArt, strapArt } from './pass-back.js?v=20261229-83';
-import { compilePictures, makeTarget, print } from './pass-print.js?v=20261229-83';
+import { labelArt, strapArt } from './pass-back.js?v=20261229-84';
+import { compilePictures, makeTarget, print } from './pass-print.js?v=20261229-84';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -102,7 +102,7 @@ function makeStrap(parent, wear) {
   fold.rotation.z = Math.PI / 2;
 }
 
-/** 按 passArt() 的结果搭出通行证。userData 里 faces 是两面画面的材质，fitting 是挂带。 */
+/** 按 passArt() 的结果搭出通行证。userData 里 faces 是两面画面的材质，back 是卡背，fitting 是挂带。 */
 export function makePass(art) {
   const pass = new THREE.Group();
   const shape = passShape();
@@ -110,10 +110,10 @@ export function makePass(art) {
   const shell = new THREE.Color(0xe3e8ec).lerp(new THREE.Color(0xb9ad93), art.wear * 0.7);
   add(pass, body, new THREE.MeshStandardMaterial({ color: shell, metalness: 0.15, roughness: 0.22 + 0.5 * art.wear }), -0.027);
   const target = makeTarget();
-  const faces = [print(pass, shape, art, target), print(pass, shape, art, target, true)];
+  const [front, back] = [print(pass, shape, art, target), print(pass, shape, art, target, true)];
   const fitting = pivot(pass, 0, 1.68, 0);
   makeStrap(pivot(fitting, 0, -1.68, 0), art.wear);
-  pass.userData = { art, fitting, faces };
+  pass.userData = { art, fitting, back, faces: [front, back].map((face) => face.userData.picture.mesh.material) };
   return pass;
 }
 
@@ -133,6 +133,9 @@ export function release(group) {
 
 // ---------- 舞台 ----------
 
+/** 传贴图时一帧里最多占多久（毫秒）。 */
+const UPLOAD = 6;
+
 /** 等下一帧；页面在后台时没有下一帧，最多等 100 毫秒。 */
 const nextFrame = () => new Promise((resolve) => {
   const timer = setTimeout(resolve, 100);
@@ -142,31 +145,47 @@ const nextFrame = () => new Promise((resolve) => {
   });
 });
 
-/** 画布、镜头、补间和按需绘制，拆盒、待机盒子和检视共用。子类实现 draw(now)，返回真表示还要继续画。 */
+/** 新开一块画布，没有 WebGL2 就报错。 */
+export function newRenderer() {
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' });
+  if (!context) throw new Error('WebGL2 不可用');
+  const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
+  // 每编译一个着色器都去问有没有错，手机上要等很久，只在本机开发时问。
+  renderer.debug.checkShaderErrors = /^(localhost|127\.)/.test(location.hostname);
+  return renderer;
+}
+
+/** 舞台的灯光。灯的数量不同着色器就要重新编译，所以都用这一套。 */
+export function light(scene) {
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9bb0c2, 2.25));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+  sun.position.set(-4, 7, 4);
+  scene.add(sun);
+}
+
+/** 画布、镜头、补间和按需绘制，拆盒、待机盒子和检视共用。子类实现 draw(now)，返回真表示还要继续画。kept 是从 pass-pool.js 借的画布，不给就新开。 */
 export class Stage {
-  constructor(stage, lost) {
+  constructor(stage, lost, kept = null) {
     this.stage = stage;
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(30, 1, 1, 40);
     this.camera.position.z = 10;
-    const canvas = document.createElement('canvas');
-    const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' });
-    if (!context) throw new Error('WebGL2 不可用');
-    this.renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
+    this.kept = kept;
+    this.renderer = kept?.renderer || newRenderer();
+    const canvas = this.renderer.domElement;
     // 画布始终是屏幕的原生分辨率，字才清楚；最费显卡的卡面画面另按 detail 缩小，相当于最多两倍屏。
     this.ratio = Math.max(1.5, devicePixelRatio);
     this.scene.userData.detail = Math.min(1, 2 / this.ratio);
     this.renderer.setPixelRatio(this.ratio);
-    canvas.addEventListener('webglcontextlost', (event) => {
+    this.onLost = (event) => {
       event.preventDefault();
       if (this.disposed) return;
       this.dispose();
       lost();
-    });
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x9bb0c2, 2.25));
-    const sun = new THREE.DirectionalLight(0xffffff, 2.2);
-    sun.position.set(-4, 7, 4);
-    this.scene.add(sun);
+    };
+    canvas.addEventListener('webglcontextlost', this.onLost);
+    light(this.scene);
     stage.append(canvas);
     this.render = this.render.bind(this);
     this.observer = new ResizeObserver(() => this.resize());
@@ -201,7 +220,7 @@ export class Stage {
   }
 
   /**
-   * 着色器在后台编译好，贴图一帧传一张，再空画一遍，之后动起来就不会卡；都好了返回真，期间关掉了返回假。
+   * 着色器在后台编译好，看得见的东西的贴图传完，再空画一遍，之后动起来就不会卡；都好了返回真，期间关掉了返回假。
    * 不支持后台编译的浏览器会在空画时卡一下，那时画面还没露出来。
    */
   async prime() {
@@ -211,25 +230,37 @@ export class Stage {
     const { renderer, scene, camera } = this;
     try {
       await Promise.all([renderer.compileAsync(scene, camera), compilePictures(renderer, scene, camera)]);
-      const textures = new Set();
-      const collect = (value) => value?.isTexture && !value.renderTarget && textures.add(value);
-      scene.traverse(({ material, userData: { picture } }) => {
-        collect(material?.map);
-        for (const { value } of Object.values(material?.uniforms || {})) collect(value);
-        for (const { value } of Object.values(picture?.mesh.material.uniforms || {})) collect(value);
-      });
-      for (const texture of textures) {
-        await nextFrame();
-        if (this.disposed) return false;
-        renderer.initTexture(texture);
-      }
-      await nextFrame();
-      if (this.disposed) return false;
+      const seen = [];
+      scene.traverseVisible((object) => seen.push(object));
+      if (!await this.upload(seen)) return false;
       renderer.render(scene, camera);
       await nextFrame();
     } finally {
       this.paused = false;
     }
+    return !this.disposed;
+  }
+
+  /** 把这些东西的贴图分几帧传给显卡，每帧最多占 UPLOAD 毫秒。期间关掉了返回假。 */
+  async upload(objects) {
+    const textures = new Set();
+    const collect = (value) => value?.isTexture && !value.renderTarget && textures.add(value);
+    for (const { material, userData: { picture } } of objects) {
+      collect(material?.map);
+      for (const { value } of Object.values(material?.uniforms || {})) collect(value);
+      for (const { value } of Object.values(picture?.mesh.material.uniforms || {})) collect(value);
+    }
+    await nextFrame();
+    let since = performance.now();
+    for (const texture of textures) {
+      if (performance.now() - since > UPLOAD) {
+        await nextFrame();
+        since = performance.now();
+      }
+      if (this.disposed) return false;
+      this.renderer.initTexture(texture);
+    }
+    await nextFrame();
     return !this.disposed;
   }
 
@@ -281,6 +312,11 @@ export class Stage {
     this.stage.onpointerdown = this.stage.onpointermove = this.stage.onpointerup = this.stage.onpointercancel = this.stage.onlostpointercapture = null;
     release(this.box);
     release(this.pass);
+    this.renderer.domElement.removeEventListener('webglcontextlost', this.onLost);
+    if (this.kept) {
+      this.kept.back();
+      return;
+    }
     this.renderer.dispose();
     this.renderer.domElement.remove();
   }

@@ -5,10 +5,10 @@
     <string name="allow_install">打开开关，允许安装应用，再返回继续更新</string>
     <string name="update_file" translatable="false">api/app_download</string>
     <string name="share_failed">没能打开分享，请截图</string>
-    <color name="ink">#F4F5F7</color>
+    <color name="ink">#ECEEF0</color>
     <bool name="light">true</bool>
     <style name="App" parent="Base">
-        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:windowBackground">@color/ink</item>
         <item name="android:statusBarColor">@color/ink</item>
         <item name="android:navigationBarColor">@color/ink</item>
         <item name="android:windowLightStatusBar">@bool/light</item>

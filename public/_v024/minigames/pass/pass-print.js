@@ -4,12 +4,11 @@
  * 2. 再把它铺到卡面上，盖上边框线、字、星级和磨损。这一遍始终按屏幕的原生分辨率画，所以字不管什么情况都是清楚的。
  */
 import * as THREE from './vendor/three.module.min.js';
-import { isLens } from './pass-art.js?v=20261229-83';
-import { BASICS } from './pass-effects.js?v=20261229-83';
-import { CARVE, WORDS } from './pass-letters.js?v=20261229-83';
-import { PICTURE_FRAGMENT, PRINT_VERTEX } from './pass-shader.js?v=20261229-83';
-import { marksOf } from './pass-traits.js?v=20261229-83';
-import { bakeWear } from './pass-wear.js?v=20261229-83';
+import { isLens } from './pass-art.js?v=20261229-84';
+import { BASICS } from './pass-effects.js?v=20261229-84';
+import { CARVE, WORDS } from './pass-letters.js?v=20261229-84';
+import { PICTURE_FRAGMENT, PRINT_VERTEX } from './pass-shader.js?v=20261229-84';
+import { bakeWear } from './pass-wear.js?v=20261229-84';
 
 /** 盖在画面上的印刷：边框线、字和星级（卡背是平印的字）、磨损。磨掉的地方露出塑料底，字也跟着没了。 */
 const PRINT_FRAGMENT = `
@@ -76,12 +75,17 @@ ${WORDS}  #endif
   gl_FragColor = vec4(rgb, 1.);
 }`;
 
-/** 印在画布上的图做成贴图。inked 是透明底的（颜色已经乘过浓淡）。 */
-function sheetOf(canvas, inked = false) {
-  if (!canvas) return null;
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.anisotropy = 8;
-  texture.premultiplyAlpha = inked;
+/** 画布或后台线程交来的像素（pass-worker.js，已经翻好、乘好浓淡）做成贴图。inked 是透明底的（颜色已经乘过浓淡）。 */
+function sheetOf(source, inked = false) {
+  if (!source) return null;
+  if (!source.data) {
+    const texture = new THREE.CanvasTexture(source);
+    texture.anisotropy = 8;
+    texture.premultiplyAlpha = inked;
+    return texture;
+  }
+  const texture = new THREE.DataTexture(source.data, source.width, source.height);
+  Object.assign(texture, { anisotropy: 8, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, needsUpdate: true });
   return texture;
 }
 
@@ -162,7 +166,7 @@ function shoot(renderer, camera, detail, face, { scene, mesh, target }) {
 /** 正反两面共用的画面贴图：同一时刻只看得到一面。 */
 export const makeTarget = () => new THREE.WebGLRenderTarget(1, 1, { depthBuffer: false });
 
-/** 把一面印刷贴到通行证外形上；rear 为真时朝背面。返回画面的材质，检视时要改它的 time。 */
+/** 把一面印刷贴到通行证外形上；rear 为真时朝背面。返回这一面，画面在它的 userData.picture 里。 */
 export function print(parent, shape, art, target, rear = false) {
   const { tier, finish, wear, seed } = art;
   const grade = rear && tier < 4 ? Math.max(0, tier - 1) : tier;
@@ -187,7 +191,7 @@ export function print(parent, shape, art, target, rear = false) {
       badged: { value: badge ? 1 : 0 },
       ink: { value: rear ? sheetOf(art.ink, true) : null },
       worn: { value: null },
-      marks: { value: sheetOf(marksOf(seed + (rear ? 977 : 0), wear)) },
+      marks: { value: sheetOf(art.marks[rear ? 1 : 0]) },
     },
     defines: { ...(art.prism ? { PRISM: 1 } : {}), ...(rear ? { REAR: 1 } : {}) },
     vertexShader: PRINT_VERTEX,
@@ -201,7 +205,7 @@ export function print(parent, shape, art, target, rear = false) {
     face.material.uniforms.worn.value ||= bakeWear(renderer, wear, shared.seed.value);
     shoot(renderer, camera, scene.userData.detail || 1, face, picture);
   };
-  return picture.mesh.material;
+  return face;
 }
 
 /** group 里所有的画面着色器在后台编译。它们是画进贴图的，和画到屏幕上的不是同一份，要另外编译。 */

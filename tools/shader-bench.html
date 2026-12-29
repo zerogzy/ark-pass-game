@@ -16,8 +16,8 @@ const MODEL = {
   old: await import('/old/pass-model.js'),
   new: await import('/new/pass-model.js'),
 };
-/** 备贴图的 passArt 现在在 pass-art.js，早先的版本在 pass-model.js。 */
-const passArtOf = async (side) => MODEL[side].passArt || (await import(`/${side}/pass-art.js`)).passArt;
+/** 备贴图的 passArt 现在在 pass-press.js，早先的版本在 pass-art.js，再早在 pass-model.js。 */
+const passArtOf = async (side) => MODEL[side].passArt || (await import(`/${side}/pass-press.js`).catch(() => import(`/${side}/pass-art.js`))).passArt;
 const [WIDTH, HEIGHT] = [900, 1700];
 /** 计时时长宽各放大几倍，让着色器占大头，读数才稳。 */
 const HEAVY = 2;

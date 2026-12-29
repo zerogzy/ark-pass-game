@@ -1,0 +1,211 @@
+/* 各页共用的零件：海报、面板、标签、进度条、格子卡、选择条、行、升级面板。 */
+
+/* ---------- 海报 ---------- */
+
+[data-page="overview"] { --coat: #e5913a; --face: 32%; }
+[data-page="farm"] { --coat: #5fc3a3; --face: 24%; }
+[data-page="ranch"] { --coat: #e3b740; --face: 26%; }
+[data-page="process"] { --coat: #6fa9e6; --face: 18%; }
+[data-page="inn"] { --coat: #e8879c; --face: 28%; }
+[data-page="friends"] { --coat: #a795e6; --face: 46%; }
+
+.poster {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 236px;
+  overflow: hidden;
+  border-radius: 16px;
+  background:
+    radial-gradient(90% 130% at 88% -10%, rgb(255 255 255 / .5), transparent 46%),
+    linear-gradient(112deg, transparent 34%, rgb(255 92 152 / .24) 48%, rgb(255 224 96 / .3) 58%, rgb(92 226 236 / .3) 68%, rgb(126 112 255 / .24) 78%, transparent 92%),
+    var(--coat);
+  color: #17181b;
+}
+/* 右边一块斜切的画框放人物，左边沿着斜边印一条斜纹。--face 是脸在画里的高度 */
+.poster-print,
+.poster-cast { --lean: 64px; position: absolute; top: 0; right: 0; bottom: 56px; width: 470px; clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%); }
+.poster-print { right: 412px; width: 118px; background: repeating-linear-gradient(135deg, #17181b 0 11px, transparent 11px 22px); clip-path: polygon(var(--lean) 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%); }
+.poster-cast { background: linear-gradient(200deg, rgb(255 255 255 / .75), rgb(255 255 255 / .2)); }
+.poster-cast img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--face); -webkit-user-select: none; user-select: none; pointer-events: none; }
+.poster-duty {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 14px 7px;
+  background: #17181b;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: .18em;
+  writing-mode: vertical-rl;
+}
+.poster-copy { position: relative; align-self: center; padding: 0 32px; }
+.poster-tag { display: inline-block; padding: 3px 10px; border: 2px solid #17181b; background: #f3f3ef; font-size: 12px; font-weight: 700; }
+.poster h1 { margin: 10px 0 4px; font: 800 40px/1.15 "Pass Print SC", var(--display); letter-spacing: -.01em; }
+.poster p { font-size: 15px; }
+.poster-foot { position: relative; display: flex; height: 56px; align-items: center; background: #14171c; color: #fff; }
+.poster-foot > span { display: flex; align-items: baseline; gap: 10px; padding: 0 32px; border-left: 1px solid rgb(255 255 255 / .16); white-space: nowrap; }
+.poster-foot > span:first-of-type { border-left: 0; }
+.poster-foot small { color: #aab1bb; font-size: 12px; }
+.poster-foot b { font: 700 19px/1 var(--display); font-variant-numeric: tabular-nums; }
+.poster-xp { position: absolute; top: 0; left: 0; height: 4px; background: var(--foil) 0 / 100vw 100%; }
+
+/* ---------- 面板和小零件 ---------- */
+
+.panel { padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); min-width: 0; }
+.panel-head { display: flex; align-items: center; gap: 10px; min-height: 34px; margin-bottom: 12px; }
+.panel-head h2, .shift h2 { font-size: 18px; font-weight: 700; white-space: nowrap; }
+.panel-meta { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.panel-actions { display: flex; gap: 8px; margin-left: auto; }
+.panel-text { color: var(--muted); }
+
+.tag {
+  display: inline-block;
+  padding: 2px 9px 2px 7px;
+  background: var(--field-bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+}
+.tag.is-ready { background: var(--go); color: #fff; }
+[data-theme="dark"] .tag.is-ready { color: #0c1a13; }
+.tag.is-issue { background: var(--warn); color: #17181b; }
+.tag.is-gold { background: #f3d684; color: #4a3200; }
+.tag.is-blue { background: #a9cdfb; color: #12325c; }
+.tag.is-pink { background: #f7b6cf; color: #5c1434; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tags:empty { display: none; }
+
+.price { display: inline-flex; align-items: center; gap: 4px; font: 700 14px/1 var(--display); font-variant-numeric: tabular-nums; }
+.price .coin-mark { width: 14px; height: 14px; background: radial-gradient(circle, #fff3cf 0 26%, #d9a93c 27% 100%); }
+.btn .price { margin-left: 2px; }
+
+.bar { height: 6px; overflow: hidden; border-radius: 3px; background: var(--line); }
+.bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); transition: width .5s linear; }
+.bar.is-foil { height: 8px; border-radius: 4px; }
+.bar.is-foil i { border-radius: 4px; background: var(--foil); }
+.bar.is-busy { background: var(--foil) 0 0 / 200% 100%; animation: flow 1s linear infinite; }
+@keyframes flow { to { background-position: -200% 0; } }
+
+.empty { display: grid; justify-items: center; gap: 4px; padding: 26px 12px; color: var(--muted); text-align: center; }
+.empty .icon { width: 34px; height: 34px; margin-bottom: 6px; color: var(--faint); }
+.empty b { color: var(--text); font-size: 15px; }
+.empty span { font-size: 13px; }
+
+/* ---------- 种子、幼崽的选择条 ---------- */
+
+.pick-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(118px, 1fr); gap: 10px; overflow-x: auto; margin: 0 -20px -4px; padding: 2px 20px 4px; scrollbar-width: none; }
+.pick-row::-webkit-scrollbar { display: none; }
+.pick { position: relative; display: grid; justify-items: center; gap: 3px; padding: 12px 8px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); white-space: nowrap; }
+.pick:not(:disabled):hover { border-color: var(--btn-border); }
+.pick b { font-size: 14px; }
+.pick small { color: var(--muted); font-size: 12px; }
+.pick .price { margin-top: 4px; }
+.pick.is-on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.pick.is-on::after { content: ""; position: absolute; top: 0; right: 0; border: 9px solid; border-color: var(--accent) var(--accent) transparent transparent; border-top-right-radius: 10px; }
+.pick:disabled > * { opacity: .45; }
+.pick-art, .pick-art img { width: 56px; height: 56px; }
+
+/* ---------- 格子卡 ---------- */
+
+.units { display: grid; grid-template-columns: repeat(auto-fill, minmax(164px, 1fr)); gap: 12px; }
+.units + .units { margin-top: 12px; }
+.unit { display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: 0 0 12px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); }
+.unit > :not(.unit-scene) { margin-inline: 12px; }
+.unit > .btn { width: auto; margin-top: auto; }
+.unit-scene { position: relative; display: grid; place-items: end center; height: 112px; padding-bottom: 8px; background: var(--field-bg); }
+.unit-scene .tag { position: absolute; top: 0; left: 0; }
+.unit-no { position: absolute; right: 10px; bottom: 2px; color: var(--text); font: 900 54px/1 var(--display); letter-spacing: -.04em; opacity: .06; }
+.unit-clear { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 32px; height: 32px; border: 0; background: none; color: var(--faint); }
+.unit-clear:hover { color: var(--danger); }
+.unit-clear .icon { width: 16px; height: 16px; }
+.unit-art { position: relative; width: 84px; height: 84px; }
+.unit-art img { width: 100%; height: 100%; }
+.icon.unit-art { padding: 16px; }
+.unit-art.is-faint { opacity: .28; }
+.unit-copy { display: grid; line-height: 1.35; }
+.unit-copy b { font-size: 15px; }
+.unit-copy span { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.unit-copy small { color: var(--faint); font-size: 12px; white-space: nowrap; }
+.unit-wait { padding: 8px 0; color: var(--faint); font-size: 13px; text-align: center; }
+.unit.is-ready { border-color: var(--go); }
+.unit.is-ready .unit-scene { background: color-mix(in srgb, var(--go) 14%, var(--field-bg)); }
+.unit.is-ready .unit-art { animation: ripe 2.4s ease-in-out infinite; }
+.unit.is-ready .bar i { background: var(--go); }
+@keyframes ripe { 50% { translate: 0 -5px; } }
+/* 出了毛病：顶上一道警示斜纹 */
+.unit.is-issue { border-color: var(--warn); }
+.unit.is-issue .unit-scene { background: repeating-linear-gradient(135deg, var(--warn) 0 8px, #17181b 8px 16px) 0 100% / 100% 6px no-repeat, color-mix(in srgb, var(--warn) 14%, var(--field-bg)); }
+.unit.is-issue .bar i { background: var(--warn); }
+.unit.is-empty { border-style: dashed; background: none; }
+.unit.is-empty .unit-scene { background: none; }
+.unit.is-build { align-items: center; justify-content: center; gap: 5px; min-height: 132px; padding: 12px; border: 1px dashed var(--btn-border); background: none; }
+button.unit.is-build:not(:disabled):hover { background: var(--field-bg); }
+.unit.is-build > .icon { width: 26px; height: 26px; color: var(--muted); }
+.unit.is-build small { color: var(--muted); font-size: 12px; }
+.unit-building { display: flex; align-items: center; gap: 4px; }
+.unit-building .icon { width: 14px; height: 14px; }
+
+/* ---------- 一行一条的列表 ---------- */
+
+.rows > .row + .row { border-top: 1px solid var(--line-soft); }
+.row { display: flex; align-items: center; gap: 12px; padding: 11px 0; }
+.rows > .row:first-child { padding-top: 0; }
+.rows > .row:last-child { padding-bottom: 0; }
+.row-no { width: 20px; color: var(--faint); font: 800 14px/1 var(--display); }
+.row-art { display: grid; flex: 0 0 auto; place-items: center; width: 48px; height: 48px; border-radius: 10px; background: var(--field-bg); }
+.row-art :is(img, svg) { width: 42px; height: 42px; }
+.is-pack svg { display: block; width: 100%; height: 100%; }
+.is-pack text { font-family: "Pass Print SC", var(--display); }
+.row-copy { display: grid; flex: 1 1 auto; gap: 3px; min-width: 0; }
+.row-copy b { font-size: 15px; line-height: 1.3; }
+.row-copy em { margin-left: 6px; color: var(--muted); font: 600 14px/1 var(--display); }
+.row-copy small, .row-actions small { color: var(--muted); font-size: 12px; }
+.row-copy > .price { justify-self: start; }
+.row-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; }
+.row-time { color: var(--muted); font: 600 13px/1 var(--display); white-space: nowrap; }
+.avatar { position: relative; display: grid; flex: 0 0 auto; place-items: center; width: 44px; height: 44px; overflow: hidden; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 800 18px/1 var(--display); }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- 升级面板 ---------- */
+
+.level-cells { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 14px; }
+.level-cells i { height: 10px; background: var(--line); clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.level-cells .is-on { background: var(--accent); }
+.facts { display: flex; margin-bottom: 14px; }
+.facts > div { flex: 1; }
+.facts > div + div { padding-left: 14px; border-left: 1px solid var(--line); }
+.facts dt { color: var(--muted); font-size: 12px; }
+.facts dd { font: 700 20px/1.3 var(--display); font-variant-numeric: tabular-nums; }
+.upgrade-need { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 9px; color: var(--muted); font-size: 12px; }
+.upgrade-need .icon { width: 15px; height: 15px; }
+.upgrade-need.is-short { color: var(--warn-ink); }
+
+@media (max-width: 760px) {
+  .poster { height: 178px; border-radius: 14px; }
+  .poster-copy { padding: 0 18px; }
+  .poster h1 { margin: 8px 0 2px; font-size: 27px; }
+  .poster p { font-size: 13px; }
+  .poster-print, .poster-cast { --lean: 36px; bottom: 44px; width: 176px; }
+  .poster-print { right: 145px; width: 54px; background: repeating-linear-gradient(135deg, #17181b 0 6px, transparent 6px 12px); }
+  .poster-duty { padding: 10px 5px; font-size: 10px; }
+  .poster-foot { height: 44px; }
+  .poster-foot > span { flex: 1 1 auto; justify-content: center; gap: 7px; padding: 0 8px; }
+  .poster-foot b { font-size: 16px; }
+  .panel { padding: 14px 14px 16px; border-radius: 14px; }
+  .panel-head { margin-bottom: 10px; }
+  .panel-head h2, .shift h2 { font-size: 17px; }
+  .pick-row { grid-auto-columns: 104px; gap: 8px; margin: 0 -14px -4px; padding: 2px 14px 4px; }
+  .pick { padding: 9px 6px 10px; }
+  .pick-art, .pick-art img { width: 48px; height: 48px; }
+  .units { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .units + .units { margin-top: 10px; }
+  .unit > :not(.unit-scene) { margin-inline: 10px; }
+  .unit { padding-bottom: 10px; }
+  .unit-scene { height: 98px; padding-bottom: 6px; }
+  .unit-art { width: 74px; height: 74px; }
+}
