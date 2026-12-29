@@ -1,6 +1,6 @@
 # 文件清单
 
-全部 4,695 个文件（提交 `3a236aa668`（main），加上 18 个文件的未提交改动）。
+全部 4,695 个文件（提交 `d676709b96`（main），加上 579 个文件的未提交改动）。
 
 [← 返回索引首页](README.md)
 
@@ -9,15 +9,15 @@
 | 类别 | 文件数 | 字节 | 文本行数 |
 |---|---|---|---|
 | 后端 app/ | 29 | 250,095 | 6,034 |
-| 前端（不含素材） | 112 | 2,391,669 | 21,150 |
-| 前端图片素材 | 4423 | 552,441,553 | 0 |
+| 前端（不含素材） | 112 | 2,399,700 | 21,267 |
+| 前端图片素材 | 4423 | 555,015,684 | 0 |
 | 运行时数据 data/ | 4 | 390,554 | 7,647 |
 | 数据库 sql/ | 5 | 16,319 | 406 |
 | 部署 deploy/ | 3 | 4,422 | 158 |
-| 设计脚本与数据 design/ | 43 | 178,711,423 | 83,230 |
+| 设计脚本与数据 design/ | 43 | 178,715,457 | 83,253 |
 | 设计用图片 | 44 | 69,644,358 | 0 |
 | 仓库根元文件 | 32 | 256,408 | 4,071 |
-| **合计** | **4695** | **804,106,801** | **122,696** |
+| **合计** | **4695** | **806,692,997** | **122,836** |
 
 ## 非图片文件（逐个）
 
@@ -96,11 +96,11 @@
 | [`design/card3d-all/gallery.css`](06-design-code.md#f-f86a247b9a) | css | 70 | 2,398 | 27 | 预览画廊页 `gallery.html` 的全部样式：深色主题变量、页头与筛选控件、自适应列数的卡面缩略图网格（1:2 比例图、hover 上浮描金边）、空状态，以及 `max-width: 700px` 的移动端断点… |
 | [`design/card3d-all/gallery.html`](06-design-code.md#f-e963d66534) | html | 37 | 1,302 | 20 | 「通行证 v6 · 全卡面预览」页面骨架：页头（标题、计数行 `#countLabel`、搜索框 `#search` 与 `#issue`/`#stage`/`#rarity` 三个筛选下拉）加一个空的 `main#g… |
 | [`design/card3d-all/gallery.js`](06-design-code.md#f-c7e09e310e) | js | 64 | 2,715 | 24 | 本地全卡面预览页 `gallery.html` 的脚本（普通 `<script>`，无导出）。从 `window.CARDS` 读取 784 张卡的数据，动态填充期数下拉，按搜索词/期数/阶段/品质筛选后把缩略图链接整… |
-| [`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378) | python | 229 | 11,053 | 34 | 做卡的总入口：自动下载模型并按顺序调用 `make-cutout.py`、`make-depth.py`、`make-people.py`、`make-stars.py`。默认只补缺的素材，`--add` 登记新干员，… |
-| [`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34) | python | 179 | 9,943 | 26 | 离线脚本：精一只有成品卡面，用它求出共用底图（存成 `e1-ground.png`），把人物抠成透明立绘写到 `media/card-art/`，并给精一、精二的卡面做缩略图写到 `media/thumbs/`。人物识… |
+| [`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378) | python | 229 | 11,085 | 34 | 做卡的总入口：自动下载模型并按顺序调用 `make-cutout.py`、`make-depth.py`、`make-people.py`、`make-stars.py`。默认只补缺的素材，`--add` 登记新干员，… |
+| [`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34) | python | 188 | 10,575 | 27 | 离线脚本：精一只有成品卡面，用它求出共用底图（存成 `e1-ground.png`），把人物抠成透明立绘写到 `media/card-art/`，并给精一、精二的卡面做缩略图写到 `media/thumbs/`。人物识… |
 | [`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb) | python | 96 | 4,856 | 19 | 离线脚本：用 Depth Anything V2 Small 给稀有及以上的卡面生成 196×392 的深度图，写到 `media/card-depth/`，文件名与立绘相同，可分几份同时跑；人物保持高度、旁边的背景缓… |
-| [`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357) | python | 121 | 8,599 | 18 | 离线脚本：用 SAM 2.1 按手工指定的点，重新抠 23 名 `make-stars.py` 自动认不准的干员，结果放进临时目录，要在 `make-stars.py` 之前运行。卡面位置和尺寸复用 `make-cut… |
-| [`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f) | python | 342 | 18,722 | 42 | 离线脚本：把精一和精二成品卡面上的品质标换成官方星级的 1–6 颗星，重做缩略图；再给每名 `core` 干员从精二卡面做出红色背景和白色棱彩两种大隐藏，并更新两份 `card-assets.json`。人物识别复用 … |
+| [`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357) | python | 137 | 12,080 | 18 | 离线脚本：用 SAM 2.1 按手工指定的点，重新抠 39 名 `make-stars.py` 自动认不准的干员，结果放进临时目录，要在 `make-stars.py` 之前运行。卡面位置和尺寸复用 `make-cut… |
+| [`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f) | python | 340 | 18,611 | 41 | 离线脚本：把精一和精二成品卡面上的品质标换成官方星级的 1–6 颗星，重做缩略图；再给每名 `core` 干员从精二卡面做出红色背景（人物从头到脚保持原色）和白色棱彩两种大隐藏，并更新两份 `card-assets.j… |
 | [`design/card3d-all/manifest.csv`](07-design-data.md#f-8804eb764f) | csv | 785 | 169,413 | 13 | `manifest.json` 的 CSV 版本，由 `render-cards.mjs` 同时写出：带 UTF-8 BOM，1 行表头加 784 行数据，12 列（`serial,issue,key,id,title… |
 | [`design/card3d-all/manifest.json`](07-design-data.md#f-561339371f) | json | 10,978 | 318,284 | 15 | 784 张导出卡面的映射清单（2 空格缩进的 JSON 数组，每条 12 个字段：编号、期数、卡片 key、英文名、阶段、品质、图片文件名、素材 URL 与类型）。写出它的是 `render-cards.mjs` 的收… |
 | [`design/card3d-all/render-cards-fast.mjs`](06-design-code.md#f-1567f6a653) | js | 73 | 2,896 | 32 | `render-cards.mjs` 的并发「快速」变体：同样用 Playwright 逐期打开 `render.html?issue=N` 并把 `.render-card` 截成 JPEG 写入 `cards/`，… |
@@ -123,9 +123,9 @@
 | [`design/card3d/viewer.css`](06-design-code.md#f-2e05c654fb) | css | 1,021 | 33,463 | 268 | （与 `design/card3d-all/viewer.css` 内容完全相同的副本。）3D 检视原型的全部样式（与 `design/card3d/viewer.css` 内容完全相同，是从那里复制来的 v6 卡面 … |
 | [`package-lock.json`](10-deploy-meta.md#f-fa288d1472) | json | 1,080 | 38,891 | 120 | npm 自动生成的依赖锁文件（`lockfileVersion` 3，1080 行），把 `package.json` 的两个直接依赖连同全部传递依赖锁定到确定版本和完整性哈希，共 85 个包条目，全部来自 `regi… |
 | [`package.json`](10-deploy-meta.md#f-7030d0b2f7) | json | 19 | 380 | 16 | 服务端的 npm 清单：包名 `ark-game-server`、版本 `0.1.0`、`private`、ES Module（`type` 为 `module`）、要求 Node `>=20 <24`。有四个脚本 `… |
-| [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608) | js | 2,326 | 94,311 | 281 | 「缘缘庄通行证」抽卡小游戏的前端主脚本（ES module），由 `public/_v024/minigames/pass/index.html` 末尾的 `<script type="module" src="./a… |
+| [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608) | js | 2,326 | 94,708 | 281 | 「缘缘庄通行证」抽卡小游戏的前端主脚本（ES module），由 `public/_v024/minigames/pass/index.html` 末尾的 `<script type="module" src="./a… |
 | [`public/_v024/minigames/pass/avatar.js`](03-frontend-js.md#f-b0f5c85047) | js | 25 | 868 | 4 | 头像组件：有上传就用图片，否则显示一个字。导出 `avatarElement` 和 `avatarHtml`，被 `app.js`、`profile-edit.js`、`farm.js`、`market.js`、`sh… |
-| [`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401) | js | 981 | 43,301 | 102 | 盒子、挂带、布标和通行证两面的印刷面，全部用 canvas 现画（通行证正面用卡面图）。导出盒子尺寸 `PACK`/`CASE`/`TEAR`、盒色 `coatOf`、各盒面与盒墙图、`strapArt`/`label… |
+| [`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401) | js | 1,066 | 48,082 | 107 | 盒子、挂带、布标和通行证两面的印刷面，全部用 canvas 现画（通行证正面用卡面图）。导出盒子尺寸 `PACK`/`CASE`/`TEAR`、盒色 `coatOf`、各盒面与盒墙图、`strapArt`/`label… |
 | [`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd) | css | 138 | 10,740 | 102 | 通行证检视器样式表（`.cv` 前缀），由 `index.html` 和 `showcase.html` 用 `<link>` 引入。全屏深色展台（大隐藏另有自己的底色）、准备立体画面时先弹出来的垫图、圆形按钮、工具条… |
 | [`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72) | js | 275 | 12,629 | 52 | 通行证检视器：仓库、图鉴、抽卡结果和公开展示页共用。先弹出一张垫图，检视舞台 `pass-inspect.js` 和立体模型 `pass-model.js`（空闲时预取）在后台备好后淡入接上，画面丢失时重摆一次，失败时… |
 | [`public/_v024/minigames/pass/copy.js`](03-frontend-js.md#f-38d015bce4) | js | 28 | 912 | 1 | 复制文字的公用函数 `copyText`，http 网页和安卓外壳里没有剪贴板接口时用老办法。`app.js`、`farm.js`、`share-card.js`、`showcase.js` 都用它。 |
@@ -180,7 +180,7 @@
 | [`public/_v024/minigames/pass/motion.js`](03-frontend-js.md#f-eb085def8e) | js | 82 | 2,764 | 16 | 页面切换过渡 `glide`、导航滑块 `createTabGlide`，以及系统栏颜色 `setSystemBars`、`coverSystemBars`。 |
 | [`public/_v024/minigames/pass/pass-glow.js`](03-frontend-js.md#f-cbf964e954) | js | 147 | 8,298 | 10 | 通行证背后的光晕和飘动的光点，以及亮相时的一闪；默认款式和前两档只有柔光，第三档的特殊款式有四种、第四档有三种，红色大隐藏是深红色的，背后有往下淌的光和慢慢落下的火星，棱彩版是掺白的彩虹色、不带光点。导出 `makeG… |
 | [`public/_v024/minigames/pass/pass-inspect.js`](03-frontend-js.md#f-796b92f88c) | js | 217 | 7,648 | 29 | 检视用的 3D 舞台：`Inspect` 在 `Stage` 上实现准备好才露面、拖动旋转、翻面、缩放平移、对光、卡顿时自动降清晰度和分享用的拍照，背景光来自 `pass-glow.js`。导出 `createInsp… |
-| [`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8) | js | 797 | 44,744 | 47 | 通行证立体模型与公共 3D 工具：外形、正反印刷着色器（默认款式和各档的特殊款式、按深度图分层的立体、光栅翻图、文字栏上有厚度的立体字、猩红往下淌的红光、棱彩版随角度移动的彩光和磨损）、挂带、资源释放和画布舞台基类 `… |
+| [`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8) | js | 829 | 47,597 | 47 | 通行证立体模型与公共 3D 工具：外形、正反印刷着色器（默认款式和各档的特殊款式、按深度图分层的立体、光栅翻图、文字栏上有厚度、侧壁镶边的立体字、猩红往下淌的红光、棱彩版随角度移动的彩光和磨损）、挂带、资源释放和画布舞… |
 | [`public/_v024/minigames/pass/pass-traits.js`](03-frontend-js.md#f-ecaf34567e) | js | 167 | 8,916 | 35 | 通行证星级、分档与磨损的纯数据和绘制，不依赖 three.js：官方星级的文字和颜色（`starsOf`、`colorOf`）、阶段（`stageOf`）、抽取分档的名称和序号、各档的款式名和取款式的 `finishO… |
 | [`public/_v024/minigames/pass/profile-edit.js`](03-frontend-js.md#f-8dabb4dc91) | js | 162 | 6,481 | 23 | 「编辑资料」弹窗：在本机把图片裁成 256 像素的正方形再上传，并修改昵称。导出 `openProfileEditor`，由 `app.js` 在「我的」页调用；头像显示用 `avatar.js`，样式在 `ui.cs… |
 | [`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea) | css | 182 | 12,184 | 130 | 开盒动画的样式，由 `index.html` 在 `draw.css` 之后加载：全屏外壳、连抽进度、3D 画布的光晕与撕条提示、摊开全部结果的卡墙、放大亮相和关键帧，并为横屏手机压缩上下两条。类名以 `rv-`、`h… |
@@ -225,12 +225,12 @@
 | [`public/_v024/minigames/pass/farm/assets/art/ingredients`](11-assets.md#g-ba78f6fb01) | 15 | 175,422 | 农作物、牧产和水产的图，用作各页的货品印章。 |
 | [`public/_v024/minigames/pass/farm/assets/customers`](11-assets.md#g-6329da2559) | 3 | 174,724 | 客栈三位客人的立绘，在客位上显示。 |
 | [`public/_v024/minigames/pass`](11-assets.md#g-e6f970a1ef) | 2 | 152,323 | 应用图标的两张 PNG，图案与 `favicon.svg` 相同：`icon-180.png` 供苹果设备添加到主屏幕（`apple-touch-icon`），`icon-512.png` 供 manifest 使用，… |
-| [`public/_v024/minigames/pass/media/card-art`](11-assets.md#g-e13e9665c7) | 1062 | 210,012,226 | 没有边框和文字的干员立绘目录，1062 张 WebP，命名 `{干员id}_{stage}.webp`，每张卡一张。407 张精一是 `design/card3d-all/make-cutout.py` 从成品卡面抠出… |
-| [`public/_v024/minigames/pass/media/card-depth`](11-assets.md#g-c3dc03e02e) | 794 | 10,879,456 | 稀有及以上卡面的深度图，灰度无损 WebP，人物轮廓外是有上限的缓坡，196×392，共 794 张（精二 377 张、精一史诗 139 张、6 星 278 张，6 星的取自精二，其中棱彩版 `_4.webp` 的绿色… |
-| [`public/_v024/minigames/pass/media/card-faces`](11-assets.md#g-3e819efeb5) | 1062 | 283,830,993 | 成品卡面目录：1062 张 700×1400 JPEG（约 273 MB），每个卡牌 key 一张（56 期 × 14 张，加 278 张大隐藏）。画面是立绘加 `RHODES ISLAND` 与 `PASS ARCH… |
+| [`public/_v024/minigames/pass/media/card-art`](11-assets.md#g-e13e9665c7) | 1062 | 210,057,454 | 没有边框和文字的干员立绘目录，1062 张 WebP，命名 `{干员id}_{stage}.webp`，每张卡一张。407 张精一是 `design/card3d-all/make-cutout.py` 从成品卡面抠出… |
+| [`public/_v024/minigames/pass/media/card-depth`](11-assets.md#g-c3dc03e02e) | 794 | 13,479,992 | 稀有及以上卡面的深度图，灰度无损 WebP，人物轮廓外是有上限的缓坡，196×392，共 794 张（精二 377 张、精一史诗 139 张、6 星 278 张，大隐藏的取自精二，绿色通道另存人物蒙版：红色版 `_3.… |
+| [`public/_v024/minigames/pass/media/card-faces`](11-assets.md#g-3e819efeb5) | 1062 | 283,757,100 | 成品卡面目录：1062 张 700×1400 JPEG（约 273 MB），每个卡牌 key 一张（56 期 × 14 张，加 278 张大隐藏）。画面是立绘加 `RHODES ISLAND` 与 `PASS ARCH… |
 | [`public/_v024/minigames/pass/media/cards`](11-assets.md#g-ed7c37d9c0) | 407 | 15,797,832 | 按干员（不分阶段）存放的原始低清卡面，407 张 JPEG、命名 `{干员id}.jpg`，与 `data/catalog.json` 的 407 个干员一一对应：400 张是 187×375 的源站通行证小图（带 `… |
 | [`public/_v024/minigames/pass/media/showcase`](11-assets.md#g-a7128e5d40) | 36 | 7,074,380 | 旧版抽卡页横幅用的高清立绘：36 张 WebP，全部是精二（`{干员id}_2.webp`），透明底全身立绘、长边 900px。抽卡页重做后改用 `media/card-faces` 的成品卡面，当前代码里已经没有任何… |
-| [`public/_v024/minigames/pass/media/thumbs`](11-assets.md#g-3b47fcdf48) | 1062 | 24,846,666 | 每个卡牌 key 一张的小缩略图，1062 张 180×360 的 JPEG，命名 `{干员id}_{stage}.jpg`，由 `design/card3d-all/make-cutout.py` 和 `make-s… |
+| [`public/_v024/minigames/pass/media/thumbs`](11-assets.md#g-3b47fcdf48) | 1062 | 24,848,926 | 每个卡牌 key 一张的小缩略图，1062 张 180×360 的 JPEG，命名 `{干员id}_{stage}.jpg`，由 `design/card3d-all/make-cutout.py` 和 `make-s… |
 
 逐张图片见 [素材清单](12-assets-list.md)。
 

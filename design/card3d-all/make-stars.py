@@ -7,13 +7,12 @@
 
 1. 品质标：抹掉里面的字，按 catalog.json 里的 stars 画 1–6 颗星，框换成同一个颜色，直接改写 media/card-faces/ 和 media/thumbs/。重复运行结果一样。
 2. 大隐藏：core 的干员（6 星和阿米娅）都有，用精二的画面，人物不变，各做两张，星星的数量也是官方星级：
-   _3 背景换成红色调；_4 是棱彩版，原画的场景都留着，深色的底换成白底加几道棱镜分出来的彩光，文字栏也是白的。
+   _3 背景换成红色调，人物从头到脚都是原来的颜色；_4 是棱彩版，原画的场景都留着，深色的底换成白底加几道棱镜分出来的彩光，文字栏也是白的。
    每张输出 card-faces、card-art、card-depth、thumbs 四张图，并写进两份 card-assets.json。已经有的不重做，编号也不变，要重做先删掉卡面。
 外来的整套新卡面要先跑 make-cutout.py 和 make-depth.py，再跑这个。跑完把 app/catalog.js 的 ART_VERSION 加 1。
 """
 import importlib
 import json
-import shutil
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from functools import cache
@@ -27,8 +26,6 @@ cut = importlib.import_module('make-cutout')
 MEDIA, WIDE, TALL, PANEL = cut.MEDIA, cut.WIDE, cut.TALL, cut.PANEL
 # 品质标里写字的地方 (左, 上, 右, 下)，框在它外面。
 LABEL = (581, 78, 661, 110)
-# 蓝色的火焰和斗篷被一起认成人物的干员，蓝的部分也算背景。
-COLD = {'char_172_svrash'}
 FRAME = (575, 72, 665, 115)  # 品质标的框
 SERIAL = (1335, 1366)  # 编号所在的行
 # 棱彩版的白底、画面上小字的深浅两种颜色，和 pass-model.js 里的一致。
@@ -143,13 +140,9 @@ def number(face, serial, digits):
         x += glyph.shape[1] + 3
 
 
-def figure(name, source, face, people):
-    """0–1 的人物蒙版，边上稍微柔一点。"""
-    person = cv2.GaussianBlur(cut.person(people, source), (0, 0), 1.2)
-    if name in COLD:
-        blue = (face[..., 2] - face[..., 0]) / np.maximum(face[..., 2], 40)
-        person *= 1 - np.clip(cv2.GaussianBlur(blue, (0, 0), 2) * 3 - 0.45, 0, 1)
-    return person
+def figure(source, people):
+    """0–1 的人物蒙版，一直到卡底，边上稍微柔一点。"""
+    return cv2.GaussianBlur(cut.person(people, source), (0, 0), 1.2)
 
 
 def drawing(name, source):
@@ -166,13 +159,21 @@ def drawing(name, source):
     return np.dstack([face, np.repeat(fade[:, None], WIDE, 1) * 255]).astype(np.float32)
 
 
+def relief(name, stage, person):
+    """大隐藏的深度图用精二的，绿色通道换成人物蒙版，着色器靠它让彩光和红光避开人物。"""
+    depth = np.asarray(Image.open(MEDIA / f'card-depth/{name}_2.webp').convert('RGB')).copy()
+    depth[..., 1] = cv2.resize(person, depth.shape[1::-1], interpolation=cv2.INTER_AREA) * 255
+    Image.fromarray(depth).save(MEDIA / f'card-depth/{name}_{stage}.webp', lossless=True, quality=100, method=6)
+
+
 def ultimate(name, source, serial, digits, people, count, mask):
     page = Image.open(source).convert('RGB')
     left, top, right, bottom = LABEL
     face = np.asarray(page).copy()
     face[top:bottom, left:right] = cv2.inpaint(face[top:bottom, left:right].copy(), mask, 3, cv2.INPAINT_TELEA)
     face = face.astype(np.float32)
-    person = figure(name, source, face, people)
+    art = drawing(name, source)
+    person = figure(source, people)
     fade = np.clip((np.arange(TALL) - PANEL[0]) / (PANEL[1] - PANEL[0]), 0, 1)[:, None, None]
     number(face, serial, digits)
     result = bleed(face, person) * (1 - fade) + recolor(face) * fade
@@ -184,10 +185,9 @@ def ultimate(name, source, serial, digits, people, count, mask):
     page.paste(stars, LABEL[:2], stars)
     thumb(page, MEDIA / f'thumbs/{name}_3.jpg')
 
-    art = drawing(name, source)
     colored = bleed(art[..., :3], person)
     Image.fromarray(np.dstack([colored, art[..., 3]]).clip(0, 255).astype(np.uint8), 'RGBA').save(MEDIA / f'card-art/{name}_3.webp', quality=90, method=4)
-    shutil.copyfile(MEDIA / f'card-depth/{name}_2.webp', MEDIA / f'card-depth/{name}_3.webp')
+    relief(name, 3, person)
     # 卡面最后存：有卡面就说明这张做完了，中途停下再跑会接着做。
     page.save(MEDIA / 'card-faces' / Path(record(name, 3, serial, source)['face']).name, quality=93, subsampling=0)
 
@@ -236,7 +236,7 @@ def lettering(faces):
 def prism(name, source, serial, digits, people, count, siblings):
     face = cut.read(source).astype(np.float32)
     art = drawing(name, source) / 255
-    person = figure(name, source, face, people)[..., None]
+    person = figure(source, people)[..., None]
     # 场景提亮，像印在白卡上；人物保持原样。往下慢慢淡进白色的文字栏。
     drawn = art[..., :3] * person + (1 - (1 - art[..., :3] ** 0.75) * 0.74) * (1 - person)
     fall = np.clip((np.arange(TALL) - 1000) / (PANEL[1] - 1000), 0, 1)[:, None, None]
@@ -275,10 +275,7 @@ def prism(name, source, serial, digits, people, count, siblings):
     page.paste(stars, LABEL[:2], stars)
     thumb(page, MEDIA / f'thumbs/{name}_4.jpg')
     Image.fromarray((np.dstack([drawn, alpha]) * 255).clip(0, 255).astype(np.uint8), 'RGBA').save(MEDIA / f'card-art/{name}_4.webp', quality=90, method=4)
-    # 深度图的绿色通道存人物蒙版，着色器靠它让彩光避开人物。
-    relief = np.asarray(Image.open(MEDIA / f'card-depth/{name}_2.webp').convert('RGB')).copy()
-    relief[..., 1] = cv2.resize(person[..., 0], relief.shape[1::-1], interpolation=cv2.INTER_AREA) * 255
-    Image.fromarray(relief).save(MEDIA / f'card-depth/{name}_4.webp', lossless=True, quality=100, method=6)
+    relief(name, 4, person[..., 0])
     # 卡面最后存：有卡面就说明这张做完了，中途停下再跑会接着做。
     page.save(MEDIA / 'card-faces' / Path(record(name, 4, serial, source)['face']).name, quality=93, subsampling=0)
 
@@ -298,7 +295,8 @@ def main():
         groups.setdefault((name in core, stage, stars[name]), []).append((name, stage, MEDIA / 'card-faces' / Path(asset['face']).name))
     masks = {kind: strokes([path for *_, path in group]) for kind, group in groups.items()}
 
-    chosen = [one['id'] for one in operators if one['core'] and one['editions'] > 1]
+    # 不是 6 星、但以前做过大隐藏的干员也算上：已经停发，玩家手里还有。
+    chosen = [one['id'] for one in operators if one['core'] and one['editions'] > 1 or f"{one['id']}:3" in every]
     sources = [MEDIA / 'card-faces' / Path(assets[f'{name}:2']['face']).name for name in chosen]
     digits = numerals(assets)
     issues = {one['id']: issue['operators'] for issue in catalog for one in issue['operators']}
@@ -312,11 +310,11 @@ def main():
             if (MEDIA / 'card-faces' / Path(entry['face']).name).exists():
                 continue
             if stage == 3:
-                jobs.append((ultimate, name, source, serial, digits, folder, stars[name], masks[True, '2', stars[name]]))
+                jobs.append((ultimate, name, source, serial, digits, folder, stars[name], masks[name in core, '2', stars[name]]))
             else:
                 siblings = tuple(MEDIA / 'card-faces' / Path(assets[f"{one['id']}:1"]['face']).name for one in issues[name])
                 jobs.append((prism, name, source, serial, digits, folder, stars[name], siblings))
-    cut.find_people(model, list(dict.fromkeys(job[2] for job in jobs)), folder)
+    cut.find_people(model, list(dict.fromkeys(job[2] for job in jobs)), folder, cut.picture)
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda job: job[0](*job[1:]), jobs))
 

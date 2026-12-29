@@ -41,21 +41,30 @@ def read(path):
     return np.asarray(Image.open(path).convert('RGB'))
 
 
-def find_people(model, faces, folder):
-    """认出每张卡面里的人物，存成灰度图；文字栏那一段不看。"""
+def picture(path):
+    """精二卡面 path 的整幅画面，从头到卡底都没有字（取自立绘）。立绘不是 1:2 的和卡面对不上，只有卡面上文字栏以上的一段。"""
+    name = next(name for name, stage, face in cards() if face == path)
+    art = Image.open(MEDIA / f'card-art/{name}_2.webp').convert('RGB')
+    return np.asarray(art.resize((WIDE, TALL), Image.LANCZOS)) if abs(art.width / art.height - 0.5) < 0.01 else read(path)[:PANEL[1]]
+
+
+def find_people(model, faces, folder, look=lambda path: read(path)[:PANEL[1]]):
+    """认出每张卡面里的人物，存成灰度图。look 取要认的画面：不给就是卡面上文字栏以上的一段，给 picture 就从头认到卡底。"""
     folder.mkdir(parents=True, exist_ok=True)
     options = ort.SessionOptions()
     options.intra_op_num_threads = 4
-    session, size, high = None, 1024, PANEL[1]
-    across = round(WIDE * size / high)
-    left = (size - across) // 2
+    session, size = None, 1024
     for path in faces:
         target = folder / f'{path.stem}.png'
         if target.exists():
             continue
         session = session or ort.InferenceSession(model, options)
+        image = look(path)
+        high = len(image)
+        across = round(WIDE * size / high)
+        left = (size - across) // 2
         page = np.zeros((size, size, 3), np.float32)
-        page[:, left:left + across] = cv2.resize(read(path)[:high].astype(np.float32) / 255, (across, size), interpolation=cv2.INTER_AREA)
+        page[:, left:left + across] = cv2.resize(image.astype(np.float32) / 255, (across, size), interpolation=cv2.INTER_AREA)
         mask = session.run(None, {'img': page.transpose(2, 0, 1)[None]})[0][0, 0][:, left:left + across]
         Image.fromarray((np.clip(cv2.resize(mask, (WIDE, high)), 0, 1) * 255).astype(np.uint8)).save(target)
 

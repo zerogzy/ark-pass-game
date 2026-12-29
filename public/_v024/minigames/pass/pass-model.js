@@ -1,8 +1,8 @@
 // 通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { labelArt, passFront, passLayers, passPair, passRear, passWhole, stampWords, strapArt } from './box-art.js?v=20261229-75';
-import { colorOf, marksOf, rankOf } from './pass-traits.js?v=20261229-75';
+import { labelArt, passFront, passLayers, passPair, passRear, passWhole, stampWords, strapArt } from './box-art.js?v=20261229-77';
+import { colorOf, marksOf, rankOf } from './pass-traits.js?v=20261229-77';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -194,14 +194,14 @@ vec3 iris(vec2 p, float tilt) {
   float halo = 1. - smoothstep(0., .05, abs(fract(r * 1.6 - time * .12) - .5) * .5);
   return rainbow(around / 6.2832 + r * .45 - time * .05 + tilt) * smoothstep(.1, .8, r) * (swirl * .42 + halo * .2);
 }
-/** 猩红：往下淌的红光。x 是光幕有多亮，y 是光幕之间有多暗，z 是积在文字栏上面的雾。 */
+/** 猩红：往下淌的红光。x 是光幕有多亮，y 是光幕之间有多暗，z 是积在卡底的雾。 */
 vec3 cascade(vec2 q, float tilt) {
   float t = time * .1;
   // 先把位置扭一下，光幕有宽有窄、弯着往下走，不是直上直下的条纹。
   vec2 bend = vec2(fbm(vec2(q.x * 1.1 + seed, q.y * .5 + t * .6)), noise(vec2(q.x * .9 + 7., q.y * .4 + t * .4 + seed))) - .5;
   vec2 at = vec2(q.x * 2.2 + bend.x * 1.7 + tilt * .6, q.y * .46 + t * 1.5 + bend.y * .6) + seed;
   float sheet = fbm(at) + (noise(vec2(at.x * 2.7 + 3., at.y * 1.4 + t * 2.)) - .5) * .2;
-  float mist = fbm(vec2(q.x * 1.6 - t * .8 + seed, q.y * 2.6 + t * .5)) * exp(-max(0., q.y + 1.05) * 1.9);
+  float mist = fbm(vec2(q.x * 1.6 - t * .8 + seed, q.y * 2.6 + t * .5)) * exp(-max(0., q.y + 1.75) * 1.5);
   return vec3(smoothstep(.44, .8, sheet), 1. - smoothstep(.24, .56, sheet), clamp(mist * 1.5, 0., 1.));
 }
 #endif
@@ -324,6 +324,9 @@ void main() {
       person = body.a * raised;
     #endif
     #ifdef HIGH
+      if (tier > 3.5) person = body.a * textureLod(relief, at, 0.).g; // 红色大隐藏的深度图里另存了人物蒙版，一直到卡底
+    #endif
+    #ifdef HIGH
       // 日冕和流火的光打在人物朝着光的那一侧：日冕从背后的太阳来，流火从下面来。
       if (finish > .5 && (finish < 1.5 || (finish > 2.5 && finish < 3.5))) {
         vec2 toward = finish < 1.5 ? normalize(vec2(0., .55) - deep) * vec2(.03, .015) : vec2(0., -.017);
@@ -342,25 +345,51 @@ void main() {
     base = base * (1. - front.a) + front.rgb;
     base = mix(base, type.rgb, type.a);
   }
-  if (worded > .5) {
-    // 文字栏上的字是最上面的一层，做成 2.5D：一块块有厚度的字浮在卡面上。歪过去时顶面错开得最多，侧壁跟在后面，影子留在卡面上，离字越来越远；
-    // 正着看也露出一点偏右下的侧壁和影子。名字那一块浮得高，最下面一行钢印号贴着边框，浮得低一些。
+  if (worded > .5 && coord.y < shelf + .02) {
+    // 文字栏上的字是最上面的一层，做成 2.5D：一块块立着的字，顶面朝前，右边和下边露出侧壁。歪过去时顶面错开得最多，字脚留在卡面上，侧壁跟着变宽变窄。
     float tip = length(plane.xy);
-    vec2 rise = plane.xy / max(tip, .001) * tanh(tip / .35) * vec2(.026, .0085) * mix(.45, 1., smoothstep(.062, .1, coord.y));
-    vec2 thick = vec2(.0028, -.002);
+    vec2 rise = plane.xy / max(tip, .001) * tanh(tip / .35) * vec2(.03, .0066) * mix(.75, 1., smoothstep(.062, .1, coord.y));
+    // 字越大越厚：名字最厚，钢印号次之，其余小字薄一些，条码最薄，不然笔画之间会糊住。分界都在两行字中间（box-art.js 的 typeset）。
+    vec2 seat = wordAt(coord - rise * .7) * vec2(700., shelf * 1400.);
+    float heft = seat.y > 172. && seat.y < 254. ? 1. : seat.y > 38. && seat.y < 86. && seat.x < 150. ? .66 : seat.y > 38. && seat.y < 86. ? .13 : .27;
+    vec2 thick = vec2(.0135, -.0068) * heft;
+    float stand = .55 * min(1., heft * 2.5); // 字脚比顶面少错开多少，也就是歪过去时侧壁有多宽
     // 取图的密度由卡面坐标直接给：下面要在循环里取，让显卡自己推算层级，部分手机会画出虚线。
     vec2 wide = dFdx(coord) / vec2(.97, .97 * shelf), tall = dFdy(coord) / vec2(.97, .97 * shelf);
+    // 侧壁从顶面往字脚一层层叠下去，先碰到的挡住后面的；down 是碰到的那一处有多深。
     vec4 word = textureGrad(words, wordAt(coord - rise), wide, tall), side = vec4(0.);
-    for (float layer = .25; layer < 1.01; layer += .25) side = max(side, textureGrad(words, wordAt(coord - rise * (1. - .45 * layer) - thick * layer), wide, tall));
-    float shade = max(textureLod(words, wordAt(coord - thick * 2.2), 1.5).a * .7, textureLod(words, wordAt(coord - thick * 2.8), 3.2).a * .45);
+    float down = 0.;
+    for (float layer = .1; layer < 1.01; layer += .1) {
+      vec4 slice = textureGrad(words, wordAt(coord - rise * (1. - stand * layer) - thick * layer), wide, tall) * (1. - side.a);
+      side += slice;
+      down += slice.a * layer;
+    }
+    down /= max(side.a, .001);
+    // 正上方就是顶面的是朝下的侧壁，背光，更暗；其余是朝右的侧壁。
+    vec2 slope = thick - rise * stand;
+    float under = textureGrad(words, wordAt(coord - rise - vec2(0., slope.y) * down), wide, tall).a;
+    float wall = mix(1., .46, under) * (1.08 - .5 * down);
+    // 顶面左上的边迎着光，右下的边暗一线，歪过去时整面跟着明暗变化。
+    vec2 bevel = vec2(.0022, -.0011) * mix(.45, 1., heft);
+    float lit = max(0., word.a - textureGrad(words, wordAt(coord - rise - bevel), wide, tall).a), dim = max(0., word.a - textureGrad(words, wordAt(coord - rise + bevel), wide, tall).a);
+    // 影子落在字脚旁边。words 是卡面两倍清楚的图，取糊的要多退一级。
+    vec2 foot = coord - rise * (1. - stand) - thick;
+    float shade = max(textureLod(words, wordAt(foot - thick * .5), 2.5).a * .72, textureLod(words, wordAt(foot - thick * 1.1), 4.2).a * .5);
+    // 厚的字影子拖得长，别把上面一行小字的影子也算进来。
+    float above = heft > .9 ? 250. : heft > .5 ? 82. : 999.;
+    shade *= 1. - smoothstep(above - 5., above + 3., wordAt(foot - thick * .8).y * shelf * 1400.);
     #ifdef PRISM
       // 白纸上的深色字：影子淡一些，侧壁是比字浅的灰蓝。
-      base *= 1. - shade * .4;
-      base = base * (1. - side.a) + mix(side.rgb, vec3(.56, .59, .68) * side.a, .62);
+      base *= 1. - shade * .42;
+      base = base * (1. - side.a) + vec3(.55, .59, .72) * (wall * .8 + .2) * side.a;
+      word.rgb += (lit * .34 - dim * .05) * vec3(.9, .96, 1.1);
     #else
       // 字的四周压一圈暗边，底下的画面再亮也看得清；只贴着字，不是一片阴影。
-      base *= (1. - shade) * (1. - .78 * smoothstep(.04, .42, textureLod(words, wordAt(coord - rise), 2.2).a));
-      base = base * (1. - side.a) + side.rgb * .3;
+      base *= (1. - shade) * (1. - .78 * smoothstep(.04, .42, textureLod(words, wordAt(coord - rise), 3.2).a));
+      // 白字的侧壁镶成金色（6 星精二和猩红）或钢蓝色（其余），和白色的顶面分得开；小字的侧壁是字本身压暗的颜色。
+      vec3 trim = tier > 3.5 ? vec3(.98, .56, .24) : tier > 2.5 ? vec3(.84, .56, .2) : vec3(.42, .52, .68);
+      base = base * (1. - side.a) + (heft > .5 ? trim * side.a : side.rgb * .5) * wall;
+      word.rgb = word.rgb * (.94 + .1 * clamp(tilt * 2., -1., 1.)) * (1. - .3 * dim) + lit * .22;
     #endif
     base = base * (1. - word.a) + word.rgb;
     veil = max(veil, max(word.a, side.a));
@@ -412,8 +441,8 @@ void main() {
   }
   #else
   #ifdef HIGH
-  // 能上特效的地方：文字栏以上、离卡边一点，不盖住边框、星星和小字。
-  float open = smoothstep(-1.12, -.75, p.y) * smoothstep(0., .08, rim) * (1. - veil) * max(rear, smoothstep(0., .014, length(max(abs(p - vec2(.687, 1.56)) - vec2(.112, .046), 0.))));
+  // 能上特效的地方：文字栏以上、离卡边一点，不盖住边框、星星和小字。猩红一直到卡底，上下红得一样，不留过渡。
+  float open = (tier > 3.5 ? 1. : smoothstep(-1.12, -.75, p.y)) * smoothstep(0., .08, rim) * (1. - veil) * max(rear, smoothstep(0., .014, length(max(abs(p - vec2(.687, 1.56)) - vec2(.112, .046), 0.))));
   if (special) {
     vec3 light = rainbow(band * 1.3 + .2) * shine * .2 + stars(p, 46., .2, tilt) * 1.1, backlit = vec3(0.);
     vec4 coat = vec4(0.);
@@ -524,7 +553,7 @@ function print(parent, shape, art, rear = false) {
       cover: { value: cover },
       words: { value: words },
       worded: { value: words ? 1 : 0 },
-      shelf: { value: words ? art.words.height / 1400 : 0.2 },
+      shelf: { value: words ? art.words.height / art.words.width / 2 : 0.2 },
       strips: { value: extra(layers?.strips) },
       pair: { value: lens ? extra(art.pair) : null },
       split: { value: layers ? 1 : 0 },
@@ -598,10 +627,13 @@ export async function passArt(card) {
   // 大隐藏的默认款式也有立体感，也要分层。不分层的由 passWhole 把字拆出来、画面铺到卡底；精一的立绘是从成品卡面抠的，下面没有画面，不给它立绘，文字栏留着。
   // 光栅卡要和另一张对得上，用原来的卡面，字不拆。
   const split = front && (finish || tier > 3) && !lens;
+  // 文字栏上的字重新排：英文名、精英几阶段、钢印号。没给钢印号（没抽到的卡）就用卡面图文件名开头的样卡编号。
+  const first = /_e1\.|_1\.webp/.test(`${card.image} ${card.cutout}`);
+  const text = { title: card.title || card.name, elite: first ? 1 : 2, accent: tier > 3 && !card.prism ? '#ffd596' : null, serial: card.serial ?? /(?:^|\/)(\d{4})_issue/.exec(card.image || '')?.[1] };
   const [layers, pair, whole] = await Promise.all([
-    split ? passLayers(front, card.cutout, tier > 0, card.prism) : null,
+    split ? passLayers(front, card.cutout, tier > 0, card.prism, text) : null,
     lens ? passPair(card) : null,
-    front && !split && !lens ? passWhole(front, /_1\.webp/.test(card.cutout || '') ? null : card.cutout) : null,
+    front && !split && !lens ? passWhole(front, first ? null : card.cutout, text) : null,
   ]);
   const words = layers?.words || whole?.words || null;
   const face = whole?.front || front || rear;

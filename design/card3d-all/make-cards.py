@@ -163,7 +163,7 @@ def fill():
     plain = [(one, stage) for _, one in operators for stage in stages(one)]
     cutout = any(not (MEDIA / f"thumbs/{one['id']}_{stage}.jpg").exists() or stage == 1 and not (MEDIA / f"card-art/{one['id']}_1.webp").exists() for one, stage in plain)
     depth = any((one['core'] or stage == 2) and not (MEDIA / f"card-depth/{one['id']}_{stage}.webp").exists() for one, stage in plain)
-    six = [one['id'] for _, one in operators if one['core'] and one['editions'] > 1
+    six = [one['id'] for _, one in operators if (one['core'] and one['editions'] > 1 or f"{one['id']}:3" in assets)
            and any(f"{one['id']}:{stage}" not in assets or not face(assets[f"{one['id']}:{stage}"]).exists() for stage in (3, 4))]
     if cutout:
         fetch('people')

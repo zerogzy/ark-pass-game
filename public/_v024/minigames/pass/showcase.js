@@ -1,7 +1,7 @@
-﻿import { openCardViewer, passSeed } from './card-viewer.js?v=20261229-75';
-import { FINISHES, colorOf, finishOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-75';
-import { avatarHtml } from './avatar.js?v=20261229-75';
-import { copyText } from './copy.js?v=20261229-75';
+﻿import { openCardViewer, passSeed } from './card-viewer.js?v=20261229-77';
+import { FINISHES, colorOf, finishOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-77';
+import { avatarHtml } from './avatar.js?v=20261229-77';
+import { copyText } from './copy.js?v=20261229-77';
 
 const content = document.querySelector('#showcaseContent');
 

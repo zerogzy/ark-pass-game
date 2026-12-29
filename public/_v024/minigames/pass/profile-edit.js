@@ -3,7 +3,7 @@
  *
  * 选好的图在本机裁成 256 像素的正方形 JPEG 再上传，原图不会离开设备。
  */
-import { avatarElement } from './avatar.js?v=20261229-75';
+import { avatarElement } from './avatar.js?v=20261229-77';
 
 const SIDE = 256;
 const ZOOM_MAX = 4;
