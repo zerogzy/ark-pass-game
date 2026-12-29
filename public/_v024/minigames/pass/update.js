@@ -1,5 +1,5 @@
 // 在线更新：安卓 APP 的新版安装包，以及长时间没刷新的旧页面。提示的样子在 update.css。
-import { CAST, artOf } from './intro-scene.js?v=20261230-86';
+import { CAST, artOf } from './intro-scene.js?v=20261230-87';
 
 const CHECK_GAP = 5 * 60000;
 const LATER_MS = 24 * 3600000;

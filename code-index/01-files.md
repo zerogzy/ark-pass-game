@@ -1,6 +1,6 @@
 # 文件清单
 
-全部 6,761 个文件（提交 `40282eed59`（zerogzy/mode-expedition），加上 127 个文件的未提交改动）。
+全部 6,761 个文件（提交 `4b28bd64e5`（zerogzy/modes-base），加上 98 个文件的未提交改动）。
 
 [← 返回索引首页](README.md)
 
@@ -9,15 +9,15 @@
 | 类别 | 文件数 | 字节 | 文本行数 |
 |---|---|---|---|
 | 后端 app/ | 80 | 456,832 | 10,468 |
-| 前端（不含素材） | 243 | 4,579,798 | 28,645 |
+| 前端（不含素材） | 243 | 4,579,811 | 28,643 |
 | 前端图片素材 | 6268 | 1,160,895,683 | 0 |
 | 运行时数据 data/ | 4 | 390,555 | 7,647 |
 | 数据库 sql/ | 5 | 19,166 | 480 |
 | 部署 deploy/ | 3 | 5,190 | 178 |
 | 设计脚本与数据 design/ | 57 | 178,830,777 | 85,057 |
 | 设计用图片 | 45 | 69,866,522 | 0 |
-| 仓库根元文件 | 56 | 480,821 | 7,528 |
-| **合计** | **6761** | **1,415,525,344** | **140,003** |
+| 仓库根元文件 | 56 | 483,849 | 7,570 |
+| **合计** | **6761** | **1,415,528,385** | **140,043** |
 
 ## 非图片文件（逐个）
 
@@ -27,7 +27,7 @@
 | [`.gitignore`](10-deploy-meta.md#f-a5cc2925ca) | gitignore | 19 | 234 | 19 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.env`、`*.pw`、所有 SQLite… |
 | [`CLAUDE.md`](10-deploy-meta.md#f-2d5d10cfc5) | markdown | 34 | 2,522 | 3 | 给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-index/` 以外的任何文件，都要在同一次任… |
 | [`NOTICE.md`](10-deploy-meta.md#f-392074a183) | markdown | 7 | 732 | 1 | 权利声明文件，共五条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；农庄的作物、食材、动物和鱼用 Z-Imag… |
-| [`README.md`](10-deploy-meta.md#f-8ec9a00bfd) | markdown | 307 | 20,639 | 20 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来… |
+| [`README.md`](10-deploy-meta.md#f-8ec9a00bfd) | markdown | 349 | 23,667 | 22 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来… |
 | [`android/AndroidManifest.xml`](10-deploy-meta.md#f-b6e80bbb65) | other | 30 | 1,336 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
 | [`android/assets/offline.html`](10-deploy-meta.md#f-80750b0a06) | html | 21 | 1,162 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
 | [`android/build.mjs`](10-deploy-meta.md#f-d790f97635) | js | 81 | 5,554 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `relea… |
@@ -244,7 +244,7 @@
 | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) | js | 58 | 5,099 | 3 | 远征自己的线条图标，没有的名字转用外壳的图标。 |
 | [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc) | js | 94 | 4,565 | 34 | 图录和榜单两个分页：画格子、点开详情、列出本周名次。 |
 | [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c) | js | 120 | 5,406 | 31 | 大厅分页：海报、深度、队伍和出发。 |
-| [`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc) | js | 104 | 4,466 | 29 | 路线图：节点位置、连线和走一步。 |
+| [`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc) | js | 102 | 4,430 | 28 | 路线图：节点位置、连线和走一步。 |
 | [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2) | js | 69 | 3,171 | 23 | 战斗后的奖励页：拿牌或拿收藏品。 |
 | [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7) | js | 245 | 7,252 | 49 | 战斗事件播放器：把服务器返回的事件一件件演出来。 |
 | [`public/_v024/minigames/pass/expedition/js/relic-icons.js`](03-frontend-js.md#f-bb61704912) | js | 44 | 4,736 | 2 | 每件收藏品的线条图标，按代号取用。 |
@@ -292,7 +292,7 @@
 | [`public/_v024/minigames/pass/fullscreen.js`](03-frontend-js.md#f-6ad2326b61) | js | 75 | 2,611 | 11 | 全屏按钮：浏览器自带全屏，不行就用沉浸模式。从 `app.js` 拆出来。 |
 | [`public/_v024/minigames/pass/guide-content.js`](03-frontend-js.md#f-68361be4dd) | js | 192 | 12,148 | 4 | 首页的固定内容：轮播 `GUIDE_SLIDES`、系统公告 `GUIDE_NOTICES` 和活动 `GUIDE_EVENTS`，只有文字和点开后的动作；由 `guide.js` 渲染。发新版时在这里加公告。 |
 | [`public/_v024/minigames/pass/guide.js`](03-frontend-js.md#f-13bbf6bcfa) | js | 190 | 8,217 | 31 | 首页的轮播、系统公告和活动（ES module），导出 `createGuide`。内容取自 `guide-content.js`，这里负责画出来、自动翻页、拖动翻页和点开详情。 |
-| [`public/_v024/minigames/pass/home-play.css`](05-frontend-css.md#f-ac2ecb6ca3) | css | 131 | 7,360 | 80 | 首页「玩法」区两张海报的样式、轮播里带人物那几页的样式，以及打开新玩法时先显示的外框和 iframe 的样式。 |
+| [`public/_v024/minigames/pass/home-play.css`](05-frontend-css.md#f-ac2ecb6ca3) | css | 131 | 7,378 | 80 | 首页「玩法」区两张海报的样式、轮播里带人物那几页的样式，以及打开新玩法时先显示的外框和 iframe 的样式。 |
 | [`public/_v024/minigames/pass/home-play.js`](03-frontend-js.md#f-e0c1e64a67) | js | 44 | 1,788 | 4 | 首页「玩法」区（ES module）：画出九宫对弈和残响远征两张海报，并从 `play_summary` 接口取一行状态和红点。由 `home.js` 创建。 |
 | [`public/_v024/minigames/pass/home.js`](03-frontend-js.md#f-bb7b01695a) | js | 181 | 7,591 | 36 | 首页卡片脚本（ES module），由 `app.js` 导入 `createHomeView` 并注入接口与跳转能力。负责黄历、签到与低保、图鉴进度、行情摘要（每 15 秒刷新）和最近抽到的卡；「玩法」区交给 `ho… |
 | [`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed) | html | 467 | 27,536 | 195 | 主应用的单页骨架，线上由 nginx 在 `/_v024/minigames/pass/` 以 `Cache-Control: no-store` 提供。它静态声明了全部顶层区域：入场画面 `#entry`（载入的第一… |
@@ -328,7 +328,7 @@
 | [`public/_v024/minigames/pass/play/net.js`](03-frontend-js.md#f-b4d7c39c26) | js | 88 | 3,478 | 19 | 两个新玩法请求接口用的模块（ES module），导出 `api`、`requestId`、`setPlayer`。带上设备号和玩家编号，把断网、超时和服务器错误换成能看懂的话，登录过期交给主站。 |
 | [`public/_v024/minigames/pass/play/parts.css`](05-frontend-css.md#f-9778f930b7) | css | 152 | 8,055 | 90 | 两个新玩法共用的零件样式，类名都以 `pl-` 开头：海报、面板、标签、列表行、进度条、骨架和空状态。 |
 | [`public/_v024/minigames/pass/play/sheet.js`](03-frontend-js.md#f-f0ff7ba4a0) | js | 141 | 5,223 | 24 | 两个新玩法共用的弹层、确认框和提示条（ES module），导出 `openSheet`、`closeSheets`、`ask`、`toast`、`esc`。手机上从底下升起，电脑上居中。 |
-| [`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513) | css | 272 | 11,037 | 122 | 两个新玩法共用的外框样式：各自的底色变量、顶栏、滚动区、导航、按钮、弹层和提示条，含窄屏和减少动态效果的适配。配色变量来自 `theme.css`。 |
+| [`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513) | css | 272 | 11,068 | 122 | 两个新玩法共用的外框样式：各自的底色变量、顶栏、滚动区、导航、按钮、弹层和提示条，含窄屏和减少动态效果的适配。配色变量来自 `theme.css`。 |
 | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) | js | 138 | 5,231 | 34 | 两个新玩法共用外壳的入口（ES module），玩法页面只引用它。汇总导出接口、弹层、返回、音效等功能，另有余额、防连点和导航；加载后自动接好顶栏按钮、声音、明暗和主站。 |
 | [`public/_v024/minigames/pass/play/sound.js`](03-frontend-js.md#f-a0cf01c595) | js | 68 | 2,250 | 6 | 两个新玩法共用的界面音效（ES module），导出 `sound`：点按、落子、翻面、抽牌、命中、格挡、到账、获胜、失败。用 `foley-synth.js` 合成，开关两个玩法共用。 |
 | [`public/_v024/minigames/pass/play/theme.js`](03-frontend-js.md#f-b3cab07ddb) | js | 23 | 1,109 | 7 | 放在 `<head>` 里直接执行的小脚本：样式出来之前定好明暗，免得闪一下；主站或系统换明暗时跟着换。规则和主站一致。 |

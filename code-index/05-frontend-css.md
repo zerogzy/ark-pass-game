@@ -1290,7 +1290,7 @@
 
 > 远征自己的外框：标题字体、颜色、局内常驻条、底部操作条、说明气泡和弹层零件。
 
-- 类型 css · 162 行 · 6,701 字节 · blob `edba92b598` · 解析：postcss · 索引单元 77
+- 类型 css · 162 行 · 6,701 字节 · blob `810d66a1ab` · 解析：postcss · 索引单元 77
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)
 - 引用：[`design/play/make-font.py`](06-design-code.md#f-48e7ccd540)、[`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](04-frontend-html.md#f-67bffa9f37)
 
@@ -1408,7 +1408,7 @@
 
 > 图录的分类切换和格子，以及榜单行的样式。
 
-- 类型 css · 35 行 · 2,547 字节 · blob `f4b2f14ea1` · 解析：postcss · 索引单元 29
+- 类型 css · 35 行 · 2,547 字节 · blob `a1d44b7b49` · 解析：postcss · 索引单元 29
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)
 
 #### <a id="u-85a6236267"></a>L1–35 · 图录和榜单。
@@ -2441,7 +2441,7 @@
 
 > 首页「玩法」区两张海报的样式、轮播里带人物那几页的样式，以及打开新玩法时先显示的外框和 iframe 的样式。
 
-- 类型 css · 131 行 · 7,360 字节 · blob `06d11a0a3d` · 解析：postcss · 索引单元 80
+- 类型 css · 131 行 · 7,378 字节 · blob `869a53098c` · 解析：postcss · 索引单元 80
 - 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)
 - 引用：[`public/_v024/minigames/pass/play-frame.js`](03-frontend-js.md#f-cb834bdf79)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)
 
@@ -2548,7 +2548,7 @@
 
 #### <a id="u-c16cc1e578"></a>L109–131 · 外框，尺寸和 play/shell.css、parts.css 的顶栏、骨架一样，换过去时不跳
 
-网页没载好时先显示的外框 `.play-cover`：顶栏和三块骨架，尺寸和玩法页一致，含手机适配。
+网页没载好时先显示的外框 `.play-cover`：顶栏和三块骨架，尺寸和玩法页一致，含手机适配（返回按钮高 44px）。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
@@ -2565,7 +2565,7 @@
 | <a id="u-b544ed77ef"></a>L120 | `.play-cover i:first-child` |  | 2 |
 | <a id="u-10a554cdcd"></a>L122–131 | `@media (max-width: 760px)` |  | 8 条子规则 |
 | <a id="u-16c294cbc4"></a>L123 | `.play-cover header` | `@media (max-width: 760px)` | 3 |
-| <a id="u-a3b5c69cbd"></a>L124 | `.play-cover button` | `@media (max-width: 760px)` | 1 |
+| <a id="u-a3b5c69cbd"></a>L124 | `.play-cover button` | `@media (max-width: 760px)` | 2 |
 | <a id="u-d0e079bcf9"></a>L125 | `.play-cover svg` | `@media (max-width: 760px)` | 1 |
 | <a id="u-97135949c0"></a>L126 | `.play-cover img` | `@media (max-width: 760px)` | 3 |
 | <a id="u-0de52d2807"></a>L127 | `.play-cover b` | `@media (max-width: 760px)` | 1 |
@@ -3291,7 +3291,7 @@
 
 > 两个新玩法共用的外框样式：各自的底色变量、顶栏、滚动区、导航、按钮、弹层和提示条，含窄屏和减少动态效果的适配。配色变量来自 `theme.css`。
 
-- 类型 css · 272 行 · 11,037 字节 · blob `df320e1885` · 解析：postcss · 索引单元 122
+- 类型 css · 272 行 · 11,068 字节 · blob `448a186e44` · 解析：postcss · 索引单元 122
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
 - 引用：[`public/_v024/minigames/pass/play/host.js`](03-frontend-js.md#f-d538705158)、[`public/_v024/minigames/pass/play/parts.css`](#f-9778f930b7)
 
@@ -3325,7 +3325,7 @@
 
 #### <a id="u-3c6e38903b"></a>L61–107 · 顶栏
 
-顶栏 `.pl-top`：头像和名字、缘元 `.pl-coins`、圆形按钮 `.pl-top-btn`。
+顶栏 `.pl-top`：头像和名字（英文小字 11px）、缘元 `.pl-coins`、圆形按钮 `.pl-top-btn`。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
@@ -3442,15 +3442,15 @@
 
 #### <a id="u-1da1f8d1d9"></a>L224–272 · 窄屏
 
-手机上的顶栏、滚动区和从底下升起的弹层，900px 以下导航换到底部，以及减少动态效果时关掉动画。
+手机上的顶栏（品牌按钮高 44px，放不下名字时只留头像）、滚动区和从底下升起的弹层，900px 以下导航换到底部，以及减少动态效果时关掉动画。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
 | <a id="u-9b0ea7a0d6"></a>L226–250 | `@media (max-width: 760px)` |  | 22 条子规则 |
 | <a id="u-cfa14ef923"></a>L227 | `.pl-top` | `@media (max-width: 760px)` | 2 |
-| <a id="u-c5d8aada51"></a>L229 | `.pl-brand` | `@media (max-width: 760px)` | 4 |
+| <a id="u-c5d8aada51"></a>L229 | `.pl-brand` | `@media (max-width: 760px)` | 5 |
 | <a id="u-28cb43275d"></a>L230 | `.pl-brand > .pl-icon, .pl-brand small` | `@media (max-width: 760px)` | 1 |
-| <a id="u-6da43593ae"></a>L231 | `.pl-brand img` | `@media (max-width: 760px)` | 3 |
+| <a id="u-6da43593ae"></a>L231 | `.pl-brand img` | `@media (max-width: 760px)` | 4 |
 | <a id="u-1882d6d445"></a>L232 | `.pl-brand span` | `@media (max-width: 760px)` | 2 |
 | <a id="u-a4e5c2abb4"></a>L233 | `.pl-brand b` | `@media (max-width: 760px)` | 1 |
 | <a id="u-d10ec3bbc3"></a>L234 | `.pl-top-right` | `@media (max-width: 760px)` | 1 |
@@ -3679,7 +3679,7 @@
 
 > 公开展示页 `showcase.html` 的样式表，含字体声明、跟随系统的明暗配色和居中的展示布局。检视器样式另在 `card-viewer.css`。
 
-- 类型 css · 36 行 · 3,868 字节 · blob `b46d35da07` · 解析：postcss · 索引单元 33
+- 类型 css · 36 行 · 3,868 字节 · blob `a0756304ae` · 解析：postcss · 索引单元 33
 - 被引用：[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/fonts/print-latin.woff2`](04-frontend-html.md#f-2b6f18994a)、[`public/_v024/minigames/pass/fonts/print-narrow.woff2`](04-frontend-html.md#f-4dd4c61e8b)、[`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067)、[`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
 
@@ -4183,7 +4183,7 @@ v6.1 样式（下半）：自定义展示弹窗的选项行 `.showcase-option`�
 
 > 主站和农庄共用的配色与字体：四个本地字体、镭射渐变 `--foil`、深浅两套颜色变量和缘元图标，在其他样式之前加载。
 
-- 类型 css · 101 行 · 3,045 字节 · blob `32c227693c` · 解析：postcss · 索引单元 12
+- 类型 css · 101 行 · 3,045 字节 · blob `1fd81902c2` · 解析：postcss · 索引单元 12
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/pass-worker.js`](03-frontend-js.md#f-0ad0eed93a)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)、[`tools/make-thumbs.html`](10-deploy-meta.md#f-a48917567a)
 - 引用：[`public/_v024/minigames/pass/coin.svg`](04-frontend-html.md#f-837682bcdb)、[`public/_v024/minigames/pass/fonts/print-latin.woff2`](04-frontend-html.md#f-2b6f18994a)、[`public/_v024/minigames/pass/fonts/print-narrow.woff2`](04-frontend-html.md#f-4dd4c61e8b)、[`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067)、[`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a)
 
@@ -4227,7 +4227,7 @@ v6.1 样式（下半）：自定义展示弹窗的选项行 `.showcase-option`�
 
 > 界面层样式，在 `style.css` 和 `market.css` 之后加载并覆盖它们。包含品牌头像、嵌在主页上的农庄、画质选项、导航栏与滑块、页面切换过渡、盒面风格的首页轮播与首页各卡片、「我的」页、头像与编辑资料弹窗、小卡片的星级颜色与光效。配色变量和字体在 `theme.css`，抽卡页在 `draw.css`，开盒动画在 `reveal.css`。
 
-- 类型 css · 391 行 · 22,880 字节 · blob `313f826574` · 解析：postcss · 索引单元 285
+- 类型 css · 391 行 · 22,880 字节 · blob `97f50e4ad5` · 解析：postcss · 索引单元 285
 - 被引用：[`public/_v024/minigames/pass/home-play.css`](#f-ac2ecb6ca3)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/warehouse.css`](#f-d4eac4d787)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/draw.css`](#f-900fc6774e)、[`public/_v024/minigames/pass/home-play.css`](#f-ac2ecb6ca3)、[`public/_v024/minigames/pass/market.css`](#f-dfdbc2d1e1)、[`public/_v024/minigames/pass/motion.js`](03-frontend-js.md#f-eb085def8e)、[`public/_v024/minigames/pass/play-frame.js`](03-frontend-js.md#f-cb834bdf79)、[`public/_v024/minigames/pass/style.css`](#f-a56c69a095)、[`public/_v024/minigames/pass/theme.css`](#f-d9d5bc57e5)
 

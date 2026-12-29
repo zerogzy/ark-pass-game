@@ -390,7 +390,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 > 九宫对弈的电脑：四档水平的搜索和打分，每次思考有步数和时间上限；看不见的牌只当成一张中等牌。
 
 - 类型 js · 135 行 · 5,167 字节 · blob `746bb29068` · 解析：acorn (module) · 索引单元 24
-- 被引用：[`app/duel/index.js`](#f-12e541d2b8)、[`app/duel/match.js`](#f-722e6539c4)、[`test/duel-rules.test.mjs`](10-deploy-meta.md#f-a14eb4aa97)、[`tools/duel-sim.mjs`](10-deploy-meta.md#f-8daede52f2)
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`app/duel/index.js`](#f-12e541d2b8)、[`app/duel/match.js`](#f-722e6539c4)、[`test/duel-rules.test.mjs`](10-deploy-meta.md#f-a14eb4aa97)、[`tools/duel-sim.mjs`](10-deploy-meta.md#f-8daede52f2)
 - 引用：[`app/duel/rules.js`](#f-85c4c7e626)
 
 **导入**

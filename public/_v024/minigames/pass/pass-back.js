@@ -1,5 +1,5 @@
 // 通行证的背面、挂带和布标，全部用 canvas 现画。盒子的印刷面在 box-art.js。
-import { INK, NARROW, PAPER, PRINT, hatch, surface, tower, type } from './box-art.js?v=20261230-86';
+import { INK, NARROW, PAPER, PRINT, hatch, surface, tower, type } from './box-art.js?v=20261230-87';
 
 /** 印着字的画布比坐标大几倍，凑近了看字也清楚。 */
 const FINE = 2;

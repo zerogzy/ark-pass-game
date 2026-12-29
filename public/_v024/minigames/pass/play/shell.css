@@ -79,7 +79,7 @@ button:disabled { cursor: default; }
 .pl-brand img { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 9px; object-fit: cover; }
 .pl-brand span { display: grid; }
 .pl-brand b { font: 800 20px/1.25 "Pass Print SC", var(--display); white-space: nowrap; }
-.pl-brand small { margin-top: 3px; color: var(--faint); font-size: 10px; line-height: 1; letter-spacing: .12em; white-space: nowrap; }
+.pl-brand small { margin-top: 3px; color: var(--faint); font-size: 11px; line-height: 1; letter-spacing: .1em; white-space: nowrap; }
 .pl-top-right { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
 .pl-coins {
   display: inline-flex;
@@ -226,10 +226,10 @@ button:disabled { cursor: default; }
 @media (max-width: 760px) {
   .pl-top { height: calc(52px + var(--edge-top)); padding: var(--edge-top) 14px 0; }
   /* 放不下时名字折到第二行被裁掉，只留头像 */
-  .pl-brand { flex-wrap: wrap; gap: 9px; height: 34px; overflow: hidden; }
+  .pl-brand { flex-wrap: wrap; gap: 9px; min-width: 44px; height: 44px; overflow: hidden; }
   .pl-brand > .pl-icon, .pl-brand small { display: none; }
-  .pl-brand img { width: 34px; height: 34px; border-radius: 8px; }
-  .pl-brand span { height: 34px; align-content: center; }
+  .pl-brand img { width: 34px; height: 34px; margin: 5px 0; border-radius: 8px; }
+  .pl-brand span { height: 44px; align-content: center; }
   .pl-brand b { font-size: 16px; }
   .pl-top-right { gap: 7px; }
   .pl-coins { height: 36px; padding: 0 12px 0 7px; gap: 6px; }

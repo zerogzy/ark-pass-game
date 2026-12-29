@@ -1,8 +1,8 @@
 // 对局首页：今日对局的海报，没下完的一局，四章守擂人。
-import { esc, icon } from '../../play/shell.js?v=20261230-86';
-import { bust, nameOf, store } from './data.js?v=20261230-86';
-import { faceHtml } from './piece.js?v=20261230-86';
-import { keeperFoe, openVersus, resume } from './versus.js?v=20261230-86';
+import { esc, icon } from '../../play/shell.js?v=20261230-87';
+import { bust, nameOf, store } from './data.js?v=20261230-87';
+import { faceHtml } from './piece.js?v=20261230-87';
+import { keeperFoe, openVersus, resume } from './versus.js?v=20261230-87';
 
 const coin = (amount) => `<span class="pl-price"><i class="coin-mark"></i>${amount}</span>`;
 const ruleNames = (rules) => rules.map((code) => store.table.rules[code].name).join(' · ') || '无';

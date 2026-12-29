@@ -31,6 +31,8 @@
 - 首页黄历、开卡动画
 - 安卓 APP，支持在线更新（见「安卓 APP」一节）
 - 农庄：种田、牧场、鱼塘、客栈和好友串门（见「农庄」一节）
+- 九宫对弈：用抽到的通行证在 3×3 的棋盘上对决（见「九宫对弈」一节）
+- 残响远征：带四位干员爬层闯关，边走边加牌（见「残响远征」一节）
 - 模拟股市：15 个标的、囤股与 2–50 倍杠杆、分时与 K 线、常用技术指标、诱多诱空、财报夜、NPC 大户和周榜（见「模拟股市」一节）
 - 每日签到与每周低保
 
@@ -51,7 +53,10 @@ app/                         Fastify 服务端
   profile.js                 昵称与头像
   market*.js                 模拟股市：引擎、运行时、NPC 与快讯、每日汇率
   farm.js / farm-engine/     农庄：接口与规则引擎
-  maintenance.js             定期清理过期的登录、找回码和去重记录
+  play/                      两个新玩法共用：首页摘要、发奖记账
+  duel/                      九宫对弈
+  expedition/                残响远征：engine/ 是规则，content/ 是牌、敌人和收藏品
+  maintenance.js             定期清理过期的登录、找回码、去重记录和发奖次数
   welfare.js                 每日签到与每周低保
   release.js                 安卓安装包的版本信息与下载
 data/                        初始种子、卡池、卡面资源映射；不包含线上 SQLite 数据库
@@ -60,10 +65,12 @@ public/
   _v024/minigames/pass/      前端 UI + 全部运行时素材
     media/                   卡面、卡面原图、深度图、小图（thumbs）、展示图等
     farm/                    农庄页面，自己的 HTML、CSS、JS 和图片
-    fonts/                   标题用的思源宋体子集，附 OFL 许可
+    play/                    两个新玩法共用的外壳：顶栏、弹层、音效、返回键
+    duel/ expedition/        九宫对弈、残响远征的页面
+    fonts/                   标题用的字体子集，附 OFL 许可
 android/                     安卓 APP 外壳与打包脚本
 deploy/                      systemd、nginx、一键 bootstrap
-test/                        账号、模拟股市、农庄、安装包发布与代码行数规范的测试，npm test 运行
+test/                        账号、模拟股市、农庄、两个新玩法、安装包发布与代码行数规范的测试，npm test 运行
 tools/sync-farm.mjs          把农庄的规则引擎和数值表同步到网页端
 tools/shader-bench.mjs       改着色器前后对比每帧耗时和画面，node tools/shader-bench.mjs 运行
 tools/code-style.mjs         代码行数规范的检查器，旧文件的超标记录在 code-style-baseline.json
@@ -165,6 +172,39 @@ npm run dev
 node tools/sync-farm.mjs && npm test
 ```
 
+## 九宫对弈
+
+从首页进入。双方各带五张牌，在 3×3 的棋盘上轮流落子。每张牌四条边各有点数，比相邻对手的棋子大就把它翻成自己的；下满九格后数棋子，多的赢，一样多时最后翻子的一方赢。
+
+- 牌用自己的通行证，有费用上限，同一位干员只能带一张；另有十位干员可以借用，新玩家也能直接开打。
+- 四章共 12 位守擂人依次解锁，各有自己的规约，每周首胜有奖励。每天另有一位今日对局。
+- 擂台打的是其他玩家留下的守阵，由电脑代打；积分每周换一次赛季，上赛季的奖励回来领。
+- 走一步存一步，中途离开可以接着下。
+
+服务端在 `app/duel/`：规则 `rules.js`，电脑 `ai.js`，全部数值 `values.js`。网页在 `pass/duel/`，其中 `js/rules.js` 用来提前演出落子，改规则时两边一起改，测试会比对。改数值后用 Node 20 跑模拟：
+
+```bash
+node tools/duel-sim.mjs levels 200    # 各档电脑互打；还可以写 first、costs、keepers
+```
+
+## 残响远征
+
+从首页进入。选四位干员组队，每位带来自己的牌，沿路线一层层往下走，共三层，每层最后是首领。
+
+- 每回合三点费用，敌人头顶写着它下一步做什么。
+- 路上有作战、强敌、际遇、行商和休整，能拿新牌和收藏品、精修或删掉牌。
+- 打通一级深度解锁下一级，共八级，限制逐级叠加。每天前几局结算给缘元，每级深度每周首次打通另有奖励；周榜按最高分排。
+- 干员不够四位时有可以借用的。每一步都存在服务器，中途离开可以继续。
+
+服务端在 `app/expedition/`：规则在 `engine/`，牌、敌人、收藏品和际遇在 `content/`，数值集中在 `content/balance.js`。牌面说明由效果数据生成，不用另写。网页在 `pass/expedition/`。改数值或加牌后用 Node 20 跑：
+
+```bash
+node tools/expedition-sim.mjs 300 1   # 电脑玩家跑整局，参数是局数和深度
+node tools/expedition-loops.mjs       # 找一回合里打不完的牌组
+```
+
+改了牌名、敌人名或大标题，再运行 `python design/play/make-font.py` 重裁标题字体。
+
 ## 签到与低保
 
 - 每日签到 50 缘元，另有最多 20 的加成，从股市返还基金里出，基金空了就没有加成。
@@ -226,6 +266,8 @@ node app/admin.js market-status
 - `design/card3d/`：3D 检视原型（HTML/CSS、样例素材、截图）。
 - `design/card3d-all/make-cards.py`：一条命令做卡，用法见下面的「做卡」。
 - `design/farm/`：画农庄的作物、动物和鱼，再抠底存成页面用的图。
+- `design/bust/make-bust.py`：从放大立绘裁出干员半身像（`media/bust/`），默认只补缺的。
+- `design/play/`：裁两个新玩法的海报人物和远征的标题字体。
 - `design/card3d-all/` 里的 `build-cards.mjs`、`resolve-*.mjs`、`render-*` 是早先版式的卡面脚本，需要另装 Playwright；现在的 2–5 星卡面是外部成套换入的，仓库里没有从头画它们的脚本。
 - 全部卡面素材已经随 `public/.../media/` 提供，只玩或改游戏不需要重新生成。
 - 预览合集 `ark-pass-card-v6.1-previews.zip` 超过 GitHub 单文件限制，已拆成两个均小于 100 MB 的分卷，放在 `design/card3d-all/`：

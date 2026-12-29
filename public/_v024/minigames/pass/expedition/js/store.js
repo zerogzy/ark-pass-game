@@ -1,5 +1,5 @@
 // 这一局的局面和跟服务器的来往：取总览、开局、执行动作。规则都在服务器，这里只发意图、存回来的局面。
-import { api, requestId, setBalance, toast } from '../../play/shell.js?v=20261230-86';
+import { api, requestId, setBalance, toast } from '../../play/shell.js?v=20261230-87';
 
 /** 当前的总览和进行中的一局，各个画面都读这一份。 */
 export const game = {

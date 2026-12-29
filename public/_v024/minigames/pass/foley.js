@@ -1,5 +1,5 @@
 // 开盒音效：每个音怎么写在这里，合成和播放在 foley-synth.js。开关状态记在 localStorage。
-import { createFoley, jitter } from './foley-synth.js?v=20261230-86';
+import { createFoley, jitter } from './foley-synth.js?v=20261230-87';
 
 const LENGTHS = {
   lift: 400, grip: 145, fiber: 66, rip: 165, pop: 190, slide: 585, flip: 290, on: 290,

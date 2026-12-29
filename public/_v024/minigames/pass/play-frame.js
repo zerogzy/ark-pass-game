@@ -1,7 +1,7 @@
 // 把农庄和两个新玩法（farm/、duel/、expedition/，都是单独的网页）嵌在主页里，点开马上显示，回来也不用重新载入主页。
 // 农庄进了主页就趁空闲先载好；两个新玩法只先取脚本和样式，点开时先放一个外框，用过后留着，同时只留一个。
 // 那边的对接：农庄在 farm/js/app.js 的 host，新玩法在 play/host.js；直接打开它们的网址时照样是完整的网页。
-import { glide } from './motion.js?v=20261230-86';
+import { glide } from './motion.js?v=20261230-87';
 
 const root = document.documentElement;
 /** 刘海和手势条留的边，嵌在里面的网页读不到，由主页量好了告诉它。 */
@@ -30,7 +30,7 @@ function createCover(mode, title, onLeave) {
   cover.dataset.mode = mode;
   cover.innerHTML = `<header><button type="button" aria-label="返回">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-      <img src="./face.webp?v=20261230-86" alt=""><b>${title}</b>
+      <img src="./face.webp?v=20261230-87" alt=""><b>${title}</b>
     </button></header>
     <div><i></i><i></i><i></i></div>`;
   cover.querySelector('button').addEventListener('click', onLeave);

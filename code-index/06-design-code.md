@@ -90,7 +90,7 @@
 > 给全体干员生成 384×512 的半身像，存到 `media/bust/`，对弈棋子和远征手牌都用它。先用 `align.py` 对位，再按脸的位置和大小统一构图，从高清立绘直接裁；对位结果记在 `spots.json`，手动修正写在 `fixes.json`。
 
 - 类型 python · 170 行 · 8,155 字节 · blob `576e823821` · 解析：python ast · 索引单元 34
-- 被引用：[`design/bust/align.py`](#f-4353120e3e)
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/bust/align.py`](#f-4353120e3e)
 - 引用：[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`design/bust/align.py`](#f-4353120e3e)、[`design/bust/fixes.json`](07-design-data.md#f-67c89ccf13)、[`design/bust/requirements.txt`](07-design-data.md#f-4eebe9715b)、[`design/bust/spots.json`](07-design-data.md#f-93ba20fbbc)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
@@ -2002,7 +2002,7 @@
 > 裁出残响远征标题字体的脚本：收集会用到的字，从思源黑体里裁出粗体子集。
 
 - 类型 python · 46 行 · 1,912 字节 · blob `5befc43059` · 解析：python ast · 索引单元 15
-- 被引用：[`public/_v024/minigames/pass/expedition/css/frame.css`](05-frontend-css.md#f-a513db9ffa)、[`public/_v024/minigames/pass/fonts/OFL.txt`](04-frontend-html.md#f-15f4e6ff82)
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`public/_v024/minigames/pass/expedition/css/frame.css`](05-frontend-css.md#f-a513db9ffa)、[`public/_v024/minigames/pass/fonts/OFL.txt`](04-frontend-html.md#f-15f4e6ff82)
 - 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff)、[`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](04-frontend-html.md#f-67bffa9f37)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |

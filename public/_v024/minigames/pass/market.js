@@ -5,8 +5,8 @@
  * 版面：宽屏三栏（列表 / 图表 / 下单）；中屏下单收进抽屉；手机分「列表」和「详情」两级，
  * 根元素上的 is-detail 与 tab-quotes 决定手机当前显示哪一块。
  */
-import { avatarHtml } from './avatar.js?v=20261230-86';
-import { createChart, formatPercent, formatPrice, formatTime, formatVolume, pad2, toneOf } from './market-chart.js?v=20261230-86';
+import { avatarHtml } from './avatar.js?v=20261230-87';
+import { createChart, formatPercent, formatPrice, formatTime, formatVolume, pad2, toneOf } from './market-chart.js?v=20261230-87';
 
 /** line 是分时图：取 1 分钟线，只画当天。 */
 const FRAMES = [['line', '分时'], ['60', '1分'], ['300', '5分'], ['900', '15分'], ['3600', '1时'], ['86400', '日线']];

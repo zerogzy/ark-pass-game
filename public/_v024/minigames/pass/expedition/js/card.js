@@ -1,8 +1,8 @@
 // 牌面：干员半身像、费用、牌名和效果。牌窄时只写要点，宽了写整句，由 card.css 按牌的宽度切换。
-import { esc } from '../../play/shell.js?v=20261230-86';
-import { bust } from './art.js?v=20261230-86';
-import { icon } from './icons.js?v=20261230-86';
-import { amount, briefOf, sentence } from './words.js?v=20261230-86';
+import { esc } from '../../play/shell.js?v=20261230-87';
+import { bust } from './art.js?v=20261230-87';
+import { icon } from './icons.js?v=20261230-87';
+import { amount, briefOf, sentence } from './words.js?v=20261230-87';
 
 const BRIEF_MAX = 3;
 

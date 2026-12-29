@@ -1,5 +1,5 @@
 // 通行证卡面上那幅画的着色器：底图、立绘和各款式的光效（pass-effects.js）。字、星级、边框线和磨损另外画在上面，见 pass-print.js。
-import { EFFECTS } from './pass-effects.js?v=20261230-86';
+import { EFFECTS } from './pass-effects.js?v=20261230-87';
 
 export const PRINT_VERTEX = `
 varying vec2 coord; varying vec3 plane;

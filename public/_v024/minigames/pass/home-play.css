@@ -121,7 +121,7 @@
 
 @media (max-width: 760px) {
   .play-cover header { box-sizing: content-box; height: 51px; padding: env(safe-area-inset-top, 0px) 14px 0; }
-  .play-cover button { gap: 9px; }
+  .play-cover button { gap: 9px; min-height: 44px; }
   .play-cover svg { display: none; }
   .play-cover img { width: 34px; height: 34px; border-radius: 8px; }
   .play-cover b { font-size: 16px; }

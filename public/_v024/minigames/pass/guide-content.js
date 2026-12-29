@@ -25,7 +25,7 @@ export const GUIDE_SLIDES = [
     cta: '看看怎么玩',
     coat: '#3f4391',
     dark: true,
-    art: './media/play/modes.webp?v=20261230-86',
+    art: './media/play/modes.webp?v=20261230-87',
     notice: MODES_NOTICE,
   },
   {

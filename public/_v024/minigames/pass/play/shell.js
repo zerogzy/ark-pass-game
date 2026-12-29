@@ -1,9 +1,9 @@
 // 九宫对弈和残响远征共用的外壳，两个玩法的页面只引用这一个文件。引用之后顶栏、声音、返回键和主站的对接就都接好了。
-import { back, backDepth, connect, host, isAwake, leave, onHide, onShow, pushBack } from './host.js?v=20261230-86';
-import { icon } from './icons.js?v=20261230-86';
-import { api, requestId, setPlayer } from './net.js?v=20261230-86';
-import { ask, closeSheets, esc, openSheet, toast } from './sheet.js?v=20261230-86';
-import { sound } from './sound.js?v=20261230-86';
+import { back, backDepth, connect, host, isAwake, leave, onHide, onShow, pushBack } from './host.js?v=20261230-87';
+import { icon } from './icons.js?v=20261230-87';
+import { api, requestId, setPlayer } from './net.js?v=20261230-87';
+import { ask, closeSheets, esc, openSheet, toast } from './sheet.js?v=20261230-87';
+import { sound } from './sound.js?v=20261230-87';
 
 export {
   api, ask, back, backDepth, closeSheets, esc, icon, isAwake, leave, onHide, onShow, openSheet, pushBack, requestId, sound, toast,

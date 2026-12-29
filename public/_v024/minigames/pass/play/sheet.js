@@ -1,6 +1,6 @@
 // 弹层和提示条。弹层手机上从底下升起来，电脑上居中；点外面、返回键、Esc 都能关。
-import { onHide, pushBack } from './host.js?v=20261230-86';
-import { icon } from './icons.js?v=20261230-86';
+import { onHide, pushBack } from './host.js?v=20261230-87';
+import { icon } from './icons.js?v=20261230-87';
 
 export const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',

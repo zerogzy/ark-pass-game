@@ -2,10 +2,10 @@
 
 > 本文件由 `tools/verify.mjs` 自动生成，不是手写的结论。每一行数字都来自一次真实的程序比对，可以随时重跑复现。
 
-- 生成时间：2026-12-29T22:47:14.399Z
-- 对应提交：`40282eed5904b040b6691a241b299cb45cc7f6b0`（分支 zerogzy/mode-expedition），加上 127 个文件的未提交改动
-- 索引规模：文件 6761（图片 6389 + 非图片 372），文本 140003 行，索引单元 13880 个（其中需语义描述 5804 个）
-- 总结论：**校验 20/21 通过；变异自测 17/17 被检出**
+- 生成时间：2026-12-29T23:27:52.651Z
+- 对应提交：`4b28bd64e5367e28719c2344efd584a69d2244f4`（分支 zerogzy/modes-base），加上 98 个文件的未提交改动
+- 索引规模：文件 6761（图片 6389 + 非图片 372），文本 140043 行，索引单元 13881 个（其中需语义描述 5804 个）
+- 总结论：**校验 21/21 通过；变异自测 17/17 被检出**
 
 ## 1. 「不漏」在这里的确切含义
 
@@ -38,9 +38,9 @@
 |---|---|---|---|
 | A1 | 文件清点：git 看得见的文件 ⇄ 索引 | ✅ 通过 | git可见 6761，索引 6761，仅git 0，仅索引 0 |
 | A2 | 文件清点：磁盘遍历 ⇄ 索引 | ✅ 通过 | 磁盘 6761，索引 6761，仅磁盘 0，仅索引 0 |
-| A3 | 内容一致：索引与 HEAD 的差异 ⇄ git 报告的未提交改动 | ✅ 通过 | HEAD文件 6722，索引 6761，与HEAD一致 6636，未提交改动 127，commit 40282eed |
-| A4 | 内容一致：磁盘文件重新哈希 ⇄ 索引 | ✅ 通过 | 已哈希 6761，原始字节一致 6455，仅换行符不同 306，不一致 0 |
-| B | 行覆盖：每个文本文件的每个非空行都落在某个索引单元内 | ✅ 通过 | 文本文件 370，总行数 140003，非空行 136024，未覆盖 0 |
+| A3 | 内容一致：索引与 HEAD 的差异 ⇄ git 报告的未提交改动 | ✅ 通过 | HEAD文件 6761，索引 6761，与HEAD一致 6663，未提交改动 98，commit 4b28bd64 |
+| A4 | 内容一致：磁盘文件重新哈希 ⇄ 索引 | ✅ 通过 | 已哈希 6761，原始字节一致 6427，仅换行符不同 334，不一致 0 |
+| B | 行覆盖：每个文本文件的每个非空行都落在某个索引单元内 | ✅ 通过 | 文本文件 370，总行数 140043，非空行 136054，未覆盖 0 |
 | C1 | JS 函数/类/顶层语句：第二解析器(meriyah)清点 ⇄ 索引 | ✅ 通过 | JS文件(含内联脚本所在HTML) 254，函数 4973，类 5，顶层语句 3653 |
 | C2 | JS 声明：正则逐行扫描 ⇄ 索引 | ✅ 通过 | function声明 1328，函数赋值 656，class 5，顶格变量 1210，addEventListener 194，process.env 48 |
 | C3 | 后端路由：运行时路由表 ⇄ 索引 | ✅ 通过 | 运行时路由 71，其中 Fastify 自动补的 HEAD 7，索引路由 64 |
@@ -55,8 +55,8 @@
 | H2 | 卡面资源映射：data/card-assets.json ⇄ 磁盘（双向） | ✅ 通过 | 映射条目 1062，引用的卡面 1062，卡面文件 1062，引用的立绘 1062，立绘文件 1062 |
 | I1 | 说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明 | ✅ 通过 | 应描述单元 5804，建索引时经第二方复核 676，随改动更新 5128，文件小结 372，素材目录 21 |
 | I2 | 说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码 | ✅ 通过 | 对得上 6197，待核对 0 |
-| K | 总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到 | ❌ 106 个问题 | 应提到 238 |
-| J | 文档完整：每个文件、每个单元都出现在 Markdown 索引里 | ✅ 通过 | 文档 15，应有锚点 20662，实有锚点 20662，文件 6761，单元 13880 |
+| K | 总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到 | ✅ 通过 | 应提到 238 |
+| J | 文档完整：每个文件、每个单元都出现在 Markdown 索引里 | ✅ 通过 | 文档 15，应有锚点 20663，实有锚点 20663，文件 6761，单元 13881 |
 
 ### 各项的做法
 
@@ -80,26 +80,6 @@
 - **I1 说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明**：读取合并后的 data/semantic.json，逐个核对 describe=true 的单元、全部非图片文件、全部素材分组。
 - **I2 说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码**：每条说明都存着写下或核对它时那段源码的指纹；这里从磁盘重新读源码算指纹逐条比对，源码变了而说明没有重新核对的都会报出来。同时检查说明里没有写死行号。
 - **K 总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到**：取 app/ 与前端目录下的每个 .js / .css / .html，按文件名在 data/overview.md 里查找。
-  - ❌ data/overview.md 没有提到 app/duel/ai.js
-  - ❌ data/overview.md 没有提到 app/duel/arena.js
-  - ❌ data/overview.md 没有提到 app/duel/builder.js
-  - ❌ data/overview.md 没有提到 app/duel/decks.js
-  - ❌ data/overview.md 没有提到 app/duel/index.js
-  - ❌ data/overview.md 没有提到 app/duel/keepers.js
-  - ❌ data/overview.md 没有提到 app/duel/match.js
-  - ❌ data/overview.md 没有提到 app/duel/play.js
-  - ❌ data/overview.md 没有提到 app/duel/points.js
-  - ❌ data/overview.md 没有提到 app/duel/rules.js
-  - ❌ data/overview.md 没有提到 app/duel/seed.js
-  - ❌ data/overview.md 没有提到 app/duel/store.js
-  - ❌ data/overview.md 没有提到 app/duel/values.js
-  - ❌ data/overview.md 没有提到 app/expedition/codex.js
-  - ❌ data/overview.md 没有提到 app/expedition/content/balance.js
-  - ❌ data/overview.md 没有提到 app/expedition/content/cards-back.js
-  - ❌ data/overview.md 没有提到 app/expedition/content/cards-front.js
-  - ❌ data/overview.md 没有提到 app/expedition/content/cards-signature.js
-  - ❌ data/overview.md 没有提到 app/expedition/content/cards.js
-  - ❌ data/overview.md 没有提到 app/expedition/content/depths.js
 - **J 文档完整：每个文件、每个单元都出现在 Markdown 索引里**：给每个文件/单元算出确定性的锚点（sha1 前 10 位），在 code-index/*.md 中查找 <a id="…">；要求每个锚点恰好出现一次，且没有来历不明的锚点。
 
 ## 3. 变异自测（阴性对照）

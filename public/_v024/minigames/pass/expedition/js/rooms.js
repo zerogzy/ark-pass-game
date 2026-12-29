@@ -1,10 +1,10 @@
 // 不打架的节点：行商、休整、际遇。都是一张场景图，加几个能做的选择。
-import { ask, esc, sound, toast } from '../../play/shell.js?v=20261230-86';
-import { cardHtml } from './card.js?v=20261230-86';
-import { icon } from './icons.js?v=20261230-86';
-import { eventScene, restScene, shopScene } from './scenes.js?v=20261230-86';
-import { game } from './store.js?v=20261230-86';
-import { confirmCard, pickCard, relicRow } from './views.js?v=20261230-86';
+import { ask, esc, sound, toast } from '../../play/shell.js?v=20261230-87';
+import { cardHtml } from './card.js?v=20261230-87';
+import { icon } from './icons.js?v=20261230-87';
+import { eventScene, restScene, shopScene } from './scenes.js?v=20261230-87';
+import { game } from './store.js?v=20261230-87';
+import { confirmCard, pickCard, relicRow } from './views.js?v=20261230-87';
 
 const stage = document.querySelector('#stage');
 let send = () => undefined;

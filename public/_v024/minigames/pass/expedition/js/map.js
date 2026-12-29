@@ -1,8 +1,8 @@
 // 路线图：从下往上走，走过的连成实线，能走的在呼吸，首领在最上面。
-import { sound } from '../../play/shell.js?v=20261230-86';
-import { BOSSES, figure } from './art.js?v=20261230-86';
-import { icon } from './icons.js?v=20261230-86';
-import { act, game } from './store.js?v=20261230-86';
+import { sound } from '../../play/shell.js?v=20261230-87';
+import { BOSSES, figure } from './art.js?v=20261230-87';
+import { icon } from './icons.js?v=20261230-87';
+import { act, game } from './store.js?v=20261230-87';
 
 const stage = document.querySelector('#stage');
 export const NODE_NAMES = { battle: '作战', elite: '强敌', event: '际遇', shop: '行商', rest: '休整', boss: '首领' };
@@ -14,13 +14,13 @@ const EDGE = 46;
 let onMove = () => undefined;
 let moving = false;
 
-/** 节点位置稍微错开一点，不排成死板的格子；同一个节点每次都落在同一处。 */
 /** 这一层的路偏向哪边就往回挪，让整张图居中。 */
 function shift() {
   const cols = game.run.map.nodes.filter((node) => node.id !== 'boss').map((node) => node.col);
   return 40 - (Math.min(...cols) + Math.max(...cols)) * 10;
 }
 
+/** 节点位置稍微错开一点，不排成死板的格子；同一个节点每次都落在同一处。 */
 function spot({ id, row, col }) {
   if (id === 'boss') return { x: 50, y: 0 };
   const seed = (row * 7 + col * 13 + game.run.act * 5) % 9;
@@ -100,5 +100,3 @@ export function showMap(move) {
   </div>`;
   settle();
 }
-
-/** 出错时统一的提示。 */

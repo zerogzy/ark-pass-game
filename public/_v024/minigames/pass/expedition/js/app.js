@@ -1,19 +1,19 @@
 // 残响远征的总控：大厅、图录、榜单三个分页，编队，和局内各个画面之间怎么走。
-import { createTabs, icon as shellIcon, onHide, onShow, pushBack, run as guard, sound, toast } from '../../play/shell.js?v=20261230-86';
-import { closeBattle, openBattle, settleBattle } from './battle.js?v=20261230-86';
-import { banner, useLayer } from './fx.js?v=20261230-86';
-import { bust, BOSSES } from './art.js?v=20261230-86';
-import { paintHud, setAbandon } from './hud.js?v=20261230-86';
-import { showCodex, showRank } from './library.js?v=20261230-86';
-import { showLobby } from './lobby.js?v=20261230-86';
-import { ACT_NAMES, showMap } from './map.js?v=20261230-86';
-import { showReward } from './offer.js?v=20261230-86';
-import { showResult } from './result.js?v=20261230-86';
-import { showRoom } from './rooms.js?v=20261230-86';
-import { getRoster } from './roster.js?v=20261230-86';
-import { showRules } from './rules.js?v=20261230-86';
-import { showSquad } from './squad.js?v=20261230-86';
-import { act, game, isStale, loadState, report } from './store.js?v=20261230-86';
+import { createTabs, icon as shellIcon, onHide, onShow, pushBack, run as guard, sound, toast } from '../../play/shell.js?v=20261230-87';
+import { closeBattle, openBattle, settleBattle } from './battle.js?v=20261230-87';
+import { banner, useLayer } from './fx.js?v=20261230-87';
+import { bust, BOSSES } from './art.js?v=20261230-87';
+import { paintHud, setAbandon } from './hud.js?v=20261230-87';
+import { showCodex, showRank } from './library.js?v=20261230-87';
+import { showLobby } from './lobby.js?v=20261230-87';
+import { ACT_NAMES, showMap } from './map.js?v=20261230-87';
+import { showReward } from './offer.js?v=20261230-87';
+import { showResult } from './result.js?v=20261230-87';
+import { showRoom } from './rooms.js?v=20261230-87';
+import { getRoster } from './roster.js?v=20261230-87';
+import { showRules } from './rules.js?v=20261230-87';
+import { showSquad } from './squad.js?v=20261230-87';
+import { act, game, isStale, loadState, report } from './store.js?v=20261230-87';
 
 const { body } = document;
 const foot = document.querySelector('#go');

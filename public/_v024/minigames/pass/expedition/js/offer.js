@@ -1,9 +1,9 @@
 // 三选一：手机上中间一张大牌，底下几张小的点着换；宽屏直接把大牌摆成一排。战利品和首领的收藏品都用它。
-import { esc, openSheet, sound } from '../../play/shell.js?v=20261230-86';
-import { cardHtml } from './card.js?v=20261230-86';
-import { icon } from './icons.js?v=20261230-86';
-import { game } from './store.js?v=20261230-86';
-import { relicMark } from './views.js?v=20261230-86';
+import { esc, openSheet, sound } from '../../play/shell.js?v=20261230-87';
+import { cardHtml } from './card.js?v=20261230-87';
+import { icon } from './icons.js?v=20261230-87';
+import { game } from './store.js?v=20261230-87';
+import { relicMark } from './views.js?v=20261230-87';
 
 const stage = document.querySelector('#stage');
 const foot = document.querySelector('#go');

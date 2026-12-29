@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-29T22:47:14.399Z",
- "commit": "40282eed5904b040b6691a241b299cb45cc7f6b0",
- "pass": false,
+ "generatedAt": "2026-12-29T23:27:52.651Z",
+ "commit": "4b28bd64e5367e28719c2344efd584a69d2244f4",
+ "pass": true,
  "mutationsDetected": true,
  "results": [
   {
@@ -38,11 +38,11 @@
    "method": "git ls-tree -r HEAD 的每个 blob 与 index.files[].oid 比对得出差异清单，再与 git diff HEAD + 未跟踪文件清单逐一比对；没有未提交改动时，等于要求与 HEAD 完全一致",
    "pass": true,
    "numbers": {
-    "HEAD文件": 6722,
+    "HEAD文件": 6761,
     "索引": 6761,
-    "与HEAD一致": 6636,
-    "未提交改动": 127,
-    "commit": "40282eed"
+    "与HEAD一致": 6663,
+    "未提交改动": 98,
+    "commit": "4b28bd64"
    },
    "problems": [],
    "problemCount": 0
@@ -54,8 +54,8 @@
    "pass": true,
    "numbers": {
     "已哈希": 6761,
-    "原始字节一致": 6455,
-    "仅换行符不同": 306,
+    "原始字节一致": 6427,
+    "仅换行符不同": 334,
     "不一致": 0
    },
    "problems": [],
@@ -68,8 +68,8 @@
    "pass": true,
    "numbers": {
     "文本文件": 370,
-    "总行数": 140003,
-    "非空行": 136024,
+    "总行数": 140043,
+    "非空行": 136054,
     "未覆盖": 0
    },
    "problems": [],
@@ -266,53 +266,12 @@
    "id": "K",
    "title": "总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到",
    "method": "取 app/ 与前端目录下的每个 .js / .css / .html，按文件名在 data/overview.md 里查找",
-   "pass": false,
+   "pass": true,
    "numbers": {
     "应提到": 238
    },
-   "problems": [
-    "data/overview.md 没有提到 app/duel/ai.js",
-    "data/overview.md 没有提到 app/duel/arena.js",
-    "data/overview.md 没有提到 app/duel/builder.js",
-    "data/overview.md 没有提到 app/duel/decks.js",
-    "data/overview.md 没有提到 app/duel/index.js",
-    "data/overview.md 没有提到 app/duel/keepers.js",
-    "data/overview.md 没有提到 app/duel/match.js",
-    "data/overview.md 没有提到 app/duel/play.js",
-    "data/overview.md 没有提到 app/duel/points.js",
-    "data/overview.md 没有提到 app/duel/rules.js",
-    "data/overview.md 没有提到 app/duel/seed.js",
-    "data/overview.md 没有提到 app/duel/store.js",
-    "data/overview.md 没有提到 app/duel/values.js",
-    "data/overview.md 没有提到 app/expedition/codex.js",
-    "data/overview.md 没有提到 app/expedition/content/balance.js",
-    "data/overview.md 没有提到 app/expedition/content/cards-back.js",
-    "data/overview.md 没有提到 app/expedition/content/cards-front.js",
-    "data/overview.md 没有提到 app/expedition/content/cards-signature.js",
-    "data/overview.md 没有提到 app/expedition/content/cards.js",
-    "data/overview.md 没有提到 app/expedition/content/depths.js",
-    "data/overview.md 没有提到 app/expedition/content/enemies-normal.js",
-    "data/overview.md 没有提到 app/expedition/content/enemies-strong.js",
-    "data/overview.md 没有提到 app/expedition/content/enemies.js",
-    "data/overview.md 没有提到 app/expedition/content/events.js",
-    "data/overview.md 没有提到 app/expedition/content/keywords.js",
-    "data/overview.md 没有提到 app/expedition/content/relics.js",
-    "data/overview.md 没有提到 app/expedition/content/squads.js",
-    "data/overview.md 没有提到 app/expedition/engine/battle.js",
-    "data/overview.md 没有提到 app/expedition/engine/event.js",
-    "data/overview.md 没有提到 app/expedition/engine/fork.js",
-    "data/overview.md 没有提到 app/expedition/engine/intent.js",
-    "data/overview.md 没有提到 app/expedition/engine/loot.js",
-    "data/overview.md 没有提到 app/expedition/engine/map.js",
-    "data/overview.md 没有提到 app/expedition/engine/preview.js",
-    "data/overview.md 没有提到 app/expedition/engine/rng.js",
-    "data/overview.md 没有提到 app/expedition/engine/run-effects.js",
-    "data/overview.md 没有提到 app/expedition/engine/run.js",
-    "data/overview.md 没有提到 app/expedition/engine/score.js",
-    "data/overview.md 没有提到 app/expedition/engine/squad.js",
-    "data/overview.md 没有提到 app/expedition/engine/text.js"
-   ],
-   "problemCount": 106
+   "problems": [],
+   "problemCount": 0
   },
   {
    "id": "J",
@@ -321,10 +280,10 @@
    "pass": true,
    "numbers": {
     "文档": 15,
-    "应有锚点": 20662,
-    "实有锚点": 20662,
+    "应有锚点": 20663,
+    "实有锚点": 20663,
     "文件": 6761,
-    "单元": 13880
+    "单元": 13881
    },
    "problems": [],
    "problemCount": 0

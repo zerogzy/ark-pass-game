@@ -3,7 +3,7 @@
 /* 标题字，只含远征里会出现的字，由 design/play/make-font.py 裁出 */
 @font-face {
   font-family: "Echo Print SC";
-  src: url("../../fonts/expedition-sc.woff2?v=20261230-86") format("woff2");
+  src: url("../../fonts/expedition-sc.woff2?v=20261230-87") format("woff2");
   font-weight: 800;
   font-display: swap;
 }

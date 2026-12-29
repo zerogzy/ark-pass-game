@@ -1,5 +1,5 @@
 // 仓库的筛选、排序、同款归组和重复卡整理。只算数据，不碰页面，测试直接引用。
-import { starCount } from './pass-traits.js?v=20261230-86';
+import { starCount } from './pass-traits.js?v=20261230-87';
 
 /** 按星级分的几类，从高到低；大隐藏单独一类，不算进它的官方星级里。 */
 export const GROUPS = ['hidden', 6, 5, 4, 3, 2, 1];

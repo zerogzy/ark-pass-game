@@ -1,5 +1,5 @@
 // 入场画面的画布：一块铺满的 WebGL 平面，人物的位置和各种进度都朝目标值平滑过去。没有 WebGL2 时返回 null，由 intro.js 换成静止图。
-import { INTRO_FRAGMENT, INTRO_VERTEX } from './intro-shader.js?v=20261230-86';
+import { INTRO_FRAGMENT, INTRO_VERTEX } from './intro-shader.js?v=20261230-87';
 
 /** 上场的干员，每次随机一位。立绘用精一，剪影里的场景用精二；aside 是往旁边挪多少（占身高的比例），避开武器。 */
 export const CAST = [

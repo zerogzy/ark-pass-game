@@ -1,6 +1,6 @@
 // 敌人的样子：把干员立绘调成暗红的残影，边上错开一层重影。画一次存成画布，之后只移动，不用滤镜。
-import { figure, loadImage } from './art.js?v=20261230-86';
-import { move } from './fx.js?v=20261230-86';
+import { figure, loadImage } from './art.js?v=20261230-87';
+import { move } from './fx.js?v=20261230-87';
 
 const FULL = 1400;
 

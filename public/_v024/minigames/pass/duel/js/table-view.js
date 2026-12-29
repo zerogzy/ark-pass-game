@@ -1,7 +1,7 @@
 // 对局画面的骨架和静态部分：双方信息、手牌、棋盘、比分条。只管照着局面画，动画在 table-motion.js，操作在 match.js。
-import { esc, icon } from '../../play/shell.js?v=20261230-86';
-import { JOBS, bust, info, store } from './data.js?v=20261230-86';
-import { backHtml, dressPiece, jobIcon, pieceHtml } from './piece.js?v=20261230-86';
+import { esc, icon } from '../../play/shell.js?v=20261230-87';
+import { JOBS, bust, info, store } from './data.js?v=20261230-87';
+import { backHtml, dressPiece, jobIcon, pieceHtml } from './piece.js?v=20261230-87';
 
 const CELL_NAMES = ['左上', '中上', '右上', '左中', '正中', '右中', '左下', '中下', '右下'];
 

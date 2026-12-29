@@ -18,7 +18,7 @@ const SCENES = {
 const SHOP = { who: 'char_272_strong', tone: '#b07c2c', pose: 'half' };
 const REST = { who: 'char_180_amgoat', tone: '#b9654a', pose: 'half' };
 
-const image = (who) => `<img src="../media/card-art/${who}_1.webp?v=20261230-86" alt="" draggable="false">`;
+const image = (who) => `<img src="../media/card-art/${who}_1.webp?v=20261230-87" alt="" draggable="false">`;
 
 function scene({ who, tone, pose }, title, more = '') {
   return `<div class="ex-scene is-${pose}" style="--tone:${tone}">

@@ -49,7 +49,7 @@
 | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) | 58 | 3 | 远征自己的线条图标，没有的名字转用外壳的图标。 |
 | [`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc) | 94 | 34 | 图录和榜单两个分页：画格子、点开详情、列出本周名次。 |
 | [`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c) | 120 | 31 | 大厅分页：海报、深度、队伍和出发。 |
-| [`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc) | 104 | 29 | 路线图：节点位置、连线和走一步。 |
+| [`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc) | 102 | 28 | 路线图：节点位置、连线和走一步。 |
 | [`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2) | 69 | 23 | 战斗后的奖励页：拿牌或拿收藏品。 |
 | [`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7) | 245 | 49 | 战斗事件播放器：把服务器返回的事件一件件演出来。 |
 | [`public/_v024/minigames/pass/expedition/js/relic-icons.js`](#f-bb61704912) | 44 | 2 | 每件收藏品的线条图标，按代号取用。 |
@@ -137,7 +137,7 @@
 
 > 「缘缘庄通行证」抽卡小游戏的前端主脚本（ES module），由 `public/_v024/minigames/pass/index.html` 末尾的 `<script type="module" src="./app.js?v=…">` 加载，import `./card-viewer.js` 的 `openCardViewer`、`closeCardViewer` 与 `isCardViewerOpen`、`./home.js` 的 `createHomeView`、`./market.js` 的 `createMarketView`、`./box-art.js` 的 `coatOf`、`./draw-stage.js` 的 `createDrawStage`、`./reveal.js` 的 `playReveal` 与 `preloadReveal`、`./update.js` 的 `createUpdater`、`./copy.js` 的 `copyText`、`./intro.js` 的 `createIntro`、`./warehouse.js` 的 `createWarehouse`、`./legacy.js` 的 `cleanupLegacyWorkers`、`./fullscreen.js` 的 `createFullscreen`、`./play-frame.js` 的 `createFrames`、`./quality.js` 的 `openQuality` 与 `paintQualityRow`、`./guide.js` 的 `createGuide`、`./motion.js` 的 `glide`、`createTabGlide` 与 `setSystemBars`、`./avatar.js` 的 `avatarElement`、`./profile-edit.js` 的 `openProfileEditor`，以及 `./pass-traits.js` 的星级、款式和磨损等级，自身没有导出。模块加载时把 DOM 节点缓存进 `refs`、建立全局状态 `S`，文件末尾调用 `boot()`：读取主题、生成设备 ID、绑定事件，再探测 `./api/session` 决定进入登录页还是游戏。它负责登录/注册/游客入口、首页（轮播、公告、活动交给 `guide.js`，卡片交给 `home.js`）、「我的」页、签到与低保弹窗、抽卡（单抽/十连/百连）、仓库、图鉴与展示位、自动售卖和概率表弹窗、主题与全屏，以及安卓 APP 的返回键（`window.arkBack`）；所有后端交互经 `api()` 以 POST 发往 `./api/<action>`，卡池资料经 `loadCatalog()` 取自 `./api/catalog`。
 
-- 类型 js · 1,927 行 · 77,635 字节 · blob `3f4b67103c` · 解析：acorn (module) · 带 BOM · 索引单元 262
+- 类型 js · 1,927 行 · 77,635 字节 · blob `2fe62a6a92` · 解析：acorn (module) · 带 BOM · 索引单元 262
 - 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/intro.js`](#f-6cf7f00658)、[`public/_v024/minigames/pass/quality.js`](#f-de0470bd28)、[`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c)、[`public/_v024/minigames/pass/warehouse.js`](#f-78ef9aa21a)、[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)、[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/copy.js`](#f-38d015bce4)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/fullscreen.js`](#f-6ad2326b61)、[`public/_v024/minigames/pass/guide.js`](#f-13bbf6bcfa)、[`public/_v024/minigames/pass/home.js`](#f-bb7b01695a)、[`public/_v024/minigames/pass/intro.js`](#f-6cf7f00658)、[`public/_v024/minigames/pass/legacy.js`](#f-c443eb6210)、[`public/_v024/minigames/pass/market.js`](#f-010ff28e7d)、[`public/_v024/minigames/pass/motion.js`](#f-eb085def8e)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/play-frame.js`](#f-cb834bdf79)、[`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91)、[`public/_v024/minigames/pass/quality.js`](#f-de0470bd28)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)、[`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c)、[`public/_v024/minigames/pass/warehouse.js`](#f-78ef9aa21a)、[`tools/make-thumbs.mjs`](10-deploy-meta.md#f-b48060cc43)
 
@@ -145,25 +145,25 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-603a373df6"></a>L1 | `./card-viewer.js?v=20261230-86` | `closeCardViewer, isCardViewerOpen, openCardViewer, passSeed, readyOnPress, warmViewer` | [`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72) |
-| <a id="u-02f46989c8"></a>L2 | `./market.js?v=20261230-86` | `createMarketView` | [`public/_v024/minigames/pass/market.js`](#f-010ff28e7d) |
-| <a id="u-57cbf260ea"></a>L3 | `./home.js?v=20261230-86` | `createHomeView` | [`public/_v024/minigames/pass/home.js`](#f-bb7b01695a) |
-| <a id="u-051c4deb09"></a>L4 | `./intro.js?v=20261230-86` | `createIntro` | [`public/_v024/minigames/pass/intro.js`](#f-6cf7f00658) |
-| <a id="u-6b34d85a92"></a>L5 | `./legacy.js?v=20261230-86` | `cleanupLegacyWorkers` | [`public/_v024/minigames/pass/legacy.js`](#f-c443eb6210) |
-| <a id="u-69c00706f4"></a>L6 | `./guide.js?v=20261230-86` | `createGuide` | [`public/_v024/minigames/pass/guide.js`](#f-13bbf6bcfa) |
-| <a id="u-ff64c13b78"></a>L7 | `./warehouse.js?v=20261230-86` | `createWarehouse` | [`public/_v024/minigames/pass/warehouse.js`](#f-78ef9aa21a) |
-| <a id="u-fbff0558b0"></a>L8 | `./box-art.js?v=20261230-86` | `coatOf` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-533412fb97"></a>L9 | `./draw-stage.js?v=20261230-86` | `createDrawStage` | [`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558) |
-| <a id="u-e3b4de156e"></a>L10 | `./reveal.js?v=20261230-86` | `playReveal, preloadReveal` | [`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7) |
-| <a id="u-f1d35e83c0"></a>L11 | `./update.js?v=20261230-86` | `createUpdater` | [`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c) |
-| <a id="u-4cef0f61ad"></a>L12 | `./avatar.js?v=20261230-86` | `avatarElement` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
-| <a id="u-5cdd7cc6cc"></a>L13 | `./profile-edit.js?v=20261230-86` | `openProfileEditor` | [`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91) |
-| <a id="u-a87a438e5e"></a>L14 | `./copy.js?v=20261230-86` | `copyText` | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) |
-| <a id="u-c7c4dc486f"></a>L15 | `./play-frame.js?v=20261230-86` | `createFrames` | [`public/_v024/minigames/pass/play-frame.js`](#f-cb834bdf79) |
-| <a id="u-2664e33106"></a>L16 | `./fullscreen.js?v=20261230-86` | `createFullscreen` | [`public/_v024/minigames/pass/fullscreen.js`](#f-6ad2326b61) |
-| <a id="u-659ba42aaa"></a>L17 | `./motion.js?v=20261230-86` | `createTabGlide, glide, setSystemBars` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
-| <a id="u-d50d0c90a8"></a>L18 | `./quality.js?v=20261230-86` | `openQuality, paintQualityRow` | [`public/_v024/minigames/pass/quality.js`](#f-de0470bd28) |
-| <a id="u-3e4306ce39"></a>L19 | `./pass-traits.js?v=20261230-86` | `FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+| <a id="u-5257120847"></a>L1 | `./card-viewer.js?v=20261230-87` | `closeCardViewer, isCardViewerOpen, openCardViewer, passSeed, readyOnPress, warmViewer` | [`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72) |
+| <a id="u-7f1df0af39"></a>L2 | `./market.js?v=20261230-87` | `createMarketView` | [`public/_v024/minigames/pass/market.js`](#f-010ff28e7d) |
+| <a id="u-0ddf3fb050"></a>L3 | `./home.js?v=20261230-87` | `createHomeView` | [`public/_v024/minigames/pass/home.js`](#f-bb7b01695a) |
+| <a id="u-2af154cb54"></a>L4 | `./intro.js?v=20261230-87` | `createIntro` | [`public/_v024/minigames/pass/intro.js`](#f-6cf7f00658) |
+| <a id="u-a8342006c5"></a>L5 | `./legacy.js?v=20261230-87` | `cleanupLegacyWorkers` | [`public/_v024/minigames/pass/legacy.js`](#f-c443eb6210) |
+| <a id="u-850b05fe97"></a>L6 | `./guide.js?v=20261230-87` | `createGuide` | [`public/_v024/minigames/pass/guide.js`](#f-13bbf6bcfa) |
+| <a id="u-0650d28715"></a>L7 | `./warehouse.js?v=20261230-87` | `createWarehouse` | [`public/_v024/minigames/pass/warehouse.js`](#f-78ef9aa21a) |
+| <a id="u-d31708ebfe"></a>L8 | `./box-art.js?v=20261230-87` | `coatOf` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-8c1da70254"></a>L9 | `./draw-stage.js?v=20261230-87` | `createDrawStage` | [`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558) |
+| <a id="u-217113d28b"></a>L10 | `./reveal.js?v=20261230-87` | `playReveal, preloadReveal` | [`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7) |
+| <a id="u-ac8b172673"></a>L11 | `./update.js?v=20261230-87` | `createUpdater` | [`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c) |
+| <a id="u-750eb312cb"></a>L12 | `./avatar.js?v=20261230-87` | `avatarElement` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
+| <a id="u-9f635b0e1d"></a>L13 | `./profile-edit.js?v=20261230-87` | `openProfileEditor` | [`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91) |
+| <a id="u-62ff7f74d7"></a>L14 | `./copy.js?v=20261230-87` | `copyText` | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) |
+| <a id="u-545a9776c2"></a>L15 | `./play-frame.js?v=20261230-87` | `createFrames` | [`public/_v024/minigames/pass/play-frame.js`](#f-cb834bdf79) |
+| <a id="u-95e45f5901"></a>L16 | `./fullscreen.js?v=20261230-87` | `createFullscreen` | [`public/_v024/minigames/pass/fullscreen.js`](#f-6ad2326b61) |
+| <a id="u-8071da95e7"></a>L17 | `./motion.js?v=20261230-87` | `createTabGlide, glide, setSystemBars` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
+| <a id="u-8cdb904310"></a>L18 | `./quality.js?v=20261230-87` | `openQuality, paintQualityRow` | [`public/_v024/minigames/pass/quality.js`](#f-de0470bd28) |
+| <a id="u-7ebe546682"></a>L19 | `./pass-traits.js?v=20261230-87` | `FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -431,7 +431,7 @@
 
 > 包装盒的印刷面，全部用 canvas 现画。导出盒子尺寸 `PACK`/`CASE`/`TEAR`、盒色 `coatOf`、各盒面与盒墙图和 `raysUrl`，以及给 `card-face.js`、`card-words.js`、`card-layers.js`、`card-badge.js`、`pass-art.js`、`pass-back.js` 用的画布 `surface`、写字 `type`、斜纹 `hatch`、塔徽 `tower`、油墨色和两种字体名；另被 `unbox.js`、`reveal.js`、`draw-stage.js`、`app.js` 导入。卡背、挂带和布标在 `pass-back.js`。
 
-- 类型 js · 602 行 · 25,228 字节 · blob `2b2d5e3046` · 解析：acorn (module) · 索引单元 70
+- 类型 js · 602 行 · 25,228 字节 · blob `5d9fe62cce` · 解析：acorn (module) · 索引单元 70
 - 被引用：[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4)、[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-back.js`](#f-0591177489)、[`public/_v024/minigames/pass/pass-pool.js`](#f-80cebf9a70)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/pass-back.js`](#f-0591177489)、[`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)
 
@@ -439,7 +439,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-db22b3cb47"></a>L4 | `./sheet.js?v=20261230-86` | `sheet` | [`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1) |
+| <a id="u-8368bd0eb2"></a>L4 | `./sheet.js?v=20261230-87` | `sheet` | [`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1) |
 
 **导出**：[`INK`](#u-411c34d216)、[`PAPER`](#u-d91b962c3a)、[`PRINT`](#u-fe414c63d0)、[`NARROW`](#u-ceef55cc92)、[`PACK`](#u-3edd63d8ad)、[`CASE`](#u-48b8840477)、[`TEAR`](#u-c42898ab58)、[`coatOf`](#u-6f701bb39d)、[`surface`](#u-8cea797c85)、[`type`](#u-32a41c65be)、[`hatch`](#u-d7f7c1b556)、[`tower`](#u-8a32d1c8dc)、[`packFront`](#u-a4dbc330f2)、[`packRear`](#u-4fb1584c83)、[`packSide`](#u-59e45986e0)、[`toothAt`](#u-b5db2b899e)、[`packTop`](#u-efa4523b55)、[`innerFlap`](#u-b549b637ef)、[`caseTop`](#u-2c0c239c82)、[`caseFront`](#u-27bb68cf59)、[`caseSide`](#u-30c1cd9538)、[`caseInside`](#u-74f1bc5517)、[`foilFlat`](#u-6d9d73dd0d)、[`wallPackUrls`](#u-6f0c462782)、[`packUrl`](#u-207d354a20)、[`raysUrl`](#u-530610ca49)
 
@@ -519,7 +519,7 @@
 
 > 卡面右上角的品质标：`badgeArt` 按官方星级画几颗星、圆角框和底板，大小和位置照印在卡面上的来、颜色更亮，单独一层，由 `pass-letters.js` 的着色器做成立体的；另外记下旧品质标要抹掉的地方（`PRINTED`）和新的一块在哪里（`PATCH`）。
 
-- 类型 js · 83 行 · 3,965 字节 · blob `d7ce6c5017` · 解析：acorn (module) · 索引单元 15
+- 类型 js · 83 行 · 3,965 字节 · blob `2b0f6753f0` · 解析：acorn (module) · 索引单元 15
 - 被引用：[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)
 - 引用：[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)
 
@@ -527,7 +527,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-174321a33c"></a>L2 | `./box-art.js?v=20261230-86` | `surface` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-ac0f1f0803"></a>L2 | `./box-art.js?v=20261230-87` | `surface` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
 
 **导出**：[`PRINTED`](#u-85637498b9)、[`PATCH`](#u-ee8b7a355a)、[`badgeArt`](#u-2aeda41c40)
 
@@ -552,7 +552,7 @@
 
 > 卡面图：把图铺成 700×1400 的画布（`spread`、`readFace`、`readBitmap`，`fetchEarly` 提前取图），读卡的正面（`passFront`），并记下成品卡面上文字栏的位置 `BAR_DARK`、`BAR_LIGHT`，供 `card-words.js`、`card-layers.js` 拆字和擦掉文字栏用。
 
-- 类型 js · 59 行 · 2,477 字节 · blob `42be5e83fa` · 解析：acorn (module) · 索引单元 15
+- 类型 js · 59 行 · 2,477 字节 · blob `3d89d08a7c` · 解析：acorn (module) · 索引单元 15
 - 被引用：[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)
 - 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1)
 
@@ -560,8 +560,8 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-c26a16c7d9"></a>L2 | `./box-art.js?v=20261230-86` | `surface` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-e225485d93"></a>L3 | `./sheet.js?v=20261230-86` | `artFonts` | [`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1) |
+| <a id="u-dc8561bf52"></a>L2 | `./box-art.js?v=20261230-87` | `surface` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-d5fac22740"></a>L3 | `./sheet.js?v=20261230-87` | `artFonts` | [`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1) |
 
 **导出**：[`BAR_DARK`](#u-65ede59fa7)、[`BAR_LIGHT`](#u-ac251c7ac3)、[`spread`](#u-4b83004da5)、[`fetchEarly`](#u-2a37126e82)、[`readBitmap`](#u-3a93197f25)、[`readFace`](#u-f00ae4018c)、[`passFront`](#u-10eb2dcae2)
 
@@ -585,7 +585,7 @@
 
 > 把成品卡面拆开：去掉文字栏，抹掉印的字、星星和卡顶左侧的小字，画面铺到卡底。`passLayers` 给所有的卡用，要前后错开的再分成立绘、底、边框和深度图几层；`wholeFace` 合成不错开的一整张；`passPair` 备好光栅卡翻出来的另一张。由 `pass-art.js` 的 `composeArt` 调用；`depthUrl` 给出深度图的地址，`readFine` 取 AI 放大的立绘。
 
-- 类型 js · 221 行 · 10,330 字节 · blob `4b6b7f16c4` · 解析：acorn (module) · 索引单元 25
+- 类型 js · 221 行 · 10,330 字节 · blob `d1ce12c3dd` · 解析：acorn (module) · 索引单元 25
 - 被引用：[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)
 - 引用：[`design/card3d-all/make-hd.py`](06-design-code.md#f-1390dad634)、[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4)、[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)
 
@@ -593,10 +593,10 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-8bc4767c3e"></a>L3 | `./box-art.js?v=20261230-86` | `surface` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-464287a22b"></a>L4 | `./card-badge.js?v=20261230-86` | `PRINTED` | [`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4) |
-| <a id="u-77ca7bade1"></a>L5 | `./card-face.js?v=20261230-86` | `BAR_DARK, BAR_LIGHT, readBitmap, readFace, spread` | [`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15) |
-| <a id="u-9abbe3b491"></a>L6 | `./card-words.js?v=20261230-86` | `rubbed, splitBar, typeset` | [`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a) |
+| <a id="u-0795838de2"></a>L3 | `./box-art.js?v=20261230-87` | `surface` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-ae47379747"></a>L4 | `./card-badge.js?v=20261230-87` | `PRINTED` | [`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4) |
+| <a id="u-c9b5a69d26"></a>L5 | `./card-face.js?v=20261230-87` | `BAR_DARK, BAR_LIGHT, readBitmap, readFace, spread` | [`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15) |
+| <a id="u-7c3ebb15cb"></a>L6 | `./card-words.js?v=20261230-87` | `rubbed, splitBar, typeset` | [`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a) |
 
 **导出**：[`depthUrl`](#u-4481f5fbe9)、[`readFine`](#u-9a5b9dc6cf)、[`wholeFace`](#u-2a6d5a7428)、[`passLayers`](#u-a563a8f4d7)、[`passPair`](#u-63a449b743)
 
@@ -628,7 +628,7 @@
 
 > 通行证检视器：仓库、图鉴、抽卡结果和公开展示页共用。先弹出一张带扫光的垫图，检视舞台 `pass-inspect.js` 和备贴图的 `pass-press.js` 在后台备好后淡入接上，画面丢失时重摆一次，失败时用平面版；`warmViewer` 提前备好代码、线程和着色器，`readyOnPress` 在手指按下时就开始备卡；分享面板在 `share-card.js`。导出 `openCardViewer`、`closeCardViewer`、`isCardViewerOpen`、`passSeed`、`warmViewer`、`readyOnPress`；被 `app.js` 和 `showcase.js` 导入。
 
-- 类型 js · 327 行 · 15,123 字节 · blob `c46dc24755` · 解析：acorn (module) · 索引单元 60
+- 类型 js · 327 行 · 15,123 字节 · blob `28fc966cd6` · 解析：acorn (module) · 索引单元 60
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/motion.js`](#f-eb085def8e)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-pool.js`](#f-80cebf9a70)、[`public/_v024/minigames/pass/pass-press.js`](#f-f263dd0d56)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/quality.js`](#f-de0470bd28)、[`public/_v024/minigames/pass/share-card.js`](#f-584053fb2b)
 
@@ -636,10 +636,10 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-c9d2a5b52a"></a>L7 | `./pass-traits.js?v=20261230-86` | `FINISHES, PRISM_TINTS, WEAR_GRADES, colorOf, finishOf, flatMarks, seatOf, seedOf, stageOf, starsOf, toneOf, wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
-| <a id="u-17236c1a8e"></a>L8 | `./motion.js?v=20261230-86` | `coverSystemBars` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
-| <a id="u-f447e7bcc3"></a>L9 | `./share-card.js?v=20261230-86` | `openShare` | [`public/_v024/minigames/pass/share-card.js`](#f-584053fb2b) |
-| <a id="u-bb2e327bcd"></a>L10 | `./quality.js?v=20261230-86` | `quality` | [`public/_v024/minigames/pass/quality.js`](#f-de0470bd28) |
+| <a id="u-7db84b7ec0"></a>L7 | `./pass-traits.js?v=20261230-87` | `FINISHES, PRISM_TINTS, WEAR_GRADES, colorOf, finishOf, flatMarks, seatOf, seedOf, stageOf, starsOf, toneOf, wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+| <a id="u-2948cb96e9"></a>L8 | `./motion.js?v=20261230-87` | `coverSystemBars` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
+| <a id="u-b6ad8707f6"></a>L9 | `./share-card.js?v=20261230-87` | `openShare` | [`public/_v024/minigames/pass/share-card.js`](#f-584053fb2b) |
+| <a id="u-fd33207740"></a>L10 | `./quality.js?v=20261230-87` | `quality` | [`public/_v024/minigames/pass/quality.js`](#f-de0470bd28) |
 
 **导出**：[`warmViewer`](#u-9806a33e74)、[`passSeed`](#u-f63050f9f6)、[`readyOnPress`](#u-7e3a6431ce)、[`openCardViewer`](#u-43fba33f63)、[`isCardViewerOpen`](#u-db06b18bc7)、[`closeCardViewer`](#u-ad1837c075)
 
@@ -706,7 +706,7 @@
 
 > 卡面上的字：`splitBar` 从成品卡面上拆出原字，`typeset` 用字体在 `FINE` 倍大的画布上重新排一遍（卡底的放大，卡顶和左侧的照原样），按 `GROUPS` 分成七块，`rubbed` 抹掉原字，`stampWords`、`stampBadge` 给没有 3D 的平面版直接印字和星星。由 `card-layers.js`、`pass-art.js` 和 `pass-letters.js` 导入。
 
-- 类型 js · 200 行 · 10,617 字节 · blob `70021500a9` · 解析：acorn (module) · 索引单元 20
+- 类型 js · 200 行 · 10,617 字节 · blob `59656239c1` · 解析：acorn (module) · 索引单元 20
 - 被引用：[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)
 - 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4)、[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)
 
@@ -714,9 +714,9 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-75a7fcd5d8"></a>L2 | `./box-art.js?v=20261230-86` | `NARROW, PRINT, surface, type` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-0c45e440d5"></a>L3 | `./card-badge.js?v=20261230-86` | `PATCH` | [`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4) |
-| <a id="u-a965db74e4"></a>L4 | `./card-face.js?v=20261230-86` | `BAR_DARK, BAR_LIGHT` | [`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15) |
+| <a id="u-a9b8932036"></a>L2 | `./box-art.js?v=20261230-87` | `NARROW, PRINT, surface, type` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-aee92a1ac9"></a>L3 | `./card-badge.js?v=20261230-87` | `PATCH` | [`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4) |
+| <a id="u-c9cd764ce3"></a>L4 | `./card-face.js?v=20261230-87` | `BAR_DARK, BAR_LIGHT` | [`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15) |
 
 **导出**：[`rubbed`](#u-b98e142c6d)、[`splitBar`](#u-1113f02a78)、[`GROUPS`](#u-c0bb9abf36)、[`SHEET_HIGH`](#u-83df320ec5)、[`FINE`](#u-755f24ec0d)、[`typeset`](#u-796b1a7f3f)、[`stampWords`](#u-e7b4aac8e5)、[`stampBadge`](#u-f3af60c9f9)
 
@@ -757,7 +757,7 @@
 
 > 抽卡页待机盒子的脚本（ES module），导出 `createDrawStage`，由 `app.js` 在 `boot()` 中用 `#drawBox` 创建。先垫一张 `box-art.js` 画的平面盒面，再按需加载 `unbox.js` 换成能拖着转的 3D 盒子；不支持 WebGL、加载失败或系统要求减少动态效果时一直用平面盒面。样式在 `draw.css` 的 `.draw-box`。
 
-- 类型 js · 57 行 · 1,864 字节 · blob `a9288f3507` · 解析：acorn (module) · 索引单元 6
+- 类型 js · 57 行 · 1,864 字节 · blob `cc49dbed50` · 解析：acorn (module) · 索引单元 6
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)
 - 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)
 
@@ -765,8 +765,8 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-b6bcd6c165"></a>L3 | `./box-art.js?v=20261230-86` | `coatOf, packUrl` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-a9e8c5658b"></a>L4 | `./sheet.js?v=20261230-86` | `artFonts` | [`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1) |
+| <a id="u-82cb95bc23"></a>L3 | `./box-art.js?v=20261230-87` | `coatOf, packUrl` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-b1e80444b3"></a>L4 | `./sheet.js?v=20261230-87` | `artFonts` | [`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1) |
 
 **导出**：[`createDrawStage`](#u-a6dc7296a0)
 
@@ -781,7 +781,7 @@
 
 > 九宫对弈的入口：四个页面的切换和点击分发，取大厅数据，第一次来先走引导。
 
-- 类型 js · 90 行 · 3,536 字节 · blob `cac8ddf475` · 解析：acorn (module) · 索引单元 33
+- 类型 js · 90 行 · 3,536 字节 · blob `11d6c79dd0` · 解析：acorn (module) · 索引单元 33
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)、[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
 - 引用：[`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea)、[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/deck.js`](#f-ce791b6bd6)、[`public/_v024/minigames/pass/duel/js/home.js`](#f-c0bf814b64)、[`public/_v024/minigames/pass/duel/js/lesson.js`](#f-98c0c5aa30)、[`public/_v024/minigames/pass/duel/js/manual.js`](#f-bcf8614c43)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/rank.js`](#f-4c0cbca9ca)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -789,16 +789,16 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-aa9a32db34"></a>L2 | `../../play/shell.js?v=20261230-86` | `createTabs, esc, icon, onShow, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-a65f75ca37"></a>L3 | `./arena.js?v=20261230-86` | `arenaPage` | [`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea) |
-| <a id="u-79d7fc1736"></a>L4 | `./data.js?v=20261230-86` | `loadHome, recall, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
-| <a id="u-b458154e9e"></a>L5 | `./deck.js?v=20261230-86` | `deckPage` | [`public/_v024/minigames/pass/duel/js/deck.js`](#f-ce791b6bd6) |
-| <a id="u-c920486e0c"></a>L6 | `./home.js?v=20261230-86` | `homePage` | [`public/_v024/minigames/pass/duel/js/home.js`](#f-c0bf814b64) |
-| <a id="u-fa5a7a9836"></a>L7 | `./lesson.js?v=20261230-86` | `openLesson` | [`public/_v024/minigames/pass/duel/js/lesson.js`](#f-98c0c5aa30) |
-| <a id="u-0bd7194e93"></a>L8 | `./manual.js?v=20261230-86` | `openManual` | [`public/_v024/minigames/pass/duel/js/manual.js`](#f-bcf8614c43) |
-| <a id="u-b0d2df0002"></a>L9 | `./match.js?v=20261230-86` | `inMatch` | [`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f) |
-| <a id="u-7684381615"></a>L10 | `./rank.js?v=20261230-86` | `rankPage` | [`public/_v024/minigames/pass/duel/js/rank.js`](#f-4c0cbca9ca) |
-| <a id="u-519d7bb5c9"></a>L11 | `./versus.js?v=20261230-86` | `keeperFoe, nav, openVersus` | [`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923) |
+| <a id="u-0b45934966"></a>L2 | `../../play/shell.js?v=20261230-87` | `createTabs, esc, icon, onShow, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-6b65ed11f8"></a>L3 | `./arena.js?v=20261230-87` | `arenaPage` | [`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea) |
+| <a id="u-04af329f2e"></a>L4 | `./data.js?v=20261230-87` | `loadHome, recall, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-8e903db282"></a>L5 | `./deck.js?v=20261230-87` | `deckPage` | [`public/_v024/minigames/pass/duel/js/deck.js`](#f-ce791b6bd6) |
+| <a id="u-00b20b8e92"></a>L6 | `./home.js?v=20261230-87` | `homePage` | [`public/_v024/minigames/pass/duel/js/home.js`](#f-c0bf814b64) |
+| <a id="u-23c2253a77"></a>L7 | `./lesson.js?v=20261230-87` | `openLesson` | [`public/_v024/minigames/pass/duel/js/lesson.js`](#f-98c0c5aa30) |
+| <a id="u-fb06874b98"></a>L8 | `./manual.js?v=20261230-87` | `openManual` | [`public/_v024/minigames/pass/duel/js/manual.js`](#f-bcf8614c43) |
+| <a id="u-424d1fdf07"></a>L9 | `./match.js?v=20261230-87` | `inMatch` | [`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f) |
+| <a id="u-881a8ff312"></a>L10 | `./rank.js?v=20261230-87` | `rankPage` | [`public/_v024/minigames/pass/duel/js/rank.js`](#f-4c0cbca9ca) |
+| <a id="u-6786fd0ab2"></a>L11 | `./versus.js?v=20261230-87` | `keeperFoe, nav, openVersus` | [`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923) |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -830,7 +830,7 @@
 
 > 擂台页：积分海报、上赛季奖励、三位对手和自己的守阵。
 
-- 类型 js · 115 行 · 5,355 字节 · blob `92cfd5ddfb` · 解析：acorn (module) · 索引单元 29
+- 类型 js · 115 行 · 5,355 字节 · blob `bae7b64acd` · 解析：acorn (module) · 索引单元 29
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)
 - 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -838,11 +838,11 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-9bd52a9ca9"></a>L2 | `../../play/shell.js?v=20261230-86` | `api, esc, icon, run, setBalance, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-adf2de9474"></a>L3 | `./data.js?v=20261230-86` | `bust, info, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
-| <a id="u-3daf3b93dc"></a>L4 | `./piece.js?v=20261230-86` | `backHtml, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
-| <a id="u-1c72779fee"></a>L5 | `./table-view.js?v=20261230-86` | `foeFace` | [`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f) |
-| <a id="u-2fc831ca8e"></a>L6 | `./versus.js?v=20261230-86` | `openVersus` | [`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923) |
+| <a id="u-cf229bbc5c"></a>L2 | `../../play/shell.js?v=20261230-87` | `api, esc, icon, run, setBalance, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-bbe90eaa07"></a>L3 | `./data.js?v=20261230-87` | `bust, info, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-bcbb5fe4ca"></a>L4 | `./piece.js?v=20261230-87` | `backHtml, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+| <a id="u-0d53b18a3e"></a>L5 | `./table-view.js?v=20261230-87` | `foeFace` | [`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f) |
+| <a id="u-b2d775be31"></a>L6 | `./versus.js?v=20261230-87` | `openVersus` | [`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923) |
 
 **导出**：[`arenaPage`](#u-0b00f1e3b8)
 
@@ -911,7 +911,7 @@
 
 > 对弈前端的数据：牌表、干员资料、大厅内容、拥有的卡，以及记在本机的小事。
 
-- 类型 js · 80 行 · 3,326 字节 · blob `6f75d02f17` · 解析：acorn (module) · 索引单元 22
+- 类型 js · 80 行 · 3,326 字节 · blob `b8f139592a` · 解析：acorn (module) · 索引单元 22
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)、[`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea)、[`public/_v024/minigames/pass/duel/js/deck.js`](#f-ce791b6bd6)、[`public/_v024/minigames/pass/duel/js/home.js`](#f-c0bf814b64)、[`public/_v024/minigames/pass/duel/js/lesson.js`](#f-98c0c5aa30)、[`public/_v024/minigames/pass/duel/js/manual.js`](#f-bcf8614c43)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/duel/js/result.js`](#f-9e889e49ae)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)
 - 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -919,7 +919,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-bcb3c2c4ad"></a>L2 | `../../play/shell.js?v=20261230-86` | `api, setBalance` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-c0869103bf"></a>L2 | `../../play/shell.js?v=20261230-87` | `api, setBalance` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
 
 **导出**：[`JOBS`](#u-ccdd96f758)、[`STAGES`](#u-97b34c1bdb)、[`store`](#u-584a6db3ac)、[`info`](#u-d3bddcfc4f)、[`nameOf`](#u-3ea2fbb776)、[`bust`](#u-5de2779542)、[`usable`](#u-8bfcb220fc)、[`isLoan`](#u-d5249541d6)、[`canBring`](#u-54bd4fc910)、[`costOf`](#u-fb8b512c05)、[`loadHome`](#u-2c94ca1cc0)、[`keepDecks`](#u-1b875d0fea)、[`recall`](#u-f1ce0a5e82)、[`remember`](#u-c05f98c69c)
 
@@ -951,7 +951,7 @@
 
 > 牌组页：三套牌切换、五个位置、费用条、筛选排序、自动组牌、守阵；凑满五张自动保存。
 
-- 类型 js · 253 行 · 9,921 字节 · blob `d01b4d60b8` · 解析：acorn (module) · 索引单元 67
+- 类型 js · 253 行 · 9,921 字节 · blob `b44e682643` · 解析：acorn (module) · 索引单元 67
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)
 - 引用：[`public/_v024/minigames/pass/duel/js/auto-deck.js`](#f-713ad0bbfb)、[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)、[`public/_v024/minigames/pass/tile-window.js`](#f-ec87152afd)
 
@@ -959,11 +959,11 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-9e542cce9f"></a>L2 | `../../play/shell.js?v=20261230-86` | `api, esc, icon, openSheet, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-fbb47bef49"></a>L3 | `../../tile-window.js?v=20261230-86` | `createTileWindow` | [`public/_v024/minigames/pass/tile-window.js`](#f-ec87152afd) |
-| <a id="u-3fedac822f"></a>L4 | `./auto-deck.js?v=20261230-86` | `autoDeck` | [`public/_v024/minigames/pass/duel/js/auto-deck.js`](#f-713ad0bbfb) |
-| <a id="u-f2f31e96b3"></a>L5 | `./data.js?v=20261230-86` | `JOBS, canBring, costOf, info, isLoan, keepDecks, recall, remember, store, usable` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
-| <a id="u-f1a7027d9c"></a>L6 | `./piece.js?v=20261230-86` | `jobIcon, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+| <a id="u-7fae0c79db"></a>L2 | `../../play/shell.js?v=20261230-87` | `api, esc, icon, openSheet, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-68cbade262"></a>L3 | `../../tile-window.js?v=20261230-87` | `createTileWindow` | [`public/_v024/minigames/pass/tile-window.js`](#f-ec87152afd) |
+| <a id="u-f586681a8a"></a>L4 | `./auto-deck.js?v=20261230-87` | `autoDeck` | [`public/_v024/minigames/pass/duel/js/auto-deck.js`](#f-713ad0bbfb) |
+| <a id="u-d2fcf74333"></a>L5 | `./data.js?v=20261230-87` | `JOBS, canBring, costOf, info, isLoan, keepDecks, recall, remember, store, usable` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-3b0f940a7c"></a>L6 | `./piece.js?v=20261230-87` | `jobIcon, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
 
 **导出**：[`deckPage`](#u-e9376f55c6)
 
@@ -1036,7 +1036,7 @@
 
 > 对局首页：没下完的一局、今日对局的海报和四章守擂人。
 
-- 类型 js · 69 行 · 3,713 字节 · blob `f11d761e18` · 解析：acorn (module) · 索引单元 24
+- 类型 js · 69 行 · 3,713 字节 · blob `71d5dfb5f6` · 解析：acorn (module) · 索引单元 24
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)
 - 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1044,10 +1044,10 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-11a142edeb"></a>L2 | `../../play/shell.js?v=20261230-86` | `esc, icon` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-a761818756"></a>L3 | `./data.js?v=20261230-86` | `bust, nameOf, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
-| <a id="u-be91a78e94"></a>L4 | `./piece.js?v=20261230-86` | `faceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
-| <a id="u-0fd274ef06"></a>L5 | `./versus.js?v=20261230-86` | `keeperFoe, openVersus, resume` | [`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923) |
+| <a id="u-855c6121fc"></a>L2 | `../../play/shell.js?v=20261230-87` | `esc, icon` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-f31bd46e52"></a>L3 | `./data.js?v=20261230-87` | `bust, nameOf, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-51062ecd9c"></a>L4 | `./piece.js?v=20261230-87` | `faceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+| <a id="u-78b942c538"></a>L5 | `./versus.js?v=20261230-87` | `keeperFoe, openVersus, resume` | [`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923) |
 
 **导出**：[`homePage`](#u-d8cbef6610)
 
@@ -1078,7 +1078,7 @@
 
 > 第一次进来的引导：一盘摆好的残局，三步下完，不连服务器。
 
-- 类型 js · 95 行 · 3,523 字节 · blob `a5ff141f11` · 解析：acorn (module) · 索引单元 20
+- 类型 js · 95 行 · 3,523 字节 · blob `0087cb7e07` · 解析：acorn (module) · 索引单元 20
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)
 - 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/rules.js`](#f-19d99fa81a)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1086,10 +1086,10 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-8e6f3db467"></a>L2 | `../../play/shell.js?v=20261230-86` | `openSheet, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-61690dd12a"></a>L3 | `./data.js?v=20261230-86` | `info, remember` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
-| <a id="u-347d3628fd"></a>L4 | `./match.js?v=20261230-86` | `openMatch` | [`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f) |
-| <a id="u-a6f8409456"></a>L5 | `./rules.js?v=20261230-86` | `applyEvent, playOut, winnerOf` | [`public/_v024/minigames/pass/duel/js/rules.js`](#f-19d99fa81a) |
+| <a id="u-21b444c0b1"></a>L2 | `../../play/shell.js?v=20261230-87` | `openSheet, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-42f1c83439"></a>L3 | `./data.js?v=20261230-87` | `info, remember` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-307d95e78d"></a>L4 | `./match.js?v=20261230-87` | `openMatch` | [`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f) |
+| <a id="u-f4994c36ce"></a>L5 | `./rules.js?v=20261230-87` | `applyEvent, playOut, winnerOf` | [`public/_v024/minigames/pass/duel/js/rules.js`](#f-19d99fa81a) |
 
 **导出**：[`lessonDriver`](#u-3ae25784f8)、[`openLesson`](#u-17199d56d7)
 
@@ -1116,7 +1116,7 @@
 
 > 规则弹层：每条规约配一块小棋盘，循环演示。
 
-- 类型 js · 151 行 · 5,928 字节 · blob `e408e4deca` · 解析：acorn (module) · 索引单元 27
+- 类型 js · 151 行 · 5,928 字节 · blob `5b3d17db31` · 解析：acorn (module) · 索引单元 27
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)
 - 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1124,9 +1124,9 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-07efa5e16c"></a>L2 | `../../play/shell.js?v=20261230-86` | `esc, isStill, openSheet` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-4594eade37"></a>L3 | `./data.js?v=20261230-86` | `store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
-| <a id="u-e8858d6169"></a>L4 | `./piece.js?v=20261230-86` | `backHtml, dressPiece, jobIcon, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+| <a id="u-145615f2dd"></a>L2 | `../../play/shell.js?v=20261230-87` | `esc, isStill, openSheet` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-938a5fc5f3"></a>L3 | `./data.js?v=20261230-87` | `store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-d55984565c"></a>L4 | `./piece.js?v=20261230-87` | `backHtml, dressPiece, jobIcon, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
 
 **导出**：[`openManual`](#u-3e73a281a5)
 
@@ -1161,7 +1161,7 @@
 
 > 一局对弈的流程：选牌预览、本地先演、发请求、演对手、校准、重试、认输和收尾。
 
-- 类型 js · 334 行 · 12,057 字节 · blob `84646dce8e` · 解析：acorn (module) · 索引单元 64
+- 类型 js · 334 行 · 12,057 字节 · blob `a6a4ee93e2` · 解析：acorn (module) · 索引单元 64
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)、[`public/_v024/minigames/pass/duel/js/lesson.js`](#f-98c0c5aa30)、[`public/_v024/minigames/pass/duel/js/pointer.js`](#f-56e8f587ec)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)
 - 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/lesson.js`](#f-98c0c5aa30)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/duel/js/pointer.js`](#f-56e8f587ec)、[`public/_v024/minigames/pass/duel/js/rules.js`](#f-19d99fa81a)、[`public/_v024/minigames/pass/duel/js/table-motion.js`](#f-9bea383265)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1169,13 +1169,13 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-df73a49dd6"></a>L3 | `../../play/shell.js?v=20261230-86` | `api, ask, esc, onShow, openSheet, pushBack, setBalance, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-86977b3c6d"></a>L4 | `./data.js?v=20261230-86` | `JOBS, info, nameOf, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
-| <a id="u-0f157bf5b8"></a>L5 | `./piece.js?v=20261230-86` | `jobIcon, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
-| <a id="u-b14fe78a3b"></a>L6 | `./pointer.js?v=20261230-86` | `bindPointer` | [`public/_v024/minigames/pass/duel/js/pointer.js`](#f-56e8f587ec) |
-| <a id="u-fa06e6e2b2"></a>L7 | `./rules.js?v=20261230-86` | `applyEvent, playOut` | [`public/_v024/minigames/pass/duel/js/rules.js`](#f-19d99fa81a) |
-| <a id="u-9a9b661bcd"></a>L8 | `./table-motion.js?v=20261230-86` | `boostPieces, deal, dropPiece, flipWave, shout, sleep` | [`public/_v024/minigames/pass/duel/js/table-motion.js`](#f-9bea383265) |
-| <a id="u-11833d6e2d"></a>L9 | `./table-view.js?v=20261230-86` | `paintPrompt, syncTable, tableHtml, warmArt` | [`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f) |
+| <a id="u-366ff6c0d3"></a>L3 | `../../play/shell.js?v=20261230-87` | `api, ask, esc, onShow, openSheet, pushBack, setBalance, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-c3cdc51014"></a>L4 | `./data.js?v=20261230-87` | `JOBS, info, nameOf, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-cc133ee89c"></a>L5 | `./piece.js?v=20261230-87` | `jobIcon, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+| <a id="u-4592d045fd"></a>L6 | `./pointer.js?v=20261230-87` | `bindPointer` | [`public/_v024/minigames/pass/duel/js/pointer.js`](#f-56e8f587ec) |
+| <a id="u-0b5a97268b"></a>L7 | `./rules.js?v=20261230-87` | `applyEvent, playOut` | [`public/_v024/minigames/pass/duel/js/rules.js`](#f-19d99fa81a) |
+| <a id="u-12f706607a"></a>L8 | `./table-motion.js?v=20261230-87` | `boostPieces, deal, dropPiece, flipWave, shout, sleep` | [`public/_v024/minigames/pass/duel/js/table-motion.js`](#f-9bea383265) |
+| <a id="u-e27c969192"></a>L9 | `./table-view.js?v=20261230-87` | `paintPrompt, syncTable, tableHtml, warmArt` | [`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f) |
 
 **导出**：[`inMatch`](#u-7084ece0d3)、[`serverDriver`](#u-fba9f608b6)、[`showRules`](#u-68d62527da)、[`closeMatch`](#u-573297ce77)、[`openMatch`](#u-3d2f39cd31)
 
@@ -1243,7 +1243,7 @@
 
 > 一张牌的 HTML 和就地更新，手牌、棋子、牌组、头像和地形小棋盘共用。
 
-- 类型 js · 65 行 · 3,495 字节 · blob `0b972d3c86` · 解析：acorn (module) · 索引单元 15
+- 类型 js · 65 行 · 3,495 字节 · blob `4769dab197` · 解析：acorn (module) · 索引单元 15
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea)、[`public/_v024/minigames/pass/duel/js/deck.js`](#f-ce791b6bd6)、[`public/_v024/minigames/pass/duel/js/home.js`](#f-c0bf814b64)、[`public/_v024/minigames/pass/duel/js/manual.js`](#f-bcf8614c43)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/pointer.js`](#f-56e8f587ec)、[`public/_v024/minigames/pass/duel/js/result.js`](#f-9e889e49ae)、[`public/_v024/minigames/pass/duel/js/table-motion.js`](#f-9bea383265)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)
 - 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)
 
@@ -1251,7 +1251,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-1cbe4841a1"></a>L2 | `./data.js?v=20261230-86` | `JOBS, bust, info` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-4c3a479280"></a>L2 | `./data.js?v=20261230-87` | `JOBS, bust, info` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
 
 **导出**：[`jobIcon`](#u-69299c51a9)、[`digit`](#u-0db6ace3c7)、[`edgesHtml`](#u-cb333ce0b2)、[`pieceHtml`](#u-82ada33956)、[`backHtml`](#u-3ab3bc6f5d)、[`dressPiece`](#u-c938ed3a89)、[`faceHtml`](#u-f434896684)、[`terrainHtml`](#u-0952d1f9ec)
 
@@ -1276,7 +1276,7 @@
 
 > 对局的操作：点选、拖动、悬停预览和键盘，只判断意图，由 `match.js` 决定能不能做。
 
-- 类型 js · 154 行 · 6,244 字节 · blob `2b547d977e` · 解析：acorn (module) · 索引单元 19
+- 类型 js · 154 行 · 6,244 字节 · blob `c10fdf4305` · 解析：acorn (module) · 索引单元 19
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)
 - 引用：[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)
 
@@ -1284,7 +1284,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-4af29e166f"></a>L2 | `./piece.js?v=20261230-86` | `pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+| <a id="u-d125ea8e90"></a>L2 | `./piece.js?v=20261230-87` | `pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
 
 **导出**：[`bindPointer`](#u-17110f05ee)
 
@@ -1313,7 +1313,7 @@
 
 > 榜单页：本周前 50 名，自己那一行贴在底部。
 
-- 类型 js · 61 行 · 2,446 字节 · blob `d298078c6e` · 解析：acorn (module) · 索引单元 12
+- 类型 js · 61 行 · 2,446 字节 · blob `5bb4ff2348` · 解析：acorn (module) · 索引单元 12
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)
 - 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1321,7 +1321,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-56d8561af6"></a>L2 | `../../play/shell.js?v=20261230-86` | `api, esc, icon` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-5282a31b18"></a>L2 | `../../play/shell.js?v=20261230-87` | `api, esc, icon` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
 
 **导出**：[`rankPage`](#u-c269971a13)
 
@@ -1343,7 +1343,7 @@
 
 > 结算画面：胜负大字、比分、怎么赢的、台词、到账和去向按钮。
 
-- 类型 js · 79 行 · 3,764 字节 · blob `67c2ab715e` · 解析：acorn (module) · 索引单元 14
+- 类型 js · 79 行 · 3,764 字节 · blob `85f992a7de` · 解析：acorn (module) · 索引单元 14
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)
 - 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1351,9 +1351,9 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-c1a6e5fb14"></a>L2 | `../../play/shell.js?v=20261230-86` | `esc, isStill, pushBack, rollNumber, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-28b15f3dc2"></a>L3 | `./data.js?v=20261230-86` | `bust, nameOf, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
-| <a id="u-91c0f44b72"></a>L4 | `./piece.js?v=20261230-86` | `faceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+| <a id="u-2c845d8e50"></a>L2 | `../../play/shell.js?v=20261230-87` | `esc, isStill, pushBack, rollNumber, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-9e2e7d322b"></a>L3 | `./data.js?v=20261230-87` | `bust, nameOf, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-dc00648922"></a>L4 | `./piece.js?v=20261230-87` | `faceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
 
 **导出**：[`showResult`](#u-3c6349d9ce)
 
@@ -1416,7 +1416,7 @@
 
 > 对局里的动画：发牌、落子、翻面、大字、比分拉锯和点数跳动，只动 transform、scale 和 opacity。
 
-- 类型 js · 141 行 · 6,545 字节 · blob `3d4725495d` · 解析：acorn (module) · 索引单元 23
+- 类型 js · 141 行 · 6,545 字节 · blob `a2cd299b95` · 解析：acorn (module) · 索引单元 23
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)
 - 引用：[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1424,9 +1424,9 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-5e0ff97afe"></a>L2 | `../../play/shell.js?v=20261230-86` | `isStill, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-8b3e76d842"></a>L3 | `./piece.js?v=20261230-86` | `dressPiece, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
-| <a id="u-63eda99cd2"></a>L4 | `./table-view.js?v=20261230-86` | `paintScore` | [`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f) |
+| <a id="u-8a67e90cc9"></a>L2 | `../../play/shell.js?v=20261230-87` | `isStill, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-28da066a25"></a>L3 | `./piece.js?v=20261230-87` | `dressPiece, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+| <a id="u-dff92d0a88"></a>L4 | `./table-view.js?v=20261230-87` | `paintScore` | [`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f) |
 
 **导出**：[`sleep`](#u-94d94a3fe3)、[`deal`](#u-9680f01776)、[`shout`](#u-f83808462e)、[`dropPiece`](#u-6e24383deb)、[`flipWave`](#u-504d29d89a)、[`paintTug`](#u-45db0b791b)、[`boostPieces`](#u-524582bb6d)
 
@@ -1457,7 +1457,7 @@
 
 > 对局画面的静态部分：骨架、手牌、棋盘、比分、提示条和按局面校准。
 
-- 类型 js · 103 行 · 5,735 字节 · blob `e5cc7a6af5` · 解析：acorn (module) · 索引单元 22
+- 类型 js · 103 行 · 5,735 字节 · blob `8124efe516` · 解析：acorn (module) · 索引单元 22
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/table-motion.js`](#f-9bea383265)
 - 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/duel/js/table-motion.js`](#f-9bea383265)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1465,9 +1465,9 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-c95d078d80"></a>L2 | `../../play/shell.js?v=20261230-86` | `esc, icon` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-61f41cf0f4"></a>L3 | `./data.js?v=20261230-86` | `JOBS, bust, info, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
-| <a id="u-2be3537f9c"></a>L4 | `./piece.js?v=20261230-86` | `backHtml, dressPiece, jobIcon, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+| <a id="u-8295613c32"></a>L2 | `../../play/shell.js?v=20261230-87` | `esc, icon` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-9a76601b03"></a>L3 | `./data.js?v=20261230-87` | `JOBS, bust, info, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-49a56f63a5"></a>L4 | `./piece.js?v=20261230-87` | `backHtml, dressPiece, jobIcon, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
 
 **导出**：[`foeFace`](#u-84d5608c18)、[`ruleTags`](#u-2fe82b6f91)、[`tableHtml`](#u-c44f29c563)、[`paintScore`](#u-69b544e8f4)、[`paintPrompt`](#u-a02a0bbb4b)、[`syncTable`](#u-e0e9147601)、[`warmArt`](#u-4792efc09c)
 
@@ -1497,7 +1497,7 @@
 
 > 开打前的弹层，以及开局、接着下和下完以后的去处。
 
-- 类型 js · 153 行 · 6,892 字节 · blob `4e14c64420` · 解析：acorn (module) · 索引单元 42
+- 类型 js · 153 行 · 6,892 字节 · blob `f5555d4020` · 解析：acorn (module) · 索引单元 42
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)、[`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea)、[`public/_v024/minigames/pass/duel/js/home.js`](#f-c0bf814b64)
 - 引用：[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)、[`public/_v024/minigames/pass/duel/js/auto-deck.js`](#f-713ad0bbfb)、[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/duel/js/result.js`](#f-9e889e49ae)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1505,12 +1505,12 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-273a144fc9"></a>L2 | `../../play/shell.js?v=20261230-86` | `api, ask, closeSheets, esc, openSheet, run, setBalance, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-a8e6ae6b4b"></a>L3 | `./auto-deck.js?v=20261230-86` | `autoDeck` | [`public/_v024/minigames/pass/duel/js/auto-deck.js`](#f-713ad0bbfb) |
-| <a id="u-cf8ff5cf83"></a>L4 | `./data.js?v=20261230-86` | `bust, canBring, info, loadHome, nameOf, recall, remember, store, usable` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
-| <a id="u-8a6573d588"></a>L5 | `./match.js?v=20261230-86` | `openMatch, serverDriver` | [`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f) |
-| <a id="u-ba14b4de66"></a>L6 | `./piece.js?v=20261230-86` | `pieceHtml, terrainHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
-| <a id="u-72219190a4"></a>L7 | `./result.js?v=20261230-86` | `showResult` | [`public/_v024/minigames/pass/duel/js/result.js`](#f-9e889e49ae) |
+| <a id="u-76edea5245"></a>L2 | `../../play/shell.js?v=20261230-87` | `api, ask, closeSheets, esc, openSheet, run, setBalance, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-80e3d5c53f"></a>L3 | `./auto-deck.js?v=20261230-87` | `autoDeck` | [`public/_v024/minigames/pass/duel/js/auto-deck.js`](#f-713ad0bbfb) |
+| <a id="u-3aa5df507d"></a>L4 | `./data.js?v=20261230-87` | `bust, canBring, info, loadHome, nameOf, recall, remember, store, usable` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-41c3ca2bf5"></a>L5 | `./match.js?v=20261230-87` | `openMatch, serverDriver` | [`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f) |
+| <a id="u-9846a0c921"></a>L6 | `./piece.js?v=20261230-87` | `pieceHtml, terrainHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+| <a id="u-3b075e695e"></a>L7 | `./result.js?v=20261230-87` | `showResult` | [`public/_v024/minigames/pass/duel/js/result.js`](#f-9e889e49ae) |
 
 **导出**：[`nav`](#u-1bbf030e27)、[`deckChoices`](#u-72f3a8bd18)、[`openVersus`](#u-c2aba074c8)、[`begin`](#u-a3903af70b)、[`keeperFoe`](#u-932f98ac4b)、[`resume`](#u-db2f489a5d)
 
@@ -1557,7 +1557,7 @@
 
 > 远征页面的入口：管大厅、编队、局内之间的切换、返回键、发动作，以及进来和回来时的刷新。
 
-- 类型 js · 183 行 · 5,894 字节 · blob `061e653014` · 解析：acorn (module) · 索引单元 52
+- 类型 js · 183 行 · 5,894 字节 · blob `7caa4aa2fd` · 解析：acorn (module) · 索引单元 52
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)
 - 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7)、[`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56)、[`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1565,21 +1565,21 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-d941cfd2b1"></a>L2 | `../../play/shell.js?v=20261230-86` | `createTabs, icon as shellIcon, onHide, onShow, pushBack, run as guard, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-9ed8817539"></a>L3 | `./battle.js?v=20261230-86` | `closeBattle, openBattle, settleBattle` | [`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e) |
-| <a id="u-b6051c6bfe"></a>L4 | `./fx.js?v=20261230-86` | `banner, useLayer` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
-| <a id="u-d60ee7607f"></a>L5 | `./art.js?v=20261230-86` | `bust, BOSSES` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
-| <a id="u-3646d9c1d2"></a>L6 | `./hud.js?v=20261230-86` | `paintHud, setAbandon` | [`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7) |
-| <a id="u-a3c835dd37"></a>L7 | `./library.js?v=20261230-86` | `showCodex, showRank` | [`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc) |
-| <a id="u-1184c3ce08"></a>L8 | `./lobby.js?v=20261230-86` | `showLobby` | [`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c) |
-| <a id="u-52d282865c"></a>L9 | `./map.js?v=20261230-86` | `ACT_NAMES, showMap` | [`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc) |
-| <a id="u-4d217d9c9a"></a>L10 | `./offer.js?v=20261230-86` | `showReward` | [`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2) |
-| <a id="u-c37f8a4eab"></a>L11 | `./result.js?v=20261230-86` | `showResult` | [`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1) |
-| <a id="u-9f9f7d30ac"></a>L12 | `./rooms.js?v=20261230-86` | `showRoom` | [`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1) |
-| <a id="u-0f99038e39"></a>L13 | `./roster.js?v=20261230-86` | `getRoster` | [`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56) |
-| <a id="u-3041b92b69"></a>L14 | `./rules.js?v=20261230-86` | `showRules` | [`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c) |
-| <a id="u-40f2f1daf4"></a>L15 | `./squad.js?v=20261230-86` | `showSquad` | [`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1) |
-| <a id="u-7754212977"></a>L16 | `./store.js?v=20261230-86` | `act, game, isStale, loadState, report` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-b66c526624"></a>L2 | `../../play/shell.js?v=20261230-87` | `createTabs, icon as shellIcon, onHide, onShow, pushBack, run as guard, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-9445fae911"></a>L3 | `./battle.js?v=20261230-87` | `closeBattle, openBattle, settleBattle` | [`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e) |
+| <a id="u-70ed8440c1"></a>L4 | `./fx.js?v=20261230-87` | `banner, useLayer` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
+| <a id="u-d888a604f5"></a>L5 | `./art.js?v=20261230-87` | `bust, BOSSES` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-9c394f1d15"></a>L6 | `./hud.js?v=20261230-87` | `paintHud, setAbandon` | [`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7) |
+| <a id="u-2699e27cd1"></a>L7 | `./library.js?v=20261230-87` | `showCodex, showRank` | [`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc) |
+| <a id="u-0c357286d6"></a>L8 | `./lobby.js?v=20261230-87` | `showLobby` | [`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c) |
+| <a id="u-9fed356e5d"></a>L9 | `./map.js?v=20261230-87` | `ACT_NAMES, showMap` | [`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc) |
+| <a id="u-6434e7645d"></a>L10 | `./offer.js?v=20261230-87` | `showReward` | [`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2) |
+| <a id="u-0807c64b4c"></a>L11 | `./result.js?v=20261230-87` | `showResult` | [`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1) |
+| <a id="u-7eed2cc468"></a>L12 | `./rooms.js?v=20261230-87` | `showRoom` | [`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1) |
+| <a id="u-781b49e1b1"></a>L13 | `./roster.js?v=20261230-87` | `getRoster` | [`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56) |
+| <a id="u-88e5a78ca2"></a>L14 | `./rules.js?v=20261230-87` | `showRules` | [`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c) |
+| <a id="u-639bdb8fe5"></a>L15 | `./squad.js?v=20261230-87` | `showSquad` | [`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1) |
+| <a id="u-6b3513af9f"></a>L16 | `./store.js?v=20261230-87` | `act, game, isStale, loadState, report` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -1625,7 +1625,7 @@
 
 > 干员图片的地址、三层首领名单和图片加载缓存。
 
-- 类型 js · 37 行 · 1,265 字节 · blob `50288a56f3` · 解析：acorn (module) · 索引单元 10
+- 类型 js · 37 行 · 1,265 字节 · blob `7302b12238` · 解析：acorn (module) · 索引单元 10
 - 被引用：[`design/play/make-font.py`](06-design-code.md#f-48e7ccd540)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/echo.js`](#f-616aeb9abb)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)、[`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)
 
 **导出**：[`bust`](#u-a21c4d5bc5)、[`figure`](#u-3fe0bf7736)、[`BOSSES`](#u-c22987c47e)、[`loadImage`](#u-5986ccb52c)
@@ -1647,7 +1647,7 @@
 
 > 战斗画面：搭起各部分，处理点击、键盘和选牌，发动作并按服务器局面校准。
 
-- 类型 js · 360 行 · 13,651 字节 · blob `13f64b16de` · 解析：acorn (module) · 索引单元 65
+- 类型 js · 360 行 · 13,651 字节 · blob `cba16c755f` · 解析：acorn (module) · 索引单元 65
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)
 - 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/coach.js`](#f-30b7069384)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1655,19 +1655,19 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-540d82a84a"></a>L2 | `../../play/shell.js?v=20261230-86` | `esc, pushBack, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-a79186ec65"></a>L3 | `./art.js?v=20261230-86` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
-| <a id="u-ce8d9ee268"></a>L4 | `./board.js?v=20261230-86` | `createBoard` | [`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5) |
-| <a id="u-f90b8eba05"></a>L5 | `./card.js?v=20261230-86` | `cardElement` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
-| <a id="u-03f02161c9"></a>L6 | `./coach.js?v=20261230-86` | `coach` | [`public/_v024/minigames/pass/expedition/js/coach.js`](#f-30b7069384) |
-| <a id="u-19f2ce3798"></a>L7 | `./foe.js?v=20261230-86` | `barHtml, createFoe, foeLines, statusName` | [`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca) |
-| <a id="u-1a227a707d"></a>L8 | `./fx.js?v=20261230-86` | `centerOf, fly, forgetSpots, spotOf, useLayer` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
-| <a id="u-84e8cfcedb"></a>L9 | `./hand.js?v=20261230-86` | `createHand` | [`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9) |
-| <a id="u-515c985547"></a>L10 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-eedf62891e"></a>L11 | `./player.js?v=20261230-86` | `createPlayer` | [`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7) |
-| <a id="u-466198a248"></a>L12 | `./store.js?v=20261230-86` | `act, game, getGuide, isStale, report` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
-| <a id="u-856eb9b2c2"></a>L13 | `./tip.js?v=20261230-86` | `closeTip, showTip` | [`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99) |
-| <a id="u-e62fbf1dca"></a>L14 | `./views.js?v=20261230-86` | `showCards` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
+| <a id="u-37260294b0"></a>L2 | `../../play/shell.js?v=20261230-87` | `esc, pushBack, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-94fd855b67"></a>L3 | `./art.js?v=20261230-87` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-125fc24549"></a>L4 | `./board.js?v=20261230-87` | `createBoard` | [`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5) |
+| <a id="u-424834c2f6"></a>L5 | `./card.js?v=20261230-87` | `cardElement` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
+| <a id="u-610bea26e9"></a>L6 | `./coach.js?v=20261230-87` | `coach` | [`public/_v024/minigames/pass/expedition/js/coach.js`](#f-30b7069384) |
+| <a id="u-23ea44bb7d"></a>L7 | `./foe.js?v=20261230-87` | `barHtml, createFoe, foeLines, statusName` | [`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca) |
+| <a id="u-4276cbe6e9"></a>L8 | `./fx.js?v=20261230-87` | `centerOf, fly, forgetSpots, spotOf, useLayer` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
+| <a id="u-ba25daeedf"></a>L9 | `./hand.js?v=20261230-87` | `createHand` | [`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9) |
+| <a id="u-1c9e955c89"></a>L10 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-f7a196c728"></a>L11 | `./player.js?v=20261230-87` | `createPlayer` | [`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7) |
+| <a id="u-22d43ad35d"></a>L12 | `./store.js?v=20261230-87` | `act, game, getGuide, isStale, report` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-52f98aee6b"></a>L13 | `./tip.js?v=20261230-87` | `closeTip, showTip` | [`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99) |
+| <a id="u-8a63404627"></a>L14 | `./views.js?v=20261230-87` | `showCards` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
 
 **导出**：[`closeBattle`](#u-6223d8cb83)、[`openBattle`](#u-274a50ee47)、[`settleBattle`](#u-ef544ef5fc)
 
@@ -1730,7 +1730,7 @@
 
 > 战斗里我方血条、费用、牌堆和结束回合按钮的画法和小动画。
 
-- 类型 js · 91 行 · 3,873 字节 · blob `c0af331cc0` · 解析：acorn (module) · 索引单元 24
+- 类型 js · 91 行 · 3,873 字节 · blob `a603b3e591` · 解析：acorn (module) · 索引单元 24
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)
 - 引用：[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1738,11 +1738,11 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-c3368808df"></a>L2 | `../../play/shell.js?v=20261230-86` | `isStill` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-4e8b298fed"></a>L3 | `./foe.js?v=20261230-86` | `paintBar, statusHtml` | [`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca) |
-| <a id="u-d1bbd0ff10"></a>L4 | `./fx.js?v=20261230-86` | `move, shake, spotOf` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
-| <a id="u-55c26154b7"></a>L5 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-960de80d7a"></a>L6 | `./store.js?v=20261230-86` | `game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-78aa86adff"></a>L2 | `../../play/shell.js?v=20261230-87` | `isStill` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-e0872e8549"></a>L3 | `./foe.js?v=20261230-87` | `paintBar, statusHtml` | [`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca) |
+| <a id="u-24d075d136"></a>L4 | `./fx.js?v=20261230-87` | `move, shake, spotOf` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
+| <a id="u-38b8a80934"></a>L5 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-afcb0b51d7"></a>L6 | `./store.js?v=20261230-87` | `game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
 
 **导出**：[`createBoard`](#u-c7222b9b95)
 
@@ -1772,7 +1772,7 @@
 
 > 牌面的 HTML，手牌、奖励、货架和图录共用。
 
-- 类型 js · 47 行 · 2,226 字节 · blob `34755fda82` · 解析：acorn (module) · 索引单元 12
+- 类型 js · 47 行 · 2,226 字节 · blob `c8975ed0e5` · 解析：acorn (module) · 索引单元 12
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9)、[`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)
 - 引用：[`public/_v024/minigames/pass/expedition/css/card.css`](05-frontend-css.md#f-7e9453b4ae)、[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1780,10 +1780,10 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-36daf5d563"></a>L2 | `../../play/shell.js?v=20261230-86` | `esc` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-0054381a10"></a>L3 | `./art.js?v=20261230-86` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
-| <a id="u-3e3ca522bd"></a>L4 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-3bc6c94692"></a>L5 | `./words.js?v=20261230-86` | `amount, briefOf, sentence` | [`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8) |
+| <a id="u-d48e84352b"></a>L2 | `../../play/shell.js?v=20261230-87` | `esc` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-1ac051fc4d"></a>L3 | `./art.js?v=20261230-87` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-85f4a75b19"></a>L4 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-add738bc95"></a>L5 | `./words.js?v=20261230-87` | `amount, briefOf, sentence` | [`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8) |
 
 **导出**：[`cardFace`](#u-6fc5edcfbf)、[`cardHtml`](#u-e76e511db4)、[`cardElement`](#u-5f4b2dfde7)、[`refinedOf`](#u-8289ca5831)
 
@@ -1802,7 +1802,7 @@
 
 > 第一场战斗的四步引导，每台设备只出现一次。
 
-- 类型 js · 46 行 · 1,772 字节 · blob `dc3b036763` · 解析：acorn (module) · 索引单元 7
+- 类型 js · 46 行 · 1,772 字节 · blob `7c51733506` · 解析：acorn (module) · 索引单元 7
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)
 - 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1810,7 +1810,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-f5d224aa41"></a>L2 | `../../play/shell.js?v=20261230-86` | `pushBack` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-a781e1baa9"></a>L2 | `../../play/shell.js?v=20261230-87` | `pushBack` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
 
 **导出**：[`coach`](#u-11c9d9e3b0)
 
@@ -1827,7 +1827,7 @@
 
 > 把干员立绘画成残响，以及倒下时碎散的效果。
 
-- 类型 js · 108 行 · 4,902 字节 · blob `500eb63a54` · 解析：acorn (module) · 索引单元 17
+- 类型 js · 108 行 · 4,902 字节 · blob `5f53ee2956` · 解析：acorn (module) · 索引单元 17
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)
 - 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)
 
@@ -1835,8 +1835,8 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-d9e33c83f6"></a>L2 | `./art.js?v=20261230-86` | `figure, loadImage` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
-| <a id="u-00b043d0c6"></a>L3 | `./fx.js?v=20261230-86` | `move` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
+| <a id="u-8af160d06e"></a>L2 | `./art.js?v=20261230-87` | `figure, loadImage` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-c25ada9dea"></a>L3 | `./fx.js?v=20261230-87` | `move` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
 
 **导出**：[`createEcho`](#u-10a387e781)、[`shatter`](#u-c7d2c4ee53)
 
@@ -1862,7 +1862,7 @@
 
 > 一名敌人：立绘、血条、意图、状态和它的全部动画。
 
-- 类型 js · 163 行 · 7,231 字节 · blob `4e3c897ce5` · 解析：acorn (module) · 索引单元 39
+- 类型 js · 163 行 · 7,231 字节 · blob `665784ed3b` · 解析：acorn (module) · 索引单元 39
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)
 - 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/echo.js`](#f-616aeb9abb)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1870,12 +1870,12 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-3087fe1f10"></a>L2 | `../../play/shell.js?v=20261230-86` | `esc` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-1d45dcb69c"></a>L3 | `./art.js?v=20261230-86` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
-| <a id="u-5543b40403"></a>L4 | `./echo.js?v=20261230-86` | `createEcho, shatter` | [`public/_v024/minigames/pass/expedition/js/echo.js`](#f-616aeb9abb) |
-| <a id="u-c6757a2b35"></a>L5 | `./fx.js?v=20261230-86` | `banner, burst, move, pop, shake, spotOf` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
-| <a id="u-402c7be55c"></a>L6 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-78bb59d14f"></a>L7 | `./words.js?v=20261230-86` | `STATUS_NAMES` | [`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8) |
+| <a id="u-7479099c38"></a>L2 | `../../play/shell.js?v=20261230-87` | `esc` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-3f3435cf30"></a>L3 | `./art.js?v=20261230-87` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-329237bbe7"></a>L4 | `./echo.js?v=20261230-87` | `createEcho, shatter` | [`public/_v024/minigames/pass/expedition/js/echo.js`](#f-616aeb9abb) |
+| <a id="u-0308bf1b37"></a>L5 | `./fx.js?v=20261230-87` | `banner, burst, move, pop, shake, spotOf` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
+| <a id="u-1b93671ed0"></a>L6 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-2a8b4f7a4f"></a>L7 | `./words.js?v=20261230-87` | `STATUS_NAMES` | [`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8) |
 
 **导出**：[`intentText`](#u-d3f27f8b84)、[`statusHtml`](#u-6b0fc9903d)、[`barHtml`](#u-a8edc80343)、[`paintBar`](#u-5d6701b27c)、[`createFoe`](#u-aece688ccb)、[`foeLines`](#u-8e58975434)、[`statusName`](#u-4c057ca526)
 
@@ -1919,7 +1919,7 @@
 
 > 战斗特效的零件：动画封装、位置缓存、跳数字、爆点、晃动、飞牌和横幅。
 
-- 类型 js · 125 行 · 5,158 字节 · blob `f4a7862440` · 解析：acorn (module) · 索引单元 24
+- 类型 js · 125 行 · 5,158 字节 · blob `d830d99d3d` · 解析：acorn (module) · 索引单元 24
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/echo.js`](#f-616aeb9abb)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)
 - 引用：[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1927,9 +1927,9 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-003586fe11"></a>L2 | `../../play/shell.js?v=20261230-86` | `esc, isStill` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-d712ef9ba4"></a>L3 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-2b54f2c937"></a>L4 | `./store.js?v=20261230-86` | `pace` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-c2ccd57650"></a>L2 | `../../play/shell.js?v=20261230-87` | `esc, isStill` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-052706580a"></a>L3 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-36588d1ef2"></a>L4 | `./store.js?v=20261230-87` | `pace` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
 
 **导出**：[`span`](#u-e1739f3335)、[`move`](#u-358a681cae)、[`centerOf`](#u-c0b1972a13)、[`spotOf`](#u-7ca6037163)、[`forgetSpots`](#u-1aaefed9da)、[`useLayer`](#u-16c800041c)、[`pop`](#u-141907e4c4)、[`burst`](#u-07d98786ed)、[`shake`](#u-8d861784de)、[`fly`](#u-e25c8cca57)、[`banner`](#u-7d7c7b590f)
 
@@ -1961,7 +1961,7 @@
 
 > 手牌区：扇形排列、放大、滑动、拖拽瞄准和选牌的手势。
 
-- 类型 js · 269 行 · 9,976 字节 · blob `7621b0df47` · 解析：acorn (module) · 索引单元 35
+- 类型 js · 269 行 · 9,976 字节 · blob `c52446717e` · 解析：acorn (module) · 索引单元 35
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)
 - 引用：[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1969,9 +1969,9 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-fe9cf4bec2"></a>L2 | `../../play/shell.js?v=20261230-86` | `sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-2ebef71ab8"></a>L3 | `./card.js?v=20261230-86` | `cardElement, cardFace` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
-| <a id="u-04521a823c"></a>L4 | `./fx.js?v=20261230-86` | `centerOf, fly, move` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
+| <a id="u-69ebae249b"></a>L2 | `../../play/shell.js?v=20261230-87` | `sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-74796690fe"></a>L3 | `./card.js?v=20261230-87` | `cardElement, cardFace` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
+| <a id="u-32b11a8f17"></a>L4 | `./fx.js?v=20261230-87` | `centerOf, fly, move` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
 
 **导出**：[`createHand`](#u-01c90ee650)
 
@@ -2014,7 +2014,7 @@
 
 > 局内顶部常驻条（生命、补给、收藏品、牌组）和菜单，菜单里能放弃这一局。
 
-- 类型 js · 102 行 · 4,198 字节 · blob `67c42fedd9` · 解析：acorn (module) · 索引单元 24
+- 类型 js · 102 行 · 4,198 字节 · blob `23205b8775` · 解析：acorn (module) · 索引单元 24
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)
 - 引用：[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2022,11 +2022,11 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-d7631d9343"></a>L2 | `../../play/shell.js?v=20261230-86` | `ask, back, icon as shellIcon, openSheet, rollNumber, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-fc83b1c32f"></a>L3 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-867652f798"></a>L4 | `./rules.js?v=20261230-86` | `showRules` | [`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c) |
-| <a id="u-24698537cd"></a>L5 | `./store.js?v=20261230-86` | `game, pace` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
-| <a id="u-aff3c5769e"></a>L6 | `./views.js?v=20261230-86` | `showCards, showRelics` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
+| <a id="u-45a0951138"></a>L2 | `../../play/shell.js?v=20261230-87` | `ask, back, icon as shellIcon, openSheet, rollNumber, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-e41681d868"></a>L3 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-4b72f8abb6"></a>L4 | `./rules.js?v=20261230-87` | `showRules` | [`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c) |
+| <a id="u-a2502c5989"></a>L5 | `./store.js?v=20261230-87` | `game, pace` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-2b6a3d23b9"></a>L6 | `./views.js?v=20261230-87` | `showCards, showRelics` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
 
 **导出**：[`setAbandon`](#u-d02a3625c2)、[`paintHud`](#u-59d785b11a)
 
@@ -2056,7 +2056,7 @@
 
 > 远征自己的线条图标，没有的名字转用外壳的图标。
 
-- 类型 js · 58 行 · 5,099 字节 · blob `cc18b51fd0` · 解析：acorn (module) · 索引单元 3
+- 类型 js · 58 行 · 5,099 字节 · blob `c3531b9c78` · 解析：acorn (module) · 索引单元 3
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7)、[`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)、[`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)
 - 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2064,7 +2064,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-d8e861fbe5"></a>L2 | `../../play/shell.js?v=20261230-86` | `icon as shellIcon` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-bd15059418"></a>L2 | `../../play/shell.js?v=20261230-87` | `icon as shellIcon` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
 
 **导出**：[`icon`](#u-3c1e19bf14)
 
@@ -2077,7 +2077,7 @@
 
 > 图录和榜单两个分页：画格子、点开详情、列出本周名次。
 
-- 类型 js · 94 行 · 4,565 字节 · blob `fe98a5ab49` · 解析：acorn (module) · 索引单元 34
+- 类型 js · 94 行 · 4,565 字节 · blob `cd8fc72f9e` · 解析：acorn (module) · 索引单元 34
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)
 - 引用：[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)、[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2085,12 +2085,12 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-47223ae00c"></a>L2 | `../../play/shell.js?v=20261230-86` | `api, esc, openSheet, run as guard` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-018e71682d"></a>L3 | `../../avatar.js?v=20261230-86` | `avatarHtml` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
-| <a id="u-3bb1457752"></a>L4 | `./art.js?v=20261230-86` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
-| <a id="u-ee50ba902d"></a>L5 | `./card.js?v=20261230-86` | `cardHtml` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
-| <a id="u-00dcd5a6d1"></a>L6 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-0fb9b34291"></a>L7 | `./views.js?v=20261230-86` | `relicMark, zoomCard` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
+| <a id="u-ba2dd957ee"></a>L2 | `../../play/shell.js?v=20261230-87` | `api, esc, openSheet, run as guard` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-8c091d9c34"></a>L3 | `../../avatar.js?v=20261230-87` | `avatarHtml` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
+| <a id="u-18402b0845"></a>L4 | `./art.js?v=20261230-87` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-ed7bf1615a"></a>L5 | `./card.js?v=20261230-87` | `cardHtml` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
+| <a id="u-a2661178e4"></a>L6 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-2aa7207669"></a>L7 | `./views.js?v=20261230-87` | `relicMark, zoomCard` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
 
 **导出**：[`showCodex`](#u-450e731552)、[`showRank`](#u-7b9d34c8db)
 
@@ -2129,7 +2129,7 @@
 
 > 大厅分页：海报、深度、队伍和出发。
 
-- 类型 js · 120 行 · 5,406 字节 · blob `77983d6cde` · 解析：acorn (module) · 索引单元 31
+- 类型 js · 120 行 · 5,406 字节 · blob `94d8b75b46` · 解析：acorn (module) · 索引单元 31
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)
 - 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2137,11 +2137,11 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-44b5d8821c"></a>L2 | `../../play/shell.js?v=20261230-86` | `esc, run as guard, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-daf9ab3086"></a>L3 | `./art.js?v=20261230-86` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
-| <a id="u-e8e1bd065b"></a>L4 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-f0b18bbd00"></a>L5 | `./store.js?v=20261230-86` | `game, getGuide, startRun` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
-| <a id="u-773332d284"></a>L6 | `./roster.js?v=20261230-86` | `getRoster, savedSquad` | [`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56) |
+| <a id="u-db3b104377"></a>L2 | `../../play/shell.js?v=20261230-87` | `esc, run as guard, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-7e6a7c33ed"></a>L3 | `./art.js?v=20261230-87` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-93a4ed988d"></a>L4 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-e5c78806df"></a>L5 | `./store.js?v=20261230-87` | `game, getGuide, startRun` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-1cd9c009a9"></a>L6 | `./roster.js?v=20261230-87` | `getRoster, savedSquad` | [`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56) |
 
 **导出**：[`currentDepth`](#u-ed737d843f)、[`showLobby`](#u-e985113852)
 
@@ -2178,7 +2178,7 @@
 
 > 路线图：节点位置、连线和走一步。
 
-- 类型 js · 104 行 · 4,466 字节 · blob `215fd1929c` · 解析：acorn (module) · 索引单元 29
+- 类型 js · 102 行 · 4,430 字节 · blob `dc902bc61d` · 解析：acorn (module) · 索引单元 28
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1)
 - 引用：[`public/_v024/minigames/pass/expedition/css/map.css`](05-frontend-css.md#f-037b72ff20)、[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2186,10 +2186,10 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-1d7630e755"></a>L2 | `../../play/shell.js?v=20261230-86` | `sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-892af47056"></a>L3 | `./art.js?v=20261230-86` | `BOSSES, figure` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
-| <a id="u-4e0b52736e"></a>L4 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-debfcb0048"></a>L5 | `./store.js?v=20261230-86` | `act, game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-e7d3a5acb5"></a>L2 | `../../play/shell.js?v=20261230-87` | `sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-bab47e396e"></a>L3 | `./art.js?v=20261230-87` | `BOSSES, figure` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-00b150d19c"></a>L4 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-83c6172cc4"></a>L5 | `./store.js?v=20261230-87` | `act, game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
 
 **导出**：[`NODE_NAMES`](#u-63dece69e1)、[`ACT_NAMES`](#u-2e9dae5919)、[`showMap`](#u-77a6c7bf31)
 
@@ -2203,10 +2203,10 @@
 | <a id="u-89c421e223"></a>L13 | const | `EDGE` | 最下面一排离底边的距离。 |  |
 | <a id="u-6fd9d2f193"></a>L14 | 函数 | `onMove()` | 走完一步后调用。 | ← [`go`](#u-2e9091b296) |
 | <a id="u-2f053d77d6"></a>L15 | let | `moving` | 正在走，防止连点。 |  |
-| <a id="u-da9dc9ebfe"></a>L19–22 | 函数 | `shift()` | 让整张图左右居中要挪多少。 | ← [`spot`](#u-2ac07715b0) |
-| <a id="u-1957204a19"></a>L20 | 回调 | ↳ `game.run.map.nodes.filter(fn) callback(node)` | （内联小回调） |  |
-| <a id="u-0d7e093cb5"></a>L20 | 回调 | ↳ `game.run.map.nodes.filter((node) => node.id !== 'boss').map…(node)` | （内联小回调） |  |
-| <a id="u-2ac07715b0"></a>L24–28 | 函数 | `spot({ id, row, col })` | 一个节点画在哪，带一点固定的错位。 | → [`shift`](#u-da9dc9ebfe)<br>← [`edgesHtml`](#u-2250c16fcc) [`nodeHtml`](#u-7d7524bd9c) |
+| <a id="u-7253b32129"></a>L18–21 | 函数 | `shift()` | 这一层的路偏向哪边就往回挪，让整张图左右居中，返回要挪多少（百分比）。 | ← [`spot`](#u-2ac07715b0) |
+| <a id="u-9b9c5a00b0"></a>L19 | 回调 | ↳ `game.run.map.nodes.filter(fn) callback(node)` | （内联小回调） |  |
+| <a id="u-3786016e4c"></a>L19 | 回调 | ↳ `game.run.map.nodes.filter((node) => node.id !== 'boss').map…(node)` | （内联小回调） |  |
+| <a id="u-2ac07715b0"></a>L24–28 | 函数 | `spot({ id, row, col })` | 一个节点画在哪：首领固定在顶上正中，其余按排和列算，再加一点由位置推出的固定错位，同一个节点每次都在同一处。 | → [`shift`](#u-7253b32129)<br>← [`edgesHtml`](#u-2250c16fcc) [`nodeHtml`](#u-7d7524bd9c) |
 | <a id="u-2250c16fcc"></a>L30–41 | 函数 | `edgesHtml(nodes, path)` | 节点之间的连线，标出走过的和现在能走的。 | → [`spot`](#u-2ac07715b0)<br>← [`showMap`](#u-77a6c7bf31) |
 | <a id="u-906130c4b7"></a>L31 | 回调 | ↳ `path.slice(1).map(fn) callback(id, index)` | （内联小回调） |  |
 | <a id="u-f5bf713962"></a>L33 | 回调 | ↳ `nodes.map(fn) callback(node)` | （内联小回调） |  |
@@ -2219,13 +2219,12 @@
 | <a id="u-9e717facbf"></a>L73–82 | 函数 | `settle()` | 把能走的节点滚到屏幕偏下，往上能看见后面的路。 | ← [`showMap`](#u-77a6c7bf31) |
 | <a id="u-77a6c7bf31"></a>L84–102 | 函数 | `showMap(move)` | 画这一层的路线图：首领海报、连线和节点。 | → [`figure`](#u-3fe0bf7736) [`edgesHtml`](#u-2250c16fcc) [`settle`](#u-9e717facbf)<br>← [`showRun`](#u-2e5f3930d1) |
 | <a id="u-4d9596c0da"></a>L89 | 回调 | ↳ `map.nodes.filter(fn) callback(node)` | （内联小回调） |  |
-| <a id="u-4bf9ee14d4"></a>L104 | 注释 | `* 出错时统一的提示。` |  |  |
 
 ### `public/_v024/minigames/pass/expedition/js/offer.js` <a id="f-fc6058f9d2"></a>
 
 > 战斗后的奖励页：拿牌或拿收藏品。
 
-- 类型 js · 69 行 · 3,171 字节 · blob `f12136e495` · 解析：acorn (module) · 索引单元 23
+- 类型 js · 69 行 · 3,171 字节 · blob `c53c013a25` · 解析：acorn (module) · 索引单元 23
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)
 - 引用：[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2233,11 +2232,11 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-310d121408"></a>L2 | `../../play/shell.js?v=20261230-86` | `esc, openSheet, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-db2c7e71ee"></a>L3 | `./card.js?v=20261230-86` | `cardHtml` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
-| <a id="u-36700df321"></a>L4 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-e4d49c2a6b"></a>L5 | `./store.js?v=20261230-86` | `game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
-| <a id="u-1f1bbaf203"></a>L6 | `./views.js?v=20261230-86` | `relicMark` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
+| <a id="u-66397d3bec"></a>L2 | `../../play/shell.js?v=20261230-87` | `esc, openSheet, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-cffd686ed2"></a>L3 | `./card.js?v=20261230-87` | `cardHtml` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
+| <a id="u-0d324fd94d"></a>L4 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-ed095390d1"></a>L5 | `./store.js?v=20261230-87` | `game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-edf221816e"></a>L6 | `./views.js?v=20261230-87` | `relicMark` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
 
 **导出**：[`showReward`](#u-93e86fdccc)
 
@@ -2266,7 +2265,7 @@
 
 > 战斗事件播放器：把服务器返回的事件一件件演出来。
 
-- 类型 js · 245 行 · 7,252 字节 · blob `d1565e67f7` · 解析：acorn (module) · 索引单元 49
+- 类型 js · 245 行 · 7,252 字节 · blob `7ee97c64d5` · 解析：acorn (module) · 索引单元 49
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)
 - 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/relic-icons.js`](#f-bb61704912)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2274,12 +2273,12 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-4416232cb9"></a>L2 | `../../play/shell.js?v=20261230-86` | `sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-ad3ea67749"></a>L3 | `./art.js?v=20261230-86` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
-| <a id="u-8c6c0e5e32"></a>L4 | `./fx.js?v=20261230-86` | `banner, move, pop, shake, span, spotOf` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
-| <a id="u-3c1d00471b"></a>L5 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-d9c01a4f78"></a>L6 | `./relic-icons.js?v=20261230-86` | `relicIcon` | [`public/_v024/minigames/pass/expedition/js/relic-icons.js`](#f-bb61704912) |
-| <a id="u-0c2deab7b5"></a>L7 | `./foe.js?v=20261230-86` | `statusName` | [`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca) |
+| <a id="u-2451f10813"></a>L2 | `../../play/shell.js?v=20261230-87` | `sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-494ea568ef"></a>L3 | `./art.js?v=20261230-87` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-bb25dc490c"></a>L4 | `./fx.js?v=20261230-87` | `banner, move, pop, shake, span, spotOf` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
+| <a id="u-d5d2bcf6dd"></a>L5 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-0314797c35"></a>L6 | `./relic-icons.js?v=20261230-87` | `relicIcon` | [`public/_v024/minigames/pass/expedition/js/relic-icons.js`](#f-bb61704912) |
+| <a id="u-c44599de7e"></a>L7 | `./foe.js?v=20261230-87` | `statusName` | [`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca) |
 
 **导出**：[`createPlayer`](#u-f5198fb9e7)
 
@@ -2347,7 +2346,7 @@
 
 > 结算页：得分明细、奖励和再来一次。
 
-- 类型 js · 56 行 · 2,882 字节 · blob `fcae0f17aa` · 解析：acorn (module) · 索引单元 14
+- 类型 js · 56 行 · 2,882 字节 · blob `d9eb6da30b` · 解析：acorn (module) · 索引单元 14
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)
 - 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2355,11 +2354,11 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-e4fab77511"></a>L2 | `../../play/shell.js?v=20261230-86` | `isStill, rollNumber, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-9d7c48d1d1"></a>L3 | `./art.js?v=20261230-86` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
-| <a id="u-91360c5132"></a>L4 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-3c9cb6d27b"></a>L5 | `./map.js?v=20261230-86` | `ACT_NAMES` | [`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc) |
-| <a id="u-7cc144ccbb"></a>L6 | `./store.js?v=20261230-86` | `game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-62f04066e4"></a>L2 | `../../play/shell.js?v=20261230-87` | `isStill, rollNumber, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-f31f583b5f"></a>L3 | `./art.js?v=20261230-87` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-f3af998392"></a>L4 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-99a9be3543"></a>L5 | `./map.js?v=20261230-87` | `ACT_NAMES` | [`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc) |
+| <a id="u-e638f83975"></a>L6 | `./store.js?v=20261230-87` | `game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
 
 **导出**：[`showResult`](#u-e8c4a9aedc)
 
@@ -2379,7 +2378,7 @@
 
 > 行商、休整和际遇三种房间的页面和操作。
 
-- 类型 js · 174 行 · 7,861 字节 · blob `a762128d05` · 解析：acorn (module) · 索引单元 50
+- 类型 js · 174 行 · 7,861 字节 · blob `1b9006a582` · 解析：acorn (module) · 索引单元 50
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)
 - 引用：[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/scenes.js`](#f-26a0512c55)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2387,12 +2386,12 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-12023a171e"></a>L2 | `../../play/shell.js?v=20261230-86` | `ask, esc, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-d28fc6c17d"></a>L3 | `./card.js?v=20261230-86` | `cardHtml` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
-| <a id="u-136166e69a"></a>L4 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-e2a8e7de62"></a>L5 | `./scenes.js?v=20261230-86` | `eventScene, restScene, shopScene` | [`public/_v024/minigames/pass/expedition/js/scenes.js`](#f-26a0512c55) |
-| <a id="u-f165cbaacf"></a>L6 | `./store.js?v=20261230-86` | `game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
-| <a id="u-a09d05d673"></a>L7 | `./views.js?v=20261230-86` | `confirmCard, pickCard, relicRow` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
+| <a id="u-0db1875858"></a>L2 | `../../play/shell.js?v=20261230-87` | `ask, esc, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-e968557bad"></a>L3 | `./card.js?v=20261230-87` | `cardHtml` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
+| <a id="u-38c6dd9e17"></a>L4 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-ec89d8609d"></a>L5 | `./scenes.js?v=20261230-87` | `eventScene, restScene, shopScene` | [`public/_v024/minigames/pass/expedition/js/scenes.js`](#f-26a0512c55) |
+| <a id="u-27834c2497"></a>L6 | `./store.js?v=20261230-87` | `game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-00ad479469"></a>L7 | `./views.js?v=20261230-87` | `confirmCard, pickCard, relicRow` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
 
 **导出**：[`showRoom`](#u-acd84779f3)
 
@@ -2447,7 +2446,7 @@
 
 > 能带的干员名单、上次的队伍和自动编队。
 
-- 类型 js · 51 行 · 2,161 字节 · blob `cabd38512e` · 解析：acorn (module) · 索引单元 20
+- 类型 js · 51 行 · 2,161 字节 · blob `3c3a1c775a` · 解析：acorn (module) · 索引单元 20
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)
 - 引用：[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2455,8 +2454,8 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-de646efd69"></a>L2 | `../../play/shell.js?v=20261230-86` | `api` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-08189aed53"></a>L3 | `./store.js?v=20261230-86` | `game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-cde6fa0bcb"></a>L2 | `../../play/shell.js?v=20261230-87` | `api` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-e86e0d50ab"></a>L3 | `./store.js?v=20261230-87` | `game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
 
 **导出**：[`SIZE`](#u-72d414e48d)、[`getRoster`](#u-f32adf3dc5)、[`keepSquad`](#u-e27d4088f1)、[`savedSquad`](#u-f3f8d6efdc)、[`autoSquad`](#u-db9b6ae345)
 
@@ -2485,7 +2484,7 @@
 
 > 规则弹层：几条图标加一句话的说明。
 
-- 类型 js · 21 行 · 896 字节 · blob `ca3ea3aa90` · 解析：acorn (module) · 索引单元 5
+- 类型 js · 21 行 · 896 字节 · blob `1497901ecb` · 解析：acorn (module) · 索引单元 5
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7)
 - 引用：[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2493,8 +2492,8 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-68a5a7e4b9"></a>L2 | `../../play/shell.js?v=20261230-86` | `openSheet` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-3a6e9030c8"></a>L3 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-535600fdf7"></a>L2 | `../../play/shell.js?v=20261230-87` | `openSheet` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-b55e9ce87e"></a>L3 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
 
 **导出**：[`showRules`](#u-406b637f14)
 
@@ -2508,7 +2507,7 @@
 
 > 房间顶部的场景图：谁在场、什么颜色、什么姿势。
 
-- 类型 js · 31 行 · 1,837 字节 · blob `1fe74c6e5e` · 解析：acorn (module) · 索引单元 8
+- 类型 js · 31 行 · 1,837 字节 · blob `03268d6430` · 解析：acorn (module) · 索引单元 8
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)
 - 引用：[`public/_v024/minigames/pass/expedition/css/rooms.css`](05-frontend-css.md#f-d9aa573b69)
 
@@ -2529,7 +2528,7 @@
 
 > 编队页：台上四位、可选干员、筛选和开局。
 
-- 类型 js · 210 行 · 8,615 字节 · blob `e1cc4a0f32` · 解析：acorn (module) · 索引单元 64
+- 类型 js · 210 行 · 8,615 字节 · blob `80355997fe` · 解析：acorn (module) · 索引单元 64
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)
 - 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)、[`public/_v024/minigames/pass/tile-window.js`](#f-ec87152afd)
 
@@ -2537,15 +2536,15 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-28d915e76a"></a>L2 | `../../play/shell.js?v=20261230-86` | `api, esc, run as guard, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-569061660e"></a>L3 | `../../tile-window.js?v=20261230-86` | `createTileWindow` | [`public/_v024/minigames/pass/tile-window.js`](#f-ec87152afd) |
-| <a id="u-dedeceb886"></a>L4 | `./art.js?v=20261230-86` | `bust, figure` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
-| <a id="u-9390df58f8"></a>L5 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-bd12b813ff"></a>L6 | `./lobby.js?v=20261230-86` | `currentDepth` | [`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c) |
-| <a id="u-a354a02a66"></a>L7 | `./roster.js?v=20261230-86` | `autoSquad, getRoster, keepSquad, savedSquad, SIZE` | [`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56) |
-| <a id="u-1e08b5ccd6"></a>L8 | `./store.js?v=20261230-86` | `getGuide, startRun` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
-| <a id="u-c1430b0b35"></a>L9 | `./tip.js?v=20261230-86` | `showTip` | [`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99) |
-| <a id="u-4721c66581"></a>L10 | `./views.js?v=20261230-86` | `showCards, zoomCard` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
+| <a id="u-60d3bfd31d"></a>L2 | `../../play/shell.js?v=20261230-87` | `api, esc, run as guard, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-8c48312851"></a>L3 | `../../tile-window.js?v=20261230-87` | `createTileWindow` | [`public/_v024/minigames/pass/tile-window.js`](#f-ec87152afd) |
+| <a id="u-11b399d8a9"></a>L4 | `./art.js?v=20261230-87` | `bust, figure` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-2cdc04dac8"></a>L5 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-96392237d5"></a>L6 | `./lobby.js?v=20261230-87` | `currentDepth` | [`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c) |
+| <a id="u-6591bef9f4"></a>L7 | `./roster.js?v=20261230-87` | `autoSquad, getRoster, keepSquad, savedSquad, SIZE` | [`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56) |
+| <a id="u-3fc6d95746"></a>L8 | `./store.js?v=20261230-87` | `getGuide, startRun` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-28c644fe07"></a>L9 | `./tip.js?v=20261230-87` | `showTip` | [`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99) |
+| <a id="u-4e00e2e3ea"></a>L10 | `./views.js?v=20261230-87` | `showCards, zoomCard` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
 
 **导出**：[`showSquad`](#u-247d9bce0a)
 
@@ -2611,7 +2610,7 @@
 
 > 页面共用的状态和远征接口：取总览、开局、执行动作、错误提示和快速战斗开关。
 
-- 类型 js · 79 行 · 2,662 字节 · blob `186904daf6` · 解析：acorn (module) · 索引单元 13
+- 类型 js · 79 行 · 2,662 字节 · blob `f20df2f9d3` · 解析：acorn (module) · 索引单元 13
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)
 - 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2619,7 +2618,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-9976ad32a3"></a>L2 | `../../play/shell.js?v=20261230-86` | `api, requestId, setBalance, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-26459ca60f"></a>L2 | `../../play/shell.js?v=20261230-87` | `api, requestId, setBalance, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
 
 **导出**：[`game`](#u-365dee77e6)、[`getGuide`](#u-3af260e6ca)、[`loadState`](#u-8aee2cef0f)、[`startRun`](#u-d7159b2de3)、[`isStale`](#u-8587bb5b4f)、[`report`](#u-6fd13b35f2)、[`act`](#u-7815e58460)、[`pace`](#u-f149811816)
 
@@ -2642,7 +2641,7 @@
 
 > 点状态、加成时弹出的说明气泡，再点或点别处收起。
 
-- 类型 js · 35 行 · 1,439 字节 · blob `355b229e14` · 解析：acorn (module) · 索引单元 7
+- 类型 js · 35 行 · 1,439 字节 · blob `46ed170b23` · 解析：acorn (module) · 索引单元 7
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)
 - 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2650,7 +2649,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-2f9a60c947"></a>L2 | `../../play/shell.js?v=20261230-86` | `esc, pushBack` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-fb90e78e5f"></a>L2 | `../../play/shell.js?v=20261230-87` | `esc, pushBack` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
 
 **导出**：[`closeTip`](#u-f6b802fd55)、[`showTip`](#u-b3c91fc2e1)
 
@@ -2667,7 +2666,7 @@
 
 > 看牌、挑牌、确认买牌和收藏品列表这些弹层。
 
-- 类型 js · 112 行 · 4,554 字节 · blob `88c0ee2d4d` · 解析：acorn (module) · 索引单元 30
+- 类型 js · 112 行 · 4,554 字节 · blob `244e6dbefb` · 解析：acorn (module) · 索引单元 30
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7)、[`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)
 - 引用：[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/relic-icons.js`](#f-bb61704912)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2675,11 +2674,11 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-6809caa7d1"></a>L2 | `../../play/shell.js?v=20261230-86` | `esc, openSheet` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
-| <a id="u-9d71181a6a"></a>L3 | `./card.js?v=20261230-86` | `cardHtml, refinedOf` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
-| <a id="u-ed7fde8cea"></a>L4 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-c7e02fd1cc"></a>L5 | `./relic-icons.js?v=20261230-86` | `relicIcon` | [`public/_v024/minigames/pass/expedition/js/relic-icons.js`](#f-bb61704912) |
-| <a id="u-4a4e6d2620"></a>L6 | `./store.js?v=20261230-86` | `getGuide` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-36b7204017"></a>L2 | `../../play/shell.js?v=20261230-87` | `esc, openSheet` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-3cf5040836"></a>L3 | `./card.js?v=20261230-87` | `cardHtml, refinedOf` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
+| <a id="u-949044bf02"></a>L4 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-d9b8a3301b"></a>L5 | `./relic-icons.js?v=20261230-87` | `relicIcon` | [`public/_v024/minigames/pass/expedition/js/relic-icons.js`](#f-bb61704912) |
+| <a id="u-510332db2f"></a>L6 | `./store.js?v=20261230-87` | `getGuide` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
 
 **导出**：[`zoomCard`](#u-0b10bd9732)、[`showCards`](#u-2751353818)、[`pickCard`](#u-298b8f779d)、[`confirmCard`](#u-c19a6f9c0e)、[`relicMark`](#u-ccffb24ba3)、[`relicRow`](#u-8e0687b01f)、[`showRelics`](#u-86757ed26b)
 
@@ -2715,7 +2714,7 @@
 
 > 从牌的说明里读出要点，并给变过的数字上色。
 
-- 类型 js · 61 行 · 2,829 字节 · blob `de7b036612` · 解析：acorn (module) · 索引单元 16
+- 类型 js · 61 行 · 2,829 字节 · blob `4f4ec0a5ea` · 解析：acorn (module) · 索引单元 16
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)
 - 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2723,7 +2722,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-7fe905ce58"></a>L2 | `../../play/shell.js?v=20261230-86` | `esc` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-c2746f9a75"></a>L2 | `../../play/shell.js?v=20261230-87` | `esc` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
 
 **导出**：[`STATUS_NAMES`](#u-ba76c0d963)、[`briefOf`](#u-af0c176245)、[`sentence`](#u-f4c97f0202)、[`amount`](#u-bd3a31589c)
 
@@ -3416,7 +3415,7 @@
 
 > 开盒音效（ES module）：每个音怎么写在这里，合成和播放用 `foley-synth.js`，导出 `foley`。包括拿起、撕条、弹开、滑出、翻面等动作音和五档星级的揭晓音。静音设置存在 `localStorage`，由 `reveal.js` 的声音按钮切换；播放由 `reveal.js` 和 `unbox.js` 触发。
 
-- 类型 js · 132 行 · 4,623 字节 · blob `4305e570d7` · 解析：acorn (module) · 索引单元 9
+- 类型 js · 132 行 · 4,623 字节 · blob `6ea4033dce` · 解析：acorn (module) · 索引单元 9
 - 被引用：[`public/_v024/minigames/pass/foley-synth.js`](#f-1dfce29d65)、[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/foley-synth.js`](#f-1dfce29d65)
 
@@ -3424,7 +3423,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-fb7483f42b"></a>L2 | `./foley-synth.js?v=20261230-86` | `createFoley, jitter` | [`public/_v024/minigames/pass/foley-synth.js`](#f-1dfce29d65) |
+| <a id="u-27324a6c68"></a>L2 | `./foley-synth.js?v=20261230-87` | `createFoley, jitter` | [`public/_v024/minigames/pass/foley-synth.js`](#f-1dfce29d65) |
 
 **导出**：[`foley`](#u-87355af405)
 
@@ -3466,7 +3465,7 @@
 
 > 首页的固定内容：轮播 `GUIDE_SLIDES`、系统公告 `GUIDE_NOTICES` 和活动 `GUIDE_EVENTS`，只有文字和点开后的动作；由 `guide.js` 渲染。发新版时在这里加公告。
 
-- 类型 js · 192 行 · 12,148 字节 · blob `01560e0bb0` · 解析：acorn (module) · 索引单元 4
+- 类型 js · 192 行 · 12,148 字节 · blob `47aad4fad9` · 解析：acorn (module) · 索引单元 4
 - 被引用：[`public/_v024/minigames/pass/guide.js`](#f-13bbf6bcfa)
 
 **导出**：[`GUIDE_SLIDES`](#u-87f04fcf08)、[`GUIDE_NOTICES`](#u-42965456ef)、[`GUIDE_EVENTS`](#u-6d976491c7)
@@ -3482,7 +3481,7 @@
 
 > 首页的轮播、系统公告和活动（ES module），导出 `createGuide`。内容取自 `guide-content.js`，这里负责画出来、自动翻页、拖动翻页和点开详情。
 
-- 类型 js · 190 行 · 8,217 字节 · blob `108d995d9e` · 解析：acorn (module) · 索引单元 31
+- 类型 js · 190 行 · 8,217 字节 · blob `f08a840581` · 解析：acorn (module) · 索引单元 31
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/home.js`](#f-bb7b01695a)
 - 引用：[`public/_v024/minigames/pass/guide-content.js`](#f-68361be4dd)
 
@@ -3490,7 +3489,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-d8a6cba1c6"></a>L2 | `./guide-content.js?v=20261230-86` | `GUIDE_EVENTS, GUIDE_NOTICES, GUIDE_SLIDES` | [`public/_v024/minigames/pass/guide-content.js`](#f-68361be4dd) |
+| <a id="u-95be233f34"></a>L2 | `./guide-content.js?v=20261230-87` | `GUIDE_EVENTS, GUIDE_NOTICES, GUIDE_SLIDES` | [`public/_v024/minigames/pass/guide-content.js`](#f-68361be4dd) |
 
 **导出**：[`createGuide`](#u-19e673560b)
 
@@ -3531,7 +3530,7 @@
 
 > 首页「玩法」区（ES module）：画出九宫对弈和残响远征两张海报，并从 `play_summary` 接口取一行状态和红点。由 `home.js` 创建。
 
-- 类型 js · 44 行 · 1,788 字节 · blob `fd1156767c` · 解析：acorn (module) · 索引单元 4
+- 类型 js · 44 行 · 1,788 字节 · blob `b48d0deede` · 解析：acorn (module) · 索引单元 4
 - 被引用：[`public/_v024/minigames/pass/home.js`](#f-bb7b01695a)
 - 引用：[`public/_v024/minigames/pass/home.js`](#f-bb7b01695a)
 
@@ -3548,7 +3547,7 @@
 
 > 首页卡片脚本（ES module），由 `app.js` 导入 `createHomeView` 并注入接口与跳转能力。负责黄历、签到与低保、图鉴进度、行情摘要（每 15 秒刷新）和最近抽到的卡；「玩法」区交给 `home-play.js`，轮播、公告和活动在 `guide.js`。
 
-- 类型 js · 181 行 · 7,591 字节 · blob `6cc4b68143` · 解析：acorn (module) · 索引单元 36
+- 类型 js · 181 行 · 7,591 字节 · blob `34843859c3` · 解析：acorn (module) · 索引单元 36
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/home-play.js`](#f-e0c1e64a67)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/guide.js`](#f-13bbf6bcfa)、[`public/_v024/minigames/pass/home-play.js`](#f-e0c1e64a67)
 
@@ -3556,7 +3555,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-1c08394bb7"></a>L2 | `./home-play.js?v=20261230-86` | `createPlayCards` | [`public/_v024/minigames/pass/home-play.js`](#f-e0c1e64a67) |
+| <a id="u-e8996a56d6"></a>L2 | `./home-play.js?v=20261230-87` | `createPlayCards` | [`public/_v024/minigames/pass/home-play.js`](#f-e0c1e64a67) |
 
 **导出**：[`createHomeView`](#u-797fa58a2f)
 
@@ -3602,7 +3601,7 @@
 
 > 入场画面的 WebGL2 画布：一块铺满的平面，人物位置和各种进度平滑地朝目标过去。导出 `createIntroScene`、上场干员 `CAST` 和取图地址的 `artOf`，由 `intro.js` 使用；着色器在 `intro-shader.js`。
 
-- 类型 js · 152 行 · 6,473 字节 · blob `8c8f512d9c` · 解析：acorn (module) · 索引单元 21
+- 类型 js · 152 行 · 6,473 字节 · blob `9a01ce8f23` · 解析：acorn (module) · 索引单元 21
 - 被引用：[`public/_v024/minigames/pass/intro.js`](#f-6cf7f00658)、[`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c)
 - 引用：[`public/_v024/minigames/pass/intro-shader.js`](#f-283414aedd)、[`public/_v024/minigames/pass/intro.js`](#f-6cf7f00658)
 
@@ -3610,7 +3609,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-5e7d7caef0"></a>L2 | `./intro-shader.js?v=20261230-86` | `INTRO_FRAGMENT, INTRO_VERTEX` | [`public/_v024/minigames/pass/intro-shader.js`](#f-283414aedd) |
+| <a id="u-489be85bed"></a>L2 | `./intro-shader.js?v=20261230-87` | `INTRO_FRAGMENT, INTRO_VERTEX` | [`public/_v024/minigames/pass/intro-shader.js`](#f-283414aedd) |
 
 **导出**：[`CAST`](#u-13f049ad21)、[`artOf`](#u-2f672ad792)、[`createIntroScene`](#u-1a92c00e97)
 
@@ -3671,7 +3670,7 @@
 
 > 入场画面：载入（剪影随进度灌满）、停在标题画面等人点、账号面板，以及化开进主页的过场。被导入时就把内容放进 `#entry`；导出 `createIntro`，由 `app.js` 的 `boot()` 创建。画布在 `intro-scene.js`，样式在 `intro.css`。
 
-- 类型 js · 232 行 · 10,512 字节 · blob `d2808d4fc5` · 解析：acorn (module) · 索引单元 40
+- 类型 js · 232 行 · 10,512 字节 · blob `2c9be8aca0` · 解析：acorn (module) · 索引单元 40
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/intro-scene.js`](#f-56d0e63707)
 - 引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/intro-scene.js`](#f-56d0e63707)、[`public/_v024/minigames/pass/intro-title.js`](#f-918bd933d6)、[`public/_v024/minigames/pass/intro.css`](05-frontend-css.md#f-5b7147c47b)
 
@@ -3679,8 +3678,8 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-702a1003df"></a>L3 | `./intro-scene.js?v=20261230-86` | `CAST, artOf, createIntroScene` | [`public/_v024/minigames/pass/intro-scene.js`](#f-56d0e63707) |
-| <a id="u-f4a87d0899"></a>L4 | `./intro-title.js?v=20261230-86` | `BIG, SMALL` | [`public/_v024/minigames/pass/intro-title.js`](#f-918bd933d6) |
+| <a id="u-b6b99706fc"></a>L3 | `./intro-scene.js?v=20261230-87` | `CAST, artOf, createIntroScene` | [`public/_v024/minigames/pass/intro-scene.js`](#f-56d0e63707) |
+| <a id="u-1a7c316874"></a>L4 | `./intro-title.js?v=20261230-87` | `BIG, SMALL` | [`public/_v024/minigames/pass/intro-title.js`](#f-918bd933d6) |
 
 **导出**：[`createIntro`](#u-4ad5baf737)
 
@@ -3842,7 +3841,7 @@
 
 > 模拟股市页面脚本（ES module），由 `app.js` 导入 `createMarketView` 并注入 `api`、提示和弹窗等能力。负责每 2 秒轮询行情、行情列表（筛选、排序、自选、当日走势）、个股报价与消息、囤股和杠杆下单、持仓与历史、资讯和榜单；图表交给 `market-chart.js`。宽屏三栏，1100px 以下下单收进抽屉，760px 以下分列表和详情两级。周期、指标和自选存在本机。
 
-- 类型 js · 914 行 · 41,906 字节 · blob `8a5695fe8d` · 解析：acorn (module) · 索引单元 162
+- 类型 js · 914 行 · 41,906 字节 · blob `fa3943fc5e` · 解析：acorn (module) · 索引单元 162
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)、[`public/_v024/minigames/pass/market-chart.js`](#f-c4e3dc4c2d)
 
@@ -3850,8 +3849,8 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-63055c4d72"></a>L8 | `./avatar.js?v=20261230-86` | `avatarHtml` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
-| <a id="u-177c43e402"></a>L9 | `./market-chart.js?v=20261230-86` | `createChart, formatPercent, formatPrice, formatTime, formatVolume, pad2, toneOf` | [`public/_v024/minigames/pass/market-chart.js`](#f-c4e3dc4c2d) |
+| <a id="u-b5e5f4434a"></a>L8 | `./avatar.js?v=20261230-87` | `avatarHtml` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
+| <a id="u-14461044df"></a>L9 | `./market-chart.js?v=20261230-87` | `createChart, formatPercent, formatPrice, formatTime, formatVolume, pad2, toneOf` | [`public/_v024/minigames/pass/market-chart.js`](#f-c4e3dc4c2d) |
 
 **导出**：[`createMarketView`](#u-94ef03f7dd)
 
@@ -4050,7 +4049,7 @@
 
 > 做一张通行证两面的贴图：`composeArt` 决定画面要不要前后错开、字怎么排，卡面交给 `card-face.js`、`card-layers.js`，星星交给 `card-badge.js`，卡背交给 `pass-back.js`，伤痕也在这里画好；`flatFaces` 合出没有 3D 时用的正反面；另导出 `isLens`，和取 AI 放大立绘的 `composeFine`。不依赖 three.js、不碰页面，平时在后台线程 `pass-worker.js` 里跑，由 `pass-press.js` 调度。
 
-- 类型 js · 86 行 · 4,476 字节 · blob `562c78e74e` · 解析：acorn (module) · 索引单元 13
+- 类型 js · 86 行 · 4,476 字节 · blob `9058aa4a7b` · 解析：acorn (module) · 索引单元 13
 - 被引用：[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/pass-press.js`](#f-f263dd0d56)、[`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f)、[`public/_v024/minigames/pass/pass-worker.js`](#f-0ad0eed93a)、[`tools/shader-bench.html`](10-deploy-meta.md#f-d116798ec8)
 - 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4)、[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/pass-back.js`](#f-0591177489)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-press.js`](#f-f263dd0d56)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)
 
@@ -4058,13 +4057,13 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-971a2d915b"></a>L2 | `./card-badge.js?v=20261230-86` | `badgeArt` | [`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4) |
-| <a id="u-595e1cd69d"></a>L3 | `./card-face.js?v=20261230-86` | `fetchEarly, passFront` | [`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15) |
-| <a id="u-7cea44d32b"></a>L4 | `./card-layers.js?v=20261230-86` | `depthUrl, passLayers, passPair, readFine, wholeFace` | [`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1) |
-| <a id="u-1709366265"></a>L5 | `./card-words.js?v=20261230-86` | `stampBadge, stampWords` | [`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a) |
-| <a id="u-7b0f9c1978"></a>L6 | `./box-art.js?v=20261230-86` | `surface` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-32f0e2ab2d"></a>L7 | `./pass-back.js?v=20261230-86` | `rearFlat, rearGround, rearInk` | [`public/_v024/minigames/pass/pass-back.js`](#f-0591177489) |
-| <a id="u-9091f29838"></a>L8 | `./pass-traits.js?v=20261230-86` | `colorOf, marksOf, rankOf, starCount` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+| <a id="u-8b2639de0d"></a>L2 | `./card-badge.js?v=20261230-87` | `badgeArt` | [`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4) |
+| <a id="u-230b2c7eab"></a>L3 | `./card-face.js?v=20261230-87` | `fetchEarly, passFront` | [`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15) |
+| <a id="u-6ec46fcb70"></a>L4 | `./card-layers.js?v=20261230-87` | `depthUrl, passLayers, passPair, readFine, wholeFace` | [`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1) |
+| <a id="u-f625e8076d"></a>L5 | `./card-words.js?v=20261230-87` | `stampBadge, stampWords` | [`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a) |
+| <a id="u-c22878f3f3"></a>L6 | `./box-art.js?v=20261230-87` | `surface` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-b96b739e07"></a>L7 | `./pass-back.js?v=20261230-87` | `rearFlat, rearGround, rearInk` | [`public/_v024/minigames/pass/pass-back.js`](#f-0591177489) |
+| <a id="u-5055f2bb87"></a>L8 | `./pass-traits.js?v=20261230-87` | `colorOf, marksOf, rankOf, starCount` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
 
 **导出**：[`isLens`](#u-0797cbfe24)、[`composeArt`](#u-9d89b3512d)、[`composeFine`](#u-6d0b43f900)、[`flatFaces`](#u-d521dbc067)
 
@@ -4081,7 +4080,7 @@
 
 > 通行证的背面、挂带和布标，全部用 canvas 现画，印着字的都画成两倍大。卡背分成底 `rearGround` 和字 `rearInk` 两张，字单独盖上去才一直清楚；`rearFlat` 合成一张给没有 3D 时用。由 `pass-art.js` 和 `pass-model.js` 导入，画笔来自 `box-art.js`。
 
-- 类型 js · 96 行 · 3,682 字节 · blob `f0c97f558e` · 解析：acorn (module) · 索引单元 14
+- 类型 js · 96 行 · 3,682 字节 · blob `44528bac05` · 解析：acorn (module) · 索引单元 14
 - 被引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)
 - 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)
 
@@ -4089,7 +4088,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-4e5cfd9e24"></a>L2 | `./box-art.js?v=20261230-86` | `INK, NARROW, PAPER, PRINT, hatch, surface, tower, type` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-97c8663044"></a>L2 | `./box-art.js?v=20261230-87` | `INK, NARROW, PAPER, PRINT, hatch, surface, tower, type` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
 
 **导出**：[`strapArt`](#u-88cd74c0c2)、[`labelArt`](#u-f79267ff22)、[`rearGround`](#u-09d5b50051)、[`rearInk`](#u-77b3ce482c)、[`rearFlat`](#u-880ea44a18)
 
@@ -4157,7 +4156,7 @@
 
 > 检视用的 3D 舞台：`Inspect` 在 `Stage` 上实现借常驻的画布、准备好才露面、拖动旋转、翻面、缩放平移、对光、按画质档位定清晰度和帧数、「自动」时卡顿只降画面清晰度（字不降，不卡了再升回去）和分享用的拍照，背景光来自 `pass-glow.js`。导出 `createInspect`，只由 `card-viewer.js` 按需导入。
 
-- 类型 js · 255 行 · 9,707 字节 · blob `7f809ce792` · 解析：acorn (module) · 索引单元 32
+- 类型 js · 255 行 · 9,707 字节 · blob `8317998479` · 解析：acorn (module) · 索引单元 32
 - 被引用：[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)
 - 引用：[`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8)、[`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-pool.js`](#f-80cebf9a70)、[`public/_v024/minigames/pass/pass-press.js`](#f-f263dd0d56)、[`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/quality.js`](#f-de0470bd28)
 
@@ -4165,13 +4164,13 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-821be616ca"></a>L2 | `./pass-model.js?v=20261230-86` | `Stage, clamp, ease, makePass` | [`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8) |
-| <a id="u-af63f146ef"></a>L3 | `./pass-traits.js?v=20261230-86` | `LOW, ROOM` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
-| <a id="u-a2549e16ce"></a>L4 | `./pass-glow.js?v=20261230-86` | `makeGlow` | [`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954) |
-| <a id="u-cc56c960ec"></a>L5 | `./pass-pool.js?v=20261230-86` | `borrow` | [`public/_v024/minigames/pass/pass-pool.js`](#f-80cebf9a70) |
-| <a id="u-62dc1a2b48"></a>L6 | `./pass-print.js?v=20261230-86` | `sharpenFace` | [`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f) |
-| <a id="u-5aac896f71"></a>L7 | `./quality.js?v=20261230-86` | `quality` | [`public/_v024/minigames/pass/quality.js`](#f-de0470bd28) |
-| <a id="u-522e029bc6"></a>L8 | `./foley.js?v=20261230-86` | `foley` | [`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8) |
+| <a id="u-c67f636f8d"></a>L2 | `./pass-model.js?v=20261230-87` | `Stage, clamp, ease, makePass` | [`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8) |
+| <a id="u-895aec0e7a"></a>L3 | `./pass-traits.js?v=20261230-87` | `LOW, ROOM` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+| <a id="u-79d59bf264"></a>L4 | `./pass-glow.js?v=20261230-87` | `makeGlow` | [`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954) |
+| <a id="u-2f32e6393d"></a>L5 | `./pass-pool.js?v=20261230-87` | `borrow` | [`public/_v024/minigames/pass/pass-pool.js`](#f-80cebf9a70) |
+| <a id="u-93b8f74598"></a>L6 | `./pass-print.js?v=20261230-87` | `sharpenFace` | [`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f) |
+| <a id="u-df0ad57724"></a>L7 | `./quality.js?v=20261230-87` | `quality` | [`public/_v024/minigames/pass/quality.js`](#f-de0470bd28) |
+| <a id="u-cbe02fcd4a"></a>L8 | `./foley.js?v=20261230-87` | `foley` | [`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8) |
 
 **导出**：[`createInspect`](#u-b455554c28)
 
@@ -4207,7 +4206,7 @@
 
 > 印刷着色器里立体的字和星星的画法（GLSL 文本），导出 `CARVE`（函数）和 `WORDS`（`main` 里的一段），只由 `pass-print.js` 拼接使用。
 
-- 类型 js · 124 行 · 8,716 字节 · blob `37c4dcdb5a` · 解析：acorn (module) · 索引单元 11
+- 类型 js · 124 行 · 8,716 字节 · blob `210b48d0fc` · 解析：acorn (module) · 索引单元 11
 - 被引用：[`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f)
 - 引用：[`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f)
 
@@ -4215,8 +4214,8 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-7bb6ca1692"></a>L2 | `./card-badge.js?v=20261230-86` | `PATCH` | [`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4) |
-| <a id="u-a5cf9d0fd7"></a>L3 | `./card-words.js?v=20261230-86` | `FINE, GROUPS, SHEET_HIGH` | [`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a) |
+| <a id="u-0fa7a5016e"></a>L2 | `./card-badge.js?v=20261230-87` | `PATCH` | [`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4) |
+| <a id="u-123c28f3a5"></a>L3 | `./card-words.js?v=20261230-87` | `FINE, GROUPS, SHEET_HIGH` | [`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a) |
 
 **导出**：[`CARVE`](#u-67c5369d41)、[`WORDS`](#u-ecd5ac6c0f)
 
@@ -4236,7 +4235,7 @@
 
 > 通行证立体模型与公共 3D 工具：外形、挂带、资源释放（磨损图和画面贴图连同渲染目标一起释放）和画布舞台基类 `Stage`（画布始终按屏幕的原生分辨率，含后台编译 `compile` 和露面前上传贴图的 `prime`）。正反两面的印刷由 `pass-print.js` 贴上去，贴图由 `pass-press.js` 的 `passArt` 备好传进来。导出 `makePass`、`release`、`Stage` 及 `clamp` 等小工具，由 `unbox.js`、`pass-inspect.js` 和 `pass-still.js` 使用。
 
-- 类型 js · 324 行 · 13,122 字节 · blob `f1d730e8c6` · 解析：acorn (module) · 索引单元 48
+- 类型 js · 324 行 · 13,122 字节 · blob `ab558c9ef2` · 解析：acorn (module) · 索引单元 48
 - 被引用：[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/pass-pool.js`](#f-80cebf9a70)、[`public/_v024/minigames/pass/pass-still.js`](#f-4f54f8f418)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)、[`tools/shader-bench.html`](10-deploy-meta.md#f-d116798ec8)
 - 引用：[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/pass-back.js`](#f-0591177489)、[`public/_v024/minigames/pass/pass-pool.js`](#f-80cebf9a70)、[`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f)、[`public/_v024/minigames/pass/quality.js`](#f-de0470bd28)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)
 
@@ -4245,9 +4244,9 @@
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
 | <a id="u-5c77d70ff3"></a>L3 | `./vendor/three.module.min.js` | `THREE` | [`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94) |
-| <a id="u-c70c8d34e5"></a>L4 | `./pass-back.js?v=20261230-86` | `labelArt, strapArt` | [`public/_v024/minigames/pass/pass-back.js`](#f-0591177489) |
-| <a id="u-d6748d1a43"></a>L5 | `./quality.js?v=20261230-86` | `detailOf` | [`public/_v024/minigames/pass/quality.js`](#f-de0470bd28) |
-| <a id="u-60155a4e3d"></a>L6 | `./pass-print.js?v=20261230-86` | `compilePictures, makeTarget, print` | [`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f) |
+| <a id="u-ac0ca009a2"></a>L4 | `./pass-back.js?v=20261230-87` | `labelArt, strapArt` | [`public/_v024/minigames/pass/pass-back.js`](#f-0591177489) |
+| <a id="u-5fccc53e1f"></a>L5 | `./quality.js?v=20261230-87` | `detailOf` | [`public/_v024/minigames/pass/quality.js`](#f-de0470bd28) |
+| <a id="u-35c1af755b"></a>L6 | `./pass-print.js?v=20261230-87` | `compilePictures, makeTarget, print` | [`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f) |
 
 **导出**：[`clamp`](#u-2875158e5b)、[`ease`](#u-85a8c5a263)、[`textureOf`](#u-8616110220)、[`add`](#u-1e6ddb2874)、[`pivot`](#u-a8b6c25510)、[`block`](#u-6ad0cc42bc)、[`makePass`](#u-08d5ee7495)、[`release`](#u-a8399f01ce)、[`newRenderer`](#u-42b2f5b480)、[`light`](#u-ee1599e172)、[`Stage`](#u-7ed1edeb8f)
 
@@ -4302,7 +4301,7 @@
 
 > 检视用的常驻画布：趁页面空闲开好并编译三种着色器，关掉检视也不收走，之后每次打开直接借用。导出 `warmPool` 和 `borrow`，由 `card-viewer.js` 和 `pass-inspect.js` 使用。
 
-- 类型 js · 84 行 · 3,175 字节 · blob `740c203842` · 解析：acorn (module) · 索引单元 20
+- 类型 js · 84 行 · 3,175 字节 · blob `5e7198d467` · 解析：acorn (module) · 索引单元 20
 - 被引用：[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)
 - 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)
 
@@ -4311,10 +4310,10 @@
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
 | <a id="u-db51d2507b"></a>L5 | `./vendor/three.module.min.js` | `THREE` | [`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94) |
-| <a id="u-cd85e89652"></a>L6 | `./box-art.js?v=20261230-86` | `surface` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-93df66e963"></a>L7 | `./pass-glow.js?v=20261230-86` | `makeGlow` | [`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954) |
-| <a id="u-7e3acea410"></a>L8 | `./pass-model.js?v=20261230-86` | `light, makePass, newRenderer` | [`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8) |
-| <a id="u-372bf1ee27"></a>L9 | `./pass-print.js?v=20261230-86` | `compilePictures` | [`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f) |
+| <a id="u-3728e108ed"></a>L6 | `./box-art.js?v=20261230-87` | `surface` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-ad19be5ce0"></a>L7 | `./pass-glow.js?v=20261230-87` | `makeGlow` | [`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954) |
+| <a id="u-533c86df0b"></a>L8 | `./pass-model.js?v=20261230-87` | `light, makePass, newRenderer` | [`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8) |
+| <a id="u-15158a8e6a"></a>L9 | `./pass-print.js?v=20261230-87` | `compilePictures` | [`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f) |
 
 **导出**：[`warmPool`](#u-2768a7571a)、[`borrow`](#u-7cfdb0ccf2)
 
@@ -4340,7 +4339,7 @@
 
 > 备卡的调度：把 `composeArt` 和 `composeFine` 交给后台线程 `pass-worker.js` 做，线程用不了就在页面里做。导出 `passArt`、`fineArt` 和 `openPress`。
 
-- 类型 js · 56 行 · 2,083 字节 · blob `67895190a8` · 解析：acorn (module) · 索引单元 11
+- 类型 js · 56 行 · 2,083 字节 · blob `71c837ef7a` · 解析：acorn (module) · 索引单元 11
 - 被引用：[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f)、[`public/_v024/minigames/pass/pass-still.js`](#f-4f54f8f418)、[`public/_v024/minigames/pass/pass-worker.js`](#f-0ad0eed93a)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`tools/shader-bench.html`](10-deploy-meta.md#f-d116798ec8)
 - 引用：[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-worker.js`](#f-0ad0eed93a)
 
@@ -4348,7 +4347,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-f0a9439e0b"></a>L2 | `./pass-art.js?v=20261230-86` | `composeArt, composeFine` | [`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41) |
+| <a id="u-829f44f0f1"></a>L2 | `./pass-art.js?v=20261230-87` | `composeArt, composeFine` | [`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41) |
 
 **导出**：[`openPress`](#u-11e0170e86)、[`passArt`](#u-7061a52927)、[`fineArt`](#u-c97dfeb6e6)
 
@@ -4369,7 +4368,7 @@
 
 > 通行证正反两面的印刷，分两遍画：画面（`pass-shader.js`）先由 `shoot` 画进一张可以降清晰度的贴图，再铺到卡面上，盖上边框线、字、星级和磨损，这一遍始终按屏幕的原生分辨率，所以字不管什么情况都清楚。`sharpenFace` 给正面换上 AI 放大的立绘。导出 `print`、`makeTarget`、`compilePictures`、`sharpenFace`，由 `pass-model.js` 和 `pass-inspect.js` 使用。
 
-- 类型 js · 245 行 · 11,898 字节 · blob `9555908dc0` · 解析：acorn (module) · 索引单元 22
+- 类型 js · 245 行 · 11,898 字节 · blob `e5db3b8de4` · 解析：acorn (module) · 索引单元 22
 - 被引用：[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-pool.js`](#f-80cebf9a70)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)
 - 引用：[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)、[`public/_v024/minigames/pass/pass-press.js`](#f-f263dd0d56)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)、[`public/_v024/minigames/pass/pass-wear.js`](#f-7304e87d6d)、[`public/_v024/minigames/pass/pass-worker.js`](#f-0ad0eed93a)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)
 
@@ -4378,11 +4377,11 @@
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
 | <a id="u-8c1304e6cb"></a>L6 | `./vendor/three.module.min.js` | `THREE` | [`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94) |
-| <a id="u-d189cf2293"></a>L7 | `./pass-art.js?v=20261230-86` | `isLens` | [`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41) |
-| <a id="u-5c73db86bc"></a>L8 | `./pass-effects.js?v=20261230-86` | `BASICS` | [`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4) |
-| <a id="u-d72b52a60a"></a>L9 | `./pass-letters.js?v=20261230-86` | `CARVE, WORDS` | [`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc) |
-| <a id="u-1b5b218eb6"></a>L10 | `./pass-shader.js?v=20261230-86` | `PICTURE_FRAGMENT, PRINT_VERTEX` | [`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7) |
-| <a id="u-6e14ba4162"></a>L11 | `./pass-wear.js?v=20261230-86` | `bakeWear` | [`public/_v024/minigames/pass/pass-wear.js`](#f-7304e87d6d) |
+| <a id="u-71132cb597"></a>L7 | `./pass-art.js?v=20261230-87` | `isLens` | [`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41) |
+| <a id="u-719383df3d"></a>L8 | `./pass-effects.js?v=20261230-87` | `BASICS` | [`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4) |
+| <a id="u-9206cde46a"></a>L9 | `./pass-letters.js?v=20261230-87` | `CARVE, WORDS` | [`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc) |
+| <a id="u-d2904b82a5"></a>L10 | `./pass-shader.js?v=20261230-87` | `PICTURE_FRAGMENT, PRINT_VERTEX` | [`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7) |
+| <a id="u-1fcfb4be92"></a>L11 | `./pass-wear.js?v=20261230-87` | `bakeWear` | [`public/_v024/minigames/pass/pass-wear.js`](#f-7304e87d6d) |
 
 **导出**：[`makeTarget`](#u-bef65f3a4b)、[`print`](#u-704414d78b)、[`sharpenFace`](#u-ff12328c0c)、[`compilePictures`](#u-bccd3187c5)
 
@@ -4409,7 +4408,7 @@
 
 > 卡面上那幅画的着色器：导出顶点着色器 `PRINT_VERTEX`（印刷那一遍也用）和片元着色器 `PICTURE_FRAGMENT`，后者拼入 `pass-effects.js` 的光效；分层错位、棱彩底色、光栅翻图和各款式的特效都在它的 `main` 里，字、星级、边框线和磨损不在这里。由 `pass-print.js` 使用。
 
-- 类型 js · 201 行 · 14,358 字节 · blob `40d87ef484` · 解析：acorn (module) · 索引单元 3
+- 类型 js · 201 行 · 14,358 字节 · blob `0829fd84d9` · 解析：acorn (module) · 索引单元 3
 - 被引用：[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4)、[`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f)
 - 引用：[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4)、[`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)
 
@@ -4417,7 +4416,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-969ce6ea83"></a>L2 | `./pass-effects.js?v=20261230-86` | `EFFECTS` | [`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4) |
+| <a id="u-06adcab424"></a>L2 | `./pass-effects.js?v=20261230-87` | `EFFECTS` | [`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4) |
 
 **导出**：[`PRINT_VERTEX`](#u-c458ed45f2)、[`PICTURE_FRAGMENT`](#u-7461d718c8)
 
@@ -4430,7 +4429,7 @@
 
 > 一张卡正对着的静止画面，和点开的 3D 卡同一套画法：`stillOf` 画一张，`sharpen` 把显示得比小图大的图换成按屏幕分辨率现画的。由 `reveal.js`、`showcase.js` 按需导入，`tools/make-thumbs.html` 也用它画列表小图。
 
-- 类型 js · 62 行 · 2,687 字节 · blob `7e6fd9654c` · 解析：acorn (module) · 索引单元 10
+- 类型 js · 62 行 · 2,687 字节 · blob `3abdefeec3` · 解析：acorn (module) · 索引单元 10
 - 被引用：[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)
 - 引用：[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-press.js`](#f-f263dd0d56)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)、[`tools/make-thumbs.mjs`](10-deploy-meta.md#f-b48060cc43)
 
@@ -4439,8 +4438,8 @@
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
 | <a id="u-53ff4572b8"></a>L3 | `./vendor/three.module.min.js` | `THREE` | [`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94) |
-| <a id="u-7de416a3fa"></a>L4 | `./pass-press.js?v=20261230-86` | `passArt` | [`public/_v024/minigames/pass/pass-press.js`](#f-f263dd0d56) |
-| <a id="u-e7d68910bc"></a>L5 | `./pass-model.js?v=20261230-86` | `makePass, release` | [`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8) |
+| <a id="u-20bfce444b"></a>L4 | `./pass-press.js?v=20261230-87` | `passArt` | [`public/_v024/minigames/pass/pass-press.js`](#f-f263dd0d56) |
+| <a id="u-1d39a966bc"></a>L5 | `./pass-model.js?v=20261230-87` | `makePass, release` | [`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8) |
 
 **导出**：[`THUMB_WIDTH`](#u-40ae6f3f16)、[`stillOf`](#u-69bb2a0b32)、[`sharpen`](#u-2eb44bb1a2)
 
@@ -4458,7 +4457,7 @@
 
 > 通行证星级、分档与磨损的纯数据和绘制，不依赖 three.js：官方星级的文字和颜色（`starsOf`、`colorOf`）、阶段（`stageOf`）、抽取分档的名称和序号、各档的款式名和取款式的 `finishOf`（取消了的款式在这里换掉）、区分红色与棱彩大隐藏的 `toneOf` 和 `tierClass`、棱彩渐变色 `PRISM_TINTS`、检视时通行证的位置（`ROOM`、`LOW`、`seatOf`）、磨损等级、固定种子和划痕图。由 `app.js`、`card-viewer.js`、`pass-model.js`、`reveal.js`、`showcase.js` 等使用。
 
-- 类型 js · 169 行 · 8,904 字节 · blob `507a19d27a` · 解析：acorn (module) · 索引单元 36
+- 类型 js · 169 行 · 8,904 字节 · blob `94b92e2a11` · 解析：acorn (module) · 索引单元 36
 - 被引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954)、[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)、[`public/_v024/minigames/pass/warehouse-list.js`](#f-41660e9e2e)、[`public/_v024/minigames/pass/warehouse.js`](#f-78ef9aa21a)
 - 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1)
 
@@ -4466,7 +4465,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-1f7dc75807"></a>L2 | `./sheet.js?v=20261230-86` | `sheet` | [`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1) |
+| <a id="u-7011a4ed15"></a>L2 | `./sheet.js?v=20261230-87` | `sheet` | [`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1) |
 
 **导出**：[`TIERS`](#u-e301a73612)、[`TIER_NAME`](#u-70e0283a9b)、[`PRISM_TINTS`](#u-b2a4788372)、[`toneOf`](#u-c794813f47)、[`starCount`](#u-d78427c472)、[`starsOf`](#u-2e13de2598)、[`tierClass`](#u-19c7ad1fe8)、[`colorOf`](#u-ccae5ee913)、[`stageOf`](#u-201b2b797a)、[`rankOf`](#u-7d2501a64b)、[`FINISHES`](#u-213332f7e4)、[`finishOf`](#u-d9779b911c)、[`ROOM`](#u-40eb847f20)、[`LOW`](#u-c3d07a3bdc)、[`seatOf`](#u-f602866d80)、[`WEAR_GRADES`](#u-2a97c57469)、[`wearGrade`](#u-417da3340b)、[`seedOf`](#u-c5d9a70313)、[`marksOf`](#u-9d645f2274)、[`flatMarks`](#u-7737df74f8)
 
@@ -4512,7 +4511,7 @@
 
 > 磨损的底子（磨边、掉漆、积灰的分布）：头一次画之前用显卡算好存成图，之后每帧直接取，不再逐像素反复算噪声。导出 `bakeWear`，由 `pass-print.js` 的 `print` 使用。
 
-- 类型 js · 39 行 · 1,734 字节 · blob `30755f1e4c` · 解析：acorn (module) · 索引单元 7
+- 类型 js · 39 行 · 1,734 字节 · blob `aa9c71cd03` · 解析：acorn (module) · 索引单元 7
 - 被引用：[`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4)、[`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f)
 - 引用：[`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)
 
@@ -4521,7 +4520,7 @@
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
 | <a id="u-1d229a0a9a"></a>L5 | `./vendor/three.module.min.js` | `THREE` | [`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94) |
-| <a id="u-80d585101c"></a>L6 | `./pass-effects.js?v=20261230-86` | `NOISE` | [`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4) |
+| <a id="u-ba823f6f39"></a>L6 | `./pass-effects.js?v=20261230-87` | `NOISE` | [`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4) |
 
 **导出**：[`bakeWear`](#u-0e87589012)
 
@@ -4537,7 +4536,7 @@
 
 > 后台线程：装好字体，用 `composeArt` 拆卡面、排字、画划痕，或用 `composeFine` 取 AI 放大的立绘，把结果换成像素数组交回页面，点开卡时界面不会卡住。由 `pass-press.js` 启动。
 
-- 类型 js · 53 行 · 2,708 字节 · blob `d318173726` · 解析：acorn (module) · 索引单元 11
+- 类型 js · 53 行 · 2,708 字节 · blob `d5c59b5a86` · 解析：acorn (module) · 索引单元 11
 - 被引用：[`public/_v024/minigames/pass/pass-press.js`](#f-f263dd0d56)、[`public/_v024/minigames/pass/pass-print.js`](#f-435d179a9f)、[`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1)
 - 引用：[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-press.js`](#f-f263dd0d56)、[`public/_v024/minigames/pass/theme.css`](05-frontend-css.md#f-d9d5bc57e5)
 
@@ -4545,7 +4544,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-a3ca973476"></a>L2 | `./pass-art.js?v=20261230-86` | `composeArt, composeFine` | [`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41) |
+| <a id="u-83f4d63597"></a>L2 | `./pass-art.js?v=20261230-87` | `composeArt, composeFine` | [`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41) |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -4564,7 +4563,7 @@
 
 > 把农庄和两个新玩法的网页用 iframe 嵌在主页里（ES module），导出 `createFrames`。农庄提前整个载好；新玩法只预取文件，点开时先放外框，两个共用一个位置，同时只留一个。和里面网页的对接口是 `window.arkFarmHost`、`window.arkPlayHost`。
 
-- 类型 js · 192 行 · 6,677 字节 · blob `6d0be90921` · 解析：acorn (module) · 索引单元 32
+- 类型 js · 192 行 · 6,677 字节 · blob `ba2f68e760` · 解析：acorn (module) · 索引单元 32
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/farm/js/app.js`](#f-265954f7fd)、[`public/_v024/minigames/pass/home-play.css`](05-frontend-css.md#f-ac2ecb6ca3)、[`public/_v024/minigames/pass/play/host.js`](#f-d538705158)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)
 - 引用：[`public/_v024/minigames/pass/motion.js`](#f-eb085def8e)
 
@@ -4572,7 +4571,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-8136c8631b"></a>L4 | `./motion.js?v=20261230-86` | `glide` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
+| <a id="u-25cdbf5479"></a>L4 | `./motion.js?v=20261230-87` | `glide` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
 
 **导出**：[`createFrames`](#u-2278f4dcc8)
 
@@ -4665,7 +4664,7 @@
 
 > 两个新玩法请求接口用的模块（ES module），导出 `api`、`requestId`、`setPlayer`。带上设备号和玩家编号，把断网、超时和服务器错误换成能看懂的话，登录过期交给主站。
 
-- 类型 js · 88 行 · 3,478 字节 · blob `0710c97a9a` · 解析：acorn (module) · 索引单元 19
+- 类型 js · 88 行 · 3,478 字节 · blob `0102e9b395` · 解析：acorn (module) · 索引单元 19
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 - 引用：[`public/_v024/minigames/pass/play/host.js`](#f-d538705158)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -4673,7 +4672,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-8eca18165e"></a>L2 | `./host.js?v=20261230-86` | `host` | [`public/_v024/minigames/pass/play/host.js`](#f-d538705158) |
+| <a id="u-a8aa5ebf52"></a>L2 | `./host.js?v=20261230-87` | `host` | [`public/_v024/minigames/pass/play/host.js`](#f-d538705158) |
 
 **导出**：[`requestId`](#u-ac6a674683)、[`setPlayer`](#u-ce00d2b9a5)、[`api`](#u-e4613cb4b5)
 
@@ -4702,7 +4701,7 @@
 
 > 两个新玩法共用的弹层、确认框和提示条（ES module），导出 `openSheet`、`closeSheets`、`ask`、`toast`、`esc`。手机上从底下升起，电脑上居中。
 
-- 类型 js · 141 行 · 5,223 字节 · blob `296d9331e5` · 解析：acorn (module) · 索引单元 24
+- 类型 js · 141 行 · 5,223 字节 · blob `f4d7624a6c` · 解析：acorn (module) · 索引单元 24
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 - 引用：[`public/_v024/minigames/pass/play/host.js`](#f-d538705158)、[`public/_v024/minigames/pass/play/icons.js`](#f-aaf546d4c2)
 
@@ -4710,8 +4709,8 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-ed0774ffb2"></a>L2 | `./host.js?v=20261230-86` | `onHide, pushBack` | [`public/_v024/minigames/pass/play/host.js`](#f-d538705158) |
-| <a id="u-b28f6d6af6"></a>L3 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/play/icons.js`](#f-aaf546d4c2) |
+| <a id="u-275b7525eb"></a>L2 | `./host.js?v=20261230-87` | `onHide, pushBack` | [`public/_v024/minigames/pass/play/host.js`](#f-d538705158) |
+| <a id="u-d0917ee6f7"></a>L3 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/play/icons.js`](#f-aaf546d4c2) |
 
 **导出**：[`esc`](#u-f042cad2f9)、[`openSheet`](#u-f0aedec5c5)、[`closeSheets`](#u-7c2e81f46d)、[`ask`](#u-6909336988)、[`toast`](#u-a8055d8350)
 
@@ -4744,7 +4743,7 @@
 
 > 两个新玩法共用外壳的入口（ES module），玩法页面只引用它。汇总导出接口、弹层、返回、音效等功能，另有余额、防连点和导航；加载后自动接好顶栏按钮、声音、明暗和主站。
 
-- 类型 js · 138 行 · 5,231 字节 · blob `422479f3e2` · 解析：acorn (module) · 索引单元 34
+- 类型 js · 138 行 · 5,231 字节 · blob `d99e70f3f7` · 解析：acorn (module) · 索引单元 34
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)、[`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea)、[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/deck.js`](#f-ce791b6bd6)、[`public/_v024/minigames/pass/duel/js/home.js`](#f-c0bf814b64)、[`public/_v024/minigames/pass/duel/js/lesson.js`](#f-98c0c5aa30)、[`public/_v024/minigames/pass/duel/js/manual.js`](#f-bcf8614c43)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/rank.js`](#f-4c0cbca9ca)、[`public/_v024/minigames/pass/duel/js/result.js`](#f-9e889e49ae)、[`public/_v024/minigames/pass/duel/js/table-motion.js`](#f-9bea383265)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/coach.js`](#f-30b7069384)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9)、[`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)、[`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56)、[`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)、[`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8)、[`public/_v024/minigames/pass/play/net.js`](#f-b4d7c39c26)、[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
 - 引用：[`public/_v024/minigames/pass/play/host.js`](#f-d538705158)、[`public/_v024/minigames/pass/play/icons.js`](#f-aaf546d4c2)、[`public/_v024/minigames/pass/play/net.js`](#f-b4d7c39c26)、[`public/_v024/minigames/pass/play/sheet.js`](#f-f0ff7ba4a0)、[`public/_v024/minigames/pass/play/sound.js`](#f-a0cf01c595)
 
@@ -4752,11 +4751,11 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-f63deb9b90"></a>L2 | `./host.js?v=20261230-86` | `back, backDepth, connect, host, isAwake, leave, onHide, onShow, pushBack` | [`public/_v024/minigames/pass/play/host.js`](#f-d538705158) |
-| <a id="u-533c5b3d6d"></a>L3 | `./icons.js?v=20261230-86` | `icon` | [`public/_v024/minigames/pass/play/icons.js`](#f-aaf546d4c2) |
-| <a id="u-9a9e73b034"></a>L4 | `./net.js?v=20261230-86` | `api, requestId, setPlayer` | [`public/_v024/minigames/pass/play/net.js`](#f-b4d7c39c26) |
-| <a id="u-d5cdaa1382"></a>L5 | `./sheet.js?v=20261230-86` | `ask, closeSheets, esc, openSheet, toast` | [`public/_v024/minigames/pass/play/sheet.js`](#f-f0ff7ba4a0) |
-| <a id="u-fb38b8632a"></a>L6 | `./sound.js?v=20261230-86` | `sound` | [`public/_v024/minigames/pass/play/sound.js`](#f-a0cf01c595) |
+| <a id="u-b318fddd9d"></a>L2 | `./host.js?v=20261230-87` | `back, backDepth, connect, host, isAwake, leave, onHide, onShow, pushBack` | [`public/_v024/minigames/pass/play/host.js`](#f-d538705158) |
+| <a id="u-30b67a8339"></a>L3 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/play/icons.js`](#f-aaf546d4c2) |
+| <a id="u-308389d976"></a>L4 | `./net.js?v=20261230-87` | `api, requestId, setPlayer` | [`public/_v024/minigames/pass/play/net.js`](#f-b4d7c39c26) |
+| <a id="u-7e902fc0e9"></a>L5 | `./sheet.js?v=20261230-87` | `ask, closeSheets, esc, openSheet, toast` | [`public/_v024/minigames/pass/play/sheet.js`](#f-f0ff7ba4a0) |
+| <a id="u-05015b6958"></a>L6 | `./sound.js?v=20261230-87` | `sound` | [`public/_v024/minigames/pass/play/sound.js`](#f-a0cf01c595) |
 
 **导出**：[`isStill`](#u-80e9b8f3e6)、[`money`](#u-b74f08f3cd)、[`rollNumber`](#u-b851db43ad)、[`setBalance`](#u-ed0fb42357)、[`getBalance`](#u-d2f61b451a)、[`run`](#u-2bce4433bc)、[`createTabs`](#u-ca95e995af)
 
@@ -4796,7 +4795,7 @@
 
 > 两个新玩法共用的界面音效（ES module），导出 `sound`：点按、落子、翻面、抽牌、命中、格挡、到账、获胜、失败。用 `foley-synth.js` 合成，开关两个玩法共用。
 
-- 类型 js · 68 行 · 2,250 字节 · blob `b8d1424ed6` · 解析：acorn (module) · 索引单元 6
+- 类型 js · 68 行 · 2,250 字节 · blob `1834fe4057` · 解析：acorn (module) · 索引单元 6
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 - 引用：[`public/_v024/minigames/pass/foley-synth.js`](#f-1dfce29d65)
 
@@ -4804,7 +4803,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-828f55641e"></a>L2 | `../foley-synth.js?v=20261230-86` | `createFoley` | [`public/_v024/minigames/pass/foley-synth.js`](#f-1dfce29d65) |
+| <a id="u-c4820e1a7d"></a>L2 | `../foley-synth.js?v=20261230-87` | `createFoley` | [`public/_v024/minigames/pass/foley-synth.js`](#f-1dfce29d65) |
 
 **导出**：[`sound`](#u-71ef281292)
 
@@ -4837,7 +4836,7 @@
 
 > 「编辑资料」弹窗：在本机把图片裁成 256 像素的正方形再上传，并修改昵称。导出 `openProfileEditor`，由 `app.js` 在「我的」页调用；头像显示用 `avatar.js`，样式在 `ui.css` 的 `.pf-*`。
 
-- 类型 js · 162 行 · 6,481 字节 · blob `1a52b4b7b2` · 解析：acorn (module) · 索引单元 23
+- 类型 js · 162 行 · 6,481 字节 · blob `a77b8a8961` · 解析：acorn (module) · 索引单元 23
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)
 - 引用：[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)
 
@@ -4845,7 +4844,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-d063956953"></a>L6 | `./avatar.js?v=20261230-86` | `avatarElement` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
+| <a id="u-c1221292ec"></a>L6 | `./avatar.js?v=20261230-87` | `avatarElement` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
 
 **导出**：[`openProfileEditor`](#u-1b1f7e4b0e)
 
@@ -4902,7 +4901,7 @@
 
 > 开盒演出：撕一次封条后自动播放，单抽亮出一张，连抽一张张翻开，翻完或点跳过后在卡墙摊开全部结果；3D 部分按需加载 `unbox.js`，不可用时用平面版。只做展示。导出 `playReveal`、`preloadReveal`，由 `app.js` 调用。
 
-- 类型 js · 441 行 · 17,323 字节 · blob `bb1ee03e7c` · 解析：acorn (module) · 索引单元 81
+- 类型 js · 441 行 · 17,323 字节 · blob `b4c74a6d3e` · 解析：acorn (module) · 索引单元 81
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8)、[`public/_v024/minigames/pass/motion.js`](#f-eb085def8e)、[`public/_v024/minigames/pass/pass-still.js`](#f-4f54f8f418)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)
 
@@ -4910,11 +4909,11 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-5694839dab"></a>L3 | `./box-art.js?v=20261230-86` | `raysUrl, wallPackUrls` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-b7cd17916e"></a>L4 | `./sheet.js?v=20261230-86` | `artFonts` | [`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1) |
-| <a id="u-56ddf4f11e"></a>L5 | `./motion.js?v=20261230-86` | `coverSystemBars` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
-| <a id="u-76e6b02054"></a>L6 | `./foley.js?v=20261230-86` | `foley` | [`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8) |
-| <a id="u-cbaee856df"></a>L7 | `./pass-traits.js?v=20261230-86` | `colorOf, rankOf, starCount, starsOf, tierClass` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+| <a id="u-1f73b5c7b5"></a>L3 | `./box-art.js?v=20261230-87` | `raysUrl, wallPackUrls` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-c7ae03da01"></a>L4 | `./sheet.js?v=20261230-87` | `artFonts` | [`public/_v024/minigames/pass/sheet.js`](#f-f813f699a1) |
+| <a id="u-2020d5b16d"></a>L5 | `./motion.js?v=20261230-87` | `coverSystemBars` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
+| <a id="u-60ce355717"></a>L6 | `./foley.js?v=20261230-87` | `foley` | [`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8) |
+| <a id="u-6717d683eb"></a>L7 | `./pass-traits.js?v=20261230-87` | `colorOf, rankOf, starCount, starsOf, tierClass` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
 
 **导出**：[`preloadReveal`](#u-a23015e296)、[`playReveal`](#u-f3922c2074)
 
@@ -4978,8 +4977,8 @@
 | <a id="u-30913913a5"></a>L317–322 | 函数 | ↳ `halt()` | 取消全部定时任务，收起放大的卡片。 | ← [`playWall`](#u-7f6429f527) [`finish`](#u-5e1366a5de) |
 | <a id="u-01521a98bb"></a>L328–338 | 函数 | ↳ `show(index, ms)` | 把一张卡的小图放大到中间；给了时长就自动收起，否则停留到再点一下，并用 `pass-still.js` 的 `sharpen` 换成按屏幕分辨率现画的，字才清楚。小图读不到时用备用图。 | → [`tierClass`](#u-19c7ad1fe8) [`captionOf`](#u-370c04d6a4) [`fallBack`](#u-2c8f983ae7)<br>← [`playWall`](#u-7f6429f527) [`openAll`](#u-4ac697770d) |
 | <a id="u-13619a7a6a"></a>L336 | 回调 | 　↳ `setTimeout(fn) callback()` | （内联小回调） |  |
-| <a id="u-d6170de876"></a>L337 | 回调 | 　↳ `import('./pass-still.js?v=20261230-86').then(fn) callback #0({ sharpen })` | （内联小回调） |  |
-| <a id="u-091aaab601"></a>L337 | 回调 | 　↳ `import('./pass-still.js?v=20261230-86').then(fn) callback #1()` | （内联小回调） |  |
+| <a id="u-489ca5b988"></a>L337 | 回调 | 　↳ `import('./pass-still.js?v=20261230-87').then(fn) callback #0({ sharpen })` | （内联小回调） |  |
+| <a id="u-cd0e861581"></a>L337 | 回调 | 　↳ `import('./pass-still.js?v=20261230-87').then(fn) callback #1()` | （内联小回调） |  |
 | <a id="u-5c300efba1"></a>L340–346 | 函数 | ↳ `open(index)` | 把一个盒子标记为拆开，这时才加上 `tierClass` 的类名并更新读屏文字；已经拆开的返回 `false`。 | → [`tierClass`](#u-19c7ad1fe8) [`starCount`](#u-d78427c472)<br>← [`finish`](#u-5e1366a5de) [`openAll`](#u-4ac697770d) |
 | <a id="u-5e1366a5de"></a>L348–356 | 函数 | ↳ `finish()` | 结束盒墙动画：取消剩余任务，拆开全部盒子，进入 `done` 阶段并显示总盒数和新点亮数量；主按钮变成「查看结果」，跳过按钮变成「关闭」。 | → [`halt`](#u-30913913a5) [`open`](#u-5c300efba1) [`ui.tally`](#u-f051e928db) [`ui.phase`](#u-86632db376)<br>← [`playWall`](#u-7f6429f527) |
 | <a id="u-2fb76b3c17"></a>L350 | 回调 | 　↳ `boxes.forEach(fn) callback(_, index)` | （内联小回调） |  |
@@ -5001,7 +5000,7 @@
 
 > 分享通行证：把当前这张画成 1800×2700 的图片，再走系统分享、保存或复制文字。只由 `card-viewer.js` 使用。
 
-- 类型 js · 112 行 · 5,114 字节 · blob `f8d8f0c802` · 解析：acorn (module) · 索引单元 17
+- 类型 js · 112 行 · 5,114 字节 · blob `530b7e18bb` · 解析：acorn (module) · 索引单元 17
 - 被引用：[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)
 - 引用：[`public/_v024/minigames/pass/copy.js`](#f-38d015bce4)
 
@@ -5009,7 +5008,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-c7cd52fcb5"></a>L3 | `./copy.js?v=20261230-86` | `copyText` | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) |
+| <a id="u-7ade6652f4"></a>L3 | `./copy.js?v=20261230-87` | `copyText` | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) |
 
 **导出**：[`openShare`](#u-39432ea512)
 
@@ -5055,7 +5054,7 @@
 
 > 展示页入口脚本：按地址参数 `u` 请求 `./api/public_showcase/<u>`，渲染展示卡片，支持复制链接，并调用 `card-viewer.js` 的 `openCardViewer` 打开 3D 检视（渲染后自动弹一次），关掉后用 `pass-still.js` 把大图换清楚；无导出。
 
-- 类型 js · 107 行 · 4,425 字节 · blob `e4fc3a3e58` · 解析：acorn (module) · 带 BOM · 索引单元 19
+- 类型 js · 107 行 · 4,425 字节 · blob `afb4e04e88` · 解析：acorn (module) · 带 BOM · 索引单元 19
 - 被引用：[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/copy.js`](#f-38d015bce4)、[`public/_v024/minigames/pass/pass-still.js`](#f-4f54f8f418)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)
 
@@ -5063,10 +5062,10 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-1e7ba8a018"></a>L1 | `./card-viewer.js?v=20261230-86` | `openCardViewer, passSeed, warmViewer` | [`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72) |
-| <a id="u-0846db2358"></a>L2 | `./pass-traits.js?v=20261230-86` | `FINISHES, colorOf, finishOf, stageOf, starsOf, toneOf, wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
-| <a id="u-e9793130d9"></a>L3 | `./avatar.js?v=20261230-86` | `avatarHtml` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
-| <a id="u-39d7cfaddb"></a>L4 | `./copy.js?v=20261230-86` | `copyText` | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) |
+| <a id="u-27936f570c"></a>L1 | `./card-viewer.js?v=20261230-87` | `openCardViewer, passSeed, warmViewer` | [`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72) |
+| <a id="u-ccc547d944"></a>L2 | `./pass-traits.js?v=20261230-87` | `FINISHES, colorOf, finishOf, stageOf, starsOf, toneOf, wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+| <a id="u-d49ea3bfa9"></a>L3 | `./avatar.js?v=20261230-87` | `avatarHtml` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
+| <a id="u-d1e881d53d"></a>L4 | `./copy.js?v=20261230-87` | `copyText` | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -5080,8 +5079,8 @@
 | <a id="u-d021661706"></a>L50 | 回调 | ↳ `response.json().catch(fn) callback()` | （内联小回调） |  |
 | <a id="u-d77291b3ea"></a>L80–96 | 函数 | ↳ `view()` | `load` 里的小函数：打开检视器；关掉之后用 `sharpen` 把页面上的大图换成按屏幕分辨率现画的，只换一次。 | → [`openShowcase`](#u-83635c53b2)<br>← [`load`](#u-3649b6879f) |
 | <a id="u-bf8dbb98d4"></a>L80–96 | 回调 | 　↳ `openShowcase(data) callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-39f36afaff"></a>L81–95 | 回调 | 　　↳ `import('./pass-still.js?v=20261230-86').then(fn) callback #0({ sharpen })` | 模块加载好以后，用 `sharpen` 把页面上的大图换成按屏幕分辨率现画的。 |  |
-| <a id="u-4a80df9226"></a>L95 | 回调 | 　　↳ `import('./pass-still.js?v=20261230-86').then(fn) callback #1()` | （内联小回调） |  |
+| <a id="u-22752cea50"></a>L81–95 | 回调 | 　　↳ `import('./pass-still.js?v=20261230-87').then(fn) callback #0({ sharpen })` | 点开查看 3D 又关掉以后才执行：用 `sharpen` 按屏幕分辨率现画这张通行证，换掉页面上那张展示图，字才清楚。 |  |
+| <a id="u-962898e3fd"></a>L95 | 回调 | 　　↳ `import('./pass-still.js?v=20261230-87').then(fn) callback #1()` | （内联小回调） |  |
 | <a id="u-c1ea9d9336"></a>L99–102 | 回调 | ↳ `async content.querySelector('#showcaseCopyLink').addEventListener…()` | 「复制链接」按钮的点击回调：用 `copyText` 复制当前页地址，再把按钮文字改成 `已复制链接` 或 `复制失败`，之后不会恢复原文案。 |  |
 | <a id="u-187f56c348"></a>L106 | 语句 | `warmViewer()` | 页面一打开就提前备好看卡要用的模型代码和后台线程，和取展示数据同时进行。 | → [`warmViewer`](#u-9806a33e74) |
 | <a id="u-69422a33dd"></a>L107 | 语句 | `load()` | 模块顶层的启动语句：脚本加载后立即调用一次 `load()`（未 `await`、未挂 `catch`），触发展示数据的拉取与渲染。由于 `showcase.html` 以 `type="module"` 引入，执行时 `#showcaseContent` 已在 DOM 中。 | → [`load`](#u-3649b6879f) |
@@ -5111,7 +5110,7 @@
 
 > 3D 盒子：单盒撕易撕条、自动开盖出卡，整盒撕开后逐张发卡翻面，以及抽卡页的待机盒子（`Showcase`）；舞台基类和通行证模型来自 `pass-model.js`，贴图由 `pass-press.js` 备好，背景光来自 `pass-glow.js`。导出 `createUnbox`（`reveal.js` 按需导入）和 `createShowcase`（`draw-stage.js` 按需导入）。
 
-- 类型 js · 773 行 · 31,212 字节 · blob `f2b7227d99` · 解析：acorn (module) · 索引单元 83
+- 类型 js · 773 行 · 31,212 字节 · blob `5c826b907e` · 解析：acorn (module) · 索引单元 83
 - 被引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8)、[`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-press.js`](#f-f263dd0d56)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)
 
@@ -5120,11 +5119,11 @@
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
 | <a id="u-04acc3d34e"></a>L3 | `./vendor/three.module.min.js` | `THREE` | [`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94) |
-| <a id="u-23790f444d"></a>L4 | `./box-art.js?v=20261230-86` | `CASE, PACK, TEAR, caseFront, caseInside, caseSide, caseTop, coatOf, innerFlap, packFront, packRear, packSide, packTop, toothAt` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-9f4b587200"></a>L5 | `./pass-model.js?v=20261230-86` | `Stage, add, block, clamp, ease, makePass, pivot, release, textureOf` | [`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8) |
-| <a id="u-78b24c5625"></a>L6 | `./pass-press.js?v=20261230-86` | `passArt` | [`public/_v024/minigames/pass/pass-press.js`](#f-f263dd0d56) |
-| <a id="u-239067fe04"></a>L7 | `./pass-glow.js?v=20261230-86` | `makeGlow` | [`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954) |
-| <a id="u-c4a9cb94ef"></a>L8 | `./foley.js?v=20261230-86` | `foley` | [`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8) |
+| <a id="u-c104e96dcc"></a>L4 | `./box-art.js?v=20261230-87` | `CASE, PACK, TEAR, caseFront, caseInside, caseSide, caseTop, coatOf, innerFlap, packFront, packRear, packSide, packTop, toothAt` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-c0d06b0057"></a>L5 | `./pass-model.js?v=20261230-87` | `Stage, add, block, clamp, ease, makePass, pivot, release, textureOf` | [`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8) |
+| <a id="u-9ec450b42a"></a>L6 | `./pass-press.js?v=20261230-87` | `passArt` | [`public/_v024/minigames/pass/pass-press.js`](#f-f263dd0d56) |
+| <a id="u-4cd72b050e"></a>L7 | `./pass-glow.js?v=20261230-87` | `makeGlow` | [`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954) |
+| <a id="u-ce6a127247"></a>L8 | `./foley.js?v=20261230-87` | `foley` | [`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8) |
 
 **导出**：[`createUnbox`](#u-4b23db5451)、[`createShowcase`](#u-201b66deed)
 
@@ -5212,7 +5211,7 @@
 
 > 在线更新脚本（ES module），由 `app.js` 导入 `createUpdater`。负责安卓安装包的下载入口与新版提示、旧页面的刷新提示，以及和安卓外壳（`window.ArkApp`、`window.arkUpdate`）的配合。真正的下载安装由外壳的 `Updater` 完成。
 
-- 类型 js · 172 行 · 7,208 字节 · blob `fcc68fa67d` · 解析：acorn (module) · 索引单元 25
+- 类型 js · 172 行 · 7,208 字节 · blob `578d2c77c4` · 解析：acorn (module) · 索引单元 25
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/update.css`](05-frontend-css.md#f-05ce4d0741)
 - 引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/intro-scene.js`](#f-56d0e63707)、[`public/_v024/minigames/pass/update.css`](05-frontend-css.md#f-05ce4d0741)
 
@@ -5220,7 +5219,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-cee653f59f"></a>L2 | `./intro-scene.js?v=20261230-86` | `CAST, artOf` | [`public/_v024/minigames/pass/intro-scene.js`](#f-56d0e63707) |
+| <a id="u-93cb9d51b7"></a>L2 | `./intro-scene.js?v=20261230-87` | `CAST, artOf` | [`public/_v024/minigames/pass/intro-scene.js`](#f-56d0e63707) |
 
 **导出**：[`createUpdater`](#u-d17dc376a8)
 
@@ -5255,7 +5254,7 @@
 
 > 仓库的纯计算部分：分类、筛选、归组、排序、哪些重复卡可以回收和总价，不碰页面；由 `warehouse.js` 使用，`test/recycle.test.mjs` 直接测试。
 
-- 类型 js · 88 行 · 4,326 字节 · blob `92d839b7e6` · 解析：acorn (module) · 索引单元 37
+- 类型 js · 88 行 · 4,326 字节 · blob `2b0cdd496c` · 解析：acorn (module) · 索引单元 37
 - 被引用：[`public/_v024/minigames/pass/warehouse.js`](#f-78ef9aa21a)、[`test/recycle.test.mjs`](10-deploy-meta.md#f-b949e3efa4)
 - 引用：[`app/recycle.js`](02-backend.md#f-1979374fe1)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)
 
@@ -5263,7 +5262,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-415577d16c"></a>L2 | `./pass-traits.js?v=20261230-86` | `starCount` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+| <a id="u-09123c3615"></a>L2 | `./pass-traits.js?v=20261230-87` | `starCount` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
 
 **导出**：[`GROUPS`](#u-d1438fe00f)、[`SORTS`](#u-cc34ffd385)、[`DEFAULTS`](#u-31e3749953)、[`groupOf`](#u-d1c0fd1ddc)、[`readShelf`](#u-6d446a8b87)、[`filterShelf`](#u-e887e239c6)、[`countGroups`](#u-31ecdcf842)、[`stackShelf`](#u-f7284f74c9)、[`sortStacks`](#u-1e25261bcb)、[`spareOf`](#u-3a3ee701f2)、[`priceOf`](#u-c80c4afeff)
 
@@ -5310,7 +5309,7 @@
 
 > 仓库界面：按星级分类、筛选、排序，同款叠成一摞，一键回收重复的、只留磨损最低的；卡再多也只画屏幕附近的几行。导出 `createWarehouse`，由 `app.js` 的 `boot()` 创建；计算在 `warehouse-list.js`，样式在 `warehouse.css`。
 
-- 类型 js · 202 行 · 10,298 字节 · blob `33e38b02d5` · 解析：acorn (module) · 索引单元 47
+- 类型 js · 202 行 · 10,298 字节 · blob `14a9ca207d` · 解析：acorn (module) · 索引单元 47
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)
 - 引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/tile-window.js`](#f-ec87152afd)、[`public/_v024/minigames/pass/warehouse-list.js`](#f-41660e9e2e)
 
@@ -5318,9 +5317,9 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-f9ad255ec2"></a>L2 | `./warehouse-list.js?v=20261230-86` | `DEFAULTS, GROUPS, SORTS, countGroups, filterShelf, priceOf, readShelf, sortStacks, spareOf, stackShelf` | [`public/_v024/minigames/pass/warehouse-list.js`](#f-41660e9e2e) |
-| <a id="u-c46a027263"></a>L3 | `./pass-traits.js?v=20261230-86` | `wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
-| <a id="u-e8cc87904d"></a>L4 | `./tile-window.js?v=20261230-86` | `createTileWindow` | [`public/_v024/minigames/pass/tile-window.js`](#f-ec87152afd) |
+| <a id="u-a7e86942f1"></a>L2 | `./warehouse-list.js?v=20261230-87` | `DEFAULTS, GROUPS, SORTS, countGroups, filterShelf, priceOf, readShelf, sortStacks, spareOf, stackShelf` | [`public/_v024/minigames/pass/warehouse-list.js`](#f-41660e9e2e) |
+| <a id="u-112bab3d05"></a>L3 | `./pass-traits.js?v=20261230-87` | `wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+| <a id="u-0e1c83e1b2"></a>L4 | `./tile-window.js?v=20261230-87` | `createTileWindow` | [`public/_v024/minigames/pass/tile-window.js`](#f-ec87152afd) |
 
 **导出**：[`createWarehouse`](#u-d0f3d452c5)
 

@@ -1,7 +1,7 @@
 // 入场：载入画面（剪影随进度灌满）→ 标题画面，停在这里等人点 → 没登录的滑出账号面板，登录过的化开进主页。
 // 登录、注册、游客的逻辑仍在 app.js，这里只负责画面。载入画面写在 index.html 里，其余内容在引用这个模块时放好，app.js 随后才去取里面的元素。
-import { CAST, artOf, createIntroScene } from './intro-scene.js?v=20261230-86';
-import { BIG, SMALL } from './intro-title.js?v=20261230-86';
+import { CAST, artOf, createIntroScene } from './intro-scene.js?v=20261230-87';
+import { BIG, SMALL } from './intro-title.js?v=20261230-87';
 
 const $ = (selector) => document.querySelector(selector);
 const quiet = window.matchMedia('(prefers-reduced-motion: reduce)');
