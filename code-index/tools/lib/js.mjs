@@ -2,6 +2,7 @@
 // 规则见 code-index/README.md「索引粒度」一节。
 import * as acorn from 'acorn';
 import { UnitSink, clip } from './common.mjs';
+import { findServerNames } from './server-names.mjs';
 
 const FN = new Set(['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression']);
 const HTTP_VERBS = new Set(['get', 'post', 'put', 'patch', 'delete', 'head', 'options', 'all']);
@@ -58,16 +59,7 @@ export function extractJs(file, text, { lineOffset = 0 } = {}) {
   const literalCalls = [];
   if (!ast) return { units: [], refs, strings, literalCalls, comments: [], mode, error };
 
-  // 由 Fastify()/express() 创建的模块级实例名，路由与服务端钩子只认这些对象。
-  const serverNames = new Set();
-  for (const node of ast.body) {
-    const decl = node.type === 'VariableDeclaration' ? node : (node.type === 'ExportNamedDeclaration' && node.declaration && node.declaration.type === 'VariableDeclaration' ? node.declaration : null);
-    if (!decl) continue;
-    for (const d of decl.declarations) {
-      const init = d.init && d.init.type === 'AwaitExpression' ? d.init.argument : d.init;
-      if (init && init.type === 'CallExpression' && init.callee.type === 'Identifier' && /^(fastify|express)$/i.test(init.callee.name) && d.id.type === 'Identifier') serverNames.add(d.id.name);
-    }
-  }
+  const serverNames = findServerNames(ast);
   // 「数据型 JS」：整个文件只有一条巨大的赋值语句（如 window.CARDS = [...]），不逐个采集其中的字符串。
   const bigData = ast.body.length === 1 && text.length > 50000 ? ast.body[0] : null;
   let dataLiteral = null;

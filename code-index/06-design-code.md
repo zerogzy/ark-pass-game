@@ -8,6 +8,8 @@
 
 | 文件 | 行数 | 单元 | 小结 |
 |---|---|---|---|
+| [`design/bust/align.py`](#f-4353120e3e) | 100 | 25 | 对位工具：把官方小队卡的半身像对到我们的立绘上，再在半身像里找脸，给 `make-bust.py` 定裁切框用，一般不单独运行。 |
+| [`design/bust/make-bust.py`](#f-a962737481) | 170 | 34 | 给全体干员生成 384×512 的半身像，存到 `media/bust/`，对弈棋子和远征手牌都用它。先用 `align.py` 对位，再按脸的位置和大小统一构图，从高清立绘直接… |
 | [`design/card3d-all/build-cards.mjs`](#f-9302ab176e) | 22 | 15 | v6.1 全卡面导出流水线的第一步（一次性 Node ESM 脚本，顶层 await）。从运行中的通行证服务端 `${ARK_PASS_API_BASE}/api/catalog… |
 | [`design/card3d-all/crop-print-sheets.py`](#f-464fe36cd2) | 22 | 9 | Python（Pillow）后处理脚本：把 `render-print-sheets.mjs` 截出的整期长图 `sheets/issue-NN.png` 按同名 `issue-… |
 | [`design/card3d-all/download-print-art.mjs`](#f-c276006639) | 32 | 23 | 把 `cards-resolved-print.json` 里引用的远程立绘批量下载到本地 `art-print/` 的一次性脚本：按 `art` URL 去重后用 32 个并发… |
@@ -42,8 +44,90 @@
 | [`design/icon/make-face.py`](#f-cf0edae3f3) | 65 | 17 | 做图标用的人像：从德克萨斯的精二立绘裁出头和肩膀，放大 4 倍再抠掉背景，写成 `texas.webp`。只在换人像时手动运行，需要另下两个 ONNX 模型。 |
 | [`design/icon/make-icon.mjs`](#f-2cafe55db3) | 107 | 28 | 图标的唯一定义：德克萨斯的面部特写，浅底加琥珀色斜带，带黑边的大字直接压在人物身上。运行一次就重新生成网页的 `favicon.png`、`face.webp`、三张 PNG 图… |
 | [`design/icon/make-title.py`](#f-228b098c1a) | 45 | 13 | 把入场画面的大标题转成矢量轮廓，写进 `intro-title.js`；需要 fonttools 和思源黑体的可变字体。 |
+| [`design/play/make-posters.py`](#f-bdd6eae0b6) | 22 | 8 | 从 `media/card-hd` 的精一立绘裁出两个玩法的首页入口图和轮播图，存到 `media/play/`。换人或改构图时改 `POSTERS` 再运行。 |
 
 ## 逐文件索引
+
+### `design/bust/align.py` <a id="f-4353120e3e"></a>
+
+> 对位工具：把官方小队卡的半身像对到我们的立绘上，再在半身像里找脸，给 `make-bust.py` 定裁切框用，一般不单独运行。
+
+- 类型 python · 100 行 · 4,659 字节 · blob `dec3f25f7e` · 解析：python ast · 索引单元 25
+- 被引用：[`design/bust/make-bust.py`](#f-a962737481)
+- 引用：[`design/bust/make-bust.py`](#f-a962737481)、[`design/card3d-all/make-figure.py`](#f-c82105049c)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-b410224393"></a>L1–5 | 语句 | `"""把官方半身像对到我们的立绘上，再在半身像里找脸。make-bust.py 用它定裁切框，一般不用单独跑。 官方小队卡的半身像（180×` | 文件说明：为什么用官方半身像定裁切框，以及两套坐标各按什么算。 |  |
+| <a id="u-d60270edca"></a>L6 | import | `import os` | （仅为副作用导入） |  |
+| <a id="u-5c9dbd244d"></a>L7 | import | `import urllib.parse` | （仅为副作用导入） |  |
+| <a id="u-9186f451fe"></a>L8 | import | `import urllib.request` | （仅为副作用导入） |  |
+| <a id="u-97023e3b71"></a>L9 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-ae32cc7b01"></a>L11 | import | `import cv2` | （仅为副作用导入） |  |
+| <a id="u-f899737fde"></a>L12 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-b85251415c"></a>L13 | import | `from PIL import Image` | （仅为副作用导入） |  |
+| <a id="u-fb00e2a055"></a>L15 | 赋值 | `ART` | 精一、精二立绘的目录 `media/card-art`，要在仓库根目录运行。 |  |
+| <a id="u-d2a4988ddb"></a>L16 | 赋值 | `SOURCE` | 下载的官方半身像放在 `.tools/bust-portrait`，不进仓库。 |  |
+| <a id="u-14a950f243"></a>L17 | 赋值 | `CASCADE` | 找动漫脸用的分类器文件，下载后放在 `.tools/`。 |  |
+| <a id="u-428b6fb45c"></a>L19 | 赋值 | `HOST` | 官方半身像的下载网址，连不上时用环境变量 `ARK_PORTRAIT_HOST` 换成镜像。 |  |
+| <a id="u-efab4fc434"></a>L20 | 赋值 | `SKIN` | 官方全身原图的下载网址，由 `HOST` 换掉末尾的目录名得到。 |  |
+| <a id="u-566a200535"></a>L21 | 赋值 | `CASCADE_URL` | 动漫脸分类器的下载网址。 |  |
+| <a id="u-f633d4d853"></a>L22 | 赋值 | `WIDE` | 立绘坐标统一按宽 700 算。 |  |
+| <a id="u-535f4bc0fd"></a>L23 | 赋值 | `LOOK` | 对位时立绘缩小到的比例，和半身像差不多大时特征最容易对上。 |  |
+| <a id="u-eeca11c417"></a>L24 | 赋值 | `HEART` | 半身像里脸通常在的位置，算平移时以它为准。 |  |
+| <a id="u-de9da4210a"></a>L25 | 赋值 | `GROUND` | 灰度化之前垫在透明处的深蓝底色。 |  |
+| <a id="u-760b9ca9ff"></a>L28–36 | 函数 | `download` | 下载一个文件到指定位置，已有的跳过；先写临时文件再改名，断在半路不会留下坏文件。 | ← [`fetch`](#u-cd213d80ad) [`whole`](#u-a0b6e985b9) |
+| <a id="u-cd213d80ad"></a>L39–42 | 函数 | `fetch` | 下载一张官方半身像，网址可以用环境变量换成镜像。 | → [`download`](#u-760b9ca9ff) |
+| <a id="u-a0b6e985b9"></a>L45–49 | 函数 | `whole` | 下载并打开官方的全身原图，用来补立绘画布以外的部分。 | → [`download`](#u-760b9ca9ff) |
+| <a id="u-366fbc2d05"></a>L52–56 | 函数 | `gray` | 把带透明的图垫上底色后转成灰度图。 | ← [`place`](#u-492244bf11) [`find_face`](#u-6b97c662d1) |
+| <a id="u-492244bf11"></a>L59–80 | 函数 | `place` | 用 SIFT 特征匹配算出半身像在立绘上的缩放和平移，匹配太少或对不上时返回 `None`。 | → [`gray`](#u-366fbc2d05)<br>← [`locate`](#u-c292f79f69) |
+| <a id="u-6b97c662d1"></a>L83–91 | 函数 | `find_face` | 用分类器在半身像里找脸，返回中心和宽度；只认上半截靠中间的，找不到返回 `None`。 | → [`gray`](#u-366fbc2d05)<br>← [`locate`](#u-c292f79f69) |
+| <a id="u-c292f79f69"></a>L94–100 | 函数 | `locate` | 对一张半身像做完对位和找脸，返回记进 `spots.json` 的内容。 | → [`find_face`](#u-6b97c662d1) [`place`](#u-492244bf11) |
+
+### `design/bust/make-bust.py` <a id="f-a962737481"></a>
+
+> 给全体干员生成 384×512 的半身像，存到 `media/bust/`，对弈棋子和远征手牌都用它。先用 `align.py` 对位，再按脸的位置和大小统一构图，从高清立绘直接裁；对位结果记在 `spots.json`，手动修正写在 `fixes.json`。
+
+- 类型 python · 170 行 · 8,155 字节 · blob `576e823821` · 解析：python ast · 索引单元 34
+- 被引用：[`design/bust/align.py`](#f-4353120e3e)
+- 引用：[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`design/bust/align.py`](#f-4353120e3e)、[`design/bust/fixes.json`](07-design-data.md#f-67c89ccf13)、[`design/bust/requirements.txt`](07-design-data.md#f-4eebe9715b)、[`design/bust/spots.json`](07-design-data.md#f-93ba20fbbc)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-ee5c840463"></a>L1–13 | 语句 | `"""给全体干员做半身像，写到 media/bust/<干员id>_<阶段>.webp，384×512。对弈的棋子和远征的手牌都用它。 精一` | 文件说明：半身像的用途、运行方法，以及 `spots.json`、`fixes.json` 各字段的含义。 |  |
+| <a id="u-146b8a3a25"></a>L14 | import | `import argparse` | （仅为副作用导入） |  |
+| <a id="u-1121c1edd7"></a>L15 | import | `import io` | （仅为副作用导入） |  |
+| <a id="u-a4edbea6af"></a>L16 | import | `import json` | （仅为副作用导入） |  |
+| <a id="u-472e788d5d"></a>L17 | import | `from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor` | （仅为副作用导入） |  |
+| <a id="u-2657cb740a"></a>L18 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-e2de696102"></a>L20 | import | `from PIL import Image, ImageDraw, ImageFilter, ImageFont` | （仅为副作用导入） |  |
+| <a id="u-9f17aa17fa"></a>L22 | import | `from align import CASCADE, CASCADE_URL, WIDE, download, fetch, locate,` | （仅为副作用导入） |  |
+| <a id="u-8a50976ebb"></a>L24 | 赋值 | `HERE` | 脚本所在目录，对位结果和修正文件都放这里。 |  |
+| <a id="u-8799d54a19"></a>L25 | 赋值 | `MEDIA` | 素材根目录 `public/_v024/minigames/pass/media`，要在仓库根目录运行。 |  |
+| <a id="u-5df92ea635"></a>L26 | 赋值 | `SPOTS` | 记录对位结果的 `spots.json`。 |  |
+| <a id="u-aead343fe1"></a>L27 | 赋值 | `GROUND` | 精二垫底用的成品卡深蓝底图。 |  |
+| <a id="u-3edbb50981"></a>L28 | 赋值 | `FIXES` | 手动修正文件 `fixes.json`。 |  |
+| <a id="u-0d4a594ac6"></a>L29 | 赋值 | `SIZE` | 成品半身像的像素尺寸 384×512。 |  |
+| <a id="u-00c1e60ea7"></a>L30 | 赋值 | `RATIO` | 成品的高宽比。 |  |
+| <a id="u-2e3ad1496b"></a>L31 | 赋值 | `FACE` | 脸占画面宽的比例，用来定裁切框多宽。 |  |
+| <a id="u-3d4d9503ca"></a>L32 | 赋值 | `SPAN` | 裁切框最窄和最宽的限制，脸认得偏大偏小时兜住。 |  |
+| <a id="u-53637294c4"></a>L33 | 赋值 | `EYE` | 脸的中心落在画面高的什么位置。 |  |
+| <a id="u-b244bbfbf3"></a>L34 | 赋值 | `CROWN` | 裁切框上沿的下限，免得切掉耳朵和角。 |  |
+| <a id="u-71cc4e9e4a"></a>L35 | 赋值 | `USUAL_FACE` | 找不到脸时用的位置和宽度，取全体的中位数。 |  |
+| <a id="u-6017818659"></a>L36 | 赋值 | `QUALITY` | WebP 质量从高往低试的几档。 |  |
+| <a id="u-067c5b4343"></a>L37 | 赋值 | `HEAVY` | 单张半身像的体积上限 45KB。 |  |
+| <a id="u-2ab9113d41"></a>L38 | 赋值 | `WORKERS` | 并行裁图的进程数。 |  |
+| <a id="u-9bc2eb9cc4"></a>L39 | 赋值 | `PAGE` | 总览图每页放多少张。 |  |
+| <a id="u-f2515eaa66"></a>L42–46 | 函数 | `roster` | 从 `data/catalog.json` 列出要做的全部半身像和干员名字，每个阶段一张。 | ← [`main`](#u-b08435d792) |
+| <a id="u-bd7d3f42fe"></a>L49–51 | 函数 | `read` | 读 JSON 文件，不存在时当成空的。 | ← [`main`](#u-b08435d792) |
+| <a id="u-60bd7e4ef0"></a>L54–65 | 函数 | `survey` | 把没有记录的半身像下载、对位，结果写回 `spots.json`，已有记录的跳过。 | ← [`main`](#u-b08435d792) |
+| <a id="u-cc176441df"></a>L68–85 | 函数 | `frame` | 算出一张图在立绘上的裁切框：手动给的优先，否则按脸的位置和大小算；精二不伸到画外，对不上时返回 `None`。 | ← [`main`](#u-b08435d792) |
+| <a id="u-b0fa75fbfb"></a>L88–92 | 函数 | `ground` | 做精二的深蓝底：取成品卡底图上面一截缩好再模糊掉纹理。 | ← [`cut`](#u-18fa40f16e) |
+| <a id="u-64bcd440b9"></a>L95–107 | 函数 | `extend` | 把官方全身原图垫在裁好的半身像下面，补出立绘画布以外的那一截。 | ← [`cut`](#u-18fa40f16e) |
+| <a id="u-18fa40f16e"></a>L110–130 | 函数 | `cut` | 按裁切框从高清立绘裁一张，需要时补上画外部分、精二垫底，再从高到低试质量压到体积上限以内存成 WebP。 | → [`extend`](#u-64bcd440b9) [`ground`](#u-b0fa75fbfb) |
+| <a id="u-4c3fbb8495"></a>L133–143 | 函数 | `sheet` | 把一页成品拼成带名字的总览图，给人检查用。 |  |
+| <a id="u-b08435d792"></a>L146–166 | 函数 | `main` | 命令行入口：不给名字只补缺的，给了就重做那几张；对位、裁图后报告对不上的，加 `--sheet` 时另出总览图。 | → [`frame`](#u-cc176441df) [`read`](#u-bd7d3f42fe) [`roster`](#u-f2515eaa66) [`survey`](#u-60bd7e4ef0)<br>← [`if __name__ == '__main__': main()`](#u-72b67b5961) |
+| <a id="u-72b67b5961"></a>L169–170 | 语句 | `if __name__ == '__main__': main()` | 直接运行脚本时执行 `main`。 | → [`main`](#u-b08435d792) |
 
 ### `design/card3d-all/build-cards.mjs` <a id="f-9302ab176e"></a>
 
@@ -358,7 +442,7 @@
 > 离线脚本：下载官方的精一全身立绘，按特征点对到成品卡面上人物的位置，换掉 `make-cutout.py` 抠出来的、没有腿脚的 `media/card-art/<id>_1.webp`，这样画面才能铺到卡底。也可以给出 `干员id:2` 修立绘不是 1:2 的精二。官方没有或对不上的保留原来的。一般由 `make-cards.py` 调用。
 
 - 类型 python · 126 行 · 6,367 字节 · blob `c6c84058a5` · 解析：python ast · 索引单元 25
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/bust/align.py`](#f-4353120e3e)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)
 - 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](#f-2c3ea336fb)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
@@ -1911,4 +1995,21 @@
 | <a id="u-b15558aaa5"></a>L21–30 | 函数 | `outline` | 把一行字转成 SVG 路径：字高 1000、y 朝下、往右斜，`tight` 是字距收紧多少；返回路径和总宽。 | ← [`main`](#u-2443b16c3d) |
 | <a id="u-2443b16c3d"></a>L33–41 | 函数 | `main` | 入口：取字体最粗的一档，生成 `BIG`（缘缘庄）和 `SMALL`（通行证）两组轮廓写进输出文件。 | → [`outline`](#u-b15558aaa5)<br>← [`if __name__ == '__main__': main()`](#u-245709e84b) |
 | <a id="u-245709e84b"></a>L44–45 | 语句 | `if __name__ == '__main__': main()` | 直接运行脚本时执行 `main`。 | → [`main`](#u-2443b16c3d) |
+
+### `design/play/make-posters.py` <a id="f-bdd6eae0b6"></a>
+
+> 从 `media/card-hd` 的精一立绘裁出两个玩法的首页入口图和轮播图，存到 `media/play/`。换人或改构图时改 `POSTERS` 再运行。
+
+- 类型 python · 22 行 · 1,055 字节 · blob `fa5a867db8` · 解析：python ast · 索引单元 8
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-8631a96a2b"></a>L1 | 语句 | `"""从放大过的精一立绘上裁玩法海报用的半身图，存到 media/play/。换人或改构图时改 POSTERS 再运行。"""` | 文件说明：做什么用、换人时改哪里。 |  |
+| <a id="u-5ffa212bfd"></a>L2 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-3522b587ca"></a>L4 | import | `from PIL import Image` | （仅为副作用导入） |  |
+| <a id="u-efac29cfbe"></a>L6 | 赋值 | `MEDIA` | 前端素材目录 `media/`，按脚本位置推算，在哪运行都行。 |  |
+| <a id="u-72bd902149"></a>L10–15 | 赋值 | `POSTERS` | 要裁的四张图：文件名对应干员 id 和裁切框，`-slide` 的两张给轮播用。 |  |
+| <a id="u-e3d3c399f9"></a>L16 | 赋值 | `HEIGHT` | 成品统一高 960 像素。 |  |
+| <a id="u-e492f34db0"></a>L18 | 语句 | `(MEDIA / 'play').mkdir(exist_ok=True)` | 没有 `media/play` 目录时先建好。 |  |
+| <a id="u-7a86efd2bb"></a>L19–22 | 语句 | `for name, (operator, box) in POSTERS.items(): art = Image.open(MEDIA /` | 逐张裁切、等比缩到统一高度并存成 WebP。 |  |
 

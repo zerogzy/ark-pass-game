@@ -9,7 +9,7 @@ import { DatabaseSync } from 'node:sqlite';
 import * as meriyah from 'meriyah';
 import * as csstree from 'css-tree';
 import { Parser as HtmlParser } from 'htmlparser2';
-import { ROOT, INDEX_DIR, DATA_DIR, TOOLS_DIR, SELF_DIR, readJson, writeJson } from './lib/common.mjs';
+import { ROOT, INDEX_DIR, DATA_DIR, TOOLS_DIR, SELF_DIR, listedExports, readJson, writeJson } from './lib/common.mjs';
 import { textHash, fingerprint, hasLineRef } from './lib/semantic.mjs';
 
 const QUICK = process.argv.includes('--quick');
@@ -280,7 +280,7 @@ check('C1', 'JS 函数/类/顶层语句：第二解析器(meriyah)清点 ⇄ 索
     if (idxTop !== p.top) problems.push(`${file}：顶层语句 ${p.top} 条，索引顶层单元 ${idxTop} 条`);
     const idxImports = js.filter((u) => u.kind === 'import').length;
     if (idxImports !== p.imports) problems.push(`${file}：import ${p.imports} 条，索引 ${idxImports} 条`);
-    const idxExports = js.filter((u) => u.exported && !u.parent).map((u) => u.name).sort();
+    const idxExports = js.filter((u) => u.exported && !u.parent).map((u) => u.name).concat(listedExports(ctx.index, file)).sort();
     const de = multisetDiff([...p.exportsFound].sort(), idxExports);
     for (const x of de.onlyA) problems.push(`${file}：导出 ${x} 未在索引中标记为导出`);
     for (const x of de.onlyB) problems.push(`${file}：索引标记的导出 ${x} 在源码中找不到`);

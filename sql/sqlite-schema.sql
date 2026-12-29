@@ -283,3 +283,16 @@ WITH RECURSIVE old(card_key, serial) AS (
 )
 INSERT OR IGNORE INTO pass_stamps (card_key, serial) SELECT card_key, serial FROM old;
 INSERT OR IGNORE INTO schema_migrations (version) VALUES ('006_random_serial');
+
+-- 新玩法的发奖次数。owner 是 p:玩家编号 或 d:设备哈希，同一次发奖两边各记一份。
+
+CREATE TABLE IF NOT EXISTS play_rewards (
+  owner TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  period TEXT NOT NULL,
+  count INTEGER NOT NULL DEFAULT 0,
+  coins INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (owner, mode, period)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS idx_play_rewards_updated ON play_rewards(updated_at);

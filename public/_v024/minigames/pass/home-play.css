@@ -1,0 +1,130 @@
+/* 首页「玩法」区的两张海报、轮播里带人物的几张，以及点开新玩法时先放的外框（play-frame.js）。 */
+
+/* ---------- 两张海报 ---------- */
+
+/* 和首页用同一组列宽，两张正好对齐上下的两列 */
+.home-play { display: grid; grid-area: play; grid-template-columns: inherit; gap: 16px; }
+.play-card {
+  --ink: #17181b;
+  position: relative;
+  height: 200px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: scale .16s;
+}
+.play-card:active { scale: .985; }
+.play-card.is-duel {
+  background:
+    radial-gradient(80% 120% at 92% -10%, rgb(255 255 255 / .55), transparent 52%),
+    linear-gradient(112deg, transparent 36%, rgb(126 112 255 / .24) 50%, rgb(92 236 226 / .4) 62%, rgb(255 240 150 / .3) 74%, transparent 90%),
+    #58b6c2;
+}
+.play-card.is-expedition {
+  --ink: #fff;
+  background:
+    radial-gradient(90% 130% at 90% 0, rgb(255 122 140 / .55), transparent 58%),
+    linear-gradient(112deg, transparent 30%, rgb(150 92 255 / .3) 48%, rgb(255 110 120 / .26) 66%, transparent 88%),
+    #6f2444;
+}
+.play-card strong { position: absolute; top: 24px; left: 32px; font: 800 34px/1.2 "Pass Print SC", var(--display); white-space: nowrap; }
+.play-card-line {
+  position: absolute;
+  inset: auto 0 0;
+  height: 42px;
+  overflow: hidden;
+  padding: 0 32px;
+  background: #14171c;
+  color: #fff;
+  font-size: 14px;
+  line-height: 42px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.play-card.is-hot::after { content: ""; position: absolute; top: 14px; right: 14px; width: 12px; height: 12px; border: 2px solid #14171c; border-radius: 50%; background: #ff5546; }
+.play-card-cast { position: absolute; inset: 0 24px 42px auto; width: 340px; overflow: hidden; }
+.play-card-cast img { position: absolute; top: 8px; right: 0; height: 330px; }
+.is-expedition .play-card-cast { right: 0; }
+.play-card-print { position: absolute; }
+.is-duel .play-card-print { top: 82px; left: 33px; width: 62px; }
+.play-card-print svg { display: block; width: 100%; fill: currentColor; }
+/* 远征是几级往上走的斜纹 */
+.is-expedition .play-card-print { top: 88px; left: 33px; width: 122px; height: 50px; background: repeating-linear-gradient(135deg, #fff 0 9px, transparent 9px 18px); clip-path: polygon(0 66%, 33% 66%, 33% 33%, 66% 33%, 66% 0, 100% 0, 100% 100%, 0 100%); }
+
+@media (max-width: 760px) {
+  .home-play { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .play-card { border-radius: 14px; }
+  .play-card strong { top: 12px; left: 14px; font-size: 21px; }
+  .play-card-line { height: 36px; padding: 0 12px; font-size: 12px; line-height: 36px; }
+  .play-card-cast { inset: 0 0 36px; width: auto; }
+  .play-card-cast img { top: 26px; right: -38px; height: 194px; }
+  .is-expedition .play-card-cast img { right: -42px; }
+  .is-duel .play-card-print { top: 50px; left: 15px; width: 40px; }
+  .is-expedition .play-card-print { top: 54px; left: 15px; width: 60px; height: 30px; background: repeating-linear-gradient(135deg, #fff 0 5px, transparent 5px 10px); }
+  .play-card.is-hot::after { top: 10px; right: 10px; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .home-play { grid-template-columns: 1fr 1fr; }
+  .play-card strong { left: 24px; font-size: 28px; }
+  .play-card-print { margin-left: -8px; }
+  .play-card-cast { right: 0; width: 230px; }
+  .play-card-cast img { top: 14px; right: -46px; height: 290px; }
+}
+
+/* ---------- 轮播里带人物的 ---------- */
+
+.guide-slide-cast { --lean: 64px; position: absolute; inset: 0 0 0 auto; width: 420px; background: linear-gradient(200deg, rgb(255 255 255 / .7), rgb(255 255 255 / .16)); clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%); }
+.guide-slide-cast img { position: absolute; top: 12px; right: 10px; height: 400px; -webkit-user-drag: none; }
+.guide-slide-cast + .guide-slide-stripe { --lean: 64px; position: absolute; inset: 0 362px 0 auto; width: 118px; background: repeating-linear-gradient(135deg, #17181b 0 11px, transparent 11px 22px); clip-path: polygon(var(--lean) 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%); }
+/* 深底的一张用白字，页码和圆点跟着换 */
+.guide-slide.is-dark { color: #fff; }
+.guide-slide.is-dark .guide-slide-cast { background: linear-gradient(200deg, rgb(255 190 200 / .6), rgb(255 120 140 / .14)); }
+.guide-slide.is-dark .guide-slide-badge { color: #17181b; }
+.guide-slide.is-dark .guide-slide-btn,
+.guide-slide.is-dark .guide-slide-btn:hover { border-color: #fff; background: #fff; color: #17181b; }
+.guide-carousel.is-dark .guide-carousel-footer { color: #fff; }
+.guide-carousel.is-dark .guide-dot { background: rgb(255 255 255 / .4); }
+.guide-carousel.is-dark .guide-dot.active { background: #fff; }
+/* 页码压在人物身上看不清，换成黑底小块 */
+.guide-carousel.has-cast .guide-counter { padding: 5px 8px; border-radius: 6px; background: #14171c; color: #fff; }
+
+@media (max-width: 760px) {
+  .guide-slide-cast, .guide-slide-cast + .guide-slide-stripe { --lean: 36px; }
+  .guide-slide-cast { width: 164px; }
+  .guide-slide-cast img { top: 10px; right: -40px; height: 280px; }
+  .guide-slide-cast + .guide-slide-stripe { right: 133px; width: 54px; background: repeating-linear-gradient(135deg, #17181b 0 6px, transparent 6px 12px); }
+}
+
+/* ---------- 盖在主页上的新玩法，农庄的在 ui.css ---------- */
+
+.play-frame { position: fixed; inset: 0; z-index: 60; width: 100%; height: 100%; border: 0; background: var(--bg); visibility: hidden; pointer-events: none; }
+.play-open .play-frame:not(.is-loading) { visibility: visible; pointer-events: auto; }
+.play-open #game { visibility: hidden; }
+
+/* 外框，尺寸和 play/shell.css、parts.css 的顶栏、骨架一样，换过去时不跳 */
+.play-cover { --coat: #58b6c2; position: fixed; inset: 0; z-index: 59; display: none; background: var(--bg); }
+.play-cover[data-mode="expedition"] { --coat: #86304f; }
+.play-open .play-cover { display: block; }
+.play-cover header { display: flex; align-items: center; height: 76px; padding: 0 24px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.play-cover button { display: flex; align-items: center; gap: 11px; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; }
+.play-cover svg { width: 20px; height: 20px; margin: 0 -5px 0 -8px; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.play-cover img { width: 44px; height: 44px; border-radius: 9px; object-fit: cover; }
+.play-cover b { font: 800 20px/1.25 "Pass Print SC", var(--display); white-space: nowrap; }
+.play-cover > div { padding: 24px; }
+.play-cover i { display: block; max-width: 1240px; height: 150px; margin: 0 auto 16px; border-radius: 16px; background: var(--panel); }
+.play-cover i:first-child { height: 236px; background: color-mix(in srgb, var(--coat) 46%, var(--panel)); }
+
+@media (max-width: 760px) {
+  .play-cover header { box-sizing: content-box; height: 51px; padding: env(safe-area-inset-top, 0px) 14px 0; }
+  .play-cover button { gap: 9px; }
+  .play-cover svg { display: none; }
+  .play-cover img { width: 34px; height: 34px; border-radius: 8px; }
+  .play-cover b { font-size: 16px; }
+  .play-cover > div { padding: 12px 14px; }
+  .play-cover i { margin-bottom: 12px; border-radius: 14px; }
+  .play-cover i:first-child { height: 178px; }
+}

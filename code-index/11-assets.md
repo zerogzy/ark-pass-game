@@ -1,6 +1,6 @@
 # 图片素材（按目录）
 
-共 5,602 张图片，分布在 19 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
+共 6,390 张图片，分布在 21 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
 
 [← 返回索引首页](README.md)
 
@@ -18,11 +18,13 @@
 | [`public/_v024/minigames/pass/farm/assets/art/plots`](#g-971114514d) | 20 | 502,330 | webp×20 | 0 | 20 |
 | [`public/_v024/minigames/pass/farm/assets/cast`](#g-3fcd1b8b18) | 6 | 448,446 | webp×6 | 0 | 6 |
 | [`public/_v024/minigames/pass/farm/assets/customers`](#g-6329da2559) | 3 | 174,724 | webp×3 | 0 | 3 |
+| [`public/_v024/minigames/pass/media/bust`](#g-5e572446b7) | 784 | 30,904,298 | webp×784 | 0 | 784 |
 | [`public/_v024/minigames/pass/media/card-art`](#g-e13e9665c7) | 1062 | 232,903,338 | webp×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/card-depth`](#g-c3dc03e02e) | 790 | 14,265,554 | webp×790 | 135 | 655 |
 | [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 1062 | 283,891,927 | jpg×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/card-hd`](#g-6e2bb24659) | 1062 | 513,769,296 | webp×1062 | 0 | 1062 |
 | [`public/_v024/minigames/pass/media/cards`](#g-ed7c37d9c0) | 407 | 15,797,832 | jpg×407 | 407 | 0 |
+| [`public/_v024/minigames/pass/media/play`](#g-c4f7722a4b) | 4 | 588,958 | webp×4 | 3 | 1 |
 | [`public/_v024/minigames/pass/media/showcase`](#g-a7128e5d40) | 36 | 7,074,380 | webp×36 | 0 | 36 |
 | [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 61,779,886 | webp×1062 | 1062 | 0 |
 
@@ -88,7 +90,7 @@
 - 尺寸分布：512x512×2、240x240×1、64x64×1、180x180×1
 - 命名形态（数字记作 #）：`face.webp`×1、`favicon.png`×1、`icon-#.png`×2、`icon-mask-#.png`×1
 - 首尾文件名：`face.webp` `favicon.png` `icon-180.png` … `icon-512.png` `icon-mask-512.png`
-- 引用来源：`public/_v024/minigames/pass/farm/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/showcase.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/ui.css :: css:url()`（1 张）；`design/icon/make-icon.mjs :: js:string`（5 张）；`public/_v024/minigames/pass/farm/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/index.html :: html:link[href]`（2 张）；`public/_v024/minigames/pass/showcase.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/manifest.webmanifest :: $.icons[].src`（3 张）；`tools/shader-bench.mjs :: 模板 ${name}-${view}-${side}.png (L78)`（1 张）
+- 引用来源：`public/_v024/minigames/pass/duel/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/expedition/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/farm/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/play/demo.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/showcase.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/ui.css :: css:url()`（1 张）；`design/icon/make-icon.mjs :: js:string`（5 张）；`public/_v024/minigames/pass/play-frame.js :: js:html[src]`（1 张）；`public/_v024/minigames/pass/duel/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/expedition/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/farm/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/index.html :: html:link[href]`（2 张）；`public/_v024/minigames/pass/play/demo.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/showcase.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/manifest.webmanifest :: $.icons[].src`（3 张）；`tools/shader-bench.mjs :: 模板 ${name}-${view}-${side}.png (L78)`（1 张）
 
 ## `public/_v024/minigames/pass/farm/assets/art/creatures` <a id="g-7b46522147"></a>
 
@@ -156,6 +158,17 @@
 - 引用来源：仓库内没有找到对它们的引用
 - 未被引用的文件（3）：`laiwanting.webp` `peilika.webp` `yifeng.webp`
 
+## `public/_v024/minigames/pass/media/bust` <a id="g-5e572446b7"></a>
+
+> 全体干员的半身像 WebP，384×512，文件名是「干员id_阶段」；精一透明底，精二铺满深蓝底。给九宫对弈的棋子和残响远征的手牌用，由 `design/bust/make-bust.py` 生成。
+
+- 数量 784 · 总字节 30,904,298 · 格式 webp×784
+- 尺寸分布：384x512×784
+- 命名形态（数字记作 #）：`char_#_chen#_#.webp`×4、`char_#_amiya_#.webp`×2、`char_#_kalts_#.webp`×2、`char_#_chen_#.webp`×2、`char_#_huang_#.webp`×2、`char_#_lava#_#.webp`×2
+- 首尾文件名：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_003_kalts_1.webp` … `char_502_nblade_1.webp` `char_503_rang_1.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（784）：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_003_kalts_1.webp` `char_003_kalts_2.webp` `char_009_12fce_1.webp` `char_010_chen_1.webp` `char_010_chen_2.webp` `char_017_huang_1.webp` `char_017_huang_2.webp` `char_1011_lava2_1.webp` `char_1011_lava2_2.webp` `char_1012_skadi2_1.webp` `char_1012_skadi2_2.webp` `char_1013_chen2_1.webp` `char_1013_chen2_2.webp` `char_1014_nearl2_1.webp` `char_1014_nearl2_2.webp` `char_1015_aglna2_1.webp` `char_1015_aglna2_2.webp` `char_1016_agoat2_1.webp` `char_1016_agoat2_2.webp` `char_1019_siege2_1.webp` `char_1019_siege2_2.webp` `char_101_sora_1.webp` `char_101_sora_2.webp` `char_1020_reed2_1.webp` `char_1020_reed2_2.webp` `char_1021_kroos2_1.webp` `char_1021_kroos2_2.webp` `char_1022_flwr2_1.webp` `char_1022_flwr2_2.webp` `char_1023_ghost2_1.webp` `char_1023_ghost2_2.webp` `char_1024_hbisc2_1.webp` `char_1024_hbisc2_2.webp` `char_1026_gvial2_1.webp` `char_1026_gvial2_2.webp` `char_1027_greyy2_1.webp` `char_1027_greyy2_2.webp` `char_1028_texas2_1.webp` …
+
 ## `public/_v024/minigames/pass/media/card-art` <a id="g-e13e9665c7"></a>
 
 > 没有边框和文字的干员立绘目录，1062 张 WebP，命名 `{干员id}_{stage}.webp`，每张卡一张，全都从头到脚画到卡底。407 张精一是官方的全身立绘，由 `design/card3d-all/make-figure.py` 按卡面上的位置摆好，700×1400，背景透明；377 张精二是源站的 1:2 印刷版式图 768×1536（`char_4037_demetr_2.webp` 原来是方形的，也用 `make-figure.py` 摆成了 700×1400）；另有 278 张是 `make-stars.py` 做的大隐藏立绘，700×1400：`_3.webp` 背景为红色，`_4.webp` 是棱彩版、场景提亮，人物都保持原色，没画东西的地方透明。由 `data/card-assets.json` 的 `art` 字段引用，前端把它作为 `cutout` 交给 `card-layers.js`；检视器和公开展示页缺卡面时也用它垫底。
@@ -206,7 +219,18 @@
 - 尺寸分布：187x375×400、137x136×7
 - 命名形态（数字记作 #）：`char_#_chen#.jpg`×2、`char_#_amiya.jpg`×1、`char_#_kalts.jpg`×1、`char_#_#fce.jpg`×1、`char_#_chen.jpg`×1、`char_#_huang.jpg`×1
 - 首尾文件名：`char_002_amiya.jpg` `char_003_kalts.jpg` `char_009_12fce.jpg` … `char_502_nblade.jpg` `char_503_rang.jpg`
-- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L381)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L54)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L202)`（407 张）；`public/_v024/minigames/pass/showcase.js :: 模板 ./media/cards/${card.id}.jpg (L89)`（407 张）；`tools/make-thumbs.mjs :: 模板 ./media/cards/${card.id}.jpg (L47)`（407 张）
+- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L370)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L54)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L202)`（407 张）；`public/_v024/minigames/pass/showcase.js :: 模板 ./media/cards/${card.id}.jpg (L89)`（407 张）；`tools/make-thumbs.mjs :: 模板 ./media/cards/${card.id}.jpg (L47)`（407 张）
+
+## `public/_v024/minigames/pass/media/play` <a id="g-c4f7722a4b"></a>
+
+> 两个新玩法的人物半身图，透明底、高 960：同名的两张用在首页入口和外壳样例页，`-slide` 的两张用在首页轮播。由 `design/play/make-posters.py` 生成。
+
+- 数量 4 · 总字节 588,958 · 格式 webp×4
+- 尺寸分布：880x960×3、800x960×1
+- 命名形态（数字记作 #）：`duel-slide.webp`×1、`duel.webp`×1、`expedition-slide.webp`×1、`expedition.webp`×1
+- 首尾文件名：`duel-slide.webp` `duel.webp` `expedition-slide.webp` … `expedition-slide.webp` `expedition.webp`
+- 引用来源：`public/_v024/minigames/pass/guide-content.js :: js:string`（2 张）；`public/_v024/minigames/pass/play/demo.html :: html:img[src]`（1 张）
+- 未被引用的文件（1）：`expedition.webp`
 
 ## `public/_v024/minigames/pass/media/showcase` <a id="g-a7128e5d40"></a>
 

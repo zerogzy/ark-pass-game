@@ -1,4 +1,6 @@
-// 首页：今日黄历与签到、行情摘要、最近抽到。轮播、公告和活动仍由 app.js 渲染。
+// 首页：今日黄历与签到、行情摘要、最近抽到，玩法入口交给 home-play.js。轮播、公告和活动在 guide.js。
+import { createPlayCards } from './home-play.js?v=20261229-85';
+
 const $ = (selector) => document.querySelector(selector);
 const POLL_MS = 15000;
 const DAY = 86400;
@@ -40,6 +42,7 @@ export function createHomeView({ api, esc, showToast, onBalance, onAuthError, op
     codex: $('#homeCodex'),
     codexBar: $('#homeCodexBar'),
   };
+  const playCards = createPlayCards({ root: $('#homePlay'), api, esc });
   let active = false;
   let timer = null;
   let token = 0;
@@ -161,6 +164,7 @@ export function createHomeView({ api, esc, showToast, onBalance, onAuthError, op
       renderRecent();
       renderCodex();
       loadWelfare();
+      playCards.refresh();
       loadMarket();
       schedule();
     },

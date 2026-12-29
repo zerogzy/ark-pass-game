@@ -36,8 +36,9 @@ try {
 } catch (error) {
   out.errors.push(`server.js: ${error && error.stack ? error.stack.split('\n').slice(0, 4).join(' | ') : error}`);
 }
-for (const name of fs.readdirSync(path.join(ROOT, 'app')).filter((f) => f.endsWith('.js')).sort()) {
+for (const name of fs.readdirSync(path.join(ROOT, 'app'), { recursive: true }).map((f) => f.split(path.sep).join('/')).filter((f) => f.endsWith('.js')).sort()) {
   if (name === 'admin.js') continue; // 命令行入口：加载即执行命令，不在探针里跑
+  if (name.startsWith('farm-engine/engine-')) continue; // 要先由 farm-engine 的入口备好 window 才能加载
   try {
     const ns = await import(pathToFileURL(path.join(ROOT, 'app', name)).href);
     out.exports[`app/${name}`] = Object.keys(ns).sort();
