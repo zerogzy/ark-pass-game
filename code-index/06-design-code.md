@@ -74,7 +74,7 @@
 > Python（Pillow）后处理脚本：把 `render-print-sheets.mjs` 截出的整期长图 `sheets/issue-NN.png` 按同名 `issue-NN.json` 里记录的卡片矩形（CSS 像素，×2 换算为设备像素）裁成单张 700×1400 卡面，按 `manifest.json` 中同期各行的 `filename` 存到 `cards-print/`（JPEG `quality=90`）。属于 print 卡面“整期截图再裁切”的快速导出路径，需在 `sheets/` 生成之后手动运行；`sheets/` 与 `cards-print/` 目录都不在仓库中。
 
 - 类型 python · 22 行 · 1,087 字节 · blob `33a460535b` · 解析：python ast · 带 BOM · 仓库内换行：crlf · 索引单元 9
-- 被引用：[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)
+- 被引用：[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`design/card3d-all/manifest.json`](07-design-data.md#f-561339371f)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
@@ -94,6 +94,7 @@
 > 把 `cards-resolved-print.json` 里引用的远程立绘批量下载到本地 `art-print/` 的一次性脚本：按 `art` URL 去重后用 32 个并发 worker 下载（120 秒超时、小于 1000 字节视为失败、本地已有且大于 1000 字节的文件跳过）。下载完后把已落盘图片对应卡片的 `art` 改写成 `./art-print/<文件名>`，并原地覆盖 `cards-resolved-print.json` 与 `cards-resolved-print.js`，使 `render-print.html` / `render-print-sheet.html`（`render.js` 把 `card.art` 用作 `<img src>`）改用本地图渲染；`gallery.html` 虽也加载该 JS，但 `gallery.js` 只显示 `./cards/<文件名>` 成品图、不读 `art`，不受影响。`new URL(art)` 不接受相对路径，对已本地化的数据重跑会抛 `Invalid URL`；仓库现存的 `cards-resolved-print.json` 仍全是远程 URL，且 `art-print/` 目录不在仓库中。
 
 - 类型 js · 32 行 · 1,899 字节 · blob `9f82e6b90c` · 解析：acorn (module) · 带 BOM · 仓库内换行：crlf · 索引单元 23
+- 被引用：[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`design/card3d-all/cards-resolved-print.js`](07-design-data.md#f-c5a9674f84)、[`design/card3d-all/cards-resolved-print.json`](07-design-data.md#f-c98537b68b)
 
 **导入**
@@ -132,7 +133,7 @@
 > 预览画廊页 `gallery.html` 的全部样式：深色主题变量、页头与筛选控件、自适应列数的卡面缩略图网格（1:2 比例图、hover 上浮描金边）、空状态，以及 `max-width: 700px` 的移动端断点。只被 `gallery.html` 引用。
 
 - 类型 css · 70 行 · 2,398 字节 · blob `b2874e0723` · 解析：postcss · 索引单元 27
-- 被引用：[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/gallery.html`](#f-e963d66534)
+- 被引用：[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/gallery.html`](#f-e963d66534)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 #### <a id="u-30d0a82599"></a>L1–70 · (文件开头)
 
@@ -237,7 +238,7 @@
 > 做卡的总入口：自动下载模型并按顺序调用 `make-cutout.py`、`make-depth.py`、`make-people.py`、`make-stars.py`。默认只补缺的素材，`--add` 登记新干员，`--all` 在整套换卡面后全部重做。不能从头画精一和精二的卡面。
 
 - 类型 python · 229 行 · 11,085 字节 · blob `c466fc194c` · 解析：python ast · 索引单元 34
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`design/card3d-all/card-assets.json`](07-design-data.md#f-0189182de6)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](#f-7deb328357)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
@@ -320,7 +321,7 @@
 > 离线脚本：用 Depth Anything V2 Small 给稀有及以上的卡面生成 196×392 的深度图，写到 `media/card-depth/`，文件名与立绘相同，可分几份同时跑；人物保持高度、旁边的背景缓降，侧看时边缘才不会扯开。网页的 `passLayers` 读取这些图；换了立绘要删掉旧图重新生成。
 
 - 类型 python · 96 行 · 4,856 字节 · blob `39573d733f` · 解析：python ast · 索引单元 19
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)、[`public/_v024/minigames/pass/pass-shader.js`](03-frontend-js.md#f-1e2d9ec4e7)
 - 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
@@ -350,7 +351,7 @@
 > 离线脚本：用 SAM 2.1 按手工指定的点，重新抠 39 名 `make-stars.py` 自动认不准的干员，结果放进临时目录，要在 `make-stars.py` 之前运行。卡面位置和尺寸复用 `make-cutout.py`，网站运行时用不到。
 
 - 类型 python · 137 行 · 12,080 字节 · blob `9cf75492ad` · 解析：python ast · 索引单元 18
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`data/card-assets.json`](08-data.md#f-38644af639)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
@@ -379,7 +380,7 @@
 > 离线脚本：把精一和精二成品卡面上的品质标换成官方星级的 1–6 颗星，重做缩略图；再给每名 `core` 干员从精二卡面做出红色背景（人物从头到脚保持原色）和白色棱彩两种大隐藏，并更新两份 `card-assets.json`。人物识别复用 `make-cutout.py`，认不准的由 `make-people.py` 先抠好。
 
 - 类型 python · 340 行 · 18,611 字节 · blob `a6ee65c556` · 解析：python ast · 索引单元 41
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-people.py`](#f-7deb328357)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-traits.js`](03-frontend-js.md#f-ecaf34567e)
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-people.py`](#f-7deb328357)、[`public/_v024/minigames/pass/pass-effects.js`](03-frontend-js.md#f-cc4d603bb4)、[`public/_v024/minigames/pass/pass-traits.js`](03-frontend-js.md#f-ecaf34567e)
 - 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`design/card3d-all/card-assets.json`](07-design-data.md#f-0189182de6)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](#f-7deb328357)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-traits.js`](03-frontend-js.md#f-ecaf34567e)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
@@ -431,6 +432,7 @@
 > `render-cards.mjs` 的并发「快速」变体：同样用 Playwright 逐期打开 `render.html?issue=N` 并把 `.render-card` 截成 JPEG 写入 `cards/`，但由 `WORKERS`（默认 4）个 `worker()` 共享一个期号游标并行处理。它不清空旧图（同名覆盖）、不做干员名溢出检查、也不写 `manifest.csv`/`manifest.json`，只在结尾打印一行 JSON 汇总。适合配合 `START_ISSUE` 做中断后的续跑或只重出图片；手工用 `node` 运行，无其他代码引用。
 
 - 类型 js · 73 行 · 2,896 字节 · blob `a424e4e970` · 解析：acorn (module) · 索引单元 32
+- 被引用：[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`design/card3d-all/cards-resolved.json`](07-design-data.md#f-eac0e4846e)、[`design/card3d-all/render.html`](#f-7783149c18)
 
 **导入**
@@ -478,7 +480,7 @@
 > v6.1 印刷版（1:2 print 素材、人物居中修复）卡面的并发导出脚本：读取 `cards-resolved-print.json`，按期打开 `render-print.html?issue=N`，把每期 14 张 `.render-card` 逐张截成 700×1400 JPEG 写入 `cards-print/`，文件名规则与 `render-cards.mjs` 相同（如 `0001_issue-01_amiya_e1.jpg`）。不做跳过判断，每次都覆盖重渲 `START_ISSUE` 及之后的所有期，也不生成 manifest。无导出，手动 `node` 运行（需本机有 Playwright 并能访问 `ark.rainfall.asia` 素材），`README.md` 把它列为 print 卡面的批量导出脚本。
 
 - 类型 js · 46 行 · 2,665 字节 · blob `179e77c295` · 解析：acorn (module) · 带 BOM · 仓库内换行：mixed · 索引单元 31
-- 被引用：[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)
+- 被引用：[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`design/card3d-all/cards-resolved-print.json`](07-design-data.md#f-c98537b68b)、[`design/card3d-all/render-print.html`](#f-b1acc66935)
 
 **导入**
@@ -525,6 +527,7 @@
 > v6 卡面批量导出的「断点续跑」版：读取 `cards-resolved.json`（784 张，full/portrait 素材），按 `fileName` 逐张检查 `cards/` 下对应 JPEG 是否存在且大于 1000 字节，只对有缺口的期用 Playwright 无头 Chromium 打开 `render.html?issue=N`，并且只补截缺失的那几张 `.render-card`（700×1400、JPEG 质量 90），同期已有的文件不重截。与全量脚本 `render-cards.mjs` 不同，它不清空输出目录、不重写 `manifest.csv`/`manifest.json`，并用 `WORKERS` 个并发页面加速。无导出，属手动 `node` 运行的一次性设计脚本（环境变量 `START_ISSUE`、`WORKERS`、`RENDER_HTML`），仓库内没有其它代码或文档引用它，`package.json` 也未声明 `playwright` 依赖。
 
 - 类型 js · 49 行 · 2,870 字节 · blob `fbfb2d5777` · 解析：acorn (module) · 带 BOM · 仓库内换行：mixed · 索引单元 34
+- 被引用：[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`design/card3d-all/cards-resolved.json`](07-design-data.md#f-eac0e4846e)、[`design/card3d-all/render.html`](#f-7783149c18)
 
 **导入**
@@ -574,7 +577,7 @@
 > 「标准」全量卡面导出脚本（README 里的 `node render-cards.mjs`）：用 Playwright 无头 Chromium 按期顺序串行打开 `file://…/render.html?issue=N`，把页面里每个 `.render-card`（350×700 CSS，2x）截成 700×1400 的 JPEG 写入 `design/card3d-all/cards/`，并生成 `manifest.csv`、`manifest.json` 映射表。启动时会先清空 `cards/*.jpg`；卡的顺序、文件名和清单字段取自 `cards-resolved.json`，可用环境变量 `START_ISSUE`、`RENDER_HTML` 调整起始期和渲染页。属于离线设计工具，需要本机装有 `playwright`，不被服务端或前端引用；其产出的 `manifest.json` 被 `crop-print-sheets.py` 读取。
 
 - 类型 js · 93 行 · 3,990 字节 · blob `6cad8e5fc8` · 解析：acorn (module) · 索引单元 37
-- 被引用：[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)
+- 被引用：[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`design/card3d-all/cards-resolved.json`](07-design-data.md#f-eac0e4846e)、[`design/card3d-all/manifest.csv`](07-design-data.md#f-8804eb764f)、[`design/card3d-all/manifest.json`](07-design-data.md#f-561339371f)、[`design/card3d-all/render.html`](#f-7783149c18)
 
 **导入**
@@ -689,6 +692,7 @@
 > 印刷版卡面的「整期拼版」导出脚本：对 `cards-resolved-print.json` 中的每一期打开 `render-print-sheet.html?issue=N`（14 张卡单行不换行），整页截图为 `sheets/issue-NN.png`，并把每张 `.render-card` 的包围盒写成同名 `sheets/issue-NN.json`，供 `crop-print-sheets.py` 按坐标 ×2 裁成 700×1400 单卡存入 `cards-print/`。相比逐张截图只需每期一次截图，固定 2 个并发页面。注意：文件只 import 了 `playwright`、`node:fs`、`node:path`，却使用了未导入的 `fileURLToPath`，按现状运行会立刻抛 `ReferenceError`；仓库内除自身外没有其它文件引用它。
 
 - 类型 js · 26 行 · 1,486 字节 · blob `902cd07ecc` · 解析：acorn (module) · 带 BOM · 仓库内换行：mixed · 索引单元 20
+- 被引用：[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`design/card3d-all/cards-resolved-print.json`](07-design-data.md#f-c98537b68b)
 
 **导入**
@@ -750,7 +754,7 @@
 > 叠加在 `viewer.css`（v6 3D 查看器卡面样式）之上的平面导出覆盖样式，被四个 `render*.html` 页面引用。它解除查看器的全屏与溢出隐藏，把每张卡固定为 350×700px 的无 3D 变换卡片排进 flex 网格，并调整 portrait/print 主图铺满方式和四档品质角标配色。配合 2 倍设备像素比截图得到 700×1400 的 JPEG。
 
 - 类型 css · 66 行 · 1,440 字节 · blob `aedef2bfbe` · 解析：postcss · 索引单元 14
-- 被引用：[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/render-local.html`](#f-c2a2bda315)、[`design/card3d-all/render-print-sheet.html`](#f-957bb1a459)、[`design/card3d-all/render-print.html`](#f-b1acc66935)、[`design/card3d-all/render.html`](#f-7783149c18)
+- 被引用：[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/render-local.html`](#f-c2a2bda315)、[`design/card3d-all/render-print-sheet.html`](#f-957bb1a459)、[`design/card3d-all/render-print.html`](#f-b1acc66935)、[`design/card3d-all/render.html`](#f-7783149c18)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 #### <a id="u-8f507a1174"></a>L1–66 · Flat card-face export overrides for the v6 viewer card design.
 
@@ -900,7 +904,7 @@
 > 3D 检视原型的全部样式（与 `design/card3d/viewer.css` 内容完全相同，是从那里复制来的 v6 卡面 CSS 源）：定义配色变量、虚化背景、顶栏、3D 舞台装饰、卡体 `.rig`/`.pass-card` 的正反面、挂绳、右侧信息面板、底部控制坞，以及 `@media (max-width: 700px)` 的手机版。三种展示状态完全靠 `body[data-mode="front\|back\|holo"]` 选择器切换。在 `design/card3d-all/` 里它被 `render.html`、`render-local.html`、`render-print.html`、`render-print-sheet.html` 作为卡面基础样式加载（再叠加 `render.css`），供批量渲染 784 张卡面使用。
 
 - 类型 css · 1,021 行 · 33,463 字节 · blob `42fdcad205` · 解析：postcss · 索引单元 268
-- 被引用：[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/render-local.html`](#f-c2a2bda315)、[`design/card3d-all/render-print-sheet.html`](#f-957bb1a459)、[`design/card3d-all/render-print.html`](#f-b1acc66935)、[`design/card3d-all/render.html`](#f-7783149c18)
+- 被引用：[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/render-local.html`](#f-c2a2bda315)、[`design/card3d-all/render-print-sheet.html`](#f-957bb1a459)、[`design/card3d-all/render-print.html`](#f-b1acc66935)、[`design/card3d-all/render.html`](#f-7783149c18)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 内容完全相同的副本：[`design/card3d/viewer.css`](#f-2e05c654fb)
 
 #### <a id="u-390954d658"></a>L1–22 · (文件开头)
@@ -1272,7 +1276,7 @@
 > 「通行证 3D 检视」v6 视觉提案的静态原型页，只引用同目录 `./viewer.css` 和 `./assets/` 下的样例图（`backdrop-desktop.png`、`backdrop-mobile.png`、`amiya_hd.webp`），所有文案与数值（AMIYA、NO. 0001、磨损 `0.041512`）均为写死的示例。页尾内联脚本只读取 URL 参数 `?mode=front\|back\|holo` 来切换 `body[data-mode]`、标题小字、状态角标和底部按钮高亮，用于截出 `card3d-v6-*.png` 三种状态图；没有任何拖动/翻面/点击事件，也不被 `server/ui` 或线上前端引用（正式实现在 `public/_v024/minigames/pass/card-viewer.js`）。
 
 - 类型 html · 169 行 · 7,900 字节 · blob `03edca177e` · 解析：parse5 · 索引单元 29
-- 被引用：[`design/card3d/README.md`](07-design-data.md#f-dad68a20dc)
+- 被引用：[`design/card3d/README.md`](07-design-data.md#f-dad68a20dc)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`design/card3d/viewer.css`](#f-2e05c654fb)
 
 | 位置 | 类型 | 元素 | 说明 |
@@ -1317,7 +1321,7 @@
 > （与 `design/card3d-all/viewer.css` 内容完全相同的副本。）3D 检视原型的全部样式（与 `design/card3d/viewer.css` 内容完全相同，是从那里复制来的 v6 卡面 CSS 源）：定义配色变量、虚化背景、顶栏、3D 舞台装饰、卡体 `.rig`/`.pass-card` 的正反面、挂绳、右侧信息面板、底部控制坞，以及 `@media (max-width: 700px)` 的手机版。三种展示状态完全靠 `body[data-mode="front\|back\|holo"]` 选择器切换。在 `design/card3d-all/` 里它被 `render.html`、`render-local.html`、`render-print.html`、`render-print-sheet.html` 作为卡面基础样式加载（再叠加 `render.css`），供批量渲染 784 张卡面使用。
 
 - 类型 css · 1,021 行 · 33,463 字节 · blob `42fdcad205` · 解析：postcss · 索引单元 268
-- 被引用：[`design/card3d/README.md`](07-design-data.md#f-dad68a20dc)、[`design/card3d/index.html`](#f-2820f42f84)
+- 被引用：[`design/card3d/README.md`](07-design-data.md#f-dad68a20dc)、[`design/card3d/index.html`](#f-2820f42f84)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 内容完全相同的副本：[`design/card3d-all/viewer.css`](#f-5f1175c25a)
 
 #### <a id="u-3a6021f316"></a>L1–22 · (文件开头)

@@ -1,0 +1,154 @@
+// 卡面文字栏上的字：从成品卡面上拆出来，再用字体重新排一遍，交给着色器做成有厚度的立体字。
+import { NARROW, PRINT, surface, type } from './box-art.js?v=20261229-77';
+import { BARS, BAR_DARK, BAR_LIGHT } from './card-face.js?v=20261229-77';
+
+/** 把一条文字栏上的字抹掉：深色文字栏上的字是亮的，每一点取周围最暗的颜色；棱彩版（open）反过来。bar 是只有文字栏那么高的画布。 */
+export function rubbed(bar, open) {
+  const plain = surface(bar.width, bar.height);
+  plain.drawImage(bar, 0, 0);
+  plain.globalCompositeOperation = open ? 'lighten' : 'darken';
+  for (const reach of [7, 14]) {
+    for (let turn = 0; turn < 8; turn += 1) plain.drawImage(bar, Math.round(reach * Math.cos(turn * Math.PI / 4)), Math.round(reach * Math.sin(turn * Math.PI / 4)));
+  }
+  plain.globalCompositeOperation = 'source-over';
+  return plain;
+}
+
+/**
+ * 把文字栏拆成底和字。在垫倒影之前的文字栏上找（BARS），那时候底是平的，字才分得干净：先把字抹掉（rubbed），再和原来的比，差出来的就是字。
+ * 返回 plain（抹掉字的底）和 words（字，只有文字栏那么高）。
+ */
+export function splitBar(face, open) {
+  const to = (open ? BAR_LIGHT : BAR_DARK)[1];
+  const tall = 1400 - to;
+  const bare = BARS.get(face);
+  const bar = surface(700, tall);
+  bar.drawImage(bare || face, 0, bare ? 0 : to, 700, tall, 0, 0, 700, tall);
+  const plain = rubbed(bar.canvas, open);
+  // 浓淡取刚好够的那么多，盖回原来的底上和卡面一模一样。
+  const printed = bar.getImageData(0, 0, 700, tall);
+  const ink = printed.data;
+  const under = plain.getImageData(0, 0, 700, tall).data;
+  for (let i = 0; i < ink.length; i += 4) {
+    let most = 0;
+    let share = 0;
+    for (let c = 0; c < 3; c += 1) {
+      const gap = open ? under[i + c] - ink[i + c] : ink[i + c] - under[i + c];
+      most = Math.max(most, gap);
+      share = Math.max(share, gap / Math.max(1, open ? under[i + c] : 255 - under[i + c]));
+    }
+    share = Math.min(1, share);
+    if (share > 0) for (let c = 0; c < 3; c += 1) ink[i + c] = under[i + c] + (ink[i + c] - under[i + c]) / share;
+    ink[i + 3] = 255 * share * Math.min(1, Math.max(0, (most - 8) / 12)); // 差得很少的是底上的噪点，不算字
+  }
+  const words = surface(700, tall);
+  words.putImageData(printed, 0, 0);
+  // 贴着卡边的一圈是边框，不算字：字会错开，边框不动。
+  words.globalCompositeOperation = 'destination-in';
+  words.fillRect(18, 0, 664, 1382 - to);
+  // 最上面十几行没有字，只有画面变暗剩下的一点渐变，会被当成字留下一道浅色的横带：从上沿起渐渐才算。
+  words.fillStyle = riseOf(words);
+  words.fillRect(0, 0, 700, tall);
+  return { plain: plain.canvas, words: words.canvas };
+}
+
+/** 重新排的字从卡面的哪一行开始（卡面高 1400）。 */
+const WORDS_TOP = 1080;
+
+/**
+ * 文字栏上的字重新排一遍：比印在卡面上的大一圈，画在两倍大的画布上，放大了看也清楚。返回的画布对应卡面从 WORDS_TOP 到卡底的一截，其余透明。
+ * printed 是 splitBar 从卡面上拆出来的字（从 to 那一行起），只用来取各处字的颜色和条码的粗细；text 是 { title, elite, serial, accent }：
+ * 干员的英文名、精英几阶段、钢印号（没有就不印）、小字的颜色（不给就照卡面上的；红色大隐藏原来是红字，压在红底上看不清，另给浅金色）。名字太长时缩到放得下。
+ */
+export function typeset(printed, to, text, open) {
+  const old = printed.getContext('2d').getImageData(0, 0, 700, printed.height).data;
+  // 卡面上一块地方的字是什么颜色：只算够实的点。
+  const hue = (left, top, right, bottom, fallback) => {
+    const sum = [0, 0, 0, 0];
+    for (let y = Math.max(0, top - to); y < Math.min(printed.height, bottom - to); y += 1) {
+      for (let x = left; x < right; x += 1) {
+        const i = (y * 700 + x) * 4;
+        if (old[i + 3] < 150) continue;
+        for (let c = 0; c < 3; c += 1) sum[c] += old[i + c];
+        sum[3] += 1;
+      }
+    }
+    return sum[3] > 12 ? `rgb(${sum.slice(0, 3).map((part) => Math.round(part / sum[3])).join(',')})` : fallback;
+  };
+  const ink = hue(28, 1172, 672, 1230, open ? '#1e202a' : '#f4efe2');
+  const accent = text.accent || hue(28, 1236, 300, 1254, open ? '#5c6476' : '#d8b25c');
+  const numeral = hue(28, 1340, 100, 1368, ink);
+  const ctx = surface(1400, (1400 - WORDS_TOP) * 2);
+  ctx.scale(2, 2);
+  ctx.translate(0, -WORDS_TOP);
+  const stage = text.elite === 1 ? '精英一阶段' : '精英二阶段';
+  type(ctx, stage, 32, 1128, 20, { weight: 700, color: accent, spacing: 2 });
+  ctx.font = `700 20px ${PRINT}`;
+  ctx.letterSpacing = '2px';
+  const box = 32 + ctx.measureText(stage).width + 12;
+  ctx.letterSpacing = '0px';
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.roundRect(box, 1106, 46, 28, 5);
+  ctx.stroke();
+  type(ctx, `E${text.elite === 1 ? 1 : 2}`, box + 23, 1127, 18, { weight: 700, color: accent, align: 'center', spacing: 1.5 });
+  const name = String(text.title || '').toUpperCase();
+  ctx.font = `900 74px ${PRINT}`;
+  type(ctx, name, 32, 1212, Math.min(74, (74 * 636) / Math.max(1, ctx.measureText(name).width)), { weight: 900, color: ink });
+  type(ctx, 'RHODES ISLAND', 32, 1244, 17, { weight: 700, color: accent, spacing: 3.4 });
+  type(ctx, 'NO.', 32, 1304, 13, { weight: 700, color: accent, spacing: 1.5 });
+  // 条码固定从 154 开始：钢印号比条码厚，着色器按这里分开。
+  const left = text.serial == null ? 32 : 154;
+  if (text.serial != null) type(ctx, String(text.serial).padStart(4, '0'), 32, 1355, 38, { font: NARROW, weight: 400, color: numeral, spacing: 3, heavy: 1.2 });
+  // 条码照着卡面上原来的粗细重画：一列比左右几列里最实的一半还实，就算在一条里；整条画成实心的，边才利落，越往右越淡也照原样。
+  const column = (x) => {
+    let sum = 0;
+    for (let y = 1346 - to; y < 1366 - to; y += 1) sum += old[(y * 700 + x) * 4 + 3];
+    return sum / (20 * 255);
+  };
+  let first = 100;
+  while (first < 682 && column(first) < 0.12) first += 1;
+  let last = 681;
+  while (last > first && column(last) < 0.05) last -= 1;
+  if (last - first > 60) {
+    const pace = (664 - left) / (last - first + 1);
+    ctx.fillStyle = hue(first, 1346, last, 1366, numeral);
+    const solid = [];
+    for (let x = first; x <= last; x += 1) solid.push(column(x));
+    let from = -1;
+    for (let n = 0; n <= solid.length; n += 1) {
+      const peak = Math.max(...solid.slice(Math.max(0, n - 5), n + 6), 0.01);
+      const on = n < solid.length && solid[n] > peak * 0.5;
+      if (on && from < 0) from = n;
+      if (!on && from >= 0) {
+        ctx.globalAlpha = Math.min(1, Math.max(...solid.slice(from, n)) * 1.15);
+        ctx.fillRect(left + from * pace, 1324, Math.max(0.8, (n - from) * pace - 0.4), 31);
+        from = -1;
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  type(ctx, '非卖品 · FAN PASS', 32, 1375, 12, { weight: 600, color: text.accent || hue(28, 1371, 170, 1383, accent), spacing: 1.2 });
+  return ctx.canvas;
+}
+
+/** 文字栏最上面十几行从透明到不透明的渐变，拆字和抹字都从这里渐渐开始。 */
+function riseOf(ctx) {
+  const rise = ctx.createLinearGradient(0, 4, 0, 18);
+  rise.addColorStop(0, 'rgba(0,0,0,0)');
+  rise.addColorStop(1, '#000');
+  return rise;
+}
+
+/** 没有 3D 的平面版：把字（typeset 画的，比卡面清楚一倍）连同一道影子直接印在卡面 front 上。 */
+export function stampWords(front, words) {
+  const ctx = front.getContext('2d');
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,.7)';
+  ctx.shadowBlur = 5;
+  ctx.shadowOffsetX = 3;
+  ctx.shadowOffsetY = 4;
+  ctx.drawImage(words, 0, 1400 - words.height / 2, 700, words.height / 2);
+  ctx.restore();
+}

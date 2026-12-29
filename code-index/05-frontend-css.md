@@ -35,7 +35,7 @@
 > 通行证检视器样式表（`.cv` 前缀），由 `index.html` 和 `showcase.html` 用 `<link>` 引入。全屏深色展台（大隐藏另有自己的底色）、准备立体画面时先弹出来的垫图、圆形按钮、工具条、信息面板和磨损刻度、分享面板、无 WebGL 的平面翻面版，含宽屏、横屏手机、矮屏和减少动态效果适配。
 
 - 类型 css · 138 行 · 10,740 字节 · blob `555d9d7a06` · 解析：postcss · 索引单元 102
-- 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
+- 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 #### <a id="u-c5cbb59ad2"></a>L1–16 · 通行证检视：深色展台，底色带一点品质色（--tier），信息收在下面的面板里。--spot 是通行证背后那团光的位置。
 
@@ -174,7 +174,7 @@
 > 抽卡页的样式，由 `index.html` 在 `ui.css` 之后、`reveal.css` 之前加载：卡池按钮、待机盒子与说明、本池卡面、次要入口、抽卡按钮、结果面板和抽卡确认框，以及平板、手机、矮屏和横屏的布局。类名大多以 `draw-` 开头。
 
 - 类型 css · 172 行 · 10,188 字节 · blob `6d39098b8a` · 解析：postcss · 索引单元 119
-- 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)
+- 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 #### <a id="u-d821b4539f"></a>L1 · 抽卡页：卡池色块、待机盒子、本池卡面、抽卡按钮，以及确认框和抽卡结果。
 
@@ -363,7 +363,7 @@
 > 农庄页的基础样式：深色配色变量、顶栏、导航、标题头、面板、按钮、印章徽章、弹层、提示条和进度条。
 
 - 类型 css · 594 行 · 21,090 字节 · blob `fa1bd54b29` · 解析：postcss · 索引单元 175
-- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/sync-farm.mjs`](10-deploy-meta.md#f-d3c24d9802)
+- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)、[`tools/sync-farm.mjs`](10-deploy-meta.md#f-d3c24d9802)
 
 #### <a id="u-627184edea"></a>L1–68 · (文件开头)
 
@@ -611,7 +611,7 @@
 > 820px 以下农场页的紧凑排版，并在全页隐藏滚动条。
 
 - 类型 css · 48 行 · 1,803 字节 · blob `03445b64b2` · 解析：postcss · 索引单元 30
-- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/css/ui-refresh.css`](#f-b549fb529d)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/css/ui-refresh.css`](#f-b549fb529d)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 #### <a id="u-1880944186"></a>L1–48 · Phone compaction for the playable farm page (keeps the desktop layout…
 
@@ -654,7 +654,7 @@
 > 农场页样式：田垄、田块各状态、种子行囊和农事手记。
 
 - 类型 css · 221 行 · 7,798 字节 · blob `0edcfc5a6d` · 解析：postcss · 索引单元 64
-- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 #### <a id="u-0cda6db6d5"></a>L1–110 · (文件开头) · 第1部分
 
@@ -743,7 +743,7 @@
 > 好友页、串门页、收件箱的样式，以及田块上的祈福标签和返回主站箭头。
 
 - 类型 css · 256 行 · 7,673 字节 · blob `6f383dd414` · 解析：postcss · 索引单元 92
-- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 #### <a id="u-73b2ddb66a"></a>L1–108 · Friends, visits and the farm inbox. · 第1部分
 
@@ -860,7 +860,7 @@
 > 客栈页样式：出餐台与客位、评级、菜单、营业批次、老饕和饮品。
 
 - 类型 css · 293 行 · 12,197 字节 · blob `7390299492` · 解析：postcss · 索引单元 110
-- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 #### <a id="u-64970261cc"></a>L1–206 · (文件开头)
 
@@ -1432,7 +1432,7 @@ ui-refresh.css 的浅色版：细滚动条、庄务与菜单清单框、底部�
 > 仓库抽屉、游商面板和庄园手册的样式。
 
 - 类型 css · 138 行 · 6,209 字节 · blob `dff1e797a3` · 解析：postcss · 索引单元 63
-- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 #### <a id="u-35197fbf18"></a>L1–56 · (文件开头)
 
@@ -1520,7 +1520,7 @@ ui-refresh.css 的浅色版：细滚动条、庄务与菜单清单框、底部�
 > 总览页样式：农庄图、天时卡、今日庄务、系统入口卡和循环条。
 
 - 类型 css · 327 行 · 11,495 字节 · blob `804316e3aa` · 解析：postcss · 索引单元 105
-- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 #### <a id="u-3dc0dd0883"></a>L1–10 · (文件开头)
 
@@ -1662,7 +1662,7 @@ ui-refresh.css 的浅色版：细滚动条、庄务与菜单清单框、底部�
 > 加工台页样式：生产中工单、排队列表、原料列表和品质标签。
 
 - 类型 css · 74 行 · 5,084 字节 · blob `edf3c0638f` · 解析：postcss · 索引单元 53
-- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 #### <a id="u-2821bb9b43"></a>L1–74 · 加工台独立页面样式：黑金墨绿主题，信息层级清晰
 
@@ -1728,7 +1728,7 @@ ui-refresh.css 的浅色版：细滚动条、庄务与菜单清单框、底部�
 > 养殖页样式：合并后的畜栏和鱼塘卡片、概况、入栏投苗与扩建。
 
 - 类型 css · 85 行 · 5,383 字节 · blob `38ce258630` · 解析：postcss · 索引单元 60
-- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 #### <a id="u-6d39e7a550"></a>L1–16 · (文件开头)
 
@@ -1819,7 +1819,7 @@ ui-refresh.css 的浅色版：细滚动条、庄务与菜单清单框、底部�
 > 各页在 1260 到 420px 各档宽度下的布局，手机上导航移到底部。
 
 - 类型 css · 229 行 · 10,243 字节 · blob `2beeaacb06` · 解析：postcss · 索引单元 184
-- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 #### <a id="u-2eaac47b46"></a>L1–52 · (文件开头) · 第1部分
 
@@ -2034,7 +2034,7 @@ ui-refresh.css 的浅色版：细滚动条、庄务与菜单清单框、底部�
 > 较后加载的覆盖样式：清单框内滚动、细金滚动条、出餐台对齐和面板收口。
 
 - 类型 css · 419 行 · 14,600 字节 · blob `b1d2db6b42` · 解析：postcss · 索引单元 114
-- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/css/light.css`](#f-93d8930022)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/farm/css/farm-compact.css`](#f-8787db2a5a)
 
 #### <a id="u-bc230761a3"></a>L1–7 · 界面收口与清单滑动重构（最后加载，统一覆盖旧面板规则）： * 1) 任务模块 / 今日菜单模块：头部固定 + 清单框内独立滚动 + 底部栏…
@@ -2237,7 +2237,7 @@ ui-refresh.css 的浅色版：细滚动条、庄务与菜单清单框、底部�
 > 模拟股市页面的样式，由 `index.html` 在 `style.css` 之后加载，桌面、中屏和手机三种布局都在这里。类名以 `mk-` 开头，沿用 `style.css` 的主题变量，另在 `.market-view` 上定义涨跌色与指标线颜色。
 
 - 类型 css · 475 行 · 23,270 字节 · blob `e396dbd7f9` · 解析：postcss · 索引单元 274
-- 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)
+- 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 #### <a id="u-c7216eb88a"></a>L1–34 · 模拟股市。宽屏三栏：行情列表 / 图表 / 下单；1100px 以下下单收进底部抽屉； 760px 以下分「列表」和「详情」两级，由根元素…
 
@@ -2572,7 +2572,7 @@ ui-refresh.css 的浅色版：细滚动条、庄务与菜单清单框、底部�
 > 开盒动画的样式，由 `index.html` 在 `draw.css` 之后加载：全屏外壳、连抽进度、3D 画布的光晕与撕条提示、摊开全部结果的卡墙、放大亮相和关键帧，并为横屏手机压缩上下两条。类名以 `rv-`、`hb-`、`spot-` 开头。
 
 - 类型 css · 182 行 · 12,184 字节 · blob `978e265d80` · 解析：postcss · 索引单元 130
-- 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)
+- 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/reveal.js`](03-frontend-js.md#f-64eba894c7)
 
 #### <a id="u-6ec112a39a"></a>L1 · 开盒动画：外壳、3D 盒子的光晕与撕条提示、十连 / 百连的盒墙。
@@ -2770,7 +2770,7 @@ ui-refresh.css 的浅色版：细滚动条、庄务与菜单清单框、底部�
 > 公开展示页 `showcase.html` 的样式表，含字体声明、跟随系统的明暗配色和居中的展示布局。检视器样式另在 `card-viewer.css`。
 
 - 类型 css · 36 行 · 3,868 字节 · blob `0e5694a655` · 解析：postcss · 索引单元 33
-- 被引用：[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
+- 被引用：[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/fonts/print-latin.woff2`](04-frontend-html.md#f-2b6f18994a)、[`public/_v024/minigames/pass/fonts/print-narrow.woff2`](04-frontend-html.md#f-4dd4c61e8b)、[`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067)、[`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
 
 #### <a id="u-e6d64c2c6d"></a>L1–36 · 公开展示页（showcase.html），明暗跟随系统。Pass Print 等字体给立体卡背的印刷字用。
@@ -2817,7 +2817,7 @@ ui-refresh.css 的浅色版：细滚动条、庄务与菜单清单框、底部�
 > 「缘缘庄通行证」主界面的基础样式表，只被 `index.html` 引入，其后由 `market.css`、`ui.css`、`draw.css` 等补充或覆盖；公开展示页和 3D 检视器各有自己的样式文件。前半部分定义明暗两套配色变量和镭射渐变 `--foil`，以及表单、按钮、顶栏、公告、小卡片 `.pass-tile`、图鉴、弹窗与提示的基础样式。后半部分是主界面锁定滚动的布局、全屏按钮、手机与横屏适配，以及图鉴和个人展示面板。抽卡页样式在 `draw.css`，不在这里。
 
 - 类型 css · 987 行 · 31,862 字节 · blob `60cd2a160e` · 解析：postcss · 索引单元 331
-- 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)
+- 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 #### <a id="u-003a1fb057"></a>L1–88 · (文件开头)
 
@@ -3287,7 +3287,7 @@ v6.1 样式（下半）：自定义展示弹窗的选项行 `.showcase-option`�
 > 界面层样式，在 `style.css` 和 `market.css` 之后加载并覆盖它们。包含四个本地字体、品牌图标与铜钱、登录页、导航栏与滑块、页面切换过渡、盒面风格的首页轮播与首页各卡片、「我的」页、头像与编辑资料弹窗、小卡片的星级颜色与光效。配色变量定义在 `style.css`，抽卡页在 `draw.css`，开盒动画在 `reveal.css`。
 
 - 类型 css · 483 行 · 28,519 字节 · blob `fa0f2c6911` · 解析：postcss · 索引单元 342
-- 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)
+- 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/draw.css`](#f-900fc6774e)、[`public/_v024/minigames/pass/fonts/print-latin.woff2`](04-frontend-html.md#f-2b6f18994a)、[`public/_v024/minigames/pass/fonts/print-narrow.woff2`](04-frontend-html.md#f-4dd4c61e8b)、[`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067)、[`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a)、[`public/_v024/minigames/pass/market.css`](#f-dfdbc2d1e1)、[`public/_v024/minigames/pass/motion.js`](03-frontend-js.md#f-eb085def8e)、[`public/_v024/minigames/pass/style.css`](#f-a56c69a095)
 
 #### <a id="u-2be28387d3"></a>L1–46 · 界面层：字体、品牌印章与缘元、导航栏、首页、我的。 在 style.css 与 market.css 之后加载，配色变量定义在 style…

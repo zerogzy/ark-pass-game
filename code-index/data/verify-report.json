@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-29T00:41:57.105Z",
- "commit": "d676709b9610bdad219128956283fe213244bd0c",
+ "generatedAt": "2026-12-29T00:57:07.388Z",
+ "commit": "1bce718ab5bf3e6838a0681edb5a61374c1061b9",
  "pass": true,
  "mutationsDetected": true,
  "results": [
@@ -10,8 +10,8 @@
    "method": "git ls-files --cached --others --exclude-standard 去掉已从磁盘删除的，得到的路径集合与 index.files 逐一比对（没有 git add 的新文件也算）",
    "pass": true,
    "numbers": {
-    "git可见": 4695,
-    "索引": 4695,
+    "git可见": 4704,
+    "索引": 4704,
     "仅git": 0,
     "仅索引": 0
    },
@@ -24,8 +24,8 @@
    "method": "用 fs.readdirSync 递归遍历仓库目录（排除 .git、node_modules、code-index/ 与 .gitignore 忽略的文件），与 index.files 比对",
    "pass": true,
    "numbers": {
-    "磁盘": 4695,
-    "索引": 4695,
+    "磁盘": 4704,
+    "索引": 4704,
     "仅磁盘": 0,
     "仅索引": 0
    },
@@ -39,10 +39,10 @@
    "pass": true,
    "numbers": {
     "HEAD文件": 4695,
-    "索引": 4695,
-    "与HEAD一致": 4116,
-    "未提交改动": 579,
-    "commit": "d676709"
+    "索引": 4704,
+    "与HEAD一致": 4692,
+    "未提交改动": 12,
+    "commit": "1bce718"
    },
    "problems": [],
    "problemCount": 0
@@ -53,9 +53,9 @@
    "method": "逐个读取磁盘文件，按 git blob 的定义（sha1(\"blob <长度>\\0\" + 内容)）自行计算哈希：先按原始字节算，不一致时再把 CRLF 归一成 LF 算；任一与 index.files[].oid 相同即视为内容一致",
    "pass": true,
    "numbers": {
-    "已哈希": 4695,
-    "原始字节一致": 4542,
-    "仅换行符不同": 153,
+    "已哈希": 4704,
+    "原始字节一致": 4548,
+    "仅换行符不同": 156,
     "不一致": 0
    },
    "problems": [],
@@ -67,9 +67,9 @@
    "method": "独立读取每个文本文件，标记所有顶层单元的 [docStart|start, end] 行区间，统计未被覆盖的非空行",
    "pass": true,
    "numbers": {
-    "文本文件": 187,
-    "总行数": 122836,
-    "非空行": 120532,
+    "文本文件": 196,
+    "总行数": 123255,
+    "非空行": 120921,
     "未覆盖": 0
    },
    "problems": [],
@@ -81,10 +81,10 @@
    "method": "用 meriyah（与提取器所用的 acorn 无关的另一个解析器）解析每个 JS 文件与内联脚本，取每个函数体、类体的 行:列 位置，与索引中 fn/method/cb/class 单元逐个比对；并比对顶层语句数、import 数、导出名",
    "pass": true,
    "numbers": {
-    "JS文件(含内联脚本所在HTML)": 97,
-    "函数": 2328,
+    "JS文件(含内联脚本所在HTML)": 105,
+    "函数": 2372,
     "类": 5,
-    "顶层语句": 1515
+    "顶层语句": 1571
    },
    "problems": [],
    "problemCount": 0
@@ -95,10 +95,10 @@
    "method": "不经过任何解析器，直接用正则逐行匹配 function 声明、函数赋值、class、顶格变量声明、addEventListener、process.env，再到索引里按「文件+行号+名字」查找",
    "pass": true,
    "numbers": {
-    "function声明": 699,
-    "函数赋值": 229,
+    "function声明": 709,
+    "函数赋值": 238,
     "class": 5,
-    "顶格变量": 471,
+    "顶格变量": 488,
     "addEventListener": 141,
     "process.env": 41
    },
@@ -241,10 +241,10 @@
    "method": "读取合并后的 data/semantic.json，逐个核对 describe=true 的单元、全部非图片文件、全部素材分组",
    "pass": true,
    "numbers": {
-    "应描述单元": 3241,
+    "应描述单元": 3290,
     "建索引时经第二方复核": 753,
-    "随改动更新": 2488,
-    "文件小结": 189,
+    "随改动更新": 2537,
+    "文件小结": 198,
     "素材目录": 14
    },
    "problems": [],
@@ -256,7 +256,7 @@
    "method": "每条说明都存着写下或核对它时那段源码的指纹；这里从磁盘重新读源码算指纹逐条比对，源码变了而说明没有重新核对的都会报出来。同时检查说明里没有写死行号",
    "pass": true,
    "numbers": {
-    "对得上": 3444,
+    "对得上": 3502,
     "待核对": 0
    },
    "problems": [],
@@ -268,7 +268,7 @@
    "method": "取 app/ 与前端目录下的每个 .js / .css / .html，按文件名在 data/overview.md 里查找",
    "pass": true,
    "numbers": {
-    "应提到": 92
+    "应提到": 98
    },
    "problems": [],
    "problemCount": 0
@@ -280,10 +280,10 @@
    "pass": true,
    "numbers": {
     "文档": 15,
-    "应有锚点": 13773,
-    "实有锚点": 13773,
-    "文件": 4695,
-    "单元": 9064
+    "应有锚点": 13873,
+    "实有锚点": 13873,
+    "文件": 4704,
+    "单元": 9155
    },
    "problems": [],
    "problemCount": 0

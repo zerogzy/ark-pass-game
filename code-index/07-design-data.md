@@ -149,7 +149,7 @@
 > v6.1 当前使用的数据型 JS：单行把 784 张卡的数组赋给全局 `window.CARDS`，内容与 `cards-resolved-print.json` 相同，结构比 `cards-resolved.js` 多 `printArt`/`printKind`，且 `art` 换成源站 1:2 印刷图（`print` 534、`print-e2-fallback` 249、`full` 1）。被 `gallery.html`（`gallery.js` 做筛选预览）、`render-print.html`、`render-print-sheet.html`（`render.js` 渲染卡面）以 `<script>` 加载，并原样打进预览 ZIP；`resolve-print.mjs` 和 `download-print-art.mjs` 都会重写它。
 
 - 类型 js（数据型 JS） · 1 行 · 368,133 字节 · blob `69c9129844` · 解析：acorn (module) · 索引单元 22
-- 被引用：[`design/card3d-all/PREVIEW-README.txt`](#f-f311b32ff3)、[`design/card3d-all/README.md`](#f-f173d66589)、[`design/card3d-all/download-print-art.mjs`](06-design-code.md#f-c276006639)、[`design/card3d-all/gallery.html`](06-design-code.md#f-e963d66534)、[`design/card3d-all/render-print-sheet.html`](06-design-code.md#f-957bb1a459)、[`design/card3d-all/render-print.html`](06-design-code.md#f-b1acc66935)、[`design/card3d-all/resolve-print.mjs`](06-design-code.md#f-2fdc0e1480)
+- 被引用：[`design/card3d-all/PREVIEW-README.txt`](#f-f311b32ff3)、[`design/card3d-all/README.md`](#f-f173d66589)、[`design/card3d-all/download-print-art.mjs`](06-design-code.md#f-c276006639)、[`design/card3d-all/gallery.html`](06-design-code.md#f-e963d66534)、[`design/card3d-all/render-print-sheet.html`](06-design-code.md#f-957bb1a459)、[`design/card3d-all/render-print.html`](06-design-code.md#f-b1acc66935)、[`design/card3d-all/resolve-print.mjs`](06-design-code.md#f-2fdc0e1480)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -221,7 +221,7 @@
 > v6 历史素材方案的数据型 JS：单行把 784 张卡（56 期 × 14 张）的数组赋给全局 `window.CARDS`，内容与 `cards-resolved.json` 完全相同，由 `resolve-art.mjs` 生成（`cards.json` 的元数据加 `serial`、`art`、`artKind`，主图为 `full` 535 张、`portrait` 249 张）。只有 `render.html` 用 `<script>` 加载它，交给 `render.js` 渲染卡面供 `render-cards*.mjs` 截图；v6.1 起主图改用印刷图，当前实际使用的是 `cards-resolved-print.js`。
 
 - 类型 js（数据型 JS） · 1 行 · 274,960 字节 · blob `aa03c4b4ce` · 解析：acorn (module) · 索引单元 20
-- 被引用：[`design/card3d-all/README.md`](#f-f173d66589)、[`design/card3d-all/render.html`](06-design-code.md#f-7783149c18)、[`design/card3d-all/resolve-art.mjs`](06-design-code.md#f-4a03fda990)
+- 被引用：[`design/card3d-all/README.md`](#f-f173d66589)、[`design/card3d-all/render.html`](06-design-code.md#f-7783149c18)、[`design/card3d-all/resolve-art.mjs`](06-design-code.md#f-4a03fda990)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
