@@ -27,7 +27,7 @@ function shopHtml() {
     ${cardHtml(card, { tag: 'button', attrs: `data-room="card" data-index="${index}"${card.sold ? ' disabled' : ''}` })}${price(card)}</div>`).join('');
   const rows = relics.map((relic, index) => `<button class="ex-buy${relic.sold ? ' is-sold' : ''}" type="button" data-room="relic" data-index="${index}"
     ${relic.sold ? 'disabled' : ''}>${relicRow(relic, price(relic))}</button>`).join('');
-  return `${shopScene(`<span class="ex-purse">${icon('supply')}<b>${game.run.supply}</b></span>`)}
+  return `${shopScene('')}
     <div class="ex-goods">${goods}</div>
     <section class="pl-panel"><div class="pl-rows">${rows}
       <button class="ex-buy${remove.sold ? ' is-sold' : ''}" type="button" data-room="remove" ${remove.sold ? 'disabled' : ''}>

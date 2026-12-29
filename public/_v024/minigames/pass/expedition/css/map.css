@@ -19,13 +19,13 @@
 .ex-boss::before { content: ""; position: absolute; inset: 0 auto 0 -40px; width: 130px; background: repeating-linear-gradient(135deg, #17181b 0 12px, transparent 12px 24px); clip-path: polygon(60% 0, 100% 0, 40% 100%, 0 100%); }
 .ex-boss img { position: absolute; top: 3%; left: 50%; width: auto; height: 100%; translate: -46% 0; pointer-events: none; }
 .ex-boss span { position: absolute; bottom: 18px; left: 18px; z-index: 1; display: grid; justify-items: start; gap: 8px; }
-.ex-boss b { padding: 2px 12px; background: #17181b; font: 800 26px/1.4 "Pass Print SC", var(--display); white-space: nowrap; }
+.ex-boss b { padding: 2px 12px; background: #17181b; font: 800 26px/1.4 var(--title); white-space: nowrap; }
 
 .ex-route { position: relative; width: 100%; }
-.ex-route svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.ex-route path { fill: none; stroke: var(--btn-border); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
-.ex-route .is-walked { stroke: var(--coat-deep); stroke-width: 5; stroke-dasharray: none; }
-.ex-route .is-open { stroke: var(--text); stroke-width: 3; stroke-dasharray: 8 8; }
+.ex-route > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ex-route > svg path { fill: none; stroke: var(--btn-border); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
+.ex-route > svg .is-walked { stroke: var(--coat-deep); stroke-width: 5; stroke-dasharray: none; }
+.ex-route > svg .is-open { stroke: var(--text); stroke-width: 3; stroke-dasharray: 8 8; }
 
 .ex-node { --tone: var(--muted); position: absolute; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; background: none; translate: -50% -50%; }
 .ex-node > i { display: grid; place-items: center; width: 46px; height: 46px; border: 1.5px solid var(--btn-border); border-radius: 14px; background: var(--panel); color: var(--tone); transform: rotate(0deg); }

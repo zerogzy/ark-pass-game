@@ -16,8 +16,8 @@ function paint(image, body, flash, height, rage) {
   pen.drawImage(image, 0, 0, w, h);
   // 换掉颜色、留住明暗，人还是清楚的。
   pen.globalCompositeOperation = 'color';
-  pen.globalAlpha = rage ? 0.6 : 0.7;
-  pen.fillStyle = rage ? '#ff3a2c' : '#c22c52';
+  pen.globalAlpha = rage ? 0.55 : 0.6;
+  pen.fillStyle = rage ? '#ff3a2c' : '#b81f45';
   pen.fillRect(0, 0, w, h);
   pen.globalCompositeOperation = 'soft-light';
   pen.globalAlpha = 0.5;
@@ -26,6 +26,10 @@ function paint(image, body, flash, height, rage) {
   pen.globalAlpha = 1;
   pen.globalCompositeOperation = 'destination-in';
   pen.drawImage(image, 0, 0, w, h);
+
+  // 有些立绘画到边上就断了，两侧化开一点，不留齐刷刷的切口。
+  const edge = pen.createLinearGradient(0, 0, w, 0);
+  for (const [at, alpha] of [[0, 0], [0.07, 1], [0.93, 1], [1, 0]]) edge.addColorStop(at, `rgb(0 0 0 / ${alpha})`);
 
   const white = flash.getContext('2d');
   white.drawImage(image, 0, 0, w, h);
@@ -51,6 +55,9 @@ function paint(image, body, flash, height, rage) {
   back(rage ? '#ff7a2e' : '#ff4d78', -20, 5, 0.85);
   back(rage ? '#8c1020' : '#5c1230', 22, -4, 0.6);
   pen.globalAlpha = 1;
+  pen.globalCompositeOperation = 'destination-in';
+  pen.fillStyle = edge;
+  pen.fillRect(0, 0, w, h);
 }
 
 /** 在 box 里放一个残响。换阶段时再调一次 set(true)。 */

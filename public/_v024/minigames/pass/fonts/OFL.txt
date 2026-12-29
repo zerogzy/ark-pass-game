@@ -2,6 +2,7 @@
 - print-latin.woff2：Outfit，Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
 - print-narrow.woff2：Bebas Neue，Copyright © 2010 by Dharma Type.
 - print-sc.woff2：Noto Sans SC，Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+- expedition-sc.woff2：Noto Sans SC，来源同上，由 design/play/make-font.py 生成
 - yyz-serif.woff2：Noto Serif SC，版权声明与许可证全文见下
 
 Copyright 2012 Google Inc. All Rights Reserved.

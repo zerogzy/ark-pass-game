@@ -15,10 +15,16 @@ let onMove = () => undefined;
 let moving = false;
 
 /** 节点位置稍微错开一点，不排成死板的格子；同一个节点每次都落在同一处。 */
+/** 这一层的路偏向哪边就往回挪，让整张图居中。 */
+function shift() {
+  const cols = game.run.map.nodes.filter((node) => node.id !== 'boss').map((node) => node.col);
+  return 40 - (Math.min(...cols) + Math.max(...cols)) * 10;
+}
+
 function spot({ id, row, col }) {
   if (id === 'boss') return { x: 50, y: 0 };
   const seed = (row * 7 + col * 13 + game.run.act * 5) % 9;
-  return { x: 10 + col * 20 + (seed - 4) * 0.7, y: (ROWS - row) * GAP - EDGE + 10 + ((seed * 5) % 9) - 4 };
+  return { x: 10 + shift() + col * 20 + (seed - 4) * 0.7, y: (ROWS - row) * GAP - EDGE + 10 + ((seed * 5) % 9) - 4 };
 }
 
 function edgesHtml(nodes, path) {

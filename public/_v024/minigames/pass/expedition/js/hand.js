@@ -23,15 +23,18 @@ export function createHand({ root, focusBox, aim, on }) {
   function place(index, count) {
     const width = root.clientWidth;
     const card = root.firstElementChild?.offsetWidth || 108;
-    const gap = Math.min(card * 0.9, (width - card - 16) / Math.max(1, count - 1));
+    const gap = Math.min(card * 0.9, (width - card - 30) / Math.max(1, count - 1));
     const middle = index - (count - 1) / 2;
-    const turn = middle * Math.min(3.4, 22 / count);
-    return { x: middle * gap, y: Math.abs(middle) ** 1.7 * Math.min(3, 18 / count), turn };
+    const turn = middle * Math.min(2.6, 13 / count);
+    return { x: middle * gap, y: Math.abs(middle) ** 1.7 * Math.min(2, 9 / count), turn };
   }
 
   const shape = ({ x, y, turn }) => `translate(calc(-50% + ${x.toFixed(1)}px), ${y.toFixed(1)}px) rotate(${turn.toFixed(2)}deg)`;
 
   function layout() {
+    // 牌挤到互相盖住时，宽牌也只写要点，露出来的一条就能看懂。
+    const step = order.length > 1 ? place(1, order.length).x - place(0, order.length).x : Infinity;
+    root.classList.toggle('is-tight', step < (root.firstElementChild?.offsetWidth || 0) * 0.86);
     order.forEach((uid, index) => {
       const item = items.get(uid);
       item.at = place(index, order.length);
@@ -122,7 +125,8 @@ export function createHand({ root, focusBox, aim, on }) {
     else {
       paintFocus();
       const item = items.get(uid);
-      const limit = Math.max(0, (root.clientWidth - focusBox.offsetWidth) / 2 - 8);
+      // 窄屏放正中，两边的费用和结束回合都不会被盖住。
+      const limit = root.clientWidth < 700 ? 0 : (root.clientWidth - focusBox.offsetWidth) / 2 - 8;
       focusBox.style.setProperty('--x', `${Math.max(-limit, Math.min(limit, item.at.x))}px`);
       move(focusBox.firstElementChild, [{ transform: 'translateY(70px) scale(.62)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], 170);
       if (!quiet) sound.play('tap');

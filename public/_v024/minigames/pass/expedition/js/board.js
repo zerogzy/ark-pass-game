@@ -43,7 +43,14 @@ export function createBoard({ root, me, foes, piles, battle, launch }) {
     },
     /** 还能打的张数写在结束回合底下，都打不了时按钮亮起来。 */
     paintEnd() {
-      const left = battle()?.hand.filter((card) => card.playable).length || 0;
+      // 从便宜的数起，数到费用花完，写的是真能打出去的张数。
+      let energy = me.energy;
+      let left = 0;
+      const playable = (battle()?.hand || []).filter((card) => card.playable).sort((a, b) => a.cost - b.cost);
+      for (const card of playable) {
+        energy -= card.cost;
+        if (energy >= 0) left += 1;
+      }
       const button = $('.ex-end');
       button.disabled = !battle();
       button.classList.toggle('primary', !left);

@@ -23,9 +23,9 @@
   background: repeating-linear-gradient(135deg, #17181b 0 13px, transparent 13px 26px);
   clip-path: polygon(68% 0, 95% 0, 35% 100%, 8% 100%);
 }
-.ex-poster-cast img { position: absolute; right: 0; bottom: 0; z-index: 1; width: auto; height: 104%; pointer-events: none; }
+.ex-poster-cast img { position: absolute; top: 3%; right: 5%; z-index: 1; width: auto; height: 138%; pointer-events: none; -webkit-mask: linear-gradient(90deg, transparent, #000 14%); mask: linear-gradient(90deg, transparent, #000 14%); }
 .ex-poster-copy { position: relative; z-index: 2; display: grid; align-content: center; justify-items: start; padding: 28px 40px; }
-.ex-poster h1 { margin: 14px 0 6px; font: 800 60px/1.1 "Pass Print SC", var(--display); white-space: nowrap; }
+.ex-poster h1 { margin: 14px 0 6px; font: 800 60px/1.1 var(--title); white-space: nowrap; }
 .ex-poster p { font-size: 16px; }
 .ex-poster .btn { min-width: 168px; min-height: 52px; margin-top: 24px; font-size: 17px; }
 
@@ -53,7 +53,7 @@
 
 .ex-poster.is-result { min-height: 340px; }
 .is-result .ex-poster-cast { bottom: 0; }
-.is-result .ex-poster-cast img { height: 116%; bottom: auto; top: 2%; right: 4%; }
+.is-result .ex-poster-cast img { top: 2%; right: 4%; height: 150%; }
 .ex-poster.is-result strong { margin-top: 12px; font: 800 72px/1 var(--display); font-variant-numeric: tabular-nums; }
 .ex-tally li { display: flex; align-items: baseline; gap: 8px; min-height: 42px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); animation: pl-rise .36s calc(.25s + var(--i) * .13s) backwards; }
 .ex-tally li span { font-size: 15px; }
@@ -64,17 +64,17 @@
 .ex-prizes .is-coins b { font: 800 22px/1 var(--display); }
 
 @media (max-width: 760px) {
-  .ex-poster { min-height: min(430px, 56vh); border-radius: 14px; }
-  .ex-poster-cast { bottom: 44px; width: 78%; }
-  .ex-poster-cast::before { clip-path: polygon(34% 0, 100% 0, 100% 100%, 4% 100%); }
-  .ex-poster-cast::after { left: -4%; width: 44%; background: repeating-linear-gradient(135deg, #17181b 0 8px, transparent 8px 16px); }
-  .ex-poster-cast img { right: -16%; height: 88%; }
-  .ex-poster-copy { align-content: space-between; padding: 18px; }
-  .ex-poster-copy > .btn { margin-top: auto; }
-  .ex-poster h1 { margin: 10px 0 2px; font-size: 36px; }
+  .ex-poster { min-height: min(356px, 43vh); border-radius: 14px; }
+  .ex-poster-cast { bottom: 44px; width: 60%; }
+  .ex-poster-cast::before { clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%); }
+  .ex-poster-cast::after { left: -4%; width: 40%; background: repeating-linear-gradient(135deg, #17181b 0 8px, transparent 8px 16px); clip-path: polygon(82% 0, 100% 0, 25% 100%, 7% 100%); }
+  .ex-poster-cast img { top: 9%; right: -34%; height: 92%; }
+  .ex-poster-copy { align-content: start; grid-template-rows: auto auto auto 1fr; padding: 18px; }
+  .ex-poster-copy > .btn { align-self: end; margin-top: 0; }
+  .ex-poster h1 { margin: 12px 0 4px; font-size: 38px; }
   .ex-poster p { font-size: 14px; }
   .ex-poster .btn { min-width: 132px; }
-  .ex-depth-row { gap: 6px; }
+  .ex-depth-row { grid-template-columns: repeat(4, 1fr); }
   .ex-depth-row button { height: 46px; border-radius: 10px; }
   .ex-depth-row b { font-size: 18px; }
 

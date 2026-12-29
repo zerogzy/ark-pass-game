@@ -33,7 +33,7 @@
 .ex-totals b { font: 800 18px/1 var(--display); font-variant-numeric: tabular-nums; }
 .ex-totals > span .pl-icon { color: var(--ex-hit); }
 .ex-totals > div { display: flex; gap: 6px; }
-.ex-totals .pl-tag { height: 32px; padding: 0 14px 0 10px; border: 0; }
+.ex-totals .pl-tag { height: 40px; padding: 0 14px 0 10px; border: 0; }
 
 .ex-chips { display: flex; gap: 8px; margin-bottom: 10px; overflow-x: auto; scrollbar-width: none; }
 .ex-chip { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 4px; min-width: 48px; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }

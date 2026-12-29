@@ -12,7 +12,7 @@ let texts = [];
 
 const poster = () => {
   const { run, progress, daily } = game;
-  const line = run ? `第 ${run.act} 层 · 生命 ${run.hp} / ${run.max_hp}` : '带上干员，走到最深处';
+  const line = run ? `第 ${run.act} 层 · 生命 ${run.hp} / ${run.max_hp}` : '走到最深处';
   return `<section class="ex-poster">
     <div class="ex-poster-cast"><img src="../media/play/expedition.webp?v=20261229-85" alt="" fetchpriority="high"></div>
     <div class="ex-poster-copy">
@@ -48,6 +48,14 @@ const depthPanel = () => `<section class="pl-panel ex-depth">
   <p class="ex-depth-text">${depth > 1 ? '<small>新增</small>' : ''}<b>${esc(depthLine(depth))}</b></p>
 </section>`;
 
+/** 进行中的这一局带的是谁。 */
+const runPanel = () => `<section class="pl-panel ex-team">
+  <div class="pl-panel-head"><h2>队伍</h2><span>${game.run.deck.length} 张牌 · ${game.run.relics.length} 件收藏品</span></div>
+  <div class="ex-team-row">${game.run.squad.map((member) => (
+    `<span><i><img src="${bust(member.key)}" alt=""></i><b>${esc(member.name)}</b></span>`
+  )).join('')}</div>
+</section>`;
+
 const squadPanel = () => `<section class="pl-panel ex-team">
   <div class="pl-panel-head"><h2>队伍</h2><button class="btn small" type="button" data-go="squad">编队</button></div>
   <button class="ex-team-row" type="button" data-go="squad" aria-label="编队">${Array.from({ length: 4 }, (_, index) => (
@@ -61,7 +69,7 @@ let onGo = () => undefined;
 
 function paint(fresh) {
   stage.className = `pl-stage ex-lobby${fresh ? ' is-fresh' : ''}`;
-  stage.innerHTML = poster() + (game.run ? '' : `<div class="pl-cols">${depthPanel()}${squadPanel()}</div>`);
+  stage.innerHTML = poster() + (game.run ? runPanel() : `<div class="pl-cols">${depthPanel()}${squadPanel()}</div>`);
   if (fresh) stage.scrollTop = 0;
 }
 

@@ -1,6 +1,15 @@
 /* 远征自己的外框：颜色、局内常驻条、底部按钮条、说明气泡、菜单和规则。共用的外框在 ../play/shell.css。 */
 
+/* 标题字，只含远征里会出现的字，由 design/play/make-font.py 裁出 */
+@font-face {
+  font-family: "Echo Print SC";
+  src: url("../../fonts/expedition-sc.woff2?v=20261229-85") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
 body {
+  --title: "Pass Print", "Echo Print SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --ex-hit: #cf2f4c;
   --ex-block: #2a6fb5;
   --ex-heal: #17915a;
@@ -123,11 +132,11 @@ body {
 
 .ex-relic { display: grid; flex: 0 0 auto; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--ex-ink); color: #fff; }
 .ex-relic .pl-icon { width: 28px; height: 28px; }
-.ex-relic.is-boss { background: var(--foil); color: var(--ex-ink); }
+.ex-relic.is-boss { background: var(--coat); color: var(--coat-ink); }
 [data-theme="dark"] .ex-relic:not(.is-boss) { background: #f4f3ef; color: var(--ex-ink); }
 .ex-row-copy { display: grid; flex: 1 1 auto; gap: 2px; min-width: 0; }
 .ex-row-copy b { font-size: 15px; }
-.ex-row-copy small { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.ex-row-copy small { color: var(--muted); font-size: 13px; line-height: 1.45; text-wrap: pretty; }
 .ex-count { margin-left: auto; font: 700 18px/1 var(--display); font-variant-numeric: tabular-nums; }
 .ex-relic-big { display: flex; align-items: center; gap: 16px; padding: 4px 0 8px; font-size: 15px; }
 .ex-relic-big .ex-relic { width: 72px; height: 72px; border-radius: 16px; }
