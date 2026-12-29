@@ -49,7 +49,9 @@
 /* 小卡片露出整张卡面，挂绳孔和圆角外面透出底色；同款叠成一摞时后面露出另一张的边 */
 .pass-tile { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .pass-tile .art { grid-area: 1 / 1; aspect-ratio: 1 / 2; border-radius: 3.4% / 1.7%; background: none; }
-.inventory-list .pass-tile { content-visibility: visible; }
+/* 只有屏幕附近的几行在页面里（tile-window.js），上下的空白由它撑着，不要浏览器自己挪滚动位置 */
+.inventory-list { overflow-anchor: none; }
+.inventory-list .pass-tile { content-visibility: visible; contain: layout style; }
 /* 右上角是印在卡面上的星级，款式和“新”都放左边 */
 .pass-tile .tag-new,
 .pass-tile .tile-finish { top: 5%; right: auto; left: 5px; }

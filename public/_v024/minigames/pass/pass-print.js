@@ -4,11 +4,11 @@
  * 2. 再把它铺到卡面上，盖上边框线、字、星级和磨损。这一遍始终按屏幕的原生分辨率画，所以字不管什么情况都是清楚的。
  */
 import * as THREE from './vendor/three.module.min.js';
-import { isLens } from './pass-art.js?v=20261229-84';
-import { BASICS } from './pass-effects.js?v=20261229-84';
-import { CARVE, WORDS } from './pass-letters.js?v=20261229-84';
-import { PICTURE_FRAGMENT, PRINT_VERTEX } from './pass-shader.js?v=20261229-84';
-import { bakeWear } from './pass-wear.js?v=20261229-84';
+import { isLens } from './pass-art.js?v=20261229-85';
+import { BASICS } from './pass-effects.js?v=20261229-85';
+import { CARVE, WORDS } from './pass-letters.js?v=20261229-85';
+import { PICTURE_FRAGMENT, PRINT_VERTEX } from './pass-shader.js?v=20261229-85';
+import { bakeWear } from './pass-wear.js?v=20261229-85';
 
 /** 盖在画面上的印刷：边框线、字和星级（卡背是平印的字）、磨损。磨掉的地方露出塑料底，字也跟着没了。 */
 const PRINT_FRAGMENT = `
@@ -121,6 +121,9 @@ function pictureOf(art, rear, grade, shared) {
       relief: { value: relief },
       cover: { value: cover },
       pair: { value: lens ? sheetOf(art.pair) : null },
+      fine: { value: null },
+      finePair: { value: null },
+      hd: { value: 0 },
       split: { value: layers ? 1 : 0 },
       depth: { value: rear ? 0 : depthOf(tier, finish) },
       lens: { value: lens ? 1 : 0 },
@@ -206,6 +209,26 @@ export function print(parent, shape, art, target, rear = false) {
     shoot(renderer, camera, scene.userData.detail || 1, face, picture);
   };
   return face;
+}
+
+/**
+ * 通行证正面换上 AI 放大过的立绘，face 是 makePass 给的正面材质，fine 来自 pass-press.js 的 fineArt()。
+ * 先传给显卡再换上，画面不会断；分了层的把旧立绘放掉，没分层的旧图还要用。
+ */
+export function sharpenFace(renderer, { uniforms }, { figure, pair }) {
+  if (!figure) return;
+  const [main, other] = [sheetOf(figure, true), sheetOf(pair, true)];
+  main.wrapS = main.wrapT = THREE.MirroredRepeatWrapping;
+  for (const texture of [main, other]) if (texture) renderer.initTexture(texture);
+  if (uniforms.split.value) {
+    uniforms.figure.value.dispose();
+    uniforms.figure.value = main;
+  } else {
+    if (uniforms.lens.value && !other) return;
+    uniforms.fine.value = main;
+    uniforms.finePair.value = other;
+  }
+  uniforms.hd.value = 1;
 }
 
 /** group 里所有的画面着色器在后台编译。它们是画进贴图的，和画到屏幕上的不是同一份，要另外编译。 */

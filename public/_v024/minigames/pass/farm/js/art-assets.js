@@ -1,5 +1,5 @@
 /*
- * 素材映射：食材、菜品、动物、鱼各用哪张图。没有图的半成品画成一只印着字的小包装。
+ * 素材映射：食材、菜品、动物、鱼、田里的植株各用哪张图。没有图的半成品画成一只印着字的小包装。
  */
 (function () {
   'use strict';
@@ -41,6 +41,12 @@
     if (!product) return '';
     return INGREDIENTS.includes(id) ? picture(`ingredients/${id}`, product.name, cls) : pack(id, product, cls);
   };
+
+  /** 田里长到哪一步用哪张图：刚种下是嫩芽，过了三成长成植株，熟了挂上果。share 是 0–1 的进度。 */
+  const plantFile = (id, share) => `plots/${share < 0.3 ? 'sprout' : `${id}-${share < 1 ? 'young' : 'ripe'}`}`;
+  A.plantUrl = (id, share) => pictureUrl(`art/${plantFile(id, share)}`);
+  A.plant = (id, share, cls) => picture(plantFile(id, share), D.productName(id), cls);
+  A.soil = (cls) => picture('plots/soil', '空地', cls);
 
   A.dish = function (id, cls) {
     const dish = D.byId(D.DISHES, id);

@@ -1,4 +1,4 @@
-"""图标用的人像：从德克萨斯的精二立绘里裁出脸，放大 4 倍再抠掉背景，写成 design/icon/texas.webp。
+"""图标用的人像：从德克萨斯的精二立绘里裁出头和肩膀，放大 4 倍再抠掉背景，写成 design/icon/texas.webp。
 
   pip install onnxruntime numpy pillow
   下载两个模型（都在 huggingface.co）：
@@ -15,7 +15,8 @@ import onnxruntime as ort
 from PIL import Image
 
 OUT = Path('design/icon/texas.webp')
-FACE = (330, 0, 660, 330)  # 脸在立绘里的位置
+BUST = (270, 0, 760, 490)  # 头和肩膀在立绘里的位置，要够长：图标裁成圆形时底下不能露空
+SIDE = 1400
 
 
 def load(path):
@@ -48,15 +49,16 @@ def cut(model, image):
     """抠出人物。边上半透明的一圈带着背景色，收紧一点再羽化。"""
     small = image.resize((1024, 1024), Image.LANCZOS)
     mask = picture(model.run(None, {'img': tensor(small)})[0][0, 0]).resize(image.size, Image.BICUBIC)
-    solid = np.clip((np.asarray(mask).astype(np.float32) / 255 - .35) / .5, 0, 1)
+    solid = np.clip((np.asarray(mask).astype(np.float32) / 255 - .62) / .3, 0, 1)
     done = image.copy()
     done.putalpha(picture(solid))
     return done
 
 
 def main(art, upscaler, segmenter):
-    face = on_white(Image.open(art).convert('RGBA').crop(FACE))
-    cut(load(segmenter), enlarge(load(upscaler), face)).save(OUT, quality=92, method=6)
+    face = on_white(Image.open(art).convert('RGBA').crop(BUST))
+    done = cut(load(segmenter), enlarge(load(upscaler), face))
+    done.resize((SIDE, SIDE), Image.LANCZOS).save(OUT, quality=92, method=6)
 
 
 if __name__ == '__main__':

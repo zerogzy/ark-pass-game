@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="rim" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#ffeaa6"/><stop offset=".45" stop-color="#e2ab35"/><stop offset="1" stop-color="#8f5d10"/></linearGradient>
+    <linearGradient id="face" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffd970"/><stop offset=".5" stop-color="#efb63c"/><stop offset="1" stop-color="#cc8c1f"/></linearGradient>
+    <linearGradient id="dip" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#8f5d10"/><stop offset="1" stop-color="#fff0b8"/></linearGradient>
+  </defs>
+  <path fill="#7a4c08" d="M32 1a31 31 0 1 0 0 62 31 31 0 0 0 0-62zM22.500 22.500h19v19h-19z" fill-rule="evenodd"/>
+  <path fill="url(#rim)" d="M32 2.500a29.500 29.500 0 1 0 0 59 29.500 29.500 0 0 0 0-59zM22 22h20v20H22z" fill-rule="evenodd"/>
+  <path fill="url(#dip)" d="M32 8.500a23.500 23.500 0 1 0 0 47 23.500 23.500 0 0 0 0-47zM18 18h28v28H18z" fill-rule="evenodd"/>
+  <path fill="url(#face)" d="M32 10a22 22 0 1 0 0 44 22 22 0 0 0 0-44zM18 18h28v28H18z" fill-rule="evenodd"/>
+  <path fill="#fff6d2" opacity=".85" d="M9.200 24.500A24.500 24.500 0 0 1 27 7.300l.8 3.200a21.300 21.300 0 0 0-15.500 15z"/>
+</svg>

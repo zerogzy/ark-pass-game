@@ -9,10 +9,10 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | 文件 | 行数 | 单元 | 小结 |
 |---|---|---|---|
 | [`.env.example`](#f-d4dae00d11) | 14 | 10 | 环境变量样例文件，对应服务器上的 `/etc/ark-game.env`（root 属主、权限 600，由 systemd 的 `EnvironmentFile` 加载）；共 1… |
-| [`.gitignore`](#f-a5cc2925ca) | 19 | 19 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.e… |
+| [`.gitignore`](#f-a5cc2925ca) | 20 | 20 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.e… |
 | [`CLAUDE.md`](#f-2d5d10cfc5) | 34 | 3 | 给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-ind… |
 | [`NOTICE.md`](#f-392074a183) | 7 | 1 | 权利声明文件，共五条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；农… |
-| [`README.md`](#f-8ec9a00bfd) | 296 | 19 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿… |
+| [`README.md`](#f-8ec9a00bfd) | 307 | 20 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿… |
 | [`android/AndroidManifest.xml`](#f-b6e80bbb65) | 30 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
 | [`android/assets/offline.html`](#f-80750b0a06) | 21 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
 | [`android/build.mjs`](#f-d790f97635) | 81 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本… |
@@ -24,7 +24,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`android/src/app/arkpass/MainActivity.java`](#f-ce7a1418fa) | 268 | 1 | 安卓外壳的唯一界面：用 WebView 打开打包时写入的游戏网址，处理系统栏留空与明暗、返回键、外部链接、断网页、登录 Cookie 保存、网页选图、图片分享与存相册，并把在线更… |
 | [`android/src/app/arkpass/ShareProvider.java`](#f-ab6fbcb9a8) | 98 | 1 | 把网页传来的分享图交给系统分享面板，或存进相册。 |
 | [`android/src/app/arkpass/Updater.java`](#f-bf98112844) | 152 | 1 | APP 的在线更新：引导授权、下载安装包、调起系统安装并回报结果。 |
-| [`deploy/ark-game.nginx.conf`](#f-7899303cbe) | 80 | 11 | 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `serv… |
+| [`deploy/ark-game.nginx.conf`](#f-7899303cbe) | 99 | 14 | 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `serv… |
 | [`deploy/ark-game.service`](#f-d0262d13f3) | 20 | 3 | API 进程的 systemd 单元文件，由 `deploy/bootstrap.sh` 安装为 `/etc/systemd/system/ark-game.service` 并… |
 | [`deploy/bootstrap.sh`](#f-f6fa93b13c) | 58 | 11 | 一键部署脚本（可重复执行），在目标 Linux 服务器上以 root 运行 `sudo bash deploy/bootstrap.sh`，前提是完整仓库已放在 `/opt/ar… |
 | [`package-lock.json`](#f-fa288d1472) | 1,080 | 120 | npm 自动生成的依赖锁文件（`lockfileVersion` 3，1080 行），把 `package.json` 的两个直接依赖连同全部传递依赖锁定到确定版本和完整性哈希，… |
@@ -73,9 +73,10 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `.gitignore` <a id="f-a5cc2925ca"></a>
 
-> Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.env`、`*.pw`、所有 SQLite 数据库及其 WAL 伴生文件（`*.sqlite`、`*.sqlite-*`、`data/*.sqlite*`、`data/*.sqlite-*`）、`backups/`、`reference/`、`.tools/`（做卡用的模型和临时文件）、`__pycache__/`。还忽略安卓打包产物和签名文件（`android/build/`、发布目录 `data/app/`、`*.keystore`、`*.apk`）。另外忽略合并后的预览包 `design/card3d-all/ark-pass-card-v6.1-previews.zip`，仓库里只提交它的两个分卷 `.part-00` 和 `.part-01`。
+> Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.env`、`*.pw`、所有 SQLite 数据库及其 WAL 伴生文件（`*.sqlite`、`*.sqlite-*`、`data/*.sqlite*`、`data/*.sqlite-*`）、`backups/`、`reference/`、`.tools/`（做卡用的模型和临时文件）、`__pycache__/`。还忽略安卓打包产物和签名文件（`android/build/`、发布目录 `data/app/`、`*.keystore`、`*.apk`）。AI 放大的立绘 `media/card-hd/` 有几百 MB，也不进仓库。另外忽略合并后的预览包 `design/card3d-all/ark-pass-card-v6.1-previews.zip`，仓库里只提交它的两个分卷 `.part-00` 和 `.part-01`。
 
-- 类型 gitignore · 19 行 · 234 字节 · blob `b6ebb6b8d9` · 解析：逐行 · 索引单元 19
+- 类型 gitignore · 20 行 · 277 字节 · blob `dc4bc68749` · 解析：逐行 · 索引单元 20
+- 被引用：[`design/card3d-all/make-hd.py`](06-design-code.md#f-1390dad634)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
@@ -98,6 +99,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-62912289b2"></a>L17 | 忽略规则 | `*.keystore` |  |
 | <a id="u-0b01a64336"></a>L18 | 忽略规则 | `*.apk` |  |
 | <a id="u-714b248e8e"></a>L19 | 忽略规则 | `__pycache__/` |  |
+| <a id="u-0b386e1e31"></a>L20 | 忽略规则 | `public/_v024/minigames/pass/media/card-hd/` |  |
 
 ### `CLAUDE.md` <a id="f-2d5d10cfc5"></a>
 
@@ -111,21 +113,20 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `NOTICE.md` <a id="f-392074a183"></a>
 
-> 权利声明文件，共五条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；农庄的动物、鱼和几样食材改自微软的 Fluent Emoji（MIT 许可，全文在 `LICENSE-fluent-emoji.txt`）；代码不附带商业使用授权，二次分发或部署需遵守原素材与平台条款；仓库不包含真实账号、线上数据库、会话、服务器 IP、域名、备份或任何密钥。纯文档，不被任何代码读取。
+> 权利声明文件，共五条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；农庄的作物、食材、动物和鱼用 Z-Image-Turbo 画成，画法在 `design/farm/`；代码不附带商业使用授权，二次分发或部署需遵守原素材与平台条款；仓库不包含真实账号、线上数据库、会话、服务器 IP、域名、备份或任何密钥。纯文档，不被任何代码读取。
 
-- 类型 markdown · 7 行 · 725 字节 · blob `8baf4b9506` · 解析：Markdown 标题 · 索引单元 1
-- 引用：[`public/_v024/minigames/pass/farm/assets/art/LICENSE-fluent-emoji.txt`](04-frontend-html.md#f-194cf07798)
+- 类型 markdown · 7 行 · 732 字节 · blob `c809de3c13` · 解析：Markdown 标题 · 索引单元 1
 
 - <a id="u-bd5eb025db"></a>L1–7 `# NOTICE / 权利声明`
 
 ### `README.md` <a id="f-8ec9a00bfd"></a>
 
-> 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来、仓库、图鉴、3D 卡面检视、默认款式（素面，红色大隐藏叫猩红、棱彩大隐藏叫殿堂）与小概率特殊款式（6 星精二三种，其余三类各四种，大隐藏另有自己的，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥、加工与客栈、每天 04:00 换庄务天气、加好友要对方同意、旧存档自动升级，以及改数值、引擎或样式后要运行 `tools/sync-farm.mjs`，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明；做卡一节说明小图由 `tools/make-thumbs.mjs` 画（要 Node 22 和 Edge 或 Chrome）；仓库目录结构里也列出改着色器时对比耗时和画面的 `tools/shader-bench.mjs`。
+> 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来、仓库、图鉴、3D 卡面检视、默认款式（素面，红色大隐藏叫猩红、棱彩大隐藏叫殿堂）与小概率特殊款式（6 星精二三种，其余三类各四种，大隐藏另有自己的，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥、加工与客栈、每天 04:00 换庄务天气、加好友要对方同意、旧存档自动升级，以及改数值、引擎或样式后要运行 `tools/sync-farm.mjs`，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途（含画农庄图的 `design/farm/`）、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明；「AI 超分用的立绘」一节说明用 `make-hd.py` 做放大的立绘、单独传到服务器；做卡一节说明小图由 `tools/make-thumbs.mjs` 画（要 Node 22 和 Edge 或 Chrome）；仓库目录结构里也列出改着色器时对比耗时和画面的 `tools/shader-bench.mjs`。
 
-- 类型 markdown · 296 行 · 19,875 字节 · blob `d0b67b8f7d` · 解析：Markdown 标题 · 索引单元 19
-- 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/build-cards.mjs`](06-design-code.md#f-9302ab176e)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-figure.py`](06-design-code.md#f-c82105049c)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)、[`tools/code-style.mjs`](#f-3cfa920ff2)、[`tools/make-thumbs.mjs`](#f-b48060cc43)、[`tools/shader-bench.mjs`](#f-98f9a24828)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
+- 类型 markdown · 307 行 · 20,601 字节 · blob `384cfe0ffe` · 解析：Markdown 标题 · 索引单元 20
+- 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/build-cards.mjs`](06-design-code.md#f-9302ab176e)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-figure.py`](06-design-code.md#f-c82105049c)、[`design/card3d-all/make-hd.py`](06-design-code.md#f-1390dad634)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)、[`tools/code-style.mjs`](#f-3cfa920ff2)、[`tools/make-thumbs.mjs`](#f-b48060cc43)、[`tools/shader-bench.mjs`](#f-98f9a24828)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
 
-- <a id="u-175d58d8fa"></a>L1–296 `# 缘缘庄通行证 · Ark Pass Game`
+- <a id="u-175d58d8fa"></a>L1–307 `# 缘缘庄通行证 · Ark Pass Game`
   - <a id="u-046c57aca3"></a>L7–36 `## 功能`
   - <a id="u-415da8bfb3"></a>L37–44 `## 技术栈`
   - <a id="u-c75697fa39"></a>L45–74 `## 仓库结构`
@@ -139,11 +140,12 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
     - <a id="u-1721fd9d78"></a>L187–201 `### 发布与在线更新`
     - <a id="u-1d699a7fc3"></a>L202–208 `### 注意`
   - <a id="u-891c8c5968"></a>L209–223 `## 管理命令`
-  - <a id="u-cca377e6b3"></a>L224–286 `## 设计/卡面脚本`
-    - <a id="u-4fa3511f63"></a>L251–271 `### 做卡`
-    - <a id="u-1322698501"></a>L272–286 `### 加新干员`
-  - <a id="u-6aa0a90998"></a>L287–293 `## 数据与隐私`
-  - <a id="u-28c5e6050b"></a>L294–296 `## 权利声明`
+  - <a id="u-cca377e6b3"></a>L224–297 `## 设计/卡面脚本`
+    - <a id="u-faa42e02c9"></a>L252–272 `### 做卡`
+    - <a id="u-97d411da69"></a>L273–282 `### AI 超分用的立绘`
+    - <a id="u-c2db91bf18"></a>L283–297 `### 加新干员`
+  - <a id="u-1e7b030c54"></a>L298–304 `## 数据与隐私`
+  - <a id="u-232adca615"></a>L305–307 `## 权利声明`
 
 ### `android/AndroidManifest.xml` <a id="f-b6e80bbb65"></a>
 
@@ -200,7 +202,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `release.json`。需要 JDK 17 以上和安卓 SDK 35；签名密码从 `ARK_KEYSTORE_PASSWORD` 读取，签名文件不存在时会新建。在系统临时目录里打包，因为 `aapt2` 不认中文路径。
 
-- 类型 js · 81 行 · 5,554 字节 · blob `a087c0cf42` · 解析：acorn (module) · 索引单元 47
+- 类型 js · 81 行 · 5,554 字节 · blob `14643a8712` · 解析：acorn (module) · 索引单元 47
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/release.js`](02-backend.md#f-39429b437c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
 - 引用：[`android/AndroidManifest.xml`](#f-b6e80bbb65)
 
@@ -342,24 +344,27 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `deploy/ark-game.nginx.conf` <a id="f-7899303cbe"></a>
 
-> 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `server` 块：监听 80 端口，以 `/opt/ark-game/public` 为根提供前端静态文件，把 `/_v024/minigames/pass/api/` 反向代理到 `127.0.0.1:3010/api/`、把 `/healthz` 反向代理到后端健康检查，并按文件类别设置缓存策略（外壳目录下一层和农庄页的 HTML、JS、CSS、manifest、SVG 文件 `no-store`，`media/` 与 `farm/assets/` 素材缓存 7 天）。不含 HTTPS 配置，`server_name _` 是占位符（README 让用 `sed` 换成自己的域名），后端端口 `3010` 写死，改 `ARK_PORT` 时要同步改这里。
+> 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `server` 块：监听 80 端口，以 `/opt/ark-game/public` 为根提供前端静态文件，把 `/_v024/minigames/pass/api/` 反向代理到 `127.0.0.1:3010/api/`、把 `/healthz` 反向代理到后端健康检查，并按文件类别设置缓存策略（HTML `no-store`，脚本、样式、字体等带 `?v=` 版本戳的缓存一年、不带的不缓存，`vendor/` 缓存 30 天，`media/` 与 `farm/assets/` 素材缓存 7 天）。不含 HTTPS 配置，`server_name _` 是占位符（README 让用 `sed` 换成自己的域名），后端端口 `3010` 写死，改 `ARK_PORT` 时要同步改这里。
 
-- 类型 nginx · 80 行 · 2,419 字节 · blob `6e77c27e9f` · 解析：nginx 花括号/分号 · 索引单元 11
+- 类型 nginx · 99 行 · 3,069 字节 · blob `0c3bf686eb` · 解析：nginx 花括号/分号 · 索引单元 14
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/dev.js`](02-backend.md#f-533c6ec596)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-3b7e3ca2aa"></a>L1–80 | 区块 | `server` <br>`listen 80` `server_name _` `root /opt/ark-game/public` `index index.html` `charset utf-8` `client_max_body_size 2m` `access_log /var/log/nginx/ark-game.access.log` `error_log /var/log/nginx/ark-game.error.log` `gzip on` `gzip_min_length 512` `gzip_comp_level 5` `gzip_vary on` `gzip_proxied any` `gzip_types text/css application/javascript application/json application/manifest+json ima…` | 整个站点唯一的 `server` 块：`listen 80`（没有 TLS）、`server_name _`（占位，README 让替换成自己的域名）、`root /opt/ark-game/public`、`charset utf-8`、`client_max_body_size 2m`（与后端 `config.bodyLimit` 默认的 2 MiB 一致）、访问/错误日志写到 `/var/log/nginx/ark-game.access.log` 和 `ark-game.error.log`。开启 gzip（响应不小于 512 字节、压缩级别 5，覆盖 CSS、JS、JSON、manifest、SVG），内含 10 个 `location`：API 反代、健康检查、外壳和农庄页的文件（HTML、JS、CSS、manifest、SVG）禁缓存、`media/` 与 `farm/assets/` 长缓存、其余静态文件、根路径跳转、兜底 404 和隐藏文件拒绝访问。 |
-| <a id="u-f19090b782"></a>L24–34 | 区块 | ↳ `location /_v024/minigames/pass/api/` <br>`proxy_pass http://127.0.0.1:3010/api/` `proxy_http_version 1.1` `proxy_set_header Host $host` `proxy_set_header X-Real-IP $remote_addr` `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for` `proxy_set_header X-Forwarded-Proto $scheme` `proxy_connect_timeout 5s` `proxy_read_timeout 60s` `proxy_send_timeout 60s` | 把公开路径 `/_v024/minigames/pass/api/*` 去掉页面前缀后反向代理到 `http://127.0.0.1:3010/api/*`；之所以带前缀，是因为前端 `app.js`、`showcase.js` 用相对路径 `./api/...` 发请求。使用 HTTP/1.1，转发 `Host`、`X-Real-IP`、`X-Forwarded-For`、`X-Forwarded-Proto`：后端开启了 `trustProxy`，靠这些头得到真实 `req.ip`（限流、会话记录用），`app/auth.js` 的 `isSecureRequest` 靠 `X-Forwarded-Proto` 决定 Cookie 是否加 `Secure`。连接超时 5 秒，读、写超时各 60 秒；端口 `3010` 写死，需与 `ARK_PORT` 一致。 |
-| <a id="u-6c866c4c4f"></a>L36–40 | 区块 | ↳ `location = /healthz` <br>`proxy_pass http://127.0.0.1:3010/healthz` `proxy_set_header Host $host` `proxy_set_header X-Forwarded-Proto $scheme` | 精确匹配 `/healthz`，反向代理到后端的 `GET /healthz`（`app/server.js` 返回 `{ ok: true }`），只转发 `Host` 和 `X-Forwarded-Proto`。供外部探活或监控确认 API 进程在线。 |
-| <a id="u-420c03d21b"></a>L44–47 | 区块 | ↳ `location = /_v024/minigames/pass/` <br>`add_header Cache-Control "no-store"` `try_files /_v024/minigames/pass/index.html =404` | 精确匹配游戏入口目录 URL `/_v024/minigames/pass/`，用 `try_files` 直接返回同目录的 `index.html`（文件不存在则 404），并加 `Cache-Control: no-store`。UI 壳文件名不带内容哈希，禁止缓存是为了重新部署后浏览器下一次请求就能拿到新版。 |
-| <a id="u-a937e36db2"></a>L51–54 | 区块 | ↳ `location ~ ^/_v024/minigames/pass/(farm/((css\|js)/)?)?[\w-]+\.(html\|js\|css\|webm…` <br>`add_header Cache-Control "no-store"` `try_files $uri =404` | 主页面和农庄页的 HTML、JS、CSS、manifest、SVG：游戏目录下一层，以及 `farm/`、`farm/css/`、`farm/js/`，都加 `Cache-Control: no-store`，重新部署后马上生效。访问 `farm/` 时先由兜底规则找到 `farm/index.html`，再落到这里。 |
-| <a id="u-e8a94b8112"></a>L56–59 | 区块 | ↳ `location ~* ^/_v024/minigames/pass/(media\|farm/assets)/` <br>`add_header Cache-Control "public, max-age=604800"` `try_files $uri =404` | 卡面等素材 `media/` 和农庄图片 `farm/assets/`，浏览器缓存 7 天。 |
-| <a id="u-3429f750d7"></a>L61–63 | 区块 | ↳ `location /_v024/` <br>`try_files $uri $uri/ =404` | `/_v024/` 前缀下其余静态文件的通用规则：`try_files $uri $uri/ =404`，从 `/opt/ark-game/public` 直接读文件，不加任何缓存头。`card-viewer.js`、`card-viewer.css`、`showcase.html`、`showcase.js`、`showcase.css` 这些没被前面正则覆盖的前端文件都走这里。 |
-| <a id="u-aa7aae829c"></a>L65–67 | 区块 | ↳ `location /assets/` <br>`try_files $uri =404` | 把 `/assets/*` 作为 `public/assets/` 下的静态文件提供，找不到返回 404。当前仓库的 `public/` 下并没有 `assets/` 目录，`app/` 和 `public/` 的代码里也没有引用 `/assets/` 的地方，这条规则目前不会命中任何文件。 |
-| <a id="u-d0334146bb"></a>L69–71 | 区块 | ↳ `location = /` <br>`return 302 /_v024/minigames/pass/` | 精确匹配站点根路径 `/`，返回 302 跳转到游戏入口 `/_v024/minigames/pass/`。 |
-| <a id="u-6bbc375616"></a>L73–75 | 区块 | ↳ `location /` <br>`return 404` | 兜底规则：没有被其它 `location` 匹配的路径一律返回 404，避免 `root` 目录下预期之外的内容被访问到。 |
-| <a id="u-37338c9c5f"></a>L77–79 | 区块 | ↳ `location ~ /\.` <br>`deny all` | 正则 `/\.` 匹配路径里任何以点开头的文件或目录（如 `.git`、`.env`），`deny all` 返回 403。它在声明顺序上排在最后，nginx 按顺序取第一个命中的正则 `location`，所以已被前面 UI 壳文件正则或 `media/` 正则命中的路径不会走到这条规则。 |
+| <a id="u-92484a2b34"></a>L4–7 | 区块 | `map $arg_v $ark_game_cache` <br>`"" "no-store"` `default "public, max-age=31536000, immutable"` | 按网址里的 `v` 参数决定缓存：没带版本戳的 `no-store`，带了的缓存一年（版本戳每次发版都会换），结果放在 `$ark_game_cache`。 |
+| <a id="u-eaa6b54344"></a>L9–99 | 区块 | `server` <br>`listen 80` `server_name _` `root /opt/ark-game/public` `index index.html` `charset utf-8` `client_max_body_size 2m` `access_log /var/log/nginx/ark-game.access.log` `error_log /var/log/nginx/ark-game.error.log` `gzip on` `gzip_min_length 512` `gzip_comp_level 5` `gzip_vary on` `gzip_proxied any` `gzip_types text/css application/javascript application/json application/manifest+json ima…` | 整个站点唯一的 `server` 块：`listen 80`（没有 TLS）、`server_name _`（占位，README 让替换成自己的域名）、`root /opt/ark-game/public`、`charset utf-8`、`client_max_body_size 2m`（与后端 `config.bodyLimit` 默认的 2 MiB 一致）、访问/错误日志写到 `/var/log/nginx/ark-game.access.log` 和 `ark-game.error.log`。开启 gzip（响应不小于 512 字节、压缩级别 5，覆盖 CSS、JS、JSON、manifest、SVG），内含 12 个 `location`：API 反代、健康检查、主页和农庄页的 HTML 禁缓存、脚本样式按版本戳缓存、`vendor/` 缓存 30 天、`media/` 与 `farm/assets/` 长缓存、其余静态文件、根路径跳转、兜底 404 和隐藏文件拒绝访问。 |
+| <a id="u-815db72548"></a>L32–42 | 区块 | ↳ `location /_v024/minigames/pass/api/` <br>`proxy_pass http://127.0.0.1:3010/api/` `proxy_http_version 1.1` `proxy_set_header Host $host` `proxy_set_header X-Real-IP $remote_addr` `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for` `proxy_set_header X-Forwarded-Proto $scheme` `proxy_connect_timeout 5s` `proxy_read_timeout 60s` `proxy_send_timeout 60s` | 把公开路径 `/_v024/minigames/pass/api/*` 去掉页面前缀后反向代理到 `http://127.0.0.1:3010/api/*`；之所以带前缀，是因为前端 `app.js`、`showcase.js` 用相对路径 `./api/...` 发请求。使用 HTTP/1.1，转发 `Host`、`X-Real-IP`、`X-Forwarded-For`、`X-Forwarded-Proto`：后端开启了 `trustProxy`，靠这些头得到真实 `req.ip`（限流、会话记录用），`app/auth.js` 的 `isSecureRequest` 靠 `X-Forwarded-Proto` 决定 Cookie 是否加 `Secure`。连接超时 5 秒，读、写超时各 60 秒；端口 `3010` 写死，需与 `ARK_PORT` 一致。 |
+| <a id="u-7a3feb2c52"></a>L44–48 | 区块 | ↳ `location = /healthz` <br>`proxy_pass http://127.0.0.1:3010/healthz` `proxy_set_header Host $host` `proxy_set_header X-Forwarded-Proto $scheme` | 精确匹配 `/healthz`，反向代理到后端的 `GET /healthz`（`app/server.js` 返回 `{ ok: true }`），只转发 `Host` 和 `X-Forwarded-Proto`。供外部探活或监控确认 API 进程在线。 |
+| <a id="u-d77445e0a6"></a>L52–55 | 区块 | ↳ `location = /_v024/minigames/pass/` <br>`add_header Cache-Control "no-store"` `try_files /_v024/minigames/pass/index.html =404` | 精确匹配游戏入口目录 URL `/_v024/minigames/pass/`，用 `try_files` 直接返回同目录的 `index.html`（文件不存在则 404），并加 `Cache-Control: no-store`。UI 壳文件名不带内容哈希，禁止缓存是为了重新部署后浏览器下一次请求就能拿到新版。 |
+| <a id="u-71769bb7f9"></a>L59–62 | 区块 | ↳ `location ~ ^/_v024/minigames/pass/(farm/)?[\w-]+\.html$` <br>`add_header Cache-Control "no-store"` `try_files $uri =404` | 主页目录和 `farm/` 下的 HTML 不缓存，发版后刷新就是新的。 |
+| <a id="u-3585f088bd"></a>L64–67 | 区块 | ↳ `location ~ ^/_v024/minigames/pass/(farm/((css\|js)/)?\|fonts/)?[\w-]+\.(js\|css\|we…` <br>`add_header Cache-Control $ark_game_cache` `try_files $uri =404` | 主页、农庄和 `fonts/` 的脚本、样式、manifest、SVG、字体：缓存时长用 `$ark_game_cache`，带版本戳的长期缓存。 |
+| <a id="u-9b330857f8"></a>L70–73 | 区块 | ↳ `location ^~ /_v024/minigames/pass/vendor/` <br>`add_header Cache-Control "public, max-age=2592000"` `try_files $uri =404` | `vendor/`（three.js）同名文件不会变，缓存 30 天。 |
+| <a id="u-acfaab96b1"></a>L75–78 | 区块 | ↳ `location ~* ^/_v024/minigames/pass/(media\|farm/assets)/` <br>`add_header Cache-Control "public, max-age=604800"` `try_files $uri =404` | 卡面等素材 `media/` 和农庄图片 `farm/assets/`，浏览器缓存 7 天。 |
+| <a id="u-5f182d6e04"></a>L80–82 | 区块 | ↳ `location /_v024/` <br>`try_files $uri $uri/ =404` | `/_v024/` 前缀下其余静态文件的通用规则：`try_files $uri $uri/ =404`，从 `/opt/ark-game/public` 直接读文件，不加任何缓存头。`card-viewer.js`、`card-viewer.css`、`showcase.html`、`showcase.js`、`showcase.css` 这些没被前面正则覆盖的前端文件都走这里。 |
+| <a id="u-36690792b9"></a>L84–86 | 区块 | ↳ `location /assets/` <br>`try_files $uri =404` | 把 `/assets/*` 作为 `public/assets/` 下的静态文件提供，找不到返回 404。当前仓库的 `public/` 下并没有 `assets/` 目录，`app/` 和 `public/` 的代码里也没有引用 `/assets/` 的地方，这条规则目前不会命中任何文件。 |
+| <a id="u-81744265c4"></a>L88–90 | 区块 | ↳ `location = /` <br>`return 302 /_v024/minigames/pass/` | 精确匹配站点根路径 `/`，返回 302 跳转到游戏入口 `/_v024/minigames/pass/`。 |
+| <a id="u-5838dbd6a6"></a>L92–94 | 区块 | ↳ `location /` <br>`return 404` | 兜底规则：没有被其它 `location` 匹配的路径一律返回 404，避免 `root` 目录下预期之外的内容被访问到。 |
+| <a id="u-881ffc4a41"></a>L96–98 | 区块 | ↳ `location ~ /\.` <br>`deny all` | 正则 `/\.` 匹配路径里任何以点开头的文件或目录（如 `.git`、`.env`），`deny all` 返回 403。它在声明顺序上排在最后，nginx 按顺序取第一个命中的正则 `location`，所以已被前面 UI 壳文件正则或 `media/` 正则命中的路径不会走到这条规则。 |
 
 ### `deploy/ark-game.service` <a id="f-d0262d13f3"></a>
 
@@ -1480,7 +1485,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-4bad449e00"></a>L6 | const | `TYPES` 键：`.js` `.html` `.css` `.webp` `.jpg` `.woff2` | 开发脚本的本机静态服务用的文件类型表：脚本、样式、网页、WebP、JPEG 和字体。 |  |
 | <a id="u-07328fa082"></a>L9–21 | 函数 | `browserPath()` | 找到本机的 Edge 或 Chrome，`ARK_BROWSER` 优先；找不到就抛错。 | ← [`openPage`](#u-8c343bad1b) |
 | <a id="u-cf1c16f975"></a>L18 | 回调 | ↳ `spots.find(fn) callback(spot)` | （内联小回调） |  |
-| <a id="u-8c343bad1b"></a>L24–71 | 函数 | `async openPage(url, profile)` | 无头启动浏览器打开网址，通过调试协议连上页面，返回 `evaluate` 和 `close`。 | → [`browserPath`](#u-07328fa082)<br>← [`page`](06-design-code.md#u-5e06426398) [`work`](#u-279f381294) [`page`](#u-75f2a340a3) |
+| <a id="u-8c343bad1b"></a>L24–71 | 函数 | `async openPage(url, profile)` | 无头启动浏览器打开网址，通过调试协议连上页面，返回 `evaluate` 和 `close`。 | → [`browserPath`](#u-07328fa082)<br>← [`page`](06-design-code.md#u-b81e10aa73) [`work`](#u-279f381294) [`page`](#u-75f2a340a3) |
 | <a id="u-ae73a6363c"></a>L29–37 | 回调 | ↳ `Promise(fn) callback(resolve, reject)` | 等浏览器在错误输出里报出调试端口；提前退出就报错。 |  |
 | <a id="u-11e99ea3d4"></a>L31–35 | 回调 | 　↳ `child.stderr.on('data') callback(chunk)` | 攒错误输出，从中找调试端口。 |  |
 | <a id="u-473857a11f"></a>L36 | 回调 | 　↳ `child.on('exit') callback()` | （内联小回调） |  |
@@ -1499,7 +1504,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。
 
-- 类型 json · 80 行 · 4,743 字节 · blob `604a81a8e8` · 解析：JSON.parse + 结构推断 · 索引单元 7
+- 类型 json · 80 行 · 4,743 字节 · blob `cad5de6168` · 解析：JSON.parse + 结构推断 · 索引单元 7
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`tools/code-style.mjs`](#f-3cfa920ff2)
 - 引用：[`android/assets/offline.html`](#f-80750b0a06)、[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/errors.js`](02-backend.md#f-e9332ddcda)、[`app/farm-engine/engine-farm.js`](02-backend.md#f-47338bda5b)、[`app/farm-engine/engine-state.js`](02-backend.md#f-8630b70415)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/market.js`](02-backend.md#f-e2b32bc91f)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`design/card3d-all/cards-resolved-print.js`](07-design-data.md#f-c5a9674f84)、[`design/card3d-all/cards-resolved.js`](07-design-data.md#f-452fde6c62)、[`design/card3d-all/crop-print-sheets.py`](06-design-code.md#f-464fe36cd2)、[`design/card3d-all/download-print-art.mjs`](06-design-code.md#f-c276006639)、[`design/card3d-all/gallery.css`](06-design-code.md#f-f86a247b9a)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/render-cards-fast.mjs`](06-design-code.md#f-1567f6a653)、[`design/card3d-all/render-cards-print.mjs`](06-design-code.md#f-6456f9a6ca)、[`design/card3d-all/render-cards-skip.mjs`](06-design-code.md#f-8ab3360f2f)、[`design/card3d-all/render-cards.mjs`](06-design-code.md#f-7ce67e8e54)、[`design/card3d-all/render-print-sheets.mjs`](06-design-code.md#f-d590e967f6)、[`design/card3d-all/render.css`](06-design-code.md#f-dc122beb8d)、[`design/card3d-all/viewer.css`](06-design-code.md#f-5f1175c25a)、[`design/card3d/index.html`](06-design-code.md#f-2820f42f84)、[`design/card3d/viewer.css`](06-design-code.md#f-2e05c654fb)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd)、[`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72)、[`public/_v024/minigames/pass/copy.js`](03-frontend-js.md#f-38d015bce4)、[`public/_v024/minigames/pass/draw.css`](05-frontend-css.md#f-900fc6774e)、[`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd)、[`public/_v024/minigames/pass/farm/js/art-icons.js`](03-frontend-js.md#f-1b5b007c90)、[`public/_v024/minigames/pass/farm/js/ui-farm.js`](03-frontend-js.md#f-bdf962131f)、[`public/_v024/minigames/pass/farm/js/ui-friends.js`](03-frontend-js.md#f-3c971efc14)、[`public/_v024/minigames/pass/farm/js/ui-inn.js`](03-frontend-js.md#f-a36b20c172)、[`public/_v024/minigames/pass/farm/js/ui-modals.js`](03-frontend-js.md#f-e86196e316)、[`public/_v024/minigames/pass/farm/js/ui-overview.js`](03-frontend-js.md#f-f1fca7abfe)、[`public/_v024/minigames/pass/farm/js/ui-process.js`](03-frontend-js.md#f-e39a12c103)、[`public/_v024/minigames/pass/farm/js/ui-ranch.js`](03-frontend-js.md#f-c6698cbf1d)、[`public/_v024/minigames/pass/foley.js`](03-frontend-js.md#f-dd3658b1c8)、[`public/_v024/minigames/pass/home.js`](03-frontend-js.md#f-bb7b01695a)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/market-chart.js`](03-frontend-js.md#f-c4e3dc4c2d)、[`public/_v024/minigames/pass/market.css`](05-frontend-css.md#f-dfdbc2d1e1)、[`public/_v024/minigames/pass/market.js`](03-frontend-js.md#f-010ff28e7d)、[`public/_v024/minigames/pass/pass-glow.js`](03-frontend-js.md#f-cbf964e954)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)、[`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea)、[`public/_v024/minigames/pass/reveal.js`](03-frontend-js.md#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`public/_v024/minigames/pass/showcase.js`](03-frontend-js.md#f-eebb43dc84)、[`public/_v024/minigames/pass/style.css`](05-frontend-css.md#f-a56c69a095)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)、[`public/_v024/minigames/pass/unbox.js`](03-frontend-js.md#f-6db4a31dcd)、[`public/_v024/minigames/pass/vendor/three.core.min.js`](04-frontend-html.md#f-35a5a5bf60)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`test/dev.test.mjs`](#f-74e3acff70)、[`test/farm-engine.test.mjs`](#f-03ffc72a11)、[`test/farm.test.mjs`](#f-2992658507)、[`test/market.test.mjs`](#f-0e40c5d9ad)、[`test/seeded.mjs`](#f-c3eaed9d23)、[`test/upgrade.test.mjs`](#f-6c48c7e7e7)
 
@@ -1512,7 +1517,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-89838fb93d"></a>`$` | object | 1 | 映射表，键例：`android/assets/offline.html` `android/build.mjs` `app/admin.js` | 旧文件的超标记录：键是仓库相对路径，值是该文件允许保留的超标量。由 `tools/code-style.mjs --tighten` 写出，`report` 读取。 |
 | <a id="u-b632148e03"></a>`$.*` | object | 78 | 1–4 个键 | 一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
 | <a id="u-7a67728d59"></a>`$.*.long` | number | 66 | 例：`2` `3` `1`（不同值 17）；范围 1–58 | 允许保留的超过 160 字符的行数。 |
-| <a id="u-e53d7da67b"></a>`$.*.lines` | number | 21 | 例：`414` `818` `524`（不同值 20）；范围 403–2181 | 总行数上限，只有超过 400 行的旧文件才有。 |
+| <a id="u-e53d7da67b"></a>`$.*.lines` | number | 21 | 例：`414` `818` `524`（不同值 20）；范围 403–2114 | 总行数上限，只有超过 400 行的旧文件才有。 |
 | <a id="u-3cd791251e"></a>`$.*.blankPct` | number | 19 | `0`×13 `3.7`×1 `2.7`×2 `1.1`×2 `1.4`×1 | 空行占比（%）的下限，只有低于常规下限的旧文件才有。 |
 | <a id="u-86614764cd"></a>`$.*.crowded` | number | 27 | 例：`3` `12` `1`（不同值 17）；范围 1–71 | 允许保留的一行挤了多条语句的行数。 |
 

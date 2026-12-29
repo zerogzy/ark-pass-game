@@ -1,5 +1,5 @@
 // 备一张通行证的贴图。活在后台线程里做（pass-worker.js），浏览器不支持或线程出错就在页面里做，结果一样，只是会占住界面。
-import { composeArt } from './pass-art.js?v=20261229-84';
+import { composeArt, composeFine } from './pass-art.js?v=20261229-85';
 
 const waiting = new Map();
 let worker;
@@ -19,7 +19,7 @@ export function openPress() {
   worker = null;
   if (typeof OffscreenCanvas === 'undefined' || typeof Worker === 'undefined') return worker;
   try {
-    worker = new Worker(new URL('./pass-worker.js?v=20261229-84', import.meta.url), { type: 'module' });
+    worker = new Worker(new URL('./pass-worker.js?v=20261229-85', import.meta.url), { type: 'module' });
   } catch {
     return worker;
   }
@@ -33,19 +33,24 @@ export function openPress() {
   return worker;
 }
 
-/** card 和返回的内容见 composeArt()；线程里做的图是一串串像素 { data, width, height }，页面里做的是画布。 */
-export async function passArt(card) {
+/** 交给线程做，做不了就在页面里跑 here(card)。task 是 pass-worker.js 认的活。 */
+async function press(task, card, here) {
   const hand = openPress();
   if (hand) {
     try {
       return await new Promise((resolve, reject) => {
         count += 1;
         waiting.set(count, { resolve, reject });
-        hand.postMessage({ id: count, card });
+        hand.postMessage({ id: count, task, card });
       });
     } catch (error) {
       console.warn('后台备卡失败，改在页面里做：', error.message);
     }
   }
-  return composeArt(card);
+  return here(card);
 }
+
+/** card 和返回的内容见 composeArt()；线程里做的图是一串串像素 { data, width, height }，页面里做的是画布。 */
+export const passArt = (card) => press('art', card, composeArt);
+/** AI 放大过的立绘，见 composeFine()。服务器上没有这张时 figure 是 null。 */
+export const fineArt = (card) => press('fine', card, composeFine);

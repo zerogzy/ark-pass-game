@@ -1,7 +1,7 @@
 // 卡面上的字：文字栏上的从成品卡面上拆出来，连同卡顶和左侧的小字用字体重新排一遍，交给着色器做成有厚度的立体字。
-import { NARROW, PRINT, surface, type } from './box-art.js?v=20261229-84';
-import { PATCH } from './card-badge.js?v=20261229-84';
-import { BAR_DARK, BAR_LIGHT } from './card-face.js?v=20261229-84';
+import { NARROW, PRINT, surface, type } from './box-art.js?v=20261229-85';
+import { PATCH } from './card-badge.js?v=20261229-85';
+import { BAR_DARK, BAR_LIGHT } from './card-face.js?v=20261229-85';
 
 /** 把一条文字栏上的字抹掉：深色文字栏上的字是亮的，每一点取周围最暗的颜色；棱彩版（open）反过来。bar 是只有文字栏那么高的画布。 */
 export function rubbed(bar, open) {

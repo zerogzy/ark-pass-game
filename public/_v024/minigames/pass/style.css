@@ -146,17 +146,6 @@ select:focus-visible {
 }
 .balance-pill:hover { background: var(--field-bg); }
 .balance-pill.open { border-color: var(--btn-border); }
-.coin-mark {
-  width: 21px;
-  height: 21px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #d9a93c;
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 700;
-}
 #balance { font-size: 18px; font-variant-numeric: tabular-nums; }
 .balance-popover {
   position: absolute;
@@ -497,7 +486,7 @@ body.game-open .notice-row {
   .brand-mark { font-size: 15px; }
   .brand-logo { width: 34px; height: 34px; font-size: 15px; border-radius: 9px; }
   .balance-pill { gap: 5px; padding: 5px 8px 5px 6px; }
-  .coin-mark { width: 18px; height: 18px; font-size: 10px; }
+  .coin-mark { width: 18px; height: 18px; }
   #balance { font-size: 15px; }
 }
 

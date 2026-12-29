@@ -20,11 +20,6 @@ button:focus:not(:focus-visible) { outline: 0; }
 
 /* ---------- 徽记与缘元 ---------- */
 img.brand-logo { border-radius: 9px; background: none; box-shadow: none; }
-.coin-mark {
-  background:
-    linear-gradient(var(--panel), var(--panel)) center / 30% 30% no-repeat,
-    radial-gradient(circle, #d9a93c 0 55%, #f3d684 56% 64%, #b8862a 65%);
-}
 .tag-new { background: var(--seal); color: var(--seal-ink); }
 .theme-switch[aria-checked="true"] .theme-switch-thumb { background: var(--accent-ink); }
 
@@ -308,16 +303,52 @@ button.me-row:hover { color: var(--accent); }
 /* 棱彩版的星星是一段彩虹渐变 */
 .prism:is(.pass-tile, .showcase-panel) p b,
 .prism .showcase-meta b { background: var(--prism); -webkit-background-clip: text; background-clip: text; color: transparent; }
-/* 6 星和大隐藏的缩略图隔几秒扫过一道光 */
-.pass-tile:is(.r-epic, .r-legendary, .r-ultimate) .art::after { content: ""; position: absolute; inset: -20% -60%; background: linear-gradient(112deg, transparent 42%, rgb(255 255 255 / .16) 47%, rgb(200 190 255 / .5) 50%, rgb(255 200 220 / .18) 53%, transparent 58%); transform: translateX(-70%); animation: tile-sweep 5.5s ease-in-out infinite; pointer-events: none; }
-.pass-tile.r-legendary .art::after { background: linear-gradient(112deg, transparent 40%, rgb(255 236 170 / .2) 46%, rgb(255 226 130 / .66) 50%, rgb(255 180 90 / .22) 54%, transparent 60%); animation-duration: 4s; }
-.pass-tile.r-ultimate .art::after { background: linear-gradient(112deg, transparent 40%, rgb(255 170 150 / .2) 46%, rgb(255 110 90 / .66) 50%, rgb(255 60 40 / .22) 54%, transparent 60%); animation-duration: 3.4s; }
+/* 6 星和大隐藏的缩略图隔几秒扫过一道光。光带只有卡面一半宽：每张卡的动画各占一块显存，做大了一屏几十张就卡 */
+.pass-tile:is(.r-epic, .r-legendary, .r-ultimate) .art::after {
+  --sheen: rgb(255 255 255 / .16), rgb(200 190 255 / .5), rgb(255 200 220 / .18);
+  content: "";
+  position: absolute;
+  inset: -4% auto -4% 0;
+  width: 50%;
+  background: linear-gradient(90deg, transparent, var(--sheen), transparent);
+  transform: translateX(-190%) skewX(-22deg);
+  animation: tile-sweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.pass-tile.r-legendary .art::after { --sheen: rgb(255 236 170 / .2), rgb(255 226 130 / .66), rgb(255 180 90 / .22); animation-duration: 4s; }
+.pass-tile.r-ultimate .art::after { --sheen: rgb(255 170 150 / .2), rgb(255 110 90 / .66), rgb(255 60 40 / .22); animation-duration: 3.4s; }
+.pass-tile.prism .art::after { --sheen: rgb(255 140 180 / .4), rgb(255 200 120 / .45), rgb(150 240 190 / .45), rgb(120 190 255 / .5), rgb(190 150 255 / .35); }
 .pass-tile.r-ultimate .art { box-shadow: 0 0 0 1.5px var(--rarity-line), 0 6px 22px -4px rgb(240 50 40 / .7); }
-.pass-tile.prism .art::after { background: linear-gradient(112deg, transparent 38%, rgb(255 140 180 / .4) 42%, rgb(255 200 120 / .45) 46%, rgb(150 240 190 / .45) 50%, rgb(120 190 255 / .5) 54%, rgb(190 150 255 / .35) 58%, transparent 62%); }
 .pass-tile.prism .art { box-shadow: 0 0 0 1.5px var(--rarity-line), -7px 4px 20px -4px rgb(255 130 170 / .6), 0 9px 20px -4px rgb(255 214 110 / .55), 7px 4px 20px -4px rgb(100 180 255 / .65); }
 .pass-tile.r-legendary .art { box-shadow: 0 0 0 1.5px var(--rarity-line), 0 6px 20px -4px color-mix(in srgb, var(--rarity-line) 60%, transparent); }
 .pass-tile.r-epic .art { box-shadow: 0 0 0 1.5px var(--rarity-line), 0 6px 18px -6px color-mix(in srgb, var(--rarity-line) 50%, transparent); }
-@keyframes tile-sweep { 0%, 55% { transform: translateX(-70%); } 100% { transform: translateX(70%); } }
+@keyframes tile-sweep { 0%, 55% { transform: translateX(-190%) skewX(-22deg); } 100% { transform: translateX(300%) skewX(-22deg); } }
+
+/* ---------- 盖在主页上的农庄（farm-frame.js） ---------- */
+.farm-frame { position: fixed; inset: 0; z-index: 60; width: 100%; height: 100%; border: 0; background: var(--bg); visibility: hidden; pointer-events: none; }
+.farm-open .farm-frame { visibility: visible; pointer-events: auto; }
+.farm-open #game { visibility: hidden; }
+
+/* ---------- 选卡片画质 ---------- */
+.quality-list { display: grid; gap: 8px; }
+.quality-list button {
+  display: grid;
+  gap: 2px;
+  padding: 11px 44px 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: radial-gradient(circle at calc(100% - 22px) 50%, transparent 7px, var(--faint) 7.500px 8.500px, transparent 9px) var(--field-bg);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.quality-list b { font-size: 15px; }
+.quality-list span { color: var(--muted); font-size: 12px; }
+.quality-list [aria-checked="true"] {
+  border-color: var(--accent);
+  background: radial-gradient(circle at calc(100% - 22px) 50%, var(--accent) 4.500px, transparent 5px 7px, var(--accent) 7.500px 8.500px, transparent 9px) var(--field-bg);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
 
 /* ---------- 图鉴与弹窗：手机上的小字放大到能看清 ---------- */
 .dex-source-title b { font-size: 13px; }
@@ -340,7 +371,7 @@ button.me-row:hover { color: var(--accent); }
 
 /* ---------- 头像与资料 ---------- */
 .avatar { position: relative; display: grid; flex: none; place-items: center; overflow: hidden; width: 36px; height: 36px; border-radius: 50%; background: var(--seal); color: var(--seal-ink); font: 600 16px/1 var(--serif); }
-.avatar-emblem { background: url("./face.webp?v=20261229-84") center / cover no-repeat; }
+.avatar-emblem { background: url("./face.webp?v=20261229-85") center / cover no-repeat; }
 .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .me-face { display: grid; grid-column: 1 / 3; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .me-face .avatar { width: 60px; height: 60px; font-size: 28px; }

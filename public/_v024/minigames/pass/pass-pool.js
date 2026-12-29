@@ -3,10 +3,10 @@
  * 同一时间只借给一个舞台，借走了别人就自己新建。
  */
 import * as THREE from './vendor/three.module.min.js';
-import { surface } from './box-art.js?v=20261229-84';
-import { makeGlow } from './pass-glow.js?v=20261229-84';
-import { light, makePass, newRenderer } from './pass-model.js?v=20261229-84';
-import { compilePictures } from './pass-print.js?v=20261229-84';
+import { surface } from './box-art.js?v=20261229-85';
+import { makeGlow } from './pass-glow.js?v=20261229-85';
+import { light, makePass, newRenderer } from './pass-model.js?v=20261229-85';
+import { compilePictures } from './pass-print.js?v=20261229-85';
 
 /** 没人用的时候画布缩到这么大，不占显存。 */
 const TINY = 8;

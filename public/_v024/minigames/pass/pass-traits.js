@@ -1,5 +1,5 @@
 // 通行证的星级、分档与磨损：名称、颜色、等级，以及由种子画出的固定伤痕。不依赖 three.js，平面画面也能用。
-import { sheet } from './sheet.js?v=20261229-84';
+import { sheet } from './sheet.js?v=20261229-85';
 
 /**
  * 抽取时的分档，从低到高，决定概率、回收价和卡面款式，规则见 app/catalog.js 的 TIERS。

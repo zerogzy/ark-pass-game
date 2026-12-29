@@ -1,5 +1,5 @@
 // 通行证卡面上那幅画的着色器：底图、立绘和各款式的光效（pass-effects.js）。字、星级、边框线和磨损另外画在上面，见 pass-print.js。
-import { EFFECTS } from './pass-effects.js?v=20261229-84';
+import { EFFECTS } from './pass-effects.js?v=20261229-85';
 
 export const PRINT_VERTEX = `
 varying vec2 coord; varying vec3 plane;
@@ -16,13 +16,21 @@ void main() { coord = uv; plane = normalMatrix * normal; gl_Position = projectio
 // split 表示已经分层（card-layers.js 的 passLayers）：整幅立绘按深度图 relief 各浮各的，没有固定的凸起区域，从上到下都是立体的；边框在 cover 里，盖在前面不动。
 // 总的高低差由 depth 决定。
 // 光栅卡往两侧转过去会翻到 pair 那张；没有 pair 的翻成同一张的银蓝单色版。
+// hd 为 1 时用上了 AI 放大两倍的立绘：分了层的直接换掉 figure；没分层的把它多出来的细节（fine、finePair）加到卡面上。
 export const PICTURE_FRAGMENT = `
-uniform sampler2D art, figure, relief, cover, pair;
-uniform float foil, tier, finish, wear, seed, time, depth, split, paired, lens, rear;
+uniform sampler2D art, figure, relief, cover, pair, fine, finePair;
+uniform float foil, tier, finish, wear, seed, time, depth, split, paired, lens, rear, hd;
 varying vec2 coord; varying vec3 plane;
 ${EFFECTS}vec3 screen(vec3 under, vec3 light) { return 1. - (1. - under) * (1. - clamp(light, 0., 1.)); }
 /** 画面在 at 这里浮起多高，.35 是贴着卡面不动的那一层。 */
 float heightAt(vec2 at) { return textureLod(relief, at, 0.).r; }
+/** 放大过的立绘 image 比原画多出来的细节：它和自己缩小一半的样子相减。颜色和明暗还是卡面原来的。透明处没有颜色，按透明度折算，轮廓外才不会多一圈黑点。 */
+vec3 extra(sampler2D image, vec2 at, vec2 across, vec2 down) {
+  vec2 dots = vec2(1400., 2800.);
+  float wide = max(1., 2. / max(max(length(across * dots), length(down * dots)), .01));
+  vec4 near = textureGrad(image, at, across, down), far = textureGrad(image, at, across * wide, down * wide);
+  return (near.rgb / max(near.a, .02) - far.rgb / max(far.a, .02)) * near.a;
+}
 void main() {
   vec2 p = (coord - .5) * vec2(1.8, 3.6);
   float rim = rimOf(p);
@@ -40,6 +48,8 @@ void main() {
   #endif
   vec4 under = texture2D(art, coord + haze);
   vec3 base = under.rgb;
+  vec2 fineX = dFdx(coord), fineY = dFdy(coord);
+  if (hd > .5 && split < .5) base = clamp(base + extra(fine, coord, fineX, fineY), 0., 1.);
   float empty = 1.; // 棱彩版：这里有多少是没画东西的白底
   #ifdef PRISM
     // 分了层的从白纸开始，画面和边框一层层放上去，最后再照上彩光；背面在色块上直接铺。
@@ -89,8 +99,8 @@ void main() {
       // 日冕和流火的光打在人物朝着光的那一侧：日冕从背后的太阳来，流火从下面来。
       if (finish > .5 && (finish < 1.5 || (finish > 2.5 && finish < 3.5))) {
         vec2 toward = finish < 1.5 ? normalize(vec2(0., .55) - deep) * vec2(.03, .015) : vec2(0., -.017);
-        edge = person * (1. - textureLod(figure, at + toward, 4.).a) * (finish < 1.5 ? 1. : 1. - smoothstep(-.9, .9, p.y));
-      } else if (tier > 3.5 && finish < .5) edge = person * (1. - textureLod(figure, at + vec2(0., .016), 4.).a); // 猩红：光从上面淌下来
+        edge = person * (1. - textureLod(figure, at + toward, 4. + hd).a) * (finish < 1.5 ? 1. : 1. - smoothstep(-.9, .9, p.y));
+      } else if (tier > 3.5 && finish < .5) edge = person * (1. - textureLod(figure, at + vec2(0., .016), 4. + hd).a); // 猩红：光从上面淌下来
     #endif
     vec4 front = texture2D(cover, coord);
     veil = front.a;
@@ -108,7 +118,9 @@ void main() {
     float view = abs(plane.x + (coord.x - .5) * .05) + at * .07;
     float turn = smoothstep(.21, .27, view) * smoothstep(.0, .05, rim);
     float gray = dot(base, vec3(.3, .59, .11));
-    vec3 other = paired > .5 ? texture2D(pair, coord).rgb : mix(vec3(.03, .07, .2), vec3(.8, .95, 1.), pow(gray, .8)) * (.92 + .16 * rainbow(coord.y * .9 + tilt));
+    vec3 sharp = vec3(0.);
+    if (hd > .5) sharp = extra(finePair, coord, fineX, fineY);
+    vec3 other = paired > .5 ? clamp(texture2D(pair, coord).rgb + sharp, 0., 1.) : mix(vec3(.03, .07, .2), vec3(.8, .95, 1.), pow(gray, .8)) * (.92 + .16 * rainbow(coord.y * .9 + tilt));
     base = mix(base, other, turn);
     ridge = cos(at * 6.2832) * smoothstep(.08, .3, abs(plane.x)) * inside;
     person = 1.;

@@ -1,10 +1,10 @@
 // 开卡演出。玩家只需要撕一次封条，之后自动播放：单抽拆一盒亮出通行证；
 // 十连和百连拆整盒，一张张翻开，点一下看下一张，全部看完或点「跳过」才摊开整面卡墙。3D 盒子在 unbox.js；只做展示，结果由服务端决定。
-import { raysUrl, wallPackUrls } from './box-art.js?v=20261229-84';
-import { artFonts } from './sheet.js?v=20261229-84';
-import { coverSystemBars } from './motion.js?v=20261229-84';
-import { foley } from './foley.js?v=20261229-84';
-import { colorOf, rankOf, starCount, starsOf, tierClass } from './pass-traits.js?v=20261229-84';
+import { raysUrl, wallPackUrls } from './box-art.js?v=20261229-85';
+import { artFonts } from './sheet.js?v=20261229-85';
+import { coverSystemBars } from './motion.js?v=20261229-85';
+import { foley } from './foley.js?v=20261229-85';
+import { colorOf, rankOf, starCount, starsOf, tierClass } from './pass-traits.js?v=20261229-85';
 
 const BOX_TIMEOUT = 8000;
 /** 连抽逐张翻开的节奏，五个数对应 pass-traits.js 的五档：hold 是亮相后停多久，charge 是翻开前抖多久（毫秒）。 */
@@ -13,7 +13,7 @@ const PACE = {
   many: { speed: [0.36, 0.42, 0.75, 1, 1], charge: [0, 0, 220, 700, 1200], hold: [90, 220, 800, 2000, 3200] },
 };
 
-const loadBox = () => import('./unbox.js?v=20261229-84');
+const loadBox = () => import('./unbox.js?v=20261229-85');
 
 /** 提前把 3D 开盒的代码取回来，弹出确认框时就可以开始。失败了没关系，正式播放时会再试。 */
 export function preloadReveal() {
@@ -334,7 +334,7 @@ async function playWall(ui, cards, waiting) {
     spot.classList.toggle('hold', !ms);
     clearTimeout(spotTimer);
     if (ms) spotTimer = setTimeout(() => spot.classList.remove('show'), ms);
-    else import('./pass-still.js?v=20261229-84').then(({ sharpen }) => sharpen(image, card), () => {});
+    else import('./pass-still.js?v=20261229-85').then(({ sharpen }) => sharpen(image, card), () => {});
   }
 
   function open(index) {

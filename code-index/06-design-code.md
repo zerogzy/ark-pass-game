@@ -18,6 +18,7 @@
 | [`design/card3d-all/make-cutout.py`](#f-c17ab7df34) | 186 | 27 | 离线脚本：精一只有成品卡面，用它求出共用底图（存成 `e1-ground.png`），把人物抠成透明立绘写到 `media/card-art/`。人物识别用 anime-seg，… |
 | [`design/card3d-all/make-depth.py`](#f-2c3ea336fb) | 96 | 19 | 离线脚本：用 Depth Anything V2 Small 给稀有及以上的卡面生成 196×392 的深度图，写到 `media/card-depth/`，文件名与立绘相同，可… |
 | [`design/card3d-all/make-figure.py`](#f-c82105049c) | 126 | 25 | 离线脚本：下载官方的精一全身立绘，按特征点对到成品卡面上人物的位置，换掉 `make-cutout.py` 抠出来的、没有腿脚的 `media/card-art/<id>_1.w… |
+| [`design/card3d-all/make-hd.py`](#f-1390dad634) | 94 | 21 | 用 Real-ESRGAN 把立绘放大两倍，给「AI 超分」画质用。要显卡，做出来的图不进仓库。 |
 | [`design/card3d-all/make-people.py`](#f-7deb328357) | 137 | 18 | 离线脚本：用 SAM 2.1 按手工指定的点，重新抠 39 名 `make-stars.py` 自动认不准的干员，结果放进临时目录，要在 `make-stars.py` 之前运行… |
 | [`design/card3d-all/make-stars.py`](#f-65bb56b07f) | 334 | 40 | 离线脚本：把精一和精二成品卡面上的品质标换成官方星级的 1–6 颗星；再给每名 `core` 干员从精二卡面做出红色背景（人物从头到脚保持原色）和白色棱彩两种大隐藏，并更新两份 … |
 | [`design/card3d-all/render-cards-fast.mjs`](#f-1567f6a653) | 73 | 32 | `render-cards.mjs` 的并发「快速」变体：同样用 Playwright 逐期打开 `render.html?issue=N` 并把 `.render-card` … |
@@ -36,8 +37,10 @@
 | [`design/card3d-all/viewer.css`](#f-5f1175c25a) | 1,021 | 268 | 3D 检视原型的全部样式（与 `design/card3d/viewer.css` 内容完全相同，是从那里复制来的 v6 卡面 CSS 源）：定义配色变量、虚化背景、顶栏、3D … |
 | [`design/card3d/index.html`](#f-2820f42f84) | 169 | 29 | 「通行证 3D 检视」v6 视觉提案的静态原型页，只引用同目录 `./viewer.css` 和 `./assets/` 下的样例图（`backdrop-desktop.png`… |
 | [`design/card3d/viewer.css`](#f-2e05c654fb) | 1,021 | 268 | （与 `design/card3d-all/viewer.css` 内容完全相同的副本。）3D 检视原型的全部样式（与 `design/card3d/viewer.css` 内容… |
-| [`design/icon/make-face.py`](#f-cf0edae3f3) | 63 | 16 | 做图标用的人像：从德克萨斯的精二立绘裁出脸，放大 4 倍再抠掉背景，写成 `texas.webp`。只在换人像时手动运行，需要另下两个 ONNX 模型。 |
-| [`design/icon/make-icon.mjs`](#f-2cafe55db3) | 105 | 28 | 图标的唯一定义：德克萨斯的面部特写，浅底加琥珀色斜面，下面压黑色字栏。运行一次就重新生成网页的 `favicon.png`、`face.webp`、三张 PNG 图标和安卓的底层… |
+| [`design/farm/cut-art.py`](#f-123440f382) | 75 | 16 | 给 `draw-art.py` 画的农庄图抠底、裁切、统一大小，存成 WebP。 |
+| [`design/farm/draw-art.py`](#f-fcc787861c) | 143 | 18 | 用 Z-Image-Turbo 画农庄的作物、植株、产物、动物和鱼，所有描述都在这里。 |
+| [`design/icon/make-face.py`](#f-cf0edae3f3) | 65 | 17 | 做图标用的人像：从德克萨斯的精二立绘裁出头和肩膀，放大 4 倍再抠掉背景，写成 `texas.webp`。只在换人像时手动运行，需要另下两个 ONNX 模型。 |
+| [`design/icon/make-icon.mjs`](#f-2cafe55db3) | 107 | 28 | 图标的唯一定义：德克萨斯的面部特写，浅底加琥珀色斜带，带黑边的大字直接压在人物身上。运行一次就重新生成网页的 `favicon.png`、`face.webp`、三张 PNG 图… |
 | [`design/icon/make-title.py`](#f-228b098c1a) | 45 | 13 | 把入场画面的大标题转成矢量轮廓，写进 `intro-title.js`；需要 fonttools 和思源黑体的可变字体。 |
 
 ## 逐文件索引
@@ -385,6 +388,38 @@
 | <a id="u-a9458c0947"></a>L101–122 | 函数 | `main` | 入口：读 `data/card-assets.json`，命令行给了 `干员id:阶段` 就只做这些，不给就做全部精一；先并行下载，再逐张调用 `make`，最后打印换了几张、哪些保留原来的。 | → [`fetch`](#u-d25f05e521) [`lay`](#u-07bfbc05a4) [`place`](#u-2e521e154e)<br>← [`if __name__ == '__main__': main()`](#u-1267e6f724) |
 | <a id="u-50492850eb"></a>L110–118 | 函数 | ↳ `make` | `main` 里处理一张卡：下载到的官方立绘用 `place` 对到成品卡面上，`lay` 摆好，存成 `media/card-art/<id>_<阶段>.webp`；没有原图或对不上时返回说明文字、不动原来的图。 | → [`lay`](#u-07bfbc05a4) [`place`](#u-2e521e154e) |
 | <a id="u-1267e6f724"></a>L125–126 | 语句 | `if __name__ == '__main__': main()` | 直接运行脚本时执行 `main`。 | → [`main`](#u-a9458c0947) |
+
+### `design/card3d-all/make-hd.py` <a id="f-1390dad634"></a>
+
+> 用 Real-ESRGAN 把立绘放大两倍，给「AI 超分」画质用。要显卡，做出来的图不进仓库。
+
+- 类型 python · 94 行 · 4,484 字节 · blob `4779f50194` · 解析：python ast · 索引单元 21
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`public/_v024/minigames/pass/card-layers.js`](03-frontend-js.md#f-352a7c0ce1)
+- 引用：[`.gitignore`](10-deploy-meta.md#f-a5cc2925ca)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-606379ac7a"></a>L1–8 | 语句 | `"""「我的 → 卡片画质 → AI 超分」用的高清立绘：把 media/card-art/ 每张立绘用 Real-ESRGAN 的动漫模型` | 文件开头的说明：做什么用、装哪些包、模型去哪下载、怎么运行。 |  |
+| <a id="u-c5bc40f3d8"></a>L9 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-303395b4ef"></a>L10 | import | `import time` | （仅为副作用导入） |  |
+| <a id="u-b96fc164fb"></a>L11 | import | `from concurrent.futures import ThreadPoolExecutor` | （仅为副作用导入） |  |
+| <a id="u-21cf1df6e9"></a>L12 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-305542deee"></a>L14 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-890007582e"></a>L15 | import | `import torch` | （仅为副作用导入） |  |
+| <a id="u-912b1d6eb6"></a>L16 | import | `from PIL import Image` | （仅为副作用导入） |  |
+| <a id="u-3595578276"></a>L17 | import | `from spandrel import ModelLoader` | （仅为副作用导入） |  |
+| <a id="u-ef1edeac00"></a>L18 | import | `from torch.nn import functional as F` | （仅为副作用导入） |  |
+| <a id="u-745270b6fd"></a>L20 | 赋值 | `MEDIA` | 素材根目录 `public/_v024/minigames/pass/media`，要在仓库根目录运行。 |  |
+| <a id="u-9daf3a3b45"></a>L21 | 赋值 | `WIDE, HIGH` | 成品的宽和高，卡面的两倍：1400×2800。 |  |
+| <a id="u-d83bb27e3f"></a>L22 | 赋值 | `TILE, EDGE` | 一次放大 256 像素见方的一块，四周多带 16 像素，拼起来看不出接缝。 |  |
+| <a id="u-1ff9a3c967"></a>L23 | 赋值 | `DEVICE` | 有显卡就用 `cuda`，没有用处理器。 |  |
+| <a id="u-76c1132c6e"></a>L24 | 赋值 | `KIND` | 计算精度：显卡上用半精度，快一倍；处理器用单精度。 |  |
+| <a id="u-cc905530fb"></a>L27–41 | 函数 | `enlarge` | 把一张图分块放大 4 倍，再缩到 `WIDE`×`HIGH`；整块一个颜色的（透明处）直接填，不用算。 | ← [`fine`](#u-6697486292) |
+| <a id="u-5b9e67ec12"></a>L44–54 | 函数 | `fill` | 给透明的地方补颜色：把旁边的颜色一层层铺过去，放大后边上不会渗黑线。 | ← [`fine`](#u-6697486292) |
+| <a id="u-6697486292"></a>L57–65 | 函数 | `fine` | 做一张立绘：不透明的直接放大；有透明的先补色再放大，透明度另外放大一遍，拼成带透明的图。 | → [`enlarge`](#u-cc905530fb) [`fill`](#u-5b9e67ec12)<br>← [`main`](#u-05117b7b76) |
+| <a id="u-49d07a0dc6"></a>L68–72 | 函数 | `save` | 存成 WebP，先写临时文件再改名，中途停掉不会留下半张图。 |  |
+| <a id="u-05117b7b76"></a>L75–90 | 函数 | `main` | 主流程：找出 `media/card-art/` 里还没做的（可以只做某些文件名开头的），逐张放大，存图交给几个线程，每 16 张报一次进度。 | → [`fine`](#u-6697486292)<br>← [`if __name__ == '__main__': main(*sys.argv[1:])`](#u-61dd9b1b08) |
+| <a id="u-61dd9b1b08"></a>L93–94 | 语句 | `if __name__ == '__main__': main(*sys.argv[1:])` | 命令行入口，参数是模型路径和可选的文件名开头。 | → [`main`](#u-05117b7b76) |
 
 ### `design/card3d-all/make-people.py` <a id="f-7deb328357"></a>
 
@@ -1727,37 +1762,94 @@
 | <a id="u-22f3961a73"></a>L1019 | `.info-foot` | `@media (max-width: 700px)` | 1 |
 | <a id="u-f9c4f504ae"></a>L1020 | `.info-note` | `@media (max-width: 700px)` | 1 |
 
+### `design/farm/cut-art.py` <a id="f-123440f382"></a>
+
+> 给 `draw-art.py` 画的农庄图抠底、裁切、统一大小，存成 WebP。
+
+- 类型 python · 75 行 · 3,368 字节 · blob `6dbceb479c` · 解析：python ast · 索引单元 16
+- 被引用：[`design/farm/draw-art.py`](#f-fcc787861c)
+- 引用：[`design/farm/draw-art.py`](#f-fcc787861c)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-fa5a3bbc8a"></a>L1–8 | 语句 | `"""把 draw-art.py 画的图抠掉浅灰底，裁到主体、统一大小，存成农庄用的 webp。 pip install onnxrunti` | 文件开头的说明：做什么用、模型去哪下载、怎么运行、图片怎么命名。 |  |
+| <a id="u-e27b0c6074"></a>L9 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-ecc4e4ca29"></a>L10 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-f052f993c9"></a>L12 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-4e5c30400b"></a>L13 | import | `import onnxruntime as ort` | （仅为副作用导入） |  |
+| <a id="u-8e1c151bae"></a>L14 | import | `from PIL import Image, ImageFilter` | （仅为副作用导入） |  |
+| <a id="u-2ae8fb0ee8"></a>L16 | 赋值 | `OUT` | 农庄图片的目录，要在仓库根目录运行。 |  |
+| <a id="u-643e889aad"></a>L17 | 赋值 | `FISH` | 三种鱼的文件名，抠好后居中放，不贴底边。 |  |
+| <a id="u-7d008f6cfe"></a>L18 | 赋值 | `SIDE` | 成品边长 320 像素，三倍屏上正好够用。 |  |
+| <a id="u-232f92d558"></a>L19 | 赋值 | `MEAN, SPREAD` | 抠图模型要求的颜色均值和方差。 |  |
+| <a id="u-b0e2f4d781"></a>L22–25 | 函数 | `load` | 载入抠图模型，有显卡就用。 | ← [`main`](#u-d263ae652c) |
+| <a id="u-4613693356"></a>L28–36 | 函数 | `matte` | 算出每个点属于主体的程度：缩到 1024 见方交给模型，再放回原来的大小。 | ← [`main`](#u-d263ae652c) |
+| <a id="u-bc8fc0c7f2"></a>L39–45 | 函数 | `peel` | 去掉边上混进来的浅灰底：取主体外面的颜色作底色，按透明度减掉。 | ← [`main`](#u-d263ae652c) |
+| <a id="u-bfad8345ca"></a>L48–58 | 函数 | `frame` | 裁到主体、等比放进正方形：`planted` 为真时贴着底边（植株和牲畜），否则居中（食材和鱼）。 | ← [`main`](#u-d263ae652c) |
+| <a id="u-d263ae652c"></a>L61–71 | 函数 | `main` | 主流程：逐张抠图、去底色、裁切，按文件名里的“子目录-名字”存到农庄的图片目录。 | → [`frame`](#u-bfad8345ca) [`load`](#u-b0e2f4d781) [`matte`](#u-4613693356) [`peel`](#u-bc8fc0c7f2)<br>← [`if __name__ == '__main__': main(*sys.argv[1:3])`](#u-a6e6ca6410) |
+| <a id="u-a6e6ca6410"></a>L74–75 | 语句 | `if __name__ == '__main__': main(*sys.argv[1:3])` | 命令行入口，参数是模型路径和图片目录。 | → [`main`](#u-d263ae652c) |
+
+### `design/farm/draw-art.py` <a id="f-fcc787861c"></a>
+
+> 用 Z-Image-Turbo 画农庄的作物、植株、产物、动物和鱼，所有描述都在这里。
+
+- 类型 python · 143 行 · 8,576 字节 · blob `8610068b47` · 解析：python ast · 索引单元 18
+- 被引用：[`design/farm/cut-art.py`](#f-123440f382)
+- 引用：[`design/farm/cut-art.py`](#f-123440f382)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-f8c9a79b1b"></a>L1–9 | 语句 | `"""画农庄的作物、动物、鱼和收成。写法统一：同一句画风 + 每样东西的描述，换描述或加新作物都在这里改。 用 Z-Image-Turbo（` | 文件开头的说明：做什么用、模型去哪下载、怎么运行、画好以后怎么交给 `cut-art.py`。 |  |
+| <a id="u-aa7212654e"></a>L10 | import | `import gc` | （仅为副作用导入） |  |
+| <a id="u-1a7670db66"></a>L11 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-a72c01f212"></a>L12 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-c897cfcde7"></a>L14 | import | `import torch` | （仅为副作用导入） |  |
+| <a id="u-c1f79c44b0"></a>L15 | import | `from diffusers import GGUFQuantizationConfig, ZImagePipeline, ZImageTr` | （仅为副作用导入） |  |
+| <a id="u-f5655b7013"></a>L17 | 赋值 | `SIDE, KIND` | 出图边长 640 像素；计算用半精度。 |  |
+| <a id="u-af465fddee"></a>L18–22 | 赋值 | `STYLE` | 每张图共用的画风描述：半写实的手绘立体图标、左上柔光、浅灰纯色底，保证整套看起来是一家。 |  |
+| <a id="u-9d006d752b"></a>L23 | 赋值 | `SOIL` | 植株共用的描述：长在一小堆深褐色的土上。 |  |
+| <a id="u-aaaa335777"></a>L24 | 赋值 | `STAND` | 动物共用的描述：站着、全身、侧前方。 |  |
+| <a id="u-c3984725ef"></a>L25 | 赋值 | `SWIM` | 鱼共用的描述：全身、侧面、像在游。 |  |
+| <a id="u-4adf050e70"></a>L28–75 | 赋值 | `CROPS` | 九种作物各自的三句描述：收成、没熟的植株、熟了的植株。 |  |
+| <a id="u-2999a80901"></a>L77–93 | 赋值 | `OTHERS` | 其余图的描述：共用的嫩芽和空土堆、六种产物、三种动物和蜂箱、三种鱼。 |  |
+| <a id="u-0a8a876816"></a>L96–101 | 函数 | `jobs` | 依次给出每张图的名字和描述，名字就是“子目录-文件名”。 | ← [`main`](#u-575f65318c) |
+| <a id="u-e11229f4ad"></a>L104–112 | 函数 | `read` | 先把所有描述交给文字模型算好，再把它放掉，画图时内存里只留画图模型。 | ← [`main`](#u-575f65318c) |
+| <a id="u-e42d3bf206"></a>L115–123 | 函数 | `load` | 载入画图模型放到显存里，不带文字模型；目录里有 GGUF 量化版就用它，省显存。 | ← [`main`](#u-575f65318c) |
+| <a id="u-575f65318c"></a>L126–139 | 函数 | `main` | 主流程：找出还没画的，先用 `read` 算好描述，再逐张画；每张的随机数固定，重跑结果一样。 | → [`jobs`](#u-0a8a876816) [`load`](#u-e42d3bf206) [`read`](#u-e11229f4ad)<br>← [`if __name__ == '__main__': main(*sys.argv[1:])`](#u-3de15b4875) |
+| <a id="u-3de15b4875"></a>L142–143 | 语句 | `if __name__ == '__main__': main(*sys.argv[1:])` | 命令行入口，参数是模型目录、出图目录、每种几张和可选的名字开头。 | → [`main`](#u-575f65318c) |
+
 ### `design/icon/make-face.py` <a id="f-cf0edae3f3"></a>
 
-> 做图标用的人像：从德克萨斯的精二立绘裁出脸，放大 4 倍再抠掉背景，写成 `texas.webp`。只在换人像时手动运行，需要另下两个 ONNX 模型。
+> 做图标用的人像：从德克萨斯的精二立绘裁出头和肩膀，放大 4 倍再抠掉背景，写成 `texas.webp`。只在换人像时手动运行，需要另下两个 ONNX 模型。
 
-- 类型 python · 63 行 · 2,156 字节 · blob `fccba0faf2` · 解析：python ast · 索引单元 16
+- 类型 python · 65 行 · 2,292 字节 · blob `72a1987bb7` · 解析：python ast · 索引单元 17
 - 被引用：[`design/icon/make-icon.mjs`](#f-2cafe55db3)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-3c339f11c4"></a>L1–9 | 语句 | `"""图标用的人像：从德克萨斯的精二立绘里裁出脸，放大 4 倍再抠掉背景，写成 design/icon/texas.webp。 pip in` | 文件说明：这个脚本从德克萨斯的精二立绘里裁出脸、放大 4 倍、抠掉背景，写成 `design/icon/texas.webp`；列出要装的 Python 包、要下载的两个模型和运行命令。 |  |
+| <a id="u-810b58360c"></a>L1–9 | 语句 | `"""图标用的人像：从德克萨斯的精二立绘里裁出头和肩膀，放大 4 倍再抠掉背景，写成 design/icon/texas.webp。 pip` | 文件开头的说明：裁哪张立绘、用哪两个模型、怎么运行。 |  |
 | <a id="u-eff65257f3"></a>L10 | import | `import sys` | （仅为副作用导入） |  |
 | <a id="u-f71d5f5dc7"></a>L11 | import | `from pathlib import Path` | （仅为副作用导入） |  |
 | <a id="u-ea7483ab9d"></a>L13 | import | `import numpy as np` | （仅为副作用导入） |  |
 | <a id="u-72d8427040"></a>L14 | import | `import onnxruntime as ort` | （仅为副作用导入） |  |
 | <a id="u-d6272cc58d"></a>L15 | import | `from PIL import Image` | （仅为副作用导入） |  |
 | <a id="u-338fcde58d"></a>L17 | 赋值 | `OUT` | 成品位置 `design/icon/texas.webp`，相对仓库根目录。 |  |
-| <a id="u-17466faba1"></a>L18 | 赋值 | `FACE` | 脸在 1024×1024 立绘里的裁切框，330×330 像素。 |  |
-| <a id="u-e9fb92ed3d"></a>L21–24 | 函数 | `load` | 用 CPU、8 个线程载入一个 ONNX 模型。 | ← [`main`](#u-c293e72ecd) |
-| <a id="u-fc2ab8c6d5"></a>L27–30 | 函数 | `on_white` | 把透明底的图铺在白底上，返回 RGB 图；放大模型只认不透明的图。 | ← [`main`](#u-c293e72ecd) |
-| <a id="u-23aae0c607"></a>L33–34 | 函数 | `tensor` | 把图片变成模型要的输入：0–1 的浮点数，排成 1×3×高×宽，精度由 `kind` 决定。 | ← [`enlarge`](#u-fd7ac14d6e) [`cut`](#u-2f913c6980) |
-| <a id="u-d2f8156ddb"></a>L37–38 | 函数 | `picture` | 和 `tensor` 相反：把 0–1 的数组变回 8 位图片，超出范围的截掉。 | ← [`enlarge`](#u-fd7ac14d6e) [`cut`](#u-2f913c6980) |
-| <a id="u-fd7ac14d6e"></a>L41–44 | 函数 | `enlarge` | 用放大模型把图放大 4 倍；模型要半精度时按半精度喂。 | → [`picture`](#u-d2f8156ddb) [`tensor`](#u-23aae0c607)<br>← [`main`](#u-c293e72ecd) |
-| <a id="u-2f913c6980"></a>L47–54 | 函数 | `cut` | 用抠图模型抠出人物：缩到 1024 见方算出遮罩，再放大回原尺寸，把半透明的一圈收紧后写进透明通道，去掉边上带的背景色。 | → [`picture`](#u-d2f8156ddb) [`tensor`](#u-23aae0c607)<br>← [`main`](#u-c293e72ecd) |
-| <a id="u-c293e72ecd"></a>L57–59 | 函数 | `main` | 主流程：从立绘裁出脸，铺白底，放大，抠图，存成 `OUT`。三个参数依次是立绘、放大模型、抠图模型的路径。 | → [`cut`](#u-2f913c6980) [`enlarge`](#u-fd7ac14d6e) [`load`](#u-e9fb92ed3d) [`on_white`](#u-fc2ab8c6d5)<br>← [`if __name__ == '__main__': main(*sys.argv[1:4])`](#u-7b962b7cda) |
-| <a id="u-7b962b7cda"></a>L62–63 | 语句 | `if __name__ == '__main__': main(*sys.argv[1:4])` | 命令行入口，取前三个参数交给 `main`。 | → [`main`](#u-c293e72ecd) |
+| <a id="u-e5e83cbbbb"></a>L18 | 赋值 | `BUST` | 头和肩膀在精二立绘里的位置；取得够长，图标裁成圆形时底下才不会露空。 |  |
+| <a id="u-1c9b458650"></a>L19 | 赋值 | `SIDE` | 存出来的人像边长，1400 像素。 |  |
+| <a id="u-993983fcff"></a>L22–25 | 函数 | `load` | 用 CPU、8 个线程载入一个 ONNX 模型。 | ← [`main`](#u-a78ca43f28) |
+| <a id="u-23acd3ad99"></a>L28–31 | 函数 | `on_white` | 把透明底的图铺在白底上，返回 RGB 图；放大模型只认不透明的图。 | ← [`main`](#u-a78ca43f28) |
+| <a id="u-af3ddc4cb0"></a>L34–35 | 函数 | `tensor` | 把图片变成模型要的输入：0–1 的浮点数，排成 1×3×高×宽，精度由 `kind` 决定。 | ← [`enlarge`](#u-d6afc0307b) [`cut`](#u-38f3ab8c07) |
+| <a id="u-2d3967b7bb"></a>L38–39 | 函数 | `picture` | 和 `tensor` 相反：把 0–1 的数组变回 8 位图片，超出范围的截掉。 | ← [`enlarge`](#u-d6afc0307b) [`cut`](#u-38f3ab8c07) |
+| <a id="u-d6afc0307b"></a>L42–45 | 函数 | `enlarge` | 用放大模型把图放大 4 倍；模型要半精度时按半精度喂。 | → [`picture`](#u-2d3967b7bb) [`tensor`](#u-af3ddc4cb0)<br>← [`main`](#u-a78ca43f28) |
+| <a id="u-38f3ab8c07"></a>L48–55 | 函数 | `cut` | 用抠图模型抠出人物：缩到 1024 见方算出遮罩，放大回原尺寸，只留把握大的部分（背景里的碎片认得没那么准，会被去掉），写进透明通道。 | → [`picture`](#u-2d3967b7bb) [`tensor`](#u-af3ddc4cb0)<br>← [`main`](#u-a78ca43f28) |
+| <a id="u-a78ca43f28"></a>L58–61 | 函数 | `main` | 主流程：从立绘裁出头和肩膀，铺白底，放大，抠图，缩到 `SIDE` 存成 `OUT`。三个参数依次是立绘、放大模型、抠图模型的路径。 | → [`cut`](#u-38f3ab8c07) [`enlarge`](#u-d6afc0307b) [`load`](#u-993983fcff) [`on_white`](#u-23acd3ad99)<br>← [`if __name__ == '__main__': main(*sys.argv[1:4])`](#u-37bb1e8be5) |
+| <a id="u-37bb1e8be5"></a>L64–65 | 语句 | `if __name__ == '__main__': main(*sys.argv[1:4])` | 命令行入口，取前三个参数交给 `main`。 | → [`main`](#u-a78ca43f28) |
 
 ### `design/icon/make-icon.mjs` <a id="f-2cafe55db3"></a>
 
-> 图标的唯一定义：德克萨斯的面部特写，浅底加琥珀色斜面，下面压黑色字栏。运行一次就重新生成网页的 `favicon.png`、`face.webp`、三张 PNG 图标和安卓的底层、前景、单色三个文件；位图用本机的 Edge 或 Chrome 画（借用 `tools/browser.mjs`）。
+> 图标的唯一定义：德克萨斯的面部特写，浅底加琥珀色斜带，带黑边的大字直接压在人物身上。运行一次就重新生成网页的 `favicon.png`、`face.webp`、三张 PNG 图标和安卓的底层、前景、单色三个文件；位图用本机的 Edge 或 Chrome 画（借用 `tools/browser.mjs`）。
 
-- 类型 js · 105 行 · 5,925 字节 · blob `c5b83b2113` · 解析：acorn (module) · 索引单元 28
+- 类型 js · 107 行 · 6,229 字节 · blob `800c71f5d6` · 解析：acorn (module) · 索引单元 28
 - 被引用：[`android/res/drawable/icon_back.xml`](10-deploy-meta.md#f-18ee9117c0)
 - 引用：[`design/icon/make-face.py`](#f-cf0edae3f3)、[`public/_v024/minigames/pass/intro-title.js`](03-frontend-js.md#f-918bd933d6)、[`tools/browser.mjs`](10-deploy-meta.md#f-82ba74ceb9)
 
@@ -1781,21 +1873,21 @@
 | <a id="u-dcdafca87f"></a>L23 | const | `texas` | 抠好底的人像 `texas.webp`，读成 data 网址，直接嵌进 SVG。 |  |
 | <a id="u-7174e65d33"></a>L25 | const | `INK` | 图标里的近黑色：字栏和斜线。 |  |
 | <a id="u-53a11e0f21"></a>L26 | const | `AMBER` | 图标里的琥珀色：右侧的斜面。 |  |
-| <a id="u-78eec96d80"></a>L28 | const | `FULL` 键：`view` `figure` `bar` `word` | 普通图标的构图：画出来的范围 512×512、人物的位置和边长、黑色字栏的上沿、字的基线。 |  |
-| <a id="u-f6a799a7bf"></a>L30 | const | `SAFE` 键：`view` `figure` `bar` `word` | 安卓前景的构图：四周多画一圈，字栏往上提，系统裁成圆形时不会切掉字；画布是可见范围的 1.5 倍。 |  |
+| <a id="u-78eec96d80"></a>L28 | const | `FULL` 键：`view` `figure` `word` | 普通图标的构图：画出来的范围 512×512、人物的位置和边长、字的基线和缩放。 |  |
+| <a id="u-f6a799a7bf"></a>L30 | const | `SAFE` 键：`view` `figure` `word` | 安卓前景的构图：四周多画一圈，字往上提、缩小一点，系统裁成圆形时不会切掉；画布是可见范围的 1.5 倍。 |  |
 | <a id="u-53664b3b8e"></a>L31 | const | `MASK` 键：`...SAFE` `view` | 网页可裁切图标 `icon-mask-512.png` 的构图：和 `SAFE` 相同，只是外圈窄一些。 |  |
-| <a id="u-bc33f7f96b"></a>L33 | const | `FACE` 键：`view` `figure` | 只有脸、不带字栏的构图，给 `favicon.png` 和 `face.webp` 用。 |  |
+| <a id="u-bc33f7f96b"></a>L33 | const | `FACE` 键：`view` `figure` | 只有脸、不带字的构图，给 `favicon.png` 和 `face.webp` 用。 |  |
 | <a id="u-5808279329"></a>L36–38 | const | `ground` | 图标的底：白到浅灰的渐变，右侧琥珀色斜面，交界一道深色斜线，一直画到画布外面。 |  |
-| <a id="u-5921907c14"></a>L40–49 | 函数 | `svg({ view: [x, y, size], figure, bar, word }, layers = 'all')` | 拼出一张 SVG：按构图先画底（`layers` 为 `front` 时不画，给安卓前景用），再放人像；构图里有 `bar` 的，下面压黑色字栏和白色的「缘缘庄」，字形取自 `intro-title.js` 的 `BIG`。 | ← [`jobs`](#u-02ae4134a8) |
-| <a id="u-19f0a61851"></a>L52–59 | const | `back` | 安卓图标底层 `icon_back.xml` 的内容：和 `ground` 一样的浅底、斜面和斜线，写成矢量图。 |  |
-| <a id="u-f19703da17"></a>L62–79 | 函数 | `async paint(source, size, type, mono)` | 在浏览器里运行：把 SVG 画成指定大小和格式的位图，返回 data 网址；`mono` 为真时只留形状，越黑越实，脸和字镂空，给安卓的单色图标用。 |  |
-| <a id="u-02ae4134a8"></a>L81–89 | const | `jobs` | 要出的七张位图：保存位置、SVG、边长，最后一张另带单色标记。 | → [`svg`](#u-5921907c14) |
-| <a id="u-ed0e880612"></a>L91 | 语句 | `fs.mkdirSync(path.join(droid, 'drawable-xxxhdpi'))` | 先建好安卓放位图的 `drawable-xxxhdpi` 目录。 |  |
-| <a id="u-de7c99ee1a"></a>L92 | 语句 | `fs.writeFileSync(path.join(droid, 'drawable/icon_back.xm…)` | 写出安卓图标的底层 `icon_back.xml`。 |  |
-| <a id="u-3a8885e67c"></a>L93 | const | `profile` | 浏览器用的临时用户目录。 |  |
-| <a id="u-5e06426398"></a>L94 | const | `page` | 无头浏览器打开的空白页，用来把 SVG 画成 PNG。 | → [`openPage`](10-deploy-meta.md#u-8c343bad1b) |
-| <a id="u-12113e45e8"></a>L95–104 | 语句 | `try` | 逐张画出 `jobs` 里的位图并存盘，最后关浏览器、删临时目录。 |  |
-| <a id="u-210d201799"></a>L105 | 语句 | `console.log('图标已全部重新生成。')` | 提示已经全部生成。 |  |
+| <a id="u-5921907c14"></a>L40–51 | 函数 | `svg({ view: [x, y, size], figure, word }, layers = 'all')` | 拼出一张 SVG：按构图先画底（`layers` 为 `front` 时不画，给安卓前景用），再放人像；构图里有 `word` 的，把带黑边的白字「缘缘庄」直接压在人物身上，黑边往右下多压一层，字形取自 `intro-title.js` 的 `BIG`。 | ← [`jobs`](#u-36024d9026) |
+| <a id="u-81232fbd02"></a>L54–61 | const | `back` | 安卓图标底层 `icon_back.xml` 的内容：和 `ground` 一样的浅底、斜面和斜线，写成矢量图。 |  |
+| <a id="u-c3d42cc55e"></a>L64–81 | 函数 | `async paint(source, size, type, mono)` | 在浏览器里运行：把 SVG 画成指定大小和格式的位图，返回 data 网址；`mono` 为真时只留形状，越黑越实，脸和字镂空，给安卓的单色图标用。 |  |
+| <a id="u-36024d9026"></a>L83–91 | const | `jobs` | 要出的七张位图：保存位置、SVG、边长，最后一张另带单色标记。 | → [`svg`](#u-5921907c14) |
+| <a id="u-47cf58d7c5"></a>L93 | 语句 | `fs.mkdirSync(path.join(droid, 'drawable-xxxhdpi'))` | 先建好安卓放位图的 `drawable-xxxhdpi` 目录。 |  |
+| <a id="u-51363f5480"></a>L94 | 语句 | `fs.writeFileSync(path.join(droid, 'drawable/icon_back.xm…)` | 写出安卓图标的底层 `icon_back.xml`。 |  |
+| <a id="u-b9a298367f"></a>L95 | const | `profile` | 浏览器用的临时用户目录。 |  |
+| <a id="u-b81e10aa73"></a>L96 | const | `page` | 无头浏览器打开的空白页，用来把 SVG 画成 PNG。 | → [`openPage`](10-deploy-meta.md#u-8c343bad1b) |
+| <a id="u-e340121bb0"></a>L97–106 | 语句 | `try` | 逐张画出 `jobs` 里的位图并存盘，最后关浏览器、删临时目录。 |  |
+| <a id="u-04cc18b4b1"></a>L107 | 语句 | `console.log('图标已全部重新生成。')` | 提示已经全部生成。 |  |
 
 ### `design/icon/make-title.py` <a id="f-228b098c1a"></a>
 

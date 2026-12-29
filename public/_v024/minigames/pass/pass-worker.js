@@ -1,13 +1,14 @@
 // 后台线程：在这里拆卡面、排字、画划痕（pass-art.js），做好的像素直接交回页面，点开卡时界面不会卡住。由 pass-press.js 启动。
-import { composeArt } from './pass-art.js?v=20261229-84';
+import { composeArt, composeFine } from './pass-art.js?v=20261229-85';
 
 // 页面里声明的字体在后台线程里用不了，要另外装一遍，和 theme.css 开头的几款一致。
 for (const [name, file, weight] of [['Pass Print', 'print-latin', '500 900'], ['Pass Print SC', 'print-sc', '400 800'], ['Pass Narrow', 'print-narrow', '400']]) {
-  self.fonts.add(new FontFace(name, `url(./fonts/${file}.woff2?v=20261229-84) format("woff2")`, { weight }));
+  self.fonts.add(new FontFace(name, `url(./fonts/${file}.woff2?v=20261229-85) format("woff2")`, { weight }));
 }
 
 /** 透明底的几张，颜色要先乘上浓淡，缩小时边上才不会发黑。 */
 const INKED = new Set(['figure', 'cover', 'words', 'badge', 'ink']);
+const TASKS = { art: composeArt, fine: composeFine };
 
 /** 画布转成一串像素，上下翻好：页面拿到直接拷给显卡，不用再转换，比传位图快几倍。 */
 function pixelsOf(canvas, inked) {
@@ -26,12 +27,12 @@ function pixelsOf(canvas, inked) {
   return { data: new Uint8Array(to.buffer), width, height };
 }
 
-/** 把结果里的画布都换成像素，其余原样。分了层的用不到整张的正面。 */
-function pack(art) {
+/** 把结果里的画布都换成像素，其余原样。分了层的用不到整张的正面。inked 为真时每一张都是透明底的。 */
+function pack(art, inked) {
   const buffers = [];
   const turn = (value, name) => {
     if (value instanceof OffscreenCanvas) {
-      const pixels = pixelsOf(value, INKED.has(name));
+      const pixels = pixelsOf(value, inked || INKED.has(name));
       buffers.push(pixels.data.buffer);
       return pixels;
     }
@@ -42,9 +43,9 @@ function pack(art) {
   return [turn({ ...art, front: art.layers ? null : art.front }), buffers];
 }
 
-self.onmessage = async ({ data: { id, card } }) => {
+self.onmessage = async ({ data: { id, task, card } }) => {
   try {
-    const [art, buffers] = pack(await composeArt(card));
+    const [art, buffers] = pack(await TASKS[task](card), task === 'fine');
     self.postMessage({ id, art }, buffers);
   } catch (error) {
     self.postMessage({ id, error: String(error?.message || error) });

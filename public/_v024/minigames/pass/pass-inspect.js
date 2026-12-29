@@ -1,12 +1,13 @@
 // 检视用的舞台：拖动旋转、点一下翻面、双指或滚轮放大。背景光在 pass-glow.js。
-import { Stage, clamp, makePass } from './pass-model.js?v=20261229-84';
-import { LOW, ROOM } from './pass-traits.js?v=20261229-84';
-import { makeGlow } from './pass-glow.js?v=20261229-84';
-import { borrow } from './pass-pool.js?v=20261229-84';
-import { foley } from './foley.js?v=20261229-84';
+import { Stage, clamp, ease, makePass } from './pass-model.js?v=20261229-85';
+import { LOW, ROOM } from './pass-traits.js?v=20261229-85';
+import { makeGlow } from './pass-glow.js?v=20261229-85';
+import { borrow } from './pass-pool.js?v=20261229-85';
+import { sharpenFace } from './pass-print.js?v=20261229-85';
+import { quality } from './quality.js?v=20261229-85';
+import { foley } from './foley.js?v=20261229-85';
 
 const ZOOM_MAX = 3.4;
-const FRAME = 1000 / 31;
 /** 两帧隔得比这久算卡，连着卡就把画面降一档清晰度，每个 CSS 像素最低降到 PICTURE_MIN 个点。字不降。 */
 const SLOW = 45;
 const PICTURE_MIN = 0.75;
@@ -15,8 +16,10 @@ const CALM = 120;
 const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 class Inspect extends Stage {
-  constructor(stage, art, { color, onZoom, onReady, lost }) {
+  constructor(stage, art, { color, onZoom, onReady, lost, fine }) {
     super(stage, lost, borrow());
+    this.level = quality();
+    this.held = true;
     this.art = art;
     this.onZoom = onZoom;
     this.pointers = new Map();
@@ -31,29 +34,38 @@ class Inspect extends Stage {
     this.best = this.scene.userData.detail;
     this.pass = makePass(art);
     this.scene.add(this.pass);
-    this.glow = makeGlow(art, color);
+    this.glow = this.level.glow ? makeGlow(art, color) : null;
     if (this.glow) this.scene.add(this.glow.group);
     stage.onwheel = (event) => {
       event.preventDefault();
       this.setZoom(this.zoomGoal * Math.exp(-event.deltaY * 0.0016));
     };
     this.draw(performance.now(), 1);
-    this.enter(onReady);
+    this.enter(onReady, fine);
   }
 
-  /** 准备好了才露面：先正对着，和垫在下面的卡面图重合，再左右晃一下。卡背晃完再备，不耽误露面。 */
-  async enter(onReady) {
+  /**
+   * 准备好了才露面：先正对着不动，和垫在下面的卡面图重合，等 onReady 把垫图撤干净了再左右晃，不然垫图会从后面露出来，像拖着残影。
+   * 卡背和 AI 放大过的立绘 fine 晃完再备，不耽误露面。
+   */
+  async enter(onReady, fine) {
     const { back } = this.pass.userData;
     back.visible = false;
     if (!await this.prime()) return;
-    onReady?.();
+    this.request();
+    await onReady?.();
+    this.held = false;
+    if (this.disposed) return;
     foley.play('slide');
     await this.animate(1300, (t) => {
-      this.angle = 0.62 * Math.sin(t * 2 * Math.PI) * (1 - t);
+      this.angle = 0.62 * Math.sin(t * 2 * Math.PI) * (1 - t) * ease(t * 5);
     });
     // 等不及已经翻过去的，draw() 里就让它露面了。
-    if (this.disposed || back.visible) return;
-    if (await this.upload([back])) back.visible = true;
+    if (!this.disposed && !back.visible && await this.upload([back])) back.visible = true;
+    const sharp = await fine;
+    if (this.disposed || !sharp) return;
+    sharpenFace(this.renderer, this.pass.userData.faces[0], sharp);
+    this.request();
   }
 
   // ---------- 动作 ----------
@@ -98,7 +110,7 @@ class Inspect extends Stage {
   // ---------- 指针 ----------
 
   down(event) {
-    if (event.button !== 0 || this.pointers.size > 1) return;
+    if (event.button !== 0 || this.pointers.size > 1 || this.held) return;
     foley.unlock();
     this.stage.setPointerCapture(event.pointerId);
     this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
@@ -148,21 +160,21 @@ class Inspect extends Stage {
 
   // ---------- 绘制 ----------
 
-  /** 一直有轻微摆动，限制在约 30 帧省电；拖动和入场时全速。 */
+  /** 一直有轻微摆动，没人碰的时候按画质档位限制帧数省电；拖动和入场时全速。 */
   render(now) {
-    if (!this.motion && !this.pointers.size && now - this.lastDraw < FRAME - 4) {
+    if (!this.motion && !this.pointers.size && now - this.lastDraw < this.level.frame - 4) {
       this.frame = 0;
       this.request();
       return;
     }
-    if (!this.motion && this.lastDraw) this.pace(now - this.lastDraw);
+    if (this.level.adapt && !this.motion && this.lastDraw) this.pace(now - this.lastDraw);
     this.lastDraw = now;
     super.render(now);
   }
 
   /**
    * 显卡跟不上时只降画面的清晰度换流畅，不然拖动时特效像停住一样；字、星级和边框始终按屏幕的原生分辨率画。
-   * 缓过来再升回去；升上去又卡，说明这台设备就到这里，以后不再升。
+   * 缓过来再升回去；升上去又卡，说明这台设备就到这里，以后不再升。只有画质选「自动」时才这样。
    */
   pace(gap) {
     const { userData } = this.scene;
@@ -193,11 +205,11 @@ class Inspect extends Stage {
     glide('x', this.goalX);
     glide('y', this.goalY);
     // 系统关了动画效果时卡不自己摆动，但卡面特效照常流动。
-    glide('swing', this.pointers.size || still.matches ? 0 : this.lit ? 0.5 : this.zoomGoal > 1.2 ? 0.05 : 0.15);
+    glide('swing', this.held || this.pointers.size || still.matches ? 0 : this.lit ? 0.5 : this.zoomGoal > 1.2 ? 0.05 : 0.15);
     const { pass } = this;
     const beat = this.lit ? Math.sin((now - this.since) / 620) : Math.sin(now / 1700);
     // 放大平移时跟着偏一点角度，划痕才会随位置闪动。
-    pass.rotation.set(this.pitch + this.y * 0.07 + 0.03 * Math.sin(now / 2300) * Boolean(this.swing), this.angle + this.swing * beat - this.x * 0.16, 0, 'YXZ');
+    pass.rotation.set(this.pitch + this.y * 0.07 + 0.03 * Math.sin(now / 2300) * Math.min(1, this.swing / 0.05), this.angle + this.swing * beat - this.x * 0.16, 0, 'YXZ');
     pass.position.set(this.x, this.y + LOW, 0);
     if (Math.cos(pass.rotation.y) < 0.2) pass.userData.back.visible = true;
     const time = now / 1000;
@@ -239,5 +251,5 @@ class Inspect extends Stage {
   }
 }
 
-/** 摆出一张通行证。art 来自 pass-press.js 的 passArt()；准备好了调用 onReady()，onZoom(on) 在放大和还原时调用，画面丢失时调用 lost()。 */
+/** 摆出一张通行证。art 来自 pass-press.js 的 passArt()；准备好了调用 onReady()，onZoom(on) 在放大和还原时调用，画面丢失时调用 lost()。fine 是 AI 放大过的立绘（可以还在取），不用就不给。 */
 export const createInspect = (stage, art, on) => new Inspect(stage, art, on);

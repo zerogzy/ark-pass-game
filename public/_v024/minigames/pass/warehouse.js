@@ -1,11 +1,10 @@
 // 仓库界面：按星级分类、筛选、排序，同款叠成一摞，重复的留下磨损最低的、其余回收。算法在 warehouse-list.js。
-import { DEFAULTS, GROUPS, SORTS, countGroups, filterShelf, priceOf, readShelf, sortStacks, spareOf, stackShelf } from './warehouse-list.js?v=20261229-84';
-import { wearGrade } from './pass-traits.js?v=20261229-84';
+import { DEFAULTS, GROUPS, SORTS, countGroups, filterShelf, priceOf, readShelf, sortStacks, spareOf, stackShelf } from './warehouse-list.js?v=20261229-85';
+import { wearGrade } from './pass-traits.js?v=20261229-85';
+import { createTileWindow } from './tile-window.js?v=20261229-85';
 
 const $ = (selector) => document.querySelector(selector);
 const MEMORY = 'ark-warehouse';
-/** 先画这么多摞，滑到底再接着画，几千张也不卡。 */
-const PAGE = 90;
 const STAGES = { all: '全部阶段', 1: '精一', 2: '精二' };
 const STYLES = { all: '全部款式', plain: '素面', special: '特殊款式和大隐藏' };
 
@@ -33,7 +32,6 @@ export function createWarehouse({ read, esc, passTile, finishOf, recycle, openCa
   const options = recall();
   let shelf = [];
   let stacks = [];
-  let drawn = 0;
   let shown = null;
 
   const nameOf = ({ card, item }) => card?.name || item.key;
@@ -66,23 +64,16 @@ export function createWarehouse({ read, esc, passTile, finishOf, recycle, openCa
 
   function tileOf(stack, index) {
     const [first] = stack;
-    return passTile(first.card, first.item, { key: first.item.key, attrs: `data-stack-index="${index}"`, count: stack.length, lazy: index > 11 });
+    return passTile(first.card, first.item, { key: first.item.key, attrs: `data-stack-index="${index}"`, count: stack.length, lazy: false });
   }
 
-  /** 接着画下一页。 */
-  function drawMore() {
-    if (drawn >= stacks.length) return;
-    const from = drawn;
-    drawn = Math.min(stacks.length, drawn + PAGE);
-    refs.list.insertAdjacentHTML('beforeend', stacks.slice(from, drawn).map((stack, n) => tileOf(stack, from + n)).join(''));
-  }
+  const shelfWindow = createTileWindow({ list: refs.list, scroller: $('.content'), draw: (index) => tileOf(stacks[index], index) });
 
   function renderList() {
     const picked = filterShelf(shelf, options);
     stacks = sortStacks(stackShelf(picked, options.stack), options.sort);
-    drawn = 0;
-    refs.list.innerHTML = stacks.length ? '' : `<div class="empty">${shelf.length ? '没有符合条件的通行证。' : '还没有通行证。去“抽通行证”抽一发吧。'}</div>`;
-    drawMore();
+    shelfWindow.reset(stacks.length);
+    if (!stacks.length) refs.list.innerHTML = `<div class="empty">${shelf.length ? '没有符合条件的通行证。' : '还没有通行证。去“抽通行证”抽一发吧。'}</div>`;
     const spare = spareOf(picked, { shown, special: true }).length;
     refs.tidy.hidden = !shelf.length;
     refs.tidy.disabled = !spare;
@@ -206,7 +197,6 @@ export function createWarehouse({ read, esc, passTile, finishOf, recycle, openCa
     event.preventDefault();
     open(tile);
   });
-  new IntersectionObserver(([entry]) => entry.isIntersecting && drawMore(), { rootMargin: '900px' }).observe($('#warehouseEnd'));
 
   return { render };
 }

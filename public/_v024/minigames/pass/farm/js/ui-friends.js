@@ -5,6 +5,7 @@
   'use strict';
 
   const D = window.YYZ_DATA;
+  const A = window.YYZ_ART;
   const U = window.YYZ_UI;
   const RULES = D.FRIEND_RULES || { stealMinPct: 5, stealMaxPct: 10, maxVisitors: 3 };
 
@@ -31,7 +32,7 @@
   function visitCard(plot, owner, now) {
     const visitors = Array.isArray(plot.visitors) ? plot.visitors : [];
     const [index, left] = [plot.index, plot.readyAt - now];
-    if (!plot.crop) return U.unit({ hook: '', index, state: 'empty', tag: '空地', art: U.icon('farm', 'unit-art is-faint'), name: '空地', time: '<span>还没播种</span>' });
+    if (!plot.crop) return U.unit({ hook: '', index, state: 'empty', tag: '空地', art: A.soil('unit-art'), name: '空地', time: '<span>还没播种</span>' });
     const state = plot.issue ? 'issue' : left <= 0 ? 'ready' : 'growing';
     let action = '<p class="unit-wait">主人在照料</p>';
     if (state === 'growing') action = '<p class="unit-wait">还没熟</p>';
@@ -39,7 +40,7 @@
     else if (state === 'ready' && visitors.length >= RULES.maxVisitors) action = '<p class="unit-wait">给主人留点吧</p>';
     else if (state === 'ready') action = U.btn(`摘 ${RULES.stealMinPct}%–${RULES.stealMaxPct}%`, 'steal-plot', { index, player: owner }, { kind: 'primary wide', icon: 'leaf' });
     return U.unit({
-      hook: '', index, state, tag: { issue: plot.issue, ready: '已成熟', growing: '生长中' }[state], art: U.token(plot.crop, 'unit-art'),
+      hook: '', index, state, tag: { issue: plot.issue, ready: '已成熟', growing: '生长中' }[state], art: A.plant(plot.crop, 1 - Math.max(0, left) / D.byId(D.CROPS, plot.crop).growMs, 'unit-art'),
       name: plot.cropName, time: `<span>${state === 'growing' ? `${U.fmtTime(left)} 后成熟` : `访客 ${visitors.length}/${RULES.maxVisitors}`}</span>`,
       note: plot.nextBlessPct ? `下茬祈福 +${Number(plot.nextBlessPct).toFixed(0)}%` : '', action,
     });

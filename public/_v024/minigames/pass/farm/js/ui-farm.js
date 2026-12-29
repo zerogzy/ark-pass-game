@@ -6,6 +6,7 @@
 
   const D = window.YYZ_DATA;
   const E = window.YYZ_ENGINE;
+  const A = window.YYZ_ART;
   const U = window.YYZ_UI;
   const C = D.CONFIG;
 
@@ -20,19 +21,27 @@
     return Number(plot.blessingPct) > 0 ? `本茬祈福 +${Number(plot.blessingPct)}%` : '';
   }
 
+  /** 名字下面那行：还要多久，或者现在该做什么。 */
+  U.plotTime = (plot, now) => {
+    const left = E.plotRemaining(plot, now);
+    return {
+      ready: '已成熟',
+      issue: left > 0 ? `已暂停 · ${U.fmtTime(left)}` : '处理后可收',
+      growing: `${U.fmtTime(left)} 后成熟`,
+    }[E.plotStatus(plot, now)];
+  };
+
   function plotCard(plot, index, now, seed) {
     const status = E.plotStatus(plot, now);
     const hook = `data-plot-index="${index}"`;
     if (status === 'empty') {
       return U.unit({
-        hook, index, state: 'empty', tag: '空地', art: U.token(seed.id, 'unit-art is-faint'),
+        hook, index, state: 'empty', tag: '空地', art: A.soil('unit-art'),
         name: '等着播种', time: `<span>会种下${U.esc(D.productName(seed.id))}</span>`,
         action: U.btn(`播种${U.price(seed.cost)}`, 'plant-plot', { index }, { kind: 'wide' }),
       });
     }
-    const left = E.plotRemaining(plot, now);
     const [fix, icon] = FIXES[plot.issue] || ['照料', 'leaf'];
-    const time = { ready: '已成熟', issue: left > 0 ? `已暂停 · ${U.fmtTime(left)}` : '处理后可收', growing: `${U.fmtTime(left)} 后成熟` }[status];
     const action = {
       ready: () => U.btn('收获', 'harvest-plot', { index }, { kind: 'primary wide', icon: 'basket' }),
       issue: () => U.btn(fix, 'fix-plot', { index }, { kind: 'warn wide', icon }),
@@ -40,9 +49,9 @@
     }[status]();
     return U.unit({
       hook, index, state: status, tag: { ready: '可收', issue: plot.issue, growing: '生长中' }[status],
-      art: U.token(plot.crop, 'unit-art'),
+      art: A.plant(plot.crop, E.plotProgress(plot, now), 'unit-art'),
       clear: { action: 'clear-plot', title: '清理这块地，种子不退钱' },
-      name: D.productName(plot.crop), time: `<span data-plot-time>${time}</span>`, note: U.esc(blessing(plot)),
+      name: D.productName(plot.crop), time: `<span data-plot-time>${U.plotTime(plot, now)}</span>`, note: U.esc(blessing(plot)),
       bar: U.bar(E.plotProgress(plot, now) * 100, 'data-plot-bar'), action,
     });
   }

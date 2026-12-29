@@ -151,7 +151,7 @@ npm run dev
 
 ## 农庄
 
-种地、养殖、加工、开客栈都用缘元，与抽卡、股市共用一个钱包。农庄是单独的页面（`pass/farm/`），从主站导航进入，深浅色跟随主站。作物不会枯死，进度在离线时照常推进。
+种地、养殖、加工、开客栈都用缘元，与抽卡、股市共用一个钱包。农庄是单独的页面（`pass/farm/`），嵌在主站里提前载好，从主站导航进入，深浅色跟随主站。作物不会枯死，进度在离线时照常推进。
 
 - 收入没有每日上限，只受生长、产出、加工和用餐的时间限制；施肥让剩下的时间减半，每茬一次；放走动物和鱼不退钱。
 - 田里和圈里的收成先在加工台做成半成品，才能给客栈做菜。客人有耐心限制，没等到菜会走。
@@ -225,6 +225,7 @@ node app/admin.js market-status
 
 - `design/card3d/`：3D 检视原型（HTML/CSS、样例素材、截图）。
 - `design/card3d-all/make-cards.py`：一条命令做卡，用法见下面的「做卡」。
+- `design/farm/`：画农庄的作物、动物和鱼，再抠底存成页面用的图。
 - `design/card3d-all/` 里的 `build-cards.mjs`、`resolve-*.mjs`、`render-*` 是早先版式的卡面脚本，需要另装 Playwright；现在的 2–5 星卡面是外部成套换入的，仓库里没有从头画它们的脚本。
 - 全部卡面素材已经随 `public/.../media/` 提供，只玩或改游戏不需要重新生成。
 - 预览合集 `ark-pass-card-v6.1-previews.zip` 超过 GitHub 单文件限制，已拆成两个均小于 100 MB 的分卷，放在 `design/card3d-all/`：
@@ -268,6 +269,16 @@ python design/card3d-all/make-cards.py
 重做过已有的图，要把 `app/catalog.js` 的 `ART_VERSION` 加 1，不然玩家会看到浏览器里的旧图。
 
 它依次调用 `make-cutout.py`（抠精一立绘）、`make-figure.py`（下载官方全身立绘，按卡面上的位置摆好，换掉抠出来的精一立绘；连不上时把环境变量 `ARK_ART_HOST` 设成镜像的网址）、`make-depth.py`（深度图）、`make-people.py`（重抠自动认不准的人物）和 `make-stars.py`（画星星、做大隐藏），单独的用法写在各自开头。
+
+### AI 超分用的立绘
+
+「我的 → 卡片画质 → AI 超分」会换上放大两倍的立绘。这些图有几百 MB，不在仓库里；没有它们时这一档和「高清」显示的一样，不影响玩。要做的话，用有 NVIDIA 显卡的电脑运行一次（1000 多张约一小时，中断了可以接着跑）：
+
+```bash
+python design/card3d-all/make-hd.py RealESRGAN_x4plus_anime_6B.pth
+```
+
+需要的包和模型的下载地址写在脚本开头。做好的图在 `media/card-hd/`，部署时单独传到服务器的同一个位置；换过立绘就删掉对应的几张再运行。
 
 ### 加新干员
 

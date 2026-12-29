@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
  * 图标只有这一份定义：改了构图或颜色就在仓库根目录运行 node design/icon/make-icon.mjs，网页和安卓要的格式全部重新生成。
- * 画的是德克萨斯的面部特写，浅底加一道琥珀色斜带，下面压一条黑色字栏；人物来自 texas.webp（由 make-face.py 做）。
+ * 画的是德克萨斯的面部特写，浅底加一道琥珀色斜带；人物一直画到底，带黑边的大字直接压在衣服和头发上，中间没有分隔。人物来自 texas.webp（由 make-face.py 做）。
  *
  * 输出：
  *   网页 public/_v024/minigames/pass/ 的 icon-180.png、icon-512.png、icon-mask-512.png（留出系统裁切的边），
- *     以及不带字栏、小尺寸也看得清的 face.webp 和 favicon.png
+ *     以及不带字、小尺寸也看得清的 face.webp 和 favicon.png
  *   安卓 android/res/ 的 drawable/icon_back.xml、drawable-xxxhdpi/icon_front.webp、icon_mono.webp（安卓 13 起跟随壁纸配色）
  * 位图用本机的 Edge 或 Chrome 画，需要 Node 22 以上。
  */
@@ -24,26 +24,28 @@ const texas = `data:image/webp;base64,${fs.readFileSync(path.join(here, 'texas.w
 
 const INK = '#14171c';
 const AMBER = '#ffb400';
-/** 画布以 512×512 为准，view 是实际画出来的范围。figure 是人物的位置和边长，bar 是黑色字栏的上沿，word 是字的基线。 */
-const FULL = { view: [0, 0, 512], figure: [-38, -96, 664], bar: 404, word: 489 };
-/** 系统会裁成圆形或圆角，四周多画一圈，字栏往上提，免得字被切掉。安卓的图标画布正好是可见范围的 1.5 倍。 */
-const SAFE = { view: [-128, -128, 768], figure: [-18, -86, 604], bar: 370, word: 454 };
+/** 画布以 512×512 为准，view 是实际画出来的范围。figure 是人物的位置和边长，word 是字的基线和缩放。 */
+const FULL = { view: [0, 0, 512], figure: [-176, -84, 950], word: [490, 0.118] };
+/** 系统会裁成圆形或圆角，四周多画一圈，字往上提、缩小一点，免得被切掉。安卓的图标画布正好是可见范围的 1.5 倍。 */
+const SAFE = { view: [-128, -128, 768], figure: [-156, -66, 897], word: [446, 0.1] };
 const MASK = { ...SAFE, view: [-64, -64, 640] };
-/** 不带字栏的脸部特写，给顶栏、标签页和默认头像。 */
-const FACE = { view: [0, 0, 512], figure: [-142, -226, 900] };
+/** 不带字的脸部特写，给顶栏、标签页和默认头像。 */
+const FACE = { view: [0, 0, 512], figure: [-306, -226, 1336] };
 
 /** 浅底和琥珀色斜带，一直画到画布外面。 */
 const ground = `<linearGradient id="paper" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d0d8"/></linearGradient>
   <path d="M-128-128H640V640H-128Z" fill="url(#paper)"/>
   <path d="M354-128H640V640H135Z" fill="${AMBER}"/><path d="M322-128H338L119 640H103Z" fill="${INK}"/>`;
 
-function svg({ view: [x, y, size], figure, bar, word }, layers = 'all') {
+function svg({ view: [x, y, size], figure, word }, layers = 'all') {
   const parts = layers === 'front' ? [] : [ground];
   parts.push(`<image href="${texas}" x="${figure[0]}" y="${figure[1]}" width="${figure[2]}" height="${figure[2]}"/>`);
-  if (bar) {
-    const scale = 0.083;
-    const left = 256 - BIG.wide * scale / 2;
-    parts.push(`<path d="M-128 ${bar}H640V640H-128Z" fill="${INK}"/><path transform="translate(${left} ${word}) scale(${scale})" fill="#fff" d="${BIG.path}"/>`);
+  if (word) {
+    const [line, scale] = word;
+    const at = `translate(${256 - BIG.wide * scale / 2} ${line}) scale(${scale})`;
+    // 黑边往右下多压一层，字像贴在前面的一块；它和深色的衣服、头发连成一片，看不出边界。
+    parts.push(`<g transform="${at}" fill="${INK}" stroke="${INK}"><path transform="translate(60 70)" stroke-width="260" d="${BIG.path}"/>
+      <path stroke-width="150" d="${BIG.path}"/></g><path transform="${at}" fill="#fff" d="${BIG.path}"/>`);
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${size} ${size}">${parts.join('')}</svg>`;
 }

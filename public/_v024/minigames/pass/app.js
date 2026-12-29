@@ -1,19 +1,22 @@
-﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed, readyOnPress, warmViewer } from './card-viewer.js?v=20261229-84';
-import { createMarketView } from './market.js?v=20261229-84';
-import { createHomeView } from './home.js?v=20261229-84';
-import { createIntro } from './intro.js?v=20261229-84';
-import { cleanupLegacyWorkers } from './legacy.js?v=20261229-84';
-import { GUIDE_EVENTS, GUIDE_NOTICES, GUIDE_SLIDES } from './guide-content.js?v=20261229-84';
-import { createWarehouse } from './warehouse.js?v=20261229-84';
-import { coatOf } from './box-art.js?v=20261229-84';
-import { createDrawStage } from './draw-stage.js?v=20261229-84';
-import { playReveal, preloadReveal } from './reveal.js?v=20261229-84';
-import { createUpdater } from './update.js?v=20261229-84';
-import { avatarElement } from './avatar.js?v=20261229-84';
-import { openProfileEditor } from './profile-edit.js?v=20261229-84';
-import { copyText } from './copy.js?v=20261229-84';
-import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261229-84';
-import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261229-84';
+﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed, readyOnPress, warmViewer } from './card-viewer.js?v=20261229-85';
+import { createMarketView } from './market.js?v=20261229-85';
+import { createHomeView } from './home.js?v=20261229-85';
+import { createIntro } from './intro.js?v=20261229-85';
+import { cleanupLegacyWorkers } from './legacy.js?v=20261229-85';
+import { GUIDE_EVENTS, GUIDE_NOTICES, GUIDE_SLIDES } from './guide-content.js?v=20261229-85';
+import { createWarehouse } from './warehouse.js?v=20261229-85';
+import { coatOf } from './box-art.js?v=20261229-85';
+import { createDrawStage } from './draw-stage.js?v=20261229-85';
+import { playReveal, preloadReveal } from './reveal.js?v=20261229-85';
+import { createUpdater } from './update.js?v=20261229-85';
+import { avatarElement } from './avatar.js?v=20261229-85';
+import { openProfileEditor } from './profile-edit.js?v=20261229-85';
+import { copyText } from './copy.js?v=20261229-85';
+import { createFarmFrame } from './farm-frame.js?v=20261229-85';
+import { createFullscreen } from './fullscreen.js?v=20261229-85';
+import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261229-85';
+import { openQuality, paintQualityRow } from './quality.js?v=20261229-85';
+import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261229-85';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -72,6 +75,7 @@ const refs = {
   meInventory: $('#meInventory'),
   meCollection: $('#meCollection'),
   meAutoSell: $('#meAutoSell'),
+  meQuality: $('#meQuality'),
   fullscreenButton: $('#fullscreenButton'),
   themeToggle: $('#themeToggle'),
   entryTheme: $('#entryTheme'),
@@ -155,7 +159,8 @@ const S = {
 let toastTimer = null;
 let drawStage = null;
 let themeWashTimer = null;
-let fullscreenPending = false;
+let fullscreen;
+let farm;
 let guideDrag = null;
 let guideAutoHoldUntil = 0;
 
@@ -605,6 +610,7 @@ function renderMeView() {
   refs.meInventory.textContent = `${ownedInstances().length} 张`;
   refs.meCollection.textContent = `${unlocked} / ${total}`;
   refs.meAutoSell.textContent = autoOn ? '开' : '关';
+  paintQualityRow(refs.meQuality);
 }
 
 /** 仓库里最近入手的若干张，供首页展示。 */
@@ -1139,10 +1145,10 @@ function renderActiveView() {
   else renderDrawView();
 }
 
-/** 切换页面。after 在新页面画好之后执行；quiet 为真时直接换，不播过渡。农庄是单独的网页 farm/，直接过去。 */
+/** 切换页面。after 在新页面画好之后执行；quiet 为真时直接换，不播过渡。农庄是单独的网页，盖在上面显示。 */
 function setView(view, { after, quiet = false } = {}) {
   if (view === 'farm') {
-    window.location.href = './farm/';
+    farm.open();
     return;
   }
   const from = S.view;
@@ -1210,7 +1216,8 @@ function showEntry(error = '', direct = true) {
   S.pendingDraw = null;
   S.subReturnView = 'me';
   closeDrawConfirm();
-  leaveFullscreenForEntry();
+  fullscreen.leave();
+  farm.drop();
   refs.game.classList.add('hidden');
   intro.show(direct || Boolean(error));
   document.body.classList.remove('game-open', 'view-draw');
@@ -1259,6 +1266,7 @@ async function loadSession(loading = false) {
   await showGame(loading);
   updater.check(); // 有新版本等进了主页再提示
   warmViewer();
+  setTimeout(() => S.state && farm.load(), 1200);
 }
 
 function openRecoverModal() {
@@ -1755,92 +1763,12 @@ function confirmPendingDraw() {
   else performDraw(pending.mode);
 }
 
-function nativeFullscreenElement() {
-  return document.fullscreenElement || document.webkitFullscreenElement || null;
-}
-
-function syncFullscreenUi() {
-  const root = document.documentElement;
-  const native = Boolean(nativeFullscreenElement());
-  if (native) root.classList.remove('immersive');
-  const compact = root.classList.contains('immersive');
-  const active = native || compact;
-  const label = compact ? '退出沉浸模式' : active ? '退出全屏' : '进入全屏';
-  root.classList.toggle('expanded-view', active);
-  if (!refs.fullscreenButton) return;
-  refs.fullscreenButton.setAttribute('aria-pressed', String(active));
-  refs.fullscreenButton.setAttribute('aria-label', label);
-  refs.fullscreenButton.title = label;
-}
-
-function enterImmersive() {
-  if (nativeFullscreenElement() || document.documentElement.classList.contains('immersive')) return;
-  document.documentElement.classList.add('immersive');
-  syncFullscreenUi();
-  showToast('浏览器未开启全屏，已切换到沉浸模式。再点一次可退出。');
-}
-
-function exitImmersive() {
-  document.documentElement.classList.remove('immersive');
-  syncFullscreenUi();
-}
-
-function leaveFullscreenForEntry() {
-  document.documentElement.classList.remove('immersive');
-  const leave = document.exitFullscreen || document.webkitExitFullscreen;
-  if (nativeFullscreenElement() && leave) {
-    try {
-      const result = leave.call(document);
-      if (result && typeof result.catch === 'function') result.catch(() => {});
-    } catch {
-      /* exiting fullscreen is best-effort */
-    }
-  }
-  syncFullscreenUi();
-}
-
-async function toggleFullscreen() {
-  if (fullscreenPending) return;
-  const root = document.documentElement;
-  if (root.classList.contains('immersive')) {
-    exitImmersive();
-    return;
-  }
-  const enter = root.requestFullscreen || root.webkitRequestFullscreen;
-  const leave = document.exitFullscreen || document.webkitExitFullscreen;
-  const exiting = Boolean(nativeFullscreenElement());
-  const enabled = document.fullscreenEnabled ?? document.webkitFullscreenEnabled;
-  if (!exiting && (!enter || !leave || enabled === false)) {
-    enterImmersive();
-    return;
-  }
-  fullscreenPending = true;
-  try {
-    if (exiting) await leave.call(document);
-    else await enter.call(root);
-  } catch {
-    if (!exiting) enterImmersive();
-    else if (nativeFullscreenElement()) showToast('请用系统返回键或 Esc 退出全屏。', 'error');
-  } finally {
-    fullscreenPending = false;
-    syncFullscreenUi();
-  }
-}
-
 function initEvents() {
   refs.authLoginTab.addEventListener('click', () => setAuthMode('login'));
   refs.authRegisterTab.addEventListener('click', () => setAuthMode('register'));
   refs.authForm.addEventListener('submit', submitAuth);
   refs.guestButton.addEventListener('click', enterGuest);
   refs.recoverLink.addEventListener('click', openRecoverModal);
-
-  refs.fullscreenButton.addEventListener('click', toggleFullscreen);
-  document.addEventListener('fullscreenchange', syncFullscreenUi);
-  document.addEventListener('webkitfullscreenchange', syncFullscreenUi);
-  document.addEventListener('webkitfullscreenerror', (event) => {
-    if (event.target === document.documentElement || event.target === document) enterImmersive();
-  });
-  syncFullscreenUi();
 
   // 手指按在卡上就开始备那一张，叠成一摞的点开是列表，不用备。
   readyOnPress((target) => {
@@ -1917,6 +1845,7 @@ function initEvents() {
     else if (action === 'welfare') openWelfare();
     else if (action === 'autosell') openAutoSellModal();
     else if (action === 'odds') openOddsModal();
+    else if (action === 'quality') openQuality(openModal, renderMeView);
     else if (action === 'app') updater.open();
   });
 
@@ -2045,11 +1974,7 @@ function initEvents() {
   });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    if (closeTopLayer()) return;
-    if (document.documentElement.classList.contains('immersive')) {
-      event.preventDefault();
-      exitImmersive();
-    }
+    if (!closeTopLayer() && fullscreen.quit()) event.preventDefault();
   });
 }
 
@@ -2067,7 +1992,7 @@ function closeTopLayer() {
 /** 安卓返回键：依次关检视器、开卡动画、弹窗，再退回上级页面和首页。返回 false 时由 APP 处理退出。 */
 function handleBack() {
   const overlay = document.querySelector('.rv');
-  if (closeCardViewer()) return true;
+  if (farm.back() || closeCardViewer()) return true;
   if (overlay) {
     overlay.querySelector('.rv-skip').click();
     return true;
@@ -2106,6 +2031,14 @@ async function boot() {
   window.arkBack = handleBack;
   document.documentElement.classList.toggle('in-app', Boolean(window.ArkApp));
   intro = createIntro();
+  fullscreen = createFullscreen(refs.fullscreenButton, showToast);
+  farm = createFarmFrame({
+    onLeave(balance) {
+      if (Number.isFinite(balance)) setBalance(balance);
+      maybeReloadAfterError();
+    },
+    onExpired: () => showEntry('登录已过期，请重新登录。'),
+  });
   applyTheme(readStoredTheme(), false);
   const drawn = intro.start();
   moveTab = createTabGlide(document.querySelector('.tab-bar'));

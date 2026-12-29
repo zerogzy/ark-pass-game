@@ -81,7 +81,7 @@
 .tags:empty { display: none; }
 
 .price { display: inline-flex; align-items: center; gap: 4px; font: 700 14px/1 var(--display); font-variant-numeric: tabular-nums; }
-.price .coin-mark { width: 14px; height: 14px; background: radial-gradient(circle, #fff3cf 0 26%, #d9a93c 27% 100%); }
+.price .coin-mark { width: 17px; height: 17px; }
 .btn .price { margin-left: 2px; }
 
 .bar { height: 6px; overflow: hidden; border-radius: 3px; background: var(--line); }
@@ -108,7 +108,7 @@
 .pick.is-on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .pick.is-on::after { content: ""; position: absolute; top: 0; right: 0; border: 9px solid; border-color: var(--accent) var(--accent) transparent transparent; border-top-right-radius: 10px; }
 .pick:disabled > * { opacity: .45; }
-.pick-art, .pick-art img { width: 56px; height: 56px; }
+.pick-art, .pick-art img { width: 64px; height: 64px; }
 
 /* ---------- 格子卡 ---------- */
 
@@ -117,15 +117,21 @@
 .unit { display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: 0 0 12px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); }
 .unit > :not(.unit-scene) { margin-inline: 12px; }
 .unit > .btn { width: auto; margin-top: auto; }
-.unit-scene { position: relative; display: grid; place-items: end center; height: 112px; padding-bottom: 8px; background: var(--field-bg); }
+.unit-scene { position: relative; display: grid; place-items: end center; height: 120px; padding-bottom: 6px; background: var(--field-bg); }
 .unit-scene .tag { position: absolute; top: 0; left: 0; }
 .unit-no { position: absolute; right: 10px; bottom: 2px; color: var(--text); font: 900 54px/1 var(--display); letter-spacing: -.04em; opacity: .06; }
 .unit-clear { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 32px; height: 32px; border: 0; background: none; color: var(--faint); }
 .unit-clear:hover { color: var(--danger); }
 .unit-clear .icon { width: 16px; height: 16px; }
-.unit-art { position: relative; width: 84px; height: 84px; }
+.unit-art { position: relative; width: 104px; height: 104px; transform-origin: 50% 100%; }
+/* 脚下的影子，图是抠出来的，自己不带 */
+.unit-art:not(.icon)::before { content: ""; position: absolute; inset: auto 8% -3px; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / .3), transparent); }
+.unit-art img { position: relative; }
+/* 鱼在水里游，没有影子 */
+.unit[data-pond-index] .unit-art::before { content: none; }
+.unit[data-pond-index] .unit-scene { place-items: center; padding: 0; background: linear-gradient(rgb(64 158 214 / .08), rgb(64 158 214 / .3)), var(--field-bg); }
 .unit-art img { width: 100%; height: 100%; }
-.icon.unit-art { padding: 16px; }
+.icon.unit-art { padding: 26px; }
 .unit-art.is-faint { opacity: .28; }
 .unit-copy { display: grid; line-height: 1.35; }
 .unit-copy b { font-size: 15px; }
@@ -136,7 +142,7 @@
 .unit.is-ready .unit-scene { background: color-mix(in srgb, var(--go) 14%, var(--field-bg)); }
 .unit.is-ready .unit-art { animation: ripe 2.4s ease-in-out infinite; }
 .unit.is-ready .bar i { background: var(--go); }
-@keyframes ripe { 50% { translate: 0 -5px; } }
+@keyframes ripe { 50% { scale: 1.03 1.07; } }
 /* 出了毛病：顶上一道警示斜纹 */
 .unit.is-issue { border-color: var(--warn); }
 .unit.is-issue .unit-scene { background: repeating-linear-gradient(135deg, var(--warn) 0 8px, #17181b 8px 16px) 0 100% / 100% 6px no-repeat, color-mix(in srgb, var(--warn) 14%, var(--field-bg)); }
@@ -201,11 +207,11 @@ button.unit.is-build:not(:disabled):hover { background: var(--field-bg); }
   .panel-head h2, .shift h2 { font-size: 17px; }
   .pick-row { grid-auto-columns: 104px; gap: 8px; margin: 0 -14px -4px; padding: 2px 14px 4px; }
   .pick { padding: 9px 6px 10px; }
-  .pick-art, .pick-art img { width: 48px; height: 48px; }
+  .pick-art, .pick-art img { width: 56px; height: 56px; }
   .units { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .units + .units { margin-top: 10px; }
   .unit > :not(.unit-scene) { margin-inline: 10px; }
   .unit { padding-bottom: 10px; }
-  .unit-scene { height: 98px; padding-bottom: 6px; }
-  .unit-art { width: 74px; height: 74px; }
+  .unit-scene { height: 108px; }
+  .unit-art { width: 94px; height: 94px; }
 }

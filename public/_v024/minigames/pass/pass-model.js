@@ -1,8 +1,9 @@
 // 通行证模型：外形、挂带，以及画布舞台 Stage。正反两面的印刷在 pass-print.js。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { labelArt, strapArt } from './pass-back.js?v=20261229-84';
-import { compilePictures, makeTarget, print } from './pass-print.js?v=20261229-84';
+import { labelArt, strapArt } from './pass-back.js?v=20261229-85';
+import { detailOf } from './quality.js?v=20261229-85';
+import { compilePictures, makeTarget, print } from './pass-print.js?v=20261229-85';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -174,9 +175,9 @@ export class Stage {
     this.kept = kept;
     this.renderer = kept?.renderer || newRenderer();
     const canvas = this.renderer.domElement;
-    // 画布始终是屏幕的原生分辨率，字才清楚；最费显卡的卡面画面另按 detail 缩小，相当于最多两倍屏。
+    // 画布始终是屏幕的原生分辨率，字才清楚；最费显卡的卡面画面另按 detail 缩小，缩多少由画质档位定。
     this.ratio = Math.max(1.5, devicePixelRatio);
-    this.scene.userData.detail = Math.min(1, 2 / this.ratio);
+    this.scene.userData.detail = detailOf(this.ratio);
     this.renderer.setPixelRatio(this.ratio);
     this.onLost = (event) => {
       event.preventDefault();

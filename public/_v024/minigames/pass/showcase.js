@@ -1,7 +1,7 @@
-﻿import { openCardViewer, passSeed, warmViewer } from './card-viewer.js?v=20261229-84';
-import { FINISHES, colorOf, finishOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-84';
-import { avatarHtml } from './avatar.js?v=20261229-84';
-import { copyText } from './copy.js?v=20261229-84';
+﻿import { openCardViewer, passSeed, warmViewer } from './card-viewer.js?v=20261229-85';
+import { FINISHES, colorOf, finishOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-85';
+import { avatarHtml } from './avatar.js?v=20261229-85';
+import { copyText } from './copy.js?v=20261229-85';
 
 const content = document.querySelector('#showcaseContent');
 
@@ -78,7 +78,7 @@ async function load() {
   // 这张图比列表小图大，检视关掉后换成按屏幕分辨率现画的，字才清楚。
   let sharper = null;
   const view = () => openShowcase(data, () => {
-    sharper ||= import('./pass-still.js?v=20261229-84').then(({ sharpen }) => sharpen(content.querySelector('.showcase-art img'), {
+    sharper ||= import('./pass-still.js?v=20261229-85').then(({ sharpen }) => sharpen(content.querySelector('.showcase-art img'), {
       rarity,
       stars: card.stars,
       prism: card.prism,

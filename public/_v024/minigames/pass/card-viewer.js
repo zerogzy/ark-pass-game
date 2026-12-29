@@ -4,17 +4,18 @@
  * 用的是开盒时那张立体通行证（pass-model.js）。拖动旋转，点一下翻面，双指或滚轮放大；
  * 放大后拖动是平移，用来看磨损。没有 WebGL2 时换成平面版，仍能翻面和看到划痕。
  */
-import { FINISHES, PRISM_TINTS, WEAR_GRADES, colorOf, finishOf, flatMarks, seatOf, seedOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-84';
-import { coverSystemBars } from './motion.js?v=20261229-84';
-import { openShare } from './share-card.js?v=20261229-84';
+import { FINISHES, PRISM_TINTS, WEAR_GRADES, colorOf, finishOf, flatMarks, seatOf, seedOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-85';
+import { coverSystemBars } from './motion.js?v=20261229-85';
+import { openShare } from './share-card.js?v=20261229-85';
+import { quality } from './quality.js?v=20261229-85';
 
-const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261229-84'), import('./pass-press.js?v=20261229-84')]);
+const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261229-85'), import('./pass-press.js?v=20261229-85')]);
 
 /** 进了页面、画面稳下来以后调用：趁空闲把模型代码、后台线程和着色器都备好，点开第一张卡就不用等。 */
 export function warmViewer() {
   loadStage().then(([, { openPress }]) => {
     openPress();
-    return import('./pass-pool.js?v=20261229-84');
+    return import('./pass-pool.js?v=20261229-85');
   }).then(({ warmPool }) => warmPool()).catch(() => {});
 }
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -278,20 +279,22 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
 
   /** 摆上立体的通行证；again 表示画面丢过一次，这是重摆。 */
   async function mount(again = false) {
-    const [[{ createInspect }], art] = await Promise.all([loadStage(), artFor(spec)]);
+    const [[{ createInspect }, { fineArt }], art] = await Promise.all([loadStage(), artFor(spec)]);
     if (active !== handle) return;
     // 平面版要在页面里另做一份：后台线程交回来的是给显卡用的像素。
     const flat = async () => {
-      const { composeArt, flatFaces } = await import('./pass-art.js?v=20261229-84');
+      const { composeArt, flatFaces } = await import('./pass-art.js?v=20261229-85');
       const own = await composeArt(spec);
       if (active !== handle) return;
       viewer = flatStage(stage, own, flatFaces(own));
       for (const tool of ['light', 'close']) find(`[data-tool="${tool}"]`).disabled = true;
     };
-    // 立体的先淡入盖住垫图，再把垫图撤掉。
-    const onReady = () => {
+    // 等垫图弹到位、停稳了，立体的在同一个位置淡入，再把垫图撤掉；这期间两张都不动，叠在一起看不出来。
+    const onReady = async () => {
+      await Promise.allSettled(poster.getAnimations().map(({ finished }) => finished));
       stage.classList.add('live');
-      setTimeout(() => poster.remove(), 320);
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      poster.remove();
     };
     // 浏览器中途收走画面时重摆一次，再丢就换平面版。
     const lost = () => {
@@ -300,7 +303,7 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
       setTimeout(() => active === handle && (again ? flat() : mount(true)), 500);
     };
     try {
-      viewer = createInspect(stage, art, { color, onZoom: (on) => press('close', on), onReady, lost });
+      viewer = createInspect(stage, art, { color, onZoom: (on) => press('close', on), onReady, lost, fine: quality().hd ? fineArt(spec) : null });
     } catch (error) {
       console.warn('3D 检视不可用，改用平面版：', error.message);
       await flat();

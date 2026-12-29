@@ -1,13 +1,12 @@
 /*
  * 农庄装配：账号态、服务端存档、事件代理、定时同步。
  * 所有经营数据都由服务端权威计算，本页只负责展示与发起动作。
+ * 平时嵌在主页里（主页的 farm-frame.js），提前载好、不显示的时候不同步；直接打开这个网址也能用。
  */
 (function () {
   'use strict';
 
   const D = window.YYZ_DATA;
-  const E = window.YYZ_ENGINE;
-  const A = window.YYZ_ART;
   const U = window.YYZ_UI;
   const C = D.CONFIG;
   const VIEWS = ['overview', 'farm', 'ranch', 'process', 'inn', 'friends'];
@@ -17,6 +16,8 @@
     friendData: null, visit: null, inbox: null, inboxUnread: 0,
     socialLoading: false, busy: false,
   };
+  const host = window.parent !== window ? window.parent.arkFarmHost : null;
+  let asleep = Boolean(host) && !host.isOpen(); // 载好了还没显示
   let state = null;
   let me = null;
   let dead = false;
@@ -92,7 +93,8 @@
   }
 
   function leave() {
-    location.href = '../';
+    if (host) host.leave(state ? state.yuan : undefined);
+    else location.href = '../';
   }
 
   /** 安卓返回键：先关弹窗，再离开好友的田，再回总览，最后回主站。 */
@@ -123,7 +125,8 @@
     try { data = await res.json(); } catch (err) { data = null; }
     if (res.status === 401) {
       dead = true;
-      location.replace('../');
+      if (host) host.expired();
+      else location.replace('../');
       const error = new Error('登录已过期，请重新登录。');
       error.status = 401;
       throw error;
@@ -145,12 +148,6 @@
     if (payload.farm) state = payload.farm;
     if (payload.player) me = payload.player;
     if (payload.inboxUnread != null) ui.inboxUnread = Number(payload.inboxUnread);
-  }
-
-  function hydrateIcons(root) {
-    root.querySelectorAll('[data-icon]').forEach(function (el) {
-      el.innerHTML = A.icon(el.dataset.icon);
-    });
   }
 
   function syncHeader() {
@@ -244,7 +241,9 @@
       workspace.scrollTop = 0;
       return;
     }
-    location.hash = '#' + view;
+    // 嵌在主页里时换页不留历史记录，返回键由主页交过来（goBack）。要写完整网址：由主页调过来时，只写 # 会按主页的网址算。
+    if (host) location.replace(location.href.replace(/#.*|$/, '#' + view));
+    else location.hash = '#' + view;
   }
 
   function resetScroll() {
@@ -491,99 +490,12 @@
     await runServerAction(mapped[0], mapped[1](), el, mapped[2]);
   }
 
+  /** 每一跳更新倒计时和进度条（ui-live.js），有到点的就去同步一次。 */
   function updateLive() {
-    if (!workspace.innerHTML || !state) return;
-    const now = nowMs();
-    let dueSync = false;
-    workspace.querySelectorAll('[data-due]').forEach(function (el) { el.textContent = U.fmtTime(Number(el.dataset.due) - now); });
-
-    if (ui.view === 'farm') {
-      state.plots.forEach(function (p, index) {
-        const card = workspace.querySelector('[data-plot-index="' + index + '"]');
-        if (!card || !p.crop) return;
-        const bar = card.querySelector('[data-plot-bar]');
-        if (bar) bar.style.width = Math.round(E.plotProgress(p, now) * 100) + '%';
-        const time = card.querySelector('[data-plot-time]');
-        if (!time) return;
-        const status = E.plotStatus(p, now);
-        if (status === 'ready') time.textContent = '已成熟';
-        else if (status === 'issue') time.textContent = '已暂停 · ' + U.fmtTime(E.plotRemaining(p, now));
-        else time.textContent = U.fmtTime(E.plotRemaining(p, now)) + ' 后成熟';
-      });
-    }
-
-    if (ui.view === 'ranch') {
-      state.pens.forEach(function (pen, index) {
-        if (!pen.animalId || pen.state !== 'producing') return;
-        const card = workspace.querySelector('[data-pen-index="' + index + '"]');
-        if (!card) return;
-        const animal = D.byId(D.ANIMALS, pen.animalId);
-        const remain = Math.max(0, pen.readyAt - now);
-        const pct = Math.max(0, Math.min(100, 100 - (remain / animal.cycleMs) * 100));
-        const bar = card.querySelector('[data-pen-bar]');
-        if (bar) bar.style.width = pct + '%';
-        const time = card.querySelector('[data-pen-time]');
-        if (time) time.textContent = U.fmtTime(remain);
-      });
-    }
-
-    if (ui.view === 'ranch') {
-      state.ponds.forEach(function (pond, index) {
-        if (!pond.speciesId) return;
-        const card = workspace.querySelector('[data-pond-index="' + index + '"]');
-        if (!card) return;
-        const species = D.byId(D.SPECIES, pond.speciesId);
-        const remain = Math.max(0, pond.readyAt - now);
-        const pct = pond.state === 'ready' ? 100 : Math.max(0, Math.min(100, 100 - (remain / species.growMs) * 100));
-        const bar = card.querySelector('[data-pond-bar]');
-        if (bar) bar.style.width = pct + '%';
-        const time = card.querySelector('[data-pond-time]');
-        if (time) time.textContent = pond.state === 'ready' ? '可起网' : U.fmtTime(remain);
-        const water = card.querySelector('[data-water-bar]');
-        if (water) water.style.width = pond.quality + '%';
-      });
-    }
-
-    if (ui.view === 'inn') {
-      state.orders.forEach(function (order, index) {
-        const card = workspace.querySelector('[data-slot-index="' + index + '"]');
-        if (!card || !order) return;
-        if (order.phase === 'waiting') {
-          const bar = card.querySelector('[data-patience-bar]');
-          if (bar) bar.style.width = Math.round(E.orderProgress(order, now) * 100) + '%';
-          const time = card.querySelector('[data-patience-time]');
-          if (time) time.textContent = U.fmtTime(E.orderRemaining(order, now));
-        } else if (order.phase === 'eating') {
-          const rem = E.orderRemaining(order, now);
-          const bar = card.querySelector('[data-eat-bar]');
-          if (bar) bar.style.width = Math.round(E.orderProgress(order, now) * 100) + '%';
-          const time = card.querySelector('[data-eat-time]');
-          if (time) time.textContent = U.fmtTime(rem);
-          // 吃完后 5 秒到点立即同步，避免进度条卡住或玩家看着条没走完人就走了
-          if (rem <= 150) dueSync = true;
-        }
-        if (order.phase === 'waiting' && E.orderRemaining(order, now) <= 150) dueSync = true;
-      });
-    }
-
-    if (ui.view === 'process') {
-      const queue = Array.isArray(state.processQueue) ? state.processQueue : [];
-      const head = queue[0];
-      if (head) {
-        const remain = Math.max(0, head.doneAt - now);
-        const pct = Math.min(100, Math.max(0, (1 - remain / Math.max(1, head.timeMs)) * 100));
-        const bar = workspace.querySelector('[data-process-bar]');
-        if (bar) bar.style.width = pct.toFixed(1) + '%';
-        const time = workspace.querySelector('[data-process-time]');
-        if (time) time.textContent = '剩余 ' + U.fmtTime(remain);
-        if (remain <= 200) dueSync = true;
-      }
-    }
-
-    if (dueSync && !syncing && Date.now() - lastPollAt > 1500) {
-      lastPollAt = Date.now();
-      window.setTimeout(function () { poll().catch(function () {}); }, 120);
-    }
+    if (asleep || !state) return;
+    if (!U.live(workspace, state, ui.view) || syncing || Date.now() - lastPollAt <= 1500) return;
+    lastPollAt = Date.now();
+    window.setTimeout(function () { poll().catch(function () {}); }, 120);
   }
 
   function innLayoutSig(farm) {
@@ -597,7 +509,7 @@
   }
 
   async function poll() {
-    if (dead || document.hidden || syncing || ui.busy) return;
+    if (dead || asleep || !state || document.hidden || syncing || ui.busy) return;
     syncing = true;
     lastPollAt = Date.now();
     try {
@@ -707,6 +619,11 @@
         closeModal();
         return;
       }
+      if (host && event.target.closest('a[href="../"]')) {
+        event.preventDefault();
+        leave();
+        return;
+      }
       const navEl = event.target.closest('[data-nav]');
       if (navEl) {
         event.preventDefault();
@@ -761,9 +678,32 @@
       history.replaceState(null, '', location.pathname + location.search + '#' + ui.view);
     }
     window.arkBack = goBack;
-    hydrateIcons(document);
     bindEvents();
-    workspace.innerHTML = '<div class="farm-loading"><i class="bar is-foil is-busy"></i></div>';
+    if (host) {
+      const edges = host.edges();
+      for (const side of ['top', 'bottom']) document.documentElement.style.setProperty('--edge-' + side, edges[side]);
+      window.arkFarm = { awake, back: goBack };
+    }
+    await start();
+    window.setInterval(updateLive, 1000);
+    window.setInterval(poll, 5000);
+  }
+
+  /** 主页把农庄显示出来或收起来。提前载的时候没连上，显示时再试一次。 */
+  function awake(on) {
+    asleep = !on;
+    if (!on) {
+      closeModal();
+      return;
+    }
+    window.applyFarmTheme();
+    if (state) poll();
+    else start();
+    updateLive();
+  }
+
+  /** 取回存档，画出当前页；网址里带 visit 的直接去那位好友家。 */
+  async function start() {
     try {
       const payload = await api('farm/state');
       applyPayload(payload);
@@ -783,8 +723,6 @@
           toast(visitError.message || '现在无法拜访。');
         }
       }
-      window.setInterval(updateLive, 1000);
-      window.setInterval(poll, 5000);
     } catch (error) {
       if (error.status === 401) return;
       workspace.innerHTML = '<div class="farm-loading"><p>农庄暂时打不开，稍后再试。</p><a class="btn primary" href="../">返回通行证</a></div>';

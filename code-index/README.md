@@ -1,6 +1,6 @@
 # 代码索引 · 缘缘庄通行证（ark-pass-game）
 
-这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `fc3203d375`（main），加上 131 个文件的未提交改动。
+这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `3fc90b2012`（main），加上 118 个文件的未提交改动。
 
 「有没有漏」不靠人看，靠程序比对：见 **[完整性证据](EVIDENCE.md)**（当前：校验 21/21 通过，变异自测 17/17 被检出）。
 
@@ -10,7 +10,7 @@
 
 ```text
 浏览器 / 安卓 APP
-  │  /_v024/minigames/pass/              静态文件：index.html · theme.css · style.css · market.css · ui.css · draw.css · reveal.css · app.js · guide-content.js · intro.js/.css · intro-scene.js · intro-shader.js · intro-title.js · warehouse.js/.css · warehouse-list.js · motion.js · copy.js · avatar.js · profile-edit.js · home.js · market.js · market-chart.js · draw-stage.js · reveal.js · unbox.js · box-art.js · foley.js · update.js/.css · legacy.js · card-viewer.js/.css · share-card.js · pass-inspect.js · pass-model.js · pass-print.js · pass-back.js · pass-still.js · pass-press.js · pass-worker.js · pass-pool.js · sheet.js · pass-glow.js · pass-traits.js · fonts/ · vendor/（three.js） · media/ · farm/（单独的农庄页）
+  │  /_v024/minigames/pass/              静态文件：index.html · theme.css · style.css · market.css · ui.css · draw.css · reveal.css · app.js · guide-content.js · intro.js/.css · intro-scene.js · intro-shader.js · intro-title.js · warehouse.js/.css · warehouse-list.js · motion.js · copy.js · avatar.js · profile-edit.js · home.js · coin.svg · fullscreen.js · farm-frame.js · quality.js · tile-window.js · market.js · market-chart.js · draw-stage.js · reveal.js · unbox.js · box-art.js · foley.js · update.js/.css · legacy.js · card-viewer.js/.css · share-card.js · pass-inspect.js · pass-model.js · pass-print.js · pass-back.js · pass-still.js · pass-press.js · pass-worker.js · pass-pool.js · sheet.js · pass-glow.js · pass-traits.js · fonts/ · vendor/（three.js） · media/ · farm/（单独的农庄页）
   │  /_v024/minigames/pass/api/*   ──►   nginx 反代到 127.0.0.1:3010/api/*
   ▼
 app/server.js（Fastify，44 条路由）
@@ -40,16 +40,16 @@ app/server.js（Fastify，44 条路由）
 | 卡池数据 | 56 期 / 407 名干员 / 1062 张通行证，卡的 key 是 `<干员id>:<stage>`；界面和卡面上的星星是官方星级 `stars`；抽取用的分档（`rarity`）由 `core` 与阶段推算，代码里叫 `common`、`rare`、`epic`、`legendary`。6 星干员和阿米娅另有两张大隐藏（阶段 3 是红色版，阶段 4 是白色棱彩版，后者带 `prism` 标记，分档 `ultimate`），不在卡池里，由 `rollHidden` 从精二变来 | [运行时数据](08-data.md) |
 | 前端结构 | `index.html` 静态声明全部区域，`app.js` 按 id 取节点后填充，首页卡片交给 `home.js`，抽卡页的待机盒子交给 `draw-stage.js`（先放平面盒面，再换成 `unbox.js` 的 3D 盒子），开盒动画交给 `reveal.js`：按需加载 `unbox.js`（three.js 画的 3D 纸盒），玩家只撕一次盒顶的易撕条，之后自动播放；单抽拆单盒出通行证，十连和百连拆整盒后一张张翻开（`playBox` 的 `dealAll`），全部翻完或点跳过才在卡墙摊开全部结果。盒面由 `box-art.js` 对照实物照用 canvas 现画，不含素材图片文件，开盒里的立体通行证来自 `pass-model.js`，音效由 `foley.js` 合成，样式在 `reveal.css`；没有 WebGL2 或加载失败时改用平面盒面，仍可划开，按顺序一盒盒拆。切换页面的过渡、导航滑块和系统栏颜色在 `motion.js`；主题没选过时跟随系统明暗。导航栏有首页、抽卡、农庄、股市、我的五项（手机在底部，宽屏在顶栏中间），仓库和图鉴是「我的」下的二级页，「农庄」会离开主页面，跳到 `farm/`。配色和字体在 `theme.css`（农庄也用这一份），基础样式在 `style.css`，界面层外观和手机布局在 `ui.css`，抽卡页在 `draw.css`，更新提示在 `update.css`；配色是冷灰中性底加镭射渐变 `--foil`，彩色主要来自卡面和盒子 | [前端页面](04-frontend-html.md)、[前端样式](05-frontend-css.md) |
 | 入场画面 | 载入的第一帧直接写在 `index.html` 的 `#entry` 里，脚本还没到就能看见；`intro.js`（样式 `intro.css`）在被导入时补上大标题、角标和账号面板，`app.js` 随后按 id 取用，登录、注册、游客的逻辑仍在 `app.js`。先放载入画面（干员剪影随真实进度从脚灌到头，可点击跳过），播完都停在标题画面等人点：没登录的点一下滑出账号面板，已登录的点一下进主页。`intro.leave` 趁停着的时候先在底下把主页换好，点了以后标题滑走、画面化开，露出来的就是画完的主页。`legacy.js` 在启动时清掉早先版本的 Service Worker 和缓存。画面是 `intro-scene.js` 的一块 WebGL2 画布，着色器在 `intro-shader.js`，五位干员随机出现一位；大标题的矢量轮廓在 `intro-title.js`，由 `design/icon/make-title.py` 生成。没有 WebGL2 时换成静止立绘，减少动态效果时直接到账号面板。首页的轮播、公告和活动文字在 `guide-content.js` | [前端脚本](03-frontend-js.md)、[前端样式](05-frontend-css.md) |
-| 仓库 | `warehouse.js`（样式 `warehouse.css`）画界面，`warehouse-list.js` 只做计算、测试直接引用。按官方星级分类，大隐藏单独一类，可再按阶段和款式筛选、五种方式排序；同一位干员、同一阶段、同一款式算同款，默认叠成一摞、磨损最低的在最前。「整理重复」每款留下磨损最低的一张，其余交给 `POST /api/recycle`（`app/recycle.js`）回收，默认不动特殊款式和大隐藏；锁定、置顶和正在展示的不能收，图鉴点亮记录不变。前后端各查一遍，规则要一起改 | [后端](02-backend.md)、[前端脚本](03-frontend-js.md) |
+| 仓库 | `warehouse.js`（样式 `warehouse.css`）画界面，`warehouse-list.js` 只做计算、测试直接引用。按官方星级分类，大隐藏单独一类，可再按阶段和款式筛选、五种方式排序；同一位干员、同一阶段、同一款式算同款，默认叠成一摞、磨损最低的在最前。「整理重复」每款留下磨损最低的一张，其余交给 `POST /api/recycle`（`app/recycle.js`）回收，默认不动特殊款式和大隐藏；锁定、置顶和正在展示的不能收，图鉴点亮记录不变。前后端各查一遍，规则要一起改。卡再多也只画屏幕附近的几行：`tile-window.js` 按行高算出露面的那一段，其余用上下留白撑开 | [后端](02-backend.md)、[前端脚本](03-frontend-js.md) |
 | 模拟股市 | `startMarket()` 每 2 秒调一次 `tickMarket()`：推进价格 → 聚合 K 线 → 杠杆与囤股的成交、强平和结算 → 跨周时结算资金池 → 一个事务内落库，成功后才替换内存状态。玩法有杠杆（`market_positions`）和囤股（`market_holdings`，订单在 `market_spot_orders`）。下单和平仓只登记，按下一跳价格成交。余额仍在 `players.state_json`，用 `json_set` 增减；账目恒等式是 余额 + 零头 + 押金 + 资金池 + 已销毁 + 返还基金 不变。前端 `market.js` 每 2 秒轮询 `POST /api/market_snapshot`，图表和技术指标在 `market-chart.js`，样式在 `market.css`；宽屏三栏，手机分列表和详情两级 | [后端](02-backend.md)、[前端脚本](03-frontend-js.md) |
-| 通行证检视 | 仓库、图鉴、抽卡结果和公开展示页共用 `card-viewer.js`（样式 `card-viewer.css`），按需加载 `pass-inspect.js` 的检视舞台；进主页后 `warmViewer` 先取回代码、启动备卡线程，并由 `pass-pool.js` 备好一块常驻画布和编译好的着色器，手指按下卡片就开始备那一张，所以点开很快；立体模型在 `pass-model.js`。正反两面的印刷由 `pass-print.js` 分两遍画：画面（`pass-shader.js`，各款式的光效在 `pass-effects.js`）先画进一张贴图，手机跟不上时只降这一张的清晰度；边框线、立体的字和星星（`pass-letters.js`）和磨损（分布由 `pass-wear.js` 预先算成一张图）再盖上去，始终按屏幕的原生分辨率画，所以字不管什么情况都清楚。卡背、挂带和布标画在 `pass-back.js`；列表小图和要放大显示的静止画面由 `pass-still.js` 用同一套画法画出来（两面的贴图由 `pass-art.js` 的 `composeArt` 做，平时由 `pass-press.js` 的 `passArt` 交给后台线程 `pass-worker.js` 跑，交回来的是像素数组，线程用不了才在页面里做；`sheet.js` 让同一份代码在两边都能开画布；卡面图的读取、排字、画星星和拆层在 `card-face.js`、`card-words.js`、`card-badge.js`、`card-layers.js`），与开盒动画共用。品质分级、磨损等级和伤痕生成是 `pass-traits.js` 里的纯函数：磨损值决定磨边、掉漆和划痕的程度，卡号加钢印号决定位置，所以同一张在哪里看都一样。款式由服务器在抽到时决定，记在藏品的 `finish` 里（`draw.js` 的 `rollFinish`，概率在 `catalog.js`）：多数是素面，只有反光和品质色边框；小概率是特殊款式，每档有哪几种由 `catalog.js` 的 `FINISH_KINDS` 定（名字在 `FINISHES`），最低一档的只是简单光效，磨损最高 50%，也不会被自动售卖。早先没记款式的卡由 `finishOf` 按种子算，和原来一样。钢印号由 `draw.js` 的 `takeSerial` 随机发：同一款卡不重复（`pass_stamps` 的主键保证，回收掉的号也不再发），号码越小越难出，小于 100 的只给特殊款式和大隐藏，520、1314 这类有特殊含义的号更难出，0 只能用 `admin.js` 的 `give-pass` 手动发，规则常量在 `catalog.js` 的 `SERIAL_*`；0 是有效的号，前端判断有没有钢印要用 `!= null`。所有的卡都不切画面：`card-layers.js` 的 `passLayers` 把成品卡面上的文字栏擦掉、星星抹掉，画面和人物的腿一直铺到卡底，下面不压暗（立绘透明、露出共用底色的，从中段往下保持上面那套颜色，不发黑）；立绘都是从头到脚的，精一的由 `make-figure.py` 用官方全身立绘按卡面上的位置摆好。字和右上角的星星是最上面的一层，不用卡面上原来印的：字由 `typeset` 按英文名、精英阶段和钢印号用字体重新排，比原来大一圈、画在两倍大的画布上（颜色和条码的粗细取自原卡面，棱彩版一律用白字），星星由 `badgeArt` 按官方星级画；着色器的 `carve` 把它们做成 2.5D：一块块有厚度地浮在卡面上，歪过去时顶面错开、露出侧壁，影子留在卡面上，四周压一圈贴着字的暗边，名字最厚、钢印号次之，这两样的侧壁镶成金色（6 星精二和猩红）、彩虹色（棱彩版）或钢蓝色（其余），小字和条码薄一些。特殊款式和大隐藏另外分层：底、没印字的立绘和不动的边框，稀有以上的着色器按 `media/card-depth/` 的深度图让整幅立绘各处错开（深度图里人物保持高度，旁边的背景从轮廓往外按有上限的坡降下去，侧看不会扯开；明暗和影子也按它算）；素面和光栅卡不错开，是合好的一整张（`wholeFace`）。两种大隐藏的人物从头到脚都是原来的颜色：`make-stars.py` 用整幅立绘认人物，蒙版存在深度图的绿色通道里，着色器按它避开人物。列表里的小图 `media/thumbs/` 由 `tools/make-thumbs.mjs` 用同一套 3D 画法正对着画成，看卡弹窗的垫图、开盒卡墙和展示页也用它；3D 画法自己用的原画是成品卡面 `card.face`，两者不能混用。改了卡面画法要重画小图。取图的密度由深度图的坡度算出，侧看人物不发虚；循环和分叉里取图一律写明层级，否则部分手机显卡会画出虚线。特效只上在背景上，一直到卡底，不盖人物、字和星星；6 星精二的日冕、流火分别是人物背后的太阳和烧上来的火，红色大隐藏的默认款式猩红是深红的背景上，血从卡顶渗出来、一股股走走停停地往下淌，走过就没了，不留固定的血渍，人物带轮廓光，大隐藏的默认款式也有立体感；取消了的款式由 `pass-traits.js` 的 `REPLACED` 换成现有的；检视时先弹出垫图，着色器和贴图在后台备好再淡入；着色器按棱彩版、5 星以上、其余分三份编译；检视时显卡跟不上会自动降低清晰度，系统要求减少动态效果时只停卡的自动摆动、特效照常流动，画面被浏览器收走会重摆一次；光栅卡倾斜时翻到同一位干员另一阶段的卡面（目录里的 `pair`，同样铺到卡底），字和星星不翻。背景光和亮相闪光在 `pass-glow.js`。分享由 `share-card.js` 把当前这张画成图片，再走系统分享、保存或复制文字。没有 WebGL 时改用可翻面的平面版 | [前端脚本](03-frontend-js.md) |
-| 农庄 | 存档是 `players.state_json` 里的 `farm`（只认 `version: 1`），缘元只以 `balance` 为准，与抽卡、股市共用；第一次读到旧版存档时由 `farm.js` 的 `upgradeOldFarm` 换成新的。规则是 `app/farm-engine/` 的五个文件，`farm.js` 用 `node:vm` 载入；每次读取或动作先用 `E.tick` 把进度推到当前时间，不需要后台任务。收入没有每日上限，时间不走就赚不到钱（有测试守着）。好友在 `friends` 表，申请在 `friend_requests` 表，对方同意才能串门；旧的 `follows` 表只在迁移 `007_farm_friends` 时读一次。农庄数据只由 `/api/farm/*` 下发，其他接口用 `publicState` 去掉。前端是单独的页面 `farm/index.html`：`js/app.js` 管请求、换页和返回主站，`js/ui-*.js` 各画一页，图形在 `js/art-*.js` 和 `assets/`；规则引擎和数值表由 `tools/sync-farm.mjs` 从服务端同步，不手改；配色和字体用主站的 `theme.css` | [后端](02-backend.md)、[前端脚本](03-frontend-js.md) |
+| 通行证检视 | 仓库、图鉴、抽卡结果和公开展示页共用 `card-viewer.js`（样式 `card-viewer.css`），按需加载 `pass-inspect.js` 的检视舞台；进主页后 `warmViewer` 先取回代码、启动备卡线程，并由 `pass-pool.js` 备好一块常驻画布和编译好的着色器，手指按下卡片就开始备那一张，所以点开很快；立体模型在 `pass-model.js`。正反两面的印刷由 `pass-print.js` 分两遍画：画面（`pass-shader.js`，各款式的光效在 `pass-effects.js`）先画进一张贴图，手机跟不上时只降这一张的清晰度；边框线、立体的字和星星（`pass-letters.js`）和磨损（分布由 `pass-wear.js` 预先算成一张图）再盖上去，始终按屏幕的原生分辨率画，所以字不管什么情况都清楚。卡背、挂带和布标画在 `pass-back.js`；列表小图和要放大显示的静止画面由 `pass-still.js` 用同一套画法画出来（两面的贴图由 `pass-art.js` 的 `composeArt` 做，平时由 `pass-press.js` 的 `passArt` 交给后台线程 `pass-worker.js` 跑，交回来的是像素数组，线程用不了才在页面里做；`sheet.js` 让同一份代码在两边都能开画布；卡面图的读取、排字、画星星和拆层在 `card-face.js`、`card-words.js`、`card-badge.js`、`card-layers.js`），与开盒动画共用。品质分级、磨损等级和伤痕生成是 `pass-traits.js` 里的纯函数：磨损值决定磨边、掉漆和划痕的程度，卡号加钢印号决定位置，所以同一张在哪里看都一样。款式由服务器在抽到时决定，记在藏品的 `finish` 里（`draw.js` 的 `rollFinish`，概率在 `catalog.js`）：多数是素面，只有反光和品质色边框；小概率是特殊款式，每档有哪几种由 `catalog.js` 的 `FINISH_KINDS` 定（名字在 `FINISHES`），最低一档的只是简单光效，磨损最高 50%，也不会被自动售卖。早先没记款式的卡由 `finishOf` 按种子算，和原来一样。钢印号由 `draw.js` 的 `takeSerial` 随机发：同一款卡不重复（`pass_stamps` 的主键保证，回收掉的号也不再发），号码越小越难出，小于 100 的只给特殊款式和大隐藏，520、1314 这类有特殊含义的号更难出，0 只能用 `admin.js` 的 `give-pass` 手动发，规则常量在 `catalog.js` 的 `SERIAL_*`；0 是有效的号，前端判断有没有钢印要用 `!= null`。所有的卡都不切画面：`card-layers.js` 的 `passLayers` 把成品卡面上的文字栏擦掉、星星抹掉，画面和人物的腿一直铺到卡底，下面不压暗（立绘透明、露出共用底色的，从中段往下保持上面那套颜色，不发黑）；立绘都是从头到脚的，精一的由 `make-figure.py` 用官方全身立绘按卡面上的位置摆好。字和右上角的星星是最上面的一层，不用卡面上原来印的：字由 `typeset` 按英文名、精英阶段和钢印号用字体重新排，比原来大一圈、画在两倍大的画布上（颜色和条码的粗细取自原卡面，棱彩版一律用白字），星星由 `badgeArt` 按官方星级画；着色器的 `carve` 把它们做成 2.5D：一块块有厚度地浮在卡面上，歪过去时顶面错开、露出侧壁，影子留在卡面上，四周压一圈贴着字的暗边，名字最厚、钢印号次之，这两样的侧壁镶成金色（6 星精二和猩红）、彩虹色（棱彩版）或钢蓝色（其余），小字和条码薄一些。特殊款式和大隐藏另外分层：底、没印字的立绘和不动的边框，稀有以上的着色器按 `media/card-depth/` 的深度图让整幅立绘各处错开（深度图里人物保持高度，旁边的背景从轮廓往外按有上限的坡降下去，侧看不会扯开；明暗和影子也按它算）；素面和光栅卡不错开，是合好的一整张（`wholeFace`）。两种大隐藏的人物从头到脚都是原来的颜色：`make-stars.py` 用整幅立绘认人物，蒙版存在深度图的绿色通道里，着色器按它避开人物。列表里的小图 `media/thumbs/` 由 `tools/make-thumbs.mjs` 用同一套 3D 画法正对着画成，看卡弹窗的垫图、开盒卡墙和展示页也用它；3D 画法自己用的原画是成品卡面 `card.face`，两者不能混用。改了卡面画法要重画小图。画质由 `quality.js` 管：默认按设备自动，玩家可在「我的」里固定成流畅、标准、精致、高清或 AI 超分，只影响画面这一遍的清晰度、背景光和帧数，不动字和边框；AI 超分另取 `media/card-hd/` 里放大两倍的立绘（`card-layers.js` 的 `readFine`，由 `make-hd.py` 做，不进仓库，没有就和高清一样），分层卡直接换掉立绘，合成一张的把多出来的细节加上去。取图的密度由深度图的坡度算出，侧看人物不发虚；循环和分叉里取图一律写明层级，否则部分手机显卡会画出虚线。特效只上在背景上，一直到卡底，不盖人物、字和星星；6 星精二的日冕、流火分别是人物背后的太阳和烧上来的火，红色大隐藏的默认款式猩红是深红的背景上，血从卡顶渗出来、一股股走走停停地往下淌，走过就没了，不留固定的血渍，人物带轮廓光，大隐藏的默认款式也有立体感；取消了的款式由 `pass-traits.js` 的 `REPLACED` 换成现有的；检视时先弹出垫图，着色器和贴图在后台备好后，立体卡先正对着和垫图重合、静止淡入，垫图撤掉才开始摆动，两层不会错开；着色器按棱彩版、5 星以上、其余分三份编译；检视时显卡跟不上会自动降低清晰度，系统要求减少动态效果时只停卡的自动摆动、特效照常流动，画面被浏览器收走会重摆一次；光栅卡倾斜时翻到同一位干员另一阶段的卡面（目录里的 `pair`，同样铺到卡底），字和星星不翻。背景光和亮相闪光在 `pass-glow.js`。分享由 `share-card.js` 把当前这张画成图片，再走系统分享、保存或复制文字。没有 WebGL 时改用可翻面的平面版 | [前端脚本](03-frontend-js.md) |
+| 农庄 | 存档是 `players.state_json` 里的 `farm`（只认 `version: 1`），缘元只以 `balance` 为准，与抽卡、股市共用；第一次读到旧版存档时由 `farm.js` 的 `upgradeOldFarm` 换成新的。规则是 `app/farm-engine/` 的五个文件，`farm.js` 用 `node:vm` 载入；每次读取或动作先用 `E.tick` 把进度推到当前时间，不需要后台任务。收入没有每日上限，时间不走就赚不到钱（有测试守着）。好友在 `friends` 表，申请在 `friend_requests` 表，对方同意才能串门；旧的 `follows` 表只在迁移 `007_farm_friends` 时读一次。农庄数据只由 `/api/farm/*` 下发，其他接口用 `publicState` 去掉。前端是单独的页面 `farm/index.html`，由主页的 `farm-frame.js` 嵌在常驻的 iframe 里：进主页后趁空闲先载好，点开马上显示，不显示时不同步；直接打开这个网址也能用。`js/app.js` 管请求、换页和返回主站，`js/ui-*.js` 各画一页，图形在 `js/art-*.js` 和 `assets/`；规则引擎和数值表由 `tools/sync-farm.mjs` 从服务端同步，不手改；配色和字体用主站的 `theme.css` | [后端](02-backend.md)、[前端脚本](03-frontend-js.md) |
 | 安卓 APP | `android/` 是 WebView 外壳，界面仍从服务器加载，所以网页更新后不用重装。网页通过 `window.ArkApp` 调 APP（状态栏颜色、断网重试、读系统明暗、分享图片、存进相册；分享的文件由 `ShareProvider.java` 提供），APP 的返回键调网页的 `window.arkBack()`。用 `android/build.mjs` 打包，网址和签名文件由参数传入，不进仓库。在线更新：`update.js` 查 `GET /api/app_release`，有新版就提示，确认后由 `Updater.java` 下载 `/api/app_download` 并调起系统安装；`update.js` 同时检查页面自身是否过期 | [部署与元文件](10-deploy-meta.md) |
-| 农庄的文件 | 规则引擎 `app/farm-engine/`：`engine-state.js` 存档与结算、`engine-farm.js` 田块与加工台、`engine-ranch.js` 畜栏、`engine-pond.js` 鱼塘、`engine-inn.js` 客栈，网页 `farm/js/` 里有同名副本，和数值表 `data.js` 一样由 `tools/sync-farm.mjs` 同步。页面脚本：`app.js` 总控，`ui-shared.js` 共用零件（海报、面板、格子卡、升级面板），`ui-overview.js`、`ui-farm.js`、`ui-ranch.js`（畜栏和鱼塘）、`ui-process.js`、`ui-inn.js`、`ui-friends.js` 各管一页，`ui-modals.js` 仓库和手册，图标在 `art-icons.js`，图片对照在 `art-assets.js`。样式 `farm/css/`：`frame.css` 外框、导航和按钮，`parts.css` 各页共用的零件，`pages.css` 各页自己的部分，`sheets.css` 弹层，窄屏的调整写在各自文件里。动物、鱼和几样食材的图改自微软 Fluent Emoji（MIT 许可，全文在 `assets/art/LICENSE-fluent-emoji.txt`） | [前端脚本](03-frontend-js.md)、[前端样式](05-frontend-css.md) |
+| 农庄的文件 | 规则引擎 `app/farm-engine/`：`engine-state.js` 存档与结算、`engine-farm.js` 田块与加工台、`engine-ranch.js` 畜栏、`engine-pond.js` 鱼塘、`engine-inn.js` 客栈，网页 `farm/js/` 里有同名副本，和数值表 `data.js` 一样由 `tools/sync-farm.mjs` 同步。页面脚本：`app.js` 总控，`ui-shared.js` 共用零件（海报、面板、格子卡、升级面板），`ui-overview.js`、`ui-farm.js`、`ui-ranch.js`（畜栏和鱼塘）、`ui-process.js`、`ui-inn.js`、`ui-friends.js` 各管一页，`ui-modals.js` 仓库和手册，`ui-live.js` 只更新走着的倒计时、进度条和植株的样子；图标在 `art-icons.js`（导航用的直接写在 `index.html` 里，脚本没到就能看见），图片对照在 `art-assets.js`。田里按进度换三张图：嫩芽、植株、挂果。样式 `farm/css/`：`frame.css` 外框、导航和按钮，`parts.css` 各页共用的零件，`pages.css` 各页自己的部分，`sheets.css` 弹层，窄屏的调整写在各自文件里。作物、食材、动物和鱼的图由 `design/farm/draw-art.py` 用 Z-Image-Turbo 画、`cut-art.py` 抠底，在 `assets/art/` 的 `ingredients`、`plots`、`creatures` | [前端脚本](03-frontend-js.md)、[前端样式](05-frontend-css.md) |
 | 测试 | `npm test` 运行 `test/` 下的股市测试（引擎性质 + 临时库流程）、农庄引擎、接口与旧存档迁移测试、仓库筛选与回收测试、清理与停服测试、本地预览测试、安装包发布测试和代码行数规范测试（检查器 `tools/code-style.mjs`） | [部署与元文件](10-deploy-meta.md) |
-| 素材 | `media/` 下 6 个目录共 4,419 张（卡面 1062、立绘 1062、缩略图 1062、小卡图 407、展示图 36，以及稀有以上卡面的深度图 `card-depth/`）；另有设计用图 101 张 | [图片素材](11-assets.md) |
-| 设计流水线（离线） | `build-cards.mjs` → `resolve-art.mjs` → `resolve-print.mjs` → `render-cards*.mjs`（Playwright 截图）→ `manifest.csv/json`；产出的文件名与 `media/card-faces/` 一一同名，但现在的卡面是另外成套换入的。其余素材由 `make-cards.py` 一条命令做：默认缺什么补什么，`--add` 登记新干员，`--all` 在整套换卡面后全部重做，模型自动下载到 `.tools/card-models/`。它依次调用 `make-cutout.py`（从精一卡面抠出 `media/card-art/` 的立绘；推算出的共用底图存在 `e1-ground.png`）、`make-figure.py`（下载官方全身立绘，按特征点对到卡面上的位置，换掉抠出来的精一立绘；原图放在 `.tools/card-source/`，不进仓库）、`make-depth.py`（用立绘生成 `media/card-depth/`）、`make-people.py`（重抠自动认不准的人物）和 `make-stars.py`（把品质标画成官方星级的星星，给 6 星干员和阿米娅做红色和白色棱彩两种大隐藏），最后用 `tools/make-thumbs.mjs` 画小图（借 `tools/browser.mjs` 无头打开本机的 Edge 或 Chrome）。图标只有 `design/icon/make-icon.mjs` 一份定义，网页和安卓的各种格式都由它生成；上面的人像 `texas.webp` 由 `make-face.py` 从立绘裁出、放大、抠图。重做过已有的图要把 `app/catalog.js` 的 `ART_VERSION` 加 1 | [设计脚本](06-design-code.md)、[设计数据](07-design-data.md) |
-| 部署 | `deploy/bootstrap.sh` 安装 systemd 单元与 nginx 配置，环境变量放 `/etc/ark-game.env` | [部署与元文件](10-deploy-meta.md) |
+| 素材 | `media/` 下 6 个目录共 4,419 张（卡面 1062、立绘 1062、缩略图 1062、小卡图 407、展示图 36，以及稀有以上卡面的深度图 `card-depth/`）；另有设计用图 121 张 | [图片素材](11-assets.md) |
+| 设计流水线（离线） | `build-cards.mjs` → `resolve-art.mjs` → `resolve-print.mjs` → `render-cards*.mjs`（Playwright 截图）→ `manifest.csv/json`；产出的文件名与 `media/card-faces/` 一一同名，但现在的卡面是另外成套换入的。其余素材由 `make-cards.py` 一条命令做：默认缺什么补什么，`--add` 登记新干员，`--all` 在整套换卡面后全部重做，模型自动下载到 `.tools/card-models/`。它依次调用 `make-cutout.py`（从精一卡面抠出 `media/card-art/` 的立绘；推算出的共用底图存在 `e1-ground.png`）、`make-figure.py`（下载官方全身立绘，按特征点对到卡面上的位置，换掉抠出来的精一立绘；原图放在 `.tools/card-source/`，不进仓库）、`make-depth.py`（用立绘生成 `media/card-depth/`）、`make-people.py`（重抠自动认不准的人物）和 `make-stars.py`（把品质标画成官方星级的星星，给 6 星干员和阿米娅做红色和白色棱彩两种大隐藏），最后用 `tools/make-thumbs.mjs` 画小图（借 `tools/browser.mjs` 无头打开本机的 Edge 或 Chrome）。图标只有 `design/icon/make-icon.mjs` 一份定义，网页和安卓的各种格式都由它生成；上面的人像 `texas.webp` 由 `make-face.py` 从立绘裁出、放大、抠图。「AI 超分」的立绘由 `make-hd.py` 用 Real-ESRGAN 单独做，`make-cards.py` 不管它。重做过已有的图要把 `app/catalog.js` 的 `ART_VERSION` 加 1 | [设计脚本](06-design-code.md)、[设计数据](07-design-data.md) |
+| 部署 | `deploy/bootstrap.sh` 安装 systemd 单元与 nginx 配置，环境变量放 `/etc/ark-game.env`。带 `?v=` 版本戳的脚本、样式长期缓存，网页和不带戳的不缓存；`media/card-hd/` 要单独传到服务器 | [部署与元文件](10-deploy-meta.md) |
 
 一次典型的访问：`boot()` → `POST /api/session` 探测会话 →（未登录则停在入场画面，登录或以游客进入）→ `POST /api/state` 取存档、`GET /api/catalog` 取卡池 → `POST /api/draw` 抽卡 → 点开卡片进入 3D 检视器。完整的「前端调用 ↔ 后端路由」对照见 [交叉引用 · HTTP 路由](13-xref.md#http-路由)。
 
@@ -73,32 +73,32 @@ app/server.js（Fastify，44 条路由）
 
 | 项 | 数量 |
 |---|---|
-| 文件 | 4,738（图片 4,520 + 非图片 218） |
-| 文本行 | 122,437 |
-| 索引单元 | 8,921，其中附文字说明 3,616 |
+| 文件 | 4,766（图片 4,540 + 非图片 226） |
+| 文本行 | 123,220 |
+| 索引单元 | 9,086，其中附文字说明 3,733 |
 | HTTP 路由 | 44 |
 | 数据库表（SQLite） | 24 |
-| 事件绑定 / DOM 选择器调用 | 182 / 340 |
-| CSS 规则 | 2256 |
+| 事件绑定 / DOM 选择器调用 | 183 / 330 |
+| CSS 规则 | 2268 |
 
 ## 文档目录
 
 | 文档 | 内容 | 行数 |
 |---|---|---|
-| [01-files.md](01-files.md) | 文件清单：全部文件一览 | 269 |
+| [01-files.md](01-files.md) | 文件清单：全部文件一览 | 278 |
 | [02-backend.md](02-backend.md) | 后端 app/：逐文件、逐函数 | 1,474 |
-| [03-frontend-js.md](03-frontend-js.md) | 前端脚本：app.js、card-viewer.js、showcase.js | 2,894 |
-| [04-frontend-html.md](04-frontend-html.md) | 前端页面：index.html、showcase.html、图标、PWA 清单 | 457 |
-| [05-frontend-css.md](05-frontend-css.md) | 前端样式：分段说明 + 全部规则 | 2,759 |
-| [06-design-code.md](06-design-code.md) | 设计脚本与原型页 | 1,824 |
+| [03-frontend-js.md](03-frontend-js.md) | 前端脚本：app.js、card-viewer.js、showcase.js | 3,037 |
+| [04-frontend-html.md](04-frontend-html.md) | 前端页面：index.html、showcase.html、图标、PWA 清单 | 472 |
+| [05-frontend-css.md](05-frontend-css.md) | 前端样式：分段说明 + 全部规则 | 2,813 |
+| [06-design-code.md](06-design-code.md) | 设计脚本与原型页 | 1,916 |
 | [07-design-data.md](07-design-data.md) | 设计数据与文档 | 393 |
 | [08-data.md](08-data.md) | 运行时数据：卡池、资源映射、种子存档 | 1,082 |
 | [09-sql.md](09-sql.md) | 数据库结构 | 358 |
-| [10-deploy-meta.md](10-deploy-meta.md) | 部署与仓库元文件 | 1,793 |
-| [11-assets.md](11-assets.md) | 图片素材：按目录 | 219 |
-| [12-assets-list.md](12-assets-list.md) | 图片素材：逐条清单 | 4,639 |
-| [13-xref.md](13-xref.md) | 交叉引用：路由、环境变量、SQL、事件、DOM、依赖… | 3,112 |
-| [14-css-classes.md](14-css-classes.md) | CSS 类索引、变量、动画、断点 | 999 |
+| [10-deploy-meta.md](10-deploy-meta.md) | 部署与仓库元文件 | 1,798 |
+| [11-assets.md](11-assets.md) | 图片素材：按目录 | 231 |
+| [12-assets-list.md](12-assets-list.md) | 图片素材：逐条清单 | 4,664 |
+| [13-xref.md](13-xref.md) | 交叉引用：路由、环境变量、SQL、事件、DOM、依赖… | 3,172 |
+| [14-css-classes.md](14-css-classes.md) | CSS 类索引、变量、动画、断点 | 1,007 |
 | [EVIDENCE.md](EVIDENCE.md) | 完整性证据：校验结果、变异自测、复现方法 | — |
 
 ## 索引粒度
@@ -107,29 +107,29 @@ app/server.js（Fastify，44 条路由）
 
 | 类型 | 数量 | 含义 |
 |---|---|---|
-| 规则 | 2256 | CSS 规则 |
+| 规则 | 2268 | CSS 规则 |
+| 函数 | 1567 | ✎ 具名函数（声明、赋值给变量 / 属性的函数） |
 | 字段 | 1518 | JSON 字段路径；浅层的 ✎ 有说明 |
-| 函数 | 1506 | ✎ 具名函数（声明、赋值给变量 / 属性的函数） |
-| 回调 | 1162 | 匿名回调；3 行及以上的 ✎ 有说明 |
-| const | 482 | ✎ 模块级 const |
-| import | 396 | import 语句 |
-| 语句 | 346 | ✎ 模块级语句（路由注册、启动调用等） |
-| 区块 | 205 | HTML 区块（带 id 或语义标签）；跨多行的 ✎ 有说明 |
+| 回调 | 1170 | 匿名回调；3 行及以上的 ✎ 有说明 |
+| const | 487 | ✎ 模块级 const |
+| import | 424 | import 语句 |
+| 语句 | 354 | ✎ 模块级语句（路由注册、启动调用等） |
+| 区块 | 220 | HTML 区块（带 id 或语义标签）；跨多行的 ✎ 有说明 |
 | 列 | 198 | ✎ 数据库列 / CSV 列 |
-| 段 | 156 | ✎ CSS 段（按注释划分） |
+| 段 | 162 | ✎ CSS 段（按注释划分） |
 | @规则 | 109 | CSS @规则（@media、@keyframes…） |
 | 结构 | 84 | html/head/body 标签行 |
 | head | 77 | <head> 内的元素 |
+| 赋值 | 61 | ✎ Python 模块级赋值 |
 | 方法 | 59 | ✎ 类方法 |
-| let | 48 | ✎ 模块级 let |
-| 赋值 | 44 | ✎ Python 模块级赋值 |
+| let | 49 | ✎ 模块级 let |
 | 文件 | 39 | 整文件条目 |
-| 注释 | 38 | 独立注释块 |
-| 章节 | 37 | Markdown 章节 |
+| 注释 | 39 | 独立注释块 |
+| 章节 | 38 | Markdown 章节 |
+| script | 35 | <script> |
 | 约束 | 35 | 表级约束 |
-| script | 34 | <script> |
 | 表 | 33 | ✎ 数据库表 |
-| 忽略规则 | 19 | .gitignore 规则 |
+| 忽略规则 | 20 | .gitignore 规则 |
 | 索引 | 12 | ✎ 数据库索引 |
 | 步骤 | 11 | ✎ shell 脚本步骤 |
 | 环境变量 | 10 | ✎ 环境变量 |

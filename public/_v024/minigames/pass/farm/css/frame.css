@@ -2,7 +2,12 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-:root { --tab-h: 0px; }
+:root {
+  --tab-h: 0px;
+  /* 刘海和手势条留的边；嵌在主页里时读不到，由 app.js 从主页取来填上 */
+  --edge-top: env(safe-area-inset-top, 0px);
+  --edge-bottom: env(safe-area-inset-bottom, 0px);
+}
 
 body {
   /* 状态色：可收、要处理。字用 -ink，底用原色 */
@@ -33,7 +38,17 @@ button { color: inherit; cursor: pointer; -webkit-user-select: none; user-select
 button:disabled { cursor: default; }
 :is(button, input, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 button:focus:not(:focus-visible) { outline: 0; }
-.icon { width: 20px; height: 20px; flex: 0 0 auto; stroke-width: 1.5; }
+.glyphs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 /* ---------- 顶栏 ---------- */
 
@@ -71,13 +86,6 @@ button:focus:not(:focus-visible) { outline: 0; }
   white-space: nowrap;
 }
 .balance-pill b { font: 700 18px/1 var(--display); font-variant-numeric: tabular-nums; }
-.coin-mark {
-  flex: 0 0 auto;
-  width: 21px;
-  height: 21px;
-  border-radius: 50%;
-  background: linear-gradient(var(--panel), var(--panel)) center / 30% 30% no-repeat, radial-gradient(circle, #d9a93c 0 55%, #f3d684 56% 64%, #b8862a 65%);
-}
 .top-btn {
   position: relative;
   display: grid;
@@ -104,7 +112,7 @@ button:focus:not(:focus-visible) { outline: 0; }
 }
 .top-badge:is(:empty, [hidden]) { display: none; }
 .top-badge.is-hot { background: var(--seal); color: var(--seal-ink); }
-.in-app .fullscreen-btn { display: none; }
+:is(.in-app, .in-host) .fullscreen-btn { display: none; }
 
 /* ---------- 导航：电脑在顶栏中间，手机和竖着的平板在底下 ---------- */
 
@@ -206,7 +214,7 @@ button:focus:not(:focus-visible) { outline: 0; }
   .cols, .cols.is-wide, .cols.is-even { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .topbar { height: calc(52px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 14px 0; }
+  .topbar { height: calc(52px + var(--edge-top)); padding: var(--edge-top) 14px 0; }
   .brand { gap: 9px; }
   .brand-back { display: none; }
   .brand-logo { width: 34px; height: 34px; border-radius: 8px; }
@@ -236,7 +244,7 @@ button:focus:not(:focus-visible) { outline: 0; }
     flex: 0 0 auto;
     grid-template-columns: repeat(6, 1fr);
     height: auto;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-bottom: var(--edge-bottom);
     border-top: 1px solid var(--line);
     background: var(--panel);
     transform: none;
@@ -244,7 +252,7 @@ button:focus:not(:focus-visible) { outline: 0; }
   .tab-link { flex-direction: column; gap: 6px; height: var(--tab-h); font-size: 11px; line-height: 1; }
   .tab-link.is-active .icon { color: #14161a; }
   .tab-glide::before { inset: 5px auto auto 50%; width: 50px; height: 30px; border-radius: 15px; background: var(--foil); translate: -50%; }
-  .toast-root { top: calc(60px + env(safe-area-inset-top, 0px)); bottom: auto; width: max-content; }
+  .toast-root { top: calc(60px + var(--edge-top)); bottom: auto; width: max-content; }
 }
 /* 横屏手机高度很紧，导航只留文字 */
 @media (max-width: 900px) and (max-height: 560px) {
