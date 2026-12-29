@@ -191,7 +191,7 @@ test('选人：拥有的每位一条，预览带生命、加成和牌；图鉴�
   assert.ok(!/普通|稀有|史诗|传说|究极/.test(JSON.stringify(guide())));
 });
 
-test('入口上的一句话不超过 14 个字', async () => {
+test('入口上的一句话不超过 11 个字', async () => {
   const me = await addPlayer();
   assert.deepEqual(await store.getSummary(me), { line: '选四位干员出发', hot: false });
   const { run } = await begin(me);

@@ -14,7 +14,7 @@ process.env.ARK_FX_ENABLED = 'false';
 
 const { createGuest, deleteGuestAccount, registerAccount, requestDeviceHash } = await import('../app/auth.js');
 const { closeDb, one, query } = await import('../app/db.js');
-const { SERIAL_LOW, TIERS, getCard, getCatalogPayload, getPoolKeys, lowSerialOdds } = await import('../app/catalog.js');
+const { SERIAL_LOW, TIERS, getCard, getCatalogPayload, getPoolKeys, hiddenCardsOf, lowSerialOdds } = await import('../app/catalog.js');
 const { buildPool, draw, givePass, keepSerial, rollFinish, rollHidden, rollSerial, rollWear, setAutoSell } = await import('../app/draw.js');
 const { stopMarket } = await import('../app/market.js');
 const { clearProfile, ownerLabel, saveProfile, sendAvatar } = await import('../app/profile.js');
@@ -218,7 +218,8 @@ test('钢印号：同一款不重复，发过的号和旧号都不再发，快�
   await setBalance(session.player_id, 1000000);
   await query("UPDATE players SET state_json = json_set(state_json, '$.mixed_max_draws', 0) WHERE player_id = ?", [session.player_id]);
   const series = Number((await one('SELECT state_json FROM players WHERE player_id = ?', [session.player_id])).state_json.match(/"featured":\[(\d+)/)[1]);
-  const keys = getPoolKeys(series);
+  // 特殊款式可能换成大隐藏，它们不在卡池里，也要一起算上
+  const keys = getPoolKeys(series).flatMap((key) => [key, ...hiddenCardsOf(getCard(key)).map((card) => card.key)]);
   // 每款只剩 0–99 和 9000–9999 没发过
   await query(`WITH RECURSIVE n(v) AS (SELECT 100 UNION ALL SELECT v + 1 FROM n WHERE v < 8999)
     INSERT OR IGNORE INTO pass_stamps SELECT json_each.value, v FROM n, json_each(?)`, [JSON.stringify(keys)]);

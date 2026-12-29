@@ -3,7 +3,7 @@ import { createMarketView } from './market.js?v=20261229-85';
 import { createHomeView } from './home.js?v=20261229-85';
 import { createIntro } from './intro.js?v=20261229-85';
 import { cleanupLegacyWorkers } from './legacy.js?v=20261229-85';
-import { GUIDE_EVENTS, GUIDE_NOTICES, GUIDE_SLIDES } from './guide-content.js?v=20261229-85';
+import { createGuide } from './guide.js?v=20261229-85';
 import { createWarehouse } from './warehouse.js?v=20261229-85';
 import { coatOf } from './box-art.js?v=20261229-85';
 import { createDrawStage } from './draw-stage.js?v=20261229-85';
@@ -12,7 +12,7 @@ import { createUpdater } from './update.js?v=20261229-85';
 import { avatarElement } from './avatar.js?v=20261229-85';
 import { openProfileEditor } from './profile-edit.js?v=20261229-85';
 import { copyText } from './copy.js?v=20261229-85';
-import { createFarmFrame } from './farm-frame.js?v=20261229-85';
+import { createFrames } from './play-frame.js?v=20261229-85';
 import { createFullscreen } from './fullscreen.js?v=20261229-85';
 import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261229-85';
 import { openQuality, paintQualityRow } from './quality.js?v=20261229-85';
@@ -82,15 +82,6 @@ const refs = {
   themeWash: $('#themeWash'),
   navLinks: [...document.querySelectorAll('.tab-link')],
   viewGuide: $('#view-guide'),
-  guideTrack: $('#guideTrack'),
-  guideCarousel: $('.guide-carousel'),
-  guideViewport: $('.guide-carousel-viewport'),
-  guideDots: $('#guideDots'),
-  guideCounter: $('#guideCounter'),
-  noticeList: $('#noticeList'),
-  noticeMore: $('#noticeMore'),
-  eventList: $('#eventList'),
-  eventMore: $('#eventMore'),
   viewDraw: $('#view-draw'),
   viewMarket: $('#view-market'),
   viewInventory: $('#view-inventory'),
@@ -147,7 +138,6 @@ const S = {
   subReturnView: 'me',
   busy: false,
   view: 'guide',
-  guideSlide: 0,
   theme: 'dark',
   authMode: 'login',
   collectionIssue: '0',
@@ -160,9 +150,8 @@ let toastTimer = null;
 let drawStage = null;
 let themeWashTimer = null;
 let fullscreen;
-let farm;
-let guideDrag = null;
-let guideAutoHoldUntil = 0;
+let frames;
+let guide;
 
 let marketView = null;
 let homeView = null;
@@ -991,18 +980,6 @@ function renderCollectionView() {
   refs.collectionGrid.innerHTML = sections || '<div class="empty">没有找到这个源文件。</div>';
 }
 
-function noticeKindClass(kind) {
-  if (kind === '更新') return 'update';
-  if (kind === '活动') return 'activity';
-  return 'announce';
-}
-
-function openGuideInfo(title, detail) {
-  const html = esc(detail).replace(/\n/g, '<br>');
-  openModal(title, `<p class="modal-note">${html}</p><div class="modal-actions"><button id="guideInfoClose" class="btn" type="button">知道了</button></div>`);
-  refs.modalBody.querySelector('#guideInfoClose').addEventListener('click', closeModal);
-}
-
 /** 签到与低保弹窗。金额和能否领取都以服务器返回为准。 */
 async function openWelfare() {
   const render = (status) => {
@@ -1047,97 +1024,11 @@ async function openWelfare() {
   }
 }
 
-function openGuideMore(title, rowsHtml) {
-  openModal(title, `<div class="guide-more-list">${rowsHtml}</div><div class="modal-actions"><button id="guideMoreClose" class="btn" type="button">关闭</button></div>`);
-  refs.modalBody.querySelector('#guideMoreClose').addEventListener('click', closeModal);
-}
-
-function openNoticeMore() {
-  const rows = GUIDE_NOTICES.map((notice) => `
-    <article class="guide-more-item">
-      <div class="guide-more-head">
-        <span class="notice-tag kind-${noticeKindClass(notice.kind)}">${esc(notice.kind)}</span>
-        <strong>${esc(notice.title)}</strong>
-        <span class="notice-date">${esc(notice.date)}</span>
-      </div>
-      <p>${esc(notice.detail)}</p>
-    </article>
-  `).join('');
-  openGuideMore('系统公告', rows);
-}
-
-function openEventMore() {
-  const rows = GUIDE_EVENTS.map((event) => `
-    <article class="guide-more-item">
-      <div class="guide-more-head">
-        <span class="event-badge">${esc(event.badge)}</span>
-        <strong>${esc(event.title)}</strong>
-      </div>
-      <p>${esc(event.period)}</p>
-      <p>${esc(event.detail)}</p>
-    </article>
-  `).join('');
-  openGuideMore('活动', rows);
-}
-
-function showGuideSlide(index) {
-  const count = GUIDE_SLIDES.length;
-  if (!count) return;
-  S.guideSlide = ((index % count) + count) % count;
-  if (refs.guideTrack) refs.guideTrack.style.transform = `translateX(-${S.guideSlide * 100}%)`;
-  if (refs.guideCounter) refs.guideCounter.textContent = `${S.guideSlide + 1} / ${count}`;
-  if (refs.guideDots) {
-    [...refs.guideDots.querySelectorAll('.guide-dot')].forEach((dot, dotIndex) => {
-      const active = dotIndex === S.guideSlide;
-      dot.classList.toggle('active', active);
-      dot.setAttribute('aria-current', active ? 'true' : 'false');
-    });
-  }
-}
-
-function renderGuideView() {
-  if (!S.state) return;
-
-  refs.guideTrack.innerHTML = GUIDE_SLIDES.map((slide, index) => `
-    <article class="guide-slide">
-      <div class="guide-slide-copy">
-        <span class="guide-slide-badge">${esc(slide.badge)}</span>
-        <h2>${esc(slide.title)}</h2>
-        <p>${esc(slide.desc)}</p>
-        <button class="btn primary guide-slide-btn" type="button" data-slide-index="${index}">${esc(slide.cta)}</button>
-      </div>
-      <span class="guide-slide-print" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M8 8l24 24M92 8L68 32M8 92l24-24M92 92L68 68" stroke="currentColor" stroke-width="7"/></svg></span>
-    </article>
-  `).join('');
-
-  refs.guideDots.innerHTML = GUIDE_SLIDES.map((_, index) => (
-    `<span class="guide-dot" data-guide-dot="${index}" aria-hidden="true"></span>`
-  )).join('');
-
-  refs.noticeList.innerHTML = GUIDE_NOTICES.map((notice, index) => `
-    <button class="notice-row" type="button" data-notice-index="${index}">
-      <span class="notice-tag kind-${noticeKindClass(notice.kind)}">${esc(notice.kind)}</span>
-      <span class="notice-title">${esc(notice.title)}</span>
-      <span class="notice-date">${esc(notice.date)}</span>
-    </button>
-  `).join('');
-
-  refs.eventList.innerHTML = GUIDE_EVENTS.map((event, index) => `
-    <button class="event-card" type="button" data-event-index="${index}">
-      <span class="event-badge">${esc(event.badge)}</span>
-      <strong>${esc(event.title)}</strong>
-      <span>${esc(event.period)}</span>
-    </button>
-  `).join('');
-
-  showGuideSlide(S.guideSlide);
-}
-
 function renderActiveView() {
   if (!S.state) return;
   if (S.view === 'market') marketView.show();
   else if (S.view === 'guide') {
-    renderGuideView();
+    guide.render();
     homeView.show();
   } else if (S.view === 'me') renderMeView();
   else if (S.view === 'inventory') warehouse.render();
@@ -1145,12 +1036,9 @@ function renderActiveView() {
   else renderDrawView();
 }
 
-/** 切换页面。after 在新页面画好之后执行；quiet 为真时直接换，不播过渡。农庄是单独的网页，盖在上面显示。 */
+/** 切换页面。after 在新页面画好之后执行；quiet 为真时直接换，不播过渡。农庄、九宫对弈和残响远征是单独的网页，盖在上面显示。 */
 function setView(view, { after, quiet = false } = {}) {
-  if (view === 'farm') {
-    farm.open();
-    return;
-  }
+  if (frames.open(view)) return;
   const from = S.view;
   const tabOf = (name) => (SUB_VIEWS.has(name) ? 'me' : name);
   const orderOf = (name) => refs.navLinks.findIndex((link) => link.dataset.view === tabOf(name));
@@ -1217,7 +1105,7 @@ function showEntry(error = '', direct = true) {
   S.subReturnView = 'me';
   closeDrawConfirm();
   fullscreen.leave();
-  farm.drop();
+  frames.drop();
   refs.game.classList.add('hidden');
   intro.show(direct || Boolean(error));
   document.body.classList.remove('game-open', 'view-draw');
@@ -1258,7 +1146,7 @@ async function loadSession(loading = false) {
   S.pendingDraw = null;
   S.subReturnView = 'me';
   S.view = 'guide';
-  S.guideSlide = 0;
+  guide.reset();
   S.collectionIssue = '0';
   S.collectionSelectBuilt = false;
   S.busy = false;
@@ -1266,7 +1154,7 @@ async function loadSession(loading = false) {
   await showGame(loading);
   updater.check(); // 有新版本等进了主页再提示
   warmViewer();
-  setTimeout(() => S.state && farm.load(), 1200);
+  setTimeout(() => S.state && frames.prepare(), 1200);
 }
 
 function openRecoverModal() {
@@ -1849,92 +1737,6 @@ function initEvents() {
     else if (action === 'app') updater.open();
   });
 
-  const endGuideDrag = (cancelled, event) => {
-    const drag = guideDrag;
-    if (!drag || (event && drag.id !== event.pointerId)) return;
-    guideDrag = null;
-    refs.guideCarousel.classList.remove('dragging');
-    let target = S.guideSlide;
-    if (!cancelled && drag.active) {
-      const threshold = Math.max(42, drag.width * 0.14);
-      if (Math.abs(drag.dx) >= threshold) target = S.guideSlide + (drag.dx < 0 ? 1 : -1);
-      guideAutoHoldUntil = Date.now() + 6500;
-    }
-    showGuideSlide(target);
-  };
-  refs.guideViewport.addEventListener('pointerdown', (event) => {
-    if (!S.state || S.view !== 'guide' || guideDrag) return;
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
-    if (event.target instanceof Element && event.target.closest('button, a')) return;
-    guideDrag = {
-      id: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      dx: 0,
-      width: refs.guideViewport.getBoundingClientRect().width,
-      active: false,
-    };
-  });
-  window.addEventListener('pointermove', (event) => {
-    const drag = guideDrag;
-    if (!drag || drag.id !== event.pointerId) return;
-    const dx = event.clientX - drag.startX;
-    const dy = event.clientY - drag.startY;
-    if (!drag.active) {
-      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
-        endGuideDrag(true, event);
-        return;
-      }
-      if (Math.abs(dx) < 6) return;
-      drag.active = true;
-      refs.guideCarousel.classList.add('dragging');
-    }
-    drag.dx = dx;
-    refs.guideTrack.style.transform = `translateX(calc(-${S.guideSlide * 100}% + ${dx}px))`;
-    if (event.cancelable) event.preventDefault();
-  }, { passive: false });
-  window.addEventListener('pointerup', (event) => {
-    const drag = guideDrag;
-    if (!drag || drag.id !== event.pointerId) return;
-    drag.dx = event.clientX - drag.startX;
-    endGuideDrag(false, event);
-  });
-  window.addEventListener('pointercancel', (event) => {
-    if (guideDrag && guideDrag.id === event.pointerId) endGuideDrag(true, event);
-  });
-  window.addEventListener('blur', () => {
-    if (guideDrag) endGuideDrag(true);
-  });
-  refs.guideTrack.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-slide-index]');
-    if (!button) return;
-    const slide = GUIDE_SLIDES[Number(button.dataset.slideIndex)];
-    if (!slide) return;
-    if (slide.action) setView(slide.action);
-    else openGuideInfo(slide.title, slide.detail || slide.desc);
-  });
-  refs.noticeList.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-notice-index]');
-    if (!button) return;
-    const notice = GUIDE_NOTICES[Number(button.dataset.noticeIndex)];
-    if (notice) openGuideInfo(`${notice.kind} · ${notice.title}`, notice.detail);
-  });
-  refs.eventList.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-event-index]');
-    if (!button) return;
-    const item = GUIDE_EVENTS[Number(button.dataset.eventIndex)];
-    if (item?.action === 'welfare') openWelfare();
-    else if (item) openGuideInfo(item.title, `${item.period}\n${item.detail}`);
-  });
-  refs.noticeMore.addEventListener('click', openNoticeMore);
-  refs.eventMore.addEventListener('click', openEventMore);
-
-  window.setInterval(() => {
-    if (!S.state || S.view !== 'guide') return;
-    if (guideDrag || Date.now() < guideAutoHoldUntil) return;
-    if (refs.modal && !refs.modal.classList.contains('hidden')) return;
-    showGuideSlide(S.guideSlide + 1);
-  }, 5500);
   window.setInterval(updateRotationCountdown, 1000);
 
   refs.poolList.addEventListener('click', (event) => {
@@ -1992,7 +1794,7 @@ function closeTopLayer() {
 /** 安卓返回键：依次关检视器、开卡动画、弹窗，再退回上级页面和首页。返回 false 时由 APP 处理退出。 */
 function handleBack() {
   const overlay = document.querySelector('.rv');
-  if (farm.back() || closeCardViewer()) return true;
+  if (frames.back() || closeCardViewer()) return true;
   if (overlay) {
     overlay.querySelector('.rv-skip').click();
     return true;
@@ -2032,7 +1834,10 @@ async function boot() {
   document.documentElement.classList.toggle('in-app', Boolean(window.ArkApp));
   intro = createIntro();
   fullscreen = createFullscreen(refs.fullscreenButton, showToast);
-  farm = createFarmFrame({
+  frames = createFrames({
+    player: () => S.state?.player,
+    balance: () => Number(S.state?.balance),
+    onFail: (message) => showToast(message, 'error'),
     onLeave(balance) {
       if (Number.isFinite(balance)) setBalance(balance);
       maybeReloadAfterError();
@@ -2069,6 +1874,14 @@ async function boot() {
     recentCards,
     codexProgress,
   });
+  guide = createGuide({
+    esc,
+    openModal,
+    closeModal,
+    openWelfare,
+    openView: (view) => setView(view),
+    active: () => Boolean(S.state) && S.view === 'guide',
+  });
   updater = createUpdater({
     esc,
     showToast,
@@ -2079,7 +1892,7 @@ async function boot() {
   });
   initEvents();
   if (!window.ArkApp) catchBrowserBack();
-  // 从农庄退回来时浏览器可能直接拿出原来的页面，余额和明暗要重新对一遍。
+  // 从单独打开的农庄退回来时浏览器可能直接拿出原来的页面，余额和明暗要重新对一遍。
   window.addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
     applyTheme(readStoredTheme(), false);

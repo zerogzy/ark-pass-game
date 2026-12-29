@@ -209,7 +209,7 @@ test('收藏品的常驻修正逐个生效', () => {
     needle: () => {
       const scene = has('needle');
       loseHp(context(scene, []), scene.me, 999, 'effect');
-      assert.equal(scene.me.hp, 20);
+      assert.equal(scene.me.hp, 15);
       loseHp(context(scene, []), scene.me, 999, 'effect');
       assert.equal(scene.battle.over, 'lose');
     },

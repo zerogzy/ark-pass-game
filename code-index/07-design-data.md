@@ -8,6 +8,9 @@
 
 | 文件 | 行数 | 单元 | 小结 |
 |---|---|---|---|
+| [`design/bust/fixes.json`](#f-67c89ccf13) | 5 | 11 | 半身像的手动修正，键是「干员id_阶段」：`box` 直接给裁切框，`above` 给官方全身原图在立绘上的位置，用来补画布外被切掉的耳朵。 |
+| [`design/bust/requirements.txt`](#f-4eebe9715b) | 4 | 1 | 生成半身像用的 Python 依赖：numpy、Pillow 和 4.x 的 opencv（5 去掉了找脸用的分类器）。 |
+| [`design/bust/spots.json`](#f-93ba20fbbc) | 786 | 7 | 全部半身像的对位记录，由 `make-bust.py` 写入，有记录的不再下载和对位。键是「干员id_阶段」。 |
 | [`design/card3d-all/PREVIEW-README.txt`](#f-f311b32ff3) | 32 | 1 | 随预览 ZIP `ark-pass-card-v6.1-previews.zip` 一起分发的简版中文说明（32 行纯文本），面向拿到压缩包的人而不是开发者。说明包内有什么（`c… |
 | [`design/card3d-all/README.md`](#f-f173d66589) | 66 | 7 | `design/card3d-all/` 目录的开发者说明，标题为「v6.1 全卡面导出源文件（居中/全身修复）」，开头声明只是预览导出、未改动线上 `server/ui`、未部… |
 | [`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](#f-39f2b7eb54) | — | 1 | 预览合集 `ark-pass-card-v6.1-previews.zip` 按字节硬切出的第 1 分卷（94,371,840 字节 = 90 MiB），因为完整 ZIP 超过 … |
@@ -26,6 +29,61 @@
 | [`design/card3d/README.md`](#f-dad68a20dc) | 54 | 6 | 3D 检视视觉提案的说明文档，开头声明状态为「仅设计稿 / mockup，未修改线上前端、未部署」。内容包括 v6 修订要点（主名改官方英文 `AMIYA`、卡面删除 `.fro… |
 
 ## 逐文件索引
+
+### `design/bust/fixes.json` <a id="f-67c89ccf13"></a>
+
+> 半身像的手动修正，键是「干员id_阶段」：`box` 直接给裁切框，`above` 给官方全身原图在立绘上的位置，用来补画布外被切掉的耳朵。
+
+- 类型 json · 5 行 · 170 字节 · blob `3930bf6e7e` · 解析：JSON.parse + 结构推断 · 索引单元 11
+- 被引用：[`design/bust/make-bust.py`](06-design-code.md#f-a962737481)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-f86b8c1c79"></a>L1–5 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-5ba1b95e0b"></a>`$` | object | 1 | 3 个键 | 旧文件的超标记录：键是仓库相对路径，值是该文件允许保留的超标量。由 `tools/code-style.mjs --tighten` 写出，`report` 读取。 |
+| <a id="u-9afe9db743"></a>`$.char_130_doberm_1` | object | 1 | 1 个键 | 这张半身像的手动修正项。 |
+| <a id="u-28554ee31c"></a>`$.char_130_doberm_1.above` | array | 1 | 长度 3 | 官方全身原图在立绘上的位置，用来补上画布以外的一截。 |
+| <a id="u-b189f49854"></a>`$.char_130_doberm_1.above[]` | number | 3 | `1.188`×1 `30.026`×1 `-120.423`×1 | 官方全身原图在立绘上的缩放、横向和纵向平移。 |
+| <a id="u-87acc5104f"></a>`$.char_4198_christ_2` | object | 1 | 1 个键 | 这张半身像的手动修正项。 |
+| <a id="u-6641c9676a"></a>`$.char_4198_christ_2.box` | array | 1 | 长度 3 | 这张半身像手动指定的裁切框，自动对位不合适时用它。 |
+| <a id="u-c785bf27db"></a>`$.char_4198_christ_2.box[]` | number | 3 | `215`×1 `25`×1 `430`×1 | 手动裁切框的左、上、宽，按立绘宽 700 算。 |
+| <a id="u-caca1ae1ad"></a>`$.char_496_wildmn_1` | object | 1 | 1 个键 | 这张半身像的手动修正项。 |
+| <a id="u-bf19947ee7"></a>`$.char_496_wildmn_1.above` | array | 1 | 长度 3 | 官方全身原图在立绘上的位置，用来补上画布以外的一截。 |
+| <a id="u-c9c562c31a"></a>`$.char_496_wildmn_1.above[]` | number | 3 | `1.992`×1 `-669.898`×1 `-547.691`×1 | 官方全身原图在立绘上的缩放、横向和纵向平移。 |
+
+### `design/bust/requirements.txt` <a id="f-4eebe9715b"></a>
+
+> 生成半身像用的 Python 依赖：numpy、Pillow 和 4.x 的 opencv（5 去掉了找脸用的分类器）。
+
+- 类型 text · 4 行 · 92 字节 · blob `d3f62c5e41` · 解析：整文件 · 索引单元 1
+- 被引用：[`design/bust/make-bust.py`](06-design-code.md#f-a962737481)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-8c638cb199"></a>L1–4 | 文件 | `(整个文件)` | numpy、Pillow 和限定在 4.x 的 opencv-python-headless。 |
+
+### `design/bust/spots.json` <a id="f-93ba20fbbc"></a>
+
+> 全部半身像的对位记录，由 `make-bust.py` 写入，有记录的不再下载和对位。键是「干员id_阶段」。
+
+- 类型 json · 786 行 · 65,203 字节 · blob `f62db602a3` · 解析：JSON.parse + 结构推断 · 索引单元 7
+- 被引用：[`design/bust/make-bust.py`](06-design-code.md#f-a962737481)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-6b5ede0d5c"></a>L1–786 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-eab446b359"></a>`$` | object | 1 | 映射表，键例：`char_002_amiya_1` `char_002_amiya_2` `char_003_kalts_1` | 对位记录的根对象，每张半身像一项，含 `place` 和 `face`。 |
+| <a id="u-53bf2efa0c"></a>`$.*` | object | 784 | 2 个键 | 一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-0dfe587942"></a>`$.*.place` | array×783 null×1 | 784 | 长度 3（共 2349 项） | 官方半身像在立绘上的缩放和平移，对不上时是空。 |
+| <a id="u-606148b15d"></a>`$.*.place[]` | number | 2349 | 例：`1.3` `201.843` `180.207`（不同值 >40）；范围 -237.034–634.532 | 依次是缩放、横向平移、纵向平移。 |
+| <a id="u-bd1e3b8284"></a>`$.*.face` | array×541 null×243 | 784 | 长度 3（共 1623 项） | 半身像里脸的位置和宽度，没找到时是空。 |
+| <a id="u-150da4de94"></a>`$.*.face[]` | number | 1623 | 例：`98.2` `138.2` `117.5`（不同值 >40）；范围 40.5–199 | 依次是脸中心的横坐标、纵坐标和脸宽，按半身像像素算。 |
 
 ### `design/card3d-all/PREVIEW-README.txt` <a id="f-f311b32ff3"></a>
 

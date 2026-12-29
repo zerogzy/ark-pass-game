@@ -69,6 +69,16 @@ test('农庄页有没有斜杠都能打开，图片能取到', async () => {
   assert.equal(image.headers['content-type'], 'image/webp');
 });
 
+test('两个新玩法的页面能打开，引用的脚本和样式都在', async () => {
+  for (const mode of ['duel', 'expedition']) {
+    const page = await get(`${HOME}${mode}/`);
+    assert.equal(page.status, 200, mode);
+    const files = [...String(page.body).matchAll(/(?:src|href)="([^"]+\.(?:css|js)[^"]*)"/g)].map(([, url]) => url);
+    assert.ok(files.length > 0, mode);
+    for (const url of files) assert.equal((await get(new URL(url, `http://dev${HOME}${mode}/`).pathname)).status, 200, `${mode} ${url}`);
+  }
+});
+
 test('接口转发到服务端，登录状态能带上', async () => {
   const catalog = await get(`${HOME}api/catalog`);
   assert.equal(catalog.status, 200);
@@ -79,6 +89,11 @@ test('接口转发到服务端，登录状态能带上', async () => {
   const cookie = guest.headers['set-cookie'][0].split(';')[0];
   const state = await post('state', { Cookie: cookie, 'X-RI-Player': JSON.parse(guest.body).player });
   assert.equal(state.status, 200);
+
+  assert.equal((await post('play_summary')).status, 401);
+  const summary = await post('play_summary', { Cookie: cookie });
+  assert.equal(summary.status, 200);
+  assert.deepEqual(Object.keys(JSON.parse(summary.body)), ['duel', 'expedition']);
 });
 
 test('走不出 public 目录，奇怪的路径也不会让它停掉', async () => {
