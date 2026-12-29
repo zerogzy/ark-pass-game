@@ -1,0 +1,162 @@
+/* 远征自己的外框：颜色、局内常驻条、底部按钮条、说明气泡、菜单和规则。共用的外框在 ../play/shell.css。 */
+
+/* 标题字，只含远征里会出现的字，由 design/play/make-font.py 裁出 */
+@font-face {
+  font-family: "Echo Print SC";
+  src: url("../../fonts/expedition-sc.woff2?v=20261229-85") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+body {
+  --title: "Pass Print", "Echo Print SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ex-hit: #cf2f4c;
+  --ex-block: #2a6fb5;
+  --ex-heal: #17915a;
+  --ex-burn: #d2601a;
+  --ex-gold: #a8730f;
+  --ex-violet: #7a4bb0;
+  /* 牌面是印刷品，明暗两套里都是同一张纸 */
+  --ex-paper: #f4f3ef;
+  --ex-ink: #17181b;
+}
+[data-theme="dark"] body {
+  --ex-hit: #ff6178;
+  --ex-block: #6fb2f2;
+  --ex-heal: #4fd596;
+  --ex-burn: #ff9550;
+  --ex-gold: #f0bd57;
+  --ex-violet: #c39af0;
+}
+
+.ex-running :is(.pl-top, .pl-tabs), .ex-deeper .pl-tabs { display: none; }
+.ex-fighting .pl-stage { display: none; }
+
+/* ---------- 局内常驻条 ---------- */
+
+.ex-hud {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  height: calc(64px + var(--edge-top));
+  padding: var(--edge-top) 24px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.ex-hud button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--field-bg);
+}
+.ex-hud button:hover { border-color: var(--btn-border); background: var(--btn-hover); }
+.ex-hud button b { font: 700 16px/1 var(--display); font-variant-numeric: tabular-nums; }
+.ex-hud .ex-hud-back { width: 40px; min-width: 40px; padding: 0; }
+.ex-hud-main { display: flex; flex: 1 1 auto; align-items: center; gap: 20px; min-width: 0; padding-left: 6px; }
+.ex-hud-main > span:not(.pl-stamp) { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ex-hud-main b { font: 800 22px/1 var(--display); font-variant-numeric: tabular-nums; }
+.ex-hud-main small { color: var(--muted); font: 600 14px/1 var(--display); }
+.ex-hud-main i { font-style: normal; }
+.ex-hud-hp .pl-icon { color: var(--ex-hit); }
+.ex-hud-supply .pl-icon { color: var(--ex-gold); }
+
+/* ---------- 底部按钮条 ---------- */
+
+.ex-go {
+  position: relative;
+  z-index: 14;
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 24px calc(12px + var(--edge-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+.ex-go .btn { flex: 0 1 240px; min-height: 48px; font-size: 15px; }
+
+/* ---------- 说明气泡 ---------- */
+
+.ex-tip {
+  position: fixed;
+  z-index: 70;
+  display: grid;
+  gap: 8px;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 20px));
+  padding: 12px 14px;
+  border: 1px solid var(--toast-border);
+  border-radius: 12px;
+  background: var(--toast-bg);
+  box-shadow: var(--shadow);
+  animation: pl-fade .12s;
+}
+.ex-tip p { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 8px; }
+.ex-tip p > b:first-child { grid-column: 1 / -1; }
+.ex-tip b { font-size: 14px; }
+.ex-tip span { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+
+/* ---------- 菜单、规则、弹层里的零件 ---------- */
+
+.ex-toggle > i { position: relative; flex: 0 0 auto; width: 44px; height: 26px; border-radius: 13px; background: var(--line); transition: background .2s; }
+.ex-toggle > i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.ex-toggle[aria-pressed="true"] > i { background: var(--good); }
+.ex-toggle[aria-pressed="true"] > i::after { transform: translateX(18px); }
+
+.ex-rules { display: grid; gap: 16px; padding-top: 4px; }
+.ex-rules li { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 1px 14px; }
+.ex-rules i { display: grid; grid-row: span 2; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--coat); color: var(--coat-ink); }
+.ex-rules i .pl-icon { width: 25px; height: 25px; }
+.ex-rules b { align-self: end; font-size: 15px; }
+.ex-rules span { align-self: start; color: var(--muted); font-size: 13px; }
+
+.ex-zoom { display: grid; justify-content: center; padding: 4px 0 8px; }
+.ex-zoom .ex-card { width: 232px; }
+.ex-zoom.is-pair { grid-template-columns: minmax(0, 200px) auto minmax(0, 200px); align-items: center; gap: 6px; }
+.ex-zoom.is-pair .ex-card { width: 100%; }
+.ex-zoom > .pl-icon { color: var(--faint); }
+.ex-words { display: grid; gap: 10px; margin-top: 10px; }
+.ex-words:empty { display: none; }
+.ex-word { display: grid; grid-template-columns: 20px 40px 1fr; align-items: start; gap: 8px; font-size: 13px; }
+.ex-word span { color: var(--muted); }
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; }
+
+.ex-relic { display: grid; flex: 0 0 auto; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--ex-ink); color: #fff; }
+.ex-relic .pl-icon { width: 28px; height: 28px; }
+.ex-relic.is-boss { background: var(--coat); color: var(--coat-ink); }
+[data-theme="dark"] .ex-relic:not(.is-boss) { background: #f4f3ef; color: var(--ex-ink); }
+.ex-row-copy { display: grid; flex: 1 1 auto; gap: 2px; min-width: 0; }
+.ex-row-copy b { font-size: 15px; }
+.ex-row-copy small { color: var(--muted); font-size: 13px; line-height: 1.45; text-wrap: pretty; }
+.ex-count { margin-left: auto; font: 700 18px/1 var(--display); font-variant-numeric: tabular-nums; }
+.ex-relic-big { display: flex; align-items: center; gap: 16px; padding: 4px 0 8px; font-size: 15px; }
+.ex-relic-big .ex-relic { width: 72px; height: 72px; border-radius: 16px; }
+.ex-relic-big .pl-icon { width: 42px; height: 42px; }
+
+@media (max-width: 760px) {
+  .ex-hud { gap: 6px; height: calc(52px + var(--edge-top)); padding: var(--edge-top) 12px 0; }
+  .ex-hud .ex-hud-back { display: none; }
+  .ex-hud-main { gap: 14px; padding-left: 2px; }
+  .ex-hud-main b { font-size: 20px; }
+  .ex-hud button { gap: 4px; padding: 0 10px; }
+  .ex-go { gap: 10px; padding: 10px 14px calc(12px + var(--edge-bottom)); }
+  .ex-go .btn { flex: 1 1 0; }
+  .ex-go .btn:first-child:not(:last-child) { flex: 0 0 auto; }
+  .ex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+}
+@media (max-width: 380px) {
+  .ex-hud { gap: 5px; }
+  .ex-hud-main { gap: 10px; }
+  .ex-hud-main b { font-size: 18px; }
+  .ex-hud-main > span:not(.pl-stamp) { gap: 4px; }
+  .ex-hud button { min-width: 40px; padding: 0 8px; }
+}

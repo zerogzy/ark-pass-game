@@ -3,6 +3,7 @@
  */
 import { requireSession } from '../auth.js';
 import { duelSummary } from '../duel/index.js';
+import { expeditionSummary } from '../expedition/index.js';
 import { checkRate } from '../limits.js';
 
 /** 摘要还没有或者取不到时显示的话。 */
@@ -12,12 +13,11 @@ const DEFAULTS = {
 };
 
 /**
- * 每个玩法的摘要函数，收 session，返回 { line, hot }。玩法做好后在这里接上：
- * expedition 用 app/expedition/index.js 的 expeditionSummary。
+ * 每个玩法的摘要函数，收 session，返回 { line, hot }。
  */
 const SOURCES = {
   duel: duelSummary,
-  expedition: async () => DEFAULTS.expedition,
+  expedition: expeditionSummary,
 };
 
 /** 两个玩法的摘要一起取；其中一个出错只影响它自己，换成默认的话。 */

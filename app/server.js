@@ -17,6 +17,7 @@ import {
   stealFarm,
   visitFarm,
 } from './farm.js';
+import { registerExpedition } from './expedition/index.js';
 import { startMaintenance, stopMaintenance } from './maintenance.js';
 import {
   closePosition,
@@ -217,9 +218,10 @@ app.post('/api/farm/visit', (req) => farmCall(req, visitFarm));
 app.post('/api/farm/steal', (req) => farmCall(req, stealFarm));
 app.post('/api/farm/inbox/read', (req) => farmCall(req, readInbox));
 
-// 新玩法：首页摘要、九宫对弈。
+// 新玩法：首页摘要、九宫对弈、残响远征。
 registerPlay(app);
 registerDuel(app);
+registerExpedition(app);
 
 // 每日签到与每周低保。
 app.post('/api/welfare', async (req) => {
