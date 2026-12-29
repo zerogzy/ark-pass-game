@@ -70,7 +70,7 @@ $('#sounds').innerHTML = Object.entries({
 $('#rows').innerHTML = [['PASS-1F0A', 'char_010_chen', 1180], ['很长很长很长很长的昵称<b>', 'char_103_angel', 1096], ['我自己', 'char_113_cqbw', 1024]]
   .map(([name, id, score], index) => `<button class="pl-row${index === 2 ? ' is-me' : ''}" type="button">
     <span class="pl-row-no">${index + 1}</span>
-    <span class="pl-row-art"><img src="../media/card-art/${id}_1.webp" alt="" loading="lazy"></span>
+    <span class="pl-row-art"><img src="../media/bust/${id}_1.webp?v=20261229-85" alt="" loading="lazy"></span>
     <span class="pl-row-copy"><b>${esc(name)}</b><small>胜 12 · 负 5</small></span>
     <span class="pl-price">${score}</span>${icon('chevron')}
   </button>`).join('');

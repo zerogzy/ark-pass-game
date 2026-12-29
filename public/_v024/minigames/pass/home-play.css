@@ -77,12 +77,12 @@
 
 /* ---------- 轮播里带人物的 ---------- */
 
-.guide-slide-cast { --lean: 64px; position: absolute; inset: 0 0 0 auto; width: 420px; background: linear-gradient(200deg, rgb(255 255 255 / .7), rgb(255 255 255 / .16)); clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%); }
-.guide-slide-cast img { position: absolute; top: 12px; right: 10px; height: 400px; -webkit-user-drag: none; }
-.guide-slide-cast + .guide-slide-stripe { --lean: 64px; position: absolute; inset: 0 362px 0 auto; width: 118px; background: repeating-linear-gradient(135deg, #17181b 0 11px, transparent 11px 22px); clip-path: polygon(var(--lean) 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%); }
+.guide-slide-cast { --lean: 64px; position: absolute; inset: 0 0 0 auto; width: 386px; background: linear-gradient(200deg, rgb(255 255 255 / .7), rgb(255 255 255 / .16)); clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%); }
+.guide-slide-cast img { position: absolute; top: 12px; right: 0; height: 330px; -webkit-user-drag: none; }
+.guide-slide-cast + .guide-slide-stripe { --lean: 64px; position: absolute; inset: 0 328px 0 auto; width: 118px; background: repeating-linear-gradient(135deg, #17181b 0 11px, transparent 11px 22px); clip-path: polygon(var(--lean) 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%); }
 /* 深底的一张用白字，页码和圆点跟着换 */
 .guide-slide.is-dark { color: #fff; }
-.guide-slide.is-dark .guide-slide-cast { background: linear-gradient(200deg, rgb(255 190 200 / .6), rgb(255 120 140 / .14)); }
+.guide-slide.is-dark .guide-slide-cast { background: linear-gradient(200deg, rgb(214 218 255 / .62), rgb(150 160 255 / .16)); }
 .guide-slide.is-dark .guide-slide-badge { color: #17181b; }
 .guide-slide.is-dark .guide-slide-btn,
 .guide-slide.is-dark .guide-slide-btn:hover { border-color: #fff; background: #fff; color: #17181b; }
@@ -94,9 +94,10 @@
 
 @media (max-width: 760px) {
   .guide-slide-cast, .guide-slide-cast + .guide-slide-stripe { --lean: 36px; }
-  .guide-slide-cast { width: 164px; }
-  .guide-slide-cast img { top: 10px; right: -40px; height: 280px; }
-  .guide-slide-cast + .guide-slide-stripe { right: 133px; width: 54px; background: repeating-linear-gradient(135deg, #17181b 0 6px, transparent 6px 12px); }
+  .guide-slide-cast { width: 176px; }
+  .guide-slide-cast img { top: auto; right: -14px; bottom: 0; height: 196px; }
+  /* 放不下斜纹，会压到标题 */
+  .guide-slide-cast + .guide-slide-stripe { display: none; }
 }
 
 /* ---------- 盖在主页上的新玩法，农庄的在 ui.css ---------- */
@@ -116,7 +117,7 @@
 .play-cover b { font: 800 20px/1.25 "Pass Print SC", var(--display); white-space: nowrap; }
 .play-cover > div { padding: 24px; }
 .play-cover i { display: block; max-width: 1240px; height: 150px; margin: 0 auto 16px; border-radius: 16px; background: var(--panel); }
-.play-cover i:first-child { height: 236px; background: color-mix(in srgb, var(--coat) 46%, var(--panel)); }
+.play-cover i:first-child { height: 280px; background: color-mix(in srgb, var(--coat) 46%, var(--panel)); }
 
 @media (max-width: 760px) {
   .play-cover header { box-sizing: content-box; height: 51px; padding: env(safe-area-inset-top, 0px) 14px 0; }

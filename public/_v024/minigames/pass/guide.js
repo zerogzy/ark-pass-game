@@ -29,6 +29,8 @@ export function createGuide({ esc, openModal, closeModal, openView, openWelfare,
     refs.modalBody.querySelector('#guideInfoClose').addEventListener('click', closeModal);
   }
 
+  const openNotice = (notice) => openInfo(`${notice.kind} · ${notice.title}`, notice.detail);
+
   function openMore(title, rows) {
     openModal(title, `<div class="guide-more-list">${rows.join('')}</div><div class="modal-actions"><button id="guideMoreClose" class="btn" type="button">关闭</button></div>`);
     refs.modalBody.querySelector('#guideMoreClose').addEventListener('click', closeModal);
@@ -157,11 +159,12 @@ export function createGuide({ esc, openModal, closeModal, openView, openWelfare,
     const slide = GUIDE_SLIDES[Number(event.target.closest('[data-slide-index]')?.dataset.slideIndex)];
     if (!slide) return;
     if (slide.action) openView(slide.action);
+    else if (slide.notice) openNotice(slide.notice);
     else openInfo(slide.title, slide.detail || slide.desc);
   });
   refs.notices.addEventListener('click', (event) => {
     const notice = GUIDE_NOTICES[Number(event.target.closest('[data-notice-index]')?.dataset.noticeIndex)];
-    if (notice) openInfo(`${notice.kind} · ${notice.title}`, notice.detail);
+    if (notice) openNotice(notice);
   });
   refs.events.addEventListener('click', (event) => {
     const item = GUIDE_EVENTS[Number(event.target.closest('[data-event-index]')?.dataset.eventIndex)];

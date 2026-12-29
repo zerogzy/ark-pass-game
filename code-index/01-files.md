@@ -1,6 +1,6 @@
 # 文件清单
 
-全部 6,642 个文件（提交 `ab81e37183`（zerogzy/modes-base），加上 40 个文件的未提交改动）。
+全部 6,641 个文件（提交 `b26739b436`（zerogzy/modes-base），加上 10 个文件的未提交改动）。
 
 [← 返回索引首页](README.md)
 
@@ -9,15 +9,15 @@
 | 类别 | 文件数 | 字节 | 文本行数 |
 |---|---|---|---|
 | 后端 app/ | 33 | 257,178 | 6,197 |
-| 前端（不含素材） | 186 | 4,211,790 | 21,838 |
-| 前端图片素材 | 6269 | 1,160,975,469 | 0 |
+| 前端（不含素材） | 186 | 4,212,861 | 21,856 |
+| 前端图片素材 | 6268 | 1,160,895,683 | 0 |
 | 运行时数据 data/ | 4 | 390,555 | 7,647 |
 | 数据库 sql/ | 5 | 16,782 | 419 |
 | 部署 deploy/ | 3 | 5,190 | 178 |
-| 设计脚本与数据 design/ | 56 | 178,828,291 | 84,993 |
+| 设计脚本与数据 design/ | 56 | 178,828,865 | 85,011 |
 | 设计用图片 | 45 | 69,866,522 | 0 |
 | 仓库根元文件 | 41 | 347,181 | 4,902 |
-| **合计** | **6642** | **1,414,898,958** | **126,174** |
+| **合计** | **6641** | **1,414,820,817** | **126,210** |
 
 ## 非图片文件（逐个）
 
@@ -134,7 +134,7 @@
 | [`design/icon/make-face.py`](06-design-code.md#f-cf0edae3f3) | python | 65 | 2,292 | 17 | 做图标用的人像：从德克萨斯的精二立绘裁出头和肩膀，放大 4 倍再抠掉背景，写成 `texas.webp`。只在换人像时手动运行，需要另下两个 ONNX 模型。 |
 | [`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3) | js | 107 | 6,229 | 28 | 图标的唯一定义：德克萨斯的面部特写，浅底加琥珀色斜带，带黑边的大字直接压在人物身上。运行一次就重新生成网页的 `favicon.png`、`face.webp`、三张 PNG 图标和安卓的底层、前景、单色三个文件；位图… |
 | [`design/icon/make-title.py`](06-design-code.md#f-228b098c1a) | python | 45 | 2,041 | 13 | 把入场画面的大标题转成矢量轮廓，写进 `intro-title.js`；需要 fonttools 和思源黑体的可变字体。 |
-| [`design/play/make-posters.py`](06-design-code.md#f-bdd6eae0b6) | python | 22 | 1,055 | 8 | 从 `media/card-hd` 的精一立绘裁出两个玩法的首页入口图和轮播图，存到 `media/play/`。换人或改构图时改 `POSTERS` 再运行。 |
+| [`design/play/make-posters.py`](06-design-code.md#f-bdd6eae0b6) | python | 40 | 1,629 | 16 | 从 `media/card-hd` 的精一立绘裁出两张玩法入口海报，再把两位干员拼成首页轮播用的同框图，存到 `media/play/`。换人或改构图时改 `POSTERS` 和 `PAIR` 再运行。 |
 | [`package-lock.json`](10-deploy-meta.md#f-fa288d1472) | json | 1,080 | 38,891 | 120 | npm 自动生成的依赖锁文件（`lockfileVersion` 3，1080 行），把 `package.json` 的两个直接依赖连同全部传递依赖锁定到确定版本和完整性哈希，共 85 个包条目，全部来自 `regi… |
 | [`package.json`](10-deploy-meta.md#f-7030d0b2f7) | json | 19 | 380 | 16 | 服务端的 npm 清单：包名 `ark-game-server`、版本 `0.1.0`、`private`、ES Module（`type` 为 `module`）、要求 Node `>=20 <24`。有四个脚本 `… |
 | [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608) | js | 1,927 | 77,635 | 262 | 「缘缘庄通行证」抽卡小游戏的前端主脚本（ES module），由 `public/_v024/minigames/pass/index.html` 末尾的 `<script type="module" src="./a… |
@@ -183,9 +183,9 @@
 | [`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067) | other | 125 | 28,044 | 1 | 盒面汉字用的黑体：Noto Sans SC 的可变字重子集，在 `ui.css` 里叫 `Pass Print SC`。 |
 | [`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a) | other | 5 | 2,552 | 1 | 品牌名、登录标题和印章用的宋体：思源宋体粗体的子集，在 `ui.css` 里叫 `YYZ Serif`。 |
 | [`public/_v024/minigames/pass/fullscreen.js`](03-frontend-js.md#f-6ad2326b61) | js | 75 | 2,611 | 11 | 全屏按钮：浏览器自带全屏，不行就用沉浸模式。从 `app.js` 拆出来。 |
-| [`public/_v024/minigames/pass/guide-content.js`](03-frontend-js.md#f-68361be4dd) | js | 186 | 11,323 | 3 | 首页的固定内容：轮播 `GUIDE_SLIDES`、系统公告 `GUIDE_NOTICES` 和活动 `GUIDE_EVENTS`，只有文字和点开后的动作；由 `guide.js` 渲染。发新版时在这里加公告。 |
-| [`public/_v024/minigames/pass/guide.js`](03-frontend-js.md#f-13bbf6bcfa) | js | 187 | 8,110 | 30 | 首页的轮播、系统公告和活动（ES module），导出 `createGuide`。内容取自 `guide-content.js`，这里负责画出来、自动翻页、拖动翻页和点开详情。 |
-| [`public/_v024/minigames/pass/home-play.css`](05-frontend-css.md#f-ac2ecb6ca3) | css | 130 | 7,405 | 80 | 首页「玩法」区两张海报的样式、轮播里带人物那几页的样式，以及打开新玩法时先显示的外框和 iframe 的样式。 |
+| [`public/_v024/minigames/pass/guide-content.js`](03-frontend-js.md#f-68361be4dd) | js | 192 | 12,148 | 4 | 首页的固定内容：轮播 `GUIDE_SLIDES`、系统公告 `GUIDE_NOTICES` 和活动 `GUIDE_EVENTS`，只有文字和点开后的动作；由 `guide.js` 渲染。发新版时在这里加公告。 |
+| [`public/_v024/minigames/pass/guide.js`](03-frontend-js.md#f-13bbf6bcfa) | js | 190 | 8,217 | 31 | 首页的轮播、系统公告和活动（ES module），导出 `createGuide`。内容取自 `guide-content.js`，这里负责画出来、自动翻页、拖动翻页和点开详情。 |
+| [`public/_v024/minigames/pass/home-play.css`](05-frontend-css.md#f-ac2ecb6ca3) | css | 131 | 7,360 | 80 | 首页「玩法」区两张海报的样式、轮播里带人物那几页的样式，以及打开新玩法时先显示的外框和 iframe 的样式。 |
 | [`public/_v024/minigames/pass/home-play.js`](03-frontend-js.md#f-e0c1e64a67) | js | 44 | 1,788 | 4 | 首页「玩法」区（ES module）：画出九宫对弈和残响远征两张海报，并从 `play_summary` 接口取一行状态和红点。由 `home.js` 创建。 |
 | [`public/_v024/minigames/pass/home.js`](03-frontend-js.md#f-bb7b01695a) | js | 181 | 7,591 | 36 | 首页卡片脚本（ES module），由 `app.js` 导入 `createHomeView` 并注入接口与跳转能力。负责黄历、签到与低保、图鉴进度、行情摘要（每 15 秒刷新）和最近抽到的卡；「玩法」区交给 `ho… |
 | [`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed) | html | 467 | 27,536 | 195 | 主应用的单页骨架，线上由 nginx 在 `/_v024/minigames/pass/` 以 `Cache-Control: no-store` 提供。它静态声明了全部顶层区域：入场画面 `#entry`（载入的第一… |
@@ -216,12 +216,12 @@
 | [`public/_v024/minigames/pass/pass-wear.js`](03-frontend-js.md#f-7304e87d6d) | js | 39 | 1,734 | 7 | 磨损的底子（磨边、掉漆、积灰的分布）：头一次画之前用显卡算好存成图，之后每帧直接取，不再逐像素反复算噪声。导出 `bakeWear`，由 `pass-print.js` 的 `print` 使用。 |
 | [`public/_v024/minigames/pass/pass-worker.js`](03-frontend-js.md#f-0ad0eed93a) | js | 53 | 2,708 | 11 | 后台线程：装好字体，用 `composeArt` 拆卡面、排字、画划痕，或用 `composeFine` 取 AI 放大的立绘，把结果换成像素数组交回页面，点开卡时界面不会卡住。由 `pass-press.js` 启动。 |
 | [`public/_v024/minigames/pass/play-frame.js`](03-frontend-js.md#f-cb834bdf79) | js | 192 | 6,677 | 32 | 把农庄和两个新玩法的网页用 iframe 嵌在主页里（ES module），导出 `createFrames`。农庄提前整个载好；新玩法只预取文件，点开时先放外框，两个共用一个位置，同时只留一个。和里面网页的对接口是 … |
-| [`public/_v024/minigames/pass/play/demo.html`](04-frontend-html.md#f-850d4d785a) | html | 99 | 5,175 | 43 | 外壳零件的样例页，给写玩法页面的人看骨架和用法；合并时会删掉，别处不要引用。 |
-| [`public/_v024/minigames/pass/play/demo.js`](03-frontend-js.md#f-3f1c97809b) | js | 87 | 4,218 | 32 | 样例页 `demo.html` 的脚本，演示外壳各项功能怎么调用；合并时和页面一起删掉。 |
+| [`public/_v024/minigames/pass/play/demo.html`](04-frontend-html.md#f-850d4d785a) | html | 98 | 5,118 | 43 | 外壳零件的样例页，给写玩法页面的人看骨架和用法；合并时会删掉，别处不要引用。 |
+| [`public/_v024/minigames/pass/play/demo.js`](03-frontend-js.md#f-3f1c97809b) | js | 87 | 4,228 | 32 | 样例页 `demo.html` 的脚本，演示外壳各项功能怎么调用；合并时和页面一起删掉。 |
 | [`public/_v024/minigames/pass/play/host.js`](03-frontend-js.md#f-d538705158) | js | 109 | 3,192 | 24 | 两个新玩法和主站的对接（ES module）：显示和隐藏、按级返回、刘海边距。平时嵌在主站里，由 `play-frame.js` 挂的 `arkPlayHost` 对接；单独打开网址时改用浏览器自己的返回。 |
 | [`public/_v024/minigames/pass/play/icons.js`](03-frontend-js.md#f-aaf546d4c2) | js | 23 | 1,783 | 2 | 两个新玩法共用的线条图标（ES module），导出 `icon(名字)`，返回内联 SVG。 |
 | [`public/_v024/minigames/pass/play/net.js`](03-frontend-js.md#f-b4d7c39c26) | js | 88 | 3,478 | 19 | 两个新玩法请求接口用的模块（ES module），导出 `api`、`requestId`、`setPlayer`。带上设备号和玩家编号，把断网、超时和服务器错误换成能看懂的话，登录过期交给主站。 |
-| [`public/_v024/minigames/pass/play/parts.css`](05-frontend-css.md#f-9778f930b7) | css | 143 | 7,824 | 90 | 两个新玩法共用的零件样式，类名都以 `pl-` 开头：海报、面板、标签、列表行、进度条、骨架和空状态。 |
+| [`public/_v024/minigames/pass/play/parts.css`](05-frontend-css.md#f-9778f930b7) | css | 152 | 8,055 | 90 | 两个新玩法共用的零件样式，类名都以 `pl-` 开头：海报、面板、标签、列表行、进度条、骨架和空状态。 |
 | [`public/_v024/minigames/pass/play/sheet.js`](03-frontend-js.md#f-f0ff7ba4a0) | js | 141 | 5,223 | 24 | 两个新玩法共用的弹层、确认框和提示条（ES module），导出 `openSheet`、`closeSheets`、`ask`、`toast`、`esc`。手机上从底下升起，电脑上居中。 |
 | [`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513) | css | 272 | 11,037 | 122 | 两个新玩法共用的外框样式：各自的底色变量、顶栏、滚动区、导航、按钮、弹层和提示条，含窄屏和减少动态效果的适配。配色变量来自 `theme.css`。 |
 | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) | js | 138 | 5,231 | 34 | 两个新玩法共用外壳的入口（ES module），玩法页面只引用它。汇总导出接口、弹层、返回、音效等功能，另有余额、防连点和导航；加载后自动接好顶栏按钮、声音、明暗和主站。 |
@@ -298,7 +298,7 @@
 | [`public/_v024/minigames/pass/media/card-faces`](11-assets.md#g-3e819efeb5) | 1062 | 283,891,927 | 成品卡面目录：1062 张 700×1400 JPEG（约 273 MB），每个卡牌 key 一张（56 期 × 14 张，加 278 张大隐藏）。画面是立绘加 `RHODES ISLAND` 与 `PASS ARCH… |
 | [`public/_v024/minigames/pass/media/card-hd`](11-assets.md#g-6e2bb24659) | 1062 | 513,769,296 | 「AI 超分」画质用的放大立绘，和 `card-art/` 里的文件同名，每张 1400×2800，由 `design/card3d-all/make-hd.py` 生成。只有选了这一档，点开卡片时才由 `card-l… |
 | [`public/_v024/minigames/pass/media/cards`](11-assets.md#g-ed7c37d9c0) | 407 | 15,797,832 | 按干员（不分阶段）存放的原始低清卡面，407 张 JPEG、命名 `{干员id}.jpg`，与 `data/catalog.json` 的 407 个干员一一对应：400 张是 187×375 的源站通行证小图（带 `… |
-| [`public/_v024/minigames/pass/media/play`](11-assets.md#g-c4f7722a4b) | 4 | 588,958 | 两个新玩法的人物半身图，透明底、高 960：同名的两张用在首页入口和外壳样例页，`-slide` 的两张用在首页轮播。由 `design/play/make-posters.py` 生成。 |
+| [`public/_v024/minigames/pass/media/play`](11-assets.md#g-c4f7722a4b) | 3 | 509,172 | 两个新玩法的人物图，透明底、高 960：和玩法同名的两张用在首页入口和外壳样例页，`modes.webp` 是年和斯卡蒂同框，用在首页轮播。由 `design/play/make-posters.py` 生成。 |
 | [`public/_v024/minigames/pass/media/showcase`](11-assets.md#g-a7128e5d40) | 36 | 7,074,380 | 旧版抽卡页横幅用的高清立绘：36 张 WebP，全部是精二（`{干员id}_2.webp`），透明底全身立绘、长边 900px。抽卡页重做后改用 `media/card-faces` 的成品卡面，当前代码里已经没有任何… |
 | [`public/_v024/minigames/pass/media/thumbs`](11-assets.md#g-3b47fcdf48) | 1062 | 61,779,886 | 每个卡牌 key 一张的小图，1062 张 420×840 的 WebP，圆角外和挂绳孔透明，不印钢印号，命名 `{干员id}_{stage}.webp`，由 `tools/make-thumbs.mjs` 用 3D … |
 

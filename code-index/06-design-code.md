@@ -44,7 +44,7 @@
 | [`design/icon/make-face.py`](#f-cf0edae3f3) | 65 | 17 | 做图标用的人像：从德克萨斯的精二立绘裁出头和肩膀，放大 4 倍再抠掉背景，写成 `texas.webp`。只在换人像时手动运行，需要另下两个 ONNX 模型。 |
 | [`design/icon/make-icon.mjs`](#f-2cafe55db3) | 107 | 28 | 图标的唯一定义：德克萨斯的面部特写，浅底加琥珀色斜带，带黑边的大字直接压在人物身上。运行一次就重新生成网页的 `favicon.png`、`face.webp`、三张 PNG 图… |
 | [`design/icon/make-title.py`](#f-228b098c1a) | 45 | 13 | 把入场画面的大标题转成矢量轮廓，写进 `intro-title.js`；需要 fonttools 和思源黑体的可变字体。 |
-| [`design/play/make-posters.py`](#f-bdd6eae0b6) | 22 | 8 | 从 `media/card-hd` 的精一立绘裁出两个玩法的首页入口图和轮播图，存到 `media/play/`。换人或改构图时改 `POSTERS` 再运行。 |
+| [`design/play/make-posters.py`](#f-bdd6eae0b6) | 40 | 16 | 从 `media/card-hd` 的精一立绘裁出两张玩法入口海报，再把两位干员拼成首页轮播用的同框图，存到 `media/play/`。换人或改构图时改 `POSTERS` 和… |
 
 ## 逐文件索引
 
@@ -1998,18 +1998,26 @@
 
 ### `design/play/make-posters.py` <a id="f-bdd6eae0b6"></a>
 
-> 从 `media/card-hd` 的精一立绘裁出两个玩法的首页入口图和轮播图，存到 `media/play/`。换人或改构图时改 `POSTERS` 再运行。
+> 从 `media/card-hd` 的精一立绘裁出两张玩法入口海报，再把两位干员拼成首页轮播用的同框图，存到 `media/play/`。换人或改构图时改 `POSTERS` 和 `PAIR` 再运行。
 
-- 类型 python · 22 行 · 1,055 字节 · blob `fa5a867db8` · 解析：python ast · 索引单元 8
+- 类型 python · 40 行 · 1,629 字节 · blob `1ca30d7f97` · 解析：python ast · 索引单元 16
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-8631a96a2b"></a>L1 | 语句 | `"""从放大过的精一立绘上裁玩法海报用的半身图，存到 media/play/。换人或改构图时改 POSTERS 再运行。"""` | 文件说明：做什么用、换人时改哪里。 |  |
+| <a id="u-316084da5e"></a>L1 | 语句 | `"""从放大过的精一立绘上裁玩法用的人物图，存到 media/play/。换人或改构图时改 POSTERS 和 PAIR 再运行。"""` | 文件说明：做什么用、换人时改哪里。 |  |
 | <a id="u-5ffa212bfd"></a>L2 | import | `from pathlib import Path` | （仅为副作用导入） |  |
-| <a id="u-3522b587ca"></a>L4 | import | `from PIL import Image` | （仅为副作用导入） |  |
+| <a id="u-e10575630f"></a>L4 | import | `from PIL import Image, ImageDraw` | （仅为副作用导入） |  |
 | <a id="u-efac29cfbe"></a>L6 | 赋值 | `MEDIA` | 前端素材目录 `media/`，按脚本位置推算，在哪运行都行。 |  |
-| <a id="u-72bd902149"></a>L10–15 | 赋值 | `POSTERS` | 要裁的四张图：文件名对应干员 id 和裁切框，`-slide` 的两张给轮播用。 |  |
-| <a id="u-e3d3c399f9"></a>L16 | 赋值 | `HEIGHT` | 成品统一高 960 像素。 |  |
-| <a id="u-e492f34db0"></a>L18 | 语句 | `(MEDIA / 'play').mkdir(exist_ok=True)` | 没有 `media/play` 目录时先建好。 |  |
-| <a id="u-7a86efd2bb"></a>L19–22 | 语句 | `for name, (operator, box) in POSTERS.items(): art = Image.open(MEDIA /` | 逐张裁切、等比缩到统一高度并存成 WebP。 |  |
+| <a id="u-5206b724d4"></a>L9–12 | 赋值 | `POSTERS` | 两张入口海报：文件名对应干员 id 和裁切框。 |  |
+| <a id="u-a5591a393a"></a>L14 | 赋值 | `PAIR` | 轮播里同框的两位干员和各自的左右位置，后写的站在前面。 |  |
+| <a id="u-4869d6862c"></a>L15 | 赋值 | `PAIR_SIZE` | 两人同框那张图的裁切范围，按高清立绘的像素算。 |  |
+| <a id="u-3f6e9a152d"></a>L17 | 赋值 | `WIPE` | 年身后的武器会挡住旁边人的脸，按这个多边形擦掉。 |  |
+| <a id="u-bf995efe90"></a>L18 | 赋值 | `HEIGHT` | 成品统一高 960 像素。 |  |
+| <a id="u-996c0c9983"></a>L21–23 | 函数 | `save` | 等比缩到统一高度，存成 `media/play/` 下的 WebP。 | ← [`for name, (operator, box) in POSTERS.items(): save(figure(operator).cr`](#u-6bfc44c3fb) [`save(pair, 'modes')`](#u-07d8218daa) |
+| <a id="u-9050fc0b4d"></a>L26–27 | 函数 | `figure` | 打开一位干员精一的高清立绘。 | ← [`for name, (operator, box) in POSTERS.items(): save(figure(operator).cr`](#u-6bfc44c3fb) [`for operator, left in PAIR: art = figure(operator) if operator == 'cha`](#u-bdb24a9f19) |
+| <a id="u-c253aacaa8"></a>L30 | 语句 | `(MEDIA / 'play').mkdir(exist_ok=True)` | 没有 `media/play` 目录时先建好。 |  |
+| <a id="u-6bfc44c3fb"></a>L31–32 | 语句 | `for name, (operator, box) in POSTERS.items(): save(figure(operator).cr` | 逐张裁出入口海报并保存。 | → [`figure`](#u-9050fc0b4d) [`save`](#u-996c0c9983) |
+| <a id="u-571fd05ae6"></a>L34 | 赋值 | `pair` | 两人同框的空画布。 |  |
+| <a id="u-bdb24a9f19"></a>L35–39 | 语句 | `for operator, left in PAIR: art = figure(operator) if operator == 'cha` | 把两位干员依次贴到画布上，年先擦掉身后的武器。 | → [`figure`](#u-9050fc0b4d) |
+| <a id="u-07d8218daa"></a>L40 | 语句 | `save(pair, 'modes')` | 把两人同框的图存成 `modes.webp`。 | → [`save`](#u-996c0c9983) |
 

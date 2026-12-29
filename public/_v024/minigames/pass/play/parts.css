@@ -6,7 +6,7 @@
   position: relative;
   display: grid;
   grid-template-rows: 1fr auto;
-  min-height: 236px;
+  min-height: 280px;
   overflow: hidden;
   border-radius: 16px;
   background:
@@ -18,18 +18,29 @@
 .pl-poster-copy { position: relative; z-index: 1; align-self: center; padding: 24px 32px; }
 .pl-poster h1 { margin: 10px 0 4px; font: 800 40px/1.15 "Pass Print SC", var(--display); white-space: nowrap; }
 .pl-poster p { font-size: 15px; }
-/* 画框和左边那条斜纹，斜度都是 --lean */
-.pl-poster-cast, .pl-poster-print { --lean: 64px; position: absolute; top: 0; right: 0; bottom: 0; }
-.pl-poster-cast { width: 440px; background: linear-gradient(200deg, rgb(255 255 255 / .7), rgb(255 255 255 / .16)); clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%); }
-.pl-poster-cast img { display: block; width: 300px; height: 100%; margin: 0 auto; object-fit: cover; object-position: 50% 3%; -webkit-user-select: none; user-select: none; pointer-events: none; }
-.pl-poster-print { right: 382px; width: 118px; background: repeating-linear-gradient(135deg, #17181b 0 11px, transparent 11px 22px); clip-path: polygon(var(--lean) 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%); }
-[data-mode="expedition"] .pl-poster-cast { background: linear-gradient(200deg, rgb(255 190 200 / .6), rgb(255 120 140 / .14)); }
+/* 画框贴着右边，宽度跟着人物走，人物高度跟着海报走；::before 是斜切的画框，::after 是左边那条斜纹 */
+.pl-poster-cast { --lean: 72px; --stripe: 54px; --ink: 11px; position: absolute; top: 0; right: 0; bottom: 0; padding-left: 36px; }
+.pl-poster-cast::before, .pl-poster-cast::after { content: ""; position: absolute; top: 0; bottom: 0; }
+.pl-poster-cast::before {
+  inset-inline: 0;
+  background: linear-gradient(200deg, rgb(255 255 255 / .7), rgb(255 255 255 / .16));
+  clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%);
+}
+.pl-poster-cast::after {
+  right: calc(100% - var(--lean));
+  width: calc(var(--lean) + var(--stripe));
+  background: repeating-linear-gradient(135deg, #17181b 0 var(--ink), transparent var(--ink) calc(var(--ink) * 2));
+  clip-path: polygon(var(--lean) 0, 100% 0, var(--stripe) 100%, 0 100%);
+}
+/* 头顶到肩膀正好露出来，肩膀以下被海报的下边挡住 */
+.pl-poster-cast img { position: relative; z-index: 1; display: block; width: auto; height: 124%; -webkit-user-select: none; user-select: none; pointer-events: none; }
+[data-mode="expedition"] .pl-poster-cast::before { background: linear-gradient(200deg, rgb(255 190 200 / .6), rgb(255 120 140 / .14)); }
 .pl-poster-foot { position: relative; z-index: 1; display: flex; align-items: center; min-height: 52px; background: #14171c; color: #fff; }
 .pl-poster-foot > span { display: flex; align-items: baseline; gap: 10px; padding: 0 32px; border-left: 1px solid rgb(255 255 255 / .16); white-space: nowrap; }
 .pl-poster-foot > span:first-child { border-left: 0; }
 .pl-poster-foot small { color: #aab1bb; font-size: 12px; }
 .pl-poster-foot b { font: 700 19px/1 var(--display); font-variant-numeric: tabular-nums; }
-.pl-poster:has(.pl-poster-foot) :is(.pl-poster-cast, .pl-poster-print) { bottom: 52px; }
+.pl-poster:has(.pl-poster-foot) .pl-poster-cast { bottom: 52px; }
 
 /* 黑框小标签，用在海报上 */
 .pl-stamp { display: inline-block; padding: 3px 10px; border: 2px solid #17181b; background: #f3f3ef; color: #17181b; font-size: 12px; font-weight: 700; line-height: 18px; white-space: nowrap; }
@@ -89,8 +100,9 @@
 }
 .pl-row > .pl-icon:last-child { width: 16px; height: 16px; color: var(--faint); }
 .pl-row-no { flex: 0 0 auto; width: 24px; color: var(--faint); font: 800 15px/1 var(--display); font-variant-numeric: tabular-nums; }
+/* 用 media/bust 的半身像，对准脸 */
 .pl-row-art { flex: 0 0 auto; width: 44px; height: 44px; overflow: hidden; border-radius: 10px; background: var(--field-bg); }
-.pl-row-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.pl-row-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; scale: 1.36; transform-origin: 50% 56%; }
 .pl-row-copy { display: grid; flex: 1 1 auto; gap: 2px; min-width: 0; }
 .pl-row-copy > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pl-row-copy b { font-size: 15px; line-height: 1.35; }
@@ -106,7 +118,7 @@
 /* ---------- 骨架：数据还没到时先占住位置 ---------- */
 
 .pl-skel { border-radius: 16px; background: var(--panel); animation: pl-breathe 1.4s ease-in-out infinite alternate; }
-.pl-skel.is-poster { height: 236px; background: color-mix(in srgb, var(--coat) 46%, var(--panel)); }
+.pl-skel.is-poster { height: 280px; background: color-mix(in srgb, var(--coat) 46%, var(--panel)); }
 .pl-skel.is-block { height: 150px; }
 .pl-skel.is-row { height: 60px; }
 @keyframes pl-breathe { to { opacity: .55; } }
@@ -126,14 +138,11 @@
   .pl-poster-copy { padding: 16px 18px; }
   .pl-poster h1 { margin: 8px 0 2px; font-size: 27px; }
   .pl-poster p { font-size: 13px; }
-  .pl-poster-cast, .pl-poster-print { --lean: 36px; }
-  .pl-poster-cast { width: 176px; }
-  .pl-poster-cast img { width: 100%; }
-  .pl-poster-print { right: 145px; width: 54px; background: repeating-linear-gradient(135deg, #17181b 0 6px, transparent 6px 12px); }
+  .pl-poster-cast { --lean: 40px; --stripe: 24px; --ink: 6px; padding-left: 18px; }
   .pl-poster-foot { min-height: 44px; }
   .pl-poster-foot > span { flex: 1 1 auto; justify-content: center; gap: 7px; padding: 0 8px; }
   .pl-poster-foot b { font-size: 16px; }
-  .pl-poster:has(.pl-poster-foot) :is(.pl-poster-cast, .pl-poster-print) { bottom: 44px; }
+  .pl-poster:has(.pl-poster-foot) .pl-poster-cast { bottom: 44px; }
   .pl-panel { padding: 12px 14px 14px; border-radius: 14px; }
   .pl-panel-head { margin-bottom: 6px; }
   .pl-panel-head h2 { font-size: 17px; }

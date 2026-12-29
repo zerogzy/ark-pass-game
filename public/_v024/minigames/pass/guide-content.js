@@ -1,27 +1,32 @@
 // 首页上写死的内容：轮播、系统公告和活动。
+/** 新玩法上线的公告，轮播第一张也打开它。 */
+const MODES_NOTICE = {
+  kind: '更新',
+  title: '两个新玩法：九宫对弈、残响远征',
+  date: '12.30',
+  detail: [
+    '版本 1.33.0，2026-12-30',
+    '首页多了两张海报，点开就能玩。用的都是你抽到的通行证，卡不够时有借用的干员，刚来也能玩。中途离开没关系，回来接着下、接着走。',
+    '九宫对弈：在三乘三的棋盘上轮流落子，每枚棋子四条边各有点数，比旁边对手的大就能翻过来，下满后归自己多的赢。可以挑战守擂的干员，下每天一换的今日对局，也可以上擂台打其他玩家的守阵。',
+    '残响远征：选四位干员组队，一层层往下走。每位干员带来自己的技能牌，路上还能拿新牌和收藏品，路线自己挑，最深处有首领等着。打通后可以挑战更高的深度。',
+    '两个玩法都能赢缘元，也都有榜单。',
+  ].join('\n'),
+};
+
 /**
  * 首页轮播。coat 是底色，art 是右边的人物，dark 为真表示底色深、用白字；
- * action 是点了去哪个页面，没有就弹出 detail。
+ * 点了以后：action 是去哪个页面，notice 是弹出哪条公告，都没有就弹出 detail。
  */
 export const GUIDE_SLIDES = [
   {
     badge: '新玩法',
-    title: '九宫对弈',
-    desc: '用抽到的通行证，争九格棋盘',
-    cta: '去对局',
-    coat: '#58b6c2',
-    art: './media/play/duel-slide.webp?v=20261229-85',
-    action: 'duel',
-  },
-  {
-    badge: '新玩法',
-    title: '残响远征',
-    desc: '挑几位干员，一层层往下闯',
-    cta: '出发',
-    coat: '#86304f',
+    title: '两个新玩法上线',
+    desc: '九宫对弈、残响远征',
+    cta: '看看怎么玩',
+    coat: '#3f4391',
     dark: true,
-    art: './media/play/expedition-slide.webp?v=20261229-85',
-    action: 'expedition',
+    art: './media/play/modes.webp?v=20261229-85',
+    notice: MODES_NOTICE,
   },
   {
     badge: '农庄',
@@ -75,6 +80,7 @@ export const GUIDE_SLIDES = [
 
 /** 系统公告，新的放最前。 */
 export const GUIDE_NOTICES = [
+  MODES_NOTICE,
   {
     kind: '更新',
     title: '卡片画质可以自己选，农庄的作物和动物重画，仓库卡再多也不卡',

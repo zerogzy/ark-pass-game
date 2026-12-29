@@ -1,6 +1,6 @@
 # 图片素材逐条清单
 
-全部 6,390 张图片，每行一个文件。分组说明见 [图片素材（按目录）](11-assets.md)。
+全部 6,389 张图片，每行一个文件。分组说明见 [图片素材（按目录）](11-assets.md)。
 
 [← 返回索引首页](README.md)
 
@@ -5417,14 +5417,13 @@
 | <a id="f-ba98c6946f"></a>`char_502_nblade.jpg` | 187×375 | 33,126 | `ec7e93c4` | R26 R27 R28 R29 R30 |  |
 | <a id="f-589454b230"></a>`char_503_rang.jpg` | 187×375 | 36,617 | `d35d0551` | R26 R27 R28 R29 R30 |  |
 
-## `public/_v024/minigames/pass/media/play`（4）
+## `public/_v024/minigames/pass/media/play`（3）
 
 | 文件 | 尺寸 | 字节 | blob | 引用 | 内容相同的文件 |
 |---|---|---|---|---|---|
-| <a id="f-7bee50f0fc"></a>`duel-slide.webp` | 880×960 | 141,492 | `57eb2479` | R31 |  |
 | <a id="f-f3a2f048b1"></a>`duel.webp` | 800×960 | 117,602 | `cd48307e` | R7 |  |
-| <a id="f-50964fa7c1"></a>`expedition-slide.webp` | 880×960 | 168,022 | `2d691081` | R31 |  |
 | <a id="f-91ce9c0816"></a>`expedition.webp` | 880×960 | 161,842 | `94cd181f` | — |  |
+| <a id="f-741530e765"></a>`modes.webp` | 1088×960 | 229,728 | `33365e79` | R31 |  |
 
 ## `public/_v024/minigames/pass/media/showcase`（36）
 

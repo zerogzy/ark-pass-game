@@ -1,6 +1,6 @@
 # 图片素材（按目录）
 
-共 6,390 张图片，分布在 21 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
+共 6,389 张图片，分布在 21 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
 
 [← 返回索引首页](README.md)
 
@@ -24,7 +24,7 @@
 | [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 1062 | 283,891,927 | jpg×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/card-hd`](#g-6e2bb24659) | 1062 | 513,769,296 | webp×1062 | 0 | 1062 |
 | [`public/_v024/minigames/pass/media/cards`](#g-ed7c37d9c0) | 407 | 15,797,832 | jpg×407 | 407 | 0 |
-| [`public/_v024/minigames/pass/media/play`](#g-c4f7722a4b) | 4 | 588,958 | webp×4 | 3 | 1 |
+| [`public/_v024/minigames/pass/media/play`](#g-c4f7722a4b) | 3 | 509,172 | webp×3 | 2 | 1 |
 | [`public/_v024/minigames/pass/media/showcase`](#g-a7128e5d40) | 36 | 7,074,380 | webp×36 | 0 | 36 |
 | [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 61,779,886 | webp×1062 | 1062 | 0 |
 
@@ -223,13 +223,13 @@
 
 ## `public/_v024/minigames/pass/media/play` <a id="g-c4f7722a4b"></a>
 
-> 两个新玩法的人物半身图，透明底、高 960：同名的两张用在首页入口和外壳样例页，`-slide` 的两张用在首页轮播。由 `design/play/make-posters.py` 生成。
+> 两个新玩法的人物图，透明底、高 960：和玩法同名的两张用在首页入口和外壳样例页，`modes.webp` 是年和斯卡蒂同框，用在首页轮播。由 `design/play/make-posters.py` 生成。
 
-- 数量 4 · 总字节 588,958 · 格式 webp×4
-- 尺寸分布：880x960×3、800x960×1
-- 命名形态（数字记作 #）：`duel-slide.webp`×1、`duel.webp`×1、`expedition-slide.webp`×1、`expedition.webp`×1
-- 首尾文件名：`duel-slide.webp` `duel.webp` `expedition-slide.webp` … `expedition-slide.webp` `expedition.webp`
-- 引用来源：`public/_v024/minigames/pass/guide-content.js :: js:string`（2 张）；`public/_v024/minigames/pass/play/demo.html :: html:img[src]`（1 张）
+- 数量 3 · 总字节 509,172 · 格式 webp×3
+- 尺寸分布：800x960×1、880x960×1、1088x960×1
+- 命名形态（数字记作 #）：`duel.webp`×1、`expedition.webp`×1、`modes.webp`×1
+- 首尾文件名：`duel.webp` `expedition.webp` `modes.webp` … `expedition.webp` `modes.webp`
+- 引用来源：`public/_v024/minigames/pass/play/demo.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/guide-content.js :: js:string`（1 张）
 - 未被引用的文件（1）：`expedition.webp`
 
 ## `public/_v024/minigames/pass/media/showcase` <a id="g-a7128e5d40"></a>

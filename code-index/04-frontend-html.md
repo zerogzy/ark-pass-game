@@ -19,7 +19,7 @@
 | [`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](#f-7398ebf86a) | 5 | 1 | 品牌名、登录标题和印章用的宋体：思源宋体粗体的子集，在 `ui.css` 里叫 `YYZ Serif`。 |
 | [`public/_v024/minigames/pass/index.html`](#f-25dac52eed) | 467 | 195 | 主应用的单页骨架，线上由 nginx 在 `/_v024/minigames/pass/` 以 `Cache-Control: no-store` 提供。它静态声明了全部顶层区域… |
 | [`public/_v024/minigames/pass/manifest.webmanifest`](#f-496277817a) | 13 | 14 | Web App Manifest（PWA 清单），由 `index.html` 的 `<link rel="manifest" href="./manifest.webmanif… |
-| [`public/_v024/minigames/pass/play/demo.html`](#f-850d4d785a) | 99 | 43 | 外壳零件的样例页，给写玩法页面的人看骨架和用法；合并时会删掉，别处不要引用。 |
+| [`public/_v024/minigames/pass/play/demo.html`](#f-850d4d785a) | 98 | 43 | 外壳零件的样例页，给写玩法页面的人看骨架和用法；合并时会删掉，别处不要引用。 |
 | [`public/_v024/minigames/pass/showcase.html`](#f-10efc68906) | 25 | 19 | 公开展示页骨架：打开 `showcase.html?u=<玩家号>` 查看某玩家的展示通行证，链接由 `app.js` 的 `copyShowcaseLink` 生成。引入 `s… |
 | [`public/_v024/minigames/pass/vendor/three.LICENSE.txt`](#f-fceed44257) | 21 | 1 | three.js 的 MIT 许可证，分发库文件时需要保留。 |
 | [`public/_v024/minigames/pass/vendor/three.core.min.js`](#f-35a5a5bf60) | 6 | 1 | three.js 0.180.0 的核心压缩文件，供 `three.module.min.js` 导入，由 `unbox.js` 间接使用。 |
@@ -497,7 +497,7 @@
 
 > 外壳零件的样例页，给写玩法页面的人看骨架和用法；合并时会删掉，别处不要引用。
 
-- 类型 html · 99 行 · 5,175 字节 · blob `20821034b2` · 解析：parse5 · 索引单元 43
+- 类型 html · 98 行 · 5,118 字节 · blob `ca40637336` · 解析：parse5 · 索引单元 43
 - 被引用：[`public/_v024/minigames/pass/play/demo.js`](03-frontend-js.md#f-3f1c97809b)
 - 引用：[`public/_v024/minigames/pass/foley-synth.js`](03-frontend-js.md#f-1dfce29d65)、[`public/_v024/minigames/pass/play/demo.js`](03-frontend-js.md#f-3f1c97809b)、[`public/_v024/minigames/pass/play/host.js`](03-frontend-js.md#f-d538705158)、[`public/_v024/minigames/pass/play/icons.js`](03-frontend-js.md#f-aaf546d4c2)、[`public/_v024/minigames/pass/play/net.js`](03-frontend-js.md#f-b4d7c39c26)、[`public/_v024/minigames/pass/play/parts.css`](05-frontend-css.md#f-9778f930b7)、[`public/_v024/minigames/pass/play/sheet.js`](03-frontend-js.md#f-f0ff7ba4a0)、[`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513)、[`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab)、[`public/_v024/minigames/pass/play/sound.js`](03-frontend-js.md#f-a0cf01c595)、[`public/_v024/minigames/pass/play/theme.js`](03-frontend-js.md#f-b3cab07ddb)、[`public/_v024/minigames/pass/theme.css`](05-frontend-css.md#f-d9d5bc57e5)
 
@@ -528,21 +528,21 @@
 | <a id="u-fe47e1974d"></a>L26 | 结构 | `</head>` |  |
 | <a id="u-5eedc63665"></a>L27 | 结构 | `<body>` |  |
 | <a id="u-396f6d7ffc"></a>L28–38 | 区块 | `header.pl-top` | 顶栏示例：头像和名字回主站、缘元、声音开关。 |
-| <a id="u-de1ec9577a"></a>L40–92 | 区块 | `main#stage.pl-stage.is-fresh` | 内容区示例：海报、两列面板，带入场动画。 |
-| <a id="u-2271325d29"></a>L41–46 | 区块 | ↳ `section.pl-poster` | 海报示例：斜纹、人物、标题和底部三项数据。 |
-| <a id="u-d7bfebdbfb"></a>L49–58 | 区块 | ↳ `section.pl-panel` | 各种按钮的示例面板。 |
-| <a id="u-d8ab9cd3a0"></a>L59–67 | 区块 | ↳ `section.pl-panel` | 弹层、提示条和二级页的示例面板。 |
-| <a id="u-e7e693f671"></a>L68–71 | 区块 | ↳ `section.pl-panel` | 音效试听面板，按钮由 `demo.js` 放进来。 |
-| <a id="u-5f34d754bc"></a>L70 | 区块 | 　↳ `div#sounds.demo-flow` |  |
-| <a id="u-5f15180457"></a>L74–77 | 区块 | ↳ `section.pl-panel` | 列表行示例，内容由 `demo.js` 放进来。 |
-| <a id="u-14d8e8e424"></a>L76 | 区块 | 　↳ `div#rows.pl-rows` |  |
-| <a id="u-a89f0b70cc"></a>L78–87 | 区块 | ↳ `section.pl-panel` | 标签、红点、缘元数量和进度条的示例面板。 |
-| <a id="u-83a20776b3"></a>L88 | 区块 | ↳ `section#empty.pl-panel` | 空状态示例，内容由 `demo.js` 放进来。 |
-| <a id="u-f91fd57d71"></a>L94 | 区块 | `nav.pl-tabs` | 底部导航示例，按钮由 `demo.js` 放进来。 |
-| <a id="u-781e10a923"></a>L96 | 区块 | `noscript` | 浏览器关掉脚本时的提示。 |
-| <a id="u-b6c102d759"></a>L97 | script | `script ./demo.js?v=20261229-85 [type=module]` |  |
-| <a id="u-525f897b42"></a>L98 | 结构 | `</body>` |  |
-| <a id="u-e4538c285d"></a>L99 | 结构 | `</html>` |  |
+| <a id="u-de1ec9577a"></a>L40–91 | 区块 | `main#stage.pl-stage.is-fresh` | 内容区示例：海报、两列面板，带入场动画。 |
+| <a id="u-2271325d29"></a>L41–45 | 区块 | ↳ `section.pl-poster` | 海报示例：斜纹、人物、标题和底部三项数据。 |
+| <a id="u-63dc66fe57"></a>L48–57 | 区块 | ↳ `section.pl-panel` | 各种按钮的示例面板。 |
+| <a id="u-fae745ab5a"></a>L58–66 | 区块 | ↳ `section.pl-panel` | 弹层、提示条和二级页的示例面板。 |
+| <a id="u-51db02d822"></a>L67–70 | 区块 | ↳ `section.pl-panel` | 音效试听面板，按钮由 `demo.js` 放进来。 |
+| <a id="u-15cb5c1fc7"></a>L69 | 区块 | 　↳ `div#sounds.demo-flow` |  |
+| <a id="u-005309182e"></a>L73–76 | 区块 | ↳ `section.pl-panel` | 列表行示例，内容由 `demo.js` 放进来。 |
+| <a id="u-d84e6f1933"></a>L75 | 区块 | 　↳ `div#rows.pl-rows` |  |
+| <a id="u-e7988feb20"></a>L77–86 | 区块 | ↳ `section.pl-panel` | 标签、红点、缘元数量和进度条的示例面板。 |
+| <a id="u-f812436280"></a>L87 | 区块 | ↳ `section#empty.pl-panel` | 空状态示例，内容由 `demo.js` 放进来。 |
+| <a id="u-84d5b5e031"></a>L93 | 区块 | `nav.pl-tabs` | 底部导航示例，按钮由 `demo.js` 放进来。 |
+| <a id="u-aa85fe8f6a"></a>L95 | 区块 | `noscript` | 浏览器关掉脚本时的提示。 |
+| <a id="u-01f054e2c5"></a>L96 | script | `script ./demo.js?v=20261229-85 [type=module]` |  |
+| <a id="u-2aa80cc231"></a>L97 | 结构 | `</body>` |  |
+| <a id="u-a83766cf60"></a>L98 | 结构 | `</html>` |  |
 
 **内联样式**
 

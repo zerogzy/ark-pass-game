@@ -4,7 +4,7 @@
 
 [← 返回索引首页](README.md)
 
-## `public/_v024/minigames/pass`（629 个 class）
+## `public/_v024/minigames/pass`（628 个 class）
 
 - 只在 CSS 中出现、HTML/JS 里没找到同名词的（34）：`dex-source-list` `farm-frame` `farm-open` `is-blue` `is-duel` `is-expedition` `is-gold` `is-issue` `is-pink` `is-ready` `kind-activity` `kind-announce` `kind-update` `mk-bg-down` `mk-kind-earnings` `mk-kind-liq` `mk-kind-macro` `mk-kind-review` `mk-kind-rumor` `mk-kind-split` `mk-side-long` `mk-side-short` `play-frame` `play-open` `r-common` `r-epic` `r-legendary` `r-rare` `s-1` `s-2` `s-3` `s-4` `s-5` `s-6`
 - 在 HTML/JS 中出现但没有任何 CSS 规则的（1）：`me-id`
@@ -48,7 +48,7 @@
 | `chip` | sheets.css:20 sheets.css:21 |  | ui-modals.js:53 intro-shader.js:11 |
 | `chips` | sheets.css:19 |  | ui-modals.js:56 warehouse.js:55 |
 | `codex-showcase` | style.css:685 | index.html:392 |  |
-| `coin-mark` | draw.css:88 frame.css:226 parts.css:84 parts.css:72 shell.css:237 style.css:489 …+1 | index.html:31 index.html:31 index.html:99 index.html:108 index.html:214 index.html:215 …+3 | ui-shared.js:40 |
+| `coin-mark` | draw.css:88 frame.css:226 parts.css:84 parts.css:83 shell.css:237 style.css:489 …+1 | index.html:31 index.html:31 index.html:99 index.html:108 index.html:214 index.html:215 …+3 | ui-shared.js:40 |
 | `collection-back` | style.css:590 style.css:606 style.css:607 style.css:608 style.css:622 ui.css:87 …+1 | index.html:363 index.html:380 |  |
 | `collection-grid` | style.css:326 style.css:480 style.css:684 style.css:848 style.css:851 | index.html:393 |  |
 | `cols` | frame.css:155 frame.css:156 frame.css:157 frame.css:214 frame.css:232 pages.css:6 |  | ui-farm.js:81 ui-friends.js:69 ui-inn.js:95 ui-overview.js:117 ui-process.js:57 ui-ranch.js:79 |
@@ -75,10 +75,10 @@
 | `cv-tools` | card-viewer.css:53 card-viewer.css:54 card-viewer.css:55 card-viewer.css:56 card-viewer.css:57 card-viewer.css:111 …+1 |  | card-viewer.js:166 |
 | `cv-wear` | card-viewer.css:73 card-viewer.css:74 card-viewer.css:75 card-viewer.css:76 card-viewer.css:77 card-viewer.css:128 |  | card-viewer.js:141 |
 | `cv-word` | card-viewer.css:46 card-viewer.css:114 card-viewer.css:119 |  | card-viewer.js:166 |
-| `danger` | shell.css:170 shell.css:171 shell.css:172 style.css:858 style.css:859 | demo.html:55 | market-chart.js:133 sheet.js:108 sheet.js:109 |
+| `danger` | shell.css:170 shell.css:171 shell.css:172 style.css:858 style.css:859 | demo.html:54 | market-chart.js:133 sheet.js:108 sheet.js:109 |
 | `danger-solid` | style.css:860 style.css:861 |  | app.js:1286 |
 | `delete-guest-target` | style.css:862 style.css:870 style.css:871 style.css:872 |  | app.js:1286 |
-| `demo-flow` | demo.html:23 demo.html:24 | demo.html:51 demo.html:61 demo.html:70 demo.html:80 |  |
+| `demo-flow` | demo.html:23 demo.html:24 | demo.html:50 demo.html:60 demo.html:69 demo.html:79 |  |
 | `dex-face` | style.css:828 style.css:829 style.css:830 |  | app.js:960 |
 | `dex-form` | style.css:815 style.css:827 style.css:830 style.css:831 style.css:834 |  | app.js:960 app.js:1694 |
 | `dex-form-meta` | style.css:832 ui.css:354 |  | app.js:960 |
@@ -95,7 +95,7 @@
 | `dish` | pages.css:92 pages.css:94 pages.css:95 pages.css:96 pages.css:97 |  | ui-inn.js:26 ui-inn.js:81 ui-inn.js:96 |
 | `dish-art` | pages.css:93 pages.css:97 |  | ui-inn.js:81 |
 | `dishes` | pages.css:91 pages.css:131 |  | art-assets.js:53 ui-inn.js:96 |
-| `dragging` | style.css:210 style.css:217 |  | guide.js:109 guide.js:142 |
+| `dragging` | style.css:210 style.css:217 |  | guide.js:111 guide.js:144 |
 | `draw-box` | draw.css:53 draw.css:54 draw.css:55 draw.css:63 draw.css:64 draw.css:65 …+1 | index.html:201 |  |
 | `draw-confirm` | draw.css:102 | index.html:443 |  |
 | `draw-confirm-actions` | draw.css:112 draw.css:113 | index.html:454 |  |
@@ -122,8 +122,8 @@
 | `entry-note` | intro.css:179 intro.css:211 |  | intro.js:36 |
 | `entry-theme` | intro.css:58 intro.css:74 intro.css:188 intro.css:217 |  | intro.js:59 intro.js:148 |
 | `error` | style.css:466 |  | app.js:869 app.js:903 app.js:1013 app.js:1283 app.js:1360 app.js:1623 …+17 |
-| `event-badge` | style.css:271 ui.css:229 |  | guide.js:47 guide.js:94 |
-| `event-card` | style.css:258 style.css:270 style.css:281 style.css:282 style.css:389 ui.css:227 |  | guide.js:94 |
+| `event-badge` | style.css:271 ui.css:229 |  | guide.js:49 guide.js:96 |
+| `event-card` | style.css:258 style.css:270 style.css:281 style.css:282 style.css:389 ui.css:227 |  | guide.js:96 |
 | `event-list` | style.css:257 | index.html:188 |  |
 | `event-panel` | ui.css:135 | index.html:183 |  |
 | `expanded-view` | style.css:561 |  | app.js:567 fullscreen.js:15 |
@@ -137,7 +137,7 @@
 | `flow-art` | pages.css:47 pages.css:48 pages.css:119 pages.css:120 |  | ui-process.js:24 |
 | `flow-belt` | pages.css:50 |  | ui-process.js:25 |
 | `flow-end` | pages.css:44 pages.css:45 pages.css:46 |  | ui-process.js:24 |
-| `foil` | frame.css:187 frame.css:188 shell.css:169 shell.css:172 | demo.html:52 | ui-inn.js:76 ui-overview.js:98 pass-shader.js:20 demo.js:47 unbox.js:39 |
+| `foil` | frame.css:187 frame.css:188 shell.css:169 shell.css:172 | demo.html:51 | ui-inn.js:76 ui-overview.js:98 pass-shader.js:20 demo.js:47 unbox.js:39 |
 | `form-error` | intro.css:156 intro.css:157 style.css:49 ui.css:391 |  | app.js:1161 app.js:1286 app.js:1457 app.js:1553 intro.js:36 profile-edit.js:88 …+1 |
 | `friend-add` | pages.css:104 pages.css:105 pages.css:106 |  | ui-friends.js:71 |
 | `fs-enter` | style.css:585 | index.html:118 |  |
@@ -161,19 +161,19 @@
 | `guide-carousel-track` | style.css:211 style.css:217 ui.css:143 | index.html:137 |  |
 | `guide-carousel-viewport` | style.css:203 style.css:210 ui.css:143 | index.html:136 | guide.js:14 |
 | `guide-counter` | home-play.css:93 ui.css:172 | index.html:141 |  |
-| `guide-dot` | home-play.css:90 home-play.css:91 ui.css:170 ui.css:171 |  | guide.js:87 |
+| `guide-dot` | home-play.css:90 home-play.css:91 ui.css:170 ui.css:171 |  | guide.js:89 |
 | `guide-dots` | ui.css:169 | index.html:140 |  |
-| `guide-more-head` | style.css:285 style.css:286 style.css:287 |  | guide.js:37 guide.js:47 |
-| `guide-more-item` | style.css:284 style.css:288 |  | guide.js:37 guide.js:47 |
-| `guide-more-list` | style.css:283 |  | guide.js:33 |
-| `guide-slide` | home-play.css:84 home-play.css:85 home-play.css:86 home-play.css:87 ui.css:145 ui.css:161 …+6 |  | guide.js:62 |
-| `guide-slide-badge` | home-play.css:86 ui.css:160 |  | guide.js:62 |
-| `guide-slide-btn` | home-play.css:87 ui.css:163 ui.css:241 |  | guide.js:62 |
-| `guide-slide-cast` | home-play.css:80 home-play.css:81 home-play.css:82 home-play.css:85 home-play.css:96 home-play.css:97 …+2 |  | guide.js:59 |
-| `guide-slide-copy` | ui.css:159 ui.css:238 |  | guide.js:62 |
-| `guide-slide-print` | ui.css:165 ui.css:166 ui.css:167 ui.css:242 ui.css:243 ui.css:244 |  | guide.js:60 |
-| `guide-slide-stripe` | home-play.css:82 home-play.css:96 home-play.css:99 |  | guide.js:59 |
-| `has-cast` | home-play.css:93 |  | guide.js:79 |
+| `guide-more-head` | style.css:285 style.css:286 style.css:287 |  | guide.js:39 guide.js:49 |
+| `guide-more-item` | style.css:284 style.css:288 |  | guide.js:39 guide.js:49 |
+| `guide-more-list` | style.css:283 |  | guide.js:35 |
+| `guide-slide` | home-play.css:84 home-play.css:85 home-play.css:86 home-play.css:87 ui.css:145 ui.css:161 …+6 |  | guide.js:64 |
+| `guide-slide-badge` | home-play.css:86 ui.css:160 |  | guide.js:64 |
+| `guide-slide-btn` | home-play.css:87 ui.css:163 ui.css:241 |  | guide.js:64 |
+| `guide-slide-cast` | home-play.css:80 home-play.css:81 home-play.css:82 home-play.css:85 home-play.css:96 home-play.css:97 …+2 |  | guide.js:61 |
+| `guide-slide-copy` | ui.css:159 ui.css:238 |  | guide.js:64 |
+| `guide-slide-print` | ui.css:165 ui.css:166 ui.css:167 ui.css:242 ui.css:243 ui.css:244 |  | guide.js:62 |
+| `guide-slide-stripe` | home-play.css:82 home-play.css:96 home-play.css:100 |  | guide.js:61 |
+| `has-cast` | home-play.css:93 |  | guide.js:81 |
 | `hb` | reveal.css:134 reveal.css:145 |  | reveal.js:302 reveal.js:379 |
 | `hb-face` | reveal.css:135 reveal.css:147 reveal.css:148 reveal.css:152 |  | reveal.js:302 reveal.js:309 |
 | `hb-halo` | reveal.css:140 reveal.css:141 reveal.css:142 reveal.css:143 |  | reveal.js:302 |
@@ -238,14 +238,14 @@
 | `in-view` | intro.css:19 intro.css:21 intro.css:216 | index.html:81 | intro.js:59 intro.js:87 |
 | `inventory-list` | style.css:291 ui.css:280 warehouse.css:53 warehouse.css:54 | index.html:374 |  |
 | `is-active` | frame.css:132 frame.css:134 frame.css:253 frame.css:261 shell.css:141 shell.css:265 | index.html:117 | app.js:174 shell.js:88 |
-| `is-bad` | parts.css:64 parts.css:65 shell.css:221 | demo.html:82 |  |
-| `is-block` | parts.css:110 | index.html:38 index.html:39 index.html:38 index.html:39 |  |
+| `is-bad` | parts.css:75 parts.css:76 shell.css:221 | demo.html:81 |  |
+| `is-block` | parts.css:122 | index.html:38 index.html:39 index.html:38 index.html:39 |  |
 | `is-blue` | parts.css:78 |  |  |
 | `is-build` | parts.css:152 parts.css:153 parts.css:154 parts.css:155 |  | ui-shared.js:95 ui-shared.js:98 |
 | `is-busy` | pages.css:23 parts.css:91 | index.html:113 |  |
 | `is-closing` | shell.css:199 shell.css:200 shell.css:244 |  | sheet.js:65 |
-| `is-coat` | parts.css:62 | demo.html:81 | demo.js:43 |
-| `is-dark` | home-play.css:84 home-play.css:85 home-play.css:86 home-play.css:87 home-play.css:89 home-play.css:90 …+1 |  | guide.js:62 guide.js:63 guide.js:78 |
+| `is-coat` | parts.css:73 | demo.html:80 | demo.js:43 |
+| `is-dark` | home-play.css:84 home-play.css:85 home-play.css:86 home-play.css:87 home-play.css:89 home-play.css:90 …+1 |  | guide.js:64 guide.js:65 guide.js:80 |
 | `is-detail` | market.css:407 market.css:444 market.css:445 market.css:446 |  | market.js:478 market.js:616 market.js:623 market.js:909 |
 | `is-done` | pages.css:35 |  | ui-overview.js:91 |
 | `is-duel` | home-play.css:21 home-play.css:53 home-play.css:66 |  |  |
@@ -254,25 +254,25 @@
 | `is-even` | frame.css:157 frame.css:214 |  | ui-friends.js:69 ui-process.js:57 |
 | `is-expedition` | home-play.css:27 home-play.css:51 home-play.css:56 home-play.css:65 home-play.css:67 |  |  |
 | `is-faint` | parts.css:135 |  | ui-ranch.js:15 ui-ranch.js:36 |
-| `is-foil` | parts.css:89 parts.css:90 parts.css:104 | index.html:113 demo.html:86 | ui-inn.js:68 ui-process.js:28 |
+| `is-foil` | parts.css:89 parts.css:90 parts.css:116 | index.html:113 demo.html:85 | ui-inn.js:68 ui-process.js:28 |
 | `is-fresh` | frame.css:148 frame.css:149 frame.css:150 shell.css:114 shell.css:115 shell.css:116 | demo.html:40 | app.js:204 |
 | `is-gold` | parts.css:77 |  |  |
-| `is-good` | parts.css:63 parts.css:65 shell.css:220 | demo.html:82 |  |
+| `is-good` | parts.css:74 parts.css:76 shell.css:220 | demo.html:81 |  |
 | `is-here` | sheets.css:28 |  | ui-modals.js:45 |
 | `is-hot` | frame.css:114 home-play.css:48 home-play.css:68 | index.html:104 | home-play.js:40 |
 | `is-issue` | pages.css:25 parts.css:76 parts.css:147 parts.css:148 parts.css:149 |  |  |
-| `is-loading` | home-play.css:105 |  | play-frame.js:72 play-frame.js:86 |
+| `is-loading` | home-play.css:106 |  | play-frame.js:72 play-frame.js:86 |
 | `is-max` | market.css:211 market.css:219 market.css:222 market.css:223 market.css:468 |  | market.js:628 market.js:792 market.js:891 |
-| `is-me` | parts.css:98 |  | demo.js:71 |
-| `is-on` | parts.css:108 parts.css:109 parts.css:184 parts.css:61 | demo.html:81 | ui-farm.js:68 ui-shared.js:129 |
+| `is-me` | parts.css:110 |  | demo.js:71 |
+| `is-on` | parts.css:108 parts.css:109 parts.css:184 parts.css:72 | demo.html:80 | ui-farm.js:68 ui-shared.js:129 |
 | `is-open` | sheets.css:6 |  | app.js:216 ui-inn.js:67 |
 | `is-out` | frame.css:204 shell.css:222 |  | app.js:51 sheet.js:136 |
 | `is-pack` | parts.css:168 parts.css:169 |  | art-assets.js:32 |
 | `is-pink` | parts.css:79 |  |  |
-| `is-poster` | parts.css:109 parts.css:142 | index.html:37 index.html:37 |  |
+| `is-poster` | parts.css:121 parts.css:151 | index.html:37 index.html:37 |  |
 | `is-raw` | pages.css:121 pages.css:122 pages.css:123 |  | ui-process.js:43 |
 | `is-ready` | pages.css:24 parts.css:74 parts.css:75 parts.css:141 parts.css:142 parts.css:143 …+1 |  |  |
-| `is-row` | parts.css:111 | demo.html:89 |  |
+| `is-row` | parts.css:123 | demo.html:88 |  |
 | `is-short` | pages.css:97 parts.css:192 |  | ui-inn.js:81 ui-shared.js:126 ui-shared.js:127 |
 | `is-wide` | frame.css:156 frame.css:214 pages.css:6 sheets.css:5 sheets.css:40 shell.css:190 …+1 |  | ui-modals.js:13 ui-modals.js:14 ui-overview.js:117 sheet.js:35 |
 | `kind-activity` | style.css:254 |  |  |
@@ -396,12 +396,12 @@
 | `modal-head` | style.css:422 style.css:423 style.css:667 style.css:668 ui.css:6 update.css:4 …+1 | index.html:435 |  |
 | `modal-note` | style.css:425 style.css:669 ui.css:360 ui.css:390 |  | app.js:1161 app.js:1286 app.js:1457 app.js:1535 app.js:1553 guide.js:28 …+5 |
 | `muted` | style.css:201 | index.html:164 index.html:223 index.html:369 index.html:386 | app.js:990 home.js:106 home.js:116 market-chart.js:132 |
-| `notice-date` | style.css:256 style.css:287 ui.css:227 |  | guide.js:37 guide.js:88 |
+| `notice-date` | style.css:256 style.css:287 ui.css:227 |  | guide.js:39 guide.js:90 |
 | `notice-list` | style.css:227 | index.html:180 |  |
 | `notice-panel` | ui.css:134 | index.html:175 |  |
-| `notice-row` | style.css:228 style.css:242 style.css:243 style.css:389 ui.css:225 |  | guide.js:88 |
-| `notice-tag` | style.css:244 style.css:252 style.css:253 style.css:254 |  | guide.js:37 guide.js:88 |
-| `notice-title` | style.css:255 ui.css:226 |  | guide.js:88 |
+| `notice-row` | style.css:228 style.css:242 style.css:243 style.css:389 ui.css:225 |  | guide.js:90 |
+| `notice-tag` | style.css:244 style.css:252 style.css:253 style.css:254 |  | guide.js:39 guide.js:90 |
+| `notice-title` | style.css:255 ui.css:226 |  | guide.js:90 |
 | `odds-note` | style.css:448 ui.css:362 |  | app.js:1535 |
 | `odds-table` | style.css:444 style.css:445 style.css:446 style.css:447 |  | app.js:1535 |
 | `on` | market.css:353 market.css:472 reveal.css:62 reveal.css:73 |  | foley.js:53 foley.js:112 foley.js:115 market.js:526 market.js:528 reveal.js:181 …+3 |
@@ -423,40 +423,39 @@
 | `pick` | parts.css:103 parts.css:104 parts.css:105 parts.css:106 parts.css:107 parts.css:108 …+3 |  | app.js:828 app.js:1702 ui-farm.js:68 ui-ranch.js:51 |
 | `pick-art` | parts.css:111 parts.css:210 |  | ui-farm.js:68 ui-farm.js:69 ui-ranch.js:63 ui-ranch.js:66 |
 | `pick-row` | parts.css:101 parts.css:102 parts.css:208 |  | ui-farm.js:80 ui-ranch.js:78 |
-| `pl-bar` | demo.html:24 parts.css:102 parts.css:103 parts.css:104 | demo.html:85 demo.html:86 |  |
+| `pl-bar` | demo.html:24 parts.css:114 parts.css:115 parts.css:116 | demo.html:84 demo.html:85 |  |
 | `pl-brand` | shell.css:76 shell.css:77 shell.css:78 shell.css:79 shell.css:80 shell.css:81 …+6 | index.html:25 index.html:25 demo.html:29 |  |
 | `pl-coins` | shell.css:84 shell.css:95 shell.css:235 shell.css:236 shell.css:237 | index.html:31 index.html:31 demo.html:35 |  |
-| `pl-cols` | parts.css:45 parts.css:122 parts.css:140 | demo.html:47 |  |
-| `pl-dot` | parts.css:68 | demo.html:82 |  |
-| `pl-empty` | parts.css:116 parts.css:117 parts.css:118 parts.css:119 |  | demo.js:78 |
-| `pl-icon` | parts.css:90 parts.css:117 shell.css:50 shell.css:77 shell.css:78 shell.css:165 …+2 | index.html:26 index.html:26 demo.html:30 | icons.js:23 |
-| `pl-panel` | parts.css:39 parts.css:137 | demo.html:49 demo.html:59 demo.html:68 demo.html:74 demo.html:78 demo.html:88 | demo.js:11 |
-| `pl-panel-head` | parts.css:40 parts.css:41 parts.css:42 parts.css:43 parts.css:138 parts.css:139 | demo.html:50 demo.html:60 demo.html:69 demo.html:75 demo.html:79 | demo.js:13 |
-| `pl-poster` | parts.css:5 parts.css:19 parts.css:20 parts.css:32 parts.css:125 parts.css:127 …+2 | demo.html:41 |  |
-| `pl-poster-cast` | parts.css:22 parts.css:23 parts.css:24 parts.css:26 parts.css:32 parts.css:129 …+3 | demo.html:43 |  |
-| `pl-poster-copy` | parts.css:18 parts.css:126 | demo.html:44 |  |
-| `pl-poster-foot` | parts.css:27 parts.css:28 parts.css:29 parts.css:30 parts.css:31 parts.css:32 …+4 | demo.html:45 |  |
-| `pl-poster-print` | parts.css:22 parts.css:25 parts.css:32 parts.css:129 parts.css:132 parts.css:136 | demo.html:42 |  |
-| `pl-price` | parts.css:71 parts.css:72 | demo.html:83 | demo.js:71 |
-| `pl-row` | parts.css:77 parts.css:90 parts.css:98 |  | demo.js:43 demo.js:71 |
-| `pl-row-art` | parts.css:92 parts.css:93 |  | demo.js:71 |
-| `pl-row-copy` | parts.css:94 parts.css:95 parts.css:96 parts.css:97 |  | demo.js:71 |
-| `pl-row-no` | parts.css:91 |  | demo.js:71 |
-| `pl-rows` | parts.css:76 | demo.html:76 | demo.js:43 |
+| `pl-cols` | parts.css:56 parts.css:134 parts.css:149 | demo.html:46 |  |
+| `pl-dot` | parts.css:79 | demo.html:81 |  |
+| `pl-empty` | parts.css:128 parts.css:129 parts.css:130 parts.css:131 |  | demo.js:78 |
+| `pl-icon` | parts.css:101 parts.css:129 shell.css:50 shell.css:77 shell.css:78 shell.css:165 …+2 | index.html:26 index.html:26 demo.html:30 | icons.js:23 |
+| `pl-panel` | parts.css:50 parts.css:146 | demo.html:48 demo.html:58 demo.html:67 demo.html:73 demo.html:77 demo.html:87 | demo.js:11 |
+| `pl-panel-head` | parts.css:51 parts.css:52 parts.css:53 parts.css:54 parts.css:147 parts.css:148 | demo.html:49 demo.html:59 demo.html:68 demo.html:74 demo.html:78 | demo.js:13 |
+| `pl-poster` | parts.css:5 parts.css:19 parts.css:20 parts.css:43 parts.css:137 parts.css:139 …+2 | demo.html:41 |  |
+| `pl-poster-cast` | parts.css:22 parts.css:23 parts.css:24 parts.css:29 parts.css:36 parts.css:37 …+3 | demo.html:42 |  |
+| `pl-poster-copy` | parts.css:18 parts.css:138 | demo.html:43 |  |
+| `pl-poster-foot` | parts.css:38 parts.css:39 parts.css:40 parts.css:41 parts.css:42 parts.css:43 …+4 | demo.html:44 |  |
+| `pl-price` | parts.css:82 parts.css:83 | demo.html:82 | demo.js:71 |
+| `pl-row` | parts.css:88 parts.css:101 parts.css:110 |  | demo.js:43 demo.js:71 |
+| `pl-row-art` | parts.css:104 parts.css:105 |  | demo.js:71 |
+| `pl-row-copy` | parts.css:106 parts.css:107 parts.css:108 parts.css:109 |  | demo.js:71 |
+| `pl-row-no` | parts.css:102 |  | demo.js:71 |
+| `pl-rows` | parts.css:87 | demo.html:75 | demo.js:43 |
 | `pl-scrim` | shell.css:176 shell.css:199 shell.css:242 |  | sheet.js:34 |
 | `pl-sheet` | shell.css:177 shell.css:190 shell.css:200 shell.css:243 shell.css:244 |  | sheet.js:35 |
 | `pl-sheet-body` | shell.css:196 shell.css:247 shell.css:248 |  | sheet.js:35 sheet.js:42 |
 | `pl-sheet-close` | shell.css:194 shell.css:195 shell.css:246 |  | sheet.js:37 |
 | `pl-sheet-foot` | shell.css:197 shell.css:198 shell.css:249 |  | sheet.js:35 sheet.js:43 |
 | `pl-sheet-head` | shell.css:191 shell.css:192 shell.css:193 shell.css:245 |  | sheet.js:35 sheet.js:53 |
-| `pl-skel` | parts.css:108 parts.css:109 parts.css:110 parts.css:111 parts.css:141 parts.css:142 | index.html:37 index.html:38 index.html:39 index.html:37 index.html:38 index.html:39 …+1 |  |
-| `pl-stack` | parts.css:46 parts.css:140 | demo.html:48 demo.html:73 |  |
+| `pl-skel` | parts.css:120 parts.css:121 parts.css:122 parts.css:123 parts.css:150 parts.css:151 | index.html:37 index.html:38 index.html:39 index.html:37 index.html:38 index.html:39 …+1 |  |
+| `pl-stack` | parts.css:57 parts.css:149 | demo.html:47 demo.html:72 |  |
 | `pl-stage` | shell.css:111 shell.css:112 shell.css:114 shell.css:115 shell.css:116 shell.css:238 …+2 | index.html:36 index.html:36 demo.html:40 |  |
-| `pl-stamp` | parts.css:35 | demo.html:44 |  |
+| `pl-stamp` | parts.css:46 | demo.html:43 |  |
 | `pl-tab` | shell.css:139 shell.css:140 shell.css:141 shell.css:264 shell.css:265 |  | demo.js:82 shell.js:120 |
-| `pl-tabs` | shell.css:121 shell.css:131 shell.css:138 shell.css:240 shell.css:252 shell.css:266 | demo.html:94 | demo.js:80 |
-| `pl-tag` | parts.css:50 parts.css:61 parts.css:62 parts.css:63 parts.css:64 parts.css:65 | demo.html:81 demo.html:82 | demo.js:43 |
-| `pl-text` | parts.css:44 |  | demo.js:13 demo.js:43 demo.js:55 sheet.js:107 |
+| `pl-tabs` | shell.css:121 shell.css:131 shell.css:138 shell.css:240 shell.css:252 shell.css:266 | demo.html:93 | demo.js:80 |
+| `pl-tag` | parts.css:61 parts.css:72 parts.css:73 parts.css:74 parts.css:75 parts.css:76 | demo.html:80 demo.html:81 | demo.js:43 |
+| `pl-text` | parts.css:55 |  | demo.js:13 demo.js:43 demo.js:55 sheet.js:107 |
 | `pl-toast` | shell.css:211 shell.css:220 shell.css:221 shell.css:222 |  | sheet.js:131 |
 | `pl-toasts` | shell.css:210 shell.css:267 |  | sheet.js:16 sheet.js:126 |
 | `pl-top` | shell.css:63 shell.css:227 | index.html:24 index.html:24 demo.html:28 |  |
@@ -466,9 +465,9 @@
 | `play-card-cast` | home-play.css:49 home-play.css:50 home-play.css:51 home-play.css:63 home-play.css:64 home-play.css:65 …+2 |  | home-play.js:19 |
 | `play-card-line` | home-play.css:35 home-play.css:62 |  | home-play.js:19 home-play.js:39 |
 | `play-card-print` | home-play.css:52 home-play.css:53 home-play.css:54 home-play.css:56 home-play.css:66 home-play.css:67 …+1 |  | home-play.js:19 |
-| `play-cover` | home-play.css:109 home-play.css:110 home-play.css:111 home-play.css:112 home-play.css:113 home-play.css:114 …+13 |  | play-frame.js:29 |
-| `play-frame` | home-play.css:104 home-play.css:105 |  |  |
-| `play-open` | home-play.css:105 home-play.css:106 home-play.css:111 |  |  |
+| `play-cover` | home-play.css:110 home-play.css:111 home-play.css:112 home-play.css:113 home-play.css:114 home-play.css:115 …+13 |  | play-frame.js:29 |
+| `play-frame` | home-play.css:105 home-play.css:106 |  |  |
+| `play-open` | home-play.css:106 home-play.css:107 home-play.css:112 |  |  |
 | `player-line` | style.css:342 ui.css:253 | index.html:403 |  |
 | `poster` | parts.css:12 parts.css:45 parts.css:46 parts.css:195 parts.css:197 parts.css:198 |  | ui-friends.js:69 ui-overview.js:117 ui-shared.js:53 |
 | `poster-cast` | parts.css:26 parts.css:29 parts.css:30 parts.css:199 |  | ui-shared.js:53 |
@@ -479,7 +478,7 @@
 | `poster-tag` | parts.css:44 |  | ui-shared.js:53 |
 | `poster-xp` | parts.css:52 |  | ui-shared.js:59 |
 | `price` | pages.css:75 parts.css:83 parts.css:84 parts.css:85 parts.css:107 parts.css:174 |  | ui-farm.js:41 ui-farm.js:48 ui-farm.js:68 ui-inn.js:26 ui-inn.js:49 ui-inn.js:81 …+15 |
-| `primary` | frame.css:185 frame.css:188 shell.css:168 shell.css:172 style.css:65 style.css:71 …+2 | index.html:281 index.html:406 index.html:456 demo.html:53 | app.js:814 app.js:828 app.js:990 app.js:1161 app.js:1457 app.js:1553 …+31 |
+| `primary` | frame.css:185 frame.css:188 shell.css:168 shell.css:172 style.css:65 style.css:71 …+2 | index.html:281 index.html:406 index.html:456 demo.html:52 | app.js:814 app.js:828 app.js:990 app.js:1161 app.js:1457 app.js:1553 …+31 |
 | `prism` | reveal.css:25 reveal.css:48 reveal.css:96 ui.css:223 ui.css:290 ui.css:298 …+3 |  | card-viewer.js:159 pass-glow.js:6 pass-traits.js:15 pass-traits.js:19 |
 | `quality-list` | ui.css:329 ui.css:330 ui.css:341 ui.css:342 ui.css:343 |  | quality.js:50 quality.js:53 |
 | `r-common` | reveal.css:75 reveal.css:76 |  |  |
@@ -566,7 +565,7 @@
 | `showcase-picker-list` | style.css:748 style.css:840 |  | app.js:873 |
 | `showcase-shell` | showcase.css:12 | showcase.html:14 |  |
 | `side` | frame.css:158 frame.css:232 |  | ui-farm.js:81 ui-inn.js:95 ui-ranch.js:79 market.js:268 market.js:269 market.js:270 …+11 |
-| `small` | frame.css:183 shell.css:166 style.css:74 | demo.html:56 demo.html:75 | app.js:849 app.js:990 app.js:1286 card-viewer.js:141 card-viewer.js:166 card-viewer.js:184 …+61 |
+| `small` | frame.css:183 shell.css:166 style.css:74 | demo.html:55 demo.html:74 | app.js:849 app.js:990 app.js:1286 card-viewer.js:141 card-viewer.js:166 card-viewer.js:184 …+61 |
 | `spot-card` | reveal.css:46 reveal.css:48 reveal.css:50 reveal.css:94 reveal.css:96 reveal.css:161 …+3 |  | reveal.js:330 |
 | `spot-face` | reveal.css:162 reveal.css:163 |  | reveal.js:330 |
 | `stack` | frame.css:158 frame.css:232 |  | ui-friends.js:69 ui-process.js:57 warehouse.js:55 warehouse.js:156 |
@@ -912,10 +911,10 @@
 | `--in-ink` | intro.css:5 @`.entry`<br>intro.css:18 @`.theme-dark .entry` | 3 |
 | `--in-paper` | intro.css:4 @`.entry`<br>intro.css:18 @`.theme-dark .entry` | 2 |
 | `--in-rise` | intro.css:227 @`.arriving` | 3 |
-| `--ink` | offline.html:8 @`:root`<br>offline.html:9 @`:root`<br>viewer.css:2 @`:root`<br>viewer.css:2 @`:root`<br>home-play.css:8 @`.play-card`<br>…共 6 处 | 4 |
+| `--ink` | offline.html:8 @`:root`<br>offline.html:9 @`:root`<br>viewer.css:2 @`:root`<br>viewer.css:2 @`:root`<br>home-play.css:8 @`.play-card`<br>…共 8 处 | 7 |
 | `--k` | reveal.css:76 @`.rv-aura.r-common`<br>reveal.css:77 @`.rv-aura.r-rare`<br>reveal.css:78 @`.rv-aura.r-epic`<br>reveal.css:79 @`.rv-aura.r-legendary`<br>reveal.css:80 @`.rv-aura.r-ultimate` | 2 |
 | `--key` | **未定义** | 1 |
-| `--lean` | parts.css:27 @`.poster-print, .poster-cast`<br>parts.css:199 @`.poster-print, .poster-cast`<br>home-play.css:80 @`.guide-slide-cast`<br>home-play.css:82 @`.guide-slide-cast + .guide-sl…`<br>home-play.css:96 @`.guide-slide-cast, .guide-sli…`<br>…共 7 处 | 9 |
+| `--lean` | parts.css:27 @`.poster-print, .poster-cast`<br>parts.css:199 @`.poster-print, .poster-cast`<br>home-play.css:80 @`.guide-slide-cast`<br>home-play.css:82 @`.guide-slide-cast + .guide-sl…`<br>home-play.css:96 @`.guide-slide-cast, .guide-sli…`<br>…共 7 处 | 10 |
 | `--line` | gallery.css:4 @`:root`<br>viewer.css:11 @`:root`<br>viewer.css:11 @`:root`<br>showcase.css:6 @`:root`<br>showcase.css:8 @`:root`<br>…共 7 处 | 73 |
 | `--line-soft` | viewer.css:12 @`:root`<br>viewer.css:12 @`:root`<br>theme.css:50 @`:root, body.theme-dark, [data…`<br>theme.css:80 @`body` | 29 |
 | `--lo` | reveal.css:85 @`.rv-aura::before` | 1 |
@@ -952,6 +951,7 @@
 | `--sheen` | ui.css:304 @`.pass-tile:is(.r-epic, .r-leg…`<br>ui.css:314 @`.pass-tile.r-legendary .art::…`<br>ui.css:315 @`.pass-tile.r-ultimate .art::a…`<br>ui.css:316 @`.pass-tile.prism .art::after` | 1 |
 | `--soft` | offline.html:8 @`:root`<br>offline.html:9 @`:root` | 1 |
 | `--spot` | card-viewer.css:3 @`.cv`<br>card-viewer.css:106 @`.cv` | 6 |
+| `--stripe` | parts.css:22 @`.pl-poster-cast`<br>parts.css:141 @`.pl-poster-cast` | 2 |
 | `--t` | reveal.css:76 @`.rv-aura.r-common`<br>reveal.css:77 @`.rv-aura.r-rare`<br>reveal.css:78 @`.rv-aura.r-epic`<br>reveal.css:79 @`.rv-aura.r-legendary`<br>reveal.css:80 @`.rv-aura.r-ultimate` | 1 |
 | `--tab-h` | frame.css:6 @`:root`<br>frame.css:239 @`:root`<br>frame.css:259 @`:root`<br>ui.css:4 @`:root`<br>ui.css:70 @`:root`<br>…共 6 处 | 4 |
 | `--text` | showcase.css:6 @`:root`<br>showcase.css:8 @`:root`<br>theme.css:51 @`:root, body.theme-dark, [data…`<br>theme.css:81 @`body` | 80 |
@@ -995,7 +995,7 @@
 | `in-from-top` | intro.css:228 | `.arriving .topbar`@intro.css:224 |
 | `in-from-foot` | intro.css:229 | `.arriving .tab-bar`@intro.css:225<br>`.arriving .content > .view`@intro.css:226 |
 | `mk-flash` | market.css:354 | `.mk-flash.on`@market.css:353 |
-| `pl-breathe` | parts.css:112 | `.pl-skel`@parts.css:108 |
+| `pl-breathe` | parts.css:124 | `.pl-skel`@parts.css:120 |
 | `pl-rise` | shell.css:117 | `.pl-stage.is-fresh > *`@shell.css:114<br>`.pl-toast`@shell.css:218 |
 | `pl-fade` | shell.css:201 | `.pl-scrim`@shell.css:176 |
 | `pl-out` | shell.css:202 | `.pl-scrim.is-closing`@shell.css:199 |
@@ -1051,7 +1051,7 @@
 | `pages.css` | `@media (max-width: 760px)` | 1 | 108 |
 | `parts.css` | `@media (max-width: 760px)` | 1 | 194 |
 | `sheets.css` | `@media (max-width: 760px)` | 1 | 38 |
-| `home-play.css` | `@media (max-width: 760px)` | 3 | 58 95 121 |
+| `home-play.css` | `@media (max-width: 760px)` | 3 | 58 95 122 |
 | `home-play.css` | `@media (min-width: 761px) and (max-width: 1000px)` | 1 | 70 |
 | `intro.css` | `@media (min-aspect-ratio: 95/100)` | 1 | 181 |
 | `intro.css` | `@media (max-aspect-ratio: 95/100)` | 1 | 185 |
@@ -1061,8 +1061,8 @@
 | `market.css` | `@media (max-width: 1100px)` | 1 | 357 |
 | `market.css` | `@media (max-width: 760px)` | 1 | 403 |
 | `market.css` | `@media (prefers-reduced-motion: reduce)` | 1 | 471 |
-| `parts.css` | `@media (max-width: 1000px)` | 1 | 121 |
-| `parts.css` | `@media (max-width: 760px)` | 1 | 124 |
+| `parts.css` | `@media (max-width: 1000px)` | 1 | 133 |
+| `parts.css` | `@media (max-width: 760px)` | 1 | 136 |
 | `shell.css` | `@media (max-width: 760px)` | 1 | 226 |
 | `shell.css` | `@media (max-width: 900px)` | 1 | 251 |
 | `shell.css` | `@media (prefers-reduced-motion: reduce)` | 1 | 270 |

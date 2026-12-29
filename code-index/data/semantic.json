@@ -7551,35 +7551,75 @@
    "verified": "author",
    "hash": "655290bc8147"
   },
-  "design/play/make-posters.py#stmt:\"\"\"从放大过的精一立绘上裁玩法海报用的半身图，存到 media/play/。换人或改构图时改 POSTERS 再运行。\"\"\"@1": {
+  "design/play/make-posters.py#stmt:\"\"\"从放大过的精一立绘上裁玩法用的人物图，存到 media/play/。换人或改构图时改 POSTERS 和 PAIR 再运行。\"\"\"@1": {
    "desc": "文件说明：做什么用、换人时改哪里。",
    "verified": "author",
-   "hash": "57a5d5e42c1b"
+   "hash": "a726574bd3ee"
   },
   "design/play/make-posters.py#assign:MEDIA@6": {
    "desc": "前端素材目录 `media/`，按脚本位置推算，在哪运行都行。",
    "verified": "author",
    "hash": "877fb9c6105d"
   },
-  "design/play/make-posters.py#assign:POSTERS@10": {
-   "desc": "要裁的四张图：文件名对应干员 id 和裁切框，`-slide` 的两张给轮播用。",
+  "design/play/make-posters.py#assign:POSTERS@9": {
+   "desc": "两张入口海报：文件名对应干员 id 和裁切框。",
    "verified": "author",
-   "hash": "0ec6ac11ebc3"
+   "hash": "48e3ab666a26"
   },
-  "design/play/make-posters.py#assign:HEIGHT@16": {
+  "design/play/make-posters.py#assign:PAIR@14": {
+   "desc": "轮播里同框的两位干员和各自的左右位置，后写的站在前面。",
+   "verified": "author",
+   "hash": "685b343b41fa"
+  },
+  "design/play/make-posters.py#assign:PAIR_SIZE@15": {
+   "desc": "两人同框那张图的裁切范围，按高清立绘的像素算。",
+   "verified": "author",
+   "hash": "7577b734152a"
+  },
+  "design/play/make-posters.py#assign:WIPE@17": {
+   "desc": "年身后的武器会挡住旁边人的脸，按这个多边形擦掉。",
+   "verified": "author",
+   "hash": "cb76b7b83dc4"
+  },
+  "design/play/make-posters.py#assign:HEIGHT@18": {
    "desc": "成品统一高 960 像素。",
    "verified": "author",
    "hash": "f1d0e2e5f017"
   },
-  "design/play/make-posters.py#stmt:(MEDIA / 'play').mkdir(exist_ok=True)@18": {
+  "design/play/make-posters.py#fn:save@21": {
+   "desc": "等比缩到统一高度，存成 `media/play/` 下的 WebP。",
+   "verified": "author",
+   "hash": "732a6eab147c"
+  },
+  "design/play/make-posters.py#fn:figure@26": {
+   "desc": "打开一位干员精一的高清立绘。",
+   "verified": "author",
+   "hash": "94d7289cf383"
+  },
+  "design/play/make-posters.py#stmt:(MEDIA / 'play').mkdir(exist_ok=True)@30": {
    "desc": "没有 `media/play` 目录时先建好。",
    "verified": "author",
    "hash": "359ce7d4aac5"
   },
-  "design/play/make-posters.py#stmt:for name, (operator, box) in POSTERS.items(): art = Image.open(MEDIA /@19": {
-   "desc": "逐张裁切、等比缩到统一高度并存成 WebP。",
+  "design/play/make-posters.py#stmt:for name, (operator, box) in POSTERS.items(): save(figure(operator).cr@31": {
+   "desc": "逐张裁出入口海报并保存。",
    "verified": "author",
-   "hash": "87b0ca51ead8"
+   "hash": "afb4f9fabb64"
+  },
+  "design/play/make-posters.py#assign:pair@34": {
+   "desc": "两人同框的空画布。",
+   "verified": "author",
+   "hash": "d52f5f5b7368"
+  },
+  "design/play/make-posters.py#stmt:for operator, left in PAIR: art = figure(operator) if operator == 'cha@35": {
+   "desc": "把两位干员依次贴到画布上，年先擦掉身后的武器。",
+   "verified": "author",
+   "hash": "9777ebf83284"
+  },
+  "design/play/make-posters.py#stmt:save(pair, 'modes')@40": {
+   "desc": "把两人同框的图存成 `modes.webp`。",
+   "verified": "author",
+   "hash": "86bc8fc29d08"
   },
   "package-lock.json#file:(整个文件)@1": {
    "desc": "npm 锁文件，`lockfileVersion` 为 3，根条目是 `ark-game-server@0.1.0`（Node `>=20 <24`），锁定两个直接依赖及其传递依赖共 85 个包，全部来自 `registry.npmjs.org`，没有 dev 或 optional 条目。当前解析出的版本是 `fastify` 5.12.10、`better-sqlite3` 11.10.0、`pino` 10.4.0 等；`better-sqlite3` 是唯一带安装脚本的包（原生模块，依赖 `bindings` 和 `prebuild-install`）。`deploy/bootstrap.sh` 的 `npm ci --omit=dev` 按它精确安装。",
@@ -11586,17 +11626,22 @@
    "verified": "author",
    "hash": "3ce4f038c0d9!"
   },
-  "public/_v024/minigames/pass/guide-content.js#const:GUIDE_SLIDES@6": {
-   "desc": "首页轮播的 8 张内容，两个新玩法排最前，还在筹备的排最后。字段为 `badge`、`title`、`desc`、`cta`、底色 `coat`，可选人物图 `art`、深底白字 `dark`，以及 `action`（点了去哪个页面）或 `detail`（弹窗说明）。由 `guide.js` 画出来。",
+  "public/_v024/minigames/pass/guide-content.js#const:MODES_NOTICE@3": {
+   "desc": "1.33.0 两个新玩法上线的公告，排在系统公告最前，轮播第一张的按钮也打开它。",
    "verified": "author",
-   "hash": "2c3ce8453a1a"
+   "hash": "b7ed98ea8f49"
   },
-  "public/_v024/minigames/pass/guide-content.js#const:GUIDE_NOTICES@77": {
+  "public/_v024/minigames/pass/guide-content.js#const:GUIDE_SLIDES@20": {
+   "desc": "首页轮播的 7 张内容，新玩法的一张排最前，还在筹备的排最后。字段为 `badge`、`title`、`desc`、`cta`、底色 `coat`，可选人物图 `art`、深底白字 `dark`；点了以后按 `action`（去哪个页面）、`notice`（弹出哪条公告）、`detail`（弹窗说明）处理。由 `guide.js` 画出来。",
+   "verified": "author",
+   "hash": "54d1ec7ab708"
+  },
+  "public/_v024/minigames/pass/guide-content.js#const:GUIDE_NOTICES@82": {
    "desc": "首页「系统公告」的静态数据，字段 `kind`（公告/更新/活动，决定 `kind-*` 样式类）、`title`、`date`、`detail`，新的放最前。由 `guide.js` 画成列表、单条详情和「更多」弹窗。",
    "verified": "author",
-   "hash": "cb9e56fcdf3b"
+   "hash": "a3f5472cf98a"
   },
-  "public/_v024/minigames/pass/guide-content.js#const:GUIDE_EVENTS@166": {
+  "public/_v024/minigames/pass/guide-content.js#const:GUIDE_EVENTS@172": {
    "desc": "首页「活动」卡片的 3 条静态数据，字段 `badge`、`title`、`period`、`detail` 和可选的 `action`。第一条「每日签到与低保」的 `action` 为 `welfare`，点击打开签到弹窗；冬日签到和幸运轮盘写明入口筹备中，没有后端功能。",
    "verified": "author",
    "hash": "cfbed0ecfa2a"
@@ -11624,99 +11669,104 @@
   "public/_v024/minigames/pass/guide.js#fn:createGuide@10": {
    "desc": "找到首页的节点并绑好拖动、点击和自动翻页，返回 `render` 和 `reset`。换页、弹窗等能力由 `app.js` 传进来。",
    "verified": "author",
-   "hash": "4648b3a9efc5"
+   "hash": "2c98d17869bf"
   },
   "public/_v024/minigames/pass/guide.js#fn:openInfo@26": {
    "desc": "用通用弹窗显示一段说明，转义后保留换行。",
    "verified": "author",
    "hash": "b31589b1facb"
   },
-  "public/_v024/minigames/pass/guide.js#fn:openMore@32": {
+  "public/_v024/minigames/pass/guide.js#fn:openNotice@32": {
+   "desc": "用弹窗显示一条公告的类型、标题和正文。",
+   "verified": "author",
+   "hash": "0b4f1e18934e"
+  },
+  "public/_v024/minigames/pass/guide.js#fn:openMore@34": {
    "desc": "用通用弹窗显示完整的公告或活动列表。",
    "verified": "author",
    "hash": "a8b6f43e2b66"
   },
-  "public/_v024/minigames/pass/guide.js#fn:noticeItem@37": {
+  "public/_v024/minigames/pass/guide.js#fn:noticeItem@39": {
    "desc": "「更多公告」弹窗里一条公告的 HTML。",
    "verified": "author",
    "hash": "8b728d8193dc!"
   },
-  "public/_v024/minigames/pass/guide.js#fn:eventItem@47": {
+  "public/_v024/minigames/pass/guide.js#fn:eventItem@49": {
    "desc": "「更多活动」弹窗里一个活动的 HTML。",
    "verified": "author",
    "hash": "557d370377ad!"
   },
-  "public/_v024/minigames/pass/guide.js#fn:slidePicture@58": {
+  "public/_v024/minigames/pass/guide.js#fn:slidePicture@60": {
    "desc": "轮播一页右边的画面：有人物图就放人物和斜纹，没有就印四道短杠。",
    "verified": "author",
    "hash": "48aa080bd414"
   },
-  "public/_v024/minigames/pass/guide.js#fn:slideHtml@62": {
+  "public/_v024/minigames/pass/guide.js#fn:slideHtml@64": {
    "desc": "轮播一页的 HTML：底色、画面、标签、标题、说明和按钮。",
    "verified": "author",
    "hash": "ec6edcda55e1!"
   },
-  "public/_v024/minigames/pass/guide.js#fn:showSlide@73": {
+  "public/_v024/minigames/pass/guide.js#fn:showSlide@75": {
    "desc": "翻到某一页（首尾相接），更新页码和圆点，并按这页的底色深浅、有没有人物切换轮播的样式类。",
    "verified": "author",
    "hash": "f33f431d0663"
   },
-  "public/_v024/minigames/pass/guide.js#fn:render@84": {
+  "public/_v024/minigames/pass/guide.js#fn:render@86": {
    "desc": "第一次进首页时画出轮播、圆点、公告和活动，之后只恢复当前页，图片不会闪。",
    "verified": "author",
    "hash": "0b4c705bdaad!"
   },
-  "public/_v024/minigames/pass/guide.js#cb:GUIDE_NOTICES.map(fn) callback@88": {
+  "public/_v024/minigames/pass/guide.js#cb:GUIDE_NOTICES.map(fn) callback@90": {
    "desc": "首页公告列表的一行：类型标签、标题和日期，点开看详情。",
    "verified": "author",
    "hash": "105918089c32"
   },
-  "public/_v024/minigames/pass/guide.js#cb:GUIDE_EVENTS.map(fn) callback@94": {
+  "public/_v024/minigames/pass/guide.js#cb:GUIDE_EVENTS.map(fn) callback@96": {
    "desc": "首页一张活动卡：徽标、标题和时间，点开看详情。",
    "verified": "author",
    "hash": "16eb071ac331"
   },
-  "public/_v024/minigames/pass/guide.js#fn:endDrag@105": {
+  "public/_v024/minigames/pass/guide.js#fn:endDrag@107": {
    "desc": "结束拖动：拖过页宽的 14%（至少 42 像素）就翻一页，否则弹回；拖过之后 6.5 秒内不自动翻页。",
    "verified": "author",
    "hash": "67cb912ce423"
   },
-  "public/_v024/minigames/pass/guide.js#cb:refs.viewport.addEventListener('pointerdown') callback@118": {
+  "public/_v024/minigames/pass/guide.js#cb:refs.viewport.addEventListener('pointerdown') callback@120": {
    "desc": "在轮播上按下时记住起点，准备拖动；点在按钮上或不是鼠标左键时不算。",
    "verified": "author",
    "hash": "dba9a18844fb"
   },
-  "public/_v024/minigames/pass/guide.js#cb:window.addEventListener('pointermove') callback@131": {
+  "public/_v024/minigames/pass/guide.js#cb:window.addEventListener('pointermove') callback@133": {
    "desc": "拖动轮播：先分清横竖，竖着滑就放弃，横着超过 6 像素才跟手移动。",
    "verified": "author",
    "hash": "be63cb0b6434"
   },
-  "public/_v024/minigames/pass/guide.js#cb:window.addEventListener('pointerup') callback@148": {
+  "public/_v024/minigames/pass/guide.js#cb:window.addEventListener('pointerup') callback@150": {
    "desc": "手指抬起时按最后位置结算拖动。",
    "verified": "author",
    "hash": "10701d61c7e6"
   },
-  "public/_v024/minigames/pass/guide.js#cb:refs.track.addEventListener('click') callback@156": {
-   "desc": "点轮播按钮：有 `action` 就换到那个页面，没有就弹出说明。",
+  "public/_v024/minigames/pass/guide.js#cb:refs.track.addEventListener('click') callback@158": {
+   "desc": "点轮播按钮：有 `action` 就换到那个页面，有 `notice` 就弹出那条公告，都没有就弹出说明。",
    "verified": "author",
-   "hash": "9315fbc99af6"
+   "hash": "7cf4146ff963"
   },
-  "public/_v024/minigames/pass/guide.js#cb:refs.notices.addEventListener('click') callback@162": {
+  "public/_v024/minigames/pass/guide.js#cb:refs.notices.addEventListener('click') callback@165": {
    "desc": "点一条公告弹出详情。",
    "verified": "author",
-   "hash": "e0b0db1ff727"
+   "hash": "1272bdaeface"
   },
-  "public/_v024/minigames/pass/guide.js#cb:refs.events.addEventListener('click') callback@166": {
+  "public/_v024/minigames/pass/guide.js#cb:refs.events.addEventListener('click') callback@169": {
    "desc": "点一个活动：签到的打开签到弹窗，其他的弹出时间和说明。",
    "verified": "author",
    "hash": "d102651191eb"
   },
-  "public/_v024/minigames/pass/guide.js#cb:window.setInterval(fn) callback@174": {
+  "public/_v024/minigames/pass/guide.js#cb:window.setInterval(fn) callback@177": {
    "desc": "自动翻到下一页；不在首页、正在拖动、刚拖过或弹窗开着时跳过。",
    "verified": "author",
    "hash": "0141763771c3"
   },
-  "public/_v024/minigames/pass/guide.js#fn:reset@183": {
+  "public/_v024/minigames/pass/guide.js#fn:reset@186": {
    "desc": "重新登录后从第一张开始。",
    "verified": "author",
    "hash": "30918575aa19!"
@@ -11744,27 +11794,27 @@
   "public/_v024/minigames/pass/home-play.css#section:轮播里带人物的@78": {
    "desc": "轮播右侧斜切画框里的人物 `.guide-slide-cast` 和旁边的斜纹。",
    "verified": "author",
-   "hash": "10f87a360688"
+   "hash": "788b6b74fa9a"
   },
   "public/_v024/minigames/pass/home-play.css#section:深底的一张用白字，页码和圆点跟着换@83": {
    "desc": "底色深的轮播页 `.is-dark` 改用白字、白按钮，页码和圆点一起变。",
    "verified": "author",
-   "hash": "3412b75ce191"
+   "hash": "292645beee2f"
   },
   "public/_v024/minigames/pass/home-play.css#section:页码压在人物身上看不清，换成黑底小块@92": {
-   "desc": "带人物的页面上页码垫黑底，以及手机上人物和斜纹的尺寸。",
+   "desc": "带人物的页面上页码垫黑底，以及手机上人物的尺寸；手机上不放斜纹。",
    "verified": "author",
-   "hash": "fd48600d02b4"
+   "hash": "d49954cf9800"
   },
-  "public/_v024/minigames/pass/home-play.css#section:盖在主页上的新玩法，农庄的在 ui.css@102": {
+  "public/_v024/minigames/pass/home-play.css#section:盖在主页上的新玩法，农庄的在 ui.css@103": {
    "desc": "新玩法 iframe `.play-frame` 盖满主页，载好并打开后才显示，这时主页隐藏。",
    "verified": "author",
    "hash": "b9bb250f38e2"
   },
-  "public/_v024/minigames/pass/home-play.css#section:外框，尺寸和 play/shell.css、parts.css 的顶栏、骨架一样，换过去时不跳@108": {
+  "public/_v024/minigames/pass/home-play.css#section:外框，尺寸和 play/shell.css、parts.css 的顶栏、骨架一样，换过去时不跳@109": {
    "desc": "网页没载好时先显示的外框 `.play-cover`：顶栏和三块骨架，尺寸和玩法页一致，含手机适配。",
    "verified": "author",
-   "hash": "76012a8c1d22"
+   "hash": "9268d5d9b98b"
   },
   "public/_v024/minigames/pass/home-play.js#const:CARDS@2": {
    "desc": "两张海报的名字、默认的一句话和印花。",
@@ -14589,49 +14639,49 @@
   "public/_v024/minigames/pass/play/demo.html#block:main#stage.pl-stage.is-fresh@40": {
    "desc": "内容区示例：海报、两列面板，带入场动画。",
    "verified": "author",
-   "hash": "e30774021f9a"
+   "hash": "fe271f3ad0ef"
   },
   "public/_v024/minigames/pass/play/demo.html#block:section.pl-poster@41": {
    "desc": "海报示例：斜纹、人物、标题和底部三项数据。",
    "verified": "author",
-   "hash": "6a0fc7746276"
+   "hash": "daf0db5e813c"
   },
-  "public/_v024/minigames/pass/play/demo.html#block:section.pl-panel@49": {
+  "public/_v024/minigames/pass/play/demo.html#block:section.pl-panel@48": {
    "desc": "各种按钮的示例面板。",
    "verified": "author",
    "hash": "612aee20b359"
   },
-  "public/_v024/minigames/pass/play/demo.html#block:section.pl-panel@59": {
+  "public/_v024/minigames/pass/play/demo.html#block:section.pl-panel@58": {
    "desc": "弹层、提示条和二级页的示例面板。",
    "verified": "author",
    "hash": "a461359584f7"
   },
-  "public/_v024/minigames/pass/play/demo.html#block:section.pl-panel@68": {
+  "public/_v024/minigames/pass/play/demo.html#block:section.pl-panel@67": {
    "desc": "音效试听面板，按钮由 `demo.js` 放进来。",
    "verified": "author",
    "hash": "7681a9c5544b"
   },
-  "public/_v024/minigames/pass/play/demo.html#block:section.pl-panel@74": {
+  "public/_v024/minigames/pass/play/demo.html#block:section.pl-panel@73": {
    "desc": "列表行示例，内容由 `demo.js` 放进来。",
    "verified": "author",
    "hash": "d00aa5274518"
   },
-  "public/_v024/minigames/pass/play/demo.html#block:section.pl-panel@78": {
+  "public/_v024/minigames/pass/play/demo.html#block:section.pl-panel@77": {
    "desc": "标签、红点、缘元数量和进度条的示例面板。",
    "verified": "author",
    "hash": "248ee75b0c94"
   },
-  "public/_v024/minigames/pass/play/demo.html#block:section#empty.pl-panel@88": {
+  "public/_v024/minigames/pass/play/demo.html#block:section#empty.pl-panel@87": {
    "desc": "空状态示例，内容由 `demo.js` 放进来。",
    "verified": "author",
    "hash": "a3ff2e0656c8"
   },
-  "public/_v024/minigames/pass/play/demo.html#block:nav.pl-tabs@94": {
+  "public/_v024/minigames/pass/play/demo.html#block:nav.pl-tabs@93": {
    "desc": "底部导航示例，按钮由 `demo.js` 放进来。",
    "verified": "author",
    "hash": "8ca9245a1f73"
   },
-  "public/_v024/minigames/pass/play/demo.html#block:noscript@96": {
+  "public/_v024/minigames/pass/play/demo.html#block:noscript@95": {
    "desc": "浏览器关掉脚本时的提示。",
    "verified": "author",
    "hash": "330b7949c858"
@@ -14714,12 +14764,12 @@
   "public/_v024/minigames/pass/play/demo.js#stmt:$('#rows').innerHTML =@70": {
    "desc": "放入三行擂台示例，含很长的昵称和自己那一行。",
    "verified": "author",
-   "hash": "ed3bd120b92d"
+   "hash": "cf3b526df13a"
   },
   "public/_v024/minigames/pass/play/demo.js#cb:[['PASS-1F0A', 'char_010_chen', 1180], ['很长很长很长很长的昵称<b>', '…(fn) callback@71": {
    "desc": "一行擂台示例的 HTML，昵称经 `esc` 转义。",
    "verified": "author",
-   "hash": "2209fa41e106"
+   "hash": "4de7d1ebb106"
   },
   "public/_v024/minigames/pass/play/demo.js#stmt:$('#empty').innerHTML =@78": {
    "desc": "放入「还没有牌组」的空状态。",
@@ -14939,57 +14989,67 @@
   "public/_v024/minigames/pass/play/parts.css#section:海报：镭射彩底、黑框小标签、大标题，右边斜切的画框放人物@3": {
    "desc": "海报 `.pl-poster` 的镭射底、标题和说明文字。",
    "verified": "author",
-   "hash": "962173913d18"
+   "hash": "ff0dbcc3ef2f"
   },
-  "public/_v024/minigames/pass/play/parts.css#section:画框和左边那条斜纹，斜度都是 --lean@21": {
-   "desc": "海报右边斜切的人物画框、旁边的斜纹和底部数据条。",
+  "public/_v024/minigames/pass/play/parts.css#section:画框贴着右边，宽度跟着人物走，人物高度跟着海报走；::before 是斜切的画框，::after 是左边那条斜纹@21": {
+   "desc": "海报右侧的画框 `.pl-poster-cast`：贴着右边，宽度由人物图决定；两个伪元素画斜切底和斜纹。",
    "verified": "author",
-   "hash": "465cee5c651d"
+   "hash": "a1b6a56b43ff"
   },
-  "public/_v024/minigames/pass/play/parts.css#section:黑框小标签，用在海报上@34": {
+  "public/_v024/minigames/pass/play/parts.css#section:头顶到肩膀正好露出来，肩膀以下被海报的下边挡住@35": {
+   "desc": "海报里人物图的高度跟着海报走，肩膀以下被挡住；另有远征的画框配色和底部数据条。",
+   "verified": "author",
+   "hash": "6c19bfeb40e1"
+  },
+  "public/_v024/minigames/pass/play/parts.css#section:黑框小标签，用在海报上@45": {
    "desc": "海报上的黑框小标签 `.pl-stamp`。",
    "verified": "author",
    "hash": "48029ce89498"
   },
-  "public/_v024/minigames/pass/play/parts.css#section:面板@37": {
+  "public/_v024/minigames/pass/play/parts.css#section:面板@48": {
    "desc": "面板 `.pl-panel`、标题行、灰色说明文字，以及两列 `.pl-cols` 和竖排 `.pl-stack`。",
    "verified": "author",
    "hash": "05b0dd7f10dc"
   },
-  "public/_v024/minigames/pass/play/parts.css#section:标签@48": {
+  "public/_v024/minigames/pass/play/parts.css#section:标签@59": {
    "desc": "切角小标签 `.pl-tag`，分已选、玩法底色、好、坏几种。",
    "verified": "author",
    "hash": "fae38246111a"
   },
-  "public/_v024/minigames/pass/play/parts.css#section:有事可做的小红点@67": {
+  "public/_v024/minigames/pass/play/parts.css#section:有事可做的小红点@78": {
    "desc": "小红点 `.pl-dot`。",
    "verified": "author",
    "hash": "e39ff156c16c"
   },
-  "public/_v024/minigames/pass/play/parts.css#section:缘元数量@70": {
+  "public/_v024/minigames/pass/play/parts.css#section:缘元数量@81": {
    "desc": "带钱币的缘元数量 `.pl-price`。",
    "verified": "author",
    "hash": "bd4f7be2dae7"
   },
-  "public/_v024/minigames/pass/play/parts.css#section:列表行@74": {
-   "desc": "列表 `.pl-rows` 和一行 `.pl-row`：序号、头像、两行字，名字太长时省略，`.is-me` 标出自己。",
+  "public/_v024/minigames/pass/play/parts.css#section:列表行@85": {
+   "desc": "列表 `.pl-rows` 和一行 `.pl-row` 的排版、行尾箭头和序号。",
    "verified": "author",
-   "hash": "4424b4cc2acb"
+   "hash": "530540312fd1"
   },
-  "public/_v024/minigames/pass/play/parts.css#section:进度条：--done 是 0–1@100": {
+  "public/_v024/minigames/pass/play/parts.css#section:用 media/bust 的半身像，对准脸@103": {
+   "desc": "列表小头像 `.pl-row-art` 放大对准脸；还有两行字的省略和标出自己的 `.is-me`。",
+   "verified": "author",
+   "hash": "253f372df5fb"
+  },
+  "public/_v024/minigames/pass/play/parts.css#section:进度条：--done 是 0–1@112": {
    "desc": "进度条 `.pl-bar`，按 `--done` 移动，`.is-foil` 是镭射色。",
    "verified": "author",
    "hash": "4cb4f0b50239"
   },
-  "public/_v024/minigames/pass/play/parts.css#section:骨架：数据还没到时先占住位置@106": {
+  "public/_v024/minigames/pass/play/parts.css#section:骨架：数据还没到时先占住位置@118": {
    "desc": "占位骨架 `.pl-skel` 的三种高度和呼吸动画。",
    "verified": "author",
-   "hash": "87f1a458333a"
+   "hash": "832d737bc916"
   },
-  "public/_v024/minigames/pass/play/parts.css#section:空状态@114": {
+  "public/_v024/minigames/pass/play/parts.css#section:空状态@126": {
    "desc": "空状态 `.pl-empty`，以及全部零件在 1000px 和 760px 以下的适配。",
    "verified": "author",
-   "hash": "036b33b122d7"
+   "hash": "7e2621f5b727"
   },
   "public/_v024/minigames/pass/play/sheet.js#fn:esc@5": {
    "desc": "转义 HTML 特殊字符，拼昵称等文字时用。",
@@ -20152,9 +20212,9 @@
    "hash": "e4e128853371"
   },
   "public/_v024/minigames/pass/media/play/#assets": {
-   "desc": "两个新玩法的人物半身图，透明底、高 960：同名的两张用在首页入口和外壳样例页，`-slide` 的两张用在首页轮播。由 `design/play/make-posters.py` 生成。",
+   "desc": "两个新玩法的人物图，透明底、高 960：和玩法同名的两张用在首页入口和外壳样例页，`modes.webp` 是年和斯卡蒂同框，用在首页轮播。由 `design/play/make-posters.py` 生成。",
    "verified": "author",
-   "hash": "00f974cbad26"
+   "hash": "3094fa95e8a0"
   },
   "public/_v024/minigames/pass/media/showcase/#assets": {
    "desc": "旧版抽卡页横幅用的高清立绘：36 张 WebP，全部是精二（`{干员id}_2.webp`），透明底全身立绘、长边 900px。抽卡页重做后改用 `media/card-faces` 的成品卡面，当前代码里已经没有任何地方引用这个目录，文件保留未删。",
@@ -20725,9 +20785,9 @@
    "hash": "88b139698b35"
   },
   "design/play/make-posters.py": {
-   "summary": "从 `media/card-hd` 的精一立绘裁出两个玩法的首页入口图和轮播图，存到 `media/play/`。换人或改构图时改 `POSTERS` 再运行。",
+   "summary": "从 `media/card-hd` 的精一立绘裁出两张玩法入口海报，再把两位干员拼成首页轮播用的同框图，存到 `media/play/`。换人或改构图时改 `POSTERS` 和 `PAIR` 再运行。",
    "verified": "author",
-   "hash": "2ae2740b4f5f"
+   "hash": "e37379769a65"
   },
   "package-lock.json": {
    "summary": "npm 自动生成的依赖锁文件（`lockfileVersion` 3，1080 行），把 `package.json` 的两个直接依赖连同全部传递依赖锁定到确定版本和完整性哈希，共 85 个包条目，全部来自 `registry.npmjs.org`。`deploy/bootstrap.sh` 的 `npm ci --omit=dev` 和 README 开发流程里的 `npm ci` 都严格按它安装；不应手工编辑，改依赖后由 npm 重新生成。",
@@ -20972,17 +21032,17 @@
   "public/_v024/minigames/pass/guide-content.js": {
    "summary": "首页的固定内容：轮播 `GUIDE_SLIDES`、系统公告 `GUIDE_NOTICES` 和活动 `GUIDE_EVENTS`，只有文字和点开后的动作；由 `guide.js` 渲染。发新版时在这里加公告。",
    "verified": "author",
-   "hash": "e3821eb6307c"
+   "hash": "40c7c638d8cc"
   },
   "public/_v024/minigames/pass/guide.js": {
    "summary": "首页的轮播、系统公告和活动（ES module），导出 `createGuide`。内容取自 `guide-content.js`，这里负责画出来、自动翻页、拖动翻页和点开详情。",
    "verified": "author",
-   "hash": "a399ba157ac8"
+   "hash": "ed12842a34ab"
   },
   "public/_v024/minigames/pass/home-play.css": {
    "summary": "首页「玩法」区两张海报的样式、轮播里带人物那几页的样式，以及打开新玩法时先显示的外框和 iframe 的样式。",
    "verified": "author",
-   "hash": "658146b86406"
+   "hash": "f5332eb66b2b"
   },
   "public/_v024/minigames/pass/home-play.js": {
    "summary": "首页「玩法」区（ES module）：画出九宫对弈和残响远征两张海报，并从 `play_summary` 接口取一行状态和红点。由 `home.js` 创建。",
@@ -21137,12 +21197,12 @@
   "public/_v024/minigames/pass/play/demo.html": {
    "summary": "外壳零件的样例页，给写玩法页面的人看骨架和用法；合并时会删掉，别处不要引用。",
    "verified": "author",
-   "hash": "b0a324c5abbb"
+   "hash": "371bb56fd3ab"
   },
   "public/_v024/minigames/pass/play/demo.js": {
    "summary": "样例页 `demo.html` 的脚本，演示外壳各项功能怎么调用；合并时和页面一起删掉。",
    "verified": "author",
-   "hash": "a1a05cff961e"
+   "hash": "a5e1b804c9e8"
   },
   "public/_v024/minigames/pass/play/host.js": {
    "summary": "两个新玩法和主站的对接（ES module）：显示和隐藏、按级返回、刘海边距。平时嵌在主站里，由 `play-frame.js` 挂的 `arkPlayHost` 对接；单独打开网址时改用浏览器自己的返回。",
@@ -21162,7 +21222,7 @@
   "public/_v024/minigames/pass/play/parts.css": {
    "summary": "两个新玩法共用的零件样式，类名都以 `pl-` 开头：海报、面板、标签、列表行、进度条、骨架和空状态。",
    "verified": "author",
-   "hash": "39332b27cd0f"
+   "hash": "a7c91b653b5e"
   },
   "public/_v024/minigames/pass/play/sheet.js": {
    "summary": "两个新玩法共用的弹层、确认框和提示条（ES module），导出 `openSheet`、`closeSheets`、`ask`、`toast`、`esc`。手机上从底下升起，电脑上居中。",
@@ -21431,21 +21491,6 @@
   }
  },
  "removed": {
-  "public/_v024/minigames/pass/app.js#cb:refs.noticeList.addEventListener('click') callback@1916": {
-   "desc": "`#noticeList` 的点击委托：按 `data-notice-index` 取 `GUIDE_NOTICES` 中的公告，调用 `openGuideInfo` 弹出标题为「`kind` · `title`」、正文为 `notice.detail` 的详情。",
-   "verified": "ok",
-   "hash": "c0e27b8fd011"
-  },
-  "public/_v024/minigames/pass/app.js#cb:refs.guideTrack.addEventListener('click') callback@1908": {
-   "desc": "`#guideTrack` 的点击委托：点中带 `data-slide-index` 的轮播按钮后取 `GUIDE_SLIDES[index]`；`slide.action` 有值时 `setView(slide.action)` 跳到对应视图，否则 `openGuideInfo(slide.title, slide.detail || slide.desc)` 弹出说明模态框。",
-   "verified": "author",
-   "hash": "c26c909354ef"
-  },
-  "public/_v024/minigames/pass/app.js#cb:window.addEventListener('blur') callback@1905": {
-   "desc": "`window` 的 `blur` 回调：窗口失焦时若有进行中的轮播拖拽，就 `endGuideDrag(true)` 取消，避免拖拽状态卡住。",
-   "verified": "ok",
-   "hash": "78ea8803b3bb"
-  },
   "public/_v024/minigames/pass/app.js#cb:window.addEventListener('pointercancel') callback@1902": {
    "desc": "`window` 的 `pointercancel` 回调：指针与当前 `guideDrag` 匹配时调用 `endGuideDrag(true, event)` 取消拖拽并让轮播回到当前页。",
    "verified": "ok",
@@ -22981,6 +23026,11 @@
    "verified": "author",
    "hash": "6dbac357967b"
   },
+  "public/_v024/minigames/pass/play/parts.css#section:画框和左边那条斜纹，斜度都是 --lean@21": {
+   "desc": "海报右边斜切的人物画框、旁边的斜纹和底部数据条。",
+   "verified": "author",
+   "hash": "465cee5c651d"
+  },
   "test/code-style.test.mjs#stmt:test('检查器：400 行通过，401 行不通过')@21": {
    "desc": "排版正常的 400 行文件没有问题，401 行报超出 1 行。",
    "verified": "author",
@@ -23050,6 +23100,11 @@
    "desc": "管嵌在主页里的农庄：创建常驻的 iframe、显示和收起、挂 `window.arkFarmHost` 给农庄调用。返回 `load`、`drop`、`open`、`back` 四个方法。",
    "verified": "author",
    "hash": "7540fcb10b5a"
+  },
+  "design/play/make-posters.py#stmt:for name, (operator, box) in POSTERS.items(): art = Image.open(MEDIA /@19": {
+   "desc": "逐张裁切、等比缩到统一高度并存成 WebP。",
+   "verified": "author",
+   "hash": "87b0ca51ead8"
   },
   "tools/code-style.mjs#const:NEAR_LIMIT@19": {
    "desc": "现在或上次提交时超过 360 行的文件，与上次提交比较空行数。",
@@ -23620,6 +23675,11 @@
    "desc": "base.css 的浅色版：颜色变量、页面底色、顶栏、导航、面板、按钮、弹层和进度条。",
    "verified": "author",
    "hash": "bf512f15afb5"
+  },
+  "design/play/make-posters.py#stmt:\"\"\"从放大过的精一立绘上裁玩法海报用的半身图，存到 media/play/。换人或改构图时改 POSTERS 再运行。\"\"\"@1": {
+   "desc": "文件说明：做什么用、换人时改哪里。",
+   "verified": "author",
+   "hash": "57a5d5e42c1b"
   },
   "public/_v024/minigames/pass/farm/assets/art/LICENSE-fluent-emoji.txt#file:(整个文件)@1": {
    "desc": "微软 Fluent Emoji 的 MIT 许可全文，开头写明哪些图改自它：`creatures/` 里的动物和鱼，以及 `ingredients/` 里的玉米、糯米、珍珠、羊毛。",

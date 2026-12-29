@@ -39,8 +39,8 @@
 | [`public/_v024/minigames/pass/foley-synth.js`](#f-1dfce29d65) | 158 | 23 | 音效合成器（ES module）：用 WebAudio 现场合成短音，没有音频文件。导出 `createFoley` 和 `jitter`，开盒音效 `foley.js` 和两个… |
 | [`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8) | 132 | 9 | 开盒音效（ES module）：每个音怎么写在这里，合成和播放用 `foley-synth.js`，导出 `foley`。包括拿起、撕条、弹开、滑出、翻面等动作音和五档星级的揭晓… |
 | [`public/_v024/minigames/pass/fullscreen.js`](#f-6ad2326b61) | 75 | 11 | 全屏按钮：浏览器自带全屏，不行就用沉浸模式。从 `app.js` 拆出来。 |
-| [`public/_v024/minigames/pass/guide-content.js`](#f-68361be4dd) | 186 | 3 | 首页的固定内容：轮播 `GUIDE_SLIDES`、系统公告 `GUIDE_NOTICES` 和活动 `GUIDE_EVENTS`，只有文字和点开后的动作；由 `guide.js… |
-| [`public/_v024/minigames/pass/guide.js`](#f-13bbf6bcfa) | 187 | 30 | 首页的轮播、系统公告和活动（ES module），导出 `createGuide`。内容取自 `guide-content.js`，这里负责画出来、自动翻页、拖动翻页和点开详情。 |
+| [`public/_v024/minigames/pass/guide-content.js`](#f-68361be4dd) | 192 | 4 | 首页的固定内容：轮播 `GUIDE_SLIDES`、系统公告 `GUIDE_NOTICES` 和活动 `GUIDE_EVENTS`，只有文字和点开后的动作；由 `guide.js… |
+| [`public/_v024/minigames/pass/guide.js`](#f-13bbf6bcfa) | 190 | 31 | 首页的轮播、系统公告和活动（ES module），导出 `createGuide`。内容取自 `guide-content.js`，这里负责画出来、自动翻页、拖动翻页和点开详情。 |
 | [`public/_v024/minigames/pass/home-play.js`](#f-e0c1e64a67) | 44 | 4 | 首页「玩法」区（ES module）：画出九宫对弈和残响远征两张海报，并从 `play_summary` 接口取一行状态和红点。由 `home.js` 创建。 |
 | [`public/_v024/minigames/pass/home.js`](#f-bb7b01695a) | 181 | 36 | 首页卡片脚本（ES module），由 `app.js` 导入 `createHomeView` 并注入接口与跳转能力。负责黄历、签到与低保、图鉴进度、行情摘要（每 15 秒刷新… |
 | [`public/_v024/minigames/pass/intro-scene.js`](#f-56d0e63707) | 152 | 21 | 入场画面的 WebGL2 画布：一块铺满的平面，人物位置和各种进度平滑地朝目标过去。导出 `createIntroScene`、上场干员 `CAST` 和取图地址的 `artOf… |
@@ -1454,22 +1454,23 @@
 
 > 首页的固定内容：轮播 `GUIDE_SLIDES`、系统公告 `GUIDE_NOTICES` 和活动 `GUIDE_EVENTS`，只有文字和点开后的动作；由 `guide.js` 渲染。发新版时在这里加公告。
 
-- 类型 js · 186 行 · 11,323 字节 · blob `9c619a8ac0` · 解析：acorn (module) · 索引单元 3
+- 类型 js · 192 行 · 12,148 字节 · blob `0d31c6c064` · 解析：acorn (module) · 索引单元 4
 - 被引用：[`public/_v024/minigames/pass/guide.js`](#f-13bbf6bcfa)
 
-**导出**：[`GUIDE_SLIDES`](#u-7b31654bc9)、[`GUIDE_NOTICES`](#u-136510e2ea)、[`GUIDE_EVENTS`](#u-a8503ef10f)
+**导出**：[`GUIDE_SLIDES`](#u-87f04fcf08)、[`GUIDE_NOTICES`](#u-42965456ef)、[`GUIDE_EVENTS`](#u-6d976491c7)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-7b31654bc9"></a>L6–74 | const | `GUIDE_SLIDES` | 首页轮播的 8 张内容，两个新玩法排最前，还在筹备的排最后。字段为 `badge`、`title`、`desc`、`cta`、底色 `coat`，可选人物图 `art`、深底白字 `dark`，以及 `action`（点了去哪个页面）或 `detail`（弹窗说明）。由 `guide.js` 画出来。 |  |
-| <a id="u-136510e2ea"></a>L77–163 | const | `GUIDE_NOTICES` | 首页「系统公告」的静态数据，字段 `kind`（公告/更新/活动，决定 `kind-*` 样式类）、`title`、`date`、`detail`，新的放最前。由 `guide.js` 画成列表、单条详情和「更多」弹窗。 |  |
-| <a id="u-a8503ef10f"></a>L166–186 | const | `GUIDE_EVENTS` | 首页「活动」卡片的 3 条静态数据，字段 `badge`、`title`、`period`、`detail` 和可选的 `action`。第一条「每日签到与低保」的 `action` 为 `welfare`，点击打开签到弹窗；冬日签到和幸运轮盘写明入口筹备中，没有后端功能。 |  |
+| <a id="u-206eb713f2"></a>L3–14 | const | `MODES_NOTICE` 键：`kind` `title` `date` `detail` | 1.33.0 两个新玩法上线的公告，排在系统公告最前，轮播第一张的按钮也打开它。 |  |
+| <a id="u-87f04fcf08"></a>L20–79 | const | `GUIDE_SLIDES` | 首页轮播的 7 张内容，新玩法的一张排最前，还在筹备的排最后。字段为 `badge`、`title`、`desc`、`cta`、底色 `coat`，可选人物图 `art`、深底白字 `dark`；点了以后按 `action`（去哪个页面）、`notice`（弹出哪条公告）、`detail`（弹窗说明）处理。由 `guide.js` 画出来。 |  |
+| <a id="u-42965456ef"></a>L82–169 | const | `GUIDE_NOTICES` | 首页「系统公告」的静态数据，字段 `kind`（公告/更新/活动，决定 `kind-*` 样式类）、`title`、`date`、`detail`，新的放最前。由 `guide.js` 画成列表、单条详情和「更多」弹窗。 |  |
+| <a id="u-6d976491c7"></a>L172–192 | const | `GUIDE_EVENTS` | 首页「活动」卡片的 3 条静态数据，字段 `badge`、`title`、`period`、`detail` 和可选的 `action`。第一条「每日签到与低保」的 `action` 为 `welfare`，点击打开签到弹窗；冬日签到和幸运轮盘写明入口筹备中，没有后端功能。 |  |
 
 ### `public/_v024/minigames/pass/guide.js` <a id="f-13bbf6bcfa"></a>
 
 > 首页的轮播、系统公告和活动（ES module），导出 `createGuide`。内容取自 `guide-content.js`，这里负责画出来、自动翻页、拖动翻页和点开详情。
 
-- 类型 js · 187 行 · 8,110 字节 · blob `de3f01260b` · 解析：acorn (module) · 索引单元 30
+- 类型 js · 190 行 · 8,217 字节 · blob `fadb7944f8` · 解析：acorn (module) · 索引单元 31
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/home.js`](#f-bb7b01695a)
 - 引用：[`public/_v024/minigames/pass/guide-content.js`](#f-68361be4dd)
 
@@ -1486,32 +1487,33 @@
 | <a id="u-ddf6cb5a9b"></a>L4 | 函数 | `$(selector)` | `document.querySelector` 的简写。 | ← [`createGuide`](#u-19e673560b) |
 | <a id="u-5c6097bdb6"></a>L5 | const | `AUTO_MS` | 轮播自动翻页的间隔，5500 毫秒。 |  |
 | <a id="u-7bcf4c0b65"></a>L6 | const | `NOTICE_KINDS` 键：`更新` `活动` | 公告类型的中文名对应的样式后缀。 |  |
-| <a id="u-e2586a5484"></a>L7 | 函数 | `kindClass(kind)` | 公告类型对应的样式后缀，认不出的当普通公告 `announce`。 | ← [`noticeItem`](#u-b562d59018) [`render`](#u-fa012df6a6) |
-| <a id="u-19e673560b"></a>L10–187 | 函数 | `createGuide({ esc, openModal, closeModal, openView, openWelfare, active })` | 找到首页的节点并绑好拖动、点击和自动翻页，返回 `render` 和 `reset`。换页、弹窗等能力由 `app.js` 传进来。 | → [`$`](#u-ddf6cb5a9b) [`endDrag`](#u-9b38be8cd8) [`openInfo`](#u-e6a4f15d2b) [`openMore`](#u-49a0362c0e) [`showSlide`](#u-f4ada70199)<br>← [`boot`](#u-fd743ea647) |
-| <a id="u-e6a4f15d2b"></a>L26–30 | 函数 | ↳ `openInfo(title, detail)` | 用通用弹窗显示一段说明，转义后保留换行。 | ← [`createGuide`](#u-19e673560b) |
-| <a id="u-49a0362c0e"></a>L32–35 | 函数 | ↳ `openMore(title, rows)` | 用通用弹窗显示完整的公告或活动列表。 | ← [`createGuide`](#u-19e673560b) |
-| <a id="u-b562d59018"></a>L37–45 | 函数 | ↳ `noticeItem(notice)` | 「更多公告」弹窗里一条公告的 HTML。 | → [`kindClass`](#u-e2586a5484) |
-| <a id="u-fa404c02f9"></a>L47–55 | 函数 | ↳ `eventItem(event)` | 「更多活动」弹窗里一个活动的 HTML。 |  |
-| <a id="u-021869db15"></a>L58–60 | 函数 | ↳ `slidePicture({ art })` | 轮播一页右边的画面：有人物图就放人物和斜纹，没有就印四道短杠。 | ← [`slideHtml`](#u-7dfb7659f7) |
-| <a id="u-7dfb7659f7"></a>L62–71 | 函数 | ↳ `slideHtml(slide, index)` | 轮播一页的 HTML：底色、画面、标签、标题、说明和按钮。 | → [`slidePicture`](#u-021869db15) |
-| <a id="u-f4ada70199"></a>L73–81 | 函数 | ↳ `showSlide(index)` | 翻到某一页（首尾相接），更新页码和圆点，并按这页的底色深浅、有没有人物切换轮播的样式类。 | ← [`createGuide`](#u-19e673560b) [`render`](#u-fa012df6a6) [`endDrag`](#u-9b38be8cd8) |
-| <a id="u-2f336bccd3"></a>L80 | 回调 | 　↳ `[...refs.dots.children].forEach(fn) callback(dot, dotIndex)` | （内联小回调） |  |
-| <a id="u-fa012df6a6"></a>L84–102 | 函数 | ↳ `render()` | 第一次进首页时画出轮播、圆点、公告和活动，之后只恢复当前页，图片不会闪。 | → [`kindClass`](#u-e2586a5484) [`showSlide`](#u-f4ada70199) |
-| <a id="u-3dbb38fccb"></a>L88–93 | 回调 | 　↳ `GUIDE_NOTICES.map(fn) callback(notice, index)` | 首页公告列表的一行：类型标签、标题和日期，点开看详情。 |  |
-| <a id="u-74e8361aa8"></a>L94–99 | 回调 | 　↳ `GUIDE_EVENTS.map(fn) callback(event, index)` | 首页一张活动卡：徽标、标题和时间，点开看详情。 |  |
-| <a id="u-9b38be8cd8"></a>L105–116 | 函数 | ↳ `endDrag(cancelled, event)` | 结束拖动：拖过页宽的 14%（至少 42 像素）就翻一页，否则弹回；拖过之后 6.5 秒内不自动翻页。 | → [`showSlide`](#u-f4ada70199)<br>← [`createGuide`](#u-19e673560b) |
-| <a id="u-fa33ee2dfc"></a>L118–130 | 回调 | ↳ `refs.viewport.addEventListener('pointerdown') callback(event)` | 在轮播上按下时记住起点，准备拖动；点在按钮上或不是鼠标左键时不算。 |  |
-| <a id="u-2284cbc405"></a>L131–147 | 回调 | ↳ `window.addEventListener('pointermove') callback(event)` | 拖动轮播：先分清横竖，竖着滑就放弃，横着超过 6 像素才跟手移动。 |  |
-| <a id="u-590263cb36"></a>L148–152 | 回调 | ↳ `window.addEventListener('pointerup') callback(event)` | 手指抬起时按最后位置结算拖动。 |  |
-| <a id="u-d9c8b22457"></a>L153 | 回调 | ↳ `window.addEventListener('pointercancel') callback(event)` | （内联小回调） |  |
-| <a id="u-a59d48d6e0"></a>L154 | 回调 | ↳ `window.addEventListener('blur') callback()` | （内联小回调） |  |
-| <a id="u-7c6cc327e8"></a>L156–161 | 回调 | ↳ `refs.track.addEventListener('click') callback(event)` | 点轮播按钮：有 `action` 就换到那个页面，没有就弹出说明。 |  |
-| <a id="u-f74f978165"></a>L162–165 | 回调 | ↳ `refs.notices.addEventListener('click') callback(event)` | 点一条公告弹出详情。 |  |
-| <a id="u-52d9083c84"></a>L166–170 | 回调 | ↳ `refs.events.addEventListener('click') callback(event)` | 点一个活动：签到的打开签到弹窗，其他的弹出时间和说明。 |  |
-| <a id="u-86a82dc31c"></a>L171 | 回调 | ↳ `$('#noticeMore').addEventListener('click') callback()` | （内联小回调） |  |
-| <a id="u-d4500ab83a"></a>L172 | 回调 | ↳ `$('#eventMore').addEventListener('click') callback()` | （内联小回调） |  |
-| <a id="u-60d4b05c6e"></a>L174–178 | 回调 | ↳ `window.setInterval(fn) callback()` | 自动翻到下一页；不在首页、正在拖动、刚拖过或弹窗开着时跳过。 |  |
-| <a id="u-4690273e76"></a>L183–185 | 函数 | ↳ `reset()` | 重新登录后从第一张开始。 |  |
+| <a id="u-e2586a5484"></a>L7 | 函数 | `kindClass(kind)` | 公告类型对应的样式后缀，认不出的当普通公告 `announce`。 | ← [`noticeItem`](#u-a691eb470a) [`render`](#u-019292538f) |
+| <a id="u-19e673560b"></a>L10–190 | 函数 | `createGuide({ esc, openModal, closeModal, openView, openWelfare, active })` | 找到首页的节点并绑好拖动、点击和自动翻页，返回 `render` 和 `reset`。换页、弹窗等能力由 `app.js` 传进来。 | → [`$`](#u-ddf6cb5a9b) [`endDrag`](#u-bfb9e8368c) [`openNotice`](#u-8c2d2dff56) [`openInfo`](#u-e6a4f15d2b) [`openMore`](#u-c9155187a6) [`showSlide`](#u-f838019276)<br>← [`boot`](#u-fd743ea647) |
+| <a id="u-e6a4f15d2b"></a>L26–30 | 函数 | ↳ `openInfo(title, detail)` | 用通用弹窗显示一段说明，转义后保留换行。 | ← [`createGuide`](#u-19e673560b) [`openNotice`](#u-8c2d2dff56) |
+| <a id="u-8c2d2dff56"></a>L32 | 函数 | ↳ `openNotice(notice)` | 用弹窗显示一条公告的类型、标题和正文。 | → [`openInfo`](#u-e6a4f15d2b)<br>← [`createGuide`](#u-19e673560b) |
+| <a id="u-c9155187a6"></a>L34–37 | 函数 | ↳ `openMore(title, rows)` | 用通用弹窗显示完整的公告或活动列表。 | ← [`createGuide`](#u-19e673560b) |
+| <a id="u-a691eb470a"></a>L39–47 | 函数 | ↳ `noticeItem(notice)` | 「更多公告」弹窗里一条公告的 HTML。 | → [`kindClass`](#u-e2586a5484) |
+| <a id="u-aca930fbd9"></a>L49–57 | 函数 | ↳ `eventItem(event)` | 「更多活动」弹窗里一个活动的 HTML。 |  |
+| <a id="u-b09987b060"></a>L60–62 | 函数 | ↳ `slidePicture({ art })` | 轮播一页右边的画面：有人物图就放人物和斜纹，没有就印四道短杠。 | ← [`slideHtml`](#u-3de0f5a889) |
+| <a id="u-3de0f5a889"></a>L64–73 | 函数 | ↳ `slideHtml(slide, index)` | 轮播一页的 HTML：底色、画面、标签、标题、说明和按钮。 | → [`slidePicture`](#u-b09987b060) |
+| <a id="u-f838019276"></a>L75–83 | 函数 | ↳ `showSlide(index)` | 翻到某一页（首尾相接），更新页码和圆点，并按这页的底色深浅、有没有人物切换轮播的样式类。 | ← [`createGuide`](#u-19e673560b) [`render`](#u-019292538f) [`endDrag`](#u-bfb9e8368c) |
+| <a id="u-0e17c9e1ad"></a>L82 | 回调 | 　↳ `[...refs.dots.children].forEach(fn) callback(dot, dotIndex)` | （内联小回调） |  |
+| <a id="u-019292538f"></a>L86–104 | 函数 | ↳ `render()` | 第一次进首页时画出轮播、圆点、公告和活动，之后只恢复当前页，图片不会闪。 | → [`kindClass`](#u-e2586a5484) [`showSlide`](#u-f838019276) |
+| <a id="u-665bcece94"></a>L90–95 | 回调 | 　↳ `GUIDE_NOTICES.map(fn) callback(notice, index)` | 首页公告列表的一行：类型标签、标题和日期，点开看详情。 |  |
+| <a id="u-66f8173ff5"></a>L96–101 | 回调 | 　↳ `GUIDE_EVENTS.map(fn) callback(event, index)` | 首页一张活动卡：徽标、标题和时间，点开看详情。 |  |
+| <a id="u-bfb9e8368c"></a>L107–118 | 函数 | ↳ `endDrag(cancelled, event)` | 结束拖动：拖过页宽的 14%（至少 42 像素）就翻一页，否则弹回；拖过之后 6.5 秒内不自动翻页。 | → [`showSlide`](#u-f838019276)<br>← [`createGuide`](#u-19e673560b) |
+| <a id="u-d9feb6f0f9"></a>L120–132 | 回调 | ↳ `refs.viewport.addEventListener('pointerdown') callback(event)` | 在轮播上按下时记住起点，准备拖动；点在按钮上或不是鼠标左键时不算。 |  |
+| <a id="u-871e942ffd"></a>L133–149 | 回调 | ↳ `window.addEventListener('pointermove') callback(event)` | 拖动轮播：先分清横竖，竖着滑就放弃，横着超过 6 像素才跟手移动。 |  |
+| <a id="u-c3320df3ce"></a>L150–154 | 回调 | ↳ `window.addEventListener('pointerup') callback(event)` | 手指抬起时按最后位置结算拖动。 |  |
+| <a id="u-6be1979f6b"></a>L155 | 回调 | ↳ `window.addEventListener('pointercancel') callback(event)` | （内联小回调） |  |
+| <a id="u-9f6678d7b6"></a>L156 | 回调 | ↳ `window.addEventListener('blur') callback()` | （内联小回调） |  |
+| <a id="u-526f51334c"></a>L158–164 | 回调 | ↳ `refs.track.addEventListener('click') callback(event)` | 点轮播按钮：有 `action` 就换到那个页面，有 `notice` 就弹出那条公告，都没有就弹出说明。 |  |
+| <a id="u-13a8d0d41b"></a>L165–168 | 回调 | ↳ `refs.notices.addEventListener('click') callback(event)` | 点一条公告弹出详情。 |  |
+| <a id="u-a8d8162417"></a>L169–173 | 回调 | ↳ `refs.events.addEventListener('click') callback(event)` | 点一个活动：签到的打开签到弹窗，其他的弹出时间和说明。 |  |
+| <a id="u-6ec1de50fa"></a>L174 | 回调 | ↳ `$('#noticeMore').addEventListener('click') callback()` | （内联小回调） |  |
+| <a id="u-109439ed4d"></a>L175 | 回调 | ↳ `$('#eventMore').addEventListener('click') callback()` | （内联小回调） |  |
+| <a id="u-59fba68299"></a>L177–181 | 回调 | ↳ `window.setInterval(fn) callback()` | 自动翻到下一页；不在首页、正在拖动、刚拖过或弹窗开着时跳过。 |  |
+| <a id="u-aa66f5bbe5"></a>L186–188 | 函数 | ↳ `reset()` | 重新登录后从第一张开始。 |  |
 
 ### `public/_v024/minigames/pass/home-play.js` <a id="f-e0c1e64a67"></a>
 
@@ -2600,7 +2602,7 @@
 
 > 样例页 `demo.html` 的脚本，演示外壳各项功能怎么调用；合并时和页面一起删掉。
 
-- 类型 js · 87 行 · 4,218 字节 · blob `b7aae36b03` · 解析：acorn (module) · 索引单元 32
+- 类型 js · 87 行 · 4,228 字节 · blob `12d0d815e8` · 解析：acorn (module) · 索引单元 32
 - 被引用：[`public/_v024/minigames/pass/play/demo.html`](04-frontend-html.md#f-850d4d785a)
 - 引用：[`public/_v024/minigames/pass/play/demo.html`](04-frontend-html.md#f-850d4d785a)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
