@@ -38,7 +38,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`test/duel-points.test.mjs`](#f-7d5a80c6da) | 142 | 72 | 九宫对弈点数表、守擂人、今日对局、陪练和组牌校验的测试。 |
 | [`test/duel-rules.test.mjs`](#f-a14eb4aa97) | 194 | 55 | 九宫对弈规则和电脑的测试：每条规约、组合、连锁先后、张数一样时的胜负。 |
 | [`test/duel-ui.test.mjs`](#f-38cb8475f2) | 68 | 24 | 九宫对弈前端的测试：前端推演和服务端一致，自动组牌合规。 |
-| [`test/expedition-api.test.mjs`](#f-01c3c02bc1) | 244 | 65 | 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、周榜和路由，用临时数据库。 |
+| [`test/expedition-api.test.mjs`](#f-01c3c02bc1) | 244 | 65 | 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、图录、周榜和路由，用临时数据库。 |
 | [`test/expedition-content.test.mjs`](#f-158212eb1e) | 318 | 143 | 远征内容的测试：每张牌、每件收藏品和加成真打一遍，与说明逐项比对，并检查内容数量。 |
 | [`test/expedition-engine.test.mjs`](#f-1a3672fe05) | 380 | 118 | 远征规则的测试：结算顺序、状态、意图、阶段、路线、整局流程、计分和信息不泄漏。 |
 | [`test/expedition-fair.test.mjs`](#f-9186dd5698) | 144 | 44 | 远征的公平性测试：意图数字等于实际伤害，同一回合不能无限打下去。 |
@@ -214,7 +214,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `android/build.mjs` <a id="f-d790f97635"></a>
 
-> ⚠️（代码已改，这段说明待核对）安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `release.json`。需要 JDK 17 以上和安卓 SDK 35；签名密码从 `ARK_KEYSTORE_PASSWORD` 读取，签名文件不存在时会新建。在系统临时目录里打包，因为 `aapt2` 不认中文路径。
+> 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `release.json`。需要 JDK 17 以上和安卓 SDK 35；签名密码从 `ARK_KEYSTORE_PASSWORD` 读取，签名文件不存在时会新建。在系统临时目录里打包，因为 `aapt2` 不认中文路径。
 
 - 类型 js · 81 行 · 5,554 字节 · blob `e73e66f94f` · 解析：acorn (module) · 索引单元 47
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/release.js`](02-backend.md#f-39429b437c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
@@ -232,8 +232,8 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-8fdad72fc9"></a>L13 | const | `VERSION_NAME` | ⚠️（代码已改，这段说明待核对）APP 的版本名，写进 APK、浏览器标识（`ArkPassApp/` 后面的部分）、输出文件名和 `release.json`；发新版时手动修改。 |  |
-| <a id="u-e6c976da25"></a>L14 | const | `VERSION_CODE` | ⚠️（代码已改，这段说明待核对）APP 的版本号，发新版时要加 1，否则 APP 和系统都不认为是更新。 |  |
+| <a id="u-8fdad72fc9"></a>L13 | const | `VERSION_NAME` | APP 的版本名，写进 APK、浏览器标识（`ArkPassApp/` 后面的部分）、输出文件名和 `release.json`；发新版时手动修改。 |  |
+| <a id="u-e6c976da25"></a>L14 | const | `VERSION_CODE` | APP 的版本号，发新版时要加 1，否则 APP 和系统都不认为是更新。 |  |
 | <a id="u-2ec69e72a4"></a>L15 | const | `MIN_SDK` | 支持的最低安卓版本 API 26（安卓 8.0），传给 `aapt2 link` 和 D8。 |  |
 | <a id="u-fd0e9d7142"></a>L16 | const | `TARGET_SDK` | 目标安卓版本 API 35（安卓 15），传给 `aapt2 link`。 |  |
 | <a id="u-a521ad97e2"></a>L18 | const | `here` | 脚本所在的 `android/` 目录，用来找资源和存放成品。 |  |
@@ -1155,7 +1155,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `test/expedition-api.test.mjs` <a id="f-01c3c02bc1"></a>
 
-> ⚠️（代码已改，这段说明待核对）远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、周榜和路由，用临时数据库。
+> 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、图录、周榜和路由，用临时数据库。
 
 - 类型 js · 244 行 · 13,431 字节 · blob `002abda42e` · 解析：acorn (module) · 索引单元 65
 - 引用：[`app/config.js`](02-backend.md#f-ac5176d362)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144)、[`app/expedition/index.js`](02-backend.md#f-dc8fba2760)、[`app/expedition/store.js`](02-backend.md#f-c3196939e1)、[`app/util.js`](02-backend.md#f-232b5e880d)
@@ -1218,9 +1218,9 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-d6f70ab469"></a>L184 | 回调 | 　↳ `owned[0].cards.some(fn) callback(item)` | （内联小回调） |  |
 | <a id="u-a8b64b8cd3"></a>L187 | 回调 | 　↳ `preview.bonuses.map(fn) callback(item)` | （内联小回调） |  |
 | <a id="u-0826419087"></a>L190 | 回调 | 　↳ `relics.every(fn) callback(relic)` | （内联小回调） |  |
-| <a id="u-d0f08713dc"></a>L194–213 | 语句 | `test('图录：见过的才给内容，打完一局还在，没见过的只有代号')` | （待补） | → [`addPlayer`](#u-e2b090048f) [`begin`](#u-752b0ac3aa) [`count`](#u-14eed0aa11) |
+| <a id="u-d0f08713dc"></a>L194–213 | 语句 | `test('图录：见过的才给内容，打完一局还在，没见过的只有代号')` | 见过的牌、收藏品和敌人才下发内容，一局结束后仍然记得；没见过的只有代号。 | → [`addPlayer`](#u-e2b090048f) [`begin`](#u-752b0ac3aa) [`count`](#u-14eed0aa11) |
 | <a id="u-68ddf446a5"></a>L194–213 | 回调 | ↳ `async test('图录：见过的才给内容，打完一局还在，没见过的只有代号') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-14eed0aa11"></a>L196 | 函数 | 　↳ `count(list)` | （待补） | ← [`test('图录：见过的才给内容，打完一局还在，没见过的只有代号')`](#u-d0f08713dc) |
+| <a id="u-14eed0aa11"></a>L196 | 函数 | 　↳ `count(list)` | 数出见过的有几个。 | ← [`test('图录：见过的才给内容，打完一局还在，没见过的只有代号')`](#u-d0f08713dc) |
 | <a id="u-04e52ae25d"></a>L196 | 回调 | 　　↳ `list.filter(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-dd8517dbac"></a>L199 | 回调 | 　↳ `empty.enemies.every(fn) callback(item)` | （内联小回调） |  |
 | <a id="u-30871fc417"></a>L199 | 回调 | 　↳ `empty.cards.every(fn) callback(item)` | （内联小回调） |  |
@@ -1229,7 +1229,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-062b9b1182"></a>L206 | 回调 | 　↳ `during.cards.filter((item) => item.seen).every(fn) callback(item)` | （内联小回调） |  |
 | <a id="u-ba9734b024"></a>L215–222 | 语句 | `test('入口上的一句话不超过 11 个字')` | 检查没玩过、进行中和结束后的三种文案。 | → [`addPlayer`](#u-e2b090048f) [`begin`](#u-752b0ac3aa) |
 | <a id="u-d8d19b5aa0"></a>L215–222 | 回调 | ↳ `async test('入口上的一句话不超过 11 个字') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-ddd702e717"></a>L224–244 | 语句 | `test('路由都要登录，登录后能用')` | ⚠️（代码已改，这段说明待核对）未登录全部 401，登录后各接口可用。 | → [`post`](#u-4fb156a1ad) [`addPlayer`](#u-e2b090048f) |
+| <a id="u-ddd702e717"></a>L224–244 | 语句 | `test('路由都要登录，登录后能用')` | 未登录全部 401，登录后各接口可用，包括图录。 | → [`post`](#u-4fb156a1ad) [`addPlayer`](#u-e2b090048f) |
 | <a id="u-a4dc0d0b3b"></a>L224–244 | 回调 | ↳ `async test('路由都要登录，登录后能用') callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-4fb156a1ad"></a>L227 | 函数 | 　↳ `post(name, payload, headers)` | 向测试实例发一个远征请求。 | ← [`test('路由都要登录，登录后能用')`](#u-ddd702e717) |
 

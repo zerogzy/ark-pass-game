@@ -44,7 +44,7 @@
 | [`design/icon/make-face.py`](#f-cf0edae3f3) | 65 | 17 | 做图标用的人像：从德克萨斯的精二立绘裁出头和肩膀，放大 4 倍再抠掉背景，写成 `texas.webp`。只在换人像时手动运行，需要另下两个 ONNX 模型。 |
 | [`design/icon/make-icon.mjs`](#f-2cafe55db3) | 107 | 28 | 图标的唯一定义：德克萨斯的面部特写，浅底加琥珀色斜带，带黑边的大字直接压在人物身上。运行一次就重新生成网页的 `favicon.png`、`face.webp`、三张 PNG 图… |
 | [`design/icon/make-title.py`](#f-228b098c1a) | 45 | 13 | 把入场画面的大标题转成矢量轮廓，写进 `intro-title.js`；需要 fonttools 和思源黑体的可变字体。 |
-| [`design/play/make-font.py`](#f-48e7ccd540) | 46 | 15 |  |
+| [`design/play/make-font.py`](#f-48e7ccd540) | 46 | 15 | 裁出残响远征标题字体的脚本：收集会用到的字，从思源黑体里裁出粗体子集。 |
 | [`design/play/make-posters.py`](#f-bdd6eae0b6) | 40 | 16 | 从 `media/card-hd` 的精一立绘裁出两张玩法入口海报，再把两位干员拼成首页轮播用的同框图，存到 `media/play/`。换人或改构图时改 `POSTERS` 和… |
 
 ## 逐文件索引
@@ -1999,7 +1999,7 @@
 
 ### `design/play/make-font.py` <a id="f-48e7ccd540"></a>
 
-> （小结待补）
+> 裁出残响远征标题字体的脚本：收集会用到的字，从思源黑体里裁出粗体子集。
 
 - 类型 python · 46 行 · 1,912 字节 · blob `5befc43059` · 解析：python ast · 索引单元 15
 - 被引用：[`public/_v024/minigames/pass/expedition/css/frame.css`](05-frontend-css.md#f-a513db9ffa)、[`public/_v024/minigames/pass/fonts/OFL.txt`](04-frontend-html.md#f-15f4e6ff82)
@@ -2007,21 +2007,21 @@
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-db279b9cb2"></a>L1–5 | 语句 | `"""裁出残响远征标题用的字体：思源黑体（Noto Sans SC，OFL 许可）取 800 粗细，只留标题会用到的字。 牌名、际遇名、敌人` | （待补） |  |
+| <a id="u-db279b9cb2"></a>L1–5 | 语句 | `"""裁出残响远征标题用的字体：思源黑体（Noto Sans SC，OFL 许可）取 800 粗细，只留标题会用到的字。 牌名、际遇名、敌人` | 脚本说明：用途、字从哪里收集、什么时候要重跑、需要装什么。 |  |
 | <a id="u-d5db95f474"></a>L6 | import | `import re` | （仅为副作用导入） |  |
 | <a id="u-9dfde54b32"></a>L7 | import | `from pathlib import Path` | （仅为副作用导入） |  |
 | <a id="u-f1c19563ec"></a>L9 | import | `from fontTools import subset` | （仅为副作用导入） |  |
 | <a id="u-ca92fc660e"></a>L10 | import | `from fontTools.ttLib import TTFont` | （仅为副作用导入） |  |
 | <a id="u-67f3f93eba"></a>L11 | import | `from fontTools.varLib import instancer` | （仅为副作用导入） |  |
-| <a id="u-27783d48e7"></a>L13 | 赋值 | `ROOT` | （待补） |  |
-| <a id="u-2d73f93421"></a>L14 | 赋值 | `SOURCE` | （待补） |  |
-| <a id="u-45e4035353"></a>L15 | 赋值 | `TARGET` | （待补） |  |
-| <a id="u-75a295d4e4"></a>L16 | 赋值 | `CONTENT` | （待补） |  |
-| <a id="u-aa09152a8d"></a>L17 | 赋值 | `WEIGHT` | （待补） |  |
-| <a id="u-94398ed1d2"></a>L18 | 赋值 | `TITLES` | （待补） |  |
-| <a id="u-69a13848d6"></a>L21–29 | 函数 | `wanted` | （待补） | ← [`main`](#u-37f84af477) |
-| <a id="u-37f84af477"></a>L32–42 | 函数 | `main` | （待补） | → [`wanted`](#u-69a13848d6)<br>← [`if __name__ == '__main__': main()`](#u-5241df3234) |
-| <a id="u-5241df3234"></a>L45–46 | 语句 | `if __name__ == '__main__': main()` | ⚠️（代码已改，这段说明待核对）直接运行脚本时执行 `main`。 | → [`main`](#u-37f84af477) |
+| <a id="u-27783d48e7"></a>L13 | 赋值 | `ROOT` | 仓库根目录。 |  |
+| <a id="u-2d73f93421"></a>L14 | 赋值 | `SOURCE` | 源字体：Windows 自带的思源黑体可变字体。 |  |
+| <a id="u-45e4035353"></a>L15 | 赋值 | `TARGET` | 输出的 woff2 路径，远征页面的标题字体。 |  |
+| <a id="u-75a295d4e4"></a>L16 | 赋值 | `CONTENT` | 远征内容文件所在目录，从这里收集名字和台词。 |  |
+| <a id="u-aa09152a8d"></a>L17 | 赋值 | `WEIGHT` | 固定下来的字重。 |  |
+| <a id="u-94398ed1d2"></a>L18 | 赋值 | `TITLES` | 页面里写死的标题和标点用到的字。 |  |
+| <a id="u-69a13848d6"></a>L21–29 | 函数 | `wanted` | 收集标题会出现的全部字：`TITLES`，加上内容文件里 `name`、`line` 等字段的文字。 | ← [`main`](#u-37f84af477) |
+| <a id="u-37f84af477"></a>L32–42 | 函数 | `main` | 按需要的字裁剪源字体、固定字重，写成 woff2。 | → [`wanted`](#u-69a13848d6)<br>← [`if __name__ == '__main__': main()`](#u-5241df3234) |
+| <a id="u-5241df3234"></a>L45–46 | 语句 | `if __name__ == '__main__': main()` | 直接运行脚本时执行 `main`。 | → [`main`](#u-37f84af477) |
 
 ### `design/play/make-posters.py` <a id="f-bdd6eae0b6"></a>
 

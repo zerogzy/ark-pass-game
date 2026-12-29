@@ -408,7 +408,7 @@
 | <a id="u-7a71c040da"></a>`$.allowance.amount` | number | 1 | `0`×1 |  |  |
 | <a id="u-c4405f747b"></a>`$.allowance.fee` | number | 1 | `0`×1 |  |  |
 | <a id="u-eeeda7c472"></a>`$.allowance.total` | number | 1 | `0`×1 |  |  |
-| <a id="u-76f0277551"></a>`$.bounties` | array | 1 | 长度 3 | ⚠️（代码已改，这段说明待核对）原版悬赏任务列表，固定 3 条 `{slot, quantity, reward, done}`：槽 1 要求 `series: 15` 的卡 2 张奖 120，槽 2 任意 1 张奖 100，槽 3 指定 `key: char_4178_alanna:1` 奖 120，`done` 全为 `false`。是静态快照，当前没有接口能完成或刷新它们。 | 未出现 |
+| <a id="u-76f0277551"></a>`$.bounties` | array | 1 | 长度 3 | 原版悬赏任务列表，固定 3 条，字段有槽位、数量、奖励和是否完成：槽 1 要求系列 15 的卡 2 张奖 120，槽 2 任意 1 张奖 100，槽 3 指定 `char_4178_alanna:1` 奖 120，都没完成。是静态快照，当前没有接口能完成或刷新它们。 | 未出现 |
 | <a id="u-0ad0ae6a66"></a>`$.bounties[]` | object | 3 | 4–5 个键 |  |  |
 | <a id="u-ba4ebbe415"></a>`$.bounties[].slot` | number | 3 | `1`×1 `2`×1 `3`×1 |  |  |
 | <a id="u-f193c62433"></a>`$.bounties[].quantity` | number | 3 | `2`×1 `1`×2 |  |  |

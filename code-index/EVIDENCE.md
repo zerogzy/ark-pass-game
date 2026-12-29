@@ -2,10 +2,10 @@
 
 > 本文件由 `tools/verify.mjs` 自动生成，不是手写的结论。每一行数字都来自一次真实的程序比对，可以随时重跑复现。
 
-- 生成时间：2026-12-29T22:45:02.973Z
-- 对应提交：`3f8d989861305902132cd72bb06432b5010044ba`（分支 zerogzy/modes-base）
+- 生成时间：2026-12-29T22:47:14.399Z
+- 对应提交：`40282eed5904b040b6691a241b299cb45cc7f6b0`（分支 zerogzy/mode-expedition），加上 127 个文件的未提交改动
 - 索引规模：文件 6761（图片 6389 + 非图片 372），文本 140003 行，索引单元 13880 个（其中需语义描述 5804 个）
-- 总结论：**校验 18/21 通过；变异自测 17/17 被检出**
+- 总结论：**校验 20/21 通过；变异自测 17/17 被检出**
 
 ## 1. 「不漏」在这里的确切含义
 
@@ -18,7 +18,7 @@
 | 说明 | 每个应描述的单元、每个文件、每个素材目录都有说明，且说明对应的是当前这版源码；总览提到了每个模块 | I1、I2、K |
 | 文档 | 上述每个文件、每个单元都实际出现在 Markdown 索引中 | J |
 
-说明文字的来源：714 条是首次建索引时写的，由另一个代理对照源码复核过（其中改正 34 条）；4919 条是之后随代码改动更新的，由改代码的人对照源码填写，没有第二方复核。
+说明文字的来源：713 条是首次建索引时写的，由另一个代理对照源码复核过（其中改正 34 条）；5484 条是之后随代码改动更新的，由改代码的人对照源码填写，没有第二方复核。
 
 为避免「提取器自己检查自己」，校验刻意使用了与提取不同的手段：另一套解析器、不经解析的正则扫描、真实运行。
 
@@ -38,8 +38,8 @@
 |---|---|---|---|
 | A1 | 文件清点：git 看得见的文件 ⇄ 索引 | ✅ 通过 | git可见 6761，索引 6761，仅git 0，仅索引 0 |
 | A2 | 文件清点：磁盘遍历 ⇄ 索引 | ✅ 通过 | 磁盘 6761，索引 6761，仅磁盘 0，仅索引 0 |
-| A3 | 内容一致：索引与 HEAD 的差异 ⇄ git 报告的未提交改动 | ✅ 通过 | HEAD文件 6761，索引 6761，与HEAD一致 6761，未提交改动 0，commit 3f8d9898 |
-| A4 | 内容一致：磁盘文件重新哈希 ⇄ 索引 | ✅ 通过 | 已哈希 6761，原始字节一致 6427，仅换行符不同 334，不一致 0 |
+| A3 | 内容一致：索引与 HEAD 的差异 ⇄ git 报告的未提交改动 | ✅ 通过 | HEAD文件 6722，索引 6761，与HEAD一致 6636，未提交改动 127，commit 40282eed |
+| A4 | 内容一致：磁盘文件重新哈希 ⇄ 索引 | ✅ 通过 | 已哈希 6761，原始字节一致 6455，仅换行符不同 306，不一致 0 |
 | B | 行覆盖：每个文本文件的每个非空行都落在某个索引单元内 | ✅ 通过 | 文本文件 370，总行数 140003，非空行 136024，未覆盖 0 |
 | C1 | JS 函数/类/顶层语句：第二解析器(meriyah)清点 ⇄ 索引 | ✅ 通过 | JS文件(含内联脚本所在HTML) 254，函数 4973，类 5，顶层语句 3653 |
 | C2 | JS 声明：正则逐行扫描 ⇄ 索引 | ✅ 通过 | function声明 1328，函数赋值 656，class 5，顶格变量 1210，addEventListener 194，process.env 48 |
@@ -53,8 +53,8 @@
 | F2 | SQL 语句：正则清点 ⇄ 索引 | ✅ 通过 | CREATE TABLE 38，CREATE INDEX 16，语句 72 |
 | H1 | 图片素材：磁盘图片 ⇄ 索引条目 ⇄ 分组合计 | ✅ 通过 | 磁盘图片 6389，索引图片 6389，分组 21，分组合计 6389 |
 | H2 | 卡面资源映射：data/card-assets.json ⇄ 磁盘（双向） | ✅ 通过 | 映射条目 1062，引用的卡面 1062，卡面文件 1062，引用的立绘 1062，立绘文件 1062 |
-| I1 | 说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明 | ❌ 564 个问题 | 应描述单元 5804，建索引时经第二方复核 677，随改动更新 4603，文件小结 372，素材目录 21 |
-| I2 | 说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码 | ❌ 134 个问题 | 对得上 5499，待核对 134 |
+| I1 | 说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明 | ✅ 通过 | 应描述单元 5804，建索引时经第二方复核 676，随改动更新 5128，文件小结 372，素材目录 21 |
+| I2 | 说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码 | ✅ 通过 | 对得上 6197，待核对 0 |
 | K | 总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到 | ❌ 106 个问题 | 应提到 238 |
 | J | 文档完整：每个文件、每个单元都出现在 Markdown 索引里 | ✅ 通过 | 文档 15，应有锚点 20662，实有锚点 20662，文件 6761，单元 13880 |
 
@@ -78,47 +78,7 @@
 - **H1 图片素材：磁盘图片 ⇄ 索引条目 ⇄ 分组合计**：磁盘上按扩展名数出的图片文件，与索引中 type=image 的条目、各目录分组的 count 之和三方比对；并检查每张图都读到了宽高。
 - **H2 卡面资源映射：data/card-assets.json ⇄ 磁盘（双向）**：独立读取 data/card-assets.json，逐条检查 face/art 指向的文件是否存在；再反向检查 card-faces、card-art 目录里的每个文件是否都被该映射引用。
 - **I1 说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明**：读取合并后的 data/semantic.json，逐个核对 describe=true 的单元、全部非图片文件、全部素材分组。
-  - ❌ 缺少描述：app/expedition/codex.js#const:KINDS@9
-  - ❌ 缺少描述：app/expedition/codex.js#fn:mergeSeen@12
-  - ❌ 缺少描述：app/expedition/codex.js#fn:noteSeen@17
-  - ❌ 缺少描述：app/expedition/codex.js#fn:faceOf@28
-  - ❌ 缺少描述：app/expedition/codex.js#fn:enemyBrief@33
-  - ❌ 缺少描述：app/expedition/codex.js#fn:codexView@39
-  - ❌ 缺少描述：app/expedition/codex.js#fn:fill@41
-  - ❌ 缺少描述：app/expedition/store.js#fn:getCodex@227
-  - ❌ 缺少描述：app/expedition/store.js#cb:withTransaction(fn) callback@228
-  - ❌ 缺少描述：design/play/make-font.py#stmt:"""裁出残响远征标题用的字体：思源黑体（Noto Sans SC，OFL 许可）取 800 粗细，只留标题会用到的字。 牌名、际遇名、敌人@1
-  - ❌ 缺少描述：design/play/make-font.py#assign:ROOT@13
-  - ❌ 缺少描述：design/play/make-font.py#assign:SOURCE@14
-  - ❌ 缺少描述：design/play/make-font.py#assign:TARGET@15
-  - ❌ 缺少描述：design/play/make-font.py#assign:CONTENT@16
-  - ❌ 缺少描述：design/play/make-font.py#assign:WEIGHT@17
-  - ❌ 缺少描述：design/play/make-font.py#assign:TITLES@18
-  - ❌ 缺少描述：design/play/make-font.py#fn:wanted@21
-  - ❌ 缺少描述：design/play/make-font.py#fn:main@32
-  - ❌ 缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:战斗里会动的东西：指向、受击、跳数字、横幅、碎片、引导。都只动位移、缩放、透明度。@1
-  - ❌ 缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:选中要打人的牌：能打的敌人脚下亮起一块，瞄准的那位再放大一点@15
 - **I2 说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码**：每条说明都存着写下或核对它时那段源码的指纹；这里从磁盘重新读源码算指纹逐条比对，源码变了而说明没有重新核对的都会报出来。同时检查说明里没有写死行号。
-  - ❌ android/build.mjs#const:VERSION_NAME@13：源码已改，说明没有重新核对
-  - ❌ android/build.mjs#const:VERSION_CODE@14：源码已改，说明没有重新核对
-  - ❌ app/expedition/index.js#fn:registerExpedition@18：源码已改，说明没有重新核对
-  - ❌ app/expedition/store.js#fn:getState@65：源码已改，说明没有重新核对
-  - ❌ app/expedition/store.js#cb:withTransaction(fn) callback@66：源码已改，说明没有重新核对
-  - ❌ app/expedition/store.js#fn:startRun@106：源码已改，说明没有重新核对
-  - ❌ app/expedition/store.js#cb:withTransaction(fn) callback@109：源码已改，说明没有重新核对
-  - ❌ app/expedition/store.js#fn:settleRun@137：源码已改，说明没有重新核对
-  - ❌ app/expedition/store.js#fn:act@176：源码已改，说明没有重新核对
-  - ❌ app/expedition/store.js#cb:withTransaction(fn) callback@180：源码已改，说明没有重新核对
-  - ❌ app/play/routes.js#const:SOURCES@18：源码已改，说明没有重新核对
-  - ❌ app/server.js#stmt:registerPlay(app)@222：源码已改，说明没有重新核对
-  - ❌ data/seed-state.json#path:$.bounties@1：说明提到的 reward 已不存在
-  - ❌ design/play/make-font.py#stmt:if __name__ == '__main__': main()@45：与 design/icon/make-title.py#stmt:if __name__ == '__main__': main()@44 内容相同，说明是照搬的
-  - ❌ public/_v024/minigames/pass/card-viewer.js#fn:loadStage@12：源码已改，说明没有重新核对
-  - ❌ public/_v024/minigames/pass/card-viewer.js#fn:warmViewer@15：源码已改，说明没有重新核对
-  - ❌ public/_v024/minigames/pass/card-viewer.js#cb:loadStage().then(fn) callback@16：源码已改，说明没有重新核对
-  - ❌ public/_v024/minigames/pass/card-viewer.js#fn:openCardViewer@148：源码已改，说明没有重新核对
-  - ❌ public/_v024/minigames/pass/card-viewer.js#fn:mount@281：源码已改，说明没有重新核对
-  - ❌ public/_v024/minigames/pass/card-viewer.js#fn:flat@285：源码已改，说明没有重新核对
 - **K 总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到**：取 app/ 与前端目录下的每个 .js / .css / .html，按文件名在 data/overview.md 里查找。
   - ❌ data/overview.md 没有提到 app/duel/ai.js
   - ❌ data/overview.md 没有提到 app/duel/arena.js
@@ -161,7 +121,7 @@
 | 从索引里删掉一条 CREATE INDEX 单元：`sql/sqlite-schema.sql#index:idx_sessions_player@33` | F1、F2 | ✅ 全部检出 | 数据库里实际存在的索引 idx_sessions_player 不在索引中 |
 | 把一个顶层函数的行范围截短 3 行：`app/auth.js#fn:setSessionCookie@29` | B | ✅ 全部检出 | app/auth.js：3 个非空行未被任何单元覆盖（如 L37, L38, L39） |
 | 从索引里删掉一张图片条目：`android/res/drawable-xxxhdpi/icon_front.webp` | H1 | ✅ 全部检出 | 磁盘图片不在索引中：android/res/drawable-xxxhdpi/icon_front.webp |
-| 改掉一个函数的内容但不核对说明（只在内存中修改）：`app/auth.js#fn:setSessionCookie@29` | I2 | ✅ 全部检出 | android/build.mjs#const:VERSION_NAME@13：源码已改，说明没有重新核对 |
+| 改掉一个函数的内容但不核对说明（只在内存中修改）：`app/auth.js#fn:setSessionCookie@29` | I2 | ✅ 全部检出 | app/auth.js#fn:setSessionCookie@29：源码已改，说明没有重新核对 |
 | 总览里漏提一个后端模块：`auth.js` | K | ✅ 全部检出 | data/overview.md 没有提到 app/auth.js |
 | 删掉一条说明：`app/auth.js#fn:setSessionCookie@29` | I1 | ✅ 全部检出 | 缺少描述：app/auth.js#fn:setSessionCookie@29 |
 | 从 Markdown 里删掉一个单元的锚点：`02-backend.md` | J | ✅ 全部检出 | 文档中找不到：单元 app/admin.js#import:./db.js@2 |

@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-29T22:45:02.973Z",
- "commit": "3f8d989861305902132cd72bb06432b5010044ba",
+ "generatedAt": "2026-12-29T22:47:14.399Z",
+ "commit": "40282eed5904b040b6691a241b299cb45cc7f6b0",
  "pass": false,
  "mutationsDetected": true,
  "results": [
@@ -38,11 +38,11 @@
    "method": "git ls-tree -r HEAD 的每个 blob 与 index.files[].oid 比对得出差异清单，再与 git diff HEAD + 未跟踪文件清单逐一比对；没有未提交改动时，等于要求与 HEAD 完全一致",
    "pass": true,
    "numbers": {
-    "HEAD文件": 6761,
+    "HEAD文件": 6722,
     "索引": 6761,
-    "与HEAD一致": 6761,
-    "未提交改动": 0,
-    "commit": "3f8d9898"
+    "与HEAD一致": 6636,
+    "未提交改动": 127,
+    "commit": "40282eed"
    },
    "problems": [],
    "problemCount": 0
@@ -54,8 +54,8 @@
    "pass": true,
    "numbers": {
     "已哈希": 6761,
-    "原始字节一致": 6427,
-    "仅换行符不同": 334,
+    "原始字节一致": 6455,
+    "仅换行符不同": 306,
     "不一致": 0
    },
    "problems": [],
@@ -239,110 +239,28 @@
    "id": "I1",
    "title": "说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明",
    "method": "读取合并后的 data/semantic.json，逐个核对 describe=true 的单元、全部非图片文件、全部素材分组",
-   "pass": false,
+   "pass": true,
    "numbers": {
     "应描述单元": 5804,
-    "建索引时经第二方复核": 677,
-    "随改动更新": 4603,
+    "建索引时经第二方复核": 676,
+    "随改动更新": 5128,
     "文件小结": 372,
     "素材目录": 21
    },
-   "problems": [
-    "缺少描述：app/expedition/codex.js#const:KINDS@9",
-    "缺少描述：app/expedition/codex.js#fn:mergeSeen@12",
-    "缺少描述：app/expedition/codex.js#fn:noteSeen@17",
-    "缺少描述：app/expedition/codex.js#fn:faceOf@28",
-    "缺少描述：app/expedition/codex.js#fn:enemyBrief@33",
-    "缺少描述：app/expedition/codex.js#fn:codexView@39",
-    "缺少描述：app/expedition/codex.js#fn:fill@41",
-    "缺少描述：app/expedition/store.js#fn:getCodex@227",
-    "缺少描述：app/expedition/store.js#cb:withTransaction(fn) callback@228",
-    "缺少描述：design/play/make-font.py#stmt:\"\"\"裁出残响远征标题用的字体：思源黑体（Noto Sans SC，OFL 许可）取 800 粗细，只留标题会用到的字。 牌名、际遇名、敌人@1",
-    "缺少描述：design/play/make-font.py#assign:ROOT@13",
-    "缺少描述：design/play/make-font.py#assign:SOURCE@14",
-    "缺少描述：design/play/make-font.py#assign:TARGET@15",
-    "缺少描述：design/play/make-font.py#assign:CONTENT@16",
-    "缺少描述：design/play/make-font.py#assign:WEIGHT@17",
-    "缺少描述：design/play/make-font.py#assign:TITLES@18",
-    "缺少描述：design/play/make-font.py#fn:wanted@21",
-    "缺少描述：design/play/make-font.py#fn:main@32",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:战斗里会动的东西：指向、受击、跳数字、横幅、碎片、引导。都只动位移、缩放、透明度。@1",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:选中要打人的牌：能打的敌人脚下亮起一块，瞄准的那位再放大一点@15",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:预计打掉的一段先变白，右边写数字@21",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:白边垫在底下，压在暗红的残影上也看得清@30",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:横幅@57",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:第一场的引导@68",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:战斗画面的布局：敌人占上面，我方一条、费用和牌堆一条，手牌在最底下。动画和特效在 battle-fx.css。@1",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:背景：冷灰底上一块斜切的暗红，和海报同一套@5",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:第二层偏海蓝，第三层偏灰紫@14",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:敌人@27",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:人多时每位矮一些，意图跟着落到头顶@51",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:生命条@60",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:看着小，按得到：把可点的范围往外撑@75",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:我方@85",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:手牌@115",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:叠着时只露出左边一条，只放图标和数字@119",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:矮屏：把地方让给敌人和手牌@147",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/card.css#section:牌面：上面是干员，下面一块纸色印牌名和效果。所有字号跟着牌宽走；窄牌写要点，宽牌写整句。@1",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/card.css#section:数字比牌面写的高或低@78",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/card.css#section:专属牌镶一圈镭射边@90",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/frame.css#section:远征自己的外框：颜色、局内常驻条、底部按钮条、说明气泡、菜单和规则。共用的外框在 ../play/shell.css。@1",
-    "缺少描述：public/_v024/minigames/pass/expedition/css/frame.css#section:标题字，只含远征里会出现的字，由 design/play/make-font.py 裁出@3"
-   ],
-   "problemCount": 564
+   "problems": [],
+   "problemCount": 0
   },
   {
    "id": "I2",
    "title": "说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码",
    "method": "每条说明都存着写下或核对它时那段源码的指纹；这里从磁盘重新读源码算指纹逐条比对，源码变了而说明没有重新核对的都会报出来。同时检查说明里没有写死行号",
-   "pass": false,
+   "pass": true,
    "numbers": {
-    "对得上": 5499,
-    "待核对": 134
+    "对得上": 6197,
+    "待核对": 0
    },
-   "problems": [
-    "android/build.mjs#const:VERSION_NAME@13：源码已改，说明没有重新核对",
-    "android/build.mjs#const:VERSION_CODE@14：源码已改，说明没有重新核对",
-    "app/expedition/index.js#fn:registerExpedition@18：源码已改，说明没有重新核对",
-    "app/expedition/store.js#fn:getState@65：源码已改，说明没有重新核对",
-    "app/expedition/store.js#cb:withTransaction(fn) callback@66：源码已改，说明没有重新核对",
-    "app/expedition/store.js#fn:startRun@106：源码已改，说明没有重新核对",
-    "app/expedition/store.js#cb:withTransaction(fn) callback@109：源码已改，说明没有重新核对",
-    "app/expedition/store.js#fn:settleRun@137：源码已改，说明没有重新核对",
-    "app/expedition/store.js#fn:act@176：源码已改，说明没有重新核对",
-    "app/expedition/store.js#cb:withTransaction(fn) callback@180：源码已改，说明没有重新核对",
-    "app/play/routes.js#const:SOURCES@18：源码已改，说明没有重新核对",
-    "app/server.js#stmt:registerPlay(app)@222：源码已改，说明没有重新核对",
-    "data/seed-state.json#path:$.bounties@1：说明提到的 reward 已不存在",
-    "design/play/make-font.py#stmt:if __name__ == '__main__': main()@45：与 design/icon/make-title.py#stmt:if __name__ == '__main__': main()@44 内容相同，说明是照搬的",
-    "public/_v024/minigames/pass/card-viewer.js#fn:loadStage@12：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/card-viewer.js#fn:warmViewer@15：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/card-viewer.js#cb:loadStage().then(fn) callback@16：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/card-viewer.js#fn:openCardViewer@148：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/card-viewer.js#fn:mount@281：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/card-viewer.js#fn:flat@285：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/draw-stage.js#fn:createDrawStage@6：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/draw-stage.js#fn:show@20：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/duel/index.html#block:header.pl-top@46：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/duel/js/data.js#const:V@4：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/expedition/index.html#block:header.pl-top@65：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/expedition/js/app.js#const:setTab@27：从 public/_v024/minigames/pass/play/demo.js 搬来，内容有变",
-    "public/_v024/minigames/pass/expedition/js/app.js#stmt:onShow(fn)@156：从 public/_v024/minigames/pass/play/demo.js 搬来，内容有变",
-    "public/_v024/minigames/pass/expedition/js/battle.js#fn:$@41：从 public/_v024/minigames/pass/play/demo.js 搬来，内容有变",
-    "public/_v024/minigames/pass/expedition/js/library.js#const:stage@9：与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
-    "public/_v024/minigames/pass/expedition/js/lobby.js#const:stage@8：与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
-    "public/_v024/minigames/pass/expedition/js/map.js#const:stage@7：与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
-    "public/_v024/minigames/pass/expedition/js/offer.js#const:stage@8：与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
-    "public/_v024/minigames/pass/expedition/js/result.js#const:stage@8：与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
-    "public/_v024/minigames/pass/expedition/js/rooms.js#const:stage@9：与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
-    "public/_v024/minigames/pass/expedition/js/squad.js#const:stage@16：与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
-    "public/_v024/minigames/pass/expedition/js/store.js#let:guide@13：与 public/_v024/minigames/pass/app.js#let:guide@154 内容相同，说明是照搬的",
-    "public/_v024/minigames/pass/farm/index.html#block:header.topbar@92：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/fonts/OFL.txt#file:(整个文件)@1：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/guide-content.js#const:GUIDE_SLIDES@20：源码已改，说明没有重新核对",
-    "public/_v024/minigames/pass/home-play.js#fn:createPlayCards@18：源码已改，说明没有重新核对"
-   ],
-   "problemCount": 134
+   "problems": [],
+   "problemCount": 0
   },
   {
    "id": "K",
@@ -617,7 +535,7 @@
     {
      "id": "I2",
      "detected": true,
-     "sample": "android/build.mjs#const:VERSION_NAME@13：源码已改，说明没有重新核对"
+     "sample": "app/auth.js#fn:setSessionCookie@29：源码已改，说明没有重新核对"
     }
    ],
    "detected": true
