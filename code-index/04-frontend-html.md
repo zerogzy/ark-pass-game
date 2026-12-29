@@ -324,7 +324,7 @@
 | <a id="u-4f341e8ffc"></a>L125–131 | 区块 | ↳ `nav.tab-bar` | 页面导航栏，五个 `.tab-link`：首页、抽卡、农庄、股市、我的，`data-view` 对应视图名，由 `setView` 切换 `active`。手机上固定在底部，宽屏时位于顶栏中间。 |
 | <a id="u-1a2d6345d6"></a>L133–430 | 区块 | ↳ `main.content` | 六个页面视图（`#view-guide`、`#view-draw`、`#view-market`、`#view-inventory`、`#view-collection`、`#view-me`）的容器和滚动区，也是页面切换过渡作用的对象。`setView(view)` 通过切换各视图的 `hidden` 保证同一时刻只显示一个，并把 `refs.content.scrollTop` 归零；在 `body.game-open` 下它是纵向滚动的弹性区域，处于抽卡视图（`body.view-draw`）时 CSS 把它改成 `overflow: hidden`。 |
 | <a id="u-3ce1dc648f"></a>L134–190 | 区块 | 　↳ `section#view-guide.view.home-view` | 首页视图：轮播、玩法、今日（黄历、图鉴进度、签到）、行情、最近抽到、系统公告和活动七块。轮播、公告和活动由 `guide.js` 填充，玩法由 `home-play.js` 填充，其余由 `home.js` 填充。 |
-| <a id="u-0ad6a642be"></a>L135–143 | 区块 | 　　↳ `section.guide-carousel` | 首页轮播：`#guideTrack` 里由 `guide.js` 放入 `GUIDE_SLIDES` 的各页，底下是圆点 `#guideDots` 和页码 `#guideCounter`。可以拖动翻页，也会自动翻页。 |
+| <a id="u-0ad6a642be"></a>L135–143 | 区块 | 　　↳ `section.guide-carousel` | 首页推荐轮播的空壳：`#guideTrack` 放幻灯片，`#guideDots` 是圆点，`#guideCounter` 是计数。内容由 `guide.js` 的 `render` 用 `GUIDE_SLIDES` 填入，`showSlide` 负责翻页；可以拖拽翻页，也会定时自动翻，拖拽中、刚拖完或弹窗打开时暂停。点幻灯片上的按钮，会按数据进入对应页面、打开公告或弹出说明。 |
 | <a id="u-35d9dc1f98"></a>L137 | 区块 | 　　　↳ `div#guideTrack.guide-carousel-track` |  |
 | <a id="u-75161d022b"></a>L140 | 区块 | 　　　↳ `div#guideDots.guide-dots` |  |
 | <a id="u-0847a16f80"></a>L141 | 区块 | 　　　↳ `span#guideCounter.guide-counter` |  |

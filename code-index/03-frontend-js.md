@@ -1464,7 +1464,7 @@
 | <a id="u-206eb713f2"></a>L3–14 | const | `MODES_NOTICE` 键：`kind` `title` `date` `detail` | 1.33.0 两个新玩法上线的公告，排在系统公告最前，轮播第一张的按钮也打开它。 |  |
 | <a id="u-87f04fcf08"></a>L20–79 | const | `GUIDE_SLIDES` | 首页轮播的 7 张内容，新玩法的一张排最前，还在筹备的排最后。字段为 `badge`、`title`、`desc`、`cta`、底色 `coat`，可选人物图 `art`、深底白字 `dark`；点了以后按 `action`（去哪个页面）、`notice`（弹出哪条公告）、`detail`（弹窗说明）处理。由 `guide.js` 画出来。 |  |
 | <a id="u-42965456ef"></a>L82–169 | const | `GUIDE_NOTICES` | 首页「系统公告」的静态数据，字段 `kind`（公告/更新/活动，决定 `kind-*` 样式类）、`title`、`date`、`detail`，新的放最前。由 `guide.js` 画成列表、单条详情和「更多」弹窗。 |  |
-| <a id="u-6d976491c7"></a>L172–192 | const | `GUIDE_EVENTS` | 首页「活动」卡片的 3 条静态数据，字段 `badge`、`title`、`period`、`detail` 和可选的 `action`。第一条「每日签到与低保」的 `action` 为 `welfare`，点击打开签到弹窗；冬日签到和幸运轮盘写明入口筹备中，没有后端功能。 |  |
+| <a id="u-6d976491c7"></a>L172–192 | const | `GUIDE_EVENTS` | 引导页「活动」卡片的 3 条静态数据，字段 `badge`、`title`、`period`、`detail` 和可选的 `action`。第一条「每日签到与低保」的 `action` 为 `welfare`，点击打开 `openWelfare`；其余点开只看说明，没有后端功能。`guide.js` 画成活动卡片，「更多」里的「活动」弹窗也读它。 |  |
 
 ### `public/_v024/minigames/pass/guide.js` <a id="f-13bbf6bcfa"></a>
 

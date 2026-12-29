@@ -139,7 +139,7 @@
 
 ### `sql/sqlite-schema.sql` <a id="f-3869af7563"></a>
 
-> 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 27 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatars`、`recovery_codes`、`idempotency`、`pass_serials`（旧的顺序号）、`pass_stamps`（已发出的钢印号）、`pass_counters`、`schema_migrations`，农庄的 `friends`、`friend_requests` 和只在升级时读一次的旧表 `follows`，模拟股市的 9 张 `market_*` 表，新玩法共用的发奖次数 `play_rewards`，以及残响远征的 `expedition_progress` 和 `expedition_runs`）、14 个索引和初始行。`app/db.js` 在模块加载时（`app/server.js` 启动以及每次运行 `app/admin.js`）用 `db.exec` 把整个文件执行一遍，库文件路径取 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`），同时开启 WAL 和 `foreign_keys = ON`，所以文件里的外键级联是真正生效的。所有语句都是 `IF NOT EXISTS` / `INSERT OR IGNORE`，可重复执行，旧钢印号和旧农庄关注关系的迁移靠 `schema_migrations` 里的标记只搬一次；也正因如此，修改已有表的列定义不会作用到现存数据库，项目里没有通用的迁移机制。
+> 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 27 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatars`、`recovery_codes`、`idempotency`、`pass_serials`（旧的顺序号）、`pass_stamps`（已发出的钢印号）、`pass_counters`、`schema_migrations`，农庄的 `friends`、`friend_requests` 和只在升级时读一次的旧表 `follows`，模拟股市的 9 张 `market_*` 表，新玩法的发奖次数 `play_rewards`，以及残响远征的 `expedition_progress` 和 `expedition_runs`）、14 个索引和初始行。`app/db.js` 在模块加载时（`app/server.js` 启动以及每次运行 `app/admin.js`）用 `db.exec` 把整个文件执行一遍，库文件路径取 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`），同时开启 WAL 和 `foreign_keys = ON`，所以文件里的外键级联是真正生效的。所有语句都是 `IF NOT EXISTS` / `INSERT OR IGNORE`，可重复执行，旧钢印号和旧农庄关注关系的迁移靠 `schema_migrations` 里的标记只搬一次；也正因如此，修改已有表的列定义不会作用到现存数据库，项目里没有通用的迁移机制。
 
 - 类型 sql · 326 行 · 12,403 字节 · blob `8c8be275b3` · 解析：手写 SQL 分词 · 索引单元 241
 - 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`sql/README.md`](#f-fca6a46d45)、[`test/account.test.mjs`](10-deploy-meta.md#f-1c8d3be68c)、[`test/upgrade.test.mjs`](10-deploy-meta.md#f-6c48c7e7e7)
@@ -355,15 +355,15 @@
 | <a id="u-a18c3b611f"></a>L278–284 | 语句 | `WITH RECURSIVE old(card_key, serial) AS ( SELECT card_key, last_seria…` |  | 一次性迁移：没有 `006_random_serial` 标记时，把 `pass_serials` 里每款卡从 1 到 `last_serial` 的旧号逐个写进 `pass_stamps`；有标记后每次启动执行都不产生数据。 |
 | <a id="u-25d90419ce"></a>L285 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('006_random…` |  | 写入迁移标记 `006_random_serial`，表示旧的顺序号已搬进 `pass_stamps`。 |
 | <a id="u-8856fb38af"></a>L287 | 注释 | `-- 新玩法的发奖次数。owner 是 p:玩家编号 或 d:设备哈希，同一次发奖两边各记一份。` |  |  |
-| <a id="u-3b0ab474bd"></a>L289–297 | 表 | `play_rewards` | `WITHOUT ROWID` | 新玩法的发奖次数：按记账对象、玩法、周期记次数和缘元。 |
-| <a id="u-fc2b418949"></a>L290 | 列 | ↳ `play_rewards.owner` | `TEXT NOT NULL` | 记账对象：`p:玩家编号` 或 `d:设备哈希`。 |
-| <a id="u-bf021d4b55"></a>L291 | 列 | ↳ `play_rewards.mode` | `TEXT NOT NULL` | 玩法代号，远征是 `expedition` 和 `expedition_clear_深度`。 |
-| <a id="u-e8d6647018"></a>L292 | 列 | ↳ `play_rewards.period` | `TEXT NOT NULL` | 周期：日期、周一日期或 `once`。 |
-| <a id="u-9521c2ae47"></a>L293 | 列 | ↳ `play_rewards.count` | `INTEGER NOT NULL DEFAULT 0` | 这个周期已发几次。 |
-| <a id="u-4cffb8d95b"></a>L294 | 列 | ↳ `play_rewards.coins` | `INTEGER NOT NULL DEFAULT 0` | 这个周期共发多少缘元。 |
-| <a id="u-b050e19c9a"></a>L295 | 列 | ↳ `play_rewards.updated_at` | `INTEGER NOT NULL` | 最后一次发奖的时间，Unix 秒。 |
+| <a id="u-3b0ab474bd"></a>L289–297 | 表 | `play_rewards` | `WITHOUT ROWID` | 两个新玩法的发奖次数，每个玩家或设备、每个玩法、每个周期一行；由 `app/play/rewards.js` 读写，`app/maintenance.js` 清理。 |
+| <a id="u-fc2b418949"></a>L290 | 列 | ↳ `play_rewards.owner` | `TEXT NOT NULL` | 记在谁名下：`p:玩家编号` 或 `d:设备哈希`。 |
+| <a id="u-bf021d4b55"></a>L291 | 列 | ↳ `play_rewards.mode` | `TEXT NOT NULL` | 哪个玩法：`duel` 或 `expedition`。 |
+| <a id="u-e8d6647018"></a>L292 | 列 | ↳ `play_rewards.period` | `TEXT NOT NULL` | 哪个周期：某天、某周，或只发一次的 `once`。 |
+| <a id="u-9521c2ae47"></a>L293 | 列 | ↳ `play_rewards.count` | `INTEGER NOT NULL DEFAULT 0` | 这个周期已经发了几次。 |
+| <a id="u-4cffb8d95b"></a>L294 | 列 | ↳ `play_rewards.coins` | `INTEGER NOT NULL DEFAULT 0` | 这个周期一共发了多少缘元。 |
+| <a id="u-b050e19c9a"></a>L295 | 列 | ↳ `play_rewards.updated_at` | `INTEGER NOT NULL` | 最近一次发奖的时间（秒），清理时按它判断。 |
 | <a id="u-f4577b51a3"></a>L296 | 约束 | ↳ `PRIMARY KEY (owner, mode, period)` | `PRIMARY KEY (owner, mode, period)` |  |
-| <a id="u-c64c5e492a"></a>L298 | 索引 | `idx_play_rewards_updated` | ON `play_rewards(updated_at)` | 按时间查发奖记录。 |
+| <a id="u-c64c5e492a"></a>L298 | 索引 | `idx_play_rewards_updated` | ON `play_rewards(updated_at)` | 按最近发奖时间查，清理旧记录时用。 |
 | <a id="u-5d44e10825"></a>L300 | 注释 | `-- 残响远征：每人一行进度；进行中的一局单独存，每人最多一局，结束后留到下一局开始，好让断线的人重新取回结算。` |  |  |
 | <a id="u-0da139b518"></a>L302–313 | 表 | `expedition_progress` |  | 残响远征的进度，每位玩家一行。 |
 | <a id="u-6bb3457513"></a>L303 | 列 | ↳ `expedition_progress.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 玩家编号，随存档一起删除。 |
