@@ -68,7 +68,7 @@ button.ex-card:hover:not(:disabled) { filter: brightness(1.04); }
 .ex-card-brief > span { display: inline-flex; align-items: center; gap: 2cqw; white-space: nowrap; }
 .ex-card-brief .pl-icon { width: 12cqw; height: 12cqw; stroke-width: 2; }
 .ex-card-brief em { font-style: normal; }
-.ex-card-brief b { font: 800 14cqw/1.3 var(--display); }
+.ex-card-brief b { font: 800 max(11px, 14cqw)/1.3 var(--display); }
 .ex-card-brief .is-hit { color: #b4203f; }
 .ex-card-brief .is-block { color: #1f629f; }
 .ex-card-brief .is-heal { color: #10714a; }
@@ -76,10 +76,10 @@ button.ex-card:hover:not(:disabled) { filter: brightness(1.04); }
 .ex-card-text { display: none; margin-top: 2cqw; font-size: 14px; line-height: 1.5; text-wrap: pretty; }
 .ex-card-text b { font: 800 1.12em/1 var(--display); }
 /* 数字比牌面写的高或低 */
-.ex-card .is-up { color: #0d7a48; }
+.ex-card .is-up { color: #0a6039; }
 .ex-card .is-down { color: #b4203f; }
 
-@container (min-width: 140px) {
+@container (min-width: 136px) {
   .ex-card-brief { display: none; }
   .ex-card-text { display: block; }
   .ex-card-copy { min-height: 62cqw; }

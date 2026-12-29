@@ -18,6 +18,8 @@
 .ex-scene::after { content: ""; position: absolute; inset: 0 auto 0 30%; width: 22%; background: repeating-linear-gradient(135deg, #17181b 0 10px, transparent 10px 20px); clip-path: polygon(72% 0, 96% 0, 38% 100%, 14% 100%); }
 .ex-scene-cast { position: absolute; inset: 0 0 0 44%; }
 .ex-scene-cast img { position: absolute; top: 4%; left: 50%; z-index: 1; width: auto; height: 720px; translate: -50% 0; pointer-events: none; }
+/* 有的立绘衣摆画到了图边，宽屏上会露出一条直边，两侧淡出 */
+.ex-scene-cast img { mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
 .ex-scene.is-full .ex-scene-cast img { height: 470px; }
 /* 只见其影：整个人压成一块暗色 */
 .ex-scene.is-shade .ex-scene-cast img { filter: brightness(.16) sepia(1) hue-rotate(-40deg); }
@@ -52,7 +54,7 @@
 .ex-price { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; font: 800 17px/1 var(--display); font-variant-numeric: tabular-nums; }
 .ex-price .pl-icon { width: 18px; height: 18px; color: var(--ex-gold); }
 .ex-price.is-short { color: var(--ex-hit); }
-.ex-price.is-sold { color: var(--faint); font-size: 14px; font-weight: 600; }
+.ex-price.is-sold { color: var(--muted); font-size: 14px; font-weight: 600; }
 .is-sold .ex-card, .is-sold .ex-relic, .is-sold .ex-row-copy { opacity: .35; }
 .ex-buy { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
 .ex-buy .pl-row { min-height: 68px; }
