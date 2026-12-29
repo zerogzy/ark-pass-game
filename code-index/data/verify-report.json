@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-29T22:23:35.728Z",
- "commit": "23c2313d9d454e1474499911a2f4dab24a43f0a9",
+ "generatedAt": "2026-12-29T22:45:02.973Z",
+ "commit": "3f8d989861305902132cd72bb06432b5010044ba",
  "pass": false,
  "mutationsDetected": true,
  "results": [
@@ -10,8 +10,8 @@
    "method": "git ls-files --cached --others --exclude-standard 去掉已从磁盘删除的，得到的路径集合与 index.files 逐一比对（没有 git add 的新文件也算）",
    "pass": true,
    "numbers": {
-    "git可见": 6682,
-    "索引": 6682,
+    "git可见": 6761,
+    "索引": 6761,
     "仅git": 0,
     "仅索引": 0
    },
@@ -24,8 +24,8 @@
    "method": "用 fs.readdirSync 递归遍历仓库目录（排除 .git、node_modules、code-index/ 与 .gitignore 忽略的文件），与 index.files 比对",
    "pass": true,
    "numbers": {
-    "磁盘": 6682,
-    "索引": 6682,
+    "磁盘": 6761,
+    "索引": 6761,
     "仅磁盘": 0,
     "仅索引": 0
    },
@@ -38,11 +38,11 @@
    "method": "git ls-tree -r HEAD 的每个 blob 与 index.files[].oid 比对得出差异清单，再与 git diff HEAD + 未跟踪文件清单逐一比对；没有未提交改动时，等于要求与 HEAD 完全一致",
    "pass": true,
    "numbers": {
-    "HEAD文件": 6682,
-    "索引": 6682,
-    "与HEAD一致": 6679,
-    "未提交改动": 3,
-    "commit": "23c2313d"
+    "HEAD文件": 6761,
+    "索引": 6761,
+    "与HEAD一致": 6761,
+    "未提交改动": 0,
+    "commit": "3f8d9898"
    },
    "problems": [],
    "problemCount": 0
@@ -53,9 +53,9 @@
    "method": "逐个读取磁盘文件，按 git blob 的定义（sha1(\"blob <长度>\\0\" + 内容)）自行计算哈希：先按原始字节算，不一致时再把 CRLF 归一成 LF 算；任一与 index.files[].oid 相同即视为内容一致",
    "pass": true,
    "numbers": {
-    "已哈希": 6682,
-    "原始字节一致": 6437,
-    "仅换行符不同": 245,
+    "已哈希": 6761,
+    "原始字节一致": 6427,
+    "仅换行符不同": 334,
     "不一致": 0
    },
    "problems": [],
@@ -67,9 +67,9 @@
    "method": "独立读取每个文本文件，标记所有顶层单元的 [docStart|start, end] 行区间，统计未被覆盖的非空行",
    "pass": true,
    "numbers": {
-    "文本文件": 291,
-    "总行数": 131359,
-    "非空行": 128099,
+    "文本文件": 370,
+    "总行数": 140003,
+    "非空行": 136024,
     "未覆盖": 0
    },
    "problems": [],
@@ -81,10 +81,10 @@
    "method": "用 meriyah（与提取器所用的 acorn 无关的另一个解析器）解析每个 JS 文件与内联脚本，取每个函数体、类体的 行:列 位置，与索引中 fn/method/cb/class 单元逐个比对；并比对顶层语句数、import 数、导出名",
    "pass": true,
    "numbers": {
-    "JS文件(含内联脚本所在HTML)": 185,
-    "函数": 3646,
+    "JS文件(含内联脚本所在HTML)": 254,
+    "函数": 4973,
     "类": 5,
-    "顶层语句": 2664
+    "顶层语句": 3653
    },
    "problems": [],
    "problemCount": 0
@@ -95,12 +95,12 @@
    "method": "不经过任何解析器，直接用正则逐行匹配 function 声明、函数赋值、class、顶格变量声明、addEventListener、process.env，再到索引里按「文件+行号+名字」查找",
    "pass": true,
    "numbers": {
-    "function声明": 1020,
-    "函数赋值": 457,
+    "function声明": 1328,
+    "函数赋值": 656,
     "class": 5,
-    "顶格变量": 890,
-    "addEventListener": 177,
-    "process.env": 47
+    "顶格变量": 1210,
+    "addEventListener": 194,
+    "process.env": 48
    },
    "problems": [],
    "problemCount": 0
@@ -111,9 +111,9 @@
    "method": "真实加载 app/server.js（Fastify 照常注册路由，不监听端口；数据库在系统临时目录），用 onRoute 钩子收集实际注册的路由，与索引的路由表比对",
    "pass": true,
    "numbers": {
-    "运行时路由": 63,
+    "运行时路由": 71,
     "其中 Fastify 自动补的 HEAD": 7,
-    "索引路由": 56
+    "索引路由": 64
    },
    "problems": [],
    "problemCount": 0
@@ -124,8 +124,8 @@
    "method": "对 app/ 下每个模块执行动态 import()，取 Object.keys(模块命名空间)，与索引中标记为导出的单元比对（admin.js 是命令行入口，不加载）",
    "pass": true,
    "numbers": {
-    "模块": 40,
-    "导出名": 245
+    "模块": 74,
+    "导出名": 394
    },
    "problems": [],
    "problemCount": 0
@@ -136,9 +136,9 @@
    "method": "用 css-tree（与提取器所用的 postcss 无关）解析每个样式表与内联 <style>，取每条规则、每个 at 规则的起始行，与索引中 rule/atrule 单元比对",
    "pass": true,
    "numbers": {
-    "样式表": 29,
-    "规则": 2787,
-    "at规则": 138
+    "样式表": 37,
+    "规则": 3328,
+    "at规则": 155
    },
    "problems": [],
    "problemCount": 0
@@ -149,7 +149,7 @@
    "method": "不解析，去掉注释和字符串后直接数 \"{\" 的个数，应等于索引中 规则数 + 带块的 at 规则数",
    "pass": true,
    "numbers": {
-    "花括号": 2925
+    "花括号": 3483
    },
    "problems": [],
    "problemCount": 0
@@ -160,11 +160,11 @@
    "method": "用 htmlparser2（与提取器所用的 parse5 无关）流式解析每个 HTML，收集所有 id、class、data-* 及其行号，与索引交叉表比对",
    "pass": true,
    "numbers": {
-    "HTML文件": 15,
-    "元素": 1072,
-    "id": 185,
-    "class": 531,
-    "data-*": 86
+    "HTML文件": 14,
+    "元素": 1026,
+    "id": 187,
+    "class": 477,
+    "data-*": 77
    },
    "problems": [],
    "problemCount": 0
@@ -175,7 +175,7 @@
    "method": "把 <script>/<style>/注释内容挖空后，用正则匹配 id=\"…\"，与索引中的 id 集合比对",
    "pass": true,
    "numbers": {
-    "id": 185
+    "id": 187
    },
    "problems": [],
    "problemCount": 0
@@ -186,9 +186,9 @@
    "method": "把 sql/sqlite-schema.sql 在内存 SQLite（node:sqlite）里真实执行，再查 sqlite_master 与 PRAGMA table_info，得到实际的表、列、索引，与索引中该文件的单元比对",
    "pass": true,
    "numbers": {
-    "表": 27,
-    "列": 172,
-    "索引": 15
+    "表": 29,
+    "列": 191,
+    "索引": 16
    },
    "problems": [],
    "problemCount": 0
@@ -199,9 +199,9 @@
    "method": "去掉注释后数 CREATE TABLE、CREATE INDEX 与分号结尾的语句数，与每个 .sql 文件的索引单元数比对",
    "pass": true,
    "numbers": {
-    "CREATE TABLE": 36,
-    "CREATE INDEX": 15,
-    "语句": 69
+    "CREATE TABLE": 38,
+    "CREATE INDEX": 16,
+    "语句": 72
    },
    "problems": [],
    "problemCount": 0
@@ -239,28 +239,110 @@
    "id": "I1",
    "title": "说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明",
    "method": "读取合并后的 data/semantic.json，逐个核对 describe=true 的单元、全部非图片文件、全部素材分组",
-   "pass": true,
+   "pass": false,
    "numbers": {
-    "应描述单元": 4703,
-    "建索引时经第二方复核": 682,
-    "随改动更新": 4021,
-    "文件小结": 293,
+    "应描述单元": 5804,
+    "建索引时经第二方复核": 677,
+    "随改动更新": 4603,
+    "文件小结": 372,
     "素材目录": 21
    },
-   "problems": [],
-   "problemCount": 0
+   "problems": [
+    "缺少描述：app/expedition/codex.js#const:KINDS@9",
+    "缺少描述：app/expedition/codex.js#fn:mergeSeen@12",
+    "缺少描述：app/expedition/codex.js#fn:noteSeen@17",
+    "缺少描述：app/expedition/codex.js#fn:faceOf@28",
+    "缺少描述：app/expedition/codex.js#fn:enemyBrief@33",
+    "缺少描述：app/expedition/codex.js#fn:codexView@39",
+    "缺少描述：app/expedition/codex.js#fn:fill@41",
+    "缺少描述：app/expedition/store.js#fn:getCodex@227",
+    "缺少描述：app/expedition/store.js#cb:withTransaction(fn) callback@228",
+    "缺少描述：design/play/make-font.py#stmt:\"\"\"裁出残响远征标题用的字体：思源黑体（Noto Sans SC，OFL 许可）取 800 粗细，只留标题会用到的字。 牌名、际遇名、敌人@1",
+    "缺少描述：design/play/make-font.py#assign:ROOT@13",
+    "缺少描述：design/play/make-font.py#assign:SOURCE@14",
+    "缺少描述：design/play/make-font.py#assign:TARGET@15",
+    "缺少描述：design/play/make-font.py#assign:CONTENT@16",
+    "缺少描述：design/play/make-font.py#assign:WEIGHT@17",
+    "缺少描述：design/play/make-font.py#assign:TITLES@18",
+    "缺少描述：design/play/make-font.py#fn:wanted@21",
+    "缺少描述：design/play/make-font.py#fn:main@32",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:战斗里会动的东西：指向、受击、跳数字、横幅、碎片、引导。都只动位移、缩放、透明度。@1",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:选中要打人的牌：能打的敌人脚下亮起一块，瞄准的那位再放大一点@15",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:预计打掉的一段先变白，右边写数字@21",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:白边垫在底下，压在暗红的残影上也看得清@30",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:横幅@57",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:第一场的引导@68",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:战斗画面的布局：敌人占上面，我方一条、费用和牌堆一条，手牌在最底下。动画和特效在 battle-fx.css。@1",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:背景：冷灰底上一块斜切的暗红，和海报同一套@5",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:第二层偏海蓝，第三层偏灰紫@14",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:敌人@27",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:人多时每位矮一些，意图跟着落到头顶@51",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:生命条@60",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:看着小，按得到：把可点的范围往外撑@75",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:我方@85",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:手牌@115",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:叠着时只露出左边一条，只放图标和数字@119",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/battle.css#section:矮屏：把地方让给敌人和手牌@147",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/card.css#section:牌面：上面是干员，下面一块纸色印牌名和效果。所有字号跟着牌宽走；窄牌写要点，宽牌写整句。@1",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/card.css#section:数字比牌面写的高或低@78",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/card.css#section:专属牌镶一圈镭射边@90",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/frame.css#section:远征自己的外框：颜色、局内常驻条、底部按钮条、说明气泡、菜单和规则。共用的外框在 ../play/shell.css。@1",
+    "缺少描述：public/_v024/minigames/pass/expedition/css/frame.css#section:标题字，只含远征里会出现的字，由 design/play/make-font.py 裁出@3"
+   ],
+   "problemCount": 564
   },
   {
    "id": "I2",
    "title": "说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码",
    "method": "每条说明都存着写下或核对它时那段源码的指纹；这里从磁盘重新读源码算指纹逐条比对，源码变了而说明没有重新核对的都会报出来。同时检查说明里没有写死行号",
-   "pass": true,
+   "pass": false,
    "numbers": {
-    "对得上": 5017,
-    "待核对": 0
+    "对得上": 5499,
+    "待核对": 134
    },
-   "problems": [],
-   "problemCount": 0
+   "problems": [
+    "android/build.mjs#const:VERSION_NAME@13：源码已改，说明没有重新核对",
+    "android/build.mjs#const:VERSION_CODE@14：源码已改，说明没有重新核对",
+    "app/expedition/index.js#fn:registerExpedition@18：源码已改，说明没有重新核对",
+    "app/expedition/store.js#fn:getState@65：源码已改，说明没有重新核对",
+    "app/expedition/store.js#cb:withTransaction(fn) callback@66：源码已改，说明没有重新核对",
+    "app/expedition/store.js#fn:startRun@106：源码已改，说明没有重新核对",
+    "app/expedition/store.js#cb:withTransaction(fn) callback@109：源码已改，说明没有重新核对",
+    "app/expedition/store.js#fn:settleRun@137：源码已改，说明没有重新核对",
+    "app/expedition/store.js#fn:act@176：源码已改，说明没有重新核对",
+    "app/expedition/store.js#cb:withTransaction(fn) callback@180：源码已改，说明没有重新核对",
+    "app/play/routes.js#const:SOURCES@18：源码已改，说明没有重新核对",
+    "app/server.js#stmt:registerPlay(app)@222：源码已改，说明没有重新核对",
+    "data/seed-state.json#path:$.bounties@1：说明提到的 reward 已不存在",
+    "design/play/make-font.py#stmt:if __name__ == '__main__': main()@45：与 design/icon/make-title.py#stmt:if __name__ == '__main__': main()@44 内容相同，说明是照搬的",
+    "public/_v024/minigames/pass/card-viewer.js#fn:loadStage@12：源码已改，说明没有重新核对",
+    "public/_v024/minigames/pass/card-viewer.js#fn:warmViewer@15：源码已改，说明没有重新核对",
+    "public/_v024/minigames/pass/card-viewer.js#cb:loadStage().then(fn) callback@16：源码已改，说明没有重新核对",
+    "public/_v024/minigames/pass/card-viewer.js#fn:openCardViewer@148：源码已改，说明没有重新核对",
+    "public/_v024/minigames/pass/card-viewer.js#fn:mount@281：源码已改，说明没有重新核对",
+    "public/_v024/minigames/pass/card-viewer.js#fn:flat@285：源码已改，说明没有重新核对",
+    "public/_v024/minigames/pass/draw-stage.js#fn:createDrawStage@6：源码已改，说明没有重新核对",
+    "public/_v024/minigames/pass/draw-stage.js#fn:show@20：源码已改，说明没有重新核对",
+    "public/_v024/minigames/pass/duel/index.html#block:header.pl-top@46：源码已改，说明没有重新核对",
+    "public/_v024/minigames/pass/duel/js/data.js#const:V@4：源码已改，说明没有重新核对",
+    "public/_v024/minigames/pass/expedition/index.html#block:header.pl-top@65：源码已改，说明没有重新核对",
+    "public/_v024/minigames/pass/expedition/js/app.js#const:setTab@27：从 public/_v024/minigames/pass/play/demo.js 搬来，内容有变",
+    "public/_v024/minigames/pass/expedition/js/app.js#stmt:onShow(fn)@156：从 public/_v024/minigames/pass/play/demo.js 搬来，内容有变",
+    "public/_v024/minigames/pass/expedition/js/battle.js#fn:$@41：从 public/_v024/minigames/pass/play/demo.js 搬来，内容有变",
+    "public/_v024/minigames/pass/expedition/js/library.js#const:stage@9：与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
+    "public/_v024/minigames/pass/expedition/js/lobby.js#const:stage@8：与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
+    "public/_v024/minigames/pass/expedition/js/map.js#const:stage@7：与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
+    "public/_v024/minigames/pass/expedition/js/offer.js#const:stage@8：与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
+    "public/_v024/minigames/pass/expedition/js/result.js#const:stage@8：与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
+    "public/_v024/minigames/pass/expedition/js/rooms.js#const:stage@9：与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
+    "public/_v024/minigames/pass/expedition/js/squad.js#const:stage@16：与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
+    "public/_v024/minigames/pass/expedition/js/store.js#let:guide@13：与 public/_v024/minigames/pass/app.js#let:guide@154 内容相同，说明是照搬的",
+    "public/_v024/minigames/pass/farm/index.html#block:header.topbar@92：源码已改，说明没有重新核对",
+    "public/_v024/minigames/pass/fonts/OFL.txt#file:(整个文件)@1：源码已改，说明没有重新核对",
+    "public/_v024/minigames/pass/guide-content.js#const:GUIDE_SLIDES@20：源码已改，说明没有重新核对",
+    "public/_v024/minigames/pass/home-play.js#fn:createPlayCards@18：源码已改，说明没有重新核对"
+   ],
+   "problemCount": 134
   },
   {
    "id": "K",
@@ -268,7 +350,7 @@
    "method": "取 app/ 与前端目录下的每个 .js / .css / .html，按文件名在 data/overview.md 里查找",
    "pass": false,
    "numbers": {
-    "应提到": 169
+    "应提到": 238
    },
    "problems": [
     "data/overview.md 没有提到 app/duel/ai.js",
@@ -284,35 +366,35 @@
     "data/overview.md 没有提到 app/duel/seed.js",
     "data/overview.md 没有提到 app/duel/store.js",
     "data/overview.md 没有提到 app/duel/values.js",
-    "data/overview.md 没有提到 app/play/rewards.js",
-    "data/overview.md 没有提到 app/play/routes.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/css/deck.css",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/css/match.css",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/css/piece.css",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/js/arena.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/js/auto-deck.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/js/deck.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/js/lesson.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/js/manual.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/js/match.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/js/piece.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/js/pointer.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/js/rank.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/js/result.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/js/rules.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/js/table-motion.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/js/table-view.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/duel/js/versus.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/foley-synth.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/guide.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/home-play.css",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/home-play.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/play-frame.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/play/demo.html",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/play/demo.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/play/host.js"
+    "data/overview.md 没有提到 app/expedition/codex.js",
+    "data/overview.md 没有提到 app/expedition/content/balance.js",
+    "data/overview.md 没有提到 app/expedition/content/cards-back.js",
+    "data/overview.md 没有提到 app/expedition/content/cards-front.js",
+    "data/overview.md 没有提到 app/expedition/content/cards-signature.js",
+    "data/overview.md 没有提到 app/expedition/content/cards.js",
+    "data/overview.md 没有提到 app/expedition/content/depths.js",
+    "data/overview.md 没有提到 app/expedition/content/enemies-normal.js",
+    "data/overview.md 没有提到 app/expedition/content/enemies-strong.js",
+    "data/overview.md 没有提到 app/expedition/content/enemies.js",
+    "data/overview.md 没有提到 app/expedition/content/events.js",
+    "data/overview.md 没有提到 app/expedition/content/keywords.js",
+    "data/overview.md 没有提到 app/expedition/content/relics.js",
+    "data/overview.md 没有提到 app/expedition/content/squads.js",
+    "data/overview.md 没有提到 app/expedition/engine/battle.js",
+    "data/overview.md 没有提到 app/expedition/engine/event.js",
+    "data/overview.md 没有提到 app/expedition/engine/fork.js",
+    "data/overview.md 没有提到 app/expedition/engine/intent.js",
+    "data/overview.md 没有提到 app/expedition/engine/loot.js",
+    "data/overview.md 没有提到 app/expedition/engine/map.js",
+    "data/overview.md 没有提到 app/expedition/engine/preview.js",
+    "data/overview.md 没有提到 app/expedition/engine/rng.js",
+    "data/overview.md 没有提到 app/expedition/engine/run-effects.js",
+    "data/overview.md 没有提到 app/expedition/engine/run.js",
+    "data/overview.md 没有提到 app/expedition/engine/score.js",
+    "data/overview.md 没有提到 app/expedition/engine/squad.js",
+    "data/overview.md 没有提到 app/expedition/engine/text.js"
    ],
-   "problemCount": 45
+   "problemCount": 106
   },
   {
    "id": "J",
@@ -321,10 +403,10 @@
    "pass": true,
    "numbers": {
     "文档": 15,
-    "应有锚点": 18023,
-    "实有锚点": 18023,
-    "文件": 6682,
-    "单元": 11320
+    "应有锚点": 20662,
+    "实有锚点": 20662,
+    "文件": 6761,
+    "单元": 13880
    },
    "problems": [],
    "problemCount": 0
@@ -502,7 +584,7 @@
     {
      "id": "F2",
      "detected": true,
-     "sample": "sql/sqlite-schema.sql：CREATE INDEX 15 条，索引 14 条"
+     "sample": "sql/sqlite-schema.sql：CREATE INDEX 16 条，索引 15 条"
     }
    ],
    "detected": true
@@ -535,7 +617,7 @@
     {
      "id": "I2",
      "detected": true,
-     "sample": "app/auth.js#fn:setSessionCookie@29：源码已改，说明没有重新核对"
+     "sample": "android/build.mjs#const:VERSION_NAME@13：源码已改，说明没有重新核对"
     }
    ],
    "detected": true

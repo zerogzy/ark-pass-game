@@ -1,0 +1,5589 @@
+{
+ "note": "逐条打开 where 指向的源码，把 desc 写成或改成与现在代码相符的说明（不写行号），再把 done 改成 true；全部处理完重新运行 node code-index/tools/update.mjs",
+ "items": [
+  {
+   "id": "android/build.mjs#const:VERSION_NAME@13",
+   "where": "android/build.mjs:13",
+   "reason": "代码已改",
+   "desc": "APP 的版本名，写进 APK、浏览器标识（`ArkPassApp/` 后面的部分）、输出文件名和 `release.json`；发新版时手动修改。",
+   "done": false,
+   "hash": "d234271a9e31"
+  },
+  {
+   "id": "android/build.mjs#const:VERSION_CODE@14",
+   "where": "android/build.mjs:14",
+   "reason": "代码已改",
+   "desc": "APP 的版本号，发新版时要加 1，否则 APP 和系统都不认为是更新。",
+   "done": false,
+   "hash": "629404f2a132"
+  },
+  {
+   "id": "app/expedition/codex.js#const:KINDS@9",
+   "where": "app/expedition/codex.js:9",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "93c79e84d3cf"
+  },
+  {
+   "id": "app/expedition/codex.js#fn:mergeSeen@12",
+   "where": "app/expedition/codex.js:12-14",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "02640ef5020b"
+  },
+  {
+   "id": "app/expedition/codex.js#fn:noteSeen@17",
+   "where": "app/expedition/codex.js:17-25",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "3b90a2e2696f"
+  },
+  {
+   "id": "app/expedition/codex.js#fn:faceOf@28",
+   "where": "app/expedition/codex.js:28-31",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "933352f1f87c"
+  },
+  {
+   "id": "app/expedition/codex.js#fn:enemyBrief@33",
+   "where": "app/expedition/codex.js:33-36",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ba76378703fe!"
+  },
+  {
+   "id": "app/expedition/codex.js#fn:codexView@39",
+   "where": "app/expedition/codex.js:39-49",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b3a889b2f1fc"
+  },
+  {
+   "id": "app/expedition/codex.js#fn:fill@41",
+   "where": "app/expedition/codex.js:41-43",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c7e537f457a1"
+  },
+  {
+   "id": "app/expedition/index.js#fn:registerExpedition@18",
+   "where": "app/expedition/index.js:18-27",
+   "reason": "代码已改",
+   "desc": "在 Fastify 实例上注册远征的全部路由。",
+   "done": false,
+   "hash": "2b901697bb18"
+  },
+  {
+   "id": "app/expedition/store.js#fn:getState@65",
+   "where": "app/expedition/store.js:65-77",
+   "reason": "代码已改",
+   "desc": "总览接口：进度、奖励次数、进行中的一局和上一局的结算。",
+   "done": false,
+   "hash": "11487a7ad004!"
+  },
+  {
+   "id": "app/expedition/store.js#cb:withTransaction(fn) callback@66",
+   "where": "app/expedition/store.js:66-76",
+   "reason": "代码已改",
+   "desc": "在事务里读出这一局、进度和奖励次数，拼成总览。",
+   "done": false,
+   "hash": "fe5093a99dce"
+  },
+  {
+   "id": "app/expedition/store.js#fn:startRun@106",
+   "where": "app/expedition/store.js:106-134",
+   "reason": "代码已改",
+   "desc": "开局接口：同一请求编号返回同一局；核对深度和队伍后建局并记次数。",
+   "done": false,
+   "hash": "4356e00d3045!"
+  },
+  {
+   "id": "app/expedition/store.js#cb:withTransaction(fn) callback@109",
+   "where": "app/expedition/store.js:109-133",
+   "reason": "代码已改",
+   "desc": "在事务里核对请求编号、深度和队伍，建局并存好，再记一次开局。",
+   "done": false,
+   "hash": "f6b5caf1066e"
+  },
+  {
+   "id": "app/expedition/store.js#fn:settleRun@137",
+   "where": "app/expedition/store.js:137-173",
+   "reason": "代码已改",
+   "desc": "结算：发缘元和每周首通、解锁深度、更新统计和本周最高分。",
+   "done": false,
+   "hash": "afb6264b2d33"
+  },
+  {
+   "id": "app/expedition/store.js#fn:act@176",
+   "where": "app/expedition/store.js:176-194",
+   "reason": "代码已改",
+   "desc": "动作接口：核对局号和步数，重发返回上次结果，否则执行一步并保存。",
+   "done": false,
+   "hash": "414b1a222b7c!"
+  },
+  {
+   "id": "app/expedition/store.js#cb:withTransaction(fn) callback@180",
+   "where": "app/expedition/store.js:180-193",
+   "reason": "代码已改",
+   "desc": "在事务里核对局号和步数，执行一步，结束的话先结算，然后存好。",
+   "done": false,
+   "hash": "13150792c188"
+  },
+  {
+   "id": "app/expedition/store.js#fn:getCodex@227",
+   "where": "app/expedition/store.js:227-233",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "14ae1884ade9!"
+  },
+  {
+   "id": "app/expedition/store.js#cb:withTransaction(fn) callback@228",
+   "where": "app/expedition/store.js:228-232",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a36cc1006208"
+  },
+  {
+   "id": "app/play/routes.js#const:SOURCES@18",
+   "where": "app/play/routes.js:18-21",
+   "reason": "代码已改",
+   "desc": "每个玩法的摘要函数，收 `session`，返回 `{ line, hot }`；远征接的是 `expeditionSummary`，对弈还是默认的话。",
+   "done": false,
+   "hash": "635c4c22bd71"
+  },
+  {
+   "id": "app/server.js#stmt:registerPlay(app)@222",
+   "where": "app/server.js:222",
+   "reason": "代码已改",
+   "desc": "注册两个新玩法共用的接口。",
+   "done": false,
+   "hash": "382358e163d9"
+  },
+  {
+   "id": "data/seed-state.json#path:$.bounties@1",
+   "where": "data/seed-state.json",
+   "reason": "说明提到的 reward 已不存在",
+   "desc": "原版悬赏任务列表，固定 3 条 `{slot, quantity, reward, done}`：槽 1 要求 `series: 15` 的卡 2 张奖 120，槽 2 任意 1 张奖 100，槽 3 指定 `key: char_4178_alanna:1` 奖 120，`done` 全为 `false`。是静态快照，当前没有接口能完成或刷新它们。",
+   "done": false,
+   "hash": "2e08d120b259"
+  },
+  {
+   "id": "design/play/make-font.py#stmt:\"\"\"裁出残响远征标题用的字体：思源黑体（Noto Sans SC，OFL 许可）取 800 粗细，只留标题会用到的字。 牌名、际遇名、敌人@1",
+   "where": "design/play/make-font.py:1-5",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "686830a545c6"
+  },
+  {
+   "id": "design/play/make-font.py#assign:ROOT@13",
+   "where": "design/play/make-font.py:13",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f26bbea0ff28"
+  },
+  {
+   "id": "design/play/make-font.py#assign:SOURCE@14",
+   "where": "design/play/make-font.py:14",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "dfcf82d0624c"
+  },
+  {
+   "id": "design/play/make-font.py#assign:TARGET@15",
+   "where": "design/play/make-font.py:15",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "cf3e610310ba"
+  },
+  {
+   "id": "design/play/make-font.py#assign:CONTENT@16",
+   "where": "design/play/make-font.py:16",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c2ed5877c91d"
+  },
+  {
+   "id": "design/play/make-font.py#assign:WEIGHT@17",
+   "where": "design/play/make-font.py:17",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "9a6aa2198fea"
+  },
+  {
+   "id": "design/play/make-font.py#assign:TITLES@18",
+   "where": "design/play/make-font.py:18",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f72eafb65d34"
+  },
+  {
+   "id": "design/play/make-font.py#fn:wanted@21",
+   "where": "design/play/make-font.py:21-29",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b4efcbcf38c5"
+  },
+  {
+   "id": "design/play/make-font.py#fn:main@32",
+   "where": "design/play/make-font.py:32-42",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d3804ba4b447"
+  },
+  {
+   "id": "design/play/make-font.py#stmt:if __name__ == '__main__': main()@45",
+   "where": "design/play/make-font.py:45-46",
+   "reason": "与 design/icon/make-title.py#stmt:if __name__ == '__main__': main()@44 内容相同，说明是照搬的",
+   "desc": "直接运行脚本时执行 `main`。",
+   "done": false,
+   "hash": "655290bc8147"
+  },
+  {
+   "id": "public/_v024/minigames/pass/card-viewer.js#fn:loadStage@12",
+   "where": "public/_v024/minigames/pass/card-viewer.js:12",
+   "reason": "代码已改",
+   "desc": "按需并行导入 `pass-inspect.js`（连带 `pass-model.js` 和 three.js）和 `pass-press.js`，返回两个模块。",
+   "done": false,
+   "hash": "195d3e41802f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/card-viewer.js#fn:warmViewer@15",
+   "where": "public/_v024/minigames/pass/card-viewer.js:15-20",
+   "reason": "代码已改",
+   "desc": "导出：进了页面、画面稳下来以后调用，先取回模型代码、启动备卡的后台线程，再用 `warmPool` 编译着色器，点开第一张卡就不用等；失败不影响使用。由 `app.js` 和 `showcase.js` 调用。",
+   "done": false,
+   "hash": "203c3f148a92"
+  },
+  {
+   "id": "public/_v024/minigames/pass/card-viewer.js#cb:loadStage().then(fn) callback@16",
+   "where": "public/_v024/minigames/pass/card-viewer.js:16-19",
+   "reason": "代码已改",
+   "desc": "模型代码取回来后启动后台线程，再取备画布的 `pass-pool.js`。",
+   "done": false,
+   "hash": "813d721cde5d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/card-viewer.js#fn:openCardViewer@148",
+   "where": "public/_v024/minigames/pass/card-viewer.js:148-318",
+   "reason": "代码已改",
+   "desc": "导出的检视器入口：`card` 为空返回 `null`，否则静默关掉旧检视器，用 `looksOf` 算出样子，在 `body` 上建全屏对话框（先按 `seatOf` 的位置垫一张小图 `card.thumb`，播放弹出和扫光，系统栏变深），再由 `mount` 在后台备好并摆出通行证，失败改平面版。`item` 带 `instance_id` 或 `serial_number` 才算真实藏品并显示钢印与磨损；款式名按 `toneOf` 查，大隐藏另加 `cv-crimson` 或 `cv-prism` 类换展台底色，`--tier` 颜色由 `colorOf` 按官方星级取，棱彩版用 `PRISM_TINTS` 写入星级标签的渐变底色 `--badge`。标题和背后的大字用中文名。返回 `{ close, back }`。",
+   "done": false,
+   "hash": "629c8b904e72"
+  },
+  {
+   "id": "public/_v024/minigames/pass/card-viewer.js#fn:mount@281",
+   "where": "public/_v024/minigames/pass/card-viewer.js:281-311",
+   "reason": "代码已改",
+   "desc": "摆上立体的通行证：模型代码和贴图同时备，备好时已经关掉就停下；建不了 3D 舞台改平面版；画质选了 AI 超分的另外去取放大过的立绘。`again` 为真表示画面丢过一次，这是重摆。",
+   "done": false,
+   "hash": "ef8b2ddc1044"
+  },
+  {
+   "id": "public/_v024/minigames/pass/card-viewer.js#fn:flat@285",
+   "where": "public/_v024/minigames/pass/card-viewer.js:285-291",
+   "reason": "代码已改",
+   "desc": "切到平面版：在页面里另做一份画布（后台线程交回来的是给显卡用的像素，用不了），交给 `flatStage`，并禁用「对光」「看磨损」按钮。",
+   "done": false,
+   "hash": "4794e7f73799"
+  },
+  {
+   "id": "public/_v024/minigames/pass/draw-stage.js#fn:createDrawStage@6",
+   "where": "public/_v024/minigames/pass/draw-stage.js:6-57",
+   "reason": "代码已改",
+   "desc": "创建抽卡页待机盒子的控制器，`host` 是 `#drawBox`，返回 `{ show, hide }`。先用 `packUrl` 垫平面盒面，再按需加载 `unbox.js` 换成可转动的 3D 盒子；系统要求减少动态效果、加载失败或 WebGL 画面丢失时一直用平面盒面。内部用 `ticket` 丢弃切换卡池时过期的加载。由 `app.js` 的 `boot()` 创建。",
+   "done": false,
+   "hash": "aa124e1a7e67"
+  },
+  {
+   "id": "public/_v024/minigames/pass/draw-stage.js#fn:show@20",
+   "where": "public/_v024/minigames/pass/draw-stage.js:20-48",
+   "reason": "代码已改",
+   "desc": "切到 `pool` 这一期的盒子；与当前同一期时只恢复播放。写入光晕颜色 `--coat` 和 `aria-label`，等 `artFonts()` 后把平面盒面写进 `--pack`，再加载 `unbox.js`，用 `createShowcase` 建舞台（只建一次）、加 `live` 类并 `setPool(pool)`；期间已离开抽卡页则马上暂停，出错就释放舞台并 `drop()`。由 `renderDrawShowcase` 调用。",
+   "done": false,
+   "hash": "dba39500c5c4!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/index.html#block:header.pl-top@46",
+   "where": "public/_v024/minigames/pass/duel/index.html:46-59",
+   "reason": "代码已改",
+   "desc": "顶栏：点头像和名字回主站，右边是缘元、规则按钮和声音开关；规则由 `app.js` 接，其余由 `shell.js` 接好。",
+   "done": false,
+   "hash": "d54a89352c93"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/data.js#const:V@4",
+   "where": "public/_v024/minigames/pass/duel/js/data.js:4",
+   "reason": "代码已改",
+   "desc": "图片网址带的版本参数。",
+   "done": false,
+   "hash": "1a8c098b30ab"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle-fx.css#section:战斗里会动的东西：指向、受击、跳数字、横幅、碎片、引导。都只动位移、缩放、透明度。@1",
+   "where": "public/_v024/minigames/pass/expedition/css/battle-fx.css:1-13",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "75fab5f90f93"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle-fx.css#section:选中要打人的牌：能打的敌人脚下亮起一块，瞄准的那位再放大一点@15",
+   "where": "public/_v024/minigames/pass/expedition/css/battle-fx.css:15-19",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e709a24b6fe3"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle-fx.css#section:预计打掉的一段先变白，右边写数字@21",
+   "where": "public/_v024/minigames/pass/expedition/css/battle-fx.css:21-29",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "472c5608af57"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle-fx.css#section:白边垫在底下，压在暗红的残影上也看得清@30",
+   "where": "public/_v024/minigames/pass/expedition/css/battle-fx.css:30-55",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "21430e92c157"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle-fx.css#section:横幅@57",
+   "where": "public/_v024/minigames/pass/expedition/css/battle-fx.css:57-66",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "bfcf5ba18f55"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle-fx.css#section:第一场的引导@68",
+   "where": "public/_v024/minigames/pass/expedition/css/battle-fx.css:68-82",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "299894918c15"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle.css#section:战斗画面的布局：敌人占上面，我方一条、费用和牌堆一条，手牌在最底下。动画和特效在 battle-fx.css。@1",
+   "where": "public/_v024/minigames/pass/expedition/css/battle.css:1-3",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "35f667d0dbce"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle.css#section:背景：冷灰底上一块斜切的暗红，和海报同一套@5",
+   "where": "public/_v024/minigames/pass/expedition/css/battle.css:5-13",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "94b4836389a2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle.css#section:第二层偏海蓝，第三层偏灰紫@14",
+   "where": "public/_v024/minigames/pass/expedition/css/battle.css:14-25",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "5e035625b0e9"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle.css#section:敌人@27",
+   "where": "public/_v024/minigames/pass/expedition/css/battle.css:27-50",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ba606f3d6333"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle.css#section:人多时每位矮一些，意图跟着落到头顶@51",
+   "where": "public/_v024/minigames/pass/expedition/css/battle.css:51-58",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4a8fb04c4ca5"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle.css#section:生命条@60",
+   "where": "public/_v024/minigames/pass/expedition/css/battle.css:60-74",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "5e544903cd76"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle.css#section:看着小，按得到：把可点的范围往外撑@75",
+   "where": "public/_v024/minigames/pass/expedition/css/battle.css:75-83",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "abb9a6b5de04"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle.css#section:我方@85",
+   "where": "public/_v024/minigames/pass/expedition/css/battle.css:85-113",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4380d71029bb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle.css#section:手牌@115",
+   "where": "public/_v024/minigames/pass/expedition/css/battle.css:115-118",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "0e0c11d6ee2a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle.css#section:叠着时只露出左边一条，只放图标和数字@119",
+   "where": "public/_v024/minigames/pass/expedition/css/battle.css:119-146",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7d37fce8a6f2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle.css#section:矮屏：把地方让给敌人和手牌@147",
+   "where": "public/_v024/minigames/pass/expedition/css/battle.css:147-153",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7a1856b03649"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/card.css#section:牌面：上面是干员，下面一块纸色印牌名和效果。所有字号跟着牌宽走；窄牌写要点，宽牌写整句。@1",
+   "where": "public/_v024/minigames/pass/expedition/css/card.css:1-77",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6daae5799016"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/card.css#section:数字比牌面写的高或低@78",
+   "where": "public/_v024/minigames/pass/expedition/css/card.css:78-88",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ebd73f00be4a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/card.css#section:专属牌镶一圈镭射边@90",
+   "where": "public/_v024/minigames/pass/expedition/css/card.css:90-96",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b9a1eabeaf9c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/frame.css#section:远征自己的外框：颜色、局内常驻条、底部按钮条、说明气泡、菜单和规则。共用的外框在 ../play/shell.css。@1",
+   "where": "public/_v024/minigames/pass/expedition/css/frame.css:1",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7164d9ebb223"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/frame.css#section:标题字，只含远征里会出现的字，由 design/play/make-font.py 裁出@3",
+   "where": "public/_v024/minigames/pass/expedition/css/frame.css:3-33",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e971bfe78eb3"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/frame.css#section:局内常驻条@35",
+   "where": "public/_v024/minigames/pass/expedition/css/frame.css:35-70",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d063e17f0141"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/frame.css#section:底部按钮条@72",
+   "where": "public/_v024/minigames/pass/expedition/css/frame.css:72-85",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6bf22d599e21"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/frame.css#section:说明气泡@87",
+   "where": "public/_v024/minigames/pass/expedition/css/frame.css:87-106",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "535fdfc85ce2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/frame.css#section:菜单、规则、弹层里的零件@108",
+   "where": "public/_v024/minigames/pass/expedition/css/frame.css:108-162",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2f88857bb2c4"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/library.css#section:图录和榜单。@1",
+   "where": "public/_v024/minigames/pass/expedition/css/library.css:1-35",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "3edf8de5caa3"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/lobby.css#section:大厅：大海报、深度、队伍；结算页也用这张海报。@1",
+   "where": "public/_v024/minigames/pass/expedition/css/lobby.css:1-15",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "be3d072b86f4"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/lobby.css#section:右边斜切的亮面和黑斜纹@16",
+   "where": "public/_v024/minigames/pass/expedition/css/lobby.css:16-37",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c2c4ca44aad2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/lobby.css#section:本周首通已经拿过的，底下一道短线@38",
+   "where": "public/_v024/minigames/pass/expedition/css/lobby.css:38-50",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f82614633a6e"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/lobby.css#section:结算@52",
+   "where": "public/_v024/minigames/pass/expedition/css/lobby.css:52-84",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "8716ef6004e8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/map.css#section:路线图：手机上一条竖着的路，首领横在最上面；宽屏左边是首领的大海报，右边是路。节点间距在 js/map.js 里。@1",
+   "where": "public/_v024/minigames/pass/expedition/css/map.css:1-44",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "3b7c333295a7"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/map.css#section:走不到的往后退@45",
+   "where": "public/_v024/minigames/pass/expedition/css/map.css:45-57",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "278575f72f23"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/rooms.css#section:不打架的节点：场景图、选项、货架，还有战斗后的三选一。@1",
+   "where": "public/_v024/minigames/pass/expedition/css/rooms.css:1-3",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2c3491992d21"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/rooms.css#section:场景图：色块、斜切亮面、黑斜纹，加一张立绘@5",
+   "where": "public/_v024/minigames/pass/expedition/css/rooms.css:5-20",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "05d19a2a3ec9"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/rooms.css#section:有的立绘衣摆画到了图边，宽屏上会露出一条直边，两侧淡出@21",
+   "where": "public/_v024/minigames/pass/expedition/css/rooms.css:21-23",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2333a8bf32d7"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/rooms.css#section:只见其影：整个人压成一块暗色@24",
+   "where": "public/_v024/minigames/pass/expedition/css/rooms.css:24-47",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "63ab8d39c1f0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/rooms.css#section:行商@49",
+   "where": "public/_v024/minigames/pass/expedition/css/rooms.css:49-60",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "9fae94086aab"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/rooms.css#section:三选一@62",
+   "where": "public/_v024/minigames/pass/expedition/css/rooms.css:62-112",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f15c70d2169e"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/squad.css#section:编队：台上四位并排的全身立绘，底下可选的干员网格。@1",
+   "where": "public/_v024/minigames/pass/expedition/css/squad.css:1-77",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "03265c2092ac"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/index.html#block:header.pl-top@65",
+   "where": "public/_v024/minigames/pass/expedition/index.html:65-76",
+   "reason": "代码已改",
+   "desc": "顶栏：点头像和名字回主站，右边是缘元和声音开关，都由 `shell.js` 接好。",
+   "done": false,
+   "hash": "a5e1d0c427cb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/index.html#block:header#hud.ex-hud@78",
+   "where": "public/_v024/minigames/pass/expedition/index.html:78",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "25b421d6db94"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/index.html#block:section#battle.ex-battle@85",
+   "where": "public/_v024/minigames/pass/expedition/index.html:85",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7e66fbea75ad"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/index.html#block:footer#go.ex-go@86",
+   "where": "public/_v024/minigames/pass/expedition/index.html:86",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b11a9fa55133"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/index.html#block:div#layer.ex-layer@87",
+   "where": "public/_v024/minigames/pass/expedition/index.html:87",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "19c27ffd8098"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/index.html#block:nav#tabs.pl-tabs@89",
+   "where": "public/_v024/minigames/pass/expedition/index.html:89-94",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "572aa493f6b8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#const:{ body }@18",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:18",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "9cb50a185659"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#const:foot@19",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:19",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "41235a14b010"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#const:layer@20",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:20",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f39757efb26c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#let:tab@21",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:21",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "39096a9688d1"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#let:place@23",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:23",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4314635e1264"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#let:release@24",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:24",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "be0617662a74"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#let:ready@25",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:25",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "1340d836844e"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#const:setTab@27",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:27",
+   "reason": "从 public/_v024/minigames/pass/play/demo.js 搬来，内容有变",
+   "desc": "切换导航高亮的函数，点哪个就高亮哪个。",
+   "done": false,
+   "hash": "b014dd889b33"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#stmt:document.querySelector('#rules').innerHTML =@28",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:28",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "fb2e0402f65b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#stmt:document.querySelector('#rules').addEventListener('click')@29",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:29",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c3e70a183130"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#fn:enter@32",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:32-45",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "0cb9261cc0e5"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#fn:openTab@47",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:47-55",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "9ff7502a8cfc"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#fn:openLobby@57",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:57-61",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "40a6f6d5cfb4"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#fn:go@63",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:63-71",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "34143575cdc4"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#fn:showRun@76",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:76-105",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "1bef78d61f4e"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#fn:onDone@98",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:98",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4034ab477987!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#fn:onLost@98",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:98",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4034ab477987!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#fn:arrive@108",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:108-116",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "5f91ac55e470!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#fn:step@119",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:119-139",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c67559d98cd0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#cb:guard(null) callback@121",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:121-130",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "62c25de3ee3a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#fn:afterResult@142",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:142-146",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6051be4ecf9f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#fn:again@147",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:147-150",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c8863345d70b!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#stmt:setAbandon(fn)@152",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:152",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "084547221338"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#stmt:onShow(fn)@156",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:156-175",
+   "reason": "从 public/_v024/minigames/pass/play/demo.js 搬来，内容有变",
+   "desc": "显示时如果还没有余额，先填 100 缘元看样子。",
+   "done": false,
+   "hash": "73d6a5c9696f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#stmt:onHide(settleBattle)@176",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:176",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7005e7b35635"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#fn:failed@178",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:178-183",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "81091e520770"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js#fn:stage.querySelector('.btn').onclick@182",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js:182",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "3136f895149f!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/art.js#const:MEDIA@2",
+   "where": "public/_v024/minigames/pass/expedition/js/art.js:2",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "085507a553c8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/art.js#const:STAMP@3",
+   "where": "public/_v024/minigames/pass/expedition/js/art.js:3",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "db4abf4bae48"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/art.js#fn:split@5",
+   "where": "public/_v024/minigames/pass/expedition/js/art.js:5-8",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "dbddd8420aaa"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/art.js#fn:bust@11",
+   "where": "public/_v024/minigames/pass/expedition/js/art.js:11-13",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "0572a06ddcf3"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/art.js#fn:figure@16",
+   "where": "public/_v024/minigames/pass/expedition/js/art.js:16",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f76bc07958a5"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/art.js#const:BOSSES@19",
+   "where": "public/_v024/minigames/pass/expedition/js/art.js:19-23",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "9ee83dc7c1e0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/art.js#const:loading@25",
+   "where": "public/_v024/minigames/pass/expedition/js/art.js:25",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "85fe3ba5e9a8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/art.js#fn:loadImage@27",
+   "where": "public/_v024/minigames/pass/expedition/js/art.js:27-37",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7e62fbf286ce"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/art.js#cb:image.decode().then(fn) callback #1@31",
+   "where": "public/_v024/minigames/pass/expedition/js/art.js:31-34",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7ef02c8cbe50"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#const:root@16",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:16",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d4b515fa11ce"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:pileHtml@17",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:17",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "db2619ec614f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:frame@19",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:19-32",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7f42005f76bd"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#let:scene@34",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:34",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "04b0437cef7c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:createScene@37",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:37-346",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "5d0003ddb4cf"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:$@41",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:41",
+   "reason": "从 public/_v024/minigames/pass/play/demo.js 搬来，内容有变",
+   "desc": "`document.querySelector` 的简写。",
+   "done": false,
+   "hash": "eb775228ddeb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:battle@44",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:44",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "573324f63fd4"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:alive@58",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:58",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ae94943a0b87"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:alone@59",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:59",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "284cacdfc85c!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:foeAt@62",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:62-68",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e0ec61bf54fe"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:launch@72",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:72",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "54787c2261da!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:guess@78",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:78-87",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ff5d710f55c9!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:over@89",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:89-93",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "777f332394fb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:throwCard@102",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:102-112",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "484a2db83dfe"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:sync@117",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:117-142",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "edf18dd9d88a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:send@144",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:144-174",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e05cc63d648f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:tryPlay@176",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:176-189",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "362202ec3d0d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:commit@191",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:191-201",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "3bfd760f8b77"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:before@194",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:194-199",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7736b9b900b4"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:startPick@205",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:205-210",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "880b5d664d23"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:stopPick@211",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:211-217",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a31058bd51b1"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:choose@218",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:218-231",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4f9df6617933"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:hint@232",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:232-236",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f585910fafae"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:endTurn@238",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:238-244",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4b1757ae23a9"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:before@243",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:243",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7283c4cf1373!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:explain@248",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:248-263",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "fb125cc4035d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:click@265",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:265-283",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6f7bcde2dbce!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:key@286",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:286-304",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e5ee526d5fc3!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#cb:setInterval(fn) callback@305",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:305-308",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e05a32c32435"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:open@313",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:313-332",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "186d664c27b0!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:finish@333",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:333",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e7d793474417!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:close@334",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:334-344",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "5a7b396d7b8b!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:closeBattle@348",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:348-351",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6fad0bea28da"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:openBattle@353",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:353-357",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6a3c729ffdba"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js#fn:settleBattle@360",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js:360",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a925b96135cb!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js#fn:createBoard@9",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js:9-91",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "cf02e9a391c5"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js#fn:$@10",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js:10",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "eb775228ddeb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js#fn:auraHtml@12",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js:12-13",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "169786f98beb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js#fn:paintMe@15",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js:15-19",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "5def9ac80388!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js#fn:find@22",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js:22-26",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "48310e4a91e9"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js#fn:board.meSpot@31",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js:31",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a62cbe5a56ef"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js#fn:board.paintEnergy@34",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js:34-39",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "dad929c9eab0!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js#fn:board.paintPiles@40",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js:40-43",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "98481c33b2a1!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js#fn:board.paintEnd@45",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js:45-58",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b5555ae5501d!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js#fn:board.turn@59",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js:59-62",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a9387acbd682!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js#fn:board.foeTurn@63",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js:63-65",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "00be9f53d148!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js#fn:board.hop@68",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js:68-72",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4bd0ef51e503!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js#fn:board.hurt@73",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js:73-76",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2b5a68642032!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js#fn:board.badge@78",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js:78-88",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "557a5e8928f2!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js#fn:then@87",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js:87",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a6c10c2c9359!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/card.js#const:BRIEF_MAX@7",
+   "where": "public/_v024/minigames/pass/expedition/js/card.js:7",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e645fa6be55a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/card.js#fn:chips@9",
+   "where": "public/_v024/minigames/pass/expedition/js/card.js:9-11",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ee4b22f91bce"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/card.js#fn:cardFace@14",
+   "where": "public/_v024/minigames/pass/expedition/js/card.js:14-28",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "9ffd8db5dca1"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/card.js#fn:classOf@30",
+   "where": "public/_v024/minigames/pass/expedition/js/card.js:30-32",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ace40d0a1452"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/card.js#fn:cardHtml@35",
+   "where": "public/_v024/minigames/pass/expedition/js/card.js:35-38",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2f9abc14831b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/card.js#fn:cardElement@40",
+   "where": "public/_v024/minigames/pass/expedition/js/card.js:40-44",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "cb27521935b5"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/card.js#fn:refinedOf@47",
+   "where": "public/_v024/minigames/pass/expedition/js/card.js:47",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "cd7a42a78856"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/coach.js#const:KEY@4",
+   "where": "public/_v024/minigames/pass/expedition/js/coach.js:4",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "bc36ddeb6ec5"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/coach.js#const:STEPS@5",
+   "where": "public/_v024/minigames/pass/expedition/js/coach.js:5-10",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "dce77b002237"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/coach.js#fn:coach@12",
+   "where": "public/_v024/minigames/pass/expedition/js/coach.js:12-46",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "942edbb43093"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/coach.js#fn:done@20",
+   "where": "public/_v024/minigames/pass/expedition/js/coach.js:20-23",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7233344bd627"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/coach.js#fn:show@25",
+   "where": "public/_v024/minigames/pass/expedition/js/coach.js:25-39",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "caed964e90d2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/coach.js#cb:el.addEventListener('click') callback@40",
+   "where": "public/_v024/minigames/pass/expedition/js/coach.js:40-43",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "710a6e73caa3"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/echo.js#const:FULL@5",
+   "where": "public/_v024/minigames/pass/expedition/js/echo.js:5",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6c4fa0eafbea"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/echo.js#fn:paint@11",
+   "where": "public/_v024/minigames/pass/expedition/js/echo.js:11-61",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "8aaaec4583d6"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/echo.js#fn:back@44",
+   "where": "public/_v024/minigames/pass/expedition/js/echo.js:44-54",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "0523864aab9e"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/echo.js#fn:createEcho@64",
+   "where": "public/_v024/minigames/pass/expedition/js/echo.js:64-75",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "29523741b4bb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/echo.js#fn:set@69",
+   "where": "public/_v024/minigames/pass/expedition/js/echo.js:69-73",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "253968fe589e!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/echo.js#fn:shatter@78",
+   "where": "public/_v024/minigames/pass/expedition/js/echo.js:78-108",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "5ac440c56ebd"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/echo.js#fn:edge@81",
+   "where": "public/_v024/minigames/pass/expedition/js/echo.js:81",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "0d169d95e11b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/echo.js#cb:Array.from({ length: rows + 1 }) callback@82",
+   "where": "public/_v024/minigames/pass/expedition/js/echo.js:82-84",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c4e03db3577e"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/echo.js#fn:then@105",
+   "where": "public/_v024/minigames/pass/expedition/js/echo.js:105",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "41c9463d902a!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#const:INTENT_ICON@9",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:9",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "0a84c36b95a9"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:intentHtml@12",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:12-22",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "41535ccaeb7b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#cb:intent.parts.map(fn) callback@14",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:14-21",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "649e428f5546"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:intentText@25",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:25-37",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ae86770ffd0c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:all@27",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:27",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "75917e75ab2c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#cb:intent.parts.map(fn) callback@28",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:28-36",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "bdea6953aece"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:attack@29",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:29",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "72f3479734c3!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:block@30",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:30",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "71626e03ba7a!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:heal@31",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:31",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "731b80d64249!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:buff@32",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:32",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "949c1f3803aa!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:debuff@33",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:33",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d4485082cbf5!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:noise@34",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:34",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b64abcd4873d!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:bound@35",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:35",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "750e510237e6!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:statusHtml@40",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:40-42",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7abf8eba3e15"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:barHtml@45",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:45-46",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f973754b0db9"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:paintBar@48",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:48-56",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ec6365e753fe"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:createFoe@58",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:58-153",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "dd15e089f975"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:$@68",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:68",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "8f746b220323"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.at@80",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:80-83",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "abd4db26b1e3"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.paint@84",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:84-91",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "25fecc8fb210"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.intent@92",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:92-99",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "8f6870879162"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.guess@101",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:101-107",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "91a59822127d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.hurt@108",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:108-112",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "9ad1603f4179!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.flicker@114",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:114-121",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b74a3a8a9938!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.windup@123",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:123-131",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7137fada1357!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.phase@132",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:132-137",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "89569042057b!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.die@138",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:138-144",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "463b72bf3db6!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:foe.word@145",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:145",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "34380df91705!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:foeLines@156",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:156-161",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "be5b9ae331ea"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js#fn:statusName@163",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js:163",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b6970e15f2d8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#const:EASE@6",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:6",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "dc3c3774ce8d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#fn:span@8",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:8",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "96a3bc3e792c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#fn:move@11",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:11-19",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e9b6b80a051f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#fn:centerOf@21",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:21-24",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2615589d7ec0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#let:spots@26",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:26",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7970a6275a09"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#fn:spotOf@28",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:28-31",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a45f0d001238"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#fn:forgetSpots@33",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:33-35",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "37fe4379abfa"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#stmt:window.addEventListener('resize')@36",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:36",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "fc9b42c55acc"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#let:layer@38",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:38",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "fd92892ded98"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#fn:useLayer@40",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:40-42",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "130582db000d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#fn:spawn@44",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:44-52",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "50fb2b6f5e57"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#fn:later@53",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:53",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "de74846a636e"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#let:drift@55",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:55",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4663d4723f2a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#fn:pop@57",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:57-69",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "3526769da816"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#fn:burst@72",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:72-88",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4cdefa62c1fc"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#fn:shake@90",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:90-92",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "5ef541555200"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#fn:fly@95",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:95-107",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "52962790078f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#fn:done@99",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:99-102",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "10bdfa7ef3fd!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js#fn:banner@110",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js:110-125",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6847bb17ecba"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#const:LIFT@7",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:7",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a2a3d310f9ff"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#const:TAP@8",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:8",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "238328bb91b0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:createHand@14",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:14-269",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "8d3897346c0c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:measure@23",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:23-30",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a2c69ce2d1f4"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:cardOf@32",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:32",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c859e7791ceb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:place@34",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:34-40",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2cf41fafd6eb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:shape@42",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:42",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a45243abab42"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:layout@44",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:44-58",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f908367e622f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#cb:order.forEach(fn) callback@48",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:48-57",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e8348a116c66"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:signature@62",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:62",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "99abfd147c7b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:fill@64",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:64-71",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "eb36388d5d94"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:add@74",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:74-89",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "17d038447bf5"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:remove@92",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:92-106",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "99f5bfb19a67"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:sync@109",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:109-119",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "dbdf637505cd!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:paintFocus@123",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:123-128",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2d04fd526270"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:focus@130",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:130-146",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6598e8ac77cb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:drawAim@150",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:150-159",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d45b83c1aaa5"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:endDrag@161",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:161-166",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c75206976a45"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:under@171",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:171-178",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "1fc9ca73ac55"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:down@180",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:180-194",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "cd45deb94c0d!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:slide@196",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:196-220",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "9dc94bf2c85e!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:up@222",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:222-238",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "05f988188aa5!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#cb:ResizeObserver(fn) callback@246",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:246-249",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "11529fe7c047"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:has@254",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:254",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "aafb1c78fcf9!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:focused@255",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:255-257",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "059d5a4f69e0!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:order@258",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:258",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "0db991855c87!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:pick@260",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:260-264",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b0652617ee97!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:spot@266",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:266",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e61a9b697a22!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js#fn:destroy@267",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js:267",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c1cb21bdeb0e!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#const:hud@8",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:8",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "21a68508c952"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#const:KIND@9",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:9",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "72dc81138222"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#fn:onAbandon@10",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:10",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "fdb80c4bbd9f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#fn:toggle@12",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:12-13",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "54d21dbb6010"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#fn:menuBody@15",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:15-20",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ba5f776857c8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#fn:openMenu@22",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:22-49",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e3df78016121!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#fn:actions.fast@29",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:29-32",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e2d3ffd67f8a!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#fn:actions.sound@33",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:33-36",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d5ca1d6f907d!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#fn:actions.rules@37",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:37",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ca84afae004d!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#fn:actions.home@38",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:38-41",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "bff4e33f5965!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#fn:actions.abandon@42",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:42-46",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "dc2b41a7ff0f!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#const:ACTIONS@51",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:51-56",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f3b7f877f766"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#fn:ACTIONS.relics@54",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:54",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "86d95ff2e195!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#fn:ACTIONS.deck@55",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:55",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "500364fc30ce!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#stmt:hud.addEventListener('click')@58",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:58-63",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d49662141927"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#fn:setAbandon@65",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:65-67",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "fe697e3891fb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#let:last@69",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:69",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c1916d5cacde"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js#fn:paintHud@71",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js:71-102",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2a1f0ad9cb0f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/icons.js#const:PATHS@4",
+   "where": "public/_v024/minigames/pass/expedition/js/icons.js:4-54",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "702e24f9fb97"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/icons.js#fn:icon@56",
+   "where": "public/_v024/minigames/pass/expedition/js/icons.js:56-58",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e8e70b09a645"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#const:stage@9",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:9",
+   "reason": "与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
+   "desc": "放页面内容的主区域。",
+   "done": false,
+   "hash": "fc42427cb4f8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#const:FOE_KIND@10",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:10",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2b32fbef5e18"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#const:TABS@11",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:11",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "3bc14ade24d7"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#let:book@12",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:12",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "5df7b4a9f01e"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#let:tab@13",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:13",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2d93ed244336"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#const:DRAW@15",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:15-25",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "32c5f0b745e0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#fn:DRAW.cards@16",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:16-18",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6ea9191b9c21!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#fn:DRAW.relics@19",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:19-21",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ef9d77c89479!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#fn:DRAW.enemies@22",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:22-24",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "9378cdf23423!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#const:LOOK@26",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:26-34",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2f1cec3756c3"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#fn:LOOK.relics@28",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:28",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "fda56a3b3544!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#fn:LOOK.enemies@29",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:29-33",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e03d454236e9!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#fn:paintBook@36",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:36-45",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "059b220ef25b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#stmt:stage.addEventListener('click')@47",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:47-55",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "64ceba87bba9"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#fn:failed@57",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:57-60",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "fb2741c52cb1"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#fn:showCodex@62",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:62-73",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c88ba7f1b3b0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#fn:rankRow@75",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:75-77",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "0ba51eb2d47d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js#fn:showRank@79",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js:79-94",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a414aecd5f19"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#const:stage@8",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:8",
+   "reason": "与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
+   "desc": "放页面内容的主区域。",
+   "done": false,
+   "hash": "fc42427cb4f8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#let:depth@9",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:9",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "1cb2b5372322"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#let:squad@10",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:10",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "fe7a9e804e37"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#let:texts@11",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:11",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "3760e696d017"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#fn:poster@13",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:13-30",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "aa7b80589335"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#fn:depthButtons@32",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:32-37",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7a0b7ff6beb8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#fn:depthLine@40",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:40-43",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "59caa77c1562"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#fn:depthPanel@45",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:45-49",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "245f91c30374"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#fn:runPanel@52",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:52-57",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "824f1ef9e946"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#cb:game.run.squad.map(fn) callback@54",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:54-56",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "8832ca501157"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#fn:squadPanel@59",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:59-66",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "99a80733c9ab"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#cb:Array.from({ length: 4 }) callback@61",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:61-65",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c6c1e4f3271b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#fn:onGo@68",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:68",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e31fc88b064d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#fn:paint@70",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:70-74",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "89d2e31b708d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#fn:pickDepth@77",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:77-85",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "1a19201c7988"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#fn:start@87",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:87-94",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d68f1d22d4ad"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#stmt:stage.addEventListener('click')@96",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:96-103",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "77c131c6fe26"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#fn:currentDepth@106",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:106",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6a1466c3560f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#fn:showLobby@108",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:108-120",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "115def79db1c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js#cb:Promise.all([getRoster(), getGuide()]).then(fn) callback@113",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js:113-119",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "fed887a244a9"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#const:stage@7",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:7",
+   "reason": "与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
+   "desc": "放页面内容的主区域。",
+   "done": false,
+   "hash": "fc42427cb4f8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#const:NODE_NAMES@8",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:8",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "dc294ca1456a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#const:ACT_NAMES@9",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:9",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "347634983528"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#const:ROWS@10",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:10",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d1ccfa53eb20"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#const:GAP@12",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:12",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7bcf8efcb769"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#const:EDGE@13",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:13",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d85c981cf072"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#fn:onMove@14",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:14",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a74a691edd8c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#let:moving@15",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:15",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "eb2c98e98704"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#fn:shift@19",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:19-22",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "58e5b08a0cc6"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#fn:spot@24",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:24-28",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b222576916d3"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#fn:edgesHtml@30",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:30-41",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f3ea76e37a7f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#cb:nodes.flatMap(fn) callback@34",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:34-40",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "974c47255890"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#fn:nodeHtml@43",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:43-50",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ebbd1c6fc5dc!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#fn:go@52",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:52-65",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "40664e4d488c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#stmt:stage.addEventListener('click')@67",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:67-70",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4dee5907cc9f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#fn:settle@73",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:73-82",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "9042bcdf46b6"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js#fn:showMap@84",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js:84-102",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "86db8230b401"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js#const:stage@8",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js:8",
+   "reason": "与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
+   "desc": "放页面内容的主区域。",
+   "done": false,
+   "hash": "fc42427cb4f8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js#const:foot@9",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js:9",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "41235a14b010"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js#fn:send@10",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js:10",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "13f87ce7a1cc"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js#let:chosen@11",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js:11",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4fa91c97fb1c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js#const:TITLES@13",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js:13",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f10f7208b2a9"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js#fn:headHtml@15",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js:15-20",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a30dbd4e98b5"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js#fn:cardsHtml@22",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js:22-26",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a8e190d9800a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js#fn:big@23",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js:23",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "86cbb02ae48d!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js#fn:relicsHtml@28",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js:28-30",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "0a6a05d8eb42"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js#fn:choose@33",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js:33-38",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d8a2a953866b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js#fn:onScreen@40",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js:40",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "fe1f30e87fc7"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js#fn:taking@41",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js:41",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6fd4a98a66f9"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js#stmt:stage.addEventListener('click')@43",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js:43-51",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ce587f65f58d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js#stmt:foot.addEventListener('click')@52",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js:52-57",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "32b5e0fe0c1b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js#fn:showReward@59",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js:59-69",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f258e6135138"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#const:GOOD@9",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:9",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "340e624039c2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:createPlayer@15",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:15-245",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7180da30a3df"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:play@25",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:25-29",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d2d17e361e96"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:wait@31",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:31-41",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2c849635f9f1"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:wake@37",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:37-40",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "dac247bb64c1"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:unit@43",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:43",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "43f9bfe8ede5"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:spot@44",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:44",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ba643a27a16d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:setStatus@46",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:46-50",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "fcf3bc5a4e8d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:repaint@51",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:51",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ce439a8e8093"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.battle_start@54",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:54-60",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "14e8de5553bb!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.turn@61",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:61-64",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "00d7f875d1aa!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.turn_end@65",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:65-68",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "0d4511d2b828!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.energy@69",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:69-73",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a3211b770deb!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.draw@74",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:74-81",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4bccd58c1f0e!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.draw_stop@82",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:82-85",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a21a27972deb!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.shuffle@86",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:86-93",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "91ad001f83ae!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.play@94",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:94-105",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7bd5d61149ef!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.hit@106",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:106-116",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b447f2689dae!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.lose@117",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:117-126",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "8f050db4d0c1!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.block@127",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:127-134",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "46b1965a0df2!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.heal@135",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:135-142",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "880b19b2646d!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.status@143",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:143-149",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a6a3c3443334!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.discard@150",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:150-155",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "10a7fb5e7737!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.exhaust@156",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:156-161",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "283a250f803a!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.add_card@162",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:162-167",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4decae6c90dd!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.aura@168",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:168-171",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d690dcebd220!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.aura_fire@172",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:172",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "40cde61d5713!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.relic@173",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:173-176",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ff2f49f1d97a!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.bonus@177",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:177-180",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "3ef5d4e21085!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.passive@181",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:181-184",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "fce2fa6d6669!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.enemy_act@185",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:185-189",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "87d127f5cdaa!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.bound@190",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:190-194",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "16f272821b1d!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.phase@195",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:195",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "3d57e828aaea!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.rage@196",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:196-199",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2123b3c5f05e!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.intent@200",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:200-203",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "cf8dd58c12f2!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.death@204",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:204-209",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a203a3374b1a!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.battle_end@210",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:210",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "97f5c5050679!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:start@213",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:213-219",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "944bca4275c9"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:run@223",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:223-228",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "58837fe85dcf!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:finish@230",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:230-234",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ff4fe9a9d22a!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:stop@236",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:236-240",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f92188c81b0e!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js#fn:busy@241",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js:241-243",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e378bcd1817b!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/relic-icons.js#const:PATHS@2",
+   "where": "public/_v024/minigames/pass/expedition/js/relic-icons.js:2-42",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d88cd6680c83"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/relic-icons.js#fn:relicIcon@44",
+   "where": "public/_v024/minigames/pass/expedition/js/relic-icons.js:44",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "937926f5c6ef"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/result.js#const:stage@8",
+   "where": "public/_v024/minigames/pass/expedition/js/result.js:8",
+   "reason": "与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
+   "desc": "放页面内容的主区域。",
+   "done": false,
+   "hash": "fc42427cb4f8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/result.js#const:foot@9",
+   "where": "public/_v024/minigames/pass/expedition/js/result.js:9",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "41235a14b010"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/result.js#const:HEADS@10",
+   "where": "public/_v024/minigames/pass/expedition/js/result.js:10-14",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "812862d3a50f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/result.js#fn:lineHtml@16",
+   "where": "public/_v024/minigames/pass/expedition/js/result.js:16",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "bd15590a8155!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/result.js#fn:prizes@18",
+   "where": "public/_v024/minigames/pass/expedition/js/result.js:18-26",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f8cff5e1f513"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/result.js#fn:showResult@29",
+   "where": "public/_v024/minigames/pass/expedition/js/result.js:29-56",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "45a8e12bc44d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/result.js#fn:foot.onclick@49",
+   "where": "public/_v024/minigames/pass/expedition/js/result.js:49-55",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f769a84d7d2e!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#const:stage@9",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:9",
+   "reason": "与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
+   "desc": "放页面内容的主区域。",
+   "done": false,
+   "hash": "fc42427cb4f8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:send@10",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:10",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "13f87ce7a1cc"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:page@12",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:12-16",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "177dfe6979af"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:deckOf@17",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:17",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "aa75b3f3b263"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:price@21",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:21-22",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "32601cd7ec2b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:shopHtml@24",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:24-37",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f33bb875866f!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:short@39",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:39-43",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "43ce0fedc550"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:buyCard@45",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:45-49",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a2e9fe436789"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#const:SHOP@51",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:51-64",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "92a12bce27d4"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:SHOP.card@52",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:52",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "fb26bffc09b0!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:SHOP.relic@53",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:53-57",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c6b2db4a7d59!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:SHOP.remove@58",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:58-63",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2d0618c4ee27!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:restHtml@68",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:68-75",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f4e6eb0ae2cf!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#const:REST@77",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:77-83",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "951fd98272de"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:REST.heal@78",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:78",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "dcaf43660f2b!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:REST.refine@79",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:79-82",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c7e2f524e329!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:effect@88",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:88",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "9ce05a1a05a0!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:optionHtml@90",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:90-96",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b037a0692865!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:outcomeHtml@99",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:99-112",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b22fd0f3b743"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:signed@101",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:101",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "8ee4c1d40d16"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#cb:events.flatMap(fn) callback@102",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:102-110",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "101e600ce366"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#let:outcome@114",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:114",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "de5ed9c1c2b7"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:eventHtml@116",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:116-121",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2e0ee7d39b9e!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#const:PICKS@123",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:123-128",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f6728b06c8da"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#const:EVENT@129",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:129-139",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "3d4654549d72"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:EVENT.choose@130",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:130-138",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "78fa95625ffc!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#const:ROOMS@141",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:141-145",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "64402ef7bf08"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:ROOMS.shop.leave@142",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:142",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2ce16359c392!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:ROOMS.rest.leave@143",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:143",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e0e1e52701df!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:ROOMS.event.leave@144",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:144",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "aa9dc08abb9e!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:paintFoot@148",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:148-152",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d6402aea1705"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:handle@154",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:154-163",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "458142412567!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#stmt:stage.addEventListener('click')@164",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:164",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "1e1308cebae0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#stmt:document.querySelector('#go').addEventListener('click')@165",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:165",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "711269823fbf"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js#fn:showRoom@168",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js:168-174",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "8d5cc8db8a01"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/roster.js#const:KEY@5",
+   "where": "public/_v024/minigames/pass/expedition/js/roster.js:5",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4b112ec49c9d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/roster.js#const:SIZE@6",
+   "where": "public/_v024/minigames/pass/expedition/js/roster.js:6",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "418e1e7ec0ff"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/roster.js#let:cache@7",
+   "where": "public/_v024/minigames/pass/expedition/js/roster.js:7",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "70de58693e4c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/roster.js#fn:getRoster@10",
+   "where": "public/_v024/minigames/pass/expedition/js/roster.js:10-16",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2b31ede847c6"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/roster.js#fn:remembered@18",
+   "where": "public/_v024/minigames/pass/expedition/js/roster.js:18-24",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6a155ae6c439"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/roster.js#fn:keepSquad@26",
+   "where": "public/_v024/minigames/pass/expedition/js/roster.js:26",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "55639fe18aa0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/roster.js#fn:savedSquad@29",
+   "where": "public/_v024/minigames/pass/expedition/js/roster.js:29-33",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "bbd451432e06"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/roster.js#fn:autoSquad@36",
+   "where": "public/_v024/minigames/pass/expedition/js/roster.js:36-51",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "70d57fd1508e"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/roster.js#fn:strength@38",
+   "where": "public/_v024/minigames/pass/expedition/js/roster.js:38",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b447fa7f7a5a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/roster.js#fn:fit@39",
+   "where": "public/_v024/minigames/pass/expedition/js/roster.js:39-44",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "41e5a62a54a0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rules.js#const:STEPS@5",
+   "where": "public/_v024/minigames/pass/expedition/js/rules.js:5-12",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b95fed737b9f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rules.js#fn:showRules@14",
+   "where": "public/_v024/minigames/pass/expedition/js/rules.js:14-21",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "eb842d7de362"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rules.js#cb:STEPS.map(fn) callback@17",
+   "where": "public/_v024/minigames/pass/expedition/js/rules.js:17-19",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "27e88821913c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/scenes.js#const:SCENES@2",
+   "where": "public/_v024/minigames/pass/expedition/js/scenes.js:2-17",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "bfdac3a0c112"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/scenes.js#const:SHOP@18",
+   "where": "public/_v024/minigames/pass/expedition/js/scenes.js:18",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "9a6aa1dc5af9"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/scenes.js#const:REST@19",
+   "where": "public/_v024/minigames/pass/expedition/js/scenes.js:19",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b7c185bbd1f1"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/scenes.js#fn:image@21",
+   "where": "public/_v024/minigames/pass/expedition/js/scenes.js:21",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7a7060ae7752"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/scenes.js#fn:scene@23",
+   "where": "public/_v024/minigames/pass/expedition/js/scenes.js:23-27",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b8261e12613a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/scenes.js#fn:eventScene@29",
+   "where": "public/_v024/minigames/pass/expedition/js/scenes.js:29",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b455520b0517"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/scenes.js#fn:shopScene@30",
+   "where": "public/_v024/minigames/pass/expedition/js/scenes.js:30",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c1ff3a8e32ec"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/scenes.js#fn:restScene@31",
+   "where": "public/_v024/minigames/pass/expedition/js/scenes.js:31",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "749000d93aad"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#const:JOBS@12",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:12-15",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "15e75bd82edb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#const:stage@16",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:16",
+   "reason": "与 public/_v024/minigames/pass/duel/js/app.js#const:stage@16 内容相同，说明是照搬的",
+   "desc": "放页面内容的主区域。",
+   "done": false,
+   "hash": "fc42427cb4f8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:$@17",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:17",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "5b9d38f69c2c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#let:roster@18",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:18",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c48cc74939d1"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#let:slots@20",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:20",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "053a1d2feac2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#let:active@21",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:21",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "8bcac9aacb2d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#let:filter@22",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:22",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "56d3a1c3718c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#let:shown@23",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:23",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "be271963265d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#let:tiles@24",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:24",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "5347b28dc512"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#let:preview@25",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:25",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "cc04f92a1739"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#let:asked@26",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:26",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "750e2b055a70"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:onStart@27",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:27",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d21aa43372db"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:members@29",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:29",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "783e2b129782"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:slotHtml@31",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:31-36",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a82821c53c47"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:paintSlots@39",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:39-52",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ca165b87fd9e"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#cb:slots.forEach(fn) callback@41",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:41-51",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "35866ecc978f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:paintCards@55",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:55-61",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f57bcdb89bb5"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:paintTotals@63",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:63-71",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "083da7570734"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:refresh@74",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:74-88",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2593dbf3eb03"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:tileHtml@90",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:90-95",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "cfb7b02595e2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:applyFilter@97",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:97-103",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d16adea65d79"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:markTiles@105",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:105-107",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d770edd5a3ec"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:toggle@110",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:110-124",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b1becde2d17a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:openCard@126",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:126-129",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4ad219758166"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#const:ACTIONS@131",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:131-164",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f4d464130564"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#cb:(anonymous fn)@132",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:132-137",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "df3408c905fa"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#cb:(anonymous fn)@141",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:141-144",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "894a4e10daaf"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#cb:(anonymous fn)@145",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:145-148",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "c7280ac944b6"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#cb:(anonymous fn)@149",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:149-152",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "9f4b42e54832"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#cb:(anonymous fn)@153",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:153-159",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "14e60db8ad46"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#cb:(anonymous fn)@160",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:160-163",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "52b261df96b0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:handle@166",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:166-175",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "1132d7d1afac!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#stmt:stage.addEventListener('click')@176",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:176",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "1e1308cebae0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#stmt:document.querySelector('#go').addEventListener('click')@177",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:177",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "711269823fbf"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:starChips@179",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:179-181",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "0f295bb6f0af"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:jobChips@182",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:182",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a60f69a9ff15"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:showSquad@184",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:184-210",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "96dd14c8bc2d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js#fn:draw@206",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js:206",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ff3529ae4f7b!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/store.js#const:game@5",
+   "where": "public/_v024/minigames/pass/expedition/js/store.js:5-11",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d68f2c64984d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/store.js#let:guide@13",
+   "where": "public/_v024/minigames/pass/expedition/js/store.js:13",
+   "reason": "与 public/_v024/minigames/pass/app.js#let:guide@154 内容相同，说明是照搬的",
+   "desc": "首页的轮播、公告和活动，由 `createGuide` 创建。",
+   "done": false,
+   "hash": "bd5c49d748a9"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/store.js#fn:getGuide@15",
+   "where": "public/_v024/minigames/pass/expedition/js/store.js:15-21",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "70de83a77343"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/store.js#cb:api('expedition/guide').catch(fn) callback@16",
+   "where": "public/_v024/minigames/pass/expedition/js/store.js:16-19",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "37cc0ed6cdd5"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/store.js#fn:loadState@24",
+   "where": "public/_v024/minigames/pass/expedition/js/store.js:24-30",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6200fb6a5e96"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/store.js#fn:startRun@33",
+   "where": "public/_v024/minigames/pass/expedition/js/store.js:33-37",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "aa4c84e74da0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/store.js#fn:isStale@40",
+   "where": "public/_v024/minigames/pass/expedition/js/store.js:40",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "5bfe04e19dcb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/store.js#fn:report@43",
+   "where": "public/_v024/minigames/pass/expedition/js/store.js:43-47",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "49c7c9b723cf"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/store.js#fn:act@53",
+   "where": "public/_v024/minigames/pass/expedition/js/store.js:53-69",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "aaf4e6aa3c2c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/store.js#const:FAST_KEY@71",
+   "where": "public/_v024/minigames/pass/expedition/js/store.js:71",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "9b04bc76c65a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/store.js#const:pace@73",
+   "where": "public/_v024/minigames/pass/expedition/js/store.js:73-79",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d06166072bcb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/store.js#fn:pace.set@75",
+   "where": "public/_v024/minigames/pass/expedition/js/store.js:75-78",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "08a117f9215d!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/tip.js#let:shown@4",
+   "where": "public/_v024/minigames/pass/expedition/js/tip.js:4",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a5a13265ae55"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/tip.js#fn:closeTip@6",
+   "where": "public/_v024/minigames/pass/expedition/js/tip.js:6-11",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7f85d2acb4a7"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/tip.js#fn:showTip@14",
+   "where": "public/_v024/minigames/pass/expedition/js/tip.js:14-30",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "1724b89e3c8f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/tip.js#stmt:document.addEventListener('pointerdown')@33",
+   "where": "public/_v024/minigames/pass/expedition/js/tip.js:33-35",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b29e9b0d5d45"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:keywordRows@9",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:9-14",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "98e757a0ca3f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#cb:statuses.filter(({ name }) => text.includes(name)).map(fn) callback@11",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:11-13",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f8864932c741"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:zoomCard@17",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:17-27",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "0ff9b026fd94"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#cb:keywordRows(card.text).then(fn) callback #0@24",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:24-26",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2d993be39d17"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:grid@29",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:29-31",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "362ae49a5a63"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:showCards@34",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:34-42",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "16c6b0315601"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:actions.pick@40",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:40",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "1b2f210c13ae!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:pickCard@45",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:45-75",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "1b6012a746e2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#cb:Promise(fn) callback@46",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:46-74",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f928220b1843"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:actions.pick@54",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:54-70",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f83ece494a53!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:actions.ok@63",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:63-67",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "0bdb9662884c!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:onClose@72",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:72",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "370c6c909ad2!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:confirmCard@78",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:78-95",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "73f4b4b5b15a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#cb:Promise(fn) callback@79",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:79-94",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "461ecbb42d1c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:actions.ok@87",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:87-90",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a23dacbeedac!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:onClose@92",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:92",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e547352ac2e5!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:relicMark@98",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:98",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "36d4f300742b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:relicRow@100",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:100-101",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e00de29b9601"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:showRelics@103",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:103-112",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "9d4110b5b25b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js#fn:count@104",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js:104",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f4b1e98cb0f1"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/words.js#const:STATUS_NAMES@5",
+   "where": "public/_v024/minigames/pass/expedition/js/words.js:5-7",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7bdcb466a645"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/words.js#const:STATUS_IDS@8",
+   "where": "public/_v024/minigames/pass/expedition/js/words.js:8",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "3a438c1f0176"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/words.js#const:NUMBER@10",
+   "where": "public/_v024/minigames/pass/expedition/js/words.js:10",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "27f46ed26d17"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/words.js#const:RULES@11",
+   "where": "public/_v024/minigames/pass/expedition/js/words.js:11-19",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "7ecda389f9df"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/words.js#const:TIMES@20",
+   "where": "public/_v024/minigames/pass/expedition/js/words.js:20",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "e9a22adaf12f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/words.js#const:STATUS@21",
+   "where": "public/_v024/minigames/pass/expedition/js/words.js:21",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "5b9a021dfbc1"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/words.js#fn:mark@23",
+   "where": "public/_v024/minigames/pass/expedition/js/words.js:23-27",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "85f28cc88479"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/words.js#fn:toneOf@28",
+   "where": "public/_v024/minigames/pass/expedition/js/words.js:28",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "97ddff097e7b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/words.js#fn:briefOf@31",
+   "where": "public/_v024/minigames/pass/expedition/js/words.js:31-53",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6e42cc011f5c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/words.js#fn:sentence@56",
+   "where": "public/_v024/minigames/pass/expedition/js/words.js:56-58",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2f8675514eec"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/words.js#fn:amount@61",
+   "where": "public/_v024/minigames/pass/expedition/js/words.js:61",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "52cdd04bea3f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/farm/index.html#block:header.topbar@92",
+   "where": "public/_v024/minigames/pass/farm/index.html:92-111",
+   "reason": "代码已改",
+   "desc": "顶栏：头像和「缘缘农庄」连回主站，右边是缘元余额、仓库、收件箱、玩法手册和全屏按钮。",
+   "done": false,
+   "hash": "5a79e693a283"
+  },
+  {
+   "id": "public/_v024/minigames/pass/fonts/OFL.txt#file:(整个文件)@1",
+   "where": "public/_v024/minigames/pass/fonts/OFL.txt:1-101",
+   "reason": "代码已改",
+   "desc": "本目录四个字体的版权与授权文本（SIL Open Font License 1.1）：开头逐个列出 Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC 的版权声明，后面是许可证全文，随字体文件一起分发。",
+   "done": false,
+   "hash": "379946559ac1"
+  },
+  {
+   "id": "public/_v024/minigames/pass/fonts/expedition-sc.woff2#file:(整个文件)@1",
+   "where": "public/_v024/minigames/pass/fonts/expedition-sc.woff2:1-261",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a3a3b6dae849"
+  },
+  {
+   "id": "public/_v024/minigames/pass/guide-content.js#const:GUIDE_SLIDES@20",
+   "where": "public/_v024/minigames/pass/guide-content.js:20-79",
+   "reason": "代码已改",
+   "desc": "首页轮播的 7 张内容，新玩法的一张排最前，还在筹备的排最后。字段为 `badge`、`title`、`desc`、`cta`、底色 `coat`，可选人物图 `art`、深底白字 `dark`；点了以后按 `action`（去哪个页面）、`notice`（弹出哪条公告）、`detail`（弹窗说明）处理。由 `guide.js` 画出来。",
+   "done": false,
+   "hash": "f6645dbfa4ae"
+  },
+  {
+   "id": "public/_v024/minigames/pass/home-play.js#fn:createPlayCards@18",
+   "where": "public/_v024/minigames/pass/home-play.js:18-44",
+   "reason": "代码已改",
+   "desc": "在给定节点里画好两张海报，返回 `refresh`。",
+   "done": false,
+   "hash": "6cfc8f131b7f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/home-play.js#cb:CARDS.map(fn) callback@19",
+   "where": "public/_v024/minigames/pass/home-play.js:19-25",
+   "reason": "代码已改",
+   "desc": "一张海报的 HTML：印花、人物、名字和状态行，靠 `data-home-view` 打开对应玩法。",
+   "done": false,
+   "hash": "1bc8ccef6a9b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/index.html#block:section#game.game.hidden@93",
+   "where": "public/_v024/minigames/pass/index.html:93-431",
+   "reason": "代码已改",
+   "desc": "登录后的游戏主壳，初始 `hidden`，内含顶栏 `header.topbar`、导航栏 `nav.tab-bar` 和视图容器 `main.content`。`showGame()` 去掉它的 `hidden`，并给 `body` 加 `game-open`、给 `<html>` 加 `game-locked`（CSS 借此把页面变成固定 `100dvh`、禁止整页滚动的应用外壳）；`showEntry()` 再把它隐藏并移除这些类。",
+   "done": false,
+   "hash": "b2f6a250bea5"
+  },
+  {
+   "id": "public/_v024/minigames/pass/index.html#block:header.topbar@94",
+   "where": "public/_v024/minigames/pass/index.html:94-123",
+   "reason": "代码已改",
+   "desc": "游戏顶栏：左侧是品牌区（头像 `face.webp`、「缘缘庄通行证」和 `YUANYUANZHUANG PASS`），右侧依次是余额胶囊 `#balanceWrap` 和全屏按钮 `#fullscreenButton`（安卓 APP 里隐藏）。余额由 `renderHeader()` 根据 `S.state` 更新；`body.game-open` 下顶栏的上内边距会加上 `env(safe-area-inset-top)`。",
+   "done": false,
+   "hash": "6a2c7fb86a3b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/manifest.webmanifest#path:$.icons[].src@1",
+   "where": "public/_v024/minigames/pass/manifest.webmanifest",
+   "reason": "代码已改",
+   "desc": "图标文件地址，相对清单 URL，带版本号，分别是 `./icon-180.png`、`./icon-512.png` 和 `./icon-mask-512.png`。",
+   "done": false,
+   "hash": "1fc06ed79fce"
+  },
+  {
+   "id": "public/_v024/minigames/pass/pass-press.js#fn:openPress@17",
+   "where": "public/_v024/minigames/pass/pass-press.js:17-34",
+   "reason": "代码已改",
+   "desc": "导出：取后台线程，没有就启动；浏览器不支持返回空。`warmViewer` 提前调用一次，点开第一张卡就不用等它启动。",
+   "done": false,
+   "hash": "8e3c586c01ad"
+  },
+  {
+   "id": "public/_v024/minigames/pass/pass-worker.js#stmt:for (… of [['Pass Print', 'print-latin', '500 900…)@5",
+   "where": "public/_v024/minigames/pass/pass-worker.js:5-7",
+   "reason": "代码已改",
+   "desc": "在后台线程里另外装一遍三款印刷字体，页面里声明的字体线程用不了。",
+   "done": false,
+   "hash": "c1168d270e6d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/play-frame.js#fn:createCover@27",
+   "where": "public/_v024/minigames/pass/play-frame.js:27-38",
+   "reason": "代码已改",
+   "desc": "做一个外框：顶栏加三块骨架，点顶栏左边可以退回主页。",
+   "done": false,
+   "hash": "a56ba5007338"
+  },
+  {
+   "id": "public/_v024/minigames/pass/play/shell.js#fn:getBalance@50",
+   "where": "public/_v024/minigames/pass/play/shell.js:50",
+   "reason": "代码已改",
+   "desc": "取最新的缘元，还不知道时是 `undefined`。",
+   "done": false,
+   "hash": "8ca199c3ab78!"
+  },
+  {
+   "id": "public/_v024/minigames/pass/reveal.js#fn:loadBox@16",
+   "where": "public/_v024/minigames/pass/reveal.js:16",
+   "reason": "代码已改",
+   "desc": "按需导入 `unbox.js`，它会连带体积较大的 three.js。",
+   "done": false,
+   "hash": "cdf8c0aaca98"
+  },
+  {
+   "id": "public/_v024/minigames/pass/reveal.js#fn:playWall@296",
+   "where": "public/_v024/minigames/pass/reveal.js:296-420",
+   "reason": "代码已改",
+   "desc": "卡墙流程：生成盒子和星级统计。`waiting` 为假时直接摊开全部结果；为真是没有 3D 时的平面版，等玩家横划或点按钮，再按顺序一盒盒拆。拆的过程中主按钮和跳过都会直接摊开全部；拆完可点卡面放大，关闭后返回并清定时器。",
+   "done": false,
+   "hash": "f63e408e97e0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/reveal.js#fn:show@328",
+   "where": "public/_v024/minigames/pass/reveal.js:328-338",
+   "reason": "代码已改",
+   "desc": "把一张卡的小图放大到中间；给了时长就自动收起，否则停留到再点一下，并用 `pass-still.js` 的 `sharpen` 换成按屏幕分辨率现画的，字才清楚。小图读不到时用备用图。",
+   "done": false,
+   "hash": "1f134978c770"
+  },
+  {
+   "id": "public/_v024/minigames/pass/showcase.css#section:公开展示页（showcase.html），明暗跟随系统。Pass Print 等字体给立体卡背的印刷字用。@1",
+   "where": "public/_v024/minigames/pass/showcase.css:1-36",
+   "reason": "代码已改",
+   "desc": "公开展示页的全部样式：四种印刷字体的声明；明暗两组颜色变量跟随系统；页眉、居中的展示卡（卡面带品质色光晕）、头像与说明文字和两个按钮。",
+   "done": false,
+   "hash": "ee632d5075b0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/showcase.html#block:main.showcase-shell@14",
+   "where": "public/_v024/minigames/pass/showcase.html:14-22",
+   "reason": "代码已改",
+   "desc": "公开展示页的整页容器，撑满一屏，含品牌页眉和内容区 `#showcaseContent`。",
+   "done": false,
+   "hash": "cf58bffd8cf2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/showcase.html#block:header.showcase-brand@15",
+   "where": "public/_v024/minigames/pass/showcase.html:15-18",
+   "reason": "代码已改",
+   "desc": "展示页页眉：左侧头像加站名、右侧「我也要抽」，都链接回 `./`。",
+   "done": false,
+   "hash": "9b7fa17087db"
+  },
+  {
+   "id": "public/_v024/minigames/pass/showcase.js#fn:load@36",
+   "where": "public/_v024/minigames/pass/showcase.js:36-104",
+   "reason": "代码已改",
+   "desc": "展示页主流程：从地址参数 `u` 请求 `./api/public_showcase/<u>`，缺参、网络错误、非 2xx、空展示分别显示错误提示；成功则渲染展示卡（小图、玩家头像与来源、中文名、官方星级、阶段与款式、磨损、钢印号、期数），点卡面或「查看 3D」用 `view` 打开检视器，「复制链接」复制当前地址，随后马上自动打开检视器。",
+   "done": false,
+   "hash": "58d6d89b98b6"
+  },
+  {
+   "id": "public/_v024/minigames/pass/showcase.js#fn:view@80",
+   "where": "public/_v024/minigames/pass/showcase.js:80-96",
+   "reason": "代码已改",
+   "desc": "`load` 里的小函数：打开检视器；关掉之后用 `sharpen` 把页面上的大图换成按屏幕分辨率现画的，只换一次。",
+   "done": false,
+   "hash": "967fcc6cd20a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/showcase.js#cb:import('./pass-still.js?v=20261230-86').then(fn) callback #0@81",
+   "where": "public/_v024/minigames/pass/showcase.js:81-95",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ec06b6306e6a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/theme.css#section:配色和印刷字体，主站和农庄共用这一份，在各自的样式之前加载。 整体是冷灰中性底，彩色只来自卡面、盒子和少量镭射装饰（--foil）。主站用…@1",
+   "where": "public/_v024/minigames/pass/theme.css:1-27",
+   "reason": "代码已改",
+   "desc": "文件说明和四个本地字体的声明：头像用的宋体 `YYZ Serif`，盒面印刷体 `Pass Print`、`Pass Print SC`、`Pass Narrow`；后面是不随明暗变化的镭射渐变 `--foil`、字体变量和印章色。",
+   "done": false,
+   "hash": "383c41f4fcec"
+  },
+  {
+   "id": "public/_v024/minigames/pass/theme.css#section:缘元的钱币，主站和农庄到处都是这一枚；大小由所在的地方定@29",
+   "where": "public/_v024/minigames/pass/theme.css:29-39",
+   "reason": "代码已改",
+   "desc": "缘元图标 `.coin-mark`：底图是 `coin.svg`，默认 21 像素，各处按需要改大小。",
+   "done": false,
+   "hash": "3296c9240773"
+  },
+  {
+   "id": "public/_v024/minigames/pass/ui.css#section:头像与资料@368",
+   "where": "public/_v024/minigames/pass/ui.css:368-391",
+   "reason": "代码已改",
+   "desc": "头像 `.avatar`（圆形、无图时显示字，没有名字的 `.avatar-emblem` 显示图标上的人像 `face.webp`）、「我的」页的头像一行 `.me-face`，以及「编辑资料」弹窗 `.pf-*` 的裁剪圆框、缩放滑块、选图按钮和昵称输入框。",
+   "done": false,
+   "hash": "e5365bb16ab3"
+  },
+  {
+   "id": "test/expedition-api.test.mjs#stmt:test('图录：见过的才给内容，打完一局还在，没见过的只有代号')@194",
+   "where": "test/expedition-api.test.mjs:194-213",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "73676214e90c"
+  },
+  {
+   "id": "test/expedition-api.test.mjs#fn:count@196",
+   "where": "test/expedition-api.test.mjs:196",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "930f8626ed4d"
+  },
+  {
+   "id": "test/expedition-api.test.mjs#stmt:test('路由都要登录，登录后能用')@224",
+   "where": "test/expedition-api.test.mjs:224-244",
+   "reason": "代码已改",
+   "desc": "未登录全部 401，登录后各接口可用。",
+   "done": false,
+   "hash": "36a9858189c0"
+  },
+  {
+   "id": "android/build.mjs",
+   "where": "android/build.mjs（文件小结）",
+   "reason": "代码已改",
+   "desc": "安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `release.json`。需要 JDK 17 以上和安卓 SDK 35；签名密码从 `ARK_KEYSTORE_PASSWORD` 读取，签名文件不存在时会新建。在系统临时目录里打包，因为 `aapt2` 不认中文路径。",
+   "done": false,
+   "hash": "a74bd1a0ece2"
+  },
+  {
+   "id": "app/expedition/codex.js",
+   "where": "app/expedition/codex.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2d4a531d6b1a"
+  },
+  {
+   "id": "app/expedition/index.js",
+   "where": "app/expedition/index.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "注册 7 条 `POST /api/expedition/*` 路由，并提供入口上那句话的 `expeditionSummary`。",
+   "done": false,
+   "hash": "a7dc74e3d969"
+  },
+  {
+   "id": "app/expedition/store.js",
+   "where": "app/expedition/store.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "远征的存取：开局、执行动作、去重、结算发奖、进度和周榜。",
+   "done": false,
+   "hash": "34998b1ea269"
+  },
+  {
+   "id": "app/play/routes.js",
+   "where": "app/play/routes.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "两个新玩法共用的接口，目前只有首页「玩法」区的一行状态 `POST /api/play_summary`；各玩法的摘要函数接在 `SOURCES`，远征已接上。",
+   "done": false,
+   "hash": "416d812cd53e"
+  },
+  {
+   "id": "app/server.js",
+   "where": "app/server.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "后端进程入口（`npm start`、systemd 的 `ark-game.service` 都执行 `node app/server.js`）：创建 Fastify 实例，装上自定义 JSON 解析器和统一响应头，声明全部 HTTP 路由（`GET /healthz`、`GET /api/catalog`、`GET /api/app_release`、`GET /api/app_download`、`GET /api/public_showcase/:player`、`GET /api/avatar/:token` 以及一组 `POST /api/*`），再注册 404/错误处理、`SIGINT`/`SIGTERM` 优雅退出，并用顶层 `await` 探测数据库后开始监听。路由处理器本身很薄：鉴权与账号委托 `auth.js`，抽卡委托 `draw.js`，回收重复卡委托 `recycle.js`，两个新玩法的首页摘要委托 `play/routes.js`，残响远征由 `expedition/index.js` 的 `registerExpedition` 注册，展示委托 `showcase.js`，模拟股市委托 `market.js`，农庄委托 `farm.js`，签到与低保委托 `welfare.js`，昵称与头像委托 `profile.js`，安装包委托 `release.js`，卡池目录委托 `catalog.js`，尚未实现的功能由 `stubs.js` 返回空数据或落到兜底的 501。线上由 nginx 把 `/_v024/minigames/pass/api/` 反向代理到本进程的 `/api/`，前端 `public/_v024/minigames/pass/app.js` 的 `api()` 是主要调用方。",
+   "done": false,
+   "hash": "619ab1eaa196"
+  },
+  {
+   "id": "design/play/make-font.py",
+   "where": "design/play/make-font.py（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "639fd97686e0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/app.js",
+   "where": "public/_v024/minigames/pass/app.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "「缘缘庄通行证」抽卡小游戏的前端主脚本（ES module），由 `public/_v024/minigames/pass/index.html` 末尾的 `<script type=\"module\" src=\"./app.js?v=…\">` 加载，import `./card-viewer.js` 的 `openCardViewer`、`closeCardViewer` 与 `isCardViewerOpen`、`./home.js` 的 `createHomeView`、`./market.js` 的 `createMarketView`、`./box-art.js` 的 `coatOf`、`./draw-stage.js` 的 `createDrawStage`、`./reveal.js` 的 `playReveal` 与 `preloadReveal`、`./update.js` 的 `createUpdater`、`./copy.js` 的 `copyText`、`./intro.js` 的 `createIntro`、`./warehouse.js` 的 `createWarehouse`、`./legacy.js` 的 `cleanupLegacyWorkers`、`./fullscreen.js` 的 `createFullscreen`、`./play-frame.js` 的 `createFrames`、`./quality.js` 的 `openQuality` 与 `paintQualityRow`、`./guide.js` 的 `createGuide`、`./motion.js` 的 `glide`、`createTabGlide` 与 `setSystemBars`、`./avatar.js` 的 `avatarElement`、`./profile-edit.js` 的 `openProfileEditor`，以及 `./pass-traits.js` 的星级、款式和磨损等级，自身没有导出。模块加载时把 DOM 节点缓存进 `refs`、建立全局状态 `S`，文件末尾调用 `boot()`：读取主题、生成设备 ID、绑定事件，再探测 `./api/session` 决定进入登录页还是游戏。它负责登录/注册/游客入口、首页（轮播、公告、活动交给 `guide.js`，卡片交给 `home.js`）、「我的」页、签到与低保弹窗、抽卡（单抽/十连/百连）、仓库、图鉴与展示位、自动售卖和概率表弹窗、主题与全屏，以及安卓 APP 的返回键（`window.arkBack`）；所有后端交互经 `api()` 以 POST 发往 `./api/<action>`，卡池资料经 `loadCatalog()` 取自 `./api/catalog`。",
+   "done": false,
+   "hash": "5eb0d02d911f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/box-art.js",
+   "where": "public/_v024/minigames/pass/box-art.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "包装盒的印刷面，全部用 canvas 现画。导出盒子尺寸 `PACK`/`CASE`/`TEAR`、盒色 `coatOf`、各盒面与盒墙图和 `raysUrl`，以及给 `card-face.js`、`card-words.js`、`card-layers.js`、`card-badge.js`、`pass-art.js`、`pass-back.js` 用的画布 `surface`、写字 `type`、斜纹 `hatch`、塔徽 `tower`、油墨色和两种字体名；另被 `unbox.js`、`reveal.js`、`draw-stage.js`、`app.js` 导入。卡背、挂带和布标在 `pass-back.js`。",
+   "done": false,
+   "hash": "60199fd059c6"
+  },
+  {
+   "id": "public/_v024/minigames/pass/card-badge.js",
+   "where": "public/_v024/minigames/pass/card-badge.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "卡面右上角的品质标：`badgeArt` 按官方星级画几颗星、圆角框和底板，大小和位置照印在卡面上的来、颜色更亮，单独一层，由 `pass-letters.js` 的着色器做成立体的；另外记下旧品质标要抹掉的地方（`PRINTED`）和新的一块在哪里（`PATCH`）。",
+   "done": false,
+   "hash": "978fe2aade3f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/card-face.js",
+   "where": "public/_v024/minigames/pass/card-face.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "卡面图：把图铺成 700×1400 的画布（`spread`、`readFace`、`readBitmap`，`fetchEarly` 提前取图），读卡的正面（`passFront`），并记下成品卡面上文字栏的位置 `BAR_DARK`、`BAR_LIGHT`，供 `card-words.js`、`card-layers.js` 拆字和擦掉文字栏用。",
+   "done": false,
+   "hash": "8fcdac817c4b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/card-layers.js",
+   "where": "public/_v024/minigames/pass/card-layers.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "把成品卡面拆开：去掉文字栏，抹掉印的字、星星和卡顶左侧的小字，画面铺到卡底。`passLayers` 给所有的卡用，要前后错开的再分成立绘、底、边框和深度图几层；`wholeFace` 合成不错开的一整张；`passPair` 备好光栅卡翻出来的另一张。由 `pass-art.js` 的 `composeArt` 调用；`depthUrl` 给出深度图的地址，`readFine` 取 AI 放大的立绘。",
+   "done": false,
+   "hash": "3dd3c9cf3145"
+  },
+  {
+   "id": "public/_v024/minigames/pass/card-viewer.js",
+   "where": "public/_v024/minigames/pass/card-viewer.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "通行证检视器：仓库、图鉴、抽卡结果和公开展示页共用。先弹出一张带扫光的垫图，检视舞台 `pass-inspect.js` 和备贴图的 `pass-press.js` 在后台备好后淡入接上，画面丢失时重摆一次，失败时用平面版；`warmViewer` 提前备好代码、线程和着色器，`readyOnPress` 在手指按下时就开始备卡；分享面板在 `share-card.js`。导出 `openCardViewer`、`closeCardViewer`、`isCardViewerOpen`、`passSeed`、`warmViewer`、`readyOnPress`；被 `app.js` 和 `showcase.js` 导入。",
+   "done": false,
+   "hash": "6c6145c044f5"
+  },
+  {
+   "id": "public/_v024/minigames/pass/card-words.js",
+   "where": "public/_v024/minigames/pass/card-words.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "卡面上的字：`splitBar` 从成品卡面上拆出原字，`typeset` 用字体在 `FINE` 倍大的画布上重新排一遍（卡底的放大，卡顶和左侧的照原样），按 `GROUPS` 分成七块，`rubbed` 抹掉原字，`stampWords`、`stampBadge` 给没有 3D 的平面版直接印字和星星。由 `card-layers.js`、`pass-art.js` 和 `pass-letters.js` 导入。",
+   "done": false,
+   "hash": "4b96aaf472a2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/draw-stage.js",
+   "where": "public/_v024/minigames/pass/draw-stage.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "抽卡页待机盒子的脚本（ES module），导出 `createDrawStage`，由 `app.js` 在 `boot()` 中用 `#drawBox` 创建。先垫一张 `box-art.js` 画的平面盒面，再按需加载 `unbox.js` 换成能拖着转的 3D 盒子；不支持 WebGL、加载失败或系统要求减少动态效果时一直用平面盒面。样式在 `draw.css` 的 `.draw-box`。",
+   "done": false,
+   "hash": "788dadef678b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/index.html",
+   "where": "public/_v024/minigames/pass/duel/index.html（文件小结）",
+   "reason": "代码已改",
+   "desc": "九宫对弈的网页：顶栏、骨架和底部导航的外壳，加载四份样式、预取全部脚本，入口是 `js/app.js`。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开。",
+   "done": false,
+   "hash": "40fb5f26d74c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/app.js",
+   "where": "public/_v024/minigames/pass/duel/js/app.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "九宫对弈的入口：四个页面的切换和点击分发，取大厅数据，第一次来先走引导。",
+   "done": false,
+   "hash": "910c93b63d0c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/arena.js",
+   "where": "public/_v024/minigames/pass/duel/js/arena.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "擂台页：积分海报、上赛季奖励、三位对手和自己的守阵。",
+   "done": false,
+   "hash": "e669715f91e7"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/data.js",
+   "where": "public/_v024/minigames/pass/duel/js/data.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "对弈前端的数据：牌表、干员资料、大厅内容、拥有的卡，以及记在本机的小事。",
+   "done": false,
+   "hash": "3b8e05d999dd"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/deck.js",
+   "where": "public/_v024/minigames/pass/duel/js/deck.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "牌组页：三套牌切换、五个位置、费用条、筛选排序、自动组牌、守阵；凑满五张自动保存。",
+   "done": false,
+   "hash": "84f433c9b996"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/home.js",
+   "where": "public/_v024/minigames/pass/duel/js/home.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "对局首页：没下完的一局、今日对局的海报和四章守擂人。",
+   "done": false,
+   "hash": "c3b4a8b6904c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/lesson.js",
+   "where": "public/_v024/minigames/pass/duel/js/lesson.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "第一次进来的引导：一盘摆好的残局，三步下完，不连服务器。",
+   "done": false,
+   "hash": "dc4ca3dccd70"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/manual.js",
+   "where": "public/_v024/minigames/pass/duel/js/manual.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "规则弹层：每条规约配一块小棋盘，循环演示。",
+   "done": false,
+   "hash": "c8dc73a59db9"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/match.js",
+   "where": "public/_v024/minigames/pass/duel/js/match.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "一局对弈的流程：选牌预览、本地先演、发请求、演对手、校准、重试、认输和收尾。",
+   "done": false,
+   "hash": "9aed21fa4272"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/piece.js",
+   "where": "public/_v024/minigames/pass/duel/js/piece.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "一张牌的 HTML 和就地更新，手牌、棋子、牌组、头像和地形小棋盘共用。",
+   "done": false,
+   "hash": "81b55333d9e5"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/pointer.js",
+   "where": "public/_v024/minigames/pass/duel/js/pointer.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "对局的操作：点选、拖动、悬停预览和键盘，只判断意图，由 `match.js` 决定能不能做。",
+   "done": false,
+   "hash": "4380f2f015e6"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/rank.js",
+   "where": "public/_v024/minigames/pass/duel/js/rank.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "榜单页：本周前 50 名，自己那一行贴在底部。",
+   "done": false,
+   "hash": "b3409a32240d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/result.js",
+   "where": "public/_v024/minigames/pass/duel/js/result.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "结算画面：胜负大字、比分、怎么赢的、台词、到账和去向按钮。",
+   "done": false,
+   "hash": "c30835c19b13"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/table-motion.js",
+   "where": "public/_v024/minigames/pass/duel/js/table-motion.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "对局里的动画：发牌、落子、翻面、大字、比分拉锯和点数跳动，只动 transform、scale 和 opacity。",
+   "done": false,
+   "hash": "760da0a7338e"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/table-view.js",
+   "where": "public/_v024/minigames/pass/duel/js/table-view.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "对局画面的静态部分：骨架、手牌、棋盘、比分、提示条和按局面校准。",
+   "done": false,
+   "hash": "2bbbe660d79b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/duel/js/versus.js",
+   "where": "public/_v024/minigames/pass/duel/js/versus.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "开打前的弹层，以及开局、接着下和下完以后的去处。",
+   "done": false,
+   "hash": "0362de5d0c63"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle-fx.css",
+   "where": "public/_v024/minigames/pass/expedition/css/battle-fx.css（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d71607c45d1b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/battle.css",
+   "where": "public/_v024/minigames/pass/expedition/css/battle.css（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "46243781fc22"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/card.css",
+   "where": "public/_v024/minigames/pass/expedition/css/card.css（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "4b6bd733dbee"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/frame.css",
+   "where": "public/_v024/minigames/pass/expedition/css/frame.css（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a39ee66fc6dc"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/library.css",
+   "where": "public/_v024/minigames/pass/expedition/css/library.css（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "3edf8de5caa3"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/lobby.css",
+   "where": "public/_v024/minigames/pass/expedition/css/lobby.css（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "8ff4477607f6"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/map.css",
+   "where": "public/_v024/minigames/pass/expedition/css/map.css（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b549ad3a99a3"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/rooms.css",
+   "where": "public/_v024/minigames/pass/expedition/css/rooms.css（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "021d0fc1745c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/css/squad.css",
+   "where": "public/_v024/minigames/pass/expedition/css/squad.css（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "03265c2092ac"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/index.html",
+   "where": "public/_v024/minigames/pass/expedition/index.html（文件小结）",
+   "reason": "代码已改",
+   "desc": "残响远征的网页，现在是占位：顶栏和骨架，只加载共用外壳 `play/shell.js`。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开；`data-mode` 决定底色。",
+   "done": false,
+   "hash": "5f007ec72adf"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/app.js",
+   "where": "public/_v024/minigames/pass/expedition/js/app.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f16febe15f8c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/art.js",
+   "where": "public/_v024/minigames/pass/expedition/js/art.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d1971ea8a87d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/battle.js",
+   "where": "public/_v024/minigames/pass/expedition/js/battle.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "390846dd919a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/board.js",
+   "where": "public/_v024/minigames/pass/expedition/js/board.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "f57ef6883abd"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/card.js",
+   "where": "public/_v024/minigames/pass/expedition/js/card.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "1611c316a00d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/coach.js",
+   "where": "public/_v024/minigames/pass/expedition/js/coach.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "d05e083067f2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/echo.js",
+   "where": "public/_v024/minigames/pass/expedition/js/echo.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "cca798a6ec28"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/foe.js",
+   "where": "public/_v024/minigames/pass/expedition/js/foe.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "83d9a5e40cdb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/fx.js",
+   "where": "public/_v024/minigames/pass/expedition/js/fx.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "69a16b6982c4"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hand.js",
+   "where": "public/_v024/minigames/pass/expedition/js/hand.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a987a5002202"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/hud.js",
+   "where": "public/_v024/minigames/pass/expedition/js/hud.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "696f45f51188"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/icons.js",
+   "where": "public/_v024/minigames/pass/expedition/js/icons.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "6d20a17da567"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/library.js",
+   "where": "public/_v024/minigames/pass/expedition/js/library.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "21bd0d96fcae"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/lobby.js",
+   "where": "public/_v024/minigames/pass/expedition/js/lobby.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "88a8708c3b39"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/map.js",
+   "where": "public/_v024/minigames/pass/expedition/js/map.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "50b2047ecb3f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/offer.js",
+   "where": "public/_v024/minigames/pass/expedition/js/offer.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ed0462afc760"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/player.js",
+   "where": "public/_v024/minigames/pass/expedition/js/player.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "918e5ad0d1da"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/relic-icons.js",
+   "where": "public/_v024/minigames/pass/expedition/js/relic-icons.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "983fa0177141"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/result.js",
+   "where": "public/_v024/minigames/pass/expedition/js/result.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "b873bba03913"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rooms.js",
+   "where": "public/_v024/minigames/pass/expedition/js/rooms.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "3887063f0a8f"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/roster.js",
+   "where": "public/_v024/minigames/pass/expedition/js/roster.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a78946db0692"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/rules.js",
+   "where": "public/_v024/minigames/pass/expedition/js/rules.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "ef6030036a24"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/scenes.js",
+   "where": "public/_v024/minigames/pass/expedition/js/scenes.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "fcc1503c2428"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/squad.js",
+   "where": "public/_v024/minigames/pass/expedition/js/squad.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "26c00d4badf8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/store.js",
+   "where": "public/_v024/minigames/pass/expedition/js/store.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "1ef68f1e13ca"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/tip.js",
+   "where": "public/_v024/minigames/pass/expedition/js/tip.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2ec5dce93445"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/views.js",
+   "where": "public/_v024/minigames/pass/expedition/js/views.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "2dba4e598e09"
+  },
+  {
+   "id": "public/_v024/minigames/pass/expedition/js/words.js",
+   "where": "public/_v024/minigames/pass/expedition/js/words.js（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "88247cdb2e06"
+  },
+  {
+   "id": "public/_v024/minigames/pass/farm/index.html",
+   "where": "public/_v024/minigames/pass/farm/index.html（文件小结）",
+   "reason": "代码已改",
+   "desc": "农庄页的骨架：先定明暗主题，再放顶栏、正文、导航和弹层容器，按顺序加载样式、数值、规则引擎和各页脚本。",
+   "done": false,
+   "hash": "fdfa972e1767"
+  },
+  {
+   "id": "public/_v024/minigames/pass/foley.js",
+   "where": "public/_v024/minigames/pass/foley.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "开盒音效（ES module）：每个音怎么写在这里，合成和播放用 `foley-synth.js`，导出 `foley`。包括拿起、撕条、弹开、滑出、翻面等动作音和五档星级的揭晓音。静音设置存在 `localStorage`，由 `reveal.js` 的声音按钮切换；播放由 `reveal.js` 和 `unbox.js` 触发。",
+   "done": false,
+   "hash": "59d0d28a616b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/fonts/OFL.txt",
+   "where": "public/_v024/minigames/pass/fonts/OFL.txt（文件小结）",
+   "reason": "代码已改",
+   "desc": "本目录四个字体（Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC）的版权声明与 SIL Open Font License 1.1 授权文本。",
+   "done": false,
+   "hash": "379946559ac1"
+  },
+  {
+   "id": "public/_v024/minigames/pass/fonts/expedition-sc.woff2",
+   "where": "public/_v024/minigames/pass/fonts/expedition-sc.woff2（文件小结）",
+   "reason": "新增",
+   "desc": "",
+   "done": false,
+   "hash": "a3a3b6dae849"
+  },
+  {
+   "id": "public/_v024/minigames/pass/guide-content.js",
+   "where": "public/_v024/minigames/pass/guide-content.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "首页的固定内容：轮播 `GUIDE_SLIDES`、系统公告 `GUIDE_NOTICES` 和活动 `GUIDE_EVENTS`，只有文字和点开后的动作；由 `guide.js` 渲染。发新版时在这里加公告。",
+   "done": false,
+   "hash": "0b1975a3324a"
+  },
+  {
+   "id": "public/_v024/minigames/pass/guide.js",
+   "where": "public/_v024/minigames/pass/guide.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "首页的轮播、系统公告和活动（ES module），导出 `createGuide`。内容取自 `guide-content.js`，这里负责画出来、自动翻页、拖动翻页和点开详情。",
+   "done": false,
+   "hash": "8158595b0856"
+  },
+  {
+   "id": "public/_v024/minigames/pass/home-play.js",
+   "where": "public/_v024/minigames/pass/home-play.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "首页「玩法」区（ES module）：画出九宫对弈和残响远征两张海报，并从 `play_summary` 接口取一行状态和红点。由 `home.js` 创建。",
+   "done": false,
+   "hash": "b8c4d9968af1"
+  },
+  {
+   "id": "public/_v024/minigames/pass/home.js",
+   "where": "public/_v024/minigames/pass/home.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "首页卡片脚本（ES module），由 `app.js` 导入 `createHomeView` 并注入接口与跳转能力。负责黄历、签到与低保、图鉴进度、行情摘要（每 15 秒刷新）和最近抽到的卡；「玩法」区交给 `home-play.js`，轮播、公告和活动在 `guide.js`。",
+   "done": false,
+   "hash": "ad248627b119"
+  },
+  {
+   "id": "public/_v024/minigames/pass/index.html",
+   "where": "public/_v024/minigames/pass/index.html（文件小结）",
+   "reason": "代码已改",
+   "desc": "主应用的单页骨架，线上由 nginx 在 `/_v024/minigames/pass/` 以 `Cache-Control: no-store` 提供。它静态声明了全部顶层区域：入场画面 `#entry`（载入的第一帧写在页面里，其余由 `./intro.js` 补上）、游戏主壳 `#game`（顶栏、导航栏、六个视图）、通用弹窗 `#modal`、抽卡确认框 `#drawConfirm`、`#toast` 和 `#themeWash`，不含内联样式；`body` 开头有一段内联脚本（先定明暗，并在主脚本下载失败时自动重载），随后内联了一份 SVG 图标库。所有动态内容由文件末尾的模块脚本 `./app.js` 通过 `refs` 表按 id 抓取节点后填充，股市视图由 `./market.js` 填充，首页卡片由 `./home.js` 和 `./home-play.js` 填充，轮播、公告和活动由 `./guide.js` 填充，下载与更新入口由 `./update.js` 控制，样式依次来自 `./theme.css`、`./style.css`、`./market.css`、`./ui.css`、`./home-play.css`、`./draw.css`、`./warehouse.css`、`./reveal.css`、`./card-viewer.css`、`./intro.css` 和 `./update.css`；manifest、样式、脚本的 URL 都带版本戳 `?v=<版本>`，改前端时要更新，`./update.js` 靠 `app.js` 的版本戳判断页面是否有新版。",
+   "done": false,
+   "hash": "6f491d4a17f2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/intro-scene.js",
+   "where": "public/_v024/minigames/pass/intro-scene.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "入场画面的 WebGL2 画布：一块铺满的平面，人物位置和各种进度平滑地朝目标过去。导出 `createIntroScene`、上场干员 `CAST` 和取图地址的 `artOf`，由 `intro.js` 使用；着色器在 `intro-shader.js`。",
+   "done": false,
+   "hash": "4cc83d24d8e8"
+  },
+  {
+   "id": "public/_v024/minigames/pass/intro.js",
+   "where": "public/_v024/minigames/pass/intro.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "入场画面：载入（剪影随进度灌满）、停在标题画面等人点、账号面板，以及化开进主页的过场。被导入时就把内容放进 `#entry`；导出 `createIntro`，由 `app.js` 的 `boot()` 创建。画布在 `intro-scene.js`，样式在 `intro.css`。",
+   "done": false,
+   "hash": "ae7c88d5488e"
+  },
+  {
+   "id": "public/_v024/minigames/pass/manifest.webmanifest",
+   "where": "public/_v024/minigames/pass/manifest.webmanifest（文件小结）",
+   "reason": "代码已改",
+   "desc": "Web App Manifest（PWA 清单），由 `index.html` 的 `<link rel=\"manifest\" href=\"./manifest.webmanifest?v=<版本>\">` 引用，让浏览器把主应用添加到主屏幕后以 `standalone` 方式运行。内容只有应用名称、`start_url`、显示模式、两个颜色和三个 PNG 图标（其中一个给系统裁形状），是纯静态文件，仓库内没有任何代码读取它。项目没有配套的 service worker，`app.js` 的 `cleanupLegacyWorkers()` 反而会在启动时注销本路径下遗留的 SW。",
+   "done": false,
+   "hash": "c23c8734ddde"
+  },
+  {
+   "id": "public/_v024/minigames/pass/market.js",
+   "where": "public/_v024/minigames/pass/market.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "模拟股市页面脚本（ES module），由 `app.js` 导入 `createMarketView` 并注入 `api`、提示和弹窗等能力。负责每 2 秒轮询行情、行情列表（筛选、排序、自选、当日走势）、个股报价与消息、囤股和杠杆下单、持仓与历史、资讯和榜单；图表交给 `market-chart.js`。宽屏三栏，1100px 以下下单收进抽屉，760px 以下分列表和详情两级。周期、指标和自选存在本机。",
+   "done": false,
+   "hash": "a92c140fc9c7"
+  },
+  {
+   "id": "public/_v024/minigames/pass/pass-art.js",
+   "where": "public/_v024/minigames/pass/pass-art.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "做一张通行证两面的贴图：`composeArt` 决定画面要不要前后错开、字怎么排，卡面交给 `card-face.js`、`card-layers.js`，星星交给 `card-badge.js`，卡背交给 `pass-back.js`，伤痕也在这里画好；`flatFaces` 合出没有 3D 时用的正反面；另导出 `isLens`，和取 AI 放大立绘的 `composeFine`。不依赖 three.js、不碰页面，平时在后台线程 `pass-worker.js` 里跑，由 `pass-press.js` 调度。",
+   "done": false,
+   "hash": "9ef5c6432a94"
+  },
+  {
+   "id": "public/_v024/minigames/pass/pass-back.js",
+   "where": "public/_v024/minigames/pass/pass-back.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "通行证的背面、挂带和布标，全部用 canvas 现画，印着字的都画成两倍大。卡背分成底 `rearGround` 和字 `rearInk` 两张，字单独盖上去才一直清楚；`rearFlat` 合成一张给没有 3D 时用。由 `pass-art.js` 和 `pass-model.js` 导入，画笔来自 `box-art.js`。",
+   "done": false,
+   "hash": "d017ee22a0d2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/pass-inspect.js",
+   "where": "public/_v024/minigames/pass/pass-inspect.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "检视用的 3D 舞台：`Inspect` 在 `Stage` 上实现借常驻的画布、准备好才露面、拖动旋转、翻面、缩放平移、对光、按画质档位定清晰度和帧数、「自动」时卡顿只降画面清晰度（字不降，不卡了再升回去）和分享用的拍照，背景光来自 `pass-glow.js`。导出 `createInspect`，只由 `card-viewer.js` 按需导入。",
+   "done": false,
+   "hash": "3232d3083fdb"
+  },
+  {
+   "id": "public/_v024/minigames/pass/pass-letters.js",
+   "where": "public/_v024/minigames/pass/pass-letters.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "印刷着色器里立体的字和星星的画法（GLSL 文本），导出 `CARVE`（函数）和 `WORDS`（`main` 里的一段），只由 `pass-print.js` 拼接使用。",
+   "done": false,
+   "hash": "8e222cd9c520"
+  },
+  {
+   "id": "public/_v024/minigames/pass/pass-model.js",
+   "where": "public/_v024/minigames/pass/pass-model.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "通行证立体模型与公共 3D 工具：外形、挂带、资源释放（磨损图和画面贴图连同渲染目标一起释放）和画布舞台基类 `Stage`（画布始终按屏幕的原生分辨率，含后台编译 `compile` 和露面前上传贴图的 `prime`）。正反两面的印刷由 `pass-print.js` 贴上去，贴图由 `pass-press.js` 的 `passArt` 备好传进来。导出 `makePass`、`release`、`Stage` 及 `clamp` 等小工具，由 `unbox.js`、`pass-inspect.js` 和 `pass-still.js` 使用。",
+   "done": false,
+   "hash": "65130a066ae1"
+  },
+  {
+   "id": "public/_v024/minigames/pass/pass-pool.js",
+   "where": "public/_v024/minigames/pass/pass-pool.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "检视用的常驻画布：趁页面空闲开好并编译三种着色器，关掉检视也不收走，之后每次打开直接借用。导出 `warmPool` 和 `borrow`，由 `card-viewer.js` 和 `pass-inspect.js` 使用。",
+   "done": false,
+   "hash": "1f94b986cb9d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/pass-press.js",
+   "where": "public/_v024/minigames/pass/pass-press.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "备卡的调度：把 `composeArt` 和 `composeFine` 交给后台线程 `pass-worker.js` 做，线程用不了就在页面里做。导出 `passArt`、`fineArt` 和 `openPress`。",
+   "done": false,
+   "hash": "61f2fd8fe6a0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/pass-print.js",
+   "where": "public/_v024/minigames/pass/pass-print.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "通行证正反两面的印刷，分两遍画：画面（`pass-shader.js`）先由 `shoot` 画进一张可以降清晰度的贴图，再铺到卡面上，盖上边框线、字、星级和磨损，这一遍始终按屏幕的原生分辨率，所以字不管什么情况都清楚。`sharpenFace` 给正面换上 AI 放大的立绘。导出 `print`、`makeTarget`、`compilePictures`、`sharpenFace`，由 `pass-model.js` 和 `pass-inspect.js` 使用。",
+   "done": false,
+   "hash": "a991c61ccef2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/pass-shader.js",
+   "where": "public/_v024/minigames/pass/pass-shader.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "卡面上那幅画的着色器：导出顶点着色器 `PRINT_VERTEX`（印刷那一遍也用）和片元着色器 `PICTURE_FRAGMENT`，后者拼入 `pass-effects.js` 的光效；分层错位、棱彩底色、光栅翻图和各款式的特效都在它的 `main` 里，字、星级、边框线和磨损不在这里。由 `pass-print.js` 使用。",
+   "done": false,
+   "hash": "491bc03e4812"
+  },
+  {
+   "id": "public/_v024/minigames/pass/pass-still.js",
+   "where": "public/_v024/minigames/pass/pass-still.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "一张卡正对着的静止画面，和点开的 3D 卡同一套画法：`stillOf` 画一张，`sharpen` 把显示得比小图大的图换成按屏幕分辨率现画的。由 `reveal.js`、`showcase.js` 按需导入，`tools/make-thumbs.html` 也用它画列表小图。",
+   "done": false,
+   "hash": "bb6b86f9e78b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/pass-traits.js",
+   "where": "public/_v024/minigames/pass/pass-traits.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "通行证星级、分档与磨损的纯数据和绘制，不依赖 three.js：官方星级的文字和颜色（`starsOf`、`colorOf`）、阶段（`stageOf`）、抽取分档的名称和序号、各档的款式名和取款式的 `finishOf`（取消了的款式在这里换掉）、区分红色与棱彩大隐藏的 `toneOf` 和 `tierClass`、棱彩渐变色 `PRISM_TINTS`、检视时通行证的位置（`ROOM`、`LOW`、`seatOf`）、磨损等级、固定种子和划痕图。由 `app.js`、`card-viewer.js`、`pass-model.js`、`reveal.js`、`showcase.js` 等使用。",
+   "done": false,
+   "hash": "0c9b6ebe5a3b"
+  },
+  {
+   "id": "public/_v024/minigames/pass/pass-wear.js",
+   "where": "public/_v024/minigames/pass/pass-wear.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "磨损的底子（磨边、掉漆、积灰的分布）：头一次画之前用显卡算好存成图，之后每帧直接取，不再逐像素反复算噪声。导出 `bakeWear`，由 `pass-print.js` 的 `print` 使用。",
+   "done": false,
+   "hash": "e52c82075236"
+  },
+  {
+   "id": "public/_v024/minigames/pass/pass-worker.js",
+   "where": "public/_v024/minigames/pass/pass-worker.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "后台线程：装好字体，用 `composeArt` 拆卡面、排字、画划痕，或用 `composeFine` 取 AI 放大的立绘，把结果换成像素数组交回页面，点开卡时界面不会卡住。由 `pass-press.js` 启动。",
+   "done": false,
+   "hash": "9426e9537c7d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/play-frame.js",
+   "where": "public/_v024/minigames/pass/play-frame.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "把农庄和两个新玩法的网页用 iframe 嵌在主页里（ES module），导出 `createFrames`。农庄提前整个载好；新玩法只预取文件，点开时先放外框，两个共用一个位置，同时只留一个。和里面网页的对接口是 `window.arkFarmHost`、`window.arkPlayHost`。",
+   "done": false,
+   "hash": "b05358324017"
+  },
+  {
+   "id": "public/_v024/minigames/pass/play/net.js",
+   "where": "public/_v024/minigames/pass/play/net.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "两个新玩法请求接口用的模块（ES module），导出 `api`、`requestId`、`setPlayer`。带上设备号和玩家编号，把断网、超时和服务器错误换成能看懂的话，登录过期交给主站。",
+   "done": false,
+   "hash": "731ce1b9c82d"
+  },
+  {
+   "id": "public/_v024/minigames/pass/play/sheet.js",
+   "where": "public/_v024/minigames/pass/play/sheet.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "两个新玩法共用的弹层、确认框和提示条（ES module），导出 `openSheet`、`closeSheets`、`ask`、`toast`、`esc`。手机上从底下升起，电脑上居中。",
+   "done": false,
+   "hash": "055122a5c4e1"
+  },
+  {
+   "id": "public/_v024/minigames/pass/play/shell.js",
+   "where": "public/_v024/minigames/pass/play/shell.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "两个新玩法共用外壳的入口（ES module），玩法页面只引用它。汇总导出接口、弹层、返回、音效等功能，另有余额、防连点和导航；加载后自动接好顶栏按钮、声音、明暗和主站。",
+   "done": false,
+   "hash": "252147cc8494"
+  },
+  {
+   "id": "public/_v024/minigames/pass/play/sound.js",
+   "where": "public/_v024/minigames/pass/play/sound.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "两个新玩法共用的界面音效（ES module），导出 `sound`：点按、落子、翻面、抽牌、命中、格挡、到账、获胜、失败。用 `foley-synth.js` 合成，开关两个玩法共用。",
+   "done": false,
+   "hash": "08d412e3bc26"
+  },
+  {
+   "id": "public/_v024/minigames/pass/profile-edit.js",
+   "where": "public/_v024/minigames/pass/profile-edit.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "「编辑资料」弹窗：在本机把图片裁成 256 像素的正方形再上传，并修改昵称。导出 `openProfileEditor`，由 `app.js` 在「我的」页调用；头像显示用 `avatar.js`，样式在 `ui.css` 的 `.pf-*`。",
+   "done": false,
+   "hash": "d804741a123c"
+  },
+  {
+   "id": "public/_v024/minigames/pass/reveal.js",
+   "where": "public/_v024/minigames/pass/reveal.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "开盒演出：撕一次封条后自动播放，单抽亮出一张，连抽一张张翻开，翻完或点跳过后在卡墙摊开全部结果；3D 部分按需加载 `unbox.js`，不可用时用平面版。只做展示。导出 `playReveal`、`preloadReveal`，由 `app.js` 调用。",
+   "done": false,
+   "hash": "b2943106ecb2"
+  },
+  {
+   "id": "public/_v024/minigames/pass/share-card.js",
+   "where": "public/_v024/minigames/pass/share-card.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "分享通行证：把当前这张画成 1800×2700 的图片，再走系统分享、保存或复制文字。只由 `card-viewer.js` 使用。",
+   "done": false,
+   "hash": "37f3622c59ea"
+  },
+  {
+   "id": "public/_v024/minigames/pass/showcase.css",
+   "where": "public/_v024/minigames/pass/showcase.css（文件小结）",
+   "reason": "代码已改",
+   "desc": "公开展示页 `showcase.html` 的样式表，含字体声明、跟随系统的明暗配色和居中的展示布局。检视器样式另在 `card-viewer.css`。",
+   "done": false,
+   "hash": "ee632d5075b0"
+  },
+  {
+   "id": "public/_v024/minigames/pass/showcase.html",
+   "where": "public/_v024/minigames/pass/showcase.html（文件小结）",
+   "reason": "代码已改",
+   "desc": "公开展示页骨架：打开 `showcase.html?u=<玩家号>` 查看某玩家的展示通行证，链接由 `app.js` 的 `copyShowcaseLink` 生成。引入 `showcase.css`、`card-viewer.css` 和模块脚本 `showcase.js`。",
+   "done": false,
+   "hash": "c09c75b93260"
+  },
+  {
+   "id": "public/_v024/minigames/pass/showcase.js",
+   "where": "public/_v024/minigames/pass/showcase.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "展示页入口脚本：按地址参数 `u` 请求 `./api/public_showcase/<u>`，渲染展示卡片，支持复制链接，并调用 `card-viewer.js` 的 `openCardViewer` 打开 3D 检视（渲染后自动弹一次），关掉后用 `pass-still.js` 把大图换清楚；无导出。",
+   "done": false,
+   "hash": "3fc654865759"
+  },
+  {
+   "id": "public/_v024/minigames/pass/theme.css",
+   "where": "public/_v024/minigames/pass/theme.css（文件小结）",
+   "reason": "代码已改",
+   "desc": "主站和农庄共用的配色与字体：四个本地字体、镭射渐变 `--foil`、深浅两套颜色变量和缘元图标，在其他样式之前加载。",
+   "done": false,
+   "hash": "659012abd322"
+  },
+  {
+   "id": "public/_v024/minigames/pass/ui.css",
+   "where": "public/_v024/minigames/pass/ui.css（文件小结）",
+   "reason": "代码已改",
+   "desc": "界面层样式，在 `style.css` 和 `market.css` 之后加载并覆盖它们。包含品牌头像、嵌在主页上的农庄、画质选项、导航栏与滑块、页面切换过渡、盒面风格的首页轮播与首页各卡片、「我的」页、头像与编辑资料弹窗、小卡片的星级颜色与光效。配色变量和字体在 `theme.css`，抽卡页在 `draw.css`，开盒动画在 `reveal.css`。",
+   "done": false,
+   "hash": "e5617c6798ad"
+  },
+  {
+   "id": "public/_v024/minigames/pass/unbox.js",
+   "where": "public/_v024/minigames/pass/unbox.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "3D 盒子：单盒撕易撕条、自动开盖出卡，整盒撕开后逐张发卡翻面，以及抽卡页的待机盒子（`Showcase`）；舞台基类和通行证模型来自 `pass-model.js`，贴图由 `pass-press.js` 备好，背景光来自 `pass-glow.js`。导出 `createUnbox`（`reveal.js` 按需导入）和 `createShowcase`（`draw-stage.js` 按需导入）。",
+   "done": false,
+   "hash": "77ebd875cdda"
+  },
+  {
+   "id": "public/_v024/minigames/pass/update.js",
+   "where": "public/_v024/minigames/pass/update.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "在线更新脚本（ES module），由 `app.js` 导入 `createUpdater`。负责安卓安装包的下载入口与新版提示、旧页面的刷新提示，以及和安卓外壳（`window.ArkApp`、`window.arkUpdate`）的配合。真正的下载安装由外壳的 `Updater` 完成。",
+   "done": false,
+   "hash": "5837e880e3aa"
+  },
+  {
+   "id": "public/_v024/minigames/pass/warehouse-list.js",
+   "where": "public/_v024/minigames/pass/warehouse-list.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "仓库的纯计算部分：分类、筛选、归组、排序、哪些重复卡可以回收和总价，不碰页面；由 `warehouse.js` 使用，`test/recycle.test.mjs` 直接测试。",
+   "done": false,
+   "hash": "582fc5660920"
+  },
+  {
+   "id": "public/_v024/minigames/pass/warehouse.js",
+   "where": "public/_v024/minigames/pass/warehouse.js（文件小结）",
+   "reason": "代码已改",
+   "desc": "仓库界面：按星级分类、筛选、排序，同款叠成一摞，一键回收重复的、只留磨损最低的；卡再多也只画屏幕附近的几行。导出 `createWarehouse`，由 `app.js` 的 `boot()` 创建；计算在 `warehouse-list.js`，样式在 `warehouse.css`。",
+   "done": false,
+   "hash": "3bd7b2785048"
+  },
+  {
+   "id": "sql/sqlite-schema.sql",
+   "where": "sql/sqlite-schema.sql（文件小结）",
+   "reason": "代码已改",
+   "desc": "线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 27 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatars`、`recovery_codes`、`idempotency`、`pass_serials`（旧的顺序号）、`pass_stamps`（已发出的钢印号）、`pass_counters`、`schema_migrations`，农庄的 `friends`、`friend_requests` 和只在升级时读一次的旧表 `follows`，模拟股市的 9 张 `market_*` 表，新玩法的发奖次数 `play_rewards`，以及残响远征的 `expedition_progress` 和 `expedition_runs`）、14 个索引和初始行。`app/db.js` 在模块加载时（`app/server.js` 启动以及每次运行 `app/admin.js`）用 `db.exec` 把整个文件执行一遍，库文件路径取 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`），同时开启 WAL 和 `foreign_keys = ON`，所以文件里的外键级联是真正生效的。所有语句都是 `IF NOT EXISTS` / `INSERT OR IGNORE`，可重复执行，旧钢印号和旧农庄关注关系的迁移靠 `schema_migrations` 里的标记只搬一次；也正因如此，修改已有表的列定义不会作用到现存数据库，项目里没有通用的迁移机制。",
+   "done": false,
+   "hash": "bc4372c5914c"
+  },
+  {
+   "id": "test/expedition-api.test.mjs",
+   "where": "test/expedition-api.test.mjs（文件小结）",
+   "reason": "代码已改",
+   "desc": "远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、周榜和路由，用临时数据库。",
+   "done": false,
+   "hash": "affa36e8566e"
+  }
+ ]
+}
