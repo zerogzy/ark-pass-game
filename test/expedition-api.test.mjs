@@ -191,6 +191,27 @@ test('选人：拥有的每位一条，预览带生命、加成和牌；图鉴�
   assert.ok(!/普通|稀有|史诗|传说|究极/.test(JSON.stringify(guide())));
 });
 
+test('图录：见过的才给内容，打完一局还在，没见过的只有代号', async () => {
+  const me = await addPlayer();
+  const count = (list) => list.filter((item) => item.seen).length;
+  const empty = await store.getCodex(me, {}, NOW);
+  assert.deepEqual([empty.cards, empty.relics, empty.enemies].map(count), [0, 0, 0]);
+  assert.ok(empty.enemies.every((item) => !item.name && !item.key) && empty.cards.every((item) => !item.name));
+
+  const { run } = await begin(me);
+  await store.act(me, { run_id: run.run_id, step: 0, action: { type: 'move', node: run.map.options[0] } }, NOW);
+  const during = await store.getCodex(me, {}, NOW);
+  assert.equal(count(during.cards), new Set(run.deck.map((card) => card.id)).size);
+  assert.ok(count(during.enemies) >= 1);
+  assert.ok(during.cards.filter((item) => item.seen).every((item) => item.text && item.owner));
+
+  await store.act(me, { run_id: run.run_id, step: 1, action: { type: 'abandon' } }, NOW);
+  assert.deepEqual(await store.getCodex(me, {}, NOW), during);
+  assert.equal((await store.getState(me, {}, NOW)).progress.stats.seen, undefined);
+  await begin(me, { squad: ['char_010_chen:2', 'char_208_melan:1', 'char_209_ardign:1', 'char_124_kroos:1'] });
+  assert.ok(count((await store.getCodex(me, {}, NOW)).cards) > count(during.cards));
+});
+
 test('入口上的一句话不超过 11 个字', async () => {
   const me = await addPlayer();
   assert.deepEqual(await store.getSummary(me), { line: '选四位干员出发', hot: false });
@@ -204,7 +225,7 @@ test('路由都要登录，登录后能用', async () => {
   const app = Fastify();
   registerExpedition(app);
   const post = (name, payload, headers) => app.inject({ method: 'POST', url: `/api/expedition/${name}`, payload, headers });
-  for (const name of ['state', 'guide', 'roster', 'preview', 'start', 'action', 'rank']) assert.equal((await post(name, {})).statusCode, 401, name);
+  for (const name of ['state', 'guide', 'roster', 'preview', 'start', 'action', 'rank', 'codex']) assert.equal((await post(name, {})).statusCode, 401, name);
   await query('INSERT INTO accounts (email, password_hash) VALUES (?, ?)', ['a@example.com', 'x']);
   const me = await addPlayer();
   await query('UPDATE players SET account_id = 1 WHERE player_id = ?', [me.player_id]);
@@ -214,7 +235,7 @@ test('路由都要登录，登录后能用', async () => {
     [sha256Hex('token'), me.player_id, 4102444800, NOW]
   );
   const headers = { cookie: `${config.cookieName}=token` };
-  for (const name of ['state', 'guide', 'roster', 'rank']) assert.equal((await post(name, {}, headers)).statusCode, 200, name);
+  for (const name of ['state', 'guide', 'roster', 'rank', 'codex']) assert.equal((await post(name, {}, headers)).statusCode, 200, name);
   assert.equal((await post('preview', { squad: SQUAD }, headers)).json().hp > 60, true);
   const { run } = (await post('start', { request_id: 'web', depth: 1, squad: SQUAD }, headers)).json();
   const reply = await post('action', { run_id: run.run_id, step: 0, action: { type: 'move', node: run.map.options[0] } }, headers);

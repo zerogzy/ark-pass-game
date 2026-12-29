@@ -2,7 +2,7 @@
 import { requireSession } from '../auth.js';
 import { checkRate } from '../limits.js';
 import { guide } from './guide.js';
-import { act, getPreview, getRank, getRoster, getState, getSummary, startRun } from './store.js';
+import { act, getCodex, getPreview, getRank, getRoster, getState, getSummary, startRun } from './store.js';
 
 async function call(req, handler) {
   const session = await requireSession(req);
@@ -23,4 +23,5 @@ export function registerExpedition(app) {
   app.post('/api/expedition/start', (req) => call(req, startRun));
   app.post('/api/expedition/action', (req) => call(req, act));
   app.post('/api/expedition/rank', (req) => call(req, getRank));
+  app.post('/api/expedition/codex', (req) => call(req, getCodex));
 }

@@ -11,6 +11,7 @@ import { weekKey } from '../market.js';
 import { balanceOf, payReward, rewardUsed } from '../play/rewards.js';
 import { ownerLabel, profileColumns } from '../profile.js';
 import { dayStringShanghai, nowSec, sha256Hex } from '../util.js';
+import { codexView, mergeSeen, noteSeen } from './codex.js';
 import { REWARD } from './content/balance.js';
 import { MAX_DEPTH } from './content/depths.js';
 import { createRun, perform } from './engine/run.js';
@@ -66,7 +67,7 @@ export async function getState(session, body, now = nowSec()) {
     const row = await loadRow(conn, session.player_id);
     const { stats, ...progress } = progressView(await loadProgress(conn, session.player_id, now));
     return {
-      progress: { ...progress, stats: { ...stats, squad: undefined } },
+      progress: { ...progress, stats: { ...stats, squad: undefined, seen: undefined } },
       ...(await rewardState(conn, session, now)),
       step: row && !row.over ? row.step : 0,
       run: row && !row.over ? publicRun(row.run) : null,
@@ -119,6 +120,7 @@ export async function startRun(session, body, now = nowSec()) {
     const run = createRun({
       runId: crypto.randomUUID(), seed: crypto.randomInt(2 ** 32), depth, squad, guests: pickGuests(state, squad),
     });
+    noteSeen(run);
     const response = { step: 0, events: [], run: publicRun(run) };
     await saveRow(conn, session.player_id, { run, step: 0, requestId, requestHash: '', response, now });
     const stats = JSON.stringify({ ...progress.stats, squad: squad.map((member) => member.key) });
@@ -147,6 +149,7 @@ async function settleRun(conn, session, run, now) {
   const depth = won && run.depth === before.depth ? Math.min(MAX_DEPTH, before.depth + 1) : before.depth;
   const stats = { ...before.stats };
   for (const key of ['nodes', 'battles', 'elites', 'bosses', 'kills']) stats[key] = (stats[key] || 0) + run.stats[key];
+  stats.seen = mergeSeen(stats.seen, run.codex);
   const best = score > before.week_score;
   await conn.execute(
     `UPDATE expedition_progress
@@ -182,6 +185,7 @@ export async function act(session, body, now = nowSec()) {
 
     const { run } = row;
     const events = perform(run, action);
+    noteSeen(run);
     if (run.screen === 'over') await settleRun(conn, session, run, now);
     const response = { step: step + 1, events, run: publicRun(run) };
     await saveRow(conn, session.player_id, { run, step: step + 1, requestId: row.request_id, requestHash, response, now });
@@ -217,6 +221,15 @@ export async function getRank(session, body, now = nowSec()) {
     me: row.player_id === session.player_id,
   });
   return { week, top: rows.map((row, index) => view(row, index + 1)), me: mine[0] ? view(mine[0], mine[0].place) : null };
+}
+
+/** 图录：以前几局见过的，加上正在打的这一局。 */
+export async function getCodex(session, body, now = nowSec()) {
+  return withTransaction(async (conn) => {
+    const row = await loadRow(conn, session.player_id);
+    const { stats } = await loadProgress(conn, session.player_id, now);
+    return codexView(mergeSeen(stats.seen, row?.run.codex));
+  });
 }
 
 /** 玩法入口上的一句话。 */
