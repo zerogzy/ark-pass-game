@@ -12,7 +12,7 @@ async function rollSeason(conn, week) {
         SET last_season = CASE WHEN season_games > 0 THEN season ELSE last_season END,
             last_points = CASE WHEN season_games > 0 THEN points ELSE last_points END,
             points = CAST(? + CAST((points - ?) / 2 AS INTEGER) AS INTEGER),
-            season = ?, season_games = 0, season_wins = 0, arena_json = '{}'
+            season = ?, season_games = 0, season_wins = 0, guard_wins = 0, guard_losses = 0, arena_json = '{}'
       WHERE season < ?`,
     [ARENA.start, ARENA.start, week, week]
   );
@@ -29,7 +29,7 @@ function readPlayer(row) {
   };
 }
 
-/** 读玩家这一行，没有就建。keepers 是 { 守擂人: 最近击败他的那一周 }。 */
+/** 读玩家这一行，没有就建。keepers 是 { 守擂人: 最近击败他的那一周 }；guard_wins、guard_losses 是本赛季守阵守住和被攻破的次数，由打他的人改。 */
 export async function loadPlayer(conn, playerId, now) {
   const week = weekKey(now);
   await rollSeason(conn, week);

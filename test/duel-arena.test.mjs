@@ -81,11 +81,14 @@ test('打完改双方积分：守方被打赢小扣，守住小加，张数一�
   assert.equal(await pointsOf('RI-DEF'), 995);
   await fight(me, 'tie-lose', MONDAY + DAY, real);
   assert.equal(await pointsOf('RI-DEF'), 998);
+  const guardOf = async (now) => (await play.duelHome({ player_id: 'RI-DEF' }, {}, now)).arena.guard;
+  assert.deepEqual(await guardOf(MONDAY + DAY), { wins: 2, losses: 2 });
 
   await setPoints('RI-ME', 3);
   await setPoints('RI-DEF', 2);
   await fight(me, 'lose', MONDAY + 2 * DAY, real);
   assert.equal(await pointsOf('RI-ME'), 0);
+  assert.deepEqual(await guardOf(NEXT_WEEK), { wins: 0, losses: 0 });
 });
 
 test('同一对手一天两次，第二天恢复；旧的对手编号不能再用', async () => {

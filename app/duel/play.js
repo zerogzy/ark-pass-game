@@ -48,6 +48,7 @@ export async function duelHome(session, _body, now = nowSec()) {
     return {
       now,
       active: activeView(await loadMatch(conn, session.player_id)),
+      owned: [...owned],
       decks: decksView(row.decks, owned),
       defense: row.defense,
       chapters: chaptersView(row, week),
@@ -60,6 +61,7 @@ export async function duelHome(session, _body, now = nowSec()) {
         paid: arena.count,
         paid_max: REWARDS.arena.limit,
         reward: REWARDS.arena.coins,
+        guard: { wins: row.guard_wins, losses: row.guard_losses },
         prize: seasonPrize(row),
       },
       stats: { wins: row.wins, losses: row.losses },

@@ -122,8 +122,11 @@ export async function settleArena(conn, row, match, outcome) {
   row.arena.offers = [];
 
   if (!bot) {
-    const change = outcome === 'win' ? -ARENA.defenseLose : ARENA.defenseWin;
-    await conn.execute('UPDATE duel_players SET points = MAX(0, points + ?) WHERE player_id = ?', [change, match.ref]);
+    const [change, column] = outcome === 'win' ? [-ARENA.defenseLose, 'guard_losses'] : [ARENA.defenseWin, 'guard_wins'];
+    await conn.execute(
+      `UPDATE duel_players SET points = MAX(0, points + ?), ${column} = ${column} + 1 WHERE player_id = ?`,
+      [change, match.ref]
+    );
   }
   return { before, after: row.points, change: row.points - before };
 }
