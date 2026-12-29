@@ -3,7 +3,9 @@
  *
  * 一次落子的先后：放下棋子 → 重算共鸣 → 同数 → 加算 → 普通比大小 → 连锁一轮一轮翻完。
  * 同一枚棋子只翻一次，记在最先翻它的那条上。点数一律用加成后的。
- * 先手的第一枚棋子在盘上满 SHIELD_TURNS 枚之前不会被翻：后手最后多一张牌可选，模拟下来占便宜，用这一条补平。
+ *
+ * 下满后张数多的赢；一样多时最后翻子的一方赢，整局没人翻过就先手赢，所以没有平局。
+ * 不比谁翻得多：每翻一枚双方就一增一减，张数一样时翻子数必然也一样。
  */
 export const RULES = {
   same: { name: '同数', text: '两条以上的边与相邻棋子点数相等，就把这些棋子翻过来，还能连锁。' },
@@ -17,8 +19,7 @@ export const RULES = {
 export const RULE_CODES = Object.keys(RULES);
 
 const EDGE_MAX = 10;
-const SHIELD_TURNS = 6;
-export const SHIELD_TEXT = `先手的第一枚棋子，前 ${SHIELD_TURNS} 手不会被翻。`;
+export const TIE_TEXT = '比分相等时，最后翻子的一方赢；整局没人翻子，先手赢。';
 /** 每格的相邻格：[朝向, 格子]，朝向 0 上 1 右 2 下 3 左。 */
 export const NEIGHBORS = Array.from({ length: 9 }, (_, cell) => {
   const row = Math.floor(cell / 3);
@@ -42,6 +43,7 @@ export function createTable({ hands, rules = [], terrain = [], first = 0 }) {
     terrain: Array.from({ length: 9 }, (_, cell) => (flags.terrain && terrain[cell]) || ''),
     first,
     turn: 0,
+    lastFlip: first,
   };
 }
 
@@ -98,12 +100,6 @@ const plusContacts = (contacts) => (
   contacts.filter((one) => contacts.some((other) => other !== one && other.a + other.b === one.a + one.b))
 );
 
-/** 这枚棋子现在是不是还护着。落子会先把 turn 加一，所以第 SHIELD_TURNS 手仍然翻不动它。 */
-const shielded = (table, cell) => table.cells[cell].opener && table.turn <= SHIELD_TURNS;
-
-/** 给界面标记用：对方下一手还翻不动它。 */
-export const hasShield = (table, cell) => table.cells[cell].opener && table.turn < SHIELD_TURNS;
-
 /** 落子后翻面，返回按先后排好的每一批 { reason, from, cells }。 */
 function settle(table, cell) {
   const { cells, rules } = table;
@@ -111,7 +107,7 @@ function settle(table, cell) {
   const boosts = boostsOf(table);
   const waves = [];
   const flip = (reason, from, contacts) => {
-    const hit = contacts.filter(({ at }) => cells[at].side !== side && !shielded(table, at)).map(({ at }) => at);
+    const hit = contacts.filter(({ at }) => cells[at].side !== side).map(({ at }) => at);
     for (const at of hit) cells[at].side = side;
     if (hit.length) waves.push({ reason, from, cells: hit });
     return hit;
@@ -134,20 +130,23 @@ function settle(table, cell) {
 
 /** 把 side 的第 slot 张手牌放到 cell，直接改 table，返回翻面的批次。合不合法由调用方先查。 */
 export function playCard(table, side, slot, cell) {
-  table.cells[cell] = { card: table.hands[side][slot], side, opener: table.turn === 0 };
+  table.cells[cell] = { card: table.hands[side][slot], side };
   table.hands[side][slot] = null;
   table.turn += 1;
-  return settle(table, cell);
+  const waves = settle(table, cell);
+  if (waves.length) table.lastFlip = side;
+  return waves;
 }
 
-/** 撤回刚才那一步，给电脑搜索用。 */
-export function undoCard(table, side, slot, cell, waves) {
+/** 撤回刚才那一步，给电脑搜索用。lastFlip 是那一步之前的值。 */
+export function undoCard(table, side, slot, cell, waves, lastFlip) {
   for (const wave of waves) {
     for (const at of wave.cells) table.cells[at].side = 1 - side;
   }
   table.hands[side][slot] = table.cells[cell].card;
   table.cells[cell] = null;
   table.turn -= 1;
+  table.lastFlip = lastFlip;
 }
 
 /** 双方各有几张：盘面加手里剩下的。 */
@@ -155,4 +154,10 @@ export function scoreOf(table) {
   const score = table.hands.map((hand) => hand.filter(Boolean).length);
   for (const piece of table.cells) if (piece) score[piece.side] += 1;
   return score;
+}
+
+/** 下满后哪一方赢。 */
+export function winnerOf(table) {
+  const [first, second] = scoreOf(table);
+  return first === second ? table.lastFlip : Number(second > first);
 }

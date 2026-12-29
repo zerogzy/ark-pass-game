@@ -45,11 +45,11 @@ export async function savePlayer(conn, row) {
   await conn.execute(
     `UPDATE duel_players
         SET decks_json = ?, defense = ?, points = ?, season_games = ?, season_wins = ?, last_season = ?, last_points = ?,
-            keepers_json = ?, arena_json = ?, wins = ?, losses = ?, draws = ?
+            keepers_json = ?, arena_json = ?, wins = ?, losses = ?
       WHERE player_id = ?`,
     [
       JSON.stringify(row.decks), row.defense, row.points, row.season_games, row.season_wins, row.last_season, row.last_points,
-      JSON.stringify(row.keepers), JSON.stringify(row.arena), row.wins, row.losses, row.draws,
+      JSON.stringify(row.keepers), JSON.stringify(row.arena), row.wins, row.losses,
       row.player_id,
     ]
   );

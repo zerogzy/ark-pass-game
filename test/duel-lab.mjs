@@ -38,17 +38,18 @@ export function start(session, body, now) {
   return play.startMatch(session, { request_id: `r${requests}`, cards: LOAN, ...body }, now);
 }
 
-const piece = (side, value) => ({ side, opener: false, card: { key: LOAN[0], edges: Array(4).fill(value), team: '', profession: 'tank' } });
+const piece = (side, value) => ({ side, card: { key: LOAN[0], edges: Array(4).fill(value), team: '', profession: 'tank' } });
 
-/** 把这一局摆成只剩最后一手、轮到玩家，下完一定是 outcome；返回要发的那一步。 */
+/** 把这一局摆成只剩最后一手、轮到玩家，下完一定是 outcome：win、lose，或张数一样的 tie-win、tie-lose；返回要发的那一步。 */
 export async function lastMove(session, outcome) {
   const row = await one('SELECT state_json FROM duel_matches WHERE player_id = ?', [session.player_id]);
   const match = JSON.parse(row.state_json);
   const { table } = match;
-  const mine = { win: 6, draw: 4, lose: 2 }[outcome];
+  const mine = { win: 6, lose: 2 }[outcome] ?? 4;
   table.cells = Array.from({ length: 9 }, (_, cell) => (cell === 8 ? null : piece(cell < mine ? 0 : 1, 10)));
   table.first = 0;
   table.turn = 8;
+  table.lastFlip = outcome === 'tie-win' ? 0 : 1;
   table.hands = [[piece(0, 1).card, null, null, null, null], [piece(1, 1).card, null, null, null, null]];
   match.rules = [];
   table.rules = {};

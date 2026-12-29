@@ -5,7 +5,7 @@
 import { UNKNOWN, chooseMove } from '../app/duel/ai.js';
 import { buildDeck } from '../app/duel/builder.js';
 import { allDuelCards, costOf, duelCard } from '../app/duel/points.js';
-import { createTable, playCard, scoreOf, sideToMove } from '../app/duel/rules.js';
+import { createTable, playCard, scoreOf, sideToMove, winnerOf } from '../app/duel/rules.js';
 import { pick, seededRandom, shuffled } from '../app/duel/seed.js';
 import { LOAN_KEYS } from '../app/duel/values.js';
 
@@ -15,8 +15,9 @@ const [onlyLevel, onlyRule] = process.argv.slice(5);
 const onlyKeeper = what === 'keepers' && Number(onlyLevel);
 const rand = seededRandom(seed);
 let slowest = 0;
+let ties = 0;
 
-/** 双方按各自的水平下完一局，返回 0 方得分率：赢 1、平 0.5、输 0。 */
+/** 双方按各自的水平下完一局，0 方赢返回 1，输返回 0。 */
 function duel(decks, levels, { first, rules = [], terrain = [] }) {
   const table = createTable({ hands: decks.map((deck) => deck.map(duelCard)), rules, terrain, first });
   const covered = decks.map(() => (rules.includes('hidden') ? shuffled([0, 1, 2, 3, 4], rand).slice(0, 2) : []));
@@ -30,18 +31,15 @@ function duel(decks, levels, { first, rules = [], terrain = [] }) {
     playCard(table, side, move.slot, move.cell);
   }
   const [mine, theirs] = scoreOf(table);
-  return mine > theirs ? 1 : mine === theirs ? 0.5 : 0;
+  if (mine === theirs) ties += 1;
+  return winnerOf(table) === 0 ? 1 : 0;
 }
 
 function rate(times, play) {
-  let sum = 0;
-  let draws = 0;
-  for (let i = 0; i < times; i += 1) {
-    const score = play(i);
-    sum += score;
-    if (score === 0.5) draws += 1;
-  }
-  return `${((sum / times) * 100).toFixed(1)}%（平 ${((draws / times) * 100).toFixed(0)}%）`;
+  let wins = 0;
+  ties = 0;
+  for (let i = 0; i < times; i += 1) wins += play(i);
+  return `${((wins / times) * 100).toFixed(1)}%（靠最后翻子 ${((ties / times) * 100).toFixed(0)}%）`;
 }
 
 function levels() {
@@ -57,7 +55,7 @@ function first() {
     for (const rules of onlyRule ? [onlyRule.split(',').filter(Boolean)] : RULE_SETS) {
       const terrain = rules.includes('terrain') ? ['', 'warrior', '', '', '', '', 'sniper', '', ''] : [];
       const text = rate(count, () => duel([buildDeck(rand), buildDeck(rand)], [level, level], { first: 0, rules, terrain }));
-      console.log(`水平 ${level} [${rules}] 先手得分率：${text}`);
+      console.log(`水平 ${level} [${rules}] 先手胜率：${text}`);
     }
   }
 }

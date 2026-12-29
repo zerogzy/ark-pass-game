@@ -60,15 +60,15 @@ test('挑积分接近的玩家，不够才用陪练补；没设守阵的不会�
   assert.ok(near.every((offer) => !offer.bot && offer.points < 1100));
 });
 
-test('积分：赢加输扣、平不变；对手越强赢得越多；打陪练只算一半', () => {
-  assert.deepEqual(['win', 'lose', 'draw'].map((outcome) => pointsChange(1000, 1000, outcome, false)), [16, -16, 0]);
+test('积分：赢加输扣；对手越强赢得越多；打陪练只算一半', () => {
+  assert.deepEqual(['win', 'lose'].map((outcome) => pointsChange(1000, 1000, outcome, false)), [16, -16]);
   assert.equal(pointsChange(1000, 1000, 'win', true), 8);
   assert.ok(pointsChange(1000, 1200, 'win', false) > pointsChange(1000, 900, 'win', false));
   assert.ok(pointsChange(1000, 1200, 'lose', false) > pointsChange(1000, 900, 'lose', false));
   assert.deepEqual([pointsChange(3000, 0, 'win', false), pointsChange(0, 3000, 'lose', false)], [8, -6]);
 });
 
-test('打完改双方积分：守方被打赢小扣，守住小加，平局不动；分数不会低于 0', async () => {
+test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0', async () => {
   const me = await addPlayer('RI-ME');
   await defender('RI-DEF');
   const real = (offer) => !offer.bot;
@@ -77,12 +77,14 @@ test('打完改双方积分：守方被打赢小扣，守住小加，平局不�
   assert.equal(await pointsOf('RI-DEF'), 996);
   await fight(me, 'lose', MONDAY, real);
   assert.equal(await pointsOf('RI-DEF'), 999);
-  await fight(me, 'draw', MONDAY + DAY, real);
-  assert.equal(await pointsOf('RI-DEF'), 999);
+  await fight(me, 'tie-win', MONDAY + DAY, real);
+  assert.equal(await pointsOf('RI-DEF'), 995);
+  await fight(me, 'tie-lose', MONDAY + DAY, real);
+  assert.equal(await pointsOf('RI-DEF'), 998);
 
   await setPoints('RI-ME', 3);
   await setPoints('RI-DEF', 2);
-  await fight(me, 'lose', MONDAY + DAY, real);
+  await fight(me, 'lose', MONDAY + 2 * DAY, real);
   assert.equal(await pointsOf('RI-ME'), 0);
 });
 

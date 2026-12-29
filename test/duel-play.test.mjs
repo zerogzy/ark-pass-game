@@ -46,7 +46,7 @@ test('整局：手牌、盘面和事件一直对得上，结束时有结果', as
     assert.ok(view.result || view.next === 'me');
     for (const event of events.filter((one) => one.type === 'place')) assert.equal(view.board[event.cell].key, event.key);
   });
-  assert.ok(['win', 'lose', 'draw'].includes(match.result.outcome));
+  assert.ok(['win', 'lose'].includes(match.result.outcome));
   assert.deepEqual((await play.currentMatch(me)).match, match);
   await assert.rejects(play.forfeitMatch(me, { match_id: match.id }, MONDAY), status(409));
 });
@@ -59,14 +59,17 @@ test('事件：只照着事件一件件播，盘面和服务端给的完全一�
   const kinds = new Set();
   for (const target of ['texas', 'silverash', 'logos', 'logos', 'gladiia']) {
     const board = Array(9).fill(null);
+    let tie = null;
     await playThrough(me, await start(me, { mode: 'keeper', target }, MONDAY), ({ events, match }) => {
       for (const event of events) {
         kinds.add(event.type);
         if (event.type === 'place') board[event.cell] = { side: event.side, edges: event.edges };
         if (event.type === 'boost') for (const { cell, edges } of event.cells) board[cell].edges = edges;
+        if (event.type === 'flip') tie = event.side;
         if (event.type === 'flip') for (const cell of event.cells) board[cell].side = event.side;
       }
       assert.deepEqual(board, match.board.map((one) => one && { side: one.side, edges: one.edges }));
+      assert.equal(match.tie, tie || match.first);
     });
   }
   assert.ok(['place', 'boost', 'flip', 'end'].every((kind) => kinds.has(kind)));
@@ -110,7 +113,19 @@ test('重发最后一步和认输：奖励和战绩只记一次', async () => {
   const lost = await play.forfeitMatch(me, { match_id: match.id }, MONDAY);
   assert.deepEqual(await play.forfeitMatch(me, { match_id: match.id }, MONDAY), lost);
   assert.deepEqual([lost.events[0].outcome, lost.events[0].reason], ['lose', 'forfeit']);
-  assert.deepEqual((await play.duelHome(me, {}, MONDAY)).stats, { wins: 1, losses: 1, draws: 0 });
+  assert.deepEqual((await play.duelHome(me, {}, MONDAY)).stats, { wins: 1, losses: 1 });
+});
+
+test('张数一样：最后翻子的一方赢，照常发奖；重发结果不变', async () => {
+  const me = await addPlayer('RI-TIE');
+  const { match } = await start(me, first, MONDAY);
+  assert.equal(match.tie, match.first);
+  const body = await lastMove(me, 'tie-win');
+  const done = await play.moveMatch(me, body, MONDAY);
+  const { outcome, reason, score, coins } = done.events.at(-1);
+  assert.deepEqual([outcome, reason, score, coins, done.match.tie], ['win', 'flips', { me: 5, foe: 5 }, 20, 'me']);
+  assert.deepEqual(await play.moveMatch(me, body, MONDAY), done);
+  assert.equal(await balanceOf('RI-TIE'), 120);
 });
 
 test('开局：并发只成一局，同一编号重发拿到同一局，换了内容会被拒绝', async () => {
@@ -170,7 +185,7 @@ test('暗手：对手盖着的牌打出来之前，任何返回里都没有', as
   }
 });
 
-test('守擂：赢了解锁下一位；每周首胜才有奖励，平局和输没有', async () => {
+test('守擂：赢了解锁下一位；每周首胜才有奖励，输了没有', async () => {
   const me = await addPlayer('RI-KEEP');
   const second = { mode: 'keeper', target: KEEPERS[1].id };
   await assert.rejects(start(me, second, MONDAY), status(409));
@@ -178,9 +193,9 @@ test('守擂：赢了解锁下一位；每周首胜才有奖励，平局和输�
   await assert.rejects(start(me, { mode: 'other' }, MONDAY), status(400));
 
   const resultOf = async (...args) => (await playOut(me, ...args)).match.result;
-  for (const outcome of ['draw', 'lose']) {
-    const { coins, unlocked, outcome: got } = await resultOf(first, outcome, MONDAY);
-    assert.deepEqual([got, coins, unlocked], [outcome, 0, null]);
+  for (const [wanted, reason] of [['tie-lose', 'flips'], ['lose', 'full']]) {
+    const result = await resultOf(first, wanted, MONDAY);
+    assert.deepEqual([result.outcome, result.reason, result.coins, result.unlocked], ['lose', reason, 0, null]);
   }
   const won = await resultOf(first, 'win', MONDAY);
   assert.deepEqual([won.coins, won.unlocked, won.line], [20, KEEPERS[1].id, KEEPERS[0].lines.lose]);

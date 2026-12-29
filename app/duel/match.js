@@ -7,7 +7,7 @@
 import { HttpError } from '../errors.js';
 import { UNKNOWN, chooseMove } from './ai.js';
 import { duelCard } from './points.js';
-import { boostsOf, createTable, edgesAt, hasShield, playCard, scoreOf, sideToMove } from './rules.js';
+import { boostsOf, createTable, edgesAt, playCard, scoreOf, sideToMove, winnerOf } from './rules.js';
 import { shuffled } from './seed.js';
 
 const ME = 0;
@@ -66,7 +66,6 @@ function place(match, side, slot, cell) {
     key,
     edges: edgesAt(table, cell, after),
     boost: after[cell],
-    shield: hasShield(table, cell),
   }];
   const changed = [...after.keys()].filter((at) => at !== cell && after[at] !== before[at]);
   if (changed.length) {
@@ -102,9 +101,10 @@ export function takeTurn(match, slot, cell, rand = Math.random) {
 
 export const isFull = (match) => sideToMove(match.table) < 0;
 
-export function outcomeOf(match) {
-  const [mine, theirs] = scoreOf(match.table);
-  return mine > theirs ? 'win' : mine < theirs ? 'lose' : 'draw';
+/** 下满后的结果，从玩家角度说；reason 是 flips 表示张数一样、靠最后翻子分的胜负。 */
+export function outcomeOf({ table }) {
+  const [mine, theirs] = scoreOf(table);
+  return { outcome: winnerOf(table) === ME ? 'win' : 'lose', reason: mine === theirs ? 'flips' : 'full' };
 }
 
 const scoreView = (table) => {
@@ -136,7 +136,6 @@ export function viewOf(match) {
       key: piece.card.key,
       edges: edgesAt(table, cell, boosts),
       boost: boosts[cell],
-      shield: hasShield(table, cell),
     }),
     hand: handOf(ME, (card, slot) => ({
       slot,
@@ -149,6 +148,7 @@ export function viewOf(match) {
       covered[FOE].includes(slot) ? { slot, covered: true } : { slot, key: card.key, edges: card.edges, covered: false }
     )),
     score: scoreView(table),
+    tie: SIDES[table.lastFlip],
     result: match.result,
   };
 }

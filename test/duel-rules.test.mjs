@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { UNKNOWN, chooseMove } from '../app/duel/ai.js';
 import { buildDeck } from '../app/duel/builder.js';
 import { duelCard } from '../app/duel/points.js';
-import { beats, boostsOf, createTable, edgesAt, hasShield, playCard, scoreOf, sideToMove, undoCard } from '../app/duel/rules.js';
+import { beats, boostsOf, createTable, edgesAt, playCard, scoreOf, sideToMove, undoCard, winnerOf } from '../app/duel/rules.js';
 import { seededRandom } from '../app/duel/seed.js';
 
 const card = (edges, team = '', profession = 'tank') => ({ key: 'x', edges, team, profession });
@@ -105,17 +105,32 @@ test('组合：同数按加成后的点数算，逆位下连锁也是小翻大',
   assert.deepEqual(drop(4, flat(5), chain, ['same', 'reverse']).short, ['same:4>1,3', 'chain:1>2']);
 });
 
-test('先手的第一枚前 6 手不会被翻，之后照常；别的棋子不受保护', () => {
-  const table = createTable({ hands: [Array(5).fill(flat(1)), Array(5).fill(flat(9))] });
-  const shields = [];
-  const flips = [4, 1, 0, 3, 2, 5, 6, 7].map((cell, turn) => {
-    const waves = playCard(table, turn % 2, Math.floor(turn / 2), cell);
-    shields.push(hasShield(table, 4));
-    return waves.flatMap((wave) => wave.cells).includes(4);
+/** 下满的棋盘：先手（0 方）占 mine 格，手里各剩几张由 left 定。 */
+function finished(mine, left, more = {}) {
+  const table = createTable({ hands: left.map((count) => Array(count).fill(flat(1))) });
+  table.cells = Array.from({ length: 9 }, (_, cell) => ({ card: flat(1), side: cell < mine ? 0 : 1 }));
+  return Object.assign(table, { turn: 9 }, more);
+}
+
+test('胜负：张数多的赢；一样多时最后翻子的一方赢', () => {
+  assert.equal(winnerOf(finished(6, [0, 1], { lastFlip: 1 })), 0);
+  assert.equal(winnerOf(finished(4, [0, 1], { lastFlip: 0 })), 1);
+  assert.equal(winnerOf(finished(5, [0, 1], { lastFlip: 0 })), 0);
+  assert.equal(winnerOf(finished(5, [0, 1], { lastFlip: 1 })), 1);
+});
+
+test('最后翻子：开局算先手的，翻到子才换手，没翻到不变', () => {
+  for (const first of [0, 1]) {
+    const table = createTable({ hands: [Array(5).fill(flat(5)), Array(5).fill(flat(5))], first });
+    for (let cell = 0; cell < 9; cell += 1) playCard(table, sideToMove(table), Math.floor(cell / 2), cell);
+    assert.deepEqual([scoreOf(table), winnerOf(table)], [[5, 5], first]);
+  }
+  const table = createTable({ hands: [[flat(1), flat(1)], [flat(9), flat(9)]] });
+  const holders = [[0, 0, 4], [1, 0, 1], [0, 1, 8], [1, 1, 6]].map(([side, slot, cell]) => {
+    playCard(table, side, slot, cell);
+    return table.lastFlip;
   });
-  assert.deepEqual(flips, [...Array(7).fill(false), true]);
-  assert.deepEqual(shields, [...Array(5).fill(true), false, false, false]);
-  assert.equal(hasShield(table, 0), false);
+  assert.deepEqual(holders, [0, 1, 1, 1]);
 });
 
 test('撤回一步后局面和原来一模一样', () => {
@@ -127,7 +142,8 @@ test('撤回一步后局面和原来一模一样', () => {
     const before = JSON.stringify(table);
     const move = chooseMove(table, 2, rand);
     assert.equal(JSON.stringify(table), before);
-    undoCard(table, side, move.slot, move.cell, playCard(table, side, move.slot, move.cell));
+    const { lastFlip } = table;
+    undoCard(table, side, move.slot, move.cell, playCard(table, side, move.slot, move.cell), lastFlip);
     assert.equal(JSON.stringify(table), before);
     playCard(table, side, move.slot, move.cell);
   }
@@ -162,4 +178,17 @@ test('电脑：能一步定胜负时不会放过', () => {
   table.turn = 8;
   table.cells[7] = { side: 1, card: flat(5) };
   assert.deepEqual(chooseMove(table, 4), { slot: 0, cell: 8 });
+});
+
+test('最后一手追成平分：翻子的一方赢', () => {
+  const table = createTable({ hands: [[flat(6)], []] });
+  // 最后一手翻一枚，正好追成 5 比 5。
+  const sides = [0, 0, null, 0, 1, 1, 1, 1, 1];
+  table.cells = sides.map((side, cell) => side !== null && { side, card: flat(cell === 5 ? 5 : 9) });
+  table.cells[2] = null;
+  Object.assign(table, { turn: 8, lastFlip: 1 });
+  table.hands[1] = [flat(1)];
+  assert.deepEqual(chooseMove(table, 4), { slot: 0, cell: 2 });
+  playCard(table, 0, 0, 2);
+  assert.deepEqual([scoreOf(table), winnerOf(table)], [[5, 5], 0]);
 });

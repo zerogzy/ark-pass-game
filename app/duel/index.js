@@ -3,13 +3,14 @@ import { requireSession } from '../auth.js';
 import { checkRate } from '../limits.js';
 import { UNKNOWN, chooseMove } from './ai.js';
 import {
-  claimPrize, currentMatch, duelArena, duelHome, duelRank, forfeitMatch, moveMatch, saveDeck, saveDefense, startMatch,
+  claimPrize, currentMatch, duelArena, duelHome, duelRank, duelSummary as readSummary, forfeitMatch, moveMatch, saveDeck, saveDefense, startMatch,
 } from './play.js';
 import { allDuelCards } from './points.js';
-import { RULES, SHIELD_TEXT, createTable } from './rules.js';
+import { RULES, TIE_TEXT, createTable } from './rules.js';
 import { ARENA, BUDGET, DECK_SLOTS, HAND_SIZE, LOAN_KEYS, REWARDS } from './values.js';
 
-export { duelSummary } from './play.js';
+/** 玩法列表上的一行状态 { line, hot }。 */
+export const duelSummary = (session) => readSummary(session);
 
 /** 全部牌的点数和费用：{ 卡: [上, 右, 下, 左, 费用] }，连同规约说明和数值，启动后不变。 */
 const cardsPayload = {
@@ -18,7 +19,7 @@ const cardsPayload = {
   deck_slots: DECK_SLOTS,
   loans: LOAN_KEYS,
   rules: RULES,
-  shield: SHIELD_TEXT,
+  tie: TIE_TEXT,
   rewards: REWARDS,
   arena: { start: ARENA.start, tries: ARENA.tries, rank_size: ARENA.rankSize },
   cards: Object.fromEntries(allDuelCards().map((card) => [card.key, [...card.edges, card.cost]])),

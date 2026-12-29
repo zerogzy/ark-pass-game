@@ -121,7 +121,7 @@ html[data-go]::view-transition-new(page) { animation: page-in .34s .06s cubic-be
 .home-view {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
-  grid-template-areas: "hero today" "recent market" "notice event";
+  grid-template-areas: "hero today" "play play" "recent market" "notice event";
   gap: 16px;
   max-width: 1320px;
   margin: 0 auto;
@@ -156,10 +156,6 @@ html[data-go]::view-transition-new(page) { animation: page-in .34s .06s cubic-be
     var(--coat);
   color: #17181b;
 }
-.guide-slide:nth-child(2) { --coat: #5fc3a3; }
-.guide-slide:nth-child(3) { --coat: #a795e6; }
-.guide-slide:nth-child(4) { --coat: #6fa9e6; }
-.guide-slide:nth-child(5) { --coat: #e8879c; }
 .guide-slide-copy { position: relative; z-index: 1; max-width: 66%; }
 .guide-slide-badge { display: inline-block; padding: 3px 10px; border: 2px solid #17181b; background: #f3f3ef; font-size: 12px; font-weight: 700; }
 .guide-slide h2 { margin: 16px 0 8px; font-size: 32px; font-weight: 800; line-height: 1.2; }
@@ -233,7 +229,7 @@ body.game-open.theme-dark { --rise: #f0625c; --fall: #35ba86; }
 .event-badge { border-radius: 5px; }
 
 @media (max-width: 1000px) {
-  .home-view { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "today" "market" "recent" "notice" "event"; }
+  .home-view { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "play" "today" "market" "recent" "notice" "event"; }
 }
 @media (max-width: 760px) {
   .home-view { gap: 12px; }
@@ -324,7 +320,7 @@ button.me-row:hover { color: var(--accent); }
 .pass-tile.r-epic .art { box-shadow: 0 0 0 1.5px var(--rarity-line), 0 6px 18px -6px color-mix(in srgb, var(--rarity-line) 50%, transparent); }
 @keyframes tile-sweep { 0%, 55% { transform: translateX(-190%) skewX(-22deg); } 100% { transform: translateX(300%) skewX(-22deg); } }
 
-/* ---------- 盖在主页上的农庄（farm-frame.js） ---------- */
+/* ---------- 盖在主页上的农庄（play-frame.js），新玩法的在 home-play.css ---------- */
 .farm-frame { position: fixed; inset: 0; z-index: 60; width: 100%; height: 100%; border: 0; background: var(--bg); visibility: hidden; pointer-events: none; }
 .farm-open .farm-frame { visibility: visible; pointer-events: auto; }
 .farm-open #game { visibility: hidden; }

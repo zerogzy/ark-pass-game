@@ -19,6 +19,8 @@ const LEVELS = {
 /** 服务端是单进程，想得再深也不能卡住别人：步数和时间哪个先到就停。 */
 const MAX_NODES = 9000;
 const MAX_MS = 12;
+/** 没下满时，握着最后翻子权值多少枚棋子。 */
+const TIE_WORTH = 0.4;
 const STOP = Symbol('stop');
 
 /** 露在外面的边越硬越好。 */
@@ -41,7 +43,9 @@ function shapeScore(table, side) {
 function evaluate(table, side, shape) {
   const score = scoreOf(table);
   const lead = score[side] - score[1 - side];
-  return shape && table.turn < 9 ? lead + shapeScore(table, side) : lead;
+  const tie = table.lastFlip === side ? 1 : -1;
+  if (table.turn >= 9) return lead || tie;
+  return shape ? lead + shapeScore(table, side) + tie * TIE_WORTH : lead;
 }
 
 function movesOf(table, side) {
@@ -57,11 +61,12 @@ function movesOf(table, side) {
 
 /** 试走一步，算完 score 再撤回。 */
 function tryMove(table, side, move, score) {
+  const { lastFlip } = table;
   const waves = playCard(table, side, move.slot, move.cell);
   try {
     return score(waves);
   } finally {
-    undoCard(table, side, move.slot, move.cell, waves);
+    undoCard(table, side, move.slot, move.cell, waves, lastFlip);
   }
 }
 

@@ -104,9 +104,8 @@ export async function pickRival(conn, row, offerId, now) {
 
 const clamp = (value, [low, high]) => Math.min(high, Math.max(low, value));
 
-/** 进攻方的积分变化：对手越强赢得越多、输得越少，平局不变。 */
+/** 进攻方的积分变化：对手越强赢得越多、输得越少。 */
 export function pointsChange(mine, theirs, outcome, bot) {
-  if (outcome === 'draw') return 0;
   const expected = 1 / (1 + 10 ** ((theirs - mine) / ARENA.spread));
   if (outcome === 'lose') return -clamp(Math.round(ARENA.factor * expected), ARENA.lose);
   const gain = clamp(Math.round(ARENA.factor * (1 - expected)), ARENA.win);
@@ -122,7 +121,7 @@ export async function settleArena(conn, row, match, outcome) {
   if (outcome === 'win') row.season_wins += 1;
   row.arena.offers = [];
 
-  if (!bot && outcome !== 'draw') {
+  if (!bot) {
     const change = outcome === 'win' ? -ARENA.defenseLose : ARENA.defenseWin;
     await conn.execute('UPDATE duel_players SET points = MAX(0, points + ?) WHERE player_id = ?', [change, match.ref]);
   }

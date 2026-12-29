@@ -28,6 +28,7 @@ import {
   stopMarket,
   tradeSpot,
 } from './market.js';
+import { registerPlay } from './play/routes.js';
 import { saveProfile, sendAvatar } from './profile.js';
 import { recycle } from './recycle.js';
 import { releaseInfo, sendApk } from './release.js';
@@ -216,7 +217,8 @@ app.post('/api/farm/visit', (req) => farmCall(req, visitFarm));
 app.post('/api/farm/steal', (req) => farmCall(req, stealFarm));
 app.post('/api/farm/inbox/read', (req) => farmCall(req, readInbox));
 
-// 九宫对弈。
+// 新玩法：首页摘要、九宫对弈。
+registerPlay(app);
 registerDuel(app);
 
 // 每日签到与每周低保。

@@ -312,8 +312,7 @@ CREATE TABLE IF NOT EXISTS duel_players (
   last_season TEXT NOT NULL DEFAULT '',
   last_points INTEGER NOT NULL DEFAULT 0,
   wins INTEGER NOT NULL DEFAULT 0,
-  losses INTEGER NOT NULL DEFAULT 0,
-  draws INTEGER NOT NULL DEFAULT 0
+  losses INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_duel_players_season ON duel_players(season);
 CREATE INDEX IF NOT EXISTS idx_duel_players_points ON duel_players(points);

@@ -62,7 +62,7 @@ export async function duelHome(session, _body, now = nowSec()) {
         reward: REWARDS.arena.coins,
         prize: seasonPrize(row),
       },
-      stats: { wins: row.wins, losses: row.losses, draws: row.draws },
+      stats: { wins: row.wins, losses: row.losses },
       balance: await balanceOf(conn, session.player_id),
     };
   });
@@ -164,10 +164,10 @@ function rewardOf(match, now) {
   return { mode: 'duel_arena', period: dayStringShanghai(now), ...REWARDS.arena };
 }
 
-const COUNTERS = { win: 'wins', lose: 'losses', draw: 'draws' };
+const COUNTERS = { win: 'wins', lose: 'losses' };
 
 /** 结算：记战绩、改积分、发奖，把结果写进 match，返回结束事件。 */
-async function finish(conn, session, match, outcome, reason, now) {
+async function finish(conn, session, match, { outcome, reason }, now) {
   const row = await loadPlayer(conn, session.player_id, now);
   row[COUNTERS[outcome]] += 1;
   const points = match.mode === 'arena' ? await settleArena(conn, row, match, outcome) : null;
@@ -185,7 +185,7 @@ async function finish(conn, session, match, outcome, reason, now) {
   await savePlayer(conn, row);
 
   // 对手的话按对手的输赢取：玩家赢了，对手说的是输了那句。
-  const line = match.foe.lines?.[{ win: 'lose', lose: 'win' }[outcome]] || '';
+  const line = match.foe.lines?.[outcome === 'win' ? 'lose' : 'win'] || '';
   match.result = { outcome, reason, score: matchScore(match), line, coins, points, unlocked };
   return { type: 'end', ...match.result };
 }
@@ -216,7 +216,7 @@ export async function moveMatch(session, body, now = nowSec()) {
     const { match } = saved;
     if (turn !== match.table.turn) throw new HttpError(409, '局面已经变了，重新进来看看。');
     const events = takeTurn(match, hand, cell);
-    if (isFull(match)) events.push(await finish(conn, session, match, outcomeOf(match), 'full', now));
+    if (isFull(match)) events.push(await finish(conn, session, match, outcomeOf(match), now));
     return respond(conn, session, saved, events, { turn, hand, cell }, now);
   });
 }
@@ -226,7 +226,7 @@ export async function forfeitMatch(session, body, now = nowSec()) {
   return withTransaction(async (conn) => {
     const { saved, response } = await openSaved(conn, session, body, (last) => last.forfeit === true);
     if (response) return response;
-    const events = [await finish(conn, session, saved.match, 'lose', 'forfeit', now)];
+    const events = [await finish(conn, session, saved.match, { outcome: 'lose', reason: 'forfeit' }, now)];
     return respond(conn, session, saved, events, { forfeit: true }, now);
   });
 }

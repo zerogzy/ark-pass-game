@@ -37,25 +37,25 @@ export const KEEPERS = [
     ['站好。今天考的是占位。', '记住这一局，回去复盘。', '不错，可以出训练场了。'],
     ['terrain'], { 0: 'warrior', 8: 'tank' }),
 
-  keeper('swire', 2, 2, 'char_308_swire:1', ['char_226_hmau:1', 'char_243_waaifu:1', 'char_272_strong:1', 'char_235_jesica:1'],
-    ['账要算清楚，棋也一样。', '本小姐早就算好了。', '哼，这笔先记在账上。'],
-    ['plus']),
   keeper('texas', 2, 2, 'char_102_texas:1', ['char_201_moeshd:1', 'char_192_falco:1', 'char_240_wyvern:1', 'char_282_catap:1'],
     ['送货路上，只能陪你下一局。', '走了，下一单要迟到了。', '……这局算你的。'],
     ['echo']),
+  keeper('swire', 2, 2, 'char_308_swire:1', ['char_226_hmau:1', 'char_243_waaifu:1', 'char_272_strong:1', 'char_235_jesica:1'],
+    ['账要算清楚，棋也一样。', '本小姐早就算好了。', '哼，这笔先记在账上。'],
+    ['plus']),
   keeper('aak', 2, 2, 'char_225_haak:1', ['char_236_rope:1', 'char_277_sqrrel:1', 'char_272_strong:1', 'char_237_gravel:1'],
     ['别紧张，盖着的牌又不咬人。', '你猜错的样子真有意思。', '哟，被你看穿了。'],
     ['hidden']),
 
-  keeper('closure', 3, 3, 'char_4228_closur:2', ['char_242_otter:1', 'char_248_mgllan:1', 'char_286_cast3:1', 'char_376_therex:1'],
-    ['今天点数小的说了算！', '小家伙们，干得漂亮！', '等等，我回去改改程序。'],
-    ['reverse']),
-  keeper('w', 3, 3, 'char_113_cqbw:2', ['char_4087_ines:1', 'char_4088_hodrer:1', 'char_503_rang:1', 'char_281_popka:1'],
-    ['小心脚下，也小心那张 1。', '砰。结束了。', '有意思，下次换个玩法。'],
-    ['ace']),
   keeper('silverash', 3, 3, 'char_172_svrash:2', ['char_174_slbell:1', 'char_173_slchan:1', 'char_199_yak:1', 'char_198_blackd:1'],
     ['请落子，我的盟友。', '局势，仍在掌握之中。', '精彩。你值得这一胜。'],
     ['terrain', 'same'], { 1: 'warrior', 3: 'support', 5: 'special' }),
+  keeper('w', 3, 3, 'char_113_cqbw:2', ['char_4087_ines:1', 'char_4088_hodrer:1', 'char_503_rang:1', 'char_281_popka:1'],
+    ['小心脚下，也小心那张 1。', '砰。结束了。', '有意思，下次换个玩法。'],
+    ['ace']),
+  keeper('closure', 3, 3, 'char_4228_closur:2', ['char_242_otter:1', 'char_248_mgllan:1', 'char_286_cast3:1', 'char_376_therex:1'],
+    ['今天点数小的说了算！', '小家伙们，干得漂亮！', '等等，我回去改改程序。'],
+    ['reverse']),
 
   keeper('gladiia', 4, 4, 'char_474_glady:2', ['char_263_skadi:1', 'char_143_ghost:1', 'char_500_noirc:1', 'char_502_nblade:1'],
     ['潮水要来了，别站错地方。', '你的步子，还是太重。', '很好。再来一曲吧。'],
@@ -65,7 +65,7 @@ export const KEEPERS = [
     ['hidden', 'terrain'], { 0: 'medic', 4: 'medic' }),
   keeper('logos', 4, 4, 'char_4133_logos:2', ['char_017_huang:1', 'char_391_rosmon:1', 'char_285_medic2:1', 'char_286_cast3:1'],
     ['最后一局，请写下你的答案。', '落笔无悔，承让了。', '好文章，该由你收尾。'],
-    ['echo', 'same']),
+    ['echo', 'hidden']),
 ];
 
 export const keeperById = (id) => KEEPERS.find((one) => one.id === id) || null;
