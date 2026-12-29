@@ -18,10 +18,10 @@ const DRAW = {
     : `<div class="ex-card is-unknown is-${card.kind}">${icon('event')}</div>`),
   relics: (relic, index) => (relic.seen
     ? `<button class="ex-piece" type="button" data-look="${index}">${relicMark(relic)}<b>${esc(relic.name)}</b></button>`
-    : `<div class="ex-piece is-unknown"><i class="ex-relic">${icon('event')}</i><b>？</b></div>`),
+    : `<div class="ex-piece is-unknown"><i class="ex-relic">${icon('event')}</i></div>`),
   enemies: (foe, index) => (foe.seen
     ? `<button class="ex-piece is-foe" type="button" data-look="${index}"><span><img src="${bust(foe.key)}" alt="" loading="lazy"></span><b>${esc(foe.name)}</b></button>`
-    : `<div class="ex-piece is-foe is-unknown"><span>${icon('event')}</span><b>？</b></div>`),
+    : `<div class="ex-piece is-foe is-unknown"><span>${icon('event')}</span></div>`),
 };
 const LOOK = {
   cards: zoomCard,

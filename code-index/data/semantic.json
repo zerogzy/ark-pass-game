@@ -2680,132 +2680,92 @@
    "verified": "author",
    "hash": "d0bf5e81e6d4!"
   },
-  "app/expedition/index.js#fn:registerExpedition@18": {
-   "desc": "在 Fastify 实例上注册远征的全部路由。",
-   "verified": "author",
-   "hash": "fda73e550138"
-  },
-  "app/expedition/store.js#const:RUN_VERSION@22": {
+  "app/expedition/store.js#const:RUN_VERSION@23": {
    "desc": "局面版本，改得旧局接不上时加 1，旧局作废。",
    "verified": "author",
    "hash": "9e79a06cff6b"
   },
-  "app/expedition/store.js#const:GUEST_MAX@24": {
+  "app/expedition/store.js#const:GUEST_MAX@25": {
    "desc": "最多记住多少位队外干员。",
    "verified": "author",
    "hash": "28ce3c035d4e"
   },
-  "app/expedition/store.js#const:RANK_SIZE@25": {
+  "app/expedition/store.js#const:RANK_SIZE@26": {
    "desc": "周榜显示多少名（50）。",
    "verified": "author",
    "hash": "0ac5704cb547"
   },
-  "app/expedition/store.js#const:MODE@26": {
+  "app/expedition/store.js#const:MODE@27": {
    "desc": "发奖记账用的玩法代号。",
    "verified": "author",
    "hash": "1f39a1869f4e"
   },
-  "app/expedition/store.js#fn:clearMode@27": {
+  "app/expedition/store.js#fn:clearMode@28": {
    "desc": "某个深度每周首通的记账代号。",
    "verified": "author",
    "hash": "d09c05c244dc"
   },
-  "app/expedition/store.js#fn:loadState@29": {
+  "app/expedition/store.js#fn:loadState@30": {
    "desc": "读玩家存档，不存在就报错。",
    "verified": "author",
    "hash": "462b3f62b03b"
   },
-  "app/expedition/store.js#fn:loadRow@35": {
+  "app/expedition/store.js#fn:loadRow@36": {
    "desc": "读玩家存着的一局，版本不符当作没有。",
    "verified": "author",
    "hash": "3d279f78bd10"
   },
-  "app/expedition/store.js#fn:loadProgress@42": {
+  "app/expedition/store.js#fn:loadProgress@43": {
    "desc": "读进度，没有就给默认值；换周后本周成绩归零。",
    "verified": "author",
    "hash": "590cdd600570"
   },
-  "app/expedition/store.js#fn:rewardState@50": {
+  "app/expedition/store.js#fn:rewardState@51": {
    "desc": "今天领了几次，以及本周哪些深度领过首通。",
    "verified": "author",
    "hash": "32a9ea9c6b43"
   },
-  "app/expedition/store.js#fn:progressView@59": {
+  "app/expedition/store.js#fn:progressView@60": {
    "desc": "进度的公开字段。",
    "verified": "author",
    "hash": "1302819b88b3"
   },
-  "app/expedition/store.js#fn:getState@64": {
-   "desc": "总览接口：进度、奖励次数、进行中的一局和上一局的结算。",
-   "verified": "author",
-   "hash": "a83a7d2a7fa0!"
-  },
-  "app/expedition/store.js#cb:withTransaction(fn) callback@65": {
-   "desc": "在事务里读出这一局、进度和奖励次数，拼成总览。",
-   "verified": "author",
-   "hash": "f970eb8fce5e"
-  },
-  "app/expedition/store.js#fn:getRoster@78": {
+  "app/expedition/store.js#fn:getRoster@79": {
    "desc": "可带干员接口。",
    "verified": "author",
    "hash": "71d62b681f05!"
   },
-  "app/expedition/store.js#fn:getPreview@80": {
+  "app/expedition/store.js#fn:getPreview@81": {
    "desc": "组队预览接口。",
    "verified": "author",
    "hash": "097d16b767fd!"
   },
-  "app/expedition/store.js#fn:saveRow@82": {
+  "app/expedition/store.js#fn:saveRow@83": {
    "desc": "写入或覆盖玩家的一局，连同这次的返回。",
    "verified": "author",
    "hash": "51832bf20463"
   },
-  "app/expedition/store.js#fn:pickGuests@93": {
+  "app/expedition/store.js#fn:pickGuests@94": {
    "desc": "开局时记下没带来的干员，太多就随机留一部分。",
    "verified": "author",
    "hash": "1270659b11e9"
   },
-  "app/expedition/store.js#fn:startRun@105": {
-   "desc": "开局接口：同一请求编号返回同一局；核对深度和队伍后建局并记次数。",
-   "verified": "author",
-   "hash": "015804e01778!"
-  },
-  "app/expedition/store.js#cb:withTransaction(fn) callback@108": {
-   "desc": "在事务里核对请求编号、深度和队伍，建局并存好，再记一次开局。",
-   "verified": "author",
-   "hash": "443fbb46e31b"
-  },
-  "app/expedition/store.js#fn:settleRun@135": {
-   "desc": "结算：发缘元和每周首通、解锁深度、更新统计和本周最高分。",
-   "verified": "author",
-   "hash": "bc87dea23ecc"
-  },
-  "app/expedition/store.js#fn:act@173": {
-   "desc": "动作接口：核对局号和步数，重发返回上次结果，否则执行一步并保存。",
-   "verified": "author",
-   "hash": "b0b36a546d77!"
-  },
-  "app/expedition/store.js#cb:withTransaction(fn) callback@177": {
-   "desc": "在事务里核对局号和步数，执行一步，结束的话先结算，然后存好。",
-   "verified": "author",
-   "hash": "7c39fea46f65"
-  },
-  "app/expedition/store.js#fn:getRank@193": {
+  "app/expedition/store.js#fn:getRank@197": {
    "desc": "周榜接口：前 50 名和自己的名次。",
    "verified": "author",
    "hash": "f3eacd150774!"
   },
-  "app/expedition/store.js#fn:view@211": {
+  "app/expedition/store.js#fn:view@215": {
    "desc": "周榜一行的公开信息，不含玩家编号。",
    "verified": "author",
    "hash": "da27a6cfbd1f"
   },
-  "app/expedition/store.js#fn:getSummary@223": {
+  "app/expedition/store.js#fn:getSummary@236": {
    "desc": "玩法入口上的一句话和是否高亮。",
    "verified": "author",
    "hash": "322fa41e0250"
   },
-  "app/expedition/store.js#cb:withTransaction(fn) callback@224": {
+  "app/expedition/store.js#cb:withTransaction(fn) callback@237": {
    "desc": "在事务里读这一局和进度，拼出入口上的一句话。",
    "verified": "author",
    "hash": "1919d765b805"
@@ -11461,17 +11421,12 @@
    "verified": "author",
    "hash": "330b7949c858"
   },
-  "public/_v024/minigames/pass/expedition/index.html#block:header.pl-top@24": {
-   "desc": "顶栏：点头像和名字回主站，右边是缘元和声音开关，都由 `shell.js` 接好。",
-   "verified": "author",
-   "hash": "ebe11bc0caa6"
-  },
-  "public/_v024/minigames/pass/expedition/index.html#block:main#stage.pl-stage@36": {
+  "public/_v024/minigames/pass/expedition/index.html#block:main#stage.pl-stage@80": {
    "desc": "内容区，现在只有三块骨架占位。",
    "verified": "author",
    "hash": "8d0800cfd72d"
   },
-  "public/_v024/minigames/pass/expedition/index.html#block:noscript@42": {
+  "public/_v024/minigames/pass/expedition/index.html#block:noscript@96": {
    "desc": "浏览器关掉脚本时的提示。",
    "verified": "author",
    "hash": "330b7949c858"
@@ -13435,11 +13390,6 @@
    "desc": "开盒音效的对外接口，比通用的多一个 `tear`，由 `reveal.js` 与 `unbox.js` 共用。",
    "verified": "author",
    "hash": "ed838f357083"
-  },
-  "public/_v024/minigames/pass/fonts/OFL.txt#file:(整个文件)@1": {
-   "desc": "本目录四个字体的版权与授权文本（SIL Open Font License 1.1）：开头逐个列出 Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC 的版权声明，后面是许可证全文，随字体文件一起分发。",
-   "verified": "author",
-   "hash": "27db99aaee91"
   },
   "public/_v024/minigames/pass/fonts/print-latin.woff2#file:(整个文件)@1": {
    "desc": "Outfit 可变字重的拉丁子集，`ui.css` 以 `Pass Print` 加载，字重 500–900。用来排盒面上的大号期号与英文（`box-art.js` 的 `PRINT`），也是界面数字字体 `--display` 的首选。",
@@ -17080,11 +17030,6 @@
    "desc": "系统「减少动态效果」设置的查询。",
    "verified": "author",
    "hash": "2cb553f51333"
-  },
-  "public/_v024/minigames/pass/play/shell.js#fn:isStill@14": {
-   "desc": "玩家是不是要求减少动态效果。",
-   "verified": "author",
-   "hash": "2d68fc080996!"
   },
   "public/_v024/minigames/pass/play/shell.js#fn:money@17": {
    "desc": "数量的短写法，过万写成万、过亿写成亿，最多两位小数。",
@@ -20756,17 +20701,12 @@
    "verified": "author",
    "hash": "377f6dbd23b6"
   },
-  "test/expedition-api.test.mjs#stmt:test('入口上的一句话不超过 11 个字')@194": {
+  "test/expedition-api.test.mjs#stmt:test('入口上的一句话不超过 11 个字')@215": {
    "desc": "检查没玩过、进行中和结束后的三种文案。",
    "verified": "author",
    "hash": "152658b6d7c3"
   },
-  "test/expedition-api.test.mjs#stmt:test('路由都要登录，登录后能用')@203": {
-   "desc": "未登录全部 401，登录后各接口可用。",
-   "verified": "author",
-   "hash": "adeb555d10b4"
-  },
-  "test/expedition-api.test.mjs#fn:post@206": {
+  "test/expedition-api.test.mjs#fn:post@227": {
    "desc": "向测试实例发一个远征请求。",
    "verified": "author",
    "hash": "ef53b62a681b"
@@ -23125,6 +23065,78 @@
    "desc": "只检查且有不一致时以 1 退出。",
    "verified": "author",
    "hash": "df7f04040ec4"
+  },
+  "app/expedition/index.js#fn:registerExpedition@18": {
+   "desc": "在 Fastify 实例上注册远征的全部路由。",
+   "verified": "author",
+   "hash": "fda73e550138"
+  },
+  "app/expedition/store.js#fn:getState@65": {
+   "desc": "总览接口：进度、奖励次数、进行中的一局和上一局的结算。",
+   "verified": "author",
+   "hash": "a83a7d2a7fa0!"
+  },
+  "app/expedition/store.js#cb:withTransaction(fn) callback@66": {
+   "desc": "在事务里读出这一局、进度和奖励次数，拼成总览。",
+   "verified": "author",
+   "hash": "f970eb8fce5e"
+  },
+  "app/expedition/store.js#fn:startRun@106": {
+   "desc": "开局接口：同一请求编号返回同一局；核对深度和队伍后建局并记次数。",
+   "verified": "author",
+   "hash": "015804e01778!"
+  },
+  "app/expedition/store.js#cb:withTransaction(fn) callback@109": {
+   "desc": "在事务里核对请求编号、深度和队伍，建局并存好，再记一次开局。",
+   "verified": "author",
+   "hash": "443fbb46e31b"
+  },
+  "app/expedition/store.js#fn:settleRun@137": {
+   "desc": "结算：发缘元和每周首通、解锁深度、更新统计和本周最高分。",
+   "verified": "author",
+   "hash": "bc87dea23ecc"
+  },
+  "app/expedition/store.js#fn:act@176": {
+   "desc": "动作接口：核对局号和步数，重发返回上次结果，否则执行一步并保存。",
+   "verified": "author",
+   "hash": "b0b36a546d77!"
+  },
+  "app/expedition/store.js#cb:withTransaction(fn) callback@180": {
+   "desc": "在事务里核对局号和步数，执行一步，结束的话先结算，然后存好。",
+   "verified": "author",
+   "hash": "7c39fea46f65"
+  },
+  "design/play/make-font.py#stmt:if __name__ == '__main__': main()@45": {
+   "desc": "直接运行脚本时执行 `main`。",
+   "verified": "author",
+   "hash": null,
+   "why": "与 design/icon/make-title.py#stmt:if __name__ == '__main__': main()@44 内容相同，说明是照搬的"
+  },
+  "public/_v024/minigames/pass/expedition/index.html#block:header.pl-top@65": {
+   "desc": "顶栏：点头像和名字回主站，右边是缘元和声音开关，都由 `shell.js` 接好。",
+   "verified": "author",
+   "hash": "ebe11bc0caa6"
+  },
+  "public/_v024/minigames/pass/expedition/js/store.js#let:guide@13": {
+   "desc": "首页的轮播、公告和活动，由 `createGuide` 创建。",
+   "verified": "author",
+   "hash": null,
+   "why": "与 public/_v024/minigames/pass/app.js#let:guide@154 内容相同，说明是照搬的"
+  },
+  "public/_v024/minigames/pass/fonts/OFL.txt#file:(整个文件)@1": {
+   "desc": "本目录四个字体的版权与授权文本（SIL Open Font License 1.1）：开头逐个列出 Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC 的版权声明，后面是许可证全文，随字体文件一起分发。",
+   "verified": "author",
+   "hash": "27db99aaee91"
+  },
+  "public/_v024/minigames/pass/play/shell.js#fn:isStill@14": {
+   "desc": "玩家是不是要求减少动态效果。",
+   "verified": "author",
+   "hash": "2d68fc080996!"
+  },
+  "test/expedition-api.test.mjs#stmt:test('路由都要登录，登录后能用')@224": {
+   "desc": "未登录全部 401，登录后各接口可用。",
+   "verified": "author",
+   "hash": "adeb555d10b4"
   },
   "android/res/drawable-xxxhdpi/#assets": {
    "desc": "安卓桌面图标的两张位图，432 像素见方：`icon_front.webp` 是透明底的人像和压在身上的大字，`icon_mono.webp` 是给系统染色的单色剪影。由 `design/icon/make-icon.mjs` 生成。",

@@ -32,7 +32,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`test/account.test.mjs`](#f-1c8d3be68c) | 277 | 101 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、卡池的分档与概率、大隐藏怎么来、款式概率、磨损分布、特殊款式不自动售卖，以及… |
 | [`test/code-style.test.mjs`](#f-3020246dc4) | 72 | 23 | 代码行数规范的测试：检查整个仓库，并验证检查器能拦住超行数、删空行、并行、超长行和放宽旧账。 |
 | [`test/dev.test.mjs`](#f-74e3acff70) | 105 | 33 | 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面（含两个新玩法页引用的文件）、图片、接口转发、登录状态和越界路径；`npm test` 运… |
-| [`test/expedition-api.test.mjs`](#f-01c3c02bc1) | 223 | 56 | 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、周榜和路由，用临时数据库。 |
+| [`test/expedition-api.test.mjs`](#f-01c3c02bc1) | 244 | 65 | 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、周榜和路由，用临时数据库。 |
 | [`test/expedition-content.test.mjs`](#f-158212eb1e) | 318 | 143 | 远征内容的测试：每张牌、每件收藏品和加成真打一遍，与说明逐项比对，并检查内容数量。 |
 | [`test/expedition-engine.test.mjs`](#f-1a3672fe05) | 380 | 118 | 远征规则的测试：结算顺序、状态、意图、阶段、路线、整局流程、计分和信息不泄漏。 |
 | [`test/expedition-fair.test.mjs`](#f-9186dd5698) | 144 | 44 | 远征的公平性测试：意图数字等于实际伤害，同一回合不能无限打下去。 |
@@ -776,9 +776,9 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `test/expedition-api.test.mjs` <a id="f-01c3c02bc1"></a>
 
-> 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、周榜和路由，用临时数据库。
+> ⚠️（代码已改，这段说明待核对）远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、周榜和路由，用临时数据库。
 
-- 类型 js · 223 行 · 12,102 字节 · blob `bd63d29037` · 解析：acorn (module) · 索引单元 56
+- 类型 js · 244 行 · 13,431 字节 · blob `002abda42e` · 解析：acorn (module) · 索引单元 65
 - 引用：[`app/config.js`](02-backend.md#f-ac5176d362)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144)、[`app/expedition/index.js`](02-backend.md#f-dc8fba2760)、[`app/expedition/store.js`](02-backend.md#f-c3196939e1)、[`app/util.js`](02-backend.md#f-232b5e880d)
 
 **导入**
@@ -807,10 +807,10 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-fb3015edfc"></a>L24 | const | `NOW` | 测试用的固定时间，一个周三。 |  |
 | <a id="u-47dcecc8aa"></a>L25 | const | `SQUAD` | 测试队伍：三张自己的，一张借用的芙蓉。 |  |
 | <a id="u-9b62be3c1d"></a>L27 | let | `seq` | 测试玩家的序号。 |  |
-| <a id="u-e2b090048f"></a>L28–34 | 函数 | `async addPlayer(keys = SQUAD.slice(0, 3), device = '')` | 新建一位拥有指定卡的玩家，可带设备号。 | ← [`test('开局：只能带自己有的和借用的，不能重复，不能跳级')`](#u-3c8ef55801) [`test('同一个开局请求重发，拿到的是同一局；卡被回收了也能接着打')`](#u-62a5acfe15) [`test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新')`](#u-03b547c84d) [`test('通关：发缘元、每周首通、解锁下一级；每天只有前两次，换天和换周再给')`](#u-81c2e434b1) [`test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')`](#u-eef8a5d843) [`test('同一台设备换个新存档，也领不了第三次')`](#u-f102188300) …+4 |
+| <a id="u-e2b090048f"></a>L28–34 | 函数 | `async addPlayer(keys = SQUAD.slice(0, 3), device = '')` | 新建一位拥有指定卡的玩家，可带设备号。 | ← [`test('开局：只能带自己有的和借用的，不能重复，不能跳级')`](#u-3c8ef55801) [`test('同一个开局请求重发，拿到的是同一局；卡被回收了也能接着打')`](#u-62a5acfe15) [`test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新')`](#u-03b547c84d) [`test('通关：发缘元、每周首通、解锁下一级；每天只有前两次，换天和换周再给')`](#u-81c2e434b1) [`test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')`](#u-eef8a5d843) [`test('同一台设备换个新存档，也领不了第三次')`](#u-f102188300) …+5 |
 | <a id="u-5e4657e03a"></a>L31 | 回调 | ↳ `keys.map(fn) callback(key, index)` | （内联小回调） |  |
 | <a id="u-427fe9cdfc"></a>L35 | 函数 | `async balance(me)` | 读玩家的缘元。 | ← [`test('通关：发缘元、每周首通、解锁下一级；每天只有前两次，换天和换周再给')`](#u-81c2e434b1) [`test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')`](#u-eef8a5d843) |
-| <a id="u-752b0ac3aa"></a>L36–39 | 函数 | `begin(me, more = {}, now = NOW)` | 用新的请求编号开一局。 | ← [`finish`](#u-d43c23e412) [`test('开局：只能带自己有的和借用的，不能重复，不能跳级')`](#u-3c8ef55801) [`bad`](#u-5c6d780d5b) [`test('同一个开局请求重发，拿到的是同一局；卡被回收了也能接着打')`](#u-62a5acfe15) [`test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新')`](#u-03b547c84d) [`test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')`](#u-eef8a5d843) …+1 |
+| <a id="u-752b0ac3aa"></a>L36–39 | 函数 | `begin(me, more = {}, now = NOW)` | 用新的请求编号开一局。 | ← [`finish`](#u-d43c23e412) [`test('开局：只能带自己有的和借用的，不能重复，不能跳级')`](#u-3c8ef55801) [`bad`](#u-5c6d780d5b) [`test('同一个开局请求重发，拿到的是同一局；卡被回收了也能接着打')`](#u-62a5acfe15) [`test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新')`](#u-03b547c84d) [`test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')`](#u-eef8a5d843) …+2 |
 | <a id="u-4658aa721a"></a>L42–47 | 函数 | `async patchRun(me, change)` | 直接改数据库里存着的局面。 | ← [`finish`](#u-d43c23e412) |
 | <a id="u-d43c23e412"></a>L50–63 | 函数 | `async finish(me, { win = true, depth = 1, battles = 9, now = NOW } = {})` | 开一局并摆到收尾处，然后打赢或放弃。 | → [`begin`](#u-752b0ac3aa) [`patchRun`](#u-4658aa721a)<br>← [`test('通关：发缘元、每周首通、解锁下一级；每天只有前两次，换天和换周再给')`](#u-81c2e434b1) [`test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')`](#u-eef8a5d843) [`test('同一台设备换个新存档，也领不了第三次')`](#u-f102188300) [`test('周榜：按本周最高分排，带自己的名次，换周清空')`](#u-4f27cb4d7b) |
 | <a id="u-27fa3b5c01"></a>L52–55 | 回调 | ↳ `patchRun(me) callback(save)` | 改存着的局面：先补统计并跳到第三层，再把当前战斗改成只差一击的首领战。 |  |
@@ -839,11 +839,20 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-d6f70ab469"></a>L184 | 回调 | 　↳ `owned[0].cards.some(fn) callback(item)` | （内联小回调） |  |
 | <a id="u-a8b64b8cd3"></a>L187 | 回调 | 　↳ `preview.bonuses.map(fn) callback(item)` | （内联小回调） |  |
 | <a id="u-0826419087"></a>L190 | 回调 | 　↳ `relics.every(fn) callback(relic)` | （内联小回调） |  |
-| <a id="u-4c92530425"></a>L194–201 | 语句 | `test('入口上的一句话不超过 11 个字')` | 检查没玩过、进行中和结束后的三种文案。 | → [`addPlayer`](#u-e2b090048f) [`begin`](#u-752b0ac3aa) |
-| <a id="u-8741a0c457"></a>L194–201 | 回调 | ↳ `async test('入口上的一句话不超过 11 个字') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-a7ad02d032"></a>L203–223 | 语句 | `test('路由都要登录，登录后能用')` | 未登录全部 401，登录后各接口可用。 | → [`post`](#u-0447cef26f) [`addPlayer`](#u-e2b090048f) |
-| <a id="u-38f79dee61"></a>L203–223 | 回调 | ↳ `async test('路由都要登录，登录后能用') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-0447cef26f"></a>L206 | 函数 | 　↳ `post(name, payload, headers)` | 向测试实例发一个远征请求。 | ← [`test('路由都要登录，登录后能用')`](#u-a7ad02d032) |
+| <a id="u-d0f08713dc"></a>L194–213 | 语句 | `test('图录：见过的才给内容，打完一局还在，没见过的只有代号')` | （待补） | → [`addPlayer`](#u-e2b090048f) [`begin`](#u-752b0ac3aa) [`count`](#u-14eed0aa11) |
+| <a id="u-68ddf446a5"></a>L194–213 | 回调 | ↳ `async test('图录：见过的才给内容，打完一局还在，没见过的只有代号') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-14eed0aa11"></a>L196 | 函数 | 　↳ `count(list)` | （待补） | ← [`test('图录：见过的才给内容，打完一局还在，没见过的只有代号')`](#u-d0f08713dc) |
+| <a id="u-04e52ae25d"></a>L196 | 回调 | 　　↳ `list.filter(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-dd8517dbac"></a>L199 | 回调 | 　↳ `empty.enemies.every(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-30871fc417"></a>L199 | 回调 | 　↳ `empty.cards.every(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-290070fbb4"></a>L204 | 回调 | 　↳ `run.deck.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-cdda645c65"></a>L206 | 回调 | 　↳ `during.cards.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-062b9b1182"></a>L206 | 回调 | 　↳ `during.cards.filter((item) => item.seen).every(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-ba9734b024"></a>L215–222 | 语句 | `test('入口上的一句话不超过 11 个字')` | 检查没玩过、进行中和结束后的三种文案。 | → [`addPlayer`](#u-e2b090048f) [`begin`](#u-752b0ac3aa) |
+| <a id="u-d8d19b5aa0"></a>L215–222 | 回调 | ↳ `async test('入口上的一句话不超过 11 个字') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ddd702e717"></a>L224–244 | 语句 | `test('路由都要登录，登录后能用')` | ⚠️（代码已改，这段说明待核对）未登录全部 401，登录后各接口可用。 | → [`post`](#u-4fb156a1ad) [`addPlayer`](#u-e2b090048f) |
+| <a id="u-a4dc0d0b3b"></a>L224–244 | 回调 | ↳ `async test('路由都要登录，登录后能用') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4fb156a1ad"></a>L227 | 函数 | 　↳ `post(name, payload, headers)` | 向测试实例发一个远征请求。 | ← [`test('路由都要登录，登录后能用')`](#u-ddd702e717) |
 
 ### `test/expedition-content.test.mjs` <a id="f-158212eb1e"></a>
 
@@ -1776,7 +1785,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > 两个新玩法公共部分的测试：首页摘要、发奖次数上限、旧记录清理，以及 nginx 对新页面的缓存规则。
 
 - 类型 js · 105 行 · 4,689 字节 · blob `0a42c94392` · 解析：acorn (module) · 索引单元 39
-- 引用：[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/play/rewards.js`](02-backend.md#f-64c2f9da22)、[`app/play/routes.js`](02-backend.md#f-d25a189084)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd)、[`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513)、[`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
+- 引用：[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/play/rewards.js`](02-backend.md#f-64c2f9da22)、[`app/play/routes.js`](02-backend.md#f-d25a189084)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/expedition/css/map.css`](05-frontend-css.md#f-037b72ff20)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd)、[`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513)、[`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
 
 **导入**
 

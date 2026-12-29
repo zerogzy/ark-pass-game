@@ -8,13 +8,14 @@
 
 | 方法 | 路径 | 定义位置 | 处理中调用 | 前端调用点 |
 |---|---|---|---|---|
-| POST | `/api/expedition/state` | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760):19 | [`call`](02-backend.md#u-601ee18652) | — |
-| POST | `/api/expedition/guide` | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760):20 | [`call`](02-backend.md#u-601ee18652) | — |
-| POST | `/api/expedition/roster` | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760):21 | [`call`](02-backend.md#u-601ee18652) | — |
-| POST | `/api/expedition/preview` | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760):22 | [`call`](02-backend.md#u-601ee18652) | — |
-| POST | `/api/expedition/start` | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760):23 | [`call`](02-backend.md#u-601ee18652) | — |
-| POST | `/api/expedition/action` | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760):24 | [`call`](02-backend.md#u-601ee18652) | — |
-| POST | `/api/expedition/rank` | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760):25 | [`call`](02-backend.md#u-601ee18652) | — |
+| POST | `/api/expedition/state` | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760):19 | [`call`](02-backend.md#u-601ee18652) | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5):25（api()） |
+| POST | `/api/expedition/guide` | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760):20 | [`call`](02-backend.md#u-601ee18652) | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5):16（api()） |
+| POST | `/api/expedition/roster` | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760):21 | [`call`](02-backend.md#u-601ee18652) | [`public/_v024/minigames/pass/expedition/js/roster.js`](03-frontend-js.md#f-e6da5e4a56):12（api()） |
+| POST | `/api/expedition/preview` | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760):22 | [`call`](02-backend.md#u-601ee18652) | [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):81（api()） |
+| POST | `/api/expedition/start` | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760):23 | [`call`](02-backend.md#u-601ee18652) | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5):34（api()） |
+| POST | `/api/expedition/action` | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760):24 | [`call`](02-backend.md#u-601ee18652) | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5):57（api()） |
+| POST | `/api/expedition/rank` | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760):25 | [`call`](02-backend.md#u-601ee18652) | [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc):83（api()） |
+| POST | `/api/expedition/codex` | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760):26 | [`call`](02-backend.md#u-601ee18652) | [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc):67（api()） |
 | POST | `/api/play_summary` | [`app/play/routes.js`](02-backend.md#f-d25a189084):39 | [`requireSession`](02-backend.md#u-c8483a0a2f) [`checkRate`](02-backend.md#u-53478323f0) [`playSummary`](02-backend.md#u-33c4db22be) | [`public/_v024/minigames/pass/home-play.js`](03-frontend-js.md#f-e0c1e64a67):32（api()） |
 | GET | `/healthz` | [`app/server.js`](02-backend.md#f-75230ab44c):95 | — | — |
 | POST | `/api/state` | [`app/server.js`](02-backend.md#f-75230ab44c):100 | [`requireSession`](02-backend.md#u-c8483a0a2f) [`stateForSession`](02-backend.md#u-d439388d92) | [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608):1139（api()）<br>[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608):1366（api()）<br>[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608):1594（api()）<br>[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608):1610（api()）<br>[`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab):134（api()） |
@@ -86,6 +87,14 @@
 | [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608):1594 | [`body.querySelector('#bindForm').addEven…`](03-frontend-js.md#u-62837579eb) | api() | `state` | `POST /api/state` `POST /api/:action` |
 | [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608):1610 | [`maybeReloadAfterError`](03-frontend-js.md#u-5eb8ef97b1) | api() | `state` | `POST /api/state` `POST /api/:action` |
 | [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608):1903 | [`boot`](03-frontend-js.md#u-fd743ea647) | api() | `session` | `POST /api/session` `POST /api/:action` |
+| [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc):67 | [`guard(null) callback`](03-frontend-js.md#u-8acb394822) | api() | `expedition/codex` | `POST /api/expedition/codex` |
+| [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc):83 | [`guard(null) callback`](03-frontend-js.md#u-6773da0610) | api() | `expedition/rank` | `POST /api/expedition/rank` |
+| [`public/_v024/minigames/pass/expedition/js/roster.js`](03-frontend-js.md#f-e6da5e4a56):12 | [`getRoster`](03-frontend-js.md#u-f32adf3dc5) | api() | `expedition/roster` | `POST /api/expedition/roster` |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):81 | [`refresh`](03-frontend-js.md#u-ada20dac38) | api() | `expedition/preview` | `POST /api/expedition/preview` |
+| [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5):16 | [`getGuide`](03-frontend-js.md#u-3af260e6ca) | api() | `expedition/guide` | `POST /api/expedition/guide` |
+| [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5):25 | [`loadState`](03-frontend-js.md#u-8aee2cef0f) | api() | `expedition/state` | `POST /api/expedition/state` |
+| [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5):34 | [`startRun`](03-frontend-js.md#u-d7159b2de3) | api() | `expedition/start` | `POST /api/expedition/start` |
+| [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5):57 | [`act`](03-frontend-js.md#u-7815e58460) | api() | `expedition/action` | `POST /api/expedition/action` |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):273 | [`refreshState`](03-frontend-js.md#u-8ce4ae3285) | api() | `farm/state` | `POST /api/farm/state` |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):285 | [`loadSocial`](03-frontend-js.md#u-ce828c7d66) | api() | `farm/social` | `POST /api/farm/social` |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):296 | [`openInbox`](03-frontend-js.md#u-73206125cd) | api() | `farm/inbox/read` | `POST /api/farm/inbox/read` |
@@ -183,11 +192,11 @@
 
 | 表 | 定义于 | SQL 使用点（动词@位置） |
 |---|---|---|
-| `accounts` | 001_init.sql:5（5 列） sqlite-schema.sql:4（5 列） | SELECT@admin.js:23 SELECT@admin.js:78 SELECT@auth.js:73 SELECT@auth.js:246 SELECT@auth.js:297 INSERT@auth.js:303 SELECT@auth.js:368 UPDATE@auth.js:381 SELECT@auth.js:394 INSERT@expedition-api.test.mjs:208 SELECT@upgrade.test.mjs:53 INSERT@upgrade.test.mjs:59 |
+| `accounts` | 001_init.sql:5（5 列） sqlite-schema.sql:4（5 列） | SELECT@admin.js:23 SELECT@admin.js:78 SELECT@auth.js:73 SELECT@auth.js:246 SELECT@auth.js:297 INSERT@auth.js:303 SELECT@auth.js:368 UPDATE@auth.js:381 SELECT@auth.js:394 INSERT@expedition-api.test.mjs:229 SELECT@upgrade.test.mjs:53 INSERT@upgrade.test.mjs:59 |
 | `avatars` | sqlite-schema.sql:54（3 列） | DELETE@profile.js:68 INSERT@profile.js:70 SELECT@profile.js:84 |
 | `device_perks` | sqlite-schema.sql:44（4 列） | SELECT@auth.js:215 INSERT@auth.js:218 INSERT@welfare.js:61 |
-| `expedition_progress` | sqlite-schema.sql:302（10 列） | SELECT@store.js:43 INSERT@store.js:126 UPDATE@store.js:152 SELECT@store.js:197 SELECT@store.js:203 |
-| `expedition_runs` | sqlite-schema.sql:316（9 列） | SELECT@store.js:36 INSERT@store.js:84 SELECT@expedition-api.test.mjs:43 UPDATE@expedition-api.test.mjs:46 |
+| `expedition_progress` | sqlite-schema.sql:302（10 列） | SELECT@store.js:44 INSERT@store.js:128 UPDATE@store.js:155 SELECT@store.js:201 SELECT@store.js:207 |
+| `expedition_runs` | sqlite-schema.sql:316（9 列） | SELECT@store.js:37 INSERT@store.js:85 SELECT@expedition-api.test.mjs:43 UPDATE@expedition-api.test.mjs:46 |
 | `follows` | sqlite-schema.sql:115（3 列） | INSERT@upgrade.test.mjs:23 |
 | `friend_requests` | sqlite-schema.sql:136（4 列） | SELECT@farm.js:369 SELECT@farm.js:375 DELETE@farm.js:385 INSERT@farm.js:422 UPDATE@farm.js:438 DELETE@farm.js:451 INSERT@farm.test.mjs:118 DROP@upgrade.test.mjs:21 SELECT@upgrade.test.mjs:36 DELETE@upgrade.test.mjs:40 SELECT@upgrade.test.mjs:45 |
 | `friends` | sqlite-schema.sql:126（3 列） | SELECT@farm.js:360 SELECT@farm.js:375 INSERT@farm.js:384 DELETE@farm.js:450 DROP@upgrade.test.mjs:21 SELECT@upgrade.test.mjs:35 DELETE@upgrade.test.mjs:39 SELECT@upgrade.test.mjs:44 |
@@ -207,11 +216,11 @@
 | `pass_serials` | 002_draw.sql:3（2 列） sqlite-schema.sql:85（2 列） | CREATE@account.test.mjs:268 INSERT@account.test.mjs:269 UPDATE@account.test.mjs:273 |
 | `pass_stamps` | sqlite-schema.sql:91（2 列） | INSERT@draw.js:194 WITH@account.test.mjs:224 SELECT@account.test.mjs:226 SELECT@account.test.mjs:233 SELECT@account.test.mjs:271 |
 | `play_rewards` | sqlite-schema.sql:289（6 列） | DELETE@maintenance.js:17 SELECT@rewards.js:12 INSERT@rewards.js:34 DELETE@play.test.mjs:74 INSERT@play.test.mjs:78 |
-| `players` | 001_init.sql:15（6 列） sqlite-schema.sql:12（6 列） | DELETE@admin.js:59 SELECT@admin.js:78 SELECT@auth.js:73 SELECT@auth.js:188 INSERT@auth.js:221 SELECT@auth.js:260 SELECT@auth.js:290 UPDATE@auth.js:313 SELECT@auth.js:332 DELETE@auth.js:347 DELETE@auth.js:384 SELECT@draw.js:329 UPDATE@draw.js:349 SELECT@store.js:30 SELECT@store.js:197 SELECT@store.js:203 SELECT@farm.js:192 UPDATE@farm.js:210 SELECT@idempotent.js:15 UPDATE@idempotent.js:41 UPDATE@market.js:127 SELECT@market.js:138 SELECT@market.js:393 SELECT@market.js:885 SELECT@market.js:949 UPDATE@rewards.js:41 SELECT@rewards.js:54 SELECT@profile.js:63 UPDATE@profile.js:73 SELECT@showcase.js:83 UPDATE@showcase.js:100 SELECT@showcase.js:111 SELECT@welfare.js:25 UPDATE@welfare.js:51 SELECT@account.test.mjs:36 UPDATE@account.test.mjs:37 UPDATE@account.test.mjs:178 UPDATE@account.test.mjs:219 SELECT@account.test.mjs:220 SELECT@account.test.mjs:248 SELECT@account.test.mjs:257 INSERT@expedition-api.test.mjs:32 SELECT@expedition-api.test.mjs:35 UPDATE@expedition-api.test.mjs:88 UPDATE@expedition-api.test.mjs:210 SELECT@farm.test.mjs:29 INSERT@farm.test.mjs:36 UPDATE@farm.test.mjs:43 SELECT@market.test.mjs:31 SELECT@market.test.mjs:36 INSERT@market.test.mjs:69 SELECT@market.test.mjs:223 INSERT@market.test.mjs:295 SELECT@recycle.test.mjs:75 UPDATE@recycle.test.mjs:76 UPDATE@recycle.test.mjs:85 INSERT@upgrade.test.mjs:22 SELECT@upgrade.test.mjs:55 SELECT@upgrade.test.mjs:63 |
+| `players` | 001_init.sql:15（6 列） sqlite-schema.sql:12（6 列） | DELETE@admin.js:59 SELECT@admin.js:78 SELECT@auth.js:73 SELECT@auth.js:188 INSERT@auth.js:221 SELECT@auth.js:260 SELECT@auth.js:290 UPDATE@auth.js:313 SELECT@auth.js:332 DELETE@auth.js:347 DELETE@auth.js:384 SELECT@draw.js:329 UPDATE@draw.js:349 SELECT@store.js:31 SELECT@store.js:201 SELECT@store.js:207 SELECT@farm.js:192 UPDATE@farm.js:210 SELECT@idempotent.js:15 UPDATE@idempotent.js:41 UPDATE@market.js:127 SELECT@market.js:138 SELECT@market.js:393 SELECT@market.js:885 SELECT@market.js:949 UPDATE@rewards.js:41 SELECT@rewards.js:54 SELECT@profile.js:63 UPDATE@profile.js:73 SELECT@showcase.js:83 UPDATE@showcase.js:100 SELECT@showcase.js:111 SELECT@welfare.js:25 UPDATE@welfare.js:51 SELECT@account.test.mjs:36 UPDATE@account.test.mjs:37 UPDATE@account.test.mjs:178 UPDATE@account.test.mjs:219 SELECT@account.test.mjs:220 SELECT@account.test.mjs:248 SELECT@account.test.mjs:257 INSERT@expedition-api.test.mjs:32 SELECT@expedition-api.test.mjs:35 UPDATE@expedition-api.test.mjs:88 UPDATE@expedition-api.test.mjs:231 SELECT@farm.test.mjs:29 INSERT@farm.test.mjs:36 UPDATE@farm.test.mjs:43 SELECT@market.test.mjs:31 SELECT@market.test.mjs:36 INSERT@market.test.mjs:69 SELECT@market.test.mjs:223 INSERT@market.test.mjs:295 SELECT@recycle.test.mjs:75 UPDATE@recycle.test.mjs:76 UPDATE@recycle.test.mjs:85 INSERT@upgrade.test.mjs:22 SELECT@upgrade.test.mjs:55 SELECT@upgrade.test.mjs:63 |
 | `READY` | **无建表语句** | UPDATE@update.js:116 |
 | `recovery_codes` | 001_init.sql:44（7 列） sqlite-schema.sql:60（7 列） | UPDATE@admin.js:70 SELECT@auth.js:372 UPDATE@auth.js:382 UPDATE@auth.js:403 INSERT@auth.js:407 DELETE@maintenance.js:15 INSERT@upgrade.test.mjs:60 SELECT@upgrade.test.mjs:62 |
 | `schema_migrations` | 001_init.sql:72（2 列） sqlite-schema.sql:102（2 列） | DROP@upgrade.test.mjs:21 |
-| `sessions` | 001_init.sql:28（8 列） sqlite-schema.sql:21（9 列） | DELETE@admin.js:59 SELECT@auth.js:73 UPDATE@auth.js:125 INSERT@auth.js:155 DELETE@auth.js:268 UPDATE@auth.js:317 DELETE@auth.js:346 DELETE@auth.js:355 DELETE@auth.js:384 DELETE@maintenance.js:14 INSERT@expedition-api.test.mjs:213 INSERT@upgrade.test.mjs:50 SELECT@upgrade.test.mjs:56 |
+| `sessions` | 001_init.sql:28（8 列） sqlite-schema.sql:21（9 列） | DELETE@admin.js:59 SELECT@auth.js:73 UPDATE@auth.js:125 INSERT@auth.js:155 DELETE@auth.js:268 UPDATE@auth.js:317 DELETE@auth.js:346 DELETE@auth.js:355 DELETE@auth.js:384 DELETE@maintenance.js:14 INSERT@expedition-api.test.mjs:234 INSERT@upgrade.test.mjs:50 SELECT@upgrade.test.mjs:56 |
 
 ### 代码中的全部 SQL 语句
 
@@ -267,14 +276,14 @@
 | [`app/draw.js`](02-backend.md#f-4d730287a9):194 | [`claimSerial`](02-backend.md#u-8240f70eaa) | INSERT | `pass_stamps` | `INSERT IGNORE INTO pass_stamps (card_key, serial) VALUES (?, ?)` |
 | [`app/draw.js`](02-backend.md#f-4d730287a9):329 | [`withTransaction(fn) callback`](02-backend.md#u-b9826160f6) | SELECT | `players` | `SELECT state_json FROM players WHERE player_id = ? FOR UPDATE` |
 | [`app/draw.js`](02-backend.md#f-4d730287a9):349 | [`withTransaction(fn) callback`](02-backend.md#u-b9826160f6) | UPDATE | `players` | `UPDATE players SET state_json = ?, version = version + 1 WHERE player_id = ?` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):30 | [`loadState`](02-backend.md#u-a5ac38050a) | SELECT | `players` | `SELECT state_json FROM players WHERE player_id = ?` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):36 | [`loadRow`](02-backend.md#u-cbefc5d354) | SELECT | `expedition_runs` | `SELECT * FROM expedition_runs WHERE player_id = ?` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):43 | [`loadProgress`](02-backend.md#u-418702b845) | SELECT | `expedition_progress` | `SELECT * FROM expedition_progress WHERE player_id = ?` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):84 | [`saveRow`](02-backend.md#u-e7529e4d35) | INSERT | `expedition_runs` | `INSERT INTO expedition_runs (player_id, run_id, request_id, step, over, state_json, request_hash, response_json, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (player_id) DO UPDATE SET r…` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):126 | [`withTransaction(fn) callback`](02-backend.md#u-60aca2e852) | INSERT | `expedition_progress` | `INSERT INTO expedition_progress (player_id, runs, stats_json) VALUES (?, 1, ?) ON CONFLICT (player_id) DO UPDATE SET runs = runs + 1, stats_json = excluded.stats_json` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):152 | [`settleRun`](02-backend.md#u-00f5cbb6ac) | UPDATE | `expedition_progress` | `UPDATE expedition_progress SET depth = ?, wins = wins + ?, best_score = MAX(best_score, ?), stats_json = ?, week = ?, week_score = ?, week_depth = ?, week_at = CASE WHEN ? THEN ? ELSE week_at END WHE…` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):197 | [`getRank`](02-backend.md#u-b4bbc6476f) | SELECT | `expedition_progress` `players` | `SELECT e.player_id, e.week_score, e.week_depth, ${profileColumns('p')} FROM expedition_progress e JOIN players p ON p.player_id = e.player_id WHERE e.week = ? AND e.week_score > 0 ORDER BY e.week_sco…` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):203 | [`getRank`](02-backend.md#u-b4bbc6476f) | SELECT | `expedition_progress` `players` | `SELECT e.player_id, e.week_score, e.week_depth, ${profileColumns('p')}, (SELECT COUNT(*) FROM expedition_progress o WHERE o.week = e.week AND (o.week_score > e.week_score OR (o.week_score = e.week_sc…` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):31 | [`loadState`](02-backend.md#u-1c6b6cef17) | SELECT | `players` | `SELECT state_json FROM players WHERE player_id = ?` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):37 | [`loadRow`](02-backend.md#u-dbd2eeaede) | SELECT | `expedition_runs` | `SELECT * FROM expedition_runs WHERE player_id = ?` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):44 | [`loadProgress`](02-backend.md#u-cc630fd437) | SELECT | `expedition_progress` | `SELECT * FROM expedition_progress WHERE player_id = ?` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):85 | [`saveRow`](02-backend.md#u-52fbc49667) | INSERT | `expedition_runs` | `INSERT INTO expedition_runs (player_id, run_id, request_id, step, over, state_json, request_hash, response_json, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (player_id) DO UPDATE SET r…` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):128 | [`withTransaction(fn) callback`](02-backend.md#u-258e8d263d) | INSERT | `expedition_progress` | `INSERT INTO expedition_progress (player_id, runs, stats_json) VALUES (?, 1, ?) ON CONFLICT (player_id) DO UPDATE SET runs = runs + 1, stats_json = excluded.stats_json` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):155 | [`settleRun`](02-backend.md#u-c34af1ade6) | UPDATE | `expedition_progress` | `UPDATE expedition_progress SET depth = ?, wins = wins + ?, best_score = MAX(best_score, ?), stats_json = ?, week = ?, week_score = ?, week_depth = ?, week_at = CASE WHEN ? THEN ? ELSE week_at END WHE…` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):201 | [`getRank`](02-backend.md#u-cf2f81d8f4) | SELECT | `expedition_progress` `players` | `SELECT e.player_id, e.week_score, e.week_depth, ${profileColumns('p')} FROM expedition_progress e JOIN players p ON p.player_id = e.player_id WHERE e.week = ? AND e.week_score > 0 ORDER BY e.week_sco…` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):207 | [`getRank`](02-backend.md#u-cf2f81d8f4) | SELECT | `expedition_progress` `players` | `SELECT e.player_id, e.week_score, e.week_depth, ${profileColumns('p')}, (SELECT COUNT(*) FROM expedition_progress o WHERE o.week = e.week AND (o.week_score > e.week_score OR (o.week_score = e.week_sc…` |
 | [`app/farm.js`](02-backend.md#f-91f4013c4d):192 | [`load`](02-backend.md#u-f55bd1dad9) | SELECT | `players` | `SELECT state_json FROM players WHERE player_id = ?` |
 | [`app/farm.js`](02-backend.md#f-91f4013c4d):210 | [`save`](02-backend.md#u-9c4b7a4684) | UPDATE | `players` | `UPDATE players SET state_json = ?, version = version + 1, updated_at = CURRENT_TIMESTAMP WHERE player_id = ?` |
 | [`app/farm.js`](02-backend.md#f-91f4013c4d):360 | [`areFriends`](02-backend.md#u-bb06dc9e60) | SELECT | `friends` | `SELECT 1 FROM friends WHERE player_a = ? AND player_b = ?` |
@@ -401,9 +410,9 @@
 | [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):43 | [`patchRun`](10-deploy-meta.md#u-4658aa721a) | SELECT | `expedition_runs` | `SELECT state_json FROM expedition_runs WHERE player_id = ?` |
 | [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):46 | [`patchRun`](10-deploy-meta.md#u-4658aa721a) | UPDATE | `expedition_runs` | `UPDATE expedition_runs SET state_json = ? WHERE player_id = ?` |
 | [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):88 | [`test('同一个开局请求重发，拿到的是同一局；卡被回收了也能接着打') ca…`](10-deploy-meta.md#u-a8b935f95e) | UPDATE | `players` | `UPDATE players SET state_json = ? WHERE player_id = ?` |
-| [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):208 | [`test('路由都要登录，登录后能用') callback`](10-deploy-meta.md#u-38f79dee61) | INSERT | `accounts` | `INSERT INTO accounts (email, password_hash) VALUES (?, ?)` |
-| [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):210 | [`test('路由都要登录，登录后能用') callback`](10-deploy-meta.md#u-38f79dee61) | UPDATE | `players` | `UPDATE players SET account_id = 1 WHERE player_id = ?` |
-| [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):213 | [`test('路由都要登录，登录后能用') callback`](10-deploy-meta.md#u-38f79dee61) | INSERT | `sessions` | `INSERT INTO sessions (token_hash, player_id, account_id, expires_at, last_seen) VALUES (?, ?, 1, ?, ?)` |
+| [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):229 | [`test('路由都要登录，登录后能用') callback`](10-deploy-meta.md#u-a4dc0d0b3b) | INSERT | `accounts` | `INSERT INTO accounts (email, password_hash) VALUES (?, ?)` |
+| [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):231 | [`test('路由都要登录，登录后能用') callback`](10-deploy-meta.md#u-a4dc0d0b3b) | UPDATE | `players` | `UPDATE players SET account_id = 1 WHERE player_id = ?` |
+| [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):234 | [`test('路由都要登录，登录后能用') callback`](10-deploy-meta.md#u-a4dc0d0b3b) | INSERT | `sessions` | `INSERT INTO sessions (token_hash, player_id, account_id, expires_at, last_seen) VALUES (?, ?, 1, ?, ?)` |
 | [`test/farm.test.mjs`](10-deploy-meta.md#f-2992658507):29 | [`stateOf`](10-deploy-meta.md#u-a0af9986ed) | SELECT | `players` | `SELECT state_json FROM players WHERE player_id = ?` |
 | [`test/farm.test.mjs`](10-deploy-meta.md#f-2992658507):36 | [`addPlayer`](10-deploy-meta.md#u-22915a65f3) | INSERT | `players` | `INSERT INTO players (player_id, state_json) VALUES (?, ?)` |
 | [`test/farm.test.mjs`](10-deploy-meta.md#f-2992658507):43 | [`patchFarm`](10-deploy-meta.md#u-05a7bfa42a) | UPDATE | `players` | `UPDATE players SET state_json = ? WHERE player_id = ?` |
@@ -527,14 +536,14 @@
 | [`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144):64 | [`checkSquad`](02-backend.md#u-552fda97c5) | `HttpError` | `400` `要选 ${SQUAD_SIZE} 位干员。` |
 | [`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144):67 | [`list.map(fn) callback`](02-backend.md#u-c713aadc13) | `HttpError` | `400` `有干员不在你的仓库里，请重新选择。` |
 | [`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144):70 | [`checkSquad`](02-backend.md#u-552fda97c5) | `HttpError` | `400` `同一位干员只能带一次。` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):31 | [`loadState`](02-backend.md#u-a5ac38050a) | `HttpError` | `404` `玩家不存在。` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):107 | [`startRun`](02-backend.md#u-99d83ba3bc) | `HttpError` | `400` `缺少请求编号。` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):111 | [`withTransaction(fn) callback`](02-backend.md#u-60aca2e852) | `HttpError` | `409` `还有一局远征没打完。` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):115 | [`withTransaction(fn) callback`](02-backend.md#u-60aca2e852) | `HttpError` | `400` `没有这个深度。` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):116 | [`withTransaction(fn) callback`](02-backend.md#u-60aca2e852) | `HttpError` | `400` `先打通上一级深度。` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):175 | [`act`](02-backend.md#u-9e485b4b22) | `HttpError` | `400` `参数错误。` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):179 | [`withTransaction(fn) callback`](02-backend.md#u-adee7e5640) | `HttpError` | `409` `这一局已经不在了，请刷新。` |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):181 | [`withTransaction(fn) callback`](02-backend.md#u-adee7e5640) | `HttpError` | `409` `进度有变化，请刷新。` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):32 | [`loadState`](02-backend.md#u-1c6b6cef17) | `HttpError` | `404` `玩家不存在。` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):108 | [`startRun`](02-backend.md#u-6c4c3dde81) | `HttpError` | `400` `缺少请求编号。` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):112 | [`withTransaction(fn) callback`](02-backend.md#u-258e8d263d) | `HttpError` | `409` `还有一局远征没打完。` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):116 | [`withTransaction(fn) callback`](02-backend.md#u-258e8d263d) | `HttpError` | `400` `没有这个深度。` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):117 | [`withTransaction(fn) callback`](02-backend.md#u-258e8d263d) | `HttpError` | `400` `先打通上一级深度。` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):178 | [`act`](02-backend.md#u-a156ac379c) | `HttpError` | `400` `参数错误。` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):182 | [`withTransaction(fn) callback`](02-backend.md#u-33c27c5291) | `HttpError` | `409` `这一局已经不在了，请刷新。` |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):184 | [`withTransaction(fn) callback`](02-backend.md#u-33c27c5291) | `HttpError` | `409` `进度有变化，请刷新。` |
 | [`app/farm.js`](02-backend.md#f-91f4013c4d):193 | [`load`](02-backend.md#u-f55bd1dad9) | `HttpError` | `404` `没有找到这个农庄号。` |
 | [`app/farm.js`](02-backend.md#f-91f4013c4d):207 | [`save`](02-backend.md#u-9c4b7a4684) | `Error` | `农庄算出的缘元不是数字` |
 | [`app/farm.js`](02-backend.md#f-91f4013c4d):334 | [`farmAction`](02-backend.md#u-0c3eaa7253) | `HttpError` | `400` `未知的农场操作。` |
@@ -718,6 +727,33 @@
 | [`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72):221 | [`close`](03-frontend-js.md#u-c716e75dd7) | 移除 | `document` | `keydown` | `onKey` |
 | [`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72):263 | [`openCardViewer`](03-frontend-js.md#u-43fba33f63) | 监听 | `document` | `keydown` | `onKey` |
 | [`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72):264 | [`openCardViewer`](03-frontend-js.md#u-43fba33f63) | 监听 | `root` | `click` | [`内联回调`](03-frontend-js.md#u-9a3f6bd7ef) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):29 | [`document.querySelector('#rules').addEve…`](03-frontend-js.md#u-ef1f24ea62) | 监听 | `document.querySelector('#rules')` | `click` | `showRules` |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):37 | [`enter`](03-frontend-js.md#u-0d3ac1132f) | 赋值 on* | `foot` | `click` | `null` |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):83 | [`showRun`](03-frontend-js.md#u-2e5f3930d1) | 赋值 on* | `foot` | `click` | `null` |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):182 | [`failed`](03-frontend-js.md#u-5275c2e18d) | 赋值 on* | `stage.querySelector('.btn')` | `click` | `(inline)` |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):309 | [`createScene`](03-frontend-js.md#u-3ada13f0b4) | 赋值 on* | `root` | `click` | `click` |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):310 | [`createScene`](03-frontend-js.md#u-3ada13f0b4) | 监听 | `window` | `keydown` | `key` |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):337 | [`close`](03-frontend-js.md#u-235de4f00d) | 移除 | `window` | `keydown` | `key` |
+| [`public/_v024/minigames/pass/expedition/js/coach.js`](03-frontend-js.md#f-30b7069384):40 | [`coach`](03-frontend-js.md#u-11c9d9e3b0) | 监听 | `el` | `click` | [`内联回调`](03-frontend-js.md#u-16d3d89bae) |
+| [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7):36 | [`window.addEventListener('resize')`](03-frontend-js.md#u-1090242879) | 监听 | `window` | `resize` | `forgetSpots` |
+| [`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9):241 | [`createHand`](03-frontend-js.md#u-01c90ee650) | 监听 | `node` | `pointerdown` | `down` |
+| [`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9):242 | [`createHand`](03-frontend-js.md#u-01c90ee650) | 监听 | `node` | `pointermove` | `slide` |
+| [`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9):243 | [`createHand`](03-frontend-js.md#u-01c90ee650) | 监听 | `node` | `pointerup` | `up` |
+| [`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9):244 | [`createHand`](03-frontend-js.md#u-01c90ee650) | 监听 | `node` | `pointercancel` | `up` |
+| [`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7):58 | [`hud.addEventListener('click')`](03-frontend-js.md#u-75b2f14766) | 监听 | `hud` | `click` | [`内联回调`](03-frontend-js.md#u-37189b4ae1) |
+| [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc):47 | [`stage.addEventListener('click')`](03-frontend-js.md#u-690dc4dc31) | 监听 | `stage` | `click` | [`内联回调`](03-frontend-js.md#u-dd01a1c640) |
+| [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc):59 | [`failed`](03-frontend-js.md#u-3d0b0f4f55) | 赋值 on* | `stage.querySelector('.btn')` | `click` | `retry` |
+| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c):96 | [`stage.addEventListener('click')`](03-frontend-js.md#u-262b4d5916) | 监听 | `stage` | `click` | [`内联回调`](03-frontend-js.md#u-0142774a1e) |
+| [`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc):67 | [`stage.addEventListener('click')`](03-frontend-js.md#u-c87cbeb72c) | 监听 | `stage` | `click` | [`内联回调`](03-frontend-js.md#u-4bb52900be) |
+| [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2):43 | [`stage.addEventListener('click')`](03-frontend-js.md#u-4ba24da712) | 监听 | `stage` | `click` | [`内联回调`](03-frontend-js.md#u-f3a7975068) |
+| [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2):52 | [`foot.addEventListener('click')`](03-frontend-js.md#u-336f4455d5) | 监听 | `foot` | `click` | [`内联回调`](03-frontend-js.md#u-276721079a) |
+| [`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1):49 | [`showResult`](03-frontend-js.md#u-e8c4a9aedc) | 赋值 on* | `foot` | `click` | `(inline)` |
+| [`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1):52 | [`foot.onclick`](03-frontend-js.md#u-2284a500f7) | 赋值 on* | `foot` | `click` | `null` |
+| [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1):164 | [`stage.addEventListener('click')`](03-frontend-js.md#u-70278cd555) | 监听 | `stage` | `click` | `handle` |
+| [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1):165 | [`document.querySelector('#go').addEventL…`](03-frontend-js.md#u-1476e64417) | 监听 | `document.querySelector('#go')` | `click` | `handle` |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):176 | [`stage.addEventListener('click')`](03-frontend-js.md#u-52bf97b35d) | 监听 | `stage` | `click` | `handle` |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):177 | [`document.querySelector('#go').addEventL…`](03-frontend-js.md#u-4280b0f715) | 监听 | `document.querySelector('#go')` | `click` | `handle` |
+| [`public/_v024/minigames/pass/expedition/js/tip.js`](03-frontend-js.md#f-70e8b73f99):33 | [`document.addEventListener('pointerdown')`](03-frontend-js.md#u-2739604bc6) | 监听 | `document` | `pointerdown` | [`内联回调`](03-frontend-js.md#u-fc727b3566) |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):616 | [`bindEvents`](03-frontend-js.md#u-80fe46cf82) | 监听 | `document` | `click` | [`内联回调`](03-frontend-js.md#u-2a023d8f61) |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):639 | [`bindEvents`](03-frontend-js.md#u-80fe46cf82) | 监听 | `fsBtn` | `click` | `toggleFullscreen` |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):640 | [`bindEvents`](03-frontend-js.md#u-80fe46cf82) | 监听 | `document` | `fullscreenchange` | `syncFullscreenUi` |
@@ -860,6 +896,12 @@
 | [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608):265 | [`ensureDeviceId`](03-frontend-js.md#u-29a4e6ae48) | `document.cookie` | `access` |  |
 | [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608):470 | [`chosenTheme`](03-frontend-js.md#u-2506b0cc86) | `localStorage` | `getItem` | `ark-theme` |
 | [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608):493 | [`applyTheme`](03-frontend-js.md#u-438a62bf6e) | `localStorage` | `setItem` | `ark-theme` |
+| [`public/_v024/minigames/pass/expedition/js/coach.js`](03-frontend-js.md#f-30b7069384):13 | [`coach`](03-frontend-js.md#u-11c9d9e3b0) | `localStorage` | `getItem` | `KEY` |
+| [`public/_v024/minigames/pass/expedition/js/coach.js`](03-frontend-js.md#f-30b7069384):14 | [`coach`](03-frontend-js.md#u-11c9d9e3b0) | `localStorage` | `setItem` | `KEY` |
+| [`public/_v024/minigames/pass/expedition/js/roster.js`](03-frontend-js.md#f-e6da5e4a56):20 | [`remembered`](03-frontend-js.md#u-b1317d21a5) | `localStorage` | `getItem` | `KEY` |
+| [`public/_v024/minigames/pass/expedition/js/roster.js`](03-frontend-js.md#f-e6da5e4a56):26 | [`keepSquad`](03-frontend-js.md#u-e27d4088f1) | `localStorage` | `setItem` | `KEY` |
+| [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5):74 | [`pace`](03-frontend-js.md#u-f149811816) | `localStorage` | `getItem` | `FAST_KEY` |
+| [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5):77 | [`pace.set`](03-frontend-js.md#u-e04911be68) | `localStorage` | `setItem` | `FAST_KEY` |
 | [`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149):15 | [`window.applyFarmTheme`](04-frontend-html.md#u-7fadec9e70) | `localStorage` | `getItem` | `ark-theme` |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):62 | [`readCookieValue`](03-frontend-js.md#u-2a9c9adde6) | `document.cookie` | `access` |  |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):74 | [`ensureDeviceId`](03-frontend-js.md#u-c5cb032ecf) | `localStorage` | `getItem` | `DEVICE_STORAGE_KEY` |
@@ -909,6 +951,12 @@
 | [`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72):220 | [`close`](03-frontend-js.md#u-c716e75dd7) | `clearTimeout` |  |
 | [`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72):296 | [`Promise(fn) callback`](03-frontend-js.md#u-db61e95ced) | `setTimeout` | `200` |
 | [`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72):303 | [`lost`](03-frontend-js.md#u-f67ba73bef) | `setTimeout` | `500` |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):305 | [`createScene`](03-frontend-js.md#u-3ada13f0b4) | `setInterval` | `3600` |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):336 | [`close`](03-frontend-js.md#u-235de4f00d) | `clearInterval` |  |
+| [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7):53 | [`later`](03-frontend-js.md#u-3c14d75b96) | `setTimeout` | `span(ms)` |
+| [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7):36 | [`Promise(fn) callback`](03-frontend-js.md#u-a17f11d3f2) | `setTimeout` | `span(ms)` |
+| [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7):38 | [`wake`](03-frontend-js.md#u-2dbbedabfa) | `clearTimeout` |  |
+| [`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1):45 | [`showResult`](03-frontend-js.md#u-e8c4a9aedc) | `setTimeout` | `isStill() ? 0 : 300` |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):50 | [`toast`](03-frontend-js.md#u-6faeacd5b9) | `setTimeout` | `2600` |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):52 | [`window.setTimeout(fn) callback`](03-frontend-js.md#u-f0b6c675c5) | `setTimeout` | `280` |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):498 | [`updateLive`](03-frontend-js.md#u-5230143cdc) | `setTimeout` | `120` |
@@ -1154,6 +1202,101 @@
 | `card-viewer.js` | `button` | `closest` | 265 |
 | `card-viewer.js` | `.cv-share` | `closest` | 266 |
 | `card-viewer.js` | `[data-tool]` | `querySelectorAll` | 315 |
+| `app.js` | `#go` | `querySelector` | 19 |
+| `app.js` | `#layer` | `querySelector` | 20 |
+| `app.js` | `#tabs` | `querySelector` | 27 |
+| `app.js` | `#rules` | `querySelector` | 28 29 |
+| `app.js` | `#hud` | `querySelector` | 43 91 |
+| `app.js` | `#stage` | `querySelector` | 180 |
+| `app.js` | `.btn` | `querySelector` | 182 |
+| `battle.js` | `#battle` | `querySelector` | 16 |
+| `battle.js` | `selector`（非字面量） | `querySelector` | 41 |
+| `battle.js` | `.ex-layer` | `$` | 42 |
+| `battle.js` | `.ex-foes` | `$` | 48 63 108 314 318 |
+| `battle.js` | `[data-pile="draw"]` | `$` | 52 |
+| `battle.js` | `[data-pile="discard"]` | `$` | 52 |
+| `battle.js` | `.ex-hand` | `$` | 96 |
+| `battle.js` | `.ex-focus` | `$` | 96 |
+| `battle.js` | `.ex-aim` | `$` | 96 |
+| `battle.js` | `.ex-hint` | `$` | 233 |
+| `battle.js` | `[data-foe]` | `closest` | 250 267 |
+| `battle.js` | `[data-status]` | `closest` | 266 |
+| `battle.js` | `.ex-foes` | `closest` | 269 |
+| `battle.js` | `.ex-intent` | `querySelector` | 274 |
+| `battle.js` | `[data-end]` | `closest` | 275 |
+| `battle.js` | `[data-pile]` | `closest` | 276 277 |
+| `battle.js` | `.ex-hand, .ex-focus` | `closest` | 279 |
+| `battle.js` | `.pl-scrim` | `querySelector` | 287 |
+| `board.js` | `selector`（非字面量） | `querySelector` | 10 |
+| `board.js` | `.ex-mine` | `$` | 16 31 |
+| `board.js` | `.ex-mine .ex-statuses` | `$` | 18 18 |
+| `board.js` | `.ex-me` | `$` | 30 |
+| `board.js` | `.ex-energy` | `$` | 35 |
+| `board.js` | `b` | `querySelector` | 41 42 |
+| `board.js` | `.ex-end` | `$` | 54 |
+| `board.js` | `[data-op="${id}"]` | `$` | 70 |
+| `board.js` | `.ex-edge` | `$` | 75 |
+| `board.js` | `.ex-layer` | `$` | 84 |
+| `coach.js` | `STEPS[index]?.[0]`（非字面量） | `querySelector` | 26 |
+| `coach.js` | `b` | `querySelector` | 34 |
+| `foe.js` | `.ex-hp` | `querySelector` | 49 |
+| `foe.js` | `b` | `querySelector` | 51 54 |
+| `foe.js` | `.ex-shield` | `querySelector` | 52 |
+| `foe.js` | `selector`（非字面量） | `querySelector` | 68 |
+| `foe.js` | `.ex-body` | `$` | 69 |
+| `foe.js` | `.ex-under` | `$` | 85 |
+| `foe.js` | `.ex-statuses` | `$` | 90 90 |
+| `foe.js` | `.ex-intent` | `$` | 95 130 |
+| `foe.js` | `.ex-guess` | `$` | 102 |
+| `foe.js` | `.ex-hp` | `$` | 105 |
+| `fx.js` | `.ex-banner` | `querySelector` | 111 |
+| `hand.js` | `[data-uid]` | `closest` | 182 |
+| `hud.js` | `#hud` | `querySelector` | 8 |
+| `hud.js` | `[data-sound]` | `querySelector` | 34 |
+| `hud.js` | `[data-hud]` | `closest` | 59 |
+| `hud.js` | `[data-n]` | `querySelectorAll` | 93 |
+| `library.js` | `#stage` | `querySelector` | 9 |
+| `library.js` | `.ex-seg` | `querySelector` | 39 |
+| `library.js` | `.ex-shelf` | `querySelector` | 41 |
+| `library.js` | `[data-book]` | `closest` | 49 |
+| `library.js` | `[data-look]` | `closest` | 50 |
+| `library.js` | `.btn` | `querySelector` | 59 |
+| `lobby.js` | `#stage` | `querySelector` | 8 |
+| `lobby.js` | `.ex-depth` | `querySelector` | 83 117 |
+| `lobby.js` | `.ex-poster .pl-stamp` | `querySelector` | 84 |
+| `lobby.js` | `[data-go], [data-depth]` | `closest` | 98 |
+| `lobby.js` | `.ex-team` | `querySelector` | 118 |
+| `map.js` | `#stage` | `querySelector` | 7 |
+| `map.js` | `.ex-node.is-open, .ex-boss.is-open` | `closest` | 68 |
+| `map.js` | `[data-node="${options[0] \|\| at}"]` | `querySelector` | 75 |
+| `offer.js` | `#stage` | `querySelector` | 8 |
+| `offer.js` | `#go` | `querySelector` | 9 |
+| `offer.js` | `[data-pick]` | `querySelectorAll` | 37 |
+| `offer.js` | `[data-pick]` | `closest` | 45 |
+| `offer.js` | `[data-relic]` | `closest` | 47 |
+| `offer.js` | `[data-take]` | `closest` | 53 |
+| `result.js` | `#stage` | `querySelector` | 8 |
+| `result.js` | `#go` | `querySelector` | 9 |
+| `result.js` | `strong` | `querySelector` | 43 |
+| `result.js` | `[data-end-go]` | `closest` | 50 |
+| `rooms.js` | `#stage` | `querySelector` | 9 |
+| `rooms.js` | `#go` | `querySelector` | 149 165 |
+| `rooms.js` | `[data-room]` | `closest` | 155 |
+| `squad.js` | `#stage` | `querySelector` | 16 |
+| `squad.js` | `selector`（非字面量） | `querySelector` | 17 |
+| `squad.js` | `.ex-line` | `$` | 40 |
+| `squad.js` | `.ex-brings` | `$` | 57 |
+| `squad.js` | `.ex-totals` | `$` | 66 82 |
+| `squad.js` | `.ex-go` | `querySelector` | 69 |
+| `squad.js` | `[data-start]` | `querySelector` | 70 |
+| `squad.js` | `.ex-empty` | `$` | 99 |
+| `squad.js` | `[data-stars]` | `querySelectorAll` | 101 |
+| `squad.js` | `[data-job]` | `querySelectorAll` | 102 |
+| `squad.js` | `.ex-tile` | `querySelectorAll` | 106 |
+| `squad.js` | `selector`（非字面量） | `closest` | 169 |
+| `squad.js` | `#go` | `querySelector` | 177 195 |
+| `squad.js` | `.ex-tiles` | `$` | 206 |
+| `views.js` | `.ex-words` | `querySelector` | 25 |
 | `index.html` | `meta[name="theme-color"]` | `querySelector` | 22 |
 | `app.js` | `workspace` | `getElementById` | 33 |
 | `app.js` | `modalRoot` | `getElementById` | 34 |
@@ -1387,6 +1530,7 @@
 | `pass` | `balanceExact` | index.html:113 |  |  | app.js:67 |
 | `pass` | `balancePopover` | index.html:111 |  |  | app.js:66 |
 | `pass` | `balanceWrap` | index.html:106 |  |  | app.js:63 |
+| `pass` | `battle` | index.html:85 |  |  | battle.js:16 |
 | `pass` | `bindButton` | index.html:406 |  |  | app.js:69 |
 | `pass` | `bindCancel` |  | app.js:1553 |  |  |
 | `pass` | `bindConfirm` |  | app.js:1553 |  |  |
@@ -1444,6 +1588,7 @@
 | `pass` | `g-users` | index.html:86 |  |  |  |
 | `pass` | `g-warehouse` | index.html:41 |  |  |  |
 | `pass` | `game` | index.html:93 |  | home-play.css:107 ui.css:326 | app.js:50 intro.js:203 |
+| `pass` | `go` | index.html:86 |  |  | app.js:19 offer.js:9 result.js:9 rooms.js:149 rooms.js:165 squad.js:177 squad.js:195 |
 | `pass` | `guestButton` |  | intro.js:36 |  |  |
 | `pass` | `guideCounter` | index.html:141 |  |  | guide.js:16 |
 | `pass` | `guideDots` | index.html:140 |  |  | guide.js:15 |
@@ -1457,6 +1602,7 @@
 | `pass` | `homePlay` | index.html:145 |  |  | home.js:45 |
 | `pass` | `homeRecent` | index.html:172 |  |  | home.js:41 |
 | `pass` | `homeWelfare` | index.html:156 |  |  | home.js:39 |
+| `pass` | `hud` | index.html:78 |  |  | app.js:43 app.js:91 hud.js:8 |
 | `pass` | `i-book` | index.html:66 |  |  |  |
 | `pass` | `i-box` | index.html:65 |  |  |  |
 | `pass` | `i-chevron` | index.html:77 |  |  | quality.js:42 |
@@ -1480,6 +1626,7 @@
 | `pass` | `inUpper` |  | intro.js:19 |  |  |
 | `pass` | `inventoryList` | index.html:374 |  |  | warehouse.js:31 |
 | `pass` | `inventorySummary` | index.html:369 |  |  | warehouse.js:31 |
+| `pass` | `layer` | index.html:87 |  |  | app.js:20 |
 | `pass` | `logoutButton` | index.html:426 |  |  | app.js:71 |
 | `pass` | `manyBtn` | index.html:216 |  |  | app.js:101 |
 | `pass` | `marketAccount` | index.html:353 |  |  | market.js:104 |
@@ -1561,13 +1708,15 @@
 | `pass` | `results` | index.html:227 |  |  | app.js:108 |
 | `pass` | `resultSummary` | index.html:223 |  |  | app.js:107 |
 | `pass` | `rows` | demo.html:75 |  |  | demo.js:70 |
+| `pass` | `rules` | index.html:73 |  |  | app.js:28 app.js:29 |
 | `pass` | `showcaseAutoBtn` |  | app.js:873 |  |  |
 | `pass` | `showcaseContent` | showcase.html:19 |  |  | showcase.js:6 |
 | `pass` | `showcaseCopyLink` |  | showcase.js:68 |  |  |
 | `pass` | `showcaseOpen3d` |  | showcase.js:68 |  |  |
 | `pass` | `singleBtn` | index.html:214 |  |  | app.js:99 |
 | `pass` | `sounds` | demo.html:69 |  |  | demo.js:66 |
-| `pass` | `stage` | index.html:36 index.html:36 demo.html:40 |  |  | demo.js:15 |
+| `pass` | `stage` | index.html:36 index.html:80 demo.html:40 |  |  | app.js:180 library.js:9 lobby.js:8 map.js:7 offer.js:8 result.js:8 rooms.js:9 squad.js:16 …+1 |
+| `pass` | `tabs` | index.html:89 |  |  | app.js:27 |
 | `pass` | `tenBtn` | index.html:215 |  |  | app.js:100 |
 | `pass` | `themeToggle` | index.html:419 |  |  | app.js:80 |
 | `pass` | `themeWash` | index.html:463 |  |  | app.js:82 |
@@ -1609,9 +1758,12 @@
 | [`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992):31 | `b` | `data-balance` | `` |
 | [`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992):32 | `button` | `data-sound` | `` |
 | [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):2 | `html` | `data-mode` | `expedition` |
-| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):25 | `a` | `data-leave` | `` |
-| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):31 | `b` | `data-balance` | `` |
-| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):32 | `button` | `data-sound` | `` |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):66 | `a` | `data-leave` | `` |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):72 | `b` | `data-balance` | `` |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):74 | `button` | `data-sound` | `` |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):91 | `button` | `data-tab` | `lobby` |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):92 | `button` | `data-tab` | `codex` |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):93 | `button` | `data-tab` | `rank` |
 | [`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149):100 | `button` | `data-action` | `open-warehouse` |
 | [`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149):103 | `button` | `data-action` | `open-inbox` |
 | [`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149):106 | `button` | `data-action` | `open-guide` |
@@ -1706,6 +1858,41 @@
 | `card-viewer.js` | `data-close` |  | 166 |
 | `card-viewer.js` | `data-share` |  | 166 |
 | `card-viewer.js` | `data-tool` | `flip` `light` `close` `${tool}` | 166 215 290 |
+| `battle.js` | `data-pile` | `${name}` `draw` `discard` | 17 52 |
+| `battle.js` | `data-op` | `${member.id}` | 19 23 |
+| `battle.js` | `data-end` |  | 19 |
+| `battle.js` | `data-sfx` | `none` | 19 |
+| `board.js` | `data-status` | `aura` | 13 |
+| `board.js` | `data-op` | `${id}` | 70 |
+| `foe.js` | `data-status` | `${id}` `passive` | 41 87 88 |
+| `foe.js` | `data-n` | `${n}` | 41 |
+| `hand.js` | `data-uid` | `${card.uid}` | 76 |
+| `hud.js` | `data-act` | `${act}` `rules` `home` `abandon` | 12 15 27 |
+| `hud.js` | `data-n` | `hp` `max` `supply` `relics` `deck` | 84 86 |
+| `hud.js` | `data-hud` | `back` `relics` `deck` `menu` | 86 |
+| `library.js` | `data-look` | `${index}` | 17 20 23 |
+| `library.js` | `data-book` | `${id}` | 40 |
+| `lobby.js` | `data-go` | `${run ?` `squad` | 16 59 |
+| `lobby.js` | `data-depth` | `${n}` | 36 |
+| `map.js` | `data-node` | `${node.id}` `${options[0] \|\| at}` `boss` | 48 75 91 |
+| `offer.js` | `data-rel` |  | 16 |
+| `offer.js` | `data-relic` |  | 18 |
+| `offer.js` | `data-pick` | `${index}` | 23 29 |
+| `offer.js` | `data-take` | `skip` `take` | 67 |
+| `result.js` | `data-end-go` | `home` `again` | 48 |
+| `rooms.js` | `data-room` | `card` `relic` `remove` `heal` `refine` `choose` `leave` | 27 28 30 71 94 151 |
+| `rooms.js` | `data-index` | `${index}` | 27 28 94 |
+| `squad.js` | `data-slot` | `${index}` | 33 34 |
+| `squad.js` | `data-id` | `${member.id}` | 34 92 |
+| `squad.js` | `data-card` | `${card.id}` | 58 |
+| `squad.js` | `data-deck` |  | 66 |
+| `squad.js` | `data-bonus` | `${index}` | 68 |
+| `squad.js` | `data-stars` | `${n}` | 180 |
+| `squad.js` | `data-job` | `${id}` | 182 |
+| `squad.js` | `data-auto` |  | 197 |
+| `squad.js` | `data-start` |  | 197 |
+| `views.js` | `data-act` | `pick` `close` `ok` | 30 60 85 |
+| `views.js` | `data-index` | `${index}` | 30 |
 | `ui-farm.js` | `data-plot-index` | `${index}` | 36 |
 | `ui-farm.js` | `data-plot-time` |  | 54 |
 | `ui-farm.js` | `data-action` | `select-seed` | 68 |
@@ -1804,6 +1991,48 @@
 | [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608):1700 | [`refs.collectionShowcase.addEventListene…`](03-frontend-js.md#u-7ed62cd3f5) | `button` | `showcaseAction` |
 | [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608):1727 | [`link.addEventListener('click') callback`](03-frontend-js.md#u-010318fe15) | `link` | `view` |
 | [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608):1745 | [`refs.poolList.addEventListener('click')…`](03-frontend-js.md#u-bc14d97f89) | `button` | `series` |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):46 | [`createScene`](03-frontend-js.md#u-3ada13f0b4) | `root` | `act` |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):47 | [`createScene`](03-frontend-js.md#u-3ada13f0b4) | `root` | `kind` |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):48 | [`createScene`](03-frontend-js.md#u-3ada13f0b4) | `$('.ex-foes')` | `count` |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):249 | [`explain`](03-frontend-js.md#u-a04a4a76df) | `node` | `status` |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):250 | [`explain`](03-frontend-js.md#u-a04a4a76df) | `node.closest('[data-foe]')` | `foe` |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):262 | [`explain`](03-frontend-js.md#u-a04a4a76df) | `node` | `n` |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):267 | [`click`](03-frontend-js.md#u-de1aadeb11) | `event.target.closest('[data-foe]')` | `foe` |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):277 | [`click`](03-frontend-js.md#u-de1aadeb11) | `event.target.closest('[data-pile]')` | `pile` |
+| [`public/_v024/minigames/pass/expedition/js/board.js`](03-frontend-js.md#f-08fe8835d5):61 | [`board.turn`](03-frontend-js.md#u-805439614b) | `root` | `turn` |
+| [`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca):61 | [`createFoe`](03-frontend-js.md#u-aece688ccb) | `el` | `foe` |
+| [`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9):183 | [`down`](03-frontend-js.md#u-187102be93) | `el` | `uid` |
+| [`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7):62 | [`hud.addEventListener('click') callback`](03-frontend-js.md#u-37189b4ae1) | `button` | `hud` |
+| [`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7):94 | [`paintHud`](03-frontend-js.md#u-59d785b11a) | `node` | `n` |
+| [`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7):98 | [`paintHud`](03-frontend-js.md#u-59d785b11a) | `node` | `n` |
+| [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc):52 | [`stage.addEventListener('click') callback`](03-frontend-js.md#u-dd01a1c640) | `pick` | `book` |
+| [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc):54 | [`stage.addEventListener('click') callback`](03-frontend-js.md#u-dd01a1c640) | `look` | `look` |
+| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c):100 | [`stage.addEventListener('click') callback`](03-frontend-js.md#u-0142774a1e) | `button` | `depth` |
+| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c):100 | [`stage.addEventListener('click') callback`](03-frontend-js.md#u-0142774a1e) | `button` | `depth` |
+| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c):101 | [`stage.addEventListener('click') callback`](03-frontend-js.md#u-0142774a1e) | `button` | `go` |
+| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c):102 | [`stage.addEventListener('click') callback`](03-frontend-js.md#u-0142774a1e) | `button` | `go` |
+| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c):102 | [`stage.addEventListener('click') callback`](03-frontend-js.md#u-0142774a1e) | `button` | `go` |
+| [`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc):58 | [`go`](03-frontend-js.md#u-2e9091b296) | `button` | `node` |
+| [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2):37 | [`choose`](03-frontend-js.md#u-48f5f03cfc) | `node` | `pick` |
+| [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2):46 | [`stage.addEventListener('click') callback`](03-frontend-js.md#u-f3a7975068) | `pick` | `pick` |
+| [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2):55 | [`foot.addEventListener('click') callback`](03-frontend-js.md#u-276721079a) | `button` | `take` |
+| [`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1):53 | [`foot.onclick`](03-frontend-js.md#u-2284a500f7) | `button` | `endGo` |
+| [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1):157 | [`handle`](03-frontend-js.md#u-7e9947b617) | `button` | `room` |
+| [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1):162 | [`handle`](03-frontend-js.md#u-7e9947b617) | `button` | `room` |
+| [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1):162 | [`handle`](03-frontend-js.md#u-7e9947b617) | `button` | `index` |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):43 | [`slots.forEach(fn) callback`](03-frontend-js.md#u-8c03f91dd0) | `old` | `id` |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):101 | [`applyFilter`](03-frontend-js.md#u-8438733e83) | `chip` | `stars` |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):102 | [`applyFilter`](03-frontend-js.md#u-8438733e83) | `chip` | `job` |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):106 | [`slots.some(fn) callback`](03-frontend-js.md#u-1b5d4f2661) | `tile` | `id` |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):133 | [`(anonymous fn)`](03-frontend-js.md#u-73f8f940dc) | `node` | `slot` |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):138 | [`(anonymous fn)`](03-frontend-js.md#u-99cd46c8fd) | `node` | `id` |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):139 | [`(anonymous fn)`](03-frontend-js.md#u-aa67fcd52c) | `node` | `card` |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):142 | [`(anonymous fn)`](03-frontend-js.md#u-3763a6f90e) | `node` | `bonus` |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):146 | [`(anonymous fn)`](03-frontend-js.md#u-1df89b6cd2) | `node` | `stars` |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):150 | [`(anonymous fn)`](03-frontend-js.md#u-c4c03a6f15) | `node` | `job` |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):150 | [`(anonymous fn)`](03-frontend-js.md#u-c4c03a6f15) | `node` | `job` |
+| [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4):40 | [`actions.pick`](03-frontend-js.md#u-55cce2254a) | `button` | `index` |
+| [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4):55 | [`actions.pick`](03-frontend-js.md#u-f322db5642) | `button` | `index` |
 | [`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149):21 | [`window.applyFarmTheme`](04-frontend-html.md#u-7fadec9e70) | `document.documentElement` | `theme` |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):173 | [`document.querySelectorAll('.tab-link').…`](03-frontend-js.md#u-0b99d1ec31) | `btn` | `nav` |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):192 | [`root.querySelectorAll('[data-keep]').fo…`](03-frontend-js.md#u-e30773d062) | `el` | `keep` |
@@ -1890,7 +2119,11 @@
 | [`design/card3d/index.html`](06-design-code.md#f-2820f42f84):139 | button | `button` |  |  |  |
 | [`design/card3d/index.html`](06-design-code.md#f-2820f42f84):143 | button | `button` |  |  |  |
 | [`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992):32 | button | `button` |  |  |  |
-| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):32 | button | `button` |  |  |  |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):73 | button | `button` |  | `rules` |  |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):74 | button | `button` |  |  |  |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):91 | button | `button` |  |  |  |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):92 | button | `button` |  |  |  |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):93 | button | `button` |  |  |  |
 | [`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149):100 | button | `button` |  |  |  |
 | [`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149):103 | button | `button` |  |  |  |
 | [`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149):106 | button | `button` |  |  |  |
@@ -2036,6 +2269,12 @@
 | [`app/draw.js`](02-backend.md#f-4d730287a9):3 | `./errors.js` | [`app/errors.js`](02-backend.md#f-e9332ddcda) |
 | [`app/draw.js`](02-backend.md#f-4d730287a9):4 | `./catalog.js` | [`app/catalog.js`](02-backend.md#f-46d4d69acf) |
 | [`app/draw.js`](02-backend.md#f-4d730287a9):8 | `./idempotent.js` | [`app/idempotent.js`](02-backend.md#f-3d5222ed76) |
+| [`app/expedition/codex.js`](02-backend.md#f-752f4ee66a):2 | `../catalog.js` | [`app/catalog.js`](02-backend.md#f-46d4d69acf) |
+| [`app/expedition/codex.js`](02-backend.md#f-752f4ee66a):3 | `./content/cards.js` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
+| [`app/expedition/codex.js`](02-backend.md#f-752f4ee66a):4 | `./content/enemies.js` | [`app/expedition/content/enemies.js`](02-backend.md#f-ed556a16a5) |
+| [`app/expedition/codex.js`](02-backend.md#f-752f4ee66a):5 | `./content/relics.js` | [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) |
+| [`app/expedition/codex.js`](02-backend.md#f-752f4ee66a):6 | `./content/squads.js` | [`app/expedition/content/squads.js`](02-backend.md#f-3777fedaa6) |
+| [`app/expedition/codex.js`](02-backend.md#f-752f4ee66a):7 | `./engine/view.js` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
 | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc):2 | `./cards-back.js` | [`app/expedition/content/cards-back.js`](02-backend.md#f-5c6e712602) |
 | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc):3 | `./cards-front.js` | [`app/expedition/content/cards-front.js`](02-backend.md#f-2c584a0b7d) |
 | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc):4 | `./cards-signature.js` | [`app/expedition/content/cards-signature.js`](02-backend.md#f-23b525b6d7) |
@@ -2150,12 +2389,13 @@
 | [`app/expedition/store.js`](02-backend.md#f-c3196939e1):11 | `../play/rewards.js` | [`app/play/rewards.js`](02-backend.md#f-64c2f9da22) |
 | [`app/expedition/store.js`](02-backend.md#f-c3196939e1):12 | `../profile.js` | [`app/profile.js`](02-backend.md#f-cac0d9f37d) |
 | [`app/expedition/store.js`](02-backend.md#f-c3196939e1):13 | `../util.js` | [`app/util.js`](02-backend.md#f-232b5e880d) |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):14 | `./content/balance.js` | [`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef) |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):15 | `./content/depths.js` | [`app/expedition/content/depths.js`](02-backend.md#f-1b49fec616) |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):16 | `./engine/run.js` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):17 | `./engine/score.js` | [`app/expedition/engine/score.js`](02-backend.md#f-d5bbcdb302) |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):18 | `./engine/view.js` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):19 | `./guide.js` | [`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144) |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):14 | `./codex.js` | [`app/expedition/codex.js`](02-backend.md#f-752f4ee66a) |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):15 | `./content/balance.js` | [`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef) |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):16 | `./content/depths.js` | [`app/expedition/content/depths.js`](02-backend.md#f-1b49fec616) |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):17 | `./engine/run.js` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):18 | `./engine/score.js` | [`app/expedition/engine/score.js`](02-backend.md#f-d5bbcdb302) |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):19 | `./engine/view.js` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1):20 | `./guide.js` | [`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144) |
 | [`app/farm.js`](02-backend.md#f-91f4013c4d):8 | `node:crypto` | 外部模块 |
 | [`app/farm.js`](02-backend.md#f-91f4013c4d):9 | `node:fs` | 外部模块 |
 | [`app/farm.js`](02-backend.md#f-91f4013c4d):10 | `node:vm` | 外部模块 |
@@ -2371,6 +2611,11 @@
 | [`design/icon/make-title.py`](06-design-code.md#f-228b098c1a):13 | `from fontTools.pens.transformPen import TransformPen` | 外部模块 |
 | [`design/icon/make-title.py`](06-design-code.md#f-228b098c1a):14 | `from fontTools.ttLib import TTFont` | 外部模块 |
 | [`design/icon/make-title.py`](06-design-code.md#f-228b098c1a):15 | `from fontTools.varLib.instancer import instantiateVariableFont` | 外部模块 |
+| [`design/play/make-font.py`](06-design-code.md#f-48e7ccd540):6 | `import re` | 外部模块 |
+| [`design/play/make-font.py`](06-design-code.md#f-48e7ccd540):7 | `from pathlib import Path` | 外部模块 |
+| [`design/play/make-font.py`](06-design-code.md#f-48e7ccd540):9 | `from fontTools import subset` | 外部模块 |
+| [`design/play/make-font.py`](06-design-code.md#f-48e7ccd540):10 | `from fontTools.ttLib import TTFont` | 外部模块 |
+| [`design/play/make-font.py`](06-design-code.md#f-48e7ccd540):11 | `from fontTools.varLib import instancer` | 外部模块 |
 | [`design/play/make-posters.py`](06-design-code.md#f-bdd6eae0b6):2 | `from pathlib import Path` | 外部模块 |
 | [`design/play/make-posters.py`](06-design-code.md#f-bdd6eae0b6):4 | `from PIL import Image, ImageDraw` | 外部模块 |
 | [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608):1 | `./card-viewer.js?v=20261229-85` | [`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72) |
@@ -2409,6 +2654,122 @@
 | [`public/_v024/minigames/pass/card-words.js`](03-frontend-js.md#f-0b8303225a):4 | `./card-face.js?v=20261229-85` | [`public/_v024/minigames/pass/card-face.js`](03-frontend-js.md#f-2ba62f7a15) |
 | [`public/_v024/minigames/pass/draw-stage.js`](03-frontend-js.md#f-ee77c81558):3 | `./box-art.js?v=20261229-85` | [`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401) |
 | [`public/_v024/minigames/pass/draw-stage.js`](03-frontend-js.md#f-ee77c81558):4 | `./sheet.js?v=20261229-85` | [`public/_v024/minigames/pass/sheet.js`](03-frontend-js.md#f-f813f699a1) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):3 | `./battle.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):4 | `./fx.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):5 | `./art.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):6 | `./hud.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):7 | `./library.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):8 | `./lobby.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):9 | `./map.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):10 | `./offer.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):11 | `./result.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):12 | `./rooms.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):13 | `./roster.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/roster.js`](03-frontend-js.md#f-e6da5e4a56) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):14 | `./rules.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/rules.js`](03-frontend-js.md#f-c8b1615f5c) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):15 | `./squad.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1) |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c):16 | `./store.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):3 | `./art.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):4 | `./board.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/board.js`](03-frontend-js.md#f-08fe8835d5) |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):5 | `./card.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1) |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):6 | `./coach.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/coach.js`](03-frontend-js.md#f-30b7069384) |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):7 | `./foe.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca) |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):8 | `./fx.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7) |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):9 | `./hand.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9) |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):10 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):11 | `./player.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7) |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):12 | `./store.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):13 | `./tip.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/tip.js`](03-frontend-js.md#f-70e8b73f99) |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e):14 | `./views.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4) |
+| [`public/_v024/minigames/pass/expedition/js/board.js`](03-frontend-js.md#f-08fe8835d5):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/board.js`](03-frontend-js.md#f-08fe8835d5):3 | `./foe.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca) |
+| [`public/_v024/minigames/pass/expedition/js/board.js`](03-frontend-js.md#f-08fe8835d5):4 | `./fx.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7) |
+| [`public/_v024/minigames/pass/expedition/js/board.js`](03-frontend-js.md#f-08fe8835d5):5 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/board.js`](03-frontend-js.md#f-08fe8835d5):6 | `./store.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) |
+| [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1):3 | `./art.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) |
+| [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1):4 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1):5 | `./words.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/words.js`](03-frontend-js.md#f-18ee88e9f8) |
+| [`public/_v024/minigames/pass/expedition/js/coach.js`](03-frontend-js.md#f-30b7069384):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/echo.js`](03-frontend-js.md#f-616aeb9abb):2 | `./art.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) |
+| [`public/_v024/minigames/pass/expedition/js/echo.js`](03-frontend-js.md#f-616aeb9abb):3 | `./fx.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7) |
+| [`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca):3 | `./art.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) |
+| [`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca):4 | `./echo.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/echo.js`](03-frontend-js.md#f-616aeb9abb) |
+| [`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca):5 | `./fx.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7) |
+| [`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca):6 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca):7 | `./words.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/words.js`](03-frontend-js.md#f-18ee88e9f8) |
+| [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7):3 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7):4 | `./store.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) |
+| [`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9):3 | `./card.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1) |
+| [`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9):4 | `./fx.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7) |
+| [`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7):3 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7):4 | `./rules.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/rules.js`](03-frontend-js.md#f-c8b1615f5c) |
+| [`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7):5 | `./store.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) |
+| [`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7):6 | `./views.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4) |
+| [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc):3 | `../../avatar.js?v=20261229-85` | [`public/_v024/minigames/pass/avatar.js`](03-frontend-js.md#f-b0f5c85047) |
+| [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc):4 | `./art.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) |
+| [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc):5 | `./card.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1) |
+| [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc):6 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc):7 | `./views.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4) |
+| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c):3 | `./art.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) |
+| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c):4 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c):5 | `./store.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) |
+| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c):6 | `./roster.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/roster.js`](03-frontend-js.md#f-e6da5e4a56) |
+| [`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc):3 | `./art.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) |
+| [`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc):4 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc):5 | `./store.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) |
+| [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2):3 | `./card.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1) |
+| [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2):4 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2):5 | `./store.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) |
+| [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2):6 | `./views.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4) |
+| [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7):3 | `./art.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) |
+| [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7):4 | `./fx.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7) |
+| [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7):5 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7):6 | `./relic-icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/relic-icons.js`](03-frontend-js.md#f-bb61704912) |
+| [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7):7 | `./foe.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca) |
+| [`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1):3 | `./art.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) |
+| [`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1):4 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1):5 | `./map.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc) |
+| [`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1):6 | `./store.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) |
+| [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1):3 | `./card.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1) |
+| [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1):4 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1):5 | `./scenes.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/scenes.js`](03-frontend-js.md#f-26a0512c55) |
+| [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1):6 | `./store.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) |
+| [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1):7 | `./views.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4) |
+| [`public/_v024/minigames/pass/expedition/js/roster.js`](03-frontend-js.md#f-e6da5e4a56):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/roster.js`](03-frontend-js.md#f-e6da5e4a56):3 | `./store.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) |
+| [`public/_v024/minigames/pass/expedition/js/rules.js`](03-frontend-js.md#f-c8b1615f5c):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/rules.js`](03-frontend-js.md#f-c8b1615f5c):3 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):3 | `../../tile-window.js?v=20261229-85` | [`public/_v024/minigames/pass/tile-window.js`](03-frontend-js.md#f-ec87152afd) |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):4 | `./art.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):5 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):6 | `./lobby.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c) |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):7 | `./roster.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/roster.js`](03-frontend-js.md#f-e6da5e4a56) |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):8 | `./store.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):9 | `./tip.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/tip.js`](03-frontend-js.md#f-70e8b73f99) |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1):10 | `./views.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4) |
+| [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/tip.js`](03-frontend-js.md#f-70e8b73f99):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4):3 | `./card.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1) |
+| [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4):4 | `./icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4):5 | `./relic-icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/relic-icons.js`](03-frontend-js.md#f-bb61704912) |
+| [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4):6 | `./store.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) |
+| [`public/_v024/minigames/pass/expedition/js/words.js`](03-frontend-js.md#f-18ee88e9f8):2 | `../../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
 | [`public/_v024/minigames/pass/foley.js`](03-frontend-js.md#f-dd3658b1c8):2 | `./foley-synth.js?v=20261229-85` | [`public/_v024/minigames/pass/foley-synth.js`](03-frontend-js.md#f-1dfce29d65) |
 | [`public/_v024/minigames/pass/guide.js`](03-frontend-js.md#f-13bbf6bcfa):2 | `./guide-content.js?v=20261229-85` | [`public/_v024/minigames/pass/guide-content.js`](03-frontend-js.md#f-68361be4dd) |
 | [`public/_v024/minigames/pass/home.js`](03-frontend-js.md#f-bb7b01695a):2 | `./home-play.js?v=20261229-85` | [`public/_v024/minigames/pass/home-play.js`](03-frontend-js.md#f-e0c1e64a67) |
@@ -2684,12 +3045,14 @@
 | `from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor` | `design/bust/make-bust.py` |
 | `from concurrent.futures import ThreadPoolExecutor` | `design/card3d-all/make-cutout.py` `design/card3d-all/make-figure.py` `design/card3d-all/make-hd.py` `design/card3d-all/make-stars.py` |
 | `from diffusers import GGUFQuantizationConfig, ZImagePipeline, ZImageTr` | `design/farm/draw-art.py` |
+| `from fontTools import subset` | `design/play/make-font.py` |
 | `from fontTools.pens.svgPathPen import SVGPathPen` | `design/icon/make-title.py` |
 | `from fontTools.pens.transformPen import TransformPen` | `design/icon/make-title.py` |
-| `from fontTools.ttLib import TTFont` | `design/icon/make-title.py` |
+| `from fontTools.ttLib import TTFont` | `design/icon/make-title.py` `design/play/make-font.py` |
+| `from fontTools.varLib import instancer` | `design/play/make-font.py` |
 | `from fontTools.varLib.instancer import instantiateVariableFont` | `design/icon/make-title.py` |
 | `from functools import cache` | `design/card3d-all/make-stars.py` |
-| `from pathlib import Path` | `design/bust/align.py` `design/bust/make-bust.py` `design/card3d-all/make-cards.py` `design/card3d-all/make-cutout.py` `design/card3d-all/make-depth.py` `design/card3d-all/make-figure.py` `design/card3d-all/make-hd.py` `design/card3d-all/make-people.py` `design/card3d-all/make-stars.py` `design/farm/cut-art.py` `design/farm/draw-art.py` `design/icon/make-face.py` `design/icon/make-title.py` `design/play/make-posters.py` |
+| `from pathlib import Path` | `design/bust/align.py` `design/bust/make-bust.py` `design/card3d-all/make-cards.py` `design/card3d-all/make-cutout.py` `design/card3d-all/make-depth.py` `design/card3d-all/make-figure.py` `design/card3d-all/make-hd.py` `design/card3d-all/make-people.py` `design/card3d-all/make-stars.py` `design/farm/cut-art.py` `design/farm/draw-art.py` `design/icon/make-face.py` `design/icon/make-title.py` `design/play/make-font.py` `design/play/make-posters.py` |
 | `from spandrel import ModelLoader` | `design/card3d-all/make-hd.py` |
 | `from torch.nn import functional as F` | `design/card3d-all/make-hd.py` |
 | `import argparse` | `design/bust/make-bust.py` `design/card3d-all/make-cards.py` |
@@ -2704,7 +3067,7 @@
 | `import numpy as np` | `design/bust/align.py` `design/card3d-all/make-cards.py` `design/card3d-all/make-cutout.py` `design/card3d-all/make-depth.py` `design/card3d-all/make-figure.py` `design/card3d-all/make-hd.py` `design/card3d-all/make-people.py` `design/card3d-all/make-stars.py` `design/farm/cut-art.py` `design/icon/make-face.py` |
 | `import onnxruntime as ort` | `design/card3d-all/make-cutout.py` `design/card3d-all/make-depth.py` `design/card3d-all/make-people.py` `design/farm/cut-art.py` `design/icon/make-face.py` |
 | `import os` | `design/bust/align.py` `design/card3d-all/make-cards.py` `design/card3d-all/make-figure.py` |
-| `import re` | `design/card3d-all/make-cards.py` |
+| `import re` | `design/card3d-all/make-cards.py` `design/play/make-font.py` |
 | `import shutil` | `design/card3d-all/make-cards.py` |
 | `import subprocess` | `design/card3d-all/make-cards.py` |
 | `import sys` | `design/card3d-all/make-cards.py` `design/card3d-all/make-cutout.py` `design/card3d-all/make-depth.py` `design/card3d-all/make-figure.py` `design/card3d-all/make-hd.py` `design/card3d-all/make-people.py` `design/card3d-all/make-stars.py` `design/farm/cut-art.py` `design/farm/draw-art.py` `design/icon/make-face.py` `design/icon/make-title.py` |
@@ -2776,16 +3139,57 @@
 | [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):12 | `<link href>` | `../theme.css?v=20261229-85` | [`public/_v024/minigames/pass/theme.css`](05-frontend-css.md#f-d9d5bc57e5) |
 | [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):13 | `<link href>` | `../play/shell.css?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513) |
 | [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):14 | `<link href>` | `../play/parts.css?v=20261229-85` | [`public/_v024/minigames/pass/play/parts.css`](05-frontend-css.md#f-9778f930b7) |
-| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):15 | `<link href>` | `../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
-| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):16 | `<link href>` | `../play/host.js?v=20261229-85` | [`public/_v024/minigames/pass/play/host.js`](03-frontend-js.md#f-d538705158) |
-| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):17 | `<link href>` | `../play/net.js?v=20261229-85` | [`public/_v024/minigames/pass/play/net.js`](03-frontend-js.md#f-b4d7c39c26) |
-| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):18 | `<link href>` | `../play/sheet.js?v=20261229-85` | [`public/_v024/minigames/pass/play/sheet.js`](03-frontend-js.md#f-f0ff7ba4a0) |
-| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):19 | `<link href>` | `../play/icons.js?v=20261229-85` | [`public/_v024/minigames/pass/play/icons.js`](03-frontend-js.md#f-aaf546d4c2) |
-| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):20 | `<link href>` | `../play/sound.js?v=20261229-85` | [`public/_v024/minigames/pass/play/sound.js`](03-frontend-js.md#f-a0cf01c595) |
-| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):21 | `<link href>` | `../foley-synth.js?v=20261229-85` | [`public/_v024/minigames/pass/foley-synth.js`](03-frontend-js.md#f-1dfce29d65) |
-| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):25 | `<a href>` | `../` | **仓库内不存在** |
-| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):27 | `<img src>` | `../face.webp?v=20261229-85` | [`public/_v024/minigames/pass/face.webp`](12-assets-list.md#f-935997d85e) |
-| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):43 | `<script src>` | `../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):15 | `<link href>` | `css/frame.css?v=20261229-85` | [`public/_v024/minigames/pass/expedition/css/frame.css`](05-frontend-css.md#f-a513db9ffa) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):16 | `<link href>` | `css/card.css?v=20261229-85` | [`public/_v024/minigames/pass/expedition/css/card.css`](05-frontend-css.md#f-7e9453b4ae) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):17 | `<link href>` | `css/lobby.css?v=20261229-85` | [`public/_v024/minigames/pass/expedition/css/lobby.css`](05-frontend-css.md#f-bece14dc21) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):18 | `<link href>` | `css/squad.css?v=20261229-85` | [`public/_v024/minigames/pass/expedition/css/squad.css`](05-frontend-css.md#f-375f492232) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):19 | `<link href>` | `css/map.css?v=20261229-85` | [`public/_v024/minigames/pass/expedition/css/map.css`](05-frontend-css.md#f-037b72ff20) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):20 | `<link href>` | `css/battle.css?v=20261229-85` | [`public/_v024/minigames/pass/expedition/css/battle.css`](05-frontend-css.md#f-afced17b5e) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):21 | `<link href>` | `css/battle-fx.css?v=20261229-85` | [`public/_v024/minigames/pass/expedition/css/battle-fx.css`](05-frontend-css.md#f-303b6b645f) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):22 | `<link href>` | `css/rooms.css?v=20261229-85` | [`public/_v024/minigames/pass/expedition/css/rooms.css`](05-frontend-css.md#f-d9aa573b69) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):23 | `<link href>` | `css/library.css?v=20261229-85` | [`public/_v024/minigames/pass/expedition/css/library.css`](05-frontend-css.md#f-79f8dc3251) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):24 | `<link href>` | `../fonts/expedition-sc.woff2?v=20261229-85` | [`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](04-frontend-html.md#f-67bffa9f37) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):25 | `<link href>` | `../media/play/expedition.webp?v=20261229-85` | [`public/_v024/minigames/pass/media/play/expedition.webp`](12-assets-list.md#f-91ce9c0816) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):26 | `<link href>` | `../play/shell.js?v=20261229-85` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):27 | `<link href>` | `../play/host.js?v=20261229-85` | [`public/_v024/minigames/pass/play/host.js`](03-frontend-js.md#f-d538705158) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):28 | `<link href>` | `../play/net.js?v=20261229-85` | [`public/_v024/minigames/pass/play/net.js`](03-frontend-js.md#f-b4d7c39c26) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):29 | `<link href>` | `../play/sheet.js?v=20261229-85` | [`public/_v024/minigames/pass/play/sheet.js`](03-frontend-js.md#f-f0ff7ba4a0) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):30 | `<link href>` | `../play/icons.js?v=20261229-85` | [`public/_v024/minigames/pass/play/icons.js`](03-frontend-js.md#f-aaf546d4c2) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):31 | `<link href>` | `../play/sound.js?v=20261229-85` | [`public/_v024/minigames/pass/play/sound.js`](03-frontend-js.md#f-a0cf01c595) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):32 | `<link href>` | `../foley-synth.js?v=20261229-85` | [`public/_v024/minigames/pass/foley-synth.js`](03-frontend-js.md#f-1dfce29d65) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):33 | `<link href>` | `../avatar.js?v=20261229-85` | [`public/_v024/minigames/pass/avatar.js`](03-frontend-js.md#f-b0f5c85047) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):34 | `<link href>` | `../tile-window.js?v=20261229-85` | [`public/_v024/minigames/pass/tile-window.js`](03-frontend-js.md#f-ec87152afd) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):35 | `<link href>` | `js/app.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):36 | `<link href>` | `js/art.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):37 | `<link href>` | `js/battle.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):38 | `<link href>` | `js/board.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/board.js`](03-frontend-js.md#f-08fe8835d5) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):39 | `<link href>` | `js/card.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):40 | `<link href>` | `js/coach.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/coach.js`](03-frontend-js.md#f-30b7069384) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):41 | `<link href>` | `js/echo.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/echo.js`](03-frontend-js.md#f-616aeb9abb) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):42 | `<link href>` | `js/foe.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):43 | `<link href>` | `js/fx.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):44 | `<link href>` | `js/hand.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):45 | `<link href>` | `js/hud.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):46 | `<link href>` | `js/icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):47 | `<link href>` | `js/library.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):48 | `<link href>` | `js/lobby.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):49 | `<link href>` | `js/map.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):50 | `<link href>` | `js/offer.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):51 | `<link href>` | `js/player.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):52 | `<link href>` | `js/relic-icons.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/relic-icons.js`](03-frontend-js.md#f-bb61704912) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):53 | `<link href>` | `js/result.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):54 | `<link href>` | `js/rooms.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):55 | `<link href>` | `js/roster.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/roster.js`](03-frontend-js.md#f-e6da5e4a56) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):56 | `<link href>` | `js/rules.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/rules.js`](03-frontend-js.md#f-c8b1615f5c) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):57 | `<link href>` | `js/scenes.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/scenes.js`](03-frontend-js.md#f-26a0512c55) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):58 | `<link href>` | `js/squad.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):59 | `<link href>` | `js/store.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):60 | `<link href>` | `js/tip.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/tip.js`](03-frontend-js.md#f-70e8b73f99) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):61 | `<link href>` | `js/views.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):62 | `<link href>` | `js/words.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/words.js`](03-frontend-js.md#f-18ee88e9f8) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):66 | `<a href>` | `../` | **仓库内不存在** |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):68 | `<img src>` | `../face.webp?v=20261229-85` | [`public/_v024/minigames/pass/face.webp`](12-assets-list.md#f-935997d85e) |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f):97 | `<script src>` | `js/app.js?v=20261229-85` | [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c) |
 | [`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149):9 | `<link href>` | `../favicon.png?v=20261229-85` | [`public/_v024/minigames/pass/favicon.png`](12-assets-list.md#f-632ac7ff71) |
 | [`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149):29 | `<link href>` | `../theme.css?v=20261229-85` | [`public/_v024/minigames/pass/theme.css`](05-frontend-css.md#f-d9d5bc57e5) |
 | [`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149):30 | `<link href>` | `css/frame.css?v=20261229-85` | [`public/_v024/minigames/pass/farm/css/frame.css`](05-frontend-css.md#f-8d7306e5d2) |
@@ -2889,6 +3293,8 @@
 | [`tools/make-thumbs.html`](10-deploy-meta.md#f-a48917567a):6 | `<base href>` | `/site/` | **仓库内不存在** |
 | [`tools/make-thumbs.html`](10-deploy-meta.md#f-a48917567a):8 | `<link href>` | `./theme.css` | [`public/_v024/minigames/pass/theme.css`](05-frontend-css.md#f-d9d5bc57e5) |
 | [`tools/shader-bench.html`](10-deploy-meta.md#f-d116798ec8):6 | `<base href>` | `/new/` | **仓库内不存在** |
+| [`public/_v024/minigames/pass/expedition/css/frame.css`](05-frontend-css.md#f-a513db9ffa):6 | `url() in src` | `../../fonts/expedition-sc.woff2?v=20261229-85` | [`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](04-frontend-html.md#f-67bffa9f37) |
+| [`public/_v024/minigames/pass/expedition/css/library.css`](05-frontend-css.md#f-79f8dc3251):27 | `url() in background` | `../../face.webp?v=20261229-85` | [`public/_v024/minigames/pass/face.webp`](12-assets-list.md#f-935997d85e) |
 | [`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a):2 | `url() in src` | `./fonts/yyz-serif.woff2?v=20261229-85` | [`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a) |
 | [`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a):3 | `url() in src` | `./fonts/print-latin.woff2?v=20261229-85` | [`public/_v024/minigames/pass/fonts/print-latin.woff2`](04-frontend-html.md#f-2b6f18994a) |
 | [`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a):4 | `url() in src` | `./fonts/print-sc.woff2?v=20261229-85` | [`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067) |
@@ -2996,7 +3402,7 @@
 | [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):13 | `../app/expedition/guide.js` | [`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144) |
 | [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):14 | `../app/db.js` | [`app/db.js`](02-backend.md#f-c18ecdc614) |
 | [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):15 | `../app/util.js` | [`app/util.js`](02-backend.md#f-232b5e880d) |
-| [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):211 | `../app/config.js` | [`app/config.js`](02-backend.md#f-ac5176d362) |
+| [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):232 | `../app/config.js` | [`app/config.js`](02-backend.md#f-ac5176d362) |
 | [`test/farm-engine.test.mjs`](10-deploy-meta.md#f-03ffc72a11):14 | `test.sqlite` | 运行时路径 / 仓库内不存在 |
 | [`test/farm-engine.test.mjs`](10-deploy-meta.md#f-03ffc72a11):16 | `../app/farm.js` | [`app/farm.js`](02-backend.md#f-91f4013c4d) |
 | [`test/farm-engine.test.mjs`](10-deploy-meta.md#f-03ffc72a11):17 | `../app/db.js` | [`app/db.js`](02-backend.md#f-c18ecdc614) |
@@ -3030,7 +3436,7 @@
 | [`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89):101 | `play/shell.js` | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) |
 | [`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89):101 | `play/shell.css` | [`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513) |
 | [`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89):101 | `duel/js/app.js` | 运行时路径 / 仓库内不存在 |
-| [`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89):101 | `expedition/css/map.css` | 运行时路径 / 仓库内不存在 |
+| [`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89):101 | `expedition/css/map.css` | [`public/_v024/minigames/pass/expedition/css/map.css`](05-frontend-css.md#f-037b72ff20) |
 | [`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89):104 | `other/app.js` | 运行时路径 / 仓库内不存在 |
 | [`test/recycle.test.mjs`](10-deploy-meta.md#f-b949e3efa4):11 | `test.sqlite` | 运行时路径 / 仓库内不存在 |
 | [`test/recycle.test.mjs`](10-deploy-meta.md#f-b949e3efa4):14 | `../app/auth.js` | [`app/auth.js`](02-backend.md#f-e8a50a699f) |
@@ -3057,6 +3463,7 @@
 | [`tools/shader-bench.mjs`](10-deploy-meta.md#f-98f9a24828):44 | `.js` | 运行时路径 / 仓库内不存在 |
 | [`tools/sync-farm.mjs`](10-deploy-meta.md#f-d3c24d9802):25 | `farm-catalog.json` | 运行时路径 / 仓库内不存在 |
 | [`tools/sync-farm.mjs`](10-deploy-meta.md#f-d3c24d9802):31 | `data.js` | 运行时路径 / 仓库内不存在 |
+| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c):16 | `../media/play/expedition.webp?v=20261229-85`（html-in-js:src） | 运行时路径 / 仓库内不存在 |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):622 | `../`（html-in-js:href） | 运行时路径 / 仓库内不存在 |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):728 | `../`（html-in-js:href） | 运行时路径 / 仓库内不存在 |
 | [`public/_v024/minigames/pass/intro.js`](03-frontend-js.md#f-6cf7f00658):19 | `#inBig`（html-in-js:href） | 运行时路径 / 仓库内不存在 |
@@ -3098,6 +3505,7 @@
 | [`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401):600 | `url("${ctx.canvas.toDataURL('image/png')}")` | — |
 | [`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72):54 | `./media/cards/${card.id}.jpg` | 407 |
 | [`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72):202 | `./media/cards/${card.id}.jpg` | 407 |
+| [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff):16 | `${MEDIA}/card-art/${split(key).id}_1.webp${STAMP}` | — |
 | [`public/_v024/minigames/pass/farm/js/art-assets.js`](03-frontend-js.md#f-940375dd4f):11 | `../assets/${path}.webp${SELF.search}` | — |
 | [`public/_v024/minigames/pass/farm/js/art-assets.js`](03-frontend-js.md#f-940375dd4f):20 | `art/${file}` | — |
 | [`public/_v024/minigames/pass/farm/js/art-assets.js`](03-frontend-js.md#f-940375dd4f):42 | `ingredients/${id}` | — |
@@ -3117,7 +3525,7 @@
 | [`test/dev.test.mjs`](10-deploy-meta.md#f-74e3acff70):68 | `${HOME}farm/assets/customers/yifeng.webp` | 0 |
 | [`test/dev.test.mjs`](10-deploy-meta.md#f-74e3acff70):83 | `${HOME}api/catalog` | — |
 | [`test/dev.test.mjs`](10-deploy-meta.md#f-74e3acff70):86 | `${HOME}api/${name}` | — |
-| [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):206 | `/api/expedition/${name}` | — |
+| [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1):227 | `/api/expedition/${name}` | — |
 | [`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89):96 | `/_v024/minigames/pass/${file}` | — |
 | [`tools/browser.mjs`](10-deploy-meta.md#f-82ba74ceb9):40 | `http://127.0.0.1:${port}/json/list` | — |
 | [`tools/make-thumbs.mjs`](10-deploy-meta.md#f-b48060cc43):22 | `${card.id}_${card.stage}.webp` | 0 |
@@ -3361,6 +3769,8 @@
 | [`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3):4 | [`design/icon/make-face.py`](06-design-code.md#f-cf0edae3f3) | 文件名 |
 | [`design/icon/make-title.py`](06-design-code.md#f-228b098c1a):1 | [`public/_v024/minigames/pass/intro-title.js`](03-frontend-js.md#f-918bd933d6) | 完整路径 |
 | [`design/icon/make-title.py`](06-design-code.md#f-228b098c1a):17 | [`public/_v024/minigames/pass/intro-title.js`](03-frontend-js.md#f-918bd933d6) | 完整路径 |
+| [`design/play/make-font.py`](06-design-code.md#f-48e7ccd540):15 | [`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](04-frontend-html.md#f-67bffa9f37) | 完整路径 |
+| [`design/play/make-font.py`](06-design-code.md#f-48e7ccd540):28 | [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) | 完整路径 |
 | [`package.json`](10-deploy-meta.md#f-7030d0b2f7):10 | [`app/server.js`](02-backend.md#f-75230ab44c) | 完整路径 |
 | [`package.json`](10-deploy-meta.md#f-7030d0b2f7):11 | [`app/dev.js`](02-backend.md#f-533c6ec596) | 完整路径 |
 | [`package.json`](10-deploy-meta.md#f-7030d0b2f7):12 | [`app/admin.js`](02-backend.md#f-fefad14ecf) | 完整路径 |
@@ -3383,6 +3793,13 @@
 | [`public/_v024/minigames/pass/card-layers.js`](03-frontend-js.md#f-352a7c0ce1):30 | [`public/_v024/minigames/pass/card-words.js`](03-frontend-js.md#f-0b8303225a) | 文件名 |
 | [`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72):4 | [`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8) | 文件名 |
 | [`public/_v024/minigames/pass/draw-stage.js`](03-frontend-js.md#f-ee77c81558):19 | [`public/_v024/minigames/pass/reveal.js`](03-frontend-js.md#f-64eba894c7) | 文件名 |
+| [`public/_v024/minigames/pass/expedition/css/battle.css`](05-frontend-css.md#f-afced17b5e):1 | [`public/_v024/minigames/pass/expedition/css/battle-fx.css`](05-frontend-css.md#f-303b6b645f) | 文件名 |
+| [`public/_v024/minigames/pass/expedition/css/frame.css`](05-frontend-css.md#f-a513db9ffa):3 | [`design/play/make-font.py`](06-design-code.md#f-48e7ccd540) | 完整路径 |
+| [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1):1 | [`public/_v024/minigames/pass/expedition/css/card.css`](05-frontend-css.md#f-7e9453b4ae) | 文件名 |
+| [`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc):11 | [`public/_v024/minigames/pass/expedition/css/map.css`](05-frontend-css.md#f-037b72ff20) | 文件名 |
+| [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7):1 | [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e) | 文件名 |
+| [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7):12 | [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e) | 文件名 |
+| [`public/_v024/minigames/pass/expedition/js/scenes.js`](03-frontend-js.md#f-26a0512c55):1 | [`public/_v024/minigames/pass/expedition/css/rooms.css`](05-frontend-css.md#f-d9aa573b69) | 文件名 |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):4 | [`public/_v024/minigames/pass/play-frame.js`](03-frontend-js.md#f-cb834bdf79) | 文件名 |
 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd):493 | [`public/_v024/minigames/pass/farm/js/ui-live.js`](03-frontend-js.md#f-763b79dd68) | 文件名 |
 | [`public/_v024/minigames/pass/farm/js/ui-live.js`](03-frontend-js.md#f-763b79dd68):2 | [`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd) | 文件名 |
@@ -3393,7 +3810,9 @@
 | [`public/_v024/minigames/pass/fonts/OFL.txt`](04-frontend-html.md#f-15f4e6ff82):2 | [`public/_v024/minigames/pass/fonts/print-latin.woff2`](04-frontend-html.md#f-2b6f18994a) | 文件名 |
 | [`public/_v024/minigames/pass/fonts/OFL.txt`](04-frontend-html.md#f-15f4e6ff82):3 | [`public/_v024/minigames/pass/fonts/print-narrow.woff2`](04-frontend-html.md#f-4dd4c61e8b) | 文件名 |
 | [`public/_v024/minigames/pass/fonts/OFL.txt`](04-frontend-html.md#f-15f4e6ff82):4 | [`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067) | 文件名 |
-| [`public/_v024/minigames/pass/fonts/OFL.txt`](04-frontend-html.md#f-15f4e6ff82):5 | [`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a) | 文件名 |
+| [`public/_v024/minigames/pass/fonts/OFL.txt`](04-frontend-html.md#f-15f4e6ff82):5 | [`design/play/make-font.py`](06-design-code.md#f-48e7ccd540) | 完整路径 |
+| [`public/_v024/minigames/pass/fonts/OFL.txt`](04-frontend-html.md#f-15f4e6ff82):5 | [`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](04-frontend-html.md#f-67bffa9f37) | 文件名 |
+| [`public/_v024/minigames/pass/fonts/OFL.txt`](04-frontend-html.md#f-15f4e6ff82):6 | [`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a) | 文件名 |
 | [`public/_v024/minigames/pass/guide.js`](03-frontend-js.md#f-13bbf6bcfa):1 | [`public/_v024/minigames/pass/guide-content.js`](03-frontend-js.md#f-68361be4dd) | 文件名 |
 | [`public/_v024/minigames/pass/home-play.css`](05-frontend-css.md#f-ac2ecb6ca3):1 | [`public/_v024/minigames/pass/play-frame.js`](03-frontend-js.md#f-cb834bdf79) | 文件名 |
 | [`public/_v024/minigames/pass/home-play.css`](05-frontend-css.md#f-ac2ecb6ca3):103 | [`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276) | 文件名 |
@@ -3640,7 +4059,7 @@
 | `schemas.android.com` | [`android/res/drawable/icon_back.xml`](10-deploy-meta.md#f-18ee9117c0) | 1 | L3 | `http://schemas.android.com/apk/res/android` |
 | `schemas.android.com` | [`android/res/mipmap-anydpi-v26/icon.xml`](10-deploy-meta.md#f-26bffa6725) | 1 | L2 | `http://schemas.android.com/apk/res/android` |
 | `schemas.android.com` | [`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3) | 1 | L56 | `http://schemas.android.com/apk/res/android` |
-| `scripts.sil.org` | [`public/_v024/minigames/pass/fonts/OFL.txt`](04-frontend-html.md#f-15f4e6ff82) | 1 | L13 | `http://scripts.sil.org/OFL` |
+| `scripts.sil.org` | [`public/_v024/minigames/pass/fonts/OFL.txt`](04-frontend-html.md#f-15f4e6ff82) | 1 | L14 | `http://scripts.sil.org/OFL` |
 | `www.adobe.com` | [`public/_v024/minigames/pass/fonts/OFL.txt`](04-frontend-html.md#f-15f4e6ff82) | 1 | L4 | `http://www.adobe.com/` |
 | `www.patreon.com` | [`package-lock.json`](10-deploy-meta.md#f-fa288d1472) | 6 | L246 | `https://www.patreon.com/feross` |
 | `www.w3.org` | [`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3) | 1 | L50 | `http://www.w3.org/2000/svg` |

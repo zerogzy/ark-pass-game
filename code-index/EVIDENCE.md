@@ -2,10 +2,10 @@
 
 > 本文件由 `tools/verify.mjs` 自动生成，不是手写的结论。每一行数字都来自一次真实的程序比对，可以随时重跑复现。
 
-- 生成时间：2026-12-29T20:44:35.130Z
-- 对应提交：`bfefaf9f7a2adc1bafc02163f08eacad98390eea`（分支 zerogzy/mode-expedition）
-- 索引规模：文件 6682（图片 6389 + 非图片 293），文本 130641 行，索引单元 11054 个（其中需语义描述 4622 个）
-- 总结论：**校验 20/21 通过；变异自测 17/17 被检出**
+- 生成时间：2026-12-29T22:07:35.979Z
+- 对应提交：`58fe5f438667d215f004a52ed436eee2de0b02be`（分支 zerogzy/mode-expedition），加上 2 个文件的未提交改动
+- 索引规模：文件 6722（图片 6389 + 非图片 333），文本 135030 行，索引单元 12461 个（其中需语义描述 5155 个）
+- 总结论：**校验 18/21 通过；变异自测 17/17 被检出**
 
 ## 1. 「不漏」在这里的确切含义
 
@@ -18,7 +18,7 @@
 | 说明 | 每个应描述的单元、每个文件、每个素材目录都有说明，且说明对应的是当前这版源码；总览提到了每个模块 | I1、I2、K |
 | 文档 | 上述每个文件、每个单元都实际出现在 Markdown 索引中 | J |
 
-说明文字的来源：714 条是首次建索引时写的，由另一个代理对照源码复核过（其中改正 34 条）；4222 条是之后随代码改动更新的，由改代码的人对照源码填写，没有第二方复核。
+说明文字的来源：714 条是首次建索引时写的，由另一个代理对照源码复核过（其中改正 34 条）；4224 条是之后随代码改动更新的，由改代码的人对照源码填写，没有第二方复核。
 
 为避免「提取器自己检查自己」，校验刻意使用了与提取不同的手段：另一套解析器、不经解析的正则扫描、真实运行。
 
@@ -36,27 +36,27 @@
 
 | 编号 | 校验项 | 结果 | 实测数字 |
 |---|---|---|---|
-| A1 | 文件清点：git 看得见的文件 ⇄ 索引 | ✅ 通过 | git可见 6682，索引 6682，仅git 0，仅索引 0 |
-| A2 | 文件清点：磁盘遍历 ⇄ 索引 | ✅ 通过 | 磁盘 6682，索引 6682，仅磁盘 0，仅索引 0 |
-| A3 | 内容一致：索引与 HEAD 的差异 ⇄ git 报告的未提交改动 | ✅ 通过 | HEAD文件 6682，索引 6682，与HEAD一致 6682，未提交改动 0，commit bfefaf9f |
-| A4 | 内容一致：磁盘文件重新哈希 ⇄ 索引 | ✅ 通过 | 已哈希 6682，原始字节一致 6444，仅换行符不同 238，不一致 0 |
-| B | 行覆盖：每个文本文件的每个非空行都落在某个索引单元内 | ✅ 通过 | 文本文件 291，总行数 130641，非空行 127524，未覆盖 0 |
-| C1 | JS 函数/类/顶层语句：第二解析器(meriyah)清点 ⇄ 索引 | ✅ 通过 | JS文件(含内联脚本所在HTML) 189，函数 3721，类 5，顶层语句 2637 |
-| C2 | JS 声明：正则逐行扫描 ⇄ 索引 | ✅ 通过 | function声明 989，函数赋值 444，class 5，顶格变量 842，addEventListener 170，process.env 46 |
-| C3 | 后端路由：运行时路由表 ⇄ 索引 | ✅ 通过 | 运行时路由 58，其中 Fastify 自动补的 HEAD 6，索引路由 52 |
-| C4 | 后端导出：运行时模块导出名 ⇄ 索引 | ✅ 通过 | 模块 60，导出名 313 |
-| D1 | CSS 规则：第二解析器(css-tree)清点 ⇄ 索引 | ✅ 通过 | 样式表 25，规则 2508，at规则 126 |
-| D2 | CSS 规则：数花括号 ⇄ 索引 | ✅ 通过 | 花括号 2634 |
-| E1 | HTML id/class/data-*：第二解析器(htmlparser2)清点 ⇄ 索引 | ✅ 通过 | HTML文件 15，元素 1045，id 185，class 528，data-* 85 |
-| E2 | HTML id：正则扫描 ⇄ 索引 | ✅ 通过 | id 185 |
+| A1 | 文件清点：git 看得见的文件 ⇄ 索引 | ✅ 通过 | git可见 6722，索引 6722，仅git 0，仅索引 0 |
+| A2 | 文件清点：磁盘遍历 ⇄ 索引 | ✅ 通过 | 磁盘 6722，索引 6722，仅磁盘 0，仅索引 0 |
+| A3 | 内容一致：索引与 HEAD 的差异 ⇄ git 报告的未提交改动 | ✅ 通过 | HEAD文件 6722，索引 6722，与HEAD一致 6720，未提交改动 2，commit 58fe5f43 |
+| A4 | 内容一致：磁盘文件重新哈希 ⇄ 索引 | ✅ 通过 | 已哈希 6722，原始字节一致 6485，仅换行符不同 237，不一致 0 |
+| B | 行覆盖：每个文本文件的每个非空行都落在某个索引单元内 | ✅ 通过 | 文本文件 331，总行数 135030，非空行 131543，未覆盖 0 |
+| C1 | JS 函数/类/顶层语句：第二解析器(meriyah)清点 ⇄ 索引 | ✅ 通过 | JS文件(含内联脚本所在HTML) 218，函数 4226，类 5，顶层语句 3041 |
+| C2 | JS 声明：正则逐行扫描 ⇄ 索引 | ✅ 通过 | function声明 1132，函数赋值 534，class 5，顶格变量 997，addEventListener 189，process.env 46 |
+| C3 | 后端路由：运行时路由表 ⇄ 索引 | ✅ 通过 | 运行时路由 59，其中 Fastify 自动补的 HEAD 6，索引路由 53 |
+| C4 | 后端导出：运行时模块导出名 ⇄ 索引 | ✅ 通过 | 模块 61，导出名 317 |
+| D1 | CSS 规则：第二解析器(css-tree)清点 ⇄ 索引 | ✅ 通过 | 样式表 34，规则 3050，at规则 143 |
+| D2 | CSS 规则：数花括号 ⇄ 索引 | ✅ 通过 | 花括号 3193 |
+| E1 | HTML id/class/data-*：第二解析器(htmlparser2)清点 ⇄ 索引 | ✅ 通过 | HTML文件 15，元素 1105，id 191，class 540，data-* 88 |
+| E2 | HTML id：正则扫描 ⇄ 索引 | ✅ 通过 | id 191 |
 | F1 | SQLite schema：真实执行后查询系统表 ⇄ 索引 | ✅ 通过 | 表 27，列 168，索引 14 |
 | F2 | SQL 语句：正则清点 ⇄ 索引 | ✅ 通过 | CREATE TABLE 36，CREATE INDEX 14，语句 68 |
 | H1 | 图片素材：磁盘图片 ⇄ 索引条目 ⇄ 分组合计 | ✅ 通过 | 磁盘图片 6389，索引图片 6389，分组 21，分组合计 6389 |
 | H2 | 卡面资源映射：data/card-assets.json ⇄ 磁盘（双向） | ✅ 通过 | 映射条目 1062，引用的卡面 1062，卡面文件 1062，引用的立绘 1062，立绘文件 1062 |
-| I1 | 说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明 | ✅ 通过 | 应描述单元 4622，建索引时经第二方复核 677，随改动更新 3945，文件小结 293，素材目录 21 |
-| I2 | 说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码 | ✅ 通过 | 对得上 4936，待核对 0 |
-| K | 总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到 | ❌ 46 个问题 | 应提到 168 |
-| J | 文档完整：每个文件、每个单元都出现在 Markdown 索引里 | ✅ 通过 | 文档 15，应有锚点 17757，实有锚点 17757，文件 6682，单元 11054 |
+| I1 | 说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明 | ❌ 571 个问题 | 应描述单元 5155，建索引时经第二方复核 677，随改动更新 3947，文件小结 333，素材目录 21 |
+| I2 | 说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码 | ❌ 20 个问题 | 对得上 4918，待核对 20 |
+| K | 总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到 | ❌ 78 个问题 | 应提到 206 |
+| J | 文档完整：每个文件、每个单元都出现在 Markdown 索引里 | ✅ 通过 | 文档 15，应有锚点 19204，实有锚点 19204，文件 6722，单元 12461 |
 
 ### 各项的做法
 
@@ -78,8 +78,49 @@
 - **H1 图片素材：磁盘图片 ⇄ 索引条目 ⇄ 分组合计**：磁盘上按扩展名数出的图片文件，与索引中 type=image 的条目、各目录分组的 count 之和三方比对；并检查每张图都读到了宽高。
 - **H2 卡面资源映射：data/card-assets.json ⇄ 磁盘（双向）**：独立读取 data/card-assets.json，逐条检查 face/art 指向的文件是否存在；再反向检查 card-faces、card-art 目录里的每个文件是否都被该映射引用。
 - **I1 说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明**：读取合并后的 data/semantic.json，逐个核对 describe=true 的单元、全部非图片文件、全部素材分组。
+  - ❌ 缺少描述：app/expedition/codex.js#const:KINDS@9
+  - ❌ 缺少描述：app/expedition/codex.js#fn:mergeSeen@12
+  - ❌ 缺少描述：app/expedition/codex.js#fn:noteSeen@17
+  - ❌ 缺少描述：app/expedition/codex.js#fn:faceOf@28
+  - ❌ 缺少描述：app/expedition/codex.js#fn:enemyBrief@33
+  - ❌ 缺少描述：app/expedition/codex.js#fn:codexView@39
+  - ❌ 缺少描述：app/expedition/codex.js#fn:fill@41
+  - ❌ 缺少描述：app/expedition/store.js#fn:getCodex@227
+  - ❌ 缺少描述：app/expedition/store.js#cb:withTransaction(fn) callback@228
+  - ❌ 缺少描述：design/play/make-font.py#stmt:"""裁出残响远征标题用的字体：思源黑体（Noto Sans SC，OFL 许可）取 800 粗细，只留标题会用到的字。 牌名、际遇名、敌人@1
+  - ❌ 缺少描述：design/play/make-font.py#assign:ROOT@13
+  - ❌ 缺少描述：design/play/make-font.py#assign:SOURCE@14
+  - ❌ 缺少描述：design/play/make-font.py#assign:TARGET@15
+  - ❌ 缺少描述：design/play/make-font.py#assign:CONTENT@16
+  - ❌ 缺少描述：design/play/make-font.py#assign:WEIGHT@17
+  - ❌ 缺少描述：design/play/make-font.py#assign:TITLES@18
+  - ❌ 缺少描述：design/play/make-font.py#fn:wanted@21
+  - ❌ 缺少描述：design/play/make-font.py#fn:main@32
+  - ❌ 缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:战斗里会动的东西：指向、受击、跳数字、横幅、碎片、引导。都只动位移、缩放、透明度。@1
+  - ❌ 缺少描述：public/_v024/minigames/pass/expedition/css/battle-fx.css#section:选中要打人的牌：能打的敌人脚下亮起一块，瞄准的那位再放大一点@15
 - **I2 说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码**：每条说明都存着写下或核对它时那段源码的指纹；这里从磁盘重新读源码算指纹逐条比对，源码变了而说明没有重新核对的都会报出来。同时检查说明里没有写死行号。
+  - ❌ app/expedition/index.js#fn:registerExpedition@18：源码已改，说明没有重新核对
+  - ❌ app/expedition/store.js#fn:getState@65：源码已改，说明没有重新核对
+  - ❌ app/expedition/store.js#cb:withTransaction(fn) callback@66：源码已改，说明没有重新核对
+  - ❌ app/expedition/store.js#fn:startRun@106：源码已改，说明没有重新核对
+  - ❌ app/expedition/store.js#cb:withTransaction(fn) callback@109：源码已改，说明没有重新核对
+  - ❌ app/expedition/store.js#fn:settleRun@137：源码已改，说明没有重新核对
+  - ❌ app/expedition/store.js#fn:act@176：源码已改，说明没有重新核对
+  - ❌ app/expedition/store.js#cb:withTransaction(fn) callback@180：源码已改，说明没有重新核对
+  - ❌ design/play/make-font.py#stmt:if __name__ == '__main__': main()@45：与 design/icon/make-title.py#stmt:if __name__ == '__main__': main()@44 内容相同，说明是照搬的
+  - ❌ public/_v024/minigames/pass/expedition/index.html#block:header.pl-top@65：源码已改，说明没有重新核对
+  - ❌ public/_v024/minigames/pass/expedition/js/store.js#let:guide@13：与 public/_v024/minigames/pass/app.js#let:guide@154 内容相同，说明是照搬的
+  - ❌ public/_v024/minigames/pass/fonts/OFL.txt#file:(整个文件)@1：源码已改，说明没有重新核对
+  - ❌ public/_v024/minigames/pass/play/shell.js#fn:isStill@14：源码已改，说明没有重新核对
+  - ❌ test/expedition-api.test.mjs#stmt:test('路由都要登录，登录后能用')@224：源码已改，说明没有重新核对
+  - ❌ app/expedition/index.js：源码已改，说明没有重新核对
+  - ❌ app/expedition/store.js：源码已改，说明没有重新核对
+  - ❌ public/_v024/minigames/pass/expedition/index.html：源码已改，说明没有重新核对
+  - ❌ public/_v024/minigames/pass/fonts/OFL.txt：源码已改，说明没有重新核对
+  - ❌ test/expedition-api.test.mjs：源码已改，说明没有重新核对
+  - ❌ public/_v024/minigames/pass/media/play/#assets：源码已改，说明没有重新核对
 - **K 总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到**：取 app/ 与前端目录下的每个 .js / .css / .html，按文件名在 data/overview.md 里查找。
+  - ❌ data/overview.md 没有提到 app/expedition/codex.js
   - ❌ data/overview.md 没有提到 app/expedition/content/balance.js
   - ❌ data/overview.md 没有提到 app/expedition/content/cards-back.js
   - ❌ data/overview.md 没有提到 app/expedition/content/cards-front.js
@@ -99,7 +140,6 @@
   - ❌ data/overview.md 没有提到 app/expedition/engine/intent.js
   - ❌ data/overview.md 没有提到 app/expedition/engine/loot.js
   - ❌ data/overview.md 没有提到 app/expedition/engine/map.js
-  - ❌ data/overview.md 没有提到 app/expedition/engine/preview.js
 - **J 文档完整：每个文件、每个单元都出现在 Markdown 索引里**：给每个文件/单元算出确定性的锚点（sha1 前 10 位），在 code-index/*.md 中查找 <a id="…">；要求每个锚点恰好出现一次，且没有来历不明的锚点。
 
 ## 3. 变异自测（阴性对照）

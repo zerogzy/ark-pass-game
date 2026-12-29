@@ -338,7 +338,7 @@ function createScene({ onDone, onLost }) {
       hand.destroy();
       stopPick();
       closeTip();
-      player.finish();
+      player.stop();
       root.hidden = true;
       root.replaceChildren();
     },

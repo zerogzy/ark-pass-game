@@ -18,6 +18,34 @@
 | [`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a) | 200 | 20 | 卡面上的字：`splitBar` 从成品卡面上拆出原字，`typeset` 用字体在 `FINE` 倍大的画布上重新排一遍（卡底的放大，卡顶和左侧的照原样），按 `GROUPS`… |
 | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) | 28 | 1 | 复制文字的公用函数 `copyText`，http 网页和安卓外壳里没有剪贴板接口时用老办法。`app.js`、`farm.js`、`share-card.js`、`showca… |
 | [`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558) | 57 | 6 | 抽卡页待机盒子的脚本（ES module），导出 `createDrawStage`，由 `app.js` 在 `boot()` 中用 `#drawBox` 创建。先垫一张 `b… |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c) | 183 | 52 |  |
+| [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) | 37 | 10 |  |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e) | 360 | 65 |  |
+| [`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5) | 91 | 24 |  |
+| [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) | 47 | 12 |  |
+| [`public/_v024/minigames/pass/expedition/js/coach.js`](#f-30b7069384) | 46 | 7 |  |
+| [`public/_v024/minigames/pass/expedition/js/echo.js`](#f-616aeb9abb) | 108 | 17 |  |
+| [`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca) | 163 | 39 |  |
+| [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) | 125 | 24 |  |
+| [`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9) | 269 | 35 |  |
+| [`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7) | 102 | 24 |  |
+| [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) | 58 | 3 |  |
+| [`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc) | 94 | 34 |  |
+| [`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c) | 120 | 31 |  |
+| [`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc) | 104 | 29 |  |
+| [`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2) | 69 | 23 |  |
+| [`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7) | 245 | 49 |  |
+| [`public/_v024/minigames/pass/expedition/js/relic-icons.js`](#f-bb61704912) | 44 | 2 |  |
+| [`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1) | 56 | 14 |  |
+| [`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1) | 174 | 50 |  |
+| [`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56) | 51 | 20 |  |
+| [`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c) | 21 | 5 |  |
+| [`public/_v024/minigames/pass/expedition/js/scenes.js`](#f-26a0512c55) | 31 | 8 |  |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1) | 210 | 64 |  |
+| [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) | 79 | 13 |  |
+| [`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99) | 35 | 7 |  |
+| [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) | 112 | 30 |  |
+| [`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8) | 61 | 16 |  |
 | [`public/_v024/minigames/pass/farm/js/app.js`](#f-265954f7fd) | 734 | 99 | 农庄页的主程序：登录与接口、换页、弹窗、按钮操作、好友串门、定时同步、全屏和返回键，以及嵌在主页里时的显示与收起。 |
 | [`public/_v024/minigames/pass/farm/js/art-assets.js`](#f-940375dd4f) | 63 | 13 | 食材、菜品、动物、鱼和田里的植株各用哪张图；没有图的半成品画成印着字的小包装。 |
 | [`public/_v024/minigames/pass/farm/js/art-icons.js`](#f-1b5b007c90) | 39 | 3 | 农庄各页用的线条图标，按名字取一段 SVG；导出 `YYZ_ART.icon`，图片另在 `art-assets.js`。 |
@@ -372,7 +400,7 @@
 > 头像组件：有上传就用图片，否则显示一个字，没有名字时显示徽记。导出 `avatarElement` 和 `avatarHtml`，被 `app.js`、`profile-edit.js`、`market.js`、`showcase.js` 使用。
 
 - 类型 js · 25 行 · 931 字节 · blob `6c22e27f86` · 解析：acorn (module) · 索引单元 4
-- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/market.js`](#f-010ff28e7d)、[`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)
+- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc)、[`public/_v024/minigames/pass/market.js`](#f-010ff28e7d)、[`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)
 
 **导出**：[`avatarElement`](#u-03d8ab0c66)、[`avatarHtml`](#u-a09ab1c6cc)
 
@@ -381,7 +409,7 @@
 | <a id="u-00c901fb9d"></a>L2 | const | `TOKEN` | 头像编号的合法格式，不符合就不拼图片地址。 |  |
 | <a id="u-1f9703d756"></a>L4–7 | 函数 | `glyphOf(label)` | 没有头像图片时显示的字：显示名去掉 `PASS-` 后的第一个字符，空的返回空串。 | ← [`avatarElement`](#u-03d8ab0c66) |
 | <a id="u-03d8ab0c66"></a>L9–23 | 函数 | `avatarElement({ label, avatar } = {}, glyph = glyphOf(label))` | 创建头像元素 `.avatar`：底下是一个字，没有字时加 `avatar-emblem` 类显示徽记；有合法编号时上面盖 `./api/avatar/<编号>` 的图片，图片加载失败会自己移除，露出下面的。`glyph` 可以指定显示的字。 | → [`glyphOf`](#u-1f9703d756)<br>← [`renderHeader`](#u-9640ba2535) [`avatarHtml`](#u-a09ab1c6cc) [`showFace`](#u-cc8ebc5e38) |
-| <a id="u-a09ab1c6cc"></a>L25 | 函数 | `avatarHtml(owner, glyph)` | `avatarElement` 的 HTML 字符串版，供拼接模板的地方使用；文字已由 DOM 转义。 | → [`avatarElement`](#u-03d8ab0c66)<br>← [`list`](#u-a07f05bc5e) [`load`](#u-3649b6879f) |
+| <a id="u-a09ab1c6cc"></a>L25 | 函数 | `avatarHtml(owner, glyph)` | `avatarElement` 的 HTML 字符串版，供拼接模板的地方使用；文字已由 DOM 转义。 | → [`avatarElement`](#u-03d8ab0c66)<br>← [`rankRow`](#u-6aa9c26d34) [`list`](#u-a07f05bc5e) [`load`](#u-3649b6879f) |
 
 ### `public/_v024/minigames/pass/box-art.js` <a id="f-d0ed9ca401"></a>
 
@@ -732,6 +760,1198 @@
 | <a id="u-643af47e0f"></a>L13–17 | 函数 | ↳ `drop()` | 放弃 3D、退回平面盒面：标记 `failed`（之后不再尝试 3D），清掉 `viewer`，去掉宿主的 `live` 类。画面丢失时由 `createShowcase` 回调，`show` 出错时也会调用。 | ← [`show`](#u-465d7e105a) |
 | <a id="u-465d7e105a"></a>L20–48 | 函数 | ↳ `async show(pool)` | 切到 `pool` 这一期的盒子；与当前同一期时只恢复播放。写入光晕颜色 `--coat` 和 `aria-label`，等 `artFonts()` 后把平面盒面写进 `--pack`，再加载 `unbox.js`，用 `createShowcase` 建舞台（只建一次）、加 `live` 类并 `setPool(pool)`；期间已离开抽卡页则马上暂停，出错就释放舞台并 `drop()`。由 `renderDrawShowcase` 调用。 | → [`coatOf`](#u-6f701bb39d) [`artFonts`](#u-d4d7c46dab) [`packUrl`](#u-207d354a20) [`drop`](#u-643af47e0f) |
 | <a id="u-df9a6310c2"></a>L51–54 | 函数 | ↳ `hide()` | 标记盒子不可见并暂停 3D 绘制，不占显卡。`setView` 离开抽卡页时和 `performDraw` 播放开盒动画前调用，下次 `show` 时恢复。 |  |
+
+### `public/_v024/minigames/pass/expedition/js/app.js` <a id="f-4bfb0ae68c"></a>
+
+> （小结待补）
+
+- 类型 js · 183 行 · 5,894 字节 · blob `fcfc64c56c` · 解析：acorn (module) · 索引单元 52
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)
+- 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7)、[`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56)、[`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-f006e2dcf5"></a>L2 | `../../play/shell.js?v=20261229-85` | `createTabs, icon as shellIcon, onHide, onShow, pushBack, run as guard, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-0e32e2e739"></a>L3 | `./battle.js?v=20261229-85` | `closeBattle, openBattle, settleBattle` | [`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e) |
+| <a id="u-de9dc1ecfa"></a>L4 | `./fx.js?v=20261229-85` | `banner, useLayer` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
+| <a id="u-2d2cef3e11"></a>L5 | `./art.js?v=20261229-85` | `bust, BOSSES` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-19d5384277"></a>L6 | `./hud.js?v=20261229-85` | `paintHud, setAbandon` | [`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7) |
+| <a id="u-c46150328d"></a>L7 | `./library.js?v=20261229-85` | `showCodex, showRank` | [`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc) |
+| <a id="u-bb0c17f0cd"></a>L8 | `./lobby.js?v=20261229-85` | `showLobby` | [`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c) |
+| <a id="u-85183c0adc"></a>L9 | `./map.js?v=20261229-85` | `ACT_NAMES, showMap` | [`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc) |
+| <a id="u-85858ba390"></a>L10 | `./offer.js?v=20261229-85` | `showReward` | [`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2) |
+| <a id="u-15b7987927"></a>L11 | `./result.js?v=20261229-85` | `showResult` | [`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1) |
+| <a id="u-085de69e4d"></a>L12 | `./rooms.js?v=20261229-85` | `showRoom` | [`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1) |
+| <a id="u-f40167141e"></a>L13 | `./roster.js?v=20261229-85` | `getRoster` | [`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56) |
+| <a id="u-cf47b55461"></a>L14 | `./rules.js?v=20261229-85` | `showRules` | [`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c) |
+| <a id="u-da09b748fe"></a>L15 | `./squad.js?v=20261229-85` | `showSquad` | [`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1) |
+| <a id="u-32a68946aa"></a>L16 | `./store.js?v=20261229-85` | `act, game, isStale, loadState, report` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-5bd8d0bbd9"></a>L18 | const | `{ body }` | （待补） |  |
+| <a id="u-f3b28bab61"></a>L19 | const | `foot` | （待补） |  |
+| <a id="u-134ae6f9f2"></a>L20 | const | `layer` | （待补） |  |
+| <a id="u-7204a8f044"></a>L21 | let | `tab` | （待补） |  |
+| <a id="u-a67222b560"></a>L23 | let | `place` | （待补） |  |
+| <a id="u-3a12a2ecdd"></a>L24 | let | `release` | （待补） |  |
+| <a id="u-6fac6bfabb"></a>L25 | let | `ready` | （待补） |  |
+| <a id="u-069c42082a"></a>L27 | const | `setTab` | （待补） | → [`createTabs`](#u-ca95e995af) |
+| <a id="u-eb2bb3c617"></a>L28 | 语句 | `document.querySelector('#rules').innerHTML =` | （待补） |  |
+| <a id="u-ef1f24ea62"></a>L29 | 语句 | `document.querySelector('#rules').addEventListener('click')` | （待补） |  |
+| <a id="u-0d3ac1132f"></a>L32–45 | 函数 | `enter(next, onBack)` | （待补） | → [`closeBattle`](#u-6223d8cb83)<br>← [`openTab`](#u-5d0e7406a2) [`go`](#u-accf76600f) |
+| <a id="u-5d0e7406a2"></a>L47–55 | 函数 | `openTab(name)` | （待补） | → [`enter`](#u-0d3ac1132f) [`showCodex`](#u-450e731552) [`showRank`](#u-7b9d34c8db) [`showLobby`](#u-e985113852)<br>← [`openLobby`](#u-e657859d2e) |
+| <a id="u-e657859d2e"></a>L57–61 | 函数 | `openLobby()` | （待补） | → [`openTab`](#u-5d0e7406a2) [`getRoster`](#u-f32adf3dc5)<br>← [`showRun`](#u-2e5f3930d1) [`afterResult`](#u-1bff09dcd7) |
+| <a id="u-94a3b80434"></a>L60 | 回调 | ↳ `getRoster({ fresh: true }).catch(fn) callback()` | （内联小回调） |  |
+| <a id="u-accf76600f"></a>L63–71 | 函数 | `go(where)` | （待补） | → [`enter`](#u-0d3ac1132f) [`showRun`](#u-2e5f3930d1) [`showSquad`](#u-247d9bce0a)<br>← [`again`](#u-cfdd0e5447) |
+| <a id="u-85f27eebbb"></a>L69 | 回调 | ↳ `showSquad(fn) callback()` | （内联小回调） |  |
+| <a id="u-37148ed334"></a>L69 | 回调 | ↳ `showSquad(() => go('run')).catch(fn) callback(error)` | （内联小回调） |  |
+| <a id="u-e547781daa"></a>L73 | 注释 | `---------- 局内 ----------` |  |  |
+| <a id="u-2e5f3930d1"></a>L76–105 | 函数 | `showRun(events = [])` | （待补） | → [`openLobby`](#u-e657859d2e) [`closeBattle`](#u-6223d8cb83) [`useLayer`](#u-16c800041c) [`showResult`](#u-e8c4a9aedc) [`paintHud`](#u-59d785b11a) [`showMap`](#u-77a6c7bf31) …+5<br>← [`go`](#u-accf76600f) [`onDone`](#u-76cd7aff6b) [`onLost`](#u-736f395118) [`arrive`](#u-76989b1969) [`step`](#u-a5e0a53b95) [`onShow(fn)`](#u-8799ce7a26) |
+| <a id="u-76cd7aff6b"></a>L98 | 函数 | ↳ `onDone({ events: list })` | （待补） | → [`showRun`](#u-2e5f3930d1) |
+| <a id="u-736f395118"></a>L98 | 函数 | ↳ `onLost()` | （待补） | → [`showRun`](#u-2e5f3930d1) |
+| <a id="u-2f42f58d85"></a>L100 | 回调 | ↳ `events.find(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-76989b1969"></a>L108–116 | 函数 | `arrive(reply, error)` | （待补） | → [`report`](#u-6fd13b35f2) [`isStale`](#u-8587bb5b4f) [`showRun`](#u-2e5f3930d1) |
+| <a id="u-a5e0a53b95"></a>L119–139 | 函数 | `async step(action, sfx)` | （待补） | → [`run`](#u-2bce4433bc) [`act`](#u-7815e58460) [`isStale`](#u-8587bb5b4f) [`showRun`](#u-2e5f3930d1) [`report`](#u-6fd13b35f2) [`paintHud`](#u-59d785b11a) …+1<br>← [`setAbandon(fn)`](#u-355cb2481c) |
+| <a id="u-df4f580d55"></a>L121–130 | 回调 | ↳ `async guard(null) callback()` | （待补） |  |
+| <a id="u-1bff09dcd7"></a>L142–146 | 函数 | `async afterResult()` | （待补） | → [`loadState`](#u-8aee2cef0f) [`openLobby`](#u-e657859d2e)<br>← [`again`](#u-cfdd0e5447) |
+| <a id="u-2b604029e2"></a>L144 | 回调 | ↳ `loadState().catch(fn) callback()` | （内联小回调） |  |
+| <a id="u-cfdd0e5447"></a>L147–150 | 函数 | `async again()` | （待补） | → [`afterResult`](#u-1bff09dcd7) [`go`](#u-accf76600f) |
+| <a id="u-355cb2481c"></a>L152 | 语句 | `setAbandon(fn)` | （待补） | → [`setAbandon`](#u-d02a3625c2) [`step`](#u-a5e0a53b95) |
+| <a id="u-08f7f401c8"></a>L152 | 回调 | ↳ `setAbandon(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1d412f7717"></a>L154 | 注释 | `---------- 进来和回来 ----------` |  |  |
+| <a id="u-8799ce7a26"></a>L156–175 | 语句 | `onShow(fn)` | （待补） | → [`loadState`](#u-8aee2cef0f) [`failed`](#u-5275c2e18d) [`showLobby`](#u-e985113852) [`showRun`](#u-2e5f3930d1) [`getRoster`](#u-f32adf3dc5) |
+| <a id="u-ecce2f6418"></a>L156–175 | 回调 | ↳ `async onShow(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-806cbe1811"></a>L172 | 回调 | 　↳ `getRoster({ fresh: true }).catch(fn) callback()` | （内联小回调） |  |
+| <a id="u-a3caab9789"></a>L176 | 语句 | `onHide(settleBattle)` | （待补） |  |
+| <a id="u-5275c2e18d"></a>L178–183 | 函数 | `failed(error)` | （待补） | ← [`onShow(fn)`](#u-8799ce7a26) |
+| <a id="u-6c58a42dab"></a>L182 | 函数 | ↳ `stage.querySelector('.btn').onclick()` | （待补） |  |
+
+### `public/_v024/minigames/pass/expedition/js/art.js` <a id="f-5b24bbd4ff"></a>
+
+> （小结待补）
+
+- 类型 js · 37 行 · 1,265 字节 · blob `5e64a0d738` · 解析：acorn (module) · 索引单元 10
+- 被引用：[`design/play/make-font.py`](06-design-code.md#f-48e7ccd540)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/echo.js`](#f-616aeb9abb)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)、[`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)
+
+**导出**：[`bust`](#u-a21c4d5bc5)、[`figure`](#u-3fe0bf7736)、[`BOSSES`](#u-c22987c47e)、[`loadImage`](#u-5986ccb52c)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-c98fba9faf"></a>L2 | const | `MEDIA` | （待补） |  |
+| <a id="u-1810eab251"></a>L3 | const | `STAMP` | （待补） |  |
+| <a id="u-61057162e8"></a>L5–8 | 函数 | `split(key)` | （待补） | ← [`bust`](#u-a21c4d5bc5) [`figure`](#u-3fe0bf7736) |
+| <a id="u-a21c4d5bc5"></a>L11–13 | 函数 | `bust(key, stage = split(key).stage)` | （待补） | → [`split`](#u-61057162e8)<br>← [`showRun`](#u-2e5f3930d1) [`frame`](#u-6688ab9dbc) [`cardFace`](#u-6fc5edcfbf) [`foe.phase`](#u-3732dadfc6) [`DRAW.enemies`](#u-f9293f1163) [`LOOK.enemies`](#u-5b45e03ea3) …+6 |
+| <a id="u-3fe0bf7736"></a>L16 | 函数 | `figure(key)` | （待补） | → [`split`](#u-61057162e8)<br>← [`set`](#u-08b744e10c) [`showMap`](#u-77a6c7bf31) [`slotHtml`](#u-a4fba6c6ea) |
+| <a id="u-c22987c47e"></a>L19–23 | const | `BOSSES` | （待补） |  |
+| <a id="u-2be36059f7"></a>L25 | const | `loading` | （待补） |  |
+| <a id="u-5986ccb52c"></a>L27–37 | 函数 | `loadImage(url)` | （待补） | ← [`set`](#u-08b744e10c) |
+| <a id="u-fe92bbc259"></a>L31–34 | 回调 | ↳ `image.decode().then(fn) callback #1()` | （待补） |  |
+| <a id="u-847c8ca06b"></a>L31 | 回调 | ↳ `image.decode().then(fn) callback #0()` | （内联小回调） |  |
+
+### `public/_v024/minigames/pass/expedition/js/battle.js` <a id="f-79cca4592e"></a>
+
+> （小结待补）
+
+- 类型 js · 360 行 · 13,651 字节 · blob `1301552e7d` · 解析：acorn (module) · 索引单元 65
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)
+- 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/coach.js`](#f-30b7069384)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-f120864ffd"></a>L2 | `../../play/shell.js?v=20261229-85` | `esc, pushBack, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-330d02474d"></a>L3 | `./art.js?v=20261229-85` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-1e067c6ea0"></a>L4 | `./board.js?v=20261229-85` | `createBoard` | [`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5) |
+| <a id="u-41b86f78a0"></a>L5 | `./card.js?v=20261229-85` | `cardElement` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
+| <a id="u-d443a3b342"></a>L6 | `./coach.js?v=20261229-85` | `coach` | [`public/_v024/minigames/pass/expedition/js/coach.js`](#f-30b7069384) |
+| <a id="u-69c1363384"></a>L7 | `./foe.js?v=20261229-85` | `barHtml, createFoe, foeLines, statusName` | [`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca) |
+| <a id="u-d2918dafb8"></a>L8 | `./fx.js?v=20261229-85` | `centerOf, fly, forgetSpots, spotOf, useLayer` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
+| <a id="u-6c403a59c2"></a>L9 | `./hand.js?v=20261229-85` | `createHand` | [`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9) |
+| <a id="u-a92dd75fab"></a>L10 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-8d216f9490"></a>L11 | `./player.js?v=20261229-85` | `createPlayer` | [`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7) |
+| <a id="u-582ccff477"></a>L12 | `./store.js?v=20261229-85` | `act, game, getGuide, isStale, report` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-bf43738638"></a>L13 | `./tip.js?v=20261229-85` | `closeTip, showTip` | [`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99) |
+| <a id="u-e282afbcfb"></a>L14 | `./views.js?v=20261229-85` | `showCards` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
+
+**导出**：[`closeBattle`](#u-6223d8cb83)、[`openBattle`](#u-274a50ee47)、[`settleBattle`](#u-ef544ef5fc)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-daff124677"></a>L16 | const | `root` | （待补） |  |
+| <a id="u-2fca2a78f1"></a>L17 | 函数 | `pileHtml(name, label)` | （待补） | → [`icon`](#u-3c1e19bf14)<br>← [`frame`](#u-6688ab9dbc) |
+| <a id="u-6688ab9dbc"></a>L19–32 | 函数 | `frame(squad)` | （待补） | → [`bust`](#u-a21c4d5bc5) [`barHtml`](#u-a8edc80343) [`pileHtml`](#u-2fca2a78f1)<br>← [`createScene`](#u-3ada13f0b4) |
+| <a id="u-4b8d4b6ff0"></a>L22–23 | 回调 | ↳ `squad.map(fn) callback(member)` | （内联小回调） |  |
+| <a id="u-31f61760ff"></a>L34 | let | `scene` | （待补） |  |
+| <a id="u-3ada13f0b4"></a>L37–346 | 函数 | `createScene({ onDone, onLost })` | （待补） | → [`frame`](#u-6688ab9dbc) [`useLayer`](#u-16c800041c) [`$`](#u-b1e0573845) [`battle`](#u-19302e7fdd) [`createBoard`](#u-c7222b9b95) [`createHand`](#u-01c90ee650) …+2<br>← [`openBattle`](#u-274a50ee47) |
+| <a id="u-b1e0573845"></a>L41 | 函数 | ↳ `$(selector)` | （待补） | ← [`createScene`](#u-3ada13f0b4) [`foeAt`](#u-3a9300f1aa) [`throwCard`](#u-a767c5b304) [`hint`](#u-65a8b11231) [`open`](#u-428b0d8327) |
+| <a id="u-19302e7fdd"></a>L44 | 函数 | ↳ `battle()` | （待补） | ← [`createScene`](#u-3ada13f0b4) [`sync`](#u-cf5fc4cbe9) [`tryPlay`](#u-b839541f6b) [`explain`](#u-a04a4a76df) [`click`](#u-de1aadeb11) [`key`](#u-2ce442640d) |
+| <a id="u-64bbebfe40"></a>L58 | 函数 | ↳ `alive()` | （待补） | ← [`createScene`](#u-3ada13f0b4) [`alone`](#u-4be166e51c) [`foeAt`](#u-3a9300f1aa) [`key`](#u-2ce442640d) |
+| <a id="u-a680e54e2c"></a>L58 | 回调 | 　↳ `[...foes.values()].filter(fn) callback(foe)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4be166e51c"></a>L59 | 函数 | ↳ `alone()` | （待补） | → [`alive`](#u-64bbebfe40) |
+| <a id="u-3a9300f1aa"></a>L62–68 | 函数 | ↳ `foeAt(x, y)` | （待补） | → [`$`](#u-b1e0573845) [`alive`](#u-64bbebfe40) [`centerOf`](#u-c0b1972a13)<br>← [`click`](#u-de1aadeb11) |
+| <a id="u-88a8c2a5fb"></a>L65 | 回调 | 　↳ `alive().map(fn) callback(foe)` | （内联小回调） |  |
+| <a id="u-723072b19a"></a>L66 | 回调 | 　↳ `near.sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-cb0bd18d02"></a>L72 | 函数 | ↳ `launch(uid, target)` | （待补） | → [`throwCard`](#u-a767c5b304) |
+| <a id="u-dc450fee58"></a>L78–87 | 函数 | ↳ `guess(card)` | （待补） |  |
+| <a id="u-8fa7309e73"></a>L82 | 回调 | 　↳ `[list].flat().find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-895fb84c7f"></a>L89–93 | 函数 | ↳ `over(uid)` | （待补） | ← [`commit`](#u-d50f8a49d1) [`key`](#u-2ce442640d) |
+| <a id="u-a767c5b304"></a>L102–112 | 函数 | ↳ `throwCard(uid, target)` | （待补） | → [`cardElement`](#u-5f4b2dfde7) [`spotOf`](#u-7ca6037163) [`$`](#u-b1e0573845) [`fly`](#u-e25c8cca57)<br>← [`launch`](#u-cb0bd18d02) [`before`](#u-1789843fb6) |
+| <a id="u-cf5fc4cbe9"></a>L117–142 | 函数 | ↳ `sync()` | （待补） | → [`battle`](#u-19302e7fdd) [`forgetSpots`](#u-1aaefed9da)<br>← [`send`](#u-120fd431a4) [`open`](#u-428b0d8327) |
+| <a id="u-54bce9037e"></a>L122 | 回调 | 　↳ `now.me.statuses.map(fn) callback({ id, n })` | （内联小回调） |  |
+| <a id="u-6379b4f70a"></a>L128 | 回调 | 　↳ `data.statuses.map(fn) callback({ id, n })` | （内联小回调） |  |
+| <a id="u-120fd431a4"></a>L144–174 | 函数 | ↳ `async send(action, { before } = {})` | （待补） | → [`before`](#u-1789843fb6) [`act`](#u-7815e58460) [`isStale`](#u-8587bb5b4f) [`sync`](#u-cf5fc4cbe9) [`report`](#u-6fd13b35f2)<br>← [`commit`](#u-d50f8a49d1) [`endTurn`](#u-956be9a401) |
+| <a id="u-b839541f6b"></a>L176–189 | 函数 | ↳ `tryPlay(uid, target)` | （待补） | → [`battle`](#u-19302e7fdd) [`startPick`](#u-3eb34b9682) [`commit`](#u-d50f8a49d1)<br>← [`click`](#u-de1aadeb11) [`key`](#u-2ce442640d) |
+| <a id="u-9587574046"></a>L178 | 回调 | 　↳ `battle()?.hand.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-d50f8a49d1"></a>L191–201 | 函数 | ↳ `commit(card, target, picks = [])` | （待补） | → [`over`](#u-895fb84c7f) [`send`](#u-120fd431a4)<br>← [`tryPlay`](#u-b839541f6b) [`choose`](#u-26e66acc8a) |
+| <a id="u-1789843fb6"></a>L194–199 | 函数 | 　↳ `before()` | （待补） | → [`throwCard`](#u-a767c5b304)<br>← [`send`](#u-120fd431a4) |
+| <a id="u-3eb34b9682"></a>L205–210 | 函数 | ↳ `startPick(card, target)` | （待补） | → [`stopPick`](#u-f2412d5550) [`hint`](#u-65a8b11231)<br>← [`tryPlay`](#u-b839541f6b) |
+| <a id="u-65f21c6341"></a>L207 | 回调 | 　↳ `pushBack(fn) callback()` | （内联小回调） |  |
+| <a id="u-f2412d5550"></a>L211–217 | 函数 | ↳ `stopPick()` | （待补） | → [`hint`](#u-65a8b11231)<br>← [`startPick`](#u-3eb34b9682) [`choose`](#u-26e66acc8a) [`endTurn`](#u-956be9a401) [`click`](#u-de1aadeb11) [`key`](#u-2ce442640d) [`close`](#u-235de4f00d) |
+| <a id="u-26e66acc8a"></a>L218–231 | 函数 | ↳ `choose(uid)` | （待补） | → [`stopPick`](#u-f2412d5550) [`commit`](#u-d50f8a49d1)<br>← [`key`](#u-2ce442640d) |
+| <a id="u-cad1034f61"></a>L225 | 回调 | 　↳ `chosen.filter(fn) callback(other)` | （内联小回调） |  |
+| <a id="u-65a8b11231"></a>L232–236 | 函数 | ↳ `hint(text)` | （待补） | → [`$`](#u-b1e0573845)<br>← [`startPick`](#u-3eb34b9682) [`stopPick`](#u-f2412d5550) |
+| <a id="u-956be9a401"></a>L238–244 | 函数 | ↳ `endTurn()` | （待补） | → [`stopPick`](#u-f2412d5550) [`send`](#u-120fd431a4)<br>← [`click`](#u-de1aadeb11) [`key`](#u-2ce442640d) |
+| <a id="u-34066bdfab"></a>L243 | 函数 | 　↳ `before()` | （待补） |  |
+| <a id="u-a04a4a76df"></a>L248–263 | 函数 | ↳ `async explain(node)` | （待补） | → [`showTip`](#u-b3c91fc2e1) [`battle`](#u-19302e7fdd) [`getGuide`](#u-3af260e6ca) [`statusName`](#u-4c057ca526) [`icon`](#u-3c1e19bf14)<br>← [`click`](#u-de1aadeb11) |
+| <a id="u-e12fb4b03b"></a>L252 | 回调 | 　↳ `battle().auras.map(fn) callback(aura)` | （内联小回调） |  |
+| <a id="u-5bbef1627c"></a>L260 | 回调 | 　↳ `statuses.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-b5de834306"></a>L261 | 回调 | 　↳ `battle().enemies.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-de1aadeb11"></a>L265–283 | 函数 | ↳ `click(event)` | （待补） | → [`battle`](#u-19302e7fdd) [`foeAt`](#u-3a9300f1aa) [`tryPlay`](#u-b839541f6b) [`explain`](#u-a04a4a76df) [`showTip`](#u-b3c91fc2e1) [`foeLines`](#u-8e58975434) …+3 |
+| <a id="u-c473f0981c"></a>L268 | 回调 | 　↳ `battle()?.hand.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-6cf23de1b3"></a>L273 | 回调 | 　↳ `explain(status).catch(fn) callback(error)` | （内联小回调） |  |
+| <a id="u-2ce442640d"></a>L286–304 | 函数 | ↳ `key(event)` | （待补） | → [`battle`](#u-19302e7fdd) [`alive`](#u-64bbebfe40) [`choose`](#u-26e66acc8a) [`tryPlay`](#u-b839541f6b) [`over`](#u-895fb84c7f) [`endTurn`](#u-956be9a401) …+1 |
+| <a id="u-1ed8732035"></a>L290 | 回调 | 　↳ `battle().hand.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-e95827da0f"></a>L291 | 回调 | 　↳ `alive().map(fn) callback(foe)` | （内联小回调） |  |
+| <a id="u-1e7a803fa5"></a>L305–308 | 回调 | ↳ `setInterval(fn) callback()` | （待补） |  |
+| <a id="u-428b0d8327"></a>L313–332 | 函数 | ↳ `async open(events)` | （待补） | → [`$`](#u-b1e0573845) [`createFoe`](#u-aece688ccb) [`sync`](#u-cf5fc4cbe9) [`coach`](#u-11c9d9e3b0) |
+| <a id="u-f3d271e6a5"></a>L333 | 函数 | ↳ `finish()` | （待补） |  |
+| <a id="u-235de4f00d"></a>L334–344 | 函数 | ↳ `close()` | （待补） | → [`stopPick`](#u-f2412d5550) [`closeTip`](#u-f6b802fd55) |
+| <a id="u-6223d8cb83"></a>L348–351 | 函数 | `closeBattle()` | （待补） | ← [`enter`](#u-0d3ac1132f) [`showRun`](#u-2e5f3930d1) [`openBattle`](#u-274a50ee47) |
+| <a id="u-274a50ee47"></a>L353–357 | 函数 | `openBattle(events, callbacks)` | （待补） | → [`closeBattle`](#u-6223d8cb83) [`createScene`](#u-3ada13f0b4)<br>← [`showRun`](#u-2e5f3930d1) |
+| <a id="u-ef544ef5fc"></a>L360 | 函数 | `settleBattle()` | （待补） |  |
+
+### `public/_v024/minigames/pass/expedition/js/board.js` <a id="f-08fe8835d5"></a>
+
+> （小结待补）
+
+- 类型 js · 91 行 · 3,873 字节 · blob `bdfde2f55e` · 解析：acorn (module) · 索引单元 24
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)
+- 引用：[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-8d1764c3b1"></a>L2 | `../../play/shell.js?v=20261229-85` | `isStill` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-82074d9447"></a>L3 | `./foe.js?v=20261229-85` | `paintBar, statusHtml` | [`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca) |
+| <a id="u-0fba817a4e"></a>L4 | `./fx.js?v=20261229-85` | `move, shake, spotOf` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
+| <a id="u-5e3b7babc7"></a>L5 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-6c699f1971"></a>L6 | `./store.js?v=20261229-85` | `game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+
+**导出**：[`createBoard`](#u-c7222b9b95)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-c7222b9b95"></a>L9–91 | 函数 | `createBoard({ root, me, foes, piles, battle, launch })` | （待补） | → [`$`](#u-20ec3c4fe4)<br>← [`createScene`](#u-3ada13f0b4) |
+| <a id="u-20ec3c4fe4"></a>L10 | 函数 | ↳ `$(selector)` | （待补） | ← [`createBoard`](#u-c7222b9b95) [`paintMe`](#u-23204d36c2) [`board.meSpot`](#u-32cfaaae48) [`board.paintEnergy`](#u-fb7698fdbc) [`board.paintEnd`](#u-acd495f07d) [`board.hop`](#u-b5fba3d4f2) …+2 |
+| <a id="u-e2fb4325da"></a>L12–13 | 函数 | ↳ `auraHtml()` | （待补） | → [`icon`](#u-3c1e19bf14)<br>← [`paintMe`](#u-23204d36c2) |
+| <a id="u-23204d36c2"></a>L15–19 | 函数 | ↳ `paintMe()` | （待补） | → [`paintBar`](#u-5d6701b27c) [`$`](#u-20ec3c4fe4) [`statusHtml`](#u-6b0fc9903d) [`auraHtml`](#u-e2fb4325da) |
+| <a id="u-a1ac5d69bc"></a>L17 | 回调 | 　↳ `[...me.status].filter(fn) callback([, n])` | （内联小回调） |  |
+| <a id="u-baf06f5715"></a>L22–26 | 函数 | ↳ `find(uid)` | （待补） | ← [`board.hop`](#u-b5fba3d4f2) |
+| <a id="u-9a1d6d0bc3"></a>L25 | 回调 | 　↳ `[...lists, game.run.deck].flat().find(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-32cfaaae48"></a>L31 | 函数 | ↳ `board.meSpot()` | （待补） | → [`spotOf`](#u-7ca6037163) [`$`](#u-20ec3c4fe4)<br>← [`board.badge`](#u-0cd071c9b7) |
+| <a id="u-fb7698fdbc"></a>L34–39 | 函数 | ↳ `board.paintEnergy()` | （待补） | → [`$`](#u-20ec3c4fe4) [`move`](#u-358a681cae) |
+| <a id="u-f7bc505ff9"></a>L40–43 | 函数 | ↳ `board.paintPiles()` | （待补） |  |
+| <a id="u-acd495f07d"></a>L45–58 | 函数 | ↳ `board.paintEnd()` | （待补） | → [`$`](#u-20ec3c4fe4) |
+| <a id="u-6704ab286e"></a>L49 | 回调 | 　↳ `(battle()?.hand \|\| []).filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-668763f61a"></a>L49 | 回调 | 　↳ `(battle()?.hand \|\| []).filter((card) => card.playable).sort…(a, b)` | （内联小回调） |  |
+| <a id="u-805439614b"></a>L59–62 | 函数 | ↳ `board.turn(n)` | （待补） |  |
+| <a id="u-3394499d07"></a>L63–65 | 函数 | ↳ `board.foeTurn(on)` | （待补） |  |
+| <a id="u-b5fba3d4f2"></a>L68–72 | 函数 | ↳ `board.hop(uid)` | （待补） | → [`find`](#u-baf06f5715) [`$`](#u-20ec3c4fe4) [`move`](#u-358a681cae) |
+| <a id="u-b8f26f8a3d"></a>L73–76 | 函数 | ↳ `board.hurt(lost)` | （待补） | → [`shake`](#u-8d861784de) [`isStill`](#u-80e9b8f3e6) [`$`](#u-20ec3c4fe4) |
+| <a id="u-0cd071c9b7"></a>L78–88 | 函数 | ↳ `board.badge(html)` | （待补） | → [`board.meSpot`](#u-32cfaaae48) [`$`](#u-20ec3c4fe4) [`move`](#u-358a681cae) |
+| <a id="u-8032cfd4a4"></a>L87 | 函数 | 　↳ `then()` | （待补） |  |
+
+### `public/_v024/minigames/pass/expedition/js/card.js` <a id="f-496620ead1"></a>
+
+> （小结待补）
+
+- 类型 js · 47 行 · 2,226 字节 · blob `26d1a1ab15` · 解析：acorn (module) · 索引单元 12
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9)、[`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)
+- 引用：[`public/_v024/minigames/pass/expedition/css/card.css`](05-frontend-css.md#f-7e9453b4ae)、[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-8947f56354"></a>L2 | `../../play/shell.js?v=20261229-85` | `esc` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-52f23f1361"></a>L3 | `./art.js?v=20261229-85` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-9ad1e04650"></a>L4 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-af486e1408"></a>L5 | `./words.js?v=20261229-85` | `amount, briefOf, sentence` | [`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8) |
+
+**导出**：[`cardFace`](#u-6fc5edcfbf)、[`cardHtml`](#u-e76e511db4)、[`cardElement`](#u-5f4b2dfde7)、[`refinedOf`](#u-8289ca5831)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-a39a111d55"></a>L7 | const | `BRIEF_MAX` | （待补） |  |
+| <a id="u-d98e10eb2e"></a>L9–11 | 函数 | `chips(card)` | （待补） | → [`briefOf`](#u-af0c176245) [`icon`](#u-3c1e19bf14) [`amount`](#u-bd3a31589c)<br>← [`cardFace`](#u-6fc5edcfbf) |
+| <a id="u-b024f2ce02"></a>L9–11 | 回调 | ↳ `briefOf(card).slice(0, BRIEF_MAX).map(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-6fc5edcfbf"></a>L14–28 | 函数 | `cardFace(card)` | （待补） | → [`bust`](#u-a21c4d5bc5) [`icon`](#u-3c1e19bf14) [`chips`](#u-d98e10eb2e) [`sentence`](#u-f4c97f0202)<br>← [`cardHtml`](#u-e76e511db4) [`fill`](#u-586389e9d6) |
+| <a id="u-428b69dd5f"></a>L30–32 | 函数 | `classOf(card, more)` | （待补） | ← [`cardHtml`](#u-e76e511db4) |
+| <a id="u-e76e511db4"></a>L35–38 | 函数 | `cardHtml(card, { tag = 'div', cls = '', attrs = '' } = {})` | （待补） | → [`classOf`](#u-428b69dd5f) [`cardFace`](#u-6fc5edcfbf)<br>← [`cardElement`](#u-5f4b2dfde7) [`DRAW.cards`](#u-295bc0ff3f) [`big`](#u-fb9feffaee) [`shopHtml`](#u-22590ea826) [`zoomCard`](#u-0b10bd9732) [`grid`](#u-b3d181dbba) …+2 |
+| <a id="u-5f4b2dfde7"></a>L40–44 | 函数 | `cardElement(card, options)` | （待补） | → [`cardHtml`](#u-e76e511db4)<br>← [`throwCard`](#u-a767c5b304) [`add`](#u-c32666c8f7) [`paintFocus`](#u-c21b850bd1) |
+| <a id="u-8289ca5831"></a>L47 | 函数 | `refinedOf(card)` | （待补） | ← [`zoomCard`](#u-0b10bd9732) [`actions.pick`](#u-f322db5642) |
+
+### `public/_v024/minigames/pass/expedition/js/coach.js` <a id="f-30b7069384"></a>
+
+> （小结待补）
+
+- 类型 js · 46 行 · 1,772 字节 · blob `baedd79912` · 解析：acorn (module) · 索引单元 7
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)
+- 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-0b83c6df89"></a>L2 | `../../play/shell.js?v=20261229-85` | `pushBack` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+
+**导出**：[`coach`](#u-11c9d9e3b0)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-cd5644da1a"></a>L4 | const | `KEY` | （待补） |  |
+| <a id="u-4e738a1a9f"></a>L5–10 | const | `STEPS` | （待补） |  |
+| <a id="u-11c9d9e3b0"></a>L12–46 | 函数 | `coach(root)` | （待补） | → [`show`](#u-0cf9876639)<br>← [`open`](#u-428b0d8327) |
+| <a id="u-9325e58bbe"></a>L20–23 | 函数 | ↳ `done()` | （待补） | ← [`show`](#u-0cf9876639) |
+| <a id="u-0cf9876639"></a>L25–39 | 函数 | ↳ `show()` | （待补） | → [`done`](#u-9325e58bbe)<br>← [`coach`](#u-11c9d9e3b0) |
+| <a id="u-16d3d89bae"></a>L40–43 | 回调 | ↳ `el.addEventListener('click') callback(event)` | （待补） |  |
+
+### `public/_v024/minigames/pass/expedition/js/echo.js` <a id="f-616aeb9abb"></a>
+
+> （小结待补）
+
+- 类型 js · 108 行 · 4,902 字节 · blob `6670e476ab` · 解析：acorn (module) · 索引单元 17
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)
+- 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-0aadf5c073"></a>L2 | `./art.js?v=20261229-85` | `figure, loadImage` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-cedcfb11a1"></a>L3 | `./fx.js?v=20261229-85` | `move` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
+
+**导出**：[`createEcho`](#u-10a387e781)、[`shatter`](#u-c7d2c4ee53)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-3674a83041"></a>L5 | const | `FULL` | （待补） |  |
+| <a id="u-28d3712370"></a>L11–61 | 函数 | `paint(image, body, flash, height, rage)` | （待补） | → [`back`](#u-cd8f88e86d)<br>← [`set`](#u-08b744e10c) |
+| <a id="u-cd8f88e86d"></a>L44–54 | 函数 | ↳ `back(color, dx, dy, alpha)` | （待补） | ← [`paint`](#u-28d3712370) |
+| <a id="u-10a387e781"></a>L64–75 | 函数 | `createEcho(box, key, height)` | （待补） | ← [`createFoe`](#u-aece688ccb) |
+| <a id="u-08b744e10c"></a>L69–73 | 函数 | ↳ `async set(rage)` | （待补） | → [`loadImage`](#u-5986ccb52c) [`figure`](#u-3fe0bf7736) [`paint`](#u-28d3712370) |
+| <a id="u-c7d2c4ee53"></a>L78–108 | 函数 | `shatter(box, body)` | （待补） | → [`edge`](#u-ed8b65bdc9) [`move`](#u-358a681cae)<br>← [`foe.die`](#u-a3eeb054ae) |
+| <a id="u-ed8b65bdc9"></a>L81 | 函数 | ↳ `edge(n, max)` | （待补） | ← [`shatter`](#u-c7d2c4ee53) |
+| <a id="u-e52feb993b"></a>L82–84 | 回调 | ↳ `Array.from({ length: rows + 1 }) callback(_, r)` | （待补） |  |
+| <a id="u-5e4576244c"></a>L82–84 | 回调 | 　↳ `Array.from({ length: cols + 1 }) callback(__, c)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d0a4701ef1"></a>L89 | 回调 | ↳ `corners.map(fn) callback(p)` | （内联小回调） |  |
+| <a id="u-908b28e133"></a>L90 | 回调 | ↳ `corners.map(fn) callback(p)` | （内联小回调） |  |
+| <a id="u-b64f8b291a"></a>L92 | 回调 | ↳ `corners.map(fn) callback(p)` | （内联小回调） |  |
+| <a id="u-85f902149b"></a>L93 | 回调 | ↳ `corners.map(fn) callback(p)` | （内联小回调） |  |
+| <a id="u-fbcde7285f"></a>L95 | 回调 | ↳ `corners.forEach(fn) callback(p, i)` | （内联小回调） |  |
+| <a id="u-05c62968e2"></a>L105 | 函数 | ↳ `then()` | （待补） |  |
+
+### `public/_v024/minigames/pass/expedition/js/foe.js` <a id="f-170b240aca"></a>
+
+> （小结待补）
+
+- 类型 js · 163 行 · 7,231 字节 · blob `f81c4940fd` · 解析：acorn (module) · 索引单元 39
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)
+- 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/echo.js`](#f-616aeb9abb)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-a281bc7459"></a>L2 | `../../play/shell.js?v=20261229-85` | `esc` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-fc1cf0900f"></a>L3 | `./art.js?v=20261229-85` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-a3aaf739c3"></a>L4 | `./echo.js?v=20261229-85` | `createEcho, shatter` | [`public/_v024/minigames/pass/expedition/js/echo.js`](#f-616aeb9abb) |
+| <a id="u-2e11188c57"></a>L5 | `./fx.js?v=20261229-85` | `banner, burst, move, pop, shake, spotOf` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
+| <a id="u-74021828a6"></a>L6 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-6d885e9fcb"></a>L7 | `./words.js?v=20261229-85` | `STATUS_NAMES` | [`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8) |
+
+**导出**：[`intentText`](#u-d3f27f8b84)、[`statusHtml`](#u-6b0fc9903d)、[`barHtml`](#u-a8edc80343)、[`paintBar`](#u-5d6701b27c)、[`createFoe`](#u-aece688ccb)、[`foeLines`](#u-8e58975434)、[`statusName`](#u-4c057ca526)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-7b34531d0e"></a>L9 | const | `INTENT_ICON` 键：`attack` `block` `heal` `noise` `bound` | （待补） |  |
+| <a id="u-67d86fc639"></a>L12–22 | 函数 | `intentHtml(intent)` | （待补） | → [`icon`](#u-3c1e19bf14)<br>← [`foe.intent`](#u-63a60c8924) |
+| <a id="u-82127881c1"></a>L14–21 | 回调 | ↳ `intent.parts.map(fn) callback(part)` | （待补） |  |
+| <a id="u-d3f27f8b84"></a>L25–37 | 函数 | `intentText(intent)` | （待补） | ← [`foeLines`](#u-8e58975434) |
+| <a id="u-d47c9327fa"></a>L27 | 函数 | ↳ `all(part)` | （待补） | ← [`block`](#u-7edac4f94e) [`heal`](#u-e41b920e22) [`buff`](#u-e8ecaff6d5) |
+| <a id="u-85a66e4a64"></a>L28–36 | 回调 | ↳ `intent.parts.map(fn) callback(part)` | （待补） |  |
+| <a id="u-597b6afc29"></a>L29 | 函数 | 　↳ `attack()` | （待补） |  |
+| <a id="u-7edac4f94e"></a>L30 | 函数 | 　↳ `block()` | （待补） | → [`all`](#u-d47c9327fa) |
+| <a id="u-e41b920e22"></a>L31 | 函数 | 　↳ `heal()` | （待补） | → [`all`](#u-d47c9327fa) |
+| <a id="u-e8ecaff6d5"></a>L32 | 函数 | 　↳ `buff()` | （待补） | → [`all`](#u-d47c9327fa) |
+| <a id="u-f43db1ada1"></a>L33 | 函数 | 　↳ `debuff()` | （待补） |  |
+| <a id="u-42f2f4f495"></a>L34 | 函数 | 　↳ `noise()` | （待补） |  |
+| <a id="u-30b83f86d2"></a>L35 | 函数 | 　↳ `bound()` | （待补） |  |
+| <a id="u-6b0fc9903d"></a>L40–42 | 函数 | `statusHtml(statuses, extra = '')` | （待补） | → [`icon`](#u-3c1e19bf14)<br>← [`paintMe`](#u-23204d36c2) [`foe.paint`](#u-aa011fb511) |
+| <a id="u-a6a243d672"></a>L40–42 | 回调 | ↳ `statuses.map(fn) callback([id, n])` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a8edc80343"></a>L45–46 | 函数 | `barHtml()` | （待补） | → [`icon`](#u-3c1e19bf14)<br>← [`frame`](#u-6688ab9dbc) [`createFoe`](#u-aece688ccb) |
+| <a id="u-5d6701b27c"></a>L48–56 | 函数 | `paintBar(root, { hp, max, block })` | （待补） | ← [`paintMe`](#u-23204d36c2) [`foe.paint`](#u-aa011fb511) |
+| <a id="u-aece688ccb"></a>L58–153 | 函数 | `createFoe(data, height)` | （待补） | → [`barHtml`](#u-a8edc80343) [`$`](#u-c982552727) [`createEcho`](#u-10a387e781) [`foe.intent`](#u-63a60c8924) [`foe.paint`](#u-aa011fb511)<br>← [`open`](#u-428b0d8327) |
+| <a id="u-c982552727"></a>L68 | 函数 | ↳ `$(selector)` | （待补） | ← [`createFoe`](#u-aece688ccb) [`foe.paint`](#u-aa011fb511) [`foe.intent`](#u-63a60c8924) [`foe.guess`](#u-b491c48ed9) [`foe.windup`](#u-5e2f7a20da) |
+| <a id="u-de093fc11a"></a>L73 | 回调 | ↳ `data.statuses.map(fn) callback({ id, n })` | （内联小回调） |  |
+| <a id="u-f5e67a3ae8"></a>L80–83 | 函数 | ↳ `foe.at()` | （待补） | → [`spotOf`](#u-7ca6037163)<br>← [`foe.hurt`](#u-6d4d470f40) [`foe.word`](#u-ed7018d51f) |
+| <a id="u-aa011fb511"></a>L84–91 | 函数 | ↳ `foe.paint()` | （待补） | → [`paintBar`](#u-5d6701b27c) [`$`](#u-c982552727) [`icon`](#u-3c1e19bf14) [`statusHtml`](#u-6b0fc9903d)<br>← [`createFoe`](#u-aece688ccb) |
+| <a id="u-783a548296"></a>L89 | 回调 | 　↳ `[...state.status].filter(fn) callback([, n])` | （内联小回调） |  |
+| <a id="u-63a60c8924"></a>L92–99 | 函数 | ↳ `foe.intent(intent)` | （待补） | → [`intentHtml`](#u-67d86fc639) [`$`](#u-c982552727) [`move`](#u-358a681cae)<br>← [`createFoe`](#u-aece688ccb) [`foe.die`](#u-a3eeb054ae) |
+| <a id="u-b491c48ed9"></a>L101–107 | 函数 | ↳ `foe.guess(hit)` | （待补） | → [`$`](#u-c982552727)<br>← [`foe.die`](#u-a3eeb054ae) |
+| <a id="u-6d4d470f40"></a>L108–112 | 函数 | ↳ `foe.hurt(kind = 'hit')` | （待补） | → [`burst`](#u-07d98786ed) [`foe.at`](#u-f5e67a3ae8) [`shake`](#u-8d861784de) [`move`](#u-358a681cae) |
+| <a id="u-45b427501c"></a>L114–121 | 函数 | ↳ `foe.flicker()` | （待补） | → [`move`](#u-358a681cae) |
+| <a id="u-5e2f7a20da"></a>L123–131 | 函数 | ↳ `foe.windup()` | （待补） | → [`move`](#u-358a681cae) [`$`](#u-c982552727) |
+| <a id="u-3732dadfc6"></a>L132–137 | 函数 | ↳ `foe.phase({ phase, name, line })` | （待补） | → [`move`](#u-358a681cae) [`banner`](#u-7d7c7b590f) [`bust`](#u-a21c4d5bc5) |
+| <a id="u-a3eeb054ae"></a>L138–144 | 函数 | ↳ `foe.die()` | （待补） | → [`foe.intent`](#u-63a60c8924) [`foe.guess`](#u-b491c48ed9) [`shatter`](#u-c7d2c4ee53) |
+| <a id="u-ed7018d51f"></a>L145 | 函数 | ↳ `foe.word(text)` | （待补） | → [`pop`](#u-141907e4c4) [`foe.at`](#u-f5e67a3ae8) |
+| <a id="u-8e58975434"></a>L156–161 | 函数 | `foeLines({ data, state })` | （待补） | → [`intentText`](#u-d3f27f8b84) [`icon`](#u-3c1e19bf14)<br>← [`click`](#u-de1aadeb11) |
+| <a id="u-4c057ca526"></a>L163 | 函数 | `statusName(id)` | （待补） | ← [`explain`](#u-a04a4a76df) [`HANDLERS.status`](#u-9ef3f99500) |
+
+### `public/_v024/minigames/pass/expedition/js/fx.js` <a id="f-4f91244dc7"></a>
+
+> （小结待补）
+
+- 类型 js · 125 行 · 5,158 字节 · blob `935471d62d` · 解析：acorn (module) · 索引单元 24
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/echo.js`](#f-616aeb9abb)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)
+- 引用：[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-5dd26dff8f"></a>L2 | `../../play/shell.js?v=20261229-85` | `esc, isStill` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-06eae9bdbd"></a>L3 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-dd8769c50f"></a>L4 | `./store.js?v=20261229-85` | `pace` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+
+**导出**：[`span`](#u-e1739f3335)、[`move`](#u-358a681cae)、[`centerOf`](#u-c0b1972a13)、[`spotOf`](#u-7ca6037163)、[`forgetSpots`](#u-1aaefed9da)、[`useLayer`](#u-16c800041c)、[`pop`](#u-141907e4c4)、[`burst`](#u-07d98786ed)、[`shake`](#u-8d861784de)、[`fly`](#u-e25c8cca57)、[`banner`](#u-7d7c7b590f)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-e83fef7efa"></a>L6 | const | `EASE` | （待补） |  |
+| <a id="u-e1739f3335"></a>L8 | 函数 | `span(ms)` | （待补） | ← [`move`](#u-358a681cae) [`later`](#u-3c14d75b96) [`wait`](#u-dbf647c014) |
+| <a id="u-358a681cae"></a>L11–19 | 函数 | `move(el, frames, ms, { easing = EASE, then, fill = 'none', delay = 0 } = {})` | （待补） | → [`isStill`](#u-80e9b8f3e6) [`span`](#u-e1739f3335)<br>← [`board.paintEnergy`](#u-fb7698fdbc) [`board.hop`](#u-b5fba3d4f2) [`board.badge`](#u-0cd071c9b7) [`shatter`](#u-c7d2c4ee53) [`foe.intent`](#u-63a60c8924) [`foe.hurt`](#u-6d4d470f40) …+11 |
+| <a id="u-c0b1972a13"></a>L21–24 | 函数 | `centerOf(el)` | （待补） | ← [`foeAt`](#u-3a9300f1aa) [`spotOf`](#u-7ca6037163) [`drawAim`](#u-bb4549a75b) [`spot`](#u-9fb835338b) |
+| <a id="u-8a452eb0d1"></a>L26 | let | `spots` | （待补） |  |
+| <a id="u-7ca6037163"></a>L28–31 | 函数 | `spotOf(el)` | （待补） | → [`centerOf`](#u-c0b1972a13)<br>← [`throwCard`](#u-a767c5b304) [`board.meSpot`](#u-32cfaaae48) [`foe.at`](#u-f5e67a3ae8) [`HANDLERS.draw`](#u-e5031affcf) [`HANDLERS.discard`](#u-e45c95de04) [`HANDLERS.add_card`](#u-8a333cfcd3) |
+| <a id="u-1aaefed9da"></a>L33–35 | 函数 | `forgetSpots()` | （待补） | ← [`sync`](#u-cf5fc4cbe9) |
+| <a id="u-1090242879"></a>L36 | 语句 | `window.addEventListener('resize')` | （待补） |  |
+| <a id="u-44ac071041"></a>L38 | let | `layer` | （待补） |  |
+| <a id="u-16c800041c"></a>L40–42 | 函数 | `useLayer(el)` | （待补） | ← [`showRun`](#u-2e5f3930d1) [`createScene`](#u-3ada13f0b4) |
+| <a id="u-59439395d0"></a>L44–52 | 函数 | `spawn(cls, html, { x, y })` | （待补） | ← [`pop`](#u-141907e4c4) [`burst`](#u-07d98786ed) |
+| <a id="u-3c14d75b96"></a>L53 | 函数 | `later(el, ms)` | （待补） | → [`span`](#u-e1739f3335)<br>← [`pop`](#u-141907e4c4) [`burst`](#u-07d98786ed) [`banner`](#u-7d7c7b590f) |
+| <a id="u-53e4a5bfaf"></a>L53 | 回调 | ↳ `setTimeout(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-5516559efb"></a>L55 | let | `drift` | （待补） |  |
+| <a id="u-141907e4c4"></a>L57–69 | 函数 | `pop(at, text, kind = 'hit')` | （待补） | → [`spawn`](#u-59439395d0) [`icon`](#u-3c1e19bf14) [`move`](#u-358a681cae) [`later`](#u-3c14d75b96)<br>← [`foe.word`](#u-ed7018d51f) [`HANDLERS.hit`](#u-0b4367fe17) [`HANDLERS.lose`](#u-d4c431f8e3) [`HANDLERS.block`](#u-f1d805bf14) [`HANDLERS.heal`](#u-f86ae40952) [`HANDLERS.status`](#u-9ef3f99500) …+2 |
+| <a id="u-07d98786ed"></a>L72–88 | 函数 | `burst(at, kind = 'hit')` | （待补） | → [`isStill`](#u-80e9b8f3e6) [`spawn`](#u-59439395d0) [`move`](#u-358a681cae) [`later`](#u-3c14d75b96)<br>← [`foe.hurt`](#u-6d4d470f40) |
+| <a id="u-8d861784de"></a>L90–92 | 函数 | `shake(el, size = 8)` | （待补） | → [`move`](#u-358a681cae)<br>← [`board.hurt`](#u-b8f26f8a3d) [`foe.hurt`](#u-6d4d470f40) [`HANDLERS.lose`](#u-d4c431f8e3) |
+| <a id="u-b1b50eac9f"></a>L91 | 回调 | ↳ `[0, -size, size * 0.8, -size * 0.5, size * 0.3, 0].map(fn) …(x)` | （内联小回调） |  |
+| <a id="u-e25c8cca57"></a>L95–107 | 函数 | `fly(el, from, to, { ms = 260, scale = 0.3, spin = 12, then } = {})` | （待补） | → [`move`](#u-358a681cae)<br>← [`throwCard`](#u-a767c5b304) [`remove`](#u-81c143666d) |
+| <a id="u-b424682b92"></a>L99–102 | 函数 | ↳ `done()` | （待补） |  |
+| <a id="u-7d7c7b590f"></a>L110–125 | 函数 | `banner({ stamp = '', title, line = '', art = '', cls = '' }, ms = 1100)` | （待补） | → [`move`](#u-358a681cae) [`later`](#u-3c14d75b96)<br>← [`showRun`](#u-2e5f3930d1) [`foe.phase`](#u-3732dadfc6) [`HANDLERS.battle_start`](#u-2b0bedcffc) [`HANDLERS.play`](#u-3530f05da1) |
+
+### `public/_v024/minigames/pass/expedition/js/hand.js` <a id="f-6d7bdca0c9"></a>
+
+> （小结待补）
+
+- 类型 js · 269 行 · 9,976 字节 · blob `2abf5d4877` · 解析：acorn (module) · 索引单元 35
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)
+- 引用：[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-8ff058347d"></a>L2 | `../../play/shell.js?v=20261229-85` | `sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-21e4598c33"></a>L3 | `./card.js?v=20261229-85` | `cardElement, cardFace` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
+| <a id="u-31754247d1"></a>L4 | `./fx.js?v=20261229-85` | `centerOf, fly, move` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
+
+**导出**：[`createHand`](#u-01c90ee650)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-66b0ad0f15"></a>L7 | const | `LIFT` | （待补） |  |
+| <a id="u-09860135be"></a>L8 | const | `TAP` | （待补） |  |
+| <a id="u-01c90ee650"></a>L14–269 | 函数 | `createHand({ root, focusBox, aim, on })` | （待补） | → [`layout`](#u-848bcf3ad7)<br>← [`createScene`](#u-3ada13f0b4) |
+| <a id="u-a49a61a570"></a>L23–30 | 函数 | ↳ `measure()` | （待补） | ← [`place`](#u-769c1d19ca) [`layout`](#u-848bcf3ad7) [`add`](#u-c32666c8f7) [`remove`](#u-81c143666d) [`focus`](#u-ec89fae221) [`under`](#u-a13f5209ae) |
+| <a id="u-f58293cbc7"></a>L32 | 函数 | ↳ `cardOf(uid)` | （待补） | ← [`paintFocus`](#u-c21b850bd1) [`focus`](#u-ec89fae221) [`slide`](#u-ae14bd12fd) [`up`](#u-efac697d2e) |
+| <a id="u-769c1d19ca"></a>L34–40 | 函数 | ↳ `place(index, count)` | （待补） | → [`measure`](#u-a49a61a570)<br>← [`layout`](#u-848bcf3ad7) |
+| <a id="u-4a118e8f02"></a>L42 | 函数 | ↳ `shape({ x, y, turn })` | （待补） | ← [`layout`](#u-848bcf3ad7) [`add`](#u-c32666c8f7) |
+| <a id="u-848bcf3ad7"></a>L44–58 | 函数 | ↳ `layout()` | （待补） | → [`place`](#u-769c1d19ca) [`measure`](#u-a49a61a570) [`shape`](#u-4a118e8f02)<br>← [`createHand`](#u-01c90ee650) [`add`](#u-c32666c8f7) [`remove`](#u-81c143666d) [`sync`](#u-7fe3904df7) [`focus`](#u-ec89fae221) [`pick`](#u-3ee2e42c19) |
+| <a id="u-fbf8b6ab4c"></a>L48–57 | 回调 | 　↳ `order.forEach(fn) callback(uid, index)` | （待补） |  |
+| <a id="u-a1cc67e02b"></a>L62 | 函数 | ↳ `signature(card)` | （待补） | ← [`fill`](#u-586389e9d6) |
+| <a id="u-586389e9d6"></a>L64–71 | 函数 | ↳ `fill(item, card)` | （待补） | → [`signature`](#u-a1cc67e02b) [`cardFace`](#u-6fc5edcfbf)<br>← [`add`](#u-c32666c8f7) [`sync`](#u-7fe3904df7) |
+| <a id="u-c32666c8f7"></a>L74–89 | 函数 | ↳ `add(card, from)` | （待补） | → [`cardElement`](#u-5f4b2dfde7) [`fill`](#u-586389e9d6) [`layout`](#u-848bcf3ad7) [`measure`](#u-a49a61a570) [`move`](#u-358a681cae) [`shape`](#u-4a118e8f02)<br>← [`sync`](#u-7fe3904df7) |
+| <a id="u-81c143666d"></a>L92–106 | 函数 | ↳ `remove(uid, to, options)` | （待补） | → [`focus`](#u-ec89fae221) [`measure`](#u-a49a61a570) [`fly`](#u-e25c8cca57) [`layout`](#u-848bcf3ad7)<br>← [`sync`](#u-7fe3904df7) |
+| <a id="u-b92df2759d"></a>L99 | 回调 | 　↳ `order.filter(fn) callback(other)` | （内联小回调） |  |
+| <a id="u-7fe3904df7"></a>L109–119 | 函数 | ↳ `sync(cards)` | （待补） | → [`remove`](#u-81c143666d) [`fill`](#u-586389e9d6) [`add`](#u-c32666c8f7) [`layout`](#u-848bcf3ad7) [`paintFocus`](#u-c21b850bd1) |
+| <a id="u-54ae436a76"></a>L110 | 回调 | 　↳ `cards.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-115f85dfc0"></a>L116 | 回调 | 　↳ `cards.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-c21b850bd1"></a>L123–128 | 函数 | ↳ `paintFocus()` | （待补） | → [`cardOf`](#u-f58293cbc7) [`cardElement`](#u-5f4b2dfde7)<br>← [`sync`](#u-7fe3904df7) [`focus`](#u-ec89fae221) |
+| <a id="u-ec89fae221"></a>L130–146 | 函数 | ↳ `focus(uid, { quiet = false } = {})` | （待补） | → [`paintFocus`](#u-c21b850bd1) [`measure`](#u-a49a61a570) [`move`](#u-358a681cae) [`layout`](#u-848bcf3ad7) [`cardOf`](#u-f58293cbc7)<br>← [`remove`](#u-81c143666d) [`down`](#u-187102be93) [`slide`](#u-ae14bd12fd) [`up`](#u-efac697d2e) |
+| <a id="u-bb4549a75b"></a>L150–159 | 函数 | ↳ `drawAim(x, y)` | （待补） | → [`centerOf`](#u-c0b1972a13)<br>← [`slide`](#u-ae14bd12fd) |
+| <a id="u-7a42fcda9e"></a>L161–166 | 函数 | ↳ `endDrag()` | （待补） | ← [`up`](#u-efac697d2e) |
+| <a id="u-a13f5209ae"></a>L171–178 | 函数 | ↳ `under(x)` | （待补） | → [`measure`](#u-a49a61a570)<br>← [`slide`](#u-ae14bd12fd) |
+| <a id="u-187102be93"></a>L180–194 | 函数 | ↳ `down(event)` | （待补） | → [`focus`](#u-ec89fae221) |
+| <a id="u-ae14bd12fd"></a>L196–220 | 函数 | ↳ `slide(event)` | （待补） | → [`cardOf`](#u-f58293cbc7) [`drawAim`](#u-bb4549a75b) [`under`](#u-a13f5209ae) [`focus`](#u-ec89fae221) |
+| <a id="u-efac697d2e"></a>L222–238 | 函数 | ↳ `up(event)` | （待补） | → [`cardOf`](#u-f58293cbc7) [`endDrag`](#u-7a42fcda9e) [`focus`](#u-ec89fae221) |
+| <a id="u-b38cb1ec96"></a>L246–249 | 回调 | ↳ `ResizeObserver(fn) callback()` | （待补） |  |
+| <a id="u-62fa76bacb"></a>L254 | 函数 | ↳ `has(uid)` | （待补） |  |
+| <a id="u-6e24728d2f"></a>L255–257 | 函数 | ↳ `focused()` | （待补） |  |
+| <a id="u-9e493fe4ef"></a>L258 | 函数 | ↳ `order()` | （待补） |  |
+| <a id="u-3ee2e42c19"></a>L260–264 | 函数 | ↳ `pick(next)` | （待补） | → [`layout`](#u-848bcf3ad7) |
+| <a id="u-9fb835338b"></a>L266 | 函数 | ↳ `spot()` | （待补） | → [`centerOf`](#u-c0b1972a13) |
+| <a id="u-922f8d6a2b"></a>L267 | 函数 | ↳ `destroy()` | （待补） |  |
+
+### `public/_v024/minigames/pass/expedition/js/hud.js` <a id="f-c2e82d87d7"></a>
+
+> （小结待补）
+
+- 类型 js · 102 行 · 4,198 字节 · blob `52fa647d56` · 解析：acorn (module) · 索引单元 24
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)
+- 引用：[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-5ca9be82fe"></a>L2 | `../../play/shell.js?v=20261229-85` | `ask, back, icon as shellIcon, openSheet, rollNumber, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-d0c18ecd79"></a>L3 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-1d02d213f4"></a>L4 | `./rules.js?v=20261229-85` | `showRules` | [`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c) |
+| <a id="u-96503d7120"></a>L5 | `./store.js?v=20261229-85` | `game, pace` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-70f0e01e1f"></a>L6 | `./views.js?v=20261229-85` | `showCards, showRelics` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
+
+**导出**：[`setAbandon`](#u-d02a3625c2)、[`paintHud`](#u-59d785b11a)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-4015c5fe25"></a>L8 | const | `hud` | （待补） |  |
+| <a id="u-2b4fcb6257"></a>L9 | const | `KIND` 键：`battle` `elite` `boss` | （待补） |  |
+| <a id="u-72aea02cd9"></a>L10 | 函数 | `onAbandon()` | （待补） | ← [`actions.abandon`](#u-fb63a0b427) |
+| <a id="u-b0dea12509"></a>L12–13 | 函数 | `toggle(name, act, label, on)` | （待补） | → [`icon`](#u-3c1e19bf14)<br>← [`menuBody`](#u-54ebed3cac) |
+| <a id="u-54ebed3cac"></a>L15–20 | 函数 | `menuBody()` | （待补） | → [`toggle`](#u-b0dea12509) [`icon`](#u-3c1e19bf14)<br>← [`openMenu`](#u-ee113660d7) [`actions.fast`](#u-63b2a4da71) [`actions.sound`](#u-14e2ab9ffd) |
+| <a id="u-ee113660d7"></a>L22–49 | 函数 | `openMenu()` | （待补） | → [`menuBody`](#u-54ebed3cac) |
+| <a id="u-63b2a4da71"></a>L29–32 | 函数 | ↳ `actions.fast(_, sheet)` | （待补） | → [`menuBody`](#u-54ebed3cac) |
+| <a id="u-14e2ab9ffd"></a>L33–36 | 函数 | ↳ `actions.sound(_, sheet)` | （待补） | → [`menuBody`](#u-54ebed3cac) |
+| <a id="u-f3f8fda205"></a>L37 | 函数 | ↳ `actions.rules()` | （待补） | → [`showRules`](#u-406b637f14) |
+| <a id="u-42ef26c898"></a>L38–41 | 函数 | ↳ `actions.home(_, sheet)` | （待补） |  |
+| <a id="u-fb63a0b427"></a>L42–46 | 函数 | ↳ `async actions.abandon(_, sheet)` | （待补） | → [`onAbandon`](#u-72aea02cd9) |
+| <a id="u-0cb7415636"></a>L51–56 | const | `ACTIONS` 键：`back` `menu` `relics` `deck` | （待补） |  |
+| <a id="u-c5f7baba81"></a>L54 | 函数 | ↳ `ACTIONS.relics()` | （待补） | → [`showRelics`](#u-86757ed26b) |
+| <a id="u-5bb99d168f"></a>L55 | 函数 | ↳ `ACTIONS.deck()` | （待补） | → [`showCards`](#u-2751353818) |
+| <a id="u-75b2f14766"></a>L58–63 | 语句 | `hud.addEventListener('click')` | （待补） |  |
+| <a id="u-37189b4ae1"></a>L58–63 | 回调 | ↳ `hud.addEventListener('click') callback(event)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d02a3625c2"></a>L65–67 | 函数 | `setAbandon(run)` | （待补） | ← [`setAbandon(fn)`](#u-355cb2481c) |
+| <a id="u-0ecaeb8098"></a>L69 | let | `last` | （待补） |  |
+| <a id="u-59d785b11a"></a>L71–102 | 函数 | `paintHud()` | （待补） | → [`icon`](#u-3c1e19bf14) [`rollNumber`](#u-b851db43ad)<br>← [`showRun`](#u-2e5f3930d1) [`step`](#u-a5e0a53b95) |
+
+### `public/_v024/minigames/pass/expedition/js/icons.js` <a id="f-49164b62e0"></a>
+
+> （小结待补）
+
+- 类型 js · 58 行 · 5,099 字节 · blob `117b51dc9b` · 解析：acorn (module) · 索引单元 3
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7)、[`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)、[`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)
+- 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-140948b40d"></a>L2 | `../../play/shell.js?v=20261229-85` | `icon as shellIcon` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+
+**导出**：[`icon`](#u-3c1e19bf14)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-48fd1e70fb"></a>L4–54 | const | `PATHS` 键：`hit` `block` `heal` `heart` `energy` `draw` `discard` `exhaust` `cleanse` `wait` `loop` `vulnerable` … | （待补） |  |
+| <a id="u-3c1e19bf14"></a>L56–58 | 函数 | `icon(name)` | （待补） | ← [`pileHtml`](#u-2fca2a78f1) [`explain`](#u-a04a4a76df) [`auraHtml`](#u-e2fb4325da) [`chips`](#u-d98e10eb2e) [`cardFace`](#u-6fc5edcfbf) [`intentHtml`](#u-67d86fc639) …+34 |
+
+### `public/_v024/minigames/pass/expedition/js/library.js` <a id="f-881e1c50cc"></a>
+
+> （小结待补）
+
+- 类型 js · 94 行 · 4,565 字节 · blob `fefe2d3771` · 解析：acorn (module) · 索引单元 34
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)
+- 引用：[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)、[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-d955409fde"></a>L2 | `../../play/shell.js?v=20261229-85` | `api, esc, openSheet, run as guard` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-69036b0a5f"></a>L3 | `../../avatar.js?v=20261229-85` | `avatarHtml` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
+| <a id="u-bcb7795be2"></a>L4 | `./art.js?v=20261229-85` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-4714cc2c24"></a>L5 | `./card.js?v=20261229-85` | `cardHtml` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
+| <a id="u-d66dea428c"></a>L6 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-24f3f1a83b"></a>L7 | `./views.js?v=20261229-85` | `relicMark, zoomCard` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
+
+**导出**：[`showCodex`](#u-450e731552)、[`showRank`](#u-7b9d34c8db)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-d186f1a60e"></a>L9 | const | `stage` | （待补） |  |
+| <a id="u-2e8828ac9d"></a>L10 | const | `FOE_KIND` 键：`normal` `elite` `boss` | （待补） |  |
+| <a id="u-68a22ce6b4"></a>L11 | const | `TABS` | （待补） |  |
+| <a id="u-bba3d5d720"></a>L12 | let | `book` | （待补） |  |
+| <a id="u-af9b36a82c"></a>L13 | let | `tab` | （待补） |  |
+| <a id="u-c8ae16b020"></a>L15–25 | const | `DRAW` 键：`cards` `relics` `enemies` | （待补） |  |
+| <a id="u-295bc0ff3f"></a>L16–18 | 函数 | ↳ `DRAW.cards(card, index)` | （待补） | → [`cardHtml`](#u-e76e511db4) [`icon`](#u-3c1e19bf14) |
+| <a id="u-c732f5f119"></a>L19–21 | 函数 | ↳ `DRAW.relics(relic, index)` | （待补） | → [`relicMark`](#u-ccffb24ba3) [`icon`](#u-3c1e19bf14) |
+| <a id="u-f9293f1163"></a>L22–24 | 函数 | ↳ `DRAW.enemies(foe, index)` | （待补） | → [`bust`](#u-a21c4d5bc5) [`icon`](#u-3c1e19bf14) |
+| <a id="u-6bc28f8f8f"></a>L26–34 | const | `LOOK` 键：`cards` `relics` `enemies` | （待补） |  |
+| <a id="u-71d9eb3e4d"></a>L28 | 函数 | ↳ `LOOK.relics(relic)` | （待补） | → [`relicMark`](#u-ccffb24ba3) |
+| <a id="u-5b45e03ea3"></a>L29–33 | 函数 | ↳ `LOOK.enemies(foe)` | （待补） | → [`bust`](#u-a21c4d5bc5) |
+| <a id="u-52cd0743c1"></a>L32 | 回调 | 　↳ `foe.moves.map(fn) callback(name)` | （内联小回调） |  |
+| <a id="u-77a4048b97"></a>L36–45 | 函数 | `paintBook()` | （待补） | ← [`stage.addEventListener('click')`](#u-690dc4dc31) [`showCodex`](#u-450e731552) |
+| <a id="u-a15b3e022b"></a>L38 | 回调 | ↳ `list.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-b09c815665"></a>L39–40 | 回调 | ↳ `TABS.map(fn) callback([id, name])` | （内联小回调） |  |
+| <a id="u-9815561b5a"></a>L43 | 回调 | ↳ `list.map(fn) callback(item, index)` | （内联小回调） |  |
+| <a id="u-596c698de7"></a>L43 | 回调 | ↳ `list.map((item, index) => ({ item, index })).sort(fn) callb…(a, b)` | （内联小回调） |  |
+| <a id="u-2c2ff491ff"></a>L44 | 回调 | ↳ `list.map((item, index) => ({ item, index })).sort((a, b) =>…({ item, index })` | （内联小回调） |  |
+| <a id="u-690dc4dc31"></a>L47–55 | 语句 | `stage.addEventListener('click')` | （待补） | → [`paintBook`](#u-77a4048b97) |
+| <a id="u-dd01a1c640"></a>L47–55 | 回调 | ↳ `stage.addEventListener('click') callback(event)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3d0b0f4f55"></a>L57–60 | 函数 | `failed(retry)` | （待补） | → [`icon`](#u-3c1e19bf14)<br>← [`showCodex`](#u-450e731552) [`showRank`](#u-7b9d34c8db) |
+| <a id="u-450e731552"></a>L62–73 | 函数 | `async showCodex()` | （待补） | → [`paintBook`](#u-77a4048b97) [`run`](#u-2bce4433bc) [`failed`](#u-3d0b0f4f55)<br>← [`openTab`](#u-5d0e7406a2) |
+| <a id="u-8acb394822"></a>L67 | 回调 | ↳ `guard(null) callback()` | （内联小回调） |  |
+| <a id="u-6aa9c26d34"></a>L75–77 | 函数 | `rankRow(row)` | （待补） | → [`avatarHtml`](#u-a09ab1c6cc)<br>← [`showRank`](#u-7b9d34c8db) |
+| <a id="u-7b9d34c8db"></a>L79–94 | 函数 | `async showRank()` | （待补） | → [`run`](#u-2bce4433bc) [`failed`](#u-3d0b0f4f55) [`rankRow`](#u-6aa9c26d34) [`icon`](#u-3c1e19bf14)<br>← [`openTab`](#u-5d0e7406a2) |
+| <a id="u-6773da0610"></a>L83 | 回调 | ↳ `guard(null) callback()` | （内联小回调） |  |
+| <a id="u-ce7ebd68df"></a>L90 | 回调 | ↳ `top.some(fn) callback(row)` | （内联小回调） |  |
+
+### `public/_v024/minigames/pass/expedition/js/lobby.js` <a id="f-184579c33c"></a>
+
+> （小结待补）
+
+- 类型 js · 120 行 · 5,406 字节 · blob `c00ab86387` · 解析：acorn (module) · 索引单元 31
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)
+- 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-c600bf9ee4"></a>L2 | `../../play/shell.js?v=20261229-85` | `esc, run as guard, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-c45c0775dc"></a>L3 | `./art.js?v=20261229-85` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-e91c91d32a"></a>L4 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-b7aaebb3a0"></a>L5 | `./store.js?v=20261229-85` | `game, getGuide, startRun` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-965a7bb72a"></a>L6 | `./roster.js?v=20261229-85` | `getRoster, savedSquad` | [`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56) |
+
+**导出**：[`currentDepth`](#u-ed737d843f)、[`showLobby`](#u-e985113852)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-7a64b88c39"></a>L8 | const | `stage` | （待补） |  |
+| <a id="u-b4c6b7aaa9"></a>L9 | let | `depth` | （待补） |  |
+| <a id="u-9c014eb29e"></a>L10 | let | `squad` | （待补） |  |
+| <a id="u-d096a93127"></a>L11 | let | `texts` | （待补） |  |
+| <a id="u-5af4977ef5"></a>L13–30 | 函数 | `poster()` | （待补） | ← [`paint`](#u-1fdf104c26) |
+| <a id="u-55fa10c86f"></a>L32–37 | 函数 | `depthButtons()` | （待补） | → [`icon`](#u-3c1e19bf14)<br>← [`depthPanel`](#u-0af49fed4b) |
+| <a id="u-a79aeba1be"></a>L32–37 | 回调 | ↳ `Array.from({ length: game.progress.depth_max }) callback(_, index)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3029d87e27"></a>L40–43 | 函数 | `depthLine(n)` | （待补） | ← [`depthPanel`](#u-0af49fed4b) [`pickDepth`](#u-5d28797773) |
+| <a id="u-0af49fed4b"></a>L45–49 | 函数 | `depthPanel()` | （待补） | → [`depthButtons`](#u-55fa10c86f) [`depthLine`](#u-3029d87e27)<br>← [`paint`](#u-1fdf104c26) [`pickDepth`](#u-5d28797773) [`showLobby`](#u-e985113852) |
+| <a id="u-a399be5c23"></a>L52–57 | 函数 | `runPanel()` | （待补） | → [`bust`](#u-a21c4d5bc5)<br>← [`paint`](#u-1fdf104c26) |
+| <a id="u-e0ba28e18b"></a>L54–56 | 回调 | ↳ `game.run.squad.map(fn) callback(member)` | （待补） |  |
+| <a id="u-9e2f6365af"></a>L59–66 | 函数 | `squadPanel()` | （待补） | → [`bust`](#u-a21c4d5bc5) [`icon`](#u-3c1e19bf14)<br>← [`paint`](#u-1fdf104c26) [`showLobby`](#u-e985113852) |
+| <a id="u-13d9c9b7a3"></a>L61–65 | 回调 | ↳ `Array.from({ length: 4 }) callback(_, index)` | （待补） |  |
+| <a id="u-d9138ad865"></a>L68 | 函数 | `onGo()` | （待补） | ← [`start`](#u-091cd3ef63) [`stage.addEventListener('click')`](#u-262b4d5916) |
+| <a id="u-1fdf104c26"></a>L70–74 | 函数 | `paint(fresh)` | （待补） | → [`poster`](#u-5af4977ef5) [`runPanel`](#u-a399be5c23) [`depthPanel`](#u-0af49fed4b) [`squadPanel`](#u-9e2f6365af)<br>← [`showLobby`](#u-e985113852) |
+| <a id="u-5d28797773"></a>L77–85 | 函数 | `pickDepth(n)` | （待补） | → [`depthLine`](#u-3029d87e27) [`depthPanel`](#u-0af49fed4b)<br>← [`stage.addEventListener('click')`](#u-262b4d5916) |
+| <a id="u-091cd3ef63"></a>L87–94 | 函数 | `async start(button)` | （待补） | → [`onGo`](#u-d9138ad865) [`run`](#u-2bce4433bc) [`startRun`](#u-d7159b2de3)<br>← [`stage.addEventListener('click')`](#u-262b4d5916) |
+| <a id="u-5aac9a65a5"></a>L92 | 回调 | ↳ `guard(button) callback()` | （内联小回调） |  |
+| <a id="u-2658075c4e"></a>L92 | 回调 | 　↳ `squad.map(fn) callback(member)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-262b4d5916"></a>L96–103 | 语句 | `stage.addEventListener('click')` | （待补） | → [`pickDepth`](#u-5d28797773) [`start`](#u-091cd3ef63) [`onGo`](#u-d9138ad865) |
+| <a id="u-0142774a1e"></a>L96–103 | 回调 | ↳ `stage.addEventListener('click') callback(event)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ed737d843f"></a>L106 | 函数 | `currentDepth()` | （待补） | ← [`ACTIONS`](#u-8f8eff45fd) [`showSquad`](#u-247d9bce0a) |
+| <a id="u-e985113852"></a>L108–120 | 函数 | `showLobby(go, { fresh = true } = {})` | （待补） | → [`paint`](#u-1fdf104c26) [`getRoster`](#u-f32adf3dc5) [`getGuide`](#u-3af260e6ca) [`savedSquad`](#u-f3f8d6efdc) [`depthPanel`](#u-0af49fed4b) [`squadPanel`](#u-9e2f6365af)<br>← [`openTab`](#u-5d0e7406a2) [`onShow(fn)`](#u-8799ce7a26) |
+| <a id="u-2ed54ac116"></a>L113–119 | 回调 | ↳ `Promise.all([getRoster(), getGuide()]).then(fn) callback([roster, { depths }])` | （待补） |  |
+| <a id="u-19bfbb54ad"></a>L115 | 回调 | 　↳ `depths.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-9993bb0a3d"></a>L119 | 回调 | ↳ `Promise.all([getRoster(), getGuide()]).then(([roster, { dep…(error)` | （内联小回调） |  |
+
+### `public/_v024/minigames/pass/expedition/js/map.js` <a id="f-62595162cc"></a>
+
+> （小结待补）
+
+- 类型 js · 104 行 · 4,466 字节 · blob `5119ccbf9d` · 解析：acorn (module) · 索引单元 29
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1)
+- 引用：[`public/_v024/minigames/pass/expedition/css/map.css`](05-frontend-css.md#f-037b72ff20)、[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-99b976eff9"></a>L2 | `../../play/shell.js?v=20261229-85` | `sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-189d73c773"></a>L3 | `./art.js?v=20261229-85` | `BOSSES, figure` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-4f514ce179"></a>L4 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-d6835d8b0e"></a>L5 | `./store.js?v=20261229-85` | `act, game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+
+**导出**：[`NODE_NAMES`](#u-63dece69e1)、[`ACT_NAMES`](#u-2e9dae5919)、[`showMap`](#u-77a6c7bf31)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-9a1b8bd037"></a>L7 | const | `stage` | （待补） |  |
+| <a id="u-63dece69e1"></a>L8 | const | `NODE_NAMES` 键：`battle` `elite` `event` `shop` `rest` `boss` | （待补） |  |
+| <a id="u-2e9dae5919"></a>L9 | const | `ACT_NAMES` | （待补） |  |
+| <a id="u-a777f59025"></a>L10 | const | `ROWS` | （待补） |  |
+| <a id="u-2a096cc4e8"></a>L12 | const | `GAP` | （待补） |  |
+| <a id="u-89c421e223"></a>L13 | const | `EDGE` | （待补） |  |
+| <a id="u-6fd9d2f193"></a>L14 | 函数 | `onMove()` | （待补） | ← [`go`](#u-2e9091b296) |
+| <a id="u-2f053d77d6"></a>L15 | let | `moving` | （待补） |  |
+| <a id="u-da9dc9ebfe"></a>L19–22 | 函数 | `shift()` | （待补） | ← [`spot`](#u-2ac07715b0) |
+| <a id="u-1957204a19"></a>L20 | 回调 | ↳ `game.run.map.nodes.filter(fn) callback(node)` | （内联小回调） |  |
+| <a id="u-0d7e093cb5"></a>L20 | 回调 | ↳ `game.run.map.nodes.filter((node) => node.id !== 'boss').map…(node)` | （内联小回调） |  |
+| <a id="u-2ac07715b0"></a>L24–28 | 函数 | `spot({ id, row, col })` | （待补） | → [`shift`](#u-da9dc9ebfe)<br>← [`edgesHtml`](#u-2250c16fcc) [`nodeHtml`](#u-7d7524bd9c) |
+| <a id="u-2250c16fcc"></a>L30–41 | 函数 | `edgesHtml(nodes, path)` | （待补） | → [`spot`](#u-2ac07715b0)<br>← [`showMap`](#u-77a6c7bf31) |
+| <a id="u-906130c4b7"></a>L31 | 回调 | ↳ `path.slice(1).map(fn) callback(id, index)` | （内联小回调） |  |
+| <a id="u-f5bf713962"></a>L33 | 回调 | ↳ `nodes.map(fn) callback(node)` | （内联小回调） |  |
+| <a id="u-86d1b84e4f"></a>L34–40 | 回调 | ↳ `nodes.flatMap(fn) callback(node)` | （待补） |  |
+| <a id="u-3978ab65df"></a>L34–40 | 回调 | 　↳ `node.next.map(fn) callback(next)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7d7524bd9c"></a>L43–50 | 函数 | `nodeHtml(node)` | （待补） | → [`spot`](#u-2ac07715b0) [`icon`](#u-3c1e19bf14) |
+| <a id="u-2e9091b296"></a>L52–65 | 函数 | `async go(button)` | （待补） | → [`onMove`](#u-6fd9d2f193) [`act`](#u-7815e58460)<br>← [`stage.addEventListener('click')`](#u-c87cbeb72c) |
+| <a id="u-c87cbeb72c"></a>L67–70 | 语句 | `stage.addEventListener('click')` | （待补） | → [`go`](#u-2e9091b296) |
+| <a id="u-4bb52900be"></a>L67–70 | 回调 | ↳ `stage.addEventListener('click') callback(event)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9e717facbf"></a>L73–82 | 函数 | `settle()` | （待补） | ← [`showMap`](#u-77a6c7bf31) |
+| <a id="u-77a6c7bf31"></a>L84–102 | 函数 | `showMap(move)` | （待补） | → [`figure`](#u-3fe0bf7736) [`edgesHtml`](#u-2250c16fcc) [`settle`](#u-9e717facbf)<br>← [`showRun`](#u-2e5f3930d1) |
+| <a id="u-4d9596c0da"></a>L89 | 回调 | ↳ `map.nodes.filter(fn) callback(node)` | （内联小回调） |  |
+| <a id="u-4bf9ee14d4"></a>L104 | 注释 | `* 出错时统一的提示。` |  |  |
+
+### `public/_v024/minigames/pass/expedition/js/offer.js` <a id="f-fc6058f9d2"></a>
+
+> （小结待补）
+
+- 类型 js · 69 行 · 3,171 字节 · blob `12eada3835` · 解析：acorn (module) · 索引单元 23
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)
+- 引用：[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-420fa4c1d5"></a>L2 | `../../play/shell.js?v=20261229-85` | `esc, openSheet, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-48b1e81a7b"></a>L3 | `./card.js?v=20261229-85` | `cardHtml` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
+| <a id="u-8637650811"></a>L4 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-f54fbdabfc"></a>L5 | `./store.js?v=20261229-85` | `game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-8926f3950b"></a>L6 | `./views.js?v=20261229-85` | `relicMark` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
+
+**导出**：[`showReward`](#u-93e86fdccc)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-b07a6ad52a"></a>L8 | const | `stage` | （待补） |  |
+| <a id="u-3ded62e98b"></a>L9 | const | `foot` | （待补） |  |
+| <a id="u-f75c362798"></a>L10 | 函数 | `send()` | （待补） | ← [`foot.addEventListener('click')`](#u-336f4455d5) |
+| <a id="u-05060df0e7"></a>L11 | let | `chosen` | （待补） |  |
+| <a id="u-9c8899592f"></a>L13 | const | `TITLES` 键：`battle` `elite` `boss` | （待补） |  |
+| <a id="u-57e64164fa"></a>L15–20 | 函数 | `headHtml({ kind, supply, relic })` | （待补） | → [`icon`](#u-3c1e19bf14) [`relicMark`](#u-ccffb24ba3)<br>← [`showReward`](#u-93e86fdccc) |
+| <a id="u-f3527c3f1a"></a>L22–26 | 函数 | `cardsHtml(cards)` | （待补） | ← [`showReward`](#u-93e86fdccc) |
+| <a id="u-fb9feffaee"></a>L23 | 函数 | ↳ `big(card, index)` | （待补） | → [`cardHtml`](#u-e76e511db4) |
+| <a id="u-4a0c39edc9"></a>L28–30 | 函数 | `relicsHtml(relics)` | （待补） | → [`relicMark`](#u-ccffb24ba3)<br>← [`showReward`](#u-93e86fdccc) |
+| <a id="u-e1711b8391"></a>L28–30 | 回调 | ↳ `relics.map(fn) callback(relic, index)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-48f5f03cfc"></a>L33–38 | 函数 | `choose(index)` | （待补） | ← [`stage.addEventListener('click')`](#u-4ba24da712) |
+| <a id="u-c7129d06d1"></a>L40 | 函数 | `onScreen()` | （待补） | ← [`stage.addEventListener('click')`](#u-4ba24da712) [`foot.addEventListener('click')`](#u-336f4455d5) |
+| <a id="u-a332ec690a"></a>L41 | 函数 | `taking()` | （待补） | ← [`foot.addEventListener('click')`](#u-336f4455d5) |
+| <a id="u-4ba24da712"></a>L43–51 | 语句 | `stage.addEventListener('click')` | （待补） | → [`onScreen`](#u-c7129d06d1) [`choose`](#u-48f5f03cfc) [`relicMark`](#u-ccffb24ba3) |
+| <a id="u-f3a7975068"></a>L43–51 | 回调 | ↳ `stage.addEventListener('click') callback(event)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-336f4455d5"></a>L52–57 | 语句 | `foot.addEventListener('click')` | （待补） | → [`onScreen`](#u-c7129d06d1) [`send`](#u-f75c362798) [`taking`](#u-a332ec690a) |
+| <a id="u-276721079a"></a>L52–57 | 回调 | ↳ `foot.addEventListener('click') callback(event)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-93e86fdccc"></a>L59–69 | 函数 | `showReward(act)` | （待补） | → [`headHtml`](#u-57e64164fa) [`cardsHtml`](#u-f3527c3f1a) [`relicsHtml`](#u-4a0c39edc9)<br>← [`showRun`](#u-2e5f3930d1) |
+
+### `public/_v024/minigames/pass/expedition/js/player.js` <a id="f-e1c0bb28c7"></a>
+
+> （小结待补）
+
+- 类型 js · 245 行 · 7,252 字节 · blob `832175a078` · 解析：acorn (module) · 索引单元 49
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)
+- 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/relic-icons.js`](#f-bb61704912)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-66bd38af80"></a>L2 | `../../play/shell.js?v=20261229-85` | `sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-8ad0e82790"></a>L3 | `./art.js?v=20261229-85` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-e3474c8e8c"></a>L4 | `./fx.js?v=20261229-85` | `banner, move, pop, shake, span, spotOf` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
+| <a id="u-be9f7c92fb"></a>L5 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-66a39b75df"></a>L6 | `./relic-icons.js?v=20261229-85` | `relicIcon` | [`public/_v024/minigames/pass/expedition/js/relic-icons.js`](#f-bb61704912) |
+| <a id="u-3c32e1c3a6"></a>L7 | `./foe.js?v=20261229-85` | `statusName` | [`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca) |
+
+**导出**：[`createPlayer`](#u-f5198fb9e7)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-d3f5f0d7b9"></a>L9 | const | `GOOD` | （待补） |  |
+| <a id="u-f5198fb9e7"></a>L15–245 | 函数 | `createPlayer(board)` | （待补） | ← [`createScene`](#u-3ada13f0b4) |
+| <a id="u-c6b70ea942"></a>L25–29 | 函数 | ↳ `play(name)` | （待补） | ← [`HANDLERS.draw`](#u-e5031affcf) [`HANDLERS.shuffle`](#u-7f2e6edd62) [`HANDLERS.hit`](#u-0b4367fe17) [`HANDLERS.lose`](#u-d4c431f8e3) [`HANDLERS.block`](#u-f1d805bf14) [`HANDLERS.heal`](#u-f86ae40952) …+1 |
+| <a id="u-dbf647c014"></a>L31–41 | 函数 | ↳ `wait(ms)` | （待补） | → [`span`](#u-e1739f3335)<br>← [`start`](#u-02da30c5cc) |
+| <a id="u-a17f11d3f2"></a>L31–41 | 回调 | 　↳ `Promise(fn) callback(resolve)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2dbbedabfa"></a>L37–40 | 函数 | 　　↳ `wake()` | （待补） | ← [`finish`](#u-85cc973d9f) [`stop`](#u-0fe4bbf6b8) |
+| <a id="u-731af8b9a8"></a>L43 | 函数 | ↳ `unit(who)` | （待补） | ← [`spot`](#u-8635956a02) [`setStatus`](#u-087313fdbc) [`repaint`](#u-c5d1aae36e) [`HANDLERS.hit`](#u-0b4367fe17) [`HANDLERS.lose`](#u-d4c431f8e3) [`HANDLERS.block`](#u-f1d805bf14) …+7 |
+| <a id="u-8635956a02"></a>L44 | 函数 | ↳ `spot(who)` | （待补） | → [`unit`](#u-731af8b9a8)<br>← [`HANDLERS.hit`](#u-0b4367fe17) [`HANDLERS.lose`](#u-d4c431f8e3) [`HANDLERS.block`](#u-f1d805bf14) [`HANDLERS.heal`](#u-f86ae40952) [`HANDLERS.status`](#u-9ef3f99500) |
+| <a id="u-087313fdbc"></a>L46–50 | 函数 | ↳ `setStatus(who, id, value)` | （待补） | → [`unit`](#u-731af8b9a8)<br>← [`HANDLERS.status`](#u-9ef3f99500) |
+| <a id="u-c5d1aae36e"></a>L51 | 函数 | ↳ `repaint(who)` | （待补） | → [`unit`](#u-731af8b9a8)<br>← [`HANDLERS.hit`](#u-0b4367fe17) [`HANDLERS.lose`](#u-d4c431f8e3) [`HANDLERS.block`](#u-f1d805bf14) [`HANDLERS.heal`](#u-f86ae40952) [`HANDLERS.status`](#u-9ef3f99500) |
+| <a id="u-2b0bedcffc"></a>L54–60 | 函数 | ↳ `HANDLERS.battle_start({ kind })` | （待补） | → [`banner`](#u-7d7c7b590f) [`bust`](#u-a21c4d5bc5) |
+| <a id="u-3d628411ce"></a>L61–64 | 函数 | ↳ `HANDLERS.turn({ n })` | （待补） |  |
+| <a id="u-d91b5496f6"></a>L65–68 | 函数 | ↳ `HANDLERS.turn_end()` | （待补） |  |
+| <a id="u-01f2583551"></a>L69–73 | 函数 | ↳ `HANDLERS.energy({ value, n })` | （待补） |  |
+| <a id="u-e5031affcf"></a>L74–81 | 函数 | ↳ `HANDLERS.draw({ uid })` | （待补） | → [`spotOf`](#u-7ca6037163) [`play`](#u-c6b70ea942) |
+| <a id="u-f4bbf3b241"></a>L82–85 | 函数 | ↳ `HANDLERS.draw_stop()` | （待补） |  |
+| <a id="u-7f2e6edd62"></a>L86–93 | 函数 | ↳ `HANDLERS.shuffle({ count })` | （待补） | → [`move`](#u-358a681cae) [`play`](#u-c6b70ea942) |
+| <a id="u-3530f05da1"></a>L94–105 | 函数 | ↳ `HANDLERS.play(event)` | （待补） | → [`banner`](#u-7d7c7b590f) [`bust`](#u-a21c4d5bc5) |
+| <a id="u-0b4367fe17"></a>L106–116 | 函数 | ↳ `HANDLERS.hit({ from, to, n, lost, hp, block, count })` | （待补） | → [`unit`](#u-731af8b9a8) [`pop`](#u-141907e4c4) [`spot`](#u-8635956a02) [`repaint`](#u-c5d1aae36e) [`play`](#u-c6b70ea942) |
+| <a id="u-d4c431f8e3"></a>L117–126 | 函数 | ↳ `HANDLERS.lose({ who, n, hp, why })` | （待补） | → [`unit`](#u-731af8b9a8) [`pop`](#u-141907e4c4) [`spot`](#u-8635956a02) [`shake`](#u-8d861784de) [`repaint`](#u-c5d1aae36e) [`play`](#u-c6b70ea942) |
+| <a id="u-f1d805bf14"></a>L127–134 | 函数 | ↳ `HANDLERS.block({ who, n, value })` | （待补） | → [`unit`](#u-731af8b9a8) [`repaint`](#u-c5d1aae36e) [`pop`](#u-141907e4c4) [`spot`](#u-8635956a02) [`play`](#u-c6b70ea942) |
+| <a id="u-f86ae40952"></a>L135–142 | 函数 | ↳ `HANDLERS.heal({ who, n, hp })` | （待补） | → [`unit`](#u-731af8b9a8) [`repaint`](#u-c5d1aae36e) [`pop`](#u-141907e4c4) [`spot`](#u-8635956a02) [`play`](#u-c6b70ea942) |
+| <a id="u-9ef3f99500"></a>L143–149 | 函数 | ↳ `HANDLERS.status({ who, id, n, value })` | （待补） | → [`setStatus`](#u-087313fdbc) [`repaint`](#u-c5d1aae36e) [`pop`](#u-141907e4c4) [`spot`](#u-8635956a02) [`statusName`](#u-4c057ca526) |
+| <a id="u-e45c95de04"></a>L150–155 | 函数 | ↳ `HANDLERS.discard({ uid, why })` | （待补） | → [`spotOf`](#u-7ca6037163) |
+| <a id="u-85176de249"></a>L156–161 | 函数 | ↳ `HANDLERS.exhaust({ uid })` | （待补） |  |
+| <a id="u-8a333cfcd3"></a>L162–167 | 函数 | ↳ `HANDLERS.add_card()` | （待补） | → [`pop`](#u-141907e4c4) [`spotOf`](#u-7ca6037163) |
+| <a id="u-6f0e5a9dcb"></a>L168–171 | 函数 | ↳ `HANDLERS.aura({ uid })` | （待补） |  |
+| <a id="u-161aa24eaa"></a>L172 | 函数 | ↳ `HANDLERS.aura_fire()` | （待补） |  |
+| <a id="u-c8fa4c668b"></a>L173–176 | 函数 | ↳ `HANDLERS.relic({ id })` | （待补） | → [`relicIcon`](#u-df72934ffa) |
+| <a id="u-33041dcf92"></a>L177–180 | 函数 | ↳ `HANDLERS.bonus({ id })` | （待补） | → [`icon`](#u-3c1e19bf14) |
+| <a id="u-37fe1466ca"></a>L181–184 | 函数 | ↳ `HANDLERS.passive({ who, name })` | （待补） | → [`unit`](#u-731af8b9a8) |
+| <a id="u-d0ea72ac4f"></a>L185–189 | 函数 | ↳ `HANDLERS.enemy_act({ who })` | （待补） | → [`unit`](#u-731af8b9a8) |
+| <a id="u-68c2b2b1f6"></a>L190–194 | 函数 | ↳ `HANDLERS.bound({ who })` | （待补） | → [`pop`](#u-141907e4c4) [`unit`](#u-731af8b9a8) |
+| <a id="u-77a273c331"></a>L195 | 函数 | ↳ `HANDLERS.phase(event)` | （待补） | → [`unit`](#u-731af8b9a8) |
+| <a id="u-7029abfdbe"></a>L196–199 | 函数 | ↳ `HANDLERS.rage()` | （待补） |  |
+| <a id="u-86d9e8657e"></a>L200–203 | 函数 | ↳ `HANDLERS.intent({ who, intent })` | （待补） | → [`unit`](#u-731af8b9a8) |
+| <a id="u-2a75e4ed87"></a>L204–209 | 函数 | ↳ `HANDLERS.death({ who })` | （待补） | → [`unit`](#u-731af8b9a8) [`play`](#u-c6b70ea942) |
+| <a id="u-ccf53895f4"></a>L210 | 函数 | ↳ `HANDLERS.battle_end({ win })` | （待补） |  |
+| <a id="u-02da30c5cc"></a>L213–219 | 函数 | ↳ `async start(events)` | （待补） | → [`wait`](#u-dbf647c014)<br>← [`run`](#u-6ebe8a4d82) |
+| <a id="u-6ebe8a4d82"></a>L223–228 | 函数 | ↳ `async run(events)` | （待补） | → [`start`](#u-02da30c5cc) |
+| <a id="u-85cc973d9f"></a>L230–234 | 函数 | ↳ `async finish()` | （待补） | → [`wake`](#u-2dbbedabfa) |
+| <a id="u-0fe4bbf6b8"></a>L236–240 | 函数 | ↳ `stop()` | （待补） | → [`wake`](#u-2dbbedabfa) |
+| <a id="u-2a23122cfa"></a>L241–243 | 函数 | ↳ `busy()` | （待补） |  |
+
+### `public/_v024/minigames/pass/expedition/js/relic-icons.js` <a id="f-bb61704912"></a>
+
+> （小结待补）
+
+- 类型 js · 44 行 · 4,736 字节 · blob `687a907244` · 解析：acorn (module) · 索引单元 2
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)
+
+**导出**：[`relicIcon`](#u-df72934ffa)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-691b65803f"></a>L2–42 | const | `PATHS` 键：`watch` `nameplate` `shield` `medkit` `flare` `gasmask` `stove` `glove` `metronome` `whetstone` `manual` `windbell` … | （待补） |  |
+| <a id="u-df72934ffa"></a>L44 | 函数 | `relicIcon(id)` | （待补） | ← [`HANDLERS.relic`](#u-c8fa4c668b) [`relicMark`](#u-ccffb24ba3) |
+
+### `public/_v024/minigames/pass/expedition/js/result.js` <a id="f-6ab5bb0ea1"></a>
+
+> （小结待补）
+
+- 类型 js · 56 行 · 2,882 字节 · blob `3542cce100` · 解析：acorn (module) · 索引单元 14
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)
+- 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-e11ec7bf7b"></a>L2 | `../../play/shell.js?v=20261229-85` | `isStill, rollNumber, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-bd2c13d315"></a>L3 | `./art.js?v=20261229-85` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-6f04992bb4"></a>L4 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-4cfd60a6a5"></a>L5 | `./map.js?v=20261229-85` | `ACT_NAMES` | [`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc) |
+| <a id="u-0dc987b857"></a>L6 | `./store.js?v=20261229-85` | `game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+
+**导出**：[`showResult`](#u-e8c4a9aedc)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-d447c2efb5"></a>L8 | const | `stage` | （待补） |  |
+| <a id="u-7533b2eac9"></a>L9 | const | `foot` | （待补） |  |
+| <a id="u-dce9417dfe"></a>L10–14 | const | `HEADS` 键：`win` `lose` `abandon` | （待补） |  |
+| <a id="u-9a96c5b2ed"></a>L16 | 函数 | `lineHtml({ name, count, score }, index)` | （待补） |  |
+| <a id="u-4147a3b275"></a>L18–26 | 函数 | `prizes({ settle })` | （待补） | → [`icon`](#u-3c1e19bf14)<br>← [`showResult`](#u-e8c4a9aedc) |
+| <a id="u-e8c4a9aedc"></a>L29–56 | 函数 | `showResult({ again, home })` | （待补） | → [`bust`](#u-a21c4d5bc5) [`prizes`](#u-4147a3b275) [`rollNumber`](#u-b851db43ad) [`isStill`](#u-80e9b8f3e6)<br>← [`showRun`](#u-2e5f3930d1) |
+| <a id="u-0b2ce4538c"></a>L32 | 回调 | ↳ `squad.reduce(fn) callback(best, member)` | （内联小回调） |  |
+| <a id="u-420c200afa"></a>L45 | 回调 | ↳ `setTimeout(fn) callback()` | （内联小回调） |  |
+| <a id="u-2284a500f7"></a>L49–55 | 函数 | ↳ `foot.onclick(event)` | （待补） |  |
+
+### `public/_v024/minigames/pass/expedition/js/rooms.js` <a id="f-d838384eb1"></a>
+
+> （小结待补）
+
+- 类型 js · 174 行 · 7,861 字节 · blob `58d728f6ea` · 解析：acorn (module) · 索引单元 50
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)
+- 引用：[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/scenes.js`](#f-26a0512c55)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-175405a914"></a>L2 | `../../play/shell.js?v=20261229-85` | `ask, esc, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-152169f1cc"></a>L3 | `./card.js?v=20261229-85` | `cardHtml` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
+| <a id="u-e27f961f31"></a>L4 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-c346ae4128"></a>L5 | `./scenes.js?v=20261229-85` | `eventScene, restScene, shopScene` | [`public/_v024/minigames/pass/expedition/js/scenes.js`](#f-26a0512c55) |
+| <a id="u-5b91c06371"></a>L6 | `./store.js?v=20261229-85` | `game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-a8c9eb925b"></a>L7 | `./views.js?v=20261229-85` | `confirmCard, pickCard, relicRow` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
+
+**导出**：[`showRoom`](#u-acd84779f3)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-0ed51fbe6c"></a>L9 | const | `stage` | （待补） |  |
+| <a id="u-a3c4020543"></a>L10 | 函数 | `send()` | （待补） | ← [`buyCard`](#u-bb9d506008) [`SHOP.relic`](#u-2b109abf6c) [`SHOP.remove`](#u-510c27b6ff) [`REST.heal`](#u-54c142bc78) [`REST.refine`](#u-6efaf48a2c) [`EVENT.choose`](#u-9370526173) …+1 |
+| <a id="u-acebd80ffe"></a>L12–16 | 函数 | `page(name, html, fresh)` | （待补） | ← [`showRoom`](#u-acd84779f3) |
+| <a id="u-7479512240"></a>L17 | 函数 | `deckOf(uids)` | （待补） | ← [`REST.refine`](#u-6efaf48a2c) [`EVENT.choose`](#u-9370526173) |
+| <a id="u-618ec54386"></a>L17 | 回调 | ↳ `game.run.deck.filter(fn) callback(card)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-bef7a7b266"></a>L19 | 注释 | `---------- 行商 ----------` |  |  |
+| <a id="u-1cb47b8c46"></a>L21–22 | 函数 | `price(item)` | （待补） | → [`icon`](#u-3c1e19bf14)<br>← [`shopHtml`](#u-22590ea826) |
+| <a id="u-22590ea826"></a>L24–37 | 函数 | `shopHtml()` | （待补） | → [`cardHtml`](#u-e76e511db4) [`price`](#u-1cb47b8c46) [`relicRow`](#u-8e0687b01f) [`shopScene`](#u-082965a0f8) [`icon`](#u-3c1e19bf14) |
+| <a id="u-3c3191e837"></a>L26–27 | 回调 | ↳ `cards.map(fn) callback(card, index)` | （内联小回调） |  |
+| <a id="u-b41f7d2e13"></a>L28–29 | 回调 | ↳ `relics.map(fn) callback(relic, index)` | （内联小回调） |  |
+| <a id="u-516891ed8f"></a>L39–43 | 函数 | `short(item)` | （待补） | ← [`buyCard`](#u-bb9d506008) [`SHOP.relic`](#u-2b109abf6c) [`SHOP.remove`](#u-510c27b6ff) |
+| <a id="u-bb9d506008"></a>L45–49 | 函数 | `async buyCard(index)` | （待补） | → [`short`](#u-516891ed8f) [`confirmCard`](#u-c19a6f9c0e) [`send`](#u-a3c4020543)<br>← [`SHOP.card`](#u-290348ee9e) |
+| <a id="u-f89b6a66ea"></a>L51–64 | const | `SHOP` 键：`card` `relic` `remove` | （待补） |  |
+| <a id="u-290348ee9e"></a>L52 | 函数 | ↳ `SHOP.card(index)` | （待补） | → [`buyCard`](#u-bb9d506008) |
+| <a id="u-2b109abf6c"></a>L53–57 | 函数 | ↳ `async SHOP.relic(index)` | （待补） | → [`short`](#u-516891ed8f) [`send`](#u-a3c4020543) |
+| <a id="u-510c27b6ff"></a>L58–63 | 函数 | ↳ `async SHOP.remove()` | （待补） | → [`short`](#u-516891ed8f) [`pickCard`](#u-298b8f779d) [`send`](#u-a3c4020543) |
+| <a id="u-b2ea8b6258"></a>L66 | 注释 | `---------- 休整 ----------` |  |  |
+| <a id="u-81fd422161"></a>L68–75 | 函数 | `restHtml()` | （待补） | → [`restScene`](#u-311b86f431) [`icon`](#u-3c1e19bf14) |
+| <a id="u-a4a3d5b9e1"></a>L77–83 | const | `REST` 键：`heal` `refine` | （待补） |  |
+| <a id="u-54c142bc78"></a>L78 | 函数 | ↳ `REST.heal()` | （待补） | → [`send`](#u-a3c4020543) |
+| <a id="u-6efaf48a2c"></a>L79–82 | 函数 | ↳ `async REST.refine()` | （待补） | → [`pickCard`](#u-298b8f779d) [`deckOf`](#u-7479512240) [`send`](#u-a3c4020543) |
+| <a id="u-35cc4f74b0"></a>L85 | 注释 | `---------- 际遇 ----------` |  |  |
+| <a id="u-463144156d"></a>L88 | 函数 | `effect(text)` | （待补） |  |
+| <a id="u-6b40bcc1fb"></a>L90–96 | 函数 | `optionHtml({ index, label, effects, odds, locked })` | （待补） |  |
+| <a id="u-c36dfee11e"></a>L99–112 | 函数 | `outcomeHtml(events)` | （待补） | → [`signed`](#u-620eda0c90)<br>← [`showRoom`](#u-acd84779f3) |
+| <a id="u-620eda0c90"></a>L101 | 函数 | ↳ `signed(label, n)` | （待补） | ← [`outcomeHtml`](#u-c36dfee11e) |
+| <a id="u-dee5a0a4d5"></a>L102–110 | 回调 | ↳ `events.flatMap(fn) callback(item)` | （待补） |  |
+| <a id="u-e8d2316be6"></a>L106 | 回调 | 　↳ `relics.find(fn) callback(relic)` | （内联小回调） |  |
+| <a id="u-0d09d53c6d"></a>L107 | 回调 | 　↳ `deck.find(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-f2ee39ebb1"></a>L108 | 回调 | 　↳ `deck.find(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-04882b4060"></a>L114 | let | `outcome` | （待补） |  |
+| <a id="u-80feb0d57a"></a>L116–121 | 函数 | `eventHtml()` | （待补） | → [`eventScene`](#u-e1638bb3fe) |
+| <a id="u-8d57e98b44"></a>L123–128 | const | `PICKS` 键：`remove` `refine` `swap` `copy` | （待补） |  |
+| <a id="u-42372b02ce"></a>L129–139 | const | `EVENT` 键：`choose` | （待补） |  |
+| <a id="u-9370526173"></a>L130–138 | 函数 | ↳ `async EVENT.choose(index)` | （待补） | → [`send`](#u-a3c4020543) [`pickCard`](#u-298b8f779d) [`deckOf`](#u-7479512240) |
+| <a id="u-dcfb07ca73"></a>L141–145 | const | `ROOMS` 键：`shop` `rest` `event` | （待补） |  |
+| <a id="u-be65e1f353"></a>L142 | 函数 | ↳ `ROOMS.shop.leave()` | （待补） |  |
+| <a id="u-0daedd7ad3"></a>L143 | 函数 | ↳ `ROOMS.rest.leave()` | （待补） |  |
+| <a id="u-32bae51df3"></a>L144 | 函数 | ↳ `ROOMS.event.leave()` | （待补） |  |
+| <a id="u-8b2c80a7c8"></a>L148–152 | 函数 | `paintFoot(label)` | （待补） | ← [`showRoom`](#u-acd84779f3) |
+| <a id="u-7e9947b617"></a>L154–163 | 函数 | `handle(event)` | （待补） | → [`send`](#u-a3c4020543) |
+| <a id="u-70278cd555"></a>L164 | 语句 | `stage.addEventListener('click')` | （待补） |  |
+| <a id="u-1476e64417"></a>L165 | 语句 | `document.querySelector('#go').addEventListener('click')` | （待补） |  |
+| <a id="u-acd84779f3"></a>L168–174 | 函数 | `showRoom(act, { fresh = true, events = [] } = {})` | （待补） | → [`outcomeHtml`](#u-c36dfee11e) [`page`](#u-acebd80ffe) [`paintFoot`](#u-8b2c80a7c8)<br>← [`showRun`](#u-2e5f3930d1) [`step`](#u-a5e0a53b95) |
+
+### `public/_v024/minigames/pass/expedition/js/roster.js` <a id="f-e6da5e4a56"></a>
+
+> （小结待补）
+
+- 类型 js · 51 行 · 2,161 字节 · blob `a69b50adca` · 解析：acorn (module) · 索引单元 20
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)
+- 引用：[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-033166872a"></a>L2 | `../../play/shell.js?v=20261229-85` | `api` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-ed947e83a3"></a>L3 | `./store.js?v=20261229-85` | `game` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+
+**导出**：[`SIZE`](#u-72d414e48d)、[`getRoster`](#u-f32adf3dc5)、[`keepSquad`](#u-e27d4088f1)、[`savedSquad`](#u-f3f8d6efdc)、[`autoSquad`](#u-db9b6ae345)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-568641d7af"></a>L5 | const | `KEY` | （待补） |  |
+| <a id="u-72d414e48d"></a>L6 | const | `SIZE` | （待补） |  |
+| <a id="u-d1016a7ef9"></a>L7 | let | `cache` | （待补） |  |
+| <a id="u-f32adf3dc5"></a>L10–16 | 函数 | `async getRoster({ fresh = false } = {})` | （待补） | ← [`openLobby`](#u-e657859d2e) [`onShow(fn)`](#u-8799ce7a26) [`showLobby`](#u-e985113852) [`showSquad`](#u-247d9bce0a) |
+| <a id="u-b1317d21a5"></a>L18–24 | 函数 | `remembered()` | （待补） | ← [`savedSquad`](#u-f3f8d6efdc) |
+| <a id="u-e27d4088f1"></a>L26 | 函数 | `keepSquad(members)` | （待补） | ← [`refresh`](#u-ada20dac38) |
+| <a id="u-f445f1564f"></a>L26 | 回调 | ↳ `members.map(fn) callback(member)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f3f8d6efdc"></a>L29–33 | 函数 | `savedSquad(roster)` | （待补） | → [`remembered`](#u-b1317d21a5) [`autoSquad`](#u-db9b6ae345)<br>← [`showLobby`](#u-e985113852) [`showSquad`](#u-247d9bce0a) |
+| <a id="u-ffa8f16e65"></a>L31 | 回调 | ↳ `keys.map(fn) callback(key)` | （内联小回调） |  |
+| <a id="u-726688dc1f"></a>L31 | 回调 | 　↳ `roster.find(fn) callback(member)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-db9b6ae345"></a>L36–51 | 函数 | `autoSquad(roster)` | （待补） | → [`fit`](#u-62f3e4bd31)<br>← [`savedSquad`](#u-f3f8d6efdc) [`ACTIONS`](#u-8f8eff45fd) |
+| <a id="u-e8bdf0a674"></a>L38 | 函数 | ↳ `strength(member)` | （待补） | ← [`fit`](#u-62f3e4bd31) |
+| <a id="u-0714e3a5c5"></a>L38 | 回调 | 　↳ `member.cards.some(fn) callback(card)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-62f3e4bd31"></a>L39–44 | 函数 | ↳ `fit(member)` | （待补） | → [`strength`](#u-e8bdf0a674)<br>← [`autoSquad`](#u-db9b6ae345) |
+| <a id="u-3746e7dc05"></a>L40 | 回调 | 　↳ `squad.filter(fn) callback(other)` | （内联小回调） |  |
+| <a id="u-0107b59278"></a>L41 | 回调 | 　↳ `squad.some(fn) callback(other)` | （内联小回调） |  |
+| <a id="u-676ceddac8"></a>L46 | 回调 | ↳ `roster.filter(fn) callback(member)` | （内联小回调） |  |
+| <a id="u-3fc1a6e305"></a>L48 | 回调 | ↳ `rest.reduce(fn) callback(best, member)` | （内联小回调） |  |
+
+### `public/_v024/minigames/pass/expedition/js/rules.js` <a id="f-c8b1615f5c"></a>
+
+> （小结待补）
+
+- 类型 js · 21 行 · 896 字节 · blob `9a0b1dd1e2` · 解析：acorn (module) · 索引单元 5
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7)
+- 引用：[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-5192513f5e"></a>L2 | `../../play/shell.js?v=20261229-85` | `openSheet` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-ea644fb652"></a>L3 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+
+**导出**：[`showRules`](#u-406b637f14)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-a4002dff0e"></a>L5–12 | const | `STEPS` | （待补） |  |
+| <a id="u-406b637f14"></a>L14–21 | 函数 | `showRules()` | （待补） | → [`icon`](#u-3c1e19bf14)<br>← [`actions.rules`](#u-f3f8fda205) |
+| <a id="u-67b29f85ae"></a>L17–19 | 回调 | ↳ `STEPS.map(fn) callback([name, title, text])` | （待补） |  |
+
+### `public/_v024/minigames/pass/expedition/js/scenes.js` <a id="f-26a0512c55"></a>
+
+> （小结待补）
+
+- 类型 js · 31 行 · 1,837 字节 · blob `ec605ce5f3` · 解析：acorn (module) · 索引单元 8
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)
+- 引用：[`public/_v024/minigames/pass/expedition/css/rooms.css`](05-frontend-css.md#f-d9aa573b69)
+
+**导出**：[`eventScene`](#u-e1638bb3fe)、[`shopScene`](#u-082965a0f8)、[`restScene`](#u-311b86f431)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-bcd9926ade"></a>L2–17 | const | `SCENES` 键：`vending` `infirmary` `duelist` `archive` `broadcast` `convoy` `statue` `card_table` `greenhouse` `mirror` `oldfriend` `workshop` … | （待补） |  |
+| <a id="u-eb3d746771"></a>L18 | const | `SHOP` 键：`who` `tone` `pose` | （待补） |  |
+| <a id="u-72bfcb1349"></a>L19 | const | `REST` 键：`who` `tone` `pose` | （待补） |  |
+| <a id="u-89968b85ff"></a>L21 | 函数 | `image(who)` | （待补） | ← [`scene`](#u-976de3ad70) |
+| <a id="u-976de3ad70"></a>L23–27 | 函数 | `scene({ who, tone, pose }, title, more = '')` | （待补） | → [`image`](#u-89968b85ff)<br>← [`eventScene`](#u-e1638bb3fe) [`shopScene`](#u-082965a0f8) [`restScene`](#u-311b86f431) |
+| <a id="u-e1638bb3fe"></a>L29 | 函数 | `eventScene(id, title)` | （待补） | → [`scene`](#u-976de3ad70)<br>← [`eventHtml`](#u-80feb0d57a) |
+| <a id="u-082965a0f8"></a>L30 | 函数 | `shopScene(more)` | （待补） | → [`scene`](#u-976de3ad70)<br>← [`shopHtml`](#u-22590ea826) |
+| <a id="u-311b86f431"></a>L31 | 函数 | `restScene()` | （待补） | → [`scene`](#u-976de3ad70)<br>← [`restHtml`](#u-81fd422161) |
+
+### `public/_v024/minigames/pass/expedition/js/squad.js` <a id="f-346d0afca1"></a>
+
+> （小结待补）
+
+- 类型 js · 210 行 · 8,615 字节 · blob `b2ef5da64e` · 解析：acorn (module) · 索引单元 64
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)
+- 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)、[`public/_v024/minigames/pass/tile-window.js`](#f-ec87152afd)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-a2088555f2"></a>L2 | `../../play/shell.js?v=20261229-85` | `api, esc, run as guard, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-13d0e78992"></a>L3 | `../../tile-window.js?v=20261229-85` | `createTileWindow` | [`public/_v024/minigames/pass/tile-window.js`](#f-ec87152afd) |
+| <a id="u-c44283fb79"></a>L4 | `./art.js?v=20261229-85` | `bust, figure` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
+| <a id="u-3b7a126d75"></a>L5 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-0f581a1f37"></a>L6 | `./lobby.js?v=20261229-85` | `currentDepth` | [`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c) |
+| <a id="u-8322bab964"></a>L7 | `./roster.js?v=20261229-85` | `autoSquad, getRoster, keepSquad, savedSquad, SIZE` | [`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56) |
+| <a id="u-d4acea5bd0"></a>L8 | `./store.js?v=20261229-85` | `getGuide, startRun` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+| <a id="u-fbde469119"></a>L9 | `./tip.js?v=20261229-85` | `showTip` | [`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99) |
+| <a id="u-e1738a97a0"></a>L10 | `./views.js?v=20261229-85` | `showCards, zoomCard` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
+
+**导出**：[`showSquad`](#u-247d9bce0a)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-4af6dd9052"></a>L12–15 | const | `JOBS` | （待补） |  |
+| <a id="u-da46b1e510"></a>L16 | const | `stage` | （待补） |  |
+| <a id="u-5cc93ab022"></a>L17 | 函数 | `$(selector)` | （待补） | ← [`paintSlots`](#u-414bc5d957) [`paintCards`](#u-6c357f37f7) [`paintTotals`](#u-dac9c0c8f3) [`refresh`](#u-ada20dac38) [`applyFilter`](#u-8438733e83) [`showSquad`](#u-247d9bce0a) |
+| <a id="u-f0b8429fa4"></a>L18 | let | `roster` | （待补） |  |
+| <a id="u-7d79911b4d"></a>L20 | let | `slots` | （待补） |  |
+| <a id="u-eae5173efa"></a>L21 | let | `active` | （待补） |  |
+| <a id="u-9709cba7c2"></a>L22 | let | `filter` 键：`stars` `job` | （待补） |  |
+| <a id="u-99761c5a9a"></a>L23 | let | `shown` | （待补） |  |
+| <a id="u-02333a8e05"></a>L24 | let | `tiles` | （待补） |  |
+| <a id="u-33627a2e48"></a>L25 | let | `preview` | （待补） |  |
+| <a id="u-2e93f7c1cd"></a>L26 | let | `asked` | （待补） |  |
+| <a id="u-962891071b"></a>L27 | 函数 | `onStart()` | （待补） | ← [`ACTIONS`](#u-8f8eff45fd) |
+| <a id="u-9cef88f6da"></a>L29 | 函数 | `members()` | （待补） | ← [`paintTotals`](#u-dac9c0c8f3) [`refresh`](#u-ada20dac38) [`ACTIONS`](#u-8f8eff45fd) |
+| <a id="u-a4fba6c6ea"></a>L31–36 | 函数 | `slotHtml(member, index)` | （待补） | → [`icon`](#u-3c1e19bf14) [`figure`](#u-3fe0bf7736)<br>← [`paintSlots`](#u-414bc5d957) |
+| <a id="u-414bc5d957"></a>L39–52 | 函数 | `paintSlots()` | （待补） | → [`$`](#u-5cc93ab022) [`slotHtml`](#u-a4fba6c6ea)<br>← [`refresh`](#u-ada20dac38) [`ACTIONS`](#u-8f8eff45fd) |
+| <a id="u-8c03f91dd0"></a>L41–51 | 回调 | ↳ `slots.forEach(fn) callback(member, index)` | （待补） |  |
+| <a id="u-6c357f37f7"></a>L55–61 | 函数 | `paintCards()` | （待补） | → [`$`](#u-5cc93ab022)<br>← [`refresh`](#u-ada20dac38) [`ACTIONS`](#u-8f8eff45fd) |
+| <a id="u-fd5e7acfa8"></a>L58–59 | 回调 | ↳ `member.cards.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-dac9c0c8f3"></a>L63–71 | 函数 | `paintTotals()` | （待补） | → [`members`](#u-9cef88f6da) [`$`](#u-5cc93ab022) [`icon`](#u-3c1e19bf14)<br>← [`refresh`](#u-ada20dac38) [`showSquad`](#u-247d9bce0a) |
+| <a id="u-9b261582ea"></a>L68 | 回调 | ↳ `bonuses.map(fn) callback(bonus, index)` | （内联小回调） |  |
+| <a id="u-ada20dac38"></a>L74–88 | 函数 | `async refresh()` | （待补） | → [`keepSquad`](#u-e27d4088f1) [`members`](#u-9cef88f6da) [`paintSlots`](#u-414bc5d957) [`paintCards`](#u-6c357f37f7) [`$`](#u-5cc93ab022) [`paintTotals`](#u-dac9c0c8f3)<br>← [`toggle`](#u-76cffa02cb) [`ACTIONS`](#u-8f8eff45fd) [`showSquad`](#u-247d9bce0a) |
+| <a id="u-bce7b0cf1b"></a>L81 | 回调 | ↳ `members().map(fn) callback(member)` | （内联小回调） |  |
+| <a id="u-1a7a19d599"></a>L90–95 | 函数 | `tileHtml(member)` | （待补） | → [`bust`](#u-a21c4d5bc5) [`icon`](#u-3c1e19bf14)<br>← [`draw`](#u-4849ef462b) |
+| <a id="u-0607daeaa6"></a>L91 | 回调 | ↳ `slots.some(fn) callback(slot)` | （内联小回调） |  |
+| <a id="u-8438733e83"></a>L97–103 | 函数 | `applyFilter()` | （待补） | → [`$`](#u-5cc93ab022)<br>← [`ACTIONS`](#u-8f8eff45fd) [`showSquad`](#u-247d9bce0a) |
+| <a id="u-c063d5662c"></a>L98 | 回调 | ↳ `roster.filter(fn) callback(member)` | （内联小回调） |  |
+| <a id="u-0e73e7d29f"></a>L105–107 | 函数 | `markTiles()` | （待补） | ← [`toggle`](#u-76cffa02cb) [`ACTIONS`](#u-8f8eff45fd) |
+| <a id="u-1b5d4f2661"></a>L106 | 回调 | ↳ `slots.some(fn) callback(slot)` | （内联小回调） |  |
+| <a id="u-76cffa02cb"></a>L110–124 | 函数 | `toggle(id)` | （待补） | → [`markTiles`](#u-0e73e7d29f) [`refresh`](#u-ada20dac38)<br>← [`ACTIONS`](#u-8f8eff45fd) |
+| <a id="u-b551b5e0b7"></a>L111 | 回调 | ↳ `slots.findIndex(fn) callback(slot)` | （内联小回调） |  |
+| <a id="u-9917ed80ec"></a>L117 | 回调 | ↳ `roster.find(fn) callback(member)` | （内联小回调） |  |
+| <a id="u-1542cc1699"></a>L126–129 | 函数 | `async openCard(id)` | （待补） | → [`zoomCard`](#u-0b10bd9732)<br>← [`ACTIONS`](#u-8f8eff45fd) |
+| <a id="u-50388a853f"></a>L127 | 回调 | ↳ `preview?.cards.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-8f8eff45fd"></a>L131–164 | const | `ACTIONS` | （待补） | → [`paintSlots`](#u-414bc5d957) [`paintCards`](#u-6c357f37f7) [`toggle`](#u-76cffa02cb) [`openCard`](#u-1542cc1699) [`showCards`](#u-2751353818) [`showTip`](#u-b3c91fc2e1) …+9 |
+| <a id="u-73f8f940dc"></a>L132–137 | 回调 | ↳ `(anonymous fn)(node)` | （待补） |  |
+| <a id="u-99cd46c8fd"></a>L138 | 回调 | ↳ `(anonymous fn)(node)` | （内联小回调） |  |
+| <a id="u-aa67fcd52c"></a>L139 | 回调 | ↳ `(anonymous fn)(node)` | （内联小回调） |  |
+| <a id="u-d741b3535b"></a>L140 | 回调 | ↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-3763a6f90e"></a>L141–144 | 回调 | ↳ `(anonymous fn)(node)` | （待补） |  |
+| <a id="u-1df89b6cd2"></a>L145–148 | 回调 | ↳ `(anonymous fn)(node)` | （待补） |  |
+| <a id="u-c4c03a6f15"></a>L149–152 | 回调 | ↳ `(anonymous fn)(node)` | （待补） |  |
+| <a id="u-8bab6f8484"></a>L153–159 | 回调 | ↳ `(anonymous fn)()` | （待补） |  |
+| <a id="u-9f1acd0750"></a>L160–163 | 回调 | ↳ `async (anonymous fn)(node)` | （待补） |  |
+| <a id="u-6d6019ba6c"></a>L161 | 回调 | 　↳ `guard(node) callback()` | （内联小回调） |  |
+| <a id="u-60b1dc6df4"></a>L161 | 回调 | 　　↳ `members().map(fn) callback(member)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-881158ca5b"></a>L166–175 | 函数 | `handle(event)` | （待补） |  |
+| <a id="u-52bf97b35d"></a>L176 | 语句 | `stage.addEventListener('click')` | （待补） |  |
+| <a id="u-4280b0f715"></a>L177 | 语句 | `document.querySelector('#go').addEventListener('click')` | （待补） |  |
+| <a id="u-e77d7265cf"></a>L179–181 | 函数 | `starChips()` | （待补） | → [`icon`](#u-3c1e19bf14)<br>← [`showSquad`](#u-247d9bce0a) |
+| <a id="u-7054e9ccc6"></a>L179–181 | 回调 | ↳ `[0, 6, 5, 4, 3, 2, 1].map(fn) callback(n)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-dae31f9c04"></a>L182 | 函数 | `jobChips()` | （待补） | → [`icon`](#u-3c1e19bf14)<br>← [`showSquad`](#u-247d9bce0a) |
+| <a id="u-acfb0b2e6b"></a>L182 | 回调 | ↳ `JOBS.map(fn) callback([id, name])` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-247d9bce0a"></a>L184–210 | 函数 | `async showSquad(start)` | （待补） | → [`starChips`](#u-e77d7265cf) [`jobChips`](#u-dae31f9c04) [`icon`](#u-3c1e19bf14) [`currentDepth`](#u-ed737d843f) [`getGuide`](#u-3af260e6ca) [`getRoster`](#u-f32adf3dc5) …+6<br>← [`go`](#u-accf76600f) |
+| <a id="u-39b98d385f"></a>L201 | 回调 | ↳ `getGuide().catch(fn) callback()` | （内联小回调） |  |
+| <a id="u-4849ef462b"></a>L206 | 函数 | ↳ `draw(index)` | （待补） | → [`tileHtml`](#u-1a7a19d599) |
+
+### `public/_v024/minigames/pass/expedition/js/store.js` <a id="f-d1251965d5"></a>
+
+> （小结待补）
+
+- 类型 js · 79 行 · 2,662 字节 · blob `9f706452b5` · 解析：acorn (module) · 索引单元 13
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)
+- 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-f4b05b9e15"></a>L2 | `../../play/shell.js?v=20261229-85` | `api, requestId, setBalance, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+
+**导出**：[`game`](#u-365dee77e6)、[`getGuide`](#u-3af260e6ca)、[`loadState`](#u-8aee2cef0f)、[`startRun`](#u-d7159b2de3)、[`isStale`](#u-8587bb5b4f)、[`report`](#u-6fd13b35f2)、[`act`](#u-7815e58460)、[`pace`](#u-f149811816)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-365dee77e6"></a>L5–11 | const | `game` 键：`progress` `daily` `weekCleared` `step` `run` | （待补） |  |
+| <a id="u-1856cda120"></a>L13 | let | `guide` | ⚠️（代码已改，这段说明待核对）首页的轮播、公告和活动，由 `createGuide` 创建。 |  |
+| <a id="u-3af260e6ca"></a>L15–21 | 函数 | `getGuide()` | （待补） | ← [`explain`](#u-a04a4a76df) [`showLobby`](#u-e985113852) [`showSquad`](#u-247d9bce0a) [`keywordRows`](#u-8eff455732) |
+| <a id="u-8fd91b9534"></a>L16–19 | 回调 | ↳ `api('expedition/guide').catch(fn) callback(error)` | （待补） |  |
+| <a id="u-8aee2cef0f"></a>L24–30 | 函数 | `async loadState()` | （待补） | ← [`afterResult`](#u-1bff09dcd7) [`onShow(fn)`](#u-8799ce7a26) [`act`](#u-7815e58460) |
+| <a id="u-d7159b2de3"></a>L33–37 | 函数 | `async startRun(depth, squad)` | （待补） | ← [`start`](#u-091cd3ef63) [`ACTIONS`](#u-8f8eff45fd) |
+| <a id="u-8587bb5b4f"></a>L40 | 函数 | `isStale(error)` | （待补） | ← [`arrive`](#u-76989b1969) [`step`](#u-a5e0a53b95) [`send`](#u-120fd431a4) [`report`](#u-6fd13b35f2) [`act`](#u-7815e58460) |
+| <a id="u-6fd13b35f2"></a>L43–47 | 函数 | `report(error)` | （待补） | → [`isStale`](#u-8587bb5b4f)<br>← [`arrive`](#u-76989b1969) [`step`](#u-a5e0a53b95) [`send`](#u-120fd431a4) |
+| <a id="u-7815e58460"></a>L53–69 | 函数 | `async act(action)` | （待补） | → [`isStale`](#u-8587bb5b4f) [`loadState`](#u-8aee2cef0f) [`setBalance`](#u-ed0fb42357)<br>← [`step`](#u-a5e0a53b95) [`send`](#u-120fd431a4) [`go`](#u-2e9091b296) |
+| <a id="u-97ed0915bc"></a>L71 | const | `FAST_KEY` | （待补） |  |
+| <a id="u-f149811816"></a>L73–79 | const | `pace` 键：`fast` `set` | （待补） |  |
+| <a id="u-e04911be68"></a>L75–78 | 函数 | ↳ `pace.set(on)` | （待补） |  |
+
+### `public/_v024/minigames/pass/expedition/js/tip.js` <a id="f-70e8b73f99"></a>
+
+> （小结待补）
+
+- 类型 js · 35 行 · 1,439 字节 · blob `e30582a2a6` · 解析：acorn (module) · 索引单元 7
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)
+- 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-c3c4247d7f"></a>L2 | `../../play/shell.js?v=20261229-85` | `esc, pushBack` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+
+**导出**：[`closeTip`](#u-f6b802fd55)、[`showTip`](#u-b3c91fc2e1)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-7bee4c3a2e"></a>L4 | let | `shown` | （待补） |  |
+| <a id="u-f6b802fd55"></a>L6–11 | 函数 | `closeTip()` | （待补） | ← [`close`](#u-235de4f00d) [`showTip`](#u-b3c91fc2e1) [`document.addEventListener('pointerdown')`](#u-2739604bc6) |
+| <a id="u-b3c91fc2e1"></a>L14–30 | 函数 | `showTip(anchor, lines)` | （待补） | → [`closeTip`](#u-f6b802fd55)<br>← [`explain`](#u-a04a4a76df) [`click`](#u-de1aadeb11) [`ACTIONS`](#u-8f8eff45fd) |
+| <a id="u-00f92e743d"></a>L21 | 回调 | ↳ `lines.map(fn) callback({ title, text, icon = '' })` | （内联小回调） |  |
+| <a id="u-2739604bc6"></a>L33–35 | 语句 | `document.addEventListener('pointerdown')` | （待补） | → [`closeTip`](#u-f6b802fd55) |
+| <a id="u-fc727b3566"></a>L33–35 | 回调 | ↳ `document.addEventListener('pointerdown') callback(event)` | （与所在语句同范围，说明见其上级） |  |
+
+### `public/_v024/minigames/pass/expedition/js/views.js` <a id="f-9f98a4fdd4"></a>
+
+> （小结待补）
+
+- 类型 js · 112 行 · 4,554 字节 · blob `fe98de9ab5` · 解析：acorn (module) · 索引单元 30
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7)、[`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)
+- 引用：[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/relic-icons.js`](#f-bb61704912)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-6841182501"></a>L2 | `../../play/shell.js?v=20261229-85` | `esc, openSheet` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-2a7b2f066d"></a>L3 | `./card.js?v=20261229-85` | `cardHtml, refinedOf` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
+| <a id="u-86433aae5e"></a>L4 | `./icons.js?v=20261229-85` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
+| <a id="u-7b93c7e40f"></a>L5 | `./relic-icons.js?v=20261229-85` | `relicIcon` | [`public/_v024/minigames/pass/expedition/js/relic-icons.js`](#f-bb61704912) |
+| <a id="u-64d0ee3cc9"></a>L6 | `./store.js?v=20261229-85` | `getGuide` | [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) |
+
+**导出**：[`zoomCard`](#u-0b10bd9732)、[`showCards`](#u-2751353818)、[`pickCard`](#u-298b8f779d)、[`confirmCard`](#u-c19a6f9c0e)、[`relicMark`](#u-ccffb24ba3)、[`relicRow`](#u-8e0687b01f)、[`showRelics`](#u-86757ed26b)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-8eff455732"></a>L9–14 | 函数 | `async keywordRows(text)` | （待补） | → [`getGuide`](#u-3af260e6ca) [`icon`](#u-3c1e19bf14)<br>← [`zoomCard`](#u-0b10bd9732) |
+| <a id="u-75e274b867"></a>L11–13 | 回调 | ↳ `statuses.filter(({ name }) => text.includes(name)).map(fn) …(status)` | （待补） |  |
+| <a id="u-b437ecaa49"></a>L11 | 回调 | ↳ `statuses.filter(fn) callback({ name })` | （内联小回调） |  |
+| <a id="u-0b10bd9732"></a>L17–27 | 函数 | `zoomCard(card)` | （待补） | → [`icon`](#u-3c1e19bf14) [`cardHtml`](#u-e76e511db4) [`refinedOf`](#u-8289ca5831) [`keywordRows`](#u-8eff455732)<br>← [`openCard`](#u-1542cc1699) [`actions.pick`](#u-55cce2254a) |
+| <a id="u-704bbd2519"></a>L24–26 | 回调 | ↳ `keywordRows(card.text).then(fn) callback #0(rows)` | （待补） |  |
+| <a id="u-bbcd0dce45"></a>L26 | 回调 | ↳ `keywordRows(card.text).then(fn) callback #1()` | （内联小回调） |  |
+| <a id="u-b3d181dbba"></a>L29–31 | 函数 | `grid(cards, able = () => true)` | （待补） | → [`cardHtml`](#u-e76e511db4)<br>← [`showCards`](#u-2751353818) [`pickCard`](#u-298b8f779d) |
+| <a id="u-b705593058"></a>L29–31 | 回调 | ↳ `cards.map(fn) callback(card, index)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f2ec7e650c"></a>L29 | 回调 | ↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-2751353818"></a>L34–42 | 函数 | `showCards(title, cards)` | （待补） | → [`grid`](#u-b3d181dbba) [`icon`](#u-3c1e19bf14)<br>← [`click`](#u-de1aadeb11) [`ACTIONS.deck`](#u-5bb99d168f) [`ACTIONS`](#u-8f8eff45fd) |
+| <a id="u-55cce2254a"></a>L40 | 函数 | ↳ `actions.pick(button)` | （待补） | → [`zoomCard`](#u-0b10bd9732) |
+| <a id="u-298b8f779d"></a>L45–75 | 函数 | `pickCard({ title, cards, ok, refine = false, danger = false })` | （待补） | → [`grid`](#u-b3d181dbba)<br>← [`SHOP.remove`](#u-510c27b6ff) [`REST.refine`](#u-6efaf48a2c) [`EVENT.choose`](#u-9370526173) |
+| <a id="u-485bc4a2ab"></a>L46–74 | 回调 | ↳ `Promise(fn) callback(resolve)` | （待补） |  |
+| <a id="u-f322db5642"></a>L54–70 | 函数 | 　↳ `actions.pick(button)` | （待补） | → [`cardHtml`](#u-e76e511db4) [`icon`](#u-3c1e19bf14) [`refinedOf`](#u-8289ca5831) |
+| <a id="u-66d2b1b8cd"></a>L63–67 | 函数 | 　　↳ `actions.ok(_, sheet)` | （待补） |  |
+| <a id="u-a8491091aa"></a>L72 | 函数 | 　↳ `onClose()` | （待补） |  |
+| <a id="u-c19a6f9c0e"></a>L78–95 | 函数 | `confirmCard(card, ok)` | （待补） | → [`cardHtml`](#u-e76e511db4)<br>← [`buyCard`](#u-bb9d506008) |
+| <a id="u-71dd31dffe"></a>L79–94 | 回调 | ↳ `Promise(fn) callback(resolve)` | （待补） |  |
+| <a id="u-ffdef9950d"></a>L87–90 | 函数 | 　↳ `actions.ok(_, sheet)` | （待补） |  |
+| <a id="u-e37d61ac25"></a>L92 | 函数 | 　↳ `onClose()` | （待补） |  |
+| <a id="u-ccffb24ba3"></a>L98 | 函数 | `relicMark(relic)` | （待补） | → [`relicIcon`](#u-df72934ffa)<br>← [`DRAW.relics`](#u-c732f5f119) [`LOOK.relics`](#u-71d9eb3e4d) [`headHtml`](#u-57e64164fa) [`relicsHtml`](#u-4a0c39edc9) [`stage.addEventListener('click')`](#u-4ba24da712) [`relicRow`](#u-8e0687b01f) |
+| <a id="u-8e0687b01f"></a>L100–101 | 函数 | `relicRow(relic, end = '')` | （待补） | → [`relicMark`](#u-ccffb24ba3)<br>← [`shopHtml`](#u-22590ea826) [`showRelics`](#u-86757ed26b) |
+| <a id="u-86757ed26b"></a>L103–112 | 函数 | `showRelics(relics)` | （待补） | → [`relicRow`](#u-8e0687b01f) [`count`](#u-0a05039f12) [`icon`](#u-3c1e19bf14)<br>← [`ACTIONS.relics`](#u-c5f7baba81) |
+| <a id="u-0a05039f12"></a>L104 | 函数 | ↳ `count(relic)` | （待补） | ← [`showRelics`](#u-86757ed26b) |
+| <a id="u-b63096ab16"></a>L109 | 回调 | ↳ `relics.map(fn) callback(relic)` | （内联小回调） |  |
+
+### `public/_v024/minigames/pass/expedition/js/words.js` <a id="f-18ee88e9f8"></a>
+
+> （小结待补）
+
+- 类型 js · 61 行 · 2,829 字节 · blob `62d18965ad` · 解析：acorn (module) · 索引单元 16
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)
+- 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-2a7152b71e"></a>L2 | `../../play/shell.js?v=20261229-85` | `esc` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+
+**导出**：[`STATUS_NAMES`](#u-ba76c0d963)、[`briefOf`](#u-af0c176245)、[`sentence`](#u-f4c97f0202)、[`amount`](#u-bd3a31589c)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-ba76c0d963"></a>L5–7 | const | `STATUS_NAMES` 键：`vulnerable` `weak` `burn` `bind` `strength` `regen` `thorns` | （待补） |  |
+| <a id="u-ace136036a"></a>L8 | const | `STATUS_IDS` | （待补） |  |
+| <a id="u-0b6932a838"></a>L8 | 回调 | ↳ `Object.entries(STATUS_NAMES).map(fn) callback([id, name])` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e3b971d21d"></a>L10 | const | `NUMBER` | （待补） |  |
+| <a id="u-1902df849c"></a>L11–19 | const | `RULES` | （待补） |  |
+| <a id="u-03025bb7d8"></a>L19 | 回调 | ↳ `` [ [`造成 ${NUMBER} 点伤害`, 'hit', '伤害'], [`所有敌人失去 ${NUMBER} 点生命…([pattern, id, label]) `` | （内联小回调） |  |
+| <a id="u-dadaba3d1a"></a>L20 | const | `TIMES` | （待补） |  |
+| <a id="u-fe759fe721"></a>L21 | const | `STATUS` | （待补） |  |
+| <a id="u-34fbafef34"></a>L23–27 | 函数 | `mark(part)` | （待补） | ← [`sentence`](#u-f4c97f0202) |
+| <a id="u-37b4fe4618"></a>L28 | 函数 | `toneOf(arrow)` | （待补） | ← [`briefOf`](#u-af0c176245) [`sentence`](#u-f4c97f0202) |
+| <a id="u-af0c176245"></a>L31–53 | 函数 | `briefOf(card)` | （待补） | → [`toneOf`](#u-37b4fe4618)<br>← [`chips`](#u-d98e10eb2e) |
+| <a id="u-56dbcd1d5b"></a>L42 | 回调 | ↳ `RULES.find(fn) callback([pattern])` | （内联小回调） |  |
+| <a id="u-f4c97f0202"></a>L56–58 | 函数 | `sentence(parts)` | （待补） | → [`toneOf`](#u-37b4fe4618) [`mark`](#u-34fbafef34)<br>← [`cardFace`](#u-6fc5edcfbf) |
+| <a id="u-d86e8500e9"></a>L56–58 | 回调 | ↳ `parts.map(fn) callback(part)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-bd3a31589c"></a>L61 | 函数 | `amount({ n, times = 1 })` | （待补） | ← [`chips`](#u-d98e10eb2e) |
 
 ### `public/_v024/minigames/pass/farm/js/app.js` <a id="f-265954f7fd"></a>
 
@@ -2781,7 +4001,7 @@
 > 两个新玩法共用外壳的入口（ES module），玩法页面只引用它。汇总导出接口、弹层、返回、音效等功能，另有余额、防连点和导航；加载后自动接好顶栏按钮、声音、明暗和主站。
 
 - 类型 js · 138 行 · 5,231 字节 · blob `9f70cecf72` · 解析：acorn (module) · 索引单元 34
-- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/play/demo.html`](04-frontend-html.md#f-850d4d785a)、[`public/_v024/minigames/pass/play/demo.js`](#f-3f1c97809b)、[`public/_v024/minigames/pass/play/net.js`](#f-b4d7c39c26)、[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/coach.js`](#f-30b7069384)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9)、[`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)、[`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56)、[`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)、[`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8)、[`public/_v024/minigames/pass/play/demo.html`](04-frontend-html.md#f-850d4d785a)、[`public/_v024/minigames/pass/play/demo.js`](#f-3f1c97809b)、[`public/_v024/minigames/pass/play/net.js`](#f-b4d7c39c26)、[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
 - 引用：[`public/_v024/minigames/pass/play/host.js`](#f-d538705158)、[`public/_v024/minigames/pass/play/icons.js`](#f-aaf546d4c2)、[`public/_v024/minigames/pass/play/net.js`](#f-b4d7c39c26)、[`public/_v024/minigames/pass/play/sheet.js`](#f-f0ff7ba4a0)、[`public/_v024/minigames/pass/play/sound.js`](#f-a0cf01c595)
 
 **导入**
@@ -2800,18 +4020,18 @@
 |---|---|---|---|---|
 | <a id="u-4f21555c30"></a>L8–10 | export | `{ api, ask, back, backDepth, closeSheets, esc, icon, isAwake, leave, onHide, on…` |  |  |
 | <a id="u-2af02c47ee"></a>L12 | const | `still` | 系统「减少动态效果」设置的查询。 |  |
-| <a id="u-80e9b8f3e6"></a>L14 | 函数 | `isStill()` | 玩家是不是要求减少动态效果。 |  |
+| <a id="u-80e9b8f3e6"></a>L14 | 函数 | `isStill()` | ⚠️（代码已改，这段说明待核对）玩家是不是要求减少动态效果。 | ← [`board.hurt`](#u-b8f26f8a3d) [`move`](#u-358a681cae) [`burst`](#u-07d98786ed) [`showResult`](#u-e8c4a9aedc) |
 | <a id="u-b74f08f3cd"></a>L17–23 | 函数 | `money(value)` | 数量的短写法，过万写成万、过亿写成亿，最多两位小数。 | → [`trim`](#u-a9fe8a5f7e) |
 | <a id="u-a9fe8a5f7e"></a>L19 | 函数 | ↳ `trim(number)` | 保留两位小数并去掉末尾的零。 | ← [`money`](#u-b74f08f3cd) |
 | <a id="u-4d01daf99c"></a>L25 | const | `rolls` | 每个数字节点现在滚到哪里，用来接着滚。 |  |
-| <a id="u-b851db43ad"></a>L27–38 | 函数 | `rollNumber(node, to, { format = String, ms = 700 } = {})` | 让节点里的数字滚到新值，连着调用时从一半接着滚；要求减少动态效果时直接换。 | → [`step`](#u-8b0ce1fdb3)<br>← [`setBalance`](#u-ed0fb42357) |
+| <a id="u-b851db43ad"></a>L27–38 | 函数 | `rollNumber(node, to, { format = String, ms = 700 } = {})` | 让节点里的数字滚到新值，连着调用时从一半接着滚；要求减少动态效果时直接换。 | → [`step`](#u-8b0ce1fdb3)<br>← [`paintHud`](#u-59d785b11a) [`showResult`](#u-e8c4a9aedc) [`setBalance`](#u-ed0fb42357) |
 | <a id="u-8b0ce1fdb3"></a>L31–36 | 函数 | ↳ `step(time)` | 滚动的一帧：先快后慢算出现在的数，没到头就排下一帧。 | ← [`rollNumber`](#u-b851db43ad) |
 | <a id="u-212f8991f9"></a>L40 | let | `balance` | 最新的缘元，回主站时带回去。 |  |
-| <a id="u-ed0fb42357"></a>L42–49 | 函数 | `setBalance(next, { quiet = false } = {})` | 更新所有显示缘元的地方，`quiet` 时不滚动。 | → [`rollNumber`](#u-b851db43ad)<br>← [`DEMOS.reward`](#u-f248cb2c9a) [`onShow(fn)`](#u-f2c5077591) [`onShow(fn)`](#u-8b2687c366) [`if (!host)`](#u-1b3be48cea) |
+| <a id="u-ed0fb42357"></a>L42–49 | 函数 | `setBalance(next, { quiet = false } = {})` | 更新所有显示缘元的地方，`quiet` 时不滚动。 | → [`rollNumber`](#u-b851db43ad)<br>← [`act`](#u-7815e58460) [`DEMOS.reward`](#u-f248cb2c9a) [`onShow(fn)`](#u-f2c5077591) [`onShow(fn)`](#u-8b2687c366) [`if (!host)`](#u-1b3be48cea) |
 | <a id="u-d2f61b451a"></a>L50 | 函数 | `getBalance()` | 取最新的缘元，还不知道时是 `undefined`。 | ← [`DEMOS.reward`](#u-f248cb2c9a) [`onShow(fn)`](#u-f2c5077591) |
 | <a id="u-52ca27307e"></a>L52 | let | `working` | 是不是有操作正在进行。 |  |
-| <a id="u-2bce4433bc"></a>L57–77 | 函数 | `async run(button, task)` | 执行一次操作：整页同时只跑一个，按钮置灰，出错用提示条说明；成功返回结果，出错或被挡下返回 `undefined`。 | → [`toast`](#u-a8055d8350)<br>← [`DEMOS.busy`](#u-77ab650bb7) [`DEMOS.fail`](#u-6821fd5211) |
-| <a id="u-ca95e995af"></a>L80–98 | 函数 | `createTabs(nav, onPick)` | 接好底部导航的点击，返回切换高亮的函数。 | ← [`setTab`](#u-6e943f4072) |
+| <a id="u-2bce4433bc"></a>L57–77 | 函数 | `async run(button, task)` | 执行一次操作：整页同时只跑一个，按钮置灰，出错用提示条说明；成功返回结果，出错或被挡下返回 `undefined`。 | → [`toast`](#u-a8055d8350)<br>← [`step`](#u-a5e0a53b95) [`showCodex`](#u-450e731552) [`showRank`](#u-7b9d34c8db) [`start`](#u-091cd3ef63) [`ACTIONS`](#u-8f8eff45fd) [`DEMOS.busy`](#u-77ab650bb7) …+1 |
+| <a id="u-ca95e995af"></a>L80–98 | 函数 | `createTabs(nav, onPick)` | 接好底部导航的点击，返回切换高亮的函数。 | ← [`setTab`](#u-069c42082a) [`setTab`](#u-6e943f4072) |
 | <a id="u-23f17f9d63"></a>L83–92 | 函数 | ↳ `set(name)` | 把高亮和滑块移到指定名字的按钮。 |  |
 | <a id="u-34132fa464"></a>L84 | 回调 | 　↳ `tabs.findIndex(fn) callback(tab)` | （内联小回调） |  |
 | <a id="u-0f7f147ac5"></a>L93–96 | 回调 | ↳ `nav.addEventListener('click') callback(event)` | 点导航按钮时把名字交给页面。 |  |
@@ -3127,14 +4347,14 @@
 > 让几千张卡的仓库也滑得动：只保留屏幕附近几行的网格列表。
 
 - 类型 js · 76 行 · 3,071 字节 · blob `fb9b09cf8a` · 解析：acorn (module) · 索引单元 9
-- 被引用：[`public/_v024/minigames/pass/warehouse.css`](05-frontend-css.md#f-d4eac4d787)、[`public/_v024/minigames/pass/warehouse.js`](#f-78ef9aa21a)
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)、[`public/_v024/minigames/pass/warehouse.css`](05-frontend-css.md#f-d4eac4d787)、[`public/_v024/minigames/pass/warehouse.js`](#f-78ef9aa21a)
 
 **导出**：[`createTileWindow`](#u-4ac1b27487)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-bbabe31425"></a>L3 | const | `SPARE` | 屏幕上下各多画几屏，1.2 屏。 |  |
-| <a id="u-4ac1b27487"></a>L9–76 | 函数 | `createTileWindow({ list, scroller, draw })` | 只把屏幕附近几行放进页面的网格列表：滚动时补上靠近的行、去掉离远的，其余高度用上下留白撑开。返回 `reset(count)`。 | → [`measure`](#u-2483159a2e) [`later`](#u-acf09c7bfc)<br>← [`createWarehouse`](#u-d0f3d452c5) |
+| <a id="u-4ac1b27487"></a>L9–76 | 函数 | `createTileWindow({ list, scroller, draw })` | 只把屏幕附近几行放进页面的网格列表：滚动时补上靠近的行、去掉离远的，其余高度用上下留白撑开。返回 `reset(count)`。 | → [`measure`](#u-2483159a2e) [`later`](#u-acf09c7bfc)<br>← [`showSquad`](#u-247d9bce0a) [`createWarehouse`](#u-d0f3d452c5) |
 | <a id="u-33dc33cc07"></a>L17 | 函数 | ↳ `html(start, end)` | 拼出从第几格到第几格的 HTML。 | ← [`place`](#u-8941b1d5b0) [`reset`](#u-9ce7eb419b) |
 | <a id="u-e9bf96a8f0"></a>L17 | 回调 | 　↳ `Array.from({ length: Math.max(0, end - start) }) callback(_, n)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-2483159a2e"></a>L20–27 | 函数 | ↳ `measure()` | 按已经画出来的第一格量出每行几格和行距，还没有高度时返回 `false`。 | ← [`createTileWindow`](#u-4ac1b27487) [`reset`](#u-9ce7eb419b) |

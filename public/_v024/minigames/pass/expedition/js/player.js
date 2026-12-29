@@ -15,6 +15,7 @@ const GOOD = ['strength', 'regen', 'thorns'];
 export function createPlayer(board) {
   const { me, foes, hand } = board;
   let hurried = false;
+  let stopped = false;
   let wake = null;
   let running = null;
   let soundAt = 0;
@@ -210,7 +211,7 @@ export function createPlayer(board) {
   };
 
   async function start(events) {
-    for (let index = 0; index < events.length; index += 1) {
+    for (let index = 0; index < events.length && !stopped; index += 1) {
       const event = events[index];
       next = events[index + 1];
       await wait(HANDLERS[event.type]?.(event) || 0);
@@ -230,6 +231,12 @@ export function createPlayer(board) {
       hurried = true;
       wake?.();
       await running;
+    },
+    /** 画面要拆了：剩下的不播了。 */
+    stop() {
+      stopped = true;
+      hurried = true;
+      wake?.();
     },
     get busy() {
       return Boolean(running);

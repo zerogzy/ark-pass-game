@@ -10,6 +10,15 @@
 |---|---|---|---|
 | [`public/_v024/minigames/pass/card-viewer.css`](#f-1199764fdd) | 142 | 106 | 通行证检视器样式表（`.cv` 前缀），由 `index.html` 和 `showcase.html` 用 `<link>` 引入。全屏深色展台（大隐藏另有自己的底色）、准备立… |
 | [`public/_v024/minigames/pass/draw.css`](#f-900fc6774e) | 172 | 119 | 抽卡页的样式，由 `index.html` 在 `ui.css` 之后、`reveal.css` 之前加载：卡池按钮、待机盒子与说明、本池卡面、次要入口、抽卡按钮、结果面板和抽卡… |
+| [`public/_v024/minigames/pass/expedition/css/battle-fx.css`](#f-303b6b645f) | 82 | 68 |  |
+| [`public/_v024/minigames/pass/expedition/css/battle.css`](#f-afced17b5e) | 153 | 135 |  |
+| [`public/_v024/minigames/pass/expedition/css/card.css`](#f-7e9453b4ae) | 96 | 40 |  |
+| [`public/_v024/minigames/pass/expedition/css/frame.css`](#f-a513db9ffa) | 162 | 77 |  |
+| [`public/_v024/minigames/pass/expedition/css/library.css`](#f-79f8dc3251) | 35 | 29 |  |
+| [`public/_v024/minigames/pass/expedition/css/lobby.css`](#f-bece14dc21) | 84 | 59 |  |
+| [`public/_v024/minigames/pass/expedition/css/map.css`](#f-037b72ff20) | 57 | 40 |  |
+| [`public/_v024/minigames/pass/expedition/css/rooms.css`](#f-d9aa573b69) | 110 | 87 |  |
+| [`public/_v024/minigames/pass/expedition/css/squad.css`](#f-375f492232) | 77 | 63 |  |
 | [`public/_v024/minigames/pass/farm/css/frame.css`](#f-8d7306e5d2) | 266 | 116 | 农庄外框：顶栏、导航、滚动区、按钮、提示和响应式布局，配色和字体来自主站的 `theme.css`。 |
 | [`public/_v024/minigames/pass/farm/css/pages.css`](#f-ab212943ff) | 132 | 121 | 农庄各页自己的样式：总览的产业卡和庄务、加工台的流水线、客栈的客人和菜单、好友。 |
 | [`public/_v024/minigames/pass/farm/css/parts.css`](#f-31f1da38ff) | 217 | 166 | 农庄各页共用的零件：海报、面板、标签、进度条、选择条、格子卡、列表行和升级面板。 |
@@ -360,6 +369,900 @@
 | <a id="u-a6fee6493a"></a>L168 | `.draw-pool` | `@media (max-height: 560px)` | 1 |
 | <a id="u-0f751c2a4b"></a>L170–172 | `@media (max-height: 420px)` |  | 1 条子规则 |
 | <a id="u-e763632674"></a>L171 | `.draw-roster` | `@media (max-height: 420px)` | 1 |
+
+### `public/_v024/minigames/pass/expedition/css/battle-fx.css` <a id="f-303b6b645f"></a>
+
+> （小结待补）
+
+- 类型 css · 82 行 · 5,271 字节 · blob `c19f0d5c1c` · 解析：postcss · 索引单元 68
+- 被引用：[`public/_v024/minigames/pass/expedition/css/battle.css`](#f-afced17b5e)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)
+
+#### <a id="u-0dc739d59b"></a>L1–13 · 战斗里会动的东西：指向、受击、跳数字、横幅、碎片、引导。都只动位移、缩放、透明度。
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-f3d167dbf0"></a>L3 | `.ex-layer` |  | 5 |
+| <a id="u-c3ef6acdb6"></a>L4 | `.ex-edge` |  | 6 |
+| <a id="u-d4ff5f2337"></a>L6 | `.ex-body > .ex-flash` |  | 1 |
+| <a id="u-c09ca0a07e"></a>L7 | `.ex-body` |  | 2 |
+| <a id="u-a2a3fd7ed1"></a>L8 | `.ex-body.is-ready` |  | 1 |
+| <a id="u-2854371d12"></a>L9 | `.ex-body.is-gone > canvas:not(.ex-shard)` |  | 1 |
+| <a id="u-ea4deba2a0"></a>L10 | `.ex-shard` |  | 2 |
+| <a id="u-869c0fbbbd"></a>L11 | `.ex-foe.is-dead` |  | 1 |
+| <a id="u-b6c10fbec9"></a>L12 | `.ex-foe.is-dead .ex-under, .ex-foe.is-dead .ex-intent` |  | 1 |
+| <a id="u-71fc1ba0d8"></a>L13 | `.ex-foe.is-dead .ex-figure::before` |  | 2 |
+
+#### <a id="u-1c44f21597"></a>L15–19 · 选中要打人的牌：能打的敌人脚下亮起一块，瞄准的那位再放大一点
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-1426f816e2"></a>L16 | `.is-aiming .ex-foe .ex-figure::before` |  | 2 |
+| <a id="u-c0706d8a5b"></a>L17 | `.ex-foe.is-hot .ex-figure` |  | 2 |
+| <a id="u-9fce76d582"></a>L18 | `.ex-foe.is-hot .ex-figure::before` |  | 2 |
+| <a id="u-929721b8b4"></a>L19 | `.ex-foe.is-hot .ex-under strong` |  | 1 |
+
+#### <a id="u-102ef5a77f"></a>L21–29 · 预计打掉的一段先变白，右边写数字
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-baf9907748"></a>L22 | `.ex-guess` |  | 9 |
+| <a id="u-9491dda72d"></a>L23 | `.ex-guess:empty` |  | 1 |
+| <a id="u-918a8c0c47"></a>L24 | `.is-kill .ex-guess` |  | 2 |
+| <a id="u-072c7dc8d9"></a>L25 | `.has-guess .ex-hp-now` |  | 1 |
+| <a id="u-5a4693d3b1"></a>L26 | `.has-guess .ex-hp-lose` |  | 2 |
+| <a id="u-8b4047da41"></a>L28 | `.ex-aim` |  | 7 |
+| <a id="u-206d548fc5"></a>L29 | `.ex-aim.is-on` |  | 1 |
+
+#### <a id="u-bd1d83b00c"></a>L30–55 · 白边垫在底下，压在暗红的残影上也看得清
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-7a04e4e525"></a>L31 | `.ex-aim path:not(:last-child)` |  | 3 |
+| <a id="u-a418b5b5d1"></a>L32 | `.ex-aim path:nth-child(2)` |  | 2 |
+| <a id="u-0ed5349c1d"></a>L33 | `.ex-aim path:last-child` |  | 3 |
+| <a id="u-2d39e26e58"></a>L34 | `.is-dragging` |  | 1 |
+| <a id="u-6182f6db4f"></a>L36 | `.ex-pop` |  | 6 |
+| <a id="u-6111efe968"></a>L37 | `.ex-pop b` |  | 2 |
+| <a id="u-4208e4fc5f"></a>L38 | `.ex-pop .pl-icon` |  | 4 |
+| <a id="u-2f5e438b50"></a>L39 | `.ex-pop.is-hit` |  | 1 |
+| <a id="u-f52a432ed8"></a>L40 | `.ex-pop.is-block` |  | 1 |
+| <a id="u-9163627ec0"></a>L41 | `.ex-pop.is-heal` |  | 1 |
+| <a id="u-590d0710dc"></a>L42 | `.ex-pop.is-burn` |  | 1 |
+| <a id="u-ee143d0b81"></a>L43 | `.ex-pop:is(.is-gain, .is-curse, .is-word) b` |  | 4 |
+| <a id="u-93c01bfda2"></a>L44 | `.ex-pop.is-gain` |  | 1 |
+| <a id="u-062a6b8f40"></a>L45 | `.ex-pop.is-curse` |  | 1 |
+| <a id="u-0f9dfa3b12"></a>L46 | `.ex-badge` |  | 2 |
+| <a id="u-f3659322e9"></a>L48 | `.ex-burst` |  | 2 |
+| <a id="u-3cc42496d2"></a>L49 | `.ex-burst.is-block` |  | 1 |
+| <a id="u-dcbdd560b4"></a>L50 | `.ex-burst.is-burn` |  | 1 |
+| <a id="u-c0e7d31a62"></a>L51 | `.ex-burst i` |  | 1 |
+| <a id="u-d75646fd66"></a>L52 | `.ex-burst i:first-child` |  | 3 |
+| <a id="u-fadc7f6445"></a>L53 | `.ex-burst i:last-child` |  | 3 |
+| <a id="u-99c4828e9c"></a>L55 | `.ex-card.is-flying` |  | 5 |
+
+#### <a id="u-30d08e3e74"></a>L57–66 · 横幅
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-b97e137451"></a>L59 | `.ex-banner` |  | 6 |
+| <a id="u-628c4a937f"></a>L60 | `.ex-banner > i` |  | 4 |
+| <a id="u-6b4b789515"></a>L61 | `.ex-banner img` |  | 6 |
+| <a id="u-01dc927ded"></a>L62 | `.ex-banner span` |  | 9 |
+| <a id="u-8370bb6f56"></a>L63 | `.ex-banner b` |  | 2 |
+| <a id="u-c73a905c75"></a>L64 | `.ex-banner em` |  | 2 |
+| <a id="u-8add4a00fe"></a>L65 | `.ex-banner.is-signature` |  | 2 |
+| <a id="u-9e49d8a577"></a>L66 | `.ex-banner.is-phase b` |  | 1 |
+
+#### <a id="u-b567144dd1"></a>L68–82 · 第一场的引导
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-b3a4698cc9"></a>L70 | `.ex-coach` |  | 3 |
+| <a id="u-d1fc9b226a"></a>L71 | `.ex-coach > i` |  | 4 |
+| <a id="u-e8e28cc996"></a>L72 | `.ex-coach > p` |  | 11 |
+| <a id="u-aa9e01e8de"></a>L73 | `.ex-coach b` |  | 3 |
+| <a id="u-37082f15b2"></a>L75–82 | `@media (max-width: 760px)` |  | 6 条子规则 |
+| <a id="u-945712ed41"></a>L76 | `.ex-banner` | `@media (max-width: 760px)` | 1 |
+| <a id="u-d7b046309c"></a>L77 | `.ex-banner b` | `@media (max-width: 760px)` | 1 |
+| <a id="u-5e63052f44"></a>L78 | `.ex-banner.is-signature` | `@media (max-width: 760px)` | 1 |
+| <a id="u-d04b01e704"></a>L79 | `.ex-banner.is-phase b` | `@media (max-width: 760px)` | 1 |
+| <a id="u-71a5cb9203"></a>L80 | `.ex-banner img` | `@media (max-width: 760px)` | 1 |
+| <a id="u-5045202192"></a>L81 | `.ex-pop b` | `@media (max-width: 760px)` | 1 |
+
+### `public/_v024/minigames/pass/expedition/css/battle.css` <a id="f-afced17b5e"></a>
+
+> （小结待补）
+
+- 类型 css · 153 行 · 11,753 字节 · blob `018955a7d9` · 解析：postcss · 索引单元 135
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)
+- 引用：[`public/_v024/minigames/pass/expedition/css/battle-fx.css`](#f-303b6b645f)
+
+#### <a id="u-1d73b08e18"></a>L1–3 · 战斗画面的布局：敌人占上面，我方一条、费用和牌堆一条，手牌在最底下。动画和特效在 battle-fx.css。
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-5a0a10ab46"></a>L3 | `.ex-battle` |  | 9 |
+
+#### <a id="u-aebea180b1"></a>L5–13 · 背景：冷灰底上一块斜切的暗红，和海报同一套
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-1b40237e2a"></a>L6 | `.ex-ground` |  | 3 |
+| <a id="u-f44e775c46"></a>L7 | `.ex-ground::before` |  | 5 |
+| <a id="u-d288596530"></a>L8 | `.ex-ground::after` |  | 6 |
+| <a id="u-14b0f23de7"></a>L9 | `.ex-ground i` |  | 4 |
+| <a id="u-48f68dcd67"></a>L10 | `[data-theme="dark"] .ex-ground` |  | 1 |
+| <a id="u-41e93ec8ee"></a>L11 | `[data-theme="dark"] .ex-ground::before` |  | 1 |
+| <a id="u-edc32dec59"></a>L12 | `[data-theme="dark"] .ex-ground::after` |  | 1 |
+| <a id="u-e79e3c611e"></a>L13 | `[data-theme="dark"] .ex-ground i` |  | 1 |
+
+#### <a id="u-8a8e23a8d3"></a>L14–25 · 第二层偏海蓝，第三层偏灰紫
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-821db0523d"></a>L15 | `[data-act="2"] .ex-ground` |  | 1 |
+| <a id="u-2697e6a003"></a>L16 | `[data-act="2"] .ex-ground::before` |  | 1 |
+| <a id="u-a3f1ebc4eb"></a>L17 | `[data-act="2"] .ex-ground i` |  | 1 |
+| <a id="u-c92e40407c"></a>L18 | `[data-act="3"] .ex-ground` |  | 1 |
+| <a id="u-9597c78b36"></a>L19 | `[data-act="3"] .ex-ground i` |  | 1 |
+| <a id="u-a82a20fb1b"></a>L20 | `[data-theme="dark"] [data-act="2"] .ex-ground` |  | 1 |
+| <a id="u-d21d053620"></a>L21 | `[data-theme="dark"] [data-act="2"] .ex-ground::before` |  | 1 |
+| <a id="u-dbbc2b5f62"></a>L22 | `[data-theme="dark"] [data-act="2"] .ex-ground i` |  | 1 |
+| <a id="u-8c6b1b669c"></a>L23 | `[data-theme="dark"] [data-act="3"] .ex-ground` |  | 1 |
+| <a id="u-7fe1c15b8b"></a>L24 | `[data-theme="dark"] [data-act="3"] .ex-ground::before` |  | 1 |
+| <a id="u-a0cf193214"></a>L25 | `[data-theme="dark"] [data-act="3"] .ex-ground i` |  | 1 |
+
+#### <a id="u-adf16ef085"></a>L27–50 · 敌人
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-334f75ec56"></a>L29 | `.ex-foes` |  | 7 |
+| <a id="u-74edb48ef9"></a>L30 | `.ex-foe` |  | 7 |
+| <a id="u-02226aa37d"></a>L31 | `.ex-foe.is-boss` |  | 1 |
+| <a id="u-7577c8f521"></a>L32 | `.ex-intent` |  | 8 |
+| <a id="u-a4ef5cbcef"></a>L33 | `.ex-intent span` |  | 9 |
+| <a id="u-4ab33bd915"></a>L34 | `.ex-intent b` |  | 1 |
+| <a id="u-540f9d44a3"></a>L35 | `.ex-intent .pl-icon` |  | 3 |
+| <a id="u-9d7edb9087"></a>L36 | `.ex-intent .is-attack` |  | 3 |
+| <a id="u-ce2790d060"></a>L37 | `.ex-intent .is-attack b` |  | 1 |
+| <a id="u-35b053d322"></a>L38 | `.ex-intent .is-attack small` |  | 1 |
+| <a id="u-c952982417"></a>L39 | `.ex-intent .is-attack .pl-icon` |  | 2 |
+| <a id="u-911fdc1b4c"></a>L40 | `.ex-intent :is(.is-block, .is-heal) .pl-icon` |  | 1 |
+| <a id="u-5705083647"></a>L41 | `.ex-intent .is-buff .pl-icon` |  | 1 |
+| <a id="u-8c93ce904d"></a>L42 | `.ex-intent :is(.is-debuff, .is-noise) .pl-icon` |  | 1 |
+| <a id="u-a14f23e6da"></a>L43 | `.ex-intent:empty` |  | 1 |
+| <a id="u-0fd9ab51df"></a>L45 | `.ex-figure` |  | 4 |
+| <a id="u-70fa594828"></a>L46 | `.ex-body` |  | 9 |
+| <a id="u-7456985368"></a>L47 | `.ex-body > canvas:not(.ex-shard)` |  | 4 |
+| <a id="u-4a853913b4"></a>L48 | `.ex-figure` |  | 3 |
+| <a id="u-c5b8afc8ee"></a>L49 | `.ex-body` |  | 4 |
+| <a id="u-a3308efefe"></a>L50 | `.ex-figure::before` |  | 7 |
+
+#### <a id="u-e2dfe6461e"></a>L51–58 · 人多时每位矮一些，意图跟着落到头顶
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-336722197a"></a>L52 | `[data-count="1"] .ex-figure` |  | 1 |
+| <a id="u-11fb16f876"></a>L53 | `[data-count="2"] .ex-figure` |  | 1 |
+| <a id="u-19eb05fbce"></a>L54 | `[data-count="3"] .ex-figure` |  | 1 |
+| <a id="u-5552a86a68"></a>L56 | `.ex-under` |  | 8 |
+| <a id="u-2972129ca8"></a>L57 | `.ex-under strong` |  | 9 |
+| <a id="u-fae6783193"></a>L58 | `.ex-foe .ex-vital` |  | 2 |
+
+#### <a id="u-4f3c5381eb"></a>L60–74 · 生命条
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-df09c43320"></a>L62 | `.ex-vital` |  | 3 |
+| <a id="u-94585b3b9d"></a>L63 | `.ex-hp` |  | 8 |
+| <a id="u-a82c189a40"></a>L64 | `.ex-hp i` |  | 4 |
+| <a id="u-b53d49be71"></a>L65 | `.ex-hp-now` |  | 2 |
+| <a id="u-1b03ed257a"></a>L66 | `.ex-hp-lose` |  | 2 |
+| <a id="u-f6a2a7c8e7"></a>L67 | `.ex-hp b` |  | 7 |
+| <a id="u-8284e75a5b"></a>L68 | `.is-guarded .ex-hp-now` |  | 1 |
+| <a id="u-c89870f37a"></a>L69 | `.ex-shield` |  | 9 |
+| <a id="u-9cfff61f7c"></a>L70 | `.ex-shield .pl-icon` |  | 6 |
+| <a id="u-ebc6994434"></a>L71 | `.ex-shield b` |  | 3 |
+| <a id="u-5ff91b30e5"></a>L73 | `.ex-statuses` |  | 5 |
+| <a id="u-1c1be3a539"></a>L74 | `.ex-status` |  | 10 |
+
+#### <a id="u-367e005792"></a>L75–83 · 看着小，按得到：把可点的范围往外撑
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-4f3adeb8c7"></a>L76 | `.ex-status::after` |  | 3 |
+| <a id="u-8ae928f712"></a>L77 | `.ex-status .pl-icon` |  | 3 |
+| <a id="u-b79f60715b"></a>L78 | `.ex-status b` |  | 1 |
+| <a id="u-7647b48d60"></a>L79 | `.ex-status:is(.is-strength, .is-aura, .is-passive) .pl-icon` |  | 1 |
+| <a id="u-38adeff464"></a>L80 | `.ex-status:is(.is-regen) .pl-icon` |  | 1 |
+| <a id="u-abdb60af80"></a>L81 | `.ex-status.is-thorns .pl-icon` |  | 1 |
+| <a id="u-07e2d82f98"></a>L82 | `.ex-status.is-burn .pl-icon` |  | 1 |
+| <a id="u-a3526257fa"></a>L83 | `.ex-status:is(.is-vulnerable, .is-weak, .is-bind) .pl-icon` |  | 1 |
+
+#### <a id="u-cd4f69e4c0"></a>L85–113 · 我方
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-de31dcaef3"></a>L87 | `.ex-me` |  | 9 |
+| <a id="u-9e02b5c7f5"></a>L88 | `.ex-heads` |  | 2 |
+| <a id="u-35e3ed072d"></a>L89 | `.ex-heads i` |  | 6 |
+| <a id="u-1d5a13c106"></a>L90 | `.ex-heads i:first-child` |  | 1 |
+| <a id="u-264bb66f78"></a>L91 | `.ex-heads img` |  | 7 |
+| <a id="u-0d2c8ba054"></a>L92 | `.ex-mine` |  | 4 |
+| <a id="u-7a148bd943"></a>L93 | `.ex-mine .ex-hp` |  | 2 |
+| <a id="u-4171048f70"></a>L94 | `.ex-mine .ex-hp i` |  | 1 |
+| <a id="u-8a69b0a99e"></a>L95 | `.ex-mine .ex-hp-now` |  | 1 |
+| <a id="u-eaca11bf50"></a>L96 | `.ex-mine .ex-hp b` |  | 2 |
+| <a id="u-04a1e95d1a"></a>L97 | `.ex-mine.is-guarded .ex-hp-now` |  | 1 |
+| <a id="u-6b45b121d2"></a>L98 | `.ex-mine .ex-shield` |  | 2 |
+| <a id="u-9237661884"></a>L99 | `.ex-mine .ex-shield .pl-icon` |  | 2 |
+| <a id="u-b399654c74"></a>L100 | `.ex-mine .ex-shield b` |  | 1 |
+| <a id="u-4de8f569f6"></a>L101 | `.ex-mine .ex-statuses` |  | 1 |
+| <a id="u-185274e3e2"></a>L103 | `.ex-desk` |  | 10 |
+| <a id="u-171730c52a"></a>L104 | `.ex-energy` |  | 9 |
+| <a id="u-32ef526b7c"></a>L105 | `.ex-energy.is-empty` |  | 2 |
+| <a id="u-ad677748db"></a>L106 | `.ex-pile` |  | 11 |
+| <a id="u-d211eecfad"></a>L107 | `.ex-pile b` |  | 2 |
+| <a id="u-2097efbe2a"></a>L108 | `.ex-pile.is-stopped` |  | 2 |
+| <a id="u-51f878aa2a"></a>L109 | `.ex-end` |  | 8 |
+| <a id="u-2bc634477c"></a>L110 | `.ex-end small` |  | 3 |
+| <a id="u-50db4d410f"></a>L111 | `.ex-end small:empty` |  | 1 |
+| <a id="u-546517a95f"></a>L112 | `.is-foe-turn .ex-end` |  | 2 |
+| <a id="u-79a33d4d19"></a>L113 | `.ex-hint` |  | 9 |
+
+#### <a id="u-94a5d0ef80"></a>L115–118 · 手牌
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-b2f71c6607"></a>L117 | `.ex-hand` |  | 7 |
+| <a id="u-23d689f0dc"></a>L118 | `.ex-hand > .ex-card` |  | 8 |
+
+#### <a id="u-ac8abb7273"></a>L119–146 · 叠着时只露出左边一条，只放图标和数字
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-a6d081f0bd"></a>L120 | `.ex-hand .ex-card-brief em` |  | 1 |
+| <a id="u-da3d602ed6"></a>L121 | `.ex-hand.is-tight .ex-card-text` |  | 1 |
+| <a id="u-b9cf284d9b"></a>L122 | `.ex-hand.is-tight .ex-card-brief` |  | 1 |
+| <a id="u-7fe5b5be6f"></a>L123 | `.ex-hand > .is-lifted` |  | 1 |
+| <a id="u-0bca4333ea"></a>L124 | `.ex-hand > .is-off .ex-card-art img` |  | 1 |
+| <a id="u-a67af21e28"></a>L125 | `.ex-hand > .is-off` |  | 1 |
+| <a id="u-9515d4b95d"></a>L126 | `.ex-hand > .is-off .ex-card-cost` |  | 1 |
+| <a id="u-2cda67136f"></a>L127 | `.is-foe-turn .ex-hand` |  | 1 |
+| <a id="u-d145d3dc69"></a>L128 | `.is-picking > .is-held` |  | 1 |
+| <a id="u-afa4ec4352"></a>L129 | `.is-picking > .is-chosen` |  | 1 |
+| <a id="u-d43c39aa90"></a>L131 | `.ex-focus` |  | 8 |
+| <a id="u-e45641555b"></a>L132 | `.ex-focus:empty` |  | 1 |
+| <a id="u-eb0e97c318"></a>L133 | `.ex-focus .ex-card` |  | 2 |
+| <a id="u-66657fb3c0"></a>L134 | `.ex-focus .is-off` |  | 1 |
+| <a id="u-7226990599"></a>L136–146 | `@media (max-width: 760px)` |  | 9 条子规则 |
+| <a id="u-969658d9cc"></a>L137 | `.ex-battle` | `@media (max-width: 760px)` | 1 |
+| <a id="u-14d91cf3f8"></a>L138 | `.ex-foes` | `@media (max-width: 760px)` | 2 |
+| <a id="u-1fa56ec611"></a>L139 | `.ex-foe` | `@media (max-width: 760px)` | 1 |
+| <a id="u-1d289b8179"></a>L140 | `.ex-foe .ex-vital` | `@media (max-width: 760px)` | 1 |
+| <a id="u-b6c938d9fa"></a>L141 | `[data-count="3"] .ex-intent .is-attack` | `@media (max-width: 760px)` | 2 |
+| <a id="u-72725ffb62"></a>L142 | `[data-count="3"] .ex-intent .is-attack b` | `@media (max-width: 760px)` | 1 |
+| <a id="u-1f4ec3b238"></a>L143 | `.ex-desk` | `@media (max-width: 760px)` | 1 |
+| <a id="u-65fc9cde88"></a>L144 | `.ex-hand > .ex-card` | `@media (max-width: 760px)` | 1 |
+| <a id="u-b83d14cc8b"></a>L145 | `.ex-focus` | `@media (max-width: 760px)` | 2 |
+
+#### <a id="u-bbffb48d13"></a>L147–153 · 矮屏：把地方让给敌人和手牌
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-36f1673436"></a>L148–153 | `@media (max-width: 760px) and (max-height: 760px)` |  | 4 条子规则 |
+| <a id="u-c0037a93ec"></a>L149 | `.ex-battle` | `@media (max-width: 760px) and (max-height: 760px)` | 1 |
+| <a id="u-9d57b2b085"></a>L150 | `.ex-hand > .ex-card` | `@media (max-width: 760px) and (max-height: 760px)` | 1 |
+| <a id="u-c6156e5fa5"></a>L151 | `.ex-focus` | `@media (max-width: 760px) and (max-height: 760px)` | 1 |
+| <a id="u-d5e29b92af"></a>L152 | `.ex-foe .ex-under` | `@media (max-width: 760px) and (max-height: 760px)` | 1 |
+
+### `public/_v024/minigames/pass/expedition/css/card.css` <a id="f-7e9453b4ae"></a>
+
+> （小结待补）
+
+- 类型 css · 96 行 · 3,963 字节 · blob `5d04ccfffb` · 解析：postcss · 索引单元 40
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1)
+
+#### <a id="u-d8f1230068"></a>L1–77 · 牌面：上面是干员，下面一块纸色印牌名和效果。所有字号跟着牌宽走；窄牌写要点，宽牌写整句。
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-8cbc3b5a65"></a>L3–21 | `.ex-card` |  | 17 |
+| <a id="u-48341b4295"></a>L22 | `.ex-card.is-attack` |  | 2 |
+| <a id="u-de171de8e3"></a>L23 | `.ex-card.is-skill` |  | 2 |
+| <a id="u-255dbd3a2f"></a>L24 | `.ex-card.is-power` |  | 2 |
+| <a id="u-bbc8413cfb"></a>L25 | `button.ex-card:hover:not(:disabled)` |  | 1 |
+| <a id="u-1548af3459"></a>L27–33 | `.ex-card-art` |  | 5 |
+| <a id="u-61943f6651"></a>L34 | `.ex-card-art img` |  | 7 |
+| <a id="u-fd09a1da99"></a>L35 | `.ex-card-art > .pl-icon` |  | 6 |
+| <a id="u-90b2899c1c"></a>L36–47 | `.ex-card-art > small` |  | 10 |
+| <a id="u-3033b1303d"></a>L49–62 | `.ex-card-cost` |  | 12 |
+| <a id="u-e14a0aa020"></a>L64 | `.ex-card-copy` |  | 7 |
+| <a id="u-76f54358ac"></a>L65 | `.ex-card strong` |  | 3 |
+| <a id="u-45990e8abd"></a>L66 | `.ex-card strong i` |  | 2 |
+| <a id="u-ecb3a9b074"></a>L67 | `.ex-card-brief` |  | 5 |
+| <a id="u-fcb1bdc07f"></a>L68 | `.ex-card-brief > span` |  | 4 |
+| <a id="u-dfdbc36f71"></a>L69 | `.ex-card-brief .pl-icon` |  | 3 |
+| <a id="u-5c0b06159c"></a>L70 | `.ex-card-brief em` |  | 1 |
+| <a id="u-4e0cb5a265"></a>L71 | `.ex-card-brief b` |  | 1 |
+| <a id="u-cf6d2a23ff"></a>L72 | `.ex-card-brief .is-hit` |  | 1 |
+| <a id="u-56488a6058"></a>L73 | `.ex-card-brief .is-block` |  | 1 |
+| <a id="u-d8510c28a7"></a>L74 | `.ex-card-brief .is-heal` |  | 1 |
+| <a id="u-2a1c136f5b"></a>L75 | `.ex-card-brief .is-burn` |  | 1 |
+| <a id="u-c3ede8be5f"></a>L76 | `.ex-card-text` |  | 5 |
+| <a id="u-965a145354"></a>L77 | `.ex-card-text b` |  | 1 |
+
+#### <a id="u-9db47242a7"></a>L78–88 · 数字比牌面写的高或低
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-b4d2b09cf3"></a>L79 | `.ex-card .is-up` |  | 1 |
+| <a id="u-cab9fab0f2"></a>L80 | `.ex-card .is-down` |  | 1 |
+| <a id="u-12b9f5d3ca"></a>L82–88 | `@container (min-width: 140px)` |  | 5 条子规则 |
+| <a id="u-d928952ba9"></a>L83 | `.ex-card-brief` | `@container (min-width: 140px)` | 1 |
+| <a id="u-3ec70af2ab"></a>L84 | `.ex-card-text` | `@container (min-width: 140px)` | 1 |
+| <a id="u-f8482bdb44"></a>L85 | `.ex-card-copy` | `@container (min-width: 140px)` | 1 |
+| <a id="u-9c2d3359cc"></a>L86 | `.ex-card-cost` | `@container (min-width: 140px)` | 3 |
+| <a id="u-4a1340e992"></a>L87 | `.ex-card-art > small` | `@container (min-width: 140px)` | 3 |
+
+#### <a id="u-f4e1553266"></a>L90–96 · 专属牌镶一圈镭射边
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-a3329740a7"></a>L91 | `.ex-card.is-signature` |  | 2 |
+| <a id="u-9993862ac9"></a>L92 | `.ex-card.is-refined .ex-card-copy` |  | 1 |
+| <a id="u-58ac00ae5e"></a>L94 | `.ex-card.is-unknown` |  | 5 |
+| <a id="u-572bfdc7cc"></a>L95 | `.ex-card.is-unknown .pl-icon` |  | 2 |
+| <a id="u-b684ce37eb"></a>L96 | `.ex-card-why` |  | 9 |
+
+### `public/_v024/minigames/pass/expedition/css/frame.css` <a id="f-a513db9ffa"></a>
+
+> （小结待补）
+
+- 类型 css · 162 行 · 6,701 字节 · blob `cef2d3a60f` · 解析：postcss · 索引单元 77
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)
+- 引用：[`design/play/make-font.py`](06-design-code.md#f-48e7ccd540)、[`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](04-frontend-html.md#f-67bffa9f37)
+
+#### <a id="u-84b69c5e3d"></a>L1 · 远征自己的外框：颜色、局内常驻条、底部按钮条、说明气泡、菜单和规则。共用的外框在 ../play/shell.css。
+
+（待补）
+
+#### <a id="u-bf532bf66a"></a>L3–33 · 标题字，只含远征里会出现的字，由 design/play/make-font.py 裁出
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-2cfad4a347"></a>L4–9 | `@font-face` |  | 4 条子规则 |
+| <a id="u-08f2c1f004"></a>L11–22 | `body` |  | 9 |
+| <a id="u-2f6dfa0ad4"></a>L23–30 | `[data-theme="dark"] body` |  | 6 |
+| <a id="u-89990d8ce9"></a>L32 | `.ex-running :is(.pl-top, .pl-tabs), .ex-deeper .pl-tabs` |  | 1 |
+| <a id="u-4d12456090"></a>L33 | `.ex-fighting .pl-stage` |  | 1 |
+
+#### <a id="u-d27d007e14"></a>L35–70 · 局内常驻条
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-0c8f5c6234"></a>L37–48 | `.ex-hud` |  | 10 |
+| <a id="u-e6c37c44c3"></a>L49–60 | `.ex-hud button` |  | 10 |
+| <a id="u-76949c8bd1"></a>L61 | `.ex-hud button:hover` |  | 2 |
+| <a id="u-ec4c4cf68d"></a>L62 | `.ex-hud button b` |  | 2 |
+| <a id="u-88ef9db0c8"></a>L63 | `.ex-hud .ex-hud-back` |  | 3 |
+| <a id="u-ca388f85a9"></a>L64 | `.ex-hud-main` |  | 6 |
+| <a id="u-303d11611b"></a>L65 | `.ex-hud-main > span:not(.pl-stamp)` |  | 4 |
+| <a id="u-95ecda4eac"></a>L66 | `.ex-hud-main b` |  | 2 |
+| <a id="u-b61979fca4"></a>L67 | `.ex-hud-main small` |  | 2 |
+| <a id="u-d50793dbb3"></a>L68 | `.ex-hud-main i` |  | 1 |
+| <a id="u-618136cad0"></a>L69 | `.ex-hud-hp .pl-icon` |  | 1 |
+| <a id="u-b6eba11bde"></a>L70 | `.ex-hud-supply .pl-icon` |  | 1 |
+
+#### <a id="u-957fe299f4"></a>L72–85 · 底部按钮条
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-aff9a522e8"></a>L74–84 | `.ex-go` |  | 9 |
+| <a id="u-0620201317"></a>L85 | `.ex-go .btn` |  | 3 |
+
+#### <a id="u-4fda90b34b"></a>L87–106 · 说明气泡
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-293c3f63b6"></a>L89–102 | `.ex-tip` |  | 12 |
+| <a id="u-aef2d89e80"></a>L103 | `.ex-tip p` |  | 4 |
+| <a id="u-88a255fa27"></a>L104 | `.ex-tip p > b:first-child` |  | 1 |
+| <a id="u-122b6178ae"></a>L105 | `.ex-tip b` |  | 1 |
+| <a id="u-02554cccdb"></a>L106 | `.ex-tip span` |  | 3 |
+
+#### <a id="u-6c888eb11f"></a>L108–162 · 菜单、规则、弹层里的零件
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-b6fecb532a"></a>L110 | `.ex-toggle > i` |  | 7 |
+| <a id="u-a7367aecee"></a>L111 | `.ex-toggle > i::after` |  | 9 |
+| <a id="u-3130acf01a"></a>L112 | `.ex-toggle[aria-pressed="true"] > i` |  | 1 |
+| <a id="u-389331fd77"></a>L113 | `.ex-toggle[aria-pressed="true"] > i::after` |  | 1 |
+| <a id="u-79b5b633b7"></a>L115 | `.ex-rules` |  | 3 |
+| <a id="u-92bfdd9e75"></a>L116 | `.ex-rules li` |  | 4 |
+| <a id="u-18eb2ebd72"></a>L117 | `.ex-rules i` |  | 8 |
+| <a id="u-e5228ceb82"></a>L118 | `.ex-rules i .pl-icon` |  | 2 |
+| <a id="u-28556a3219"></a>L119 | `.ex-rules b` |  | 2 |
+| <a id="u-3260dcd4bc"></a>L120 | `.ex-rules span` |  | 3 |
+| <a id="u-f16256854b"></a>L122 | `.ex-zoom` |  | 3 |
+| <a id="u-52d91214d1"></a>L123 | `.ex-zoom .ex-card` |  | 1 |
+| <a id="u-36c98227d9"></a>L124 | `.ex-zoom.is-pair` |  | 3 |
+| <a id="u-39baee8e5d"></a>L125 | `.ex-zoom.is-pair .ex-card` |  | 1 |
+| <a id="u-164f113d39"></a>L126 | `.ex-zoom > .pl-icon` |  | 1 |
+| <a id="u-33237a4154"></a>L127 | `.ex-words` |  | 3 |
+| <a id="u-b6bb4f91a5"></a>L128 | `.ex-words:empty` |  | 1 |
+| <a id="u-d329e2eb8e"></a>L129 | `.ex-word` |  | 5 |
+| <a id="u-2f4e93df9b"></a>L130 | `.ex-word span` |  | 1 |
+| <a id="u-5ee3e65de1"></a>L131 | `.ex-grid` |  | 3 |
+| <a id="u-057be31abf"></a>L133 | `.ex-relic` |  | 8 |
+| <a id="u-015512733e"></a>L134 | `.ex-relic .pl-icon` |  | 2 |
+| <a id="u-2e64e65a98"></a>L135 | `.ex-relic.is-boss` |  | 2 |
+| <a id="u-ba8b17b70e"></a>L136 | `[data-theme="dark"] .ex-relic:not(.is-boss)` |  | 2 |
+| <a id="u-c4aacb2964"></a>L137 | `.ex-row-copy` |  | 4 |
+| <a id="u-1063b22110"></a>L138 | `.ex-row-copy b` |  | 1 |
+| <a id="u-455314f168"></a>L139 | `.ex-row-copy small` |  | 4 |
+| <a id="u-5b222df55d"></a>L140 | `.ex-count` |  | 3 |
+| <a id="u-c6e496cde4"></a>L141 | `.ex-relic-big` |  | 5 |
+| <a id="u-e188faadc1"></a>L142 | `.ex-relic-big .ex-relic` |  | 3 |
+| <a id="u-6005b9aabb"></a>L143 | `.ex-relic-big .pl-icon` |  | 2 |
+| <a id="u-33a41447da"></a>L145–155 | `@media (max-width: 760px)` |  | 9 条子规则 |
+| <a id="u-89d7bc674f"></a>L146 | `.ex-hud` | `@media (max-width: 760px)` | 3 |
+| <a id="u-3a80acacac"></a>L147 | `.ex-hud .ex-hud-back` | `@media (max-width: 760px)` | 1 |
+| <a id="u-1c1996d908"></a>L148 | `.ex-hud-main` | `@media (max-width: 760px)` | 2 |
+| <a id="u-adf7c0345f"></a>L149 | `.ex-hud-main b` | `@media (max-width: 760px)` | 1 |
+| <a id="u-5a14da3e4c"></a>L150 | `.ex-hud button` | `@media (max-width: 760px)` | 2 |
+| <a id="u-c83a2be6e0"></a>L151 | `.ex-go` | `@media (max-width: 760px)` | 2 |
+| <a id="u-903d2deebb"></a>L152 | `.ex-go .btn` | `@media (max-width: 760px)` | 1 |
+| <a id="u-e0ccabef8a"></a>L153 | `.ex-go .btn:first-child:not(:last-child)` | `@media (max-width: 760px)` | 1 |
+| <a id="u-7693c9784a"></a>L154 | `.ex-grid` | `@media (max-width: 760px)` | 2 |
+| <a id="u-e26d463dfe"></a>L156–162 | `@media (max-width: 380px)` |  | 5 条子规则 |
+| <a id="u-19323ecd3e"></a>L157 | `.ex-hud` | `@media (max-width: 380px)` | 1 |
+| <a id="u-e80dc3465a"></a>L158 | `.ex-hud-main` | `@media (max-width: 380px)` | 1 |
+| <a id="u-edebeab06d"></a>L159 | `.ex-hud-main b` | `@media (max-width: 380px)` | 1 |
+| <a id="u-47e2b35e6c"></a>L160 | `.ex-hud-main > span:not(.pl-stamp)` | `@media (max-width: 380px)` | 1 |
+| <a id="u-90af9a7d64"></a>L161 | `.ex-hud button` | `@media (max-width: 380px)` | 2 |
+
+### `public/_v024/minigames/pass/expedition/css/library.css` <a id="f-79f8dc3251"></a>
+
+> （小结待补）
+
+- 类型 css · 35 行 · 2,547 字节 · blob `02f201b109` · 解析：postcss · 索引单元 29
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)
+
+#### <a id="u-85a6236267"></a>L1–35 · 图录和榜单。
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-95e840a721"></a>L3 | `.ex-seg` |  | 3 |
+| <a id="u-e85f20bbb5"></a>L4 | `.ex-seg > b` |  | 4 |
+| <a id="u-46a586141f"></a>L5 | `.ex-shelf` |  | 3 |
+| <a id="u-957e955bfd"></a>L6 | `.ex-shelf.is-relics` |  | 1 |
+| <a id="u-11e70c05cc"></a>L8 | `.ex-piece` |  | 8 |
+| <a id="u-8f65e552f8"></a>L9 | `.ex-piece b` |  | 5 |
+| <a id="u-ae7a63223c"></a>L10 | `.ex-piece .ex-relic` |  | 3 |
+| <a id="u-89b61317af"></a>L11 | `.ex-piece.is-foe` |  | 3 |
+| <a id="u-68fdb6c07f"></a>L12 | `.ex-piece.is-foe span` |  | 6 |
+| <a id="u-e91ed1dffe"></a>L13 | `.ex-piece.is-foe img` |  | 4 |
+| <a id="u-245176ca33"></a>L14 | `.ex-piece.is-foe b` |  | 1 |
+| <a id="u-dd6526671b"></a>L15 | `.ex-piece.is-unknown` |  | 3 |
+| <a id="u-4f5e2ace45"></a>L16 | `.ex-piece.is-unknown :is(.ex-relic, span)` |  | 2 |
+| <a id="u-ce51685c2c"></a>L17 | `[data-theme="dark"] .ex-piece.is-unknown .ex-relic` |  | 2 |
+| <a id="u-3708c68fda"></a>L18 | `.ex-piece.is-unknown span .pl-icon` |  | 2 |
+| <a id="u-eae55739be"></a>L20 | `.ex-foe-big` |  | 3 |
+| <a id="u-4a1ff73fd4"></a>L21 | `.ex-foe-big img` |  | 3 |
+| <a id="u-f76ff72da7"></a>L22 | `.ex-foe-big div` |  | 4 |
+| <a id="u-6d58eefa63"></a>L24 | `.ex-rank > .pl-panel` |  | 1 |
+| <a id="u-c27a7a17cb"></a>L25 | `.ex-mine-rank` |  | 2 |
+| <a id="u-3b243bcb87"></a>L26 | `.avatar` |  | 11 |
+| <a id="u-05e82643ca"></a>L27 | `.avatar-emblem` |  | 1 |
+| <a id="u-2a69e34fc6"></a>L28 | `.avatar img` |  | 5 |
+| <a id="u-7b47361a5b"></a>L30–35 | `@media (max-width: 760px)` |  | 4 条子规则 |
+| <a id="u-5342eb2a1b"></a>L31 | `.ex-shelf` | `@media (max-width: 760px)` | 2 |
+| <a id="u-9e9f54a270"></a>L32 | `.ex-shelf.is-relics` | `@media (max-width: 760px)` | 2 |
+| <a id="u-9de94d212d"></a>L33 | `.ex-piece .ex-relic` | `@media (max-width: 760px)` | 2 |
+| <a id="u-c54455c050"></a>L34 | `.ex-piece b` | `@media (max-width: 760px)` | 1 |
+
+### `public/_v024/minigames/pass/expedition/css/lobby.css` <a id="f-bece14dc21"></a>
+
+> （小结待补）
+
+- 类型 css · 84 行 · 5,586 字节 · blob `c451087d3c` · 解析：postcss · 索引单元 59
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)
+
+#### <a id="u-2439a5de6d"></a>L1–15 · 大厅：大海报、深度、队伍；结算页也用这张海报。
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-00c3875fa4"></a>L3–15 | `.ex-poster` |  | 8 |
+
+#### <a id="u-1f6aa47ae9"></a>L16–37 · 右边斜切的亮面和黑斜纹
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-2e4341f2c9"></a>L17 | `.ex-poster-cast` |  | 3 |
+| <a id="u-f072ca65d5"></a>L18 | `.ex-poster-cast::before, .ex-poster-cast::after` |  | 3 |
+| <a id="u-38d4bb3234"></a>L19 | `.ex-poster-cast::before` |  | 2 |
+| <a id="u-d6402f7edb"></a>L20–25 | `.ex-poster-cast::after` |  | 4 |
+| <a id="u-525c79966f"></a>L26 | `.ex-poster-cast img` |  | 9 |
+| <a id="u-0837ac74d5"></a>L27 | `.ex-poster-copy` |  | 6 |
+| <a id="u-e4f59e3613"></a>L28 | `.ex-poster h1` |  | 3 |
+| <a id="u-020fb40bc7"></a>L29 | `.ex-poster p` |  | 1 |
+| <a id="u-7efd246163"></a>L30 | `.ex-poster .btn` |  | 4 |
+| <a id="u-a52b7646ff"></a>L32 | `.ex-depth-row` |  | 3 |
+| <a id="u-43c8f3907d"></a>L33 | `.ex-depth-row button` |  | 8 |
+| <a id="u-5f6ad2ac1a"></a>L34 | `.ex-depth-row b` |  | 1 |
+| <a id="u-21e8e93b05"></a>L35 | `.ex-depth-row .is-locked` |  | 1 |
+| <a id="u-62ac8b55ce"></a>L36 | `.ex-depth-row .is-locked .pl-icon` |  | 2 |
+| <a id="u-ae4ea4e236"></a>L37 | `.ex-depth-row .is-on` |  | 3 |
+
+#### <a id="u-7a64c76038"></a>L38–50 · 本周首通已经拿过的，底下一道短线
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-5e631e295c"></a>L39 | `.ex-depth-row .is-done::after` |  | 7 |
+| <a id="u-f1d39010e7"></a>L40 | `.ex-depth-text` |  | 5 |
+| <a id="u-ab9e10aaea"></a>L41 | `.ex-depth-text small` |  | 3 |
+| <a id="u-c0ee20160a"></a>L42 | `.ex-depth-text b` |  | 1 |
+| <a id="u-a2b6cbf8e2"></a>L44 | `.ex-team-row` |  | 8 |
+| <a id="u-89534a8b73"></a>L45 | `.ex-team-row span` |  | 3 |
+| <a id="u-87008e6816"></a>L46 | `.ex-team-row i` |  | 6 |
+| <a id="u-b838a08f67"></a>L47 | `.ex-team-row img` |  | 4 |
+| <a id="u-4b6b4cacfe"></a>L48 | `.ex-team-row b` |  | 4 |
+| <a id="u-55116357a1"></a>L49 | `.ex-team-row .is-empty i` |  | 3 |
+| <a id="u-20e7deced5"></a>L50 | `.ex-team-row .is-empty b` |  | 2 |
+
+#### <a id="u-79c23e6cd5"></a>L52–84 · 结算
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-f2db9129e0"></a>L54 | `.ex-poster.is-result` |  | 1 |
+| <a id="u-683b55f38b"></a>L55 | `.is-result .ex-poster-cast` |  | 1 |
+| <a id="u-742ce564de"></a>L56 | `.is-result .ex-poster-cast img` |  | 3 |
+| <a id="u-af264b72da"></a>L57 | `.ex-poster.is-result strong` |  | 3 |
+| <a id="u-7d6994ed32"></a>L58 | `.ex-tally li` |  | 7 |
+| <a id="u-5670d51a85"></a>L59 | `.ex-tally li span` |  | 1 |
+| <a id="u-a0fb681404"></a>L60 | `.ex-tally li small` |  | 2 |
+| <a id="u-f3a100398c"></a>L61 | `.ex-tally li b` |  | 3 |
+| <a id="u-79d489eacf"></a>L62 | `.ex-prizes` |  | 4 |
+| <a id="u-9bd50be5f5"></a>L63 | `.ex-prizes span` |  | 8 |
+| <a id="u-51f3babef1"></a>L64 | `.ex-prizes .is-coins b` |  | 1 |
+| <a id="u-723c9eb8f5"></a>L66–84 | `@media (max-width: 760px)` |  | 16 条子规则 |
+| <a id="u-769af109b1"></a>L67 | `.ex-poster` | `@media (max-width: 760px)` | 2 |
+| <a id="u-c5be4ee33c"></a>L68 | `.ex-poster-cast` | `@media (max-width: 760px)` | 2 |
+| <a id="u-78254ff145"></a>L69 | `.ex-poster-cast::before` | `@media (max-width: 760px)` | 1 |
+| <a id="u-8f00df4843"></a>L70 | `.ex-poster-cast::after` | `@media (max-width: 760px)` | 4 |
+| <a id="u-8a3d22f9f0"></a>L71 | `.ex-poster-cast img` | `@media (max-width: 760px)` | 3 |
+| <a id="u-208a3d2757"></a>L72 | `.ex-poster-copy` | `@media (max-width: 760px)` | 3 |
+| <a id="u-e68de65e4e"></a>L73 | `.ex-poster-copy > .btn` | `@media (max-width: 760px)` | 2 |
+| <a id="u-3a1e66b1d1"></a>L74 | `.ex-poster h1` | `@media (max-width: 760px)` | 2 |
+| <a id="u-e901365b66"></a>L75 | `.ex-poster p` | `@media (max-width: 760px)` | 1 |
+| <a id="u-a2f4803487"></a>L76 | `.ex-poster .btn` | `@media (max-width: 760px)` | 1 |
+| <a id="u-d7c1b2545d"></a>L77 | `.ex-depth-row` | `@media (max-width: 760px)` | 1 |
+| <a id="u-8291c6aac0"></a>L78 | `.ex-depth-row button` | `@media (max-width: 760px)` | 2 |
+| <a id="u-37a8878308"></a>L79 | `.ex-depth-row b` | `@media (max-width: 760px)` | 1 |
+| <a id="u-0657a65b5c"></a>L81 | `.ex-poster.is-result` | `@media (max-width: 760px)` | 1 |
+| <a id="u-9b6eff2f1e"></a>L82 | `.is-result .ex-poster-cast img` | `@media (max-width: 760px)` | 1 |
+| <a id="u-ac3645a3ae"></a>L83 | `.ex-poster.is-result strong` | `@media (max-width: 760px)` | 1 |
+
+### `public/_v024/minigames/pass/expedition/css/map.css` <a id="f-037b72ff20"></a>
+
+> （小结待补）
+
+- 类型 css · 57 行 · 3,858 字节 · blob `e8ac2d21d4` · 解析：postcss · 索引单元 40
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc)、[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
+
+#### <a id="u-f24e634793"></a>L1–44 · 路线图：手机上一条竖着的路，首领横在最上面；宽屏左边是首领的大海报，右边是路。节点间距在 js/map.js 里。
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-431e442671"></a>L3 | `.ex-trail` |  | 5 |
+| <a id="u-f15db726ed"></a>L4–18 | `.ex-boss` |  | 11 |
+| <a id="u-32e981d5f3"></a>L19 | `.ex-boss::before` |  | 6 |
+| <a id="u-46793c3b01"></a>L20 | `.ex-boss img` |  | 7 |
+| <a id="u-6510e50f48"></a>L21 | `.ex-boss span` |  | 7 |
+| <a id="u-2303eba9bf"></a>L22 | `.ex-boss b` |  | 4 |
+| <a id="u-e22c241fd0"></a>L24 | `.ex-route` |  | 2 |
+| <a id="u-e7a3659c0f"></a>L25 | `.ex-route > svg` |  | 5 |
+| <a id="u-3bfb68c43e"></a>L26 | `.ex-route > svg path` |  | 5 |
+| <a id="u-f934ac525d"></a>L27 | `.ex-route > svg .is-walked` |  | 3 |
+| <a id="u-877d5329cb"></a>L28 | `.ex-route > svg .is-open` |  | 3 |
+| <a id="u-7c687b6e08"></a>L30 | `.ex-node` |  | 10 |
+| <a id="u-153af6979e"></a>L31 | `.ex-node > i` |  | 9 |
+| <a id="u-0f0be6d5a1"></a>L32 | `.ex-node .pl-icon` |  | 2 |
+| <a id="u-b765c52530"></a>L33 | `.ex-node > b` |  | 8 |
+| <a id="u-6b6a4ca934"></a>L34 | `.ex-node.is-elite` |  | 1 |
+| <a id="u-6b154b3498"></a>L35 | `.ex-node.is-event` |  | 1 |
+| <a id="u-e6aafbe62b"></a>L36 | `.ex-node.is-shop` |  | 1 |
+| <a id="u-b1baeb245b"></a>L37 | `.ex-node.is-rest` |  | 1 |
+| <a id="u-ff0725f270"></a>L39 | `.ex-node.is-open > i` |  | 4 |
+| <a id="u-aa527aa92a"></a>L40 | `.ex-node.is-open:not(.is-battle) > i` |  | 2 |
+| <a id="u-2ef98063dd"></a>L41 | `[data-theme="dark"] .ex-node.is-open:not(.is-battle) > i` |  | 1 |
+| <a id="u-2cb2eaa942"></a>L42 | `.ex-node.is-going > i` |  | 2 |
+| <a id="u-c37d4eeea4"></a>L43 | `.ex-node.is-past > i` |  | 3 |
+| <a id="u-436f873472"></a>L44 | `.ex-node.is-at > i` |  | 1 |
+
+#### <a id="u-e1c0599cd0"></a>L45–57 · 走不到的往后退
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-6423ea866c"></a>L46 | `.ex-node:not(.is-open, .is-past) > i` |  | 4 |
+| <a id="u-c2f24236ec"></a>L47 | `.ex-node:not(.is-open, .is-past) .pl-icon` |  | 2 |
+| <a id="u-8487b8f567"></a>L48 | `.ex-boss.is-open` |  | 1 |
+| <a id="u-3cdc4b076b"></a>L49 | `@keyframes ex-breathe` |  | 2 条子规则 |
+| <a id="u-1ff792ae2c"></a>L49 | `from` | `@keyframes ex-breathe` | 1 |
+| <a id="u-6510f18e58"></a>L49 | `to` | `@keyframes ex-breathe` | 1 |
+| <a id="u-1baffc4db2"></a>L50 | `.ex-boss.is-open` |  | 1 |
+| <a id="u-6b0186e217"></a>L51 | `@keyframes ex-breathe-soft` |  | 1 条子规则 |
+| <a id="u-67850b9e54"></a>L51 | `to` | `@keyframes ex-breathe-soft` | 1 |
+| <a id="u-56c3f38a5a"></a>L53–57 | `@media (max-width: 1000px)` |  | 3 条子规则 |
+| <a id="u-cccfb2549b"></a>L54 | `.ex-trail` | `@media (max-width: 1000px)` | 2 |
+| <a id="u-0f01346138"></a>L55 | `.ex-boss` | `@media (max-width: 1000px)` | 2 |
+| <a id="u-7e65a3f028"></a>L56 | `.ex-boss img` | `@media (max-width: 1000px)` | 5 |
+
+### `public/_v024/minigames/pass/expedition/css/rooms.css` <a id="f-d9aa573b69"></a>
+
+> （小结待补）
+
+- 类型 css · 110 行 · 7,744 字节 · blob `6b5855b2b7` · 解析：postcss · 索引单元 87
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/scenes.js`](03-frontend-js.md#f-26a0512c55)
+
+#### <a id="u-9152535255"></a>L1–3 · 不打架的节点：场景图、选项、货架，还有战斗后的三选一。
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-eca8a00550"></a>L3 | `.ex-room > *` |  | 1 |
+
+#### <a id="u-74b9902047"></a>L5–21 · 场景图：色块、斜切亮面、黑斜纹，加一张立绘
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-1962ffe4bb"></a>L6–16 | `.ex-scene` |  | 7 |
+| <a id="u-c8f8f5e6d7"></a>L17 | `.ex-scene::before` |  | 5 |
+| <a id="u-21025cfc54"></a>L18 | `.ex-scene::after` |  | 6 |
+| <a id="u-9a76340e08"></a>L19 | `.ex-scene-cast` |  | 2 |
+| <a id="u-224b9ef033"></a>L20 | `.ex-scene-cast img` |  | 8 |
+| <a id="u-348dc56a2f"></a>L21 | `.ex-scene.is-full .ex-scene-cast img` |  | 1 |
+
+#### <a id="u-a72dbfe6f7"></a>L22–45 · 只见其影：整个人压成一块暗色
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-6a2def1772"></a>L23 | `.ex-scene.is-shade .ex-scene-cast img` |  | 1 |
+| <a id="u-e4089fcb68"></a>L24 | `.ex-scene.is-twin .ex-scene-cast img:first-child` |  | 1 |
+| <a id="u-1412fbb62c"></a>L25 | `.ex-scene.is-twin .ex-scene-cast img:last-child` |  | 4 |
+| <a id="u-819cf8dd3d"></a>L26 | `.ex-scene h1` |  | 8 |
+| <a id="u-170d4c0abd"></a>L28 | `.ex-story` |  | 4 |
+| <a id="u-f25579e862"></a>L29 | `.ex-choices` |  | 2 |
+| <a id="u-ce25c81d55"></a>L30 | `.ex-choices button` |  | 10 |
+| <a id="u-0268fff9fe"></a>L31 | `.ex-choices button:not(:disabled):hover` |  | 1 |
+| <a id="u-cb8e0ceb3d"></a>L32 | `.ex-choices button:active` |  | 1 |
+| <a id="u-60aa7651e3"></a>L33 | `.ex-choices button:disabled` |  | 1 |
+| <a id="u-a74c97e467"></a>L34 | `.ex-choices button > b` |  | 2 |
+| <a id="u-156ff0fef4"></a>L35 | `.ex-effects` |  | 6 |
+| <a id="u-7a207effd7"></a>L36 | `.ex-effects > span` |  | 1 |
+| <a id="u-cb98cba42f"></a>L37 | `:is(.ex-choices, .ex-effects) .is-gain` |  | 1 |
+| <a id="u-f5d29f7e11"></a>L38 | `.ex-effects .is-loss` |  | 1 |
+| <a id="u-9dd78018cb"></a>L39 | `.ex-effects .is-odds` |  | 1 |
+| <a id="u-6ebc161f6f"></a>L40 | `.ex-outcome` |  | 3 |
+| <a id="u-38e55e9811"></a>L41 | `.ex-choices.is-pair` |  | 1 |
+| <a id="u-4607916993"></a>L42 | `.is-pair button` |  | 5 |
+| <a id="u-8bfc3e7615"></a>L43 | `.is-pair button > .pl-icon` |  | 2 |
+| <a id="u-f9331e7aab"></a>L44 | `.is-pair button > b` |  | 1 |
+| <a id="u-2d3bcce159"></a>L45 | `.is-pair button > span` |  | 2 |
+
+#### <a id="u-ea138f9e31"></a>L47–58 · 行商
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-8e2cfa9751"></a>L49 | `.ex-goods` |  | 3 |
+| <a id="u-ebe641e5a2"></a>L50 | `.ex-good` |  | 3 |
+| <a id="u-9b1ccaca51"></a>L51 | `.ex-good .ex-card` |  | 1 |
+| <a id="u-749a7d86c6"></a>L52 | `.ex-price` |  | 6 |
+| <a id="u-c316f8413b"></a>L53 | `.ex-price .pl-icon` |  | 3 |
+| <a id="u-086c0e9314"></a>L54 | `.ex-price.is-short` |  | 1 |
+| <a id="u-8c5c7795dd"></a>L55 | `.ex-price.is-sold` |  | 3 |
+| <a id="u-d8faa793a6"></a>L56 | `.is-sold .ex-card, .is-sold .ex-relic, .is-sold .ex-row-copy` |  | 1 |
+| <a id="u-5f6a53158b"></a>L57 | `.ex-buy` |  | 6 |
+| <a id="u-cfe5791811"></a>L58 | `.ex-buy .pl-row` |  | 1 |
+
+#### <a id="u-719c6dc048"></a>L60–110 · 三选一
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-c0cc814416"></a>L62 | `.ex-reward` |  | 2 |
+| <a id="u-a01f56ac22"></a>L63 | `.ex-reward > *` |  | 1 |
+| <a id="u-c4183f0d3c"></a>L65 | `.ex-loot` |  | 6 |
+| <a id="u-8813834023"></a>L66 | `.ex-loot h1` |  | 1 |
+| <a id="u-b1e2b6a21e"></a>L67 | `.ex-loot > div` |  | 3 |
+| <a id="u-80a3e6808b"></a>L68 | `.ex-loot span` |  | 3 |
+| <a id="u-073a90a586"></a>L69 | `.ex-loot span .pl-icon` |  | 1 |
+| <a id="u-d77beded57"></a>L70 | `.ex-loot span b` |  | 1 |
+| <a id="u-875f769b99"></a>L71 | `.ex-loot button` |  | 9 |
+| <a id="u-5ac7554045"></a>L72 | `.ex-loot button .ex-relic` |  | 3 |
+| <a id="u-e216c26669"></a>L73 | `.ex-offer` |  | 7 |
+| <a id="u-2165c2a75c"></a>L74 | `.ex-offer .ex-card` |  | 2 |
+| <a id="u-7c998e74a4"></a>L75 | `.ex-offer > .is-on` |  | 2 |
+| <a id="u-7b90c9d765"></a>L76 | `.ex-minis` |  | 1 |
+| <a id="u-f34d1bc161"></a>L77 | `.ex-offer.is-relics > button` |  | 11 |
+| <a id="u-12c052f2d8"></a>L78 | `.ex-offer.is-relics > .is-on` |  | 1 |
+| <a id="u-5e1b48415e"></a>L79 | `.ex-offer.is-relics .ex-relic` |  | 3 |
+| <a id="u-6ca3ec3e0a"></a>L80 | `.ex-offer.is-relics .pl-icon` |  | 2 |
+| <a id="u-7cae132b40"></a>L81 | `.ex-offer.is-relics b` |  | 1 |
+| <a id="u-6a90b962f2"></a>L82 | `.ex-offer.is-relics span` |  | 3 |
+| <a id="u-96087acc4d"></a>L84–110 | `@media (max-width: 760px)` |  | 23 条子规则 |
+| <a id="u-278c33bf7b"></a>L85 | `.ex-scene` | `@media (max-width: 760px)` | 3 |
+| <a id="u-96493383ff"></a>L86 | `.ex-scene h1` | `@media (max-width: 760px)` | 4 |
+| <a id="u-1a6309f237"></a>L87 | `.ex-scene-cast img` | `@media (max-width: 760px)` | 1 |
+| <a id="u-a78cd30976"></a>L88 | `.ex-scene.is-full .ex-scene-cast img` | `@media (max-width: 760px)` | 1 |
+| <a id="u-3546e4fa46"></a>L89 | `.ex-story` | `@media (max-width: 760px)` | 2 |
+| <a id="u-cf1bfffbd3"></a>L90 | `.ex-choices button` | `@media (max-width: 760px)` | 1 |
+| <a id="u-2b9e88e812"></a>L91 | `.is-pair button` | `@media (max-width: 760px)` | 2 |
+| <a id="u-e772ad4c84"></a>L93 | `.ex-shop .ex-scene` | `@media (max-width: 760px)` | 1 |
+| <a id="u-83e52e3b25"></a>L94 | `.ex-shop .ex-scene-cast img` | `@media (max-width: 760px)` | 1 |
+| <a id="u-fc1b8d8206"></a>L95 | `.ex-goods` | `@media (max-width: 760px)` | 2 |
+| <a id="u-320c8b5862"></a>L98 | `.ex-loot h1` | `@media (max-width: 760px)` | 1 |
+| <a id="u-6916be1704"></a>L99 | `.ex-offer:not(.is-relics)` | `@media (max-width: 760px)` | 5 |
+| <a id="u-e935920c5e"></a>L100 | `.ex-offer:not(.is-relics) > .ex-card` | `@media (max-width: 760px)` | 6 |
+| <a id="u-4b1d30dd24"></a>L101 | `.ex-offer:not(.is-relics) > .ex-card.is-on` | `@media (max-width: 760px)` | 3 |
+| <a id="u-452b85a1fd"></a>L102 | `.ex-minis` | `@media (max-width: 760px)` | 6 |
+| <a id="u-a786359502"></a>L103 | `.ex-minis .ex-card` | `@media (max-width: 760px)` | 2 |
+| <a id="u-e50f5f3ab9"></a>L104 | `.ex-minis .is-on` | `@media (max-width: 760px)` | 2 |
+| <a id="u-7d852876de"></a>L105 | `.ex-offer.is-relics` | `@media (max-width: 760px)` | 3 |
+| <a id="u-539b4ebceb"></a>L106 | `.ex-offer.is-relics > button` | `@media (max-width: 760px)` | 6 |
+| <a id="u-be0f917ba6"></a>L107 | `.ex-offer.is-relics .ex-relic` | `@media (max-width: 760px)` | 3 |
+| <a id="u-f25946e618"></a>L108 | `.ex-offer.is-relics > .is-on` | `@media (max-width: 760px)` | 1 |
+| <a id="u-b7654fe42d"></a>L109 | `.ex-offer.is-relics b` | `@media (max-width: 760px)` | 1 |
+
+### `public/_v024/minigames/pass/expedition/css/squad.css` <a id="f-375f492232"></a>
+
+> （小结待补）
+
+- 类型 css · 77 行 · 5,990 字节 · blob `0726d8757f` · 解析：postcss · 索引单元 63
+- 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)
+
+#### <a id="u-2b395494c0"></a>L1–77 · 编队：台上四位并排的全身立绘，底下可选的干员网格。
+
+（待补）
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-b7c8315470"></a>L3–10 | `.ex-stand` |  | 4 |
+| <a id="u-d319da472a"></a>L11 | `.ex-stand::after` |  | 5 |
+| <a id="u-271dfd6755"></a>L12 | `.ex-line` |  | 5 |
+| <a id="u-3a804def41"></a>L13 | `.ex-slot` |  | 6 |
+| <a id="u-bee5303004"></a>L14 | `.ex-slot::before` |  | 7 |
+| <a id="u-3716879cc2"></a>L15 | `.ex-slot.is-on::before` |  | 1 |
+| <a id="u-9c52b98ab2"></a>L16 | `.ex-slot img` |  | 8 |
+| <a id="u-8c551b211c"></a>L17 | `.ex-slot b` |  | 13 |
+| <a id="u-04930c8ca3"></a>L18 | `.ex-slot.is-on b` |  | 2 |
+| <a id="u-f58a10ce72"></a>L19 | `.ex-slot.is-empty > .pl-icon` |  | 5 |
+| <a id="u-db1c2a8b61"></a>L20 | `@keyframes ex-step` |  | 1 条子规则 |
+| <a id="u-72890496d9"></a>L20 | `from` | `@keyframes ex-step` | 2 |
+| <a id="u-72d8b9e209"></a>L22 | `.ex-bench` |  | 5 |
+| <a id="u-0bda0791a1"></a>L23 | `.ex-brings` |  | 3 |
+| <a id="u-11e99012a2"></a>L24 | `.ex-brings > span` |  | 1 |
+| <a id="u-5e85a303eb"></a>L25 | `.ex-brings button` |  | 11 |
+| <a id="u-77f4362183"></a>L26 | `.ex-brings .is-attack` |  | 1 |
+| <a id="u-7ba357fb05"></a>L27 | `.ex-brings .is-power` |  | 1 |
+| <a id="u-35c57e7335"></a>L28 | `.ex-brings .is-signature` |  | 2 |
+| <a id="u-2f2e50d936"></a>L29 | `.ex-brings i` |  | 7 |
+| <a id="u-eb3811ee47"></a>L30 | `.ex-brings b` |  | 1 |
+| <a id="u-034ffe835d"></a>L31 | `.ex-totals` |  | 3 |
+| <a id="u-c2a4687c20"></a>L32 | `.ex-totals > :is(span, button)` |  | 8 |
+| <a id="u-2cc076b00f"></a>L33 | `.ex-totals b` |  | 2 |
+| <a id="u-3bdfc9acb8"></a>L34 | `.ex-totals > span .pl-icon` |  | 1 |
+| <a id="u-31842112c3"></a>L35 | `.ex-totals > div` |  | 2 |
+| <a id="u-c08c3103ac"></a>L36 | `.ex-totals .pl-tag` |  | 3 |
+| <a id="u-498f281f8d"></a>L38 | `.ex-chips` |  | 5 |
+| <a id="u-45d03ae04b"></a>L39 | `.ex-chip` |  | 15 |
+| <a id="u-4d49848589"></a>L40 | `.ex-chip .pl-icon` |  | 2 |
+| <a id="u-9a5534c709"></a>L41 | `.ex-chip.is-on` |  | 3 |
+| <a id="u-442113ba9e"></a>L42 | `[data-stars] .pl-icon, .ex-tile > i .pl-icon:last-child` |  | 3 |
+| <a id="u-d92236910c"></a>L44 | `.ex-tiles` |  | 3 |
+| <a id="u-e63f960786"></a>L45 | `.ex-tile` |  | 10 |
+| <a id="u-ce2c983256"></a>L46 | `.ex-tile > span` |  | 5 |
+| <a id="u-0a981c2c55"></a>L47 | `.ex-tile img` |  | 5 |
+| <a id="u-a27c5dcce7"></a>L48 | `.ex-tile small` |  | 8 |
+| <a id="u-1fab8b20d8"></a>L49 | `.ex-tile b` |  | 5 |
+| <a id="u-bb943ab614"></a>L50 | `.ex-tile > i` |  | 6 |
+| <a id="u-862f933729"></a>L51 | `.ex-tile > i .pl-icon` |  | 2 |
+| <a id="u-d79b636977"></a>L52 | `.ex-tile em` |  | 2 |
+| <a id="u-9053e7b57f"></a>L53 | `.ex-tile.is-on` |  | 2 |
+| <a id="u-cee76b39ce"></a>L55–57 | `@media (max-width: 1000px)` |  | 1 条子规则 |
+| <a id="u-47e2f03fc2"></a>L56 | `.ex-bench` | `@media (max-width: 1000px)` | 2 |
+| <a id="u-4c5596ff86"></a>L58–74 | `@media (max-width: 760px)` |  | 15 条子规则 |
+| <a id="u-0cb9b6f2a8"></a>L59 | `.ex-squad` | `@media (max-width: 760px)` | 1 |
+| <a id="u-a9f669f6cf"></a>L60 | `.ex-stand` | `@media (max-width: 760px)` | 3 |
+| <a id="u-1fdfc2ddf2"></a>L61 | `.ex-line` | `@media (max-width: 760px)` | 1 |
+| <a id="u-7e79d360e7"></a>L62 | `.ex-slot img` | `@media (max-width: 760px)` | 1 |
+| <a id="u-db1d0385c8"></a>L63 | `.ex-slot b` | `@media (max-width: 760px)` | 3 |
+| <a id="u-0c84b2498c"></a>L64 | `.ex-bench` | `@media (max-width: 760px)` | 1 |
+| <a id="u-a95539ff10"></a>L65 | `.ex-brings` | `@media (max-width: 760px)` | 3 |
+| <a id="u-b88fb8d321"></a>L66 | `.ex-brings > span` | `@media (max-width: 760px)` | 3 |
+| <a id="u-c9c488a1df"></a>L67 | `.ex-brings button` | `@media (max-width: 760px)` | 2 |
+| <a id="u-707c644df5"></a>L68 | `.ex-brings i` | `@media (max-width: 760px)` | 1 |
+| <a id="u-d9806855bf"></a>L69 | `.ex-brings b` | `@media (max-width: 760px)` | 1 |
+| <a id="u-4ec5d10b41"></a>L70 | `.ex-totals > div` | `@media (max-width: 760px)` | 3 |
+| <a id="u-f9ffa06cf9"></a>L71 | `.ex-chips` | `@media (max-width: 760px)` | 2 |
+| <a id="u-85fdf6bceb"></a>L72 | `.ex-tiles` | `@media (max-width: 760px)` | 2 |
+| <a id="u-b389f96d73"></a>L73 | `.ex-tile b, .ex-tile > i` | `@media (max-width: 760px)` | 1 |
+| <a id="u-37c111cb47"></a>L75–77 | `@media (max-width: 380px)` |  | 1 条子规则 |
+| <a id="u-b604bebbcd"></a>L76 | `.ex-tile b` | `@media (max-width: 380px)` | 2 |
 
 ### `public/_v024/minigames/pass/farm/css/frame.css` <a id="f-8d7306e5d2"></a>
 

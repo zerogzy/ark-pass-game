@@ -39,6 +39,7 @@ function enter(next, onBack) {
   body.classList.toggle('ex-deeper', next !== 'tab');
   if (next !== 'run') {
     closeBattle();
+    body.classList.remove('ex-fighting');
     document.querySelector('#hud').hidden = true;
   }
 }

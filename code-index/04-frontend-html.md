@@ -10,9 +10,10 @@
 |---|---|---|---|
 | [`public/_v024/minigames/pass/coin.svg`](#f-837682bcdb) | 12 | 1 | 缘元图标，圆形方孔的金币，主页和农庄共用。 |
 | [`public/_v024/minigames/pass/duel/index.html`](#f-30b325e992) | 45 | 29 | 九宫对弈的网页，现在是占位：顶栏和骨架，只加载共用外壳 `play/shell.js`。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开；`data-mode… |
-| [`public/_v024/minigames/pass/expedition/index.html`](#f-91ca19ca5f) | 45 | 29 | 残响远征的网页，现在是占位：顶栏和骨架，只加载共用外壳 `play/shell.js`。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开；`data-mode… |
+| [`public/_v024/minigames/pass/expedition/index.html`](#f-91ca19ca5f) | 99 | 76 | 残响远征的网页，现在是占位：顶栏和骨架，只加载共用外壳 `play/shell.js`。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开；`data-mode… |
 | [`public/_v024/minigames/pass/farm/index.html`](#f-9b1cdd7149) | 149 | 66 | 农庄页的骨架：先定明暗主题，再放顶栏、正文、导航和弹层容器，按顺序加载样式、数值、规则引擎和各页脚本。 |
-| [`public/_v024/minigames/pass/fonts/OFL.txt`](#f-15f4e6ff82) | 100 | 1 | 本目录四个字体（Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC）的版权声明与 SIL Open Font License 1.1 授权文… |
+| [`public/_v024/minigames/pass/fonts/OFL.txt`](#f-15f4e6ff82) | 101 | 1 | 本目录四个字体（Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC）的版权声明与 SIL Open Font License 1.1 授权文… |
+| [`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](#f-67bffa9f37) | 261 | 1 |  |
 | [`public/_v024/minigames/pass/fonts/print-latin.woff2`](#f-2b6f18994a) | 51 | 1 | 盒面与界面数字用的拉丁印刷体：Outfit 的可变字重子集，在 `ui.css` 里叫 `Pass Print`。 |
 | [`public/_v024/minigames/pass/fonts/print-narrow.woff2`](#f-4dd4c61e8b) | 22 | 1 | 盒面与挂绳用的窄体英文：Bebas Neue 的子集，在 `ui.css` 里叫 `Pass Narrow`。 |
 | [`public/_v024/minigames/pass/fonts/print-sc.woff2`](#f-81ecbd5067) | 125 | 1 | 盒面汉字用的黑体：Noto Sans SC 的可变字重子集，在 `ui.css` 里叫 `Pass Print SC`。 |
@@ -80,11 +81,11 @@
 
 ### `public/_v024/minigames/pass/expedition/index.html` <a id="f-91ca19ca5f"></a>
 
-> 残响远征的网页，现在是占位：顶栏和骨架，只加载共用外壳 `play/shell.js`。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开；`data-mode` 决定底色。
+> ⚠️（代码已改，这段说明待核对）残响远征的网页，现在是占位：顶栏和骨架，只加载共用外壳 `play/shell.js`。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开；`data-mode` 决定底色。
 
-- 类型 html · 45 行 · 2,206 字节 · blob `d68be96b4a` · 解析：parse5 · 索引单元 29
+- 类型 html · 99 行 · 5,932 字节 · blob `33a53349bd` · 解析：parse5 · 索引单元 76
 - 被引用：[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
-- 引用：[`public/_v024/minigames/pass/foley-synth.js`](03-frontend-js.md#f-1dfce29d65)、[`public/_v024/minigames/pass/play/host.js`](03-frontend-js.md#f-d538705158)、[`public/_v024/minigames/pass/play/icons.js`](03-frontend-js.md#f-aaf546d4c2)、[`public/_v024/minigames/pass/play/net.js`](03-frontend-js.md#f-b4d7c39c26)、[`public/_v024/minigames/pass/play/parts.css`](05-frontend-css.md#f-9778f930b7)、[`public/_v024/minigames/pass/play/sheet.js`](03-frontend-js.md#f-f0ff7ba4a0)、[`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513)、[`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab)、[`public/_v024/minigames/pass/play/sound.js`](03-frontend-js.md#f-a0cf01c595)、[`public/_v024/minigames/pass/play/theme.js`](03-frontend-js.md#f-b3cab07ddb)、[`public/_v024/minigames/pass/theme.css`](05-frontend-css.md#f-d9d5bc57e5)
+- 引用：[`public/_v024/minigames/pass/avatar.js`](03-frontend-js.md#f-b0f5c85047)、[`public/_v024/minigames/pass/expedition/css/battle-fx.css`](05-frontend-css.md#f-303b6b645f)、[`public/_v024/minigames/pass/expedition/css/battle.css`](05-frontend-css.md#f-afced17b5e)、[`public/_v024/minigames/pass/expedition/css/card.css`](05-frontend-css.md#f-7e9453b4ae)、[`public/_v024/minigames/pass/expedition/css/frame.css`](05-frontend-css.md#f-a513db9ffa)、[`public/_v024/minigames/pass/expedition/css/library.css`](05-frontend-css.md#f-79f8dc3251)、[`public/_v024/minigames/pass/expedition/css/lobby.css`](05-frontend-css.md#f-bece14dc21)、[`public/_v024/minigames/pass/expedition/css/map.css`](05-frontend-css.md#f-037b72ff20)、[`public/_v024/minigames/pass/expedition/css/rooms.css`](05-frontend-css.md#f-d9aa573b69)、[`public/_v024/minigames/pass/expedition/css/squad.css`](05-frontend-css.md#f-375f492232)、[`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/board.js`](03-frontend-js.md#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/coach.js`](03-frontend-js.md#f-30b7069384)、[`public/_v024/minigames/pass/expedition/js/echo.js`](03-frontend-js.md#f-616aeb9abb)、[`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9)、[`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7)、[`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7)、[`public/_v024/minigames/pass/expedition/js/relic-icons.js`](03-frontend-js.md#f-bb61704912)、[`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/roster.js`](03-frontend-js.md#f-e6da5e4a56)、[`public/_v024/minigames/pass/expedition/js/rules.js`](03-frontend-js.md#f-c8b1615f5c)、[`public/_v024/minigames/pass/expedition/js/scenes.js`](03-frontend-js.md#f-26a0512c55)、[`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1)、[`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5)、[`public/_v024/minigames/pass/expedition/js/tip.js`](03-frontend-js.md#f-70e8b73f99)、[`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4)、[`public/_v024/minigames/pass/expedition/js/words.js`](03-frontend-js.md#f-18ee88e9f8)、[`public/_v024/minigames/pass/foley-synth.js`](03-frontend-js.md#f-1dfce29d65)、[`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](#f-67bffa9f37)、[`public/_v024/minigames/pass/play/host.js`](03-frontend-js.md#f-d538705158)、[`public/_v024/minigames/pass/play/icons.js`](03-frontend-js.md#f-aaf546d4c2)、[`public/_v024/minigames/pass/play/net.js`](03-frontend-js.md#f-b4d7c39c26)、[`public/_v024/minigames/pass/play/parts.css`](05-frontend-css.md#f-9778f930b7)、[`public/_v024/minigames/pass/play/sheet.js`](03-frontend-js.md#f-f0ff7ba4a0)、[`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513)、[`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab)、[`public/_v024/minigames/pass/play/sound.js`](03-frontend-js.md#f-a0cf01c595)、[`public/_v024/minigames/pass/play/theme.js`](03-frontend-js.md#f-b3cab07ddb)、[`public/_v024/minigames/pass/theme.css`](05-frontend-css.md#f-d9d5bc57e5)、[`public/_v024/minigames/pass/tile-window.js`](03-frontend-js.md#f-ec87152afd)
 
 | 位置 | 类型 | 元素 | 说明 |
 |---|---|---|---|
@@ -102,21 +103,68 @@
 | <a id="u-b2e130de3d"></a>L12 | head | `link[rel=stylesheet] ../theme.css?v=20261229-85` |  |
 | <a id="u-951e52cec9"></a>L13 | head | `link[rel=stylesheet] ../play/shell.css?v=20261229-85` |  |
 | <a id="u-f4384d130b"></a>L14 | head | `link[rel=stylesheet] ../play/parts.css?v=20261229-85` |  |
-| <a id="u-70c619ba16"></a>L15 | head | `link[rel=modulepreload] ../play/shell.js?v=20261229-85` |  |
-| <a id="u-2239ac62d6"></a>L16 | head | `link[rel=modulepreload] ../play/host.js?v=20261229-85` |  |
-| <a id="u-7df5e5237a"></a>L17 | head | `link[rel=modulepreload] ../play/net.js?v=20261229-85` |  |
-| <a id="u-6818bac031"></a>L18 | head | `link[rel=modulepreload] ../play/sheet.js?v=20261229-85` |  |
-| <a id="u-dcc973c4a0"></a>L19 | head | `link[rel=modulepreload] ../play/icons.js?v=20261229-85` |  |
-| <a id="u-690a1ad953"></a>L20 | head | `link[rel=modulepreload] ../play/sound.js?v=20261229-85` |  |
-| <a id="u-33c1d0ee55"></a>L21 | head | `link[rel=modulepreload] ../foley-synth.js?v=20261229-85` |  |
-| <a id="u-deb050d897"></a>L22 | 结构 | `</head>` |  |
-| <a id="u-0c1d431d63"></a>L23 | 结构 | `<body>` |  |
-| <a id="u-066617ebba"></a>L24–34 | 区块 | `header.pl-top` | 顶栏：点头像和名字回主站，右边是缘元和声音开关，都由 `shell.js` 接好。 |
-| <a id="u-e317450b2d"></a>L36–40 | 区块 | `main#stage.pl-stage` | 内容区，现在只有三块骨架占位。 |
-| <a id="u-d055ea41ef"></a>L42 | 区块 | `noscript` | 浏览器关掉脚本时的提示。 |
-| <a id="u-4f30784b3a"></a>L43 | script | `script ../play/shell.js?v=20261229-85 [type=module]` |  |
-| <a id="u-4dd07c38a3"></a>L44 | 结构 | `</body>` |  |
-| <a id="u-6737f16c03"></a>L45 | 结构 | `</html>` |  |
+| <a id="u-f9e8756a61"></a>L15 | head | `link[rel=stylesheet] css/frame.css?v=20261229-85` |  |
+| <a id="u-4459ded3b8"></a>L16 | head | `link[rel=stylesheet] css/card.css?v=20261229-85` |  |
+| <a id="u-e4c79a150c"></a>L17 | head | `link[rel=stylesheet] css/lobby.css?v=20261229-85` |  |
+| <a id="u-b65b6ff396"></a>L18 | head | `link[rel=stylesheet] css/squad.css?v=20261229-85` |  |
+| <a id="u-e9647972c0"></a>L19 | head | `link[rel=stylesheet] css/map.css?v=20261229-85` |  |
+| <a id="u-74ead8dceb"></a>L20 | head | `link[rel=stylesheet] css/battle.css?v=20261229-85` |  |
+| <a id="u-f4a05ee7cd"></a>L21 | head | `link[rel=stylesheet] css/battle-fx.css?v=20261229-85` |  |
+| <a id="u-9cf2398b69"></a>L22 | head | `link[rel=stylesheet] css/rooms.css?v=20261229-85` |  |
+| <a id="u-f2bed05412"></a>L23 | head | `link[rel=stylesheet] css/library.css?v=20261229-85` |  |
+| <a id="u-9200dd8f9e"></a>L24 | head | `link[rel=preload] ../fonts/expedition-sc.woff2?v=20261229-85` |  |
+| <a id="u-f181ebdcd3"></a>L25 | head | `link[rel=preload] ../media/play/expedition.webp?v=20261229-85` |  |
+| <a id="u-9ab42f5a8b"></a>L26 | head | `link[rel=modulepreload] ../play/shell.js?v=20261229-85` |  |
+| <a id="u-45850dcea5"></a>L27 | head | `link[rel=modulepreload] ../play/host.js?v=20261229-85` |  |
+| <a id="u-632f92fcaf"></a>L28 | head | `link[rel=modulepreload] ../play/net.js?v=20261229-85` |  |
+| <a id="u-241d1e4b89"></a>L29 | head | `link[rel=modulepreload] ../play/sheet.js?v=20261229-85` |  |
+| <a id="u-b2aedba473"></a>L30 | head | `link[rel=modulepreload] ../play/icons.js?v=20261229-85` |  |
+| <a id="u-a73b6cb436"></a>L31 | head | `link[rel=modulepreload] ../play/sound.js?v=20261229-85` |  |
+| <a id="u-a64a000872"></a>L32 | head | `link[rel=modulepreload] ../foley-synth.js?v=20261229-85` |  |
+| <a id="u-d733b06c29"></a>L33 | head | `link[rel=modulepreload] ../avatar.js?v=20261229-85` |  |
+| <a id="u-b734b9f3e4"></a>L34 | head | `link[rel=modulepreload] ../tile-window.js?v=20261229-85` |  |
+| <a id="u-b34a0c53df"></a>L35 | head | `link[rel=modulepreload] js/app.js?v=20261229-85` |  |
+| <a id="u-a64e9983e0"></a>L36 | head | `link[rel=modulepreload] js/art.js?v=20261229-85` |  |
+| <a id="u-c9edf64da8"></a>L37 | head | `link[rel=modulepreload] js/battle.js?v=20261229-85` |  |
+| <a id="u-b3ffb83219"></a>L38 | head | `link[rel=modulepreload] js/board.js?v=20261229-85` |  |
+| <a id="u-9640a895df"></a>L39 | head | `link[rel=modulepreload] js/card.js?v=20261229-85` |  |
+| <a id="u-015b47ad25"></a>L40 | head | `link[rel=modulepreload] js/coach.js?v=20261229-85` |  |
+| <a id="u-c75db3737d"></a>L41 | head | `link[rel=modulepreload] js/echo.js?v=20261229-85` |  |
+| <a id="u-658430d12e"></a>L42 | head | `link[rel=modulepreload] js/foe.js?v=20261229-85` |  |
+| <a id="u-a28fef6812"></a>L43 | head | `link[rel=modulepreload] js/fx.js?v=20261229-85` |  |
+| <a id="u-fd66dfc44d"></a>L44 | head | `link[rel=modulepreload] js/hand.js?v=20261229-85` |  |
+| <a id="u-a8d00420aa"></a>L45 | head | `link[rel=modulepreload] js/hud.js?v=20261229-85` |  |
+| <a id="u-9dde02e042"></a>L46 | head | `link[rel=modulepreload] js/icons.js?v=20261229-85` |  |
+| <a id="u-ddd55f87a2"></a>L47 | head | `link[rel=modulepreload] js/library.js?v=20261229-85` |  |
+| <a id="u-e6a96e04f2"></a>L48 | head | `link[rel=modulepreload] js/lobby.js?v=20261229-85` |  |
+| <a id="u-c93f7e9a4e"></a>L49 | head | `link[rel=modulepreload] js/map.js?v=20261229-85` |  |
+| <a id="u-14eb7c0c12"></a>L50 | head | `link[rel=modulepreload] js/offer.js?v=20261229-85` |  |
+| <a id="u-a5770fed76"></a>L51 | head | `link[rel=modulepreload] js/player.js?v=20261229-85` |  |
+| <a id="u-0b91f45d26"></a>L52 | head | `link[rel=modulepreload] js/relic-icons.js?v=20261229-85` |  |
+| <a id="u-ad5ecec75e"></a>L53 | head | `link[rel=modulepreload] js/result.js?v=20261229-85` |  |
+| <a id="u-5d6c6f95d5"></a>L54 | head | `link[rel=modulepreload] js/rooms.js?v=20261229-85` |  |
+| <a id="u-c9a99db44f"></a>L55 | head | `link[rel=modulepreload] js/roster.js?v=20261229-85` |  |
+| <a id="u-ea7ffe65e3"></a>L56 | head | `link[rel=modulepreload] js/rules.js?v=20261229-85` |  |
+| <a id="u-c7d6f8558a"></a>L57 | head | `link[rel=modulepreload] js/scenes.js?v=20261229-85` |  |
+| <a id="u-62bf083247"></a>L58 | head | `link[rel=modulepreload] js/squad.js?v=20261229-85` |  |
+| <a id="u-64ea167611"></a>L59 | head | `link[rel=modulepreload] js/store.js?v=20261229-85` |  |
+| <a id="u-3c320e40a2"></a>L60 | head | `link[rel=modulepreload] js/tip.js?v=20261229-85` |  |
+| <a id="u-4d541701de"></a>L61 | head | `link[rel=modulepreload] js/views.js?v=20261229-85` |  |
+| <a id="u-12d30d8705"></a>L62 | head | `link[rel=modulepreload] js/words.js?v=20261229-85` |  |
+| <a id="u-3ab0f8e5dd"></a>L63 | 结构 | `</head>` |  |
+| <a id="u-a1018571a5"></a>L64 | 结构 | `<body>` |  |
+| <a id="u-8da88ef5ab"></a>L65–76 | 区块 | `header.pl-top` | ⚠️（代码已改，这段说明待核对）顶栏：点头像和名字回主站，右边是缘元和声音开关，都由 `shell.js` 接好。 |
+| <a id="u-0274664835"></a>L73 | 区块 | ↳ `button#rules.pl-top-btn` |  |
+| <a id="u-7a5d3ef57d"></a>L78 | 区块 | `header#hud.ex-hud` | （待补） |
+| <a id="u-5b57a4762a"></a>L80–84 | 区块 | `main#stage.pl-stage` | 内容区，现在只有三块骨架占位。 |
+| <a id="u-1732b1b1c3"></a>L85 | 区块 | `section#battle.ex-battle` | （待补） |
+| <a id="u-5fa8d49c71"></a>L86 | 区块 | `footer#go.ex-go` | （待补） |
+| <a id="u-d0adbc1365"></a>L87 | 区块 | `div#layer.ex-layer` | （待补） |
+| <a id="u-835fdb1e5d"></a>L89–94 | 区块 | `nav#tabs.pl-tabs` | （待补） |
+| <a id="u-e064cf1a63"></a>L96 | 区块 | `noscript` | 浏览器关掉脚本时的提示。 |
+| <a id="u-244f7f59a3"></a>L97 | script | `script js/app.js?v=20261229-85 [type=module]` |  |
+| <a id="u-1a51184ad5"></a>L98 | 结构 | `</body>` |  |
+| <a id="u-20b73ff31f"></a>L99 | 结构 | `</html>` |  |
 
 ### `public/_v024/minigames/pass/farm/index.html` <a id="f-9b1cdd7149"></a>
 
@@ -202,14 +250,25 @@
 
 ### `public/_v024/minigames/pass/fonts/OFL.txt` <a id="f-15f4e6ff82"></a>
 
-> 本目录四个字体（Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC）的版权声明与 SIL Open Font License 1.1 授权文本。
+> ⚠️（代码已改，这段说明待核对）本目录四个字体（Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC）的版权声明与 SIL Open Font License 1.1 授权文本。
 
-- 类型 text · 100 行 · 4,819 字节 · blob `8e6b56fbbb` · 解析：整文件 · 索引单元 1
-- 引用：[`public/_v024/minigames/pass/fonts/print-latin.woff2`](#f-2b6f18994a)、[`public/_v024/minigames/pass/fonts/print-narrow.woff2`](#f-4dd4c61e8b)、[`public/_v024/minigames/pass/fonts/print-sc.woff2`](#f-81ecbd5067)、[`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](#f-7398ebf86a)
+- 类型 text · 101 行 · 4,909 字节 · blob `3826bf737c` · 解析：整文件 · 索引单元 1
+- 引用：[`design/play/make-font.py`](06-design-code.md#f-48e7ccd540)、[`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](#f-67bffa9f37)、[`public/_v024/minigames/pass/fonts/print-latin.woff2`](#f-2b6f18994a)、[`public/_v024/minigames/pass/fonts/print-narrow.woff2`](#f-4dd4c61e8b)、[`public/_v024/minigames/pass/fonts/print-sc.woff2`](#f-81ecbd5067)、[`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](#f-7398ebf86a)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-5614f7aa82"></a>L1–100 | 文件 | `(整个文件)` | 本目录四个字体的版权与授权文本（SIL Open Font License 1.1）：开头逐个列出 Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC 的版权声明，后面是许可证全文，随字体文件一起分发。 |
+| <a id="u-5614f7aa82"></a>L1–101 | 文件 | `(整个文件)` | ⚠️（代码已改，这段说明待核对）本目录四个字体的版权与授权文本（SIL Open Font License 1.1）：开头逐个列出 Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC 的版权声明，后面是许可证全文，随字体文件一起分发。 |
+
+### `public/_v024/minigames/pass/fonts/expedition-sc.woff2` <a id="f-67bffa9f37"></a>
+
+> （小结待补）
+
+- 类型 other · 261 行 · 67,316 字节 · blob `2689b2a13a` · 解析：整文件 · 索引单元 1
+- 被引用：[`design/play/make-font.py`](06-design-code.md#f-48e7ccd540)、[`public/_v024/minigames/pass/expedition/css/frame.css`](05-frontend-css.md#f-a513db9ffa)、[`public/_v024/minigames/pass/expedition/index.html`](#f-91ca19ca5f)、[`public/_v024/minigames/pass/fonts/OFL.txt`](#f-15f4e6ff82)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-3a0e3c0dca"></a>L1–261 | 文件 | `(整个文件)` | （待补） |
 
 ### `public/_v024/minigames/pass/fonts/print-latin.woff2` <a id="f-2b6f18994a"></a>
 

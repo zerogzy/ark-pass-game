@@ -1,8 +1,8 @@
 # 代码索引 · 缘缘庄通行证（ark-pass-game）
 
-这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `bfefaf9f7a`（zerogzy/mode-expedition）。
+这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `58fe5f4386`（zerogzy/mode-expedition），加上 5 个文件的未提交改动。
 
-「有没有漏」不靠人看，靠程序比对：见 **[完整性证据](EVIDENCE.md)**（当前：校验 20/21 通过，变异自测 17/17 被检出）。
+「有没有漏」不靠人看，靠程序比对：见 **[完整性证据](EVIDENCE.md)**（当前：校验 18/21 通过，变异自测 17/17 被检出）。
 
 ## 项目总览
 
@@ -13,7 +13,7 @@
   │  /_v024/minigames/pass/              静态文件：index.html · theme.css · style.css · market.css · ui.css · draw.css · reveal.css · app.js · guide-content.js · intro.js/.css · intro-scene.js · intro-shader.js · intro-title.js · warehouse.js/.css · warehouse-list.js · motion.js · copy.js · avatar.js · profile-edit.js · home.js · coin.svg · fullscreen.js · farm-frame.js · quality.js · tile-window.js · market.js · market-chart.js · draw-stage.js · reveal.js · unbox.js · box-art.js · foley.js · update.js/.css · legacy.js · card-viewer.js/.css · share-card.js · pass-inspect.js · pass-model.js · pass-print.js · pass-back.js · pass-still.js · pass-press.js · pass-worker.js · pass-pool.js · sheet.js · pass-glow.js · pass-traits.js · fonts/ · vendor/（three.js） · media/ · farm/（单独的农庄页）
   │  /_v024/minigames/pass/api/*   ──►   nginx 反代到 127.0.0.1:3010/api/*
   ▼
-app/server.js（Fastify，52 条路由）
+app/server.js（Fastify，53 条路由）
   ├─ auth.js       会话 Cookie、游客设备绑定、登录 / 注册 / 游客注销 / 恢复码重置密码
   ├─ draw.js       抽卡、自动回收
   ├─ recycle.js    回收仓库里的重复卡：每款至少留一张，按抽到时定下的单价入账
@@ -73,32 +73,32 @@ app/server.js（Fastify，52 条路由）
 
 | 项 | 数量 |
 |---|---|
-| 文件 | 6,682（图片 6,389 + 非图片 293） |
-| 文本行 | 130,641 |
-| 索引单元 | 11,054，其中附文字说明 4,643 |
-| HTTP 路由 | 52 |
+| 文件 | 6,722（图片 6,389 + 非图片 333） |
+| 文本行 | 135,038 |
+| 索引单元 | 12,462，其中附文字说明 4,645 |
+| HTTP 路由 | 53 |
 | 数据库表（SQLite） | 27 |
-| 事件绑定 / DOM 选择器调用 | 196 / 359 |
-| CSS 规则 | 2508 |
+| 事件绑定 / DOM 选择器调用 | 223 / 472 |
+| CSS 规则 | 3050 |
 
 ## 文档目录
 
 | 文档 | 内容 | 行数 |
 |---|---|---|
-| [01-files.md](01-files.md) | 文件清单：全部文件一览 | 348 |
-| [02-backend.md](02-backend.md) | 后端 app/：逐文件、逐函数 | 2,706 |
-| [03-frontend-js.md](03-frontend-js.md) | 前端脚本：app.js、card-viewer.js、showcase.js | 3,410 |
-| [04-frontend-html.md](04-frontend-html.md) | 前端页面：index.html、showcase.html、图标、PWA 清单 | 620 |
-| [05-frontend-css.md](05-frontend-css.md) | 前端样式：分段说明 + 全部规则 | 3,316 |
-| [06-design-code.md](06-design-code.md) | 设计脚本与原型页 | 2,024 |
+| [01-files.md](01-files.md) | 文件清单：全部文件一览 | 388 |
+| [02-backend.md](02-backend.md) | 后端 app/：逐文件、逐函数 | 2,756 |
+| [03-frontend-js.md](03-frontend-js.md) | 前端脚本：app.js、card-viewer.js、showcase.js | 4,630 |
+| [04-frontend-html.md](04-frontend-html.md) | 前端页面：index.html、showcase.html、图标、PWA 清单 | 679 |
+| [05-frontend-css.md](05-frontend-css.md) | 前端样式：分段说明 + 全部规则 | 4,219 |
+| [06-design-code.md](06-design-code.md) | 设计脚本与原型页 | 2,051 |
 | [07-design-data.md](07-design-data.md) | 设计数据与文档 | 451 |
 | [08-data.md](08-data.md) | 运行时数据：卡池、资源映射、种子存档 | 1,082 |
 | [09-sql.md](09-sql.md) | 数据库结构 | 391 |
-| [10-deploy-meta.md](10-deploy-meta.md) | 部署与仓库元文件 | 2,572 |
-| [11-assets.md](11-assets.md) | 图片素材：按目录 | 267 |
-| [12-assets-list.md](12-assets-list.md) | 图片素材：逐条清单 | 6,536 |
-| [13-xref.md](13-xref.md) | 交叉引用：路由、环境变量、SQL、事件、DOM、依赖… | 3,718 |
-| [14-css-classes.md](14-css-classes.md) | CSS 类索引、变量、动画、断点 | 1,091 |
+| [10-deploy-meta.md](10-deploy-meta.md) | 部署与仓库元文件 | 2,581 |
+| [11-assets.md](11-assets.md) | 图片素材：按目录 | 266 |
+| [12-assets-list.md](12-assets-list.md) | 图片素材：逐条清单 | 6,537 |
+| [13-xref.md](13-xref.md) | 交叉引用：路由、环境变量、SQL、事件、DOM、依赖… | 4,137 |
+| [14-css-classes.md](14-css-classes.md) | CSS 类索引、变量、动画、断点 | 1,294 |
 | [EVIDENCE.md](EVIDENCE.md) | 完整性证据：校验结果、变异自测、复现方法 | — |
 
 ## 索引粒度
@@ -107,24 +107,24 @@ app/server.js（Fastify，52 条路由）
 
 | 类型 | 数量 | 含义 |
 |---|---|---|
-| 规则 | 2508 | CSS 规则 |
-| 函数 | 2089 | ✎ 具名函数（声明、赋值给变量 / 属性的函数） |
-| 回调 | 1672 | 匿名回调；3 行及以上的 ✎ 有说明 |
+| 规则 | 3050 | CSS 规则 |
+| 函数 | 2430 | ✎ 具名函数（声明、赋值给变量 / 属性的函数） |
+| 回调 | 1839 | 匿名回调；3 行及以上的 ✎ 有说明 |
 | 字段 | 1534 | JSON 字段路径；浅层的 ✎ 有说明 |
-| import | 670 | import 语句 |
-| const | 612 | ✎ 模块级 const |
-| 语句 | 441 | ✎ 模块级语句（路由注册、启动调用等） |
-| 区块 | 240 | HTML 区块（带 id 或语义标签）；跨多行的 ✎ 有说明 |
+| import | 798 | import 语句 |
+| const | 678 | ✎ 模块级 const |
+| 语句 | 461 | ✎ 模块级语句（路由注册、启动调用等） |
+| 区块 | 246 | HTML 区块（带 id 或语义标签）；跨多行的 ✎ 有说明 |
+| 段 | 235 | ✎ CSS 段（按注释划分） |
 | 列 | 223 | ✎ 数据库列 / CSV 列 |
-| 段 | 196 | ✎ CSS 段（按注释划分） |
-| head | 129 | <head> 内的元素 |
-| @规则 | 126 | CSS @规则（@media、@keyframes…） |
+| head | 170 | <head> 内的元素 |
+| @规则 | 143 | CSS @规则（@media、@keyframes…） |
 | 结构 | 105 | html/head/body 标签行 |
-| 赋值 | 94 | ✎ Python 模块级赋值 |
+| 赋值 | 100 | ✎ Python 模块级赋值 |
+| let | 83 | ✎ 模块级 let |
 | 方法 | 59 | ✎ 类方法 |
-| let | 55 | ✎ 模块级 let |
-| 注释 | 45 | 独立注释块 |
-| 文件 | 42 | 整文件条目 |
+| 注释 | 51 | 独立注释块 |
+| 文件 | 43 | 整文件条目 |
 | script | 41 | <script> |
 | 章节 | 38 | Markdown 章节 |
 | 表 | 36 | ✎ 数据库表 |

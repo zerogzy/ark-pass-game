@@ -25,11 +25,11 @@ function remembered() {
 
 export const keepSquad = (members) => localStorage.setItem(KEY, JSON.stringify(members.map((member) => member.key)));
 
-/** 上次的队伍，已经不在仓库里的去掉。编了一半的也留着。 */
+/** 上次的队伍，按干员认，换了阶段也还是这一位；已经不在仓库里的去掉。一位都没有就直接编好，新玩家点出发就能走。 */
 export function savedSquad(roster) {
   const keys = remembered().length ? remembered() : game.progress.last_squad;
-  const found = keys.map((key) => roster.find((member) => member.keys.includes(key))).filter(Boolean);
-  return [...new Set(found)].slice(0, SIZE);
+  const found = keys.map((key) => roster.find((member) => member.id === key.split(':')[0])).filter(Boolean);
+  return found.length ? [...new Set(found)].slice(0, SIZE) : autoSquad(roster);
 }
 
 /** 自动编队：先看星级和阶段，再照顾有人扛、有人打、有人治，能凑上同阵营更好。 */
