@@ -57,7 +57,7 @@
 > 「缘缘庄通行证」抽卡小游戏的前端主脚本（ES module），由 `public/_v024/minigames/pass/index.html` 末尾的 `<script type="module" src="./app.js?v=…">` 加载，import `./card-viewer.js` 的 `openCardViewer`、`closeCardViewer` 与 `isCardViewerOpen`、`./home.js` 的 `createHomeView`、`./market.js` 的 `createMarketView`、`./box-art.js` 的 `coatOf`、`./draw-stage.js` 的 `createDrawStage`、`./reveal.js` 的 `playReveal` 与 `preloadReveal`、`./update.js` 的 `createUpdater`、`./copy.js` 的 `copyText`、`./motion.js` 的 `glide`、`createTabGlide` 与 `setSystemBars`、`./avatar.js` 的 `avatarElement`、`./profile-edit.js` 的 `openProfileEditor`，以及 `./pass-traits.js` 的星级、款式和磨损等级，自身没有导出。模块加载时把 DOM 节点缓存进 `refs`、建立全局状态 `S`，文件末尾调用 `boot()`：读取主题、生成设备 ID、绑定事件，再探测 `./api/session` 决定进入登录页还是游戏。它负责登录/注册/游客入口、首页（轮播、公告、活动，卡片部分交给 `home.js`）、「我的」页、签到与低保弹窗、抽卡（单抽/十连/百连）、仓库、图鉴与展示位、自动售卖和概率表弹窗、主题与全屏，以及安卓 APP 的返回键（`window.arkBack`）；所有后端交互经 `api()` 以 POST 发往 `./api/<action>`，卡池资料经 `loadCatalog()` 取自 `./api/catalog`。
 
 - 类型 js · 2,326 行 · 93,740 字节 · blob `388b7fafa2` · 解析：acorn (module) · 带 BOM · 索引单元 281
-- 被引用：[`public/_v024/minigames/pass/home.js`](#f-bb7b01695a)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c)
+- 被引用：[`public/_v024/minigames/pass/home.js`](#f-bb7b01695a)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)、[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/copy.js`](#f-38d015bce4)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/home.js`](#f-bb7b01695a)、[`public/_v024/minigames/pass/market.js`](#f-010ff28e7d)、[`public/_v024/minigames/pass/motion.js`](#f-eb085def8e)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)、[`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c)
 
 **导入**
@@ -370,7 +370,7 @@
 > 盒子、挂带、布标和通行证两面的印刷面，全部用 canvas 现画（通行证正面用卡面图）。导出盒子尺寸 `PACK`/`CASE`/`TEAR`、盒色 `coatOf`、各盒面与盒墙图、`strapArt`/`labelArt`/`passRear`/`passFront`、把卡面拆成几层的 `passLayers`、光栅另一面的 `passPair`、`artFonts` 和 `raysUrl`；被 `unbox.js`、`pass-model.js`、`reveal.js`、`draw-stage.js`、`app.js` 导入。
 
 - 类型 js · 790 行 · 33,226 字节 · blob `5c1fcdcc60` · 解析：acorn (module) · 索引单元 90
-- 被引用：[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)
+- 被引用：[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)
 
 **导出**：[`PACK`](#u-7fd3617c5f)、[`CASE`](#u-fb5b0d9b8b)、[`TEAR`](#u-cd9dc7e44c)、[`coatOf`](#u-d8d126a0b1)、[`artFonts`](#u-d33f14a4ca)、[`packFront`](#u-b59c662c74)、[`packRear`](#u-09ba85b917)、[`packSide`](#u-7258fc6c51)、[`toothAt`](#u-af2035f520)、[`packTop`](#u-a31b66b479)、[`innerFlap`](#u-1f6d140d65)、[`caseTop`](#u-4679867d5c)、[`caseFront`](#u-93c1a12423)、[`caseSide`](#u-da8e6d00fb)、[`caseInside`](#u-1c16e894da)、[`foilFlat`](#u-a8c72b837d)、[`wallPackUrls`](#u-be31cbeb71)、[`packUrl`](#u-f907049fda)、[`strapArt`](#u-c081ef2494)、[`labelArt`](#u-9da28f4ee8)、[`passRear`](#u-e694bf2d35)、[`passPair`](#u-3556819121)、[`passLayers`](#u-742163c821)、[`passFront`](#u-4a542f33a8)、[`raysUrl`](#u-5e2d082e7b)
@@ -473,7 +473,7 @@
 > 通行证检视器：仓库、图鉴、抽卡结果和公开展示页共用。先弹出一张垫图，检视舞台 `pass-inspect.js` 和立体模型 `pass-model.js`（空闲时预取）在后台备好后淡入接上，画面丢失时重摆一次，失败时用平面版；分享面板在 `share-card.js`。导出 `openCardViewer`、`closeCardViewer`、`isCardViewerOpen`、`passSeed`；被 `app.js` 和 `showcase.js` 导入。
 
 - 类型 js · 274 行 · 12,609 字节 · blob `1acaf9c2cb` · 解析：acorn (module) · 索引单元 52
-- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)
+- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/motion.js`](#f-eb085def8e)、[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/share-card.js`](#f-584053fb2b)
 
 **导入**
@@ -543,7 +543,7 @@
 > 复制文字的公用函数 `copyText`，http 网页和安卓外壳里没有剪贴板接口时用老办法。`app.js`、`farm.js`、`share-card.js`、`showcase.js` 都用它。
 
 - 类型 js · 28 行 · 912 字节 · blob `98709dbe77` · 解析：acorn (module) · 索引单元 1
-- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/share-card.js`](#f-584053fb2b)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)
+- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/share-card.js`](#f-584053fb2b)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 **导出**：[`copyText`](#u-7a8eabff69)
 
@@ -579,7 +579,7 @@
 > 农庄页的主程序：登录与接口、换页、弹窗、按钮操作、好友串门、定时同步、进度条、全屏和返回键。
 
 - 类型 js · 805 行 · 30,438 字节 · blob `d41af1f861` · 解析：acorn (module) · 索引单元 99
-- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -688,7 +688,7 @@
 > 把食材、菜品、动物和鱼的文字印章换成图片，没有图的保留文字。
 
 - 类型 js · 102 行 · 4,074 字节 · blob `ad714c7b00` · 解析：acorn (module) · 索引单元 10
-- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -708,7 +708,7 @@
 > 动物和鱼的文字徽章，作为缺图时的后备。
 
 - 类型 js · 33 行 · 1,308 字节 · blob `a7a07b2321` · 解析：acorn (module) · 索引单元 4
-- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -722,7 +722,7 @@
 > 总览页「四时农庄图」用的夜景 SVG，挂成 YYZ_ART.heroMap。
 
 - 类型 js · 171 行 · 9,250 字节 · blob `33a273f405` · 解析：acorn (module) · 索引单元 3
-- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -735,7 +735,7 @@
 > 农庄各页用的线条图标，以及按货品字和颜色画的文字印章。
 
 - 类型 js · 54 行 · 4,465 字节 · blob `ddd354cee5` · 解析：acorn (module) · 索引单元 4
-- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -989,7 +989,7 @@
 > 农场页：田块、选种、施肥照料、收获、扩建和田地升级。
 
 - 类型 js · 168 行 · 11,050 字节 · blob `4b7dba356d` · 解析：acorn (module) · 索引单元 11
-- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -1010,7 +1010,7 @@
 > 画好友页、串门摘菜页和收件箱，头像和名字都经过转义。
 
 - 类型 js · 196 行 · 12,314 字节 · blob `fd0c42b419` · 解析：acorn (module) · 索引单元 17
-- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -1037,7 +1037,7 @@
 > 客栈页：客位点单、选菜上菜、营业批次、升级、评级和今日菜单。
 
 - 类型 js · 251 行 · 15,140 字节 · blob `027eb718a6` · 解析：acorn (module) · 索引单元 27
-- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -1074,7 +1074,7 @@
 > 仓库抽屉（含游商收购）和庄园手册。
 
 - 类型 js · 154 行 · 9,809 字节 · blob `6e3ee7a428` · 解析：acorn (module) · 索引单元 15
-- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -1099,7 +1099,7 @@
 > 总览页：农庄图、天时加成、今日庄务和各系统入口。
 
 - 类型 js · 251 行 · 12,742 字节 · blob `e35754c512` · 解析：acorn (module) · 索引单元 21
-- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -1130,7 +1130,7 @@
 > 加工台页：生产中工单、排队列表和原料排产。
 
 - 类型 js · 142 行 · 8,194 字节 · blob `977ddb172b` · 解析：acorn (module) · 索引单元 11
-- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -1151,7 +1151,7 @@
 > 养殖页：畜栏、鱼塘、买幼崽、投鱼苗和扩建。
 
 - 类型 js · 144 行 · 10,935 字节 · blob `b59a71559d` · 解析：acorn (module) · 索引单元 15
-- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -1196,7 +1196,7 @@
 > 开盒音效（ES module）：用 WebAudio 现场合成全部声音，没有音频文件，导出 `foley`。包括拿起、撕条、弹开、滑出、翻面等动作音和五档星级的揭晓音。静音设置存在 `localStorage`，由 `reveal.js` 的声音按钮切换；播放由 `reveal.js` 和 `unbox.js` 触发。
 
 - 类型 js · 257 行 · 9,552 字节 · blob `e6f9c02f02` · 解析：acorn (module) · 索引单元 28
-- 被引用：[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)
+- 被引用：[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 **导出**：[`foley`](#u-cc9e8cc7c7)
 
@@ -1236,7 +1236,7 @@
 > 首页卡片脚本（ES module），由 `app.js` 导入 `createHomeView` 并注入接口与跳转能力。负责黄历、签到与低保、图鉴进度、行情摘要（每 15 秒刷新）和最近抽到的卡；轮播、公告和活动仍由 `app.js` 渲染。
 
 - 类型 js · 177 行 · 7,400 字节 · blob `6f0ba90f41` · 解析：acorn (module) · 索引单元 35
-- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)
+- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)
 
 **导出**：[`createHomeView`](#u-c3534b4ef9)
@@ -1284,7 +1284,7 @@
 > 看盘图表模块（ES module），由 `market.js` 导入 `createChart` 和几个格式化函数。用一张 canvas 画分时或 K 线主图、均线或布林带、成交量，以及 MACD、RSI、KDJ 之一的副图，指标都在前端由 K 线算出；支持鼠标、触摸和键盘操作，涨跌同时用颜色和空心实心区分。
 
 - 类型 js · 700 行 · 26,448 字节 · blob `b671dcb6ae` · 解析：acorn (module) · 索引单元 84
-- 被引用：[`public/_v024/minigames/pass/market.js`](#f-010ff28e7d)
+- 被引用：[`public/_v024/minigames/pass/market.js`](#f-010ff28e7d)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 
 **导出**：[`pad2`](#u-2e9343ada0)、[`formatPrice`](#u-e8b869b23e)、[`formatPercent`](#u-2d68ffbd59)、[`toneOf`](#u-2f8f034ff1)、[`formatVolume`](#u-9e8c21bae5)、[`formatTime`](#u-35be9a2355)、[`createChart`](#u-1902a66651)
 
@@ -1380,7 +1380,7 @@
 > 模拟股市页面脚本（ES module），由 `app.js` 导入 `createMarketView` 并注入 `api`、提示和弹窗等能力。负责每 2 秒轮询行情、行情列表（筛选、排序、自选、当日走势）、个股报价与消息、囤股和杠杆下单、持仓与历史、资讯和榜单；图表交给 `market-chart.js`。宽屏三栏，1100px 以下下单收进抽屉，760px 以下分列表和详情两级。周期、指标和自选存在本机。
 
 - 类型 js · 914 行 · 41,906 字节 · blob `ddd22b8821` · 解析：acorn (module) · 索引单元 162
-- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)
+- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)、[`public/_v024/minigames/pass/market-chart.js`](#f-c4e3dc4c2d)
 
 **导入**
@@ -1588,7 +1588,7 @@
 > 通行证背后的光晕和飘动的光点，以及亮相时的一闪；默认款式和前两档只有柔光，第三档的特殊款式有四种、第四档有三种，红色大隐藏是深红色的，棱彩版是掺白的彩虹色、不带光点。导出 `makeGlow`，检视（`pass-inspect.js`）和开盒（`unbox.js`）共用。
 
 - 类型 js · 140 行 · 7,682 字节 · blob `d47300eab4` · 解析：acorn (module) · 索引单元 10
-- 被引用：[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)
+- 被引用：[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)
 
 **导入**
@@ -1663,7 +1663,7 @@
 > 通行证立体模型与公共 3D 工具：外形、正反印刷着色器（默认款式和各档的特殊款式、按深度图分层的立体、光栅翻图、猩红流动的血、棱彩版随角度移动的彩光和磨损）、挂带、资源释放和画布舞台基类 `Stage`（含露面前后台编译和上传贴图的 `prime`）。导出 `passArt`、`makePass`、`release`、`Stage` 及 `clamp` 等小工具，由 `unbox.js` 和 `pass-inspect.js` 共用。
 
 - 类型 js · 732 行 · 40,653 字节 · blob `5fe677b4c5` · 解析：acorn (module) · 索引单元 46
-- 被引用：[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)
+- 被引用：[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)
 
 **导入**
@@ -1816,7 +1816,7 @@
 > 开盒演出：撕一次封条后自动播放，单抽亮出一张，连抽一张张翻开，翻完或点跳过后在卡墙摊开全部结果；3D 部分按需加载 `unbox.js`，不可用时用平面版。只做展示。导出 `playReveal`、`preloadReveal`，由 `app.js` 调用。
 
 - 类型 js · 442 行 · 17,214 字节 · blob `a5c934db93` · 解析：acorn (module) · 索引单元 78
-- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea)
+- 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8)、[`public/_v024/minigames/pass/motion.js`](#f-eb085def8e)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)
 
 **导入**
@@ -1946,7 +1946,7 @@
 > 展示页入口脚本：按地址参数 `u` 请求 `./api/public_showcase/<u>`，渲染展示卡片，支持复制链接，并调用 `card-viewer.js` 的 `openCardViewer` 打开 3D 检视（渲染后自动弹一次）；无导出。
 
 - 类型 js · 84 行 · 3,766 字节 · blob `5630b94181` · 解析：acorn (module) · 带 BOM · 索引单元 17
-- 被引用：[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
+- 被引用：[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/copy.js`](#f-38d015bce4)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)
 
 **导入**
@@ -1979,7 +1979,7 @@
 > 3D 盒子：单盒撕易撕条、自动开盖出卡，整盒撕开后逐张发卡翻面，以及抽卡页的待机盒子（`Showcase`）；舞台基类和通行证模型来自 `pass-model.js`，背景光来自 `pass-glow.js`。导出 `createUnbox`（`reveal.js` 按需导入）和 `createShowcase`（`draw-stage.js` 按需导入）。
 
 - 类型 js · 774 行 · 31,248 字节 · blob `590f8f29aa` · 解析：acorn (module) · 索引单元 82
-- 被引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)
+- 被引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8)、[`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)
 
 **导入**

@@ -1,6 +1,6 @@
 # 文件清单
 
-全部 4,695 个文件（提交 `be9ef523ed`（main），加上 25 个文件的未提交改动）。
+全部 4,698 个文件（提交 `e6f6bcee38`（feat/code-style），加上 4 个文件的未提交改动）。
 
 [← 返回索引首页](README.md)
 
@@ -16,8 +16,8 @@
 | 部署 deploy/ | 3 | 4,422 | 158 |
 | 设计脚本与数据 design/ | 43 | 178,711,423 | 83,230 |
 | 设计用图片 | 44 | 69,644,358 | 0 |
-| 仓库根元文件 | 32 | 256,408 | 4,071 |
-| **合计** | **4695** | **804,091,428** | **122,432** |
+| 仓库根元文件 | 35 | 275,653 | 4,465 |
+| **合计** | **4698** | **804,110,673** | **122,826** |
 
 ## 非图片文件（逐个）
 
@@ -27,7 +27,7 @@
 | [`.gitignore`](10-deploy-meta.md#f-a5cc2925ca) | gitignore | 19 | 234 | 19 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.env`、`*.pw`、所有 SQLite… |
 | [`CLAUDE.md`](10-deploy-meta.md#f-2d5d10cfc5) | markdown | 34 | 2,522 | 3 | 给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-index/` 以外的任何文件，都要在同一次任… |
 | [`NOTICE.md`](10-deploy-meta.md#f-392074a183) | markdown | 6 | 553 | 1 | 权利声明文件，共四条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；代码不附带商业使用授权，二次分发或部署需遵… |
-| [`README.md`](10-deploy-meta.md#f-8ec9a00bfd) | markdown | 294 | 19,396 | 19 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来… |
+| [`README.md`](10-deploy-meta.md#f-8ec9a00bfd) | markdown | 295 | 19,532 | 19 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来… |
 | [`android/AndroidManifest.xml`](10-deploy-meta.md#f-b6e80bbb65) | other | 30 | 1,336 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
 | [`android/assets/offline.html`](10-deploy-meta.md#f-80750b0a06) | html | 21 | 1,162 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
 | [`android/build.mjs`](10-deploy-meta.md#f-d790f97635) | js | 81 | 5,554 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `relea… |
@@ -202,6 +202,7 @@
 | [`sql/README.md`](09-sql.md#f-fca6a46d45) | markdown | 8 | 344 | 1 | `sql/` 目录的简短英文说明（8 行）：声明当前生效的数据库是 SQLite，由 `sqlite-schema.sql` 在 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`）初始化；… |
 | [`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563) | sql | 285 | 10,840 | 208 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 24 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatar… |
 | [`test/account.test.mjs`](10-deploy-meta.md#f-1c8d3be68c) | js | 276 | 16,921 | 99 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、卡池的分档与概率、大隐藏怎么来、款式概率、磨损分布、特殊款式不自动售卖，以及钢印号的分布、不重复、特殊号、旧号迁移和… |
+| [`test/code-style.test.mjs`](10-deploy-meta.md#f-3020246dc4) | js | 72 | 2,973 | 23 | 代码行数规范的测试：检查整个仓库，并验证检查器能拦住超行数、删空行、并行、超长行和放宽旧账。 |
 | [`test/dev.test.mjs`](10-deploy-meta.md#f-74e3acff70) | js | 90 | 4,087 | 30 | 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面、图片、接口转发、登录状态和越界路径；`npm test` 运行。 |
 | [`test/farm-engine.test.mjs`](10-deploy-meta.md#f-03ffc72a11) | js | 403 | 22,548 | 71 | 农庄规则引擎的测试：不经过接口，直接用 `app/farm.js` 载入的引擎检查各项规则，并确认网页端的文件已同步。`npm test` 运行。 |
 | [`test/farm.test.mjs`](10-deploy-meta.md#f-2992658507) | js | 300 | 17,910 | 76 | 农庄接口的测试：存取、好友、串门、旧存档升级、防刷钱和怪参数，用临时数据库。`npm test` 运行。 |
@@ -211,6 +212,8 @@
 | [`test/release.test.mjs`](10-deploy-meta.md#f-bf40e70210) | js | 59 | 2,389 | 30 | `app/release.js` 的测试：未发布、缺文件、正常发布、下载、越界路径和损坏的发布信息。 |
 | [`test/seeded.mjs`](10-deploy-meta.md#f-c3eaed9d23) | js | 10 | 305 | 2 | 测试共用的可复现随机源，不用于线上行情。 |
 | [`test/upgrade.test.mjs`](10-deploy-meta.md#f-6c48c7e7e7) | js | 84 | 4,864 | 33 | 旧数据库升级、定时清理和停服的测试，用临时数据库和真正的服务端进程。`npm test` 运行。 |
+| [`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc) | json | 96 | 5,957 | 7 | 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。 |
+| [`tools/code-style.mjs`](10-deploy-meta.md#f-3cfa920ff2) | js | 225 | 10,179 | 46 | 代码行数规范的检查器：单文件不超过 400 行，并拦截靠删空行、并行、超长行凑行数的做法；旧文件按 `tools/code-style-baseline.json` 只减不增。由 `test/code-style.te… |
 | [`tools/sync-farm.mjs`](10-deploy-meta.md#f-d3c24d9802) | js | 127 | 6,688 | 46 | 把农庄的规则引擎和数值表从服务端同步到网页端，并按深色样式生成浅色主题 `light.css`；加 `--check` 只检查。 |
 
 ## 图片目录

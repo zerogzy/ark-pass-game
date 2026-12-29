@@ -12,7 +12,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`.gitignore`](#f-a5cc2925ca) | 19 | 19 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.e… |
 | [`CLAUDE.md`](#f-2d5d10cfc5) | 34 | 3 | 给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-ind… |
 | [`NOTICE.md`](#f-392074a183) | 6 | 1 | 权利声明文件，共四条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；代… |
-| [`README.md`](#f-8ec9a00bfd) | 294 | 19 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿… |
+| [`README.md`](#f-8ec9a00bfd) | 295 | 19 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿… |
 | [`android/AndroidManifest.xml`](#f-b6e80bbb65) | 30 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
 | [`android/assets/offline.html`](#f-80750b0a06) | 21 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
 | [`android/build.mjs`](#f-d790f97635) | 81 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本… |
@@ -33,6 +33,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`package-lock.json`](#f-fa288d1472) | 1,080 | 120 | npm 自动生成的依赖锁文件（`lockfileVersion` 3，1080 行），把 `package.json` 的两个直接依赖连同全部传递依赖锁定到确定版本和完整性哈希，… |
 | [`package.json`](#f-7030d0b2f7) | 19 | 16 | 服务端的 npm 清单：包名 `ark-game-server`、版本 `0.1.0`、`private`、ES Module（`type` 为 `module`）、要求 Nod… |
 | [`test/account.test.mjs`](#f-1c8d3be68c) | 276 | 99 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、卡池的分档与概率、大隐藏怎么来、款式概率、磨损分布、特殊款式不自动售卖，以及… |
+| [`test/code-style.test.mjs`](#f-3020246dc4) | 72 | 23 | 代码行数规范的测试：检查整个仓库，并验证检查器能拦住超行数、删空行、并行、超长行和放宽旧账。 |
 | [`test/dev.test.mjs`](#f-74e3acff70) | 90 | 30 | 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面、图片、接口转发、登录状态和越界路径；`npm test` 运行。 |
 | [`test/farm-engine.test.mjs`](#f-03ffc72a11) | 403 | 71 | 农庄规则引擎的测试：不经过接口，直接用 `app/farm.js` 载入的引擎检查各项规则，并确认网页端的文件已同步。`npm test` 运行。 |
 | [`test/farm.test.mjs`](#f-2992658507) | 300 | 76 | 农庄接口的测试：存取、好友、串门、旧存档升级、防刷钱和怪参数，用临时数据库。`npm test` 运行。 |
@@ -42,6 +43,8 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`test/release.test.mjs`](#f-bf40e70210) | 59 | 30 | `app/release.js` 的测试：未发布、缺文件、正常发布、下载、越界路径和损坏的发布信息。 |
 | [`test/seeded.mjs`](#f-c3eaed9d23) | 10 | 2 | 测试共用的可复现随机源，不用于线上行情。 |
 | [`test/upgrade.test.mjs`](#f-6c48c7e7e7) | 84 | 33 | 旧数据库升级、定时清理和停服的测试，用临时数据库和真正的服务端进程。`npm test` 运行。 |
+| [`tools/code-style-baseline.json`](#f-e52031e5cc) | 96 | 7 | 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。 |
+| [`tools/code-style.mjs`](#f-3cfa920ff2) | 225 | 46 | 代码行数规范的检查器：单文件不超过 400 行，并拦截靠删空行、并行、超长行凑行数的做法；旧文件按 `tools/code-style-baseline.json` 只减不增。由… |
 | [`tools/sync-farm.mjs`](#f-d3c24d9802) | 127 | 46 | 把农庄的规则引擎和数值表从服务端同步到网页端，并按深色样式生成浅色主题 `light.css`；加 `--check` 只检查。 |
 
 ## 逐文件索引
@@ -115,28 +118,28 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来、仓库、图鉴、3D 卡面检视、默认款式（素面，红色大隐藏叫猩红、棱彩大隐藏叫殿堂）与小概率特殊款式（6 星精二三种，其余三类各四种，大隐藏另有自己的，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥、加工与客栈、每天 04:00 换庄务天气、加好友要对方同意、旧存档自动升级，以及改数值、引擎或样式后要运行 `tools/sync-farm.mjs`，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明。
 
-- 类型 markdown · 294 行 · 19,396 字节 · blob `e3c93ba0cd` · 解析：Markdown 标题 · 索引单元 19
-- 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/build-cards.mjs`](06-design-code.md#f-9302ab176e)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
+- 类型 markdown · 295 行 · 19,532 字节 · blob `3f2193fbb4` · 解析：Markdown 标题 · 索引单元 19
+- 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/build-cards.mjs`](06-design-code.md#f-9302ab176e)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)、[`tools/code-style.mjs`](#f-3cfa920ff2)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
 
-- <a id="u-175d58d8fa"></a>L1–294 `# 缘缘庄通行证 · Ark Pass Game`
+- <a id="u-175d58d8fa"></a>L1–295 `# 缘缘庄通行证 · Ark Pass Game`
   - <a id="u-046c57aca3"></a>L7–36 `## 功能`
   - <a id="u-415da8bfb3"></a>L37–44 `## 技术栈`
-  - <a id="u-c75697fa39"></a>L45–72 `## 仓库结构`
-  - <a id="u-f624569d99"></a>L73–113 `## 快速搭建`
-    - <a id="u-f837952565"></a>L100–113 `### 首次运行行为`
-  - <a id="u-d3d70d673b"></a>L114–129 `## 本地运行（开发）`
-  - <a id="u-d51db9ed6d"></a>L130–149 `## 模拟股市`
-  - <a id="u-180ea36f84"></a>L150–165 `## 农庄`
-  - <a id="u-e6317ea8af"></a>L166–172 `## 签到与低保`
-  - <a id="u-7cddd0ca31"></a>L173–206 `## 安卓 APP`
-    - <a id="u-f5d2e33236"></a>L185–199 `### 发布与在线更新`
-    - <a id="u-e3671e780b"></a>L200–206 `### 注意`
-  - <a id="u-77948dba21"></a>L207–221 `## 管理命令`
-  - <a id="u-4d3f7d7dfa"></a>L222–284 `## 设计/卡面脚本`
-    - <a id="u-26dd710a7c"></a>L249–269 `### 做卡`
-    - <a id="u-d1f6a027c2"></a>L270–284 `### 加新干员`
-  - <a id="u-915541020f"></a>L285–291 `## 数据与隐私`
-  - <a id="u-b8f19a0c4e"></a>L292–294 `## 权利声明`
+  - <a id="u-c75697fa39"></a>L45–73 `## 仓库结构`
+  - <a id="u-4bbeb3e4ad"></a>L74–114 `## 快速搭建`
+    - <a id="u-b827a55a3e"></a>L101–114 `### 首次运行行为`
+  - <a id="u-d814b3d851"></a>L115–130 `## 本地运行（开发）`
+  - <a id="u-01fc554f4a"></a>L131–150 `## 模拟股市`
+  - <a id="u-8eb3df1490"></a>L151–166 `## 农庄`
+  - <a id="u-b3bbba5904"></a>L167–173 `## 签到与低保`
+  - <a id="u-fd1f5f4207"></a>L174–207 `## 安卓 APP`
+    - <a id="u-942830f72f"></a>L186–200 `### 发布与在线更新`
+    - <a id="u-36a4e6651d"></a>L201–207 `### 注意`
+  - <a id="u-c1b7c122f8"></a>L208–222 `## 管理命令`
+  - <a id="u-a393f88a1d"></a>L223–285 `## 设计/卡面脚本`
+    - <a id="u-699be73b1d"></a>L250–270 `### 做卡`
+    - <a id="u-2a53da29ca"></a>L271–285 `### 加新干员`
+  - <a id="u-acf9f2df1e"></a>L286–292 `## 数据与隐私`
+  - <a id="u-82795cc9fb"></a>L293–295 `## 权利声明`
 
 ### `android/AndroidManifest.xml` <a id="f-b6e80bbb65"></a>
 
@@ -154,6 +157,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。
 
 - 类型 html · 21 行 · 1,162 字节 · blob `4a6176f277` · 解析：parse5 · 索引单元 22
+- 被引用：[`tools/code-style-baseline.json`](#f-e52031e5cc)
 
 | 位置 | 类型 | 元素 | 说明 |
 |---|---|---|---|
@@ -193,7 +197,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `release.json`。需要 JDK 17 以上和安卓 SDK 35；签名密码从 `ARK_KEYSTORE_PASSWORD` 读取，签名文件不存在时会新建。在系统临时目录里打包，因为 `aapt2` 不认中文路径。
 
 - 类型 js · 81 行 · 5,554 字节 · blob `6ac6cd362b` · 解析：acorn (module) · 索引单元 47
-- 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/release.js`](02-backend.md#f-39429b437c)
+- 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/release.js`](02-backend.md#f-39429b437c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
 - 引用：[`android/AndroidManifest.xml`](#f-b6e80bbb65)
 
 **导入**
@@ -583,7 +587,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、卡池的分档与概率、大隐藏怎么来、款式概率、磨损分布、特殊款式不自动售卖，以及钢印号的分布、不重复、特殊号、旧号迁移和手动发卡；`npm test` 运行。
 
 - 类型 js · 276 行 · 16,921 字节 · blob `5e88f5a84c` · 解析：acorn (module) · 索引单元 99
-- 被引用：[`README.md`](#f-8ec9a00bfd)
+- 被引用：[`README.md`](#f-8ec9a00bfd)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
 - 引用：[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/market.js`](02-backend.md#f-e2b32bc91f)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/seeded.mjs`](#f-c3eaed9d23)
 
 **导入**
@@ -693,11 +697,51 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-61837ed3f5"></a>L270 | 函数 | 　↳ `stamps()` | 列出临时库里 `pass_stamps` 的全部记录，写成「卡面键#号」。 | ← [`test('钢印号：改成随机之前按顺序发的号只搬一次')`](#u-52147927a1) |
 | <a id="u-5fb001b85d"></a>L270 | 回调 | 　　↳ `db.prepare("SELECT card_key \|\| '#' \|\| serial AS s FROM pass…(row)` | （与所在语句同范围，说明见其上级） |  |
 
+### `test/code-style.test.mjs` <a id="f-3020246dc4"></a>
+
+> 代码行数规范的测试：检查整个仓库，并验证检查器能拦住超行数、删空行、并行、超长行和放宽旧账。
+
+- 类型 js · 72 行 · 2,973 字节 · blob `1026520124` · 解析：acorn (module) · 索引单元 23
+- 被引用：[`tools/code-style.mjs`](#f-3cfa920ff2)
+- 引用：[`tools/code-style.mjs`](#f-3cfa920ff2)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-d9e410ab04"></a>L4 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-3804064942"></a>L5 | `node:test` | `test` | 外部模块 |
+| <a id="u-bf3782b57d"></a>L6 | `node:url` | `fileURLToPath` | 外部模块 |
+| <a id="u-9b77392f36"></a>L7 | `../tools/code-style.mjs` | `checkFile, loosened, measure, report` | [`tools/code-style.mjs`](#f-3cfa920ff2) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-e176586b26"></a>L10 | 函数 | `normal(total)` | 造一份排版正常的假代码：共 `total` 行，每 10 行里 9 行语句、1 行空行，返回行数组。 | ← [`test('检查器：400 行通过，401 行不通过')`](#u-10e5180adb) [`test('检查器：旧文件只许减、不许增')`](#u-138e6cece2) [`test('检查器：拦住删空行')`](#u-4b20cf55a0) [`test('检查器：正常删代码时，跟着少的空行不算')`](#u-ec586e580d) [`test('检查器：拦住并行和超长行')`](#u-aae651d2f6) [`test('检查器：旧文件原有的违规行不报，只指出新增的')`](#u-0420d94966) |
+| <a id="u-1e24d40511"></a>L10 | 回调 | ↳ `Array.from({ length: total }) callback(_, i)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-5d999d4cd3"></a>L11 | 函数 | `js(lines)` | 把行数组拼成 `a.js` 的内容，交给 `measure` 得到度量结果。 | → [`measure`](#u-d3b2fe8951)<br>← [`test('检查器：400 行通过，401 行不通过')`](#u-10e5180adb) [`test('检查器：旧文件只许减、不许增')`](#u-138e6cece2) [`test('检查器：拦住删空行')`](#u-4b20cf55a0) [`test('检查器：正常删代码时，跟着少的空行不算')`](#u-ec586e580d) [`test('检查器：拦住并行和超长行')`](#u-aae651d2f6) [`test('检查器：旧文件原有的违规行不报，只指出新增的')`](#u-0420d94966) |
+| <a id="u-9e9aac4982"></a>L13–19 | 语句 | `test('单文件不超过 400 行，没有压缩排版')` | 对整个仓库调用 `report`；有问题就抛错，并把 `error.stack` 换成说明文字，失败时只输出原因、不带调用栈。 | → [`report`](#u-600ed1df63) |
+| <a id="u-b9ed982fed"></a>L13–19 | 回调 | ↳ `test('单文件不超过 400 行，没有压缩排版') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-10e5180adb"></a>L21–24 | 语句 | `test('检查器：400 行通过，401 行不通过')` | 排版正常的 400 行文件没有问题，401 行报超出 1 行。 | → [`checkFile`](#u-4235bcbb8f) [`js`](#u-5d999d4cd3) [`normal`](#u-e176586b26) |
+| <a id="u-c5c9fdaf73"></a>L21–24 | 回调 | ↳ `test('检查器：400 行通过，401 行不通过') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-138e6cece2"></a>L26–29 | 语句 | `test('检查器：旧文件只许减、不许增')` | 记录为 500 行的旧文件，500 行通过，501 行报「不许增」。 | → [`checkFile`](#u-4235bcbb8f) [`js`](#u-5d999d4cd3) [`normal`](#u-e176586b26) |
+| <a id="u-76f527e907"></a>L26–29 | 回调 | ↳ `test('检查器：旧文件只许减、不许增') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4b20cf55a0"></a>L31–39 | 语句 | `test('检查器：拦住删空行')` | 删光空行报占比 0%；把一个空行换成代码、总行数不变，也会报少了 1 个空行。 | → [`js`](#u-5d999d4cd3) [`normal`](#u-e176586b26) [`checkFile`](#u-4235bcbb8f) |
+| <a id="u-556d49db2b"></a>L31–39 | 回调 | ↳ `test('检查器：拦住删空行') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ec586e580d"></a>L41–45 | 语句 | `test('检查器：正常删代码时，跟着少的空行不算')` | 连同所带空行删掉 10 行代码，不算凑行数。 | → [`normal`](#u-e176586b26) [`checkFile`](#u-4235bcbb8f) [`js`](#u-5d999d4cd3) |
+| <a id="u-f7a74863af"></a>L41–45 | 回调 | ↳ `test('检查器：正常删代码时，跟着少的空行不算') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-aae651d2f6"></a>L47–56 | 语句 | `test('检查器：拦住并行和超长行')` | 能指出挤了多条语句的行和超过 160 字符的行；`for` 括号里和字符串里的分号不误报。 | → [`normal`](#u-e176586b26) [`checkFile`](#u-4235bcbb8f) [`js`](#u-5d999d4cd3) |
+| <a id="u-4bdbc8ecc3"></a>L47–56 | 回调 | ↳ `test('检查器：拦住并行和超长行') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0420d94966"></a>L58–66 | 语句 | `test('检查器：旧文件原有的违规行不报，只指出新增的')` | 旧文件原有的违规行不报；再加一行时，说明里只指出新增的那一行。 | → [`normal`](#u-e176586b26) [`js`](#u-5d999d4cd3) [`checkFile`](#u-4235bcbb8f) |
+| <a id="u-2fc699d249"></a>L58–66 | 回调 | ↳ `test('检查器：旧文件原有的违规行不报，只指出新增的') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-cfd6f9222a"></a>L68–72 | 语句 | `test('检查器：旧账只能收紧，不能放宽')` | `loosened` 对收紧的记录不报，对调高行数、调低空行占比、新增条目各报一条。 | → [`loosened`](#u-fc99936927) |
+| <a id="u-f515c9b1fa"></a>L68–72 | 回调 | ↳ `test('检查器：旧账只能收紧，不能放宽') callback()` | （与所在语句同范围，说明见其上级） |  |
+
 ### `test/dev.test.mjs` <a id="f-74e3acff70"></a>
 
 > 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面、图片、接口转发、登录状态和越界路径；`npm test` 运行。
 
 - 类型 js · 90 行 · 4,087 字节 · blob `18eb61cc20` · 解析：acorn (module) · 索引单元 30
+- 被引用：[`tools/code-style-baseline.json`](#f-e52031e5cc)
 - 引用：[`app/dev.js`](02-backend.md#f-533c6ec596)
 
 **导入**
@@ -743,7 +787,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > 农庄规则引擎的测试：不经过接口，直接用 `app/farm.js` 载入的引擎检查各项规则，并确认网页端的文件已同步。`npm test` 运行。
 
 - 类型 js · 403 行 · 22,548 字节 · blob `e235e94d63` · 解析：acorn (module) · 索引单元 71
-- 被引用：[`test/farm.test.mjs`](#f-2992658507)
+- 被引用：[`test/farm.test.mjs`](#f-2992658507)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
 - 引用：[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`test/farm.test.mjs`](#f-2992658507)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
 
 **导入**
@@ -830,7 +874,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > 农庄接口的测试：存取、好友、串门、旧存档升级、防刷钱和怪参数，用临时数据库。`npm test` 运行。
 
 - 类型 js · 300 行 · 17,910 字节 · blob `39c2044f97` · 解析：acorn (module) · 索引单元 76
-- 被引用：[`test/farm-engine.test.mjs`](#f-03ffc72a11)
+- 被引用：[`test/farm-engine.test.mjs`](#f-03ffc72a11)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
 - 引用：[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/state.js`](02-backend.md#f-607e749407)、[`test/farm-engine.test.mjs`](#f-03ffc72a11)、[`test/fixtures/farm-v1-saves.json`](#f-0b96e445b8)、[`test/seeded.mjs`](#f-c3eaed9d23)
 
 **导入**
@@ -1207,6 +1251,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > 股市流程测试：在系统临时目录建库，跑初始化与当日走势、下单、撤单、容量限制、随机交易守恒、囤股买卖、自动卖出、匿名、注销、拆股、每周结算、签到与低保，结束后删除临时目录。
 
 - 类型 js · 320 行 · 16,761 字节 · blob `a675317644` · 解析：acorn (module) · 索引单元 59
+- 被引用：[`tools/code-style-baseline.json`](#f-e52031e5cc)
 - 引用：[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/market.js`](02-backend.md#f-e2b32bc91f)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`test/seeded.mjs`](#f-c3eaed9d23)
 
 **导入**
@@ -1326,7 +1371,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > 测试共用的可复现随机源，不用于线上行情。
 
 - 类型 js · 10 行 · 305 字节 · blob `ed9e33bf8d` · 解析：acorn (module) · 索引单元 2
-- 被引用：[`test/account.test.mjs`](#f-1c8d3be68c)、[`test/farm.test.mjs`](#f-2992658507)、[`test/market-engine.test.mjs`](#f-ee7c61ab26)、[`test/market.test.mjs`](#f-0e40c5d9ad)
+- 被引用：[`test/account.test.mjs`](#f-1c8d3be68c)、[`test/farm.test.mjs`](#f-2992658507)、[`test/market-engine.test.mjs`](#f-ee7c61ab26)、[`test/market.test.mjs`](#f-0e40c5d9ad)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
 
 **导出**：[`seeded`](#u-b145cf7dfa)
 
@@ -1340,6 +1385,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > 旧数据库升级、定时清理和停服的测试，用临时数据库和真正的服务端进程。`npm test` 运行。
 
 - 类型 js · 84 行 · 4,864 字节 · blob `04987a5d96` · 解析：acorn (module) · 索引单元 33
+- 被引用：[`tools/code-style-baseline.json`](#f-e52031e5cc)
 - 引用：[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/server.js`](02-backend.md#f-75230ab44c)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)
 
 **导入**
@@ -1383,12 +1429,97 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-998d70e31b"></a>L76 | 回调 | 　↳ `child.stdout.on('data') callback(text)` | （内联小回调） |  |
 | <a id="u-febf2f5129"></a>L77 | 回调 | 　↳ `child.stderr.on('data') callback(text)` | （内联小回调） |  |
 
+### `tools/code-style-baseline.json` <a id="f-e52031e5cc"></a>
+
+> 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。
+
+- 类型 json · 96 行 · 5,957 字节 · blob `470369d725` · 解析：JSON.parse + 结构推断 · 索引单元 7
+- 被引用：[`README.md`](#f-8ec9a00bfd)、[`tools/code-style.mjs`](#f-3cfa920ff2)
+- 引用：[`android/assets/offline.html`](#f-80750b0a06)、[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/errors.js`](02-backend.md#f-e9332ddcda)、[`app/farm-engine/engine-farm.js`](02-backend.md#f-47338bda5b)、[`app/farm-engine/engine-state.js`](02-backend.md#f-8630b70415)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/market.js`](02-backend.md#f-e2b32bc91f)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`design/card3d-all/cards-resolved-print.js`](07-design-data.md#f-c5a9674f84)、[`design/card3d-all/cards-resolved.js`](07-design-data.md#f-452fde6c62)、[`design/card3d-all/crop-print-sheets.py`](06-design-code.md#f-464fe36cd2)、[`design/card3d-all/download-print-art.mjs`](06-design-code.md#f-c276006639)、[`design/card3d-all/gallery.css`](06-design-code.md#f-f86a247b9a)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/render-cards-fast.mjs`](06-design-code.md#f-1567f6a653)、[`design/card3d-all/render-cards-print.mjs`](06-design-code.md#f-6456f9a6ca)、[`design/card3d-all/render-cards-skip.mjs`](06-design-code.md#f-8ab3360f2f)、[`design/card3d-all/render-cards.mjs`](06-design-code.md#f-7ce67e8e54)、[`design/card3d-all/render-print-sheets.mjs`](06-design-code.md#f-d590e967f6)、[`design/card3d-all/render.css`](06-design-code.md#f-dc122beb8d)、[`design/card3d-all/viewer.css`](06-design-code.md#f-5f1175c25a)、[`design/card3d/index.html`](06-design-code.md#f-2820f42f84)、[`design/card3d/viewer.css`](06-design-code.md#f-2e05c654fb)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd)、[`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72)、[`public/_v024/minigames/pass/copy.js`](03-frontend-js.md#f-38d015bce4)、[`public/_v024/minigames/pass/draw.css`](05-frontend-css.md#f-900fc6774e)、[`public/_v024/minigames/pass/farm/css/base.css`](05-frontend-css.md#f-54cda42fda)、[`public/_v024/minigames/pass/farm/css/farm-compact.css`](05-frontend-css.md#f-8787db2a5a)、[`public/_v024/minigames/pass/farm/css/farm.css`](05-frontend-css.md#f-95ce087537)、[`public/_v024/minigames/pass/farm/css/friends.css`](05-frontend-css.md#f-9344542fe9)、[`public/_v024/minigames/pass/farm/css/inn.css`](05-frontend-css.md#f-8123613e2f)、[`public/_v024/minigames/pass/farm/css/overlays.css`](05-frontend-css.md#f-0c27bd146c)、[`public/_v024/minigames/pass/farm/css/overview.css`](05-frontend-css.md#f-69fe19e06c)、[`public/_v024/minigames/pass/farm/css/process.css`](05-frontend-css.md#f-907c28e674)、[`public/_v024/minigames/pass/farm/css/ranch.css`](05-frontend-css.md#f-61f80bc776)、[`public/_v024/minigames/pass/farm/css/responsive.css`](05-frontend-css.md#f-ea88775ab2)、[`public/_v024/minigames/pass/farm/css/ui-refresh.css`](05-frontend-css.md#f-b549fb529d)、[`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd)、[`public/_v024/minigames/pass/farm/js/art-assets.js`](03-frontend-js.md#f-940375dd4f)、[`public/_v024/minigames/pass/farm/js/art-creatures.js`](03-frontend-js.md#f-d89bc04ea5)、[`public/_v024/minigames/pass/farm/js/art-hero.js`](03-frontend-js.md#f-e5b5065e44)、[`public/_v024/minigames/pass/farm/js/art-icons.js`](03-frontend-js.md#f-1b5b007c90)、[`public/_v024/minigames/pass/farm/js/ui-farm.js`](03-frontend-js.md#f-bdf962131f)、[`public/_v024/minigames/pass/farm/js/ui-friends.js`](03-frontend-js.md#f-3c971efc14)、[`public/_v024/minigames/pass/farm/js/ui-inn.js`](03-frontend-js.md#f-a36b20c172)、[`public/_v024/minigames/pass/farm/js/ui-modals.js`](03-frontend-js.md#f-e86196e316)、[`public/_v024/minigames/pass/farm/js/ui-overview.js`](03-frontend-js.md#f-f1fca7abfe)、[`public/_v024/minigames/pass/farm/js/ui-process.js`](03-frontend-js.md#f-e39a12c103)、[`public/_v024/minigames/pass/farm/js/ui-ranch.js`](03-frontend-js.md#f-c6698cbf1d)、[`public/_v024/minigames/pass/foley.js`](03-frontend-js.md#f-dd3658b1c8)、[`public/_v024/minigames/pass/home.js`](03-frontend-js.md#f-bb7b01695a)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/market-chart.js`](03-frontend-js.md#f-c4e3dc4c2d)、[`public/_v024/minigames/pass/market.css`](05-frontend-css.md#f-dfdbc2d1e1)、[`public/_v024/minigames/pass/market.js`](03-frontend-js.md#f-010ff28e7d)、[`public/_v024/minigames/pass/pass-glow.js`](03-frontend-js.md#f-cbf964e954)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)、[`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea)、[`public/_v024/minigames/pass/reveal.js`](03-frontend-js.md#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`public/_v024/minigames/pass/showcase.js`](03-frontend-js.md#f-eebb43dc84)、[`public/_v024/minigames/pass/style.css`](05-frontend-css.md#f-a56c69a095)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)、[`public/_v024/minigames/pass/unbox.js`](03-frontend-js.md#f-6db4a31dcd)、[`public/_v024/minigames/pass/vendor/three.core.min.js`](04-frontend-html.md#f-35a5a5bf60)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`test/dev.test.mjs`](#f-74e3acff70)、[`test/farm-engine.test.mjs`](#f-03ffc72a11)、[`test/farm.test.mjs`](#f-2992658507)、[`test/market.test.mjs`](#f-0e40c5d9ad)、[`test/seeded.mjs`](#f-c3eaed9d23)、[`test/upgrade.test.mjs`](#f-6c48c7e7e7)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-97ef7a2ab3"></a>L1–96 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-89838fb93d"></a>`$` | object | 1 | 映射表，键例：`android/assets/offline.html` `android/build.mjs` `app/admin.js` | 旧文件的超标记录：键是仓库相对路径，值是该文件允许保留的超标量。由 `tools/code-style.mjs --tighten` 写出，`report` 读取。 |
+| <a id="u-b632148e03"></a>`$.*` | object | 94 | 1–4 个键 | 一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-7a67728d59"></a>`$.*.long` | number | 79 | 例：`2` `3` `1`（不同值 19）；范围 1–58 | 允许保留的超过 160 字符的行数。 |
+| <a id="u-e53d7da67b"></a>`$.*.lines` | number | 26 | 例：`414` `409` `818`（不同值 24）；范围 403–2326 | 总行数上限，只有超过 400 行的旧文件才有。 |
+| <a id="u-3cd791251e"></a>`$.*.blankPct` | number | 21 | `0`×13 `3.7`×1 `2.7`×2 `1.1`×2 `1.9`×1 `1.4`×1 `3.9`×1 | 空行占比（%）的下限，只有低于常规下限的旧文件才有。 |
+| <a id="u-86614764cd"></a>`$.*.crowded` | number | 39 | 例：`3` `12` `1`（不同值 25）；范围 1–74 | 允许保留的一行挤了多条语句的行数。 |
+
+### `tools/code-style.mjs` <a id="f-3cfa920ff2"></a>
+
+> 代码行数规范的检查器：单文件不超过 400 行，并拦截靠删空行、并行、超长行凑行数的做法；旧文件按 `tools/code-style-baseline.json` 只减不增。由 `test/code-style.test.mjs` 调用，也可直接运行。
+
+- 类型 js · 225 行 · 10,179 字节 · blob `25a9a68847` · 解析：acorn (module) · 索引单元 46
+- 被引用：[`README.md`](#f-8ec9a00bfd)、[`test/code-style.test.mjs`](#f-3020246dc4)
+- 引用：[`test/code-style.test.mjs`](#f-3020246dc4)、[`tools/code-style-baseline.json`](#f-e52031e5cc)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-845af1c35a"></a>L9 | `node:child_process` | `execFileSync` | 外部模块 |
+| <a id="u-8b165253a5"></a>L10 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-d879a7c6ae"></a>L11 | `node:path` | `path` | 外部模块 |
+| <a id="u-5e3a6f8115"></a>L12 | `node:url` | `fileURLToPath` | 外部模块 |
+
+**导出**：[`MAX_LINES`](#u-4136668ae2)、[`measure`](#u-d3b2fe8951)、[`checkFile`](#u-4235bcbb8f)、[`loosened`](#u-fc99936927)、[`scan`](#u-628ae878ec)、[`report`](#u-600ed1df63)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-4136668ae2"></a>L14 | const | `MAX_LINES` | 单文件总行数上限，400，空行也算。 |  |
+| <a id="u-623f7f7877"></a>L15 | const | `MAX_WIDTH` | 单行字符数上限，160。 |  |
+| <a id="u-65cf7d7653"></a>L17 | const | `LAYOUT_FROM` | 现在或上次提交时超过 300 行的文件才查排版（行宽、并行、空行）。 |  |
+| <a id="u-c29a242206"></a>L19 | const | `NEAR_LIMIT` | 现在或上次提交时超过 360 行的文件，与上次提交比较空行数。 |  |
+| <a id="u-ee804247d4"></a>L21 | const | `MIN_BLANK_PCT` 键：`css` `other` | 空行占比下限：CSS 为 2%，其他代码为 4%；HTML 不查。 |  |
+| <a id="u-ab9eab0039"></a>L23 | const | `BASELINE` | 旧文件超标记录的仓库相对路径。 |  |
+| <a id="u-f1507fd7d0"></a>L24 | const | `CODE` | 要检查的代码文件后缀：js、mjs、cjs、css、html、py、java、sh。 |  |
+| <a id="u-c53d8aec44"></a>L26 | const | `GENERATED` | 跳过由 `tools/sync-farm.mjs` 生成的农庄网页端文件：引擎副本、`data.js` 和 `light.css`。 |  |
+| <a id="u-b442d27de1"></a>L28 | 函数 | `splitLines(text)` | 去掉末尾一个换行后按行切开，兼容 CRLF。 | ← [`measure`](#u-d3b2fe8951) |
+| <a id="u-ac7484795f"></a>L29 | 函数 | `blankPct(m)` | 度量结果的空行占比（%），向下取到一位小数。 | ← [`checkFile`](#u-4235bcbb8f) [`debtOf`](#u-a7e2b6e44e) |
+| <a id="u-65cd2f8200"></a>L32–35 | 函数 | `stripLine(line)` | 去掉一行里的字符串和注释，避免把其中的分号算成语句。 | ← [`isCrowded`](#u-c6f933be03) |
+| <a id="u-c6f933be03"></a>L38–55 | 函数 | `isCrowded(line, ext)` | 判断一行是否挤了多条语句：不计圆括号、方括号里的分号，花括号外有 2 个以上，或总共有 4 个以上。只查 js、mjs、cjs、css、java。 | → [`stripLine`](#u-65cd2f8200)<br>← [`measure`](#u-d3b2fe8951) |
+| <a id="u-d3b2fe8951"></a>L57–69 | 函数 | `measure(file, text)` | 度量一个文件：后缀、各行内容、总行数、空行数，以及超长行和多语句行的行号。 | → [`splitLines`](#u-b442d27de1) [`pick`](#u-35e8a367e1) [`isCrowded`](#u-c6f933be03)<br>← [`js`](#u-5d999d4cd3) [`scan`](#u-628ae878ec) |
+| <a id="u-35e8a367e1"></a>L60 | 函数 | ↳ `pick(test)` | 返回满足条件的行的行号（从 1 起）。 | ← [`measure`](#u-d3b2fe8951) |
+| <a id="u-753de0fd46"></a>L60 | 回调 | 　↳ `lines.flatMap(fn) callback(line, index)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-271f47617a"></a>L65 | 回调 | ↳ `pick(fn) callback(line)` | （内联小回调） |  |
+| <a id="u-535cc89410"></a>L66 | 回调 | ↳ `pick(fn) callback(line)` | （内联小回调） |  |
+| <a id="u-a9c02da626"></a>L67 | 回调 | ↳ `pick(fn) callback(line)` | （内联小回调） |  |
+| <a id="u-10f31af8e9"></a>L71 | 函数 | `at(numbers)` | 把行号列表写成「第 … 行」，最多列 8 个。 | ← [`where`](#u-9c372ff402) |
+| <a id="u-4235bcbb8f"></a>L74–111 | 函数 | `checkFile(now, allowed = {}, before = null)` | 检查一个文件并返回问题说明数组：总行数、超长行、多语句行、空行占比，以及与上次提交相比是否净删空行。`allowed` 是旧账，`before` 是上次提交时的度量结果，也用来在旧文件里只指出新增的违规行；净删代码时，允许少掉的空行为所减代码行数的一半。 | → [`count`](#u-d57c489b10) [`where`](#u-9c372ff402) [`blankPct`](#u-ac7484795f)<br>← [`test('检查器：400 行通过，401 行不通过')`](#u-10e5180adb) [`test('检查器：旧文件只许减、不许增')`](#u-138e6cece2) [`test('检查器：拦住删空行')`](#u-4b20cf55a0) [`test('检查器：正常删代码时，跟着少的空行不算')`](#u-ec586e580d) [`test('检查器：拦住并行和超长行')`](#u-aae651d2f6) [`test('检查器：旧文件原有的违规行不报，只指出新增的')`](#u-0420d94966) …+1 |
+| <a id="u-9c372ff402"></a>L85–88 | 函数 | ↳ `where(list)` | 写出违规行的位置：与上次提交对比后，优先只列内容不在上次提交里的行，否则列全部。 | → [`at`](#u-10f31af8e9)<br>← [`checkFile`](#u-4235bcbb8f) |
+| <a id="u-6b902ace6a"></a>L86 | 回调 | 　↳ `list.filter(fn) callback(number)` | （内联小回调） |  |
+| <a id="u-d57c489b10"></a>L89 | 函数 | ↳ `count(list, max)` | 写出违规行数，旧文件附上原有的行数。 | ← [`checkFile`](#u-4235bcbb8f) |
+| <a id="u-fc99936927"></a>L114–121 | 函数 | `loosened(now, before)` | 比较现在和上次提交的旧账，返回被放宽或新增的条目说明；没有上次的记录时返回空数组。 | ← [`test('检查器：旧账只能收紧，不能放宽')`](#u-cfd6f9222a) [`report`](#u-600ed1df63) |
+| <a id="u-52b926ca26"></a>L116–120 | 回调 | ↳ `Object.entries(now).flatMap(fn) callback([file, entry])` | 逐个文件、逐个项目比较：`blankPct` 变小、其他项目变大都算放宽。 |  |
+| <a id="u-155c9eb211"></a>L116–120 | 回调 | 　↳ `Object.entries(entry).flatMap(fn) callback([key, value])` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a7e2b6e44e"></a>L123–130 | 函数 | `debtOf(m)` | 从度量结果算出该文件的超标项目，没有超标就是空对象。 | → [`blankPct`](#u-ac7484795f)<br>← [`tighten`](#u-7dcc43b790) |
+| <a id="u-c7b71b50be"></a>L132–140 | 函数 | `git(root, args, input)` | 在仓库根目录运行 git，返回输出的 Buffer；失败时返回 `null`。 | ← [`readHead`](#u-c2cb346391) [`scan`](#u-628ae878ec) |
+| <a id="u-c2cb346391"></a>L143–157 | 函数 | `readHead(root, files)` | 用一次 `git cat-file --batch` 取回多个文件在 `HEAD` 里的内容，返回路径到文本的 Map，不存在的跳过。 | → [`git`](#u-c7b71b50be)<br>← [`scan`](#u-628ae878ec) |
+| <a id="u-6c863e1dab"></a>L145 | 回调 | ↳ `files.map(fn) callback(file)` | （内联小回调） |  |
+| <a id="u-628ae878ec"></a>L159–176 | 函数 | `scan(root)` | 列出仓库里已跟踪和未忽略的代码文件，返回度量结果、现在的旧账和 `HEAD` 里的旧账；有改动的文件附上次提交时的度量结果。不在 git 仓库里会抛错。 | → [`git`](#u-c7b71b50be) [`readHead`](#u-c2cb346391) [`measure`](#u-d3b2fe8951)<br>← [`report`](#u-600ed1df63) [`tighten`](#u-7dcc43b790) |
+| <a id="u-7635aecbe9"></a>L163 | 回调 | ↳ `[...new Set(listed.toString('utf8').split('\0'))] .filter(f…(file)` | （内联小回调） |  |
+| <a id="u-ae6e3fff47"></a>L165 | 回调 | ↳ `files.filter(fn) callback(file)` | （内联小回调） |  |
+| <a id="u-651ebd27c2"></a>L170–174 | 回调 | ↳ `files.map(fn) callback(file)` | 为一个文件组出路径、现在的度量结果和上次提交时的度量结果（没改动或是新文件时为 `null`）。 |  |
+| <a id="u-600ed1df63"></a>L179–195 | 函数 | `report(root)` | 检查整个仓库，返回按文件列出原因和改法的说明，没有问题时返回空字符串。旧文件降到 400 行以内时提示收紧记录，旧账被放宽也会报。 | → [`scan`](#u-628ae878ec) [`checkFile`](#u-4235bcbb8f) [`loosened`](#u-fc99936927)<br>← [`test('单文件不超过 400 行，没有压缩排版')`](#u-9e9aac4982) [`if (process.argv[1] && path.resolve(process.argv[1]) …)`](#u-7efea54d1a) |
+| <a id="u-d6b1acaeaf"></a>L181–187 | 回调 | ↳ `files.flatMap(fn) callback({ file, now, before })` | 检查一个文件，把它的问题拼成一段说明；没有问题就不输出。 |  |
+| <a id="u-9b625d2329"></a>L186 | 回调 | 　↳ `problems.map(fn) callback(text)` | （内联小回调） |  |
+| <a id="u-7dcc43b790"></a>L198–214 | 函数 | `tighten(root)` | 重写旧账文件：首次建立时记下全部现状，之后只收紧已有条目，不新增也不放宽。 | → [`scan`](#u-628ae878ec) [`debtOf`](#u-a7e2b6e44e)<br>← [`if (process.argv[1] && path.resolve(process.argv[1]) …)`](#u-7efea54d1a) |
+| <a id="u-a57482fbbf"></a>L205–208 | 回调 | ↳ `Object.entries(debt).filter(([key]) => first \|\| old?.[key] …([key, value])` | 算出一个项目的新记录值：首次取现状，之后 `blankPct` 取较大值、其他取较小值。 |  |
+| <a id="u-d13fd1694f"></a>L205 | 回调 | ↳ `Object.entries(debt).filter(fn) callback([key])` | （内联小回调） |  |
+| <a id="u-22211e2b46"></a>L211 | 回调 | ↳ `Object.keys(next).sort().map(fn) callback(file)` | （内联小回调） |  |
+| <a id="u-7efea54d1a"></a>L216–225 | 语句 | `if (process.argv[1] && path.resolve(process.argv[1]) …)` | 直接运行时的入口：带 `--tighten` 就收紧旧账，否则打印检查结果，不通过时退出码为 1。 | → [`tighten`](#u-7dcc43b790) [`report`](#u-600ed1df63) |
+
 ### `tools/sync-farm.mjs` <a id="f-d3c24d9802"></a>
 
 > 把农庄的规则引擎和数值表从服务端同步到网页端，并按深色样式生成浅色主题 `light.css`；加 `--check` 只检查。
 
 - 类型 js · 127 行 · 6,688 字节 · blob `22e493fe3a` · 解析：acorn (module) · 索引单元 46
-- 被引用：[`README.md`](#f-8ec9a00bfd)、[`public/_v024/minigames/pass/farm/css/light.css`](05-frontend-css.md#f-93d8930022)、[`test/farm-engine.test.mjs`](#f-03ffc72a11)
+- 被引用：[`README.md`](#f-8ec9a00bfd)、[`public/_v024/minigames/pass/farm/css/light.css`](05-frontend-css.md#f-93d8930022)、[`test/farm-engine.test.mjs`](#f-03ffc72a11)、[`tools/code-style-baseline.json`](#f-e52031e5cc)、[`tools/code-style.mjs`](#f-3cfa920ff2)
 - 引用：[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`public/_v024/minigames/pass/farm/css/base.css`](05-frontend-css.md#f-54cda42fda)、[`public/_v024/minigames/pass/farm/css/light.css`](05-frontend-css.md#f-93d8930022)、[`public/_v024/minigames/pass/farm/js/data.js`](03-frontend-js.md#f-3e5e698b92)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)
 
 **导入**

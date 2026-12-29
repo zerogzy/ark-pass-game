@@ -1,34 +1,13 @@
 {
  "meta": {
-  "generatedAt": "2026-12-28T20:15:52.333Z",
-  "commit": "be9ef523ed6622b24c71b7100cdc1bdc11539dd1",
-  "branch": "main",
+  "generatedAt": "2026-12-28T23:02:18.473Z",
+  "commit": "e6f6bcee38dbe1554f892c8f15121dc0555bd375",
+  "branch": "feat/code-style",
   "uncommitted": [
-   "M README.md",
-   "M android/build.mjs",
-   "M app/admin.js",
-   "M app/catalog.js",
-   "M app/draw.js",
-   "M public/_v024/minigames/pass/app.js",
-   "M public/_v024/minigames/pass/card-viewer.css",
-   "M public/_v024/minigames/pass/card-viewer.js",
-   "M public/_v024/minigames/pass/draw-stage.js",
-   "M public/_v024/minigames/pass/farm/index.html",
-   "M public/_v024/minigames/pass/index.html",
-   "M public/_v024/minigames/pass/market.js",
-   "M public/_v024/minigames/pass/pass-glow.js",
-   "M public/_v024/minigames/pass/pass-inspect.js",
-   "M public/_v024/minigames/pass/pass-model.js",
-   "M public/_v024/minigames/pass/pass-traits.js",
-   "M public/_v024/minigames/pass/profile-edit.js",
-   "M public/_v024/minigames/pass/reveal.js",
-   "M public/_v024/minigames/pass/share-card.js",
-   "M public/_v024/minigames/pass/showcase.css",
-   "M public/_v024/minigames/pass/showcase.html",
-   "M public/_v024/minigames/pass/showcase.js",
-   "M public/_v024/minigames/pass/ui.css",
-   "M public/_v024/minigames/pass/unbox.js",
-   "M test/account.test.mjs"
+   "A test/code-style.test.mjs",
+   "A tools/code-style-baseline.json",
+   "A tools/code-style.mjs",
+   "M README.md"
   ],
   "selfDir": "code-index",
   "tools": {
@@ -38,17 +17,17 @@
    "parse5": "7"
   },
   "counts": {
-   "files": 4695,
+   "files": 4698,
    "images": 4506,
-   "nonImages": 189,
-   "textLines": 122432,
-   "units": 9046,
-   "unitsToDescribe": 3223,
+   "nonImages": 192,
+   "textLines": 122826,
+   "units": 9122,
+   "unitsToDescribe": 3269,
    "unitKinds": {
     "envvar": 10,
     "pattern": 19,
     "heading": 37,
-    "file": 41,
+    "file": 42,
     "structure": 70,
     "head": 72,
     "style": 2,
@@ -56,16 +35,16 @@
     "section": 183,
     "rule": 3023,
     "atrule": 110,
-    "import": 274,
-    "const": 363,
-    "stmt": 306,
-    "fn": 1285,
-    "cb": 1024,
+    "import": 282,
+    "const": 371,
+    "stmt": 315,
+    "fn": 1304,
+    "cb": 1049,
     "let": 39,
     "class": 5,
     "method": 57,
     "comment": 36,
-    "path": 1512,
+    "path": 1518,
     "step": 11,
     "assign": 35,
     "script": 35,
@@ -164,14 +143,14 @@
    "type": "markdown",
    "ext": "md",
    "mode": "100644",
-   "oid": "e3c93ba0cd73569d61a825bd372d738817848b75",
-   "blobBytes": 19396,
-   "bytes": 19690,
+   "oid": "3f2193fbb427fdd023c36d641bd53363894ed1ce",
+   "blobBytes": 19532,
+   "bytes": 19827,
    "eol": {
     "index": "lf",
     "worktree": "crlf"
    },
-   "lines": 294,
+   "lines": 295,
    "parser": "Markdown 标题",
    "uncovered": [],
    "unitCount": 19,
@@ -209,9 +188,11 @@
     "design/card3d-all/requirements.txt",
     "sql/sqlite-schema.sql",
     "test/account.test.mjs",
+    "tools/code-style-baseline.json",
+    "tools/code-style.mjs",
     "tools/sync-farm.mjs"
    ],
-   "hash": "d8c9d2e5fbdf"
+   "hash": "d439d1919898"
   },
   {
    "path": "android/AndroidManifest.xml",
@@ -254,6 +235,9 @@
    "uncovered": [],
    "unitCount": 22,
    "describeCount": 5,
+   "referencedBy": [
+    "tools/code-style-baseline.json"
+   ],
    "hash": "6dab8eb272ed"
   },
   {
@@ -264,10 +248,10 @@
    "mode": "100644",
    "oid": "6ac6cd362bd4f165c5ad0b7d6697a7f44e521ac3",
    "blobBytes": 5554,
-   "bytes": 5554,
+   "bytes": 5635,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 81,
    "parser": "acorn (module)",
@@ -276,7 +260,8 @@
    "describeCount": 39,
    "referencedBy": [
     "README.md",
-    "app/release.js"
+    "app/release.js",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "android/AndroidManifest.xml"
@@ -524,7 +509,8 @@
    "referencedBy": [
     "README.md",
     "app/catalog.js",
-    "package.json"
+    "package.json",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "app/auth.js",
@@ -559,7 +545,8 @@
     "app/admin.js",
     "app/server.js",
     "test/account.test.mjs",
-    "test/market.test.mjs"
+    "test/market.test.mjs",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "app/config.js",
@@ -740,7 +727,8 @@
     "app/admin.js",
     "app/server.js",
     "public/_v024/minigames/pass/app.js",
-    "test/account.test.mjs"
+    "test/account.test.mjs",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "app/catalog.js",
@@ -779,7 +767,8 @@
     "app/release.js",
     "app/server.js",
     "app/showcase.js",
-    "app/welfare.js"
+    "app/welfare.js",
+    "tools/code-style-baseline.json"
    ],
    "hash": "aa13c890e8a4"
   },
@@ -803,6 +792,9 @@
    "describeCount": 27,
    "duplicateOf": [
     "public/_v024/minigames/pass/farm/js/engine-farm.js"
+   ],
+   "referencedBy": [
+    "tools/code-style-baseline.json"
    ],
    "hash": "20fdaea833c6"
   },
@@ -896,6 +888,9 @@
    "duplicateOf": [
     "public/_v024/minigames/pass/farm/js/engine-state.js"
    ],
+   "referencedBy": [
+    "tools/code-style-baseline.json"
+   ],
    "hash": "7e29a5d12b75"
   },
   {
@@ -920,7 +915,8 @@
     "README.md",
     "app/server.js",
     "test/farm-engine.test.mjs",
-    "test/farm.test.mjs"
+    "test/farm.test.mjs",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "app/db.js",
@@ -1091,7 +1087,8 @@
     "app/server.js",
     "app/welfare.js",
     "test/account.test.mjs",
-    "test/market.test.mjs"
+    "test/market.test.mjs",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "app/config.js",
@@ -1154,7 +1151,8 @@
     "app/server.js",
     "app/showcase.js",
     "public/_v024/minigames/pass/app.js",
-    "test/account.test.mjs"
+    "test/account.test.mjs",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "app/db.js",
@@ -1397,10 +1395,10 @@
    "mode": "100644",
    "oid": "699d6ef504b77d3a115d6a4df77707afa98981c9",
    "blobBytes": 212645,
-   "bytes": 212645,
+   "bytes": 219019,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 6374,
    "parser": "JSON.parse + 结构推断",
@@ -1767,10 +1765,10 @@
    "mode": "100644",
    "oid": "699d6ef504b77d3a115d6a4df77707afa98981c9",
    "blobBytes": 212645,
-   "bytes": 212645,
+   "bytes": 219019,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 6374,
    "parser": "JSON.parse + 结构推断",
@@ -1832,7 +1830,8 @@
     "design/card3d-all/gallery.html",
     "design/card3d-all/render-print-sheet.html",
     "design/card3d-all/render-print.html",
-    "design/card3d-all/resolve-print.mjs"
+    "design/card3d-all/resolve-print.mjs",
+    "tools/code-style-baseline.json"
    ],
    "hash": "e32fa79ade04"
   },
@@ -1885,7 +1884,8 @@
    "referencedBy": [
     "design/card3d-all/README.md",
     "design/card3d-all/render.html",
-    "design/card3d-all/resolve-art.mjs"
+    "design/card3d-all/resolve-art.mjs",
+    "tools/code-style-baseline.json"
    ],
    "hash": "b4631e905ead"
   },
@@ -1962,7 +1962,8 @@
    "unitCount": 9,
    "describeCount": 7,
    "referencedBy": [
-    "design/card3d-all/README.md"
+    "design/card3d-all/README.md",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "design/card3d-all/manifest.json"
@@ -1988,6 +1989,9 @@
    "uncovered": [],
    "unitCount": 23,
    "describeCount": 18,
+   "referencedBy": [
+    "tools/code-style-baseline.json"
+   ],
    "references": [
     "design/card3d-all/cards-resolved-print.js",
     "design/card3d-all/cards-resolved-print.json"
@@ -2029,7 +2033,8 @@
    "describeCount": 1,
    "referencedBy": [
     "design/card3d-all/README.md",
-    "design/card3d-all/gallery.html"
+    "design/card3d-all/gallery.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "fb21cc90480c"
   },
@@ -2107,7 +2112,8 @@
    "referencedBy": [
     "README.md",
     "design/card3d-all/make-cutout.py",
-    "design/card3d-all/make-stars.py"
+    "design/card3d-all/make-stars.py",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "app/catalog.js",
@@ -2198,10 +2204,10 @@
    "mode": "100644",
    "oid": "026281642fd01c777b4f522d5eb2296fb9224245",
    "blobBytes": 8599,
-   "bytes": 8599,
+   "bytes": 8720,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 121,
    "parser": "python ast",
@@ -2211,7 +2217,8 @@
    "referencedBy": [
     "README.md",
     "design/card3d-all/make-cards.py",
-    "design/card3d-all/make-stars.py"
+    "design/card3d-all/make-stars.py",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "data/card-assets.json",
@@ -2346,6 +2353,9 @@
    "uncovered": [],
    "unitCount": 32,
    "describeCount": 20,
+   "referencedBy": [
+    "tools/code-style-baseline.json"
+   ],
    "references": [
     "design/card3d-all/cards-resolved.json",
     "design/card3d-all/render.html"
@@ -2372,7 +2382,8 @@
    "unitCount": 31,
    "describeCount": 19,
    "referencedBy": [
-    "design/card3d-all/README.md"
+    "design/card3d-all/README.md",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "design/card3d-all/cards-resolved-print.json",
@@ -2399,6 +2410,9 @@
    "uncovered": [],
    "unitCount": 34,
    "describeCount": 20,
+   "referencedBy": [
+    "tools/code-style-baseline.json"
+   ],
    "references": [
     "design/card3d-all/cards-resolved.json",
     "design/card3d-all/render.html"
@@ -2424,7 +2438,8 @@
    "unitCount": 37,
    "describeCount": 23,
    "referencedBy": [
-    "design/card3d-all/README.md"
+    "design/card3d-all/README.md",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "design/card3d-all/cards-resolved.json",
@@ -2507,6 +2522,9 @@
    "uncovered": [],
    "unitCount": 20,
    "describeCount": 11,
+   "referencedBy": [
+    "tools/code-style-baseline.json"
+   ],
    "references": [
     "design/card3d-all/cards-resolved-print.json"
    ],
@@ -2565,7 +2583,8 @@
     "design/card3d-all/render-local.html",
     "design/card3d-all/render-print-sheet.html",
     "design/card3d-all/render-print.html",
-    "design/card3d-all/render.html"
+    "design/card3d-all/render.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "44ad09d8ca3c"
   },
@@ -2636,10 +2655,10 @@
    "mode": "100644",
    "oid": "115a161ea8ab9ff9fd1727577170c5992a8a78f0",
    "blobBytes": 48,
-   "bytes": 48,
+   "bytes": 52,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 4,
    "parser": "整文件",
@@ -2738,7 +2757,8 @@
     "design/card3d-all/render-local.html",
     "design/card3d-all/render-print-sheet.html",
     "design/card3d-all/render-print.html",
-    "design/card3d-all/render.html"
+    "design/card3d-all/render.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "4a689f515531"
   },
@@ -3440,7 +3460,8 @@
    "unitCount": 29,
    "describeCount": 15,
    "referencedBy": [
-    "design/card3d/README.md"
+    "design/card3d/README.md",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "design/card3d/viewer.css"
@@ -3470,7 +3491,8 @@
    ],
    "referencedBy": [
     "design/card3d/README.md",
-    "design/card3d/index.html"
+    "design/card3d/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "4a689f515531"
   },
@@ -3527,10 +3549,10 @@
    "mode": "100644",
    "oid": "388b7fafa2dcabf8e93337819c6fcf04a12e958b",
    "blobBytes": 93740,
-   "bytes": 93740,
+   "bytes": 96066,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 2326,
    "bom": true,
@@ -3541,7 +3563,8 @@
    "referencedBy": [
     "public/_v024/minigames/pass/home.js",
     "public/_v024/minigames/pass/index.html",
-    "public/_v024/minigames/pass/update.js"
+    "public/_v024/minigames/pass/update.js",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "app/draw.js",
@@ -3596,10 +3619,10 @@
    "mode": "100644",
    "oid": "5c1fcdcc608f16aaf9cc02960e423274a740c533",
    "blobBytes": 33226,
-   "bytes": 33226,
+   "bytes": 34016,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 790,
    "parser": "acorn (module)",
@@ -3612,7 +3635,8 @@
     "public/_v024/minigames/pass/draw-stage.js",
     "public/_v024/minigames/pass/pass-model.js",
     "public/_v024/minigames/pass/reveal.js",
-    "public/_v024/minigames/pass/unbox.js"
+    "public/_v024/minigames/pass/unbox.js",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "public/_v024/minigames/pass/unbox.js"
@@ -3639,7 +3663,8 @@
    "describeCount": 5,
    "referencedBy": [
     "public/_v024/minigames/pass/index.html",
-    "public/_v024/minigames/pass/showcase.html"
+    "public/_v024/minigames/pass/showcase.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "0b92e9d4e392"
   },
@@ -3651,10 +3676,10 @@
    "mode": "100644",
    "oid": "1acaf9c2cbba66eaa1d0ad7ceb7dd4f1395b57ea",
    "blobBytes": 12609,
-   "bytes": 12609,
+   "bytes": 12883,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 274,
    "parser": "acorn (module)",
@@ -3664,7 +3689,8 @@
    "referencedBy": [
     "public/_v024/minigames/pass/app.js",
     "public/_v024/minigames/pass/pass-model.js",
-    "public/_v024/minigames/pass/showcase.js"
+    "public/_v024/minigames/pass/showcase.js",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "public/_v024/minigames/pass/motion.js",
@@ -3696,7 +3722,8 @@
    "referencedBy": [
     "public/_v024/minigames/pass/app.js",
     "public/_v024/minigames/pass/share-card.js",
-    "public/_v024/minigames/pass/showcase.js"
+    "public/_v024/minigames/pass/showcase.js",
+    "tools/code-style-baseline.json"
    ],
    "hash": "1da3958a0b6c"
   },
@@ -3708,10 +3735,10 @@
    "mode": "100644",
    "oid": "0d0232ebaff2b50057975ce3d7f70d44adf75697",
    "blobBytes": 1821,
-   "bytes": 1821,
+   "bytes": 1877,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 56,
    "parser": "acorn (module)",
@@ -3748,7 +3775,8 @@
    "describeCount": 11,
    "referencedBy": [
     "public/_v024/minigames/pass/index.html",
-    "public/_v024/minigames/pass/ui.css"
+    "public/_v024/minigames/pass/ui.css",
+    "tools/code-style-baseline.json"
    ],
    "hash": "2f9964d84b51"
   },
@@ -4328,6 +4356,7 @@
    "referencedBy": [
     "public/_v024/minigames/pass/farm/css/light.css",
     "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json",
     "tools/sync-farm.mjs"
    ],
    "hash": "75005585bcb4"
@@ -4353,7 +4382,8 @@
    "referencedBy": [
     "public/_v024/minigames/pass/farm/css/light.css",
     "public/_v024/minigames/pass/farm/css/ui-refresh.css",
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "dc7d514a6538"
   },
@@ -4377,7 +4407,8 @@
    "describeCount": 3,
    "referencedBy": [
     "public/_v024/minigames/pass/farm/css/light.css",
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "d31bf231999a"
   },
@@ -4401,7 +4432,8 @@
    "describeCount": 3,
    "referencedBy": [
     "public/_v024/minigames/pass/farm/css/light.css",
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "aef42bd7d607"
   },
@@ -4425,7 +4457,8 @@
    "describeCount": 5,
    "referencedBy": [
     "public/_v024/minigames/pass/farm/css/light.css",
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "20f67c4f9e75"
   },
@@ -4487,7 +4520,8 @@
    "describeCount": 3,
    "referencedBy": [
     "public/_v024/minigames/pass/farm/css/light.css",
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "c0ed8eaebaf0"
   },
@@ -4511,7 +4545,8 @@
    "describeCount": 5,
    "referencedBy": [
     "public/_v024/minigames/pass/farm/css/light.css",
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "eb0979222620"
   },
@@ -4535,7 +4570,8 @@
    "describeCount": 1,
    "referencedBy": [
     "public/_v024/minigames/pass/farm/css/light.css",
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "2c14411d45d7"
   },
@@ -4559,7 +4595,8 @@
    "describeCount": 4,
    "referencedBy": [
     "public/_v024/minigames/pass/farm/css/light.css",
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "a2e1910fcf6e"
   },
@@ -4583,7 +4620,8 @@
    "describeCount": 4,
    "referencedBy": [
     "public/_v024/minigames/pass/farm/css/light.css",
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "41aea75f2607"
   },
@@ -4607,7 +4645,8 @@
    "describeCount": 14,
    "referencedBy": [
     "public/_v024/minigames/pass/farm/css/light.css",
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "public/_v024/minigames/pass/farm/css/farm-compact.css"
@@ -4622,10 +4661,10 @@
    "mode": "100644",
    "oid": "4989e1e7b08a23fb6b79316db26dd249ad35a94b",
    "blobBytes": 6757,
-   "bytes": 6757,
+   "bytes": 6910,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 153,
    "parser": "parse5",
@@ -4688,7 +4727,8 @@
    "unitCount": 99,
    "describeCount": 57,
    "referencedBy": [
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "7422647ffb9f"
   },
@@ -4711,7 +4751,8 @@
    "unitCount": 10,
    "describeCount": 8,
    "referencedBy": [
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "c678f64bab49"
   },
@@ -4734,7 +4775,8 @@
    "unitCount": 4,
    "describeCount": 3,
    "referencedBy": [
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "bbcd5841fb95"
   },
@@ -4757,7 +4799,8 @@
    "unitCount": 3,
    "describeCount": 2,
    "referencedBy": [
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "9b4e362bcefd"
   },
@@ -4780,7 +4823,8 @@
    "unitCount": 4,
    "describeCount": 3,
    "referencedBy": [
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "71c5f1d23ad4"
   },
@@ -4980,7 +5024,8 @@
    "unitCount": 11,
    "describeCount": 8,
    "referencedBy": [
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "d0953a16f361"
   },
@@ -5003,7 +5048,8 @@
    "unitCount": 17,
    "describeCount": 13,
    "referencedBy": [
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "9f47b9dc8d36"
   },
@@ -5026,7 +5072,8 @@
    "unitCount": 27,
    "describeCount": 18,
    "referencedBy": [
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "f4ff7e7b6d03"
   },
@@ -5049,7 +5096,8 @@
    "unitCount": 15,
    "describeCount": 12,
    "referencedBy": [
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "7b813034f505"
   },
@@ -5072,7 +5120,8 @@
    "unitCount": 21,
    "describeCount": 17,
    "referencedBy": [
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "a4e26c69ed7d"
   },
@@ -5095,7 +5144,8 @@
    "unitCount": 11,
    "describeCount": 10,
    "referencedBy": [
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "fbed2fd7c846"
   },
@@ -5118,7 +5168,8 @@
    "unitCount": 15,
    "describeCount": 7,
    "referencedBy": [
-    "public/_v024/minigames/pass/farm/index.html"
+    "public/_v024/minigames/pass/farm/index.html",
+    "tools/code-style-baseline.json"
    ],
    "hash": "2f685e26fa1f"
   },
@@ -5191,7 +5242,8 @@
    "referencedBy": [
     "public/_v024/minigames/pass/pass-inspect.js",
     "public/_v024/minigames/pass/reveal.js",
-    "public/_v024/minigames/pass/unbox.js"
+    "public/_v024/minigames/pass/unbox.js",
+    "tools/code-style-baseline.json"
    ],
    "hash": "acf0a242c2cc"
   },
@@ -5340,7 +5392,8 @@
    "unitCount": 35,
    "describeCount": 26,
    "referencedBy": [
-    "public/_v024/minigames/pass/app.js"
+    "public/_v024/minigames/pass/app.js",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "public/_v024/minigames/pass/app.js"
@@ -5392,10 +5445,10 @@
    "mode": "100644",
    "oid": "d8c0019296c4208d5faa1cf0754abdc2d29b62fa",
    "blobBytes": 29303,
-   "bytes": 29303,
+   "bytes": 29798,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 495,
    "bom": true,
@@ -5406,6 +5459,7 @@
    "referencedBy": [
     "app/dev.js",
     "deploy/bootstrap.sh",
+    "tools/code-style-baseline.json",
     "tools/sync-farm.mjs"
    ],
    "references": [
@@ -5463,7 +5517,8 @@
    "unitCount": 84,
    "describeCount": 61,
    "referencedBy": [
-    "public/_v024/minigames/pass/market.js"
+    "public/_v024/minigames/pass/market.js",
+    "tools/code-style-baseline.json"
    ],
    "hash": "760db6eef388"
   },
@@ -5487,7 +5542,8 @@
    "describeCount": 9,
    "referencedBy": [
     "public/_v024/minigames/pass/index.html",
-    "public/_v024/minigames/pass/ui.css"
+    "public/_v024/minigames/pass/ui.css",
+    "tools/code-style-baseline.json"
    ],
    "hash": "9bd18e89d313"
   },
@@ -5499,10 +5555,10 @@
    "mode": "100644",
    "oid": "ddd22b8821f629ea6117ab824cea8230ac5d2db8",
    "blobBytes": 41906,
-   "bytes": 41906,
+   "bytes": 42820,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 914,
    "parser": "acorn (module)",
@@ -5510,7 +5566,8 @@
    "unitCount": 162,
    "describeCount": 114,
    "referencedBy": [
-    "public/_v024/minigames/pass/app.js"
+    "public/_v024/minigames/pass/app.js",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "public/_v024/minigames/pass/avatar.js",
@@ -86471,7 +86528,8 @@
    "describeCount": 9,
    "referencedBy": [
     "public/_v024/minigames/pass/pass-inspect.js",
-    "public/_v024/minigames/pass/unbox.js"
+    "public/_v024/minigames/pass/unbox.js",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "public/_v024/minigames/pass/pass-traits.js",
@@ -86487,10 +86545,10 @@
    "mode": "100644",
    "oid": "9016356546f57ca48aa4192bc7c41f48d8c35856",
    "blobBytes": 7648,
-   "bytes": 7648,
+   "bytes": 7865,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 217,
    "parser": "acorn (module)",
@@ -86516,10 +86574,10 @@
    "mode": "100644",
    "oid": "5fe677b4c54b28f7b259411244c7f7b77ef169c1",
    "blobBytes": 40653,
-   "bytes": 40653,
+   "bytes": 41385,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 732,
    "parser": "acorn (module)",
@@ -86531,7 +86589,8 @@
     "design/card3d-all/make-stars.py",
     "public/_v024/minigames/pass/card-viewer.js",
     "public/_v024/minigames/pass/pass-inspect.js",
-    "public/_v024/minigames/pass/unbox.js"
+    "public/_v024/minigames/pass/unbox.js",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "design/card3d-all/make-depth.py",
@@ -86587,10 +86646,10 @@
    "mode": "100644",
    "oid": "ebde813832fc81b54f67a25926425a1dbeca5709",
    "blobBytes": 6481,
-   "bytes": 6481,
+   "bytes": 6643,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 162,
    "parser": "acorn (module)",
@@ -86624,7 +86683,8 @@
    "unitCount": 130,
    "describeCount": 11,
    "referencedBy": [
-    "public/_v024/minigames/pass/index.html"
+    "public/_v024/minigames/pass/index.html",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "public/_v024/minigames/pass/reveal.js"
@@ -86639,10 +86699,10 @@
    "mode": "100644",
    "oid": "a5c934db9379e0fc00f5be5cd317945d932cfe82",
    "blobBytes": 17214,
-   "bytes": 17214,
+   "bytes": 17656,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 442,
    "parser": "acorn (module)",
@@ -86652,7 +86712,8 @@
    "referencedBy": [
     "public/_v024/minigames/pass/app.js",
     "public/_v024/minigames/pass/draw-stage.js",
-    "public/_v024/minigames/pass/reveal.css"
+    "public/_v024/minigames/pass/reveal.css",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "public/_v024/minigames/pass/box-art.js",
@@ -86671,10 +86732,10 @@
    "mode": "100644",
    "oid": "3e1c8ecbe947fbc20251b20f496883e18f375b18",
    "blobBytes": 4939,
-   "bytes": 4939,
+   "bytes": 5048,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 109,
    "parser": "acorn (module)",
@@ -86697,10 +86758,10 @@
    "mode": "100644",
    "oid": "f24925b747b7521d6da34ca03adcc0ca69e15f17",
    "blobBytes": 3868,
-   "bytes": 3868,
+   "bytes": 3904,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 36,
    "parser": "postcss",
@@ -86708,7 +86769,8 @@
    "unitCount": 33,
    "describeCount": 1,
    "referencedBy": [
-    "public/_v024/minigames/pass/showcase.html"
+    "public/_v024/minigames/pass/showcase.html",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "public/_v024/minigames/pass/fonts/print-latin.woff2",
@@ -86727,10 +86789,10 @@
    "mode": "100644",
    "oid": "46794b626e4b7ebcc42d8315feeab7291deecaaa",
    "blobBytes": 1115,
-   "bytes": 1115,
+   "bytes": 1140,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 25,
    "bom": true,
@@ -86758,10 +86820,10 @@
    "mode": "100644",
    "oid": "5630b941815ef1b61c331efa70e02875f0dab0dd",
    "blobBytes": 3766,
-   "bytes": 3766,
+   "bytes": 3850,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 84,
    "bom": true,
@@ -86770,7 +86832,8 @@
    "unitCount": 17,
    "describeCount": 9,
    "referencedBy": [
-    "public/_v024/minigames/pass/showcase.html"
+    "public/_v024/minigames/pass/showcase.html",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "public/_v024/minigames/pass/avatar.js",
@@ -86800,7 +86863,8 @@
    "describeCount": 22,
    "referencedBy": [
     "public/_v024/minigames/pass/index.html",
-    "public/_v024/minigames/pass/ui.css"
+    "public/_v024/minigames/pass/ui.css",
+    "tools/code-style-baseline.json"
    ],
    "hash": "56915a5e4bff"
   },
@@ -86812,10 +86876,10 @@
    "mode": "100644",
    "oid": "2e431c53530f2f87454c71391d866690ac244a82",
    "blobBytes": 28519,
-   "bytes": 28519,
+   "bytes": 29002,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 483,
    "parser": "postcss",
@@ -86823,7 +86887,8 @@
    "unitCount": 342,
    "describeCount": 18,
    "referencedBy": [
-    "public/_v024/minigames/pass/index.html"
+    "public/_v024/minigames/pass/index.html",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "public/_v024/minigames/pass/draw.css",
@@ -86845,10 +86910,10 @@
    "mode": "100644",
    "oid": "590f8f29aa4dd573e286dd9cfa9f1b10f309e140",
    "blobBytes": 31248,
-   "bytes": 31248,
+   "bytes": 32022,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 774,
    "parser": "acorn (module)",
@@ -86859,7 +86924,8 @@
     "public/_v024/minigames/pass/box-art.js",
     "public/_v024/minigames/pass/draw-stage.js",
     "public/_v024/minigames/pass/pass-model.js",
-    "public/_v024/minigames/pass/reveal.js"
+    "public/_v024/minigames/pass/reveal.js",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "public/_v024/minigames/pass/box-art.js",
@@ -86934,6 +87000,9 @@
    "uncovered": [],
    "unitCount": 1,
    "describeCount": 1,
+   "referencedBy": [
+    "tools/code-style-baseline.json"
+   ],
    "hash": "179c434fbc10"
   },
   {
@@ -86957,7 +87026,8 @@
    "referencedBy": [
     "public/_v024/minigames/pass/pass-glow.js",
     "public/_v024/minigames/pass/pass-model.js",
-    "public/_v024/minigames/pass/unbox.js"
+    "public/_v024/minigames/pass/unbox.js",
+    "tools/code-style-baseline.json"
    ],
    "hash": "aff80a8ca94c"
   },
@@ -87102,7 +87172,8 @@
    "unitCount": 99,
    "describeCount": 40,
    "referencedBy": [
-    "README.md"
+    "README.md",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "app/auth.js",
@@ -87116,6 +87187,28 @@
     "test/seeded.mjs"
    ],
    "hash": "787d0cce8c5b"
+  },
+  {
+   "path": "test/code-style.test.mjs",
+   "category": "meta",
+   "type": "js",
+   "ext": "mjs",
+   "mode": "100644",
+   "oid": "1026520124747d296c67f97992bd332858834720",
+   "blobBytes": 2973,
+   "bytes": 2973,
+   "lines": 72,
+   "parser": "acorn (module)",
+   "uncovered": [],
+   "unitCount": 23,
+   "describeCount": 10,
+   "referencedBy": [
+    "tools/code-style.mjs"
+   ],
+   "references": [
+    "tools/code-style.mjs"
+   ],
+   "hash": "21e8a986ebf7"
   },
   {
    "path": "test/dev.test.mjs",
@@ -87135,6 +87228,9 @@
    "uncovered": [],
    "unitCount": 30,
    "describeCount": 13,
+   "referencedBy": [
+    "tools/code-style-baseline.json"
+   ],
    "references": [
     "app/dev.js"
    ],
@@ -87159,7 +87255,8 @@
    "unitCount": 71,
    "describeCount": 24,
    "referencedBy": [
-    "test/farm.test.mjs"
+    "test/farm.test.mjs",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "app/db.js",
@@ -87188,7 +87285,8 @@
    "unitCount": 76,
    "describeCount": 35,
    "referencedBy": [
-    "test/farm-engine.test.mjs"
+    "test/farm-engine.test.mjs",
+    "tools/code-style-baseline.json"
    ],
    "references": [
     "app/db.js",
@@ -87267,6 +87365,9 @@
    "uncovered": [],
    "unitCount": 59,
    "describeCount": 34,
+   "referencedBy": [
+    "tools/code-style-baseline.json"
+   ],
    "references": [
     "app/auth.js",
     "app/db.js",
@@ -87322,7 +87423,8 @@
     "test/account.test.mjs",
     "test/farm.test.mjs",
     "test/market-engine.test.mjs",
-    "test/market.test.mjs"
+    "test/market.test.mjs",
+    "tools/code-style-baseline.json"
    ],
    "hash": "9a4a74343b5d"
   },
@@ -87344,6 +87446,9 @@
    "uncovered": [],
    "unitCount": 33,
    "describeCount": 16,
+   "referencedBy": [
+    "tools/code-style-baseline.json"
+   ],
    "references": [
     "app/db.js",
     "app/maintenance.js",
@@ -87351,6 +87456,134 @@
     "sql/sqlite-schema.sql"
    ],
    "hash": "068f7b0422c7"
+  },
+  {
+   "path": "tools/code-style-baseline.json",
+   "category": "meta",
+   "type": "json",
+   "ext": "json",
+   "mode": "100644",
+   "oid": "470369d7251e19dc7fc15a55123e61194130714b",
+   "blobBytes": 5957,
+   "bytes": 5957,
+   "lines": 96,
+   "parser": "JSON.parse + 结构推断",
+   "uncovered": [],
+   "unitCount": 7,
+   "describeCount": 6,
+   "referencedBy": [
+    "README.md",
+    "tools/code-style.mjs"
+   ],
+   "references": [
+    "android/assets/offline.html",
+    "android/build.mjs",
+    "app/admin.js",
+    "app/auth.js",
+    "app/draw.js",
+    "app/errors.js",
+    "app/farm-engine/engine-farm.js",
+    "app/farm-engine/engine-state.js",
+    "app/farm.js",
+    "app/market.js",
+    "app/profile.js",
+    "design/card3d-all/cards-resolved-print.js",
+    "design/card3d-all/cards-resolved.js",
+    "design/card3d-all/crop-print-sheets.py",
+    "design/card3d-all/download-print-art.mjs",
+    "design/card3d-all/gallery.css",
+    "design/card3d-all/make-cards.py",
+    "design/card3d-all/make-people.py",
+    "design/card3d-all/render-cards-fast.mjs",
+    "design/card3d-all/render-cards-print.mjs",
+    "design/card3d-all/render-cards-skip.mjs",
+    "design/card3d-all/render-cards.mjs",
+    "design/card3d-all/render-print-sheets.mjs",
+    "design/card3d-all/render.css",
+    "design/card3d-all/viewer.css",
+    "design/card3d/index.html",
+    "design/card3d/viewer.css",
+    "public/_v024/minigames/pass/app.js",
+    "public/_v024/minigames/pass/box-art.js",
+    "public/_v024/minigames/pass/card-viewer.css",
+    "public/_v024/minigames/pass/card-viewer.js",
+    "public/_v024/minigames/pass/copy.js",
+    "public/_v024/minigames/pass/draw.css",
+    "public/_v024/minigames/pass/farm/css/base.css",
+    "public/_v024/minigames/pass/farm/css/farm-compact.css",
+    "public/_v024/minigames/pass/farm/css/farm.css",
+    "public/_v024/minigames/pass/farm/css/friends.css",
+    "public/_v024/minigames/pass/farm/css/inn.css",
+    "public/_v024/minigames/pass/farm/css/overlays.css",
+    "public/_v024/minigames/pass/farm/css/overview.css",
+    "public/_v024/minigames/pass/farm/css/process.css",
+    "public/_v024/minigames/pass/farm/css/ranch.css",
+    "public/_v024/minigames/pass/farm/css/responsive.css",
+    "public/_v024/minigames/pass/farm/css/ui-refresh.css",
+    "public/_v024/minigames/pass/farm/js/app.js",
+    "public/_v024/minigames/pass/farm/js/art-assets.js",
+    "public/_v024/minigames/pass/farm/js/art-creatures.js",
+    "public/_v024/minigames/pass/farm/js/art-hero.js",
+    "public/_v024/minigames/pass/farm/js/art-icons.js",
+    "public/_v024/minigames/pass/farm/js/ui-farm.js",
+    "public/_v024/minigames/pass/farm/js/ui-friends.js",
+    "public/_v024/minigames/pass/farm/js/ui-inn.js",
+    "public/_v024/minigames/pass/farm/js/ui-modals.js",
+    "public/_v024/minigames/pass/farm/js/ui-overview.js",
+    "public/_v024/minigames/pass/farm/js/ui-process.js",
+    "public/_v024/minigames/pass/farm/js/ui-ranch.js",
+    "public/_v024/minigames/pass/foley.js",
+    "public/_v024/minigames/pass/home.js",
+    "public/_v024/minigames/pass/index.html",
+    "public/_v024/minigames/pass/market-chart.js",
+    "public/_v024/minigames/pass/market.css",
+    "public/_v024/minigames/pass/market.js",
+    "public/_v024/minigames/pass/pass-glow.js",
+    "public/_v024/minigames/pass/pass-model.js",
+    "public/_v024/minigames/pass/reveal.css",
+    "public/_v024/minigames/pass/reveal.js",
+    "public/_v024/minigames/pass/showcase.css",
+    "public/_v024/minigames/pass/showcase.js",
+    "public/_v024/minigames/pass/style.css",
+    "public/_v024/minigames/pass/ui.css",
+    "public/_v024/minigames/pass/unbox.js",
+    "public/_v024/minigames/pass/vendor/three.core.min.js",
+    "public/_v024/minigames/pass/vendor/three.module.min.js",
+    "test/account.test.mjs",
+    "test/dev.test.mjs",
+    "test/farm-engine.test.mjs",
+    "test/farm.test.mjs",
+    "test/market.test.mjs",
+    "test/seeded.mjs",
+    "test/upgrade.test.mjs",
+    "tools/sync-farm.mjs"
+   ],
+   "hash": "22f3e8ed8305"
+  },
+  {
+   "path": "tools/code-style.mjs",
+   "category": "meta",
+   "type": "js",
+   "ext": "mjs",
+   "mode": "100644",
+   "oid": "25a9a688479548d4bcee48b6d96d0d3d36f61341",
+   "blobBytes": 10179,
+   "bytes": 10179,
+   "lines": 225,
+   "parser": "acorn (module)",
+   "uncovered": [],
+   "unitCount": 46,
+   "describeCount": 30,
+   "referencedBy": [
+    "README.md",
+    "test/code-style.test.mjs"
+   ],
+   "references": [
+    "test/code-style.test.mjs",
+    "tools/code-style-baseline.json",
+    "tools/sync-farm.mjs"
+   ],
+   "hash": "406483470b22"
   },
   {
    "path": "tools/sync-farm.mjs",
@@ -87373,7 +87606,9 @@
    "referencedBy": [
     "README.md",
     "public/_v024/minigames/pass/farm/css/light.css",
-    "test/farm-engine.test.mjs"
+    "test/farm-engine.test.mjs",
+    "tools/code-style-baseline.json",
+    "tools/code-style.mjs"
    ],
    "references": [
     "data/farm-catalog.json",
@@ -87749,7 +87984,7 @@
    "kind": "heading",
    "name": "# 缘缘庄通行证 · Ark Pass Game",
    "start": 1,
-   "end": 294,
+   "end": 295,
    "parent": null,
    "describe": false,
    "level": 1
@@ -87782,172 +88017,172 @@
    "kind": "heading",
    "name": "## 仓库结构",
    "start": 45,
-   "end": 72,
+   "end": 73,
    "parent": "README.md#heading:# 缘缘庄通行证 · Ark Pass Game@1",
    "describe": false,
    "level": 2
   },
   {
-   "id": "README.md#heading:## 快速搭建@73",
+   "id": "README.md#heading:## 快速搭建@74",
    "file": "README.md",
    "kind": "heading",
    "name": "## 快速搭建",
-   "start": 73,
-   "end": 113,
+   "start": 74,
+   "end": 114,
    "parent": "README.md#heading:# 缘缘庄通行证 · Ark Pass Game@1",
    "describe": false,
    "level": 2
   },
   {
-   "id": "README.md#heading:### 首次运行行为@100",
+   "id": "README.md#heading:### 首次运行行为@101",
    "file": "README.md",
    "kind": "heading",
    "name": "### 首次运行行为",
-   "start": 100,
-   "end": 113,
-   "parent": "README.md#heading:## 快速搭建@73",
+   "start": 101,
+   "end": 114,
+   "parent": "README.md#heading:## 快速搭建@74",
    "describe": false,
    "level": 3
   },
   {
-   "id": "README.md#heading:## 本地运行（开发）@114",
+   "id": "README.md#heading:## 本地运行（开发）@115",
    "file": "README.md",
    "kind": "heading",
    "name": "## 本地运行（开发）",
-   "start": 114,
-   "end": 129,
+   "start": 115,
+   "end": 130,
    "parent": "README.md#heading:# 缘缘庄通行证 · Ark Pass Game@1",
    "describe": false,
    "level": 2
   },
   {
-   "id": "README.md#heading:## 模拟股市@130",
+   "id": "README.md#heading:## 模拟股市@131",
    "file": "README.md",
    "kind": "heading",
    "name": "## 模拟股市",
-   "start": 130,
-   "end": 149,
+   "start": 131,
+   "end": 150,
    "parent": "README.md#heading:# 缘缘庄通行证 · Ark Pass Game@1",
    "describe": false,
    "level": 2
   },
   {
-   "id": "README.md#heading:## 农庄@150",
+   "id": "README.md#heading:## 农庄@151",
    "file": "README.md",
    "kind": "heading",
    "name": "## 农庄",
-   "start": 150,
-   "end": 165,
+   "start": 151,
+   "end": 166,
    "parent": "README.md#heading:# 缘缘庄通行证 · Ark Pass Game@1",
    "describe": false,
    "level": 2
   },
   {
-   "id": "README.md#heading:## 签到与低保@166",
+   "id": "README.md#heading:## 签到与低保@167",
    "file": "README.md",
    "kind": "heading",
    "name": "## 签到与低保",
-   "start": 166,
-   "end": 172,
+   "start": 167,
+   "end": 173,
    "parent": "README.md#heading:# 缘缘庄通行证 · Ark Pass Game@1",
    "describe": false,
    "level": 2
   },
   {
-   "id": "README.md#heading:## 安卓 APP@173",
+   "id": "README.md#heading:## 安卓 APP@174",
    "file": "README.md",
    "kind": "heading",
    "name": "## 安卓 APP",
-   "start": 173,
-   "end": 206,
+   "start": 174,
+   "end": 207,
    "parent": "README.md#heading:# 缘缘庄通行证 · Ark Pass Game@1",
    "describe": false,
    "level": 2
   },
   {
-   "id": "README.md#heading:### 发布与在线更新@185",
+   "id": "README.md#heading:### 发布与在线更新@186",
    "file": "README.md",
    "kind": "heading",
    "name": "### 发布与在线更新",
-   "start": 185,
-   "end": 199,
-   "parent": "README.md#heading:## 安卓 APP@173",
+   "start": 186,
+   "end": 200,
+   "parent": "README.md#heading:## 安卓 APP@174",
    "describe": false,
    "level": 3
   },
   {
-   "id": "README.md#heading:### 注意@200",
+   "id": "README.md#heading:### 注意@201",
    "file": "README.md",
    "kind": "heading",
    "name": "### 注意",
-   "start": 200,
-   "end": 206,
-   "parent": "README.md#heading:## 安卓 APP@173",
+   "start": 201,
+   "end": 207,
+   "parent": "README.md#heading:## 安卓 APP@174",
    "describe": false,
    "level": 3
   },
   {
-   "id": "README.md#heading:## 管理命令@207",
+   "id": "README.md#heading:## 管理命令@208",
    "file": "README.md",
    "kind": "heading",
    "name": "## 管理命令",
-   "start": 207,
-   "end": 221,
+   "start": 208,
+   "end": 222,
    "parent": "README.md#heading:# 缘缘庄通行证 · Ark Pass Game@1",
    "describe": false,
    "level": 2
   },
   {
-   "id": "README.md#heading:## 设计/卡面脚本@222",
+   "id": "README.md#heading:## 设计/卡面脚本@223",
    "file": "README.md",
    "kind": "heading",
    "name": "## 设计/卡面脚本",
-   "start": 222,
-   "end": 284,
+   "start": 223,
+   "end": 285,
    "parent": "README.md#heading:# 缘缘庄通行证 · Ark Pass Game@1",
    "describe": false,
    "level": 2
   },
   {
-   "id": "README.md#heading:### 做卡@249",
+   "id": "README.md#heading:### 做卡@250",
    "file": "README.md",
    "kind": "heading",
    "name": "### 做卡",
-   "start": 249,
-   "end": 269,
-   "parent": "README.md#heading:## 设计/卡面脚本@222",
+   "start": 250,
+   "end": 270,
+   "parent": "README.md#heading:## 设计/卡面脚本@223",
    "describe": false,
    "level": 3
   },
   {
-   "id": "README.md#heading:### 加新干员@270",
+   "id": "README.md#heading:### 加新干员@271",
    "file": "README.md",
    "kind": "heading",
    "name": "### 加新干员",
-   "start": 270,
-   "end": 284,
-   "parent": "README.md#heading:## 设计/卡面脚本@222",
+   "start": 271,
+   "end": 285,
+   "parent": "README.md#heading:## 设计/卡面脚本@223",
    "describe": false,
    "level": 3
   },
   {
-   "id": "README.md#heading:## 数据与隐私@285",
+   "id": "README.md#heading:## 数据与隐私@286",
    "file": "README.md",
    "kind": "heading",
    "name": "## 数据与隐私",
-   "start": 285,
-   "end": 291,
+   "start": 286,
+   "end": 292,
    "parent": "README.md#heading:# 缘缘庄通行证 · Ark Pass Game@1",
    "describe": false,
    "level": 2
   },
   {
-   "id": "README.md#heading:## 权利声明@292",
+   "id": "README.md#heading:## 权利声明@293",
    "file": "README.md",
    "kind": "heading",
    "name": "## 权利声明",
-   "start": 292,
-   "end": 294,
+   "start": 293,
+   "end": 295,
    "parent": "README.md#heading:# 缘缘庄通行证 · Ark Pass Game@1",
    "describe": false,
    "level": 2
@@ -227070,6 +227305,384 @@
    "via": "test/account.test.mjs#fn:stamps@270"
   },
   {
+   "id": "test/code-style.test.mjs#import:node:assert/strict@4",
+   "file": "test/code-style.test.mjs",
+   "kind": "import",
+   "name": "node:assert/strict",
+   "start": 4,
+   "end": 4,
+   "parent": null,
+   "describe": false,
+   "specifiers": [
+    {
+     "local": "assert",
+     "imported": "default"
+    }
+   ],
+   "docStart": 1,
+   "doc": "* * 代码行数规范的测试：全仓库检查，以及检查器自己能不能拦住各种凑行数的做法。npm test 运行。"
+  },
+  {
+   "id": "test/code-style.test.mjs#import:node:test@5",
+   "file": "test/code-style.test.mjs",
+   "kind": "import",
+   "name": "node:test",
+   "start": 5,
+   "end": 5,
+   "parent": null,
+   "describe": false,
+   "specifiers": [
+    {
+     "local": "test",
+     "imported": "test"
+    }
+   ]
+  },
+  {
+   "id": "test/code-style.test.mjs#import:node:url@6",
+   "file": "test/code-style.test.mjs",
+   "kind": "import",
+   "name": "node:url",
+   "start": 6,
+   "end": 6,
+   "parent": null,
+   "describe": false,
+   "specifiers": [
+    {
+     "local": "fileURLToPath",
+     "imported": "fileURLToPath"
+    }
+   ]
+  },
+  {
+   "id": "test/code-style.test.mjs#import:../tools/code-style.mjs@7",
+   "file": "test/code-style.test.mjs",
+   "kind": "import",
+   "name": "../tools/code-style.mjs",
+   "start": 7,
+   "end": 7,
+   "parent": null,
+   "describe": false,
+   "specifiers": [
+    {
+     "local": "checkFile",
+     "imported": "checkFile"
+    },
+    {
+     "local": "loosened",
+     "imported": "loosened"
+    },
+    {
+     "local": "measure",
+     "imported": "measure"
+    },
+    {
+     "local": "report",
+     "imported": "report"
+    }
+   ]
+  },
+  {
+   "id": "test/code-style.test.mjs#fn:normal@10",
+   "file": "test/code-style.test.mjs",
+   "kind": "fn",
+   "name": "normal",
+   "start": 10,
+   "end": 10,
+   "parent": null,
+   "describe": true,
+   "sig": "normal(total)",
+   "bodyAt": "10:26",
+   "decl": "const",
+   "docStart": 9,
+   "doc": "* 每 9 行代码留一个空行，排版正常的文件。",
+   "calledBy": [
+    "test/code-style.test.mjs#stmt:test('检查器：400 行通过，401 行不通过')@21",
+    "test/code-style.test.mjs#stmt:test('检查器：旧文件只许减、不许增')@26",
+    "test/code-style.test.mjs#stmt:test('检查器：拦住删空行')@31",
+    "test/code-style.test.mjs#stmt:test('检查器：正常删代码时，跟着少的空行不算')@41",
+    "test/code-style.test.mjs#stmt:test('检查器：拦住并行和超长行')@47",
+    "test/code-style.test.mjs#stmt:test('检查器：旧文件原有的违规行不报，只指出新增的')@58"
+   ],
+   "hash": "7f158d60c5f7"
+  },
+  {
+   "id": "test/code-style.test.mjs#cb:Array.from({ length: total }) callback@10",
+   "file": "test/code-style.test.mjs",
+   "kind": "cb",
+   "name": "Array.from({ length: total }) callback",
+   "start": 10,
+   "end": 10,
+   "parent": "test/code-style.test.mjs#fn:normal@10",
+   "describe": false,
+   "sig": "Array.from({ length: total }) callback(_, i)",
+   "bodyAt": "10:67",
+   "via": "test/code-style.test.mjs#fn:normal@10",
+   "docStart": 9,
+   "doc": "* 每 9 行代码留一个空行，排版正常的文件。"
+  },
+  {
+   "id": "test/code-style.test.mjs#fn:js@11",
+   "file": "test/code-style.test.mjs",
+   "kind": "fn",
+   "name": "js",
+   "start": 11,
+   "end": 11,
+   "parent": null,
+   "describe": true,
+   "sig": "js(lines)",
+   "bodyAt": "11:22",
+   "decl": "const",
+   "calls": [
+    "tools/code-style.mjs#fn:measure@57"
+   ],
+   "calledBy": [
+    "test/code-style.test.mjs#stmt:test('检查器：400 行通过，401 行不通过')@21",
+    "test/code-style.test.mjs#stmt:test('检查器：旧文件只许减、不许增')@26",
+    "test/code-style.test.mjs#stmt:test('检查器：拦住删空行')@31",
+    "test/code-style.test.mjs#stmt:test('检查器：正常删代码时，跟着少的空行不算')@41",
+    "test/code-style.test.mjs#stmt:test('检查器：拦住并行和超长行')@47",
+    "test/code-style.test.mjs#stmt:test('检查器：旧文件原有的违规行不报，只指出新增的')@58"
+   ],
+   "hash": "42ed3fc29a6c"
+  },
+  {
+   "id": "test/code-style.test.mjs#stmt:test('单文件不超过 400 行，没有压缩排版')@13",
+   "file": "test/code-style.test.mjs",
+   "kind": "stmt",
+   "name": "test('单文件不超过 400 行，没有压缩排版')",
+   "start": 13,
+   "end": 19,
+   "parent": null,
+   "describe": true,
+   "stmtType": "ExpressionStatement",
+   "calls": [
+    "tools/code-style.mjs#fn:report@179"
+   ],
+   "hash": "cd4352b4dd41"
+  },
+  {
+   "id": "test/code-style.test.mjs#cb:test('单文件不超过 400 行，没有压缩排版') callback@13",
+   "file": "test/code-style.test.mjs",
+   "kind": "cb",
+   "name": "test('单文件不超过 400 行，没有压缩排版') callback",
+   "start": 13,
+   "end": 19,
+   "parent": "test/code-style.test.mjs#stmt:test('单文件不超过 400 行，没有压缩排版')@13",
+   "describe": false,
+   "sig": "test('单文件不超过 400 行，没有压缩排版') callback()",
+   "bodyAt": "13:34",
+   "via": "test/code-style.test.mjs#stmt:test('单文件不超过 400 行，没有压缩排版')@13"
+  },
+  {
+   "id": "test/code-style.test.mjs#stmt:test('检查器：400 行通过，401 行不通过')@21",
+   "file": "test/code-style.test.mjs",
+   "kind": "stmt",
+   "name": "test('检查器：400 行通过，401 行不通过')",
+   "start": 21,
+   "end": 24,
+   "parent": null,
+   "describe": true,
+   "stmtType": "ExpressionStatement",
+   "calls": [
+    "tools/code-style.mjs#fn:checkFile@74",
+    "test/code-style.test.mjs#fn:js@11",
+    "test/code-style.test.mjs#fn:normal@10"
+   ],
+   "hash": "ca217333125a"
+  },
+  {
+   "id": "test/code-style.test.mjs#cb:test('检查器：400 行通过，401 行不通过') callback@21",
+   "file": "test/code-style.test.mjs",
+   "kind": "cb",
+   "name": "test('检查器：400 行通过，401 行不通过') callback",
+   "start": 21,
+   "end": 24,
+   "parent": "test/code-style.test.mjs#stmt:test('检查器：400 行通过，401 行不通过')@21",
+   "describe": false,
+   "sig": "test('检查器：400 行通过，401 行不通过') callback()",
+   "bodyAt": "21:35",
+   "via": "test/code-style.test.mjs#stmt:test('检查器：400 行通过，401 行不通过')@21"
+  },
+  {
+   "id": "test/code-style.test.mjs#stmt:test('检查器：旧文件只许减、不许增')@26",
+   "file": "test/code-style.test.mjs",
+   "kind": "stmt",
+   "name": "test('检查器：旧文件只许减、不许增')",
+   "start": 26,
+   "end": 29,
+   "parent": null,
+   "describe": true,
+   "stmtType": "ExpressionStatement",
+   "calls": [
+    "tools/code-style.mjs#fn:checkFile@74",
+    "test/code-style.test.mjs#fn:js@11",
+    "test/code-style.test.mjs#fn:normal@10"
+   ],
+   "hash": "9543ed866fd5"
+  },
+  {
+   "id": "test/code-style.test.mjs#cb:test('检查器：旧文件只许减、不许增') callback@26",
+   "file": "test/code-style.test.mjs",
+   "kind": "cb",
+   "name": "test('检查器：旧文件只许减、不许增') callback",
+   "start": 26,
+   "end": 29,
+   "parent": "test/code-style.test.mjs#stmt:test('检查器：旧文件只许减、不许增')@26",
+   "describe": false,
+   "sig": "test('检查器：旧文件只许减、不许增') callback()",
+   "bodyAt": "26:29",
+   "via": "test/code-style.test.mjs#stmt:test('检查器：旧文件只许减、不许增')@26"
+  },
+  {
+   "id": "test/code-style.test.mjs#stmt:test('检查器：拦住删空行')@31",
+   "file": "test/code-style.test.mjs",
+   "kind": "stmt",
+   "name": "test('检查器：拦住删空行')",
+   "start": 31,
+   "end": 39,
+   "parent": null,
+   "describe": true,
+   "stmtType": "ExpressionStatement",
+   "calls": [
+    "test/code-style.test.mjs#fn:js@11",
+    "test/code-style.test.mjs#fn:normal@10",
+    "tools/code-style.mjs#fn:checkFile@74"
+   ],
+   "hash": "e37c896eb768"
+  },
+  {
+   "id": "test/code-style.test.mjs#cb:test('检查器：拦住删空行') callback@31",
+   "file": "test/code-style.test.mjs",
+   "kind": "cb",
+   "name": "test('检查器：拦住删空行') callback",
+   "start": 31,
+   "end": 39,
+   "parent": "test/code-style.test.mjs#stmt:test('检查器：拦住删空行')@31",
+   "describe": false,
+   "sig": "test('检查器：拦住删空行') callback()",
+   "bodyAt": "31:24",
+   "via": "test/code-style.test.mjs#stmt:test('检查器：拦住删空行')@31"
+  },
+  {
+   "id": "test/code-style.test.mjs#stmt:test('检查器：正常删代码时，跟着少的空行不算')@41",
+   "file": "test/code-style.test.mjs",
+   "kind": "stmt",
+   "name": "test('检查器：正常删代码时，跟着少的空行不算')",
+   "start": 41,
+   "end": 45,
+   "parent": null,
+   "describe": true,
+   "stmtType": "ExpressionStatement",
+   "calls": [
+    "test/code-style.test.mjs#fn:normal@10",
+    "tools/code-style.mjs#fn:checkFile@74",
+    "test/code-style.test.mjs#fn:js@11"
+   ],
+   "hash": "f45d1a690a9b"
+  },
+  {
+   "id": "test/code-style.test.mjs#cb:test('检查器：正常删代码时，跟着少的空行不算') callback@41",
+   "file": "test/code-style.test.mjs",
+   "kind": "cb",
+   "name": "test('检查器：正常删代码时，跟着少的空行不算') callback",
+   "start": 41,
+   "end": 45,
+   "parent": "test/code-style.test.mjs#stmt:test('检查器：正常删代码时，跟着少的空行不算')@41",
+   "describe": false,
+   "sig": "test('检查器：正常删代码时，跟着少的空行不算') callback()",
+   "bodyAt": "41:34",
+   "via": "test/code-style.test.mjs#stmt:test('检查器：正常删代码时，跟着少的空行不算')@41"
+  },
+  {
+   "id": "test/code-style.test.mjs#stmt:test('检查器：拦住并行和超长行')@47",
+   "file": "test/code-style.test.mjs",
+   "kind": "stmt",
+   "name": "test('检查器：拦住并行和超长行')",
+   "start": 47,
+   "end": 56,
+   "parent": null,
+   "describe": true,
+   "stmtType": "ExpressionStatement",
+   "calls": [
+    "test/code-style.test.mjs#fn:normal@10",
+    "tools/code-style.mjs#fn:checkFile@74",
+    "test/code-style.test.mjs#fn:js@11"
+   ],
+   "hash": "32b90821becd"
+  },
+  {
+   "id": "test/code-style.test.mjs#cb:test('检查器：拦住并行和超长行') callback@47",
+   "file": "test/code-style.test.mjs",
+   "kind": "cb",
+   "name": "test('检查器：拦住并行和超长行') callback",
+   "start": 47,
+   "end": 56,
+   "parent": "test/code-style.test.mjs#stmt:test('检查器：拦住并行和超长行')@47",
+   "describe": false,
+   "sig": "test('检查器：拦住并行和超长行') callback()",
+   "bodyAt": "47:27",
+   "via": "test/code-style.test.mjs#stmt:test('检查器：拦住并行和超长行')@47"
+  },
+  {
+   "id": "test/code-style.test.mjs#stmt:test('检查器：旧文件原有的违规行不报，只指出新增的')@58",
+   "file": "test/code-style.test.mjs",
+   "kind": "stmt",
+   "name": "test('检查器：旧文件原有的违规行不报，只指出新增的')",
+   "start": 58,
+   "end": 66,
+   "parent": null,
+   "describe": true,
+   "stmtType": "ExpressionStatement",
+   "calls": [
+    "test/code-style.test.mjs#fn:normal@10",
+    "test/code-style.test.mjs#fn:js@11",
+    "tools/code-style.mjs#fn:checkFile@74"
+   ],
+   "hash": "3249b98f1e70"
+  },
+  {
+   "id": "test/code-style.test.mjs#cb:test('检查器：旧文件原有的违规行不报，只指出新增的') callback@58",
+   "file": "test/code-style.test.mjs",
+   "kind": "cb",
+   "name": "test('检查器：旧文件原有的违规行不报，只指出新增的') callback",
+   "start": 58,
+   "end": 66,
+   "parent": "test/code-style.test.mjs#stmt:test('检查器：旧文件原有的违规行不报，只指出新增的')@58",
+   "describe": false,
+   "sig": "test('检查器：旧文件原有的违规行不报，只指出新增的') callback()",
+   "bodyAt": "58:37",
+   "via": "test/code-style.test.mjs#stmt:test('检查器：旧文件原有的违规行不报，只指出新增的')@58"
+  },
+  {
+   "id": "test/code-style.test.mjs#stmt:test('检查器：旧账只能收紧，不能放宽')@68",
+   "file": "test/code-style.test.mjs",
+   "kind": "stmt",
+   "name": "test('检查器：旧账只能收紧，不能放宽')",
+   "start": 68,
+   "end": 72,
+   "parent": null,
+   "describe": true,
+   "stmtType": "ExpressionStatement",
+   "calls": [
+    "tools/code-style.mjs#fn:loosened@114"
+   ],
+   "hash": "a0c21f500413"
+  },
+  {
+   "id": "test/code-style.test.mjs#cb:test('检查器：旧账只能收紧，不能放宽') callback@68",
+   "file": "test/code-style.test.mjs",
+   "kind": "cb",
+   "name": "test('检查器：旧账只能收紧，不能放宽') callback",
+   "start": 68,
+   "end": 72,
+   "parent": "test/code-style.test.mjs#stmt:test('检查器：旧账只能收紧，不能放宽')@68",
+   "describe": false,
+   "sig": "test('检查器：旧账只能收紧，不能放宽') callback()",
+   "bodyAt": "68:30",
+   "via": "test/code-style.test.mjs#stmt:test('检查器：旧账只能收紧，不能放宽')@68"
+  },
+  {
    "id": "test/dev.test.mjs#import:node:assert/strict@4",
    "file": "test/dev.test.mjs",
    "kind": "import",
@@ -238710,6 +239323,938 @@
    "bodyAt": "77:36"
   },
   {
+   "id": "tools/code-style-baseline.json#file:(整个文件)@1",
+   "file": "tools/code-style-baseline.json",
+   "kind": "file",
+   "name": "(整个文件)",
+   "start": 1,
+   "end": 96,
+   "parent": null,
+   "describe": false
+  },
+  {
+   "id": "tools/code-style-baseline.json#path:$@1",
+   "file": "tools/code-style-baseline.json",
+   "kind": "path",
+   "name": "$",
+   "start": 1,
+   "end": 96,
+   "parent": null,
+   "describe": true,
+   "noLines": true,
+   "depth": 0,
+   "schema": {
+    "path": "$",
+    "count": 1,
+    "types": {
+     "object": 1
+    },
+    "minKeys": 94,
+    "maxKeys": 94,
+    "map": true,
+    "keySamples": [
+     "android/assets/offline.html",
+     "android/build.mjs",
+     "app/admin.js"
+    ]
+   }
+  },
+  {
+   "id": "tools/code-style-baseline.json#path:$.*@1",
+   "file": "tools/code-style-baseline.json",
+   "kind": "path",
+   "name": "$.*",
+   "start": 1,
+   "end": 96,
+   "parent": null,
+   "describe": true,
+   "noLines": true,
+   "depth": 1,
+   "schema": {
+    "path": "$.*",
+    "count": 94,
+    "types": {
+     "object": 94
+    },
+    "minKeys": 1,
+    "maxKeys": 4
+   }
+  },
+  {
+   "id": "tools/code-style-baseline.json#path:$.*.long@1",
+   "file": "tools/code-style-baseline.json",
+   "kind": "path",
+   "name": "$.*.long",
+   "start": 1,
+   "end": 96,
+   "parent": null,
+   "describe": true,
+   "noLines": true,
+   "depth": 2,
+   "schema": {
+    "path": "$.*.long",
+    "count": 79,
+    "types": {
+     "number": 79
+    },
+    "min": 1,
+    "max": 58,
+    "examples": [
+     "2",
+     "3",
+     "1"
+    ],
+    "distinct": 19
+   }
+  },
+  {
+   "id": "tools/code-style-baseline.json#path:$.*.lines@1",
+   "file": "tools/code-style-baseline.json",
+   "kind": "path",
+   "name": "$.*.lines",
+   "start": 1,
+   "end": 96,
+   "parent": null,
+   "describe": true,
+   "noLines": true,
+   "depth": 2,
+   "schema": {
+    "path": "$.*.lines",
+    "count": 26,
+    "types": {
+     "number": 26
+    },
+    "min": 403,
+    "max": 2326,
+    "examples": [
+     "414",
+     "409",
+     "818"
+    ],
+    "distinct": 24
+   }
+  },
+  {
+   "id": "tools/code-style-baseline.json#path:$.*.blankPct@1",
+   "file": "tools/code-style-baseline.json",
+   "kind": "path",
+   "name": "$.*.blankPct",
+   "start": 1,
+   "end": 96,
+   "parent": null,
+   "describe": true,
+   "noLines": true,
+   "depth": 2,
+   "schema": {
+    "path": "$.*.blankPct",
+    "count": 21,
+    "types": {
+     "number": 21
+    },
+    "min": 0,
+    "max": 3.9,
+    "enum": [
+     {
+      "v": "0",
+      "n": 13
+     },
+     {
+      "v": "3.7",
+      "n": 1
+     },
+     {
+      "v": "2.7",
+      "n": 2
+     },
+     {
+      "v": "1.1",
+      "n": 2
+     },
+     {
+      "v": "1.9",
+      "n": 1
+     },
+     {
+      "v": "1.4",
+      "n": 1
+     },
+     {
+      "v": "3.9",
+      "n": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "tools/code-style-baseline.json#path:$.*.crowded@1",
+   "file": "tools/code-style-baseline.json",
+   "kind": "path",
+   "name": "$.*.crowded",
+   "start": 1,
+   "end": 96,
+   "parent": null,
+   "describe": true,
+   "noLines": true,
+   "depth": 2,
+   "schema": {
+    "path": "$.*.crowded",
+    "count": 39,
+    "types": {
+     "number": 39
+    },
+    "min": 1,
+    "max": 74,
+    "examples": [
+     "3",
+     "12",
+     "1"
+    ],
+    "distinct": 25
+   }
+  },
+  {
+   "id": "tools/code-style.mjs#import:node:child_process@9",
+   "file": "tools/code-style.mjs",
+   "kind": "import",
+   "name": "node:child_process",
+   "start": 9,
+   "end": 9,
+   "parent": null,
+   "describe": false,
+   "specifiers": [
+    {
+     "local": "execFileSync",
+     "imported": "execFileSync"
+    }
+   ],
+   "docStart": 1,
+   "doc": "/usr/bin/env node * * 代码行数规范：单文件不超过 400 行，也不许靠压缩排版（删空行、并行、超长行）凑行数。 * 由 test/code-style.test.mjs 调用。 * * 规范建立之前就超标的文件记在 tools/code-style-baseline.json，只许变好，不许变差。 * 拆分完旧文件后运行 node tools/code-style.mjs --tighten 收紧记录；它只会收紧，不会放宽。"
+  },
+  {
+   "id": "tools/code-style.mjs#import:node:fs@10",
+   "file": "tools/code-style.mjs",
+   "kind": "import",
+   "name": "node:fs",
+   "start": 10,
+   "end": 10,
+   "parent": null,
+   "describe": false,
+   "specifiers": [
+    {
+     "local": "fs",
+     "imported": "default"
+    }
+   ]
+  },
+  {
+   "id": "tools/code-style.mjs#import:node:path@11",
+   "file": "tools/code-style.mjs",
+   "kind": "import",
+   "name": "node:path",
+   "start": 11,
+   "end": 11,
+   "parent": null,
+   "describe": false,
+   "specifiers": [
+    {
+     "local": "path",
+     "imported": "default"
+    }
+   ]
+  },
+  {
+   "id": "tools/code-style.mjs#import:node:url@12",
+   "file": "tools/code-style.mjs",
+   "kind": "import",
+   "name": "node:url",
+   "start": 12,
+   "end": 12,
+   "parent": null,
+   "describe": false,
+   "specifiers": [
+    {
+     "local": "fileURLToPath",
+     "imported": "fileURLToPath"
+    }
+   ]
+  },
+  {
+   "id": "tools/code-style.mjs#const:MAX_LINES@14",
+   "file": "tools/code-style.mjs",
+   "kind": "const",
+   "name": "MAX_LINES",
+   "start": 14,
+   "end": 14,
+   "parent": null,
+   "describe": true,
+   "exported": true,
+   "initType": "literal",
+   "value": "400",
+   "hash": "c20b4cd6b101"
+  },
+  {
+   "id": "tools/code-style.mjs#const:MAX_WIDTH@15",
+   "file": "tools/code-style.mjs",
+   "kind": "const",
+   "name": "MAX_WIDTH",
+   "start": 15,
+   "end": 15,
+   "parent": null,
+   "describe": true,
+   "initType": "literal",
+   "value": "160",
+   "hash": "d493e6410342"
+  },
+  {
+   "id": "tools/code-style.mjs#const:LAYOUT_FROM@17",
+   "file": "tools/code-style.mjs",
+   "kind": "const",
+   "name": "LAYOUT_FROM",
+   "start": 17,
+   "end": 17,
+   "parent": null,
+   "describe": true,
+   "initType": "literal",
+   "value": "300",
+   "docStart": 16,
+   "doc": "* 超过这个行数才查排版：小文件没有压缩的动机。",
+   "hash": "f93461195985"
+  },
+  {
+   "id": "tools/code-style.mjs#const:NEAR_LIMIT@19",
+   "file": "tools/code-style.mjs",
+   "kind": "const",
+   "name": "NEAR_LIMIT",
+   "start": 19,
+   "end": 19,
+   "parent": null,
+   "describe": true,
+   "initType": "literal",
+   "value": "360",
+   "docStart": 18,
+   "doc": "* 接近上限的文件，不许净删空行。",
+   "hash": "c96616b954a2"
+  },
+  {
+   "id": "tools/code-style.mjs#const:MIN_BLANK_PCT@21",
+   "file": "tools/code-style.mjs",
+   "kind": "const",
+   "name": "MIN_BLANK_PCT",
+   "start": 21,
+   "end": 21,
+   "parent": null,
+   "describe": true,
+   "initType": "object",
+   "keys": [
+    "css",
+    "other"
+   ],
+   "docStart": 20,
+   "doc": "* 空行占比的下限（%）；HTML 不查。",
+   "hash": "80cdb90bb66b"
+  },
+  {
+   "id": "tools/code-style.mjs#const:BASELINE@23",
+   "file": "tools/code-style.mjs",
+   "kind": "const",
+   "name": "BASELINE",
+   "start": 23,
+   "end": 23,
+   "parent": null,
+   "describe": true,
+   "initType": "literal",
+   "value": "'tools/code-style-baseline.json'",
+   "hash": "d7a9d024b8f2"
+  },
+  {
+   "id": "tools/code-style.mjs#const:CODE@24",
+   "file": "tools/code-style.mjs",
+   "kind": "const",
+   "name": "CODE",
+   "start": 24,
+   "end": 24,
+   "parent": null,
+   "describe": true,
+   "initType": "literal",
+   "value": "/\\.(js|mjs|cjs|css|html|py|java|sh)$/",
+   "hash": "8a1042120bb2"
+  },
+  {
+   "id": "tools/code-style.mjs#const:GENERATED@26",
+   "file": "tools/code-style.mjs",
+   "kind": "const",
+   "name": "GENERATED",
+   "start": 26,
+   "end": 26,
+   "parent": null,
+   "describe": true,
+   "initType": "literal",
+   "value": "/\\/farm\\/(js\\/(engine-[\\w-]+|data)\\.js|css\\/light\\.css)$/",
+   "docStart": 25,
+   "doc": "* tools/sync-farm.mjs 生成的文件，源头另有检查。",
+   "hash": "4ae1a930dc00"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:splitLines@28",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "splitLines",
+   "start": 28,
+   "end": 28,
+   "parent": null,
+   "describe": true,
+   "sig": "splitLines(text)",
+   "bodyAt": "28:29",
+   "decl": "const",
+   "calledBy": [
+    "tools/code-style.mjs#fn:measure@57"
+   ],
+   "hash": "03b85b8c29de"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:blankPct@29",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "blankPct",
+   "start": 29,
+   "end": 29,
+   "parent": null,
+   "describe": true,
+   "sig": "blankPct(m)",
+   "bodyAt": "29:24",
+   "decl": "const",
+   "calledBy": [
+    "tools/code-style.mjs#fn:checkFile@74",
+    "tools/code-style.mjs#fn:debtOf@123"
+   ],
+   "hash": "fcd86d58d46e"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:stripLine@32",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "stripLine",
+   "start": 32,
+   "end": 35,
+   "parent": null,
+   "describe": true,
+   "sig": "stripLine(line)",
+   "bodyAt": "32:28",
+   "decl": "const",
+   "docStart": 31,
+   "doc": "* 去掉同一行里的字符串和注释，免得把里面的分号算成语句。",
+   "calledBy": [
+    "tools/code-style.mjs#fn:isCrowded@38"
+   ],
+   "hash": "9f885b2b601e"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:isCrowded@38",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "isCrowded",
+   "start": 38,
+   "end": 55,
+   "parent": null,
+   "describe": true,
+   "sig": "isCrowded(line, ext)",
+   "bodyAt": "38:30",
+   "docStart": 37,
+   "doc": "* 一行里挤了多条语句：不在花括号里的有 2 条以上，或者总共有 4 条以上。",
+   "calls": [
+    "tools/code-style.mjs#fn:stripLine@32"
+   ],
+   "calledBy": [
+    "tools/code-style.mjs#fn:measure@57"
+   ],
+   "hash": "f7a8fb2b1c27"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:measure@57",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "measure",
+   "start": 57,
+   "end": 69,
+   "parent": null,
+   "describe": true,
+   "sig": "measure(file, text)",
+   "exported": true,
+   "bodyAt": "57:36",
+   "calls": [
+    "tools/code-style.mjs#fn:splitLines@28",
+    "tools/code-style.mjs#fn:pick@60",
+    "tools/code-style.mjs#fn:isCrowded@38"
+   ],
+   "calledBy": [
+    "test/code-style.test.mjs#fn:js@11",
+    "tools/code-style.mjs#fn:scan@159"
+   ],
+   "hash": "ecfdc5939c93"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:pick@60",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "pick",
+   "start": 60,
+   "end": 60,
+   "parent": "tools/code-style.mjs#fn:measure@57",
+   "describe": true,
+   "sig": "pick(test)",
+   "bodyAt": "60:25",
+   "decl": "const",
+   "calledBy": [
+    "tools/code-style.mjs#fn:measure@57"
+   ],
+   "hash": "e5868ff0552b"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:lines.flatMap(fn) callback@60",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "lines.flatMap(fn) callback",
+   "start": 60,
+   "end": 60,
+   "parent": "tools/code-style.mjs#fn:pick@60",
+   "describe": false,
+   "sig": "lines.flatMap(fn) callback(line, index)",
+   "bodyAt": "60:57",
+   "via": "tools/code-style.mjs#fn:pick@60"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:pick(fn) callback@65",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "pick(fn) callback",
+   "start": 65,
+   "end": 65,
+   "parent": "tools/code-style.mjs#fn:measure@57",
+   "describe": false,
+   "sig": "pick(fn) callback(line)",
+   "bodyAt": "65:26"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:pick(fn) callback@66",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "pick(fn) callback",
+   "start": 66,
+   "end": 66,
+   "parent": "tools/code-style.mjs#fn:measure@57",
+   "describe": false,
+   "sig": "pick(fn) callback(line)",
+   "bodyAt": "66:25"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:pick(fn) callback@67",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "pick(fn) callback",
+   "start": 67,
+   "end": 67,
+   "parent": "tools/code-style.mjs#fn:measure@57",
+   "describe": false,
+   "sig": "pick(fn) callback(line)",
+   "bodyAt": "67:28"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:at@71",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "at",
+   "start": 71,
+   "end": 71,
+   "parent": null,
+   "describe": true,
+   "sig": "at(numbers)",
+   "bodyAt": "71:24",
+   "decl": "const",
+   "calledBy": [
+    "tools/code-style.mjs#fn:where@85"
+   ],
+   "hash": "07ba44b83a0a"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:checkFile@74",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "checkFile",
+   "start": 74,
+   "end": 111,
+   "parent": null,
+   "describe": true,
+   "sig": "checkFile(now, allowed = {}, before = null)",
+   "exported": true,
+   "bodyAt": "74:60",
+   "docStart": 73,
+   "doc": "* 检查一个文件，返回问题说明。allowed 是旧账，before 是上次提交时的 measure 结果。",
+   "calls": [
+    "tools/code-style.mjs#fn:count@89",
+    "tools/code-style.mjs#fn:where@85",
+    "tools/code-style.mjs#fn:blankPct@29"
+   ],
+   "calledBy": [
+    "test/code-style.test.mjs#stmt:test('检查器：400 行通过，401 行不通过')@21",
+    "test/code-style.test.mjs#stmt:test('检查器：旧文件只许减、不许增')@26",
+    "test/code-style.test.mjs#stmt:test('检查器：拦住删空行')@31",
+    "test/code-style.test.mjs#stmt:test('检查器：正常删代码时，跟着少的空行不算')@41",
+    "test/code-style.test.mjs#stmt:test('检查器：拦住并行和超长行')@47",
+    "test/code-style.test.mjs#stmt:test('检查器：旧文件原有的违规行不报，只指出新增的')@58",
+    "tools/code-style.mjs#fn:report@179"
+   ],
+   "hash": "af6fded53df3"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:where@85",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "where",
+   "start": 85,
+   "end": 88,
+   "parent": "tools/code-style.mjs#fn:checkFile@74",
+   "describe": true,
+   "sig": "where(list)",
+   "bodyAt": "85:26",
+   "decl": "const",
+   "calls": [
+    "tools/code-style.mjs#fn:at@71"
+   ],
+   "calledBy": [
+    "tools/code-style.mjs#fn:checkFile@74"
+   ],
+   "hash": "bdabd12143cb"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:list.filter(fn) callback@86",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "list.filter(fn) callback",
+   "start": 86,
+   "end": 86,
+   "parent": "tools/code-style.mjs#fn:where@85",
+   "describe": false,
+   "sig": "list.filter(fn) callback(number)",
+   "bodyAt": "86:42"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:count@89",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "count",
+   "start": 89,
+   "end": 89,
+   "parent": "tools/code-style.mjs#fn:checkFile@74",
+   "describe": true,
+   "sig": "count(list, max)",
+   "bodyAt": "89:31",
+   "decl": "const",
+   "calledBy": [
+    "tools/code-style.mjs#fn:checkFile@74"
+   ],
+   "hash": "9a3c8875d130"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:loosened@114",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "loosened",
+   "start": 114,
+   "end": 121,
+   "parent": null,
+   "describe": true,
+   "sig": "loosened(now, before)",
+   "exported": true,
+   "bodyAt": "114:38",
+   "docStart": 113,
+   "doc": "* 旧账比上次提交放宽了哪些；第一次建立时没有可比的。",
+   "calledBy": [
+    "test/code-style.test.mjs#stmt:test('检查器：旧账只能收紧，不能放宽')@68",
+    "tools/code-style.mjs#fn:report@179"
+   ],
+   "hash": "3e1b42e077e6"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:Object.entries(now).flatMap(fn) callback@116",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "Object.entries(now).flatMap(fn) callback",
+   "start": 116,
+   "end": 120,
+   "parent": "tools/code-style.mjs#fn:loosened@114",
+   "describe": true,
+   "sig": "Object.entries(now).flatMap(fn) callback([file, entry])",
+   "bodyAt": "116:56",
+   "hash": "a54fdcda4988"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:Object.entries(entry).flatMap(fn) callback@116",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "Object.entries(entry).flatMap(fn) callback",
+   "start": 116,
+   "end": 120,
+   "parent": "tools/code-style.mjs#cb:Object.entries(now).flatMap(fn) callback@116",
+   "describe": false,
+   "sig": "Object.entries(entry).flatMap(fn) callback([key, value])",
+   "bodyAt": "116:104",
+   "via": "tools/code-style.mjs#cb:Object.entries(now).flatMap(fn) callback@116"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:debtOf@123",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "debtOf",
+   "start": 123,
+   "end": 130,
+   "parent": null,
+   "describe": true,
+   "sig": "debtOf(m)",
+   "bodyAt": "123:19",
+   "calls": [
+    "tools/code-style.mjs#fn:blankPct@29"
+   ],
+   "calledBy": [
+    "tools/code-style.mjs#fn:tighten@198"
+   ],
+   "hash": "f40c5aeecf32"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:git@132",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "git",
+   "start": 132,
+   "end": 140,
+   "parent": null,
+   "describe": true,
+   "sig": "git(root, args, input)",
+   "bodyAt": "132:32",
+   "calledBy": [
+    "tools/code-style.mjs#fn:readHead@143",
+    "tools/code-style.mjs#fn:scan@159"
+   ],
+   "hash": "3c934f90c4a9"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:readHead@143",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "readHead",
+   "start": 143,
+   "end": 157,
+   "parent": null,
+   "describe": true,
+   "sig": "readHead(root, files)",
+   "bodyAt": "143:31",
+   "docStart": 142,
+   "doc": "* 一次取回多个文件上次提交时的内容；没有的不在结果里。",
+   "calls": [
+    "tools/code-style.mjs#fn:git@132"
+   ],
+   "calledBy": [
+    "tools/code-style.mjs#fn:scan@159"
+   ],
+   "hash": "1db6c950fd74"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:files.map(fn) callback@145",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "files.map(fn) callback",
+   "start": 145,
+   "end": 145,
+   "parent": "tools/code-style.mjs#fn:readHead@143",
+   "describe": false,
+   "sig": "files.map(fn) callback(file)",
+   "bodyAt": "145:84"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:scan@159",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "scan",
+   "start": 159,
+   "end": 176,
+   "parent": null,
+   "describe": true,
+   "sig": "scan(root)",
+   "exported": true,
+   "bodyAt": "159:27",
+   "calls": [
+    "tools/code-style.mjs#fn:git@132",
+    "tools/code-style.mjs#fn:readHead@143",
+    "tools/code-style.mjs#fn:measure@57"
+   ],
+   "calledBy": [
+    "tools/code-style.mjs#fn:report@179",
+    "tools/code-style.mjs#fn:tighten@198"
+   ],
+   "hash": "4c4a2e090a61"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:[...new Set(listed.toString('utf8').split('\\0'))] .filter(fn) callback@163",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "[...new Set(listed.toString('utf8').split('\\0'))] .filter(fn) callback",
+   "start": 163,
+   "end": 163,
+   "parent": "tools/code-style.mjs#fn:scan@159",
+   "describe": false,
+   "sig": "[...new Set(listed.toString('utf8').split('\\0'))] .filter(f…(file)",
+   "bodyAt": "163:22"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:files.filter(fn) callback@165",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "files.filter(fn) callback",
+   "start": 165,
+   "end": 165,
+   "parent": "tools/code-style.mjs#fn:scan@159",
+   "describe": false,
+   "sig": "files.filter(fn) callback(file)",
+   "bodyAt": "165:57"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:files.map(fn) callback@170",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "files.map(fn) callback",
+   "start": 170,
+   "end": 174,
+   "parent": "tools/code-style.mjs#fn:scan@159",
+   "describe": true,
+   "sig": "files.map(fn) callback(file)",
+   "bodyAt": "170:32",
+   "hash": "57d2f60ba5ca"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:report@179",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "report",
+   "start": 179,
+   "end": 195,
+   "parent": null,
+   "describe": true,
+   "sig": "report(root)",
+   "exported": true,
+   "bodyAt": "179:29",
+   "docStart": 178,
+   "doc": "* 检查整个仓库，返回可以直接照着改的说明；没有问题时返回空字符串。",
+   "calls": [
+    "tools/code-style.mjs#fn:scan@159",
+    "tools/code-style.mjs#fn:checkFile@74",
+    "tools/code-style.mjs#fn:loosened@114"
+   ],
+   "calledBy": [
+    "test/code-style.test.mjs#stmt:test('单文件不超过 400 行，没有压缩排版')@13",
+    "tools/code-style.mjs#stmt:if (process.argv[1] && path.resolve(process.argv[1]) …)@216"
+   ],
+   "hash": "178e5dc727b2"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:files.flatMap(fn) callback@181",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "files.flatMap(fn) callback",
+   "start": 181,
+   "end": 187,
+   "parent": "tools/code-style.mjs#fn:report@179",
+   "describe": true,
+   "sig": "files.flatMap(fn) callback({ file, now, before })",
+   "bodyAt": "181:58",
+   "hash": "aae9f20c2e41"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:problems.map(fn) callback@186",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "problems.map(fn) callback",
+   "start": 186,
+   "end": 186,
+   "parent": "tools/code-style.mjs#cb:files.flatMap(fn) callback@181",
+   "describe": false,
+   "sig": "problems.map(fn) callback(text)",
+   "bodyAt": "186:65"
+  },
+  {
+   "id": "tools/code-style.mjs#fn:tighten@198",
+   "file": "tools/code-style.mjs",
+   "kind": "fn",
+   "name": "tighten",
+   "start": 198,
+   "end": 214,
+   "parent": null,
+   "describe": true,
+   "sig": "tighten(root)",
+   "bodyAt": "198:23",
+   "docStart": 197,
+   "doc": "* 收紧旧账。记录文件还不存在时，把现状全部记下来。",
+   "calls": [
+    "tools/code-style.mjs#fn:scan@159",
+    "tools/code-style.mjs#fn:debtOf@123"
+   ],
+   "calledBy": [
+    "tools/code-style.mjs#stmt:if (process.argv[1] && path.resolve(process.argv[1]) …)@216"
+   ],
+   "hash": "c382497c1300"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:Object.entries(debt).filter(fn) callback@205",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "Object.entries(debt).filter(fn) callback",
+   "start": 205,
+   "end": 205,
+   "parent": "tools/code-style.mjs#fn:tighten@198",
+   "describe": false,
+   "sig": "Object.entries(debt).filter(fn) callback([key])",
+   "bodyAt": "205:59"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:Object.entries(debt).filter(([key]) => first || old?.[key] …(fn) callback@205",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "Object.entries(debt).filter(([key]) => first || old?.[key] …(fn) callback",
+   "start": 205,
+   "end": 208,
+   "parent": "tools/code-style.mjs#fn:tighten@198",
+   "describe": true,
+   "sig": "Object.entries(debt).filter(([key]) => first || old?.[key] …([key, value])",
+   "bodyAt": "205:116",
+   "hash": "a92109105890"
+  },
+  {
+   "id": "tools/code-style.mjs#cb:Object.keys(next).sort().map(fn) callback@211",
+   "file": "tools/code-style.mjs",
+   "kind": "cb",
+   "name": "Object.keys(next).sort().map(fn) callback",
+   "start": 211,
+   "end": 211,
+   "parent": "tools/code-style.mjs#fn:tighten@198",
+   "describe": false,
+   "sig": "Object.keys(next).sort().map(fn) callback(file)",
+   "bodyAt": "211:54"
+  },
+  {
+   "id": "tools/code-style.mjs#stmt:if (process.argv[1] && path.resolve(process.argv[1]) …)@216",
+   "file": "tools/code-style.mjs",
+   "kind": "stmt",
+   "name": "if (process.argv[1] && path.resolve(process.argv[1]) …)",
+   "start": 216,
+   "end": 225,
+   "parent": null,
+   "describe": true,
+   "stmtType": "IfStatement",
+   "calls": [
+    "tools/code-style.mjs#fn:tighten@198",
+    "tools/code-style.mjs#fn:report@179"
+   ],
+   "hash": "9031be0be56c"
+  },
+  {
    "id": "tools/sync-farm.mjs#import:node:fs@11",
    "file": "tools/sync-farm.mjs",
    "kind": "import",
@@ -242838,6 +244383,70 @@
     "external": true
    },
    {
+    "file": "test/code-style.test.mjs",
+    "source": "node:assert/strict",
+    "specifiers": [
+     {
+      "local": "assert",
+      "imported": "default"
+     }
+    ],
+    "line": 4,
+    "unit": "test/code-style.test.mjs#import:node:assert/strict@4",
+    "external": true
+   },
+   {
+    "file": "test/code-style.test.mjs",
+    "source": "node:test",
+    "specifiers": [
+     {
+      "local": "test",
+      "imported": "test"
+     }
+    ],
+    "line": 5,
+    "unit": "test/code-style.test.mjs#import:node:test@5",
+    "external": true
+   },
+   {
+    "file": "test/code-style.test.mjs",
+    "source": "node:url",
+    "specifiers": [
+     {
+      "local": "fileURLToPath",
+      "imported": "fileURLToPath"
+     }
+    ],
+    "line": 6,
+    "unit": "test/code-style.test.mjs#import:node:url@6",
+    "external": true
+   },
+   {
+    "file": "test/code-style.test.mjs",
+    "source": "../tools/code-style.mjs",
+    "specifiers": [
+     {
+      "local": "checkFile",
+      "imported": "checkFile"
+     },
+     {
+      "local": "loosened",
+      "imported": "loosened"
+     },
+     {
+      "local": "measure",
+      "imported": "measure"
+     },
+     {
+      "local": "report",
+      "imported": "report"
+     }
+    ],
+    "line": 7,
+    "unit": "test/code-style.test.mjs#import:../tools/code-style.mjs@7",
+    "target": "tools/code-style.mjs"
+   },
+   {
     "file": "test/dev.test.mjs",
     "source": "node:assert/strict",
     "specifiers": [
@@ -243448,6 +245057,58 @@
     ],
     "line": 11,
     "unit": "test/upgrade.test.mjs#import:better-sqlite3@11",
+    "external": true
+   },
+   {
+    "file": "tools/code-style.mjs",
+    "source": "node:child_process",
+    "specifiers": [
+     {
+      "local": "execFileSync",
+      "imported": "execFileSync"
+     }
+    ],
+    "line": 9,
+    "unit": "tools/code-style.mjs#import:node:child_process@9",
+    "external": true
+   },
+   {
+    "file": "tools/code-style.mjs",
+    "source": "node:fs",
+    "specifiers": [
+     {
+      "local": "fs",
+      "imported": "default"
+     }
+    ],
+    "line": 10,
+    "unit": "tools/code-style.mjs#import:node:fs@10",
+    "external": true
+   },
+   {
+    "file": "tools/code-style.mjs",
+    "source": "node:path",
+    "specifiers": [
+     {
+      "local": "path",
+      "imported": "default"
+     }
+    ],
+    "line": 11,
+    "unit": "tools/code-style.mjs#import:node:path@11",
+    "external": true
+   },
+   {
+    "file": "tools/code-style.mjs",
+    "source": "node:url",
+    "specifiers": [
+     {
+      "local": "fileURLToPath",
+      "imported": "fileURLToPath"
+     }
+    ],
+    "line": 12,
+    "unit": "tools/code-style.mjs#import:node:url@12",
     "external": true
    },
    {
@@ -248155,6 +249816,15 @@
     "unit": "public/_v024/minigames/pass/update.js#fn:loadRelease@50"
    },
    {
+    "file": "test/code-style.test.mjs",
+    "ctor": "Error",
+    "args": [
+     "text"
+    ],
+    "line": 16,
+    "unit": "test/code-style.test.mjs#cb:test('单文件不超过 400 行，没有压缩排版') callback@13"
+   },
+   {
     "file": "test/dev.test.mjs",
     "ctor": "Error",
     "args": [
@@ -248162,6 +249832,15 @@
     ],
     "line": 35,
     "unit": "test/dev.test.mjs#cb:once(child, 'exit').then(fn) callback@35"
+   },
+   {
+    "file": "tools/code-style.mjs",
+    "ctor": "Error",
+    "args": [
+     "代码规范检查要在 git 仓库里运行，并且能用 git 命令。"
+    ],
+    "line": 161,
+    "unit": "tools/code-style.mjs#fn:scan@159"
    },
    {
     "file": "tools/sync-farm.mjs",
@@ -254869,6 +256548,13 @@
     "target": "sql/sqlite-schema.sql"
    },
    {
+    "file": "test/code-style.test.mjs",
+    "ref": "a.js",
+    "line": 11,
+    "unit": "test/code-style.test.mjs#fn:js@11",
+    "unresolved": true
+   },
+   {
     "file": "test/dev.test.mjs",
     "ref": "app/dev.js",
     "line": 24,
@@ -255098,6 +256784,13 @@
     "line": 73,
     "unit": "test/upgrade.test.mjs#cb:test('停服时关接口、停行情、关数据库，然后正常退出') callback@67",
     "unresolved": true
+   },
+   {
+    "file": "tools/code-style.mjs",
+    "ref": "tools/code-style-baseline.json",
+    "line": 23,
+    "unit": "tools/code-style.mjs#const:BASELINE@23",
+    "target": "tools/code-style-baseline.json"
    },
    {
     "file": "tools/sync-farm.mjs",
@@ -292146,6 +293839,12 @@
     "line": 7
    },
    {
+    "from": "test/code-style.test.mjs",
+    "to": "tools/code-style.mjs",
+    "kind": "import",
+    "line": 7
+   },
+   {
     "from": "test/market-engine.test.mjs",
     "to": "app/market-engine.js",
     "kind": "import",
@@ -293052,6 +294751,12 @@
     "line": 69
    },
    {
+    "from": "tools/code-style.mjs",
+    "to": "tools/code-style-baseline.json",
+    "kind": "js:string",
+    "line": 23
+   },
+   {
     "from": "tools/sync-farm.mjs",
     "to": "public/_v024/minigames/pass/index.html",
     "kind": "js:string",
@@ -293125,93 +294830,99 @@
    },
    {
     "from": "README.md",
+    "to": "tools/code-style-baseline.json",
+    "kind": "mention:basename",
+    "line": 68
+   },
+   {
+    "from": "README.md",
+    "to": "tools/code-style.mjs",
+    "kind": "mention:path",
+    "line": 68
+   },
+   {
+    "from": "README.md",
     "to": "deploy/ark-game.nginx.conf",
     "kind": "mention:path",
-    "line": 86
+    "line": 87
    },
    {
     "from": "README.md",
     "to": "deploy/bootstrap.sh",
     "kind": "mention:path",
-    "line": 89
+    "line": 90
    },
    {
     "from": "README.md",
     "to": "deploy/bootstrap.sh",
     "kind": "mention:path",
-    "line": 102
+    "line": 103
    },
    {
     "from": "README.md",
     "to": "deploy/ark-game.service",
     "kind": "mention:basename",
-    "line": 108
+    "line": 109
    },
    {
     "from": "README.md",
     "to": "sql/sqlite-schema.sql",
     "kind": "mention:path",
-    "line": 109
+    "line": 110
    },
    {
     "from": "README.md",
     "to": "data/card-assets.json",
     "kind": "mention:path",
-    "line": 110
+    "line": 111
    },
    {
     "from": "README.md",
     "to": "data/catalog.json",
     "kind": "mention:path",
-    "line": 110
+    "line": 111
    },
    {
     "from": "README.md",
     "to": "data/seed-state.json",
     "kind": "mention:path",
-    "line": 110
+    "line": 111
    },
    {
     "from": "README.md",
     "to": "app/market-engine.js",
     "kind": "mention:path",
-    "line": 141
+    "line": 142
    },
    {
     "from": "README.md",
     "to": "data/farm-catalog.json",
     "kind": "mention:path",
-    "line": 160
+    "line": 161
    },
    {
     "from": "README.md",
     "to": "tools/sync-farm.mjs",
     "kind": "mention:path",
-    "line": 163
+    "line": 164
    },
    {
     "from": "README.md",
     "to": "app/welfare.js",
     "kind": "mention:path",
-    "line": 171
+    "line": 172
    },
    {
     "from": "README.md",
     "to": "android/build.mjs",
     "kind": "mention:path",
-    "line": 180
+    "line": 181
    },
    {
     "from": "README.md",
     "to": "android/build.mjs",
     "kind": "mention:path",
-    "line": 205
-   },
-   {
-    "from": "README.md",
-    "to": "app/admin.js",
-    "kind": "mention:path",
-    "line": 213
+    "line": 206
    },
    {
     "from": "README.md",
@@ -293251,129 +294962,135 @@
    },
    {
     "from": "README.md",
+    "to": "app/admin.js",
+    "kind": "mention:path",
+    "line": 220
+   },
+   {
+    "from": "README.md",
     "to": "design/card3d-all/make-cards.py",
     "kind": "mention:path",
-    "line": 225
+    "line": 226
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/build-cards.mjs",
     "kind": "mention:basename",
-    "line": 226
+    "line": 227
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00",
-    "kind": "mention:basename",
-    "line": 229
-   },
-   {
-    "from": "README.md",
-    "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01",
     "kind": "mention:basename",
     "line": 230
    },
    {
     "from": "README.md",
-    "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00",
-    "kind": "mention:basename",
-    "line": 235
-   },
-   {
-    "from": "README.md",
     "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01",
     "kind": "mention:basename",
-    "line": 235
+    "line": 231
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00",
     "kind": "mention:basename",
-    "line": 240
+    "line": 236
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01",
     "kind": "mention:basename",
-    "line": 240
+    "line": 236
+   },
+   {
+    "from": "README.md",
+    "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00",
+    "kind": "mention:basename",
+    "line": 241
+   },
+   {
+    "from": "README.md",
+    "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01",
+    "kind": "mention:basename",
+    "line": 241
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/README.md",
     "kind": "mention:path",
-    "line": 246
+    "line": 247
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/requirements.txt",
     "kind": "mention:path",
-    "line": 254
+    "line": 255
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/make-cards.py",
     "kind": "mention:path",
-    "line": 255
+    "line": 256
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/make-people.py",
     "kind": "mention:basename",
-    "line": 263
+    "line": 264
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/make-cards.py",
     "kind": "mention:path",
-    "line": 264
+    "line": 265
    },
    {
     "from": "README.md",
     "to": "app/catalog.js",
     "kind": "mention:path",
-    "line": 266
+    "line": 267
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/make-cutout.py",
     "kind": "mention:basename",
-    "line": 268
+    "line": 269
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/make-depth.py",
     "kind": "mention:basename",
-    "line": 268
+    "line": 269
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/make-people.py",
     "kind": "mention:basename",
-    "line": 268
+    "line": 269
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/make-stars.py",
     "kind": "mention:basename",
-    "line": 268
+    "line": 269
    },
    {
     "from": "README.md",
     "to": "data/catalog.json",
     "kind": "mention:path",
-    "line": 272
+    "line": 273
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/make-cards.py",
     "kind": "mention:path",
-    "line": 279
+    "line": 280
    },
    {
     "from": "README.md",
     "to": "test/account.test.mjs",
     "kind": "mention:path",
-    "line": 281
+    "line": 282
    },
    {
     "from": "android/build.mjs",
@@ -294396,6 +296113,510 @@
     "line": 3
    },
    {
+    "from": "tools/code-style-baseline.json",
+    "to": "android/assets/offline.html",
+    "kind": "mention:path",
+    "line": 2
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "android/build.mjs",
+    "kind": "mention:path",
+    "line": 3
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/admin.js",
+    "kind": "mention:path",
+    "line": 4
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/auth.js",
+    "kind": "mention:path",
+    "line": 5
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/draw.js",
+    "kind": "mention:path",
+    "line": 6
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/errors.js",
+    "kind": "mention:path",
+    "line": 7
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/farm-engine/engine-farm.js",
+    "kind": "mention:path",
+    "line": 8
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/farm-engine/engine-state.js",
+    "kind": "mention:path",
+    "line": 9
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/farm.js",
+    "kind": "mention:path",
+    "line": 10
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/market.js",
+    "kind": "mention:path",
+    "line": 11
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/profile.js",
+    "kind": "mention:path",
+    "line": 12
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/cards-resolved-print.js",
+    "kind": "mention:path",
+    "line": 26
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/cards-resolved.js",
+    "kind": "mention:path",
+    "line": 27
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/crop-print-sheets.py",
+    "kind": "mention:path",
+    "line": 28
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/download-print-art.mjs",
+    "kind": "mention:path",
+    "line": 29
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/gallery.css",
+    "kind": "mention:path",
+    "line": 30
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/make-cards.py",
+    "kind": "mention:path",
+    "line": 31
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/make-people.py",
+    "kind": "mention:path",
+    "line": 32
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/render-cards-fast.mjs",
+    "kind": "mention:path",
+    "line": 33
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/render-cards-print.mjs",
+    "kind": "mention:path",
+    "line": 34
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/render-cards-skip.mjs",
+    "kind": "mention:path",
+    "line": 35
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/render-cards.mjs",
+    "kind": "mention:path",
+    "line": 36
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/render-print-sheets.mjs",
+    "kind": "mention:path",
+    "line": 37
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/render.css",
+    "kind": "mention:path",
+    "line": 38
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/viewer.css",
+    "kind": "mention:path",
+    "line": 39
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d/index.html",
+    "kind": "mention:path",
+    "line": 40
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d/viewer.css",
+    "kind": "mention:path",
+    "line": 41
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/app.js",
+    "kind": "mention:path",
+    "line": 42
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/box-art.js",
+    "kind": "mention:path",
+    "line": 43
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/card-viewer.css",
+    "kind": "mention:path",
+    "line": 44
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/card-viewer.js",
+    "kind": "mention:path",
+    "line": 45
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/copy.js",
+    "kind": "mention:path",
+    "line": 46
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/draw.css",
+    "kind": "mention:path",
+    "line": 47
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/base.css",
+    "kind": "mention:path",
+    "line": 48
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/farm-compact.css",
+    "kind": "mention:path",
+    "line": 49
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/farm.css",
+    "kind": "mention:path",
+    "line": 50
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/friends.css",
+    "kind": "mention:path",
+    "line": 51
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/inn.css",
+    "kind": "mention:path",
+    "line": 52
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/overlays.css",
+    "kind": "mention:path",
+    "line": 53
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/overview.css",
+    "kind": "mention:path",
+    "line": 54
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/process.css",
+    "kind": "mention:path",
+    "line": 55
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/ranch.css",
+    "kind": "mention:path",
+    "line": 56
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/responsive.css",
+    "kind": "mention:path",
+    "line": 57
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/ui-refresh.css",
+    "kind": "mention:path",
+    "line": 58
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/app.js",
+    "kind": "mention:path",
+    "line": 59
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/art-assets.js",
+    "kind": "mention:path",
+    "line": 60
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/art-creatures.js",
+    "kind": "mention:path",
+    "line": 61
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/art-hero.js",
+    "kind": "mention:path",
+    "line": 62
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/art-icons.js",
+    "kind": "mention:path",
+    "line": 63
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/ui-farm.js",
+    "kind": "mention:path",
+    "line": 64
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/ui-friends.js",
+    "kind": "mention:path",
+    "line": 65
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/ui-inn.js",
+    "kind": "mention:path",
+    "line": 66
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/ui-modals.js",
+    "kind": "mention:path",
+    "line": 67
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/ui-overview.js",
+    "kind": "mention:path",
+    "line": 68
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/ui-process.js",
+    "kind": "mention:path",
+    "line": 69
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/ui-ranch.js",
+    "kind": "mention:path",
+    "line": 70
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/foley.js",
+    "kind": "mention:path",
+    "line": 71
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/home.js",
+    "kind": "mention:path",
+    "line": 72
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/index.html",
+    "kind": "mention:path",
+    "line": 73
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/market-chart.js",
+    "kind": "mention:path",
+    "line": 74
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/market.css",
+    "kind": "mention:path",
+    "line": 75
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/market.js",
+    "kind": "mention:path",
+    "line": 76
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/pass-glow.js",
+    "kind": "mention:path",
+    "line": 77
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/pass-model.js",
+    "kind": "mention:path",
+    "line": 78
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/reveal.css",
+    "kind": "mention:path",
+    "line": 79
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/reveal.js",
+    "kind": "mention:path",
+    "line": 80
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/showcase.css",
+    "kind": "mention:path",
+    "line": 81
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/showcase.js",
+    "kind": "mention:path",
+    "line": 82
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/style.css",
+    "kind": "mention:path",
+    "line": 83
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/ui.css",
+    "kind": "mention:path",
+    "line": 84
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/unbox.js",
+    "kind": "mention:path",
+    "line": 85
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/vendor/three.core.min.js",
+    "kind": "mention:path",
+    "line": 86
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/vendor/three.module.min.js",
+    "kind": "mention:path",
+    "line": 87
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "test/account.test.mjs",
+    "kind": "mention:path",
+    "line": 88
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "test/dev.test.mjs",
+    "kind": "mention:path",
+    "line": 89
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "test/farm-engine.test.mjs",
+    "kind": "mention:path",
+    "line": 90
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "test/farm.test.mjs",
+    "kind": "mention:path",
+    "line": 91
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "test/market.test.mjs",
+    "kind": "mention:path",
+    "line": 92
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "test/seeded.mjs",
+    "kind": "mention:path",
+    "line": 93
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "test/upgrade.test.mjs",
+    "kind": "mention:path",
+    "line": 94
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "tools/sync-farm.mjs",
+    "kind": "mention:path",
+    "line": 95
+   },
+   {
+    "from": "tools/code-style.mjs",
+    "to": "test/code-style.test.mjs",
+    "kind": "mention:path",
+    "line": 4
+   },
+   {
+    "from": "tools/code-style.mjs",
+    "to": "tools/code-style-baseline.json",
+    "kind": "mention:path",
+    "line": 6
+   },
+   {
+    "from": "tools/code-style.mjs",
+    "to": "tools/sync-farm.mjs",
+    "kind": "mention:path",
+    "line": 25
+   },
+   {
     "from": "tools/sync-farm.mjs",
     "to": "data/farm-catalog.json",
     "kind": "mention:path",
@@ -295024,6 +297245,21 @@
     "line": 9
    },
    {
+    "file": "test/code-style.test.mjs",
+    "module": "node:assert/strict",
+    "line": 4
+   },
+   {
+    "file": "test/code-style.test.mjs",
+    "module": "node:test",
+    "line": 5
+   },
+   {
+    "file": "test/code-style.test.mjs",
+    "module": "node:url",
+    "line": 6
+   },
+   {
     "file": "test/dev.test.mjs",
     "module": "node:assert/strict",
     "line": 4
@@ -295229,6 +297465,26 @@
     "line": 11
    },
    {
+    "file": "tools/code-style.mjs",
+    "module": "node:child_process",
+    "line": 9
+   },
+   {
+    "file": "tools/code-style.mjs",
+    "module": "node:fs",
+    "line": 10
+   },
+   {
+    "file": "tools/code-style.mjs",
+    "module": "node:path",
+    "line": 11
+   },
+   {
+    "file": "tools/code-style.mjs",
+    "module": "node:url",
+    "line": 12
+   },
+   {
     "file": "tools/sync-farm.mjs",
     "module": "node:fs",
     "line": 11
@@ -295313,92 +297569,98 @@
    },
    {
     "from": "README.md",
+    "to": "tools/code-style-baseline.json",
+    "line": 68,
+    "via": "basename"
+   },
+   {
+    "from": "README.md",
+    "to": "tools/code-style.mjs",
+    "line": 68,
+    "via": "path"
+   },
+   {
+    "from": "README.md",
     "to": "deploy/ark-game.nginx.conf",
-    "line": 86,
+    "line": 87,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "deploy/bootstrap.sh",
-    "line": 89,
+    "line": 90,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "deploy/bootstrap.sh",
-    "line": 102,
+    "line": 103,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "deploy/ark-game.service",
-    "line": 108,
+    "line": 109,
     "via": "basename"
    },
    {
     "from": "README.md",
     "to": "sql/sqlite-schema.sql",
-    "line": 109,
+    "line": 110,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "data/card-assets.json",
-    "line": 110,
+    "line": 111,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "data/catalog.json",
-    "line": 110,
+    "line": 111,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "data/seed-state.json",
-    "line": 110,
+    "line": 111,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "app/market-engine.js",
-    "line": 141,
+    "line": 142,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "data/farm-catalog.json",
-    "line": 160,
+    "line": 161,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "tools/sync-farm.mjs",
-    "line": 163,
+    "line": 164,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "app/welfare.js",
-    "line": 171,
+    "line": 172,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "android/build.mjs",
-    "line": 180,
+    "line": 181,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "android/build.mjs",
-    "line": 205,
-    "via": "path"
-   },
-   {
-    "from": "README.md",
-    "to": "app/admin.js",
-    "line": 213,
+    "line": 206,
     "via": "path"
    },
    {
@@ -295439,128 +297701,134 @@
    },
    {
     "from": "README.md",
+    "to": "app/admin.js",
+    "line": 220,
+    "via": "path"
+   },
+   {
+    "from": "README.md",
     "to": "design/card3d-all/make-cards.py",
-    "line": 225,
+    "line": 226,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/build-cards.mjs",
-    "line": 226,
+    "line": 227,
     "via": "basename"
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00",
-    "line": 229,
-    "via": "basename"
-   },
-   {
-    "from": "README.md",
-    "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01",
     "line": 230,
     "via": "basename"
    },
    {
     "from": "README.md",
-    "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00",
-    "line": 235,
-    "via": "basename"
-   },
-   {
-    "from": "README.md",
     "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01",
-    "line": 235,
+    "line": 231,
     "via": "basename"
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00",
-    "line": 240,
+    "line": 236,
     "via": "basename"
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01",
-    "line": 240,
+    "line": 236,
+    "via": "basename"
+   },
+   {
+    "from": "README.md",
+    "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00",
+    "line": 241,
+    "via": "basename"
+   },
+   {
+    "from": "README.md",
+    "to": "design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01",
+    "line": 241,
     "via": "basename"
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/README.md",
-    "line": 246,
+    "line": 247,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/requirements.txt",
-    "line": 254,
-    "via": "path"
-   },
-   {
-    "from": "README.md",
-    "to": "design/card3d-all/make-cards.py",
     "line": 255,
     "via": "path"
    },
    {
     "from": "README.md",
+    "to": "design/card3d-all/make-cards.py",
+    "line": 256,
+    "via": "path"
+   },
+   {
+    "from": "README.md",
     "to": "design/card3d-all/make-people.py",
-    "line": 263,
+    "line": 264,
     "via": "basename"
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/make-cards.py",
-    "line": 264,
+    "line": 265,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "app/catalog.js",
-    "line": 266,
+    "line": 267,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/make-cutout.py",
-    "line": 268,
+    "line": 269,
     "via": "basename"
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/make-depth.py",
-    "line": 268,
+    "line": 269,
     "via": "basename"
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/make-people.py",
-    "line": 268,
+    "line": 269,
     "via": "basename"
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/make-stars.py",
-    "line": 268,
+    "line": 269,
     "via": "basename"
    },
    {
     "from": "README.md",
     "to": "data/catalog.json",
-    "line": 272,
+    "line": 273,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "design/card3d-all/make-cards.py",
-    "line": 279,
+    "line": 280,
     "via": "path"
    },
    {
     "from": "README.md",
     "to": "test/account.test.mjs",
-    "line": 281,
+    "line": 282,
     "via": "path"
    },
    {
@@ -296722,6 +298990,516 @@
     "via": "basename"
    },
    {
+    "from": "tools/code-style-baseline.json",
+    "to": "android/assets/offline.html",
+    "line": 2,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "android/build.mjs",
+    "line": 3,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/admin.js",
+    "line": 4,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/auth.js",
+    "line": 5,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/draw.js",
+    "line": 6,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/errors.js",
+    "line": 7,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/farm-engine/engine-farm.js",
+    "line": 8,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/farm-engine/engine-state.js",
+    "line": 9,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/farm.js",
+    "line": 10,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/market.js",
+    "line": 11,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "app/profile.js",
+    "line": 12,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/cards-resolved-print.js",
+    "line": 26,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/cards-resolved.js",
+    "line": 27,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/crop-print-sheets.py",
+    "line": 28,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/download-print-art.mjs",
+    "line": 29,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/gallery.css",
+    "line": 30,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/make-cards.py",
+    "line": 31,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/make-people.py",
+    "line": 32,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/render-cards-fast.mjs",
+    "line": 33,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/render-cards-print.mjs",
+    "line": 34,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/render-cards-skip.mjs",
+    "line": 35,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/render-cards.mjs",
+    "line": 36,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/render-print-sheets.mjs",
+    "line": 37,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/render.css",
+    "line": 38,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d-all/viewer.css",
+    "line": 39,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d/index.html",
+    "line": 40,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "design/card3d/viewer.css",
+    "line": 41,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/app.js",
+    "line": 42,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/box-art.js",
+    "line": 43,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/card-viewer.css",
+    "line": 44,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/card-viewer.js",
+    "line": 45,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/copy.js",
+    "line": 46,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/draw.css",
+    "line": 47,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/base.css",
+    "line": 48,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/farm-compact.css",
+    "line": 49,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/farm.css",
+    "line": 50,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/friends.css",
+    "line": 51,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/inn.css",
+    "line": 52,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/overlays.css",
+    "line": 53,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/overview.css",
+    "line": 54,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/process.css",
+    "line": 55,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/ranch.css",
+    "line": 56,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/responsive.css",
+    "line": 57,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/css/ui-refresh.css",
+    "line": 58,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/app.js",
+    "line": 59,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/art-assets.js",
+    "line": 60,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/art-creatures.js",
+    "line": 61,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/art-hero.js",
+    "line": 62,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/art-icons.js",
+    "line": 63,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/ui-farm.js",
+    "line": 64,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/ui-friends.js",
+    "line": 65,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/ui-inn.js",
+    "line": 66,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/ui-modals.js",
+    "line": 67,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/ui-overview.js",
+    "line": 68,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/ui-process.js",
+    "line": 69,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/farm/js/ui-ranch.js",
+    "line": 70,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/foley.js",
+    "line": 71,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/home.js",
+    "line": 72,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/index.html",
+    "line": 73,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/market-chart.js",
+    "line": 74,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/market.css",
+    "line": 75,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/market.js",
+    "line": 76,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/pass-glow.js",
+    "line": 77,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/pass-model.js",
+    "line": 78,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/reveal.css",
+    "line": 79,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/reveal.js",
+    "line": 80,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/showcase.css",
+    "line": 81,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/showcase.js",
+    "line": 82,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/style.css",
+    "line": 83,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/ui.css",
+    "line": 84,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/unbox.js",
+    "line": 85,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/vendor/three.core.min.js",
+    "line": 86,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "public/_v024/minigames/pass/vendor/three.module.min.js",
+    "line": 87,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "test/account.test.mjs",
+    "line": 88,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "test/dev.test.mjs",
+    "line": 89,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "test/farm-engine.test.mjs",
+    "line": 90,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "test/farm.test.mjs",
+    "line": 91,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "test/market.test.mjs",
+    "line": 92,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "test/seeded.mjs",
+    "line": 93,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "test/upgrade.test.mjs",
+    "line": 94,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style-baseline.json",
+    "to": "tools/sync-farm.mjs",
+    "line": 95,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style.mjs",
+    "to": "test/code-style.test.mjs",
+    "line": 4,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style.mjs",
+    "to": "tools/code-style-baseline.json",
+    "line": 6,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style.mjs",
+    "to": "tools/code-style-baseline.json",
+    "line": 23,
+    "via": "path"
+   },
+   {
+    "from": "tools/code-style.mjs",
+    "to": "tools/sync-farm.mjs",
+    "line": 25,
+    "via": "path"
+   },
+   {
     "from": "tools/sync-farm.mjs",
     "to": "data/farm-catalog.json",
     "line": 6,
@@ -296809,7 +299587,7 @@
     "mentions": [
      {
       "file": "README.md",
-      "line": 125
+      "line": 126
      },
      {
       "file": "deploy/bootstrap.sh",
@@ -296923,7 +299701,7 @@
     "mentions": [
      {
       "file": "README.md",
-      "line": 111
+      "line": 112
      },
      {
       "file": "deploy/bootstrap.sh",
@@ -296974,7 +299752,7 @@
     "mentions": [
      {
       "file": "README.md",
-      "line": 145
+      "line": 146
      }
     ]
    },
@@ -297001,7 +299779,7 @@
     "mentions": [
      {
       "file": "README.md",
-      "line": 146
+      "line": 147
      }
     ]
    },
@@ -297032,7 +299810,7 @@
     "mentions": [
      {
       "file": "README.md",
-      "line": 147
+      "line": 148
      }
     ]
    },
@@ -297070,7 +299848,7 @@
     "mentions": [
      {
       "file": "README.md",
-      "line": 180
+      "line": 181
      }
     ]
    },
@@ -297128,7 +299906,7 @@
     "mentions": [
      {
       "file": "README.md",
-      "line": 187
+      "line": 188
      }
     ]
    },
@@ -297157,7 +299935,7 @@
     "mentions": [
      {
       "file": "README.md",
-      "line": 148
+      "line": 149
      }
     ]
    },
@@ -297174,7 +299952,7 @@
     "mentions": [
      {
       "file": "README.md",
-      "line": 125
+      "line": 126
      }
     ]
    },
@@ -297191,7 +299969,7 @@
     "mentions": [
      {
       "file": "README.md",
-      "line": 126
+      "line": 127
      }
     ]
    },
@@ -297208,7 +299986,7 @@
     "mentions": [
      {
       "file": "README.md",
-      "line": 247
+      "line": 248
      }
     ]
    },
@@ -297301,7 +300079,7 @@
     "mentions": [
      {
       "file": "README.md",
-      "line": 247
+      "line": 248
      }
     ]
    },
@@ -314579,35 +317357,35 @@
     "host": "github.com",
     "file": "README.md",
     "count": 1,
-    "firstLine": 79,
+    "firstLine": 80,
     "sample": "https://github.com/zerogzy/ark-pass-game.git"
    },
    {
     "host": "your-domain.example",
     "file": "README.md",
     "count": 2,
-    "firstLine": 95,
+    "firstLine": 96,
     "sample": "http://your-domain.example/_v024/minigames/pass/"
    },
    {
     "host": "127.0.0.1",
     "file": "README.md",
     "count": 3,
-    "firstLine": 123,
+    "firstLine": 124,
     "sample": "http://127.0.0.1:8080/`，点游客进入就能玩。第一次启动要先生成一周的行情，约十几秒。存档在"
    },
    {
     "host": "frankfurter.dev",
     "file": "README.md",
     "count": 1,
-    "firstLine": 147,
+    "firstLine": 148,
     "sample": "https://frankfurter.dev/"
    },
    {
     "host": "api.frankfurter.dev",
     "file": "README.md",
     "count": 1,
-    "firstLine": 148,
+    "firstLine": 149,
     "sample": "https://api.frankfurter.dev`"
    },
    {
@@ -316049,7 +318827,6 @@
    "CLAUDE.md",
    "NOTICE.md",
    "README.md",
-   "android/assets/offline.html",
    "android/res/drawable/icon_back.xml",
    "android/res/drawable/icon_card.xml",
    "android/res/drawable/icon_mono.xml",
@@ -316061,31 +318838,21 @@
    "android/src/app/arkpass/MainActivity.java",
    "android/src/app/arkpass/ShareProvider.java",
    "android/src/app/arkpass/Updater.java",
-   "app/farm-engine/engine-farm.js",
    "app/farm-engine/engine-inn.js",
    "app/farm-engine/engine-pond.js",
    "app/farm-engine/engine-ranch.js",
-   "app/farm-engine/engine-state.js",
    "design/card3d-all/art-list.txt",
    "design/card3d-all/cards-print.json",
-   "design/card3d-all/download-print-art.mjs",
-   "design/card3d-all/render-cards-fast.mjs",
-   "design/card3d-all/render-cards-skip.mjs",
    "design/card3d-all/render-local.html",
-   "design/card3d-all/render-print-sheets.mjs",
    "design/card3d/README.md",
    "package-lock.json",
    "package.json",
    "public/_v024/minigames/pass/farm/index.html",
    "public/_v024/minigames/pass/fonts/OFL.txt",
    "public/_v024/minigames/pass/vendor/three.LICENSE.txt",
-   "public/_v024/minigames/pass/vendor/three.core.min.js",
    "sql/README.md",
-   "test/dev.test.mjs",
    "test/market-engine.test.mjs",
-   "test/market.test.mjs",
-   "test/release.test.mjs",
-   "test/upgrade.test.mjs"
+   "test/release.test.mjs"
   ],
   "zip": {
    "parts": [

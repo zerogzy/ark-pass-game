@@ -63,8 +63,9 @@ public/
     fonts/                   标题用的思源宋体子集，附 OFL 许可
 android/                     安卓 APP 外壳与打包脚本
 deploy/                      systemd、nginx、一键 bootstrap
-test/                        账号、模拟股市、农庄与安装包发布的测试，npm test 运行
+test/                        账号、模拟股市、农庄、安装包发布与代码行数规范的测试，npm test 运行
 tools/sync-farm.mjs          把农庄的规则引擎和数值表同步到网页端
+tools/code-style.mjs         代码行数规范的检查器，旧文件的超标记录在 code-style-baseline.json
 design/                      3D 卡面视觉原型、卡面生成/渲染脚本与数据
   card3d/                    3D 检视原型
   card3d-all/                卡面生成脚本与卡面数据
