@@ -153,3 +153,10 @@ body {
   .ex-go .btn:first-child:not(:last-child) { flex: 0 0 auto; }
   .ex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 }
+@media (max-width: 380px) {
+  .ex-hud { gap: 5px; }
+  .ex-hud-main { gap: 10px; }
+  .ex-hud-main b { font-size: 18px; }
+  .ex-hud-main > span:not(.pl-stamp) { gap: 4px; }
+  .ex-hud button { min-width: 40px; padding: 0 8px; }
+}

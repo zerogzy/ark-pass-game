@@ -1,5 +1,5 @@
 // 路线图：从下往上走，走过的连成实线，能走的在呼吸，首领在最上面。
-import { sound, toast } from '../../play/shell.js?v=20261229-85';
+import { sound } from '../../play/shell.js?v=20261229-85';
 import { BOSSES, figure } from './art.js?v=20261229-85';
 import { icon } from './icons.js?v=20261229-85';
 import { act, game } from './store.js?v=20261229-85';
@@ -102,4 +102,3 @@ export function showMap(move) {
 }
 
 /** 出错时统一的提示。 */
-export const report = (error) => error.status !== 401 && toast(error.message, 'bad');

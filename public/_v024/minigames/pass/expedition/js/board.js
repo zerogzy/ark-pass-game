@@ -1,7 +1,7 @@
 // 战斗画面里我方这一边：生命、状态、费用、两叠牌、结束回合，还有播事件时要用的几个动作。
 import { isStill } from '../../play/shell.js?v=20261229-85';
 import { paintBar, statusHtml } from './foe.js?v=20261229-85';
-import { centerOf, move, shake } from './fx.js?v=20261229-85';
+import { move, shake, spotOf } from './fx.js?v=20261229-85';
 import { icon } from './icons.js?v=20261229-85';
 import { game } from './store.js?v=20261229-85';
 
@@ -28,7 +28,7 @@ export function createBoard({ root, me, foes, piles, battle, launch }) {
   const board = {
     me, foes, piles, paintMe, find, launch,
     meBox: $('.ex-me'),
-    meSpot: () => centerOf($('.ex-mine')),
+    meSpot: () => spotOf($('.ex-mine')),
     aura: paintMe,
 
     paintEnergy() {

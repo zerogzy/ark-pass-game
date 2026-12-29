@@ -18,11 +18,21 @@ export function createHand({ root, focusBox, aim, on }) {
   let press = null;
   let picking = null;
 
+  /** 手牌区和一张牌的大小，量一次记住，窗口变了再量。 */
+  let size = null;
+  function measure() {
+    if (!size && root.firstElementChild) {
+      const box = root.getBoundingClientRect();
+      const card = root.firstElementChild;
+      size = { width: root.clientWidth, middle: box.left + box.width / 2, top: box.top + card.offsetTop, card: card.offsetWidth, tall: card.offsetHeight };
+    }
+    return size || { width: root.clientWidth, card: 108 };
+  }
+
   const cardOf = (uid) => items.get(uid)?.card;
 
   function place(index, count) {
-    const width = root.clientWidth;
-    const card = root.firstElementChild?.offsetWidth || 108;
+    const { width, card } = measure();
     const gap = Math.min(card * 0.9, (width - card - 30) / Math.max(1, count - 1));
     const middle = index - (count - 1) / 2;
     const turn = middle * Math.min(2.6, 13 / count);
@@ -34,7 +44,7 @@ export function createHand({ root, focusBox, aim, on }) {
   function layout() {
     // 牌挤到互相盖住时，宽牌也只写要点，露出来的一条就能看懂。
     const step = order.length > 1 ? place(1, order.length).x - place(0, order.length).x : Infinity;
-    root.classList.toggle('is-tight', step < (root.firstElementChild?.offsetWidth || 0) * 0.86);
+    root.classList.toggle('is-tight', step < measure().card * 0.86);
     order.forEach((uid, index) => {
       const item = items.get(uid);
       item.at = place(index, order.length);
@@ -71,9 +81,9 @@ export function createHand({ root, focusBox, aim, on }) {
     fill(item, card);
     layout();
     if (!from) return;
-    const spot = centerOf(root);
+    const { middle, top, tall } = measure();
     move(el, [
-      { transform: `translate(calc(-50% + ${from.x - spot.x}px), ${from.y - spot.y}px) rotate(-20deg) scale(.3)`, opacity: 0.3 },
+      { transform: `translate(calc(-50% + ${from.x - middle}px), ${from.y - top - tall / 2}px) rotate(-20deg) scale(.3)`, opacity: 0.3 },
       { transform: shape(item.at), opacity: 1 },
     ], 260);
   }
@@ -83,9 +93,8 @@ export function createHand({ root, focusBox, aim, on }) {
     const item = items.get(uid);
     if (!item) return null;
     if (focused === uid) focus(null, { quiet: true });
-    const from = centerOf(item.el);
-    from.width = item.el.offsetWidth;
-    from.height = item.el.offsetHeight;
+    const { middle, top, card: width, tall } = measure();
+    const from = { x: middle + item.at.x, y: top + tall / 2 + item.at.y, width, height: tall };
     items.delete(uid);
     order = order.filter((other) => other !== uid);
     item.el.style.transform = '';
@@ -126,7 +135,8 @@ export function createHand({ root, focusBox, aim, on }) {
       paintFocus();
       const item = items.get(uid);
       // 窄屏放正中，两边的费用和结束回合都不会被盖住。
-      const limit = root.clientWidth < 700 ? 0 : (root.clientWidth - focusBox.offsetWidth) / 2 - 8;
+      const { width } = measure();
+      const limit = width < 700 ? 0 : (width - focusBox.offsetWidth) / 2 - 8;
       focusBox.style.setProperty('--x', `${Math.max(-limit, Math.min(limit, item.at.x))}px`);
       move(focusBox.firstElementChild, [{ transform: 'translateY(70px) scale(.62)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], 170);
       if (!quiet) sound.play('tap');
@@ -140,9 +150,9 @@ export function createHand({ root, focusBox, aim, on }) {
   function drawAim(x, y) {
     const from = centerOf(focusBox);
     const top = from.y - from.height / 2 + 14;
-    const [path, head] = aim.children;
+    const [edge, path, head] = aim.children;
     const bend = Math.min(top, y) - 40;
-    path.setAttribute('d', `M${from.x} ${top}Q${from.x} ${bend} ${x} ${y}`);
+    for (const line of [edge, path]) line.setAttribute('d', `M${from.x} ${top}Q${from.x} ${bend} ${x} ${y}`);
     const angle = Math.atan2(y - bend, x - from.x) * (180 / Math.PI);
     head.setAttribute('transform', `translate(${x} ${y}) rotate(${angle})`);
     aim.classList.add('is-on');
@@ -159,11 +169,10 @@ export function createHand({ root, focusBox, aim, on }) {
 
   /** 手指底下是第几张：牌叠着时看露出来的那一条。 */
   function under(x) {
-    const middle = root.getBoundingClientRect().left + root.clientWidth / 2;
+    const { middle, card } = measure();
     let found = null;
-    const half = (root.firstElementChild?.offsetWidth || 0) / 2;
     for (const uid of order) {
-      if (x >= middle + items.get(uid).at.x - half) found = uid;
+      if (x >= middle + items.get(uid).at.x - card / 2) found = uid;
     }
     return found ?? order[0];
   }
@@ -234,7 +243,10 @@ export function createHand({ root, focusBox, aim, on }) {
     node.addEventListener('pointerup', up);
     node.addEventListener('pointercancel', up);
   }
-  const watcher = new ResizeObserver(() => layout());
+  const watcher = new ResizeObserver(() => {
+    size = null;
+    layout();
+  });
   watcher.observe(root);
 
   return {

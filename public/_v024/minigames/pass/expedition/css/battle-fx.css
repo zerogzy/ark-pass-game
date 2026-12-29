@@ -3,10 +3,6 @@
 .ex-layer { position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
 .ex-edge { position: absolute; inset: 0; z-index: 9; border: 6px solid #d8283f; opacity: 0; pointer-events: none; }
 
-.ex-body > canvas:first-child { animation: ex-sway 2.6s ease-in-out infinite alternate; }
-.ex-foe:nth-child(2) .ex-body > canvas:first-child { animation-delay: -.9s; }
-.ex-foe:nth-child(3) .ex-body > canvas:first-child { animation-delay: -1.7s; }
-@keyframes ex-sway { from { transform: translate(-2px, 0); } to { transform: translate(2px, -4px); } }
 .ex-body > .ex-flash { opacity: 0; }
 .ex-body { opacity: 0; transition: opacity .2s; }
 .ex-body.is-ready { opacity: 1; }
@@ -31,8 +27,10 @@
 
 .ex-aim { position: fixed; inset: 0; z-index: 20; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
 .ex-aim.is-on { opacity: 1; }
-.ex-aim path:first-child { fill: none; stroke: #c9243f; stroke-width: 11; stroke-dasharray: 18 9; }
-.ex-aim path:last-child { fill: #c9243f; }
+/* 白边垫在底下，压在暗红的残影上也看得清 */
+.ex-aim path:not(:last-child) { fill: none; stroke: #fff; stroke-width: 15; }
+.ex-aim path:nth-child(2) { stroke: #c9243f; stroke-width: 8; }
+.ex-aim path:last-child { fill: #c9243f; stroke: #fff; stroke-width: 3; }
 .is-dragging { opacity: .96; }
 
 .ex-pop { position: absolute; display: inline-flex; align-items: center; gap: 4px; color: #fff; white-space: nowrap; }

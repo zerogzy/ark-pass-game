@@ -23,6 +23,18 @@ export const centerOf = (el) => {
   return { x: box.left + box.width / 2, y: box.top + box.height / 2, width: box.width, height: box.height };
 };
 
+let spots = new WeakMap();
+/** 牌堆、头像、敌人在一场战斗里基本不动，位置量一次就记住：动画里边改边量，慢手机会卡。 */
+export function spotOf(el) {
+  if (!spots.has(el)) spots.set(el, centerOf(el));
+  return { ...spots.get(el) };
+}
+/** 画面校准过或者窗口变了，位置要重新量。 */
+export const forgetSpots = () => {
+  spots = new WeakMap();
+};
+window.addEventListener('resize', forgetSpots);
+
 let layer = null;
 /** 特效都画在这一层，盖在战斗画面上，不挡点击。 */
 export const useLayer = (el) => {

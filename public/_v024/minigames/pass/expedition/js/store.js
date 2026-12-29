@@ -1,5 +1,5 @@
 // 这一局的局面和跟服务器的来往：取总览、开局、执行动作。规则都在服务器，这里只发意图、存回来的局面。
-import { api, requestId, setBalance } from '../../play/shell.js?v=20261229-85';
+import { api, requestId, setBalance, toast } from '../../play/shell.js?v=20261229-85';
 
 /** 当前的总览和进行中的一局，各个画面都读这一份。 */
 export const game = {
@@ -38,6 +38,13 @@ export async function startRun(depth, squad) {
 
 /** 服务器上的进度和这边对不上，要按服务器的重画。 */
 export const isStale = (error) => error.status === 409 || error.status === 404;
+
+/** 出错时跟玩家说一声。进度对不上的，画面已经换成最新的了；登录过期由外壳处理。 */
+export function report(error) {
+  if (error.status === 401) return;
+  if (isStale(error)) toast('别处走过一步，已换成最新进度');
+  else toast(error.message, 'bad');
+}
 
 /**
  * 执行一个动作，返回 { events, run }。同一步重发拿到的是同一份结果，所以断网可以放心再发一次。

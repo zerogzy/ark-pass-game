@@ -6,14 +6,14 @@ import { bust, BOSSES } from './art.js?v=20261229-85';
 import { paintHud, setAbandon } from './hud.js?v=20261229-85';
 import { showCodex, showRank } from './library.js?v=20261229-85';
 import { showLobby } from './lobby.js?v=20261229-85';
-import { ACT_NAMES, report, showMap } from './map.js?v=20261229-85';
+import { ACT_NAMES, showMap } from './map.js?v=20261229-85';
 import { showReward } from './offer.js?v=20261229-85';
 import { showResult } from './result.js?v=20261229-85';
 import { showRoom } from './rooms.js?v=20261229-85';
 import { getRoster } from './roster.js?v=20261229-85';
 import { showRules } from './rules.js?v=20261229-85';
 import { showSquad } from './squad.js?v=20261229-85';
-import { act, game, isStale, loadState } from './store.js?v=20261229-85';
+import { act, game, isStale, loadState, report } from './store.js?v=20261229-85';
 
 const { body } = document;
 const foot = document.querySelector('#go');
@@ -121,8 +121,10 @@ async function step(action, sfx) {
     try {
       return await act(action);
     } catch (error) {
-      if (isStale(error) && place === 'run') showRun();
-      throw error;
+      if (!isStale(error)) throw error;
+      if (place === 'run') showRun();
+      report(error);
+      return null;
     }
   });
   if (!reply || place !== 'run') return;

@@ -1,7 +1,7 @@
 // 按先后播放服务器给的事件。数值以事件里写的为准，播完由 battle.js 用最新局面校准。
 import { sound, toast } from '../../play/shell.js?v=20261229-85';
 import { bust } from './art.js?v=20261229-85';
-import { banner, centerOf, move, pop, shake, span } from './fx.js?v=20261229-85';
+import { banner, move, pop, shake, span, spotOf } from './fx.js?v=20261229-85';
 import { icon } from './icons.js?v=20261229-85';
 import { relicIcon } from './relic-icons.js?v=20261229-85';
 import { statusName } from './foe.js?v=20261229-85';
@@ -74,7 +74,7 @@ export function createPlayer(board) {
       const card = board.find(uid);
       me.draw = Math.max(0, me.draw - 1);
       board.paintPiles();
-      if (card) hand.add(card, centerOf(board.piles.draw));
+      if (card) hand.add(card, spotOf(board.piles.draw));
       play('draw');
       return 75;
     },
@@ -147,7 +147,7 @@ export function createPlayer(board) {
       return 110;
     },
     discard({ uid, why }) {
-      hand.remove(uid, centerOf(board.piles.discard), { ms: 220, scale: 0.25 });
+      hand.remove(uid, spotOf(board.piles.discard), { ms: 220, scale: 0.25 });
       me.discard += 1;
       board.paintPiles();
       return why === 'turn' ? 30 : 90;
@@ -161,7 +161,7 @@ export function createPlayer(board) {
     add_card() {
       me.discard += 1;
       board.paintPiles();
-      pop(centerOf(board.piles.discard), '杂音', 'curse');
+      pop(spotOf(board.piles.discard), '杂音', 'curse');
       return 120;
     },
     aura({ uid }) {

@@ -73,7 +73,7 @@ button.ex-card:hover:not(:disabled) { filter: brightness(1.04); }
 .ex-card-brief .is-block { color: #1f629f; }
 .ex-card-brief .is-heal { color: #10714a; }
 .ex-card-brief .is-burn { color: #ad4a0c; }
-.ex-card-text { display: none; margin-top: 2cqw; font-size: 14px; line-height: 1.5; }
+.ex-card-text { display: none; margin-top: 2cqw; font-size: 14px; line-height: 1.5; text-wrap: pretty; }
 .ex-card-text b { font: 800 1.12em/1 var(--display); }
 /* 数字比牌面写的高或低 */
 .ex-card .is-up { color: #0d7a48; }

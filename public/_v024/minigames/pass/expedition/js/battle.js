@@ -5,11 +5,11 @@ import { createBoard } from './board.js?v=20261229-85';
 import { cardElement } from './card.js?v=20261229-85';
 import { coach } from './coach.js?v=20261229-85';
 import { barHtml, createFoe, foeLines, statusName } from './foe.js?v=20261229-85';
-import { centerOf, fly, useLayer } from './fx.js?v=20261229-85';
+import { centerOf, fly, forgetSpots, spotOf, useLayer } from './fx.js?v=20261229-85';
 import { createHand } from './hand.js?v=20261229-85';
 import { icon } from './icons.js?v=20261229-85';
 import { createPlayer } from './player.js?v=20261229-85';
-import { act, game, getGuide, isStale } from './store.js?v=20261229-85';
+import { act, game, getGuide, isStale, report } from './store.js?v=20261229-85';
 import { closeTip, showTip } from './tip.js?v=20261229-85';
 import { showCards } from './views.js?v=20261229-85';
 
@@ -27,7 +27,7 @@ const frame = (squad) => `
     <button class="btn ex-end" type="button" data-end data-sfx="none"><b>结束回合</b><small></small></button></div>
   <div class="ex-hand"></div>
   <div class="ex-focus"></div>
-  <svg class="ex-aim" aria-hidden="true"><path/><path d="M-22 -13 6 0-22 13-14 0z"/></svg>
+  <svg class="ex-aim" aria-hidden="true"><path/><path/><path d="M-22 -13 6 0-22 13-14 0z"/></svg>
   <div class="ex-edge" aria-hidden="true"></div>
   <div class="ex-layer"></div>`;
 
@@ -105,7 +105,8 @@ function createScene({ onDone, onLost }) {
     if (!card) return;
     const el = cardElement(card);
     const foe = target && foes.get(target);
-    const to = foe ? foe.at() : { ...centerOf($('.ex-foes')), y: centerOf($('.ex-foes')).y + 40 };
+    const middle = spotOf($('.ex-foes'));
+    const to = foe ? foe.at() : { ...middle, y: middle.y + 40 };
     const start = from || { ...board.meSpot(), width: 120, height: 168 };
     fly(el, start, card.kind === 'attack' || foe ? to : { ...board.meSpot(), y: board.meSpot().y - 60 }, { ms: 210, scale: 0.35, spin: 8 });
   }
@@ -137,6 +138,7 @@ function createScene({ onDone, onLost }) {
     paintPiles();
     paintEnd();
     hand.sync(now.hand);
+    forgetSpots();
   }
 
   async function send(action, { before } = {}) {
@@ -150,9 +152,9 @@ function createScene({ onDone, onLost }) {
     } catch (error) {
       locked = false;
       if (gone) return;
-      if (error.status !== 401) toast(error.message, 'bad');
       if (isStale(error)) onLost();
       else sync();
+      report(error);
       return;
     }
     if (gone) return;
@@ -300,6 +302,10 @@ function createScene({ onDone, onLost }) {
     event.preventDefault();
     event.stopImmediatePropagation();
   }
+  const idle = setInterval(() => {
+    const line = alive();
+    if (!locked && !document.hidden && line.length) line[Math.floor(Math.random() * line.length)].flicker();
+  }, 3600);
   root.onclick = click;
   window.addEventListener('keydown', key, true);
 
@@ -327,6 +333,7 @@ function createScene({ onDone, onLost }) {
     finish: () => player.finish(),
     close() {
       gone = true;
+      clearInterval(idle);
       window.removeEventListener('keydown', key, true);
       hand.destroy();
       stopPick();

@@ -115,7 +115,7 @@
 /* ---------- 手牌 ---------- */
 
 .ex-hand { position: relative; z-index: 5; flex: 0 0 auto; width: min(100%, 1240px); height: calc(var(--hand) + var(--edge-bottom)); margin: 0 auto; touch-action: none; }
-.ex-hand > .ex-card { position: absolute; top: 12px; left: 50%; width: 150px; transform-origin: 50% 130%; transition: transform .2s cubic-bezier(.2, .8, .3, 1), opacity .15s; cursor: pointer; }
+.ex-hand > .ex-card { position: absolute; top: 12px; left: 50%; width: 150px; transform-origin: 50% 130%; will-change: transform; transition: transform .2s cubic-bezier(.2, .8, .3, 1), opacity .15s; cursor: pointer; }
 /* 叠着时只露出左边一条，只放图标和数字 */
 .ex-hand .ex-card-brief em { display: none; }
 .ex-hand.is-tight .ex-card-text { display: none; }

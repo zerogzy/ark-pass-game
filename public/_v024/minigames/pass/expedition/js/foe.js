@@ -2,7 +2,7 @@
 import { esc } from '../../play/shell.js?v=20261229-85';
 import { bust } from './art.js?v=20261229-85';
 import { createEcho, shatter } from './echo.js?v=20261229-85';
-import { banner, burst, centerOf, move, pop, shake } from './fx.js?v=20261229-85';
+import { banner, burst, move, pop, shake, spotOf } from './fx.js?v=20261229-85';
 import { icon } from './icons.js?v=20261229-85';
 import { STATUS_NAMES } from './words.js?v=20261229-85';
 
@@ -78,7 +78,7 @@ export function createFoe(data, height) {
     uid: data.uid, data, el, state,
     /** 特效落在身上的位置：胸口附近。 */
     at() {
-      const spot = centerOf(box);
+      const spot = spotOf(box);
       return { ...spot, y: spot.y - spot.height * 0.16 };
     },
     paint() {
@@ -109,6 +109,15 @@ export function createFoe(data, height) {
       burst(foe.at(), kind);
       shake(box, data.kind === 'boss' ? 6 : 10);
       move(echo.flash, [{ opacity: 0.85 }, { opacity: 0 }], 180, { easing: 'linear' });
+    },
+    /** 没事的时候偶尔错开一下，像信号不稳。常驻的摇摆在慢手机上会掉帧，所以只闪这一下。 */
+    flicker() {
+      move(box, [
+        { transform: 'translate(-5px, 0)', opacity: 0.55 },
+        { transform: 'translate(6px, -2px)', opacity: 0.9, offset: 0.35 },
+        { transform: 'translate(-3px, 1px)', opacity: 0.7, offset: 0.6 },
+        { transform: 'none', opacity: 1 },
+      ], 260, { easing: 'steps(5)' });
     },
     /** 动手前先往后收一下，再往前压过来。 */
     windup() {
