@@ -5,6 +5,7 @@ import { HttpError } from './errors.js';
 import { checkRate } from './limits.js';
 import { getCatalogPayload, quoteKeysForSeries } from './catalog.js';
 import { draw, setAutoSell } from './draw.js';
+import { registerDuel } from './duel/index.js';
 import {
   farmAction,
   getFarmSocial,
@@ -216,8 +217,9 @@ app.post('/api/farm/visit', (req) => farmCall(req, visitFarm));
 app.post('/api/farm/steal', (req) => farmCall(req, stealFarm));
 app.post('/api/farm/inbox/read', (req) => farmCall(req, readInbox));
 
-// 九宫对弈、残响远征。
+// 新玩法：首页摘要、九宫对弈。
 registerPlay(app);
+registerDuel(app);
 
 // 每日签到与每周低保。
 app.post('/api/welfare', async (req) => {

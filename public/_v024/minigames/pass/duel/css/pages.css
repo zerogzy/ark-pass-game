@@ -1,0 +1,152 @@
+/* 对局首页、擂台、榜单、规则和开打前的弹层。棋盘在 match.css，牌组页在 deck.css。 */
+
+.is-up { color: var(--good-ink); }
+.is-down { color: var(--bad); }
+
+/* ---------- 没下完的一局、待领的奖励 ---------- */
+
+.du-resume {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 68px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  text-align: left;
+}
+.du-resume > span:not(.pl-row-art) { display: grid; flex: 1 1 auto; gap: 2px; min-width: 0; }
+.du-resume b { overflow: hidden; font-size: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.du-resume small { color: var(--muted); font-size: 12px; }
+.du-resume .btn { font-style: normal; }
+.du-resume.is-prize { padding-left: 18px; }
+
+/* ---------- 海报 ---------- */
+
+/* 人物贴着画框，左边沿着画框的斜边收住，肩膀不会被切出一条直边。--tall 是人物比画框高多少 */
+.pl-poster .pl-poster-cast { --tall: 1.24; padding-left: 0; }
+.pl-poster .pl-poster-cast img { height: calc(var(--tall) * 100%); clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% / var(--tall))); }
+
+.du-today { min-height: 330px; }
+.du-today h1 { font-size: 48px; }
+.du-ink { margin-top: 18px; min-width: 132px; border-color: var(--ink); background: var(--ink); color: #fff; font-weight: 700; }
+.du-ink:hover { background: #2a2f37; }
+.pl-poster-foot .du-names { font: 700 15px/1 "Pass Print SC", var(--display); }
+.du-points { font-family: var(--display) !important; font-size: 64px !important; line-height: 1 !important; }
+
+/* ---------- 守擂人 ---------- */
+
+.du-chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.du-chapters .pl-panel-head { margin-bottom: 8px; }
+.du-tally { margin-left: auto; font: 700 14px/1 var(--display); font-variant-numeric: tabular-nums; }
+.du-keepers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.du-keeper {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 30px 24px;
+  justify-items: center;
+  align-items: center;
+  min-width: 0;
+  padding: 0 0 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+.du-keeper-art { position: relative; width: 100%; aspect-ratio: 1 / 1.12; overflow: hidden; background: linear-gradient(170deg, #e8edf2, #aeb9c6); }
+.du-keeper-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: scale .3s; }
+.du-keeper:not(:disabled):hover img { scale: 1.05; }
+.du-keeper b { max-width: 100%; padding: 0 4px; overflow: hidden; font-size: 14px; white-space: nowrap; }
+.du-state { display: inline-flex; align-items: center; gap: 3px; color: var(--muted); font-size: 12px; }
+.du-state .pl-price { color: var(--text); }
+.du-state .pl-icon { width: 16px; height: 16px; }
+.du-state.is-done { color: var(--good-ink); font-weight: 600; }
+/* 现在该打的这一位：玩法底色加斜纹 */
+.du-keeper.is-next { border: 2px solid var(--coat); }
+.du-keeper.is-next .du-keeper-art {
+  background:
+    repeating-linear-gradient(135deg, rgb(20 23 28 / .9) 0 6px, transparent 6px 12px) 0 100% / 100% 12px no-repeat,
+    radial-gradient(90% 90% at 80% 0, rgb(255 255 255 / .55), transparent 60%),
+    var(--coat);
+}
+.du-keeper.is-locked .du-keeper-art { background: var(--field-bg); }
+.du-keeper.is-locked img { opacity: .2; filter: grayscale(1); }
+.du-keeper.is-locked b { color: var(--faint); }
+
+/* ---------- 开打前的弹层 ---------- */
+
+.du-meet { min-height: 150px; }
+.du-meet .pl-poster-copy { max-width: 58%; padding: 14px 16px; }
+.du-meet p { font-size: 15px; font-weight: 600; line-height: 1.5; text-wrap: balance; }
+.du-meet .pl-poster-cast { --lean: 40px; --stripe: 24px; --ink: 6px; }
+.du-rule-list { margin: 12px 0 14px; }
+.du-rule { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.du-rule + .du-rule { margin-top: 6px; }
+.du-rule .pl-tag { flex: 0 0 auto; font-style: normal; }
+.du-rule p { flex: 1 1 auto; color: var(--muted); font-size: 13px; line-height: 1.5; text-wrap: pretty; }
+.du-ground { display: grid; flex: 0 0 auto; grid-template-columns: repeat(3, 19px); gap: 2px; }
+.du-ground i { display: grid; place-items: center; height: 19px; border-radius: 3px; background: var(--line); color: var(--text); }
+.du-ground i:not(:empty) { background: var(--coat); color: var(--coat-ink); }
+.du-ground .pl-icon { width: 15px; height: 15px; stroke-width: 1.8; }
+.du-jobs { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 4px; color: var(--text); font-size: 13px; }
+.du-jobs span { display: inline-flex; align-items: center; gap: 5px; }
+[data-decks] .du-pills { margin-bottom: 10px; }
+.du-stake { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }
+.du-stake small { color: var(--muted); font-size: 13px; }
+
+/* ---------- 擂台 ---------- */
+
+.du-rival-head { display: flex; align-items: center; justify-content: space-between; min-height: 40px; }
+.du-rival-head h2 { font-size: 18px; }
+.du-rivals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.du-rival { display: grid; gap: 12px; }
+.du-rival-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.du-rival-who .pl-tag { font-style: normal; }
+.du-rival-go { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.du-rival-go .btn { margin-left: auto; }
+.du-empty-guard { display: flex; align-items: center; justify-content: space-between; color: var(--muted); }
+[data-page="arena"] > .pl-panel .du-five { max-width: 460px; }
+
+/* ---------- 榜单 ---------- */
+
+.pl-stage[data-page="rank"] { display: flex; flex-direction: column; align-items: center; }
+.pl-stage > .du-rank, .pl-stage > .du-mine-box { width: 100%; max-width: 760px; }
+.pl-stage > .du-rank { flex: 1 0 auto; }
+.du-score-no { flex: 0 0 auto; font: 800 18px/1 var(--display); font-variant-numeric: tabular-nums; }
+.pl-row-no.is-top { color: var(--text); font-size: 20px; }
+.pl-stage > .du-mine-box { position: sticky; bottom: 0; z-index: 2; margin-bottom: 0; }
+.du-mine { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 20px; border-radius: 14px; background: var(--accent); color: var(--accent-ink); }
+.du-mine .pl-row-no, .du-mine small { color: inherit; opacity: .8; }
+.du-ranks > .pl-skel + .pl-skel { margin-top: 8px; }
+
+/* ---------- 规则 ---------- */
+
+.du-lesson { display: grid; grid-template-columns: 176px minmax(0, 1fr); align-items: center; gap: 18px; padding: 14px 0; }
+.du-lesson + .du-lesson { border-top: 1px solid var(--line-soft); }
+.du-lesson.is-plain { grid-template-columns: minmax(0, 1fr); }
+.du-lesson h3 { margin-bottom: 4px; font-size: 16px; }
+.du-lesson p { color: var(--muted); font-size: 14px; line-height: 1.6; text-wrap: pretty; }
+.du-demo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.du-tile-demo { position: relative; aspect-ratio: 5 / 6; border-radius: 8px; background: var(--field-bg); }
+.du-tile-demo .du-piece { position: absolute; inset: 0; }
+.du-demo:not(.is-tinted) .du-edge { color: #fff; }
+
+@media (max-width: 1000px) {
+  .du-rivals { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+@media (max-width: 760px) {
+  .du-today { min-height: 246px; }
+  .du-today h1 { margin-top: 10px; font-size: 32px; }
+  .du-today h1[data-long="5"] { font-size: 28px; }
+  .du-today h1[data-long="7"] { font-size: 21px; }
+  .du-today .pl-poster-cast { --tall: 1.14; }
+  .du-ink { margin-top: 14px; min-width: 112px; }
+  .du-points { font-size: 48px !important; }
+  .du-chapters { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .du-keepers { gap: 8px; }
+  .du-mine { padding: 8px 14px; }
+  .du-lesson { grid-template-columns: 150px minmax(0, 1fr); gap: 14px; }
+  .du-lesson p { font-size: 13px; }
+}

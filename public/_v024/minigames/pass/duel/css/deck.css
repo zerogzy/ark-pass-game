@@ -1,0 +1,83 @@
+/* 牌组页：电脑上左边是牌组、右边是牌；手机上选好的五张和费用吸在顶上，牌往下滚。 */
+
+.du-builder { display: grid; grid-template-columns: 400px minmax(0, 1fr); align-items: start; gap: 16px; }
+.du-side { position: sticky; top: 0; z-index: 3; }
+.du-setup { display: grid; gap: 10px; }
+.du-setup > .du-pills { display: grid; grid-template-columns: repeat(3, 1fr); }
+.du-guard-mark { position: absolute; top: -6px; right: -4px; padding: 0 5px; border-radius: 6px; background: var(--coat); color: var(--coat-ink); font-size: 11px; font-style: normal; font-weight: 700; line-height: 18px; }
+.du-places { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 14px 0 12px; }
+.du-loan { position: absolute; top: 0; right: 0; z-index: 1; padding: 0 5px; border-radius: 0 0 0 6px; background: var(--coat); color: var(--coat-ink); font-size: 11px; font-style: normal; font-weight: 700; line-height: 17px; }
+.du-place { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 6; padding: 0; border: 0; border-radius: 9px; background: none; }
+span.du-place { border: 1.5px dashed var(--btn-border); color: var(--faint); }
+.du-cost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  min-width: max(16px, calc(20 * var(--u)));
+  padding: 0 3px;
+  border-radius: 0 0 6px;
+  background: #f3f3ef;
+  color: #14171c;
+  font: 800 max(12px, calc(14 * var(--u)))/max(17px, calc(20 * var(--u))) var(--display);
+  text-align: center;
+}
+.du-budget { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.du-budget small, .du-budget span { color: var(--muted); font-size: 13px; }
+.du-budget b { font: 800 16px/1 var(--display); font-variant-numeric: tabular-nums; }
+.du-deck-go { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.du-filters { margin-bottom: 12px; }
+.du-filters span { margin-left: auto; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.du-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px 10px; }
+.du-tile { position: relative; display: grid; grid-template-rows: auto 24px; justify-items: center; min-width: 0; padding: 0; border: 0; background: none; }
+/* 屏幕外的牌不排版不绘制，快速滑动才跟得上；牌的大小由宽度定，不影响每格一样高 */
+.du-tile .du-piece { --u: 1.28px; container-type: normal; content-visibility: auto; }
+.du-tile b { max-width: 100%; margin-top: 4px; overflow: hidden; font-size: 13px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.du-tile .du-piece { transition: transform .15s; }
+.du-tile:not(.is-off):hover .du-piece { transform: translateY(-3px); }
+.du-tile.is-off .du-piece { opacity: .38; }
+.du-tile.is-off b { color: var(--faint); }
+.du-tile.is-chosen .du-piece { outline: 3px solid var(--accent); outline-offset: 1px; }
+.du-why { position: absolute; top: 0; left: 0; z-index: 2; display: grid; place-items: center; width: 100%; aspect-ratio: 5 / 6; pointer-events: none; }
+.is-off .du-why {
+  top: auto;
+  bottom: 24px;
+  aspect-ratio: auto;
+  border-radius: 0 0 9px 9px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 24px;
+}
+.du-why .pl-icon { width: 30px; height: 30px; padding: 5px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); stroke-width: 2.4; }
+
+.du-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.du-option { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 0 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--field-bg); white-space: nowrap; }
+.du-option.is-on { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+@media (max-width: 1000px) {
+  .du-builder { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  /* 外框拆开：切换和按钮跟着滚走，只有五张牌吸在顶上 */
+  .du-side { display: contents; }
+  .du-hold {
+    position: sticky;
+    top: -24px;
+    z-index: 3;
+    margin: 0 -24px;
+    padding: 10px 24px 12px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .du-hold .du-places { margin: 0 auto 10px; max-width: 460px; }
+}
+@media (max-width: 760px) {
+  .du-hold { top: -12px; margin: 0 -14px; padding: 6px 14px 10px; }
+  .du-hold .du-places { gap: 6px; }
+  .du-filters { gap: 6px; }
+  .du-tile .du-piece { --u: .84px; }
+  .du-filters .du-pill { padding: 0 11px; }
+  .du-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 8px; }
+  .du-tile b { font-size: 12px; }
+}

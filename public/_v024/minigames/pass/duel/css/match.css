@@ -1,0 +1,214 @@
+/* 全屏对局。手机竖着排：对手、对手的牌、比分、棋盘、我的牌，一屏放完；电脑和横屏时手牌在两边、棋盘居中。 */
+
+.du-match {
+  --gap: 6px;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  grid-template: "foe" auto "theirs" auto "score" auto "arena" minmax(0, 1fr) "prompt" auto "mine" auto / minmax(0, 1fr);
+  gap: 8px;
+  padding: calc(8px + var(--edge-top)) 12px calc(12px + var(--edge-bottom));
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--foe) 20%, transparent), transparent 34%),
+    linear-gradient(0deg, color-mix(in srgb, var(--me) 22%, transparent), transparent 34%),
+    var(--bg);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: pl-fade .2s;
+}
+.is-playing > :is(.pl-top, .pl-stage, .pl-tabs) { visibility: hidden; }
+
+/* ---------- 对手 ---------- */
+
+.du-foe { display: flex; grid-area: foe; align-items: center; gap: 10px; min-width: 0; }
+.du-foe .pl-row-art { width: 40px; height: 40px; }
+.du-foe-copy { display: grid; flex: 1 1 auto; min-width: 0; }
+.du-foe-copy > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.du-foe-copy b { font-size: 15px; line-height: 1.35; }
+.du-foe-copy small { color: var(--muted); font-size: 12px; }
+.du-rules { display: flex; flex: 0 0 auto; align-items: center; gap: 4px; min-height: 40px; padding: 0; border: 0; background: none; }
+.du-rules .pl-tag { background: var(--ink); color: #fff; font-style: normal; }
+.du-foe .pl-top-btn { flex: 0 0 auto; background: var(--panel); }
+.du-leave { display: none; }
+
+/* ---------- 手牌 ---------- */
+
+.du-hand { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-content: center; gap: var(--gap); }
+.du-hand.is-foe { grid-area: theirs; width: min(100%, 47vh); margin: 0 auto; padding: 0 5%; }
+.du-hand.is-mine { grid-area: mine; width: min(100%, 60vh); margin: 0 auto; }
+.du-slot { position: relative; contain: layout size style; aspect-ratio: 5 / 6; border-radius: 9px; }
+.du-slot:empty { background: color-mix(in srgb, var(--text) 5%, transparent); }
+.is-mine .du-piece { transition: transform .16s cubic-bezier(.2, .8, .3, 1); touch-action: none; }
+.is-mine .du-slot.is-picked .du-piece { transform: translateY(-12px) scale(1.06); }
+.is-mine .du-slot.is-picked { z-index: 2; }
+.is-mine .du-slot.is-away .du-piece { opacity: .25; }
+.du-match[data-turn="foe"] .is-mine .du-piece, .du-match[data-turn="wait"] .is-mine .du-piece { opacity: .62; }
+.du-veil { position: absolute; top: 4px; left: 4px; z-index: 1; padding: 0 4px; border-radius: 5px 0; background: var(--ink); color: #fff; font-size: 11px; font-style: normal; font-weight: 700; line-height: 17px; }
+.du-ghost { position: fixed; top: 0; left: 0; z-index: 40; pointer-events: none; will-change: transform; filter: drop-shadow(0 12px 14px rgb(0 0 0 / .35)); }
+
+/* ---------- 比分：两种颜色从两头拉 ---------- */
+
+.du-score { display: grid; grid-area: score; grid-template-columns: 34px minmax(0, 1fr) 34px; align-items: center; gap: 8px; width: min(100%, 560px); margin: 0 auto; }
+.du-count { font: 800 30px/1 var(--display); font-variant-numeric: tabular-nums; text-align: center; }
+.du-count.is-me { color: color-mix(in srgb, var(--me) 78%, var(--text)); }
+.du-count.is-foe { color: color-mix(in srgb, var(--foe) 78%, var(--text)); }
+/* 条在上，同分归谁挂在正中下面，不挡住两边拉锯的分界 */
+.du-tug { --bar: 14px; position: relative; height: 38px; }
+.du-tug i { position: absolute; inset: 0 0 auto; height: var(--bar); border-radius: 7px; }
+.du-tug-foe { background: repeating-linear-gradient(135deg, var(--foe) 0 5px, var(--foe-dark) 5px 10px); }
+.du-tug-me { z-index: 1; background: var(--me); transform: scaleX(.5); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.2, .8, .3, 1.1); }
+.du-tug .du-tug-me { border-radius: 7px 0 0 7px; }
+.du-tie {
+  position: absolute;
+  top: calc(var(--bar) + 1px);
+  left: 50%;
+  z-index: 2;
+  padding: 0 10px;
+  background: var(--me);
+  color: var(--me-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 21px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.du-tie::before { content: ""; position: absolute; top: calc(-1px - var(--bar)); left: 50%; width: 3px; height: calc(var(--bar) + 1px); margin-left: -1.5px; background: var(--ink); }
+[data-theme="dark"] .du-tie::before { background: #fff; }
+.du-tie[data-side="me"] { border-radius: 0 0 11px 11px; }
+.du-tie[data-side="foe"] { background: var(--foe); color: var(--foe-ink); }
+
+/* ---------- 棋盘 ---------- */
+
+.du-arena { display: grid; grid-area: arena; place-items: center; min-height: 0; container-type: size; }
+.du-board {
+  --wide: min(100cqw, 83.4cqh, 600px);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  width: var(--wide);
+  /* 高屏上格子跟着变高，最多到半身像原来的 3:4 */
+  height: min(100cqh, var(--wide) * 1.33);
+}
+.du-cell {
+  position: relative;
+  display: block;
+  /* 格子大小由棋盘定，里面换了牌不用重排整页 */
+  contain: layout size style;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1.5px solid color-mix(in srgb, var(--text) 16%, var(--panel));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text) 5%, var(--panel));
+  color: var(--muted);
+  touch-action: none;
+}
+.du-cell > .du-piece { position: absolute; inset: -1.5px; width: auto; height: auto; aspect-ratio: auto; }
+.du-cell:has(> .du-piece:not(.is-ghost)) { border-color: transparent; background: none; }
+.du-cell.is-landing { z-index: 5; }
+.is-choosing .du-cell:not(:has(.du-piece:not(.is-ghost))) { border-color: var(--me); background: color-mix(in srgb, var(--me) 12%, var(--panel)); }
+.du-piece.is-ghost { opacity: .72; }
+/* 拖到格子上时，手里的那张吸进格子 */
+.is-aiming .du-ghost { opacity: 0; }
+.is-aiming:has(.du-ghost) .du-piece.is-ghost { opacity: 1; }
+.du-cell > .du-piece { transition: transform .18s cubic-bezier(.2, .8, .3, 1); }
+.du-cell.will-flip { z-index: 3; }
+.du-cell.will-flip > .du-piece { transform: perspective(500px) rotateY(24deg) scale(.94); }
+.du-cell.will-flip::after { content: ""; position: absolute; inset: -4px; z-index: 2; border: 3px dashed var(--me); border-radius: 13px; pointer-events: none; }
+.du-mark { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 3px; border-radius: 8px; background: color-mix(in srgb, var(--coat) 22%, transparent); color: var(--text); }
+.du-mark .pl-icon { width: 34%; height: auto; }
+.du-mark small { font-size: 12px; line-height: 1.2; }
+.du-ring { position: absolute; inset: -3px; z-index: 4; border: 4px solid var(--me); border-radius: 14px; pointer-events: none; }
+.du-ring[data-side="foe"] { border-color: var(--foe); }
+.is-hinted::before { content: ""; position: absolute; inset: -5px; z-index: 3; border: 3px solid var(--text); border-radius: 13px; pointer-events: none; animation: du-hint .7s ease-in-out infinite alternate; }
+@keyframes du-hint { to { opacity: .25; transform: scale(1.03); } }
+
+.du-shout { position: absolute; inset: 0; z-index: 10; display: grid; visibility: hidden; place-items: center; pointer-events: none; }
+.du-shout.is-on { visibility: visible; }
+.du-shout b {
+  padding: 6px 34px 8px;
+  border: solid var(--me);
+  border-width: 0 10px;
+  background: var(--ink);
+  color: #fff;
+  font: 800 44px/1.2 "Pass Print SC", var(--display);
+  white-space: nowrap;
+  transform: skewX(-8deg);
+}
+.du-shout[data-side="foe"] b { border-color: var(--foe); }
+
+/* ---------- 轮到谁 ---------- */
+
+.du-prompt { display: flex; grid-area: prompt; align-items: center; justify-content: center; gap: 10px; min-height: 30px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.du-prompt span { padding: 3px 16px; border-radius: 14px; background: var(--panel); }
+.du-prompt span:empty { display: none; }
+.du-prompt[data-tone="me"] span { background: var(--me); color: var(--me-ink); }
+.du-prompt[data-tone="foe"] span { border-radius: 0; background: var(--foe); color: var(--foe-ink); }
+
+/* ---------- 电脑和横屏 ---------- */
+
+@media (min-width: 700px) and (orientation: landscape) {
+  .du-match {
+    --gap: clamp(5px, 1.1vh, 10px);
+    --card: clamp(44px, 14.6vh, 132px);
+    grid-template:
+      "back score foe" auto
+      "mine arena theirs" minmax(0, 1fr)
+      "mine prompt theirs" auto / minmax(150px, 1fr) minmax(0, 640px) minmax(150px, 1fr);
+    gap: clamp(6px, 1.4vh, 14px) clamp(12px, 2.4vw, 36px);
+    padding: clamp(8px, 2vh, 20px) clamp(14px, 2.4vw, 36px);
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--me) 20%, transparent), transparent 34%),
+      linear-gradient(270deg, color-mix(in srgb, var(--foe) 20%, transparent), transparent 34%),
+      var(--bg);
+  }
+  .du-hand.is-foe, .du-hand.is-mine { grid-template-columns: repeat(2, var(--card)); align-content: center; width: auto; margin: 0; padding: 0; }
+  .du-hand .du-slot:last-child { grid-column: 1 / -1; justify-self: center; width: var(--card); }
+  .du-score { width: 100%; }
+}
+@media (min-width: 1001px) {
+  .du-leave { position: absolute; top: 20px; left: 24px; display: grid; }
+  .du-count { font-size: 38px; }
+  .du-tug { --bar: 16px; height: 42px; }
+  .du-tie { font-size: 13px; line-height: 24px; }
+}
+
+/* ---------- 结算 ---------- */
+
+.du-result { position: fixed; inset: 0; z-index: 40; display: grid; padding: calc(14px + var(--edge-top)) 14px calc(16px + var(--edge-bottom)); overflow-y: auto; background: var(--backdrop); animation: pl-fade .25s; }
+.du-result-card { display: grid; gap: 14px; width: min(100%, 560px); margin: auto; padding: 14px; border-radius: 22px; background: var(--panel); animation: pl-pop .36s cubic-bezier(.2, .9, .3, 1); }
+.du-result .pl-poster { min-height: 300px; --coat: #9aa1ab; }
+.du-result.is-win .pl-poster { --coat: #58b6c2; }
+.du-result h1 { margin: 6px 0 0; font-size: 132px; line-height: 1; animation: du-slam .42s .12s cubic-bezier(.2, .9, .3, 1.15) backwards; }
+@keyframes du-slam { from { opacity: 0; transform: scale(1.9) rotate(-6deg); } }
+.du-result .pl-poster-foot { gap: 14px; padding: 0 20px; }
+.du-result .pl-poster-foot b { font-size: 30px; }
+.du-result .pl-poster-foot i { padding: 0 8px; color: #8b95a3; font-style: normal; }
+.du-result .pl-poster-foot small { font-size: 13px; }
+@media (max-width: 760px) {
+  .du-result .pl-poster .pl-poster-cast { --tall: 1.04; }
+  .du-result h1 { font-size: 116px; }
+}
+.du-line { padding: 0 6px; font-size: 16px; font-weight: 600; }
+.du-gains { display: grid; padding: 0 6px; }
+.du-gain { display: flex; align-items: center; justify-content: space-between; min-height: 48px; color: var(--muted); }
+.du-gain + .du-gain { border-top: 1px solid var(--line-soft); }
+.du-gain b { color: var(--text); font-size: 22px; }
+.du-gain .du-quiet { font-size: 14px; }
+.du-gain small { margin-left: 6px; font-size: 14px; }
+.du-next { display: flex; align-items: center; gap: 10px; }
+.du-gain .du-next { font-size: 15px; }
+.du-next .pl-row-art { width: 38px; height: 38px; }
+.du-result-go { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.du-result-go .btn:first-child { grid-column: 1 / -1; min-height: 50px; font-size: 16px; }
+.du-result-go .btn:nth-child(2):last-child { grid-column: 1 / -1; }
+@media (max-width: 380px) {
+  .du-foe { gap: 8px; }
+  .du-foe-copy small { font-size: 11px; }
+  .du-result h1 { font-size: 96px; }
+}
