@@ -171,7 +171,7 @@
 | `event-panel` | ui.css:259 | index.html:200 |  |
 | `expanded-view` | style.css:676 |  | app.js:1894 app.js:664 |
 | `eyebrow` | base.css:285 light.css:44 responsive.css:75 |  | ui-shared.js:44 |
-| `f` | light.css:320 process.css:67 |  | box-art.js:19 box-art.js:24 card-viewer.js:191 index.html:22 art-hero.js:7 art-inn.js:7 …+4 |
+| `f` | light.css:320 process.css:67 |  | box-art.js:19 box-art.js:24 card-viewer.js:191 index.html:22 art-hero.js:7 art-inn.js:7 …+5 |
 | `farm-board` | farm-compact.css:29 farm.css:7 responsive.css:117 |  | ui-farm.js:134 |
 | `farm-board-foot` | farm-compact.css:41 farm.css:149 farm.css:160 farm.css:161 light.css:147 light.css:148 …+1 |  | ui-farm.js:143 |
 | `farm-layout` | farm.css:1 responsive.css:42 responsive.css:111 responsive.css:114 |  | ui-farm.js:166 |
@@ -355,7 +355,7 @@
 | `lv-sub` | light.css:175 ranch.css:37 responsive.css:220 |  | ui-ranch.js:54 ui-ranch.js:79 |
 | `lv-title` | light.css:172 light.css:173 ranch.css:32 ranch.css:33 responsive.css:219 |  | ui-ranch.js:52 ui-ranch.js:77 |
 | `lv-top` | light.css:167 ranch.css:24 |  | ui-ranch.js:36 ui-ranch.js:51 ui-ranch.js:63 ui-ranch.js:76 |
-| `main` | card-viewer.css:94 |  | market.js:21 market.js:125 market.js:437 market.js:767 pass-effects.js:2 pass-glow.js:5 …+11 |
+| `main` | card-viewer.css:94 |  | market.js:21 market.js:125 market.js:437 market.js:767 pass-effects.js:11 pass-glow.js:5 …+13 |
 | `map-caption` | overview.css:117 responsive.css:94 |  | ui-overview.js:207 |
 | `map-card` | light.css:346 overview.css:10 overview.css:25 responsive.css:82 |  | ui-overview.js:198 |
 | `map-head` | overview.css:48 overview.css:63 overview.css:69 responsive.css:83 responsive.css:84 responsive.css:85 …+1 |  | ui-overview.js:201 |
@@ -385,7 +385,7 @@
 | `menu-state` | inn.css:251 inn.css:252 light.css:216 light.css:217 responsive.css:202 ui-refresh.css:195 |  | ui-inn.js:62 |
 | `merchant-panel` | light.css:268 overlays.css:136 overlays.css:137 |  | ui-modals.js:61 |
 | `meter` | base.css:578 base.css:584 farm.css:90 farm.css:123 light.css:76 light.css:77 …+2 |  | ui-farm.js:67 ui-ranch.js:53 ui-ranch.js:78 |
-| `mix` | draw.css:37 |  | app.js:755 pass-effects.js:2 pass-glow.js:6 pass-glow.js:72 pass-glow.js:91 pass-letters.js:8 …+3 |
+| `mix` | draw.css:37 |  | app.js:755 pass-effects.js:3 pass-effects.js:11 pass-glow.js:6 pass-glow.js:72 pass-glow.js:91 …+5 |
 | `mk-account` | market.css:284 market.css:285 market.css:286 market.css:433 market.css:434 | index.html:372 |  |
 | `mk-back` | market.css:121 market.css:123 market.css:219 market.css:448 | index.html:274 |  |
 | `mk-bg-down` | market.css:276 |  |  |
@@ -500,7 +500,7 @@
 | `open` | style.css:223 |  | app.js:668 app.js:1104 market.js:20 market.js:125 market.js:237 market.js:267 …+2 |
 | `opened` | reveal.css:141 reveal.css:142 reveal.css:143 reveal.css:145 reveal.css:152 reveal.css:153 …+2 |  | reveal.js:343 reveal.js:344 |
 | `out` | light.css:299 process.css:35 |  | app.js:1294 ui-process.js:48 |
-| `p` | light.css:319 process.css:66 |  | app.js:858 app.js:947 app.js:961 app.js:1006 app.js:1124 app.js:1178 …+89 |
+| `p` | light.css:319 process.css:66 |  | app.js:858 app.js:947 app.js:961 app.js:1006 app.js:1124 app.js:1178 …+91 |
 | `page-sub` | base.css:303 responsive.css:74 |  | ui-shared.js:46 |
 | `page-title` | base.css:287 light.css:45 responsive.css:73 |  | ui-shared.js:45 |
 | `panel` | draw.css:97 draw.css:139 base.css:321 base.css:329 friends.css:29 friends.css:144 …+20 | index.html:162 index.html:174 index.html:182 index.html:190 index.html:200 index.html:238 …+9 | ui-farm.js:109 ui-farm.js:134 ui-farm.js:147 ui-farm.js:154 ui-friends.js:121 ui-friends.js:128 …+18 |
@@ -641,7 +641,7 @@
 | `seeds-foot` | farm-compact.css:27 farm.css:192 farm.css:203 light.css:157 responsive.css:128 |  | ui-farm.js:150 |
 | `seeds-panel` | farm-compact.css:8 farm-compact.css:9 responsive.css:116 |  | ui-farm.js:147 |
 | `select-label` | style.css:113 style.css:410 style.css:411 style.css:567 style.css:568 | index.html:405 |  |
-| `sheet` | base.css:494 light.css:67 responsive.css:173 |  | ui-friends.js:183 ui-modals.js:92 pass-effects.js:2 |
+| `sheet` | base.css:494 light.css:67 responsive.css:173 |  | ui-friends.js:183 ui-modals.js:92 pass-effects.js:11 |
 | `sheet-body` | base.css:512 responsive.css:175 |  | ui-friends.js:188 ui-modals.js:97 |
 | `sheet-close` | base.css:513 base.css:524 light.css:70 light.css:71 |  | ui-friends.js:186 ui-modals.js:95 |
 | `sheet-head` | base.css:509 light.css:68 responsive.css:174 |  | ui-friends.js:184 ui-modals.js:93 |
