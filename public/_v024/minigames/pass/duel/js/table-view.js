@@ -61,7 +61,7 @@ export function tableHtml(view, { practice = false } = {}) {
 
 /** 比分条、比分数字和同分归谁。 */
 export function paintScore(root, { score, tie }) {
-  root.style.setProperty('--mine', score.me / 10);
+  root.querySelector('.du-tug-me').style.transform = `scaleX(${score.me / 10})`;
   root.querySelector('.du-count.is-me').textContent = score.me;
   root.querySelector('.du-count.is-foe').textContent = score.foe;
   const mark = root.querySelector('.du-tie');

@@ -6,7 +6,7 @@ import { JOBS, canBring, costOf, info, isLoan, keepDecks, recall, remember, stor
 import { jobIcon, pieceHtml } from './piece.js?v=20261229-85';
 
 const SIZE = 5;
-/** 某个方向有这么大才算硬边。 */
+/** 按方向筛选时，那条边至少要这么大。 */
 const HARD = 8;
 const SIDES = ['上', '右', '下', '左'];
 const total = ({ edges }) => edges.reduce((sum, edge) => sum + edge, 0);
@@ -15,7 +15,7 @@ const byRank = (a, b) => b.stars - a.stars || b.stage - a.stage || total(b) - to
 const FILTERS = {
   star: { name: '星级', all: '全部', options: [6, 5, 4, 3, 2, 1].map((star) => [String(star), `${star} 星`]), fits: (card, star) => card.stars === Number(star) },
   job: { name: '职业', all: '全部', options: Object.entries(JOBS), fits: (card, job) => card.profession === job },
-  side: { name: '硬边', all: '不限', options: SIDES.map((word, at) => [String(at), `${word}边`]), fits: (card, at) => card.edges[Number(at)] >= HARD },
+  side: { name: '方向', all: '不限', options: SIDES.map((word, at) => [String(at), `${word}边`]), fits: (card, at) => card.edges[Number(at)] >= HARD },
   sort: { name: '排序', all: '星级', options: [['cheap', '费用低'], ...SIDES.map((word, at) => [String(at), `${word}边大`])] },
 };
 const picked = { star: '', job: '', side: '', sort: '' };
@@ -62,7 +62,7 @@ function tileHtml(at) {
   const why = whyNot(card);
   const chosen = draft.includes(card.key);
   return `<button class="du-tile${chosen ? ' is-chosen' : ''}${why ? ' is-off' : ''}" type="button" data-do="toggle" data-key="${card.key}" data-sfx="none">
-    ${pieceHtml(card.key, { more: `${costTag(card.cost)}${isLoan(card.key) ? '<i class="du-loan">借</i>' : ''}`, eager: false })}
+    ${pieceHtml(card.key, { more: `${costTag(card.cost)}${isLoan(card.key) ? '<i class="du-loan">借</i>' : ''}` })}
     <span class="du-why">${chosen ? icon('check') : why}</span>
     <b>${esc(card.name)}</b>
   </button>`;

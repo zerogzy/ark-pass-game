@@ -3,7 +3,8 @@ import { esc, isStill, pushBack, rollNumber, sound } from '../../play/shell.js?v
 import { bust, nameOf, store } from './data.js?v=20261229-85';
 import { faceHtml } from './piece.js?v=20261229-85';
 
-const REASONS = { flips: '最后翻子', forfeit: '认输' };
+/** 不是靠棋子多少分出胜负时，写明是怎么赢的。 */
+const reasonOf = (reason, won) => ({ flips: `${won ? '你' : '对方'}最后翻子`, forfeit: '认输' })[reason];
 const signed = (value) => (value > 0 ? `+${value}` : String(value).replace('-', '−'));
 
 function rowsHtml({ outcome, coins, points, unlocked }) {
@@ -35,7 +36,7 @@ export function showResult(view, { buttons, leave }) {
       <div class="pl-poster-cast"><img src="${bust(foe.key, 1)}" alt=""></div>
       <div class="pl-poster-copy"><span class="pl-stamp">${esc(foe.name)}</span><h1>${won ? '胜' : '负'}</h1></div>
       <div class="pl-poster-foot"><b>${result.score.me}<i>:</i>${result.score.foe}</b>
-        ${REASONS[result.reason] ? `<small>${REASONS[result.reason]}</small>` : ''}</div>
+        ${reasonOf(result.reason, won) ? `<small>${reasonOf(result.reason, won)}</small>` : ''}</div>
     </div>
     ${result.line ? `<p class="du-line">${esc(result.line)}</p>` : ''}
     <div class="du-gains">${rowsHtml(result)}</div>

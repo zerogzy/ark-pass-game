@@ -10,7 +10,7 @@ const BOARD = { 1: ['foe', 'char_144_red:1'], 2: ['me', 'char_002_amiya:1'], 3: 
 
 /** 每一步要放哪张、放哪格、怎么说，和对手接着走的那一步。 */
 const STEPS = [
-  { slot: 0, cell: 7, text: '挨着的边，数大的翻数小的', reply: [0, 8] },
+  { slot: 0, cell: 7, text: '挨着的边，点数大的翻小的', reply: [0, 8] },
   { slot: 1, cell: 0, text: '两边都相等，一起翻', reply: [1, 5] },
   { slot: 2, cell: 6, text: '同分时，最后翻子的赢' },
 ];

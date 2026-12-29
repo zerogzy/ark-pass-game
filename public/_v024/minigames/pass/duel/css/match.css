@@ -39,7 +39,7 @@
 .du-hand { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-content: center; gap: var(--gap); }
 .du-hand.is-foe { grid-area: theirs; width: min(100%, 47vh); margin: 0 auto; padding: 0 5%; }
 .du-hand.is-mine { grid-area: mine; width: min(100%, 60vh); margin: 0 auto; }
-.du-slot { position: relative; aspect-ratio: 5 / 6; border-radius: 9px; }
+.du-slot { position: relative; contain: layout size style; aspect-ratio: 5 / 6; border-radius: 9px; }
 .du-slot:empty { background: color-mix(in srgb, var(--text) 5%, transparent); }
 .is-mine .du-piece { transition: transform .16s cubic-bezier(.2, .8, .3, 1); touch-action: none; }
 .is-mine .du-slot.is-picked .du-piece { transform: translateY(-12px) scale(1.06); }
@@ -59,7 +59,7 @@
 .du-tug { --bar: 14px; position: relative; height: 38px; }
 .du-tug i { position: absolute; inset: 0 0 auto; height: var(--bar); border-radius: 7px; }
 .du-tug-foe { background: repeating-linear-gradient(135deg, var(--foe) 0 5px, var(--foe-dark) 5px 10px); }
-.du-tug-me { z-index: 1; background: var(--me); transform: scaleX(var(--mine, .5)); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.2, .8, .3, 1.1); }
+.du-tug-me { z-index: 1; background: var(--me); transform: scaleX(.5); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.2, .8, .3, 1.1); }
 .du-tug .du-tug-me { border-radius: 7px 0 0 7px; }
 .du-tie {
   position: absolute;
@@ -97,6 +97,8 @@
 .du-cell {
   position: relative;
   display: block;
+  /* 格子大小由棋盘定，里面换了牌不用重排整页 */
+  contain: layout size style;
   min-width: 0;
   min-height: 0;
   padding: 0;
@@ -144,6 +146,7 @@
 
 .du-prompt { display: flex; grid-area: prompt; align-items: center; justify-content: center; gap: 10px; min-height: 30px; font-size: 14px; font-weight: 700; white-space: nowrap; }
 .du-prompt span { padding: 3px 16px; border-radius: 14px; background: var(--panel); }
+.du-prompt span:empty { display: none; }
 .du-prompt[data-tone="me"] span { background: var(--me); color: var(--me-ink); }
 .du-prompt[data-tone="foe"] span { border-radius: 0; background: var(--foe); color: var(--foe-ink); }
 
@@ -203,3 +206,8 @@
 .du-next .pl-row-art { width: 38px; height: 38px; }
 .du-result-go { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .du-result-go .btn:first-child { grid-column: 1 / -1; min-height: 50px; font-size: 16px; }
+@media (max-width: 380px) {
+  .du-foe { gap: 8px; }
+  .du-foe-copy small { font-size: 11px; }
+  .du-result h1 { font-size: 96px; }
+}

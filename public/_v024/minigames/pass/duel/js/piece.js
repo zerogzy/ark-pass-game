@@ -30,11 +30,11 @@ export function edgesHtml(edges, base = edges) {
 const say = ({ name, stars }, edges) => `${name}，${stars} 星，${EDGES.map((word, at) => `${word} ${digit(edges[at])}`).join(' ')}`;
 
 /** side 是 me、foe 或空；edges 不写就用牌面的点数；more 加在里面，attrs 加在标签上。 */
-export function pieceHtml(key, { side = '', edges, more = '', attrs = '', tag = 'span', eager = true } = {}) {
+export function pieceHtml(key, { side = '', edges, more = '', attrs = '', tag = 'span' } = {}) {
   const card = info(key);
   const now = edges || card.edges;
   return `<${tag} class="du-piece${side ? ` is-${side}` : ''}" data-key="${key}" aria-label="${say(card, now)}" ${attrs}>
-    <span class="du-art"><img src="${bust(key)}" alt="" draggable="false" ${eager ? '' : 'loading="lazy"'} decoding="async"></span>
+    <span class="du-art"><img src="${bust(key)}" alt="" draggable="false" decoding="async"></span>
     ${edgesHtml(now, card.edges)}
     <i class="du-job">${jobIcon(card.profession)}</i><i class="du-stars" data-stars="${card.stars}">${card.stars}</i>${more}
   </${tag}>`;

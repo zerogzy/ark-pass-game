@@ -151,6 +151,7 @@ async function place(cell, origin) {
   mine.picked = null;
   clearAim();
   mine.root.classList.remove('is-choosing');
+  paintPrompt(mine.root, '', 'me');
   for (const node of mine.root.querySelectorAll('.is-picked, .is-hinted')) node.classList.remove('is-picked', 'is-hinted');
 
   const body = { match_id: view.id, turn: view.turn, hand: slot, cell };

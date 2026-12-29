@@ -124,7 +124,7 @@ export function bindPointer(table) {
       event.preventDefault();
       cursor = step(cursor, ARROWS[event.key]);
       table.aim(cursor);
-    } else if (event.key === 'Enter' && cursor !== null && table.picked() !== null && table.isFree(cursor)) {
+    } else if (event.key === 'Enter' && !event.target.closest?.('[data-do]') && cursor !== null && table.picked() !== null && table.isFree(cursor)) {
       event.preventDefault();
       table.place(cursor);
     }
