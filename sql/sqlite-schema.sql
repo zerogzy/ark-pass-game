@@ -283,3 +283,44 @@ WITH RECURSIVE old(card_key, serial) AS (
 )
 INSERT OR IGNORE INTO pass_stamps (card_key, serial) SELECT card_key, serial FROM old;
 INSERT OR IGNORE INTO schema_migrations (version) VALUES ('006_random_serial');
+
+-- 新玩法的发奖次数。owner 是 p:玩家编号 或 d:设备哈希，同一次发奖两边各记一份。
+
+CREATE TABLE IF NOT EXISTS play_rewards (
+  owner TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  period TEXT NOT NULL,
+  count INTEGER NOT NULL DEFAULT 0,
+  coins INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (owner, mode, period)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS idx_play_rewards_updated ON play_rewards(updated_at);
+
+-- 残响远征：每人一行进度；进行中的一局单独存，每人最多一局，结束后留到下一局开始，好让断线的人重新取回结算。
+
+CREATE TABLE IF NOT EXISTS expedition_progress (
+  player_id TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE,
+  depth INTEGER NOT NULL DEFAULT 1,
+  runs INTEGER NOT NULL DEFAULT 0,
+  wins INTEGER NOT NULL DEFAULT 0,
+  best_score INTEGER NOT NULL DEFAULT 0,
+  stats_json TEXT NOT NULL DEFAULT '{}',
+  week TEXT NOT NULL DEFAULT '',
+  week_score INTEGER NOT NULL DEFAULT 0,
+  week_depth INTEGER NOT NULL DEFAULT 0,
+  week_at INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_expedition_week ON expedition_progress(week, week_score);
+
+CREATE TABLE IF NOT EXISTS expedition_runs (
+  player_id TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE,
+  run_id TEXT NOT NULL,
+  request_id TEXT NOT NULL,
+  step INTEGER NOT NULL,
+  over INTEGER NOT NULL DEFAULT 0,
+  state_json TEXT NOT NULL,
+  request_hash TEXT NOT NULL,
+  response_json TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);

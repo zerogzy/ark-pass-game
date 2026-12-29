@@ -34,20 +34,20 @@ const NORMAL = [
   { id: 'card', name: '商会会员卡', mods: { price: -0.2 } },
   { id: 'sketchbook', name: '速写本', mods: { choices: 1 } },
   { id: 'lunchbox', name: '保温饭盒', mods: { restHeal: 0.15 } },
-  { id: 'needle', name: '最后一支针剂', mods: { revive: 0.3 } },
+  { id: 'needle', name: '最后一支针剂', mods: { revive: 0.2 } },
   { id: 'coin', name: '压岁钱', pickup: [{ op: 'supply', n: 120 }] },
   { id: 'heart', name: '备用心率带', pickup: [{ op: 'maxHp', n: 10 }] },
-  { id: 'toolbox', name: '工程部工具箱', pickup: [{ op: 'refineRandom', n: 3 }] },
+  { id: 'toolbox', name: '工程部工具箱', pickup: [{ op: 'refineRandom', n: 4 }] },
 ];
 
 const BOSS = [
   { id: 'reactor', name: '过载反应炉', mods: { energy: 1, draw: -1 } },
-  { id: 'backpack', name: '沉重行囊', mods: { energy: 1, restHeal: -0.2 } },
+  { id: 'backpack', name: '沉重行囊', mods: { energy: 1, restHeal: -0.1 } },
   { id: 'recorder', name: '循环磁带', mods: { draw: 1 }, triggers: atStart({ op: 'draw', n: 1 }) },
-  { id: 'blade', name: '无鞘之刃', triggers: [...atStart(status('strength', 3)), { on: 'turnStart', fx: [{ op: 'lose', n: 1, to: 'self' }] }] },
+  { id: 'blade', name: '无鞘之刃', triggers: atStart(status('strength', 4)) },
   { id: 'core', name: '不熄的炉芯', triggers: [{ on: 'turnStart', fx: [status('burn', 2, 'foes')] }] },
   { id: 'bulwark', name: '舰桥隔板', mods: { keepBlock: 0.5 }, triggers: atStart({ op: 'block', n: 10 }) },
-  { id: 'banner', name: '褪色的旗', triggers: [...atStart(status('thorns', 3), status('regen', 3))] },
+  { id: 'banner', name: '褪色的旗', triggers: [...atStart(status('thorns', 2), status('regen', 2))] },
 ];
 
 export const RELICS = new Map([...NORMAL, ...BOSS.map((relic) => ({ ...relic, boss: true }))].map((relic) => [relic.id, relic]));

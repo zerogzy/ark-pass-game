@@ -15,7 +15,7 @@ const unitOf = (uid, hp, maxHp) => ({ uid, hp, maxHp, block: 0, status: {}, fres
 function spawn(run, id, index) {
   const def = ENEMIES.get(id);
   const mods = depthMods(run.depth);
-  const hp = Math.round(randomInt(run, def.hp[0], def.hp[1]) * ACT_HP[run.act - 1] * (1 + mods.hp));
+  const hp = Math.round(randomInt(run, def.hp[0], def.hp[1]) * ACT_HP[run.act - 1] * (1 + mods.hp + (def.kind === 'elite' ? mods.eliteHp : 0)));
   const enemy = {
     ...unitOf(`e${index + 1}`, hp, hp),
     id,

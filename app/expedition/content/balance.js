@@ -5,15 +5,15 @@ export const HAND_MAX = 10;
 export const ENERGY = 3;
 
 /** 牌面数值的倍率，3 星精一是 1；大隐藏按精二算。 */
-const STAR_POWER = { 1: 0.94, 2: 0.97, 3: 1, 4: 1.04, 5: 1.08, 6: 1.12 };
-export const powerOf = ({ stars, stage }) => (STAR_POWER[stars] || 1) + (stage >= 2 ? 0.06 : 0);
+const STAR_POWER = { 1: 0.94, 2: 0.97, 3: 1, 4: 1.06, 5: 1.11, 6: 1.17 };
+export const powerOf = ({ stars, stage }) => (STAR_POWER[stars] || 1) + (stage >= 2 ? 0.08 : 0);
 
 /** 每位干员给队伍加的生命。 */
 export const hpOf = ({ stars, stage, profession }) => 14 + stars + (stage >= 2 ? 2 : 0) + (profession === 'tank' ? 3 : 0);
 
 /** 三层敌人的生命和攻击倍率。 */
-export const ACT_HP = [1, 1, 1];
-export const ACT_ATTACK = [1, 1, 1];
+export const ACT_HP = [0.92, 0.82, 0.74];
+export const ACT_ATTACK = [0.92, 0.83, 0.76];
 
 /** 拖到这一回合之后，敌人每回合攻势增加，免得无限拖下去。 */
 export const RAGE = { from: 13, strength: 2 };

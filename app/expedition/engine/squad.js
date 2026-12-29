@@ -10,7 +10,8 @@ export const SQUAD_SIZE = 4;
 export function memberOf(card, borrowed = false) {
   const { key, id, name, stars, profession, team } = card;
   const stage = Math.min(2, card.stage);
-  return { key, id, name, stars, stage, look: card.stage, profession, team, borrowed, hp: hpOf({ stars, stage, profession }), power: powerOf({ stars, stage }) };
+  const [hp, power] = [hpOf({ stars, stage, profession }), powerOf({ stars, stage })];
+  return { key, id, name, stars, stage, profession, team, borrowed, hp, power };
 }
 
 function countBy(squad, field) {

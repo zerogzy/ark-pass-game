@@ -2,7 +2,6 @@
 import { getCard } from '../../catalog.js';
 import { LOOT, PRICES } from '../content/balance.js';
 import { lootCards } from '../content/cards.js';
-import { depthMods } from '../content/depths.js';
 import { BOSS_RELICS, NORMAL_RELICS, RELICS } from '../content/relics.js';
 import { runOp } from './run-effects.js';
 import { pickOne, pickSome, random } from './rng.js';
@@ -51,7 +50,7 @@ export function gainCard(run, card, events) {
   events.push({ type: 'card_gain', uid: own.uid, id });
 }
 
-export const priceOf = (run, base) => Math.round(base * Math.max(0.3, 1 + depthMods(run.depth).price + modOf(run, 'price')));
+export const priceOf = (run, base) => Math.round(base * Math.max(0.3, 1 + modOf(run, 'price')));
 export const removePrice = (run) => priceOf(run, PRICES.remove + PRICES.removeStep * run.removed);
 
 /** 行商：五张牌、三件收藏品，价格上下浮动一成。 */

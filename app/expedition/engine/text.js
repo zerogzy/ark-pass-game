@@ -31,7 +31,7 @@ const WRITERS = {
     const times = val(fx.times, env.up) || 1;
     const lead = { foe: '造成 ', foes: '对所有敌人造成 ', random: '随机对一名敌人造成 ' }[fx.to || 'foe'];
     return [
-      lead, number(n, base), ' 点伤害',
+      fx.when ? `再${lead}` : lead, number(n, base), ' 点伤害',
       ...(times > 1 ? ['，共 ', number(times), ' 次'] : []),
       ...(fx.pierce ? ['，无视护盾'] : []),
       ...perText(env, fx.per, '，伤害'),
@@ -41,8 +41,11 @@ const WRITERS = {
   heal: (env, fx) => ['回复 ', number(scaled(fx.n, env)), ' 点生命'],
   lose: (env, fx) => [whom(env, fx.to), '失去 ', number(val(fx.n, env.up)), ' 点生命'],
   status(env, fx) {
-    const to = whom(env, fx.to);
-    return [fx.to === 'self' ? '获得 ' : `${to}获得 `, number(val(fx.n, env.up)), ` 层${STATUSES[fx.id].name}`];
+    const to = fx.to || 'foe';
+    let lead = `对${whom(env, to)}施加 `;
+    if (to === 'self') lead = '获得 ';
+    else if (to === 'foe' && !env.enemy) lead = '施加 ';
+    return [lead, number(val(fx.n, env.up)), ` 层${STATUSES[fx.id].name}`];
   },
   draw: (env, fx) => ['抽 ', number(val(fx.n, env.up)), ' 张牌'],
   energy: (env, fx) => ['获得 ', number(val(fx.n, env.up)), ' 点费用'],
@@ -77,12 +80,18 @@ const EVERY = {
   playSkill: (n) => ['每打出 ', n, ' 张技巧牌'],
 };
 
+/** 持续效果和带条件的效果各自成句，免得分不清管到哪里；条件相同的连着写，只说一遍。 */
 function joined(env, list) {
-  return list.flatMap((fx, index) => [
-    ...(index ? ['，'] : []),
-    ...(fx.when ? [`${CONDITIONS[fx.when].text}，`] : []),
-    ...WRITERS[fx.op](env, fx),
-  ]);
+  return list.flatMap((fx, index) => {
+    const last = list[index - 1];
+    const same = last && last.when === fx.when;
+    const apart = last && (!same || last.op === 'aura' || fx.op === 'aura');
+    return [
+      ...(last ? [apart ? '。' : '，'] : []),
+      ...(fx.when && !same ? [`${CONDITIONS[fx.when].text}，`] : []),
+      ...WRITERS[fx.op](env, fx),
+    ];
+  });
 }
 
 /** 触发类：时机、条件、次数限制，然后是效果。 */

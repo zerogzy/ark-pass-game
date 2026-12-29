@@ -16,6 +16,7 @@ import {
   stealFarm,
   visitFarm,
 } from './farm.js';
+import { registerExpedition } from './expedition/index.js';
 import { startMaintenance, stopMaintenance } from './maintenance.js';
 import {
   closePosition,
@@ -214,6 +215,8 @@ app.post('/api/farm/friend/remove', (req) => farmCall(req, removeFriend));
 app.post('/api/farm/visit', (req) => farmCall(req, visitFarm));
 app.post('/api/farm/steal', (req) => farmCall(req, stealFarm));
 app.post('/api/farm/inbox/read', (req) => farmCall(req, readInbox));
+
+registerExpedition(app);
 
 // 每日签到与每周低保。
 app.post('/api/welfare', async (req) => {
