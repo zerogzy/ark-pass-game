@@ -12,7 +12,7 @@
 | [`sql/002_draw.sql`](#f-8398799e54) | 16 | 10 | 历史 MySQL/MariaDB 迁移脚本第 2 步：为抽卡层增加两张全局计数表 `pass_serials`（按卡面 key 的序号）和 `pass_counters`（命名计… |
 | [`sql/003_device_guest.sql`](#f-e04b197218) | 19 | 11 | 历史 MariaDB 迁移脚本第 3 步：实现「每个浏览器设备只有一份游客存档」——给 `sessions` 加 `device_hash` 列、新建 `guest_device… |
 | [`sql/README.md`](#f-fca6a46d45) | 8 | 1 | `sql/` 目录的简短英文说明（8 行）：声明当前生效的数据库是 SQLite，由 `sqlite-schema.sql` 在 `ARK_DB_PATH`（默认 `data/a… |
-| [`sql/sqlite-schema.sql`](#f-3869af7563) | 285 | 208 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 24 张表（`accounts`、`players`、`sessions`、`guest_devices`、`d… |
+| [`sql/sqlite-schema.sql`](#f-3869af7563) | 330 | 245 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 27 张表（`accounts`、`players`、`sessions`、`guest_devices`、`d… |
 
 ## 逐文件索引
 
@@ -139,9 +139,9 @@
 
 ### `sql/sqlite-schema.sql` <a id="f-3869af7563"></a>
 
-> 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 24 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatars`、`recovery_codes`、`idempotency`、`pass_serials`（旧的顺序号）、`pass_stamps`（已发出的钢印号）、`pass_counters`、`schema_migrations`，农庄的 `friends`、`friend_requests` 和只在升级时读一次的旧表 `follows`，以及模拟股市的 9 张 `market_*` 表）、12 个索引和初始行。`app/db.js` 在模块加载时（`app/server.js` 启动以及每次运行 `app/admin.js`）用 `db.exec` 把整个文件执行一遍，库文件路径取 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`），同时开启 WAL 和 `foreign_keys = ON`，所以文件里的外键级联是真正生效的。所有语句都是 `IF NOT EXISTS` / `INSERT OR IGNORE`，可重复执行，旧钢印号和旧农庄关注关系的迁移靠 `schema_migrations` 里的标记只搬一次；也正因如此，修改已有表的列定义不会作用到现存数据库，项目里没有通用的迁移机制。
+> 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 27 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatars`、`recovery_codes`、`idempotency`、`pass_serials`（旧的顺序号）、`pass_stamps`（已发出的钢印号）、`pass_counters`、`schema_migrations`，农庄的 `friends`、`friend_requests` 和只在升级时读一次的旧表 `follows`，模拟股市的 9 张 `market_*` 表，新玩法共用的发奖记录 `play_rewards`，以及九宫对弈的 `duel_players`、`duel_matches`）、15 个索引和初始行。`app/db.js` 在模块加载时（`app/server.js` 启动以及每次运行 `app/admin.js`）用 `db.exec` 把整个文件执行一遍，库文件路径取 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`），同时开启 WAL 和 `foreign_keys = ON`，所以文件里的外键级联是真正生效的。所有语句都是 `IF NOT EXISTS` / `INSERT OR IGNORE`，可重复执行，旧钢印号和旧农庄关注关系的迁移靠 `schema_migrations` 里的标记只搬一次；也正因如此，修改已有表的列定义不会作用到现存数据库，项目里没有通用的迁移机制。
 
-- 类型 sql · 285 行 · 10,840 字节 · blob `6ad8409c21` · 解析：手写 SQL 分词 · 索引单元 208
+- 类型 sql · 330 行 · 12,539 字节 · blob `c9361836f1` · 解析：手写 SQL 分词 · 索引单元 245
 - 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`sql/README.md`](#f-fca6a46d45)、[`test/account.test.mjs`](10-deploy-meta.md#f-1c8d3be68c)、[`test/upgrade.test.mjs`](10-deploy-meta.md#f-6c48c7e7e7)
 
 | 位置 | 类型 | 对象 | 定义 | 说明 |
@@ -354,4 +354,41 @@
 | <a id="u-130cfcce51"></a>L276 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('005_market…` |  | 登记股市建表的版本标记 `005_market`，重复执行时忽略。 |
 | <a id="u-a18c3b611f"></a>L278–284 | 语句 | `WITH RECURSIVE old(card_key, serial) AS ( SELECT card_key, last_seria…` |  | 一次性迁移：没有 `006_random_serial` 标记时，把 `pass_serials` 里每款卡从 1 到 `last_serial` 的旧号逐个写进 `pass_stamps`；有标记后每次启动执行都不产生数据。 |
 | <a id="u-25d90419ce"></a>L285 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('006_random…` |  | 写入迁移标记 `006_random_serial`，表示旧的顺序号已搬进 `pass_stamps`。 |
+| <a id="u-8856fb38af"></a>L287 | 注释 | `-- 新玩法的发奖次数。owner 是 p:玩家编号 或 d:设备哈希，同一次发奖两边各记一份。` |  |  |
+| <a id="u-3b0ab474bd"></a>L289–297 | 表 | `play_rewards` | `WITHOUT ROWID` | 新玩法的发奖次数：每个玩法、每个周期，玩家和设备各记一行。 |
+| <a id="u-fc2b418949"></a>L290 | 列 | ↳ `play_rewards.owner` | `TEXT NOT NULL` | 记在谁名下：`p:` 加玩家编号，或 `d:` 加设备哈希。 |
+| <a id="u-bf021d4b55"></a>L291 | 列 | ↳ `play_rewards.mode` | `TEXT NOT NULL` | 哪个玩法的哪种奖励。 |
+| <a id="u-e8d6647018"></a>L292 | 列 | ↳ `play_rewards.period` | `TEXT NOT NULL` | 周期：日期、周一的日期或 `once`。 |
+| <a id="u-9521c2ae47"></a>L293 | 列 | ↳ `play_rewards.count` | `INTEGER NOT NULL DEFAULT 0` | 这个周期领了几次。 |
+| <a id="u-4cffb8d95b"></a>L294 | 列 | ↳ `play_rewards.coins` | `INTEGER NOT NULL DEFAULT 0` | 这个周期一共领了多少缘元。 |
+| <a id="u-b050e19c9a"></a>L295 | 列 | ↳ `play_rewards.updated_at` | `INTEGER NOT NULL` | 最近一次发奖的时间（Unix 秒）。 |
+| <a id="u-f4577b51a3"></a>L296 | 约束 | ↳ `PRIMARY KEY (owner, mode, period)` | `PRIMARY KEY (owner, mode, period)` |  |
+| <a id="u-c64c5e492a"></a>L298 | 索引 | `idx_play_rewards_updated` | ON `play_rewards(updated_at)` | 按时间找旧记录用的索引。 |
+| <a id="u-202a162212"></a>L300 | 注释 | `-- 九宫对弈。duel_players 每人一行：牌组、守阵、守擂进度、擂台积分；duel_matches 是最近一…` |  |  |
+| <a id="u-6329d83e49"></a>L302–317 | 表 | `duel_players` |  | 九宫对弈每人一行：牌组、守阵、守擂进度、擂台积分和战绩。 |
+| <a id="u-bd94193ae6"></a>L303 | 列 | ↳ `duel_players.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 玩家编号，玩家删除时一起删掉。 |
+| <a id="u-447c453b8c"></a>L304 | 列 | ↳ `duel_players.decks_json` | `TEXT NOT NULL DEFAULT '[]'` | 三套牌组，每套是五个卡的键，空的是 null。 |
+| <a id="u-b96403a390"></a>L305 | 列 | ↳ `duel_players.defense` | `INTEGER NULL` | 守阵用第几套牌组，没设是空。 |
+| <a id="u-a46d858e14"></a>L306 | 列 | ↳ `duel_players.keepers_json` | `TEXT NOT NULL DEFAULT '{}'` | 守擂进度：{ 守擂人编号: 最近一次击败他的那周周一 }。 |
+| <a id="u-e79117f401"></a>L307 | 列 | ↳ `duel_players.arena_json` | `TEXT NOT NULL DEFAULT '{}'` | 擂台的当前对手、当天日期和每位对手打过几次。 |
+| <a id="u-0f74ca38a9"></a>L308 | 列 | ↳ `duel_players.points` | `INTEGER NOT NULL` | 本赛季擂台积分。 |
+| <a id="u-9dc1f4d968"></a>L309 | 列 | ↳ `duel_players.season` | `TEXT NOT NULL` | 所在赛季，用那周周一的日期表示。 |
+| <a id="u-87a2259c7d"></a>L310 | 列 | ↳ `duel_players.season_games` | `INTEGER NOT NULL DEFAULT 0` | 本赛季主动打过几局擂台。 |
+| <a id="u-de7c3ba1fb"></a>L311 | 列 | ↳ `duel_players.season_wins` | `INTEGER NOT NULL DEFAULT 0` | 本赛季主动打擂台赢了几局。 |
+| <a id="u-e8aa163a01"></a>L312 | 列 | ↳ `duel_players.last_season` | `TEXT NOT NULL DEFAULT ''` | 有奖励待领的赛季，没有是空串。 |
+| <a id="u-b3e5577d1f"></a>L313 | 列 | ↳ `duel_players.last_points` | `INTEGER NOT NULL DEFAULT 0` | 待领奖励那个赛季的最终积分。 |
+| <a id="u-666d450c18"></a>L314 | 列 | ↳ `duel_players.wins` | `INTEGER NOT NULL DEFAULT 0` | 所有玩法累计赢了几局。 |
+| <a id="u-d0dbaa3e68"></a>L315 | 列 | ↳ `duel_players.losses` | `INTEGER NOT NULL DEFAULT 0` | 所有玩法累计输了几局。 |
+| <a id="u-192b53dc61"></a>L316 | 列 | ↳ `duel_players.draws` | `INTEGER NOT NULL DEFAULT 0` | 所有玩法累计平了几局。 |
+| <a id="u-d96d3b0a3f"></a>L318 | 索引 | `idx_duel_players_season` | ON `duel_players(season)` | 换赛季时找旧赛季的行用。 |
+| <a id="u-639f9d14d0"></a>L319 | 索引 | `idx_duel_players_points` | ON `duel_players(points)` | 榜单按积分排序和数名次用。 |
+| <a id="u-595fa6a0ea"></a>L321–330 | 表 | `duel_matches` |  | 每人最近一局对弈，下完也留着，直到开下一局。 |
+| <a id="u-34fc34377a"></a>L322 | 列 | ↳ `duel_matches.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 玩家编号，一人一行；玩家删除时一起删掉。 |
+| <a id="u-e1a6ce2f53"></a>L323 | 列 | ↳ `duel_matches.match_id` | `TEXT NOT NULL` | 这一局的随机编号，走棋和认输时核对。 |
+| <a id="u-0f9c1efae6"></a>L324 | 列 | ↳ `duel_matches.request_id` | `TEXT NOT NULL` | 开局请求的编号，用来认重发。 |
+| <a id="u-8a9e2a4e60"></a>L325 | 列 | ↳ `duel_matches.request_hash` | `TEXT NOT NULL` | 开局内容的哈希，防止同一编号换了内容。 |
+| <a id="u-d3b1c727e4"></a>L326 | 列 | ↳ `duel_matches.active` | `INTEGER NOT NULL` | 还没下完是 1，下完是 0。 |
+| <a id="u-09795739fa"></a>L327 | 列 | ↳ `duel_matches.state_json` | `TEXT NOT NULL` | 整局的局面，含对手盖着的牌，不能直接发给前端。 |
+| <a id="u-ecafd7d49c"></a>L328 | 列 | ↳ `duel_matches.last_json` | `TEXT NOT NULL` | 最近一次请求和它的响应，重发时原样返回。 |
+| <a id="u-374f37c689"></a>L329 | 列 | ↳ `duel_matches.updated_at` | `INTEGER NOT NULL` | 最近一次改动的时间（Unix 秒）。 |
 

@@ -283,3 +283,48 @@ WITH RECURSIVE old(card_key, serial) AS (
 )
 INSERT OR IGNORE INTO pass_stamps (card_key, serial) SELECT card_key, serial FROM old;
 INSERT OR IGNORE INTO schema_migrations (version) VALUES ('006_random_serial');
+
+-- 新玩法的发奖次数。owner 是 p:玩家编号 或 d:设备哈希，同一次发奖两边各记一份。
+
+CREATE TABLE IF NOT EXISTS play_rewards (
+  owner TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  period TEXT NOT NULL,
+  count INTEGER NOT NULL DEFAULT 0,
+  coins INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (owner, mode, period)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS idx_play_rewards_updated ON play_rewards(updated_at);
+
+-- 九宫对弈。duel_players 每人一行：牌组、守阵、守擂进度、擂台积分；duel_matches 是最近一局，每人最多一局。
+
+CREATE TABLE IF NOT EXISTS duel_players (
+  player_id TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE,
+  decks_json TEXT NOT NULL DEFAULT '[]',
+  defense INTEGER NULL,
+  keepers_json TEXT NOT NULL DEFAULT '{}',
+  arena_json TEXT NOT NULL DEFAULT '{}',
+  points INTEGER NOT NULL,
+  season TEXT NOT NULL,
+  season_games INTEGER NOT NULL DEFAULT 0,
+  season_wins INTEGER NOT NULL DEFAULT 0,
+  last_season TEXT NOT NULL DEFAULT '',
+  last_points INTEGER NOT NULL DEFAULT 0,
+  wins INTEGER NOT NULL DEFAULT 0,
+  losses INTEGER NOT NULL DEFAULT 0,
+  draws INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_duel_players_season ON duel_players(season);
+CREATE INDEX IF NOT EXISTS idx_duel_players_points ON duel_players(points);
+
+CREATE TABLE IF NOT EXISTS duel_matches (
+  player_id TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE,
+  match_id TEXT NOT NULL,
+  request_id TEXT NOT NULL,
+  request_hash TEXT NOT NULL,
+  active INTEGER NOT NULL,
+  state_json TEXT NOT NULL,
+  last_json TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);

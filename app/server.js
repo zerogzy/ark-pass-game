@@ -5,6 +5,7 @@ import { HttpError } from './errors.js';
 import { checkRate } from './limits.js';
 import { getCatalogPayload, quoteKeysForSeries } from './catalog.js';
 import { draw, setAutoSell } from './draw.js';
+import { registerDuel } from './duel/index.js';
 import {
   farmAction,
   getFarmSocial,
@@ -214,6 +215,9 @@ app.post('/api/farm/friend/remove', (req) => farmCall(req, removeFriend));
 app.post('/api/farm/visit', (req) => farmCall(req, visitFarm));
 app.post('/api/farm/steal', (req) => farmCall(req, stealFarm));
 app.post('/api/farm/inbox/read', (req) => farmCall(req, readInbox));
+
+// 九宫对弈。
+registerDuel(app);
 
 // 每日签到与每周低保。
 app.post('/api/welfare', async (req) => {

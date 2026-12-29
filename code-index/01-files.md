@@ -1,6 +1,6 @@
 # 文件清单
 
-全部 5,828 个文件（提交 `91d64c2578`（main），加上 1066 个文件的未提交改动）。
+全部 5,848 个文件（提交 `f3627235b0`（zerogzy/mode-duel），加上 22 个文件的未提交改动）。
 
 [← 返回索引首页](README.md)
 
@@ -8,16 +8,16 @@
 
 | 类别 | 文件数 | 字节 | 文本行数 |
 |---|---|---|---|
-| 后端 app/ | 31 | 252,861 | 6,089 |
+| 后端 app/ | 45 | 315,869 | 7,554 |
 | 前端（不含素材） | 169 | 4,140,577 | 20,213 |
 | 前端图片素材 | 5481 | 1,129,482,213 | 0 |
 | 运行时数据 data/ | 4 | 390,555 | 7,647 |
-| 数据库 sql/ | 5 | 16,319 | 406 |
+| 数据库 sql/ | 5 | 18,018 | 451 |
 | 部署 deploy/ | 3 | 5,072 | 177 |
 | 设计脚本与数据 design/ | 50 | 178,748,957 | 83,906 |
 | 设计用图片 | 45 | 69,866,522 | 0 |
-| 仓库根元文件 | 40 | 341,540 | 4,781 |
-| **合计** | **5828** | **1,383,244,616** | **123,219** |
+| 仓库根元文件 | 46 | 386,407 | 5,654 |
+| **合计** | **5848** | **1,383,354,190** | **125,602** |
 
 ## 非图片文件（逐个）
 
@@ -46,6 +46,19 @@
 | [`app/db.js`](02-backend.md#f-c18ecdc614) | js | 91 | 2,815 | 28 | SQLite 数据访问层：模块加载时用 `better-sqlite3` 打开 `config.sqlitePath`，设置 WAL、外键、`busy_timeout`，并执行 `sql/sqlite-schema.s… |
 | [`app/dev.js`](02-backend.md#f-533c6ec596) | js | 94 | 3,893 | 28 | 本地预览：`npm run dev` 运行，在一个进程里启动服务端，再起一个网页服务器提供 `public/` 并转发接口，路径规则和 `deploy/ark-game.nginx.conf` 一致，不用装 nginx… |
 | [`app/draw.js`](02-backend.md#f-4d730287a9) | js | 363 | 15,726 | 37 | 抽卡与自动回收的服务端逻辑。导出 `draw`（`POST /api/draw`）和 `setAutoSell`（`POST /api/set_auto_sell`），以及管理命令用的 `givePass`（手动发卡）… |
+| [`app/duel/ai.js`](02-backend.md#f-f4f068864b) | js | 130 | 4,948 | 23 | 九宫对弈的电脑：四档水平的搜索和打分，每次思考有步数和时间上限；看不见的牌只当成一张中等牌。 |
+| [`app/duel/arena.js`](02-backend.md#f-1c919fc4be) | js | 165 | 7,515 | 30 | 九宫对弈的擂台：挑对手和陪练、算双方积分、榜单、上赛季奖励。 |
+| [`app/duel/builder.js`](02-backend.md#f-0b847ac357) | js | 31 | 1,442 | 13 | 按费用上限随机凑牌组，给今日对局的对手和擂台陪练用。 |
+| [`app/duel/decks.js`](02-backend.md#f-f0cabccdfd) | js | 56 | 2,516 | 17 | 九宫对弈的组牌：检查五张牌能不能用，改三套牌组和守阵。 |
+| [`app/duel/index.js`](02-backend.md#f-12e541d2b8) | js | 52 | 2,386 | 25 | 九宫对弈的对外入口：`registerDuel` 注册全部路由，转出给玩法列表用的 `duelSummary`。 |
+| [`app/duel/keepers.js`](02-backend.md#f-76e8e363b9) | js | 143 | 7,499 | 29 | 九宫对弈的对手数据：12 位守擂人、按日期生成的今日对局、按赛季生成的擂台规约和陪练。 |
+| [`app/duel/match.js`](02-backend.md#f-722e6539c4) | js | 154 | 5,803 | 34 | 一局对弈的开局、走步和给前端看的局面；对手盖着的牌只在这里过滤。 |
+| [`app/duel/play.js`](02-backend.md#f-104ee3933e) | js | 249 | 12,182 | 54 | 九宫对弈各接口的实现：大厅、组牌、开局、走棋、认输、结算发奖、重发处理和玩法列表的一行字。 |
+| [`app/duel/points.js`](02-backend.md#f-5132f7d3b1) | js | 81 | 2,954 | 28 | 九宫对弈的点数表和费用：由干员编号、星级、阶段、职业推出，启动时算好。 |
+| [`app/duel/rules.js`](02-backend.md#f-85c4c7e626) | js | 158 | 6,698 | 37 | 九宫对弈的棋盘规则，纯函数：落子、七条规约的翻面先后、先手保护、撤回和计分。 |
+| [`app/duel/seed.js`](02-backend.md#f-8755817912) | js | 31 | 907 | 6 | 由字符串推出的固定随机数，以及随机取一个和打乱数组。 |
+| [`app/duel/store.js`](02-backend.md#f-0b95c1e1bc) | js | 80 | 3,598 | 9 | 九宫对弈的存取：每人一行的存档、最近一局、每周一换赛季。 |
+| [`app/duel/values.js`](02-backend.md#f-04ba689abb) | js | 73 | 2,112 | 13 | 九宫对弈的全部数值：费用、点数、借用牌、奖励、擂台积分。 |
 | [`app/errors.js`](02-backend.md#f-e9332ddcda) | js | 7 | 153 | 2 | 只定义并导出 `HttpError`：一个带 HTTP 状态码 `status` 的 `Error` 子类，是后端表达「可预期的业务错误」的唯一方式。`auth.js`、`draw.js`、`showcase.js`、… |
 | [`app/farm-engine/engine-farm.js`](02-backend.md#f-47338bda5b) | js | 379 | 16,673 | 30 | 农场与加工台规则：播种、照料、施肥、收获、加工队列、清空、扩建和升级。由 `app/farm.js` 在服务端执行，网页端 `pass/farm/js/` 有一份由 `tools/sync-farm.mjs` 同步的相… |
 | [`app/farm-engine/engine-inn.js`](02-backend.md#f-84177ca8d6) | js | 245 | 11,159 | 12 | 客栈与仓库规则：上菜和小费、庄务奖励、出售、游商报价与收购。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件。 |
@@ -61,10 +74,11 @@
 | [`app/market-story.js`](02-backend.md#f-d7244098bc) | js | 159 | 7,016 | 32 | 模拟股市的氛围层：NPC 大户、快讯文案、剧本复盘、散户多空比和财报夜日程。只能依据已经发生的价格，不能读取未收场的剧本，否则会泄露方向。由 `app/market.js` 在行情循环和快照接口里调用。 |
 | [`app/market.js`](02-backend.md#f-e2b32bc91f) | js | 983 | 42,778 | 122 | 模拟股市的运行时：首次启动补历史 K 线，每 2 秒推进行情并在一个事务里完成成交、强平、结算和落库，提供杠杆下单、平仓、止盈止损、囤股买卖、快照、周榜和账目查询。资金池先锁定最高赔付再接单，每周结算收割款，账目恒等式… |
 | [`app/password.js`](02-backend.md#f-f02d9e2d0f) | js | 69 | 1,986 | 14 | 密码与恢复码的密码学工具，只依赖 Node 内置模块 `node:crypto` 和 `node:util`（仅用其 `promisify` 包装 `crypto.scrypt`），不碰数据库。导出 `hashPass… |
+| [`app/play/rewards.js`](02-backend.md#f-64c2f9da22) | js | 58 | 2,361 | 8 | 新玩法共用的发奖记账：每个玩法每个周期限次发缘元，玩家和设备各记一份。 |
 | [`app/profile.js`](02-backend.md#f-cac0d9f37d) | js | 87 | 4,710 | 16 | 玩家资料：昵称和头像。昵称、头像编号存在存档的 `profile` 字段，图片存在 `avatars` 表。导出 `saveProfile`、`sendAvatar`、`clearProfile`，以及全站统一的显示名… |
 | [`app/recycle.js`](02-backend.md#f-1979374fe1) | js | 43 | 2,133 | 13 | 手动回收仓库里的重复卡：检查能不能收、按抽到时定下的单价入账。导出 `recycle`（`POST /api/recycle`）和纯计算的 `recycleFrom`；由 `server.js` 挂到路由上。 |
 | [`app/release.js`](02-backend.md#f-39429b437c) | js | 38 | 1,547 | 7 | 安卓安装包的发布信息与下载。读取 `releaseDir` 里的 `release.json` 和安装包，每次请求现读，换文件就算发布，不用重启。由 `server.js` 的两条 GET 路由使用。 |
-| [`app/server.js`](02-backend.md#f-75230ab44c) | js | 379 | 12,428 | 128 | 后端进程入口（`npm start`、systemd 的 `ark-game.service` 都执行 `node app/server.js`）：创建 Fastify 实例，装上自定义 JSON 解析器和统一响应头，… |
+| [`app/server.js`](02-backend.md#f-75230ab44c) | js | 383 | 12,515 | 130 | 后端进程入口（`npm start`、systemd 的 `ark-game.service` 都执行 `node app/server.js`）：创建 Fastify 实例，装上自定义 JSON 解析器和统一响应头，… |
 | [`app/showcase.js`](02-backend.md#f-0bc54b6e4c) | js | 116 | 4,170 | 16 | 「展示通行证」功能：从玩家存档里选出要展示的一张实例（手动指定的 `state.showcase.instance_id`，否则自动取磨损最低的一张）并拼出对外展示数据。导出 `showcasePayload`、`se… |
 | [`app/state.js`](02-backend.md#f-607e749407) | js | 46 | 1,550 | 9 | 玩家存档（`players.state_json`）的辅助模块：加载 `data/seed-state.json` 作为新存档模板，导出 `newGuestState`、`applyDynamicState`（补上服务… |
 | [`app/stubs.js`](02-backend.md#f-1b08db705e) | js | 72 | 1,604 | 7 | 为旧版客户端启动时会请求、但本服务尚未实现的只读功能（广播、系统库存、持仓脉冲、编号查询）提供结构完整的空响应，让界面能渲染空状态而不是因缺字段报错。导出 `emptyOverview`、`serialLookupRe… |
@@ -228,10 +242,15 @@
 | [`sql/002_draw.sql`](09-sql.md#f-8398799e54) | sql | 16 | 668 | 10 | 历史 MySQL/MariaDB 迁移脚本第 2 步：为抽卡层增加两张全局计数表 `pass_serials`（按卡面 key 的序号）和 `pass_counters`（命名计数器），预置 `instance` 计数… |
 | [`sql/003_device_guest.sql`](09-sql.md#f-e04b197218) | sql | 19 | 999 | 11 | 历史 MariaDB 迁移脚本第 3 步：实现「每个浏览器设备只有一份游客存档」——给 `sessions` 加 `device_hash` 列、新建 `guest_devices` 映射表，并登记版本 `003_de… |
 | [`sql/README.md`](09-sql.md#f-fca6a46d45) | markdown | 8 | 344 | 1 | `sql/` 目录的简短英文说明（8 行）：声明当前生效的数据库是 SQLite，由 `sqlite-schema.sql` 在 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`）初始化；… |
-| [`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563) | sql | 285 | 10,840 | 208 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 24 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatar… |
+| [`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563) | sql | 330 | 12,539 | 245 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 27 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatar… |
 | [`test/account.test.mjs`](10-deploy-meta.md#f-1c8d3be68c) | js | 276 | 16,921 | 99 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、卡池的分档与概率、大隐藏怎么来、款式概率、磨损分布、特殊款式不自动售卖，以及钢印号的分布、不重复、特殊号、旧号迁移和… |
 | [`test/code-style.test.mjs`](10-deploy-meta.md#f-3020246dc4) | js | 72 | 2,973 | 23 | 代码行数规范的测试：检查整个仓库，并验证检查器能拦住超行数、删空行、并行、超长行和放宽旧账。 |
 | [`test/dev.test.mjs`](10-deploy-meta.md#f-74e3acff70) | js | 90 | 4,088 | 30 | 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面、图片、接口转发、登录状态和越界路径；`npm test` 运行。 |
+| [`test/duel-arena.test.mjs`](10-deploy-meta.md#f-979e29991e) | js | 177 | 8,858 | 48 | 九宫对弈擂台的测试：挑对手、陪练、积分、次数、赛季更替、榜单。 |
+| [`test/duel-lab.mjs`](10-deploy-meta.md#f-a28a634870) | js | 65 | 2,919 | 24 | 对弈接口测试共用的临时数据库、建玩家和摆残局的工具。 |
+| [`test/duel-play.test.mjs`](10-deploy-meta.md#f-5e1b83127f) | js | 224 | 12,437 | 52 | 九宫对弈接口的测试：开局、走棋、事件、重发、暗手不泄漏、守擂和今日对局的奖励。 |
+| [`test/duel-points.test.mjs`](10-deploy-meta.md#f-7d5a80c6da) | js | 142 | 7,571 | 72 | 九宫对弈点数表、守擂人、今日对局、陪练和组牌校验的测试。 |
+| [`test/duel-rules.test.mjs`](10-deploy-meta.md#f-a14eb4aa97) | js | 165 | 8,140 | 48 | 九宫对弈规则和电脑的测试：每条规约、组合、连锁先后、先手保护。 |
 | [`test/farm-engine.test.mjs`](10-deploy-meta.md#f-03ffc72a11) | js | 403 | 22,533 | 71 | 农庄规则引擎的测试：不经过接口，直接用 `app/farm.js` 载入的引擎检查各项规则，并确认网页端的文件已同步。`npm test` 运行。 |
 | [`test/farm.test.mjs`](10-deploy-meta.md#f-2992658507) | js | 300 | 17,910 | 76 | 农庄接口的测试：存取、好友、串门、旧存档升级、防刷钱和怪参数，用临时数据库。`npm test` 运行。 |
 | [`test/fixtures/farm-v1-saves.json`](10-deploy-meta.md#f-0b96e445b8) | json | 9 | 52,277 | 222 | 旧版农庄的存档样本，由升级前的引擎生成，供 `test/farm.test.mjs` 检查升级；不含真实玩家数据。 |
@@ -244,6 +263,7 @@
 | [`tools/browser.mjs`](10-deploy-meta.md#f-82ba74ceb9) | js | 79 | 3,387 | 19 | 开发工具共用：无头启动本机的 Edge 或 Chrome 打开网页并在里面执行脚本。导出 `TYPES`、`openPage`、`untilReady`，由 `shader-bench.mjs`、`make-thumb… |
 | [`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc) | json | 80 | 4,743 | 7 | 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。 |
 | [`tools/code-style.mjs`](10-deploy-meta.md#f-3cfa920ff2) | js | 225 | 10,161 | 46 | 代码行数规范的检查器：单文件不超过 400 行，并拦截靠删空行、并行、超长行凑行数的做法；旧文件按 `tools/code-style-baseline.json` 只减不增。由 `test/code-style.te… |
+| [`tools/duel-sim.mjs`](10-deploy-meta.md#f-8daede52f2) | js | 100 | 4,942 | 38 | 九宫对弈的平衡模拟脚本：水平互打、先手得分率、费用分配、守擂人难度，可按项并行跑。 |
 | [`tools/make-thumbs.html`](10-deploy-meta.md#f-a48917567a) | html | 23 | 873 | 20 | 画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-still.js`，字体声明取自 `theme.css`。 |
 | [`tools/make-thumbs.mjs`](10-deploy-meta.md#f-b48060cc43) | js | 78 | 3,592 | 30 | 重画仓库、图鉴和抽卡结果里的小图，和点开的 3D 卡同一套画法。改了卡面画法或加了新卡后运行，再把 `ART_VERSION` 加 1；`--only-new` 只补缺的，`--cards` 只画点名的。 |
 | [`tools/shader-bench.html`](10-deploy-meta.md#f-d116798ec8) | html | 116 | 4,824 | 29 | 着色器新旧对比的测速页，由 `tools/shader-bench.mjs` 打开，只用于开发。 |
