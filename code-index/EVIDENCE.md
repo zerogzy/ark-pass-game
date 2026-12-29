@@ -2,10 +2,10 @@
 
 > 本文件由 `tools/verify.mjs` 自动生成，不是手写的结论。每一行数字都来自一次真实的程序比对，可以随时重跑复现。
 
-- 生成时间：2026-12-29T08:06:12.385Z
-- 对应提交：`91d64c25785a183db02063e10b9d27f441923fe4`（分支 main），加上 1066 个文件的未提交改动
-- 索引规模：文件 5828（图片 5602 + 非图片 226），文本 123219 行，索引单元 9085 个（其中需语义描述 3715 个）
-- 总结论：**校验 21/21 通过；变异自测 17/17 被检出**
+- 生成时间：2026-12-29T20:12:13.887Z
+- 对应提交：`aabbc85831279ffb3af2a3e9b2a1e56f3158c763`（分支 zerogzy/mode-expedition），加上 7 个文件的未提交改动
+- 索引规模：文件 5867（图片 5602 + 非图片 265），文本 127384 行，索引单元 10204 个（其中需语义描述 4293 个）
+- 总结论：**校验 20/21 通过；变异自测 17/17 被检出**
 
 ## 1. 「不漏」在这里的确切含义
 
@@ -18,7 +18,7 @@
 | 说明 | 每个应描述的单元、每个文件、每个素材目录都有说明，且说明对应的是当前这版源码；总览提到了每个模块 | I1、I2、K |
 | 文档 | 上述每个文件、每个单元都实际出现在 Markdown 索引中 | J |
 
-说明文字的来源：754 条是首次建索引时写的，由另一个代理对照源码复核过（其中改正 34 条）；3206 条是之后随代码改动更新的，由改代码的人对照源码填写，没有第二方复核。
+说明文字的来源：750 条是首次建索引时写的，由另一个代理对照源码复核过（其中改正 34 条）；3827 条是之后随代码改动更新的，由改代码的人对照源码填写，没有第二方复核。
 
 为避免「提取器自己检查自己」，校验刻意使用了与提取不同的手段：另一套解析器、不经解析的正则扫描、真实运行。
 
@@ -36,27 +36,27 @@
 
 | 编号 | 校验项 | 结果 | 实测数字 |
 |---|---|---|---|
-| A1 | 文件清点：git 看得见的文件 ⇄ 索引 | ✅ 通过 | git可见 5828，索引 5828，仅git 0，仅索引 0 |
-| A2 | 文件清点：磁盘遍历 ⇄ 索引 | ✅ 通过 | 磁盘 5828，索引 5828，仅磁盘 0，仅索引 0 |
-| A3 | 内容一致：索引与 HEAD 的差异 ⇄ git 报告的未提交改动 | ✅ 通过 | HEAD文件 4766，索引 5828，与HEAD一致 4762，未提交改动 1066，commit 91d64c25 |
-| A4 | 内容一致：磁盘文件重新哈希 ⇄ 索引 | ✅ 通过 | 已哈希 5828，原始字节一致 5713，仅换行符不同 115，不一致 0 |
-| B | 行覆盖：每个文本文件的每个非空行都落在某个索引单元内 | ✅ 通过 | 文本文件 224，总行数 123219，非空行 120674，未覆盖 0 |
-| C1 | JS 函数/类/顶层语句：第二解析器(meriyah)清点 ⇄ 索引 | ✅ 通过 | JS文件(含内联脚本所在HTML) 134，函数 2715，类 5，顶层语句 1908 |
-| C2 | JS 声明：正则逐行扫描 ⇄ 索引 | ✅ 通过 | function声明 783，函数赋值 305，class 5，顶格变量 631，addEventListener 157，process.env 44 |
-| C3 | 后端路由：运行时路由表 ⇄ 索引 | ✅ 通过 | 运行时路由 50，其中 Fastify 自动补的 HEAD 6，索引路由 44 |
-| C4 | 后端导出：运行时模块导出名 ⇄ 索引 | ✅ 通过 | 模块 25，导出名 163 |
+| A1 | 文件清点：git 看得见的文件 ⇄ 索引 | ✅ 通过 | git可见 5867，索引 5867，仅git 0，仅索引 0 |
+| A2 | 文件清点：磁盘遍历 ⇄ 索引 | ✅ 通过 | 磁盘 5867，索引 5867，仅磁盘 0，仅索引 0 |
+| A3 | 内容一致：索引与 HEAD 的差异 ⇄ git 报告的未提交改动 | ✅ 通过 | HEAD文件 5868，索引 5867，与HEAD一致 5861，未提交改动 7，commit aabbc858 |
+| A4 | 内容一致：磁盘文件重新哈希 ⇄ 索引 | ✅ 通过 | 已哈希 5867，原始字节一致 5654，仅换行符不同 213，不一致 0 |
+| B | 行覆盖：每个文本文件的每个非空行都落在某个索引单元内 | ✅ 通过 | 文本文件 263，总行数 127384，非空行 124496，未覆盖 0 |
+| C1 | JS 函数/类/顶层语句：第二解析器(meriyah)清点 ⇄ 索引 | ✅ 通过 | JS文件(含内联脚本所在HTML) 173，函数 3480，类 5，顶层语句 2455 |
+| C2 | JS 声明：正则逐行扫描 ⇄ 索引 | ✅ 通过 | function声明 940，函数赋值 407，class 5，顶格变量 788，addEventListener 157，process.env 45 |
+| C3 | 后端路由：运行时路由表 ⇄ 索引 | ✅ 通过 | 运行时路由 57，其中 Fastify 自动补的 HEAD 6，索引路由 51 |
+| C4 | 后端导出：运行时模块导出名 ⇄ 索引 | ✅ 通过 | 模块 58，导出名 310 |
 | D1 | CSS 规则：第二解析器(css-tree)清点 ⇄ 索引 | ✅ 通过 | 样式表 21，规则 2268，at规则 109 |
 | D2 | CSS 规则：数花括号 ⇄ 索引 | ✅ 通过 | 花括号 2377 |
 | E1 | HTML id/class/data-*：第二解析器(htmlparser2)清点 ⇄ 索引 | ✅ 通过 | HTML文件 12，元素 859，id 178，class 433，data-* 65 |
 | E2 | HTML id：正则扫描 ⇄ 索引 | ✅ 通过 | id 178 |
-| F1 | SQLite schema：真实执行后查询系统表 ⇄ 索引 | ✅ 通过 | 表 24，列 143，索引 12 |
-| F2 | SQL 语句：正则清点 ⇄ 索引 | ✅ 通过 | CREATE TABLE 33，CREATE INDEX 12，语句 63 |
+| F1 | SQLite schema：真实执行后查询系统表 ⇄ 索引 | ✅ 通过 | 表 27，列 168，索引 14 |
+| F2 | SQL 语句：正则清点 ⇄ 索引 | ✅ 通过 | CREATE TABLE 36，CREATE INDEX 14，语句 68 |
 | H1 | 图片素材：磁盘图片 ⇄ 索引条目 ⇄ 分组合计 | ✅ 通过 | 磁盘图片 5602，索引图片 5602，分组 19，分组合计 5602 |
 | H2 | 卡面资源映射：data/card-assets.json ⇄ 磁盘（双向） | ✅ 通过 | 映射条目 1062，引用的卡面 1062，卡面文件 1062，引用的立绘 1062，立绘文件 1062 |
-| I1 | 说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明 | ✅ 通过 | 应描述单元 3715，建索引时经第二方复核 714，随改动更新 3001，文件小结 226，素材目录 19 |
-| I2 | 说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码 | ✅ 通过 | 对得上 3960，待核对 0 |
-| K | 总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到 | ✅ 通过 | 应提到 116 |
-| J | 文档完整：每个文件、每个单元都出现在 Markdown 索引里 | ✅ 通过 | 文档 15，应有锚点 14932，实有锚点 14932，文件 5828，单元 9085 |
+| I1 | 说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明 | ✅ 通过 | 应描述单元 4293，建索引时经第二方复核 710，随改动更新 3583，文件小结 265，素材目录 19 |
+| I2 | 说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码 | ✅ 通过 | 对得上 4577，待核对 0 |
+| K | 总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到 | ❌ 31 个问题 | 应提到 149 |
+| J | 文档完整：每个文件、每个单元都出现在 Markdown 索引里 | ✅ 通过 | 文档 15，应有锚点 16090，实有锚点 16090，文件 5867，单元 10204 |
 
 ### 各项的做法
 
@@ -80,6 +80,26 @@
 - **I1 说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明**：读取合并后的 data/semantic.json，逐个核对 describe=true 的单元、全部非图片文件、全部素材分组。
 - **I2 说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码**：每条说明都存着写下或核对它时那段源码的指纹；这里从磁盘重新读源码算指纹逐条比对，源码变了而说明没有重新核对的都会报出来。同时检查说明里没有写死行号。
 - **K 总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到**：取 app/ 与前端目录下的每个 .js / .css / .html，按文件名在 data/overview.md 里查找。
+  - ❌ data/overview.md 没有提到 app/expedition/content/balance.js
+  - ❌ data/overview.md 没有提到 app/expedition/content/cards-back.js
+  - ❌ data/overview.md 没有提到 app/expedition/content/cards-front.js
+  - ❌ data/overview.md 没有提到 app/expedition/content/cards-signature.js
+  - ❌ data/overview.md 没有提到 app/expedition/content/cards.js
+  - ❌ data/overview.md 没有提到 app/expedition/content/depths.js
+  - ❌ data/overview.md 没有提到 app/expedition/content/enemies-normal.js
+  - ❌ data/overview.md 没有提到 app/expedition/content/enemies-strong.js
+  - ❌ data/overview.md 没有提到 app/expedition/content/enemies.js
+  - ❌ data/overview.md 没有提到 app/expedition/content/events.js
+  - ❌ data/overview.md 没有提到 app/expedition/content/keywords.js
+  - ❌ data/overview.md 没有提到 app/expedition/content/relics.js
+  - ❌ data/overview.md 没有提到 app/expedition/content/squads.js
+  - ❌ data/overview.md 没有提到 app/expedition/engine/battle.js
+  - ❌ data/overview.md 没有提到 app/expedition/engine/event.js
+  - ❌ data/overview.md 没有提到 app/expedition/engine/intent.js
+  - ❌ data/overview.md 没有提到 app/expedition/engine/loot.js
+  - ❌ data/overview.md 没有提到 app/expedition/engine/map.js
+  - ❌ data/overview.md 没有提到 app/expedition/engine/preview.js
+  - ❌ data/overview.md 没有提到 app/expedition/engine/rng.js
 - **J 文档完整：每个文件、每个单元都出现在 Markdown 索引里**：给每个文件/单元算出确定性的锚点（sha1 前 10 位），在 code-index/*.md 中查找 <a id="…">；要求每个锚点恰好出现一次，且没有来历不明的锚点。
 
 ## 3. 变异自测（阴性对照）
@@ -94,7 +114,7 @@
 | 在源码里追加一个新函数（只在内存中修改）：`app/auth.js` | C1、C2 | ✅ 全部检出 | app/auth.js：源码中位于 416:37 的函数没有对应的索引单元 |
 | 从索引里删掉一个后端导出函数的单元：`app/auth.js#fn:setSessionCookie@29` | C1、C2、C4 | ✅ 全部检出 | app/auth.js：源码中位于 29:52 的函数没有对应的索引单元 |
 | 从索引里删掉一个 2 行以内的小回调单元：`android/build.mjs#cb:text.replace(/[&<>"']/g) callback@40` | C1 | ✅ 全部检出 | android/build.mjs：源码中位于 40:57 的函数没有对应的索引单元 |
-| 从索引里删掉一条路由：`GET /healthz` | C3 | ✅ 全部检出 | 运行时存在而索引没有的路由：GET /healthz |
+| 从索引里删掉一条路由：`POST /api/expedition/state` | C3 | ✅ 全部检出 | 运行时存在而索引没有的路由：POST /api/expedition/state |
 | 从索引里删掉一条 CSS 规则单元：`design/card3d-all/gallery.css#rule::root@1` | D1、D2 | ✅ 全部检出 | design/card3d-all/gallery.css：第 1 行的 rule 不在索引中 |
 | 从索引里删掉一个 HTML id：`design/card3d-all/gallery.html #countLabel` | E1、E2 | ✅ 全部检出 | design/card3d-all/gallery.html：id countLabel@14 不在索引中 |
 | 从索引里删掉一个数据库列：`sql/sqlite-schema.sql#column:accounts.id@5` | F1 | ✅ 全部检出 | 数据库里实际存在的列 accounts.id 不在索引中 |

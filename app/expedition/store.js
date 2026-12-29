@@ -220,7 +220,7 @@ export async function getRank(session, body, now = nowSec()) {
 }
 
 /** 玩法入口上的一句话。 */
-export async function expeditionSummary(session) {
+export async function getSummary(session) {
   return withTransaction(async (conn) => {
     const row = await loadRow(conn, session.player_id);
     if (row && !row.over) return { line: `第 ${row.run.act} 层进行中`, hot: true };

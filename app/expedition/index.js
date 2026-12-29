@@ -2,14 +2,17 @@
 import { requireSession } from '../auth.js';
 import { checkRate } from '../limits.js';
 import { guide } from './guide.js';
-import { act, getPreview, getRank, getRoster, getState, startRun } from './store.js';
-
-export { expeditionSummary } from './store.js';
+import { act, getPreview, getRank, getRoster, getState, getSummary, startRun } from './store.js';
 
 async function call(req, handler) {
   const session = await requireSession(req);
   checkRate(req, 'expedition', 300, 60);
   return handler(session, req.body || {});
+}
+
+/** 玩法入口上的一句话：{ line, hot }。 */
+export function expeditionSummary(session) {
+  return getSummary(session);
 }
 
 export function registerExpedition(app) {

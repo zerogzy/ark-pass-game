@@ -5,7 +5,8 @@
 import { HttpError } from '../../errors.js';
 import { ACT_HEAL, REST_HEAL, SUPPLY } from '../content/balance.js';
 import { depthMods } from '../content/depths.js';
-import { BOSS_BY_ACT, ELITES_BY_ACT, ENCOUNTERS } from '../content/encounters.js';
+import { ENCOUNTERS } from '../content/enemies-normal.js';
+import { BOSS_BY_ACT, ELITES_BY_ACT } from '../content/enemies-strong.js';
 import { EVENTS } from '../content/events.js';
 import { endTurn, playCard, startBattle } from './battle.js';
 import { chooseOption, leaveEvent } from './event.js';

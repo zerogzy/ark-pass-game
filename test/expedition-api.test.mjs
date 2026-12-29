@@ -193,11 +193,11 @@ test('选人：拥有的每位一条，预览带生命、加成和牌；图鉴�
 
 test('入口上的一句话不超过 14 个字', async () => {
   const me = await addPlayer();
-  assert.deepEqual(await store.expeditionSummary(me), { line: '选四位干员出发', hot: false });
+  assert.deepEqual(await store.getSummary(me), { line: '选四位干员出发', hot: false });
   const { run } = await begin(me);
-  assert.deepEqual(await store.expeditionSummary(me), { line: '第 1 层进行中', hot: true });
+  assert.deepEqual(await store.getSummary(me), { line: '第 1 层进行中', hot: true });
   await store.act(me, { run_id: run.run_id, step: 0, action: { type: 'abandon' } }, NOW);
-  assert.deepEqual(await store.expeditionSummary(me), { line: '深度 1 已解锁', hot: false });
+  assert.deepEqual(await store.getSummary(me), { line: '深度 1 已解锁', hot: false });
 });
 
 test('路由都要登录，登录后能用', async () => {

@@ -1,6 +1,6 @@
 # 文件清单
 
-全部 5,828 个文件（提交 `91d64c2578`（main），加上 1066 个文件的未提交改动）。
+全部 5,867 个文件（提交 `aabbc85831`（zerogzy/mode-expedition），加上 7 个文件的未提交改动）。
 
 [← 返回索引首页](README.md)
 
@@ -8,16 +8,16 @@
 
 | 类别 | 文件数 | 字节 | 文本行数 |
 |---|---|---|---|
-| 后端 app/ | 31 | 252,861 | 6,089 |
+| 后端 app/ | 64 | 388,872 | 8,900 |
 | 前端（不含素材） | 169 | 4,140,577 | 20,213 |
 | 前端图片素材 | 5481 | 1,129,482,213 | 0 |
 | 运行时数据 data/ | 4 | 390,555 | 7,647 |
-| 数据库 sql/ | 5 | 16,319 | 406 |
+| 数据库 sql/ | 5 | 17,882 | 447 |
 | 部署 deploy/ | 3 | 5,072 | 177 |
 | 设计脚本与数据 design/ | 50 | 178,748,957 | 83,906 |
 | 设计用图片 | 45 | 69,866,522 | 0 |
-| 仓库根元文件 | 40 | 341,540 | 4,781 |
-| **合计** | **5828** | **1,383,244,616** | **123,219** |
+| 仓库根元文件 | 46 | 407,215 | 6,094 |
+| **合计** | **5867** | **1,383,447,865** | **127,384** |
 
 ## 非图片文件（逐个）
 
@@ -47,6 +47,38 @@
 | [`app/dev.js`](02-backend.md#f-533c6ec596) | js | 94 | 3,893 | 28 | 本地预览：`npm run dev` 运行，在一个进程里启动服务端，再起一个网页服务器提供 `public/` 并转发接口，路径规则和 `deploy/ark-game.nginx.conf` 一致，不用装 nginx… |
 | [`app/draw.js`](02-backend.md#f-4d730287a9) | js | 363 | 15,726 | 37 | 抽卡与自动回收的服务端逻辑。导出 `draw`（`POST /api/draw`）和 `setAutoSell`（`POST /api/set_auto_sell`），以及管理命令用的 `givePass`（手动发卡）… |
 | [`app/errors.js`](02-backend.md#f-e9332ddcda) | js | 7 | 153 | 2 | 只定义并导出 `HttpError`：一个带 HTTP 状态码 `status` 的 `Error` 子类，是后端表达「可预期的业务错误」的唯一方式。`auth.js`、`draw.js`、`showcase.js`、… |
+| [`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef) | js | 42 | 1,870 | 18 | 远征的数值表：手牌和费用、干员强度倍率与生命、三层敌人倍率、束缚上限、休整回复、补给与价格、拿牌概率、计分和缘元。调平衡主要改这里。 |
+| [`app/expedition/content/cards-back.js`](02-backend.md#f-5c6e712602) | js | 70 | 6,064 | 1 | 术师、医疗、辅助、特种的牌，外加敌人和际遇塞进来的杂音。 |
+| [`app/expedition/content/cards-front.js`](02-backend.md#f-2c584a0b7d) | js | 68 | 5,650 | 1 | 先锋、近卫、重装、狙击的牌，并在开头说明牌数据的写法。 |
+| [`app/expedition/content/cards-signature.js`](02-backend.md#f-23b525b6d7) | js | 48 | 4,704 | 1 | 24 位 6 星干员的专属牌。 |
+| [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) | js | 36 | 1,700 | 20 | 汇总全部牌，决定每位干员固定带哪三张、途中能掉哪些牌。 |
+| [`app/expedition/content/depths.js`](02-backend.md#f-1b49fec616) | js | 22 | 1,122 | 3 | 深度 1–8 的限制，逐级叠加。 |
+| [`app/expedition/content/enemies-normal.js`](02-backend.md#f-28cb458892) | js | 65 | 4,809 | 7 | 三层共 16 种一般残响的动作与行动顺序，以及每层的遭遇组合。 |
+| [`app/expedition/content/enemies-strong.js`](02-backend.md#f-299e3d7e64) | js | 121 | 5,728 | 9 | 6 种强敌和 3 位首领，带阶段变化和独特机制。 |
+| [`app/expedition/content/enemies.js`](02-backend.md#f-ed556a16a5) | js | 12 | 651 | 6 | 把一般残响、强敌和首领整理成同一种结构并按代号索引。 |
+| [`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd) | js | 73 | 6,666 | 3 | 14 个际遇的情境、选项、得失和选后的一句话。 |
+| [`app/expedition/content/keywords.js`](02-backend.md#f-f02e1cb421) | js | 72 | 2,596 | 6 | 状态、职业、阵营、节点和牌种类的代号与中文名。 |
+| [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) | js | 55 | 4,367 | 11 | 收藏品数据：普通 32 件，首领三选一的 7 件。 |
+| [`app/expedition/content/squads.js`](02-backend.md#f-3777fedaa6) | js | 33 | 1,481 | 5 | 同职业、同阵营的队伍加成表，以及补位用的借用干员名单。 |
+| [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) | js | 269 | 10,126 | 38 | 一场战斗的流程：开战、玩家回合、出牌、敌人行动、换阶段和胜负判定。 |
+| [`app/expedition/engine/effects.js`](02-backend.md#f-91219afc6f) | js | 194 | 7,922 | 39 | 效果结算：牌、敌人动作、收藏品共用的 `{ op, ... }` 在这里逐条执行并记录事件。 |
+| [`app/expedition/engine/event.js`](02-backend.md#f-8f74f87df4) | js | 40 | 1,815 | 11 | 际遇的规则：选项能不能选、执行选中的一项。 |
+| [`app/expedition/engine/intent.js`](02-backend.md#f-27a8e20323) | js | 29 | 1,674 | 8 | 敌人下一步的意图，数字和真正行动用同一套公式。 |
+| [`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962) | js | 65 | 2,879 | 23 | 途中的收获：随机牌、收藏品、行商进货和价格。 |
+| [`app/expedition/engine/map.js`](02-backend.md#f-1023a5afa1) | js | 90 | 3,959 | 29 | 生成一层的分叉路线并给节点定类型。 |
+| [`app/expedition/engine/preview.js`](02-backend.md#f-bfe9a9e0b0) | js | 56 | 2,529 | 16 | 出牌前的预计伤害：复制战斗真打一遍，只取结果。 |
+| [`app/expedition/engine/rng.js`](02-backend.md#f-dc88c14d12) | js | 33 | 1,221 | 8 | 种子存在局里的随机数工具，同样的局面和动作结果一定相同。 |
+| [`app/expedition/engine/run-effects.js`](02-backend.md#f-71544aec75) | js | 87 | 3,707 | 41 | 战斗之外的效果（际遇选项、收藏品拿到时）及其得失说明。 |
+| [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) | js | 267 | 9,144 | 62 | 整局流程：开局、走节点、战斗奖励、行商、休整、际遇和结束；引擎对外的入口。 |
+| [`app/expedition/engine/score.js`](02-backend.md#f-d5bbcdb302) | js | 28 | 1,564 | 5 | 一局结束时按进度和深度计分，并把分数换算成缘元。 |
+| [`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3) | js | 50 | 2,310 | 21 | 组队：队员数据、队伍加成、生命、补给和初始牌组。 |
+| [`app/expedition/engine/text.js`](02-backend.md#f-278ebd6f9b) | js | 129 | 5,338 | 34 | 由效果数据生成说明文字，保证写的和实际一致。 |
+| [`app/expedition/engine/triggers.js`](02-backend.md#f-e5794311ec) | js | 64 | 2,866 | 12 | 触发机制：收藏品、队伍加成、持续牌和敌人机制都挂在同一批时机上。 |
+| [`app/expedition/engine/values.js`](02-backend.md#f-962c38c450) | js | 62 | 3,497 | 25 | 数值公式：精修、强度、修正、条件和伤害，结算、预计和说明共用。 |
+| [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) | js | 230 | 8,536 | 65 | 发给前端的公开局面；不含随机种子、抽牌顺序和没翻开的内容。 |
+| [`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144) | js | 84 | 4,428 | 33 | 不随局面变化的内容：图鉴、可带的干员、队伍核对和组队预览。 |
+| [`app/expedition/index.js`](02-backend.md#f-dc8fba2760) | js | 26 | 1,114 | 14 | 注册 7 条 `POST /api/expedition/*` 路由，并提供入口上那句话的 `expeditionSummary`。 |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1) | js | 230 | 11,527 | 45 | 远征的存取：开局、执行动作、去重、结算发奖、进度和周榜。 |
 | [`app/farm-engine/engine-farm.js`](02-backend.md#f-47338bda5b) | js | 379 | 16,673 | 30 | 农场与加工台规则：播种、照料、施肥、收获、加工队列、清空、扩建和升级。由 `app/farm.js` 在服务端执行，网页端 `pass/farm/js/` 有一份由 `tools/sync-farm.mjs` 同步的相… |
 | [`app/farm-engine/engine-inn.js`](02-backend.md#f-84177ca8d6) | js | 245 | 11,159 | 12 | 客栈与仓库规则：上菜和小费、庄务奖励、出售、游商报价与收购。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件。 |
 | [`app/farm-engine/engine-pond.js`](02-backend.md#f-08cf591515) | js | 156 | 6,720 | 18 | 鱼塘规则：投苗、撒食、增氧、起网，以及畜栏鱼塘合并的一键照料和一键收取。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件。 |
@@ -61,10 +93,11 @@
 | [`app/market-story.js`](02-backend.md#f-d7244098bc) | js | 159 | 7,016 | 32 | 模拟股市的氛围层：NPC 大户、快讯文案、剧本复盘、散户多空比和财报夜日程。只能依据已经发生的价格，不能读取未收场的剧本，否则会泄露方向。由 `app/market.js` 在行情循环和快照接口里调用。 |
 | [`app/market.js`](02-backend.md#f-e2b32bc91f) | js | 983 | 42,778 | 122 | 模拟股市的运行时：首次启动补历史 K 线，每 2 秒推进行情并在一个事务里完成成交、强平、结算和落库，提供杠杆下单、平仓、止盈止损、囤股买卖、快照、周榜和账目查询。资金池先锁定最高赔付再接单，每周结算收割款，账目恒等式… |
 | [`app/password.js`](02-backend.md#f-f02d9e2d0f) | js | 69 | 1,986 | 14 | 密码与恢复码的密码学工具，只依赖 Node 内置模块 `node:crypto` 和 `node:util`（仅用其 `promisify` 包装 `crypto.scrypt`），不碰数据库。导出 `hashPass… |
+| [`app/play/rewards.js`](02-backend.md#f-64c2f9da22) | js | 58 | 2,361 | 8 | 新玩法共用的发奖记账：每个玩法每个周期限次，按玩家和设备各记一份。 |
 | [`app/profile.js`](02-backend.md#f-cac0d9f37d) | js | 87 | 4,710 | 16 | 玩家资料：昵称和头像。昵称、头像编号存在存档的 `profile` 字段，图片存在 `avatars` 表。导出 `saveProfile`、`sendAvatar`、`clearProfile`，以及全站统一的显示名… |
 | [`app/recycle.js`](02-backend.md#f-1979374fe1) | js | 43 | 2,133 | 13 | 手动回收仓库里的重复卡：检查能不能收、按抽到时定下的单价入账。导出 `recycle`（`POST /api/recycle`）和纯计算的 `recycleFrom`；由 `server.js` 挂到路由上。 |
 | [`app/release.js`](02-backend.md#f-39429b437c) | js | 38 | 1,547 | 7 | 安卓安装包的发布信息与下载。读取 `releaseDir` 里的 `release.json` 和安装包，每次请求现读，换文件就算发布，不用重启。由 `server.js` 的两条 GET 路由使用。 |
-| [`app/server.js`](02-backend.md#f-75230ab44c) | js | 379 | 12,428 | 128 | 后端进程入口（`npm start`、systemd 的 `ark-game.service` 都执行 `node app/server.js`）：创建 Fastify 实例，装上自定义 JSON 解析器和统一响应头，… |
+| [`app/server.js`](02-backend.md#f-75230ab44c) | js | 382 | 12,514 | 130 | 后端进程入口（`npm start`、systemd 的 `ark-game.service` 都执行 `node app/server.js`）：创建 Fastify 实例，装上自定义 JSON 解析器和统一响应头，… |
 | [`app/showcase.js`](02-backend.md#f-0bc54b6e4c) | js | 116 | 4,170 | 16 | 「展示通行证」功能：从玩家存档里选出要展示的一张实例（手动指定的 `state.showcase.instance_id`，否则自动取磨损最低的一张）并拼出对外展示数据。导出 `showcasePayload`、`se… |
 | [`app/state.js`](02-backend.md#f-607e749407) | js | 46 | 1,550 | 9 | 玩家存档（`players.state_json`）的辅助模块：加载 `data/seed-state.json` 作为新存档模板，导出 `newGuestState`、`applyDynamicState`（补上服务… |
 | [`app/stubs.js`](02-backend.md#f-1b08db705e) | js | 72 | 1,604 | 7 | 为旧版客户端启动时会请求、但本服务尚未实现的只读功能（广播、系统库存、持仓脉冲、编号查询）提供结构完整的空响应，让界面能渲染空状态而不是因缺字段报错。导出 `emptyOverview`、`serialLookupRe… |
@@ -228,10 +261,14 @@
 | [`sql/002_draw.sql`](09-sql.md#f-8398799e54) | sql | 16 | 668 | 10 | 历史 MySQL/MariaDB 迁移脚本第 2 步：为抽卡层增加两张全局计数表 `pass_serials`（按卡面 key 的序号）和 `pass_counters`（命名计数器），预置 `instance` 计数… |
 | [`sql/003_device_guest.sql`](09-sql.md#f-e04b197218) | sql | 19 | 999 | 11 | 历史 MariaDB 迁移脚本第 3 步：实现「每个浏览器设备只有一份游客存档」——给 `sessions` 加 `device_hash` 列、新建 `guest_devices` 映射表，并登记版本 `003_de… |
 | [`sql/README.md`](09-sql.md#f-fca6a46d45) | markdown | 8 | 344 | 1 | `sql/` 目录的简短英文说明（8 行）：声明当前生效的数据库是 SQLite，由 `sqlite-schema.sql` 在 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`）初始化；… |
-| [`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563) | sql | 285 | 10,840 | 208 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 24 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatar… |
+| [`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563) | sql | 326 | 12,403 | 241 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 27 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatar… |
 | [`test/account.test.mjs`](10-deploy-meta.md#f-1c8d3be68c) | js | 276 | 16,921 | 99 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、卡池的分档与概率、大隐藏怎么来、款式概率、磨损分布、特殊款式不自动售卖，以及钢印号的分布、不重复、特殊号、旧号迁移和… |
 | [`test/code-style.test.mjs`](10-deploy-meta.md#f-3020246dc4) | js | 72 | 2,973 | 23 | 代码行数规范的测试：检查整个仓库，并验证检查器能拦住超行数、删空行、并行、超长行和放宽旧账。 |
 | [`test/dev.test.mjs`](10-deploy-meta.md#f-74e3acff70) | js | 90 | 4,088 | 30 | 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面、图片、接口转发、登录状态和越界路径；`npm test` 运行。 |
+| [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1) | js | 223 | 12,102 | 56 | 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、周榜和路由，用临时数据库。 |
+| [`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e) | js | 318 | 15,798 | 143 | 远征内容的测试：每张牌、每件收藏品和加成真打一遍，与说明逐项比对，并检查内容数量。 |
+| [`test/expedition-engine.test.mjs`](10-deploy-meta.md#f-1a3672fe05) | js | 380 | 18,018 | 118 | 远征规则的测试：结算顺序、状态、意图、阶段、路线、整局流程、计分和信息不泄漏。 |
+| [`test/expedition-kit.mjs`](10-deploy-meta.md#f-9b5e6780b0) | js | 97 | 4,934 | 18 | 远征测试共用：摆指定的战斗局面，把说明和事件整理成可比对的样子。 |
 | [`test/farm-engine.test.mjs`](10-deploy-meta.md#f-03ffc72a11) | js | 403 | 22,533 | 71 | 农庄规则引擎的测试：不经过接口，直接用 `app/farm.js` 载入的引擎检查各项规则，并确认网页端的文件已同步。`npm test` 运行。 |
 | [`test/farm.test.mjs`](10-deploy-meta.md#f-2992658507) | js | 300 | 17,910 | 76 | 农庄接口的测试：存取、好友、串门、旧存档升级、防刷钱和怪参数，用临时数据库。`npm test` 运行。 |
 | [`test/fixtures/farm-v1-saves.json`](10-deploy-meta.md#f-0b96e445b8) | json | 9 | 52,277 | 222 | 旧版农庄的存档样本，由升级前的引擎生成，供 `test/farm.test.mjs` 检查升级；不含真实玩家数据。 |
@@ -244,6 +281,8 @@
 | [`tools/browser.mjs`](10-deploy-meta.md#f-82ba74ceb9) | js | 79 | 3,387 | 19 | 开发工具共用：无头启动本机的 Edge 或 Chrome 打开网页并在里面执行脚本。导出 `TYPES`、`openPage`、`untilReady`，由 `shader-bench.mjs`、`make-thumb… |
 | [`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc) | json | 80 | 4,743 | 7 | 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。 |
 | [`tools/code-style.mjs`](10-deploy-meta.md#f-3cfa920ff2) | js | 225 | 10,161 | 46 | 代码行数规范的检查器：单文件不超过 400 行，并拦截靠删空行、并行、超长行凑行数的做法；旧文件按 `tools/code-style-baseline.json` 只减不增。由 `test/code-style.te… |
+| [`tools/expedition-bot.mjs`](10-deploy-meta.md#f-3e24959710) | js | 145 | 7,269 | 48 | 模拟和测试用的电脑玩家，正式服务端不引用。 |
+| [`tools/expedition-sim.mjs`](10-deploy-meta.md#f-a5cb5674d9) | js | 150 | 7,554 | 73 | 平衡模拟脚本：低中高三种队伍各跑几百局，统计通关率、每样东西的贡献和专属牌强弱。 |
 | [`tools/make-thumbs.html`](10-deploy-meta.md#f-a48917567a) | html | 23 | 873 | 20 | 画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-still.js`，字体声明取自 `theme.css`。 |
 | [`tools/make-thumbs.mjs`](10-deploy-meta.md#f-b48060cc43) | js | 78 | 3,592 | 30 | 重画仓库、图鉴和抽卡结果里的小图，和点开的 3D 卡同一套画法。改了卡面画法或加了新卡后运行，再把 `ART_VERSION` 加 1；`--only-new` 只补缺的，`--cards` 只画点名的。 |
 | [`tools/shader-bench.html`](10-deploy-meta.md#f-d116798ec8) | html | 116 | 4,824 | 29 | 着色器新旧对比的测速页，由 `tools/shader-bench.mjs` 打开，只用于开发。 |

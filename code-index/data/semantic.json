@@ -925,6 +925,1876 @@
    "verified": "ok",
    "hash": "d995ea3c22bd!"
   },
+  "app/expedition/content/balance.js#const:HAND_SIZE@3": {
+   "desc": "每回合抽几张牌（5）。",
+   "verified": "author",
+   "hash": "d3b0af6127bd"
+  },
+  "app/expedition/content/balance.js#const:HAND_MAX@4": {
+   "desc": "手牌上限（10），满了不再抽。",
+   "verified": "author",
+   "hash": "520d9df83ca4"
+  },
+  "app/expedition/content/balance.js#const:ENERGY@5": {
+   "desc": "每回合基础费用（3）。",
+   "verified": "author",
+   "hash": "7bbdd49cfbfe"
+  },
+  "app/expedition/content/balance.js#const:STAR_POWER@8": {
+   "desc": "各星级的牌面数值倍率，3 星是 1，6 星是 1.17。",
+   "verified": "author",
+   "hash": "f51a72c82b4d"
+  },
+  "app/expedition/content/balance.js#fn:powerOf@9": {
+   "desc": "干员强度倍率：星级倍率，精二以上再加 0.08。",
+   "verified": "author",
+   "hash": "f174461bfb08"
+  },
+  "app/expedition/content/balance.js#fn:hpOf@12": {
+   "desc": "一位干员给队伍加的生命：14 加星级，精二加 2，重装加 3。",
+   "verified": "author",
+   "hash": "88cc7a1ed882"
+  },
+  "app/expedition/content/balance.js#const:ACT_HP@15": {
+   "desc": "三层敌人的生命倍率。",
+   "verified": "author",
+   "hash": "de18e0fde83e"
+  },
+  "app/expedition/content/balance.js#const:ACT_ATTACK@16": {
+   "desc": "三层敌人的攻击倍率。",
+   "verified": "author",
+   "hash": "a8c6422ec899"
+  },
+  "app/expedition/content/balance.js#const:RAGE@19": {
+   "desc": "从第 13 回合起敌人每回合加 2 层攻势，防止无限拖延。",
+   "verified": "author",
+   "hash": "d103527e38c1"
+  },
+  "app/expedition/content/balance.js#const:BIND_CAP@22": {
+   "desc": "束缚叠几层生效：玩家和一般敌人 3，强敌 4，首领 6。",
+   "verified": "author",
+   "hash": "b88789c3269e"
+  },
+  "app/expedition/content/balance.js#const:REST_HEAL@24": {
+   "desc": "休整回复生命上限的比例（30%）。",
+   "verified": "author",
+   "hash": "6fa3ec421030"
+  },
+  "app/expedition/content/balance.js#const:ACT_HEAL@26": {
+   "desc": "打完首领进下一层时回复的比例（40%）。",
+   "verified": "author",
+   "hash": "3c27584c9668"
+  },
+  "app/expedition/content/balance.js#const:SUPPLY@28": {
+   "desc": "开局补给，以及作战、强敌、首领给补给的范围。",
+   "verified": "author",
+   "hash": "4257f4b73f50"
+  },
+  "app/expedition/content/balance.js#const:PRICES@29": {
+   "desc": "行商基础价：普通牌、难得的牌、收藏品、删牌和每删一次的加价。",
+   "verified": "author",
+   "hash": "94cfc7426ced"
+  },
+  "app/expedition/content/balance.js#const:LOOT@32": {
+   "desc": "拿牌时出稀有牌、已精修的牌、队外干员的牌的概率。",
+   "verified": "author",
+   "hash": "ba43f2e57df7"
+  },
+  "app/expedition/content/balance.js#const:SCORE@39": {
+   "desc": "计分权重：节点、作战、强敌、首领、通关、剩余生命，以及每级深度的加成。",
+   "verified": "author",
+   "hash": "79a48d9ccfe4"
+  },
+  "app/expedition/content/balance.js#const:REWARD@42": {
+   "desc": "分数换缘元的比例、单局上限 120、每天 2 次、至少 3 场胜利，以及每周首通的 150。",
+   "verified": "author",
+   "hash": "289b181900f4"
+  },
+  "app/expedition/content/cards-back.js#const:BACK_CARDS@2": {
+   "desc": "四个职业各 8 张牌（攻击、防守、特长各 2，稀有 2）的效果数据，末尾是打不出去的 `noise`。",
+   "verified": "author",
+   "hash": "27ffa4ba4bc6"
+  },
+  "app/expedition/content/cards-front.js#const:FRONT_CARDS@5": {
+   "desc": "四个职业各 8 张牌的效果数据；数值写成 `[原版, 精修后]`，`slot` 区分攻击、防守、特长和稀有。",
+   "verified": "author",
+   "hash": "c7ac9f3accd5"
+  },
+  "app/expedition/content/cards-signature.js#const:SIGNATURE_CARDS@2": {
+   "desc": "专属牌数据，`op` 是干员 id；开局代替该干员的特长牌，途中算作稀有牌。",
+   "verified": "author",
+   "hash": "68d421c4ec13"
+  },
+  "app/expedition/content/cards.js#const:all@6": {
+   "desc": "三个文件的牌合在一起。",
+   "verified": "author",
+   "hash": "3e106a1262e1"
+  },
+  "app/expedition/content/cards.js#const:CARDS@7": {
+   "desc": "牌代号到牌数据的表。",
+   "verified": "author",
+   "hash": "a3d903ec150b"
+  },
+  "app/expedition/content/cards.js#const:CARD_IDS@8": {
+   "desc": "全部可用的牌代号，不含杂音。",
+   "verified": "author",
+   "hash": "49af7b133b35"
+  },
+  "app/expedition/content/cards.js#const:signatures@10": {
+   "desc": "干员 id 到专属牌代号的表。",
+   "verified": "author",
+   "hash": "d334fd563c02"
+  },
+  "app/expedition/content/cards.js#fn:signatureOf@11": {
+   "desc": "取某位干员的专属牌代号，没有返回 null。",
+   "verified": "author",
+   "hash": "e5d2aeaca662!"
+  },
+  "app/expedition/content/cards.js#fn:slots@13": {
+   "desc": "某职业某一类（攻击、防守等）的全部牌代号。",
+   "verified": "author",
+   "hash": "af4799a63e4c"
+  },
+  "app/expedition/content/cards.js#fn:hash@16": {
+   "desc": "把干员 id 换成固定的整数，用来稳定分配牌。",
+   "verified": "author",
+   "hash": "970df2c69879"
+  },
+  "app/expedition/content/cards.js#fn:startingCards@23": {
+   "desc": "干员开局带的三张：攻击、防守、特长各一，有专属牌的用它代替特长。",
+   "verified": "author",
+   "hash": "c495b40a403e"
+  },
+  "app/expedition/content/cards.js#cb:['a', 'd', 't'].map(fn) callback@25": {
+   "desc": "按干员 id 的哈希从该职业这一类牌里固定取一张，特长位优先给专属牌。",
+   "verified": "author",
+   "hash": "f4fb51b66604"
+  },
+  "app/expedition/content/cards.js#fn:lootCards@33": {
+   "desc": "途中能拿到的这位干员的牌：普通三类，或稀有牌加专属牌。",
+   "verified": "author",
+   "hash": "b12bcb178854"
+  },
+  "app/expedition/content/depths.js#const:DEPTHS@2": {
+   "desc": "每级深度的一句说明和数值修正。",
+   "verified": "author",
+   "hash": "ff6516c602ae"
+  },
+  "app/expedition/content/depths.js#const:MAX_DEPTH@13": {
+   "desc": "最高深度（8）。",
+   "verified": "author",
+   "hash": "1897b684a3d5"
+  },
+  "app/expedition/content/depths.js#fn:depthMods@16": {
+   "desc": "把 1 到该级的所有修正加总成一份。",
+   "verified": "author",
+   "hash": "ce6010901fbe"
+  },
+  "app/expedition/content/enemies-normal.js#fn:hit@5": {
+   "desc": "简写：一条攻击效果，数值和段数。",
+   "verified": "author",
+   "hash": "13c2e1fdbfb8"
+  },
+  "app/expedition/content/enemies-normal.js#fn:block@6": {
+   "desc": "简写：一条护盾效果，默认给自己。",
+   "verified": "author",
+   "hash": "95fae83c19d9"
+  },
+  "app/expedition/content/enemies-normal.js#fn:gain@7": {
+   "desc": "简写：给自己或全体敌人加状态。",
+   "verified": "author",
+   "hash": "e277d312aaa0"
+  },
+  "app/expedition/content/enemies-normal.js#fn:inflict@8": {
+   "desc": "简写：给玩家挂减益。",
+   "verified": "author",
+   "hash": "d6c32f1977ae"
+  },
+  "app/expedition/content/enemies-normal.js#fn:noise@9": {
+   "desc": "简写：往玩家弃牌堆塞杂音。",
+   "verified": "author",
+   "hash": "418dbde5f44f"
+  },
+  "app/expedition/content/enemies-normal.js#const:NORMAL_ENEMIES@11": {
+   "desc": "一般残响：立绘取自哪位干员、生命范围、动作、固定循环和可能的起手位置。",
+   "verified": "author",
+   "hash": "ebd9acb90fa5"
+  },
+  "app/expedition/content/enemies-normal.js#const:ENCOUNTERS@52": {
+   "desc": "每层会遇到的组合，`easy` 用在该层第一场作战，`hard` 用在之后。",
+   "verified": "author",
+   "hash": "0f2e5aec21a8"
+  },
+  "app/expedition/content/enemies-strong.js#fn:hit@5": {
+   "desc": "简写：一条攻击效果，数值和段数。",
+   "verified": "author",
+   "hash": "b057723cefbf"
+  },
+  "app/expedition/content/enemies-strong.js#fn:block@6": {
+   "desc": "简写：一条护盾效果，默认给自己。",
+   "verified": "author",
+   "hash": "95fae83c19d9"
+  },
+  "app/expedition/content/enemies-strong.js#fn:gain@7": {
+   "desc": "简写：给自己或全体敌人加状态。",
+   "verified": "author",
+   "hash": "e277d312aaa0"
+  },
+  "app/expedition/content/enemies-strong.js#fn:inflict@8": {
+   "desc": "简写：给玩家挂减益。",
+   "verified": "author",
+   "hash": "d6c32f1977ae"
+  },
+  "app/expedition/content/enemies-strong.js#fn:noise@9": {
+   "desc": "简写：往玩家弃牌堆塞杂音。",
+   "verified": "author",
+   "hash": "418dbde5f44f"
+  },
+  "app/expedition/content/enemies-strong.js#const:STRONG_ENEMIES@11": {
+   "desc": "6 种强敌的动作和阶段，每层两种。",
+   "verified": "author",
+   "hash": "804c627b5ace"
+  },
+  "app/expedition/content/enemies-strong.js#const:BOSSES@74": {
+   "desc": "3 位首领：史尔特尔（换阶段后越打越强也自损）、浊心斯卡蒂（留着护盾就回血、加重攻击）、魔王（玩家每打几张牌就变强，三个阶段）。",
+   "verified": "author",
+   "hash": "6bb4012c68cc"
+  },
+  "app/expedition/content/enemies-strong.js#const:ELITES_BY_ACT@120": {
+   "desc": "每层会出现的强敌代号。",
+   "verified": "author",
+   "hash": "77662f8678e7"
+  },
+  "app/expedition/content/enemies-strong.js#const:BOSS_BY_ACT@121": {
+   "desc": "每层的首领代号。",
+   "verified": "author",
+   "hash": "8dae02ea3c37"
+  },
+  "app/expedition/content/enemies.js#fn:tidy@6": {
+   "desc": "拆开 `[名字, ...效果]` 的动作写法，没写阶段的补成单阶段。",
+   "verified": "author",
+   "hash": "74421075da3a"
+  },
+  "app/expedition/content/enemies.js#const:ENEMIES@12": {
+   "desc": "敌人代号到完整定义的表。",
+   "verified": "author",
+   "hash": "75dfc65c5647"
+  },
+  "app/expedition/content/events.js#const:EVENTS@6": {
+   "desc": "际遇列表；选项可带 `need` 条件、`pick` 选牌、`odds` 赌一把。",
+   "verified": "author",
+   "hash": "a604fd995f2c"
+  },
+  "app/expedition/content/events.js#const:EVENT_BY_ID@73": {
+   "desc": "际遇代号到内容的表。",
+   "verified": "author",
+   "hash": "bc86c98c94a8"
+  },
+  "app/expedition/content/keywords.js#const:STATUSES@4": {
+   "desc": "8 种状态的名字和一句说明，`debuff` 标出减益。",
+   "verified": "author",
+   "hash": "14383d0c9e68"
+  },
+  "app/expedition/content/keywords.js#const:PROFESSIONS@15": {
+   "desc": "8 个职业的名字和牌的特点。",
+   "verified": "author",
+   "hash": "bfd6544fb55c"
+  },
+  "app/expedition/content/keywords.js#const:TEAMS@26": {
+   "desc": "阵营代号到中文名。",
+   "verified": "author",
+   "hash": "fa578c0adf22"
+  },
+  "app/expedition/content/keywords.js#const:NODES@63": {
+   "desc": "路线节点代号到中文名。",
+   "verified": "author",
+   "hash": "ca551c07158b"
+  },
+  "app/expedition/content/keywords.js#const:CARD_KINDS@72": {
+   "desc": "牌的种类：攻击、技巧、持续、杂音。",
+   "verified": "author",
+   "hash": "f4c1e406a84c"
+  },
+  "app/expedition/content/relics.js#fn:status@5": {
+   "desc": "简写：一条加状态的效果，默认给自己。",
+   "verified": "author",
+   "hash": "2e17d3f224c5"
+  },
+  "app/expedition/content/relics.js#fn:atStart@6": {
+   "desc": "简写：开战时触发一次的效果。",
+   "verified": "author",
+   "hash": "b4b1e9c12602"
+  },
+  "app/expedition/content/relics.js#const:NORMAL@8": {
+   "desc": "强敌、行商和际遇给的收藏品。",
+   "verified": "author",
+   "hash": "c23e99efbd5d"
+  },
+  "app/expedition/content/relics.js#const:BOSS@43": {
+   "desc": "只在击败首领后三选一出现的收藏品。",
+   "verified": "author",
+   "hash": "dbfc71731a2f"
+  },
+  "app/expedition/content/relics.js#const:RELICS@53": {
+   "desc": "收藏品代号到数据的表，首领的带 `boss` 标记。",
+   "verified": "author",
+   "hash": "ec5e5b704ba8"
+  },
+  "app/expedition/content/relics.js#const:NORMAL_RELICS@54": {
+   "desc": "普通收藏品的代号列表。",
+   "verified": "author",
+   "hash": "4767e4752ca2"
+  },
+  "app/expedition/content/relics.js#const:BOSS_RELICS@55": {
+   "desc": "首领收藏品的代号列表。",
+   "verified": "author",
+   "hash": "39abebe5b8d2"
+  },
+  "app/expedition/content/squads.js#fn:start@2": {
+   "desc": "简写：开战时触发的一组效果。",
+   "verified": "author",
+   "hash": "62e286f20dd4"
+  },
+  "app/expedition/content/squads.js#fn:status@3": {
+   "desc": "简写：一条加状态的效果，默认给自己。",
+   "verified": "author",
+   "hash": "87df29d3d085"
+  },
+  "app/expedition/content/squads.js#const:PROFESSION_BONUS@6": {
+   "desc": "同职业 2 位和 3 位以上的加成，第二档代替第一档。",
+   "verified": "author",
+   "hash": "d4806a8dd917"
+  },
+  "app/expedition/content/squads.js#const:TEAM_BONUS@21": {
+   "desc": "同阵营两档加成：生命上限和开局补给。",
+   "verified": "author",
+   "hash": "62aa1f124338"
+  },
+  "app/expedition/content/squads.js#const:BORROWED@24": {
+   "desc": "不够 4 位时可借用的干员卡，每个职业一位。",
+   "verified": "author",
+   "hash": "72c780600233"
+  },
+  "app/expedition/engine/battle.js#fn:unitOf@13": {
+   "desc": "新建一个战斗单位（玩家或敌人）的公共字段。",
+   "verified": "author",
+   "hash": "05dff43dfc6c"
+  },
+  "app/expedition/engine/battle.js#fn:spawn@15": {
+   "desc": "按敌人定义、层数和深度生成一名敌人，生命在范围内随机。",
+   "verified": "author",
+   "hash": "c88e09f06a59"
+  },
+  "app/expedition/engine/battle.js#fn:contextOf@33": {
+   "desc": "组出效果结算用的上下文，默认由玩家出手。",
+   "verified": "author",
+   "hash": "df833488c70a"
+  },
+  "app/expedition/engine/battle.js#fn:startBattle@38": {
+   "desc": "开战：洗好牌组、生成敌人，然后进入第一回合。",
+   "verified": "author",
+   "hash": "cc727b532324"
+  },
+  "app/expedition/engine/battle.js#fn:refreshIntents@61": {
+   "desc": "敌人意图和上次不同时补一条 `intent` 事件。",
+   "verified": "author",
+   "hash": "766bba25bdad"
+  },
+  "app/expedition/engine/battle.js#fn:burnTick@73": {
+   "desc": "行动前结算灼燃：失去等同层数的生命再减 1 层，返回还能否行动。",
+   "verified": "author",
+   "hash": "5eb1ed0e6d14"
+  },
+  "app/expedition/engine/battle.js#fn:regenTick@81": {
+   "desc": "行动后结算再生：回复等同层数的生命再减 1 层。",
+   "verified": "author",
+   "hash": "19296ae19119"
+  },
+  "app/expedition/engine/battle.js#fn:startTurn@88": {
+   "desc": "玩家回合开始：清护盾、灼燃、发费用、束缚扣费、抽牌，再触发开场和回合开始的效果。",
+   "verified": "author",
+   "hash": "14fa4d97b759"
+  },
+  "app/expedition/engine/battle.js#fn:changePhases@122": {
+   "desc": "敌人生命低于血线时换阶段，重置行动顺序并立刻执行进场效果，可连换。",
+   "verified": "author",
+   "hash": "768033427f45"
+  },
+  "app/expedition/engine/battle.js#fn:settle@138": {
+   "desc": "判断胜负并同步生命；获胜时触发战斗结束的效果。",
+   "verified": "author",
+   "hash": "2a8de1dd2b7a"
+  },
+  "app/expedition/engine/battle.js#fn:blockedReason@151": {
+   "desc": "这张牌打不出去的原因（杂音或费用不够），能打返回空串。",
+   "verified": "author",
+   "hash": "dde67b81c927"
+  },
+  "app/expedition/engine/battle.js#fn:needsTarget@158": {
+   "desc": "牌里是否有打向单个目标的效果。",
+   "verified": "author",
+   "hash": "28ea175df885"
+  },
+  "app/expedition/engine/battle.js#fn:pickCount@161": {
+   "desc": "出牌时要选几张手牌，手里不够就少选。",
+   "verified": "author",
+   "hash": "978787ff9a96"
+  },
+  "app/expedition/engine/battle.js#fn:pickedCards@163": {
+   "desc": "核对玩家选的手牌：张数对、都在手里、不含正在打的这张。",
+   "verified": "author",
+   "hash": "03f04b253e31"
+  },
+  "app/expedition/engine/battle.js#fn:playCard@170": {
+   "desc": "出一张牌：核对、扣费、结算效果、决定牌的去向，再触发出牌类效果和换阶段。",
+   "verified": "author",
+   "hash": "828494299b35"
+  },
+  "app/expedition/engine/battle.js#fn:enemyAct@204": {
+   "desc": "一名敌人行动：灼燃、束缚跳过、执行动作、再生。",
+   "verified": "author",
+   "hash": "1ffd9e0dc5d1"
+  },
+  "app/expedition/engine/battle.js#fn:fadeStatuses@226": {
+   "desc": "一轮结束时易伤和虚弱各减 1 层，敌人刚给玩家挂上的不减。",
+   "verified": "author",
+   "hash": "4d968c8b46b5"
+  },
+  "app/expedition/engine/battle.js#fn:endTurn@235": {
+   "desc": "结束回合：回合末触发、再生、弃手牌、敌人依次行动，然后进入下一回合。",
+   "verified": "author",
+   "hash": "026f3ebcb8ed"
+  },
+  "app/expedition/engine/effects.js#fn:targetsOf@14": {
+   "desc": "按 `to` 找出目标单位；敌人出手时对手就是玩家。",
+   "verified": "author",
+   "hash": "ad21a0e3436f"
+  },
+  "app/expedition/engine/effects.js#fn:fall@26": {
+   "desc": "生命归零的处理：敌人倒下触发 `kill`；玩家先看有没有最后一支针剂，没有就判负。",
+   "verified": "author",
+   "hash": "8df8ff3f4201"
+  },
+  "app/expedition/engine/effects.js#fn:loseHp@47": {
+   "desc": "直接失去生命，不看护盾，并触发受伤或倒下。",
+   "verified": "author",
+   "hash": "cfab41246e58"
+  },
+  "app/expedition/engine/effects.js#fn:strike@56": {
+   "desc": "打出一段攻击：算伤害、扣护盾、扣生命、结算反击。",
+   "verified": "author",
+   "hash": "3a330ecb1e54"
+  },
+  "app/expedition/engine/effects.js#fn:addStatus@72": {
+   "desc": "增减一种状态的层数，归零就删掉，并标记敌人回合里刚挂上的。",
+   "verified": "author",
+   "hash": "f08dd04579df"
+  },
+  "app/expedition/engine/effects.js#fn:gainBlock@82": {
+   "desc": "给单位加护盾。",
+   "verified": "author",
+   "hash": "c1ac95d92cf7"
+  },
+  "app/expedition/engine/effects.js#fn:healUnit@88": {
+   "desc": "回复生命，不超过上限；玩家回复会触发 `heal`。",
+   "verified": "author",
+   "hash": "f0e605fadd68"
+  },
+  "app/expedition/engine/effects.js#fn:drawCards@97": {
+   "desc": "抽若干张牌，抽牌堆空了洗弃牌堆，手牌满了停下。",
+   "verified": "author",
+   "hash": "aaf1c765e464"
+  },
+  "app/expedition/engine/effects.js#fn:exhaustCard@113": {
+   "desc": "消耗一张牌并触发 `exhaust`。",
+   "verified": "author",
+   "hash": "1b842d626d2b"
+  },
+  "app/expedition/engine/effects.js#fn:discardCard@119": {
+   "desc": "因效果弃掉一张牌并触发 `discard`。",
+   "verified": "author",
+   "hash": "d680765a0efd"
+  },
+  "app/expedition/engine/effects.js#fn:statusAmount@126": {
+   "desc": "要施加的层数，算上增加灼燃、束缚的收藏品。",
+   "verified": "author",
+   "hash": "00a2a9f70321"
+  },
+  "app/expedition/engine/effects.js#fn:amountOf@132": {
+   "desc": "护盾和回复的数值：随干员强度浮动，再加随局面增加的部分。",
+   "verified": "author",
+   "hash": "5d11fcc2fd67"
+  },
+  "app/expedition/engine/effects.js#const:OPS@134": {
+   "desc": "效果代号到处理函数的表。",
+   "verified": "author",
+   "hash": "d1d763c3920c"
+  },
+  "app/expedition/engine/effects.js#fn:OPS.hit@135": {
+   "desc": "攻击：按段数和目标逐段调用 `strike`。",
+   "verified": "author",
+   "hash": "0cebb3e1a38f!"
+  },
+  "app/expedition/engine/effects.js#fn:OPS.block@144": {
+   "desc": "给目标（默认自己）加护盾。",
+   "verified": "author",
+   "hash": "ecf810a2ba50!"
+  },
+  "app/expedition/engine/effects.js#fn:OPS.heal@145": {
+   "desc": "给目标（默认自己）回复生命。",
+   "verified": "author",
+   "hash": "387bf82efc88!"
+  },
+  "app/expedition/engine/effects.js#fn:OPS.lose@146": {
+   "desc": "让目标直接失去生命。",
+   "verified": "author",
+   "hash": "e45fbe8441f7!"
+  },
+  "app/expedition/engine/effects.js#fn:OPS.status@147": {
+   "desc": "给目标施加状态。",
+   "verified": "author",
+   "hash": "e0b54d5fca0b!"
+  },
+  "app/expedition/engine/effects.js#fn:OPS.draw@148": {
+   "desc": "让玩家抽指定张数的牌。",
+   "verified": "author",
+   "hash": "9b5fa3c43266!"
+  },
+  "app/expedition/engine/effects.js#fn:OPS.energy@149": {
+   "desc": "增加本回合费用。",
+   "verified": "author",
+   "hash": "393b3b4e0880!"
+  },
+  "app/expedition/engine/effects.js#fn:OPS.cleanse@156": {
+   "desc": "清掉自己的全部减益。",
+   "verified": "author",
+   "hash": "241daca214a1!"
+  },
+  "app/expedition/engine/effects.js#fn:OPS.burst@163": {
+   "desc": "立刻按灼燃层数扣一次生命，层数不减。",
+   "verified": "author",
+   "hash": "46d84129fe52!"
+  },
+  "app/expedition/engine/effects.js#fn:OPS.toss@166": {
+   "desc": "弃掉或消耗出牌时选中的手牌。",
+   "verified": "author",
+   "hash": "2ed219bad5b2!"
+  },
+  "app/expedition/engine/effects.js#fn:OPS.add@169": {
+   "desc": "往弃牌堆塞入新牌（杂音），只在这场战斗里存在。",
+   "verified": "author",
+   "hash": "9aa501c77d0b!"
+  },
+  "app/expedition/engine/effects.js#fn:OPS.aura@178": {
+   "desc": "登记一个持续效果，战斗中一直有效。",
+   "verified": "author",
+   "hash": "4655242f5a12!"
+  },
+  "app/expedition/engine/effects.js#fn:runEffects@187": {
+   "desc": "按顺序执行一串效果，条件不满足的跳过，有一方倒下就停。",
+   "verified": "author",
+   "hash": "f8a39295273c"
+  },
+  "app/expedition/engine/effects.js#cb:list.forEach(fn) callback@188": {
+   "desc": "执行一条效果：先看胜负和 `when` 条件，再调用对应处理函数。",
+   "verified": "author",
+   "hash": "55e6bf90df43"
+  },
+  "app/expedition/engine/event.js#const:PICKS@8": {
+   "desc": "要指定牌的几种选项：提示文字和哪些牌可选。",
+   "verified": "author",
+   "hash": "d0092a04eba1"
+  },
+  "app/expedition/engine/event.js#fn:PICKS.remove.test@9": {
+   "desc": "移除：任何牌都行。",
+   "verified": "author",
+   "hash": "e6b29019511c!"
+  },
+  "app/expedition/engine/event.js#fn:PICKS.swap.test@11": {
+   "desc": "换牌：任何牌都行。",
+   "verified": "author",
+   "hash": "27fa6efc37b3!"
+  },
+  "app/expedition/engine/event.js#fn:PICKS.copy.test@12": {
+   "desc": "复制：杂音以外的牌。",
+   "verified": "author",
+   "hash": "fd25661224c2!"
+  },
+  "app/expedition/engine/event.js#fn:optionLocked@16": {
+   "desc": "选项不可选的原因：补给不够或没有合适的牌。",
+   "verified": "author",
+   "hash": "d25ce6610a86"
+  },
+  "app/expedition/engine/event.js#fn:chooseOption@22": {
+   "desc": "执行选项：核对、赌运气、逐条生效，并记下结果文字。",
+   "verified": "author",
+   "hash": "f9ecae9ab3ad"
+  },
+  "app/expedition/engine/event.js#fn:leaveEvent@37": {
+   "desc": "选完之后离开际遇。",
+   "verified": "author",
+   "hash": "e1a602f4242a"
+  },
+  "app/expedition/engine/intent.js#fn:nextMove@6": {
+   "desc": "按当前阶段的循环取出下一个动作。",
+   "verified": "author",
+   "hash": "e52a997f3868"
+  },
+  "app/expedition/engine/intent.js#fn:partOf@12": {
+   "desc": "把动作里的一条效果变成意图的一项（攻击、护盾、增益、减益、杂音等）。",
+   "verified": "author",
+   "hash": "f4c8c8361005"
+  },
+  "app/expedition/engine/intent.js#fn:intentOf@23": {
+   "desc": "敌人的意图；束缚已叠满时只有 `bound`，表示这次不行动。",
+   "verified": "author",
+   "hash": "a9a9da2bc012"
+  },
+  "app/expedition/engine/loot.js#fn:rollCard@12": {
+   "desc": "随机一张牌：先定是否稀有、是谁的牌，再从其牌里挑，避开已出现的。",
+   "verified": "author",
+   "hash": "30e84239e549"
+  },
+  "app/expedition/engine/loot.js#fn:rollCards@24": {
+   "desc": "取几张互不相同的牌。",
+   "verified": "author",
+   "hash": "5d93d98159c0"
+  },
+  "app/expedition/engine/loot.js#fn:rollRelics@34": {
+   "desc": "随机几件还没拥有、行商也没在卖的收藏品。",
+   "verified": "author",
+   "hash": "024f8f45a6e7"
+  },
+  "app/expedition/engine/loot.js#fn:gainRelic@39": {
+   "desc": "获得收藏品并执行拿到时的效果。",
+   "verified": "author",
+   "hash": "49b341b576d4"
+  },
+  "app/expedition/engine/loot.js#fn:gainCard@45": {
+   "desc": "往牌组加一张牌并分配编号。",
+   "verified": "author",
+   "hash": "ab4ff92951b4"
+  },
+  "app/expedition/engine/loot.js#fn:priceOf@53": {
+   "desc": "按收藏品的折扣算实际价格。",
+   "verified": "author",
+   "hash": "b5fe4cdb8322"
+  },
+  "app/expedition/engine/loot.js#fn:removePrice@54": {
+   "desc": "当前删一张牌的价格，删得越多越贵。",
+   "verified": "author",
+   "hash": "11ef138bb5ad"
+  },
+  "app/expedition/engine/loot.js#fn:openShop@57": {
+   "desc": "行商进货：五张牌、三件收藏品。",
+   "verified": "author",
+   "hash": "585e403bc2b7"
+  },
+  "app/expedition/engine/loot.js#fn:wobble@58": {
+   "desc": "价格上下浮动一成的随机倍率。",
+   "verified": "author",
+   "hash": "630b2cc580bb"
+  },
+  "app/expedition/engine/loot.js#cb:rollCards(run, 'shop', 5).map(fn) callback@59": {
+   "desc": "给一张货定价，稀有牌和专属牌用较高的基础价。",
+   "verified": "author",
+   "hash": "b9fbb55c7574"
+  },
+  "app/expedition/engine/map.js#const:ROWS@7": {
+   "desc": "首领之前的排数（7）。",
+   "verified": "author",
+   "hash": "0a8542177042"
+  },
+  "app/expedition/engine/map.js#const:COLS@8": {
+   "desc": "每排最多几列（5）。",
+   "verified": "author",
+   "hash": "0b76447f63a8"
+  },
+  "app/expedition/engine/map.js#const:PATHS@9": {
+   "desc": "生成几条路（4）。",
+   "verified": "author",
+   "hash": "9e0190337eaf"
+  },
+  "app/expedition/engine/map.js#const:WEIGHTS@10": {
+   "desc": "中间各排节点类型的权重。",
+   "verified": "author",
+   "hash": "92fa69ab0fd8"
+  },
+  "app/expedition/engine/map.js#fn:walk@13": {
+   "desc": "从第一排走出几条不交叉的路，得到节点和连线。",
+   "verified": "author",
+   "hash": "561baeb1ae07"
+  },
+  "app/expedition/engine/map.js#fn:crosses@33": {
+   "desc": "判断这一步会不会和隔壁反方向的斜线交叉。",
+   "verified": "author",
+   "hash": "37af26e14dd8"
+  },
+  "app/expedition/engine/map.js#fn:allowed@35": {
+   "desc": "按排数和上一排的类型，得出节点还能是什么。",
+   "verified": "author",
+   "hash": "4a3dfb75d402"
+  },
+  "app/expedition/engine/map.js#fn:assign@48": {
+   "desc": "给所有节点定类型，排不下去或缺行商、强敌、际遇就返回 null。",
+   "verified": "author",
+   "hash": "ed7dffc2d244"
+  },
+  "app/expedition/engine/map.js#fn:count@65": {
+   "desc": "数某种类型的节点有几个。",
+   "verified": "author",
+   "hash": "7f2669c122c0"
+  },
+  "app/expedition/engine/map.js#fn:layout@69": {
+   "desc": "把走出来的路变成按行列排好的节点列表。",
+   "verified": "author",
+   "hash": "82744d0687ea"
+  },
+  "app/expedition/engine/map.js#cb:[...edges].map(fn) callback@71": {
+   "desc": "把一个“行-列”和它的连线变成节点对象，最后一排连向首领。",
+   "verified": "author",
+   "hash": "c1c5198c0648"
+  },
+  "app/expedition/engine/map.js#fn:createMap@79": {
+   "desc": "生成一层路线，不合要求就重来，最后加上首领节点。",
+   "verified": "author",
+   "hash": "c9aafb45a16f"
+  },
+  "app/expedition/engine/map.js#fn:nextNodes@87": {
+   "desc": "当前能走的节点：还没出发时是第一排，否则是相邻的下一排。",
+   "verified": "author",
+   "hash": "a366b61e6973"
+  },
+  "app/expedition/engine/preview.js#fn:copyUnit@6": {
+   "desc": "复制一个战斗单位。",
+   "verified": "author",
+   "hash": "5fa767024f62"
+  },
+  "app/expedition/engine/preview.js#fn:forkBattle@9": {
+   "desc": "只复制战斗会改动的部分，给预计伤害和模拟用的电脑玩家用。",
+   "verified": "author",
+   "hash": "6a519cfbbb36"
+  },
+  "app/expedition/engine/preview.js#fn:isRandom@26": {
+   "desc": "牌里有没有随机目标的攻击。",
+   "verified": "author",
+   "hash": "e84891a74f3a"
+  },
+  "app/expedition/engine/preview.js#fn:hitsOf@28": {
+   "desc": "在副本上打出这张牌，汇总自己对每个目标造成的伤害。",
+   "verified": "author",
+   "hash": "c4cec127be0d"
+  },
+  "app/expedition/engine/preview.js#fn:previewCard@50": {
+   "desc": "这张牌对每个可选目标的预计伤害；随机目标的只标 `random`，不能打或不造成伤害返回 null。",
+   "verified": "author",
+   "hash": "8c01ee2ae1cb"
+  },
+  "app/expedition/engine/rng.js#fn:random@4": {
+   "desc": "推进局里的种子，返回 0 到 1 之间的数。",
+   "verified": "author",
+   "hash": "df23717ddeb2"
+  },
+  "app/expedition/engine/rng.js#fn:randomInt@11": {
+   "desc": "闭区间内的随机整数。",
+   "verified": "author",
+   "hash": "51ad39e83d37"
+  },
+  "app/expedition/engine/rng.js#fn:pickOne@12": {
+   "desc": "随机取一项。",
+   "verified": "author",
+   "hash": "0e8972e07ad5"
+  },
+  "app/expedition/engine/rng.js#fn:shuffle@14": {
+   "desc": "洗牌，返回新数组。",
+   "verified": "author",
+   "hash": "1db74c5584c0"
+  },
+  "app/expedition/engine/rng.js#fn:pickSome@23": {
+   "desc": "随机取几项，不重复。",
+   "verified": "author",
+   "hash": "cad79e186804"
+  },
+  "app/expedition/engine/rng.js#fn:pickWeighted@26": {
+   "desc": "按权重取一项。",
+   "verified": "author",
+   "hash": "f9b05378fb68"
+  },
+  "app/expedition/engine/run-effects.js#fn:refinable@10": {
+   "desc": "牌能不能精修：不是杂音且还没精修。",
+   "verified": "author",
+   "hash": "d1bfccf324c8"
+  },
+  "app/expedition/engine/run-effects.js#fn:changeHp@12": {
+   "desc": "增减生命，限制在 0 到上限之间，变了才记事件。",
+   "verified": "author",
+   "hash": "4b9f8af72d3c"
+  },
+  "app/expedition/engine/run-effects.js#fn:changeSupply@18": {
+   "desc": "增减补给，不低于 0。",
+   "verified": "author",
+   "hash": "c79fd462639a"
+  },
+  "app/expedition/engine/run-effects.js#fn:removeCard@24": {
+   "desc": "从牌组移除一张牌。",
+   "verified": "author",
+   "hash": "c7458f6c93cc"
+  },
+  "app/expedition/engine/run-effects.js#fn:refineCard@29": {
+   "desc": "精修一张牌。",
+   "verified": "author",
+   "hash": "5edb88ffd6f9"
+  },
+  "app/expedition/engine/run-effects.js#fn:percent@34": {
+   "desc": "生命上限的百分之几，至少 1。",
+   "verified": "author",
+   "hash": "da64ada3e242"
+  },
+  "app/expedition/engine/run-effects.js#const:OPS@36": {
+   "desc": "效果代号到处理函数的表。",
+   "verified": "author",
+   "hash": "a129dd39005f"
+  },
+  "app/expedition/engine/run-effects.js#fn:OPS.hp@37": {
+   "desc": "按固定数增减生命。",
+   "verified": "author",
+   "hash": "bb8505bd0475!"
+  },
+  "app/expedition/engine/run-effects.js#fn:OPS.hpPct@38": {
+   "desc": "按生命上限的百分比增减生命。",
+   "verified": "author",
+   "hash": "625ab5550bcd!"
+  },
+  "app/expedition/engine/run-effects.js#fn:OPS.supply@39": {
+   "desc": "按固定数增减补给。",
+   "verified": "author",
+   "hash": "2d8359c2d158!"
+  },
+  "app/expedition/engine/run-effects.js#fn:OPS.maxHp@40": {
+   "desc": "增减生命上限；增加时当前生命一起加。",
+   "verified": "author",
+   "hash": "148110668928!"
+  },
+  "app/expedition/engine/run-effects.js#fn:OPS.relic@45": {
+   "desc": "得到一件随机收藏品。",
+   "verified": "author",
+   "hash": "cd8eb0a99a71!"
+  },
+  "app/expedition/engine/run-effects.js#fn:OPS.card@49": {
+   "desc": "得到一张随机牌，`rare` 时只给稀有的。",
+   "verified": "author",
+   "hash": "d21cc461a335!"
+  },
+  "app/expedition/engine/run-effects.js#fn:OPS.noise@53": {
+   "desc": "往牌组混入几张杂音。",
+   "verified": "author",
+   "hash": "c926158c9b58!"
+  },
+  "app/expedition/engine/run-effects.js#fn:OPS.removeNoise@56": {
+   "desc": "清除牌组里的全部杂音。",
+   "verified": "author",
+   "hash": "66b62344fd4a!"
+  },
+  "app/expedition/engine/run-effects.js#fn:OPS.refineRandom@59": {
+   "desc": "随机精修几张牌。",
+   "verified": "author",
+   "hash": "e38e4e6cb540!"
+  },
+  "app/expedition/engine/run-effects.js#fn:OPS.remove@62": {
+   "desc": "移除选中的牌。",
+   "verified": "author",
+   "hash": "556ca8619f25!"
+  },
+  "app/expedition/engine/run-effects.js#fn:OPS.refine@63": {
+   "desc": "精修选中的牌。",
+   "verified": "author",
+   "hash": "7850d3bb7f41!"
+  },
+  "app/expedition/engine/run-effects.js#fn:OPS.copy@64": {
+   "desc": "复制选中的牌。",
+   "verified": "author",
+   "hash": "f8954db61168!"
+  },
+  "app/expedition/engine/run-effects.js#fn:runOp@67": {
+   "desc": "执行一条战斗之外的效果。",
+   "verified": "author",
+   "hash": "885c85bc833d"
+  },
+  "app/expedition/engine/run-effects.js#fn:signed@69": {
+   "desc": "拼出“名称 +n”或“名称 −n”。",
+   "verified": "author",
+   "hash": "0a4e4ded058a"
+  },
+  "app/expedition/engine/run-effects.js#const:TEXTS@71": {
+   "desc": "每种效果的得失说明。",
+   "verified": "author",
+   "hash": "ca1573cc4257"
+  },
+  "app/expedition/engine/run-effects.js#fn:TEXTS.hp@72": {
+   "desc": "生命增减的说明。",
+   "verified": "author",
+   "hash": "e8f13e9929f5!"
+  },
+  "app/expedition/engine/run-effects.js#fn:TEXTS.hpPct@73": {
+   "desc": "按比例增减生命的说明，有局面时换算成实际点数。",
+   "verified": "author",
+   "hash": "453057723d39!"
+  },
+  "app/expedition/engine/run-effects.js#fn:TEXTS.supply@74": {
+   "desc": "补给增减的说明。",
+   "verified": "author",
+   "hash": "c0f42ef561ef!"
+  },
+  "app/expedition/engine/run-effects.js#fn:TEXTS.maxHp@75": {
+   "desc": "生命上限增减的说明。",
+   "verified": "author",
+   "hash": "698f5df57ff9!"
+  },
+  "app/expedition/engine/run-effects.js#fn:TEXTS.relic@76": {
+   "desc": "得到收藏品的说明。",
+   "verified": "author",
+   "hash": "dfb9acdbfc7f!"
+  },
+  "app/expedition/engine/run-effects.js#fn:TEXTS.card@77": {
+   "desc": "得到牌的说明，区分是否难得。",
+   "verified": "author",
+   "hash": "4e4120a06292!"
+  },
+  "app/expedition/engine/run-effects.js#fn:TEXTS.noise@78": {
+   "desc": "混入杂音的说明。",
+   "verified": "author",
+   "hash": "8f15f654230e!"
+  },
+  "app/expedition/engine/run-effects.js#fn:TEXTS.removeNoise@79": {
+   "desc": "清除杂音的说明。",
+   "verified": "author",
+   "hash": "86611a607048!"
+  },
+  "app/expedition/engine/run-effects.js#fn:TEXTS.refineRandom@80": {
+   "desc": "随机精修的说明。",
+   "verified": "author",
+   "hash": "90065831740d!"
+  },
+  "app/expedition/engine/run-effects.js#fn:TEXTS.remove@81": {
+   "desc": "移除牌的说明。",
+   "verified": "author",
+   "hash": "83468adfe5f6!"
+  },
+  "app/expedition/engine/run-effects.js#fn:TEXTS.refine@82": {
+   "desc": "精修牌的说明。",
+   "verified": "author",
+   "hash": "21d334761d68!"
+  },
+  "app/expedition/engine/run-effects.js#fn:TEXTS.copy@83": {
+   "desc": "复制牌的说明。",
+   "verified": "author",
+   "hash": "70df0922ddd4!"
+  },
+  "app/expedition/engine/run-effects.js#fn:effectTexts@87": {
+   "desc": "把一组效果变成得失说明列表。",
+   "verified": "author",
+   "hash": "37e797662319"
+  },
+  "app/expedition/engine/run.js#const:ACTS@21": {
+   "desc": "一局有几层（3）。",
+   "verified": "author",
+   "hash": "ffbbe66faa8a"
+  },
+  "app/expedition/engine/run.js#fn:createRun@24": {
+   "desc": "按队伍、深度和种子建一局：算生命和补给、发初始牌组、生成第一层路线。",
+   "verified": "author",
+   "hash": "680c1db20b4c"
+  },
+  "app/expedition/engine/run.js#fn:finishRun@56": {
+   "desc": "结束一局：清掉当前画面的数据，算好分数。",
+   "verified": "author",
+   "hash": "751576063044"
+  },
+  "app/expedition/engine/run.js#fn:toMap@66": {
+   "desc": "回到选路线的画面。",
+   "verified": "author",
+   "hash": "80e3e8cae60e"
+  },
+  "app/expedition/engine/run.js#fn:unseen@71": {
+   "desc": "从候选里挑一个这局没见过的，都见过了就不限。",
+   "verified": "author",
+   "hash": "d892efce4c94"
+  },
+  "app/expedition/engine/run.js#const:ENTER@78": {
+   "desc": "走进每种节点时要做的事。",
+   "verified": "author",
+   "hash": "628e3f6877f6"
+  },
+  "app/expedition/engine/run.js#fn:ENTER.battle@79": {
+   "desc": "作战：该层第一场用简单组合，之后用较难的。",
+   "verified": "author",
+   "hash": "eee8949d1a8c!"
+  },
+  "app/expedition/engine/run.js#fn:ENTER.elite@84": {
+   "desc": "强敌：从该层两种里挑没见过的开战。",
+   "verified": "author",
+   "hash": "a7c0d709f8b7!"
+  },
+  "app/expedition/engine/run.js#fn:ENTER.boss@85": {
+   "desc": "开始该层的首领战。",
+   "verified": "author",
+   "hash": "4d30e3dfa37d!"
+  },
+  "app/expedition/engine/run.js#fn:ENTER.shop@86": {
+   "desc": "走进行商时生成这一家的货。",
+   "verified": "author",
+   "hash": "5acd0eb4e17b!"
+  },
+  "app/expedition/engine/run.js#fn:ENTER.rest@87": {
+   "desc": "休整不用准备。",
+   "verified": "author",
+   "hash": "7f17c1322a44!"
+  },
+  "app/expedition/engine/run.js#fn:ENTER.event@88": {
+   "desc": "挑一个没见过的际遇。",
+   "verified": "author",
+   "hash": "91fea74bf886!"
+  },
+  "app/expedition/engine/run.js#fn:move@93": {
+   "desc": "走到相邻节点，记下路径并进入对应画面。",
+   "verified": "author",
+   "hash": "11a7456d9176!"
+  },
+  "app/expedition/engine/run.js#fn:afterBattle@106": {
+   "desc": "战斗分出胜负后：输了或打穿第三层就结束，否则发补给、收藏品并摆出选牌。",
+   "verified": "author",
+   "hash": "d1c8f8a4a07c"
+  },
+  "app/expedition/engine/run.js#fn:closeReward@135": {
+   "desc": "奖励处理完回到地图；击败首领则进入下一层并回复生命。",
+   "verified": "author",
+   "hash": "e08526e71cd0"
+  },
+  "app/expedition/engine/run.js#fn:choice@147": {
+   "desc": "按下标取一项，下标不对就报错。",
+   "verified": "author",
+   "hash": "8053ee22d882"
+  },
+  "app/expedition/engine/run.js#fn:deckCard@153": {
+   "desc": "按编号从牌组取一张牌，不存在或不符合条件就报错。",
+   "verified": "author",
+   "hash": "4b28b01607d5"
+  },
+  "app/expedition/engine/run.js#fn:pay@159": {
+   "desc": "扣补给，不够就报错。",
+   "verified": "author",
+   "hash": "653bc03abc49"
+  },
+  "app/expedition/engine/run.js#fn:buy@164": {
+   "desc": "在行商买牌或收藏品。",
+   "verified": "author",
+   "hash": "aa88f1ebebc7"
+  },
+  "app/expedition/engine/run.js#const:ACTIONS@174": {
+   "desc": "每个画面允许的动作和处理函数。",
+   "verified": "author",
+   "hash": "5f9cf9993147"
+  },
+  "app/expedition/engine/run.js#fn:ACTIONS.battle.play@177": {
+   "desc": "出牌，然后检查战斗是否结束。",
+   "verified": "author",
+   "hash": "bf879f9b53d7!"
+  },
+  "app/expedition/engine/run.js#fn:ACTIONS.battle.end_turn@181": {
+   "desc": "结束回合，然后检查战斗是否结束。",
+   "verified": "author",
+   "hash": "169820705f72!"
+  },
+  "app/expedition/engine/run.js#fn:ACTIONS.reward.take_card@187": {
+   "desc": "从奖励里拿一张牌。",
+   "verified": "author",
+   "hash": "a78ae4ea1b4d!"
+  },
+  "app/expedition/engine/run.js#fn:ACTIONS.reward.skip_card@192": {
+   "desc": "放弃这次的选牌，牌组不变。",
+   "verified": "author",
+   "hash": "a1df89470783!"
+  },
+  "app/expedition/engine/run.js#fn:ACTIONS.reward.take_relic@196": {
+   "desc": "从首领奖励里拿一件收藏品。",
+   "verified": "author",
+   "hash": "9afc20d13b6d!"
+  },
+  "app/expedition/engine/run.js#fn:ACTIONS.reward.skip_relic@201": {
+   "desc": "不拿收藏品。",
+   "verified": "author",
+   "hash": "6ddd4eff9800!"
+  },
+  "app/expedition/engine/run.js#fn:ACTIONS.shop.buy_card@207": {
+   "desc": "花补给买下一张牌加入牌组。",
+   "verified": "author",
+   "hash": "25f4d17f09d3!"
+  },
+  "app/expedition/engine/run.js#fn:ACTIONS.shop.buy_relic@208": {
+   "desc": "买一件收藏品。",
+   "verified": "author",
+   "hash": "77e1795f9db0!"
+  },
+  "app/expedition/engine/run.js#fn:ACTIONS.shop.buy_remove@209": {
+   "desc": "花补给删一张牌，每个行商限一次。",
+   "verified": "author",
+   "hash": "708e2181f12a!"
+  },
+  "app/expedition/engine/run.js#fn:ACTIONS.shop.leave@217": {
+   "desc": "离开行商，清掉货架并回到地图。",
+   "verified": "author",
+   "hash": "1b5c2700f626!"
+  },
+  "app/expedition/engine/run.js#fn:ACTIONS.rest.rest@223": {
+   "desc": "休整回复生命。",
+   "verified": "author",
+   "hash": "31e1403a05e9!"
+  },
+  "app/expedition/engine/run.js#fn:ACTIONS.rest.refine@227": {
+   "desc": "休整精修一张牌。",
+   "verified": "author",
+   "hash": "75cb15828760!"
+  },
+  "app/expedition/engine/run.js#fn:ACTIONS.event.choose@233": {
+   "desc": "选择际遇选项，生命归零则这一局结束。",
+   "verified": "author",
+   "hash": "9cafc3a0f250!"
+  },
+  "app/expedition/engine/run.js#fn:ACTIONS.event.leave@237": {
+   "desc": "选完之后离开际遇，回到地图。",
+   "verified": "author",
+   "hash": "e109f6926669!"
+  },
+  "app/expedition/engine/run.js#fn:restAmount@245": {
+   "desc": "休整能回复多少生命，算上深度和收藏品，至少 5%。",
+   "verified": "author",
+   "hash": "326233dff8b4"
+  },
+  "app/expedition/engine/run.js#fn:perform@248": {
+   "desc": "执行一个动作，直接改局面并返回事件；`abandon` 在任何画面都行。",
+   "verified": "author",
+   "hash": "b0fbc0aad990"
+  },
+  "app/expedition/engine/run.js#fn:step@262": {
+   "desc": "`perform` 的安全版本：先复制再执行，不动原局面。",
+   "verified": "author",
+   "hash": "3e9657d9f23a"
+  },
+  "app/expedition/engine/score.js#fn:scoreOf@5": {
+   "desc": "按节点、胜场、通关和剩余生命算分，再乘深度倍率，附逐条明细。",
+   "verified": "author",
+   "hash": "8e49b2d79d9e"
+  },
+  "app/expedition/engine/score.js#fn:coinsOf@25": {
+   "desc": "分数换成缘元，封顶；胜场不够返回 0。",
+   "verified": "author",
+   "hash": "1a9d75234cc0"
+  },
+  "app/expedition/engine/squad.js#const:SQUAD_SIZE@7": {
+   "desc": "一队几位干员（4）。",
+   "verified": "author",
+   "hash": "6b63e492c60a"
+  },
+  "app/expedition/engine/squad.js#fn:memberOf@10": {
+   "desc": "把目录里的卡变成队员，大隐藏按精二算强度。",
+   "verified": "author",
+   "hash": "93f167cb1832"
+  },
+  "app/expedition/engine/squad.js#fn:countBy@17": {
+   "desc": "按某个字段数人数，只留 2 位以上的。",
+   "verified": "author",
+   "hash": "fa1c4954a604"
+  },
+  "app/expedition/engine/squad.js#fn:bonusesOf@24": {
+   "desc": "这支队伍生效的职业和阵营加成。",
+   "verified": "author",
+   "hash": "93021446d8b6"
+  },
+  "app/expedition/engine/squad.js#cb:countBy(squad, 'profession').map(fn) callback@25": {
+   "desc": "生成一条职业加成，3 位以上用第二档。",
+   "verified": "author",
+   "hash": "9b69c0bf55b3"
+  },
+  "app/expedition/engine/squad.js#cb:countBy(squad, 'team').map(fn) callback@29": {
+   "desc": "生成一条阵营加成，3 位以上用第二档。",
+   "verified": "author",
+   "hash": "41e006bbb532"
+  },
+  "app/expedition/engine/squad.js#fn:bonusTriggers@37": {
+   "desc": "取出战斗里会触发的职业加成，阵营加成不在战斗里触发。",
+   "verified": "author",
+   "hash": "1c2784c3e0ab"
+  },
+  "app/expedition/engine/squad.js#cb:run.bonuses.flatMap(fn) callback@38": {
+   "desc": "按加成代号取触发效果，阵营加成跳过。",
+   "verified": "author",
+   "hash": "8d43abe2d0fb"
+  },
+  "app/expedition/engine/squad.js#fn:squadHp@44": {
+   "desc": "队伍生命：四位干员之和加阵营加成。",
+   "verified": "author",
+   "hash": "883663788653"
+  },
+  "app/expedition/engine/squad.js#fn:squadSupply@47": {
+   "desc": "阵营加成给的开局补给。",
+   "verified": "author",
+   "hash": "082603a7dcde"
+  },
+  "app/expedition/engine/squad.js#fn:squadCards@50": {
+   "desc": "初始牌组：每位干员三张，带上干员强度。",
+   "verified": "author",
+   "hash": "8afd421bf67f"
+  },
+  "app/expedition/engine/text.js#fn:number@9": {
+   "desc": "文字里的一个数字片段，带基础值供前端变色。",
+   "verified": "author",
+   "hash": "2c2514a3b7b5"
+  },
+  "app/expedition/engine/text.js#fn:whom@12": {
+   "desc": "目标的称呼；敌人的机制里对手写成“我方”。",
+   "verified": "author",
+   "hash": "3bd30347adfb"
+  },
+  "app/expedition/engine/text.js#fn:perText@19": {
+   "desc": "随局面增加的那部分说明。",
+   "verified": "author",
+   "hash": "16fa69fd808b"
+  },
+  "app/expedition/engine/text.js#const:WRITERS@27": {
+   "desc": "每种战斗效果怎么写成文字。",
+   "verified": "author",
+   "hash": "a3ff55cfe0c6"
+  },
+  "app/expedition/engine/text.js#fn:WRITERS.hit@28": {
+   "desc": "攻击的说明；给了当前局面时伤害按攻势和虚弱算好。",
+   "verified": "author",
+   "hash": "e69ab414aa8b!"
+  },
+  "app/expedition/engine/text.js#fn:WRITERS.block@40": {
+   "desc": "护盾的说明。",
+   "verified": "author",
+   "hash": "bb88a2245295!"
+  },
+  "app/expedition/engine/text.js#fn:WRITERS.heal@41": {
+   "desc": "回复的说明。",
+   "verified": "author",
+   "hash": "3cac74191147!"
+  },
+  "app/expedition/engine/text.js#fn:WRITERS.lose@42": {
+   "desc": "失去生命的说明。",
+   "verified": "author",
+   "hash": "f947ae3400a7!"
+  },
+  "app/expedition/engine/text.js#fn:WRITERS.status@43": {
+   "desc": "获得或施加状态的说明。",
+   "verified": "author",
+   "hash": "f09bee494bcc!"
+  },
+  "app/expedition/engine/text.js#fn:WRITERS.draw@50": {
+   "desc": "抽牌的说明。",
+   "verified": "author",
+   "hash": "db23ed1a6c74!"
+  },
+  "app/expedition/engine/text.js#fn:WRITERS.energy@51": {
+   "desc": "获得费用的说明。",
+   "verified": "author",
+   "hash": "e2b4aa688294!"
+  },
+  "app/expedition/engine/text.js#fn:WRITERS.cleanse@52": {
+   "desc": "清除减益的说明。",
+   "verified": "author",
+   "hash": "2b4b236990f4!"
+  },
+  "app/expedition/engine/text.js#fn:WRITERS.burst@53": {
+   "desc": "立刻结算灼燃的说明。",
+   "verified": "author",
+   "hash": "60ae8cd43220!"
+  },
+  "app/expedition/engine/text.js#fn:WRITERS.toss@54": {
+   "desc": "弃掉或消耗手牌的说明。",
+   "verified": "author",
+   "hash": "a97995f8168c!"
+  },
+  "app/expedition/engine/text.js#fn:WRITERS.add@55": {
+   "desc": "塞入杂音的说明。",
+   "verified": "author",
+   "hash": "d8c0c850b316!"
+  },
+  "app/expedition/engine/text.js#fn:WRITERS.aura@56": {
+   "desc": "持续效果的说明，写法同触发。",
+   "verified": "author",
+   "hash": "9a95bb236f17!"
+  },
+  "app/expedition/engine/text.js#const:TIMES@59": {
+   "desc": "每个触发时机的文字。",
+   "verified": "author",
+   "hash": "b70ce4a134ec"
+  },
+  "app/expedition/engine/text.js#const:EVERY@75": {
+   "desc": "每几次触发一次的时机文字。",
+   "verified": "author",
+   "hash": "a9b27ddfe486"
+  },
+  "app/expedition/engine/text.js#fn:EVERY.turnStart@76": {
+   "desc": "“每 n 回合”。",
+   "verified": "author",
+   "hash": "8d47bf760434!"
+  },
+  "app/expedition/engine/text.js#fn:EVERY.roundEnd@77": {
+   "desc": "“每 n 回合”。",
+   "verified": "author",
+   "hash": "4da5066a06c8!"
+  },
+  "app/expedition/engine/text.js#fn:EVERY.play@78": {
+   "desc": "“每打出 n 张牌”。",
+   "verified": "author",
+   "hash": "1f5e4f1f5ceb!"
+  },
+  "app/expedition/engine/text.js#fn:EVERY.playAttack@79": {
+   "desc": "“每打出 n 张攻击牌”。",
+   "verified": "author",
+   "hash": "943c8d5bf6b5!"
+  },
+  "app/expedition/engine/text.js#fn:EVERY.playSkill@80": {
+   "desc": "“每打出 n 张技巧牌”。",
+   "verified": "author",
+   "hash": "f5f88b7564e5!"
+  },
+  "app/expedition/engine/text.js#fn:joined@84": {
+   "desc": "把几条效果连成句子，持续效果和带条件的单独成句。",
+   "verified": "author",
+   "hash": "b63fe71d6b38"
+  },
+  "app/expedition/engine/text.js#cb:list.flatMap(fn) callback@85": {
+   "desc": "写一条效果，并决定和上一条之间用逗号还是句号、条件要不要重说。",
+   "verified": "author",
+   "hash": "861d6962f744"
+  },
+  "app/expedition/engine/text.js#fn:triggerParts@98": {
+   "desc": "触发类效果的说明：时机、条件、效果和每回合次数。",
+   "verified": "author",
+   "hash": "54075728894d"
+  },
+  "app/expedition/engine/text.js#fn:finish@110": {
+   "desc": "合并相邻文字并补上句号。",
+   "verified": "author",
+   "hash": "f874bc3e8360"
+  },
+  "app/expedition/engine/text.js#fn:plain@119": {
+   "desc": "把片段拼成纯文字。",
+   "verified": "author",
+   "hash": "54bb347c90d0"
+  },
+  "app/expedition/engine/text.js#fn:cardParts@122": {
+   "desc": "一张牌的说明片段；传入当前局面时数字按攻势和虚弱算好。",
+   "verified": "author",
+   "hash": "03119a8b4d41"
+  },
+  "app/expedition/engine/text.js#fn:triggerText@129": {
+   "desc": "触发类效果的纯文字说明。",
+   "verified": "author",
+   "hash": "adde9a90836b"
+  },
+  "app/expedition/engine/triggers.js#const:MAX_DEPTH@16": {
+   "desc": "触发套触发最多几层，防止停不下来。",
+   "verified": "author",
+   "hash": "2934f534980b"
+  },
+  "app/expedition/engine/triggers.js#fn:ready@19": {
+   "desc": "计数并判断这次是否生效：条件、每几次、每回合上限。",
+   "verified": "author",
+   "hash": "58d2ff4cee27"
+  },
+  "app/expedition/engine/triggers.js#fn:passiveOf@37": {
+   "desc": "敌人当前阶段的机制，没有返回 null。",
+   "verified": "author",
+   "hash": "9da7be07df4f"
+  },
+  "app/expedition/engine/triggers.js#fn:auraDef@38": {
+   "desc": "持续牌对应的触发数据。",
+   "verified": "author",
+   "hash": "a01cc107c1de"
+  },
+  "app/expedition/engine/triggers.js#fn:fire@40": {
+   "desc": "某个时机发生：依次尝试收藏品、队伍加成、持续牌和敌人机制。",
+   "verified": "author",
+   "hash": "1ebc04513e9b"
+  },
+  "app/expedition/engine/triggers.js#fn:attempt@46": {
+   "desc": "时机和次数都符合时记一条事件并执行效果。",
+   "verified": "author",
+   "hash": "452cd5e307ff"
+  },
+  "app/expedition/engine/values.js#fn:val@5": {
+   "desc": "按是否精修取数值，单个数表示不变。",
+   "verified": "author",
+   "hash": "d6b5f222fb0c"
+  },
+  "app/expedition/engine/values.js#fn:scaled@8": {
+   "desc": "随干员强度浮动后的数值，至少 1。",
+   "verified": "author",
+   "hash": "eab07e2c4daa"
+  },
+  "app/expedition/engine/values.js#fn:modOf@11": {
+   "desc": "所有收藏品某一项常驻修正之和。",
+   "verified": "author",
+   "hash": "1537d3743ff1"
+  },
+  "app/expedition/engine/values.js#fn:stacks@17": {
+   "desc": "单位身上某种状态的层数，护盾也算。",
+   "verified": "author",
+   "hash": "934070139630"
+  },
+  "app/expedition/engine/values.js#fn:alive@18": {
+   "desc": "还活着的敌人。",
+   "verified": "author",
+   "hash": "a09ff1d384a8"
+  },
+  "app/expedition/engine/values.js#fn:hasBlock@21": {
+   "desc": "单位有没有护盾；敌人行动中看的是清空之前。",
+   "verified": "author",
+   "hash": "a8b8d2aa22f3"
+  },
+  "app/expedition/engine/values.js#const:CONDITIONS@24": {
+   "desc": "条件代号对应的说明和判断。",
+   "verified": "author",
+   "hash": "2dbadf2cc5a2"
+  },
+  "app/expedition/engine/values.js#fn:CONDITIONS.firstCard.test@25": {
+   "desc": "本回合还没打过牌。",
+   "verified": "author",
+   "hash": "d4ea4ce573ac!"
+  },
+  "app/expedition/engine/values.js#fn:CONDITIONS.foeVulnerable.test@26": {
+   "desc": "目标有易伤。",
+   "verified": "author",
+   "hash": "fa84f6c2f572!"
+  },
+  "app/expedition/engine/values.js#fn:CONDITIONS.foeHalf.test@27": {
+   "desc": "目标活着且生命不足一半。",
+   "verified": "author",
+   "hash": "bb19420deee6!"
+  },
+  "app/expedition/engine/values.js#fn:CONDITIONS.lowHp.test@28": {
+   "desc": "出手的单位生命不足一半。",
+   "verified": "author",
+   "hash": "053dc3b53ba2!"
+  },
+  "app/expedition/engine/values.js#fn:CONDITIONS.hasBlock.test@29": {
+   "desc": "出手的单位有护盾。",
+   "verified": "author",
+   "hash": "90fbb2c7cc3a!"
+  },
+  "app/expedition/engine/values.js#fn:CONDITIONS.noBlock.test@30": {
+   "desc": "出手的单位没有护盾。",
+   "verified": "author",
+   "hash": "0b019b2f5520!"
+  },
+  "app/expedition/engine/values.js#fn:CONDITIONS.strongFight.test@31": {
+   "desc": "对手是强敌或首领。",
+   "verified": "author",
+   "hash": "d3f16d64ac55!"
+  },
+  "app/expedition/engine/values.js#const:COUNTS@35": {
+   "desc": "随局面增加的数值按什么计数。",
+   "verified": "author",
+   "hash": "d6de383b487a"
+  },
+  "app/expedition/engine/values.js#fn:COUNTS.attacks.count@36": {
+   "desc": "本回合已打出的攻击牌数。",
+   "verified": "author",
+   "hash": "0787fbdcaf47!"
+  },
+  "app/expedition/engine/values.js#fn:COUNTS.foes.count@37": {
+   "desc": "活着的敌人数。",
+   "verified": "author",
+   "hash": "87072dab1312!"
+  },
+  "app/expedition/engine/values.js#fn:COUNTS.thorns.count@38": {
+   "desc": "自己的反击层数。",
+   "verified": "author",
+   "hash": "8bdfa80879ce!"
+  },
+  "app/expedition/engine/values.js#fn:COUNTS.turn.count@39": {
+   "desc": "已经过去的回合数。",
+   "verified": "author",
+   "hash": "f5fa9d388363!"
+  },
+  "app/expedition/engine/values.js#fn:COUNTS.block.count@40": {
+   "desc": "自己的护盾，按百分比折算。",
+   "verified": "author",
+   "hash": "cc38161271f0!"
+  },
+  "app/expedition/engine/values.js#fn:perBonus@43": {
+   "desc": "随局面增加的那部分数值。",
+   "verified": "author",
+   "hash": "e3308fd8853a"
+  },
+  "app/expedition/engine/values.js#fn:baseHit@51": {
+   "desc": "一段攻击的基础伤害；敌人乘层数和深度倍率，玩家乘干员强度。",
+   "verified": "author",
+   "hash": "eb4c72855b6a"
+  },
+  "app/expedition/engine/values.js#fn:finalHit@57": {
+   "desc": "最终伤害：加攻势、算虚弱、算易伤，再去掉小数。",
+   "verified": "author",
+   "hash": "0d8eeedd9b6a"
+  },
+  "app/expedition/engine/view.js#fn:signed@25": {
+   "desc": "带正负号的数。",
+   "verified": "author",
+   "hash": "b9bfa1183c99"
+  },
+  "app/expedition/engine/view.js#fn:percent@26": {
+   "desc": "带正负号的百分比。",
+   "verified": "author",
+   "hash": "f2e30b0a382e"
+  },
+  "app/expedition/engine/view.js#const:MOD_TEXT@27": {
+   "desc": "收藏品常驻修正的说明。",
+   "verified": "author",
+   "hash": "bcdfb4251816"
+  },
+  "app/expedition/engine/view.js#fn:MOD_TEXT.energy@28": {
+   "desc": "每回合费用增减。",
+   "verified": "author",
+   "hash": "2d8c9af3b80d!"
+  },
+  "app/expedition/engine/view.js#fn:MOD_TEXT.draw@29": {
+   "desc": "每回合抽牌增减。",
+   "verified": "author",
+   "hash": "1c1779af3258!"
+  },
+  "app/expedition/engine/view.js#fn:MOD_TEXT.burnPlus@30": {
+   "desc": "施加灼燃多几层。",
+   "verified": "author",
+   "hash": "00a90c21fdb2!"
+  },
+  "app/expedition/engine/view.js#fn:MOD_TEXT.bindPlus@31": {
+   "desc": "施加束缚多几层。",
+   "verified": "author",
+   "hash": "61c520009287!"
+  },
+  "app/expedition/engine/view.js#fn:MOD_TEXT.vulnerable@32": {
+   "desc": "易伤额外增加的伤害。",
+   "verified": "author",
+   "hash": "7ce75f89e6ff!"
+  },
+  "app/expedition/engine/view.js#fn:MOD_TEXT.supply@33": {
+   "desc": "作战补给增减。",
+   "verified": "author",
+   "hash": "c272c333f958!"
+  },
+  "app/expedition/engine/view.js#fn:MOD_TEXT.price@34": {
+   "desc": "行商价格增减。",
+   "verified": "author",
+   "hash": "0f34de75d940!"
+  },
+  "app/expedition/engine/view.js#fn:MOD_TEXT.choices@35": {
+   "desc": "战斗后多几张牌可选。",
+   "verified": "author",
+   "hash": "41f5f36d6983!"
+  },
+  "app/expedition/engine/view.js#fn:MOD_TEXT.restHeal@36": {
+   "desc": "休整回复增减。",
+   "verified": "author",
+   "hash": "ecda13d71799!"
+  },
+  "app/expedition/engine/view.js#fn:MOD_TEXT.revive@37": {
+   "desc": "倒下时回复，只生效一次。",
+   "verified": "author",
+   "hash": "e8fd6133dac5!"
+  },
+  "app/expedition/engine/view.js#fn:MOD_TEXT.keepBlock@38": {
+   "desc": "回合开始保留多少护盾。",
+   "verified": "author",
+   "hash": "ab7c312b5be1!"
+  },
+  "app/expedition/engine/view.js#fn:relicView@41": {
+   "desc": "收藏品的公开信息和由数据生成的说明。",
+   "verified": "author",
+   "hash": "edcb2c9874c2"
+  },
+  "app/expedition/engine/view.js#fn:bonusView@51": {
+   "desc": "队伍加成的公开信息和说明。",
+   "verified": "author",
+   "hash": "3030e33b9d86"
+  },
+  "app/expedition/engine/view.js#fn:ownerOf@56": {
+   "desc": "牌所属干员的公开信息，杂音没有。",
+   "verified": "author",
+   "hash": "6e4794cd08e5"
+  },
+  "app/expedition/engine/view.js#fn:cardView@61": {
+   "desc": "一张牌的公开信息：费用、说明、是否要选目标或手牌。",
+   "verified": "author",
+   "hash": "35c3a3a651e5"
+  },
+  "app/expedition/engine/view.js#fn:deckView@82": {
+   "desc": "牌组里的牌，多带精修后的费用和说明。",
+   "verified": "author",
+   "hash": "58b7d2dbc755!"
+  },
+  "app/expedition/engine/view.js#fn:handView@87": {
+   "desc": "手牌，多带能不能打、按当前状态算好的说明和预计伤害。",
+   "verified": "author",
+   "hash": "33198104bee6"
+  },
+  "app/expedition/engine/view.js#fn:statusList@100": {
+   "desc": "单位身上的状态列表。",
+   "verified": "author",
+   "hash": "2650b48af775"
+  },
+  "app/expedition/engine/view.js#fn:enemyView@102": {
+   "desc": "敌人的公开信息：立绘、生命、状态、阶段、机制和意图。",
+   "verified": "author",
+   "hash": "d9f1ccc60406"
+  },
+  "app/expedition/engine/view.js#fn:pile@130": {
+   "desc": "一堆牌的张数和内容；抽牌堆按代号排序，不透露顺序。",
+   "verified": "author",
+   "hash": "afa09b4606dc"
+  },
+  "app/expedition/engine/view.js#fn:battleView@135": {
+   "desc": "战斗的公开局面。",
+   "verified": "author",
+   "hash": "9d0f5098e1eb"
+  },
+  "app/expedition/engine/view.js#cb:battle.auras.map(fn) callback@148": {
+   "desc": "一个持续效果的公开信息和说明。",
+   "verified": "author",
+   "hash": "f56f3e38c406"
+  },
+  "app/expedition/engine/view.js#fn:rewardView@156": {
+   "desc": "战斗奖励的公开信息。",
+   "verified": "author",
+   "hash": "07790414e86d"
+  },
+  "app/expedition/engine/view.js#fn:shopView@166": {
+   "desc": "行商的货、价格和删牌价。",
+   "verified": "author",
+   "hash": "e7ca78cea62c"
+  },
+  "app/expedition/engine/view.js#fn:goods@168": {
+   "desc": "一件货的价格、是否卖出、买不买得起。",
+   "verified": "author",
+   "hash": "5b9d35d40ecc"
+  },
+  "app/expedition/engine/view.js#fn:optionView@180": {
+   "desc": "际遇的一个选项：得失、概率、能否选和可选的牌。",
+   "verified": "author",
+   "hash": "c0061fbcba63"
+  },
+  "app/expedition/engine/view.js#fn:eventView@192": {
+   "desc": "际遇的公开信息。",
+   "verified": "author",
+   "hash": "b0bdde976810"
+  },
+  "app/expedition/engine/view.js#fn:mapView@197": {
+   "desc": "本层路线、走过的路和现在能走的节点。",
+   "verified": "author",
+   "hash": "b3238d3f426f"
+  },
+  "app/expedition/engine/view.js#fn:memberView@202": {
+   "desc": "队员的公开信息。",
+   "verified": "author",
+   "hash": "e1f44a86eba1"
+  },
+  "app/expedition/engine/view.js#fn:publicRun@207": {
+   "desc": "整局的公开局面，所有接口都返回它。",
+   "verified": "author",
+   "hash": "466f7e9e2b6e"
+  },
+  "app/expedition/guide.js#fn:named@14": {
+   "desc": "把“代号: 内容”的表变成带 `id` 的列表。",
+   "verified": "author",
+   "hash": "509274977795"
+  },
+  "app/expedition/guide.js#fn:guide@17": {
+   "desc": "图鉴接口的返回：状态、职业、收藏品、加成、深度、规则数值和奖励。",
+   "verified": "author",
+   "hash": "e06b7a053f0e!"
+  },
+  "app/expedition/guide.js#cb:Object.entries(PROFESSION_BONUS).flatMap(fn) callback@18": {
+   "desc": "生成某个职业两档加成的说明。",
+   "verified": "author",
+   "hash": "5f7a2fb5ab31"
+  },
+  "app/expedition/guide.js#fn:ownedKeys@37": {
+   "desc": "存档里拥有的卡代号，去重并只留目录里有的。",
+   "verified": "author",
+   "hash": "2abb7068b9a5"
+  },
+  "app/expedition/guide.js#fn:brief@39": {
+   "desc": "一位干员的简要信息和开局会带的三张牌。",
+   "verified": "author",
+   "hash": "fc2f55e35ec4"
+  },
+  "app/expedition/guide.js#cb:startingCards(member).map(fn) callback@41": {
+   "desc": "一张开局牌的名字、种类、费用和是否专属。",
+   "verified": "author",
+   "hash": "a10121980ad8"
+  },
+  "app/expedition/guide.js#fn:roster@49": {
+   "desc": "能带的干员：拥有的每位一条（用最高阶段），加上可借用的。",
+   "verified": "author",
+   "hash": "cfb7b1ab360c"
+  },
+  "app/expedition/guide.js#fn:checkSquad@62": {
+   "desc": "核对队伍：人数、是否拥有或可借用、有没有重复。",
+   "verified": "author",
+   "hash": "09aae5ee4b26"
+  },
+  "app/expedition/guide.js#cb:list.map(fn) callback@66": {
+   "desc": "核对一张卡并变成队员，不是自己的标为借用。",
+   "verified": "author",
+   "hash": "6df212b1d81b"
+  },
+  "app/expedition/guide.js#fn:previewSquad@75": {
+   "desc": "组队预览：生命、补给、加成和开局牌组。",
+   "verified": "author",
+   "hash": "f46b3c4179ca"
+  },
+  "app/expedition/index.js#fn:call@7": {
+   "desc": "所有路由共用：要求登录、限流（每分钟 300 次），再调用处理函数。",
+   "verified": "author",
+   "hash": "77674c342537"
+  },
+  "app/expedition/index.js#fn:expeditionSummary@14": {
+   "desc": "玩法入口上的一句话和是否高亮，内容来自 `getSummary`。",
+   "verified": "author",
+   "hash": "d0bf5e81e6d4!"
+  },
+  "app/expedition/index.js#fn:registerExpedition@18": {
+   "desc": "在 Fastify 实例上注册远征的全部路由。",
+   "verified": "author",
+   "hash": "fda73e550138"
+  },
+  "app/expedition/store.js#const:RUN_VERSION@22": {
+   "desc": "局面版本，改得旧局接不上时加 1，旧局作废。",
+   "verified": "author",
+   "hash": "9e79a06cff6b"
+  },
+  "app/expedition/store.js#const:GUEST_MAX@24": {
+   "desc": "最多记住多少位队外干员。",
+   "verified": "author",
+   "hash": "28ce3c035d4e"
+  },
+  "app/expedition/store.js#const:RANK_SIZE@25": {
+   "desc": "周榜显示多少名（50）。",
+   "verified": "author",
+   "hash": "0ac5704cb547"
+  },
+  "app/expedition/store.js#const:MODE@26": {
+   "desc": "发奖记账用的玩法代号。",
+   "verified": "author",
+   "hash": "1f39a1869f4e"
+  },
+  "app/expedition/store.js#fn:clearMode@27": {
+   "desc": "某个深度每周首通的记账代号。",
+   "verified": "author",
+   "hash": "d09c05c244dc"
+  },
+  "app/expedition/store.js#fn:loadState@29": {
+   "desc": "读玩家存档，不存在就报错。",
+   "verified": "author",
+   "hash": "462b3f62b03b"
+  },
+  "app/expedition/store.js#fn:loadRow@35": {
+   "desc": "读玩家存着的一局，版本不符当作没有。",
+   "verified": "author",
+   "hash": "3d279f78bd10"
+  },
+  "app/expedition/store.js#fn:loadProgress@42": {
+   "desc": "读进度，没有就给默认值；换周后本周成绩归零。",
+   "verified": "author",
+   "hash": "590cdd600570"
+  },
+  "app/expedition/store.js#fn:rewardState@50": {
+   "desc": "今天领了几次，以及本周哪些深度领过首通。",
+   "verified": "author",
+   "hash": "32a9ea9c6b43"
+  },
+  "app/expedition/store.js#fn:progressView@59": {
+   "desc": "进度的公开字段。",
+   "verified": "author",
+   "hash": "1302819b88b3"
+  },
+  "app/expedition/store.js#fn:getState@64": {
+   "desc": "总览接口：进度、奖励次数、进行中的一局和上一局的结算。",
+   "verified": "author",
+   "hash": "a83a7d2a7fa0!"
+  },
+  "app/expedition/store.js#cb:withTransaction(fn) callback@65": {
+   "desc": "在事务里读出这一局、进度和奖励次数，拼成总览。",
+   "verified": "author",
+   "hash": "f970eb8fce5e"
+  },
+  "app/expedition/store.js#fn:getRoster@78": {
+   "desc": "可带干员接口。",
+   "verified": "author",
+   "hash": "71d62b681f05!"
+  },
+  "app/expedition/store.js#fn:getPreview@80": {
+   "desc": "组队预览接口。",
+   "verified": "author",
+   "hash": "097d16b767fd!"
+  },
+  "app/expedition/store.js#fn:saveRow@82": {
+   "desc": "写入或覆盖玩家的一局，连同这次的返回。",
+   "verified": "author",
+   "hash": "51832bf20463"
+  },
+  "app/expedition/store.js#fn:pickGuests@93": {
+   "desc": "开局时记下没带来的干员，太多就随机留一部分。",
+   "verified": "author",
+   "hash": "1270659b11e9"
+  },
+  "app/expedition/store.js#fn:startRun@105": {
+   "desc": "开局接口：同一请求编号返回同一局；核对深度和队伍后建局并记次数。",
+   "verified": "author",
+   "hash": "015804e01778!"
+  },
+  "app/expedition/store.js#cb:withTransaction(fn) callback@108": {
+   "desc": "在事务里核对请求编号、深度和队伍，建局并存好，再记一次开局。",
+   "verified": "author",
+   "hash": "443fbb46e31b"
+  },
+  "app/expedition/store.js#fn:settleRun@135": {
+   "desc": "结算：发缘元和每周首通、解锁深度、更新统计和本周最高分。",
+   "verified": "author",
+   "hash": "bc87dea23ecc"
+  },
+  "app/expedition/store.js#fn:act@173": {
+   "desc": "动作接口：核对局号和步数，重发返回上次结果，否则执行一步并保存。",
+   "verified": "author",
+   "hash": "b0b36a546d77!"
+  },
+  "app/expedition/store.js#cb:withTransaction(fn) callback@177": {
+   "desc": "在事务里核对局号和步数，执行一步，结束的话先结算，然后存好。",
+   "verified": "author",
+   "hash": "7c39fea46f65"
+  },
+  "app/expedition/store.js#fn:getRank@193": {
+   "desc": "周榜接口：前 50 名和自己的名次。",
+   "verified": "author",
+   "hash": "f3eacd150774!"
+  },
+  "app/expedition/store.js#fn:view@211": {
+   "desc": "周榜一行的公开信息，不含玩家编号。",
+   "verified": "author",
+   "hash": "da27a6cfbd1f"
+  },
+  "app/expedition/store.js#fn:getSummary@223": {
+   "desc": "玩法入口上的一句话和是否高亮。",
+   "verified": "author",
+   "hash": "322fa41e0250"
+  },
+  "app/expedition/store.js#cb:withTransaction(fn) callback@224": {
+   "desc": "在事务里读这一局和进度，拼出入口上的一句话。",
+   "verified": "author",
+   "hash": "1919d765b805"
+  },
   "app/farm-engine/engine-farm.js#stmt:(IIFE)()@5": {
    "desc": "把农场和加工台的规则挂到 `window.YYZ_ENGINE` 上；依赖 `engine-state.js` 先加载。",
    "verified": "author",
@@ -2940,6 +4810,26 @@
    "verified": "ok",
    "hash": "0037e311ce82"
   },
+  "app/play/rewards.js#fn:ownersOf@6": {
+   "desc": "记账对象：玩家编号，加上设备（有的话）。",
+   "verified": "author",
+   "hash": "1ee4ded2b8b0"
+  },
+  "app/play/rewards.js#fn:rewardUsed@9": {
+   "desc": "这个周期已领的次数和缘元，取玩家和设备中较大的。",
+   "verified": "author",
+   "hash": "e68091ea4cba"
+  },
+  "app/play/rewards.js#fn:payReward@26": {
+   "desc": "没超次数就入账并记一次，返回实际到账；要在事务里和玩法存档一起提交。",
+   "verified": "author",
+   "hash": "0fafb000502d"
+  },
+  "app/play/rewards.js#fn:balanceOf@52": {
+   "desc": "玩家当前的缘元。",
+   "verified": "author",
+   "hash": "e381addeb48e"
+  },
   "app/profile.js#const:NICKNAME_MAX@11": {
    "desc": "昵称的字数上限（按字符算）；前端 `profile-edit.js` 里有同样的限制。",
    "verified": "author",
@@ -3040,287 +4930,292 @@
    "verified": "author",
    "hash": "43d7bd682363"
   },
-  "app/server.js#const:app@57": {
+  "app/server.js#const:app@58": {
    "desc": "全局唯一的 Fastify 实例：日志级别取 `config.logLevel`，`trustProxy` 取 `config.trustProxy`（决定 `req.ip`/`req.protocol` 是否信任 nginx 转发头），请求体上限取 `config.bodyLimit`（默认 2 MiB，超出走 413）。`disableRequestLogging: true` 关掉了每个请求的自动访问日志，只保留代码里显式写的日志。",
    "verified": "ok",
    "hash": "9dbba00c1fe3"
   },
-  "app/server.js#stmt:app.removeAllContentTypeParsers()@64": {
+  "app/server.js#stmt:app.removeAllContentTypeParsers()@65": {
    "desc": "移除 Fastify 内置的 `application/json` 和 `text/plain` 解析器，为下一句注册自定义 JSON 解析器让路。副作用是带请求体但 `Content-Type` 不是 JSON 的请求会得到 415，被错误处理器转成 `{ error: '请求格式错误。' }`。",
    "verified": "author",
    "hash": "e635b237ab5e"
   },
-  "app/server.js#stmt:app.addContentTypeParser('application/json')@65": {
+  "app/server.js#stmt:app.addContentTypeParser('application/json')@66": {
    "desc": "自定义 `application/json` 解析器（按字符串读入请求体）：空请求体或全是空白时解析为 `{}`，否则 `JSON.parse`；解析失败时把 `error.statusCode` 设为 400，最终由错误处理器返回 `{ error: '请求格式错误。' }`。它不保证结果是对象（合法的 `null`、数组也会通过），所以各路由都用 `req.body || {}` 或 `req.body?.x` 取值。",
    "verified": "ok",
    "hash": "51bcbe87eac0"
   },
-  "app/server.js#stmt:app.addHook('onSend')@78": {
+  "app/server.js#stmt:app.addHook('onSend')@79": {
    "desc": "`onSend` 钩子：给每一个响应（包括错误和 404）加上 `Cache-Control: no-store`（头像这类已自己设了缓存头的除外） 和 `X-Content-Type-Options: nosniff`，响应体原样返回。",
    "verified": "author",
    "hash": "c302daef8ac3"
   },
-  "app/server.js#fn:stateForSession@84": {
+  "app/server.js#fn:stateForSession@85": {
    "desc": "把会话行里的 `state_json` 解析成存档对象，再用 `applyDynamicState` 补上动态字段（`player`、`account.registered`、`account.email_hint`、`server_time`、`day`、`reset_at` 等，并删掉旧版托盘相关字段），经 `publicState` 去掉农庄存档后返回，入参是 `requireSession` 返回的会话行。只在内存里加工、不写库；仅被 `POST /api/state` 使用。",
    "verified": "author",
    "hash": "b7ee6f79df31"
   },
-  "app/server.js#stmt:app.get('/healthz')@93": {
+  "app/server.js#stmt:app.get('/healthz')@94": {
    "desc": "`GET /healthz`：存活探针，固定返回 `{ ok: true }`，不鉴权也不访问数据库。nginx 把站点根下的 `/healthz` 原样转发到这里。",
    "verified": "ok",
    "hash": "11bc295ea41e"
   },
-  "app/server.js#stmt:app.post('/api/state')@98": {
+  "app/server.js#stmt:app.post('/api/state')@99": {
    "desc": "`POST /api/state`：要求有效会话（否则 `requireSession` 抛 401；`X-RI-Player` 头与会话玩家不一致时抛 412），返回 `stateForSession` 加工后的完整存档 JSON。它不会再为匿名访客自动创建游客存档。前端 `loadSession()`、`refreshState()` 以及绑定账号后的刷新都调用它。",
    "verified": "author",
    "hash": "a2609763b39a"
   },
-  "app/server.js#stmt:app.post('/api/guest')@103": {
+  "app/server.js#stmt:app.post('/api/guest')@104": {
    "desc": "`POST /api/guest`：显式的游客入口，按 IP 限流后调用 `createGuest(req)`——缺少合法的 `X-RI-Device` 头时抛 400；同一设备已有未绑定账号的游客存档则复用，否则新建 `players`、`guest_devices` 记录——并总是新建一条 `sessions` 记录。随后用 `setSessionCookie` 写入会话 Cookie，返回经 `applyDynamicState` 加工、`publicState` 去掉农庄的存档（`email` 为 `null`），另带 `resumed` 和 `starter` 供前端提示。前端「游客进入」和入口页注册流程（先建游客再调 `/api/register`）都会调用。",
    "verified": "author",
    "hash": "b1e11bfa980c"
   },
-  "app/server.js#stmt:app.post('/api/profile')@116": {
+  "app/server.js#stmt:app.post('/api/profile')@117": {
    "desc": "`POST /api/profile`：登录后修改昵称和头像，10 分钟最多 30 次，交给 `saveProfile`。",
    "verified": "author",
    "hash": "ac8c16212389"
   },
-  "app/server.js#stmt:app.get('/api/avatar/:token')@121": {
+  "app/server.js#stmt:app.get('/api/avatar/:token')@122": {
    "desc": "`GET /api/avatar/:token`：按随机编号返回头像图片，不需要登录。",
    "verified": "author",
    "hash": "92ba702e676f"
   },
-  "app/server.js#stmt:app.post('/api/quotes')@126": {
+  "app/server.js#stmt:app.post('/api/quotes')@127": {
    "desc": "`POST /api/quotes`：要求有效会话；请求体 `series` 必须是非负整数，否则 400「参数错误。」，期数不存在则 400「期数不存在。」（`0` 表示全部期）。由于市场功能未实现，对该期每个卡牌 key 都返回空报价 `{ trend: [], count: 0, low: null }`，整体为 `{ series, server_time, quotes }`。这是为旧版落地页会话探测和行情页保留的接口，当前仓库里的前端 `app.js` 没有调用它。",
    "verified": "ok",
    "hash": "2b33b2c0df66"
   },
-  "app/server.js#stmt:app.get('/api/catalog')@139": {
+  "app/server.js#stmt:app.get('/api/catalog')@140": {
    "desc": "`GET /api/catalog`：无需登录，返回 `getCatalogPayload()` 的 `{ tiers, issues, cards }`（四档品质、各期卡牌 key 列表、全部卡牌元数据）。前端 `loadCatalog()` 和设计脚本 `design/card3d-all/build-cards.mjs` 都从这里取卡池资料。",
    "verified": "ok",
    "hash": "837daab57468"
   },
-  "app/server.js#stmt:app.get('/api/app_release')@142": {
+  "app/server.js#stmt:app.get('/api/app_release')@143": {
    "desc": "`GET /api/app_release`：查当前发布的安卓版本，不需要登录。由前端 `update.js` 调用。",
    "verified": "author",
    "hash": "a52563337049"
   },
-  "app/server.js#stmt:app.get('/api/app_download')@143": {
+  "app/server.js#stmt:app.get('/api/app_download')@144": {
    "desc": "`GET /api/app_download`：下载安卓安装包，不需要登录。网页上的下载入口和 APP 的 `Updater` 都用它。",
    "verified": "author",
    "hash": "21c12c0b2739"
   },
-  "app/server.js#stmt:app.post('/api/draw')@145": {
+  "app/server.js#stmt:app.post('/api/draw')@146": {
    "desc": "`POST /api/draw`：要求有效会话，把请求体交给 `draw.js` 的 `draw(session, body)`；该函数靠 `request_id` 做幂等，在事务内扣费、生成通行证实例并更新 `players.state_json`。成功返回 `{ results, new_unlocked, first_reward, cost, state }`；缺 `request_id`、卡池未开放、余额不足等返回 400，同一 `request_id` 内容不一致返回 409。由前端 `performDraw()` 调用。",
    "verified": "author",
    "hash": "6f45eb2e11d6"
   },
-  "app/server.js#stmt:app.post('/api/set_auto_sell')@150": {
+  "app/server.js#stmt:app.post('/api/set_auto_sell')@151": {
    "desc": "`POST /api/set_auto_sell`：要求有效会话，调用 `setAutoSell(session, body)`，把规范化后的自动回收配置写入存档的 `auto_sell_cfg`（同样需要 `request_id` 做幂等），返回 `{ state }`。启用自动回收却没有勾选任何品质时返回 400「至少要启用一个自动回收品质。」。",
    "verified": "author",
    "hash": "a7cbfb0ac428"
   },
-  "app/server.js#stmt:app.post('/api/recycle')@155": {
+  "app/server.js#stmt:app.post('/api/recycle')@156": {
    "desc": "`POST /api/recycle`：要求登录，把请求体交给 `recycle`，返回回收张数、得到的缘元和新存档。",
    "verified": "author",
    "hash": "0ab9e4eee69d"
   },
-  "app/server.js#stmt:app.post('/api/showcase')@160": {
+  "app/server.js#stmt:app.post('/api/showcase')@161": {
    "desc": "`POST /api/showcase`：要求有效会话，调用 `setShowcase(session, body)` 设置或清除「我的展示」。`instance_id` 为空（`null`、空串或缺省）时删除 `state.showcase`，否则必须是玩家持有的实例（不存在返回 404，非数字返回 400）；写回 `players.state_json` 并把 `version` 加 1，返回 `{ showcase }`。",
    "verified": "author",
    "hash": "912620c30565"
   },
-  "app/server.js#stmt:app.get('/api/public_showcase/:player')@165": {
+  "app/server.js#stmt:app.get('/api/public_showcase/:player')@166": {
    "desc": "`GET /api/public_showcase/:player`：无需登录的公开展示接口，返回 `getPublicShowcase(req.params.player)` 的展示数据（`owner`、`custom`、`empty`、`item`、`card`）。玩家编号不符合 `/^[a-zA-Z0-9_-]{6,80}$/` 或查无此人时返回 404「没有找到这个展示。」；供公开分享页 `public/_v024/minigames/pass/showcase.js` 使用。",
    "verified": "author",
    "hash": "344d51fb5c06"
   },
-  "app/server.js#stmt:app.post('/api/market_snapshot')@168": {
+  "app/server.js#stmt:app.post('/api/market_snapshot')@169": {
    "desc": "`POST /api/market_snapshot`：要求有效会话，返回 `marketSnapshot` 的行情页数据，供前端每 2 秒轮询。",
    "verified": "author",
    "hash": "17349305cfb8"
   },
-  "app/server.js#stmt:app.post('/api/market_open')@173": {
+  "app/server.js#stmt:app.post('/api/market_open')@174": {
    "desc": "`POST /api/market_open`：下单，要求有效会话，与止盈止损共用每分钟 120 次的限流，交给 `openPosition`。",
    "verified": "author",
    "hash": "5918a309b77a"
   },
-  "app/server.js#stmt:app.post('/api/market_spot')@180": {
+  "app/server.js#stmt:app.post('/api/market_spot')@181": {
    "desc": "`POST /api/market_spot`：校验会话和频率后交给 `tradeSpot`，买入和卖出由 `body.action` 区分。",
    "verified": "author",
    "hash": "9477acabdb5e"
   },
-  "app/server.js#stmt:app.post('/api/market_close')@186": {
+  "app/server.js#stmt:app.post('/api/market_close')@187": {
    "desc": "`POST /api/market_close`：申请平仓或撤单，交给 `closePosition`；不限流，保证玩家随时能离场。",
    "verified": "author",
    "hash": "47cb5ae803f2"
   },
-  "app/server.js#stmt:app.post('/api/market_protect')@191": {
+  "app/server.js#stmt:app.post('/api/market_protect')@192": {
    "desc": "`POST /api/market_protect`：修改止盈止损，要求有效会话并限流，交给 `protectPosition`。",
    "verified": "author",
    "hash": "94b5a2cb2b6e"
   },
-  "app/server.js#stmt:app.post('/api/market_rank')@197": {
+  "app/server.js#stmt:app.post('/api/market_rank')@198": {
    "desc": "`POST /api/market_rank`：要求有效会话，返回 `marketRank` 的本周盈亏榜。",
    "verified": "author",
    "hash": "de5ff644f37b"
   },
-  "app/server.js#fn:farmCall@203": {
+  "app/server.js#fn:farmCall@204": {
    "desc": "农庄接口的统一入口：要求登录、每分钟限 240 次，再把会话和请求体交给对应处理函数。",
    "verified": "author",
    "hash": "064ec18a368a"
   },
-  "app/server.js#stmt:app.post('/api/farm/state')@208": {
+  "app/server.js#stmt:app.post('/api/farm/state')@209": {
    "desc": "`POST /api/farm/state`：读取农庄并推进到当前时间，由 `getFarmState` 处理。",
    "verified": "author",
    "hash": "38a284cab26e"
   },
-  "app/server.js#stmt:app.post('/api/farm/action')@209": {
+  "app/server.js#stmt:app.post('/api/farm/action')@210": {
    "desc": "`POST /api/farm/action`：执行一个农庄动作（`body.action` 指定），由 `farmAction` 处理。",
    "verified": "author",
    "hash": "02ff7306a7bc"
   },
-  "app/server.js#stmt:app.post('/api/farm/social')@210": {
+  "app/server.js#stmt:app.post('/api/farm/social')@211": {
    "desc": "`POST /api/farm/social`：读取好友、申请和收件箱，由 `getFarmSocial` 处理。",
    "verified": "author",
    "hash": "0ce7b27fc744"
   },
-  "app/server.js#stmt:app.post('/api/farm/friend/request')@211": {
+  "app/server.js#stmt:app.post('/api/farm/friend/request')@212": {
    "desc": "`POST /api/farm/friend/request`：发好友申请，由 `sendFriendRequest` 处理。",
    "verified": "author",
    "hash": "4314717a54c0"
   },
-  "app/server.js#stmt:app.post('/api/farm/friend/respond')@212": {
+  "app/server.js#stmt:app.post('/api/farm/friend/respond')@213": {
    "desc": "`POST /api/farm/friend/respond`：同意或拒绝申请，由 `respondFriendRequest` 处理。",
    "verified": "author",
    "hash": "315189a9a7dd"
   },
-  "app/server.js#stmt:app.post('/api/farm/friend/remove')@213": {
+  "app/server.js#stmt:app.post('/api/farm/friend/remove')@214": {
    "desc": "`POST /api/farm/friend/remove`：删除好友或撤回申请，由 `removeFriend` 处理。",
    "verified": "author",
    "hash": "19ca898af0ab"
   },
-  "app/server.js#stmt:app.post('/api/farm/visit')@214": {
+  "app/server.js#stmt:app.post('/api/farm/visit')@215": {
    "desc": "`POST /api/farm/visit`：查看互关好友的田地，由 `visitFarm` 处理。",
    "verified": "author",
    "hash": "c0f818afe266"
   },
-  "app/server.js#stmt:app.post('/api/farm/steal')@215": {
+  "app/server.js#stmt:app.post('/api/farm/steal')@216": {
    "desc": "`POST /api/farm/steal`：摘走好友一点成熟作物，由 `stealFarm` 处理。",
    "verified": "author",
    "hash": "6ec371442955"
   },
-  "app/server.js#stmt:app.post('/api/farm/inbox/read')@216": {
+  "app/server.js#stmt:app.post('/api/farm/inbox/read')@217": {
    "desc": "`POST /api/farm/inbox/read`：把收件箱标为已读，由 `readInbox` 处理。",
    "verified": "author",
    "hash": "2cc5df403b8c"
   },
-  "app/server.js#stmt:app.post('/api/welfare')@219": {
+  "app/server.js#stmt:registerExpedition(app)@219": {
+   "desc": "注册残响远征的全部接口。",
+   "verified": "author",
+   "hash": "ed2efaf0df16"
+  },
+  "app/server.js#stmt:app.post('/api/welfare')@222": {
    "desc": "`POST /api/welfare`：返回当前玩家的签到与低保状态。",
    "verified": "author",
    "hash": "d8a88dbc1462"
   },
-  "app/server.js#stmt:app.post('/api/welfare_checkin')@224": {
+  "app/server.js#stmt:app.post('/api/welfare_checkin')@227": {
    "desc": "`POST /api/welfare_checkin`：领取当天签到，已领过时返回 409。",
    "verified": "author",
    "hash": "ef2a84742bfc"
   },
-  "app/server.js#stmt:app.post('/api/welfare_relief')@229": {
+  "app/server.js#stmt:app.post('/api/welfare_relief')@232": {
    "desc": "`POST /api/welfare_relief`：领取每周低保，不满足条件返回 400，已领过返回 409。",
    "verified": "author",
    "hash": "8a1b5ebf0a98"
   },
-  "app/server.js#stmt:app.post('/api/session')@237": {
+  "app/server.js#stmt:app.post('/api/session')@240": {
    "desc": "`POST /api/session`：前端 `boot()` 启动时用的轻量会话探针，匿名访客也返回 200 而不是 401。无有效会话时返回 `{ authenticated: false, reason }`，`reason` 取 `none`、`expired`、`device_missing`、`guest_device` 之一，其中 `guest_device`（游客 Cookie 被拿到别的设备）和 `expired` 两种情况会顺手清掉会话 Cookie。有会话时先 `checkPlayerHeader`（`X-RI-Player` 不一致抛 412），再返回 `{ authenticated: true, player, registered }`，`registered` 表示存档是否已绑定账号。",
    "verified": "ok",
    "hash": "088f01df8f7f"
   },
-  "app/server.js#stmt:app.post('/api/login')@255": {
+  "app/server.js#stmt:app.post('/api/login')@258": {
    "desc": "`POST /api/login`：先按 IP 走 `login` 桶限流（默认 300 秒 60 次，超限 429），再用请求体的 `email`、`password` 调 `login()`，成功后把新会话令牌写入 Cookie 并返回 `{ ok: true }`。`login()` 会删除旧 Cookie 对应的 `sessions` 行并新建会话；缺邮箱或密码返回 400，邮箱或密码错误返回 401，账号没有绑定存档返回 500。响应里不带存档，前端随后再调 `/api/state`。",
    "verified": "author",
    "hash": "4b4fa9de2845"
   },
-  "app/server.js#stmt:app.post('/api/register')@263": {
+  "app/server.js#stmt:app.post('/api/register')@266": {
    "desc": "`POST /api/register`：先走 `register` 桶限流，再要求已有会话（必须先以游客身份进入），调用 `registerAccount()` 把请求体的 `email`、`password` 绑定到当前游客存档，返回 `{ ok: true }`。成功时新建 `accounts` 行、给 `players` 和该玩家所有 `sessions` 行填上 `account_id`，并删除 `guest_devices` 映射；Cookie 不变。邮箱或密码不合规返回 400，请求体的 `player` 与会话不一致返回 412，存档已绑定或邮箱已注册返回 409。",
    "verified": "ok",
    "hash": "b8b226836398"
   },
-  "app/server.js#stmt:app.post('/api/delete_guest')@270": {
+  "app/server.js#stmt:app.post('/api/delete_guest')@273": {
    "desc": "`POST /api/delete_guest`：游客自助注销。要求有效会话，调用 `deleteGuestAccount()` 在事务里删除该玩家在 `idempotency`、`guest_devices`、`sessions`、`players` 四张表的记录，然后清除会话 Cookie 并返回 `{ ok: true }`。已绑定正式账号的存档返回 409「正式账号不支持自助注销。」，存档不存在返回 404。",
    "verified": "ok",
    "hash": "d0ad7a7d4064"
   },
-  "app/server.js#stmt:app.post('/api/logout')@277": {
+  "app/server.js#stmt:app.post('/api/logout')@280": {
    "desc": "`POST /api/logout`：不要求有效会话。调用 `logout(req)` 按 Cookie 里的令牌删除对应的 `sessions` 行（没有 Cookie 就什么都不做），然后清除会话 Cookie，返回 `{ ok: true }`。",
    "verified": "ok",
    "hash": "ad23c7374830"
   },
-  "app/server.js#stmt:app.post('/api/reset_password')@283": {
+  "app/server.js#stmt:app.post('/api/reset_password')@286": {
    "desc": "`POST /api/reset_password`：无需登录，先走 `reset` 桶限流，再把请求体 `{ email, code, password }` 交给 `resetPassword()`，成功返回 `{ ok: true }`。恢复码须匹配 `RIPR` 加 28 位字母数字且未使用、未过期；成功后更新 `accounts.password_hash`、把该码标记为已用，并删除该账号的全部会话。任一项校验失败都返回 400；成功后不会自动登录。",
    "verified": "ok",
    "hash": "9b6dd0d67838"
   },
-  "app/server.js#stmt:app.post('/api/broadcasts')@291": {
+  "app/server.js#stmt:app.post('/api/broadcasts')@294": {
    "desc": "`POST /api/broadcasts`：占位的只读接口，要求有效会话，固定返回 `broadcastsResponse()` 的 `{ broadcasts: [], profiles: {} }`。",
    "verified": "ok",
    "hash": "d56212924f51"
   },
-  "app/server.js#stmt:app.post('/api/system_stock')@296": {
+  "app/server.js#stmt:app.post('/api/system_stock')@299": {
    "desc": "`POST /api/system_stock`：占位的只读接口，要求有效会话，固定返回 `systemStockResponse()` 的 `{ items: [], total: 0 }`。",
    "verified": "ok",
    "hash": "6c41c3c95a1e"
   },
-  "app/server.js#stmt:app.post('/api/app_portfolio_pulse')@301": {
+  "app/server.js#stmt:app.post('/api/app_portfolio_pulse')@304": {
    "desc": "`POST /api/app_portfolio_pulse`：占位的只读接口，要求有效会话，固定返回 `portfolioPulseResponse()` 的空对象 `{}`。",
    "verified": "ok",
    "hash": "832225c99bd5"
   },
-  "app/server.js#stmt:app.post('/api/serial_lookup')@306": {
+  "app/server.js#stmt:app.post('/api/serial_lookup')@309": {
    "desc": "`POST /api/serial_lookup`：占位的编号查询接口，要求有效会话，返回 `serialLookupResponse(req.body || {})`——结构完整但命中数恒为 0 的查询结果。",
    "verified": "ok",
    "hash": "75a2b01037c0"
   },
-  "app/server.js#stmt:app.post('/api/lungmen')@313": {
+  "app/server.js#stmt:app.post('/api/lungmen')@316": {
    "desc": "`POST /api/lungmen`：街市（城市模块）的占位接口，要求有效会话。请求体 `action` 缺省或为 `state` 时返回 `{ me: { player } }`，其他动作一律抛 `HttpError(501, '街市功能尚未开放。')`。",
    "verified": "author",
    "hash": "21c2e8ecadb8"
   },
-  "app/server.js#stmt:app.post('/api/:action')@323": {
+  "app/server.js#stmt:app.post('/api/:action')@326": {
    "desc": "`POST /api/:action` 兜底路由：所有没有单独注册的 POST 动作都落到这里，不检查会话。以 `warn` 级别记录 `unimplemented action`（带动作名和 `x-ri-player` 头），然后抛 `HttpError(501, '该功能尚未开放。')`，保证客户端拿到的是 JSON 错误而不是 404。",
    "verified": "ok",
    "hash": "420f3396dd1d"
   },
-  "app/server.js#stmt:app.setNotFoundHandler(fn)@328": {
+  "app/server.js#stmt:app.setNotFoundHandler(fn)@331": {
    "desc": "未匹配任何路由时（例如未注册的 GET 路径）返回 404 和 `{ error: '接口不存在。' }`。未知的 `POST /api/<动作>` 不会到这里，而是被兜底路由处理成 501。",
    "verified": "ok",
    "hash": "dca097ea1f3a"
   },
-  "app/server.js#stmt:app.setErrorHandler(fn)@332": {
+  "app/server.js#stmt:app.setErrorHandler(fn)@335": {
    "desc": "统一错误处理器：`HttpError` 按其 `status` 返回 `{ error: message }`，带 `retryAfter` 时加 `Retry-After` 响应头；Fastify 自身的 `statusCode` 400 和 415 返回「请求格式错误。」，413 返回「请求过大。」。其余异常用 `req.log.error` 记录后统一返回 500「服务器暂时出错，请稍后再试。」，不向客户端泄露内部错误信息。",
    "verified": "ok",
    "hash": "6c55c853cd06"
   },
-  "app/server.js#let:closing@350": {
+  "app/server.js#let:closing@353": {
    "desc": "退出重入标志：`shutdown` 第一次执行时置为 `true`，之后重复收到的信号直接忽略。",
    "verified": "ok",
    "hash": "234a7e307484"
   },
-  "app/server.js#fn:shutdown@351": {
+  "app/server.js#fn:shutdown@354": {
    "desc": "优雅退出：先停定时清理，再 `app.close()` 停止接收请求，不论成败都接着 `stopMarket()` 停行情，最后 `closeDb()` 关闭 SQLite 并 `process.exit(0)`。由 `closing` 标志防止重入。",
    "verified": "author",
    "hash": "cb4fcaa00a1f"
   },
-  "app/server.js#stmt:process.on('SIGINT')@367": {
+  "app/server.js#stmt:process.on('SIGINT')@370": {
    "desc": "收到 `SIGINT`（如 Ctrl+C）时调用 `shutdown('SIGINT')`；若它被拒绝则以退出码 1 结束进程。",
    "verified": "ok",
    "hash": "fce5726c528f"
   },
-  "app/server.js#stmt:process.on('SIGTERM')@368": {
+  "app/server.js#stmt:process.on('SIGTERM')@371": {
    "desc": "收到 `SIGTERM`（如 systemd 停止或重启服务）时调用 `shutdown('SIGTERM')`；若它被拒绝则以退出码 1 结束进程。",
    "verified": "ok",
    "hash": "0e0bebd0d92a"
   },
-  "app/server.js#stmt:try@370": {
+  "app/server.js#stmt:try@373": {
    "desc": "启动序列（顶层 `await`）：先执行 `query('SELECT 1')` 确认数据库可用，`startMaintenance(app.log)` 清一次过期数据并开始定时清理，再 `startMarket(app.log)` 初始化模拟股市并启动行情循环，然后在 `config.host`:`config.port`（默认 `127.0.0.1:3010`）上监听，并记录 `ark-game API listening`。任一步失败则记录 `failed to start` 并以退出码 1 结束进程。",
    "verified": "author",
    "hash": "4de734edede3"
@@ -3852,8 +5747,8 @@
   },
   "data/seed-state.json#path:$.penguin@1": {
    "desc": "原版以 `penguin` 命名的整点专场活动快照：时段 `hour_label`（`21:00–21:59`）、主题 `theme_code: elite2`／`theme_title`「精二干员专场」、涉及期号 `series: [12, 54]`，以及 `hour_swept`/`hour_cap`（24）、`day_cap`（20）、`wait_sec`（180）等限额。是抓取时刻的静态数据，当前代码不读写。",
-   "verified": "ok",
-   "hash": "4b4146549eb5"
+   "verified": "author",
+   "hash": "6dd503fd3dfa"
   },
   "data/seed-state.json#path:$.friends@1": {
    "desc": "原版好友列表，种子里是空数组；当前代码不读写；农庄的好友关系存在 `follows` 表，与它无关。",
@@ -6122,12 +8017,12 @@
   },
   "design/card3d-all/render-cards-skip.mjs#const:jobs@19": {
    "desc": "待补渲染任务队列，元素为 `{ issue, issueCards, missing }`：期号、该期全部卡片（用于换算页面中的节点下标）、该期缺失的卡片。只有存在缺失的期才入队；`worker` 用共享游标 `next` 消费，结尾日志的 `missingJobs` 即其长度。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "086862f191d0"
   },
   "design/card3d-all/render-cards-skip.mjs#stmt:for (… of issues)@20": {
    "desc": "缺失扫描：逐期取出该期卡片，对每张卡检查 `cards/<fileName>` 是否存在且文件大小大于 1000 字节，不满足的视为缺失（不存在或是损坏/空文件）。某期有缺失时把 `{ issue, issueCards, missing }` 推入 `jobs`；全部齐全的期完全跳过，不会打开页面。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "b7c232410c68"
   },
   "design/card3d-all/render-cards-skip.mjs#const:browser@25": {
@@ -6157,7 +8052,7 @@
   },
   "design/card3d-all/render-cards-skip.mjs#fn:worker@29": {
    "desc": "单个并发工人：循环从 `jobs` 领取一期，新开页面并监听图片 `requestfailed`，`goto` `file://${root}/${RENDER_HTML}?issue=N`（`load`，超时 60 秒），等待 `window.__cardsReady` 后再等 80ms。然后只对 `missing` 里的卡片，用 `serial` 在 `issueCards` 中找到下标，对第 `index` 个 `.render-card` 做元素截图（JPEG 质量 90，超时 60 秒）写入 `cards/`，累加 `written`，打印 `issue N missing M done; total new X` 后关闭页面。不校验 `__cardsReady` 返回的张数，也没有 try/catch，出错即整个脚本中止。",
-   "verified": "ok",
+   "verified": "author",
    "hash": "9784c339fe21"
   },
   "design/card3d-all/render-cards-skip.mjs#stmt:Promise.all(Array.from({ length: WORKERS }, () => w…)@47": {
@@ -16876,6 +18771,156 @@
    "verified": "author",
    "hash": "e45b0407a34f"
   },
+  "sql/sqlite-schema.sql#table:play_rewards@289": {
+   "desc": "新玩法的发奖次数：按记账对象、玩法、周期记次数和缘元。",
+   "verified": "author",
+   "hash": "230579fe5b87"
+  },
+  "sql/sqlite-schema.sql#column:play_rewards.owner@290": {
+   "desc": "记账对象：`p:玩家编号` 或 `d:设备哈希`。",
+   "verified": "author",
+   "hash": "66e5f222754e"
+  },
+  "sql/sqlite-schema.sql#column:play_rewards.mode@291": {
+   "desc": "玩法代号，远征是 `expedition` 和 `expedition_clear_深度`。",
+   "verified": "author",
+   "hash": "7f49cb2a406a"
+  },
+  "sql/sqlite-schema.sql#column:play_rewards.period@292": {
+   "desc": "周期：日期、周一日期或 `once`。",
+   "verified": "author",
+   "hash": "59139ca32f5b"
+  },
+  "sql/sqlite-schema.sql#column:play_rewards.count@293": {
+   "desc": "这个周期已发几次。",
+   "verified": "author",
+   "hash": "4e9c456efa9b"
+  },
+  "sql/sqlite-schema.sql#column:play_rewards.coins@294": {
+   "desc": "这个周期共发多少缘元。",
+   "verified": "author",
+   "hash": "19a5bc82777b"
+  },
+  "sql/sqlite-schema.sql#column:play_rewards.updated_at@295": {
+   "desc": "最后一次发奖的时间，Unix 秒。",
+   "verified": "author",
+   "hash": "f3f106723f8b"
+  },
+  "sql/sqlite-schema.sql#index:idx_play_rewards_updated@298": {
+   "desc": "按时间查发奖记录。",
+   "verified": "author",
+   "hash": "5b79364b427a"
+  },
+  "sql/sqlite-schema.sql#table:expedition_progress@302": {
+   "desc": "残响远征的进度，每位玩家一行。",
+   "verified": "author",
+   "hash": "79996f29837d"
+  },
+  "sql/sqlite-schema.sql#column:expedition_progress.player_id@303": {
+   "desc": "玩家编号，随存档一起删除。",
+   "verified": "author",
+   "hash": "6afcc5cf3848"
+  },
+  "sql/sqlite-schema.sql#column:expedition_progress.depth@304": {
+   "desc": "已解锁的最高深度。",
+   "verified": "author",
+   "hash": "782681455295"
+  },
+  "sql/sqlite-schema.sql#column:expedition_progress.runs@305": {
+   "desc": "开过多少局。",
+   "verified": "author",
+   "hash": "1d79311c614c"
+  },
+  "sql/sqlite-schema.sql#column:expedition_progress.wins@306": {
+   "desc": "打穿三层的累计次数。",
+   "verified": "author",
+   "hash": "011136674b9a"
+  },
+  "sql/sqlite-schema.sql#column:expedition_progress.best_score@307": {
+   "desc": "历史最高分。",
+   "verified": "author",
+   "hash": "4ec2c56aefee"
+  },
+  "sql/sqlite-schema.sql#column:expedition_progress.stats_json@308": {
+   "desc": "累计统计和上次的队伍。",
+   "verified": "author",
+   "hash": "714870aa9d1d"
+  },
+  "sql/sqlite-schema.sql#column:expedition_progress.week@309": {
+   "desc": "本周成绩属于哪一周（周一日期）。",
+   "verified": "author",
+   "hash": "401f3859d3f5"
+  },
+  "sql/sqlite-schema.sql#column:expedition_progress.week_score@310": {
+   "desc": "那一周的最高分。",
+   "verified": "author",
+   "hash": "5d46404490b1"
+  },
+  "sql/sqlite-schema.sql#column:expedition_progress.week_depth@311": {
+   "desc": "那一周最高分的深度。",
+   "verified": "author",
+   "hash": "c347fe11a044"
+  },
+  "sql/sqlite-schema.sql#column:expedition_progress.week_at@312": {
+   "desc": "打出最高分的时间，同分时先到的在前。",
+   "verified": "author",
+   "hash": "cf8f1a825d80"
+  },
+  "sql/sqlite-schema.sql#index:idx_expedition_week@314": {
+   "desc": "按周和分数查周榜。",
+   "verified": "author",
+   "hash": "6ee80b6b22f4"
+  },
+  "sql/sqlite-schema.sql#table:expedition_runs@316": {
+   "desc": "每位玩家的一局远征，进行中或刚结束，开新局时覆盖。",
+   "verified": "author",
+   "hash": "71ef98f1907c"
+  },
+  "sql/sqlite-schema.sql#column:expedition_runs.player_id@317": {
+   "desc": "玩家编号，每人最多一局。",
+   "verified": "author",
+   "hash": "6afcc5cf3848"
+  },
+  "sql/sqlite-schema.sql#column:expedition_runs.run_id@318": {
+   "desc": "局号，动作请求要带上。",
+   "verified": "author",
+   "hash": "b008243c6f60"
+  },
+  "sql/sqlite-schema.sql#column:expedition_runs.request_id@319": {
+   "desc": "开局请求编号，重发时认出同一局。",
+   "verified": "author",
+   "hash": "999c5bb770f2"
+  },
+  "sql/sqlite-schema.sql#column:expedition_runs.step@320": {
+   "desc": "已执行的步数。",
+   "verified": "author",
+   "hash": "04be567a6e52"
+  },
+  "sql/sqlite-schema.sql#column:expedition_runs.over@321": {
+   "desc": "是否已结束。",
+   "verified": "author",
+   "hash": "2130b7244b85"
+  },
+  "sql/sqlite-schema.sql#column:expedition_runs.state_json@322": {
+   "desc": "完整局面，含随机种子，不直接发给前端。",
+   "verified": "author",
+   "hash": "4f538a129712"
+  },
+  "sql/sqlite-schema.sql#column:expedition_runs.request_hash@323": {
+   "desc": "上一个动作的哈希，用来认出重发。",
+   "verified": "author",
+   "hash": "4e43cf3a6f3a"
+  },
+  "sql/sqlite-schema.sql#column:expedition_runs.response_json@324": {
+   "desc": "上一步的返回，重发时原样给出。",
+   "verified": "author",
+   "hash": "79b99cb77d18"
+  },
+  "sql/sqlite-schema.sql#column:expedition_runs.updated_at@325": {
+   "desc": "最后一步的时间，Unix 秒。",
+   "verified": "author",
+   "hash": "59da097b6416"
+  },
   "test/account.test.mjs#const:dir@11": {
    "desc": "本次测试用的临时目录，结束时删除。",
    "verified": "author",
@@ -17190,6 +19235,636 @@
    "desc": "核对各种越界路径、点开头的文件和目录都是 404，解码失败是 400，之后服务仍然正常。",
    "verified": "author",
    "hash": "45d22e11b32f"
+  },
+  "test/expedition-api.test.mjs#const:dir@8": {
+   "desc": "放测试数据库的临时目录。",
+   "verified": "author",
+   "hash": "8af6ba375257"
+  },
+  "test/expedition-api.test.mjs#stmt:process.env.ARK_DB_PATH =@9": {
+   "desc": "在导入后端模块前把数据库指向临时目录，避免碰到真实存档。",
+   "verified": "author",
+   "hash": "71d00287fa27"
+  },
+  "test/expedition-api.test.mjs#const:store@11": {
+   "desc": "动态导入远征的存取模块。",
+   "verified": "author",
+   "hash": "14488547c80d"
+  },
+  "test/expedition-api.test.mjs#const:{ registerExpedition }@12": {
+   "desc": "动态导入路由注册函数。",
+   "verified": "author",
+   "hash": "3f09cd5b4af5"
+  },
+  "test/expedition-api.test.mjs#const:{ guide }@13": {
+   "desc": "动态导入图鉴函数。",
+   "verified": "author",
+   "hash": "0e457575a69d"
+  },
+  "test/expedition-api.test.mjs#const:{ closeDb, one, query }@14": {
+   "desc": "动态导入数据库的 `closeDb`、`one`、`query`。",
+   "verified": "author",
+   "hash": "28d6f227adfe"
+  },
+  "test/expedition-api.test.mjs#const:{ sha256Hex }@15": {
+   "desc": "动态导入哈希函数，用来造会话。",
+   "verified": "author",
+   "hash": "018cb7fa502e"
+  },
+  "test/expedition-api.test.mjs#const:{ default: Fastify }@16": {
+   "desc": "动态导入 Fastify，用来测路由。",
+   "verified": "author",
+   "hash": "ecbd44350c2e"
+  },
+  "test/expedition-api.test.mjs#stmt:after(fn)@18": {
+   "desc": "全部测试结束后关闭数据库并删除临时目录。",
+   "verified": "author",
+   "hash": "e62bbec04609"
+  },
+  "test/expedition-api.test.mjs#const:DAY@23": {
+   "desc": "一天的秒数。",
+   "verified": "author",
+   "hash": "bd6b8d4a1e06"
+  },
+  "test/expedition-api.test.mjs#const:NOW@24": {
+   "desc": "测试用的固定时间，一个周三。",
+   "verified": "author",
+   "hash": "0ebd4a5ab4f1"
+  },
+  "test/expedition-api.test.mjs#const:SQUAD@25": {
+   "desc": "测试队伍：三张自己的，一张借用的芙蓉。",
+   "verified": "author",
+   "hash": "136dc48587cc"
+  },
+  "test/expedition-api.test.mjs#let:seq@27": {
+   "desc": "测试玩家的序号。",
+   "verified": "author",
+   "hash": "16c5ccf430c2"
+  },
+  "test/expedition-api.test.mjs#fn:addPlayer@28": {
+   "desc": "新建一位拥有指定卡的玩家，可带设备号。",
+   "verified": "author",
+   "hash": "386cda531aa0"
+  },
+  "test/expedition-api.test.mjs#fn:balance@35": {
+   "desc": "读玩家的缘元。",
+   "verified": "author",
+   "hash": "5ad45750be83"
+  },
+  "test/expedition-api.test.mjs#fn:begin@36": {
+   "desc": "用新的请求编号开一局。",
+   "verified": "author",
+   "hash": "ec37c1d410a9"
+  },
+  "test/expedition-api.test.mjs#fn:patchRun@42": {
+   "desc": "直接改数据库里存着的局面。",
+   "verified": "author",
+   "hash": "4a3800748967"
+  },
+  "test/expedition-api.test.mjs#fn:finish@50": {
+   "desc": "开一局并摆到收尾处，然后打赢或放弃。",
+   "verified": "author",
+   "hash": "c3f2e859cce2"
+  },
+  "test/expedition-api.test.mjs#cb:patchRun(me) callback@52": {
+   "desc": "改存着的局面：先补统计并跳到第三层，再把当前战斗改成只差一击的首领战。",
+   "verified": "author",
+   "hash": "b04985a95bd1"
+  },
+  "test/expedition-api.test.mjs#cb:patchRun(me) callback@58": {
+   "desc": "改存着的局面：先补统计并跳到第三层，再把当前战斗改成只差一击的首领战。",
+   "verified": "author",
+   "hash": "029edbf3117a"
+  },
+  "test/expedition-api.test.mjs#stmt:test('开局：只能带自己有的和借用的，不能重复，不能跳级')@65": {
+   "desc": "队伍不合规、深度不对、缺编号和已有一局时都开不了。",
+   "verified": "author",
+   "hash": "c5dba924c77e"
+  },
+  "test/expedition-api.test.mjs#fn:bad@67": {
+   "desc": "断言某种开局会被拒绝。",
+   "verified": "author",
+   "hash": "2761b9e73a96"
+  },
+  "test/expedition-api.test.mjs#stmt:test('同一个开局请求重发，拿到的是同一局；卡被回收了也能接着打')@84": {
+   "desc": "重发开局得到同一局；卡没了照样能继续。",
+   "verified": "author",
+   "hash": "765e9ecd1a90"
+  },
+  "test/expedition-api.test.mjs#stmt:test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新')@95": {
+   "desc": "重发不执行两次，步数、局号、参数不对会报错，不合法动作不算一步。",
+   "verified": "author",
+   "hash": "b644b1ea3eb4"
+  },
+  "test/expedition-api.test.mjs#fn:act@98": {
+   "desc": "对这一局执行一步。",
+   "verified": "author",
+   "hash": "4902af22e495"
+  },
+  "test/expedition-api.test.mjs#stmt:test('通关：发缘元、每周首通、解锁下一级；每天只有前两次，换天和换周再给')@115": {
+   "desc": "检查缘元、每周首通、深度解锁，以及每天两次、换天换周的规则。",
+   "verified": "author",
+   "hash": "a7bdbe68b4d9"
+  },
+  "test/expedition-api.test.mjs#stmt:test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')@139": {
+   "desc": "开局就放弃不给奖励也不占次数，重发结算不多发。",
+   "verified": "author",
+   "hash": "07eb5de8715f"
+  },
+  "test/expedition-api.test.mjs#stmt:test('同一台设备换个新存档，也领不了第三次')@155": {
+   "desc": "同一设备的两个存档共用奖励次数。",
+   "verified": "author",
+   "hash": "90532c164f2b"
+  },
+  "test/expedition-api.test.mjs#stmt:test('周榜：按本周最高分排，带自己的名次，换周清空')@163": {
+   "desc": "检查排序、自己的名次、换周清空，且不泄漏玩家编号。",
+   "verified": "author",
+   "hash": "6063023141ab"
+  },
+  "test/expedition-api.test.mjs#stmt:test('选人：拥有的每位一条，预览带生命、加成和牌；图鉴齐全')@178": {
+   "desc": "检查干员列表、预览和图鉴，图鉴里没有禁用的档位词。",
+   "verified": "author",
+   "hash": "377f6dbd23b6"
+  },
+  "test/expedition-api.test.mjs#stmt:test('入口上的一句话不超过 14 个字')@194": {
+   "desc": "检查没玩过、进行中和结束后的三种文案。",
+   "verified": "author",
+   "hash": "0ce0a99471cf"
+  },
+  "test/expedition-api.test.mjs#stmt:test('路由都要登录，登录后能用')@203": {
+   "desc": "未登录全部 401，登录后各接口可用。",
+   "verified": "author",
+   "hash": "adeb555d10b4"
+  },
+  "test/expedition-api.test.mjs#fn:post@206": {
+   "desc": "向测试实例发一个远征请求。",
+   "verified": "author",
+   "hash": "ef53b62a681b"
+  },
+  "test/expedition-content.test.mjs#const:RANDOM@21": {
+   "desc": "目标随机、需要单独测的牌。",
+   "verified": "author",
+   "hash": "8c58e81dab9c"
+  },
+  "test/expedition-content.test.mjs#fn:immediate@24": {
+   "desc": "从说明里去掉条件句和持续效果，只留打出时必然发生的。",
+   "verified": "author",
+   "hash": "01dcf7fa57ce"
+  },
+  "test/expedition-content.test.mjs#stmt:test('每张牌打出后发生的，和说明写的一样（原版和精修）')@26": {
+   "desc": "每张牌的原版和精修都打一遍，事件和说明里的数字一致。",
+   "verified": "author",
+   "hash": "29b01d5759c0"
+  },
+  "test/expedition-content.test.mjs#stmt:test('随局面增加的牌、随机目标的牌、立刻结算灼燃的牌')@47": {
+   "desc": "检查随局面增加、随机目标和立刻结算灼燃的牌。",
+   "verified": "author",
+   "hash": "7164f1939007"
+  },
+  "test/expedition-content.test.mjs#fn:total@48": {
+   "desc": "打出指定的牌，返回全部事件。",
+   "verified": "author",
+   "hash": "1262591e0821"
+  },
+  "test/expedition-content.test.mjs#fn:hits@56": {
+   "desc": "取出每段伤害。",
+   "verified": "author",
+   "hash": "eaa9bcb5dabf"
+  },
+  "test/expedition-content.test.mjs#stmt:test('带条件的效果：条件满足才生效')@67": {
+   "desc": "条件满足和不满足时各测一次。",
+   "verified": "author",
+   "hash": "1cdc9934cf2f"
+  },
+  "test/expedition-content.test.mjs#fn:run@68": {
+   "desc": "摆好局面后打出一张牌，返回事件类型。",
+   "verified": "author",
+   "hash": "3768dd7edd80"
+  },
+  "test/expedition-content.test.mjs#fn:count@76": {
+   "desc": "数某种事件出现几次。",
+   "verified": "author",
+   "hash": "1e1ca4ea3b96"
+  },
+  "test/expedition-content.test.mjs#fn:context@87": {
+   "desc": "造一份效果结算的上下文。",
+   "verified": "author",
+   "hash": "1bb9c53520d6"
+  },
+  "test/expedition-content.test.mjs#const:CAUSES@90": {
+   "desc": "让每种触发时机发生一次的办法。",
+   "verified": "author",
+   "hash": "234b2929185e"
+  },
+  "test/expedition-content.test.mjs#fn:CAUSES.turnStart@91": {
+   "desc": "结束回合，进入下一回合。",
+   "verified": "author",
+   "hash": "932378a851cd!"
+  },
+  "test/expedition-content.test.mjs#fn:CAUSES.turnEnd@92": {
+   "desc": "结束回合，引发回合结束的触发。",
+   "verified": "author",
+   "hash": "d7bc09a05520!"
+  },
+  "test/expedition-content.test.mjs#fn:CAUSES.discard@93": {
+   "desc": "打一张会弃牌的牌。",
+   "verified": "author",
+   "hash": "00b0c1e90c10!"
+  },
+  "test/expedition-content.test.mjs#fn:CAUSES.play@94": {
+   "desc": "打出一张闪身，引发出牌的触发。",
+   "verified": "author",
+   "hash": "862767421461!"
+  },
+  "test/expedition-content.test.mjs#fn:CAUSES.playAttack@95": {
+   "desc": "打一张攻击牌。",
+   "verified": "author",
+   "hash": "f34d82bbee94!"
+  },
+  "test/expedition-content.test.mjs#fn:CAUSES.playSkill@96": {
+   "desc": "打一张技巧牌。",
+   "verified": "author",
+   "hash": "903fefa0394b!"
+  },
+  "test/expedition-content.test.mjs#fn:CAUSES.exhaust@97": {
+   "desc": "消耗一张牌。",
+   "verified": "author",
+   "hash": "0e2340a66ea3!"
+  },
+  "test/expedition-content.test.mjs#fn:CAUSES.heal@98": {
+   "desc": "回复一次生命。",
+   "verified": "author",
+   "hash": "d7a1684f8f72!"
+  },
+  "test/expedition-content.test.mjs#fn:CAUSES.hurt@99": {
+   "desc": "失去一次生命。",
+   "verified": "author",
+   "hash": "73cf370bc129!"
+  },
+  "test/expedition-content.test.mjs#fn:CAUSES.kill@100": {
+   "desc": "击倒第二名敌人。",
+   "verified": "author",
+   "hash": "616a30b43a9b!"
+  },
+  "test/expedition-content.test.mjs#fn:CAUSES.shuffle@101": {
+   "desc": "清空抽牌堆再抽牌，引发洗牌。",
+   "verified": "author",
+   "hash": "dbe59c90f844!"
+  },
+  "test/expedition-content.test.mjs#fn:CAUSES.battleEnd@105": {
+   "desc": "用群攻一次打倒全部敌人。",
+   "verified": "author",
+   "hash": "4cfe0c137100"
+  },
+  "test/expedition-content.test.mjs#fn:play@112": {
+   "desc": "给手里塞一张指定的牌并打出。",
+   "verified": "author",
+   "hash": "8a899a15b1db"
+  },
+  "test/expedition-content.test.mjs#fn:effectsAfter@120": {
+   "desc": "找到触发标记，取出其后的效果和说明里承诺的效果。",
+   "verified": "author",
+   "hash": "2f1f54a641d6"
+  },
+  "test/expedition-content.test.mjs#cb:got.forEach(fn) callback@126": {
+   "desc": "抽牌数多于承诺时按承诺的算，避免和后续抽牌混在一起。",
+   "verified": "author",
+   "hash": "51d9d662bd8d"
+  },
+  "test/expedition-content.test.mjs#stmt:test('持续牌：到了时机就触发，效果和说明一样')@132": {
+   "desc": "每张持续牌到时机才触发，效果和说明一致。",
+   "verified": "author",
+   "hash": "05672b98b60c"
+  },
+  "test/expedition-content.test.mjs#cb:CARDS.get(id).fx.filter((fx) => fx.op === 'aura').forEach(fn) callback@134": {
+   "desc": "测一个持续效果的原版和精修。",
+   "verified": "author",
+   "hash": "7901dca4b308"
+  },
+  "test/expedition-content.test.mjs#stmt:test('收藏品的触发：时机、次数和效果都和说明一样')@159": {
+   "desc": "每件有触发的收藏品按时机、次数和条件检查。",
+   "verified": "author",
+   "hash": "bc77a2619c9a"
+  },
+  "test/expedition-content.test.mjs#fn:strip@176": {
+   "desc": "只留效果种类和数值。",
+   "verified": "author",
+   "hash": "07361181c48c"
+  },
+  "test/expedition-content.test.mjs#stmt:test('收藏品的常驻修正逐个生效')@189": {
+   "desc": "每件带常驻修正的收藏品都有对应检查，一件不漏。",
+   "verified": "author",
+   "hash": "37bfcd9afd43"
+  },
+  "test/expedition-content.test.mjs#fn:has@190": {
+   "desc": "摆一场带指定收藏品的战斗。",
+   "verified": "author",
+   "hash": "f5fc21848ae6"
+  },
+  "test/expedition-content.test.mjs#fn:checked.thermometer@192": {
+   "desc": "施加灼燃多 1 层。",
+   "verified": "author",
+   "hash": "c40cb4aa6ffc!"
+  },
+  "test/expedition-content.test.mjs#fn:checked.rope@197": {
+   "desc": "施加束缚多 1 层。",
+   "verified": "author",
+   "hash": "462956027b90!"
+  },
+  "test/expedition-content.test.mjs#fn:checked.lens@202": {
+   "desc": "易伤伤害提高到 175%。",
+   "verified": "author",
+   "hash": "2f1a2dba07d4!"
+  },
+  "test/expedition-content.test.mjs#fn:checked.needle@209": {
+   "desc": "倒下时回复一次，第二次就输。",
+   "verified": "author",
+   "hash": "d49edb486e1f!"
+  },
+  "test/expedition-content.test.mjs#fn:checked.reactor@216": {
+   "desc": "费用多 1、抽牌少 1。",
+   "verified": "author",
+   "hash": "10ab96480f94!"
+  },
+  "test/expedition-content.test.mjs#fn:checked.backpack@221": {
+   "desc": "费用多 1、休整回复变少。",
+   "verified": "author",
+   "hash": "b2bc54e264d0!"
+  },
+  "test/expedition-content.test.mjs#fn:checked.recorder@225": {
+   "desc": "第一回合共抽 7 张。",
+   "verified": "author",
+   "hash": "4d680f2c80c8!"
+  },
+  "test/expedition-content.test.mjs#fn:checked.bulwark@226": {
+   "desc": "回合开始保留一半护盾。",
+   "verified": "author",
+   "hash": "5b6c0db18161!"
+  },
+  "test/expedition-content.test.mjs#fn:checked.card@235": {
+   "desc": "行商打八折。",
+   "verified": "author",
+   "hash": "e250d5a18ec5!"
+  },
+  "test/expedition-content.test.mjs#fn:checked.lunchbox@236": {
+   "desc": "休整回复变多。",
+   "verified": "author",
+   "hash": "607e1c8b1170!"
+  },
+  "test/expedition-content.test.mjs#fn:checked.map@237": {
+   "desc": "说明写着补给 +30%。",
+   "verified": "author",
+   "hash": "2e1c20d97285!"
+  },
+  "test/expedition-content.test.mjs#fn:checked.sketchbook@238": {
+   "desc": "说明写着多 1 张可选。",
+   "verified": "author",
+   "hash": "43f821ea1121!"
+  },
+  "test/expedition-content.test.mjs#stmt:test('拿到就生效的收藏品')@245": {
+   "desc": "检查补给、生命上限和随机精修立刻生效。",
+   "verified": "author",
+   "hash": "70fd908373e4"
+  },
+  "test/expedition-content.test.mjs#stmt:test('队伍加成：每个职业的两档都触发，效果和说明一样')@256": {
+   "desc": "每个职业的两档加成都触发且效果一致。",
+   "verified": "author",
+   "hash": "53f8b0072163"
+  },
+  "test/expedition-content.test.mjs#cb:levels.forEach(fn) callback@259": {
+   "desc": "组一支凑够人数的队伍，检查这一档加成。",
+   "verified": "author",
+   "hash": "b098cb6079ad"
+  },
+  "test/expedition-content.test.mjs#stmt:test('内容数量和要求一致')@272": {
+   "desc": "检查状态、敌人、收藏品、际遇和专属牌的数量，名字和效果不重复。",
+   "verified": "author",
+   "hash": "16a27922139e"
+  },
+  "test/expedition-content.test.mjs#fn:kinds@273": {
+   "desc": "取某一类敌人。",
+   "verified": "author",
+   "hash": "55f89f146af2"
+  },
+  "test/expedition-content.test.mjs#stmt:test('敌人、专属牌和借用干员都是目录里真有的干员，首领是 6 星精二')@289": {
+   "desc": "检查干员 id 存在、首领是 6 星精二、动作顺序都有定义。",
+   "verified": "author",
+   "hash": "50d41a2c4fbe"
+  },
+  "test/expedition-content.test.mjs#stmt:test('每位干员固定带三张牌，有攻有防；同职业的带法不止一种')@301": {
+   "desc": "检查分配稳定、有攻有防，同职业至少 6 种带法。",
+   "verified": "author",
+   "hash": "9222cf1da9d6"
+  },
+  "test/expedition-content.test.mjs#stmt:test('三选一里会出现没带来的干员的牌')@313": {
+   "desc": "检查队外干员的牌会出现并带标记。",
+   "verified": "author",
+   "hash": "09516f5fac0e"
+  },
+  "test/expedition-engine.test.mjs#fn:use@20": {
+   "desc": "对第一名敌人打出一张牌，返回事件。",
+   "verified": "author",
+   "hash": "5f3174589092"
+  },
+  "test/expedition-engine.test.mjs#fn:hitsIn@25": {
+   "desc": "取出攻击事件。",
+   "verified": "author",
+   "hash": "62f1b40c36c7"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('伤害顺序：先加攻势，再算虚弱，再算易伤，最后取整；先扣护盾再扣生命')@27": {
+   "desc": "检查攻势、虚弱、易伤、取整和护盾的先后。",
+   "verified": "author",
+   "hash": "d95f1a08ba5c"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('穿透不看护盾；连击逐段结算，每段都挨反击')@38": {
+   "desc": "检查无视护盾、连击分段和逐段反击。",
+   "verified": "author",
+   "hash": "ab6a10ed25ef"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('灼燃：行动前按层数失去生命再减 1 层，不看护盾')@49": {
+   "desc": "检查灼燃在行动前结算、不看护盾、每次减 1 层。",
+   "verified": "author",
+   "hash": "9c84d8d15418"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('再生在回合结束时回复；易伤和虚弱每回合减 1 层，敌人刚挂上的留到下一轮')@61": {
+   "desc": "检查再生，以及易伤、虚弱减层的时机。",
+   "verified": "author",
+   "hash": "c033b63d1657"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('束缚叠满：敌人跳过一次行动，之后更难束缚；我方少 1 点费用')@78": {
+   "desc": "检查敌人跳过行动、上限提高和玩家少费用。",
+   "verified": "author",
+   "hash": "235fc3e34350"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('护盾到自己回合清空；手牌回合末弃掉，抽牌堆空了会洗牌')@91": {
+   "desc": "检查护盾清空、弃手牌和洗牌。",
+   "verified": "author",
+   "hash": "20ce61892e27"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('不合规矩的出牌会被挡下，局面不变')@103": {
+   "desc": "检查各种不合法出牌的报错。",
+   "verified": "author",
+   "hash": "8ff78f609ca1"
+  },
+  "test/expedition-engine.test.mjs#fn:bad@106": {
+   "desc": "断言某次出牌会报错。",
+   "verified": "author",
+   "hash": "3a9781fbeffb"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('预计伤害和真打出去的一样，算预计不改动局面')@117": {
+   "desc": "预计与实际逐段相同，且计算预计不改动局面。",
+   "verified": "author",
+   "hash": "8263053cd3cf"
+  },
+  "test/expedition-engine.test.mjs#fn:sort@129": {
+   "desc": "排序后比较，不计先后。",
+   "verified": "author",
+   "hash": "c8202f6cebf8"
+  },
+  "test/expedition-engine.test.mjs#fn:checkActs@135": {
+   "desc": "比对意图和敌人真正做的事。",
+   "verified": "author",
+   "hash": "266636df09c3"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('每个敌人的意图和实际行动一致，行动顺序有规律')@151": {
+   "desc": "每种敌人连打 12 回合，走遍各阶段逐次比对。",
+   "verified": "author",
+   "hash": "d4fd1165d471"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('首领换阶段：越过血线立刻换，立刻更新意图')@176": {
+   "desc": "越过血线立刻换阶段并更新意图。",
+   "verified": "author",
+   "hash": "53ae4bcf50eb"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('拖到后面敌人会越来越强，不能无限拖下去')@188": {
+   "desc": "检查拖延时敌人加攻势。",
+   "verified": "author",
+   "hash": "194bdad80d3b"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('路线：第一排作战、首领前休整，没有交叉、断头和连着的重复，每层都有行商、强敌和际遇')@195": {
+   "desc": "用 300 个种子检查路线的全部规则。",
+   "verified": "author",
+   "hash": "56d238c5665b"
+  },
+  "test/expedition-engine.test.mjs#fn:parents@201": {
+   "desc": "取连到某节点的上一排节点。",
+   "verified": "author",
+   "hash": "9bd59f8fd350"
+  },
+  "test/expedition-engine.test.mjs#fn:count@217": {
+   "desc": "数某种类型的节点。",
+   "verified": "author",
+   "hash": "7f2669c122c0"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('只能走相邻的节点；画面不对的动作会被挡下')@222": {
+   "desc": "检查走错路和画面不对的动作会报错，`step` 不改原局面。",
+   "verified": "author",
+   "hash": "db5250e60d06"
+  },
+  "test/expedition-engine.test.mjs#fn:at@234": {
+   "desc": "直接造一个处于某画面的局。",
+   "verified": "author",
+   "hash": "f3570fc3df21"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('休整二选一；行商买牌、买收藏品、删牌，补给不够就买不了')@240": {
+   "desc": "检查休整、买牌、买收藏品和删牌的规则。",
+   "verified": "author",
+   "hash": "83ca92faa048"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('战斗奖励：强敌给收藏品，速写本多一张可选，路线图多给补给；首领三选一后进下一层')@271": {
+   "desc": "检查各类战斗的奖励、影响奖励的收藏品和进入下一层。",
+   "verified": "author",
+   "hash": "ff6711934551"
+  },
+  "test/expedition-engine.test.mjs#fn:win@272": {
+   "desc": "造一场一击就赢的战斗并打赢。",
+   "verified": "author",
+   "hash": "6bd0d2512d9e"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('际遇：每个选项都能选，补给和牌的条件挡得住，选完才能走')@298": {
+   "desc": "每个际遇的每个选项都选一遍，并检查条件和死亡。",
+   "verified": "author",
+   "hash": "535d9e3790e1"
+  },
+  "test/expedition-engine.test.mjs#cb:options.forEach(fn) callback@300": {
+   "desc": "用几个种子测一个选项。",
+   "verified": "author",
+   "hash": "02d5960890fe"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('深度：限制逐级叠加，起始生命和敌人数值跟着变')@318": {
+   "desc": "检查限制叠加和起始生命。",
+   "verified": "author",
+   "hash": "7539209eafea"
+  },
+  "test/expedition-engine.test.mjs#fn:start@321": {
+   "desc": "按深度新开一局。",
+   "verified": "author",
+   "hash": "ce9900a966e2"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('计分：走得越深分越高，深度加倍率；没打几场就放弃不给缘元，封顶 120')@326": {
+   "desc": "检查分数、深度倍率、最低胜场和封顶。",
+   "verified": "author",
+   "hash": "7c3c94280a2d"
+  },
+  "test/expedition-engine.test.mjs#fn:checkHidden@343": {
+   "desc": "检查公开局面没有内部字段，且换抽牌顺序后内容不变。",
+   "verified": "author",
+   "hash": "231df23c46ad"
+  },
+  "test/expedition-engine.test.mjs#stmt:test('电脑玩家打完整局：不出错、不卡住、能存取，同样的种子结果相同，看不到不该看的')@358": {
+   "desc": "自动打 10 局，检查不卡住、可存取、可复现和不泄漏。",
+   "verified": "author",
+   "hash": "94a7e7847544"
+  },
+  "test/expedition-engine.test.mjs#fn:play@360": {
+   "desc": "自动打完一局，可选每步存取一遍。",
+   "verified": "author",
+   "hash": "1a166710aa53"
+  },
+  "test/expedition-kit.mjs#const:PLAIN@9": {
+   "desc": "没有任何队伍加成的四人队伍。",
+   "verified": "author",
+   "hash": "d09dbe4d4eb0"
+  },
+  "test/expedition-kit.mjs#fn:newRun@11": {
+   "desc": "用固定种子新开一局。",
+   "verified": "author",
+   "hash": "6efaecfa50f2"
+  },
+  "test/expedition-kit.mjs#let:uid@15": {
+   "desc": "测试牌的编号，从 1000 起。",
+   "verified": "author",
+   "hash": "6259299e9497"
+  },
+  "test/expedition-kit.mjs#fn:card@16": {
+   "desc": "造一张强度为 1 的牌。",
+   "verified": "author",
+   "hash": "c27f4260ca8d"
+  },
+  "test/expedition-kit.mjs#fn:fight@25": {
+   "desc": "摆一场战斗：指定手牌、敌人和收藏品，抽牌堆垫满杂音。",
+   "verified": "author",
+   "hash": "180c00a4af69"
+  },
+  "test/expedition-kit.mjs#const:STATUS_ID@43": {
+   "desc": "状态中文名到代号的表。",
+   "verified": "author",
+   "hash": "d6f40b81edec"
+  },
+  "test/expedition-kit.mjs#fn:promised@46": {
+   "desc": "从说明文字里读出承诺的效果。",
+   "verified": "author",
+   "hash": "85b8229f94a8"
+  },
+  "test/expedition-kit.mjs#fn:happened@68": {
+   "desc": "把事件整理成和 `promised` 相同的格式。",
+   "verified": "author",
+   "hash": "2cfe78ab9660"
+  },
+  "test/expedition-kit.mjs#fn:add@70": {
+   "desc": "记一条效果，对多名敌人的相同效果并在一起。",
+   "verified": "author",
+   "hash": "f83cc92b3fb5"
   },
   "test/farm-engine.test.mjs#const:dir@13": {
    "desc": "本次测试的临时目录。",
@@ -18251,6 +20926,221 @@
    "verified": "author",
    "hash": "9031be0be56c"
   },
+  "tools/expedition-bot.mjs#fn:threat@16": {
+   "desc": "一名敌人下一步会造成多少伤害。",
+   "verified": "author",
+   "hash": "39b757de5a8e"
+  },
+  "tools/expedition-bot.mjs#fn:rate@21": {
+   "desc": "给战斗局面打分：敌人剩余生命、将受的伤害、状态和持续效果。",
+   "verified": "author",
+   "hash": "eac2c3d45720"
+  },
+  "tools/expedition-bot.mjs#fn:choosePicks@48": {
+   "desc": "要选手牌时挑最没用的几张。",
+   "verified": "author",
+   "hash": "59492d5f1141"
+  },
+  "tools/expedition-bot.mjs#fn:cost@50": {
+   "desc": "在 `choosePicks` 里给手牌排丢弃顺序，在 `eventAction` 里算选项最多掉多少生命。",
+   "verified": "author",
+   "hash": "9535df1f2388"
+  },
+  "tools/expedition-bot.mjs#fn:fightAction@54": {
+   "desc": "把每张能打的牌和目标都试一遍，选得分最高的，没有更好的就结束回合。",
+   "verified": "author",
+   "hash": "e4899fa88aa3"
+  },
+  "tools/expedition-bot.mjs#fn:moveAction@77": {
+   "desc": "按生命和补给选下一个节点。",
+   "verified": "author",
+   "hash": "e58d383b819f"
+  },
+  "tools/expedition-bot.mjs#fn:score@88": {
+   "desc": "节点的偏好分，带一点随机。",
+   "verified": "author",
+   "hash": "056581ff9dc6"
+  },
+  "tools/expedition-bot.mjs#fn:rare@92": {
+   "desc": "是否稀有牌或专属牌。",
+   "verified": "author",
+   "hash": "57a0184b5116"
+  },
+  "tools/expedition-bot.mjs#fn:defends@93": {
+   "desc": "牌是否给护盾。",
+   "verified": "author",
+   "hash": "dc34ede4850f"
+  },
+  "tools/expedition-bot.mjs#fn:cardWorth@96": {
+   "desc": "牌值不值得拿：稀有、精修、防守比例和牌组大小。",
+   "verified": "author",
+   "hash": "129743322cff"
+  },
+  "tools/expedition-bot.mjs#fn:rewardAction@101": {
+   "desc": "处理战斗奖励：随机拿首领收藏品，选最值得的牌。",
+   "verified": "author",
+   "hash": "505104578254"
+  },
+  "tools/expedition-bot.mjs#fn:shopAction@107": {
+   "desc": "先买收藏品，再买稀有牌，最后删杂音。",
+   "verified": "author",
+   "hash": "3d941ef3919c"
+  },
+  "tools/expedition-bot.mjs#fn:bestToRefine@118": {
+   "desc": "挑最值得精修的牌。",
+   "verified": "author",
+   "hash": "e0baa1e3f492"
+  },
+  "tools/expedition-bot.mjs#fn:eventAction@123": {
+   "desc": "在能选且不太伤的选项里随机选。",
+   "verified": "author",
+   "hash": "4844140898ce"
+  },
+  "tools/expedition-bot.mjs#fn:cost@126": {
+   "desc": "在 `choosePicks` 里给手牌排丢弃顺序，在 `eventAction` 里算选项最多掉多少生命。",
+   "verified": "author",
+   "hash": "e1b8e3277a8a"
+  },
+  "tools/expedition-bot.mjs#fn:wanted@132": {
+   "desc": "复制时要稀有牌，其余情况要处理掉杂音。",
+   "verified": "author",
+   "hash": "39f8e091a624!"
+  },
+  "tools/expedition-bot.mjs#fn:nextAction@137": {
+   "desc": "按当前画面决定下一步动作。",
+   "verified": "author",
+   "hash": "58f94781225b"
+  },
+  "tools/expedition-sim.mjs#const:visible@19": {
+   "desc": "可参加模拟的卡：精一和精二。",
+   "verified": "author",
+   "hash": "ed76e235f4f5"
+  },
+  "tools/expedition-sim.mjs#const:TIERS@20": {
+   "desc": "三种队伍的选人条件和队外干员数量。",
+   "verified": "author",
+   "hash": "6c8c44497739"
+  },
+  "tools/expedition-sim.mjs#fn:TIERS.low.squad@21": {
+   "desc": "低档队伍：3 星精一。",
+   "verified": "author",
+   "hash": "0b516ebfdb61!"
+  },
+  "tools/expedition-sim.mjs#fn:TIERS.low.guests@21": {
+   "desc": "低档的队外干员：4 星以下精一。",
+   "verified": "author",
+   "hash": "0b516ebfdb61!"
+  },
+  "tools/expedition-sim.mjs#fn:TIERS.mid.squad@22": {
+   "desc": "中档队伍：4 星和 5 星。",
+   "verified": "author",
+   "hash": "e077398681bd!"
+  },
+  "tools/expedition-sim.mjs#fn:TIERS.mid.guests@22": {
+   "desc": "中档的队外干员：5 星以下。",
+   "verified": "author",
+   "hash": "e077398681bd!"
+  },
+  "tools/expedition-sim.mjs#fn:TIERS.high.squad@23": {
+   "desc": "高档队伍：6 星精二。",
+   "verified": "author",
+   "hash": "ab8643587587!"
+  },
+  "tools/expedition-sim.mjs#fn:TIERS.high.guests@23": {
+   "desc": "高档的队外干员：不限。",
+   "verified": "author",
+   "hash": "ab8643587587!"
+  },
+  "tools/expedition-sim.mjs#const:NAMES@25": {
+   "desc": "三种队伍在输出里的名字。",
+   "verified": "author",
+   "hash": "64a890e1a369"
+  },
+  "tools/expedition-sim.mjs#const:STEP_LIMIT@28": {
+   "desc": "一局最多多少步，超过视为死循环。",
+   "verified": "author",
+   "hash": "45c2fb901d6e"
+  },
+  "tools/expedition-sim.mjs#fn:sampler@30": {
+   "desc": "模拟用的可复现随机源，与局内种子分开。",
+   "verified": "author",
+   "hash": "e539be0f281a"
+  },
+  "tools/expedition-sim.mjs#cb:(returned fn)@32": {
+   "desc": "推进随机源，返回 0 到 1 的数。",
+   "verified": "author",
+   "hash": "1d78cbcc3962"
+  },
+  "tools/expedition-sim.mjs#fn:pickSquad@39": {
+   "desc": "随机组一队和队外干员，可指定必带的一位。",
+   "verified": "author",
+   "hash": "0bea7fd8377a"
+  },
+  "tools/expedition-sim.mjs#fn:take@41": {
+   "desc": "从列表里随机取若干位不同的干员。",
+   "verified": "author",
+   "hash": "42beefec2f67"
+  },
+  "tools/expedition-sim.mjs#fn:playRun@57": {
+   "desc": "让电脑玩家打完一局，返回结果和进第二层时的牌与收藏品。",
+   "verified": "author",
+   "hash": "e4b60d4fb6f6"
+  },
+  "tools/expedition-sim.mjs#fn:percent@71": {
+   "desc": "格式化百分比。",
+   "verified": "author",
+   "hash": "66ba202f25bf"
+  },
+  "tools/expedition-sim.mjs#fn:reportTier@73": {
+   "desc": "输出一种队伍在某深度的通关率、倒在哪层、平均分和回合。",
+   "verified": "author",
+   "hash": "601333b36e7c"
+  },
+  "tools/expedition-sim.mjs#fn:mean@76": {
+   "desc": "某个字段的平均值。",
+   "verified": "author",
+   "hash": "b99a642e674b"
+  },
+  "tools/expedition-sim.mjs#fn:reportItems@81": {
+   "desc": "输出每件收藏品和每张牌相对平均通关率的差。",
+   "verified": "author",
+   "hash": "d1c72ba84866"
+  },
+  "tools/expedition-sim.mjs#fn:reportSignatures@107": {
+   "desc": "输出带各张专属牌时的通关率。",
+   "verified": "author",
+   "hash": "3de613d4465f"
+  },
+  "tools/expedition-sim.mjs#cb:SIGNATURE_CARDS.map(fn) callback@108": {
+   "desc": "算一张专属牌的通关率。",
+   "verified": "author",
+   "hash": "0540727859ab"
+  },
+  "tools/expedition-sim.mjs#fn:runAll@117": {
+   "desc": "把任务分给几个子进程跑。",
+   "verified": "author",
+   "hash": "55f639dce007"
+  },
+  "tools/expedition-sim.mjs#cb:parts.map(fn) callback@120": {
+   "desc": "启动一个子进程跑一份任务，出错就拒绝。",
+   "verified": "author",
+   "hash": "3c88c3237bf0"
+  },
+  "tools/expedition-sim.mjs#fn:main@129": {
+   "desc": "解析参数、分配任务并输出报告。",
+   "verified": "author",
+   "hash": "910cef37cff9"
+  },
+  "tools/expedition-sim.mjs#stmt:if (process.argv[2] === '--child')@146": {
+   "desc": "子进程模式只跑分到的局；直接运行时进入 `main`。",
+   "verified": "author",
+   "hash": "3c85c1d31d77"
+  },
+  "tools/expedition-sim.mjs#cb:process.once('message') callback@147": {
+   "desc": "收到任务后逐局跑完，把结果发回再退出。",
+   "verified": "author",
+   "hash": "b8f6ab37b0dd"
+  },
   "tools/make-thumbs.html#script:script (inline) [type=module]@11": {
    "desc": "由 `make-thumbs.mjs` 打开的页面：等卡面用的字体到齐，用网页里的 `pass-still.js` 正对着把一张卡画成小图，挂到 `window.shoot`，再把标题改成 `ready`。",
    "verified": "author",
@@ -18808,6 +21698,166 @@
    "verified": "ok",
    "hash": "aa13c890e8a4"
   },
+  "app/expedition/content/balance.js": {
+   "summary": "远征的数值表：手牌和费用、干员强度倍率与生命、三层敌人倍率、束缚上限、休整回复、补给与价格、拿牌概率、计分和缘元。调平衡主要改这里。",
+   "verified": "author",
+   "hash": "9eb607f2e71a"
+  },
+  "app/expedition/content/cards-back.js": {
+   "summary": "术师、医疗、辅助、特种的牌，外加敌人和际遇塞进来的杂音。",
+   "verified": "author",
+   "hash": "27ffa4ba4bc6"
+  },
+  "app/expedition/content/cards-front.js": {
+   "summary": "先锋、近卫、重装、狙击的牌，并在开头说明牌数据的写法。",
+   "verified": "author",
+   "hash": "c7ac9f3accd5"
+  },
+  "app/expedition/content/cards-signature.js": {
+   "summary": "24 位 6 星干员的专属牌。",
+   "verified": "author",
+   "hash": "68d421c4ec13"
+  },
+  "app/expedition/content/cards.js": {
+   "summary": "汇总全部牌，决定每位干员固定带哪三张、途中能掉哪些牌。",
+   "verified": "author",
+   "hash": "9a09e004c02a"
+  },
+  "app/expedition/content/depths.js": {
+   "summary": "深度 1–8 的限制，逐级叠加。",
+   "verified": "author",
+   "hash": "116cfc46aba5"
+  },
+  "app/expedition/content/enemies-normal.js": {
+   "summary": "三层共 16 种一般残响的动作与行动顺序，以及每层的遭遇组合。",
+   "verified": "author",
+   "hash": "5a4831e0b21e"
+  },
+  "app/expedition/content/enemies-strong.js": {
+   "summary": "6 种强敌和 3 位首领，带阶段变化和独特机制。",
+   "verified": "author",
+   "hash": "bee22de8545f"
+  },
+  "app/expedition/content/enemies.js": {
+   "summary": "把一般残响、强敌和首领整理成同一种结构并按代号索引。",
+   "verified": "author",
+   "hash": "6a9b15f7d98c"
+  },
+  "app/expedition/content/events.js": {
+   "summary": "14 个际遇的情境、选项、得失和选后的一句话。",
+   "verified": "author",
+   "hash": "d0c6d9f18ffe"
+  },
+  "app/expedition/content/keywords.js": {
+   "summary": "状态、职业、阵营、节点和牌种类的代号与中文名。",
+   "verified": "author",
+   "hash": "16ce41734966"
+  },
+  "app/expedition/content/relics.js": {
+   "summary": "收藏品数据：普通 32 件，首领三选一的 7 件。",
+   "verified": "author",
+   "hash": "cd171484f506"
+  },
+  "app/expedition/content/squads.js": {
+   "summary": "同职业、同阵营的队伍加成表，以及补位用的借用干员名单。",
+   "verified": "author",
+   "hash": "6f545aa6e9f0"
+  },
+  "app/expedition/engine/battle.js": {
+   "summary": "一场战斗的流程：开战、玩家回合、出牌、敌人行动、换阶段和胜负判定。",
+   "verified": "author",
+   "hash": "d19be9ba559c"
+  },
+  "app/expedition/engine/effects.js": {
+   "summary": "效果结算：牌、敌人动作、收藏品共用的 `{ op, ... }` 在这里逐条执行并记录事件。",
+   "verified": "author",
+   "hash": "5b5519b68c4c"
+  },
+  "app/expedition/engine/event.js": {
+   "summary": "际遇的规则：选项能不能选、执行选中的一项。",
+   "verified": "author",
+   "hash": "490d33853deb"
+  },
+  "app/expedition/engine/intent.js": {
+   "summary": "敌人下一步的意图，数字和真正行动用同一套公式。",
+   "verified": "author",
+   "hash": "c0847d4cfdb2"
+  },
+  "app/expedition/engine/loot.js": {
+   "summary": "途中的收获：随机牌、收藏品、行商进货和价格。",
+   "verified": "author",
+   "hash": "0ea0bf9485db"
+  },
+  "app/expedition/engine/map.js": {
+   "summary": "生成一层的分叉路线并给节点定类型。",
+   "verified": "author",
+   "hash": "d5d49f16294a"
+  },
+  "app/expedition/engine/preview.js": {
+   "summary": "出牌前的预计伤害：复制战斗真打一遍，只取结果。",
+   "verified": "author",
+   "hash": "eb20b535ee85"
+  },
+  "app/expedition/engine/rng.js": {
+   "summary": "种子存在局里的随机数工具，同样的局面和动作结果一定相同。",
+   "verified": "author",
+   "hash": "6ae3b9c494d4"
+  },
+  "app/expedition/engine/run-effects.js": {
+   "summary": "战斗之外的效果（际遇选项、收藏品拿到时）及其得失说明。",
+   "verified": "author",
+   "hash": "dfdbecba18d9"
+  },
+  "app/expedition/engine/run.js": {
+   "summary": "整局流程：开局、走节点、战斗奖励、行商、休整、际遇和结束；引擎对外的入口。",
+   "verified": "author",
+   "hash": "499cf7b2ae65"
+  },
+  "app/expedition/engine/score.js": {
+   "summary": "一局结束时按进度和深度计分，并把分数换算成缘元。",
+   "verified": "author",
+   "hash": "ab8d6b9714d1"
+  },
+  "app/expedition/engine/squad.js": {
+   "summary": "组队：队员数据、队伍加成、生命、补给和初始牌组。",
+   "verified": "author",
+   "hash": "49227e89df7b"
+  },
+  "app/expedition/engine/text.js": {
+   "summary": "由效果数据生成说明文字，保证写的和实际一致。",
+   "verified": "author",
+   "hash": "a12bb407d217"
+  },
+  "app/expedition/engine/triggers.js": {
+   "summary": "触发机制：收藏品、队伍加成、持续牌和敌人机制都挂在同一批时机上。",
+   "verified": "author",
+   "hash": "f7f67c5af37f"
+  },
+  "app/expedition/engine/values.js": {
+   "summary": "数值公式：精修、强度、修正、条件和伤害，结算、预计和说明共用。",
+   "verified": "author",
+   "hash": "841d0facc49e"
+  },
+  "app/expedition/engine/view.js": {
+   "summary": "发给前端的公开局面；不含随机种子、抽牌顺序和没翻开的内容。",
+   "verified": "author",
+   "hash": "e6c6597c3b71"
+  },
+  "app/expedition/guide.js": {
+   "summary": "不随局面变化的内容：图鉴、可带的干员、队伍核对和组队预览。",
+   "verified": "author",
+   "hash": "3de11803ee0e"
+  },
+  "app/expedition/index.js": {
+   "summary": "注册 7 条 `POST /api/expedition/*` 路由，并提供入口上那句话的 `expeditionSummary`。",
+   "verified": "author",
+   "hash": "4ed33fcc6062"
+  },
+  "app/expedition/store.js": {
+   "summary": "远征的存取：开局、执行动作、去重、结算发奖、进度和周榜。",
+   "verified": "author",
+   "hash": "2bcd6f4ba484"
+  },
   "app/farm-engine/engine-farm.js": {
    "summary": "农场与加工台规则：播种、照料、施肥、收获、加工队列、清空、扩建和升级。由 `app/farm.js` 在服务端执行，网页端 `pass/farm/js/` 有一份由 `tools/sync-farm.mjs` 同步的相同文件。",
    "verified": "author",
@@ -18878,6 +21928,11 @@
    "verified": "fixed",
    "hash": "7d9428ee2dde"
   },
+  "app/play/rewards.js": {
+   "summary": "新玩法共用的发奖记账：每个玩法每个周期限次，按玩家和设备各记一份。",
+   "verified": "author",
+   "hash": "d6a22c4966e6"
+  },
   "app/profile.js": {
    "summary": "玩家资料：昵称和头像。昵称、头像编号存在存档的 `profile` 字段，图片存在 `avatars` 表。导出 `saveProfile`、`sendAvatar`、`clearProfile`，以及全站统一的显示名 `ownerLabel`、`profileOf` 和取资料的 SQL 片段 `profileColumns`，被 `server.js`、`showcase.js`、`market.js`、`farm.js`、`admin.js` 使用。",
    "verified": "author",
@@ -18894,9 +21949,9 @@
    "hash": "62a518531df4"
   },
   "app/server.js": {
-   "summary": "后端进程入口（`npm start`、systemd 的 `ark-game.service` 都执行 `node app/server.js`）：创建 Fastify 实例，装上自定义 JSON 解析器和统一响应头，声明全部 HTTP 路由（`GET /healthz`、`GET /api/catalog`、`GET /api/app_release`、`GET /api/app_download`、`GET /api/public_showcase/:player`、`GET /api/avatar/:token` 以及一组 `POST /api/*`），再注册 404/错误处理、`SIGINT`/`SIGTERM` 优雅退出，并用顶层 `await` 探测数据库后开始监听。路由处理器本身很薄：鉴权与账号委托 `auth.js`，抽卡委托 `draw.js`，回收重复卡委托 `recycle.js`，展示委托 `showcase.js`，模拟股市委托 `market.js`，农庄委托 `farm.js`，签到与低保委托 `welfare.js`，昵称与头像委托 `profile.js`，安装包委托 `release.js`，卡池目录委托 `catalog.js`，尚未实现的功能由 `stubs.js` 返回空数据或落到兜底的 501。线上由 nginx 把 `/_v024/minigames/pass/api/` 反向代理到本进程的 `/api/`，前端 `public/_v024/minigames/pass/app.js` 的 `api()` 是主要调用方。",
+   "summary": "后端进程入口（`npm start`、systemd 的 `ark-game.service` 都执行 `node app/server.js`）：创建 Fastify 实例，装上自定义 JSON 解析器和统一响应头，声明全部 HTTP 路由（`GET /healthz`、`GET /api/catalog`、`GET /api/app_release`、`GET /api/app_download`、`GET /api/public_showcase/:player`、`GET /api/avatar/:token` 以及一组 `POST /api/*`），再注册 404/错误处理、`SIGINT`/`SIGTERM` 优雅退出，并用顶层 `await` 探测数据库后开始监听。路由处理器本身很薄：鉴权与账号委托 `auth.js`，抽卡委托 `draw.js`，回收重复卡委托 `recycle.js`，展示委托 `showcase.js`，模拟股市委托 `market.js`，农庄委托 `farm.js`，残响远征由 `expedition/index.js` 的 `registerExpedition` 注册，签到与低保委托 `welfare.js`，昵称与头像委托 `profile.js`，安装包委托 `release.js`，卡池目录委托 `catalog.js`，尚未实现的功能由 `stubs.js` 返回空数据或落到兜底的 501。线上由 nginx 把 `/_v024/minigames/pass/api/` 反向代理到本进程的 `/api/`，前端 `public/_v024/minigames/pass/app.js` 的 `api()` 是主要调用方。",
    "verified": "author",
-   "hash": "fb130e08aeea"
+   "hash": "00bebc6f5261"
   },
   "app/showcase.js": {
    "summary": "「展示通行证」功能：从玩家存档里选出要展示的一张实例（手动指定的 `state.showcase.instance_id`，否则自动取磨损最低的一张）并拼出对外展示数据。导出 `showcasePayload`、`setShowcase`（`POST /api/showcase`，事务内改写存档）和 `getPublicShowcase`（`GET /api/public_showcase/:player`，免登录只读），由 `server.js` 挂到路由上；显示名和头像来自 `profile.js`。",
@@ -19715,9 +22770,9 @@
    "hash": "a9b3e5c7d5f7"
   },
   "sql/sqlite-schema.sql": {
-   "summary": "线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 24 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatars`、`recovery_codes`、`idempotency`、`pass_serials`（旧的顺序号）、`pass_stamps`（已发出的钢印号）、`pass_counters`、`schema_migrations`，农庄的 `friends`、`friend_requests` 和只在升级时读一次的旧表 `follows`，以及模拟股市的 9 张 `market_*` 表）、12 个索引和初始行。`app/db.js` 在模块加载时（`app/server.js` 启动以及每次运行 `app/admin.js`）用 `db.exec` 把整个文件执行一遍，库文件路径取 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`），同时开启 WAL 和 `foreign_keys = ON`，所以文件里的外键级联是真正生效的。所有语句都是 `IF NOT EXISTS` / `INSERT OR IGNORE`，可重复执行，旧钢印号和旧农庄关注关系的迁移靠 `schema_migrations` 里的标记只搬一次；也正因如此，修改已有表的列定义不会作用到现存数据库，项目里没有通用的迁移机制。",
+   "summary": "线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 27 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatars`、`recovery_codes`、`idempotency`、`pass_serials`（旧的顺序号）、`pass_stamps`（已发出的钢印号）、`pass_counters`、`schema_migrations`，农庄的 `friends`、`friend_requests` 和只在升级时读一次的旧表 `follows`，模拟股市的 9 张 `market_*` 表，新玩法共用的发奖次数 `play_rewards`，以及残响远征的 `expedition_progress` 和 `expedition_runs`）、14 个索引和初始行。`app/db.js` 在模块加载时（`app/server.js` 启动以及每次运行 `app/admin.js`）用 `db.exec` 把整个文件执行一遍，库文件路径取 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`），同时开启 WAL 和 `foreign_keys = ON`，所以文件里的外键级联是真正生效的。所有语句都是 `IF NOT EXISTS` / `INSERT OR IGNORE`，可重复执行，旧钢印号和旧农庄关注关系的迁移靠 `schema_migrations` 里的标记只搬一次；也正因如此，修改已有表的列定义不会作用到现存数据库，项目里没有通用的迁移机制。",
    "verified": "author",
-   "hash": "5ee3a4b792e8"
+   "hash": "d99c4e8e7ad0"
   },
   "test/account.test.mjs": {
    "summary": "账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、卡池的分档与概率、大隐藏怎么来、款式概率、磨损分布、特殊款式不自动售卖，以及钢印号的分布、不重复、特殊号、旧号迁移和手动发卡；`npm test` 运行。",
@@ -19733,6 +22788,26 @@
    "summary": "本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面、图片、接口转发、登录状态和越界路径；`npm test` 运行。",
    "verified": "author",
    "hash": "3f636d718a4f"
+  },
+  "test/expedition-api.test.mjs": {
+   "summary": "远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、周榜和路由，用临时数据库。",
+   "verified": "author",
+   "hash": "24e102227e54"
+  },
+  "test/expedition-content.test.mjs": {
+   "summary": "远征内容的测试：每张牌、每件收藏品和加成真打一遍，与说明逐项比对，并检查内容数量。",
+   "verified": "author",
+   "hash": "b376f38bfb61"
+  },
+  "test/expedition-engine.test.mjs": {
+   "summary": "远征规则的测试：结算顺序、状态、意图、阶段、路线、整局流程、计分和信息不泄漏。",
+   "verified": "author",
+   "hash": "b587a0204e82"
+  },
+  "test/expedition-kit.mjs": {
+   "summary": "远征测试共用：摆指定的战斗局面，把说明和事件整理成可比对的样子。",
+   "verified": "author",
+   "hash": "0766a2caa910"
   },
   "test/farm-engine.test.mjs": {
    "summary": "农庄规则引擎的测试：不经过接口，直接用 `app/farm.js` 载入的引擎检查各项规则，并确认网页端的文件已同步。`npm test` 运行。",
@@ -19793,6 +22868,16 @@
    "summary": "代码行数规范的检查器：单文件不超过 400 行，并拦截靠删空行、并行、超长行凑行数的做法；旧文件按 `tools/code-style-baseline.json` 只减不增。由 `test/code-style.test.mjs` 调用，也可直接运行。",
    "verified": "author",
    "hash": "06f61a556d45"
+  },
+  "tools/expedition-bot.mjs": {
+   "summary": "模拟和测试用的电脑玩家，正式服务端不引用。",
+   "verified": "author",
+   "hash": "df12a3260506"
+  },
+  "tools/expedition-sim.mjs": {
+   "summary": "平衡模拟脚本：低中高三种队伍各跑几百局，统计通关率、每样东西的贡献和专属牌强弱。",
+   "verified": "author",
+   "hash": "cc17c853fa54"
   },
   "tools/make-thumbs.html": {
    "summary": "画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-still.js`，字体声明取自 `theme.css`。",
@@ -22537,6 +25622,11 @@
    "summary": "农庄里改自微软 Fluent Emoji 的图片的 MIT 许可全文。",
    "verified": "author",
    "hash": "888325a547b1"
+  },
+  "app/expedition/content/encounters.js": {
+   "summary": "转出每层的遭遇组合、强敌和首领，供 `run.js` 使用。",
+   "verified": "author",
+   "hash": "6599dafa849a"
   }
  }
 }

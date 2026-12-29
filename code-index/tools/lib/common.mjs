@@ -124,3 +124,6 @@ export function writeJson(file, value) {
 export function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 }
+
+/** 文件里用 export { a, b } 写出的导出名。 */
+export const listedExports = (index, file) => index.xref.exports.filter((item) => item.file === file).map((item) => item.name);
