@@ -1,9 +1,9 @@
 // 弹层里反复用到的几样：放大看一张牌、看牌组、看收藏品、从牌组里挑一张。
-import { esc, openSheet } from '../../play/shell.js?v=20261229-85';
-import { cardHtml, refinedOf } from './card.js?v=20261229-85';
-import { icon } from './icons.js?v=20261229-85';
-import { relicIcon } from './relic-icons.js?v=20261229-85';
-import { getGuide } from './store.js?v=20261229-85';
+import { esc, openSheet } from '../../play/shell.js?v=20261230-86';
+import { cardHtml, refinedOf } from './card.js?v=20261230-86';
+import { icon } from './icons.js?v=20261230-86';
+import { relicIcon } from './relic-icons.js?v=20261230-86';
+import { getGuide } from './store.js?v=20261230-86';
 
 /** 牌上提到的状态，各配一句说明。 */
 async function keywordRows(text) {

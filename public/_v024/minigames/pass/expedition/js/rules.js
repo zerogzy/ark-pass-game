@@ -1,6 +1,6 @@
 // 规则：几幅小图加短句。
-import { openSheet } from '../../play/shell.js?v=20261229-85';
-import { icon } from './icons.js?v=20261229-85';
+import { openSheet } from '../../play/shell.js?v=20261230-86';
+import { icon } from './icons.js?v=20261230-86';
 
 const STEPS = [
   ['route', '走完三层', '每层选一条路，尽头是首领。'],

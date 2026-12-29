@@ -2,6 +2,7 @@
  * 新玩法共用的接口：首页「玩法」区的一行状态。两个玩法自己的接口在各自的目录里注册。
  */
 import { requireSession } from '../auth.js';
+import { duelSummary } from '../duel/index.js';
 import { expeditionSummary } from '../expedition/index.js';
 import { checkRate } from '../limits.js';
 
@@ -12,11 +13,10 @@ const DEFAULTS = {
 };
 
 /**
- * 每个玩法的摘要函数，收 session，返回 { line, hot }。对弈做好后在这里接上：
- * duel 用 app/duel/index.js 的 duelSummary。
+ * 每个玩法的摘要函数，收 session，返回 { line, hot }。
  */
 const SOURCES = {
-  duel: async () => DEFAULTS.duel,
+  duel: duelSummary,
   expedition: expeditionSummary,
 };
 

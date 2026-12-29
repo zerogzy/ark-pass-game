@@ -24,7 +24,7 @@
 | [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 1062 | 283,891,927 | jpg×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/card-hd`](#g-6e2bb24659) | 1062 | 513,769,296 | webp×1062 | 0 | 1062 |
 | [`public/_v024/minigames/pass/media/cards`](#g-ed7c37d9c0) | 407 | 15,797,832 | jpg×407 | 407 | 0 |
-| [`public/_v024/minigames/pass/media/play`](#g-c4f7722a4b) | 3 | 509,172 | webp×3 | 3 | 0 |
+| [`public/_v024/minigames/pass/media/play`](#g-c4f7722a4b) | 3 | 509,172 | webp×3 | 2 | 1 |
 | [`public/_v024/minigames/pass/media/showcase`](#g-a7128e5d40) | 36 | 7,074,380 | webp×36 | 0 | 36 |
 | [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 61,779,886 | webp×1062 | 1062 | 0 |
 
@@ -90,7 +90,7 @@
 - 尺寸分布：512x512×2、240x240×1、64x64×1、180x180×1
 - 命名形态（数字记作 #）：`face.webp`×1、`favicon.png`×1、`icon-#.png`×2、`icon-mask-#.png`×1
 - 首尾文件名：`face.webp` `favicon.png` `icon-180.png` … `icon-512.png` `icon-mask-512.png`
-- 引用来源：`public/_v024/minigames/pass/duel/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/expedition/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/farm/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/play/demo.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/showcase.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/expedition/css/library.css :: css:url()`（1 张）；`public/_v024/minigames/pass/ui.css :: css:url()`（1 张）；`design/icon/make-icon.mjs :: js:string`（5 张）；`public/_v024/minigames/pass/play-frame.js :: js:html[src]`（1 张）；`public/_v024/minigames/pass/duel/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/expedition/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/farm/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/index.html :: html:link[href]`（2 张）；`public/_v024/minigames/pass/play/demo.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/showcase.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/manifest.webmanifest :: $.icons[].src`（3 张）；`tools/shader-bench.mjs :: 模板 ${name}-${view}-${side}.png (L78)`（1 张）
+- 引用来源：`public/_v024/minigames/pass/duel/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/expedition/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/farm/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/showcase.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/expedition/css/library.css :: css:url()`（1 张）；`public/_v024/minigames/pass/ui.css :: css:url()`（1 张）；`design/icon/make-icon.mjs :: js:string`（5 张）；`public/_v024/minigames/pass/play-frame.js :: js:html[src]`（1 张）；`public/_v024/minigames/pass/duel/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/expedition/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/farm/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/index.html :: html:link[href]`（2 张）；`public/_v024/minigames/pass/showcase.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/manifest.webmanifest :: $.icons[].src`（3 张）；`tools/shader-bench.mjs :: 模板 ${name}-${view}-${side}.png (L78)`（1 张）
 
 ## `public/_v024/minigames/pass/farm/assets/art/creatures` <a id="g-7b46522147"></a>
 
@@ -223,13 +223,14 @@
 
 ## `public/_v024/minigames/pass/media/play` <a id="g-c4f7722a4b"></a>
 
-> 两个新玩法的人物图，透明底、高 960：和玩法同名的两张用在首页入口和外壳样例页，`modes.webp` 是年和斯卡蒂同框，用在首页轮播。由 `design/play/make-posters.py` 生成。
+> 两个新玩法的人物图，透明底、高 960：和玩法同名的两张用在首页入口，`modes.webp` 是年和斯卡蒂同框，用在首页轮播。由 `design/play/make-posters.py` 生成。
 
 - 数量 3 · 总字节 509,172 · 格式 webp×3
 - 尺寸分布：800x960×1、880x960×1、1088x960×1
 - 命名形态（数字记作 #）：`duel.webp`×1、`expedition.webp`×1、`modes.webp`×1
 - 首尾文件名：`duel.webp` `expedition.webp` `modes.webp` … `expedition.webp` `modes.webp`
-- 引用来源：`public/_v024/minigames/pass/play/demo.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/expedition/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/guide-content.js :: js:string`（1 张）
+- 引用来源：`public/_v024/minigames/pass/expedition/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/guide-content.js :: js:string`（1 张）
+- 未被引用的文件（1）：`duel.webp`
 
 ## `public/_v024/minigames/pass/media/showcase` <a id="g-a7128e5d40"></a>
 

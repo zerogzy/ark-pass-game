@@ -4,15 +4,15 @@
 
 [← 返回索引首页](README.md)
 
-## `public/_v024/minigames/pass`（800 个 class）
+## `public/_v024/minigames/pass`（907 个 class）
 
-- 只在 CSS 中出现、HTML/JS 里没找到同名词的（57）：`dex-source-list` `ex-shop` `farm-frame` `farm-open` `is-battle` `is-bind` `is-blue` `is-buff` `is-burn` `is-curse` `is-debuff` `is-duel` `is-elite` `is-event` `is-expedition` `is-full` `is-gold` `is-heal` `is-hit` `is-issue` `is-noise` `is-pink` `is-power` `is-regen` `is-rest` `is-shade` `is-shop` `is-skill` `is-strength` `is-thorns` `is-twin` `is-vulnerable` `is-weak` `is-word` `kind-activity` `kind-announce` `kind-update` `mk-bg-down` `mk-kind-earnings` `mk-kind-liq` `mk-kind-macro` `mk-kind-review` `mk-kind-rumor` `mk-kind-split` `mk-side-long` `mk-side-short` `play-frame` `play-open` `r-common` `r-epic` `r-legendary` `r-rare` `s-1` `s-2` `s-4` `s-5` `s-6`
+- 只在 CSS 中出现、HTML/JS 里没找到同名词的（61）：`dex-source-list` `ex-shop` `farm-frame` `farm-open` `is-bad` `is-battle` `is-bind` `is-blue` `is-buff` `is-burn` `is-curse` `is-debuff` `is-duel` `is-elite` `is-event` `is-expedition` `is-full` `is-gold` `is-good` `is-heal` `is-hit` `is-issue` `is-noise` `is-pink` `is-power` `is-regen` `is-rest` `is-shade` `is-shop` `is-skill` `is-strength` `is-thorns` `is-twin` `is-vulnerable` `is-weak` `is-word` `kind-activity` `kind-announce` `kind-update` `mk-bg-down` `mk-kind-earnings` `mk-kind-liq` `mk-kind-macro` `mk-kind-review` `mk-kind-rumor` `mk-kind-split` `mk-side-long` `mk-side-short` `pl-dot` `pl-stack` `play-frame` `play-open` `r-common` `r-epic` `r-legendary` `r-rare` `s-1` `s-2` `s-4` `s-5` `s-6`
 - 在 HTML/JS 中出现但没有任何 CSS 规则的（1）：`me-id`
 
 | class | CSS 规则 | HTML | JS |
 |---|---|---|---|
 | `account-status` | style.css:341 ui.css:252 ui.css:374 ui.css:375 ui.css:376 | index.html:402 |  |
-| `active` | home-play.css:91 intro.css:149 intro.css:150 market.css:107 market.css:427 style.css:375 …+7 |  | app.js:503 app.js:505 app.js:507 app.js:624 app.js:849 app.js:1049 …+7 |
+| `active` | home-play.css:91 intro.css:149 intro.css:150 market.css:107 market.css:427 style.css:375 …+7 |  | app.js:503 app.js:505 app.js:507 app.js:624 app.js:849 app.js:1049 …+9 |
 | `almanac` | ui.css:175 | index.html:148 |  |
 | `almanac-date` | ui.css:9 ui.css:176 ui.css:177 ui.css:178 | index.html:149 |  |
 | `almanac-lines` | ui.css:179 ui.css:180 ui.css:181 ui.css:182 ui.css:183 | index.html:150 |  |
@@ -23,16 +23,16 @@
 | `auth-form` | style.css:36 style.css:37 style.css:38 style.css:47 style.css:48 |  | app.js:1161 app.js:1553 intro.js:36 market.js:707 |
 | `auth-tab` | intro.css:148 intro.css:149 intro.css:150 |  | intro.js:36 |
 | `auth-tabs` | intro.css:147 intro.css:210 |  | intro.js:36 |
-| `avatar` | library.css:26 library.css:28 parts.css:177 parts.css:178 market.css:346 market.css:347 …+6 |  | avatar.js:11 avatar.js:16 ui-friends.js:15 ui-friends.js:16 ui-friends.js:28 ui-friends.js:83 …+1 |
+| `avatar` | library.css:26 library.css:28 parts.css:177 parts.css:178 market.css:346 market.css:347 …+6 |  | avatar.js:11 avatar.js:16 arena.js:43 rank.js:9 table-view.js:31 ui-friends.js:15 …+4 |
 | `avatar-emblem` | library.css:27 ui.css:370 |  | avatar.js:11 |
-| `back` | card-viewer.css:100 |  | card-viewer.js:110 card-viewer.js:166 hud.js:86 |
+| `back` | card-viewer.css:100 |  | card-viewer.js:110 card-viewer.js:166 table-view.js:44 table-view.js:45 hud.js:86 |
 | `balance-pill` | frame.css:76 frame.css:88 frame.css:224 frame.css:225 frame.css:226 style.css:135 …+8 | index.html:99 index.html:107 |  |
 | `balance-popover` | style.css:150 | index.html:111 |  |
 | `balance-popover-label` | style.css:164 | index.html:112 |  |
 | `balance-popover-value` | style.css:171 ui.css:9 | index.html:113 |  |
 | `balance-wrap` | style.css:134 | index.html:106 |  |
 | `bar` | frame.css:153 pages.css:29 pages.css:35 pages.css:60 pages.css:79 parts.css:87 …+8 | index.html:113 | ui-inn.js:49 ui-inn.js:54 ui-inn.js:67 ui-live.js:66 ui-overview.js:91 ui-process.js:25 …+4 |
-| `board` | pages.css:7 pages.css:8 pages.css:10 pages.css:11 pages.css:12 pages.css:13 …+13 |  | ui-overview.js:76 |
+| `board` | pages.css:7 pages.css:8 pages.css:10 pages.css:11 pages.css:12 pages.css:13 …+13 |  | table-view.js:44 ui-overview.js:76 |
 | `board-open` | pages.css:9 pages.css:10 pages.css:11 |  | ui-overview.js:76 |
 | `boards` | pages.css:5 pages.css:109 |  | ui-overview.js:117 |
 | `brand` | frame.css:68 frame.css:70 frame.css:218 | index.html:93 |  |
@@ -42,13 +42,13 @@
 | `brand-mark` | style.css:28 style.css:473 style.css:486 style.css:641 style.css:653 ui.css:5 | index.html:99 |  |
 | `brand-sub` | style.css:126 style.css:474 style.css:640 ui.css:62 | index.html:100 |  |
 | `brand-text` | frame.css:72 frame.css:73 frame.css:74 frame.css:211 frame.css:221 frame.css:222 …+2 | index.html:96 index.html:98 |  |
-| `btn` | draw.css:113 frame.css:85 frame.css:152 frame.css:153 lobby.css:30 lobby.css:73 …+56 | index.html:280 index.html:281 index.html:371 index.html:406 index.html:455 index.html:456 …+10 | app.js:990 app.js:1161 app.js:1286 app.js:1457 app.js:1535 app.js:1553 …+44 |
+| `btn` | draw.css:113 match.css:208 match.css:209 pages.css:23 pages.css:108 frame.css:85 …+60 | index.html:280 index.html:281 index.html:371 index.html:406 index.html:455 index.html:456 | app.js:990 app.js:1161 app.js:1286 app.js:1457 app.js:1535 app.js:1553 …+58 |
 | `card-viewer-open` | style.css:680 |  | card-viewer.js:193 card-viewer.js:225 |
 | `cells` | pages.css:21 pages.css:22 pages.css:23 pages.css:24 pages.css:25 pages.css:117 …+1 |  | ui-overview.js:76 ui-shared.js:132 market.js:390 market.js:401 market.js:413 |
 | `chip` | sheets.css:20 sheets.css:21 |  | ui-modals.js:53 intro-shader.js:11 |
 | `chips` | sheets.css:19 |  | ui-modals.js:56 warehouse.js:55 |
 | `codex-showcase` | style.css:685 | index.html:392 |  |
-| `coin-mark` | draw.css:88 frame.css:226 parts.css:84 parts.css:83 shell.css:237 style.css:489 …+1 | index.html:31 index.html:72 index.html:99 index.html:108 index.html:214 index.html:215 …+3 | result.js:21 ui-shared.js:40 |
+| `coin-mark` | draw.css:88 frame.css:226 parts.css:84 parts.css:83 shell.css:237 style.css:489 …+1 | index.html:53 index.html:72 index.html:99 index.html:108 index.html:214 index.html:215 …+1 | arena.js:109 home.js:7 result.js:12 versus.js:118 result.js:21 ui-shared.js:40 |
 | `collection-back` | style.css:590 style.css:606 style.css:607 style.css:608 style.css:622 ui.css:87 …+1 | index.html:363 index.html:380 |  |
 | `collection-grid` | style.css:326 style.css:480 style.css:684 style.css:848 style.css:851 | index.html:393 |  |
 | `cols` | frame.css:155 frame.css:156 frame.css:157 frame.css:214 frame.css:232 pages.css:6 |  | ui-farm.js:81 ui-friends.js:69 ui-inn.js:95 ui-overview.js:117 ui-process.js:57 ui-ranch.js:79 |
@@ -75,10 +75,9 @@
 | `cv-tools` | card-viewer.css:53 card-viewer.css:54 card-viewer.css:55 card-viewer.css:56 card-viewer.css:57 card-viewer.css:111 …+1 |  | card-viewer.js:166 |
 | `cv-wear` | card-viewer.css:73 card-viewer.css:74 card-viewer.css:75 card-viewer.css:76 card-viewer.css:77 card-viewer.css:128 |  | card-viewer.js:141 |
 | `cv-word` | card-viewer.css:46 card-viewer.css:114 card-viewer.css:119 |  | card-viewer.js:166 |
-| `danger` | shell.css:170 shell.css:171 shell.css:172 style.css:858 style.css:859 | demo.html:54 | views.js:60 views.js:61 market-chart.js:133 sheet.js:108 sheet.js:109 |
+| `danger` | shell.css:170 shell.css:171 shell.css:172 style.css:858 style.css:859 |  | views.js:60 views.js:61 market-chart.js:133 sheet.js:108 sheet.js:109 |
 | `danger-solid` | style.css:860 style.css:861 |  | app.js:1286 |
 | `delete-guest-target` | style.css:862 style.css:870 style.css:871 style.css:872 |  | app.js:1286 |
-| `demo-flow` | demo.html:23 demo.html:24 | demo.html:50 demo.html:60 demo.html:69 demo.html:79 |  |
 | `dex-face` | style.css:828 style.css:829 style.css:830 |  | app.js:960 |
 | `dex-form` | style.css:815 style.css:827 style.css:830 style.css:831 style.css:834 |  | app.js:960 app.js:1694 |
 | `dex-form-meta` | style.css:832 ui.css:354 |  | app.js:960 |
@@ -115,13 +114,101 @@
 | `draw-roster-text` | draw.css:71 draw.css:72 draw.css:73 draw.css:74 draw.css:126 draw.css:127 …+1 | index.html:204 |  |
 | `draw-timer` | draw.css:51 draw.css:52 draw.css:121 draw.css:122 | index.html:199 |  |
 | `draw-view` | draw.css:5 draw.css:16 draw.css:132 draw.css:154 | index.html:192 |  |
+| `du-arena` | match.css:85 |  | table-view.js:44 |
+| `du-art` | piece.css:26 piece.css:27 piece.css:31 piece.css:37 piece.css:85 |  | piece.js:36 |
+| `du-back` | piece.css:92 piece.css:93 piece.css:104 piece.css:105 |  | piece.js:45 |
+| `du-board` | match.css:86 |  | table-motion.js:79 table-view.js:44 |
+| `du-budget` | deck.css:25 deck.css:26 deck.css:27 |  | deck.js:199 |
+| `du-builder` | deck.css:3 deck.css:61 |  | deck.js:199 |
+| `du-cell` | match.css:97 match.css:111 match.css:112 match.css:113 match.css:114 match.css:119 …+3 |  | match.js:43 match.js:48 match.js:62 pointer.js:10 pointer.js:91 table-motion.js:57 …+4 |
+| `du-chapters` | pages.css:41 pages.css:42 pages.css:147 |  | home.js:42 |
+| `du-cost` | deck.css:12 |  | deck.js:58 |
+| `du-count` | match.css:55 match.css:56 match.css:57 match.css:176 |  | table-motion.js:124 table-view.js:44 table-view.js:65 table-view.js:66 |
+| `du-deck-go` | deck.css:28 |  | deck.js:199 |
+| `du-demo` | pages.css:131 pages.css:134 |  | manual.js:50 |
+| `du-edge` | pages.css:134 piece.css:45 piece.css:57 piece.css:58 piece.css:59 piece.css:60 …+2 |  | manual.js:55 piece.js:26 piece.js:53 table-motion.js:138 |
+| `du-empty-guard` | pages.css:109 |  | arena.js:32 |
+| `du-filters` | deck.css:30 deck.css:31 deck.css:78 deck.css:80 |  | deck.js:199 |
+| `du-five` | pages.css:110 piece.css:108 |  | arena.js:35 arena.js:43 versus.js:29 |
+| `du-foe` | match.css:26 match.css:27 match.css:34 match.css:211 |  | table-view.js:44 |
+| `du-foe-copy` | match.css:28 match.css:29 match.css:30 match.css:31 match.css:212 |  | table-view.js:44 |
+| `du-gain` | match.css:199 match.css:200 match.css:201 match.css:202 match.css:203 match.css:205 |  | result.js:12 result.js:14 result.js:18 result.js:19 |
+| `du-gains` | match.css:198 |  | result.js:34 |
+| `du-ghost` | match.css:50 match.css:117 match.css:118 |  | pointer.js:24 |
+| `du-grid` | deck.css:32 deck.css:81 |  | deck.js:199 deck.js:222 |
+| `du-ground` | pages.css:89 pages.css:90 pages.css:91 pages.css:92 |  | piece.js:65 |
+| `du-guard-mark` | deck.css:7 |  | deck.js:95 deck.js:196 |
+| `du-hand` | match.css:39 match.css:40 match.css:41 match.css:170 match.css:171 |  | match.js:57 pointer.js:9 table-motion.js:27 table-motion.js:55 table-view.js:44 table-view.js:92 |
+| `du-hold` | deck.css:64 deck.css:73 deck.css:76 deck.css:77 |  | deck.js:199 |
+| `du-ink` | pages.css:34 pages.css:35 pages.css:145 |  | home.js:15 |
+| `du-job` | piece.css:64 piece.css:74 piece.css:75 piece.css:77 piece.css:88 |  | piece.js:36 |
+| `du-jobs` | pages.css:93 pages.css:94 |  | match.js:214 |
+| `du-keeper` | pages.css:45 pages.css:60 pages.css:61 pages.css:67 pages.css:68 pages.css:74 …+2 |  | home.js:33 |
+| `du-keeper-art` | pages.css:58 pages.css:59 pages.css:68 pages.css:74 |  | home.js:33 |
+| `du-keepers` | pages.css:44 pages.css:148 |  | home.js:42 |
+| `du-leave` | match.css:35 match.css:175 |  | table-view.js:44 |
+| `du-lesson` | pages.css:126 pages.css:127 pages.css:128 pages.css:129 pages.css:130 pages.css:150 …+1 |  | manual.js:109 manual.js:118 |
+| `du-line` | match.css:197 |  | result.js:34 result.js:41 |
+| `du-loan` | deck.css:9 |  | deck.js:65 |
+| `du-mark` | match.css:123 match.css:124 match.css:125 |  | manual.js:46 table-view.js:22 |
+| `du-match` | match.css:3 match.css:48 match.css:156 |  | match.js:278 |
+| `du-meet` | pages.css:80 pages.css:81 pages.css:82 pages.css:83 |  | versus.js:45 |
+| `du-mine` | pages.css:120 pages.css:121 pages.css:149 |  | rank.js:19 |
+| `du-mine-box` | pages.css:115 pages.css:119 |  | rank.js:31 rank.js:47 |
+| `du-mini` | piece.css:109 |  | arena.js:37 arena.js:43 arena.js:46 versus.js:28 |
+| `du-names` | pages.css:36 |  | arena.js:21 home.js:15 home.js:23 |
+| `du-next` | match.css:204 match.css:205 match.css:206 |  | result.js:18 |
+| `du-option` | deck.css:57 deck.css:58 |  | deck.js:177 |
+| `du-options` | deck.css:56 |  | deck.js:181 |
+| `du-piece` | deck.css:35 deck.css:37 deck.css:38 deck.css:39 deck.css:41 deck.css:79 …+18 |  | piece.js:36 piece.js:45 pointer.js:9 table-motion.js:27 table-motion.js:90 table-motion.js:136 …+1 |
+| `du-pill` | deck.css:80 piece.css:117 piece.css:129 piece.css:130 piece.css:131 |  | deck.js:196 deck.js:198 versus.js:26 versus.js:29 |
+| `du-pills` | deck.css:6 pages.css:95 piece.css:116 |  | deck.js:199 versus.js:29 |
+| `du-place` | deck.css:10 deck.css:11 |  | deck.js:73 deck.js:74 |
+| `du-places` | deck.css:8 deck.css:73 deck.css:77 |  | deck.js:86 deck.js:199 |
+| `du-points` | pages.css:37 pages.css:146 |  | arena.js:21 |
+| `du-prompt` | match.css:147 match.css:148 match.css:149 match.css:150 match.css:151 |  | table-view.js:44 table-view.js:74 |
+| `du-quiet` | match.css:202 |  | result.js:19 |
+| `du-rank` | pages.css:115 pages.css:116 |  | rank.js:47 |
+| `du-ranks` | pages.css:122 |  | rank.js:26 rank.js:28 rank.js:39 rank.js:47 |
+| `du-result` | match.css:183 match.css:185 match.css:186 match.css:187 match.css:189 match.css:190 …+5 |  | result.js:31 |
+| `du-result-card` | match.css:184 |  | result.js:34 |
+| `du-result-go` | match.css:207 match.css:208 match.css:209 |  | result.js:34 result.js:57 |
+| `du-resume` | pages.css:8 pages.css:20 pages.css:21 pages.css:22 pages.css:23 pages.css:24 |  | arena.js:15 home.js:10 |
+| `du-ring` | match.css:126 match.css:127 |  | table-motion.js:75 |
+| `du-rival` | pages.css:104 |  | arena.js:43 |
+| `du-rival-go` | pages.css:107 pages.css:108 |  | arena.js:43 |
+| `du-rival-head` | pages.css:101 pages.css:102 |  | arena.js:77 |
+| `du-rival-who` | pages.css:105 pages.css:106 |  | arena.js:43 |
+| `du-rivals` | pages.css:103 pages.css:137 |  | arena.js:53 arena.js:66 arena.js:77 |
+| `du-rule` | pages.css:85 pages.css:86 pages.css:87 pages.css:88 |  | match.js:209 match.js:214 versus.js:21 versus.js:22 |
+| `du-rule-list` | pages.css:84 |  | versus.js:45 |
+| `du-rules` | match.css:32 match.css:33 |  | table-view.js:44 table-view.js:48 |
+| `du-score` | match.css:54 match.css:172 |  | table-view.js:44 |
+| `du-score-no` | pages.css:117 |  | rank.js:13 rank.js:19 |
+| `du-setup` | deck.css:5 deck.css:6 |  | deck.js:199 |
+| `du-shout` | match.css:131 match.css:132 match.css:133 match.css:143 |  | table-motion.js:38 table-view.js:44 |
+| `du-side` | deck.css:4 deck.css:63 |  | deck.js:199 |
+| `du-slot` | match.css:42 match.css:43 match.css:45 match.css:46 match.css:47 match.css:171 |  | match.js:57 pointer.js:57 table-motion.js:55 table-view.js:12 table-view.js:13 table-view.js:16 …+1 |
+| `du-stake` | pages.css:96 pages.css:97 |  | versus.js:49 |
+| `du-stars` | piece.css:64 piece.css:76 piece.css:78 piece.css:79 piece.css:80 piece.css:81 …+2 |  | piece.js:36 |
+| `du-state` | pages.css:62 pages.css:63 pages.css:64 pages.css:65 |  | home.js:29 home.js:30 |
+| `du-tally` | pages.css:43 |  | home.js:42 |
+| `du-tie` | match.css:64 match.css:78 match.css:79 match.css:80 match.css:81 match.css:178 |  | table-motion.js:121 table-view.js:44 table-view.js:67 |
+| `du-tile` | deck.css:33 deck.css:35 deck.css:36 deck.css:37 deck.css:38 deck.css:39 …+4 |  | deck.js:64 deck.js:100 |
+| `du-tile-demo` | pages.css:132 pages.css:133 |  | manual.js:48 |
+| `du-today` | pages.css:32 pages.css:33 pages.css:140 pages.css:141 pages.css:142 pages.css:143 …+1 |  | home.js:15 |
+| `du-tug` | match.css:59 match.css:60 match.css:63 match.css:177 |  | table-view.js:44 |
+| `du-tug-foe` | match.css:61 |  | table-view.js:44 |
+| `du-tug-me` | match.css:62 match.css:63 |  | table-view.js:44 table-view.js:64 |
+| `du-veil` | match.css:49 |  | table-view.js:14 |
+| `du-why` | deck.css:42 deck.css:43 deck.css:54 |  | deck.js:64 deck.js:106 |
 | `empty` | parts.css:94 parts.css:95 parts.css:96 parts.css:97 style.css:321 |  | app.js:980 engine-farm.js:302 engine-farm.js:313 engine-state.js:167 engine-state.js:171 engine-state.js:250 …+14 |
 | `entry` | intro.css:3 intro.css:18 intro.css:109 intro.css:110 intro.css:222 intro.css:231 | index.html:80 | market.js:403 market.js:430 market.js:707 |
 | `entry-card` | intro.css:124 intro.css:125 intro.css:142 intro.css:195 intro.css:196 intro.css:201 …+3 |  | intro.js:36 intro.js:88 intro.js:148 |
 | `entry-links` | intro.css:177 intro.css:178 |  | intro.js:36 |
 | `entry-note` | intro.css:179 intro.css:211 |  | intro.js:36 |
 | `entry-theme` | intro.css:58 intro.css:74 intro.css:188 intro.css:217 |  | intro.js:59 intro.js:148 |
-| `error` | style.css:466 |  | app.js:869 app.js:903 app.js:1013 app.js:1283 app.js:1360 app.js:1623 …+18 |
+| `error` | style.css:466 |  | app.js:869 app.js:903 app.js:1013 app.js:1283 app.js:1360 app.js:1623 …+21 |
 | `event-badge` | style.css:271 ui.css:229 |  | guide.js:49 guide.js:96 |
 | `event-card` | style.css:258 style.css:270 style.css:281 style.css:282 style.css:389 ui.css:227 |  | guide.js:96 |
 | `event-list` | style.css:257 | index.html:188 |  |
@@ -245,7 +332,7 @@
 | `flow-art` | pages.css:47 pages.css:48 pages.css:119 pages.css:120 |  | ui-process.js:24 |
 | `flow-belt` | pages.css:50 |  | ui-process.js:25 |
 | `flow-end` | pages.css:44 pages.css:45 pages.css:46 |  | ui-process.js:24 |
-| `foil` | frame.css:187 frame.css:188 shell.css:169 shell.css:172 | demo.html:51 | lobby.js:16 result.js:48 squad.js:197 ui-inn.js:76 ui-overview.js:98 pass-shader.js:20 …+2 |
+| `foil` | frame.css:187 frame.css:188 shell.css:169 shell.css:172 |  | arena.js:15 home.js:10 lesson.js:87 versus.js:49 versus.js:108 versus.js:110 …+9 |
 | `form-error` | intro.css:156 intro.css:157 style.css:49 ui.css:391 |  | app.js:1161 app.js:1286 app.js:1457 app.js:1553 intro.js:36 profile-edit.js:88 …+1 |
 | `friend-add` | pages.css:104 pages.css:105 pages.css:106 |  | ui-friends.js:71 |
 | `fs-enter` | style.css:585 | index.html:118 |  |
@@ -290,7 +377,7 @@
 | `hb-new` | reveal.css:149 |  | reveal.js:302 reveal.js:305 |
 | `hb-pack` | reveal.css:135 reveal.css:137 reveal.css:138 reveal.css:139 reveal.css:145 reveal.css:154 …+1 |  | reveal.js:302 |
 | `hb-style` | reveal.css:151 |  | reveal.js:302 reveal.js:305 |
-| `hidden` | style.css:17 | index.html:93 index.html:111 index.html:192 index.html:219 index.html:231 index.html:310 …+10 | app.js:278 app.js:534 app.js:535 app.js:553 app.js:554 app.js:727 …+46 |
+| `hidden` | style.css:17 | index.html:93 index.html:111 index.html:192 index.html:219 index.html:231 index.html:310 …+10 | app.js:278 app.js:534 app.js:535 app.js:553 app.js:554 app.js:727 …+48 |
 | `hold` | reveal.css:160 |  | reveal.js:334 reveal.js:396 |
 | `home-card` | ui.css:211 ui.css:212 ui.css:213 |  | home.js:76 |
 | `home-codex` | ui.css:9 ui.css:187 ui.css:188 ui.css:189 | index.html:152 |  |
@@ -308,7 +395,7 @@
 | `home-view` | ui.css:121 ui.css:129 ui.css:136 ui.css:137 ui.css:138 ui.css:139 …+3 | index.html:134 |  |
 | `home-welfare` | ui.css:184 ui.css:185 ui.css:186 | index.html:156 |  |
 | `hot` | draw.css:89 draw.css:90 draw.css:94 | index.html:215 |  |
-| `icon` | draw.css:80 frame.css:42 frame.css:133 frame.css:134 frame.css:182 frame.css:211 …+28 | index.html:94 index.html:101 index.html:104 index.html:106 index.html:108 index.html:117 …+24 | battle.js:17 board.js:13 card.js:10 foe.js:17 foe.js:20 foe.js:41 …+53 |
+| `icon` | draw.css:80 frame.css:42 frame.css:133 frame.css:134 frame.css:182 frame.css:211 …+28 | index.html:94 index.html:101 index.html:104 index.html:106 index.html:108 index.html:117 …+24 | app.js:19 app.js:48 arena.js:68 arena.js:77 deck.js:64 deck.js:73 …+63 |
 | `icon-btn` | draw.css:99 draw.css:107 market.css:396 style.css:331 style.css:340 | index.html:225 index.html:289 index.html:437 index.html:447 |  |
 | `icon-sprite` | ui.css:18 | index.html:59 |  |
 | `immersive` | style.css:624 style.css:628 |  | app.js:563 app.js:564 app.js:576 app.js:577 app.js:583 app.js:590 …+6 |
@@ -347,31 +434,34 @@
 | `in-view` | intro.css:19 intro.css:21 intro.css:216 | index.html:81 | intro.js:59 intro.js:87 |
 | `inventory-list` | style.css:291 ui.css:280 warehouse.css:53 warehouse.css:54 | index.html:374 |  |
 | `is-active` | frame.css:132 frame.css:134 frame.css:253 frame.css:261 shell.css:141 shell.css:265 | index.html:117 | app.js:174 shell.js:88 |
-| `is-aiming` | battle-fx.css:16 |  | battle.js:85 |
+| `is-aiming` | match.css:117 match.css:118 battle-fx.css:16 |  | match.js:30 match.js:41 battle.js:85 |
 | `is-at` | map.css:44 |  | map.js:47 |
 | `is-attack` | battle.css:36 battle.css:37 battle.css:38 battle.css:39 battle.css:141 battle.css:142 …+2 |  | foe.js:17 |
 | `is-aura` | battle.css:79 |  | board.js:13 |
-| `is-bad` | parts.css:75 parts.css:76 shell.css:221 | demo.html:81 |  |
+| `is-away` | match.css:47 |  | pointer.js:28 pointer.js:48 |
+| `is-back` | piece.css:105 |  | piece.js:45 |
+| `is-bad` | parts.css:75 parts.css:76 shell.css:221 |  |  |
 | `is-battle` | map.css:40 map.css:41 |  |  |
 | `is-bind` | battle.css:83 |  |  |
-| `is-block` | battle-fx.css:40 battle-fx.css:49 battle.css:40 card.css:73 parts.css:122 | index.html:38 index.html:39 index.html:82 index.html:83 |  |
+| `is-block` | battle-fx.css:40 battle-fx.css:49 battle.css:40 card.css:73 parts.css:122 | index.html:63 index.html:64 index.html:82 index.html:83 | arena.js:55 |
 | `is-blue` | parts.css:78 |  |  |
 | `is-boss` | battle.css:31 frame.css:135 frame.css:136 |  | app.js:103 views.js:98 |
 | `is-buff` | battle.css:41 |  |  |
 | `is-build` | parts.css:152 parts.css:153 parts.css:154 parts.css:155 |  | ui-shared.js:95 ui-shared.js:98 |
 | `is-burn` | battle-fx.css:42 battle-fx.css:50 battle.css:82 card.css:75 |  |  |
 | `is-busy` | pages.css:23 parts.css:91 | index.html:113 |  |
-| `is-chosen` | battle.css:129 |  | hand.js:55 |
+| `is-choosing` | match.css:114 |  | match.js:66 match.js:153 battle.js:86 |
+| `is-chosen` | deck.css:41 battle.css:129 |  | deck.js:64 deck.js:104 hand.js:55 |
 | `is-closing` | shell.css:199 shell.css:200 shell.css:244 |  | sheet.js:65 |
-| `is-coat` | parts.css:73 | demo.html:80 | squad.js:68 demo.js:43 |
+| `is-coat` | parts.css:73 |  | match.js:209 versus.js:21 squad.js:68 |
 | `is-coins` | lobby.css:64 |  | result.js:21 |
 | `is-curse` | battle-fx.css:43 battle-fx.css:45 |  |  |
 | `is-dark` | home-play.css:84 home-play.css:85 home-play.css:86 home-play.css:87 home-play.css:89 home-play.css:90 …+1 |  | guide.js:64 guide.js:65 guide.js:80 |
 | `is-dead` | battle-fx.css:11 battle-fx.css:12 battle-fx.css:13 |  | foe.js:139 foe.js:140 foe.js:148 |
 | `is-debuff` | battle.css:42 |  |  |
 | `is-detail` | market.css:407 market.css:444 market.css:445 market.css:446 |  | market.js:478 market.js:616 market.js:623 market.js:909 |
-| `is-done` | lobby.css:39 pages.css:35 |  | lobby.js:35 ui-overview.js:91 |
-| `is-down` | card.css:80 |  | words.js:28 |
+| `is-done` | pages.css:65 lobby.css:39 pages.css:35 |  | home.js:30 lobby.js:35 ui-overview.js:91 |
+| `is-down` | pages.css:4 piece.css:62 card.css:80 |  | arena.js:43 manual.js:58 piece.js:25 piece.js:57 result.js:14 result.js:15 …+1 |
 | `is-dragging` | battle-fx.css:34 |  | hand.js:164 hand.js:203 |
 | `is-duel` | home-play.css:21 home-play.css:53 home-play.css:66 |  |  |
 | `is-eating` | pages.css:78 pages.css:79 |  | ui-inn.js:49 |
@@ -382,34 +472,42 @@
 | `is-expedition` | home-play.css:27 home-play.css:51 home-play.css:56 home-play.css:65 home-play.css:67 |  |  |
 | `is-faint` | parts.css:135 |  | ui-ranch.js:15 ui-ranch.js:36 |
 | `is-flying` | battle-fx.css:55 |  | fx.js:96 |
-| `is-foe` | library.css:11 library.css:12 library.css:13 library.css:14 |  | library.js:23 library.js:24 |
+| `is-foe` | match.css:40 match.css:57 match.css:170 piece.css:32 piece.css:37 piece.css:77 …+7 |  | piece.js:51 table-motion.js:28 table-motion.js:55 table-view.js:44 table-view.js:66 table-view.js:91 …+2 |
 | `is-foe-turn` | battle.css:112 battle.css:127 |  | battle.js:134 board.js:60 board.js:64 |
-| `is-foil` | parts.css:89 parts.css:90 parts.css:116 | index.html:113 demo.html:85 | ui-inn.js:68 ui-process.js:28 |
-| `is-fresh` | frame.css:148 frame.css:149 frame.css:150 shell.css:114 shell.css:115 shell.css:116 | demo.html:40 | library.js:63 library.js:80 lobby.js:71 map.js:90 offer.js:63 result.js:33 …+3 |
+| `is-foil` | parts.css:89 parts.css:90 parts.css:116 | index.html:113 | ui-inn.js:68 ui-process.js:28 |
+| `is-fresh` | frame.css:148 frame.css:149 frame.css:150 shell.css:114 shell.css:115 shell.css:116 |  | app.js:26 app.js:32 library.js:63 library.js:80 lobby.js:71 map.js:90 …+5 |
 | `is-full` | rooms.css:23 rooms.css:90 |  |  |
 | `is-gain` | battle-fx.css:43 battle-fx.css:44 rooms.css:39 |  | rooms.js:71 rooms.js:88 |
+| `is-ghost` | match.css:112 match.css:114 match.css:115 match.css:118 |  | match.js:31 match.js:46 table-motion.js:59 table-motion.js:90 table-motion.js:136 table-view.js:84 |
+| `is-glyph` | piece.css:113 |  | rank.js:10 |
 | `is-going` | map.css:42 |  | map.js:56 map.js:60 |
 | `is-gold` | parts.css:77 |  |  |
 | `is-gone` | battle-fx.css:9 |  | echo.js:85 foe.js:149 |
-| `is-good` | parts.css:74 parts.css:76 shell.css:220 | demo.html:81 |  |
+| `is-good` | parts.css:74 parts.css:76 shell.css:220 |  |  |
 | `is-guarded` | battle.css:68 battle.css:97 |  | foe.js:55 |
 | `is-heal` | battle-fx.css:41 battle.css:40 card.css:74 |  |  |
 | `is-held` | battle.css:128 |  | hand.js:54 |
 | `is-here` | sheets.css:28 |  | ui-modals.js:45 |
+| `is-hinted` | match.css:128 |  | match.js:60 match.js:64 match.js:155 |
 | `is-hit` | battle-fx.css:39 card.css:72 |  |  |
 | `is-hot` | battle-fx.css:17 battle-fx.css:18 battle-fx.css:19 frame.css:114 home-play.css:48 home-play.css:68 | index.html:104 | battle.js:92 home-play.js:40 |
 | `is-issue` | pages.css:25 parts.css:76 parts.css:147 parts.css:148 parts.css:149 |  |  |
 | `is-kill` | battle-fx.css:24 |  | foe.js:103 |
+| `is-landing` | match.css:113 |  | table-motion.js:65 table-motion.js:72 table-motion.js:93 table-motion.js:103 |
 | `is-lifted` | battle.css:123 |  | hand.js:56 |
+| `is-link` | piece.css:131 |  | versus.js:29 |
 | `is-loading` | home-play.css:106 |  | play-frame.js:72 play-frame.js:86 |
-| `is-locked` | lobby.css:35 lobby.css:36 |  | lobby.js:35 |
+| `is-locked` | pages.css:74 pages.css:75 pages.css:76 lobby.css:35 lobby.css:36 |  | home.js:31 lobby.js:35 |
 | `is-loss` | rooms.css:40 |  | rooms.js:88 |
 | `is-max` | market.css:211 market.css:219 market.css:222 market.css:223 market.css:468 |  | market.js:628 market.js:792 market.js:891 |
-| `is-me` | parts.css:110 |  | library.js:75 demo.js:71 |
+| `is-me` | match.css:56 piece.css:30 piece.css:31 parts.css:110 |  | piece.js:50 rank.js:13 table-view.js:44 table-view.js:65 library.js:75 |
+| `is-mine` | match.css:41 match.css:44 match.css:45 match.css:46 match.css:47 match.css:48 …+1 |  | match.js:57 pointer.js:9 table-motion.js:28 table-motion.js:55 table-view.js:44 table-view.js:91 …+1 |
+| `is-missing` | piece.css:109 |  | versus.js:28 |
+| `is-next` | pages.css:67 pages.css:68 |  | home.js:31 |
 | `is-noise` | battle.css:42 |  |  |
 | `is-odds` | rooms.css:41 |  | rooms.js:92 |
-| `is-off` | battle.css:124 battle.css:125 battle.css:126 battle.css:134 |  | hand.js:70 hand.js:125 |
-| `is-on` | battle-fx.css:29 lobby.css:37 rooms.css:77 rooms.css:80 rooms.css:103 rooms.css:106 …+9 | demo.html:80 | hand.js:158 hand.js:162 library.js:40 lobby.js:35 offer.js:23 offer.js:29 …+9 |
+| `is-off` | deck.css:38 deck.css:39 deck.css:40 deck.css:43 battle.css:124 battle.css:125 …+2 |  | deck.js:64 deck.js:105 hand.js:70 hand.js:125 |
+| `is-on` | deck.css:58 match.css:132 piece.css:130 battle-fx.css:29 lobby.css:37 rooms.css:77 …+12 |  | deck.js:90 deck.js:115 deck.js:177 table-motion.js:41 table-motion.js:49 versus.js:26 …+15 |
 | `is-open` | map.css:28 map.css:39 map.css:40 map.css:41 map.css:46 map.css:47 …+3 |  | map.js:37 map.js:47 map.js:68 map.js:91 map.js:92 app.js:216 …+1 |
 | `is-out` | frame.css:204 shell.css:222 |  | app.js:51 sheet.js:136 |
 | `is-pack` | parts.css:168 parts.css:169 |  | art-assets.js:32 |
@@ -417,10 +515,15 @@
 | `is-passive` | battle.css:79 |  | foe.js:87 foe.js:88 |
 | `is-past` | map.css:43 map.css:46 map.css:47 |  | map.js:47 |
 | `is-phase` | battle-fx.css:66 battle-fx.css:79 |  | foe.js:136 |
+| `is-photo` | piece.css:112 |  | rank.js:9 table-view.js:31 |
+| `is-picked` | match.css:45 match.css:46 |  | match.js:59 match.js:155 |
 | `is-picking` | battle.css:128 battle.css:129 |  | hand.js:262 |
 | `is-pink` | parts.css:79 |  |  |
-| `is-poster` | parts.css:121 parts.css:151 | index.html:37 index.html:81 |  |
+| `is-plain` | pages.css:128 |  | manual.js:118 |
+| `is-playing` | match.css:22 |  | match.js:254 match.js:282 |
+| `is-poster` | parts.css:121 parts.css:151 | index.html:62 index.html:81 |  |
 | `is-power` | card.css:24 squad.css:27 |  |  |
+| `is-prize` | pages.css:24 |  | arena.js:15 |
 | `is-raw` | pages.css:121 pages.css:122 pages.css:123 |  | ui-process.js:43 |
 | `is-ready` | battle-fx.css:8 pages.css:24 parts.css:74 parts.css:75 parts.css:141 parts.css:142 …+2 |  | echo.js:72 |
 | `is-refined` | card.css:92 |  | card.js:31 |
@@ -428,7 +531,7 @@
 | `is-relics` | library.css:6 library.css:32 rooms.css:79 rooms.css:80 rooms.css:81 rooms.css:82 …+10 |  | offer.js:28 |
 | `is-rest` | map.css:37 |  |  |
 | `is-result` | lobby.css:54 lobby.css:55 lobby.css:56 lobby.css:57 lobby.css:81 lobby.css:82 …+1 |  | result.js:35 |
-| `is-row` | parts.css:123 | demo.html:88 | library.js:82 |
+| `is-row` | parts.css:123 |  | rank.js:47 rank.js:48 library.js:82 |
 | `is-shade` | rooms.css:25 |  |  |
 | `is-shop` | map.css:36 |  |  |
 | `is-short` | rooms.css:56 pages.css:97 parts.css:192 |  | rooms.js:22 ui-inn.js:81 ui-shared.js:126 ui-shared.js:127 |
@@ -439,13 +542,16 @@
 | `is-strength` | battle.css:79 |  |  |
 | `is-thorns` | battle.css:81 |  |  |
 | `is-tight` | battle.css:121 battle.css:122 |  | hand.js:47 |
+| `is-tinted` | pages.css:134 |  | manual.js:50 |
+| `is-top` | pages.css:118 |  | rank.js:13 rank.js:14 |
 | `is-twin` | rooms.css:26 rooms.css:27 |  |  |
 | `is-unknown` | card.css:94 card.css:95 library.css:15 library.css:16 library.css:17 library.css:18 |  | library.js:18 library.js:21 library.js:24 |
-| `is-up` | card.css:79 |  | words.js:28 |
+| `is-up` | pages.css:3 piece.css:61 card.css:79 |  | arena.js:43 manual.js:57 piece.js:25 piece.js:56 result.js:14 result.js:15 …+1 |
 | `is-vulnerable` | battle.css:83 |  |  |
 | `is-walked` | map.css:27 |  | map.js:37 |
 | `is-weak` | battle.css:83 |  |  |
 | `is-wide` | frame.css:156 frame.css:214 pages.css:6 sheets.css:5 sheets.css:40 shell.css:190 …+1 |  | ui-modals.js:13 ui-modals.js:14 ui-overview.js:117 sheet.js:35 |
+| `is-win` | match.css:186 |  | result.js:31 |
 | `is-word` | battle-fx.css:43 |  |  |
 | `kind-activity` | style.css:254 |  |  |
 | `kind-announce` | style.css:252 |  |  |
@@ -457,7 +563,7 @@
 | `locked` | style.css:830 style.css:831 style.css:834 |  | app.js:960 lobby.js:36 rooms.js:94 rooms.js:95 ui-farm.js:68 ui-shared.js:98 …+1 |
 | `main` | card-viewer.css:97 |  | intro-shader.js:2 intro-shader.js:11 market.js:21 market.js:125 market.js:437 market.js:767 …+16 |
 | `market-view` | market.css:4 market.css:19 market.css:26 market.css:27 market.css:358 market.css:376 …+10 | index.html:231 |  |
-| `me` | market.css:348 |  | app.js:138 app.js:1009 app.js:1033 app.js:1043 app.js:1105 app.js:1147 …+10 |
+| `me` | market.css:348 |  | app.js:138 app.js:1009 app.js:1033 app.js:1043 app.js:1105 app.js:1147 …+46 |
 | `me-card` | ui.css:250 ui.css:251 ui.css:254 ui.css:256 ui.css:257 | index.html:398 |  |
 | `me-delete` | ui.css:275 ui.css:276 | index.html:427 |  |
 | `me-exit` | ui.css:271 | index.html:425 |  |
@@ -578,7 +684,7 @@
 | `odds-table` | style.css:444 style.css:445 style.css:446 style.css:447 |  | app.js:1535 |
 | `on` | market.css:353 market.css:472 reveal.css:62 reveal.css:73 |  | hud.js:12 squad.js:33 squad.js:34 squad.js:92 foley.js:53 foley.js:112 …+7 |
 | `one` | reveal.css:129 |  | reveal.js:302 |
-| `open` | style.css:148 |  | app.js:536 app.js:971 map.js:48 market.js:20 market.js:125 market.js:237 …+4 |
+| `open` | style.css:148 |  | app.js:536 app.js:971 home.js:33 map.js:48 market.js:20 market.js:125 …+5 |
 | `opened` | reveal.css:141 reveal.css:142 reveal.css:143 reveal.css:145 reveal.css:152 reveal.css:153 …+2 |  | reveal.js:342 reveal.js:343 |
 | `panel` | draw.css:97 draw.css:139 parts.css:56 parts.css:205 market.css:26 market.css:53 …+14 | index.html:147 index.html:159 index.html:167 index.html:175 index.html:183 index.html:219 …+9 | ui-farm.js:81 ui-friends.js:69 ui-inn.js:67 ui-inn.js:75 ui-inn.js:95 ui-process.js:57 …+4 |
 | `panel-actions` | parts.css:60 |  | ui-shared.js:64 ui-shared.js:65 |
@@ -592,47 +698,47 @@
 | `pf-name` | ui.css:388 ui.css:389 |  | profile-edit.js:88 |
 | `pf-pick` | ui.css:384 ui.css:385 ui.css:386 |  | profile-edit.js:88 |
 | `pf-zoom` | ui.css:382 ui.css:383 |  | profile-edit.js:88 profile-edit.js:105 profile-edit.js:130 profile-edit.js:140 |
-| `pick` | parts.css:103 parts.css:104 parts.css:105 parts.css:106 parts.css:107 parts.css:108 …+3 |  | app.js:828 app.js:1702 battle.js:209 views.js:30 ui-farm.js:68 ui-ranch.js:51 |
+| `pick` | parts.css:103 parts.css:104 parts.css:105 parts.css:106 parts.css:107 parts.css:108 …+3 |  | app.js:828 app.js:1702 deck.js:177 battle.js:209 views.js:30 ui-farm.js:68 …+1 |
 | `pick-art` | parts.css:111 parts.css:210 |  | ui-farm.js:68 ui-farm.js:69 ui-ranch.js:63 ui-ranch.js:66 |
 | `pick-row` | parts.css:101 parts.css:102 parts.css:208 |  | ui-farm.js:80 ui-ranch.js:78 |
-| `pl-bar` | demo.html:24 parts.css:114 parts.css:115 parts.css:116 | demo.html:84 demo.html:85 |  |
-| `pl-brand` | shell.css:76 shell.css:77 shell.css:78 shell.css:79 shell.css:80 shell.css:81 …+6 | index.html:25 index.html:66 demo.html:29 |  |
-| `pl-coins` | shell.css:84 shell.css:95 shell.css:235 shell.css:236 shell.css:237 | index.html:31 index.html:72 demo.html:35 |  |
-| `pl-cols` | parts.css:56 parts.css:134 parts.css:149 | demo.html:46 | lobby.js:72 |
-| `pl-dot` | parts.css:79 | demo.html:81 |  |
-| `pl-empty` | parts.css:128 parts.css:129 parts.css:130 parts.css:131 |  | app.js:181 library.js:58 library.js:93 squad.js:188 views.js:39 views.js:110 …+1 |
-| `pl-icon` | battle-fx.css:38 battle.css:35 battle.css:39 battle.css:40 battle.css:41 battle.css:42 …+38 | index.html:26 index.html:67 index.html:91 index.html:92 index.html:93 demo.html:30 | icons.js:57 relic-icons.js:44 icons.js:23 |
-| `pl-panel` | library.css:24 parts.css:50 parts.css:146 | demo.html:48 demo.html:58 demo.html:67 demo.html:73 demo.html:77 demo.html:87 | library.js:82 library.js:91 lobby.js:45 lobby.js:52 lobby.js:59 result.js:35 …+2 |
-| `pl-panel-head` | parts.css:51 parts.css:52 parts.css:53 parts.css:54 parts.css:147 parts.css:148 | demo.html:49 demo.html:59 demo.html:68 demo.html:74 demo.html:78 | library.js:91 lobby.js:45 lobby.js:52 lobby.js:59 demo.js:13 |
-| `pl-poster` | parts.css:5 parts.css:19 parts.css:20 parts.css:43 parts.css:137 parts.css:139 …+2 | demo.html:41 |  |
-| `pl-poster-cast` | parts.css:22 parts.css:23 parts.css:24 parts.css:29 parts.css:36 parts.css:37 …+3 | demo.html:42 |  |
-| `pl-poster-copy` | parts.css:18 parts.css:138 | demo.html:43 |  |
-| `pl-poster-foot` | parts.css:38 parts.css:39 parts.css:40 parts.css:41 parts.css:42 parts.css:43 …+4 | demo.html:44 | lobby.js:16 |
-| `pl-price` | parts.css:82 parts.css:83 | demo.html:82 | demo.js:71 |
-| `pl-row` | rooms.css:60 parts.css:88 parts.css:101 parts.css:110 |  | hud.js:12 hud.js:15 library.js:75 rooms.js:30 views.js:100 demo.js:43 …+1 |
-| `pl-row-art` | parts.css:104 parts.css:105 |  | demo.js:71 |
-| `pl-row-copy` | parts.css:106 parts.css:107 parts.css:108 parts.css:109 |  | hud.js:12 hud.js:15 library.js:75 demo.js:71 |
-| `pl-row-no` | parts.css:102 |  | library.js:75 demo.js:71 |
-| `pl-rows` | parts.css:87 | demo.html:75 | hud.js:15 library.js:90 library.js:91 library.js:92 rooms.js:30 views.js:109 …+1 |
-| `pl-scrim` | shell.css:176 shell.css:199 shell.css:242 |  | battle.js:287 sheet.js:34 |
+| `pl-bar` | parts.css:114 parts.css:115 parts.css:116 |  | deck.js:88 deck.js:199 |
+| `pl-brand` | shell.css:76 shell.css:77 shell.css:78 shell.css:79 shell.css:80 shell.css:81 …+6 | index.html:47 index.html:66 |  |
+| `pl-coins` | shell.css:84 shell.css:95 shell.css:235 shell.css:236 shell.css:237 | index.html:53 index.html:72 |  |
+| `pl-cols` | parts.css:56 parts.css:134 parts.css:149 |  | lobby.js:72 |
+| `pl-dot` | parts.css:79 |  |  |
+| `pl-empty` | parts.css:128 parts.css:129 parts.css:130 parts.css:131 |  | app.js:48 arena.js:68 deck.js:199 rank.js:30 rank.js:41 app.js:181 …+5 |
+| `pl-icon` | deck.css:54 match.css:124 pages.css:64 pages.css:92 piece.css:75 battle-fx.css:38 …+43 | index.html:48 index.html:55 index.html:67 index.html:91 index.html:92 index.html:93 | piece.js:16 icons.js:57 relic-icons.js:44 icons.js:23 |
+| `pl-panel` | pages.css:110 library.css:24 parts.css:50 parts.css:146 |  | app.js:48 arena.js:32 arena.js:35 arena.js:43 arena.js:68 home.js:42 …+8 |
+| `pl-panel-head` | pages.css:42 parts.css:51 parts.css:52 parts.css:53 parts.css:54 parts.css:147 …+1 |  | arena.js:32 arena.js:35 home.js:42 rank.js:47 library.js:91 lobby.js:45 …+2 |
+| `pl-poster` | match.css:185 match.css:186 match.css:194 pages.css:29 pages.css:30 parts.css:5 …+7 |  | arena.js:21 home.js:15 result.js:34 versus.js:45 |
+| `pl-poster-cast` | match.css:194 pages.css:29 pages.css:30 pages.css:83 pages.css:144 parts.css:22 …+8 |  | arena.js:21 home.js:15 result.js:34 versus.js:45 |
+| `pl-poster-copy` | pages.css:81 parts.css:18 parts.css:138 |  | arena.js:21 home.js:15 result.js:34 versus.js:45 |
+| `pl-poster-foot` | match.css:189 match.css:190 match.css:191 match.css:192 pages.css:36 parts.css:38 …+9 |  | arena.js:21 home.js:15 result.js:34 lobby.js:16 |
+| `pl-price` | pages.css:63 parts.css:82 parts.css:83 |  | arena.js:109 home.js:7 result.js:12 result.js:14 versus.js:118 |
+| `pl-row` | rooms.css:60 parts.css:88 parts.css:101 parts.css:110 |  | rank.js:13 hud.js:12 hud.js:15 library.js:75 rooms.js:30 views.js:100 |
+| `pl-row-art` | match.css:27 match.css:206 pages.css:20 piece.css:112 piece.css:113 parts.css:104 …+1 |  | piece.js:62 rank.js:9 rank.js:10 table-view.js:31 table-view.js:33 |
+| `pl-row-copy` | parts.css:106 parts.css:107 parts.css:108 parts.css:109 |  | arena.js:43 rank.js:13 rank.js:19 hud.js:12 hud.js:15 library.js:75 |
+| `pl-row-no` | pages.css:118 pages.css:121 parts.css:102 |  | rank.js:13 rank.js:19 library.js:75 |
+| `pl-rows` | parts.css:87 |  | rank.js:29 hud.js:15 library.js:90 library.js:91 library.js:92 rooms.js:30 …+1 |
+| `pl-scrim` | shell.css:176 shell.css:199 shell.css:242 |  | pointer.js:117 battle.js:287 sheet.js:34 |
 | `pl-sheet` | shell.css:177 shell.css:190 shell.css:200 shell.css:243 shell.css:244 |  | sheet.js:35 |
 | `pl-sheet-body` | shell.css:196 shell.css:247 shell.css:248 |  | sheet.js:35 sheet.js:42 |
 | `pl-sheet-close` | shell.css:194 shell.css:195 shell.css:246 |  | sheet.js:37 |
 | `pl-sheet-foot` | shell.css:197 shell.css:198 shell.css:249 |  | sheet.js:35 sheet.js:43 |
 | `pl-sheet-head` | shell.css:191 shell.css:192 shell.css:193 shell.css:245 |  | sheet.js:35 sheet.js:53 |
-| `pl-skel` | parts.css:120 parts.css:121 parts.css:122 parts.css:123 parts.css:150 parts.css:151 | index.html:37 index.html:38 index.html:39 index.html:81 index.html:82 index.html:83 …+1 | library.js:82 |
-| `pl-stack` | parts.css:57 parts.css:149 | demo.html:47 demo.html:72 |  |
-| `pl-stage` | frame.css:33 shell.css:111 shell.css:112 shell.css:114 shell.css:115 shell.css:116 …+3 | index.html:36 index.html:80 demo.html:40 | library.js:63 library.js:80 lobby.js:71 map.js:90 offer.js:63 result.js:33 …+2 |
-| `pl-stamp` | frame.css:65 frame.css:160 parts.css:46 | demo.html:43 | fx.js:114 fx.js:115 hud.js:83 lobby.js:16 lobby.js:84 map.js:91 …+1 |
-| `pl-tab` | shell.css:139 shell.css:140 shell.css:141 shell.css:264 shell.css:265 | index.html:91 index.html:92 index.html:93 | demo.js:82 shell.js:120 |
-| `pl-tabs` | frame.css:32 shell.css:121 shell.css:131 shell.css:138 shell.css:240 shell.css:252 …+1 | index.html:89 demo.html:93 | demo.js:80 |
-| `pl-tag` | squad.css:36 parts.css:61 parts.css:72 parts.css:73 parts.css:74 parts.css:75 …+1 | demo.html:80 demo.html:81 | library.js:32 squad.js:68 views.js:109 demo.js:43 |
-| `pl-text` | parts.css:55 |  | demo.js:13 demo.js:43 demo.js:55 sheet.js:107 |
+| `pl-skel` | pages.css:122 parts.css:120 parts.css:121 parts.css:122 parts.css:123 parts.css:150 …+1 | index.html:62 index.html:63 index.html:64 index.html:81 index.html:82 index.html:83 | arena.js:55 rank.js:47 rank.js:48 library.js:82 |
+| `pl-stack` | parts.css:57 parts.css:149 |  |  |
+| `pl-stage` | match.css:22 pages.css:114 pages.css:115 pages.css:116 pages.css:119 frame.css:33 …+8 | index.html:61 index.html:80 | library.js:63 library.js:80 lobby.js:71 map.js:90 offer.js:63 result.js:33 …+2 |
+| `pl-stamp` | frame.css:65 frame.css:160 parts.css:46 |  | arena.js:21 home.js:15 result.js:34 fx.js:114 fx.js:115 hud.js:83 …+4 |
+| `pl-tab` | shell.css:139 shell.css:140 shell.css:141 shell.css:264 shell.css:265 | index.html:91 index.html:92 index.html:93 | app.js:19 shell.js:120 |
+| `pl-tabs` | match.css:22 frame.css:32 shell.css:121 shell.css:131 shell.css:138 shell.css:240 …+2 | index.html:66 index.html:89 | app.js:17 |
+| `pl-tag` | match.css:33 pages.css:87 pages.css:106 squad.css:36 parts.css:61 parts.css:72 …+4 |  | arena.js:43 arena.js:45 match.js:209 match.js:214 table-view.js:36 versus.js:21 …+4 |
+| `pl-text` | parts.css:55 |  | lesson.js:86 sheet.js:107 |
 | `pl-toast` | shell.css:211 shell.css:220 shell.css:221 shell.css:222 |  | sheet.js:131 |
 | `pl-toasts` | shell.css:210 shell.css:267 |  | sheet.js:16 sheet.js:126 |
-| `pl-top` | frame.css:32 shell.css:63 shell.css:227 | index.html:24 index.html:65 demo.html:28 |  |
-| `pl-top-btn` | shell.css:96 shell.css:107 | index.html:32 index.html:73 index.html:74 demo.html:36 | shell.js:120 |
-| `pl-top-right` | shell.css:83 shell.css:234 | index.html:30 index.html:71 demo.html:34 |  |
+| `pl-top` | match.css:22 frame.css:32 shell.css:63 shell.css:227 | index.html:46 index.html:65 |  |
+| `pl-top-btn` | match.css:34 shell.css:96 shell.css:107 | index.html:54 index.html:57 index.html:73 index.html:74 | table-view.js:43 table-view.js:44 shell.js:120 |
+| `pl-top-right` | shell.css:83 shell.css:234 | index.html:52 index.html:71 |  |
 | `play-card` | home-play.css:7 home-play.css:20 home-play.css:21 home-play.css:27 home-play.css:34 home-play.css:48 …+4 |  | home-play.js:19 |
 | `play-card-cast` | home-play.css:49 home-play.css:50 home-play.css:51 home-play.css:63 home-play.css:64 home-play.css:65 …+2 |  | home-play.js:19 |
 | `play-card-line` | home-play.css:35 home-play.css:62 |  | home-play.js:19 home-play.js:39 |
@@ -650,7 +756,7 @@
 | `poster-tag` | parts.css:44 |  | ui-shared.js:53 |
 | `poster-xp` | parts.css:52 |  | ui-shared.js:59 |
 | `price` | pages.css:75 parts.css:83 parts.css:84 parts.css:85 parts.css:107 parts.css:174 |  | rooms.js:22 rooms.js:26 rooms.js:28 rooms.js:30 rooms.js:48 rooms.js:56 …+21 |
-| `primary` | frame.css:185 frame.css:188 shell.css:168 shell.css:172 style.css:65 style.css:71 …+2 | index.html:281 index.html:406 index.html:456 demo.html:52 | app.js:814 app.js:828 app.js:990 app.js:1161 app.js:1457 app.js:1553 …+38 |
+| `primary` | frame.css:185 frame.css:188 shell.css:168 shell.css:172 style.css:65 style.css:71 …+2 | index.html:281 index.html:406 index.html:456 | app.js:814 app.js:828 app.js:990 app.js:1161 app.js:1457 app.js:1553 …+42 |
 | `prism` | reveal.css:25 reveal.css:48 reveal.css:96 ui.css:223 ui.css:290 ui.css:298 …+3 |  | card-viewer.js:159 pass-glow.js:6 pass-traits.js:15 pass-traits.js:19 |
 | `quality-list` | ui.css:329 ui.css:330 ui.css:341 ui.css:342 ui.css:343 |  | quality.js:50 quality.js:53 |
 | `r-common` | reveal.css:75 reveal.css:76 |  |  |
@@ -661,13 +767,13 @@
 | `recover-form` | style.css:854 style.css:855 |  | app.js:1161 |
 | `rest` | reveal.css:74 reveal.css:75 |  | rooms.js:78 reveal.js:132 |
 | `result-grid` | style.css:291 ui.css:280 | index.html:227 |  |
-| `row` | pages.css:121 pages.css:122 pages.css:123 parts.css:161 parts.css:162 parts.css:163 …+1 |  | library.js:75 ui-friends.js:28 ui-friends.js:68 ui-friends.js:83 ui-modals.js:28 ui-modals.js:40 …+6 |
+| `row` | pages.css:121 pages.css:122 pages.css:123 parts.css:161 parts.css:162 parts.css:163 …+1 |  | deck.js:181 rank.js:13 library.js:75 ui-friends.js:28 ui-friends.js:68 ui-friends.js:83 …+8 |
 | `row-actions` | pages.css:122 parts.css:173 parts.css:175 |  | ui-friends.js:28 ui-modals.js:28 ui-modals.js:40 ui-process.js:43 |
 | `row-art` | parts.css:166 parts.css:167 |  | ui-modals.js:28 ui-modals.js:40 ui-process.js:32 ui-process.js:43 |
 | `row-copy` | parts.css:170 parts.css:171 parts.css:172 parts.css:173 parts.css:174 |  | ui-friends.js:28 ui-friends.js:83 ui-modals.js:28 ui-modals.js:40 ui-process.js:32 ui-process.js:43 |
 | `row-no` | parts.css:165 |  | ui-process.js:32 |
 | `row-time` | parts.css:176 |  | ui-friends.js:83 ui-process.js:32 |
-| `rows` | parts.css:161 parts.css:163 parts.css:164 sheets.css:26 |  | app.js:1457 app.js:1535 rooms.js:30 ui-friends.js:68 ui-friends.js:89 ui-modals.js:45 …+12 |
+| `rows` | parts.css:161 parts.css:163 parts.css:164 sheets.css:26 |  | app.js:1457 app.js:1535 match.js:214 rooms.js:30 ui-friends.js:68 ui-friends.js:89 …+13 |
 | `rule-group` | style.css:427 style.css:671 |  | app.js:990 app.js:1457 |
 | `rule-group-title` | style.css:428 style.css:672 ui.css:362 |  | app.js:1457 |
 | `rule-hint` | style.css:442 style.css:676 ui.css:362 |  | app.js:1457 |
@@ -707,7 +813,7 @@
 | `sheet-head` | sheets.css:10 sheets.css:11 sheets.css:12 sheets.css:13 sheets.css:41 |  | ui-modals.js:13 |
 | `sheet-note` | sheets.css:17 |  | ui-modals.js:56 ui-modals.js:77 |
 | `sheet-open` | market.css:376 market.css:394 |  | market.js:367 market.js:890 |
-| `shift` | pages.css:57 pages.css:58 pages.css:59 pages.css:60 pages.css:124 parts.css:58 …+1 |  | ui-inn.js:67 ui-inn.js:75 |
+| `shift` | pages.css:57 pages.css:58 pages.css:59 pages.css:60 pages.css:124 parts.css:58 …+1 |  | table-motion.js:29 table-motion.js:129 ui-inn.js:67 ui-inn.js:75 |
 | `shift-count` | pages.css:61 pages.css:62 |  | ui-inn.js:67 |
 | `show` | reveal.css:159 reveal.css:160 |  | ui-modals.js:56 pass-effects.js:21 reveal.js:321 reveal.js:333 reveal.js:336 reveal.js:396 |
 | `showcase-action` | style.css:707 style.css:719 style.css:720 |  | app.js:814 app.js:828 app.js:837 |
@@ -736,8 +842,8 @@
 | `showcase-picker-head` | style.css:735 style.css:736 |  | app.js:873 |
 | `showcase-picker-list` | style.css:748 style.css:840 |  | app.js:873 |
 | `showcase-shell` | showcase.css:12 | showcase.html:14 |  |
-| `side` | frame.css:158 frame.css:232 |  | ui-farm.js:81 ui-inn.js:95 ui-ranch.js:79 market.js:268 market.js:269 market.js:270 …+11 |
-| `small` | frame.css:183 shell.css:166 style.css:74 | demo.html:55 demo.html:74 | app.js:849 app.js:990 app.js:1286 card-viewer.js:141 card-viewer.js:166 card-viewer.js:184 …+82 |
+| `side` | frame.css:158 frame.css:232 |  | deck.js:50 deck.js:180 manual.js:48 piece.js:36 piece.js:45 table-motion.js:27 …+20 |
+| `small` | frame.css:183 shell.css:166 style.css:74 |  | app.js:849 app.js:990 app.js:1286 card-viewer.js:141 card-viewer.js:166 card-viewer.js:184 …+100 |
 | `spot-card` | reveal.css:46 reveal.css:48 reveal.css:50 reveal.css:94 reveal.css:96 reveal.css:161 …+3 |  | reveal.js:330 |
 | `spot-face` | reveal.css:162 reveal.css:163 |  | reveal.js:330 |
 | `stack` | frame.css:158 frame.css:232 |  | ui-friends.js:69 ui-process.js:57 warehouse.js:55 warehouse.js:156 |
@@ -747,7 +853,7 @@
 | `tab-glide` | frame.css:135 frame.css:142 frame.css:254 frame.css:262 ui.css:52 ui.css:53 …+4 | index.html:116 | motion.js:33 |
 | `tab-link` | frame.css:129 frame.css:130 frame.css:131 frame.css:132 frame.css:133 frame.css:134 …+21 | index.html:117 index.html:118 index.html:119 index.html:120 index.html:121 index.html:122 …+5 | app.js:83 app.js:172 |
 | `tab-quotes` | market.css:407 |  | market.js:479 |
-| `tag` | parts.css:63 parts.css:74 parts.css:75 parts.css:76 parts.css:77 parts.css:78 …+2 |  | card.js:37 rooms.js:26 ui-inn.js:49 ui-inn.js:54 ui-inn.js:81 ui-shared.js:53 …+3 |
+| `tag` | parts.css:63 parts.css:74 parts.css:75 parts.css:76 parts.css:77 parts.css:78 …+2 |  | piece.js:36 card.js:37 rooms.js:26 ui-inn.js:49 ui-inn.js:54 ui-inn.js:81 …+4 |
 | `tag-new` | style.css:300 ui.css:23 warehouse.css:56 warehouse.css:58 |  | app.js:727 app.js:728 |
 | `tags` | parts.css:80 parts.css:81 |  | card.js:21 ui-modals.js:28 ui-process.js:25 ui-process.js:32 ui-process.js:43 |
 | `task` | pages.css:28 pages.css:29 pages.css:35 |  | ui-overview.js:90 ui-overview.js:91 |
@@ -792,7 +898,7 @@
 | `up-text` | update.css:12 update.css:35 |  | update.js:71 |
 | `up-version` | update.css:14 update.css:15 update.css:36 |  | update.js:71 |
 | `upgrade-need` | parts.css:190 parts.css:191 parts.css:192 |  | ui-shared.js:120 ui-shared.js:121 ui-shared.js:126 |
-| `view` | intro.css:226 style.css:184 ui.css:117 | index.html:134 index.html:192 index.html:231 index.html:361 index.html:378 index.html:397 | app.js:828 app.js:1701 ui-shared.js:50 home-play.js:19 home-play.js:38 intro-shader.js:11 …+2 |
+| `view` | intro.css:226 style.css:184 ui.css:117 | index.html:134 index.html:192 index.html:231 index.html:361 index.html:378 index.html:397 | app.js:828 app.js:1701 lesson.js:85 table-view.js:44 ui-shared.js:50 home-play.js:19 …+4 |
 | `view-draw` | draw.css:4 draw.css:131 draw.css:153 |  | app.js:1074 app.js:1111 |
 | `warn` | frame.css:186 frame.css:188 |  | ui-farm.js:47 ui-overview.js:21 ui-overview.js:38 ui-overview.js:63 ui-ranch.js:21 |
 | `wh-bar` | warehouse.css:2 | index.html:373 |  |
@@ -808,7 +914,8 @@
 | `wh-tidy` | warehouse.css:113 warehouse.css:114 |  | warehouse.js:118 warehouse.js:156 |
 | `wh-tools` | warehouse.css:27 warehouse.css:112 |  | warehouse.js:55 |
 | `wide` | frame.css:184 market.css:438 shell.css:167 style.css:75 |  | ui-farm.js:41 ui-farm.js:46 ui-farm.js:47 ui-farm.js:48 ui-friends.js:41 ui-modals.js:13 …+14 |
-| `word` | update.css:15 |  | foe.js:145 pass-letters.js:29 update.js:71 update.js:74 |
+| `will-flip` | match.css:120 match.css:121 match.css:122 |  | match.js:32 match.js:48 |
+| `word` | update.css:15 |  | deck.js:18 deck.js:19 piece.js:30 foe.js:145 pass-letters.js:29 update.js:71 …+1 |
 | `working` | update.css:27 update.css:28 update.css:40 |  | update.js:105 update.js:146 |
 | `workspace` | frame.css:146 frame.css:147 frame.css:148 frame.css:149 frame.css:150 frame.css:230 …+1 | index.html:113 | app.js:33 |
 
@@ -1031,34 +1138,36 @@
 
 | 变量 | 定义（文件:行 @选择器） | 被 var() 使用次数 |
 |---|---|---|
-| `--accent` | theme.css:54 @`:root, body.theme-dark, [data…`<br>theme.css:84 @`body` | 91 |
-| `--accent-ink` | theme.css:55 @`:root, body.theme-dark, [data…`<br>theme.css:85 @`body` | 17 |
+| `--accent` | theme.css:54 @`:root, body.theme-dark, [data…`<br>theme.css:84 @`body` | 98 |
+| `--accent-ink` | theme.css:55 @`:root, body.theme-dark, [data…`<br>theme.css:85 @`body` | 21 |
 | `--actor` | **未定义** | 2 |
 | `--after` | battle.css:63 @`.ex-hp` | 1 |
 | `--art` | **未定义** | 1 |
 | `--at` | **未定义** | 2 |
 | `--back` | offline.html:8 @`:root`<br>offline.html:9 @`:root` | 1 |
-| `--backdrop` | theme.css:63 @`:root, body.theme-dark, [data…`<br>theme.css:93 @`body` | 5 |
-| `--bad` | shell.css:26 @`body`<br>shell.css:40 @`[data-theme="dark"] body` | 3 |
+| `--backdrop` | theme.css:63 @`:root, body.theme-dark, [data…`<br>theme.css:93 @`body` | 6 |
+| `--bad` | shell.css:26 @`body`<br>shell.css:40 @`[data-theme="dark"] body` | 4 |
 | `--badge` | **未定义** | 1 |
-| `--bg` | gallery.css:2 @`:root`<br>theme.css:46 @`:root, body.theme-dark, [data…`<br>theme.css:76 @`body` | 14 |
+| `--bar` | match.css:59 @`.du-tug`<br>match.css:177 @`.du-tug` | 4 |
+| `--bg` | gallery.css:2 @`:root`<br>theme.css:46 @`:root, body.theme-dark, [data…`<br>theme.css:76 @`body` | 17 |
 | `--blue` | viewer.css:15 @`:root`<br>viewer.css:15 @`:root` | 0 |
 | `--btn-bg` | theme.css:58 @`:root, body.theme-dark, [data…`<br>theme.css:88 @`body` | 8 |
-| `--btn-border` | theme.css:60 @`:root, body.theme-dark, [data…`<br>theme.css:90 @`body` | 23 |
+| `--btn-border` | theme.css:60 @`:root, body.theme-dark, [data…`<br>theme.css:90 @`body` | 25 |
 | `--btn-hover` | theme.css:59 @`:root, body.theme-dark, [data…`<br>theme.css:89 @`body` | 16 |
 | `--btn-text` | theme.css:61 @`:root, body.theme-dark, [data…`<br>theme.css:91 @`body` | 3 |
 | `--button` | showcase.css:6 @`:root`<br>showcase.css:8 @`:root` | 2 |
-| `--coat` | draw.css:22 @`.draw-pool`<br>parts.css:5 @`[data-page="overview"]`<br>parts.css:6 @`[data-page="farm"]`<br>parts.css:7 @`[data-page="ranch"]`<br>parts.css:8 @`[data-page="process"]`<br>…共 12 处 | 14 |
+| `--card` | match.css:158 @`.du-match` | 2 |
+| `--coat` | draw.css:22 @`.draw-pool`<br>match.css:185 @`.du-result .pl-poster`<br>match.css:186 @`.du-result.is-win .pl-poster`<br>parts.css:5 @`[data-page="overview"]`<br>parts.css:6 @`[data-page="farm"]`<br>…共 14 处 | 20 |
 | `--coat-deep` | shell.css:15 @`[data-mode="duel"]`<br>shell.css:20 @`[data-mode="expedition"]` | 2 |
-| `--coat-ink` | shell.css:14 @`[data-mode="duel"]`<br>shell.css:19 @`[data-mode="expedition"]` | 6 |
+| `--coat-ink` | shell.css:14 @`[data-mode="duel"]`<br>shell.css:19 @`[data-mode="expedition"]` | 9 |
 | `--cols` | reveal.css:108 @`.rv-wall`<br>reveal.css:128 @`.rv-wall.few`<br>reveal.css:129 @`.rv-wall.one`<br>reveal.css:131 @`.rv-wall`<br>reveal.css:132 @`.rv-wall.few` | 4 |
 | `--count` | **未定义** | 4 |
 | `--danger` | theme.css:56 @`:root, body.theme-dark, [data…`<br>theme.css:86 @`body` | 17 |
-| `--display` | theme.css:35 @`:root` | 80 |
+| `--display` | theme.css:35 @`:root` | 91 |
 | `--done` | **未定义** | 2 |
 | `--down` | **未定义** | 1 |
-| `--edge-bottom` | frame.css:9 @`:root`<br>shell.css:8 @`:root` | 12 |
-| `--edge-top` | frame.css:8 @`:root`<br>shell.css:7 @`:root` | 10 |
+| `--edge-bottom` | frame.css:9 @`:root`<br>shell.css:8 @`:root` | 14 |
+| `--edge-top` | frame.css:8 @`:root`<br>shell.css:7 @`:root` | 12 |
 | `--ex-block` | frame.css:14 @`body`<br>frame.css:25 @`[data-theme="dark"] body` | 0 |
 | `--ex-burn` | frame.css:16 @`body`<br>frame.css:27 @`[data-theme="dark"] body` | 0 |
 | `--ex-gold` | frame.css:17 @`body`<br>frame.css:28 @`[data-theme="dark"] body` | 4 |
@@ -1068,12 +1177,16 @@
 | `--ex-paper` | frame.css:20 @`body` | 3 |
 | `--ex-violet` | frame.css:18 @`body`<br>frame.css:29 @`[data-theme="dark"] body` | 1 |
 | `--face` | parts.css:5 @`[data-page="overview"]`<br>parts.css:6 @`[data-page="farm"]`<br>parts.css:7 @`[data-page="ranch"]`<br>parts.css:8 @`[data-page="process"]`<br>parts.css:9 @`[data-page="inn"]`<br>…共 6 处 | 1 |
-| `--faint` | viewer.css:7 @`:root`<br>viewer.css:7 @`:root`<br>theme.css:53 @`:root, body.theme-dark, [data…`<br>theme.css:83 @`body` | 41 |
+| `--faint` | viewer.css:7 @`:root`<br>viewer.css:7 @`:root`<br>theme.css:53 @`:root, body.theme-dark, [data…`<br>theme.css:83 @`body` | 44 |
 | `--fall` | ui.css:195 @`body.game-open`<br>ui.css:196 @`body.game-open.theme-dark` | 1 |
-| `--field-bg` | theme.css:57 @`:root, body.theme-dark, [data…`<br>theme.css:87 @`body` | 55 |
+| `--field-bg` | theme.css:57 @`:root, body.theme-dark, [data…`<br>theme.css:87 @`body` | 59 |
 | `--flat` | **未定义** | 1 |
+| `--foe` | piece.css:7 @`[data-mode="duel"]` | 9 |
+| `--foe-dark` | piece.css:8 @`[data-mode="duel"]` | 2 |
+| `--foe-ink` | piece.css:9 @`[data-mode="duel"]` | 2 |
 | `--foil` | theme.css:34 @`:root` | 16 |
 | `--g` | reveal.css:18 @`.rv .s-1`<br>reveal.css:19 @`.rv .s-2`<br>reveal.css:20 @`.rv .s-3`<br>reveal.css:21 @`.rv .s-4`<br>reveal.css:22 @`.rv .s-5`<br>…共 8 处 | 14 |
+| `--gap` | match.css:4 @`.du-match`<br>match.css:157 @`.du-match` | 2 |
 | `--glow` | style.css:687 @`.showcase-panel` | 3 |
 | `--go` | frame.css:14 @`body`<br>frame.css:29 @`[data-theme="dark"] body`<br>ui.css:102 @`html[data-go]`<br>ui.css:103 @`html[data-go="next"]`<br>ui.css:104 @`html[data-go="prev"]` | 10 |
 | `--go-ink` | frame.css:15 @`body`<br>frame.css:30 @`[data-theme="dark"] body` | 1 |
@@ -1081,9 +1194,10 @@
 | `--gold-ink` | viewer.css:10 @`:root`<br>viewer.css:10 @`:root` | 0 |
 | `--gold-soft` | viewer.css:9 @`:root`<br>viewer.css:9 @`:root` | 4 |
 | `--good` | shell.css:24 @`body`<br>shell.css:38 @`[data-theme="dark"] body` | 2 |
-| `--good-ink` | shell.css:25 @`body`<br>shell.css:39 @`[data-theme="dark"] body` | 1 |
+| `--good-ink` | shell.css:25 @`body`<br>shell.css:39 @`[data-theme="dark"] body` | 3 |
 | `--gx` | reveal.css:111 @`.rv-wall`<br>reveal.css:128 @`.rv-wall.few`<br>reveal.css:131 @`.rv-wall` | 3 |
 | `--gy` | reveal.css:112 @`.rv-wall`<br>reveal.css:128 @`.rv-wall.few`<br>reveal.css:131 @`.rv-wall`<br>reveal.css:132 @`.rv-wall.few` | 2 |
+| `--h` | piece.css:48 @`.du-edge` | 4 |
 | `--hand` | battle.css:3 @`.ex-battle`<br>battle.css:137 @`.ex-battle`<br>battle.css:149 @`.ex-battle` | 1 |
 | `--hi` | reveal.css:84 @`.rv-aura::before` | 1 |
 | `--holo` | viewer.css:13 @`:root`<br>viewer.css:13 @`:root` | 0 |
@@ -1095,31 +1209,33 @@
 | `--in-ink` | intro.css:5 @`.entry`<br>intro.css:18 @`.theme-dark .entry` | 3 |
 | `--in-paper` | intro.css:4 @`.entry`<br>intro.css:18 @`.theme-dark .entry` | 2 |
 | `--in-rise` | intro.css:227 @`.arriving` | 3 |
-| `--ink` | offline.html:8 @`:root`<br>offline.html:9 @`:root`<br>viewer.css:2 @`:root`<br>viewer.css:2 @`:root`<br>home-play.css:8 @`.play-card`<br>…共 8 处 | 7 |
+| `--ink` | offline.html:8 @`:root`<br>offline.html:9 @`:root`<br>viewer.css:2 @`:root`<br>viewer.css:2 @`:root`<br>pages.css:83 @`.du-meet .pl-poster-cast`<br>…共 10 处 | 15 |
 | `--k` | reveal.css:76 @`.rv-aura.r-common`<br>reveal.css:77 @`.rv-aura.r-rare`<br>reveal.css:78 @`.rv-aura.r-epic`<br>reveal.css:79 @`.rv-aura.r-legendary`<br>reveal.css:80 @`.rv-aura.r-ultimate` | 2 |
 | `--key` | **未定义** | 1 |
 | `--kind` | card.css:4 @`.ex-card`<br>card.css:22 @`.ex-card.is-attack`<br>card.css:23 @`.ex-card.is-skill`<br>card.css:24 @`.ex-card.is-power`<br>squad.css:25 @`.ex-brings button`<br>…共 7 处 | 4 |
 | `--kind-soft` | card.css:5 @`.ex-card`<br>card.css:22 @`.ex-card.is-attack`<br>card.css:23 @`.ex-card.is-skill`<br>card.css:24 @`.ex-card.is-power` | 1 |
-| `--lean` | parts.css:27 @`.poster-print, .poster-cast`<br>parts.css:199 @`.poster-print, .poster-cast`<br>home-play.css:80 @`.guide-slide-cast`<br>home-play.css:82 @`.guide-slide-cast + .guide-sl…`<br>home-play.css:96 @`.guide-slide-cast, .guide-sli…`<br>…共 7 处 | 10 |
-| `--line` | gallery.css:4 @`:root`<br>viewer.css:11 @`:root`<br>viewer.css:11 @`:root`<br>showcase.css:6 @`:root`<br>showcase.css:8 @`:root`<br>…共 7 处 | 88 |
-| `--line-soft` | viewer.css:12 @`:root`<br>viewer.css:12 @`:root`<br>theme.css:50 @`:root, body.theme-dark, [data…`<br>theme.css:80 @`body` | 30 |
+| `--lean` | pages.css:83 @`.du-meet .pl-poster-cast`<br>parts.css:27 @`.poster-print, .poster-cast`<br>parts.css:199 @`.poster-print, .poster-cast`<br>home-play.css:80 @`.guide-slide-cast`<br>home-play.css:82 @`.guide-slide-cast + .guide-sl…`<br>…共 8 处 | 11 |
+| `--line` | gallery.css:4 @`:root`<br>viewer.css:11 @`:root`<br>viewer.css:11 @`:root`<br>showcase.css:6 @`:root`<br>showcase.css:8 @`:root`<br>…共 7 处 | 95 |
+| `--line-soft` | viewer.css:12 @`:root`<br>viewer.css:12 @`:root`<br>theme.css:50 @`:root, body.theme-dark, [data…`<br>theme.css:80 @`body` | 32 |
 | `--lo` | reveal.css:85 @`.rv-aura::before` | 1 |
 | `--long` | **未定义** | 2 |
 | `--main` | offline.html:8 @`:root`<br>offline.html:9 @`:root` | 1 |
+| `--me` | piece.css:5 @`[data-mode="duel"]` | 12 |
+| `--me-ink` | piece.css:6 @`[data-mode="duel"]` | 2 |
 | `--mk-down` | market.css:6 @`.market-view`<br>market.css:21 @`body.game-open.theme-dark .ma…` | 6 |
 | `--mk-line-1` | market.css:7 @`.market-view`<br>market.css:22 @`body.game-open.theme-dark .ma…` | 0 |
 | `--mk-line-2` | market.css:8 @`.market-view`<br>market.css:23 @`body.game-open.theme-dark .ma…` | 0 |
 | `--mk-line-3` | market.css:9 @`.market-view`<br>market.css:24 @`body.game-open.theme-dark .ma…` | 0 |
 | `--mk-up` | market.css:5 @`.market-view`<br>market.css:20 @`body.game-open.theme-dark .ma…` | 6 |
-| `--muted` | gallery.css:7 @`:root`<br>viewer.css:6 @`:root`<br>viewer.css:6 @`:root`<br>showcase.css:6 @`:root`<br>showcase.css:8 @`:root`<br>…共 7 处 | 138 |
+| `--muted` | gallery.css:7 @`:root`<br>viewer.css:6 @`:root`<br>viewer.css:6 @`:root`<br>showcase.css:6 @`:root`<br>showcase.css:8 @`:root`<br>…共 7 处 | 150 |
 | `--n` | **未定义** | 2 |
 | `--name` | reveal.css:113 @`.rv-wall`<br>reveal.css:128 @`.rv-wall.few`<br>reveal.css:129 @`.rv-wall.one` | 2 |
 | `--navy` | viewer.css:3 @`:root`<br>viewer.css:3 @`:root` | 0 |
 | `--on` | offline.html:8 @`:root`<br>offline.html:9 @`:root`<br>showcase.css:6 @`:root`<br>showcase.css:8 @`:root` | 2 |
 | `--pack` | **未定义** | 1 |
 | `--page` | showcase.css:6 @`:root`<br>showcase.css:8 @`:root` | 1 |
-| `--panel` | gallery.css:3 @`:root`<br>viewer.css:4 @`:root`<br>viewer.css:4 @`:root`<br>theme.css:47 @`:root, body.theme-dark, [data…`<br>theme.css:77 @`body` | 48 |
-| `--panel-2` | theme.css:48 @`:root, body.theme-dark, [data…`<br>theme.css:78 @`body` | 9 |
+| `--panel` | gallery.css:3 @`:root`<br>viewer.css:4 @`:root`<br>viewer.css:4 @`:root`<br>theme.css:47 @`:root, body.theme-dark, [data…`<br>theme.css:77 @`body` | 56 |
+| `--panel-2` | theme.css:48 @`:root, body.theme-dark, [data…`<br>theme.css:78 @`body` | 10 |
 | `--paper` | gallery.css:6 @`:root`<br>viewer.css:5 @`:root`<br>viewer.css:5 @`:root` | 4 |
 | `--print-narrow` | **未定义** | 1 |
 | `--prism` | ui.css:290 @`.prism`<br>ui.css:298 @`.theme-dark .prism` | 1 |
@@ -1137,10 +1253,11 @@
 | `--sheen` | ui.css:304 @`.pass-tile:is(.r-epic, .r-leg…`<br>ui.css:314 @`.pass-tile.r-legendary .art::…`<br>ui.css:315 @`.pass-tile.r-ultimate .art::a…`<br>ui.css:316 @`.pass-tile.prism .art::after` | 1 |
 | `--soft` | offline.html:8 @`:root`<br>offline.html:9 @`:root` | 1 |
 | `--spot` | card-viewer.css:3 @`.cv`<br>card-viewer.css:106 @`.cv` | 6 |
-| `--stripe` | parts.css:22 @`.pl-poster-cast`<br>parts.css:141 @`.pl-poster-cast` | 2 |
+| `--stripe` | pages.css:83 @`.du-meet .pl-poster-cast`<br>parts.css:22 @`.pl-poster-cast`<br>parts.css:141 @`.pl-poster-cast` | 2 |
 | `--t` | reveal.css:76 @`.rv-aura.r-common`<br>reveal.css:77 @`.rv-aura.r-rare`<br>reveal.css:78 @`.rv-aura.r-epic`<br>reveal.css:79 @`.rv-aura.r-legendary`<br>reveal.css:80 @`.rv-aura.r-ultimate` | 1 |
 | `--tab-h` | frame.css:6 @`:root`<br>frame.css:239 @`:root`<br>frame.css:259 @`:root`<br>ui.css:4 @`:root`<br>ui.css:70 @`:root`<br>…共 6 处 | 4 |
-| `--text` | showcase.css:6 @`:root`<br>showcase.css:8 @`:root`<br>theme.css:51 @`:root, body.theme-dark, [data…`<br>theme.css:81 @`body` | 81 |
+| `--tall` | match.css:194 @`.du-result .pl-poster .pl-pos…`<br>pages.css:29 @`.pl-poster .pl-poster-cast`<br>pages.css:144 @`.du-today .pl-poster-cast` | 2 |
+| `--text` | showcase.css:6 @`:root`<br>showcase.css:8 @`:root`<br>theme.css:51 @`:root, body.theme-dark, [data…`<br>theme.css:81 @`body` | 95 |
 | `--tier` | **未定义** | 6 |
 | `--title` | frame.css:12 @`body` | 6 |
 | `--toast-bg` | theme.css:64 @`:root, body.theme-dark, [data…`<br>theme.css:94 @`body` | 4 |
@@ -1151,10 +1268,12 @@
 | `--toast-success-text` | theme.css:68 @`:root, body.theme-dark, [data…`<br>theme.css:98 @`body` | 2 |
 | `--toast-text` | theme.css:66 @`:root, body.theme-dark, [data…`<br>theme.css:96 @`body` | 3 |
 | `--tone` | battle-fx.css:48 @`.ex-burst`<br>battle-fx.css:49 @`.ex-burst.is-block`<br>battle-fx.css:50 @`.ex-burst.is-burn`<br>map.css:30 @`.ex-node`<br>map.css:34 @`.ex-node.is-elite`<br>…共 12 处 | 9 |
+| `--u` | deck.css:35 @`.du-tile .du-piece`<br>deck.css:79 @`.du-tile .du-piece`<br>piece.css:20 @`.du-piece` | 9 |
 | `--up` | **未定义** | 1 |
-| `--w` | reveal.css:115 @`.rv-wall` | 16 |
+| `--w` | piece.css:47 @`.du-edge`<br>reveal.css:115 @`.rv-wall` | 19 |
 | `--warn` | frame.css:16 @`body` | 10 |
 | `--warn-ink` | frame.css:17 @`body`<br>frame.css:31 @`[data-theme="dark"] body` | 2 |
+| `--wide` | match.css:87 @`.du-board` | 2 |
 | `--x` | battle.css:131 @`.ex-focus` | 2 |
 | `--y` | **未定义** | 1 |
 | `--zoom` | ui.css:102 @`html[data-go]`<br>ui.css:105 @`html[data-go="in"]`<br>ui.css:106 @`html[data-go="out"]` | 1 |
@@ -1168,6 +1287,8 @@
 | `cv-rise` | card-viewer.css:140 | `.cv-poster`@card-viewer.css:48 |
 | `cv-pop` | card-viewer.css:141 | `.cv-share-view canvas`@card-viewer.css:94 |
 | `cv-hint` | card-viewer.css:142 | `.cv-hint`@card-viewer.css:52 |
+| `du-hint` | match.css:129 | `.is-hinted::before`@match.css:128 |
+| `du-slam` | match.css:188 | `.du-result h1`@match.css:187 |
 | `ex-breathe` | map.css:49 | `.ex-node.is-open > i`@map.css:39<br>`.ex-boss.is-open`@map.css:48 |
 | `ex-breathe-soft` | map.css:51 | `.ex-boss.is-open`@map.css:50 |
 | `ex-step` | squad.css:20 | `.ex-slot img`@squad.css:16 |
@@ -1231,6 +1352,16 @@
 | `draw.css` | `@media (max-width: 1000px) and (max-height: 700px)` | 1 | 147 |
 | `draw.css` | `@media (max-height: 560px)` | 1 | 152 |
 | `draw.css` | `@media (max-height: 420px)` | 1 | 170 |
+| `deck.css` | `@media (max-width: 1000px)` | 1 | 60 |
+| `deck.css` | `@media (max-width: 760px)` | 1 | 75 |
+| `match.css` | `@media (min-width: 700px) and (orientation: landscape)` | 1 | 155 |
+| `match.css` | `@media (min-width: 1001px)` | 1 | 174 |
+| `match.css` | `@media (max-width: 760px)` | 1 | 193 |
+| `match.css` | `@media (max-width: 380px)` | 1 | 210 |
+| `pages.css` | `@media (max-width: 1000px)` | 1 | 136 |
+| `pages.css` | `@media (max-width: 760px)` | 1 | 139 |
+| `piece.css` | `@container (max-width: 92px)` | 1 | 84 |
+| `piece.css` | `@container (max-width: 60px)` | 1 | 87 |
 | `battle-fx.css` | `@media (max-width: 760px)` | 1 | 75 |
 | `battle.css` | `@media (max-width: 760px)` | 1 | 136 |
 | `battle.css` | `@media (max-width: 760px) and (max-height: 760px)` | 1 | 148 |

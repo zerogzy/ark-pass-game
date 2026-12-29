@@ -24,7 +24,7 @@
 .ex-rank > .pl-panel { max-width: 720px; }
 .ex-mine-rank { margin-top: 8px; border-top: 1px solid var(--line); }
 .avatar { position: relative; display: grid; flex: none; place-items: center; overflow: hidden; width: 40px; height: 40px; border-radius: 50%; background: var(--seal); color: var(--seal-ink); font: 600 17px/1 var(--serif); }
-.avatar-emblem { background: url("../../face.webp?v=20261229-85") center / cover no-repeat; }
+.avatar-emblem { background: url("../../face.webp?v=20261230-86") center / cover no-repeat; }
 .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 @media (max-width: 760px) {

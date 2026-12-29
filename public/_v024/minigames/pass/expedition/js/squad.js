@@ -1,13 +1,13 @@
 // 编队：四位干员并排站着，底下是可选的干员。点一位就上场，再点就下场；点台上的看他带来的牌。
-import { api, esc, run as guard, sound, toast } from '../../play/shell.js?v=20261229-85';
-import { createTileWindow } from '../../tile-window.js?v=20261229-85';
-import { bust, figure } from './art.js?v=20261229-85';
-import { icon } from './icons.js?v=20261229-85';
-import { currentDepth } from './lobby.js?v=20261229-85';
-import { autoSquad, getRoster, keepSquad, savedSquad, SIZE } from './roster.js?v=20261229-85';
-import { getGuide, startRun } from './store.js?v=20261229-85';
-import { showTip } from './tip.js?v=20261229-85';
-import { showCards, zoomCard } from './views.js?v=20261229-85';
+import { api, esc, run as guard, sound, toast } from '../../play/shell.js?v=20261230-86';
+import { createTileWindow } from '../../tile-window.js?v=20261230-86';
+import { bust, figure } from './art.js?v=20261230-86';
+import { icon } from './icons.js?v=20261230-86';
+import { currentDepth } from './lobby.js?v=20261230-86';
+import { autoSquad, getRoster, keepSquad, savedSquad, SIZE } from './roster.js?v=20261230-86';
+import { getGuide, startRun } from './store.js?v=20261230-86';
+import { showTip } from './tip.js?v=20261230-86';
+import { showCards, zoomCard } from './views.js?v=20261230-86';
 
 const JOBS = [
   ['pioneer', '先锋'], ['warrior', '近卫'], ['tank', '重装'], ['sniper', '狙击'],

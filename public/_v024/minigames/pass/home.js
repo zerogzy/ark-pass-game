@@ -1,5 +1,5 @@
 // 首页：今日黄历与签到、行情摘要、最近抽到，玩法入口交给 home-play.js。轮播、公告和活动在 guide.js。
-import { createPlayCards } from './home-play.js?v=20261229-85';
+import { createPlayCards } from './home-play.js?v=20261230-86';
 
 const $ = (selector) => document.querySelector(selector);
 const POLL_MS = 15000;

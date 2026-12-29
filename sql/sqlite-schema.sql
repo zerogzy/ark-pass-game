@@ -297,6 +297,39 @@ CREATE TABLE IF NOT EXISTS play_rewards (
 ) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS idx_play_rewards_updated ON play_rewards(updated_at);
 
+-- 九宫对弈。duel_players 每人一行：牌组、守阵、守擂进度、擂台积分；duel_matches 是最近一局，每人最多一局。
+
+CREATE TABLE IF NOT EXISTS duel_players (
+  player_id TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE,
+  decks_json TEXT NOT NULL DEFAULT '[]',
+  defense INTEGER NULL,
+  keepers_json TEXT NOT NULL DEFAULT '{}',
+  arena_json TEXT NOT NULL DEFAULT '{}',
+  points INTEGER NOT NULL,
+  season TEXT NOT NULL,
+  season_games INTEGER NOT NULL DEFAULT 0,
+  season_wins INTEGER NOT NULL DEFAULT 0,
+  guard_wins INTEGER NOT NULL DEFAULT 0,
+  guard_losses INTEGER NOT NULL DEFAULT 0,
+  last_season TEXT NOT NULL DEFAULT '',
+  last_points INTEGER NOT NULL DEFAULT 0,
+  wins INTEGER NOT NULL DEFAULT 0,
+  losses INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_duel_players_season ON duel_players(season);
+CREATE INDEX IF NOT EXISTS idx_duel_players_points ON duel_players(points);
+
+CREATE TABLE IF NOT EXISTS duel_matches (
+  player_id TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE,
+  match_id TEXT NOT NULL,
+  request_id TEXT NOT NULL,
+  request_hash TEXT NOT NULL,
+  active INTEGER NOT NULL,
+  state_json TEXT NOT NULL,
+  last_json TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
 -- 残响远征：每人一行进度；进行中的一局单独存，每人最多一局，结束后留到下一局开始，好让断线的人重新取回结算。
 
 CREATE TABLE IF NOT EXISTS expedition_progress (

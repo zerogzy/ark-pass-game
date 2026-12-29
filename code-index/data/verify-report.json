@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-29T22:35:58.448Z",
- "commit": "9202723a0e8ff8c0ab4117f5911bac6b4444435e",
+ "generatedAt": "2026-12-29T22:47:14.399Z",
+ "commit": "40282eed5904b040b6691a241b299cb45cc7f6b0",
  "pass": false,
  "mutationsDetected": true,
  "results": [
@@ -10,8 +10,8 @@
    "method": "git ls-files --cached --others --exclude-standard 去掉已从磁盘删除的，得到的路径集合与 index.files 逐一比对（没有 git add 的新文件也算）",
    "pass": true,
    "numbers": {
-    "git可见": 6722,
-    "索引": 6722,
+    "git可见": 6761,
+    "索引": 6761,
     "仅git": 0,
     "仅索引": 0
    },
@@ -24,8 +24,8 @@
    "method": "用 fs.readdirSync 递归遍历仓库目录（排除 .git、node_modules、code-index/ 与 .gitignore 忽略的文件），与 index.files 比对",
    "pass": true,
    "numbers": {
-    "磁盘": 6722,
-    "索引": 6722,
+    "磁盘": 6761,
+    "索引": 6761,
     "仅磁盘": 0,
     "仅索引": 0
    },
@@ -39,10 +39,10 @@
    "pass": true,
    "numbers": {
     "HEAD文件": 6722,
-    "索引": 6722,
-    "与HEAD一致": 6722,
-    "未提交改动": 0,
-    "commit": "9202723a"
+    "索引": 6761,
+    "与HEAD一致": 6636,
+    "未提交改动": 127,
+    "commit": "40282eed"
    },
    "problems": [],
    "problemCount": 0
@@ -53,9 +53,9 @@
    "method": "逐个读取磁盘文件，按 git blob 的定义（sha1(\"blob <长度>\\0\" + 内容)）自行计算哈希：先按原始字节算，不一致时再把 CRLF 归一成 LF 算；任一与 index.files[].oid 相同即视为内容一致",
    "pass": true,
    "numbers": {
-    "已哈希": 6722,
-    "原始字节一致": 6485,
-    "仅换行符不同": 237,
+    "已哈希": 6761,
+    "原始字节一致": 6455,
+    "仅换行符不同": 306,
     "不一致": 0
    },
    "problems": [],
@@ -67,9 +67,9 @@
    "method": "独立读取每个文本文件，标记所有顶层单元的 [docStart|start, end] 行区间，统计未被覆盖的非空行",
    "pass": true,
    "numbers": {
-    "文本文件": 331,
-    "总行数": 135040,
-    "非空行": 131553,
+    "文本文件": 370,
+    "总行数": 140003,
+    "非空行": 136024,
     "未覆盖": 0
    },
    "problems": [],
@@ -81,10 +81,10 @@
    "method": "用 meriyah（与提取器所用的 acorn 无关的另一个解析器）解析每个 JS 文件与内联脚本，取每个函数体、类体的 行:列 位置，与索引中 fn/method/cb/class 单元逐个比对；并比对顶层语句数、import 数、导出名",
    "pass": true,
    "numbers": {
-    "JS文件(含内联脚本所在HTML)": 218,
-    "函数": 4227,
+    "JS文件(含内联脚本所在HTML)": 254,
+    "函数": 4973,
     "类": 5,
-    "顶层语句": 3041
+    "顶层语句": 3653
    },
    "problems": [],
    "problemCount": 0
@@ -95,12 +95,12 @@
    "method": "不经过任何解析器，直接用正则逐行匹配 function 声明、函数赋值、class、顶格变量声明、addEventListener、process.env，再到索引里按「文件+行号+名字」查找",
    "pass": true,
    "numbers": {
-    "function声明": 1132,
-    "函数赋值": 534,
+    "function声明": 1328,
+    "函数赋值": 656,
     "class": 5,
-    "顶格变量": 997,
-    "addEventListener": 189,
-    "process.env": 46
+    "顶格变量": 1210,
+    "addEventListener": 194,
+    "process.env": 48
    },
    "problems": [],
    "problemCount": 0
@@ -111,9 +111,9 @@
    "method": "真实加载 app/server.js（Fastify 照常注册路由，不监听端口；数据库在系统临时目录），用 onRoute 钩子收集实际注册的路由，与索引的路由表比对",
    "pass": true,
    "numbers": {
-    "运行时路由": 59,
-    "其中 Fastify 自动补的 HEAD": 6,
-    "索引路由": 53
+    "运行时路由": 71,
+    "其中 Fastify 自动补的 HEAD": 7,
+    "索引路由": 64
    },
    "problems": [],
    "problemCount": 0
@@ -124,8 +124,8 @@
    "method": "对 app/ 下每个模块执行动态 import()，取 Object.keys(模块命名空间)，与索引中标记为导出的单元比对（admin.js 是命令行入口，不加载）",
    "pass": true,
    "numbers": {
-    "模块": 61,
-    "导出名": 317
+    "模块": 74,
+    "导出名": 394
    },
    "problems": [],
    "problemCount": 0
@@ -136,9 +136,9 @@
    "method": "用 css-tree（与提取器所用的 postcss 无关）解析每个样式表与内联 <style>，取每条规则、每个 at 规则的起始行，与索引中 rule/atrule 单元比对",
    "pass": true,
    "numbers": {
-    "样式表": 34,
-    "规则": 3051,
-    "at规则": 143
+    "样式表": 37,
+    "规则": 3328,
+    "at规则": 155
    },
    "problems": [],
    "problemCount": 0
@@ -149,7 +149,7 @@
    "method": "不解析，去掉注释和字符串后直接数 \"{\" 的个数，应等于索引中 规则数 + 带块的 at 规则数",
    "pass": true,
    "numbers": {
-    "花括号": 3194
+    "花括号": 3483
    },
    "problems": [],
    "problemCount": 0
@@ -160,11 +160,11 @@
    "method": "用 htmlparser2（与提取器所用的 parse5 无关）流式解析每个 HTML，收集所有 id、class、data-* 及其行号，与索引交叉表比对",
    "pass": true,
    "numbers": {
-    "HTML文件": 15,
-    "元素": 1105,
-    "id": 191,
-    "class": 540,
-    "data-*": 88
+    "HTML文件": 14,
+    "元素": 1026,
+    "id": 187,
+    "class": 477,
+    "data-*": 77
    },
    "problems": [],
    "problemCount": 0
@@ -175,7 +175,7 @@
    "method": "把 <script>/<style>/注释内容挖空后，用正则匹配 id=\"…\"，与索引中的 id 集合比对",
    "pass": true,
    "numbers": {
-    "id": 191
+    "id": 187
    },
    "problems": [],
    "problemCount": 0
@@ -186,9 +186,9 @@
    "method": "把 sql/sqlite-schema.sql 在内存 SQLite（node:sqlite）里真实执行，再查 sqlite_master 与 PRAGMA table_info，得到实际的表、列、索引，与索引中该文件的单元比对",
    "pass": true,
    "numbers": {
-    "表": 27,
-    "列": 168,
-    "索引": 14
+    "表": 29,
+    "列": 191,
+    "索引": 16
    },
    "problems": [],
    "problemCount": 0
@@ -199,9 +199,9 @@
    "method": "去掉注释后数 CREATE TABLE、CREATE INDEX 与分号结尾的语句数，与每个 .sql 文件的索引单元数比对",
    "pass": true,
    "numbers": {
-    "CREATE TABLE": 36,
-    "CREATE INDEX": 14,
-    "语句": 68
+    "CREATE TABLE": 38,
+    "CREATE INDEX": 16,
+    "语句": 72
    },
    "problems": [],
    "problemCount": 0
@@ -239,35 +239,16 @@
    "id": "I1",
    "title": "说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明",
    "method": "读取合并后的 data/semantic.json，逐个核对 describe=true 的单元、全部非图片文件、全部素材分组",
-   "pass": false,
+   "pass": true,
    "numbers": {
-    "应描述单元": 5157,
-    "建索引时经第二方复核": 677,
-    "随改动更新": 4471,
-    "文件小结": 333,
+    "应描述单元": 5804,
+    "建索引时经第二方复核": 676,
+    "随改动更新": 5128,
+    "文件小结": 372,
     "素材目录": 21
    },
-   "problems": [
-    "缺少描述：public/_v024/minigames/pass/expedition/js/app.js#let:tab@21",
-    "缺少描述：public/_v024/minigames/pass/expedition/js/foe.js#fn:heal@31",
-    "缺少描述：public/_v024/minigames/pass/expedition/js/hud.js#fn:actions.rules@37",
-    "缺少描述：public/_v024/minigames/pass/expedition/js/hud.js#fn:ACTIONS.deck@55",
-    "缺少描述：public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.energy@69",
-    "缺少描述：public/_v024/minigames/pass/expedition/js/player.js#fn:HANDLERS.heal@135",
-    "缺少描述：public/_v024/minigames/pass/expedition/js/rooms.js#fn:SHOP.card@52",
-    "缺少描述：public/_v024/minigames/pass/expedition/js/roster.js#const:SIZE@6",
-    "缺少描述：public/_v024/minigames/pass/expedition/js/squad.js#cb:(anonymous fn)@153",
-    "缺少文件小结：public/_v024/minigames/pass/expedition/css/library.css",
-    "缺少文件小结：public/_v024/minigames/pass/expedition/css/squad.css",
-    "缺少文件小结：public/_v024/minigames/pass/expedition/js/hud.js",
-    "缺少文件小结：public/_v024/minigames/pass/expedition/js/icons.js",
-    "缺少文件小结：public/_v024/minigames/pass/expedition/js/library.js",
-    "缺少文件小结：public/_v024/minigames/pass/expedition/js/relic-icons.js",
-    "缺少文件小结：public/_v024/minigames/pass/expedition/js/rooms.js",
-    "缺少文件小结：public/_v024/minigames/pass/expedition/js/rules.js",
-    "缺少文件小结：public/_v024/minigames/pass/expedition/js/tip.js"
-   ],
-   "problemCount": 18
+   "problems": [],
+   "problemCount": 0
   },
   {
    "id": "I2",
@@ -275,7 +256,7 @@
    "method": "每条说明都存着写下或核对它时那段源码的指纹；这里从磁盘重新读源码算指纹逐条比对，源码变了而说明没有重新核对的都会报出来。同时检查说明里没有写死行号",
    "pass": true,
    "numbers": {
-    "对得上": 5493,
+    "对得上": 6197,
     "待核对": 0
    },
    "problems": [],
@@ -287,9 +268,22 @@
    "method": "取 app/ 与前端目录下的每个 .js / .css / .html，按文件名在 data/overview.md 里查找",
    "pass": false,
    "numbers": {
-    "应提到": 206
+    "应提到": 238
    },
    "problems": [
+    "data/overview.md 没有提到 app/duel/ai.js",
+    "data/overview.md 没有提到 app/duel/arena.js",
+    "data/overview.md 没有提到 app/duel/builder.js",
+    "data/overview.md 没有提到 app/duel/decks.js",
+    "data/overview.md 没有提到 app/duel/index.js",
+    "data/overview.md 没有提到 app/duel/keepers.js",
+    "data/overview.md 没有提到 app/duel/match.js",
+    "data/overview.md 没有提到 app/duel/play.js",
+    "data/overview.md 没有提到 app/duel/points.js",
+    "data/overview.md 没有提到 app/duel/rules.js",
+    "data/overview.md 没有提到 app/duel/seed.js",
+    "data/overview.md 没有提到 app/duel/store.js",
+    "data/overview.md 没有提到 app/duel/values.js",
     "data/overview.md 没有提到 app/expedition/codex.js",
     "data/overview.md 没有提到 app/expedition/content/balance.js",
     "data/overview.md 没有提到 app/expedition/content/cards-back.js",
@@ -316,22 +310,9 @@
     "data/overview.md 没有提到 app/expedition/engine/run.js",
     "data/overview.md 没有提到 app/expedition/engine/score.js",
     "data/overview.md 没有提到 app/expedition/engine/squad.js",
-    "data/overview.md 没有提到 app/expedition/engine/text.js",
-    "data/overview.md 没有提到 app/expedition/engine/triggers.js",
-    "data/overview.md 没有提到 app/expedition/engine/values.js",
-    "data/overview.md 没有提到 app/expedition/guide.js",
-    "data/overview.md 没有提到 app/expedition/index.js",
-    "data/overview.md 没有提到 app/expedition/store.js",
-    "data/overview.md 没有提到 app/play/rewards.js",
-    "data/overview.md 没有提到 app/play/routes.js",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/expedition/css/battle-fx.css",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/expedition/css/battle.css",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/expedition/css/card.css",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/expedition/css/library.css",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/expedition/css/lobby.css",
-    "data/overview.md 没有提到 public/_v024/minigames/pass/expedition/css/map.css"
+    "data/overview.md 没有提到 app/expedition/engine/text.js"
    ],
-   "problemCount": 78
+   "problemCount": 106
   },
   {
    "id": "J",
@@ -340,10 +321,10 @@
    "pass": true,
    "numbers": {
     "文档": 15,
-    "应有锚点": 19207,
-    "实有锚点": 19207,
-    "文件": 6722,
-    "单元": 12464
+    "应有锚点": 20662,
+    "实有锚点": 20662,
+    "文件": 6761,
+    "单元": 13880
    },
    "problems": [],
    "problemCount": 0
@@ -457,12 +438,12 @@
    "detected": true
   },
   {
-   "title": "从索引里删掉一条路由：POST /api/expedition/state",
+   "title": "从索引里删掉一条路由：GET /api/duel/cards",
    "checks": [
     {
      "id": "C3",
      "detected": true,
-     "sample": "运行时存在而索引没有的路由：POST /api/expedition/state"
+     "sample": "运行时存在而索引没有的路由：GET /api/duel/cards"
     }
    ],
    "detected": true
@@ -521,7 +502,7 @@
     {
      "id": "F2",
      "detected": true,
-     "sample": "sql/sqlite-schema.sql：CREATE INDEX 14 条，索引 13 条"
+     "sample": "sql/sqlite-schema.sql：CREATE INDEX 16 条，索引 15 条"
     }
    ],
    "detected": true

@@ -1,5 +1,5 @@
 // 牌的效果缩成一两个词：手牌小，只写「伤害 6」「护盾 7」；整句留给放大的牌。
-import { esc } from '../../play/shell.js?v=20261229-85';
+import { esc } from '../../play/shell.js?v=20261230-86';
 
 /** 状态的中文名和颜色归类，图标用同一个代号。 */
 export const STATUS_NAMES = {

@@ -6,29 +6,54 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#16191e">
   <meta name="description" content="九宫对弈：三乘三的棋盘，用自己的通行证对决。">
-  <link rel="icon" href="../favicon.png?v=20261229-85" type="image/png">
+  <link rel="icon" href="../favicon.png?v=20261230-86" type="image/png">
   <title>九宫对弈</title>
-  <script src="../play/theme.js?v=20261229-85"></script>
-  <link rel="stylesheet" href="../theme.css?v=20261229-85">
-  <link rel="stylesheet" href="../play/shell.css?v=20261229-85">
-  <link rel="stylesheet" href="../play/parts.css?v=20261229-85">
-  <link rel="modulepreload" href="../play/shell.js?v=20261229-85">
-  <link rel="modulepreload" href="../play/host.js?v=20261229-85">
-  <link rel="modulepreload" href="../play/net.js?v=20261229-85">
-  <link rel="modulepreload" href="../play/sheet.js?v=20261229-85">
-  <link rel="modulepreload" href="../play/icons.js?v=20261229-85">
-  <link rel="modulepreload" href="../play/sound.js?v=20261229-85">
-  <link rel="modulepreload" href="../foley-synth.js?v=20261229-85">
+  <script src="../play/theme.js?v=20261230-86"></script>
+  <link rel="stylesheet" href="../theme.css?v=20261230-86">
+  <link rel="stylesheet" href="../play/shell.css?v=20261230-86">
+  <link rel="stylesheet" href="../play/parts.css?v=20261230-86">
+  <link rel="stylesheet" href="css/piece.css?v=20261230-86">
+  <link rel="stylesheet" href="css/pages.css?v=20261230-86">
+  <link rel="stylesheet" href="css/match.css?v=20261230-86">
+  <link rel="stylesheet" href="css/deck.css?v=20261230-86">
+  <link rel="modulepreload" href="../play/shell.js?v=20261230-86">
+  <link rel="modulepreload" href="../play/host.js?v=20261230-86">
+  <link rel="modulepreload" href="../play/net.js?v=20261230-86">
+  <link rel="modulepreload" href="../play/sheet.js?v=20261230-86">
+  <link rel="modulepreload" href="../play/icons.js?v=20261230-86">
+  <link rel="modulepreload" href="../play/sound.js?v=20261230-86">
+  <link rel="modulepreload" href="../foley-synth.js?v=20261230-86">
+  <link rel="modulepreload" href="../tile-window.js?v=20261230-86">
+  <link rel="modulepreload" href="js/app.js?v=20261230-86">
+  <link rel="modulepreload" href="js/arena.js?v=20261230-86">
+  <link rel="modulepreload" href="js/auto-deck.js?v=20261230-86">
+  <link rel="modulepreload" href="js/data.js?v=20261230-86">
+  <link rel="modulepreload" href="js/deck.js?v=20261230-86">
+  <link rel="modulepreload" href="js/home.js?v=20261230-86">
+  <link rel="modulepreload" href="js/lesson.js?v=20261230-86">
+  <link rel="modulepreload" href="js/manual.js?v=20261230-86">
+  <link rel="modulepreload" href="js/match.js?v=20261230-86">
+  <link rel="modulepreload" href="js/piece.js?v=20261230-86">
+  <link rel="modulepreload" href="js/pointer.js?v=20261230-86">
+  <link rel="modulepreload" href="js/rank.js?v=20261230-86">
+  <link rel="modulepreload" href="js/result.js?v=20261230-86">
+  <link rel="modulepreload" href="js/rules.js?v=20261230-86">
+  <link rel="modulepreload" href="js/table-motion.js?v=20261230-86">
+  <link rel="modulepreload" href="js/table-view.js?v=20261230-86">
+  <link rel="modulepreload" href="js/versus.js?v=20261230-86">
 </head>
 <body>
   <header class="pl-top">
     <a class="pl-brand" href="../" data-leave aria-label="返回缘缘庄通行证">
       <svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-      <img src="../face.webp?v=20261229-85" alt="" width="44" height="44">
+      <img src="../face.webp?v=20261230-86" alt="" width="44" height="44">
       <span><b>九宫对弈</b><small>YUANYUANZHUANG DUEL</small></span>
     </a>
     <div class="pl-top-right">
       <span class="pl-coins" title="缘元"><i class="coin-mark" aria-hidden="true"></i><b data-balance>0</b></span>
+      <button class="pl-top-btn" type="button" data-manual aria-label="规则">
+        <svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500c2.500-.8 5-.8 8 .7 3-1.500 5.500-1.500 8-.7v13.300c-2.500-.8-5-.8-8 .7-3-1.500-5.500-1.500-8-.7zM12 6.200v13.300"/></svg>
+      </button>
       <button class="pl-top-btn" type="button" data-sound aria-label="声音"></button>
     </div>
   </header>
@@ -38,8 +63,9 @@
     <div class="pl-skel is-block"></div>
     <div class="pl-skel is-block"></div>
   </main>
+  <nav class="pl-tabs" aria-label="九宫对弈"><i></i></nav>
 
   <noscript>请启用 JavaScript 以进入游戏。</noscript>
-  <script type="module" src="../play/shell.js?v=20261229-85"></script>
+  <script type="module" src="js/app.js?v=20261230-86"></script>
 </body>
 </html>

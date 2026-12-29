@@ -1,8 +1,8 @@
 /* 公开展示页（showcase.html），明暗跟随系统。Pass Print 等字体给立体卡背的印刷字用。 */
-@font-face { font-family: "YYZ Serif"; src: url("./fonts/yyz-serif.woff2?v=20261229-85") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Pass Print"; src: url("./fonts/print-latin.woff2?v=20261229-85") format("woff2"); font-weight: 500 900; font-display: swap; }
-@font-face { font-family: "Pass Print SC"; src: url("./fonts/print-sc.woff2?v=20261229-85") format("woff2"); font-weight: 400 800; font-display: swap; }
-@font-face { font-family: "Pass Narrow"; src: url("./fonts/print-narrow.woff2?v=20261229-85") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "YYZ Serif"; src: url("./fonts/yyz-serif.woff2?v=20261230-86") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Pass Print"; src: url("./fonts/print-latin.woff2?v=20261230-86") format("woff2"); font-weight: 500 900; font-display: swap; }
+@font-face { font-family: "Pass Print SC"; src: url("./fonts/print-sc.woff2?v=20261230-86") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Pass Narrow"; src: url("./fonts/print-narrow.woff2?v=20261230-86") format("woff2"); font-weight: 400; font-display: swap; }
 :root { color-scheme: light dark; --page: #eef0f3; --text: #16181c; --muted: #5a616b; --line: #d5d9df; --button: #16181c; --on: #fff; }
 @media (prefers-color-scheme: dark) {
   :root { --page: #0e1013; --text: #f2f3f1; --muted: #a4abb5; --line: #343a43; --button: #f2f3ef; --on: #121417; }

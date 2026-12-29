@@ -12,7 +12,7 @@
 | [`sql/002_draw.sql`](#f-8398799e54) | 16 | 10 | 历史 MySQL/MariaDB 迁移脚本第 2 步：为抽卡层增加两张全局计数表 `pass_serials`（按卡面 key 的序号）和 `pass_counters`（命名计… |
 | [`sql/003_device_guest.sql`](#f-e04b197218) | 19 | 11 | 历史 MariaDB 迁移脚本第 3 步：实现「每个浏览器设备只有一份游客存档」——给 `sessions` 加 `device_hash` 列、新建 `guest_device… |
 | [`sql/README.md`](#f-fca6a46d45) | 8 | 1 | `sql/` 目录的简短英文说明（8 行）：声明当前生效的数据库是 SQLite，由 `sqlite-schema.sql` 在 `ARK_DB_PATH`（默认 `data/a… |
-| [`sql/sqlite-schema.sql`](#f-3869af7563) | 326 | 241 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 27 张表（`accounts`、`players`、`sessions`、`guest_devices`、`d… |
+| [`sql/sqlite-schema.sql`](#f-3869af7563) | 359 | 269 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 29 张表（`accounts`、`players`、`sessions`、`guest_devices`、`d… |
 
 ## 逐文件索引
 
@@ -139,9 +139,9 @@
 
 ### `sql/sqlite-schema.sql` <a id="f-3869af7563"></a>
 
-> 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 27 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatars`、`recovery_codes`、`idempotency`、`pass_serials`（旧的顺序号）、`pass_stamps`（已发出的钢印号）、`pass_counters`、`schema_migrations`，农庄的 `friends`、`friend_requests` 和只在升级时读一次的旧表 `follows`，模拟股市的 9 张 `market_*` 表，新玩法的发奖次数 `play_rewards`，以及残响远征的 `expedition_progress` 和 `expedition_runs`）、14 个索引和初始行。`app/db.js` 在模块加载时（`app/server.js` 启动以及每次运行 `app/admin.js`）用 `db.exec` 把整个文件执行一遍，库文件路径取 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`），同时开启 WAL 和 `foreign_keys = ON`，所以文件里的外键级联是真正生效的。所有语句都是 `IF NOT EXISTS` / `INSERT OR IGNORE`，可重复执行，旧钢印号和旧农庄关注关系的迁移靠 `schema_migrations` 里的标记只搬一次；也正因如此，修改已有表的列定义不会作用到现存数据库，项目里没有通用的迁移机制。
+> 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 29 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatars`、`recovery_codes`、`idempotency`、`pass_serials`（旧的顺序号）、`pass_stamps`（已发出的钢印号）、`pass_counters`、`schema_migrations`，农庄的 `friends`、`friend_requests` 和只在升级时读一次的旧表 `follows`，模拟股市的 9 张 `market_*` 表，新玩法的发奖次数 `play_rewards`，九宫对弈的 `duel_players` 和 `duel_matches`，以及残响远征的 `expedition_progress` 和 `expedition_runs`）、16 个索引和初始行。`app/db.js` 在模块加载时（`app/server.js` 启动以及每次运行 `app/admin.js`）用 `db.exec` 把整个文件执行一遍，库文件路径取 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`），同时开启 WAL 和 `foreign_keys = ON`，所以文件里的外键级联是真正生效的。所有语句都是 `IF NOT EXISTS` / `INSERT OR IGNORE`，可重复执行，旧钢印号和旧农庄关注关系的迁移靠 `schema_migrations` 里的标记只搬一次；也正因如此，修改已有表的列定义不会作用到现存数据库，项目里没有通用的迁移机制。
 
-- 类型 sql · 326 行 · 12,403 字节 · blob `8c8be275b3` · 解析：手写 SQL 分词 · 索引单元 241
+- 类型 sql · 359 行 · 13,687 字节 · blob `0f0493b0ac` · 解析：手写 SQL 分词 · 索引单元 269
 - 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`sql/README.md`](#f-fca6a46d45)、[`test/account.test.mjs`](10-deploy-meta.md#f-1c8d3be68c)、[`test/upgrade.test.mjs`](10-deploy-meta.md#f-6c48c7e7e7)
 
 | 位置 | 类型 | 对象 | 定义 | 说明 |
@@ -364,27 +364,55 @@
 | <a id="u-b050e19c9a"></a>L295 | 列 | ↳ `play_rewards.updated_at` | `INTEGER NOT NULL` | 最近一次发奖的时间（秒），清理时按它判断。 |
 | <a id="u-f4577b51a3"></a>L296 | 约束 | ↳ `PRIMARY KEY (owner, mode, period)` | `PRIMARY KEY (owner, mode, period)` |  |
 | <a id="u-c64c5e492a"></a>L298 | 索引 | `idx_play_rewards_updated` | ON `play_rewards(updated_at)` | 按最近发奖时间查，清理旧记录时用。 |
-| <a id="u-5d44e10825"></a>L300 | 注释 | `-- 残响远征：每人一行进度；进行中的一局单独存，每人最多一局，结束后留到下一局开始，好让断线的人重新取回结算。` |  |  |
-| <a id="u-0da139b518"></a>L302–313 | 表 | `expedition_progress` |  | 残响远征的进度，每位玩家一行。 |
-| <a id="u-6bb3457513"></a>L303 | 列 | ↳ `expedition_progress.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 玩家编号，随存档一起删除。 |
-| <a id="u-842ef173f3"></a>L304 | 列 | ↳ `expedition_progress.depth` | `INTEGER NOT NULL DEFAULT 1` | 已解锁的最高深度。 |
-| <a id="u-36c86edff0"></a>L305 | 列 | ↳ `expedition_progress.runs` | `INTEGER NOT NULL DEFAULT 0` | 开过多少局。 |
-| <a id="u-339e1b6994"></a>L306 | 列 | ↳ `expedition_progress.wins` | `INTEGER NOT NULL DEFAULT 0` | 打穿三层的累计次数。 |
-| <a id="u-f716e53ce9"></a>L307 | 列 | ↳ `expedition_progress.best_score` | `INTEGER NOT NULL DEFAULT 0` | 历史最高分。 |
-| <a id="u-f590430740"></a>L308 | 列 | ↳ `expedition_progress.stats_json` | `TEXT NOT NULL DEFAULT '{}'` | 累计统计和上次的队伍。 |
-| <a id="u-2fe3ffb3a9"></a>L309 | 列 | ↳ `expedition_progress.week` | `TEXT NOT NULL DEFAULT ''` | 本周成绩属于哪一周（周一日期）。 |
-| <a id="u-4711f3928a"></a>L310 | 列 | ↳ `expedition_progress.week_score` | `INTEGER NOT NULL DEFAULT 0` | 那一周的最高分。 |
-| <a id="u-475be7c8a3"></a>L311 | 列 | ↳ `expedition_progress.week_depth` | `INTEGER NOT NULL DEFAULT 0` | 那一周最高分的深度。 |
-| <a id="u-664bc0f6e2"></a>L312 | 列 | ↳ `expedition_progress.week_at` | `INTEGER NOT NULL DEFAULT 0` | 打出最高分的时间，同分时先到的在前。 |
-| <a id="u-efe053435e"></a>L314 | 索引 | `idx_expedition_week` | ON `expedition_progress(week, week_score)` | 按周和分数查周榜。 |
-| <a id="u-88941c3238"></a>L316–326 | 表 | `expedition_runs` |  | 每位玩家的一局远征，进行中或刚结束，开新局时覆盖。 |
-| <a id="u-f4b6576577"></a>L317 | 列 | ↳ `expedition_runs.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 玩家编号，每人最多一局。 |
-| <a id="u-c361193001"></a>L318 | 列 | ↳ `expedition_runs.run_id` | `TEXT NOT NULL` | 局号，动作请求要带上。 |
-| <a id="u-ad12555278"></a>L319 | 列 | ↳ `expedition_runs.request_id` | `TEXT NOT NULL` | 开局请求编号，重发时认出同一局。 |
-| <a id="u-e97dd66b15"></a>L320 | 列 | ↳ `expedition_runs.step` | `INTEGER NOT NULL` | 已执行的步数。 |
-| <a id="u-1f96cd7b49"></a>L321 | 列 | ↳ `expedition_runs.over` | `INTEGER NOT NULL DEFAULT 0` | 是否已结束。 |
-| <a id="u-3f793788c6"></a>L322 | 列 | ↳ `expedition_runs.state_json` | `TEXT NOT NULL` | 完整局面，含随机种子，不直接发给前端。 |
-| <a id="u-aa114c0532"></a>L323 | 列 | ↳ `expedition_runs.request_hash` | `TEXT NOT NULL` | 上一个动作的哈希，用来认出重发。 |
-| <a id="u-3d5a1060e7"></a>L324 | 列 | ↳ `expedition_runs.response_json` | `TEXT NOT NULL` | 上一步的返回，重发时原样给出。 |
-| <a id="u-75e494cc74"></a>L325 | 列 | ↳ `expedition_runs.updated_at` | `INTEGER NOT NULL` | 最后一步的时间，Unix 秒。 |
+| <a id="u-202a162212"></a>L300 | 注释 | `-- 九宫对弈。duel_players 每人一行：牌组、守阵、守擂进度、擂台积分；duel_matches 是最近一…` |  |  |
+| <a id="u-6329d83e49"></a>L302–318 | 表 | `duel_players` |  | 九宫对弈每人一行：牌组、守阵、守擂进度、擂台积分、守阵守住和失守次数、胜负场数。 |
+| <a id="u-bd94193ae6"></a>L303 | 列 | ↳ `duel_players.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 玩家编号，玩家删除时一起删掉。 |
+| <a id="u-447c453b8c"></a>L304 | 列 | ↳ `duel_players.decks_json` | `TEXT NOT NULL DEFAULT '[]'` | 三套牌组，每套是五个卡的键，空的是 null。 |
+| <a id="u-b96403a390"></a>L305 | 列 | ↳ `duel_players.defense` | `INTEGER NULL` | 守阵用第几套牌组，没设是空。 |
+| <a id="u-a46d858e14"></a>L306 | 列 | ↳ `duel_players.keepers_json` | `TEXT NOT NULL DEFAULT '{}'` | 守擂进度：{ 守擂人编号: 最近一次击败他的那周周一 }。 |
+| <a id="u-e79117f401"></a>L307 | 列 | ↳ `duel_players.arena_json` | `TEXT NOT NULL DEFAULT '{}'` | 擂台的当前对手、当天日期和每位对手打过几次。 |
+| <a id="u-0f74ca38a9"></a>L308 | 列 | ↳ `duel_players.points` | `INTEGER NOT NULL` | 本赛季擂台积分。 |
+| <a id="u-9dc1f4d968"></a>L309 | 列 | ↳ `duel_players.season` | `TEXT NOT NULL` | 所在赛季，用那周周一的日期表示。 |
+| <a id="u-87a2259c7d"></a>L310 | 列 | ↳ `duel_players.season_games` | `INTEGER NOT NULL DEFAULT 0` | 本赛季主动打过几局擂台。 |
+| <a id="u-de7c3ba1fb"></a>L311 | 列 | ↳ `duel_players.season_wins` | `INTEGER NOT NULL DEFAULT 0` | 本赛季主动打擂台赢了几局。 |
+| <a id="u-5dab5dd9c8"></a>L312 | 列 | ↳ `duel_players.guard_wins` | `INTEGER NOT NULL DEFAULT 0` | 本赛季守阵守住的次数，换赛季清零。 |
+| <a id="u-b190a83148"></a>L313 | 列 | ↳ `duel_players.guard_losses` | `INTEGER NOT NULL DEFAULT 0` | 本赛季守阵被攻破的次数，换赛季清零。 |
+| <a id="u-5966bc1f12"></a>L314 | 列 | ↳ `duel_players.last_season` | `TEXT NOT NULL DEFAULT ''` | 有奖励待领的赛季，没有是空串。 |
+| <a id="u-888c030c56"></a>L315 | 列 | ↳ `duel_players.last_points` | `INTEGER NOT NULL DEFAULT 0` | 待领奖励那个赛季的最终积分。 |
+| <a id="u-c864c4a127"></a>L316 | 列 | ↳ `duel_players.wins` | `INTEGER NOT NULL DEFAULT 0` | 所有玩法累计赢了几局。 |
+| <a id="u-4120d35990"></a>L317 | 列 | ↳ `duel_players.losses` | `INTEGER NOT NULL DEFAULT 0` | 所有玩法累计输了几局。 |
+| <a id="u-27350668c3"></a>L319 | 索引 | `idx_duel_players_season` | ON `duel_players(season)` | 换赛季时找旧赛季的行用。 |
+| <a id="u-365c1b3ebc"></a>L320 | 索引 | `idx_duel_players_points` | ON `duel_players(points)` | 榜单按积分排序和数名次用。 |
+| <a id="u-9d25afe4f5"></a>L322–331 | 表 | `duel_matches` |  | 每人最近一局对弈，下完也留着，直到开下一局。 |
+| <a id="u-51ff622017"></a>L323 | 列 | ↳ `duel_matches.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 玩家编号，一人一行；玩家删除时一起删掉。 |
+| <a id="u-5ce3e11a2e"></a>L324 | 列 | ↳ `duel_matches.match_id` | `TEXT NOT NULL` | 这一局的随机编号，走棋和认输时核对。 |
+| <a id="u-ac68ecf486"></a>L325 | 列 | ↳ `duel_matches.request_id` | `TEXT NOT NULL` | 开局请求的编号，用来认重发。 |
+| <a id="u-35b6f4b0b8"></a>L326 | 列 | ↳ `duel_matches.request_hash` | `TEXT NOT NULL` | 开局内容的哈希，防止同一编号换了内容。 |
+| <a id="u-6ceef3cdda"></a>L327 | 列 | ↳ `duel_matches.active` | `INTEGER NOT NULL` | 还没下完是 1，下完是 0。 |
+| <a id="u-319d8af268"></a>L328 | 列 | ↳ `duel_matches.state_json` | `TEXT NOT NULL` | 整局的局面，含对手盖着的牌，不能直接发给前端。 |
+| <a id="u-9174bd1f64"></a>L329 | 列 | ↳ `duel_matches.last_json` | `TEXT NOT NULL` | 最近一次请求和它的响应，重发时原样返回。 |
+| <a id="u-28cbf95174"></a>L330 | 列 | ↳ `duel_matches.updated_at` | `INTEGER NOT NULL` | 最近一次改动的时间（Unix 秒）。 |
+| <a id="u-27714b44e2"></a>L333 | 注释 | `-- 残响远征：每人一行进度；进行中的一局单独存，每人最多一局，结束后留到下一局开始，好让断线的人重新取回结算。` |  |  |
+| <a id="u-62bd13c7eb"></a>L335–346 | 表 | `expedition_progress` |  | 残响远征的进度，每位玩家一行。 |
+| <a id="u-9a007073f5"></a>L336 | 列 | ↳ `expedition_progress.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 玩家编号，随存档一起删除。 |
+| <a id="u-8edf11a499"></a>L337 | 列 | ↳ `expedition_progress.depth` | `INTEGER NOT NULL DEFAULT 1` | 已解锁的最高深度。 |
+| <a id="u-3a06a22078"></a>L338 | 列 | ↳ `expedition_progress.runs` | `INTEGER NOT NULL DEFAULT 0` | 开过多少局。 |
+| <a id="u-9487df5159"></a>L339 | 列 | ↳ `expedition_progress.wins` | `INTEGER NOT NULL DEFAULT 0` | 打穿三层的累计次数。 |
+| <a id="u-3202664dfb"></a>L340 | 列 | ↳ `expedition_progress.best_score` | `INTEGER NOT NULL DEFAULT 0` | 历史最高分。 |
+| <a id="u-d76e89a78c"></a>L341 | 列 | ↳ `expedition_progress.stats_json` | `TEXT NOT NULL DEFAULT '{}'` | 累计统计和上次的队伍。 |
+| <a id="u-528009c556"></a>L342 | 列 | ↳ `expedition_progress.week` | `TEXT NOT NULL DEFAULT ''` | 本周成绩属于哪一周（周一日期）。 |
+| <a id="u-ab5873a672"></a>L343 | 列 | ↳ `expedition_progress.week_score` | `INTEGER NOT NULL DEFAULT 0` | 那一周的最高分。 |
+| <a id="u-923c6fdc66"></a>L344 | 列 | ↳ `expedition_progress.week_depth` | `INTEGER NOT NULL DEFAULT 0` | 那一周最高分的深度。 |
+| <a id="u-4ef5ba90bd"></a>L345 | 列 | ↳ `expedition_progress.week_at` | `INTEGER NOT NULL DEFAULT 0` | 打出最高分的时间，同分时先到的在前。 |
+| <a id="u-194a558fb8"></a>L347 | 索引 | `idx_expedition_week` | ON `expedition_progress(week, week_score)` | 按周和分数查周榜。 |
+| <a id="u-d31e2a37d9"></a>L349–359 | 表 | `expedition_runs` |  | 每位玩家的一局远征，进行中或刚结束，开新局时覆盖。 |
+| <a id="u-761cce7b8d"></a>L350 | 列 | ↳ `expedition_runs.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 玩家编号，每人最多一局。 |
+| <a id="u-f644e8dc55"></a>L351 | 列 | ↳ `expedition_runs.run_id` | `TEXT NOT NULL` | 局号，动作请求要带上。 |
+| <a id="u-db3aba262e"></a>L352 | 列 | ↳ `expedition_runs.request_id` | `TEXT NOT NULL` | 开局请求编号，重发时认出同一局。 |
+| <a id="u-90c13278fd"></a>L353 | 列 | ↳ `expedition_runs.step` | `INTEGER NOT NULL` | 已执行的步数。 |
+| <a id="u-463252c051"></a>L354 | 列 | ↳ `expedition_runs.over` | `INTEGER NOT NULL DEFAULT 0` | 是否已结束。 |
+| <a id="u-dae7df9509"></a>L355 | 列 | ↳ `expedition_runs.state_json` | `TEXT NOT NULL` | 完整局面，含随机种子，不直接发给前端。 |
+| <a id="u-12c5042d0e"></a>L356 | 列 | ↳ `expedition_runs.request_hash` | `TEXT NOT NULL` | 上一个动作的哈希，用来认出重发。 |
+| <a id="u-fb8babbe32"></a>L357 | 列 | ↳ `expedition_runs.response_json` | `TEXT NOT NULL` | 上一步的返回，重发时原样给出。 |
+| <a id="u-5774209fcb"></a>L358 | 列 | ↳ `expedition_runs.updated_at` | `INTEGER NOT NULL` | 最后一步的时间，Unix 秒。 |
 
