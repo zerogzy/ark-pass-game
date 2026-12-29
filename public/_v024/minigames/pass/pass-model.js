@@ -5,6 +5,7 @@ import { labelArt, strapArt } from './box-art.js?v=20261229-78';
 import { isLens } from './pass-art.js?v=20261229-78';
 import { PRINT_FRAGMENT, PRINT_VERTEX } from './pass-shader.js?v=20261229-78';
 import { marksOf } from './pass-traits.js?v=20261229-78';
+import { bakeWear } from './pass-wear.js?v=20261229-78';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -112,6 +113,7 @@ function print(parent, shape, art, rear = false) {
       lens: { value: lens ? 1 : 0 },
       paired: { value: lens && art.pair ? 1 : 0 },
       rear: { value: rear ? 1 : 0 },
+      worn: { value: null },
       marks: { value: textureOf(marksOf(seed + (rear ? 977 : 0), wear)) },
       foil: { value: art.prism ? 0 : rear ? 0.2 * Math.min(1, tier) : finish ? [0, 0.06, 0.14, 0.2, 0.2][tier] : 0 },
       tier: { value: grade },
@@ -125,7 +127,11 @@ function print(parent, shape, art, rear = false) {
     vertexShader: PRINT_VERTEX,
     fragmentShader: PRINT_FRAGMENT,
   });
-  add(parent, geometry, material, rear ? -0.042 : 0.042).rotation.y = rear ? Math.PI : 0;
+  const face = add(parent, geometry, material, rear ? -0.042 : 0.042);
+  face.rotation.y = rear ? Math.PI : 0;
+  face.onBeforeRender = (renderer) => {
+    material.uniforms.worn.value ||= bakeWear(renderer, wear, material.uniforms.seed.value);
+  };
   return material;
 }
 
@@ -188,7 +194,7 @@ export function release(group) {
     if (!object.isMesh) return;
     object.geometry.dispose();
     object.material.map?.dispose();
-    for (const { value } of Object.values(object.material.uniforms || {})) if (value?.isTexture) value.dispose();
+    for (const { value } of Object.values(object.material.uniforms || {})) if (value?.isTexture) (value.renderTarget || value).dispose();
     object.material.dispose();
   });
 }

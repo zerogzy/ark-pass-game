@@ -19,7 +19,7 @@ void main() { coord = uv; plane = normalMatrix * normal; gl_Position = projectio
 // 光栅卡往两侧转过去会翻到 pair 那张；没有 pair 的翻成同一张的银蓝单色版。
 // 磨掉的地方露出塑料底，特效也跟着没了。
 export const PRINT_FRAGMENT = `
-uniform sampler2D art, marks, figure, relief, cover, words, badge, strips, pair;
+uniform sampler2D art, marks, worn, figure, relief, cover, words, badge, strips, pair;
 uniform float foil, tier, finish, wear, seed, time, depth, split, paired, lens, rear, worded, badged, shelf;
 varying vec2 coord; varying vec3 plane;
 ${EFFECTS}/** 没印字的画面，透明的地方露出底（底上印着的字还在），棱彩版露出白纸。at 是卡面像素坐标。 */
@@ -157,13 +157,14 @@ ${WORDS}  float band = coord.x * .62 + coord.y * .64 + tilt * 1.6;
   float ink = smoothstep(.13, .70, max(max(base.r, base.g), base.b));
 
   vec4 mark = texture2D(marks, coord);
-  float fine = noise(p * 90. + seed), rough = fbm(p * 6.5 + seed);
+  vec3 aged = textureLod(worn, coord, 0.).rgb; // 预先算好的磨损，见 pass-wear.js
+  float fine = noise(p * 90. + seed), rough = aged.r;
   float corner = 1. - smoothstep(0., .5, length(abs(p) - vec2(.9, 1.8)));
   // 磨边：从卡边往里啃，角上最重；磨损很高时中间也会整块掉漆。
   float reach = (pow(wear, 2.6) * .115 + wear * .02) * (.25 + 2.4 * rough * rough + 1.1 * corner);
   float bare = wear < .03 ? 0. : 1. - smoothstep(reach * .7, reach + .004, rim + (fine - .5) * .02 * wear);
-  float flake = fbm(p * 2.7 + seed * 1.7) + (fine - .5) * .08;
-  bare = max(bare, smoothstep(0., .02, flake - mix(1.12, .675, wear)));
+  float flake = (aged.g - .5) * .25 + (fine - .5) * .08;
+  bare = max(bare, smoothstep(0., .02, flake));
   bare = max(bare, mark.g);
   float whole = 1. - bare;
 
@@ -247,7 +248,7 @@ ${WORDS}  float band = coord.x * .62 + coord.y * .64 + tilt * 1.6;
   // 旧了会褪色发黄、积灰；细划痕平时很淡，对着光才亮起来。
   float gray = dot(rgb, vec3(.3, .59, .11));
   rgb = mix(rgb, (vec3(gray) * .82 + .13) * vec3(1.03, .99, .87), wear * .4);
-  float grime = smoothstep(.44, .82, fbm(p * 2.3 + seed * .7 + 9.)) * wear + corner * wear * .22;
+  float grime = smoothstep(.44, .82, aged.b) * wear + corner * wear * .22;
   rgb *= 1. - grime * vec3(.32, .39, .52);
   rgb = mix(rgb, vec3(.8, .79, .75), mark.b * .34);
   float raking = .1 + 1.3 * pow(max(0., cos((band - .63) * 6.28)), 7.);

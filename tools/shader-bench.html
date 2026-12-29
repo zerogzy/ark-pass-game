@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>着色器新旧对比</title>
+<base href="/new/">
+</head>
+<body>
+<script type="module">
+// 由 tools/shader-bench.mjs 打开。/old/ 是对比基准那个提交的脚本，/new/ 是现在的脚本，图片共用。
+const THREE = {
+  old: await import('/old/vendor/three.module.min.js'),
+  new: await import('/new/vendor/three.module.min.js'),
+};
+const MODEL = {
+  old: await import('/old/pass-model.js'),
+  new: await import('/new/pass-model.js'),
+};
+const [WIDTH, HEIGHT] = [900, 1700];
+/** 计时时长宽各放大几倍，让着色器占大头，读数才稳。 */
+const HEAVY = 2;
+/** 转角、俯仰、镜头距离、横移、纵移。 */
+const VIEWS = {
+  正面: [0, 0, 8, 0, 0],
+  侧转: [0.45, 0.12, 8, 0, 0],
+  放大文字栏: [0.2, 0, 2.4, 0.2, 1.2],
+  放大右上角: [-0.2, 0.05, 2.4, -0.5, -1.15],
+  背面: [Math.PI + 0.2, 0, 8, 0, 0],
+};
+const median = (list) => list.sort((a, b) => a - b)[list.length >> 1];
+
+async function build(side, card) {
+  const { Scene, PerspectiveCamera, WebGLRenderer, HemisphereLight } = THREE[side];
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' });
+  const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: true });
+  renderer.setSize(WIDTH, HEIGHT, false);
+  const scene = new Scene();
+  scene.add(new HemisphereLight(0xffffff, 0x9bb0c2, 2.25));
+  const camera = new PerspectiveCamera(30, WIDTH / HEIGHT, 0.1, 40);
+  const pass = MODEL[side].makePass(await MODEL[side].passArt(card));
+  scene.add(pass);
+  const dot = new Uint8Array(4);
+
+  const draw = (view, time) => {
+    const [turn, pitch, far, x, y] = VIEWS[view];
+    pass.rotation.set(pitch, turn, 0, 'YXZ');
+    pass.position.set(x, y, 0);
+    camera.position.z = far;
+    for (const face of pass.userData.faces) face.uniforms.time.value = time;
+    renderer.render(scene, camera);
+  };
+  /** 连画 count 帧，最后读一个像素逼显卡画完，返回平均每帧毫秒。 */
+  const clock = (view, count) => {
+    renderer.setSize(WIDTH * HEAVY, HEIGHT * HEAVY, false);
+    draw(view, 3);
+    context.readPixels(0, 0, 1, 1, context.RGBA, context.UNSIGNED_BYTE, dot);
+    const start = performance.now();
+    for (let i = 0; i < count; i++) draw(view, 3 + i / 60);
+    context.readPixels(0, 0, 1, 1, context.RGBA, context.UNSIGNED_BYTE, dot);
+    return (performance.now() - start) / count;
+  };
+  const shoot = (view) => {
+    renderer.setSize(WIDTH, HEIGHT, false);
+    draw(view, 7.3);
+    const pixels = new Uint8Array(WIDTH * HEIGHT * 4);
+    context.readPixels(0, 0, WIDTH, HEIGHT, context.RGBA, context.UNSIGNED_BYTE, pixels);
+    return { pixels, url: canvas.toDataURL('image/png') };
+  };
+  const free = () => {
+    MODEL[side].release(pass);
+    renderer.dispose();
+    context.getExtension('WEBGL_lose_context')?.loseContext();
+  };
+  return { draw, clock, shoot, free, gpu: context.getParameter(context.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? context.RENDERER) };
+}
+
+function compare(a, b) {
+  let [max, over2, over8, sum] = [0, 0, 0, 0];
+  for (let i = 0; i < a.length; i += 4) {
+    const gap = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2]));
+    max = Math.max(max, gap);
+    over2 += gap > 2;
+    over8 += gap > 8;
+    sum += gap;
+  }
+  return { max, over2, over8, mean: sum / (a.length / 4) };
+}
+
+/** 测一张卡：新旧交替计时，再逐个角度比像素。 */
+window.run = async (card, { frames, rounds }) => {
+  const sides = { old: await build('old', card), new: await build('new', card) };
+  const result = { gpu: sides.new.gpu, views: {} };
+  for (const side of Object.values(sides)) for (const view of Object.keys(VIEWS)) side.clock(view, 5);
+  for (const view of Object.keys(VIEWS)) {
+    const times = { old: [], new: [] };
+    for (let round = 0; round < rounds; round++) {
+      for (const side of round % 2 ? ['new', 'old'] : ['old', 'new']) times[side].push(sides[side].clock(view, frames));
+    }
+    const shots = { old: sides.old.shoot(view), new: sides.new.shoot(view) };
+    result.views[view] = {
+      old: median(times.old),
+      new: median(times.new),
+      ...compare(shots.old.pixels, shots.new.pixels),
+      shots: { old: shots.old.url, new: shots.new.url },
+    };
+  }
+  for (const side of Object.values(sides)) side.free();
+  return result;
+};
+document.title = 'ready';
+</script>
+</body>
+</html>
