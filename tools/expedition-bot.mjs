@@ -4,17 +4,16 @@
  */
 import { CARDS, CARD_IDS } from '../app/expedition/content/cards.js';
 import { EVENT_BY_ID } from '../app/expedition/content/events.js';
-import { blockedReason, needsTarget, pickCount, playCard } from '../app/expedition/engine/battle.js';
+import { blockedReason, forecast, needsTarget, pickCount, playCard } from '../app/expedition/engine/battle.js';
 import { optionLocked, PICKS } from '../app/expedition/engine/event.js';
-import { intentOf } from '../app/expedition/engine/intent.js';
 import { priceOf, removePrice } from '../app/expedition/engine/loot.js';
 import { nextNodes } from '../app/expedition/engine/map.js';
-import { forkBattle } from '../app/expedition/engine/preview.js';
+import { forkBattle } from '../app/expedition/engine/fork.js';
 import { refinable } from '../app/expedition/engine/run-effects.js';
 import { alive, stacks } from '../app/expedition/engine/values.js';
 
-function threat(run, enemy) {
-  return intentOf(run, enemy).parts.reduce((sum, part) => sum + (part.type === 'attack' ? part.n * part.times : 0), 0);
+function threat(intent) {
+  return intent.parts.reduce((sum, part) => sum + (part.type === 'attack' ? part.n * part.times : 0), 0);
 }
 
 /** 局面有多好：敌人剩多少血、这回合会挨多少打、状态和持续效果值多少。 */
@@ -25,6 +24,7 @@ function rate(run) {
   let value = 0;
   let incoming = 0;
   let left = 0;
+  const plan = forecast(run);
   for (const enemy of alive(battle)) {
     const burn = stacks(enemy, 'burn');
     value -= 14 + enemy.hp + enemy.block * 0.5;
@@ -32,7 +32,7 @@ function rate(run) {
     value += Math.min(4, stacks(enemy, 'vulnerable')) * 2.5 + Math.min(4, stacks(enemy, 'weak')) * 1.5;
     value += stacks(enemy, 'bind') * 4 - stacks(enemy, 'strength') * 4;
     left += enemy.hp;
-    incoming += threat(run, enemy);
+    incoming += threat(plan.get(enemy.uid));
   }
   const long = Math.min(1.5, left / 50);
   const lost = Math.max(0, incoming - me.block);

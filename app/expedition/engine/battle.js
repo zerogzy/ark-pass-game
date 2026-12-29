@@ -5,6 +5,7 @@ import { depthMods } from '../content/depths.js';
 import { ENEMIES } from '../content/enemies.js';
 import { HttpError } from '../../errors.js';
 import { addStatus, drawCards, exhaustCard, healUnit, loseHp, runEffects } from './effects.js';
+import { forkBattle } from './fork.js';
 import { intentOf } from './intent.js';
 import { pickOne, randomInt, shuffle } from './rng.js';
 import { fire } from './triggers.js';
@@ -57,11 +58,26 @@ export function startBattle(run, kind, ids, events) {
   startTurn(run, events);
 }
 
+/**
+ * 玩家现在就结束回合的话，每名敌人会做什么：在副本里把敌人的回合真走一遍，轮到谁就记下谁的意图。
+ * 所以前面的敌人挂的易伤、给同伴加的攻势、灼燃引起的换阶段都已经算进数字里。
+ * 副本里玩家倒不下，这样前面的攻击已经致命时，后面的也照样有数。没轮到行动就会倒下的敌人，按现在的局面算。
+ */
+export function forecast(run) {
+  const copy = forkBattle(run);
+  Object.assign(copy.battle.me, { hp: 1e9, maxHp: 1e9 });
+  const plan = new Map();
+  enemyPhase(copy, [], plan);
+  return new Map(alive(run.battle).map((enemy) => [enemy.uid, plan.get(enemy.uid) || intentOf(run, enemy)]));
+}
+
 /** 意图和上次告诉前端的不一样时，补一条事件。 */
-export function refreshIntents(run, events) {
+function refreshIntents(run, events) {
   const { battle } = run;
+  if (battle.copied) return;
+  const plan = forecast(run);
   for (const enemy of alive(battle)) {
-    const intent = intentOf(run, enemy);
+    const intent = plan.get(enemy.uid);
     const text = JSON.stringify(intent);
     if (battle.intents[enemy.uid] === text) continue;
     battle.intents[enemy.uid] = text;
@@ -92,6 +108,7 @@ function startTurn(run, events) {
   battle.turn += 1;
   battle.played = 0;
   battle.attacks = 0;
+  battle.drawStopped = false;
   run.stats.turns += 1;
   events.push({ type: 'turn', n: battle.turn });
 
@@ -200,11 +217,12 @@ export function playCard(run, { uid, target, picks }, events) {
   if (!settle(run, events)) refreshIntents(run, events);
 }
 
-/** 敌人行动一次：灼燃、束缚、动作、再生，然后换下一个动作。 */
+/** 敌人行动一次：灼燃、束缚、动作、再生，然后换下一个动作。plan 是预演时用来记意图的。 */
 function enemyAct(ctx, enemy) {
   const { events } = ctx;
   if (!burnTick({ ...ctx, src: enemy }, enemy)) return;
   changePhases(ctx);
+  ctx.plan?.set(enemy.uid, intentOf(ctx.run, enemy));
 
   const { phases, moves } = ENEMIES.get(enemy.id);
   if (stacks(enemy, 'bind') >= enemy.cap) {
@@ -232,9 +250,10 @@ function fadeStatuses(ctx) {
   }
 }
 
-export function endTurn(run, events) {
+/** 从玩家结束回合到敌人全部行动完；分出胜负时返回 true。 */
+function enemyPhase(run, events, plan = null) {
   const { battle } = run;
-  const ctx = contextOf(run, events);
+  const ctx = contextOf(run, events, { plan });
   events.push({ type: 'turn_end' });
   fire(ctx, 'turnEnd');
   regenTick(ctx, battle.me);
@@ -243,7 +262,7 @@ export function endTurn(run, events) {
   battle.discard.push(...left);
   for (const card of left) events.push({ type: 'discard', uid: card.uid, why: 'turn' });
   changePhases(ctx);
-  if (settle(run, events)) return;
+  if (settle(run, events)) return true;
 
   battle.acting = true;
   for (const enemy of alive(battle)) {
@@ -256,8 +275,13 @@ export function endTurn(run, events) {
     changePhases(ctx);
   }
   battle.acting = false;
-  if (settle(run, events)) return;
+  return settle(run, events);
+}
 
+export function endTurn(run, events) {
+  if (enemyPhase(run, events)) return;
+  const { battle } = run;
+  const ctx = contextOf(run, events);
   fire(ctx, 'roundEnd');
   if (battle.turn >= RAGE.from) {
     events.push({ type: 'rage', n: RAGE.strength });

@@ -4,6 +4,9 @@ export const HAND_SIZE = 5;
 export const HAND_MAX = 10;
 export const ENERGY = 3;
 
+/** 一回合打出这么多张牌之后不再抽牌，正常打不到，防的是没料到的循环。 */
+export const PLAY_CAP = 60;
+
 /** 牌面数值的倍率，3 星精一是 1；大隐藏按精二算。 */
 const STAR_POWER = { 1: 0.94, 2: 0.97, 3: 1, 4: 1.06, 5: 1.11, 6: 1.17 };
 export const powerOf = ({ stars, stage }) => (STAR_POWER[stars] || 1) + (stage >= 2 ? 0.08 : 0);

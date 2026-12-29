@@ -1,4 +1,4 @@
-/** 敌人的下一步：动作取自固定的行动顺序，数字按当前局面算好，和真正行动时用的是同一套公式。 */
+/** 敌人的下一步：动作取自固定的行动顺序，数字按传进来的局面算，和真正行动时用同一套公式。给玩家看的由 battle.js 的 forecast 预演得出。 */
 import { STATUSES } from '../content/keywords.js';
 import { ENEMIES } from '../content/enemies.js';
 import { baseHit, CONDITIONS, finalHit, scaled, stacks, val } from './values.js';

@@ -57,7 +57,7 @@ export const BACK_CARDS = [
   { id: 'special_dodge', prof: 'special', slot: 'd', kind: 'skill', name: '闪身', cost: 0, fx: [{ op: 'block', n: [4, 6] }] },
   { id: 'special_feint', prof: 'special', slot: 'd', kind: 'skill', name: '借力', cost: 1, pick: { n: 1, mode: 'discard' },
     fx: [{ op: 'toss' }, { op: 'block', n: [7, 10] }, { op: 'draw', n: 1 }] },
-  { id: 'special_shift', prof: 'special', slot: 't', kind: 'skill', name: '腾挪', cost: 0, pick: { n: 1, mode: 'discard' },
+  { id: 'special_shift', prof: 'special', slot: 't', kind: 'skill', name: '腾挪', cost: 0, exhaust: true, pick: { n: 1, mode: 'discard' },
     fx: [{ op: 'toss' }, { op: 'draw', n: [2, 3] }] },
   { id: 'special_decoy', prof: 'special', slot: 't', kind: 'skill', name: '诱饵', cost: 0, exhaust: true,
     fx: [{ op: 'status', id: 'vulnerable', n: [1, 2] }, { op: 'status', id: 'weak', n: [1, 2] }] },

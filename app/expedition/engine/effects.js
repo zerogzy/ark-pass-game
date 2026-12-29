@@ -6,7 +6,7 @@
  * ctx：run、battle、events、src 出手的单位、target 选中的目标、up 是否精修、power 干员强度、card 打出的牌、picked 选中的牌、pickMode 怎么处理它们。
  */
 import { STATUSES } from '../content/keywords.js';
-import { HAND_MAX } from '../content/balance.js';
+import { HAND_MAX, PLAY_CAP } from '../content/balance.js';
 import { shuffle, pickOne } from './rng.js';
 import { fire } from './triggers.js';
 import { alive, baseHit, CONDITIONS, finalHit, modOf, perBonus, scaled, stacks, val } from './values.js';
@@ -93,9 +93,14 @@ export function healUnit(ctx, unit, n) {
   if (unit === ctx.battle.me) fire(ctx, 'heal');
 }
 
-/** 抽牌：抽牌堆空了就把弃牌堆洗回去；手牌满了不再抽。 */
+/** 抽牌：抽牌堆空了就把弃牌堆洗回去；手牌满了不再抽。这回合打牌太多也不再抽，并提示一次。 */
 export function drawCards(ctx, count) {
   const { run, battle, events } = ctx;
+  if (battle.played >= PLAY_CAP) {
+    if (!battle.drawStopped) events.push({ type: 'draw_stop', n: PLAY_CAP });
+    battle.drawStopped = true;
+    return;
+  }
   for (let i = 0; i < count && battle.hand.length < HAND_MAX; i += 1) {
     if (!battle.draw.length) {
       if (!battle.discard.length) return;

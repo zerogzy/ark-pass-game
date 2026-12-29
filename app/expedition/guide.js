@@ -1,7 +1,7 @@
 /** 不随这一局变化的内容：图鉴说明、可用干员和组队预览。 */
 import { getCard } from '../catalog.js';
 import { HttpError } from '../errors.js';
-import { BIND_CAP, ENERGY, HAND_MAX, HAND_SIZE, REWARD, SUPPLY } from './content/balance.js';
+import { BIND_CAP, ENERGY, HAND_MAX, HAND_SIZE, PLAY_CAP, REWARD, SUPPLY } from './content/balance.js';
 import { CARDS, startingCards } from './content/cards.js';
 import { DEPTHS } from './content/depths.js';
 import { CARD_KINDS, NODES, PROFESSIONS, STATUSES, TEAMS } from './content/keywords.js';
@@ -28,7 +28,7 @@ export function guide() {
     relics: [...RELICS.keys()].map(relicView),
     bonuses: [...jobs, ...teams],
     depths: DEPTHS.map(({ text }, index) => ({ depth: index + 1, text })),
-    rules: { squad: SQUAD_SIZE, energy: ENERGY, hand: HAND_SIZE, hand_max: HAND_MAX, bind_cap: BIND_CAP.me },
+    rules: { squad: SQUAD_SIZE, energy: ENERGY, hand: HAND_SIZE, hand_max: HAND_MAX, play_cap: PLAY_CAP, bind_cap: BIND_CAP.me },
     rewards: { max: REWARD.max, daily: REWARD.daily, min_wins: REWARD.minWins, weekly_clear: REWARD.weeklyClear },
   };
 }

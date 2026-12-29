@@ -64,5 +64,5 @@ export const FRONT_CARDS = [
     fx: [{ op: 'hit', n: [13, 17] }, { op: 'energy', n: 1, when: 'foeVulnerable' }, { op: 'draw', n: 1, when: 'foeVulnerable' }] },
   { id: 'sniper_cloud', prof: 'sniper', slot: 'r', kind: 'attack', name: '穿云', cost: 2, fx: [{ op: 'hit', n: [20, 27], pierce: true }] },
   { id: 'sniper_eye', prof: 'sniper', slot: 'r', kind: 'power', name: '鹰眼', cost: 1,
-    fx: [{ op: 'aura', on: 'playAttack', every: [3, 2], fx: [{ op: 'draw', n: 1 }] }] },
+    fx: [{ op: 'aura', on: 'playAttack', every: [3, 2], limit: 2, fx: [{ op: 'draw', n: 1 }] }] },
 ];

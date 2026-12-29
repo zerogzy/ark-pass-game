@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * 残响远征的平衡模拟：一个会算计的电脑玩家用低、中、高三种队伍各跑几百局，统计通关率和每样东西的胜率贡献。
- * 只在调数值时用：node tools/expedition-sim.mjs [每种队伍的局数，默认 300] [深度，默认 1；可以写 4,5,6，写 all 跑全部] [--items | --signature]
+ * 只在调数值时用：node tools/expedition-sim.mjs [每种队伍的局数，默认 300] [深度，默认 1；可以写 4,5,6，写 all 跑全部] [--items | --signature | --relics] [--tier=low,mid] [--only=代号,代号]
  * --items 列出每样东西的胜率贡献；--signature 让高档队伍固定带一位有专属牌的干员，逐张比较。
+ * --relics 让中档队伍开局就带一件收藏品，逐件比较；--tier 只跑写出的几种队伍，--only 只比较写出的干员或收藏品。
  * 几个子进程一起跑，一分钟内跑完。
  */
 import { fork } from 'node:child_process';
@@ -11,9 +12,10 @@ import { fileURLToPath } from 'node:url';
 import { getCatalogPayload } from '../app/catalog.js';
 import { CARDS } from '../app/expedition/content/cards.js';
 import { SIGNATURE_CARDS } from '../app/expedition/content/cards-signature.js';
-import { RELICS } from '../app/expedition/content/relics.js';
+import { NORMAL_RELICS, RELICS } from '../app/expedition/content/relics.js';
 import { createRun, perform } from '../app/expedition/engine/run.js';
 import { memberOf } from '../app/expedition/engine/squad.js';
+import { gainRelic } from '../app/expedition/engine/loot.js';
 import { nextAction } from './expedition-bot.mjs';
 
 const visible = getCatalogPayload().cards.filter((card) => card.stage <= 2);
@@ -35,7 +37,7 @@ function sampler(seed) {
   };
 }
 
-/** lead 是一定要带的干员 id。 */
+/** lead 是一定要带的干员 id，写收藏品代号时不影响选人。 */
 function pickSquad(tier, random, lead) {
   const { squad, guests, count } = TIERS[tier];
   const take = (list, size) => {
@@ -57,6 +59,7 @@ function pickSquad(tier, random, lead) {
 export function playRun(tier, depth, seed, lead) {
   const random = sampler(seed * 7919 + depth);
   const run = createRun({ runId: `sim-${seed}`, seed: Math.floor(random() * 2 ** 32), depth, ...pickSquad(tier, random, lead) });
+  if (RELICS.has(lead)) gainRelic(run, lead, []);
   let second = null;
   let steps = 0;
   while (run.screen !== 'over') {
@@ -104,13 +107,20 @@ function reportItems(list) {
   }
 }
 
-function reportSignatures(list) {
-  const rows = SIGNATURE_CARDS.map(({ op, name }) => {
+function reportSignatures(list, cards) {
+  const rows = cards.map(({ op, name }) => {
     const mine = list.filter((item) => item.lead === op);
     return { name, rate: mine.filter((item) => item.outcome === 'win').length / mine.length };
   });
   rows.sort((a, b) => b.rate - a.rate);
   console.log(rows.map(({ name, rate }) => `${name} ${(rate * 100).toFixed(0)}%`).join('，'));
+}
+
+function reportRelics(list, ids) {
+  const rateOf = (part) => (100 * part.filter((item) => item.outcome === 'win').length) / part.length;
+  const base = rateOf(list.filter((item) => !item.lead));
+  const rows = ids.map((id) => ({ id, lift: rateOf(list.filter((item) => item.lead === id)) - base })).sort((a, b) => b.lift - a.lift);
+  console.log(`不带时通关 ${base.toFixed(0)}%；带上之后变化：${rows.map(({ id, lift }) => `${RELICS.get(id).name} ${lift.toFixed(0)}`).join('，')}`);
 }
 
 /** 几个子进程分着跑，留一半以上的核给机器上别的活。 */
@@ -130,15 +140,23 @@ async function main() {
   const args = process.argv.slice(2);
   const [count = 300, depth = 1] = args.filter((arg) => !arg.startsWith('--')).map((arg) => (/^\d+$/.test(arg) ? Number(arg) : arg));
   const depths = depth === 'all' ? [1, 2, 3, 4, 5, 6, 7, 8] : String(depth).split(',').map(Number);
+  const picked = args.find((arg) => arg.startsWith('--only='))?.slice(7).split(',');
+  const seeds = Array.from({ length: count }, (_, i) => i + 1);
   if (args.includes('--signature')) {
-    const seeds = Array.from({ length: count }, (_, i) => i + 1);
-    reportSignatures(await runAll(SIGNATURE_CARDS.flatMap(({ op }) => seeds.map((seed) => ['high', depths[0], seed, op]))));
+    const cards = SIGNATURE_CARDS.filter(({ op }) => !picked || picked.includes(op));
+    reportSignatures(await runAll(cards.flatMap(({ op }) => seeds.map((seed) => ['high', depths[0], seed, op]))), cards);
     return;
   }
-  const jobs = depths.flatMap((level) => Object.keys(TIERS).flatMap((tier) => Array.from({ length: count }, (_, i) => [tier, level, i + 1])));
+  if (args.includes('--relics')) {
+    const ids = NORMAL_RELICS.filter((id) => !picked || picked.includes(id));
+    reportRelics(await runAll(['', ...ids].flatMap((id) => seeds.map((seed) => ['mid', depths[0], seed, id]))), ids);
+    return;
+  }
+  const only = args.find((arg) => arg.startsWith('--tier='))?.slice(7).split(',') || Object.keys(TIERS);
+  const jobs = depths.flatMap((level) => only.flatMap((tier) => Array.from({ length: count }, (_, i) => [tier, level, i + 1])));
   const results = await runAll(jobs);
   for (const level of depths) {
-    for (const tier of Object.keys(TIERS)) reportTier(tier, level, results.filter((item) => item.tier === tier && item.depth === level));
+    for (const tier of only) reportTier(tier, level, results.filter((item) => item.tier === tier && item.depth === level));
   }
   if (args.includes('--items')) reportItems(results);
 }

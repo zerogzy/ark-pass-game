@@ -8,9 +8,8 @@ import { CARDS } from '../content/cards.js';
 import { ENEMIES } from '../content/enemies.js';
 import { EVENT_BY_ID } from '../content/events.js';
 import { RELICS } from '../content/relics.js';
-import { blockedReason, needsTarget, pickCount } from './battle.js';
+import { blockedReason, forecast, needsTarget, pickCount } from './battle.js';
 import { optionLocked, PICKS } from './event.js';
-import { intentOf } from './intent.js';
 import { priceOf, removePrice } from './loot.js';
 import { nextNodes } from './map.js';
 import { previewCard } from './preview.js';
@@ -99,7 +98,7 @@ function handView(run, card) {
 
 const statusList = (unit) => Object.entries(unit.status).map(([id, n]) => ({ id, n }));
 
-function enemyView(run, enemy) {
+function enemyView(run, enemy, plan) {
   const def = ENEMIES.get(enemy.id);
   const passive = passiveOf(enemy);
   const { name } = getCard(def.op);
@@ -123,7 +122,7 @@ function enemyView(run, enemy) {
       n: passive.every ? enemy.passive.n || 0 : null,
       every: passive.every || null,
     },
-    intent: enemy.hp > 0 ? intentOf(run, enemy) : null,
+    intent: plan.get(enemy.uid) || null,
   };
 }
 
@@ -135,12 +134,14 @@ function pile(cards, sorted = false) {
 function battleView(run) {
   const { battle } = run;
   const { me } = battle;
+  const plan = forecast(run);
   return {
     kind: battle.kind,
     turn: battle.turn,
     energy: battle.energy,
+    draw_stopped: Boolean(battle.drawStopped),
     me: { hp: me.hp, max_hp: me.maxHp, block: me.block, statuses: statusList(me), bind_cap: BIND_CAP.me },
-    enemies: battle.enemies.map((enemy) => enemyView(run, enemy)),
+    enemies: battle.enemies.map((enemy) => enemyView(run, enemy, plan)),
     hand: battle.hand.map((card) => handView(run, card)),
     draw: pile(battle.draw, true),
     discard: pile(battle.discard),
