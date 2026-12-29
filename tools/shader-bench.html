@@ -16,6 +16,8 @@ const MODEL = {
   old: await import('/old/pass-model.js'),
   new: await import('/new/pass-model.js'),
 };
+/** 备贴图的 passArt 现在在 pass-art.js，早先的版本在 pass-model.js。 */
+const passArtOf = async (side) => MODEL[side].passArt || (await import(`/${side}/pass-art.js`)).passArt;
 const [WIDTH, HEIGHT] = [900, 1700];
 /** 计时时长宽各放大几倍，让着色器占大头，读数才稳。 */
 const HEAVY = 2;
@@ -38,7 +40,7 @@ async function build(side, card) {
   const scene = new Scene();
   scene.add(new HemisphereLight(0xffffff, 0x9bb0c2, 2.25));
   const camera = new PerspectiveCamera(30, WIDTH / HEIGHT, 0.1, 40);
-  const pass = MODEL[side].makePass(await MODEL[side].passArt(card));
+  const pass = MODEL[side].makePass(await (await passArtOf(side))(card));
   scene.add(pass);
   const dot = new Uint8Array(4);
 

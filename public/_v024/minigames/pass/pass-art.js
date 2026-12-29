@@ -1,10 +1,10 @@
 // 备好一张通行证两面的贴图，立体的（pass-model.js）和平面的画面都用它。不依赖 three.js。
-import { badgeArt } from './card-badge.js?v=20261229-78';
-import { passFront } from './card-face.js?v=20261229-78';
-import { passLayers, passPair, wholeFace } from './card-layers.js?v=20261229-78';
-import { stampBadge, stampWords } from './card-words.js?v=20261229-78';
-import { passRear } from './box-art.js?v=20261229-78';
-import { colorOf, rankOf, starCount } from './pass-traits.js?v=20261229-78';
+import { badgeArt } from './card-badge.js?v=20261229-79';
+import { passFront } from './card-face.js?v=20261229-79';
+import { passLayers, passPair, wholeFace } from './card-layers.js?v=20261229-79';
+import { stampBadge, stampWords } from './card-words.js?v=20261229-79';
+import { passRear } from './box-art.js?v=20261229-79';
+import { colorOf, rankOf, starCount } from './pass-traits.js?v=20261229-79';
 
 /** 稀有的光栅卡是两张图叠印在一起，不再分前后层。 */
 export const isLens = (tier, finish) => tier === 1 && finish === 3;
@@ -39,7 +39,7 @@ export async function passArt(card) {
     lens && card.pair ? passPair(card.pair, otherArt(card.cutout)) : null,
   ]);
   const words = parts?.words || null;
-  const badge = printed ? badgeArt(starCount(card), color, open) : null;
+  const badge = printed ? badgeArt(starCount(card), tier > 3, open) : null;
   let flat = null;
   return {
     front: parts?.front || face || rear,

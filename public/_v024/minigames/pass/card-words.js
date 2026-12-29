@@ -1,7 +1,7 @@
 // 卡面文字栏上的字：从成品卡面上拆出来，再用字体重新排一遍，交给着色器做成有厚度的立体字。
-import { NARROW, PRINT, surface, type } from './box-art.js?v=20261229-78';
-import { PATCH } from './card-badge.js?v=20261229-78';
-import { BAR_DARK, BAR_LIGHT } from './card-face.js?v=20261229-78';
+import { NARROW, PRINT, surface, type } from './box-art.js?v=20261229-79';
+import { PATCH } from './card-badge.js?v=20261229-79';
+import { BAR_DARK, BAR_LIGHT } from './card-face.js?v=20261229-79';
 
 /** 把一条文字栏上的字抹掉：深色文字栏上的字是亮的，每一点取周围最暗的颜色；棱彩版（open）反过来。bar 是只有文字栏那么高的画布。 */
 export function rubbed(bar, open) {
@@ -52,11 +52,21 @@ export function splitBar(face, open) {
   return { plain: plain.canvas, words: words.canvas };
 }
 
-/** 重新排的字从卡面的哪一行开始（卡面高 1400）。 */
-const WORDS_TOP = 1080;
+/**
+ * 重新排的字分成四组，在画布上各占一块，四周都留着空，着色器给每组不同的厚度，互不影响。
+ * spot 是这一组在卡面上的地方 [左, 上, 宽, 高]（卡面 700×1400，连同侧壁和影子），at 是它画在画布上的位置 [左, 上]，都按卡面像素算，画布是两倍大。
+ */
+export const GROUPS = {
+  small: { spot: [0, 1080, 300, 320], at: [0, 0] },
+  serial: { spot: [0, 1296, 190, 100], at: [400, 110] },
+  name: { spot: [0, 1130, 700, 140], at: [0, 320] },
+  bars: { spot: [0, 1288, 700, 104], at: [0, 460] },
+};
+/** 画布有多高，按卡面像素算，宽和卡面一样。 */
+export const SHEET_HIGH = 564;
 
 /**
- * 文字栏上的字重新排一遍：比印在卡面上的大一圈，画在两倍大的画布上，放大了看也清楚。返回的画布对应卡面从 WORDS_TOP 到卡底的一截，其余透明。
+ * 文字栏上的字重新排一遍：比印在卡面上的大一圈，画在两倍大的画布上，放大了看也清楚。返回的画布按 GROUPS 分成几块，其余透明。
  * printed 是 splitBar 从卡面上拆出来的字（从 to 那一行起），用来取条码的粗细和各处字的颜色；棱彩版（open）印的是深色字，压在画面上看不清，一律换成白的。text 是 { title, elite, serial, accent }：
  * 干员的英文名、精英几阶段、钢印号（没有就不印）、小字的颜色（不给就照卡面上的；红色大隐藏原来是红字，压在红底上看不清，另给浅金色）。名字太长时缩到放得下。
  */
@@ -79,9 +89,10 @@ export function typeset(printed, to, text, open) {
   const ink = hue(28, 1172, 672, 1230, open ? '#fff' : '#f4efe2');
   const accent = text.accent || hue(28, 1236, 300, 1254, open ? '#fff' : '#d8b25c');
   const numeral = hue(28, 1340, 100, 1368, ink);
-  const ctx = surface(1400, (1400 - WORDS_TOP) * 2);
-  ctx.scale(2, 2);
-  ctx.translate(0, -WORDS_TOP);
+  const ctx = surface(1400, SHEET_HIGH * 2);
+  // 换到某一组字的那一块上画，坐标照样按卡面写。
+  const onto = ({ spot, at }) => ctx.setTransform(2, 0, 0, 2, (at[0] - spot[0]) * 2, (at[1] - spot[1]) * 2);
+  onto(GROUPS.small);
   const stage = text.elite === 1 ? '精英一阶段' : '精英二阶段';
   type(ctx, stage, 32, 1128, 20, { weight: 700, color: accent, spacing: 2 });
   ctx.font = `700 20px ${PRINT}`;
@@ -94,14 +105,16 @@ export function typeset(printed, to, text, open) {
   ctx.roundRect(box, 1106, 46, 28, 5);
   ctx.stroke();
   type(ctx, `E${text.elite === 1 ? 1 : 2}`, box + 23, 1127, 18, { weight: 700, color: accent, align: 'center', spacing: 1.5 });
+  type(ctx, 'RHODES ISLAND', 32, 1244, 17, { weight: 700, color: accent, spacing: 3.4 });
+  type(ctx, 'NO.', 32, 1300, 13, { weight: 700, color: accent, spacing: 1.5 });
+  type(ctx, '非卖品 · FAN PASS', 32, 1377, 12, { weight: 600, color: text.accent || hue(28, 1371, 170, 1383, accent), spacing: 1.2 });
+  onto(GROUPS.name);
   const name = String(text.title || '').toUpperCase();
   ctx.font = `900 74px ${PRINT}`;
   type(ctx, name, 32, 1212, Math.min(74, (74 * 636) / Math.max(1, ctx.measureText(name).width)), { weight: 900, color: ink });
-  type(ctx, 'RHODES ISLAND', 32, 1244, 17, { weight: 700, color: accent, spacing: 3.4 });
-  type(ctx, 'NO.', 32, 1304, 13, { weight: 700, color: accent, spacing: 1.5 });
-  // 条码固定从 154 开始：钢印号比条码厚，着色器按这里分开。
+  onto(GROUPS.serial);
   const left = text.serial == null ? 32 : 154;
-  if (text.serial != null) type(ctx, String(text.serial).padStart(4, '0'), 32, 1355, 38, { font: NARROW, weight: 400, color: numeral, spacing: 3, heavy: 1.2 });
+  if (text.serial != null) type(ctx, String(text.serial).padStart(4, '0'), 32, 1351, 38, { font: NARROW, weight: 400, color: numeral, spacing: 3, heavy: 1.2 });
   // 条码照着卡面上原来的粗细重画：一列比左右几列里最实的一半还实，就算在一条里；整条画成实心的，边才利落，越往右越淡也照原样。
   const column = (x) => {
     let sum = 0;
@@ -113,8 +126,9 @@ export function typeset(printed, to, text, open) {
   let last = 681;
   while (last > first && column(last) < 0.05) last -= 1;
   if (last - first > 60) {
+    onto(GROUPS.bars);
     const pace = (664 - left) / (last - first + 1);
-    ctx.fillStyle = hue(first, 1346, last, 1366, numeral);
+    ctx.fillStyle = ink;
     const solid = [];
     for (let x = first; x <= last; x += 1) solid.push(column(x));
     let from = -1;
@@ -124,13 +138,12 @@ export function typeset(printed, to, text, open) {
       if (on && from < 0) from = n;
       if (!on && from >= 0) {
         ctx.globalAlpha = Math.min(1, Math.max(...solid.slice(from, n)) * 1.15);
-        ctx.fillRect(left + from * pace, 1324, Math.max(0.8, (n - from) * pace - 0.4), 31);
+        ctx.fillRect(left + from * pace, 1320, Math.max(0.8, (n - from) * pace - 0.4), 31);
         from = -1;
       }
     }
     ctx.globalAlpha = 1;
   }
-  type(ctx, '非卖品 · FAN PASS', 32, 1375, 12, { weight: 600, color: text.accent || hue(28, 1371, 170, 1383, accent), spacing: 1.2 });
   return ctx.canvas;
 }
 
@@ -142,19 +155,19 @@ function riseOf(ctx) {
   return rise;
 }
 
-/** 没有 3D 的平面版：把一层字或星星连同一道影子直接印在卡面 front 上，spot 是它在卡面上的位置。 */
-function stamp(front, sheet, spot) {
+/** 没有 3D 的平面版：把一层字或星星连同一道影子直接印在卡面 front 上。spots 是一块块的位置：先是在 sheet 上的（可以不给，就是整张），后是在卡面上的。 */
+function stamp(front, sheet, spots) {
   const ctx = front.getContext('2d');
   ctx.save();
   ctx.shadowColor = 'rgba(0,0,0,.7)';
   ctx.shadowBlur = 5;
   ctx.shadowOffsetX = 3;
   ctx.shadowOffsetY = 4;
-  ctx.drawImage(sheet, ...spot);
+  for (const spot of spots) ctx.drawImage(sheet, ...spot);
   ctx.restore();
 }
 
 /** 印字，words 是 typeset 画的。 */
-export const stampWords = (front, words) => stamp(front, words, [0, 1400 - words.height / 2, 700, words.height / 2]);
+export const stampWords = (front, words) => stamp(front, words, Object.values(GROUPS).map(({ spot, at }) => [...[...at, spot[2], spot[3]].map((n) => n * 2), ...spot]));
 /** 印右上角的星星，badge 是 badgeArt 画的。 */
-export const stampBadge = (front, badge) => stamp(front, badge, PATCH);
+export const stampBadge = (front, badge) => stamp(front, badge, [PATCH]);

@@ -1,17 +1,34 @@
 // 印刷面着色器里的立体字和立体星星，拼进 pass-shader.js。字由 card-words.js 的 typeset 排好，星星由 card-badge.js 画好。
-import { PATCH } from './card-badge.js?v=20261229-78';
+import { PATCH } from './card-badge.js?v=20261229-79';
+import { GROUPS, SHEET_HIGH } from './card-words.js?v=20261229-79';
 
-const number = (value) => value.toFixed(5);
+const vec = (...values) => `vec${values.length}(${values.map((value) => value.toFixed(5)).join(', ')})`;
+
+/** 字整体缩小一点，错开时碰不到边框；缩的时候以这一点为中心（卡面像素）。 */
+const SHRINK = 0.97;
+const CENTER = [350, 1240];
+
+/** 一组字从卡面坐标换到字的画布上：uv = coord * fit.xy + fit.zw；box 是它在画布上占的那一块 [左, 下, 右, 上]。 */
+function seatOf({ spot: [left, top, wide, high], at: [x, y] }) {
+  const fit = [
+    1 / SHRINK,
+    1400 / SHRINK / SHEET_HIGH,
+    (CENTER[0] - CENTER[0] / SHRINK + x - left) / 700,
+    1 - (CENTER[1] + (1400 - CENTER[1]) / SHRINK - top + y) / SHEET_HIGH,
+  ];
+  const box = [x / 700, 1 - (y + high) / SHEET_HIGH, (x + wide) / 700, 1 - y / SHEET_HIGH];
+  return `fit = ${vec(...fit)}; box = ${vec(...box)};`;
+}
 
 /** 放在 main 前面的函数。 */
-export const CARVE = `/** 卡面上的一点在 words 里的位置：uv = coord * xy + zw（shelf 是文字栏占卡面多高）。整层缩小一点，错开时碰不到边框。 */
-vec4 shelfFit() { return vec4(vec2(1., 1. / shelf) / .97, .5 - .5 / .97, .5 - .5 / .97); }
+export const CARVE = `/** at 在不在 box [左, 下, 右, 上] 里。 */
+bool within(vec2 at, vec4 box) { return at.x > box.x && at.y > box.y && at.x < box.z && at.y < box.w; }
 /**
  * 把 sheet 上的字或星星做成 2.5D，画在 base 上：一块块立着，顶面朝前，右边和下边露出侧壁。歪过去时顶面错开得最多，底脚留在卡面上，侧壁跟着变宽变窄。
- * fit 见 shelfFit；rise 是顶面错开多少，thick 是厚度，stand 是底脚比顶面少错开多少，bevel 是边上迎光的一线多宽，都按卡面坐标。
- * trim 是侧壁的颜色，a 为 0 时用字本身压暗的颜色；blur 是 sheet 比 words 清楚几级；影子不画到 roof（sheet 的纵坐标）以上。runX、runY 是 coord 的 dFdx、dFdy。
+ * fit 把卡面坐标换成 sheet 上的位置；rise 是顶面错开多少，thick 是厚度，stand 是底脚比顶面少错开多少，bevel 是边上迎光的一线多宽，都按卡面坐标。
+ * trim 是侧壁的颜色，a 为 0 时用字本身加深的颜色；blur 是 sheet 比字的画布清楚几级；halo 是四周压多重的暗边。runX、runY 是 coord 的 dFdx、dFdy。
  */
-void carve(sampler2D sheet, vec4 fit, vec2 rise, vec2 thick, float stand, vec2 bevel, vec4 trim, float blur, float roof, float tilt, vec2 runX, vec2 runY, inout vec3 base, inout float veil) {
+void carve(sampler2D sheet, vec4 fit, vec2 rise, vec2 thick, float stand, vec2 bevel, vec4 trim, float blur, float halo, float tilt, vec2 runX, vec2 runY, inout vec3 base, inout float veil) {
   // 取图的密度由卡面坐标直接给：下面要在循环里取，让显卡自己推算层级，部分手机会画出虚线。
   vec2 at = coord * fit.xy + fit.zw, wide = runX * fit.xy, tall = runY * fit.xy;
   rise *= fit.xy; thick *= fit.xy; bevel *= fit.xy;
@@ -33,13 +50,12 @@ void carve(sampler2D sheet, vec4 fit, vec2 rise, vec2 thick, float stand, vec2 b
   // 影子落在底脚旁边。sheet 比卡面清楚，取糊的要多退几级。
   vec2 foot = at - rise * (1. - stand) - thick;
   float shade = max(textureLod(sheet, foot - thick * .5, 2.5 + blur).a * .72, textureLod(sheet, foot - thick * 1.1, 4.2 + blur).a * .5);
-  // 厚的字影子拖得长，别把上面一行小字的影子也算进来。
-  shade *= 1. - smoothstep(roof - .016, roof + .01, foot.y - thick.y * .8);
-  float halo = smoothstep(.04, .42, textureLod(sheet, at - rise, 3.2 + blur).a);
   // 四周压一圈暗边，底下的画面再亮也看得清；只贴着字，不是一片阴影。
-  base *= (1. - shade) * (1. - .78 * halo);
-  word.rgb = word.rgb * (.94 + .1 * clamp(tilt * 2., -1., 1.)) * (1. - .3 * dim) + lit * .22;
-  base = base * (1. - side.a) + mix(side.rgb * .5, trim.rgb * side.a, trim.a) * wall;
+  base *= (1. - shade) * (1. - halo * smoothstep(.04, .42, textureLod(sheet, at - rise, 3.2 + blur).a));
+  word.rgb = word.rgb * (1. + .08 * clamp(tilt * 2., -1., 1.)) * (1. - .3 * dim) + lit * .22;
+  // 按最亮的那个颜色把其余的压下去：深下去的同时更浓，不会发灰。
+  vec3 tint = side.rgb / max(.001, max(side.r, max(side.g, side.b))), own = side.rgb * tint * tint * .6;
+  base = base * (1. - side.a) + mix(own, trim.rgb * side.a, trim.a) * wall;
   base = base * (1. - word.a) + word.rgb;
   veil = max(veil, max(word.a, side.a));
 }
@@ -48,25 +64,28 @@ void carve(sampler2D sheet, vec4 fit, vec2 rise, vec2 thick, float stand, vec2 b
 /** main 里画字和星星的一段，是卡面最上面的一层，所有的卡都有。 */
 export const WORDS = `  vec2 runX = dFdx(coord), runY = dFdy(coord);
   vec2 toward = plane.xy / max(length(plane.xy), .001) * tanh(length(plane.xy) / .35);
-  if (worded > .5 && coord.y < shelf + .02) {
-    vec2 rise = toward * vec2(.03, .0066) * mix(.75, 1., smoothstep(.062, .1, coord.y));
-    // 字越大越厚：名字最厚，钢印号次之，其余小字薄一些，条码最薄，不然笔画之间会糊住。分界都在两行字中间（card-words.js 的 typeset）。
-    vec4 fit = shelfFit();
-    vec2 seat = ((coord - rise * .7) * fit.xy + fit.zw) * vec2(700., shelf * 1400.);
-    float heft = seat.y > 172. && seat.y < 254. ? 1. : seat.y > 38. && seat.y < 86. && seat.x < 150. ? .66 : seat.y > 38. && seat.y < 86. ? .13 : .27;
-    // 大字的侧壁镶成金色（6 星精二和猩红）、钢蓝色（其余）或一段彩虹（棱彩版，转动时跟着变），和白色的顶面分得开；小字用字本身压暗的颜色。
+  vec4 fit, box;
+  if (worded > .5 && coord.y < .25) {
+    vec2 rise = toward * vec2(.03, .0066) * mix(.75, 1., smoothstep(.062, .1, coord.y)), thick = vec2(.0135, -.0068), bevel = vec2(.0022, -.0011);
+    // 大字的侧壁镶成金色（6 星精二和猩红）、钢蓝色（其余）或一段彩虹（棱彩版，转动时跟着变），和白色的顶面分得开；小字和条码用自己加深的颜色。
     #ifdef PRISM
-      vec3 trim = .2 + .75 * rainbow(coord.x * 1.6 + coord.y * 2. + tilt * .8);
+      vec4 trim = vec4(.2 + .75 * rainbow(coord.x * 1.6 + coord.y * 2. + tilt * .8), 1.);
     #else
-      vec3 trim = tier > 3.5 ? vec3(.98, .56, .24) : tier > 2.5 ? vec3(.84, .56, .2) : vec3(.42, .52, .68);
+      vec4 trim = vec4(tier > 3.5 ? vec3(.98, .56, .24) : tier > 2.5 ? vec3(.84, .56, .2) : vec3(.42, .52, .68), 1.);
     #endif
-    float roof = (heft > .9 ? 250. : heft > .5 ? 82. : 9999.) / (shelf * 1400.);
-    carve(words, fit, rise, vec2(.0135, -.0068) * heft, .55 * min(1., heft * 2.5), vec2(.0022, -.0011) * mix(.45, 1., heft),
-      vec4(trim, step(.5, heft)), 0., roof, tilt, runX, runY, base, veil);
+    // 四组字各在画布上单独一块，一组一组往上叠：厚度各是各的，侧壁和影子可以伸到别的字那里，中间没有分界线。
+    // 字越大越厚：名字最厚，钢印号次之，小字薄一些，条码最薄，不然笔画之间会糊住。
+    ${seatOf(GROUPS.name)}
+    if (within(coord * fit.xy + fit.zw, box)) carve(words, fit, rise, thick, .55, bevel, trim, 0., .78, tilt, runX, runY, base, veil);
+    ${seatOf(GROUPS.bars)}
+    if (within(coord * fit.xy + fit.zw, box)) carve(words, fit, rise, thick * .13, .06, bevel * .5, vec4(0.), 0., .78, tilt, runX, runY, base, veil);
+    ${seatOf(GROUPS.serial)}
+    if (within(coord * fit.xy + fit.zw, box)) carve(words, fit, rise, thick * .66, .55, bevel * .8, trim, 0., .78, tilt, runX, runY, base, veil);
+    ${seatOf(GROUPS.small)}
+    if (within(coord * fit.xy + fit.zw, box)) carve(words, fit, rise, thick * .27, .37, bevel * .6, vec4(0.), 0., .78, tilt, runX, runY, base, veil);
   }
   // 右上角的星星和框。四个数是 card-badge.js 的 PATCH 换算成的卡面坐标。
-  vec4 mountFit = vec4(${number(700 / PATCH[2])}, ${number(1400 / PATCH[3])}, ${number(-PATCH[0] / PATCH[2])}, ${number(1 - (1400 - PATCH[1]) / PATCH[3])});
-  vec2 mount = coord * mountFit.xy + mountFit.zw;
-  if (badged > .5 && min(mount.x, mount.y) > 0. && max(mount.x, mount.y) < 1.)
-    carve(badge, mountFit, toward * vec2(.017, .0085), vec2(.0066, -.0033), .6, vec2(.0011, -.00055), vec4(0.), 1., 9., tilt, runX, runY, base, veil);
+  fit = ${vec(700 / PATCH[2], 1400 / PATCH[3], -PATCH[0] / PATCH[2], 1 - (1400 - PATCH[1]) / PATCH[3])};
+  if (badged > .5 && within(coord * fit.xy + fit.zw, vec4(0., 0., 1., 1.)))
+    carve(badge, fit, toward * vec2(.017, .0085), vec2(.0076, -.0038), .6, vec2(.0011, -.00055), vec4(0.), 1., .6, tilt, runX, runY, base, veil);
 `;

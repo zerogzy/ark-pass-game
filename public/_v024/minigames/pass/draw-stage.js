@@ -1,6 +1,6 @@
 // 抽卡页中间的待机盒子：先垫一张平面盒面，3D 就绪后换成能转动的真盒子。
 // 不支持 WebGL、加载失败或系统要求减少动态效果时，就一直用平面盒面。
-import { artFonts, coatOf, packUrl } from './box-art.js?v=20261229-78';
+import { artFonts, coatOf, packUrl } from './box-art.js?v=20261229-79';
 
 export function createDrawStage(host) {
   let viewer = null;
@@ -32,7 +32,7 @@ export function createDrawStage(host) {
     host.style.setProperty('--pack', packUrl(pool, 480));
     if (failed) return;
     try {
-      const { createShowcase } = await import('./unbox.js?v=20261229-78');
+      const { createShowcase } = await import('./unbox.js?v=20261229-79');
       if (mark !== ticket || failed) return;
       viewer ||= createShowcase(host, drop);
       viewer.pause(false);

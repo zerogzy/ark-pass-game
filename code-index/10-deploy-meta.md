@@ -45,7 +45,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`test/upgrade.test.mjs`](#f-6c48c7e7e7) | 84 | 33 | 旧数据库升级、定时清理和停服的测试，用临时数据库和真正的服务端进程。`npm test` 运行。 |
 | [`tools/code-style-baseline.json`](#f-e52031e5cc) | 96 | 7 | 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。 |
 | [`tools/code-style.mjs`](#f-3cfa920ff2) | 225 | 46 | 代码行数规范的检查器：单文件不超过 400 行，并拦截靠删空行、并行、超长行凑行数的做法；旧文件按 `tools/code-style-baseline.json` 只减不增。由… |
-| [`tools/shader-bench.html`](#f-d116798ec8) | 114 | 27 | 着色器新旧对比的测速页，由 `tools/shader-bench.mjs` 打开，只用于开发。 |
+| [`tools/shader-bench.html`](#f-d116798ec8) | 116 | 28 | 着色器新旧对比的测速页，由 `tools/shader-bench.mjs` 打开，只用于开发。 |
 | [`tools/shader-bench.mjs`](#f-98f9a24828) | 156 | 41 | 着色器新旧对比工具：无头启动本机的 Edge 或 Chrome，对样本卡在同一时刻、同一角度量每帧耗时并逐像素比较。只用于开发。 |
 | [`tools/sync-farm.mjs`](#f-d3c24d9802) | 127 | 46 | 把农庄的规则引擎和数值表从服务端同步到网页端，并按深色样式生成浅色主题 `light.css`；加 `--check` 只检查。 |
 
@@ -198,7 +198,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `release.json`。需要 JDK 17 以上和安卓 SDK 35；签名密码从 `ARK_KEYSTORE_PASSWORD` 读取，签名文件不存在时会新建。在系统临时目录里打包，因为 `aapt2` 不认中文路径。
 
-- 类型 js · 81 行 · 5,554 字节 · blob `6a59cf4164` · 解析：acorn (module) · 索引单元 47
+- 类型 js · 81 行 · 5,554 字节 · blob `6efde6cf87` · 解析：acorn (module) · 索引单元 47
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/release.js`](02-backend.md#f-39429b437c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
 - 引用：[`android/AndroidManifest.xml`](#f-b6e80bbb65)
 
@@ -1520,9 +1520,9 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 着色器新旧对比的测速页，由 `tools/shader-bench.mjs` 打开，只用于开发。
 
-- 类型 html · 114 行 · 4,555 字节 · blob `f7f7385427` · 解析：parse5 · 索引单元 27
+- 类型 html · 116 行 · 4,752 字节 · blob `893447cdbc` · 解析：parse5 · 索引单元 28
 - 被引用：[`tools/shader-bench.mjs`](#f-98f9a24828)
-- 引用：[`tools/shader-bench.mjs`](#f-98f9a24828)
+- 引用：[`public/_v024/minigames/pass/pass-art.js`](03-frontend-js.md#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)、[`tools/shader-bench.mjs`](#f-98f9a24828)
 
 | 位置 | 类型 | 元素 | 说明 |
 |---|---|---|---|
@@ -1534,9 +1534,9 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-8e71fcba15"></a>L6 | head | `base` |  |
 | <a id="u-22becfd498"></a>L7 | 结构 | `</head>` |  |
 | <a id="u-6de43ba19c"></a>L8 | 结构 | `<body>` |  |
-| <a id="u-b7d655e242"></a>L9–112 | script | `script (inline) [type=module]` | 测速页的脚本：载入新旧两版模型，提供 `window.run`，准备好后把标题改成 `ready`。 |
-| <a id="u-d50476ce6d"></a>L113 | 结构 | `</body>` |  |
-| <a id="u-cd8268f37f"></a>L114 | 结构 | `</html>` |  |
+| <a id="u-b7d655e242"></a>L9–114 | script | `script (inline) [type=module]` | 测速页的脚本：载入新旧两版模型，提供 `window.run`，准备好后把标题改成 `ready`。 |
+| <a id="u-6c795d8980"></a>L115 | 结构 | `</body>` |  |
+| <a id="u-87c6ff8fa3"></a>L116 | 结构 | `</html>` |  |
 
 **内联脚本**
 
@@ -1544,20 +1544,21 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 |---|---|---|---|---|
 | <a id="u-fd0f83ff6d"></a>L11–14 | const | ↳ `THREE` 键：`old` `new` | 新旧两版各自的 three.js 模块。 |  |
 | <a id="u-7b9baef7fa"></a>L15–18 | const | ↳ `MODEL` 键：`old` `new` | 新旧两版各自的 `pass-model.js` 模块。 |  |
-| <a id="u-5ab9b396ad"></a>L19 | const | ↳ `[WIDTH, HEIGHT]` | 比像素时的画布大小，900×1700。 |  |
-| <a id="u-c1ebe45603"></a>L21 | const | ↳ `HEAVY` | 计时时画布长宽各放大的倍数，2，让着色器占大头。 |  |
-| <a id="u-94c516a7ea"></a>L23–29 | const | ↳ `VIEWS` 键：`正面` `侧转` `放大文字栏` `放大右上角` `背面` | 五个角度：转角、俯仰、镜头距离、横移、纵移。 |  |
-| <a id="u-f276a0c7f5"></a>L30 | 函数 | ↳ `median(list)` | 取中位数（会把传入的数组排序）。 | ← [`window.run`](#u-3526c101ef) |
-| <a id="u-69336a8128"></a>L30 | 回调 | 　↳ `list.sort(fn) callback(a, b)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-bdea14a7ae"></a>L32–76 | 函数 | ↳ `async build(side, card)` | 用指定一版的代码搭出一张卡和渲染器，返回画、计时、截图、释放的方法和显卡名称。 | ← [`window.run`](#u-3526c101ef) |
-| <a id="u-55c23dcd6b"></a>L45–52 | 函数 | 　↳ `draw(view, time)` | 按角度和时刻画一帧。 | ← [`clock`](#u-c4e9a51a51) [`shoot`](#u-d99940ccd8) |
-| <a id="u-c4e9a51a51"></a>L54–62 | 函数 | 　↳ `clock(view, count)` | 放大画布连画若干帧，读一个像素逼显卡画完，返回平均每帧毫秒。 | → [`draw`](#u-55c23dcd6b) |
-| <a id="u-d99940ccd8"></a>L63–69 | 函数 | 　↳ `shoot(view)` | 在固定时刻画一帧，返回像素和 PNG 数据地址。 | → [`draw`](#u-55c23dcd6b) |
-| <a id="u-d36cd4b307"></a>L70–74 | 函数 | 　↳ `free()` | 释放模型和渲染器，并主动丢掉 WebGL 上下文。 |  |
-| <a id="u-d49c7f33cc"></a>L78–88 | 函数 | ↳ `compare(a, b)` | 逐像素比较两张图，返回最大和平均色差，以及色差超过 2 和 8 的像素数。 | ← [`window.run`](#u-3526c101ef) |
-| <a id="u-0e35e742c7"></a>L91–110 | 语句 | ↳ `window.run =` | 把测一张卡的函数挂到 `window` 上，由 `shader-bench.mjs` 调用。 |  |
-| <a id="u-3526c101ef"></a>L91–110 | 函数 | 　↳ `async window.run(card, { frames, rounds })` | 测一张卡：新旧交替计时取中位数，再逐个角度截图比像素，返回各角度的数据。 | → [`build`](#u-bdea14a7ae) [`median`](#u-f276a0c7f5) [`compare`](#u-d49c7f33cc) |
-| <a id="u-f6f4fc14de"></a>L111 | 语句 | ↳ `document.title =` | 标题改成 `ready`，表示可以开始测。 |  |
+| <a id="u-cc2fd43314"></a>L20 | 函数 | ↳ `async passArtOf(side)` | 找出一版脚本里备贴图的 `passArt`：现在在 `pass-art.js`，早先的版本在 `pass-model.js`。由 `build` 使用。 | ← [`build`](#u-7ec61517ca) |
+| <a id="u-a83bb7c085"></a>L21 | const | ↳ `[WIDTH, HEIGHT]` | 比像素时的画布大小，900×1700。 |  |
+| <a id="u-2dba867857"></a>L23 | const | ↳ `HEAVY` | 计时时画布长宽各放大的倍数，2，让着色器占大头。 |  |
+| <a id="u-50f390c48b"></a>L25–31 | const | ↳ `VIEWS` 键：`正面` `侧转` `放大文字栏` `放大右上角` `背面` | 五个角度：转角、俯仰、镜头距离、横移、纵移。 |  |
+| <a id="u-55f91df173"></a>L32 | 函数 | ↳ `median(list)` | 取中位数（会把传入的数组排序）。 | ← [`window.run`](#u-fb0b1c0723) |
+| <a id="u-dcbe88e7e0"></a>L32 | 回调 | 　↳ `list.sort(fn) callback(a, b)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7ec61517ca"></a>L34–78 | 函数 | ↳ `async build(side, card)` | 用指定一版的代码搭出一张卡和渲染器，返回画、计时、截图、释放的方法和显卡名称。 | → [`passArtOf`](#u-cc2fd43314)<br>← [`window.run`](#u-fb0b1c0723) |
+| <a id="u-0ef142e82b"></a>L47–54 | 函数 | 　↳ `draw(view, time)` | 按角度和时刻画一帧。 | ← [`clock`](#u-b602d28ae7) [`shoot`](#u-669ed58be0) |
+| <a id="u-b602d28ae7"></a>L56–64 | 函数 | 　↳ `clock(view, count)` | 放大画布连画若干帧，读一个像素逼显卡画完，返回平均每帧毫秒。 | → [`draw`](#u-0ef142e82b) |
+| <a id="u-669ed58be0"></a>L65–71 | 函数 | 　↳ `shoot(view)` | 在固定时刻画一帧，返回像素和 PNG 数据地址。 | → [`draw`](#u-0ef142e82b) |
+| <a id="u-c5d1d9dc91"></a>L72–76 | 函数 | 　↳ `free()` | 释放模型和渲染器，并主动丢掉 WebGL 上下文。 |  |
+| <a id="u-cfc70fc3ca"></a>L80–90 | 函数 | ↳ `compare(a, b)` | 逐像素比较两张图，返回最大和平均色差，以及色差超过 2 和 8 的像素数。 | ← [`window.run`](#u-fb0b1c0723) |
+| <a id="u-0c50c5cfa4"></a>L93–112 | 语句 | ↳ `window.run =` | 把测一张卡的函数挂到 `window` 上，由 `shader-bench.mjs` 调用。 |  |
+| <a id="u-fb0b1c0723"></a>L93–112 | 函数 | 　↳ `async window.run(card, { frames, rounds })` | 测一张卡：新旧交替计时取中位数，再逐个角度截图比像素，返回各角度的数据。 | → [`build`](#u-7ec61517ca) [`median`](#u-55f91df173) [`compare`](#u-cfc70fc3ca) |
+| <a id="u-ae704de1d9"></a>L113 | 语句 | ↳ `document.title =` | 标题改成 `ready`，表示可以开始测。 |  |
 
 ### `tools/shader-bench.mjs` <a id="f-98f9a24828"></a>
 

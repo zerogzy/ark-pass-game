@@ -123,6 +123,37 @@ vec3 cascade(vec2 q, float tilt) {
   float mist = fbm(vec2(q.x * 1.6 - t * .8 + seed, q.y * 2.6 + t * .5)) * exp(-max(0., q.y + 1.75) * 1.5);
   return vec3(smoothstep(.44, .8, sheet), 1. - smoothstep(.24, .56, sheet), clamp(mist * 1.5, 0., 1.));
 }
+/** 血滴往下滑的路线：在 y 这么高的地方偏左还是偏右。id 是这一滴的编号。 */
+float course(float y, vec2 id) { return .034 * sin(y * 2.3 + id.x * 40.) + .016 * sin(y * 5.9 + id.y * 40.); }
+/**
+ * 猩红：一滴滴血贴着卡面滑下来，走走停停，身后拖一道湿痕，越远越窄越淡，滑过去就没了。每一列同时最多一滴，lane 是一列多宽，size 是血滴多大。
+ * 叠在 rgb 上：血滴是鼓起来的，左上有一点高光，光透过去在右下照亮一片。show 是这里能露出多少，lean 是卡面歪了多少，高光跟着动。
+ */
+void bleed(vec2 p, float lane, float size, float show, vec2 lean, inout vec3 rgb) {
+  float row = floor(p.x / lane), own = row + lane * 31.7 + seed, pace = time * (.085 + .05 * hash(vec2(own, 2.))) + hash(vec2(own, 5.)) * 7.;
+  vec2 id = hash2(vec2(own, floor(pace)));
+  float way = fract(pace), r = size * (.7 + .5 * id.y);
+  if (show < .01 || id.x > .82) return; // 有的时候这一列空着
+  // 走走停停：快的时候差不多两倍快，慢的时候几乎停住。
+  way += sin(way * 25.13 + id.y * 6.28) * .036 - sin(id.y * 6.28) * .036;
+  float head = 1.9 - way * 4.6, middle = (row + .5 + (id.x / .82 - .5) * .3) * lane;
+  float above = p.y - head, aside = p.x - middle - course(p.y, id);
+  // 湿痕：贴着血滴的地方和它差不多宽，往上变淡，两边是虚的，中间略亮，不留线。
+  float fade = clamp(1. - above / (r * 24.), 0., 1.) * step(0., above);
+  float film = fade * fade * (1. - smoothstep(.1, 1., abs(aside) / (r * (.6 + .3 * fade)))) * show;
+  rgb = mix(rgb, rgb * vec3(.7, .06, .08) + vec3(.3, .005, .02), film * .85);
+  // 血滴本身：下面圆，上面收成一个尖。
+  vec2 d = vec2(aside, above) / r;
+  d = vec2(d.x * (1. + .55 * max(0., d.y)), d.y * (d.y > 0. ? .52 : .92));
+  float far = length(d);
+  rgb *= 1. - .5 * show * (1. - smoothstep(.75, 1.45, length(d - vec2(.16, -.2)))) * smoothstep(.9, 1.05, far); // 落在卡面上的影子
+  float bead = (1. - smoothstep(.9, 1.02, far)) * show;
+  vec3 blood = mix(vec3(.5, 0., .025), vec3(.16, 0., .01), smoothstep(.2, 1., far));
+  blood += vec3(1., .1, .07) * smoothstep(.15, .95, dot(d, vec2(.6, -.8))) * (1. - smoothstep(.8, 1., far)) * .85;
+  vec2 spot = d - vec2(-.3, .3) - lean * .35;
+  blood += vec3(1., .86, .82) * exp(-dot(spot, spot) * 16.) * .95;
+  rgb = mix(rgb, blood, bead * .95);
+}
 #endif
 #ifdef PRISM
 /** 一道白光穿过棱镜分成的彩带，返回每种颜色被吸掉多少。 */

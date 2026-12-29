@@ -641,14 +641,14 @@
 | `seeds-foot` | farm-compact.css:27 farm.css:192 farm.css:203 light.css:157 responsive.css:128 |  | ui-farm.js:150 |
 | `seeds-panel` | farm-compact.css:8 farm-compact.css:9 responsive.css:116 |  | ui-farm.js:147 |
 | `select-label` | style.css:113 style.css:410 style.css:411 style.css:567 style.css:568 | index.html:405 |  |
-| `sheet` | base.css:494 light.css:67 responsive.css:173 |  | ui-friends.js:183 ui-modals.js:92 pass-effects.js:11 pass-letters.js:7 |
+| `sheet` | base.css:494 light.css:67 responsive.css:173 |  | ui-friends.js:183 ui-modals.js:92 pass-effects.js:11 pass-letters.js:24 |
 | `sheet-body` | base.css:512 responsive.css:175 |  | ui-friends.js:188 ui-modals.js:97 |
 | `sheet-close` | base.css:513 base.css:524 light.css:70 light.css:71 |  | ui-friends.js:186 ui-modals.js:95 |
 | `sheet-head` | base.css:509 light.css:68 responsive.css:174 |  | ui-friends.js:184 ui-modals.js:93 |
 | `sheet-open` | market.css:376 market.css:394 |  | market.js:367 market.js:890 |
 | `sheet-sub` | base.css:511 |  | ui-friends.js:185 ui-modals.js:94 |
 | `sheet-title` | base.css:510 light.css:69 |  | ui-friends.js:185 ui-modals.js:94 |
-| `show` | reveal.css:159 reveal.css:160 |  | reveal.js:322 reveal.js:335 reveal.js:338 reveal.js:397 |
+| `show` | reveal.css:159 reveal.css:160 |  | pass-effects.js:11 pass-shader.js:21 reveal.js:322 reveal.js:335 reveal.js:338 reveal.js:397 |
 | `showcase-action` | style.css:822 style.css:834 style.css:835 |  | app.js:947 app.js:961 app.js:970 |
 | `showcase-actions` | showcase.css:34 style.css:821 |  | app.js:947 app.js:961 showcase.js:65 |
 | `showcase-art` | showcase.css:24 showcase.css:25 showcase.css:26 |  | showcase.js:65 |
@@ -675,7 +675,7 @@
 | `showcase-picker-head` | style.css:850 style.css:851 |  | app.js:1006 |
 | `showcase-picker-list` | style.css:863 style.css:955 |  | app.js:1006 |
 | `showcase-shell` | showcase.css:12 | showcase.html:14 |  |
-| `small` | style.css:149 |  | app.js:982 app.js:1135 app.js:1515 card-viewer.js:73 card-viewer.js:104 card-viewer.js:122 …+34 |
+| `small` | style.css:149 |  | app.js:982 app.js:1135 app.js:1515 card-viewer.js:73 card-viewer.js:104 card-viewer.js:122 …+35 |
 | `spot-card` | reveal.css:46 reveal.css:48 reveal.css:50 reveal.css:94 reveal.css:96 reveal.css:161 …+3 |  | reveal.js:331 |
 | `spot-face` | reveal.css:162 reveal.css:163 |  | reveal.js:331 |
 | `stat-chip` | base.css:305 base.css:316 base.css:317 base.css:318 light.css:46 light.css:47 …+4 |  | ui-shared.js:39 |
@@ -773,7 +773,7 @@
 | `visit-note` | friends.css:190 friends.css:191 |  | ui-friends.js:78 ui-friends.js:79 ui-friends.js:80 ui-friends.js:81 ui-friends.js:82 |
 | `visit-token` | friends.css:167 friends.css:168 friends.css:246 |  | ui-friends.js:87 |
 | `visit-visitors` | friends.css:181 friends.css:248 |  | ui-friends.js:91 |
-| `wide` | market.css:438 style.css:150 ui.css:128 ui.css:129 | index.html:98 index.html:101 | market.js:384 pass-glow.js:72 pass-letters.js:7 |
+| `wide` | market.css:438 style.css:150 ui.css:128 ui.css:129 | index.html:98 index.html:101 | market.js:384 pass-glow.js:72 pass-letters.js:24 |
 | `workspace` | base.css:270 responsive.css:36 responsive.css:71 responsive.css:194 | index.html:125 | app.js:33 |
 
 ## `design/card3d-all`（108 个 class）

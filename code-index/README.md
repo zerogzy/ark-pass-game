@@ -1,6 +1,6 @@
 # 代码索引 · 缘缘庄通行证（ark-pass-game）
 
-这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `b978b36dc9`（main），加上 7 个文件的未提交改动。
+这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `02b2a6e662`（main），加上 27 个文件的未提交改动。
 
 「有没有漏」不靠人看，靠程序比对：见 **[完整性证据](EVIDENCE.md)**（当前：校验 21/21 通过，变异自测 17/17 被检出）。
 
@@ -70,8 +70,8 @@ app/server.js（Fastify，43 条路由）
 | 项 | 数量 |
 |---|---|
 | 文件 | 4,706（图片 4,502 + 非图片 204） |
-| 文本行 | 123,816 |
-| 索引单元 | 9,291，其中附文字说明 3,381 |
+| 文本行 | 123,903 |
+| 索引单元 | 9,317，其中附文字说明 3,395 |
 | HTTP 路由 | 43 |
 | 数据库表（SQLite） | 24 |
 | 事件绑定 / DOM 选择器调用 | 163 / 313 |
@@ -83,17 +83,17 @@ app/server.js（Fastify，43 条路由）
 |---|---|---|
 | [01-files.md](01-files.md) | 文件清单：全部文件一览 | 252 |
 | [02-backend.md](02-backend.md) | 后端 app/：逐文件、逐函数 | 1,417 |
-| [03-frontend-js.md](03-frontend-js.md) | 前端脚本：app.js、card-viewer.js、showcase.js | 2,354 |
+| [03-frontend-js.md](03-frontend-js.md) | 前端脚本：app.js、card-viewer.js、showcase.js | 2,379 |
 | [04-frontend-html.md](04-frontend-html.md) | 前端页面：index.html、showcase.html、图标、PWA 清单 | 475 |
 | [05-frontend-css.md](05-frontend-css.md) | 前端样式：分段说明 + 全部规则 | 3,743 |
 | [06-design-code.md](06-design-code.md) | 设计脚本与原型页 | 1,728 |
 | [07-design-data.md](07-design-data.md) | 设计数据与文档 | 393 |
 | [08-data.md](08-data.md) | 运行时数据：卡池、资源映射、种子存档 | 1,082 |
 | [09-sql.md](09-sql.md) | 数据库结构 | 358 |
-| [10-deploy-meta.md](10-deploy-meta.md) | 部署与仓库元文件 | 1,681 |
+| [10-deploy-meta.md](10-deploy-meta.md) | 部署与仓库元文件 | 1,682 |
 | [11-assets.md](11-assets.md) | 图片素材：按目录 | 184 |
 | [12-assets-list.md](12-assets-list.md) | 图片素材：逐条清单 | 4,594 |
-| [13-xref.md](13-xref.md) | 交叉引用：路由、环境变量、SQL、事件、DOM、依赖… | 2,978 |
+| [13-xref.md](13-xref.md) | 交叉引用：路由、环境变量、SQL、事件、DOM、依赖… | 2,981 |
 | [14-css-classes.md](14-css-classes.md) | CSS 类索引、变量、动画、断点 | 1,207 |
 | [EVIDENCE.md](EVIDENCE.md) | 完整性证据：校验结果、变异自测、复现方法 | — |
 
@@ -105,10 +105,10 @@ app/server.js（Fastify，43 条路由）
 |---|---|---|
 | 规则 | 3023 | CSS 规则 |
 | 字段 | 1518 | JSON 字段路径；浅层的 ✎ 有说明 |
-| 函数 | 1358 | ✎ 具名函数（声明、赋值给变量 / 属性的函数） |
-| 回调 | 1071 | 匿名回调；3 行及以上的 ✎ 有说明 |
-| const | 399 | ✎ 模块级 const |
-| import | 324 | import 语句 |
+| 函数 | 1365 | ✎ 具名函数（声明、赋值给变量 / 属性的函数） |
+| 回调 | 1082 | 匿名回调；3 行及以上的 ✎ 有说明 |
+| const | 406 | ✎ 模块级 const |
+| import | 325 | import 语句 |
 | 语句 | 322 | ✎ 模块级语句（路由注册、启动调用等） |
 | 区块 | 219 | HTML 区块（带 id 或语义标签）；跨多行的 ✎ 有说明 |
 | 列 | 198 | ✎ 数据库列 / CSV 列 |
