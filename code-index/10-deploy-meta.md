@@ -32,11 +32,12 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`test/account.test.mjs`](#f-1c8d3be68c) | 277 | 101 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、卡池的分档与概率、大隐藏怎么来、款式概率、磨损分布、特殊款式不自动售卖，以及… |
 | [`test/code-style.test.mjs`](#f-3020246dc4) | 72 | 23 | 代码行数规范的测试：检查整个仓库，并验证检查器能拦住超行数、删空行、并行、超长行和放宽旧账。 |
 | [`test/dev.test.mjs`](#f-74e3acff70) | 105 | 33 | 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面（含两个新玩法页引用的文件）、图片、接口转发、登录状态和越界路径；`npm test` 运… |
-| [`test/duel-arena.test.mjs`](#f-979e29991e) | 179 | 48 | 九宫对弈擂台的测试：挑对手、陪练、积分、次数、赛季更替、榜单。 |
+| [`test/duel-arena.test.mjs`](#f-979e29991e) | 182 | 49 | 九宫对弈擂台的测试：挑对手、陪练、积分、守阵胜负、次数、赛季更替、榜单。 |
 | [`test/duel-lab.mjs`](#f-a28a634870) | 66 | 24 | 对弈接口测试共用的临时数据库、建玩家和摆残局的工具。 |
-| [`test/duel-play.test.mjs`](#f-5e1b83127f) | 239 | 54 | 九宫对弈接口的测试：开局、走棋、事件、重发、暗手不泄漏、守擂和今日对局的奖励。 |
+| [`test/duel-play.test.mjs`](#f-5e1b83127f) | 240 | 54 | 九宫对弈接口的测试：开局、走棋、事件、重发、暗手不泄漏、守擂和今日对局的奖励。 |
 | [`test/duel-points.test.mjs`](#f-7d5a80c6da) | 142 | 72 | 九宫对弈点数表、守擂人、今日对局、陪练和组牌校验的测试。 |
 | [`test/duel-rules.test.mjs`](#f-a14eb4aa97) | 194 | 55 | 九宫对弈规则和电脑的测试：每条规约、组合、连锁先后、张数一样时的胜负。 |
+| [`test/duel-ui.test.mjs`](#f-38cb8475f2) | 68 | 24 | 九宫对弈前端的测试：前端推演和服务端一致，自动组牌合规。 |
 | [`test/farm-engine.test.mjs`](#f-03ffc72a11) | 403 | 71 | 农庄规则引擎的测试：不经过接口，直接用 `app/farm.js` 载入的引擎检查各项规则，并确认网页端的文件已同步。`npm test` 运行。 |
 | [`test/farm.test.mjs`](#f-2992658507) | 300 | 76 | 农庄接口的测试：存取、好友、串门、旧存档升级、防刷钱和怪参数，用临时数据库。`npm test` 运行。 |
 | [`test/fixtures/farm-v1-saves.json`](#f-0b96e445b8) | 9 | 222 | 旧版农庄的存档样本，由升级前的引擎生成，供 `test/farm.test.mjs` 检查升级；不含真实玩家数据。 |
@@ -774,9 +775,9 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `test/duel-arena.test.mjs` <a id="f-979e29991e"></a>
 
-> 九宫对弈擂台的测试：挑对手、陪练、积分、次数、赛季更替、榜单。
+> 九宫对弈擂台的测试：挑对手、陪练、积分、守阵胜负、次数、赛季更替、榜单。
 
-- 类型 js · 179 行 · 8,961 字节 · blob `5dd3d45f8d` · 解析：acorn (module) · 索引单元 48
+- 类型 js · 182 行 · 9,206 字节 · blob `b5b0688a9c` · 解析：acorn (module) · 索引单元 49
 - 引用：[`app/duel/arena.js`](02-backend.md#f-1c919fc4be)、[`test/duel-lab.mjs`](#f-a28a634870)
 
 **导入**
@@ -794,11 +795,11 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-07527ab4ea"></a>L13–16 | 语句 | `beforeEach(fn)` | 每条测试前清空玩家和发奖记录，互不影响。 |  |
 | <a id="u-43d59c204b"></a>L13–16 | 回调 | ↳ `async beforeEach(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-14fa75ff74"></a>L18 | const | `NEXT_WEEK` | 测试用的下一周周一中午。 |  |
-| <a id="u-5d07796518"></a>L19 | 函数 | `async pointsOf(id)` | 直接从库里读一位玩家的擂台积分。 | ← [`test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0')`](#u-132a7a9123) [`test('赛季：周一换，积分向 1000 收一半，打过的能领一次奖励')`](#u-5885f55914) |
-| <a id="u-fcbebe3caf"></a>L20 | 函数 | `setPoints(id, points)` | 直接改一位玩家的擂台积分。 | ← [`defender`](#u-3be227bc61) [`test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0')`](#u-132a7a9123) [`test('赛季：周一换，积分向 1000 收一半，打过的能领一次奖励')`](#u-5885f55914) [`test('榜单：只列打过的，前 50 加自己的名次')`](#u-00dec3cd16) |
-| <a id="u-4c3898c749"></a>L21 | 函数 | `async offersOf(me, now = MONDAY, body = {})` | 取一位玩家当前的三位对手。 | ← [`fight`](#u-d212eb2531) [`test('没有别的玩家时全是陪练，并且标明')`](#u-45396e18f4) [`test('挑积分接近的玩家，不够才用陪练补；没设守阵的不会被挑到')`](#u-eb3d3d174c) [`test('同一对手一天两次，第二天恢复；旧的对手编号不能再用')`](#u-8c6cd45dd9) [`test('对手撤了守阵或注销后换一批；开打以后不受影响')`](#u-e2ef021c26) [`test('赛季奖励没领就开打，会先自动发；隔几周再来也还在；同一设备只发一次')`](#u-0427b8e867) |
-| <a id="u-3be227bc61"></a>L24–29 | 函数 | `async defender(id, points = 1000, more = {})` | 建一位玩家并设好守阵和积分。 | → [`addPlayer`](#u-7b26920f63) [`setPoints`](#u-fcbebe3caf)<br>← [`test('没有别的玩家时全是陪练，并且标明')`](#u-45396e18f4) [`test('挑积分接近的玩家，不够才用陪练补；没设守阵的不会被挑到')`](#u-eb3d3d174c) [`test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0')`](#u-132a7a9123) [`test('同一对手一天两次，第二天恢复；旧的对手编号不能再用')`](#u-8c6cd45dd9) [`test('对手撤了守阵或注销后换一批；开打以后不受影响')`](#u-e2ef021c26) [`test('赛季：周一换，积分向 1000 收一半，打过的能领一次奖励')`](#u-5885f55914) …+1 |
-| <a id="u-d212eb2531"></a>L32–35 | 函数 | `async fight(me, outcome, now = MONDAY, wanted = () => true)` | 挑第一位符合条件的对手，把这局直接下到指定结果。 | → [`offersOf`](#u-4c3898c749) [`playOut`](#u-cc13fcc298)<br>← [`test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0')`](#u-132a7a9123) [`test('同一对手一天两次，第二天恢复；旧的对手编号不能再用')`](#u-8c6cd45dd9) [`test('奖励：每天前 5 胜各 20，第二天重新算')`](#u-0bf83cbb5b) [`test('赛季：周一换，积分向 1000 收一半，打过的能领一次奖励')`](#u-5885f55914) [`test('赛季奖励没领就开打，会先自动发；隔几周再来也还在；同一设备只发一次')`](#u-0427b8e867) [`test('榜单：只列打过的，前 50 加自己的名次')`](#u-00dec3cd16) |
+| <a id="u-5d07796518"></a>L19 | 函数 | `async pointsOf(id)` | 直接从库里读一位玩家的擂台积分。 | ← [`test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0')`](#u-132a7a9123) [`test('赛季：周一换，积分向 1000 收一半，打过的能领一次奖励')`](#u-0352abc5f7) |
+| <a id="u-fcbebe3caf"></a>L20 | 函数 | `setPoints(id, points)` | 直接改一位玩家的擂台积分。 | ← [`defender`](#u-3be227bc61) [`test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0')`](#u-132a7a9123) [`test('赛季：周一换，积分向 1000 收一半，打过的能领一次奖励')`](#u-0352abc5f7) [`test('榜单：只列打过的，前 50 加自己的名次')`](#u-c3edd5aca7) |
+| <a id="u-4c3898c749"></a>L21 | 函数 | `async offersOf(me, now = MONDAY, body = {})` | 取一位玩家当前的三位对手。 | ← [`fight`](#u-d212eb2531) [`test('没有别的玩家时全是陪练，并且标明')`](#u-45396e18f4) [`test('挑积分接近的玩家，不够才用陪练补；没设守阵的不会被挑到')`](#u-eb3d3d174c) [`test('同一对手一天两次，第二天恢复；旧的对手编号不能再用')`](#u-8032f1c2e6) [`test('对手撤了守阵或注销后换一批；开打以后不受影响')`](#u-cd64c09fa5) [`test('赛季奖励没领就开打，会先自动发；隔几周再来也还在；同一设备只发一次')`](#u-8a996de070) |
+| <a id="u-3be227bc61"></a>L24–29 | 函数 | `async defender(id, points = 1000, more = {})` | 建一位玩家并设好守阵和积分。 | → [`addPlayer`](#u-7b26920f63) [`setPoints`](#u-fcbebe3caf)<br>← [`test('没有别的玩家时全是陪练，并且标明')`](#u-45396e18f4) [`test('挑积分接近的玩家，不够才用陪练补；没设守阵的不会被挑到')`](#u-eb3d3d174c) [`test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0')`](#u-132a7a9123) [`test('同一对手一天两次，第二天恢复；旧的对手编号不能再用')`](#u-8032f1c2e6) [`test('对手撤了守阵或注销后换一批；开打以后不受影响')`](#u-cd64c09fa5) [`test('赛季：周一换，积分向 1000 收一半，打过的能领一次奖励')`](#u-0352abc5f7) …+1 |
+| <a id="u-d212eb2531"></a>L32–35 | 函数 | `async fight(me, outcome, now = MONDAY, wanted = () => true)` | 挑第一位符合条件的对手，把这局直接下到指定结果。 | → [`offersOf`](#u-4c3898c749) [`playOut`](#u-cc13fcc298)<br>← [`test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0')`](#u-132a7a9123) [`test('同一对手一天两次，第二天恢复；旧的对手编号不能再用')`](#u-8032f1c2e6) [`test('奖励：每天前 5 胜各 20，第二天重新算')`](#u-40bc7b54a0) [`test('赛季：周一换，积分向 1000 收一半，打过的能领一次奖励')`](#u-0352abc5f7) [`test('赛季奖励没领就开打，会先自动发；隔几周再来也还在；同一设备只发一次')`](#u-8a996de070) [`test('榜单：只列打过的，前 50 加自己的名次')`](#u-c3edd5aca7) |
 | <a id="u-c10fa3f674"></a>L32 | 回调 | ↳ `(anonymous fn)()` | （内联小回调） |  |
 | <a id="u-45396e18f4"></a>L37–46 | 语句 | `test('没有别的玩家时全是陪练，并且标明')` | 只有自己时三位都是陪练，名字和 bot 字段都标明，不刷新就不换，开局后也标着。 | → [`defender`](#u-3be227bc61) [`offersOf`](#u-4c3898c749) [`start`](#u-4f4747db25) |
 | <a id="u-b15672610b"></a>L37–46 | 回调 | ↳ `async test('没有别的玩家时全是陪练，并且标明') callback()` | （与所在语句同范围，说明见其上级） |  |
@@ -812,28 +813,29 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-7103857c49"></a>L63–69 | 语句 | `test('积分：赢加输扣；对手越强赢得越多；打陪练只算一半')` | `pointsChange` 的加减、随对手强弱的变化、陪练减半和上下限。 |  |
 | <a id="u-55a23ded1d"></a>L63–69 | 回调 | ↳ `test('积分：赢加输扣；对手越强赢得越多；打陪练只算一半') callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-b50e3edbab"></a>L64 | 回调 | 　↳ `['win', 'lose'].map(fn) callback(outcome)` | （内联小回调） |  |
-| <a id="u-132a7a9123"></a>L71–89 | 语句 | `test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0')` | 打赢、打输，以及张数一样时靠最后翻子赢和输，双方积分各变多少；低分时不会扣成负数。 | → [`addPlayer`](#u-7b26920f63) [`defender`](#u-3be227bc61) [`fight`](#u-d212eb2531) [`pointsOf`](#u-5d07796518) [`setPoints`](#u-fcbebe3caf) |
-| <a id="u-0232289aa2"></a>L71–89 | 回调 | ↳ `async test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-132a7a9123"></a>L71–92 | 语句 | `test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0')` | 打赢、打输，以及张数一样按最后翻子算时，双方积分和守阵胜负都对；分数不低于 0，换周后守阵胜负清零。 | → [`addPlayer`](#u-7b26920f63) [`defender`](#u-3be227bc61) [`fight`](#u-d212eb2531) [`pointsOf`](#u-5d07796518) [`guardOf`](#u-d12fe49b0c) [`setPoints`](#u-fcbebe3caf) |
+| <a id="u-0232289aa2"></a>L71–92 | 回调 | ↳ `async test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0') callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-3e924383bc"></a>L74 | 函数 | 　↳ `real(offer)` | 这位对手是真玩家，不是陪练。 |  |
-| <a id="u-8c6cd45dd9"></a>L91–101 | 语句 | `test('同一对手一天两次，第二天恢复；旧的对手编号不能再用')` | 旧编号失效、剩余次数减少、打满两次后不再出现、第二天恢复。 | → [`addPlayer`](#u-7b26920f63) [`defender`](#u-3be227bc61) [`fight`](#u-d212eb2531) [`start`](#u-4f4747db25) [`status`](#u-f24c0a4c03) [`offersOf`](#u-4c3898c749) |
-| <a id="u-f08019f365"></a>L91–101 | 回调 | ↳ `async test('同一对手一天两次，第二天恢复；旧的对手编号不能再用') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-1cbcfac6c9"></a>L94 | 函数 | 　↳ `real(offer)` | 这位对手是真玩家，不是陪练。 |  |
-| <a id="u-876daceb86"></a>L99 | 回调 | 　↳ `(await offersOf(me)).every(fn) callback(one)` | （内联小回调） |  |
-| <a id="u-e2ef021c26"></a>L103–118 | 语句 | `test('对手撤了守阵或注销后换一批；开打以后不受影响')` | 对手撤了守阵就不能开打并换人；开打后对手注销，这局仍能认输结算。 | → [`addPlayer`](#u-7b26920f63) [`defender`](#u-3be227bc61) [`offersOf`](#u-4c3898c749) [`start`](#u-4f4747db25) [`status`](#u-f24c0a4c03) |
-| <a id="u-d59d93d118"></a>L103–118 | 回调 | ↳ `async test('对手撤了守阵或注销后换一批；开打以后不受影响') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-3a573d069c"></a>L106 | 回调 | 　↳ `(await offersOf(me)).find(fn) callback(offer)` | （内联小回调） |  |
-| <a id="u-71fa4344bd"></a>L109 | 回调 | 　↳ `(await offersOf(me)).every(fn) callback(offer)` | （内联小回调） |  |
-| <a id="u-0c640695f0"></a>L112 | 回调 | 　↳ `(await offersOf(me, MONDAY, { refresh: true })).find(fn) ca…(offer)` | （内联小回调） |  |
-| <a id="u-0bf83cbb5b"></a>L120–127 | 语句 | `test('奖励：每天前 5 胜各 20，第二天重新算')` | 连赢六局只有前五局有缘元，第二天重新算。 | → [`addPlayer`](#u-7b26920f63) [`fight`](#u-d212eb2531) |
-| <a id="u-bcf252c64a"></a>L120–127 | 回调 | ↳ `async test('奖励：每天前 5 胜各 20，第二天重新算') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-5885f55914"></a>L129–146 | 语句 | `test('赛季：周一换，积分向 1000 收一半，打过的能领一次奖励')` | 换周后积分收一半、战绩清零、打过的人有奖励且并发领取只到账一次，没打过的没有奖励。 | → [`addPlayer`](#u-7b26920f63) [`fight`](#u-d212eb2531) [`setPoints`](#u-fcbebe3caf) [`defender`](#u-3be227bc61) [`pointsOf`](#u-5d07796518) [`balanceOf`](#u-c82fdd9cfe) |
-| <a id="u-d809a491aa"></a>L129–146 | 回调 | ↳ `async test('赛季：周一换，积分向 1000 收一半，打过的能领一次奖励') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-77b067f1c1"></a>L144 | 回调 | 　↳ `claims.map(fn) callback(claim)` | （内联小回调） |  |
-| <a id="u-0427b8e867"></a>L148–162 | 语句 | `test('赛季奖励没领就开打，会先自动发；隔几周再来也还在；同一设备只发一次')` | 没领的奖励隔几周仍在，开打擂台时自动发；同一台设备换存档再领到账 0。 | → [`addPlayer`](#u-7b26920f63) [`fight`](#u-d212eb2531) [`defender`](#u-3be227bc61) [`offersOf`](#u-4c3898c749) [`start`](#u-4f4747db25) |
-| <a id="u-541f3be497"></a>L148–162 | 回调 | ↳ `async test('赛季奖励没领就开打，会先自动发；隔几周再来也还在；同一设备只发一次') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-00dec3cd16"></a>L164–179 | 语句 | `test('榜单：只列打过的，前 50 加自己的名次')` | 榜单只有前 50、不含玩家编号；榜外的自己有名次，没打过的名次是 null。 | → [`addPlayer`](#u-7b26920f63) [`fight`](#u-d212eb2531) [`setPoints`](#u-fcbebe3caf) |
-| <a id="u-e6b0b85b0c"></a>L164–179 | 回调 | ↳ `async test('榜单：只列打过的，前 50 加自己的名次') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-fc7f9ca0f1"></a>L176 | 回调 | 　↳ `rank.list.some(fn) callback(row)` | （内联小回调） |  |
+| <a id="u-d12fe49b0c"></a>L84 | 函数 | 　↳ `async guardOf(now)` | 取守方大厅里的守阵守住和失守次数。 | ← [`test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0')`](#u-132a7a9123) |
+| <a id="u-8032f1c2e6"></a>L94–104 | 语句 | `test('同一对手一天两次，第二天恢复；旧的对手编号不能再用')` | 旧编号失效、剩余次数减少、打满两次后不再出现、第二天恢复。 | → [`addPlayer`](#u-7b26920f63) [`defender`](#u-3be227bc61) [`fight`](#u-d212eb2531) [`start`](#u-4f4747db25) [`status`](#u-f24c0a4c03) [`offersOf`](#u-4c3898c749) |
+| <a id="u-cb09902fe6"></a>L94–104 | 回调 | ↳ `async test('同一对手一天两次，第二天恢复；旧的对手编号不能再用') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ac6fb95a49"></a>L97 | 函数 | 　↳ `real(offer)` | 这位对手是真玩家，不是陪练。 |  |
+| <a id="u-a62f712329"></a>L102 | 回调 | 　↳ `(await offersOf(me)).every(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-cd64c09fa5"></a>L106–121 | 语句 | `test('对手撤了守阵或注销后换一批；开打以后不受影响')` | 对手撤了守阵就不能开打并换人；开打后对手注销，这局仍能认输结算。 | → [`addPlayer`](#u-7b26920f63) [`defender`](#u-3be227bc61) [`offersOf`](#u-4c3898c749) [`start`](#u-4f4747db25) [`status`](#u-f24c0a4c03) |
+| <a id="u-f6a4a2edbf"></a>L106–121 | 回调 | ↳ `async test('对手撤了守阵或注销后换一批；开打以后不受影响') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-94e8c6907b"></a>L109 | 回调 | 　↳ `(await offersOf(me)).find(fn) callback(offer)` | （内联小回调） |  |
+| <a id="u-03ba228c12"></a>L112 | 回调 | 　↳ `(await offersOf(me)).every(fn) callback(offer)` | （内联小回调） |  |
+| <a id="u-a251858be6"></a>L115 | 回调 | 　↳ `(await offersOf(me, MONDAY, { refresh: true })).find(fn) ca…(offer)` | （内联小回调） |  |
+| <a id="u-40bc7b54a0"></a>L123–130 | 语句 | `test('奖励：每天前 5 胜各 20，第二天重新算')` | 连赢六局只有前五局有缘元，第二天重新算。 | → [`addPlayer`](#u-7b26920f63) [`fight`](#u-d212eb2531) |
+| <a id="u-8f46008a16"></a>L123–130 | 回调 | ↳ `async test('奖励：每天前 5 胜各 20，第二天重新算') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0352abc5f7"></a>L132–149 | 语句 | `test('赛季：周一换，积分向 1000 收一半，打过的能领一次奖励')` | 换周后积分收一半、战绩清零、打过的人有奖励且并发领取只到账一次，没打过的没有奖励。 | → [`addPlayer`](#u-7b26920f63) [`fight`](#u-d212eb2531) [`setPoints`](#u-fcbebe3caf) [`defender`](#u-3be227bc61) [`pointsOf`](#u-5d07796518) [`balanceOf`](#u-c82fdd9cfe) |
+| <a id="u-0727ff0e2b"></a>L132–149 | 回调 | ↳ `async test('赛季：周一换，积分向 1000 收一半，打过的能领一次奖励') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d051481083"></a>L147 | 回调 | 　↳ `claims.map(fn) callback(claim)` | （内联小回调） |  |
+| <a id="u-8a996de070"></a>L151–165 | 语句 | `test('赛季奖励没领就开打，会先自动发；隔几周再来也还在；同一设备只发一次')` | 没领的奖励隔几周仍在，开打擂台时自动发；同一台设备换存档再领到账 0。 | → [`addPlayer`](#u-7b26920f63) [`fight`](#u-d212eb2531) [`defender`](#u-3be227bc61) [`offersOf`](#u-4c3898c749) [`start`](#u-4f4747db25) |
+| <a id="u-5e3fb602ba"></a>L151–165 | 回调 | ↳ `async test('赛季奖励没领就开打，会先自动发；隔几周再来也还在；同一设备只发一次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c3edd5aca7"></a>L167–182 | 语句 | `test('榜单：只列打过的，前 50 加自己的名次')` | 榜单只有前 50、不含玩家编号；榜外的自己有名次，没打过的名次是 null。 | → [`addPlayer`](#u-7b26920f63) [`fight`](#u-d212eb2531) [`setPoints`](#u-fcbebe3caf) |
+| <a id="u-c7a973e17b"></a>L167–182 | 回调 | ↳ `async test('榜单：只列打过的，前 50 加自己的名次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d98ef787c0"></a>L179 | 回调 | 　↳ `rank.list.some(fn) callback(row)` | （内联小回调） |  |
 
 ### `test/duel-lab.mjs` <a id="f-a28a634870"></a>
 
@@ -866,22 +868,22 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-a63c2da8ef"></a>L17 | const | `DAY` | 一天的秒数。 |  |
 | <a id="u-2758c6cc03"></a>L18 | let | `requests` | 已经用掉几个请求编号，保证每次开局编号不同。 |  |
 | <a id="u-8dfb18e55d"></a>L20–23 | 函数 | `async cleanUp()` | 关掉数据库并删除临时目录。 |  |
-| <a id="u-7b26920f63"></a>L25–30 | 函数 | `async addPlayer(id, { keys = [], device = id, nickname = '' } = {})` | 建一位有 100 缘元的玩家，可指定卡、设备和昵称，返回会话对象。 | ← [`defender`](#u-3be227bc61) [`test('挑积分接近的玩家，不够才用陪练补；没设守阵的不会被挑到')`](#u-eb3d3d174c) [`test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0')`](#u-132a7a9123) [`test('同一对手一天两次，第二天恢复；旧的对手编号不能再用')`](#u-8c6cd45dd9) [`test('对手撤了守阵或注销后换一批；开打以后不受影响')`](#u-e2ef021c26) [`test('奖励：每天前 5 胜各 20，第二天重新算')`](#u-0bf83cbb5b) …+16 |
+| <a id="u-7b26920f63"></a>L25–30 | 函数 | `async addPlayer(id, { keys = [], device = id, nickname = '' } = {})` | 建一位有 100 缘元的玩家，可指定卡、设备和昵称，返回会话对象。 | ← [`defender`](#u-3be227bc61) [`test('挑积分接近的玩家，不够才用陪练补；没设守阵的不会被挑到')`](#u-eb3d3d174c) [`test('打完改双方积分：守方被打赢小扣，守住小加，张数一样时按最后翻子算；分数不会低于 0')`](#u-132a7a9123) [`test('同一对手一天两次，第二天恢复；旧的对手编号不能再用')`](#u-8032f1c2e6) [`test('对手撤了守阵或注销后换一批；开打以后不受影响')`](#u-cd64c09fa5) [`test('奖励：每天前 5 胜各 20，第二天重新算')`](#u-40bc7b54a0) …+16 |
 | <a id="u-0bcb051c2d"></a>L26 | 回调 | ↳ `keys.map(fn) callback(key, index)` | （内联小回调） |  |
-| <a id="u-c82fdd9cfe"></a>L32–34 | 函数 | `async balanceOf(id)` | 直接从存档读一位玩家的缘元。 | ← [`test('赛季：周一换，积分向 1000 收一半，打过的能领一次奖励')`](#u-5885f55914) [`test('重发最后一步和认输：奖励和战绩只记一次')`](#u-0c334b6b7f) [`test('张数一样：最后翻子的一方赢，照常发奖；重发结果不变')`](#u-777a6ecec3) [`test('守擂：赢了解锁下一位；每周首胜才有奖励，输了没有')`](#u-9e9999ec99) [`test('今日对局：每天首胜 40；跨零点下完算原来那天；同一设备换存档不能重复领')`](#u-fdb6945cb7) |
-| <a id="u-4f4747db25"></a>L36–39 | 函数 | `start(session, body, now)` | 开一局，自动配上新的请求编号和默认牌组。 | ← [`test('没有别的玩家时全是陪练，并且标明')`](#u-45396e18f4) [`test('同一对手一天两次，第二天恢复；旧的对手编号不能再用')`](#u-8c6cd45dd9) [`test('对手撤了守阵或注销后换一批；开打以后不受影响')`](#u-e2ef021c26) [`test('赛季奖励没领就开打，会先自动发；隔几周再来也还在；同一设备只发一次')`](#u-0427b8e867) [`playOut`](#u-cc13fcc298) [`test('整局：手牌、盘面和事件一直对得上，结束时有结果')`](#u-06de4ec7bf) …+11 |
+| <a id="u-c82fdd9cfe"></a>L32–34 | 函数 | `async balanceOf(id)` | 直接从存档读一位玩家的缘元。 | ← [`test('赛季：周一换，积分向 1000 收一半，打过的能领一次奖励')`](#u-0352abc5f7) [`test('重发最后一步和认输：奖励和战绩只记一次')`](#u-dc1e0b789c) [`test('张数一样：最后翻子的一方赢，照常发奖；重发结果不变')`](#u-05cd05c988) [`test('守擂：赢了解锁下一位；每周首胜才有奖励，输了没有')`](#u-3ad881b6e0) [`test('今日对局：每天首胜 40；跨零点下完算原来那天；同一设备换存档不能重复领')`](#u-b594d9aa91) |
+| <a id="u-4f4747db25"></a>L36–39 | 函数 | `start(session, body, now)` | 开一局，自动配上新的请求编号和默认牌组。 | ← [`test('没有别的玩家时全是陪练，并且标明')`](#u-45396e18f4) [`test('同一对手一天两次，第二天恢复；旧的对手编号不能再用')`](#u-8032f1c2e6) [`test('对手撤了守阵或注销后换一批；开打以后不受影响')`](#u-cd64c09fa5) [`test('赛季奖励没领就开打，会先自动发；隔几周再来也还在；同一设备只发一次')`](#u-8a996de070) [`playOut`](#u-cc13fcc298) [`test('整局：手牌、盘面和事件一直对得上，结束时有结果')`](#u-e9857c4ad6) …+11 |
 | <a id="u-e29f8567e9"></a>L41 | 函数 | `piece(side, value)` | 造一枚四边相同的测试棋子。 | ← [`lastMove`](#u-96b3628242) |
-| <a id="u-96b3628242"></a>L44–58 | 函数 | `async lastMove(session, outcome)` | 把进行中的一局改成只剩玩家最后一手、下完必定是指定结果（含张数一样的赢和输），返回要发的请求。 | → [`piece`](#u-e29f8567e9)<br>← [`playOut`](#u-cc13fcc298) [`test('重发最后一步和认输：奖励和战绩只记一次')`](#u-0c334b6b7f) [`test('张数一样：最后翻子的一方赢，照常发奖；重发结果不变')`](#u-777a6ecec3) [`test('今日对局：每天首胜 40；跨零点下完算原来那天；同一设备换存档不能重复领')`](#u-fdb6945cb7) |
+| <a id="u-96b3628242"></a>L44–58 | 函数 | `async lastMove(session, outcome)` | 把进行中的一局改成只剩玩家最后一手、下完必定是指定结果（含张数一样的赢和输），返回要发的请求。 | → [`piece`](#u-e29f8567e9)<br>← [`playOut`](#u-cc13fcc298) [`test('重发最后一步和认输：奖励和战绩只记一次')`](#u-dc1e0b789c) [`test('张数一样：最后翻子的一方赢，照常发奖；重发结果不变')`](#u-05cd05c988) [`test('今日对局：每天首胜 40；跨零点下完算原来那天；同一设备换存档不能重复领')`](#u-b594d9aa91) |
 | <a id="u-fc40274ed1"></a>L49 | 回调 | ↳ `Array.from({ length: 9 }) callback(_, cell)` | （内联小回调） |  |
-| <a id="u-cc13fcc298"></a>L61–64 | 函数 | `async playOut(session, body, outcome, now)` | 开一局并直接下到指定结果，返回最后一步的响应。 | → [`start`](#u-4f4747db25) [`lastMove`](#u-96b3628242)<br>← [`fight`](#u-d212eb2531) [`resultOf`](#u-4444eb2c1d) [`test('今日对局：每天首胜 40；跨零点下完算原来那天；同一设备换存档不能重复领')`](#u-fdb6945cb7) |
-| <a id="u-f24c0a4c03"></a>L66 | 函数 | `status(code)` | 生成检查错误状态码的函数，给 `assert.rejects` 用。 | ← [`test('同一对手一天两次，第二天恢复；旧的对手编号不能再用')`](#u-8c6cd45dd9) [`test('对手撤了守阵或注销后换一批；开打以后不受影响')`](#u-e2ef021c26) [`test('整局：手牌、盘面和事件一直对得上，结束时有结果')`](#u-06de4ec7bf) [`test('走棋校验：不是这张牌、不是空格、步数对不上都不动局面')`](#u-088f2ba1a1) [`test('重发同一步：结果一样，不会多走；同一步换了内容会被拒绝')`](#u-c49a188b68) [`test('开局：并发只成一局，同一编号重发拿到同一局，换了内容会被拒绝')`](#u-98d2b2757d) …+2 |
+| <a id="u-cc13fcc298"></a>L61–64 | 函数 | `async playOut(session, body, outcome, now)` | 开一局并直接下到指定结果，返回最后一步的响应。 | → [`start`](#u-4f4747db25) [`lastMove`](#u-96b3628242)<br>← [`fight`](#u-d212eb2531) [`resultOf`](#u-3ff0b2260c) [`test('今日对局：每天首胜 40；跨零点下完算原来那天；同一设备换存档不能重复领')`](#u-b594d9aa91) |
+| <a id="u-f24c0a4c03"></a>L66 | 函数 | `status(code)` | 生成检查错误状态码的函数，给 `assert.rejects` 用。 | ← [`test('同一对手一天两次，第二天恢复；旧的对手编号不能再用')`](#u-8032f1c2e6) [`test('对手撤了守阵或注销后换一批；开打以后不受影响')`](#u-cd64c09fa5) [`test('整局：手牌、盘面和事件一直对得上，结束时有结果')`](#u-e9857c4ad6) [`test('走棋校验：不是这张牌、不是空格、步数对不上都不动局面')`](#u-c9d95187a7) [`test('重发同一步：结果一样，不会多走；同一步换了内容会被拒绝')`](#u-a98e5c29f0) [`test('开局：并发只成一局，同一编号重发拿到同一局，换了内容会被拒绝')`](#u-4ecc3c90ac) …+2 |
 | <a id="u-576797954c"></a>L66 | 回调 | ↳ `(anonymous fn)(error)` | （与所在语句同范围，说明见其上级） |  |
 
 ### `test/duel-play.test.mjs` <a id="f-5e1b83127f"></a>
 
 > 九宫对弈接口的测试：开局、走棋、事件、重发、暗手不泄漏、守擂和今日对局的奖励。
 
-- 类型 js · 239 行 · 13,220 字节 · blob `a3c63a7613` · 解析：acorn (module) · 索引单元 54
+- 类型 js · 240 行 · 13,256 字节 · blob `bc7c13d9d6` · 解析：acorn (module) · 索引单元 54
 - 引用：[`app/duel/keepers.js`](02-backend.md#f-76e8e363b9)、[`test/duel-lab.mjs`](#f-a28a634870)
 
 **导入**
@@ -898,53 +900,53 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-4ee1236726"></a>L12 | 语句 | `after(cleanUp)` | 全部测完后关库并删掉临时目录。 |  |
 | <a id="u-a4c267e9bb"></a>L14 | const | `first` 键：`mode` `target` | 开第一位守擂人的请求内容。 |  |
 | <a id="u-73a5e4a4a2"></a>L15 | const | `today` 键：`mode` | 开今日对局的请求内容。 |  |
-| <a id="u-74779be367"></a>L18–28 | 函数 | `async playThrough(session, opening, check)` | 一直走第一张能走的牌直到下完，每次响应都交给 check 检查。 | ← [`test('整局：手牌、盘面和事件一直对得上，结束时有结果')`](#u-06de4ec7bf) [`test('事件：只照着事件一件件播，盘面和服务端给的完全一样')`](#u-68ea4ad465) [`test('暗手：对手盖着的牌打出来之前，任何返回里都没有')`](#u-8e2e5909dc) |
-| <a id="u-056511fc8f"></a>L30–37 | 语句 | `test('大厅：新玩家直接能打第一位，其他都没解锁')` | 新玩家的大厅：只有第一位解锁，没有残局、牌组和名次，返回里不含对手牌组。 | → [`addPlayer`](#u-7b26920f63) |
-| <a id="u-2a7b80d8ea"></a>L30–37 | 回调 | ↳ `async test('大厅：新玩家直接能打第一位，其他都没解锁') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-74779be367"></a>L18–28 | 函数 | `async playThrough(session, opening, check)` | 一直走第一张能走的牌直到下完，每次响应都交给 check 检查。 | ← [`test('整局：手牌、盘面和事件一直对得上，结束时有结果')`](#u-e9857c4ad6) [`test('事件：只照着事件一件件播，盘面和服务端给的完全一样')`](#u-e4f18d8a2e) [`test('暗手：对手盖着的牌打出来之前，任何返回里都没有')`](#u-d62de10892) |
+| <a id="u-056511fc8f"></a>L30–38 | 语句 | `test('大厅：新玩家直接能打第一位，其他都没解锁')` | 新玩家的大厅：只有第一位解锁，没有残局、牌组和名次，拥有的牌为空，返回里不带对手的牌组。 | → [`addPlayer`](#u-7b26920f63) |
+| <a id="u-2a7b80d8ea"></a>L30–38 | 回调 | ↳ `async test('大厅：新玩家直接能打第一位，其他都没解锁') callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-c1eba1d415"></a>L33 | 回调 | 　↳ `home.chapters.flatMap(fn) callback(one)` | （内联小回调） |  |
 | <a id="u-41fc43010d"></a>L33 | 回调 | 　↳ `home.chapters.flatMap((one) => one.keepers).map(fn) callback(one)` | （内联小回调） |  |
-| <a id="u-06de4ec7bf"></a>L39–52 | 语句 | `test('整局：手牌、盘面和事件一直对得上，结束时有结果')` | 下完整局，每一步检查盘面、手牌、张数和事件对得上；结束后重读局面一致，不能再认输。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`playThrough`](#u-74779be367) [`status`](#u-f24c0a4c03) |
-| <a id="u-9c0c69add0"></a>L39–52 | 回调 | ↳ `async test('整局：手牌、盘面和事件一直对得上，结束时有结果') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-66e299dc18"></a>L42–48 | 回调 | 　↳ `playThrough(me) callback({ events, match: view })` | 检查一次响应：棋子数、总张数、剩余手牌、轮到谁，以及落子事件和盘面一致。 |  |
-| <a id="u-6bd6e2b02f"></a>L47 | 回调 | 　　↳ `events.filter(fn) callback(one)` | （内联小回调） |  |
-| <a id="u-68ea4ad465"></a>L54–76 | 语句 | `test('事件：只照着事件一件件播，盘面和服务端给的完全一样')` | 在有共鸣、地形、同数、加算的几局里只按事件重建盘面和最后翻子的一方，每步都和服务端返回的一致，并覆盖四种事件。 | → [`addPlayer`](#u-7b26920f63) [`playThrough`](#u-74779be367) [`start`](#u-4f4747db25) |
-| <a id="u-5e0849e966"></a>L54–76 | 回调 | ↳ `async test('事件：只照着事件一件件播，盘面和服务端给的完全一样') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-24d64a40e9"></a>L57 | 回调 | 　↳ `KEEPERS.map(fn) callback(one)` | （内联小回调） |  |
-| <a id="u-ccfe4721d1"></a>L63–73 | 回调 | 　↳ `playThrough(me) callback({ events, match })` | 按事件更新本地盘面和最后翻子的一方，再和返回的局面比对。 |  |
-| <a id="u-08ae882d57"></a>L71 | 回调 | 　　↳ `match.board.map(fn) callback(one)` | （内联小回调） |  |
-| <a id="u-0ad2d6983b"></a>L75 | 回调 | 　↳ `['place', 'boost', 'flip', 'end'].every(fn) callback(kind)` | （内联小回调） |  |
-| <a id="u-088f2ba1a1"></a>L78–91 | 语句 | `test('走棋校验：不是这张牌、不是空格、步数对不上都不动局面')` | 手牌、格子、步数、局编号不对时报 400 或 409，局面不变；正确的一步仍能走。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`send`](#u-4907b9f73b) [`status`](#u-f24c0a4c03) |
-| <a id="u-67df79143a"></a>L78–91 | 回调 | ↳ `async test('走棋校验：不是这张牌、不是空格、步数对不上都不动局面') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-4907b9f73b"></a>L82 | 函数 | 　↳ `send(more)` | 在一步正确的请求上改几个字段再发。 | ← [`test('走棋校验：不是这张牌、不是空格、步数对不上都不动局面')`](#u-088f2ba1a1) |
-| <a id="u-c49a188b68"></a>L93–102 | 语句 | `test('重发同一步：结果一样，不会多走；同一步换了内容会被拒绝')` | 并发重发同一步结果相同且只走一步，同一步换了格子被拒绝。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`status`](#u-f24c0a4c03) |
-| <a id="u-ff0f0b3072"></a>L93–102 | 回调 | ↳ `async test('重发同一步：结果一样，不会多走；同一步换了内容会被拒绝') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-bff315f421"></a>L96 | 回调 | 　↳ `[...match.board.keys()].filter(fn) callback(cell)` | （内联小回调） |  |
-| <a id="u-0c334b6b7f"></a>L104–117 | 语句 | `test('重发最后一步和认输：奖励和战绩只记一次')` | 最后一步和认输重发都返回同样的结果，缘元和战绩只记一次。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`lastMove`](#u-96b3628242) [`balanceOf`](#u-c82fdd9cfe) |
-| <a id="u-8314a9b7f9"></a>L104–117 | 回调 | ↳ `async test('重发最后一步和认输：奖励和战绩只记一次') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-777a6ecec3"></a>L119–129 | 语句 | `test('张数一样：最后翻子的一方赢，照常发奖；重发结果不变')` | 开局时 tie 是先手；最后张数一样、玩家最后翻子时算赢并发奖，重发同一步结果和余额不变。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`lastMove`](#u-96b3628242) [`balanceOf`](#u-c82fdd9cfe) |
-| <a id="u-0c9c17f004"></a>L119–129 | 回调 | ↳ `async test('张数一样：最后翻子的一方赢，照常发奖；重发结果不变') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-98d2b2757d"></a>L131–143 | 语句 | `test('开局：并发只成一局，同一编号重发拿到同一局，换了内容会被拒绝')` | 并发开两局只成一局；同一编号并发重发拿到同一局，换内容或缺编号被拒绝。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`status`](#u-f24c0a4c03) |
-| <a id="u-8163c8ea70"></a>L131–143 | 回调 | ↳ `async test('开局：并发只成一局，同一编号重发拿到同一局，换了内容会被拒绝') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-cc9b70694e"></a>L134 | 回调 | 　↳ `results.map(fn) callback(one)` | （内联小回调） |  |
-| <a id="u-d9d1b31bc1"></a>L135 | 回调 | 　↳ `results.find(fn) callback(one)` | （内联小回调） |  |
-| <a id="u-27bd26a830"></a>L145–158 | 语句 | `test('开局核对卡：没有的不行；开局后卡没了照样下')` | 没有的卡不能开局；开局后清空仓库，照样能打出那张卡。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`status`](#u-f24c0a4c03) |
-| <a id="u-9bc024e0ea"></a>L145–158 | 回调 | ↳ `async test('开局核对卡：没有的不行；开局后卡没了照样下') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-0cbe407167"></a>L153 | 回调 | 　↳ `match.hand.map(fn) callback(one)` | （内联小回调） |  |
-| <a id="u-8e2e5909dc"></a>L160–186 | 语句 | `test('暗手：对手盖着的牌打出来之前，任何返回里都没有')` | 对每位带暗手规约的守擂人下完整局，盖着的牌打出前不出现在任何返回里，没打出的一直不出现。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`playThrough`](#u-74779be367) |
-| <a id="u-41b1a5e33f"></a>L160–186 | 回调 | ↳ `async test('暗手：对手盖着的牌打出来之前，任何返回里都没有') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-88f7ebbfdb"></a>L163 | 回调 | 　↳ `KEEPERS.map(fn) callback(one)` | （内联小回调） |  |
-| <a id="u-201e73de99"></a>L166 | 回调 | 　↳ `KEEPERS.filter(fn) callback(one)` | （内联小回调） |  |
-| <a id="u-5d3228f953"></a>L170 | 回调 | 　↳ `opening.events.filter(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-0327e7a4d6"></a>L170 | 回调 | 　↳ `opening.events.filter((event) => event.type === 'place').ma…(event)` | （内联小回调） |  |
-| <a id="u-c52a53b737"></a>L172 | 回调 | 　↳ `covered[1].map(fn) callback(slot)` | （内联小回调） |  |
-| <a id="u-d46a106fa0"></a>L177–182 | 回调 | 　↳ `playThrough(me) callback(response)` | 把已经打出的牌移出秘密名单，再检查响应全文不含名单里的牌。 |  |
-| <a id="u-9e9999ec99"></a>L188–210 | 语句 | `test('守擂：赢了解锁下一位；每周首胜才有奖励，输了没有')` | 没解锁不能打、赢了解锁下一位、每周只有首胜给奖励、输了（含张数一样的输）不给、换周重新算。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`status`](#u-f24c0a4c03) [`resultOf`](#u-4444eb2c1d) [`balanceOf`](#u-c82fdd9cfe) |
-| <a id="u-dffd9d1427"></a>L188–210 | 回调 | ↳ `async test('守擂：赢了解锁下一位；每周首胜才有奖励，输了没有') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-4444eb2c1d"></a>L195 | 函数 | 　↳ `async resultOf(...args)` | 下到指定结果并只取结算内容。 | → [`playOut`](#u-cc13fcc298)<br>← [`test('守擂：赢了解锁下一位；每周首胜才有奖励，输了没有')`](#u-9e9999ec99) |
-| <a id="u-fdb6945cb7"></a>L212–229 | 语句 | `test('今日对局：每天首胜 40；跨零点下完算原来那天；同一设备换存档不能重复领')` | 每天首胜 40、跨零点算开局那天、删玩家时对弈存档级联删除、同一设备换存档领不到。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`lastMove`](#u-96b3628242) [`playOut`](#u-cc13fcc298) [`balanceOf`](#u-c82fdd9cfe) |
-| <a id="u-fa9ece393a"></a>L212–229 | 回调 | ↳ `async test('今日对局：每天首胜 40；跨零点下完算原来那天；同一设备换存档不能重复领') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-b42fad2f82"></a>L231–239 | 语句 | `test('一行字：没玩过不建存档，有残局时提醒')` | 没玩过时有默认的一行字且不建存档，有残局时提醒，大厅也能看到残局。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) |
-| <a id="u-dcb56c762d"></a>L231–239 | 回调 | ↳ `async test('一行字：没玩过不建存档，有残局时提醒') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e9857c4ad6"></a>L40–53 | 语句 | `test('整局：手牌、盘面和事件一直对得上，结束时有结果')` | 下完整局，每一步检查盘面、手牌、张数和事件对得上；结束后重读局面一致，不能再认输。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`playThrough`](#u-74779be367) [`status`](#u-f24c0a4c03) |
+| <a id="u-919f2917b2"></a>L40–53 | 回调 | ↳ `async test('整局：手牌、盘面和事件一直对得上，结束时有结果') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2a7d3ef4b0"></a>L43–49 | 回调 | 　↳ `playThrough(me) callback({ events, match: view })` | 检查一次响应：棋子数、总张数、剩余手牌、轮到谁，以及落子事件和盘面一致。 |  |
+| <a id="u-8da37e6a81"></a>L48 | 回调 | 　　↳ `events.filter(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-e4f18d8a2e"></a>L55–77 | 语句 | `test('事件：只照着事件一件件播，盘面和服务端给的完全一样')` | 在有共鸣、地形、同数、加算的几局里只按事件重建盘面和最后翻子的一方，每步都和服务端返回的一致，并覆盖四种事件。 | → [`addPlayer`](#u-7b26920f63) [`playThrough`](#u-74779be367) [`start`](#u-4f4747db25) |
+| <a id="u-ab87ddce3d"></a>L55–77 | 回调 | ↳ `async test('事件：只照着事件一件件播，盘面和服务端给的完全一样') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-87f314609f"></a>L58 | 回调 | 　↳ `KEEPERS.map(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-0d5ee7e5d6"></a>L64–74 | 回调 | 　↳ `playThrough(me) callback({ events, match })` | 按事件更新本地盘面和最后翻子的一方，再和返回的局面比对。 |  |
+| <a id="u-0f5c7a344b"></a>L72 | 回调 | 　　↳ `match.board.map(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-f2a7d8850c"></a>L76 | 回调 | 　↳ `['place', 'boost', 'flip', 'end'].every(fn) callback(kind)` | （内联小回调） |  |
+| <a id="u-c9d95187a7"></a>L79–92 | 语句 | `test('走棋校验：不是这张牌、不是空格、步数对不上都不动局面')` | 手牌、格子、步数、局编号不对时报 400 或 409，局面不变；正确的一步仍能走。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`send`](#u-c3b653f02f) [`status`](#u-f24c0a4c03) |
+| <a id="u-5fe0f34d03"></a>L79–92 | 回调 | ↳ `async test('走棋校验：不是这张牌、不是空格、步数对不上都不动局面') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c3b653f02f"></a>L83 | 函数 | 　↳ `send(more)` | 在一步正确的请求上改几个字段再发。 | ← [`test('走棋校验：不是这张牌、不是空格、步数对不上都不动局面')`](#u-c9d95187a7) |
+| <a id="u-a98e5c29f0"></a>L94–103 | 语句 | `test('重发同一步：结果一样，不会多走；同一步换了内容会被拒绝')` | 并发重发同一步结果相同且只走一步，同一步换了格子被拒绝。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`status`](#u-f24c0a4c03) |
+| <a id="u-5cf3d2643e"></a>L94–103 | 回调 | ↳ `async test('重发同一步：结果一样，不会多走；同一步换了内容会被拒绝') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-b9f3dfbf27"></a>L97 | 回调 | 　↳ `[...match.board.keys()].filter(fn) callback(cell)` | （内联小回调） |  |
+| <a id="u-dc1e0b789c"></a>L105–118 | 语句 | `test('重发最后一步和认输：奖励和战绩只记一次')` | 最后一步和认输重发都返回同样的结果，缘元和战绩只记一次。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`lastMove`](#u-96b3628242) [`balanceOf`](#u-c82fdd9cfe) |
+| <a id="u-6af0935439"></a>L105–118 | 回调 | ↳ `async test('重发最后一步和认输：奖励和战绩只记一次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-05cd05c988"></a>L120–130 | 语句 | `test('张数一样：最后翻子的一方赢，照常发奖；重发结果不变')` | 开局时 tie 是先手；最后张数一样、玩家最后翻子时算赢并发奖，重发同一步结果和余额不变。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`lastMove`](#u-96b3628242) [`balanceOf`](#u-c82fdd9cfe) |
+| <a id="u-921b417a5a"></a>L120–130 | 回调 | ↳ `async test('张数一样：最后翻子的一方赢，照常发奖；重发结果不变') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4ecc3c90ac"></a>L132–144 | 语句 | `test('开局：并发只成一局，同一编号重发拿到同一局，换了内容会被拒绝')` | 并发开两局只成一局；同一编号并发重发拿到同一局，换内容或缺编号被拒绝。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`status`](#u-f24c0a4c03) |
+| <a id="u-f2756a9639"></a>L132–144 | 回调 | ↳ `async test('开局：并发只成一局，同一编号重发拿到同一局，换了内容会被拒绝') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2836daf0f8"></a>L135 | 回调 | 　↳ `results.map(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-ff2aca42e4"></a>L136 | 回调 | 　↳ `results.find(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-2fa1bd3d56"></a>L146–159 | 语句 | `test('开局核对卡：没有的不行；开局后卡没了照样下')` | 没有的卡不能开局；开局后清空仓库，照样能打出那张卡。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`status`](#u-f24c0a4c03) |
+| <a id="u-25eb08e684"></a>L146–159 | 回调 | ↳ `async test('开局核对卡：没有的不行；开局后卡没了照样下') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-09fa694300"></a>L154 | 回调 | 　↳ `match.hand.map(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-d62de10892"></a>L161–187 | 语句 | `test('暗手：对手盖着的牌打出来之前，任何返回里都没有')` | 对每位带暗手规约的守擂人下完整局，盖着的牌打出前不出现在任何返回里，没打出的一直不出现。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`playThrough`](#u-74779be367) |
+| <a id="u-2e8a3f2810"></a>L161–187 | 回调 | ↳ `async test('暗手：对手盖着的牌打出来之前，任何返回里都没有') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-52a2f322aa"></a>L164 | 回调 | 　↳ `KEEPERS.map(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-5927d2e666"></a>L167 | 回调 | 　↳ `KEEPERS.filter(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-04f0b80e29"></a>L171 | 回调 | 　↳ `opening.events.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-0b04af08a1"></a>L171 | 回调 | 　↳ `opening.events.filter((event) => event.type === 'place').ma…(event)` | （内联小回调） |  |
+| <a id="u-1ae339b339"></a>L173 | 回调 | 　↳ `covered[1].map(fn) callback(slot)` | （内联小回调） |  |
+| <a id="u-617cfe27ed"></a>L178–183 | 回调 | 　↳ `playThrough(me) callback(response)` | 把已经打出的牌移出秘密名单，再检查响应全文不含名单里的牌。 |  |
+| <a id="u-3ad881b6e0"></a>L189–211 | 语句 | `test('守擂：赢了解锁下一位；每周首胜才有奖励，输了没有')` | 没解锁不能打、赢了解锁下一位、每周只有首胜给奖励、输了（含张数一样的输）不给、换周重新算。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`status`](#u-f24c0a4c03) [`resultOf`](#u-3ff0b2260c) [`balanceOf`](#u-c82fdd9cfe) |
+| <a id="u-b931a163f9"></a>L189–211 | 回调 | ↳ `async test('守擂：赢了解锁下一位；每周首胜才有奖励，输了没有') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3ff0b2260c"></a>L196 | 函数 | 　↳ `async resultOf(...args)` | 下到指定结果并只取结算内容。 | → [`playOut`](#u-cc13fcc298)<br>← [`test('守擂：赢了解锁下一位；每周首胜才有奖励，输了没有')`](#u-3ad881b6e0) |
+| <a id="u-b594d9aa91"></a>L213–230 | 语句 | `test('今日对局：每天首胜 40；跨零点下完算原来那天；同一设备换存档不能重复领')` | 每天首胜 40、跨零点算开局那天、删玩家时对弈存档级联删除、同一设备换存档领不到。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) [`lastMove`](#u-96b3628242) [`playOut`](#u-cc13fcc298) [`balanceOf`](#u-c82fdd9cfe) |
+| <a id="u-e4e2d84575"></a>L213–230 | 回调 | ↳ `async test('今日对局：每天首胜 40；跨零点下完算原来那天；同一设备换存档不能重复领') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-8d6ddaedd4"></a>L232–240 | 语句 | `test('一行字：没玩过不建存档，有残局时提醒')` | 没玩过时有默认的一行字且不建存档，有残局时提醒，大厅也能看到残局。 | → [`addPlayer`](#u-7b26920f63) [`start`](#u-4f4747db25) |
+| <a id="u-5112e194cc"></a>L232–240 | 回调 | ↳ `async test('一行字：没玩过不建存档，有残局时提醒') callback()` | （与所在语句同范围，说明见其上级） |  |
 
 ### `test/duel-points.test.mjs` <a id="f-7d5a80c6da"></a>
 
@@ -1102,6 +1104,46 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-fbc10c3e78"></a>L183–194 | 语句 | `test('最后一手追成平分：翻子的一方赢')` | 最后一手翻一枚追成五比五，最后翻子的一方赢。 | → [`createTable`](02-backend.md#u-c2cc4c3d91) [`flat`](#u-40d8fe71f1) [`chooseMove`](02-backend.md#u-5c10ba3a98) [`playCard`](02-backend.md#u-23c6a52e94) [`scoreOf`](02-backend.md#u-1c1e4f1053) [`winnerOf`](02-backend.md#u-6f80a88aba) |
 | <a id="u-1db3acd51e"></a>L183–194 | 回调 | ↳ `test('最后一手追成平分：翻子的一方赢') callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-f8a6b1c1b1"></a>L187 | 回调 | 　↳ `sides.map(fn) callback(side, cell)` | （内联小回调） |  |
+
+### `test/duel-ui.test.mjs` <a id="f-38cb8475f2"></a>
+
+> 九宫对弈前端的测试：前端推演和服务端一致，自动组牌合规。
+
+- 类型 js · 68 行 · 3,630 字节 · blob `2f05371bd5` · 解析：acorn (module) · 索引单元 24
+- 被引用：[`public/_v024/minigames/pass/duel/js/rules.js`](03-frontend-js.md#f-19d99fa81a)
+- 引用：[`app/duel/match.js`](02-backend.md#f-722e6539c4)、[`app/duel/points.js`](02-backend.md#f-5132f7d3b1)、[`app/duel/rules.js`](02-backend.md#f-85c4c7e626)、[`app/duel/seed.js`](02-backend.md#f-8755817912)、[`app/duel/values.js`](02-backend.md#f-04ba689abb)、[`public/_v024/minigames/pass/duel/js/auto-deck.js`](03-frontend-js.md#f-713ad0bbfb)、[`public/_v024/minigames/pass/duel/js/rules.js`](03-frontend-js.md#f-19d99fa81a)、[`test/seeded.mjs`](#f-c3eaed9d23)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-8020ec654c"></a>L4 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-43657c53cd"></a>L5 | `node:test` | `test` | 外部模块 |
+| <a id="u-a1b5d0efd4"></a>L6 | `../app/duel/match.js` | `openMatch, takeTurn, viewOf` | [`app/duel/match.js`](02-backend.md#f-722e6539c4) |
+| <a id="u-26a33cf485"></a>L7 | `../app/duel/points.js` | `allDuelCards, costOf, duelCard` | [`app/duel/points.js`](02-backend.md#f-5132f7d3b1) |
+| <a id="u-e30b72cdd8"></a>L8 | `../app/duel/rules.js` | `RULE_CODES` | [`app/duel/rules.js`](02-backend.md#f-85c4c7e626) |
+| <a id="u-c9a3ba0cfe"></a>L9 | `../app/duel/seed.js` | `shuffled` | [`app/duel/seed.js`](02-backend.md#f-8755817912) |
+| <a id="u-76f9fc5985"></a>L10 | `../app/duel/values.js` | `BUDGET, LOAN_KEYS` | [`app/duel/values.js`](02-backend.md#f-04ba689abb) |
+| <a id="u-b806673c4e"></a>L11 | `../public/_v024/minigames/pass/duel/js/auto-deck.js` | `autoDeck` | [`public/_v024/minigames/pass/duel/js/auto-deck.js`](03-frontend-js.md#f-713ad0bbfb) |
+| <a id="u-b0d2e7bebb"></a>L12 | `../public/_v024/minigames/pass/duel/js/rules.js` | `applyEvent, playOut, winnerOf` | [`public/_v024/minigames/pass/duel/js/rules.js`](03-frontend-js.md#f-19d99fa81a) |
+| <a id="u-46e133dd71"></a>L13 | `./seeded.mjs` | `seeded` | [`test/seeded.mjs`](#f-c3eaed9d23) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-cd7bd3483b"></a>L15 | const | `JOBS` | 随机地形用的职业代号。 |  |
+| <a id="u-4911f85c13"></a>L16 | 函数 | `info(key)` | 按键取牌的点数、阵营和职业。 | → [`duelCard`](02-backend.md#u-dbbfe98bc1) |
+| <a id="u-e7f814e67a"></a>L19–26 | 函数 | `randomMatch(rand)` | 随机开一局，同阵营的牌排在前面，让共鸣和同数更常出现。 | → [`shuffled`](02-backend.md#u-c3c94d6637) [`allDuelCards`](02-backend.md#u-56af3282e0) [`openMatch`](02-backend.md#u-1fa4be4925)<br>← [`test('前端推演和服务端逐步一致：翻面、连锁、加成、比分、同分归谁')`](#u-d1db0c62cb) |
+| <a id="u-0c675d942e"></a>L21 | 回调 | ↳ `shuffled(allDuelCards(), rand).sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-c9fe4296c7"></a>L21 | 回调 | ↳ `shuffled(allDuelCards(), rand).sort((a, b) => (b.team === t…(card)` | （内联小回调） |  |
+| <a id="u-7cb0a45331"></a>L23 | 回调 | ↳ `Array.from({ length: 9 }) callback()` | （内联小回调） |  |
+| <a id="u-d1db0c62cb"></a>L28–56 | 语句 | `test('前端推演和服务端逐步一致：翻面、连锁、加成、比分、同分归谁')` | 下 250 局随机对局，每一步的前端推演和记账都和服务端相同，并确认各种翻面都遇到过。 | → [`seeded`](#u-b145cf7dfa) [`randomMatch`](#u-e7f814e67a) [`viewOf`](02-backend.md#u-08ae0e58fc) [`shuffled`](02-backend.md#u-c3c94d6637) [`playOut`](03-frontend-js.md#u-5b0aa255f3) [`takeTurn`](02-backend.md#u-0e319f86dd) …+2 |
+| <a id="u-4360dc9438"></a>L28–56 | 回调 | ↳ `test('前端推演和服务端逐步一致：翻面、连锁、加成、比分、同分归谁') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ad8c05c857"></a>L36 | 回调 | 　↳ `[...view.board.keys()].filter(fn) callback(at)` | （内联小回调） |  |
+| <a id="u-74912bcbf5"></a>L42 | 回调 | 　↳ `events.findIndex(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-6309b80eb8"></a>L58–68 | 语句 | `test('自动组牌：五位不同的干员，不超费用，四个方向都有硬边；只有借用牌也能组')` | 借用牌、部分牌和全部牌都能组出五位不同干员，不超费用，四个方向都有 8 点以上；不够五张返回 null。 | → [`seeded`](#u-b145cf7dfa) [`shuffled`](02-backend.md#u-c3c94d6637) [`allDuelCards`](02-backend.md#u-56af3282e0) [`autoDeck`](03-frontend-js.md#u-f7f39e897c) [`duelCard`](02-backend.md#u-dbbfe98bc1) [`costOf`](02-backend.md#u-ac106d019d) |
+| <a id="u-ce2dad775c"></a>L58–68 | 回调 | ↳ `test('自动组牌：五位不同的干员，不超费用，四个方向都有硬边；只有借用牌也能组') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e95472e47a"></a>L63 | 回调 | 　↳ `keys.map(fn) callback(key)` | （内联小回调） |  |
+| <a id="u-9b5a6db417"></a>L65 | 回调 | 　↳ `keys.map(fn) callback(key)` | （内联小回调） |  |
 
 ### `test/farm-engine.test.mjs` <a id="f-03ffc72a11"></a>
 
@@ -1647,7 +1689,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > 两个新玩法公共部分的测试：首页摘要、发奖次数上限、旧记录清理，以及 nginx 对新页面的缓存规则。
 
 - 类型 js · 105 行 · 4,689 字节 · blob `0a42c94392` · 解析：acorn (module) · 索引单元 39
-- 引用：[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/play/rewards.js`](02-backend.md#f-64c2f9da22)、[`app/play/routes.js`](02-backend.md#f-d25a189084)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd)、[`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513)、[`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
+- 引用：[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/play/rewards.js`](02-backend.md#f-64c2f9da22)、[`app/play/routes.js`](02-backend.md#f-d25a189084)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](03-frontend-js.md#f-f2d5e29409)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd)、[`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513)、[`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
 
 **导入**
 
@@ -1801,13 +1843,13 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > 测试共用的可复现随机源，不用于线上行情。
 
 - 类型 js · 10 行 · 305 字节 · blob `ed9e33bf8d` · 解析：acorn (module) · 索引单元 2
-- 被引用：[`test/account.test.mjs`](#f-1c8d3be68c)、[`test/farm.test.mjs`](#f-2992658507)、[`test/market-engine.test.mjs`](#f-ee7c61ab26)、[`test/market.test.mjs`](#f-0e40c5d9ad)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
+- 被引用：[`test/account.test.mjs`](#f-1c8d3be68c)、[`test/duel-ui.test.mjs`](#f-38cb8475f2)、[`test/farm.test.mjs`](#f-2992658507)、[`test/market-engine.test.mjs`](#f-ee7c61ab26)、[`test/market.test.mjs`](#f-0e40c5d9ad)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
 
 **导出**：[`seeded`](#u-b145cf7dfa)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-b145cf7dfa"></a>L2–10 | 函数 | `seeded(seed)` | 按整数种子创建 mulberry32 伪随机数函数，结果可复现。 | ← [`test('单跳不超过上限，加最高手续费仍小于维持保证金率')`](#u-0612311aff) [`test('同样的历史下，涨和跌严格对称（期望为 0）')`](#u-a9f855ed02) [`test('死扛到强平也不会穿仓')`](#u-4aa30a2cf7) [`test('散户一边倒时诱多诱空的比例会偏，但跟着买和反着买都没有正期望')`](#u-ca3fff55f9) [`test('财报夜每天两场，按北京时间 12:30 和 20:30 开始')`](#u-0a0ea21423) |
+| <a id="u-b145cf7dfa"></a>L2–10 | 函数 | `seeded(seed)` | 按整数种子创建 mulberry32 伪随机数函数，结果可复现。 | ← [`test('前端推演和服务端逐步一致：翻面、连锁、加成、比分、同分归谁')`](#u-d1db0c62cb) [`test('自动组牌：五位不同的干员，不超费用，四个方向都有硬边；只有借用牌也能组')`](#u-6309b80eb8) [`test('单跳不超过上限，加最高手续费仍小于维持保证金率')`](#u-0612311aff) [`test('同样的历史下，涨和跌严格对称（期望为 0）')`](#u-a9f855ed02) [`test('死扛到强平也不会穿仓')`](#u-4aa30a2cf7) [`test('散户一边倒时诱多诱空的比例会偏，但跟着买和反着买都没有正期望')`](#u-ca3fff55f9) …+1 |
 | <a id="u-b125b4b76e"></a>L4–9 | 回调 | ↳ `(returned fn)()` | 推进内部状态并返回下一个 [0, 1) 伪随机数。 |  |
 
 ### `test/upgrade.test.mjs` <a id="f-6c48c7e7e7"></a>
@@ -2214,7 +2256,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 - 类型 js · 40 行 · 1,958 字节 · blob `5d79245a5c` · 解析：acorn (module) · 索引单元 20
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`test/farm-engine.test.mjs`](#f-03ffc72a11)、[`tools/code-style.mjs`](#f-3cfa920ff2)
-- 引用：[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`public/_v024/minigames/pass/farm/js/data.js`](03-frontend-js.md#f-3e5e698b92)
+- 引用：[`data/farm-catalog.json`](08-data.md#f-06002241b1)
 
 **导入**
 

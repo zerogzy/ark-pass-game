@@ -12,7 +12,7 @@
 | [`sql/002_draw.sql`](#f-8398799e54) | 16 | 10 | 历史 MySQL/MariaDB 迁移脚本第 2 步：为抽卡层增加两张全局计数表 `pass_serials`（按卡面 key 的序号）和 `pass_counters`（命名计… |
 | [`sql/003_device_guest.sql`](#f-e04b197218) | 19 | 11 | 历史 MariaDB 迁移脚本第 3 步：实现「每个浏览器设备只有一份游客存档」——给 `sessions` 加 `device_hash` 列、新建 `guest_device… |
 | [`sql/README.md`](#f-fca6a46d45) | 8 | 1 | `sql/` 目录的简短英文说明（8 行）：声明当前生效的数据库是 SQLite，由 `sqlite-schema.sql` 在 `ARK_DB_PATH`（默认 `data/a… |
-| [`sql/sqlite-schema.sql`](#f-3869af7563) | 329 | 244 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 27 张表（`accounts`、`players`、`sessions`、`guest_devices`、`d… |
+| [`sql/sqlite-schema.sql`](#f-3869af7563) | 331 | 246 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 27 张表（`accounts`、`players`、`sessions`、`guest_devices`、`d… |
 
 ## 逐文件索引
 
@@ -141,7 +141,7 @@
 
 > 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 27 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatars`、`recovery_codes`、`idempotency`、`pass_serials`（旧的顺序号）、`pass_stamps`（已发出的钢印号）、`pass_counters`、`schema_migrations`，农庄的 `friends`、`friend_requests` 和只在升级时读一次的旧表 `follows`，模拟股市的 9 张 `market_*` 表，新玩法的发奖次数 `play_rewards`，以及九宫对弈的 `duel_players`、`duel_matches`）、15 个索引和初始行。`app/db.js` 在模块加载时（`app/server.js` 启动以及每次运行 `app/admin.js`）用 `db.exec` 把整个文件执行一遍，库文件路径取 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`），同时开启 WAL 和 `foreign_keys = ON`，所以文件里的外键级联是真正生效的。所有语句都是 `IF NOT EXISTS` / `INSERT OR IGNORE`，可重复执行，旧钢印号和旧农庄关注关系的迁移靠 `schema_migrations` 里的标记只搬一次；也正因如此，修改已有表的列定义不会作用到现存数据库，项目里没有通用的迁移机制。
 
-- 类型 sql · 329 行 · 12,503 字节 · blob `0f8de7992f` · 解析：手写 SQL 分词 · 索引单元 244
+- 类型 sql · 331 行 · 12,587 字节 · blob `58ed4bc57b` · 解析：手写 SQL 分词 · 索引单元 246
 - 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`sql/README.md`](#f-fca6a46d45)、[`test/account.test.mjs`](10-deploy-meta.md#f-1c8d3be68c)、[`test/upgrade.test.mjs`](10-deploy-meta.md#f-6c48c7e7e7)
 
 | 位置 | 类型 | 对象 | 定义 | 说明 |
@@ -365,7 +365,7 @@
 | <a id="u-f4577b51a3"></a>L296 | 约束 | ↳ `PRIMARY KEY (owner, mode, period)` | `PRIMARY KEY (owner, mode, period)` |  |
 | <a id="u-c64c5e492a"></a>L298 | 索引 | `idx_play_rewards_updated` | ON `play_rewards(updated_at)` | 按最近发奖时间查，清理旧记录时用。 |
 | <a id="u-202a162212"></a>L300 | 注释 | `-- 九宫对弈。duel_players 每人一行：牌组、守阵、守擂进度、擂台积分；duel_matches 是最近一…` |  |  |
-| <a id="u-6329d83e49"></a>L302–316 | 表 | `duel_players` |  | 九宫对弈每人一行：牌组、守阵、守擂进度、擂台积分和胜负场数。 |
+| <a id="u-6329d83e49"></a>L302–318 | 表 | `duel_players` |  | 九宫对弈每人一行：牌组、守阵、守擂进度、擂台积分、守阵守住和失守次数、胜负场数。 |
 | <a id="u-bd94193ae6"></a>L303 | 列 | ↳ `duel_players.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 玩家编号，玩家删除时一起删掉。 |
 | <a id="u-447c453b8c"></a>L304 | 列 | ↳ `duel_players.decks_json` | `TEXT NOT NULL DEFAULT '[]'` | 三套牌组，每套是五个卡的键，空的是 null。 |
 | <a id="u-b96403a390"></a>L305 | 列 | ↳ `duel_players.defense` | `INTEGER NULL` | 守阵用第几套牌组，没设是空。 |
@@ -375,19 +375,21 @@
 | <a id="u-9dc1f4d968"></a>L309 | 列 | ↳ `duel_players.season` | `TEXT NOT NULL` | 所在赛季，用那周周一的日期表示。 |
 | <a id="u-87a2259c7d"></a>L310 | 列 | ↳ `duel_players.season_games` | `INTEGER NOT NULL DEFAULT 0` | 本赛季主动打过几局擂台。 |
 | <a id="u-de7c3ba1fb"></a>L311 | 列 | ↳ `duel_players.season_wins` | `INTEGER NOT NULL DEFAULT 0` | 本赛季主动打擂台赢了几局。 |
-| <a id="u-e8aa163a01"></a>L312 | 列 | ↳ `duel_players.last_season` | `TEXT NOT NULL DEFAULT ''` | 有奖励待领的赛季，没有是空串。 |
-| <a id="u-b3e5577d1f"></a>L313 | 列 | ↳ `duel_players.last_points` | `INTEGER NOT NULL DEFAULT 0` | 待领奖励那个赛季的最终积分。 |
-| <a id="u-666d450c18"></a>L314 | 列 | ↳ `duel_players.wins` | `INTEGER NOT NULL DEFAULT 0` | 所有玩法累计赢了几局。 |
-| <a id="u-d0dbaa3e68"></a>L315 | 列 | ↳ `duel_players.losses` | `INTEGER NOT NULL DEFAULT 0` | 所有玩法累计输了几局。 |
-| <a id="u-a565f3f930"></a>L317 | 索引 | `idx_duel_players_season` | ON `duel_players(season)` | 换赛季时找旧赛季的行用。 |
-| <a id="u-20e9b52ba0"></a>L318 | 索引 | `idx_duel_players_points` | ON `duel_players(points)` | 榜单按积分排序和数名次用。 |
-| <a id="u-fa2edf35d1"></a>L320–329 | 表 | `duel_matches` |  | 每人最近一局对弈，下完也留着，直到开下一局。 |
-| <a id="u-2b3157ce94"></a>L321 | 列 | ↳ `duel_matches.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 玩家编号，一人一行；玩家删除时一起删掉。 |
-| <a id="u-e66d449717"></a>L322 | 列 | ↳ `duel_matches.match_id` | `TEXT NOT NULL` | 这一局的随机编号，走棋和认输时核对。 |
-| <a id="u-036474854d"></a>L323 | 列 | ↳ `duel_matches.request_id` | `TEXT NOT NULL` | 开局请求的编号，用来认重发。 |
-| <a id="u-6f035e7a7c"></a>L324 | 列 | ↳ `duel_matches.request_hash` | `TEXT NOT NULL` | 开局内容的哈希，防止同一编号换了内容。 |
-| <a id="u-aa804e44ad"></a>L325 | 列 | ↳ `duel_matches.active` | `INTEGER NOT NULL` | 还没下完是 1，下完是 0。 |
-| <a id="u-481537ebe1"></a>L326 | 列 | ↳ `duel_matches.state_json` | `TEXT NOT NULL` | 整局的局面，含对手盖着的牌，不能直接发给前端。 |
-| <a id="u-bd2e2bec6e"></a>L327 | 列 | ↳ `duel_matches.last_json` | `TEXT NOT NULL` | 最近一次请求和它的响应，重发时原样返回。 |
-| <a id="u-94cabcf163"></a>L328 | 列 | ↳ `duel_matches.updated_at` | `INTEGER NOT NULL` | 最近一次改动的时间（Unix 秒）。 |
+| <a id="u-5dab5dd9c8"></a>L312 | 列 | ↳ `duel_players.guard_wins` | `INTEGER NOT NULL DEFAULT 0` | 本赛季守阵守住的次数，换赛季清零。 |
+| <a id="u-b190a83148"></a>L313 | 列 | ↳ `duel_players.guard_losses` | `INTEGER NOT NULL DEFAULT 0` | 本赛季守阵被攻破的次数，换赛季清零。 |
+| <a id="u-5966bc1f12"></a>L314 | 列 | ↳ `duel_players.last_season` | `TEXT NOT NULL DEFAULT ''` | 有奖励待领的赛季，没有是空串。 |
+| <a id="u-888c030c56"></a>L315 | 列 | ↳ `duel_players.last_points` | `INTEGER NOT NULL DEFAULT 0` | 待领奖励那个赛季的最终积分。 |
+| <a id="u-c864c4a127"></a>L316 | 列 | ↳ `duel_players.wins` | `INTEGER NOT NULL DEFAULT 0` | 所有玩法累计赢了几局。 |
+| <a id="u-4120d35990"></a>L317 | 列 | ↳ `duel_players.losses` | `INTEGER NOT NULL DEFAULT 0` | 所有玩法累计输了几局。 |
+| <a id="u-27350668c3"></a>L319 | 索引 | `idx_duel_players_season` | ON `duel_players(season)` | 换赛季时找旧赛季的行用。 |
+| <a id="u-365c1b3ebc"></a>L320 | 索引 | `idx_duel_players_points` | ON `duel_players(points)` | 榜单按积分排序和数名次用。 |
+| <a id="u-9d25afe4f5"></a>L322–331 | 表 | `duel_matches` |  | 每人最近一局对弈，下完也留着，直到开下一局。 |
+| <a id="u-51ff622017"></a>L323 | 列 | ↳ `duel_matches.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 玩家编号，一人一行；玩家删除时一起删掉。 |
+| <a id="u-5ce3e11a2e"></a>L324 | 列 | ↳ `duel_matches.match_id` | `TEXT NOT NULL` | 这一局的随机编号，走棋和认输时核对。 |
+| <a id="u-ac68ecf486"></a>L325 | 列 | ↳ `duel_matches.request_id` | `TEXT NOT NULL` | 开局请求的编号，用来认重发。 |
+| <a id="u-35b6f4b0b8"></a>L326 | 列 | ↳ `duel_matches.request_hash` | `TEXT NOT NULL` | 开局内容的哈希，防止同一编号换了内容。 |
+| <a id="u-6ceef3cdda"></a>L327 | 列 | ↳ `duel_matches.active` | `INTEGER NOT NULL` | 还没下完是 1，下完是 0。 |
+| <a id="u-319d8af268"></a>L328 | 列 | ↳ `duel_matches.state_json` | `TEXT NOT NULL` | 整局的局面，含对手盖着的牌，不能直接发给前端。 |
+| <a id="u-9174bd1f64"></a>L329 | 列 | ↳ `duel_matches.last_json` | `TEXT NOT NULL` | 最近一次请求和它的响应，重发时原样返回。 |
+| <a id="u-28cbf95174"></a>L330 | 列 | ↳ `duel_matches.updated_at` | `INTEGER NOT NULL` | 最近一次改动的时间（Unix 秒）。 |
 

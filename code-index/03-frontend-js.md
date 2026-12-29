@@ -18,6 +18,23 @@
 | [`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a) | 200 | 20 | 卡面上的字：`splitBar` 从成品卡面上拆出原字，`typeset` 用字体在 `FINE` 倍大的画布上重新排一遍（卡底的放大，卡顶和左侧的照原样），按 `GROUPS`… |
 | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) | 28 | 1 | 复制文字的公用函数 `copyText`，http 网页和安卓外壳里没有剪贴板接口时用老办法。`app.js`、`farm.js`、`share-card.js`、`showca… |
 | [`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558) | 57 | 6 | 抽卡页待机盒子的脚本（ES module），导出 `createDrawStage`，由 `app.js` 在 `boot()` 中用 `#drawBox` 创建。先垫一张 `b… |
+| [`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409) | 90 | 33 | 九宫对弈的入口：四个页面的切换和点击分发，取大厅数据，第一次来先走引导。 |
+| [`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea) | 115 | 29 | 擂台页：积分海报、上赛季奖励、三位对手和自己的守阵。 |
+| [`public/_v024/minigames/pass/duel/js/auto-deck.js`](#f-713ad0bbfb) | 59 | 22 | 自动组牌：在费用内挑五位不同干员，总点数高且四个方向都有大数。纯计算，测试直接引用。 |
+| [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) | 80 | 22 | 对弈前端的数据：牌表、干员资料、大厅内容、拥有的卡，以及记在本机的小事。 |
+| [`public/_v024/minigames/pass/duel/js/deck.js`](#f-ce791b6bd6) | 253 | 67 | 牌组页：三套牌切换、五个位置、费用条、筛选排序、自动组牌、守阵；凑满五张自动保存。 |
+| [`public/_v024/minigames/pass/duel/js/home.js`](#f-c0bf814b64) | 69 | 24 | 对局首页：没下完的一局、今日对局的海报和四章守擂人。 |
+| [`public/_v024/minigames/pass/duel/js/lesson.js`](#f-98c0c5aa30) | 95 | 20 | 第一次进来的引导：一盘摆好的残局，三步下完，不连服务器。 |
+| [`public/_v024/minigames/pass/duel/js/manual.js`](#f-bcf8614c43) | 151 | 27 | 规则弹层：每条规约配一块小棋盘，循环演示。 |
+| [`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f) | 334 | 64 | 一局对弈的流程：选牌预览、本地先演、发请求、演对手、校准、重试、认输和收尾。 |
+| [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) | 65 | 15 | 一张牌的 HTML 和就地更新，手牌、棋子、牌组、头像和地形小棋盘共用。 |
+| [`public/_v024/minigames/pass/duel/js/pointer.js`](#f-56e8f587ec) | 154 | 19 | 对局的操作：点选、拖动、悬停预览和键盘，只判断意图，由 `match.js` 决定能不能做。 |
+| [`public/_v024/minigames/pass/duel/js/rank.js`](#f-4c0cbca9ca) | 61 | 12 | 榜单页：本周前 50 名，自己那一行贴在底部。 |
+| [`public/_v024/minigames/pass/duel/js/result.js`](#f-9e889e49ae) | 79 | 14 | 结算画面：胜负大字、比分、怎么赢的、台词、到账和去向按钮。 |
+| [`public/_v024/minigames/pass/duel/js/rules.js`](#f-19d99fa81a) | 97 | 28 | 棋盘规则的前端版：预览和先演自己那一步用，结果和 `app/duel/rules.js` 一致。 |
+| [`public/_v024/minigames/pass/duel/js/table-motion.js`](#f-9bea383265) | 141 | 23 | 对局里的动画：发牌、落子、翻面、大字、比分拉锯和点数跳动，只动 transform、scale 和 opacity。 |
+| [`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f) | 103 | 22 | 对局画面的静态部分：骨架、手牌、棋盘、比分、提示条和按局面校准。 |
+| [`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923) | 153 | 42 | 开打前的弹层，以及开局、接着下和下完以后的去处。 |
 | [`public/_v024/minigames/pass/farm/js/app.js`](#f-265954f7fd) | 734 | 99 | 农庄页的主程序：登录与接口、换页、弹窗、按钮操作、好友串门、定时同步、全屏和返回键，以及嵌在主页里时的显示与收起。 |
 | [`public/_v024/minigames/pass/farm/js/art-assets.js`](#f-940375dd4f) | 63 | 13 | 食材、菜品、动物、鱼和田里的植株各用哪张图；没有图的半成品画成印着字的小包装。 |
 | [`public/_v024/minigames/pass/farm/js/art-icons.js`](#f-1b5b007c90) | 39 | 3 | 农庄各页用的线条图标，按名字取一段 SVG；导出 `YYZ_ART.icon`，图片另在 `art-assets.js`。 |
@@ -733,6 +750,782 @@
 | <a id="u-465d7e105a"></a>L20–48 | 函数 | ↳ `async show(pool)` | 切到 `pool` 这一期的盒子；与当前同一期时只恢复播放。写入光晕颜色 `--coat` 和 `aria-label`，等 `artFonts()` 后把平面盒面写进 `--pack`，再加载 `unbox.js`，用 `createShowcase` 建舞台（只建一次）、加 `live` 类并 `setPool(pool)`；期间已离开抽卡页则马上暂停，出错就释放舞台并 `drop()`。由 `renderDrawShowcase` 调用。 | → [`coatOf`](#u-6f701bb39d) [`artFonts`](#u-d4d7c46dab) [`packUrl`](#u-207d354a20) [`drop`](#u-643af47e0f) |
 | <a id="u-df9a6310c2"></a>L51–54 | 函数 | ↳ `hide()` | 标记盒子不可见并暂停 3D 绘制，不占显卡。`setView` 离开抽卡页时和 `performDraw` 播放开盒动画前调用，下次 `show` 时恢复。 |  |
 
+### `public/_v024/minigames/pass/duel/js/app.js` <a id="f-f2d5e29409"></a>
+
+> 九宫对弈的入口：四个页面的切换和点击分发，取大厅数据，第一次来先走引导。
+
+- 类型 js · 90 行 · 3,536 字节 · blob `f6d28f8161` · 解析：acorn (module) · 索引单元 33
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)、[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
+- 引用：[`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea)、[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/deck.js`](#f-ce791b6bd6)、[`public/_v024/minigames/pass/duel/js/home.js`](#f-c0bf814b64)、[`public/_v024/minigames/pass/duel/js/lesson.js`](#f-98c0c5aa30)、[`public/_v024/minigames/pass/duel/js/manual.js`](#f-bcf8614c43)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/rank.js`](#f-4c0cbca9ca)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-e7807b35ee"></a>L2 | `../../play/shell.js?v=20261229-85` | `createTabs, esc, icon, onShow, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-c7107ca897"></a>L3 | `./arena.js?v=20261229-85` | `arenaPage` | [`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea) |
+| <a id="u-a23cb18e51"></a>L4 | `./data.js?v=20261229-85` | `loadHome, recall, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-641e4b2e7b"></a>L5 | `./deck.js?v=20261229-85` | `deckPage` | [`public/_v024/minigames/pass/duel/js/deck.js`](#f-ce791b6bd6) |
+| <a id="u-18b410d3f1"></a>L6 | `./home.js?v=20261229-85` | `homePage` | [`public/_v024/minigames/pass/duel/js/home.js`](#f-c0bf814b64) |
+| <a id="u-7f23217c43"></a>L7 | `./lesson.js?v=20261229-85` | `openLesson` | [`public/_v024/minigames/pass/duel/js/lesson.js`](#f-98c0c5aa30) |
+| <a id="u-05115a664a"></a>L8 | `./manual.js?v=20261229-85` | `openManual` | [`public/_v024/minigames/pass/duel/js/manual.js`](#f-bcf8614c43) |
+| <a id="u-fe62682bce"></a>L9 | `./match.js?v=20261229-85` | `inMatch` | [`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f) |
+| <a id="u-4c7c583992"></a>L10 | `./rank.js?v=20261229-85` | `rankPage` | [`public/_v024/minigames/pass/duel/js/rank.js`](#f-4c0cbca9ca) |
+| <a id="u-51a4da997f"></a>L11 | `./versus.js?v=20261229-85` | `keeperFoe, nav, openVersus` | [`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-55e72d6c01"></a>L13 | const | `PAGES` 键：`home` `arena` `deck` `rank` | 页名到页面对象的对应，每页都有 `html`、可选的 `mount` 和 `actions`。 |  |
+| <a id="u-312933f492"></a>L14 | const | `TABS` | 四个页签的页名、图标和文字。 |  |
+| <a id="u-0ec5332ef6"></a>L16 | const | `stage` | 放页面内容的主区域。 |  |
+| <a id="u-e90c996d80"></a>L17 | const | `tabs` | 底部导航元素。 |  |
+| <a id="u-44d7d325c9"></a>L18–19 | 语句 | `tabs.insertAdjacentHTML('beforeend')` | 按 `TABS` 把页签按钮填进导航。 |  |
+| <a id="u-354394c2f5"></a>L18–19 | 回调 | ↳ `TABS.map(fn) callback([name, glyph, label])` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-886fcba468"></a>L20 | let | `current` | 现在显示的页名。 |  |
+| <a id="u-e902a655ac"></a>L23–36 | 函数 | `paint(fresh)` | 画当前页；换页时回到顶上并播入场，只是刷新时保留滚动位置。 | ← [`go`](#u-fd864ab358) [`refresh`](#u-b347b3c1dd) |
+| <a id="u-fd864ab358"></a>L38–43 | 函数 | `go(name)` | 切到某一页，同时更新页签。 | → [`paint`](#u-e902a655ac) |
+| <a id="u-aaac7101ad"></a>L44 | const | `setTab` | 由外壳的 `createTabs` 接好页签点击，返回设置选中页签的函数。 | → [`createTabs`](#u-ca95e995af) |
+| <a id="u-680e11eeee"></a>L45 | 语句 | `setTab(current)` | 启动时选中「对局」。 |  |
+| <a id="u-ea03bfcff4"></a>L47–50 | 函数 | `showProblem(error)` | 大厅取不到时显示原因和重试按钮。 | ← [`refresh`](#u-b347b3c1dd) |
+| <a id="u-b347b3c1dd"></a>L53–65 | 函数 | `async refresh()` | 重取大厅，内容没变或正在对局时不重画；失败时有旧数据就弹提示，没有就显示重试页。 | → [`loadHome`](#u-2c94ca1cc0) [`showProblem`](#u-ea03bfcff4) [`inMatch`](#u-7084ece0d3) [`paint`](#u-e902a655ac)<br>← [`stage.addEventListener('click')`](#u-71b0b8f640) [`onShow(fn)`](#u-b24a043a46) |
+| <a id="u-cd7ab84f86"></a>L67–72 | 函数 | `lesson()` | 开引导，学完且第一位守擂人还没赢过时直接打开他的开打弹层。 | → [`openLesson`](#u-17199d56d7) [`openVersus`](#u-c2aba074c8) [`keeperFoe`](#u-932f98ac4b)<br>← [`onShow(fn)`](#u-b24a043a46) |
+| <a id="u-c7ef0b97bb"></a>L68–71 | 回调 | ↳ `openLesson(fn) callback(learned)` | 引导收起后执行：学完了就接着打开第一位守擂人。 |  |
+| <a id="u-73c85728d9"></a>L74 | 语句 | `nav.go =` | 把换页函数交给 `versus.js` 用。 |  |
+| <a id="u-08d51c6fb0"></a>L75 | 语句 | `nav.refresh =` | 把刷新函数交给 `versus.js` 用。 |  |
+| <a id="u-71b0b8f640"></a>L77–82 | 语句 | `stage.addEventListener('click')` | 主区域的点击分发：按 `data-do` 调当前页的 `actions`，`reload` 重取大厅。 | → [`refresh`](#u-b347b3c1dd) |
+| <a id="u-186bc7cdb5"></a>L77–82 | 回调 | ↳ `stage.addEventListener('click') callback(event)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-439e5d1544"></a>L83 | 语句 | `document.querySelector('[data-manual]').addEventListener('click')` | 顶栏规则按钮，牌表取到后才打开规则。 | → [`openManual`](#u-3e73a281a5) |
+| <a id="u-dea64735e2"></a>L83 | 回调 | ↳ `document.querySelector('[data-manual]').addEventListener('c…()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-b24a043a46"></a>L85–90 | 语句 | `onShow(fn)` | 每次显示时刷新大厅；从没下过也没看过引导的新玩家自动开引导。 | → [`refresh`](#u-b347b3c1dd) [`recall`](#u-f1ce0a5e82) [`inMatch`](#u-7084ece0d3) [`lesson`](#u-cd7ab84f86) |
+| <a id="u-c6005540dc"></a>L85–90 | 回调 | ↳ `async onShow(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+
+### `public/_v024/minigames/pass/duel/js/arena.js` <a id="f-a80c8cd6ea"></a>
+
+> 擂台页：积分海报、上赛季奖励、三位对手和自己的守阵。
+
+- 类型 js · 115 行 · 5,355 字节 · blob `3da8b58355` · 解析：acorn (module) · 索引单元 29
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)
+- 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-e36ac4cbd3"></a>L2 | `../../play/shell.js?v=20261229-85` | `api, esc, icon, run, setBalance, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-d7f9fcdafd"></a>L3 | `./data.js?v=20261229-85` | `bust, info, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-a5a78854b4"></a>L4 | `./piece.js?v=20261229-85` | `backHtml, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+| <a id="u-513be9b7b0"></a>L5 | `./table-view.js?v=20261229-85` | `foeFace` | [`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f) |
+| <a id="u-03e254b390"></a>L6 | `./versus.js?v=20261229-85` | `openVersus` | [`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923) |
+
+**导出**：[`arenaPage`](#u-0b00f1e3b8)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-b2a12dc12f"></a>L8 | let | `offers` | 这一批对手，没取到前是 null。 |  |
+| <a id="u-3a16f0efd6"></a>L9 | let | `stage` | 页面挂载的主区域。 |  |
+| <a id="u-794f846b83"></a>L11 | 函数 | `guardDeck()` | 设为守阵的那套牌，没有是 null。 | ← [`posterHtml`](#u-974e1ae749) [`guardHtml`](#u-0406361bfe) |
+| <a id="u-52503e5522"></a>L12 | 函数 | `signed(value)` | 带正负号的数字，负号用全角减号。 | ← [`rivalHtml`](#u-316bb33a4f) [`arenaPage.actions.fight`](#u-820ccf68e4) |
+| <a id="u-fabd24e687"></a>L14–17 | 函数 | `prizeHtml({ points, coins })` | 上赛季奖励待领的横条。 | ← [`arenaPage.html`](#u-d33eab80ab) |
+| <a id="u-974e1ae749"></a>L19–27 | 函数 | `posterHtml({ points, rank, wins, games, paid, paid_max: most, rules })` | 本周擂台的海报：积分、规约、名次、战绩和今日奖励次数，人物取守阵第一张。 | → [`guardDeck`](#u-794f846b83) [`bust`](#u-5de2779542)<br>← [`arenaPage.html`](#u-d33eab80ab) |
+| <a id="u-cf06a20e86"></a>L23 | 回调 | ↳ `rules.map(fn) callback(code)` | （内联小回调） |  |
+| <a id="u-0406361bfe"></a>L29–38 | 函数 | `guardHtml({ guard })` | 守阵面板：五张牌和守住、失守次数，没摆时提示去摆。 | → [`guardDeck`](#u-794f846b83) [`pieceHtml`](#u-82ada33956)<br>← [`arenaPage.html`](#u-d33eab80ab) |
+| <a id="u-235031aecf"></a>L37 | 回调 | ↳ `deck.cards.map(fn) callback({ key })` | （内联小回调） |  |
+| <a id="u-316bb33a4f"></a>L40–50 | 函数 | `rivalHtml(offer)` | 一位对手的卡：名字、积分、一张明牌四张牌背、胜负加减分；陪练去掉名字前缀并标明。 | → [`foeFace`](#u-84d5608c18) [`pieceHtml`](#u-82ada33956) [`backHtml`](#u-3ab3bc6f5d) [`signed`](#u-52503e5522) |
+| <a id="u-920688b7ff"></a>L52–56 | 函数 | `paintOffers()` | 画对手列表，还没取到时画骨架。 | ← [`loadOffers`](#u-29922b769d) [`arenaPage.mount`](#u-3c511f9fbb) [`arenaPage.actions.retry`](#u-3973380cc8) |
+| <a id="u-29922b769d"></a>L59–72 | 函数 | `async loadOffers(refresh = false)` | 取三位对手，`refresh` 为真时换一批；第一次就失败时留重试按钮，已有对手时把错误抛给调用方。 | → [`info`](#u-d3bddcfc4f) [`paintOffers`](#u-920688b7ff)<br>← [`arenaPage.mount`](#u-3c511f9fbb) [`arenaPage.actions.refresh`](#u-0721dc1668) [`arenaPage.actions.retry`](#u-3973380cc8) |
+| <a id="u-df2b73eabe"></a>L62 | 回调 | ↳ `next.offers.filter(fn) callback({ key })` | （内联小回调） |  |
+| <a id="u-0b00f1e3b8"></a>L74–115 | const | `arenaPage` 键：`html` `mount` `actions` | 擂台页对象，供 `app.js` 使用。 |  |
+| <a id="u-d33eab80ab"></a>L75–80 | 函数 | ↳ `arenaPage.html()` | 拼出擂台页：待领奖励、海报、对手区和守阵。 | → [`prizeHtml`](#u-fabd24e687) [`posterHtml`](#u-974e1ae749) [`guardHtml`](#u-0406361bfe) |
+| <a id="u-3c511f9fbb"></a>L82–86 | 函数 | ↳ `arenaPage.mount(node)` | 记下主区域，先画已有对手再重新取。 | → [`paintOffers`](#u-920688b7ff) [`loadOffers`](#u-29922b769d) |
+| <a id="u-0721dc1668"></a>L89 | 函数 | ↳ `arenaPage.actions.refresh(button)` | 点「换一批」。 | → [`run`](#u-2bce4433bc) [`loadOffers`](#u-29922b769d) |
+| <a id="u-ebbcd63519"></a>L89 | 回调 | 　↳ `run(button) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3973380cc8"></a>L90–93 | 函数 | ↳ `arenaPage.actions.retry()` | 取对手失败后重试。 | → [`paintOffers`](#u-920688b7ff) [`loadOffers`](#u-29922b769d) |
+| <a id="u-ea238fd8b4"></a>L94 | 函数 | ↳ `arenaPage.actions.guard(button, go)` | 去牌组页改守阵。 |  |
+| <a id="u-c440fb3ee4"></a>L96–103 | 函数 | ↳ `async arenaPage.actions.claim(button, go)` | 领上赛季奖励，更新缘元并去掉横条；设备领过时提示。 | → [`run`](#u-2bce4433bc) [`setBalance`](#u-ed0fb42357) |
+| <a id="u-211d29100b"></a>L97 | 回调 | 　↳ `run(button) callback()` | （内联小回调） |  |
+| <a id="u-820ccf68e4"></a>L105–113 | 函数 | ↳ `arenaPage.actions.fight(button)` | 带着对手、本周规约和奖励打开开打弹层，当天奖励领满就不显示缘元。 | → [`openVersus`](#u-c2aba074c8) [`signed`](#u-52503e5522) |
+| <a id="u-e6fb3399c0"></a>L106 | 回调 | 　↳ `offers.find(fn) callback({ id })` | （内联小回调） |  |
+
+### `public/_v024/minigames/pass/duel/js/auto-deck.js` <a id="f-713ad0bbfb"></a>
+
+> 自动组牌：在费用内挑五位不同干员，总点数高且四个方向都有大数。纯计算，测试直接引用。
+
+- 类型 js · 59 行 · 2,973 字节 · blob `1ee146a8bf` · 解析：acorn (module) · 索引单元 22
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/deck.js`](#f-ce791b6bd6)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)、[`test/duel-ui.test.mjs`](10-deploy-meta.md#f-38cb8475f2)
+
+**导出**：[`autoDeck`](#u-f7f39e897c)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-55b6083fca"></a>L2 | const | `SIZE` | 一套牌的张数。 |  |
+| <a id="u-5ade3721b8"></a>L4–7 | const | `LEANS` | 十一种方向偏重，各挑一套再比较。 |  |
+| <a id="u-b0af17cf47"></a>L10 | 函数 | `worth(edges, lean = LEANS[0])` | 一张牌的价值：四边点数按 1.35 次方加权相加，大数更值钱。 | ← [`pack`](#u-aae170d061) [`autoDeck`](#u-f7f39e897c) [`score`](#u-d7dabecc39) |
+| <a id="u-580a90051b"></a>L10 | 回调 | ↳ `edges.reduce(fn) callback(sum, edge, at)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-aae170d061"></a>L13–32 | 函数 | `pack(people, budget, lean)` | 按张数和费用做背包，每位干员最多一张，返回总价值最高的五张，凑不出是 null。 | → [`worth`](#u-b0af17cf47)<br>← [`autoDeck`](#u-f7f39e897c) |
+| <a id="u-7584dff5d8"></a>L15 | 回调 | ↳ `Array.from({ length: SIZE + 1 }) callback()` | （内联小回调） |  |
+| <a id="u-13695532fa"></a>L31 | 回调 | ↳ `best[SIZE].filter(Boolean).sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-b0841b9e34"></a>L35 | const | `SHORTLIST` | 每种费用只保留价值最高的多少张参与挑选。 |  |
+| <a id="u-f7f39e897c"></a>L38–59 | 函数 | `autoDeck(cards, budget)` | 自动组牌的入口：先按费用筛出候选，各种偏重挑一套，取评分最高的，按费用从高到低排好。 | → [`worth`](#u-b0af17cf47) [`pack`](#u-aae170d061) [`score`](#u-d7dabecc39)<br>← [`deckPage.actions.auto`](#u-3f1dd50152) [`deckChoices`](#u-72f3a8bd18) [`test('自动组牌：五位不同的干员，不超费用，四个方向都有硬边；只有借用牌也能组')`](10-deploy-meta.md#u-6309b80eb8) |
+| <a id="u-de09c0799a"></a>L39 | 回调 | ↳ `cards.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-09f492faa3"></a>L41 | 回调 | ↳ `[...cards].sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-d7dabecc39"></a>L49–55 | 函数 | ↳ `score(keys)` | 给一套牌打分：总价值，加上各方向最大边里最小的那条、第二大边里最小的那条，权重更高。 | → [`worth`](#u-b0af17cf47) [`weakest`](#u-4a669f4ca0)<br>← [`autoDeck`](#u-f7f39e897c) |
+| <a id="u-c62728275b"></a>L50 | 回调 | 　↳ `keys.map(fn) callback(key)` | （内联小回调） |  |
+| <a id="u-28b653acce"></a>L52 | 回调 | 　↳ `[0, 1, 2, 3].map(fn) callback(at)` | （内联小回调） |  |
+| <a id="u-97dbb72c3b"></a>L52 | 回调 | 　　↳ `deck.map(fn) callback(edges)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d46fe20401"></a>L52 | 回调 | 　　↳ `deck.map((edges) => edges[at]).sort(fn) callback(a, b)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4a669f4ca0"></a>L53 | 函数 | 　↳ `weakest(nth)` | 四个方向里第几大的边，取其中最小的那个数。 | ← [`score`](#u-d7dabecc39) |
+| <a id="u-500af751c3"></a>L53 | 回调 | 　　↳ `sides.map(fn) callback(side)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4925a41108"></a>L54 | 回调 | 　↳ `deck.reduce(fn) callback(sum, edges)` | （内联小回调） |  |
+| <a id="u-ea4d04ee0c"></a>L56 | 回调 | ↳ `LEANS.map(fn) callback(lean)` | （内联小回调） |  |
+| <a id="u-b90352bdc5"></a>L57 | 回调 | ↳ `decks.sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-46f30f6c67"></a>L58 | 回调 | ↳ `winner.sort(fn) callback(a, b)` | （内联小回调） |  |
+
+### `public/_v024/minigames/pass/duel/js/data.js` <a id="f-5e1f724e57"></a>
+
+> 对弈前端的数据：牌表、干员资料、大厅内容、拥有的卡，以及记在本机的小事。
+
+- 类型 js · 80 行 · 3,326 字节 · blob `b0b45be41b` · 解析：acorn (module) · 索引单元 22
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)、[`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea)、[`public/_v024/minigames/pass/duel/js/deck.js`](#f-ce791b6bd6)、[`public/_v024/minigames/pass/duel/js/home.js`](#f-c0bf814b64)、[`public/_v024/minigames/pass/duel/js/lesson.js`](#f-98c0c5aa30)、[`public/_v024/minigames/pass/duel/js/manual.js`](#f-bcf8614c43)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/duel/js/result.js`](#f-9e889e49ae)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)
+- 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-3754c78cf2"></a>L2 | `../../play/shell.js?v=20261229-85` | `api, setBalance` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+
+**导出**：[`JOBS`](#u-ccdd96f758)、[`STAGES`](#u-97b34c1bdb)、[`store`](#u-584a6db3ac)、[`info`](#u-d3bddcfc4f)、[`nameOf`](#u-3ea2fbb776)、[`bust`](#u-5de2779542)、[`usable`](#u-8bfcb220fc)、[`isLoan`](#u-d5249541d6)、[`canBring`](#u-54bd4fc910)、[`costOf`](#u-fb8b512c05)、[`loadHome`](#u-2c94ca1cc0)、[`keepDecks`](#u-1b875d0fea)、[`recall`](#u-f1ce0a5e82)、[`remember`](#u-c05f98c69c)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-d1f1585c95"></a>L4 | const | `V` | 图片网址带的版本参数。 |  |
+| <a id="u-ccdd96f758"></a>L5–7 | const | `JOBS` 键：`pioneer` `warrior` `tank` `sniper` `caster` `medic` `support` `special` | 职业代号到中文名。 |  |
+| <a id="u-97b34c1bdb"></a>L8 | const | `STAGES` | 各阶段的中文名。 |  |
+| <a id="u-584a6db3ac"></a>L11 | const | `store` 键：`table` `home` `owned` | 各页共用的数据：牌表、大厅和拥有的卡。 |  |
+| <a id="u-6115383bf6"></a>L12 | const | `cards` | 牌键到资料的对应，由 `loadTables` 填。 |  |
+| <a id="u-d3bddcfc4f"></a>L15 | 函数 | `info(key)` | 按键取一张牌的资料，不认识返回 null。 | ← [`loadOffers`](#u-29922b769d) [`nameOf`](#u-3ea2fbb776) [`costOf`](#u-fb8b512c05) [`draftOf`](#u-884546a407) [`whyNot`](#u-be77872c65) [`slotsHtml`](#u-57ed35c7ea) …+7 |
+| <a id="u-3ea2fbb776"></a>L16 | 函数 | `nameOf(key)` | 按键取干员名，没有是空串。 | → [`info`](#u-d3bddcfc4f)<br>← [`keeperHtml`](#u-2edeb8bee6) [`paintTurn`](#u-5b1d63d5e4) [`rowsHtml`](#u-438a14e1ff) [`begin`](#u-a3903af70b) |
+| <a id="u-5de2779542"></a>L19–22 | 函数 | `bust(key, stage)` | 半身像网址，大隐藏用精二的图，可以指定阶段。 | ← [`posterHtml`](#u-974e1ae749) [`todayHtml`](#u-d484ffae56) [`keeperHtml`](#u-2edeb8bee6) [`pieceHtml`](#u-82ada33956) [`faceHtml`](#u-f434896684) [`showResult`](#u-3c6349d9ce) …+3 |
+| <a id="u-8bfcb220fc"></a>L25 | 函数 | `usable()` | 自己有的加上借用的全部牌键，去重并去掉不认识的。 | ← [`listCards`](#u-be39798dd9) [`deckPage.actions.auto`](#u-3f1dd50152) [`deckChoices`](#u-72f3a8bd18) |
+| <a id="u-d5249541d6"></a>L26 | 函数 | `isLoan(key)` | 是不是借来的牌。 | ← [`tileHtml`](#u-2b30a9b4c6) |
+| <a id="u-54bd4fc910"></a>L27 | 函数 | `canBring(key)` | 这张牌现在能不能带。 | ← [`draftOf`](#u-884546a407) [`deckHtml`](#u-d45c9f524c) |
+| <a id="u-fb8b512c05"></a>L28 | 函数 | `costOf(keys)` | 一组牌的费用合计。 | → [`info`](#u-d3bddcfc4f)<br>← [`whyNot`](#u-be77872c65) [`paintDeck`](#u-c861fd2811) |
+| <a id="u-754f392359"></a>L28 | 回调 | ↳ `keys.reduce(fn) callback(sum, key)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2429e61724"></a>L30–34 | 函数 | `async read(path)` | 取一个不用登录的只读接口，失败时抛出带状态码的错误。 | ← [`loadTables`](#u-ead3a0e25f) |
+| <a id="u-ead3a0e25f"></a>L37–51 | 函数 | `async loadTables()` | 取牌表和图鉴并合成每张牌的资料，只取一次。 | → [`read`](#u-2429e61724) [`offline`](#u-a86c304eeb)<br>← [`loadHome`](#u-2c94ca1cc0) |
+| <a id="u-a86c304eeb"></a>L39–41 | 函数 | ↳ `offline()` | 抛出断网的错误，状态码是 0。 | ← [`loadTables`](#u-ead3a0e25f) |
+| <a id="u-53218d8543"></a>L42–45 | 回调 | ↳ `Promise.all([read('duel/cards'), read('catalog')]).catch(fn…(error)` | 有状态码的错误原样抛出，没有的当作断网。 |  |
+| <a id="u-2c94ca1cc0"></a>L53–59 | 函数 | `async loadHome()` | 取大厅和牌表，更新 `store` 和顶栏缘元。 | → [`loadTables`](#u-ead3a0e25f) [`setBalance`](#u-ed0fb42357)<br>← [`refresh`](#u-b347b3c1dd) [`begin`](#u-a3903af70b) [`nextFoe`](#u-00abbb6c1a) |
+| <a id="u-1b875d0fea"></a>L62–65 | 函数 | `keepDecks({ decks, defense })` | 存牌组或换守阵后，只更新大厅里的这两项。 | ← [`save`](#u-cce62c944c) [`deckPage.actions.guard`](#u-e35bfab4aa) |
+| <a id="u-f1ce0a5e82"></a>L68–74 | 函数 | `recall(name, fallback)` | 读本机记的一项，读不到用默认值。 | ← [`onShow(fn)`](#u-b24a043a46) [`draftOf`](#u-884546a407) [`keepDraft`](#u-3f4b832c89) [`openVersus`](#u-c2aba074c8) |
+| <a id="u-c05f98c69c"></a>L76–80 | 函数 | `remember(name, value)` | 在本机记一项，存不了就忽略。 | ← [`keepDraft`](#u-3f4b832c89) [`onClose`](#u-a83410c8cd) [`actions.deck`](#u-8982fa72bc) |
+
+### `public/_v024/minigames/pass/duel/js/deck.js` <a id="f-ce791b6bd6"></a>
+
+> 牌组页：三套牌切换、五个位置、费用条、筛选排序、自动组牌、守阵；凑满五张自动保存。
+
+- 类型 js · 253 行 · 9,921 字节 · blob `6423839241` · 解析：acorn (module) · 索引单元 67
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)
+- 引用：[`public/_v024/minigames/pass/duel/js/auto-deck.js`](#f-713ad0bbfb)、[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)、[`public/_v024/minigames/pass/tile-window.js`](#f-ec87152afd)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-c825e921f6"></a>L2 | `../../play/shell.js?v=20261229-85` | `api, esc, icon, openSheet, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-192e9cc395"></a>L3 | `../../tile-window.js?v=20261229-85` | `createTileWindow` | [`public/_v024/minigames/pass/tile-window.js`](#f-ec87152afd) |
+| <a id="u-94450d64b8"></a>L4 | `./auto-deck.js?v=20261229-85` | `autoDeck` | [`public/_v024/minigames/pass/duel/js/auto-deck.js`](#f-713ad0bbfb) |
+| <a id="u-940dd7c332"></a>L5 | `./data.js?v=20261229-85` | `JOBS, canBring, costOf, info, isLoan, keepDecks, recall, remember, store, usable` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-c88e8e2f38"></a>L6 | `./piece.js?v=20261229-85` | `jobIcon, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+
+**导出**：[`deckPage`](#u-e9376f55c6)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-b59431a9a3"></a>L8 | const | `SIZE` | 一套牌的张数。 |  |
+| <a id="u-f6c2fea4e0"></a>L10 | const | `HARD` | 按方向筛选时那条边至少要有的点数。 |  |
+| <a id="u-63dd0a17d3"></a>L11 | const | `SIDES` | 四个方向的字。 |  |
+| <a id="u-d2f4fccd31"></a>L12 | 函数 | `total({ edges })` | 一张牌四边点数之和。 | ← [`byRank`](#u-58e6f9b8f0) |
+| <a id="u-9082c49030"></a>L12 | 回调 | ↳ `edges.reduce(fn) callback(sum, edge)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-58e6f9b8f0"></a>L13 | 函数 | `byRank(a, b)` | 默认排序：星级、阶段、点数和都从高到低。 | → [`total`](#u-d2f4fccd31)<br>← [`listCards`](#u-be39798dd9) |
+| <a id="u-d44ebc0adc"></a>L15–20 | const | `FILTERS` 键：`star` `job` `side` `sort` | 星级、职业、方向三个筛选和一个排序的名字、选项和判断。 |  |
+| <a id="u-0ad5eda1d2"></a>L16 | 回调 | ↳ `[6, 5, 4, 3, 2, 1].map(fn) callback(star)` | （内联小回调） |  |
+| <a id="u-99e8eb3111"></a>L16 | 函数 | ↳ `FILTERS.star.fits(card, star)` | 星级对不对得上。 |  |
+| <a id="u-cf9715f547"></a>L17 | 函数 | ↳ `FILTERS.job.fits(card, job)` | 职业对不对得上。 |  |
+| <a id="u-645646828b"></a>L18 | 回调 | ↳ `SIDES.map(fn) callback(word, at)` | （内联小回调） |  |
+| <a id="u-a3ecdc54f2"></a>L18 | 函数 | ↳ `FILTERS.side.fits(card, at)` | 选的那个方向点数够不够大。 |  |
+| <a id="u-f1094fc1b1"></a>L19 | 回调 | ↳ `SIDES.map(fn) callback(word, at)` | （内联小回调） |  |
+| <a id="u-df5815d961"></a>L21 | const | `picked` 键：`star` `job` `side` `sort` | 现在选了哪些筛选和排序，空串表示不限。 |  |
+| <a id="u-b9eb49bdcf"></a>L23 | let | `slot` | 现在编辑第几套。 |  |
+| <a id="u-df925da58e"></a>L24 | let | `draft` | 正在编辑的牌键列表。 |  |
+| <a id="u-31ae8810d3"></a>L25 | let | `pool` | 筛选排序后的牌。 |  |
+| <a id="u-70b7431931"></a>L26 | let | `grid` | 虚拟滚动的网格，只放屏幕附近的几行。 |  |
+| <a id="u-45ef3c928f"></a>L27 | let | `page` | 页面挂载的主区域。 |  |
+| <a id="u-1c7b591c2e"></a>L28 | let | `saving` | 正在保存的任务，没有是 null。 |  |
+| <a id="u-0eec51c8af"></a>L30 | 函数 | `savedKeys(at)` | 某一套存在服务器上的牌键。 | ← [`draftOf`](#u-884546a407) [`changed`](#u-8214db75e7) |
+| <a id="u-9d710e1778"></a>L30 | 回调 | ↳ `(store.home.decks[at]?.cards \|\| []).map(fn) callback({ key })` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-884546a407"></a>L32 | 函数 | `draftOf(at)` | 打开某一套时的内容：先用本机没组完的，再用存好的，去掉带不了的。 | → [`recall`](#u-f1ce0a5e82) [`savedKeys`](#u-0eec51c8af) [`info`](#u-d3bddcfc4f) [`canBring`](#u-54bd4fc910)<br>← [`deckPage.mount`](#u-e8b41cf058) [`deckPage.actions.slot`](#u-3658e4e951) |
+| <a id="u-1d00722bd7"></a>L32 | 回调 | ↳ `(recall('drafts', {})[at] \|\| savedKeys(at)).filter(fn) call…(key)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3f4b832c89"></a>L34–39 | 函数 | `keepDraft()` | 没凑满时把草稿记在本机，凑满就删掉草稿。 | → [`recall`](#u-f1ce0a5e82) [`remember`](#u-c05f98c69c)<br>← [`changed`](#u-8214db75e7) |
+| <a id="u-be77872c65"></a>L42–46 | 函数 | `whyNot(card)` | 这张牌不能加的原因：同一位干员或费用不够；能加返回空串。 | → [`info`](#u-d3bddcfc4f) [`costOf`](#u-fb8b512c05)<br>← [`tileHtml`](#u-2b30a9b4c6) [`paintTiles`](#u-d5beb3b90c) [`toggle`](#u-9bda990fdb) |
+| <a id="u-1b6dc71c64"></a>L44 | 回调 | ↳ `draft.some(fn) callback(key)` | （内联小回调） |  |
+| <a id="u-be39798dd9"></a>L48–54 | 函数 | `listCards()` | 按筛选和排序列出能带的牌。 | → [`usable`](#u-8bfcb220fc) [`byRank`](#u-58e6f9b8f0)<br>← [`paintPool`](#u-a8404953a0) |
+| <a id="u-1cf56674c4"></a>L49–50 | 回调 | ↳ `usable().map(info).filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-e298c8a0cb"></a>L50 | 回调 | 　↳ `['star', 'job', 'side'].every(fn) callback(name)` | （内联小回调） |  |
+| <a id="u-5f2ff3615b"></a>L52 | 回调 | ↳ `cards.sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-b15665fcfc"></a>L53 | 回调 | ↳ `cards.sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-3566fbe882"></a>L56 | 注释 | `---------- 画 ----------` |  |  |
+| <a id="u-5c726c8765"></a>L58 | 函数 | `costTag(cost)` | 牌角上的费用。 | ← [`tileHtml`](#u-2b30a9b4c6) [`slotsHtml`](#u-57ed35c7ea) |
+| <a id="u-2b30a9b4c6"></a>L60–69 | 函数 | `tileHtml(at)` | 网格里一格的 HTML：牌面、费用、借用角标、选中勾或不能带的原因、名字。 | → [`whyNot`](#u-be77872c65) [`pieceHtml`](#u-82ada33956) [`costTag`](#u-5c726c8765) [`isLoan`](#u-d5249541d6) |
+| <a id="u-57ed35c7ea"></a>L71–75 | 函数 | `slotsHtml()` | 五个位置的 HTML，空位画加号。 | → [`pieceHtml`](#u-82ada33956) [`costTag`](#u-5c726c8765) [`info`](#u-d3bddcfc4f)<br>← [`paintDeck`](#u-c861fd2811) |
+| <a id="u-dc6be124ae"></a>L71–75 | 回调 | ↳ `Array.from({ length: SIZE }) callback(_, at)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d6f9e11c79"></a>L77–80 | 函数 | `statusText()` | 费用条右边的字：还差几张、保存中、已保存。 | ← [`paintDeck`](#u-c861fd2811) |
+| <a id="u-c861fd2811"></a>L82–96 | 函数 | `paintDeck()` | 重画五个位置、费用条、保存状态、牌组页签和守阵按钮。 | → [`costOf`](#u-fb8b512c05) [`slotsHtml`](#u-57ed35c7ea) [`statusText`](#u-d6f9e11c79)<br>← [`save`](#u-cce62c944c) [`changed`](#u-8214db75e7) [`deckPage.mount`](#u-e8b41cf058) [`deckPage.actions.slot`](#u-3658e4e951) [`deckPage.actions.guard`](#u-e35bfab4aa) |
+| <a id="u-d5beb3b90c"></a>L99–108 | 函数 | `paintTiles()` | 只更新已画出的格子的选中和不能带状态，不重画图片。 | → [`info`](#u-d3bddcfc4f) [`whyNot`](#u-be77872c65)<br>← [`changed`](#u-8214db75e7) [`deckPage.actions.slot`](#u-3658e4e951) |
+| <a id="u-ff1f28f98e"></a>L110–117 | 函数 | `paintFilters()` | 筛选按钮显示选中的值。 | ← [`actions.pick`](#u-30f95dbdb0) [`deckPage.mount`](#u-e8b41cf058) |
+| <a id="u-965269dc61"></a>L114 | 回调 | ↳ `options.find(fn) callback([id])` | （内联小回调） |  |
+| <a id="u-a8404953a0"></a>L119–124 | 函数 | `paintPool()` | 重新筛选排序，更新张数并重置网格。 | → [`listCards`](#u-be39798dd9)<br>← [`actions.pick`](#u-30f95dbdb0) [`deckPage.mount`](#u-e8b41cf058) |
+| <a id="u-815a31ce40"></a>L126 | 注释 | `---------- 存 ----------` |  |  |
+| <a id="u-cce62c944c"></a>L129–146 | 函数 | `async save()` | 把五张牌存到服务器，保存中又改了就存完再存一遍；失败弹提示。 | → [`paintDeck`](#u-c861fd2811) [`keepDecks`](#u-1b875d0fea)<br>← [`changed`](#u-8214db75e7) |
+| <a id="u-8214db75e7"></a>L148–153 | 函数 | `changed()` | 牌组改动后的统一处理：记草稿、重画，凑满且和存的不同就保存。 | → [`keepDraft`](#u-3f4b832c89) [`paintDeck`](#u-c861fd2811) [`paintTiles`](#u-d5beb3b90c) [`savedKeys`](#u-0eec51c8af) [`save`](#u-cce62c944c)<br>← [`toggle`](#u-9bda990fdb) [`deckPage.actions.auto`](#u-3f1dd50152) |
+| <a id="u-9bda990fdb"></a>L155–172 | 函数 | `toggle(key)` | 加入或拿下一张牌，不能加时弹出原因。 | → [`whyNot`](#u-be77872c65) [`info`](#u-d3bddcfc4f) [`changed`](#u-8214db75e7)<br>← [`deckPage.actions.toggle`](#u-484f4e2275) |
+| <a id="u-8b36f7472b"></a>L157 | 回调 | ↳ `draft.filter(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-56c63b6bf5"></a>L174–191 | 函数 | `openFilter(name)` | 打开某个筛选的选项弹层。 | → [`row`](#u-80c0c26caa)<br>← [`deckPage.actions.filter`](#u-6deeb7d38a) |
+| <a id="u-80c0c26caa"></a>L176–178 | 函数 | ↳ `row(value, label)` | 筛选弹层里的一个选项按钮。 | → [`jobIcon`](#u-69299c51a9)<br>← [`openFilter`](#u-56c63b6bf5) |
+| <a id="u-122a73b1b7"></a>L181 | 回调 | ↳ `options.map(fn) callback([value, label])` | （内联小回调） |  |
+| <a id="u-30f95dbdb0"></a>L183–188 | 函数 | ↳ `actions.pick(button, sheet)` | 选中一个筛选值，关掉弹层并重画。 | → [`paintFilters`](#u-ff1f28f98e) [`paintPool`](#u-a8404953a0) |
+| <a id="u-e9376f55c6"></a>L193–253 | const | `deckPage` 键：`html` `mount` `actions` | 牌组页对象，供 `app.js` 使用。 |  |
+| <a id="u-7088ac61bd"></a>L194–217 | 函数 | ↳ `deckPage.html()` | 拼出牌组页的骨架。 |  |
+| <a id="u-1e9c7e6092"></a>L195–196 | 回调 | 　↳ `store.home.decks.map(fn) callback(_, at)` | （内联小回调） |  |
+| <a id="u-a931c9b5f8"></a>L197–198 | 回调 | 　↳ `Object.entries(FILTERS).map(fn) callback([name, { name: label }])` | （内联小回调） |  |
+| <a id="u-e8b41cf058"></a>L219–226 | 函数 | ↳ `deckPage.mount(stage)` | 载入当前这套的草稿，建好网格并画出内容。 | → [`draftOf`](#u-884546a407) [`createTileWindow`](#u-4ac1b27487) [`paintDeck`](#u-c861fd2811) [`paintFilters`](#u-ff1f28f98e) [`paintPool`](#u-a8404953a0) |
+| <a id="u-3658e4e951"></a>L229–234 | 函数 | ↳ `deckPage.actions.slot(button)` | 换一套牌来编辑。 | → [`draftOf`](#u-884546a407) [`paintDeck`](#u-c861fd2811) [`paintTiles`](#u-d5beb3b90c) |
+| <a id="u-484f4e2275"></a>L235 | 函数 | ↳ `deckPage.actions.toggle(button)` | 点一张牌加入或拿下。 | → [`toggle`](#u-9bda990fdb) |
+| <a id="u-6deeb7d38a"></a>L236 | 函数 | ↳ `deckPage.actions.filter(button)` | 打开一个筛选。 | → [`openFilter`](#u-56c63b6bf5) |
+| <a id="u-3f1dd50152"></a>L237–241 | 函数 | ↳ `deckPage.actions.auto()` | 用自动组牌的结果替换当前这套。 | → [`autoDeck`](#u-f7f39e897c) [`usable`](#u-8bfcb220fc) [`changed`](#u-8214db75e7) |
+| <a id="u-e35bfab4aa"></a>L242–251 | 函数 | ↳ `async deckPage.actions.guard(button)` | 把当前这套设为守阵。 | → [`keepDecks`](#u-1b875d0fea) [`paintDeck`](#u-c861fd2811) |
+
+### `public/_v024/minigames/pass/duel/js/home.js` <a id="f-c0bf814b64"></a>
+
+> 对局首页：没下完的一局、今日对局的海报和四章守擂人。
+
+- 类型 js · 69 行 · 3,713 字节 · blob `20dd8933a5` · 解析：acorn (module) · 索引单元 24
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)
+- 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-c62f7679c1"></a>L2 | `../../play/shell.js?v=20261229-85` | `esc, icon` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-44fd83724d"></a>L3 | `./data.js?v=20261229-85` | `bust, nameOf, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-26c928151a"></a>L4 | `./piece.js?v=20261229-85` | `faceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+| <a id="u-b581618dea"></a>L5 | `./versus.js?v=20261229-85` | `keeperFoe, openVersus, resume` | [`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923) |
+
+**导出**：[`homePage`](#u-d8cbef6610)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-b74d1de627"></a>L7 | 函数 | `coin(amount)` | 带缘元图标的数字。 | ← [`keeperHtml`](#u-2edeb8bee6) [`homePage.actions.today`](#u-46df2c9b63) |
+| <a id="u-34a1811e4d"></a>L8 | 函数 | `ruleNames(rules)` | 规约的中文名连成一行，没有写「无」。 | ← [`todayHtml`](#u-d484ffae56) |
+| <a id="u-39098e3f93"></a>L8 | 回调 | ↳ `rules.map(fn) callback(code)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-149b78db0f"></a>L10–12 | 函数 | `resumeHtml({ key, name, turn })` | 「接着下」的横条，写明对手和下到第几手。 | → [`faceHtml`](#u-f434896684)<br>← [`homePage.html`](#u-92f3d3a945) |
+| <a id="u-d484ffae56"></a>L14–25 | 函数 | `todayHtml({ key, name, line, rules, done, reward })` | 今日对局的海报：对手、台词、规约和首胜奖励。 | → [`bust`](#u-5de2779542) [`ruleNames`](#u-34a1811e4d)<br>← [`homePage.html`](#u-92f3d3a945) |
+| <a id="u-2edeb8bee6"></a>L27–38 | 函数 | `keeperHtml(keeper, isNext)` | 一位守擂人的卡，分未解锁、已胜、下一位和可挑战。 | → [`coin`](#u-b74d1de627) [`nameOf`](#u-3ea2fbb776) [`bust`](#u-5de2779542)<br>← [`chaptersHtml`](#u-ac19b55642) |
+| <a id="u-ac19b55642"></a>L40–46 | 函数 | `chaptersHtml(chapters)` | 四章守擂人，标出第一位能打而本周没赢过的。 | → [`keeperHtml`](#u-2edeb8bee6)<br>← [`homePage.html`](#u-92f3d3a945) |
+| <a id="u-2cffa9467e"></a>L41 | 回调 | ↳ `chapters.flatMap(fn) callback({ keepers })` | （内联小回调） |  |
+| <a id="u-ad11a1c569"></a>L41 | 回调 | ↳ `chapters.flatMap(({ keepers }) => keepers).find(fn) callback({ open, beaten })` | （内联小回调） |  |
+| <a id="u-a71ec7e012"></a>L42–45 | 回调 | ↳ `chapters.map(fn) callback({ name, keepers })` | 一章的面板：章名、本周已胜几位和三张卡。 |  |
+| <a id="u-0a81b684e0"></a>L43 | 回调 | 　↳ `keepers.filter(fn) callback({ beaten })` | （内联小回调） |  |
+| <a id="u-ff8b85f385"></a>L44 | 回调 | 　↳ `keepers.map(fn) callback(keeper)` | （内联小回调） |  |
+| <a id="u-d8cbef6610"></a>L48–69 | const | `homePage` 键：`html` `actions` | 首页对象，供 `app.js` 使用。 |  |
+| <a id="u-92f3d3a945"></a>L49–52 | 函数 | ↳ `homePage.html()` | 拼出首页：没下完的一局、今日对局和四章守擂人。 | → [`resumeHtml`](#u-149b78db0f) [`todayHtml`](#u-d484ffae56) [`chaptersHtml`](#u-ac19b55642) |
+| <a id="u-a2cbcef0bf"></a>L55 | 函数 | ↳ `homePage.actions.resume(button)` | 接着下没下完的一局。 | → [`resume`](#u-db2f489a5d) |
+| <a id="u-46df2c9b63"></a>L57–62 | 函数 | ↳ `homePage.actions.today()` | 打开今日对局的开打弹层。 | → [`coin`](#u-b74d1de627) [`openVersus`](#u-c2aba074c8) |
+| <a id="u-3ea551eea6"></a>L64–67 | 函数 | ↳ `homePage.actions.keeper(button)` | 打开点中的守擂人的开打弹层。 | → [`openVersus`](#u-c2aba074c8) [`keeperFoe`](#u-932f98ac4b) |
+| <a id="u-8c778914c5"></a>L65 | 回调 | 　↳ `store.home.chapters.find(fn) callback({ keepers })` | （内联小回调） |  |
+| <a id="u-e0042e102b"></a>L65 | 回调 | 　　↳ `keepers.some(fn) callback({ id })` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-53ffcdf172"></a>L66 | 回调 | 　↳ `chapter.keepers.find(fn) callback({ id })` | （内联小回调） |  |
+
+### `public/_v024/minigames/pass/duel/js/lesson.js` <a id="f-98c0c5aa30"></a>
+
+> 第一次进来的引导：一盘摆好的残局，三步下完，不连服务器。
+
+- 类型 js · 95 行 · 3,523 字节 · blob `c057fc3f19` · 解析：acorn (module) · 索引单元 20
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)
+- 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/rules.js`](#f-19d99fa81a)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-acedf7d97b"></a>L2 | `../../play/shell.js?v=20261229-85` | `openSheet, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-dc51dc75f6"></a>L3 | `./data.js?v=20261229-85` | `info, remember` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-d845f9c9ae"></a>L4 | `./match.js?v=20261229-85` | `openMatch` | [`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f) |
+| <a id="u-65cb109c41"></a>L5 | `./rules.js?v=20261229-85` | `applyEvent, playOut, winnerOf` | [`public/_v024/minigames/pass/duel/js/rules.js`](#f-19d99fa81a) |
+
+**导出**：[`lessonDriver`](#u-3ae25784f8)、[`openLesson`](#u-17199d56d7)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-2b10283445"></a>L7 | const | `MINE` | 引导里自己的三张牌。 |  |
+| <a id="u-ea7d98f1df"></a>L8 | const | `FOES` | 引导里对手的三张牌。 |  |
+| <a id="u-c4ef426fca"></a>L9 | const | `BOARD` 键：`1` `2` `3` `4` | 引导开始时盘上的四枚棋子。 |  |
+| <a id="u-d868703640"></a>L12–16 | const | `STEPS` | 三步各放哪张、放哪格、提示什么，以及对手接着走的一步。 |  |
+| <a id="u-d334f6bbeb"></a>L18 | 函数 | `card(key, slot)` | 按键拼出一张明着的手牌。 | → [`info`](#u-d3bddcfc4f) |
+| <a id="u-d06b6c3e81"></a>L20–40 | 函数 | `firstView()` | 引导的开局局面，格式和接口里的 `match` 一样。 | → [`info`](#u-d3bddcfc4f)<br>← [`lessonDriver`](#u-3ae25784f8) |
+| <a id="u-bc9e328009"></a>L30–33 | 回调 | ↳ `Array.from({ length: 9 }) callback(_, cell)` | 按 `BOARD` 摆出一格的棋子，没有是 null。 |  |
+| <a id="u-3ae25784f8"></a>L43–68 | 函数 | `lessonDriver()` | 和 `serverDriver` 用法一样的本地对手，多一个 `hint` 告诉界面该走哪一步。 | → [`firstView`](#u-d06b6c3e81)<br>← [`openLesson`](#u-17199d56d7) |
+| <a id="u-fde113d678"></a>L45 | 函数 | ↳ `stepAt({ turn })` | 按手数取现在是第几步。 | ← [`move`](#u-ceb77f2aea) |
+| <a id="u-e31f618e98"></a>L46–52 | 函数 | ↳ `act(side, slot, cell)` | 让一方走一步，返回事件并记进局面。 | → [`playOut`](#u-5b0aa255f3) [`applyEvent`](#u-6441f822cc)<br>← [`move`](#u-ceb77f2aea) |
+| <a id="u-b4d9826348"></a>L48 | 回调 | 　↳ `hand.find(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-ceb77f2aea"></a>L57–66 | 函数 | ↳ `async move({ hand, cell })` | 走自己这一步和写好的对手一步，最后一步给出结果。 | → [`stepAt`](#u-fde113d678) [`act`](#u-e31f618e98) [`winnerOf`](#u-68722e7c72) |
+| <a id="u-17199d56d7"></a>L71–95 | 函数 | `openLesson(onDone)` | 开始引导，收起后记下看过并告诉调用方学完没有。 | → [`lessonDriver`](#u-3ae25784f8) [`openMatch`](#u-3d2f39cd31)<br>← [`lesson`](#u-cd7ab84f86) |
+| <a id="u-a83410c8cd"></a>L77–80 | 函数 | ↳ `onClose()` | 引导收起：记下看过，再回调。 | → [`remember`](#u-c05f98c69c) |
+| <a id="u-62eeb4a22d"></a>L81–93 | 函数 | ↳ `done(view, close)` | 下完三步后的「学会了」弹层。 |  |
+| <a id="u-ac73b9f4db"></a>L88–91 | 函数 | 　↳ `onClose()` | 引导收起：记下看过，再回调。 |  |
+
+### `public/_v024/minigames/pass/duel/js/manual.js` <a id="f-bcf8614c43"></a>
+
+> 规则弹层：每条规约配一块小棋盘，循环演示。
+
+- 类型 js · 151 行 · 5,928 字节 · blob `8c18fcf389` · 解析：acorn (module) · 索引单元 27
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)
+- 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-1bf27e610c"></a>L2 | `../../play/shell.js?v=20261229-85` | `esc, isStill, openSheet` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-3b2c484e3d"></a>L3 | `./data.js?v=20261229-85` | `store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-946a262dc3"></a>L4 | `./piece.js?v=20261229-85` | `backHtml, dressPiece, jobIcon, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+
+**导出**：[`openManual`](#u-3e73a281a5)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-7cf11967cc"></a>L6 | const | `AMIYA` | 演示用的阿米娅牌键。 |  |
+| <a id="u-af77fd22e1"></a>L7 | const | `CHEN` | 演示用的陈牌键。 |  |
+| <a id="u-69ef645c31"></a>L8 | const | `TEXAS` | 演示用的德克萨斯牌键。 |  |
+| <a id="u-1aec1c10d6"></a>L9 | const | `ANGEL` | 演示用的能天使牌键。 |  |
+| <a id="u-7488e0fdf7"></a>L10 | const | `W` | 演示用的 W 牌键。 |  |
+| <a id="u-89cffda956"></a>L16–41 | const | `DEMOS` 键：`base` `same` `plus` `reverse` `ace` `echo` `terrain` `hidden` | 每条规约的演示：摆好的棋子、放下哪枚、一批批翻哪几格、点数怎么变。 |  |
+| <a id="u-bf3537d1c0"></a>L43–51 | 函数 | `demoHtml(code)` | 一块小棋盘的 HTML。 | → [`jobIcon`](#u-69299c51a9) [`pieceHtml`](#u-82ada33956)<br>← [`rowHtml`](#u-ec350f83ca) |
+| <a id="u-667457aadb"></a>L45–49 | 回调 | ↳ `Array.from({ length: rows * 3 }) callback(_, at)` | 小棋盘的一格：地形标记和摆好的棋子。 |  |
+| <a id="u-5a9f64fa1b"></a>L54–60 | 函数 | `tint(node, edges, base)` | 按给定的基准点数上绿、红色。 | ← [`playDemo`](#u-3896707c62) [`openManual`](#u-3e73a281a5) |
+| <a id="u-9fab260aca"></a>L62–72 | 函数 | `turn(node, change)` | 把一枚棋子翻过去，半途执行改动；减少动态效果时直接改。 | → [`isStill`](#u-80e9b8f3e6)<br>← [`playDemo`](#u-3896707c62) |
+| <a id="u-790aa0252f"></a>L68–71 | 回调 | ↳ `node.animate([{ transform: 'perspective(300px) none' }, { t…()` | 翻到侧面时改内容，再翻回正面。 |  |
+| <a id="u-55e4007beb"></a>L71 | 回调 | ↳ `node.animate([{ transform: 'perspective(300px) none' }, { t…()` | （内联小回调） |  |
+| <a id="u-3896707c62"></a>L75–107 | 函数 | `async playDemo(box, wait)` | 把一块棋盘演一遍：放下、变点数、一批批翻面，暗手则翻开盖着的牌。 | → [`backHtml`](#u-3ab3bc6f5d) [`wait`](#u-4a1e96164e) [`turn`](#u-9fab260aca) [`pieceHtml`](#u-82ada33956) [`tint`](#u-5a9f64fa1b) [`isStill`](#u-80e9b8f3e6) …+1<br>← [`loop`](#u-180a7f6673) |
+| <a id="u-594de70376"></a>L82–85 | 回调 | ↳ `turn(spot.lastElementChild) callback()` | 暗手演示里把牌背换成翻开的牌。 |  |
+| <a id="u-5807f05f0b"></a>L104 | 回调 | ↳ `turn(node) callback()` | （内联小回调） |  |
+| <a id="u-ec350f83ca"></a>L109 | 函数 | `rowHtml(code, name, text)` | 一条规则：小棋盘、名字和说明。 | → [`demoHtml`](#u-bf3537d1c0)<br>← [`openManual`](#u-3e73a281a5) |
+| <a id="u-3e73a281a5"></a>L112–151 | 函数 | `openManual(onLesson)` | 打开规则弹层并让每块棋盘循环演示，关掉后停下。 | → [`rowHtml`](#u-ec350f83ca) [`tint`](#u-5a9f64fa1b) [`loop`](#u-180a7f6673)<br>← [`document.querySelector('[data-manual]').addEventListener('click')`](#u-439e5d1544) |
+| <a id="u-2a9646cc43"></a>L120 | 回调 | ↳ `Object.entries(rules).map(fn) callback([code, { name, text }])` | （内联小回调） |  |
+| <a id="u-7fd8928092"></a>L123–126 | 函数 | ↳ `actions.lesson(button, self)` | 「练一局」：关掉规则并开引导。 |  |
+| <a id="u-a760c9ca10"></a>L128–130 | 函数 | ↳ `onClose()` | 弹层关掉时记下，演示不再往下走。 |  |
+| <a id="u-4a1e96164e"></a>L133–137 | 函数 | ↳ `wait(ms)` | 等一段时间，弹层关了就一直不返回，让演示停住。 | ← [`playDemo`](#u-3896707c62) [`loop`](#u-180a7f6673) |
+| <a id="u-0e614f2e89"></a>L133–137 | 回调 | 　↳ `Promise(fn) callback(resolve)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2bdb91483e"></a>L134–136 | 回调 | 　　↳ `setTimeout(fn) callback()` | 时间到且弹层还开着才继续。 |  |
+| <a id="u-180a7f6673"></a>L140–148 | 函数 | ↳ `async loop()` | 一块棋盘的循环：演完停一会儿再复原重来，减少动态效果时只演一遍。 | → [`playDemo`](#u-3896707c62) [`isStill`](#u-80e9b8f3e6) [`wait`](#u-4a1e96164e)<br>← [`openManual`](#u-3e73a281a5) |
+
+### `public/_v024/minigames/pass/duel/js/match.js` <a id="f-28c1d46c8f"></a>
+
+> 一局对弈的流程：选牌预览、本地先演、发请求、演对手、校准、重试、认输和收尾。
+
+- 类型 js · 334 行 · 12,057 字节 · blob `ed2dd92d6b` · 解析：acorn (module) · 索引单元 64
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)、[`public/_v024/minigames/pass/duel/js/lesson.js`](#f-98c0c5aa30)、[`public/_v024/minigames/pass/duel/js/pointer.js`](#f-56e8f587ec)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)
+- 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/lesson.js`](#f-98c0c5aa30)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/duel/js/pointer.js`](#f-56e8f587ec)、[`public/_v024/minigames/pass/duel/js/rules.js`](#f-19d99fa81a)、[`public/_v024/minigames/pass/duel/js/table-motion.js`](#f-9bea383265)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-bcbace6152"></a>L3 | `../../play/shell.js?v=20261229-85` | `api, ask, esc, onShow, openSheet, pushBack, setBalance, sound, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-d0901f7ae8"></a>L4 | `./data.js?v=20261229-85` | `JOBS, info, nameOf, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-102618143f"></a>L5 | `./piece.js?v=20261229-85` | `jobIcon, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+| <a id="u-2a2226c5ad"></a>L6 | `./pointer.js?v=20261229-85` | `bindPointer` | [`public/_v024/minigames/pass/duel/js/pointer.js`](#f-56e8f587ec) |
+| <a id="u-0d4e8a5251"></a>L7 | `./rules.js?v=20261229-85` | `applyEvent, playOut` | [`public/_v024/minigames/pass/duel/js/rules.js`](#f-19d99fa81a) |
+| <a id="u-651a65f474"></a>L8 | `./table-motion.js?v=20261229-85` | `boostPieces, deal, dropPiece, flipWave, shout, sleep` | [`public/_v024/minigames/pass/duel/js/table-motion.js`](#f-9bea383265) |
+| <a id="u-34b3012869"></a>L9 | `./table-view.js?v=20261229-85` | `paintPrompt, syncTable, tableHtml, warmArt` | [`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f) |
+
+**导出**：[`inMatch`](#u-7084ece0d3)、[`serverDriver`](#u-fba9f608b6)、[`showRules`](#u-68d62527da)、[`closeMatch`](#u-573297ce77)、[`openMatch`](#u-3d2f39cd31)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-5f87169d4b"></a>L12 | const | `THINK_MS` | 对手落子前至少等的毫秒数。 |  |
+| <a id="u-eafc2a5d77"></a>L13 | let | `game` | 正在进行的对局，没有是 null。 |  |
+| <a id="u-7084ece0d3"></a>L15 | 函数 | `inMatch()` | 现在是不是在对局里。 | ← [`refresh`](#u-b347b3c1dd) [`onShow(fn)`](#u-b24a043a46) |
+| <a id="u-fba9f608b6"></a>L17–21 | const | `serverDriver` 键：`move` `current` `forfeit` | 正式对局用的接口：走棋、取当前局面、认输，都可以安全重发。 |  |
+| <a id="u-76de60c606"></a>L18 | 函数 | ↳ `serverDriver.move(body)` | 发出自己这一步。 |  |
+| <a id="u-90d337ca55"></a>L19 | 函数 | ↳ `async serverDriver.current()` | 取服务器上现在的局面。 | ← [`onShow(fn)`](#u-d6504c7013) |
+| <a id="u-afef10d93c"></a>L20 | 函数 | ↳ `serverDriver.forfeit(id)` | 向服务器认输并取回结果。 |  |
+| <a id="u-9d0d1307a8"></a>L23 | 函数 | `el(selector)` | 在对局画面里找一个元素。 | ← [`clearAim`](#u-daaa97286e) [`aim`](#u-a21133fc5a) |
+| <a id="u-2d8265cbe8"></a>L25 | 注释 | `---------- 选牌和预览 ----------` |  |  |
+| <a id="u-daaa97286e"></a>L27–33 | 函数 | `clearAim()` | 去掉预览的淡牌和将翻的标记。 | → [`el`](#u-9d0d1307a8)<br>← [`aim`](#u-a21133fc5a) [`pick`](#u-129cdf5fd9) [`unpick`](#u-8a846b045d) [`resync`](#u-fc1087dbd8) [`place`](#u-d746a50247) |
+| <a id="u-a21133fc5a"></a>L36–49 | 函数 | `aim(cell)` | 预览把选中的牌放到某格：摆一张淡的，并标出会翻的棋子。 | → [`clearAim`](#u-daaa97286e) [`playOut`](#u-5b0aa255f3) [`keyOf`](#u-14eaca910e) [`el`](#u-9d0d1307a8) [`pieceHtml`](#u-82ada33956) |
+| <a id="u-629012c6e1"></a>L47 | 回调 | ↳ `rest.filter(fn) callback({ type })` | （内联小回调） |  |
+| <a id="u-6a3f725fd5"></a>L47 | 回调 | ↳ `rest.filter(({ type }) => type === 'flip').flatMap(fn) call…({ cells })` | （内联小回调） |  |
+| <a id="u-14eaca910e"></a>L51 | 函数 | `keyOf(slot)` | 手牌位置对应的牌键。 | ← [`aim`](#u-a21133fc5a) [`paintTurn`](#u-5b1d63d5e4) [`place`](#u-d746a50247) |
+| <a id="u-a5362f0d4a"></a>L51 | 回调 | ↳ `game.view.hand.find(fn) callback(card)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-af315fa67e"></a>L52 | 函数 | `hint()` | 引导里现在该走的一步，正式对局没有。 | ← [`paintTurn`](#u-5b1d63d5e4) [`pick`](#u-129cdf5fd9) [`isFree`](#u-b99e981451) |
+| <a id="u-5b1d63d5e4"></a>L54–69 | 函数 | `paintTurn()` | 轮到自己时画出选中、可放的格子、引导提示和提示条。 | → [`hint`](#u-af315fa67e) [`paintPrompt`](#u-a02a0bbb4b) [`nameOf`](#u-3ea2fbb776) [`keyOf`](#u-14eaca910e)<br>← [`pick`](#u-129cdf5fd9) [`unpick`](#u-8a846b045d) [`resync`](#u-fc1087dbd8) [`place`](#u-d746a50247) [`openMatch`](#u-3d2f39cd31) |
+| <a id="u-129cdf5fd9"></a>L71–78 | 函数 | `pick(slot)` | 选中一张手牌，引导里只能选指定那张。 | → [`hint`](#u-af315fa67e) [`clearAim`](#u-daaa97286e) [`paintTurn`](#u-5b1d63d5e4) |
+| <a id="u-8a846b045d"></a>L80–84 | 函数 | `unpick()` | 取消选中的手牌并收起预览。 | → [`clearAim`](#u-daaa97286e) [`paintTurn`](#u-5b1d63d5e4) |
+| <a id="u-b99e981451"></a>L86–89 | 函数 | `isFree(cell)` | 这一格能不能放。 | → [`hint`](#u-af315fa67e) |
+| <a id="u-ac92564c8c"></a>L91 | 注释 | `---------- 演出 ----------` |  |  |
+| <a id="u-461cca5b25"></a>L94–105 | 函数 | `async perform(events, origin)` | 把一串事件挨个记进局面并演出来，中途退出返回 false。 | → [`applyEvent`](#u-6441f822cc) [`dropPiece`](#u-6e24383deb) [`boostPieces`](#u-524582bb6d) [`flipWave`](#u-504d29d89a)<br>← [`place`](#u-d746a50247) [`openMatch`](#u-3d2f39cd31) |
+| <a id="u-4070641ba6"></a>L108–125 | 函数 | `async reach(send)` | 发请求，断网、限流或服务器出错时显示重试按钮并等玩家点，其他错误抛出。 | → [`paintPrompt`](#u-a02a0bbb4b)<br>← [`resync`](#u-fc1087dbd8) [`place`](#u-d746a50247) [`forfeit`](#u-355cc9f79a) |
+| <a id="u-3e73d0eec5"></a>L118–120 | 回调 | ↳ `Promise(fn) callback(resolve)` | 把继续的函数交给重试按钮。 |  |
+| <a id="u-fc1087dbd8"></a>L128–144 | 函数 | `async resync(message)` | 整个重取局面并重画，对局已经不在就退出。 | → [`reach`](#u-4070641ba6) [`closeMatch`](#u-573297ce77) [`clearAim`](#u-daaa97286e) [`syncTable`](#u-e0e9147601) [`finish`](#u-ffb2515ede) [`paintTurn`](#u-5b1d63d5e4)<br>← [`place`](#u-d746a50247) [`forfeit`](#u-355cc9f79a) [`onShow(fn)`](#u-d6504c7013) |
+| <a id="u-4269c8ddd3"></a>L131 | 回调 | ↳ `reach(fn) callback()` | （内联小回调） |  |
+| <a id="u-574e267325"></a>L131 | 回调 | ↳ `reach(() => mine.driver.current()).catch(fn) callback()` | （内联小回调） |  |
+| <a id="u-d746a50247"></a>L146–193 | 函数 | `async place(cell, origin)` | 落子：本地先演并同时发请求，再演对手那一步，最后按服务器的局面校准或结算。 | → [`keyOf`](#u-14eaca910e) [`clearAim`](#u-daaa97286e) [`paintPrompt`](#u-a02a0bbb4b) [`playOut`](#u-5b0aa255f3) [`perform`](#u-461cca5b25) [`reach`](#u-4070641ba6) …+5 |
+| <a id="u-c82abb9191"></a>L161 | 回调 | ↳ `sent.catch(fn) callback()` | （内联小回调） |  |
+| <a id="u-e034362dd9"></a>L168–172 | 回调 | ↳ `reach(fn) callback()` | 第一次用已经发出的请求，重试时用同样内容重发。 |  |
+| <a id="u-5a960ea458"></a>L177 | 回调 | ↳ `answer.events.findIndex(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-0217b65f84"></a>L195 | 注释 | `---------- 开始和结束 ----------` |  |  |
+| <a id="u-ffb2515ede"></a>L197–203 | 函数 | `finish(result)` | 更新缘元，写出输赢，把结果交给调用方。 | → [`setBalance`](#u-ed0fb42357) [`paintPrompt`](#u-a02a0bbb4b)<br>← [`resync`](#u-fc1087dbd8) [`place`](#u-d746a50247) [`forfeit`](#u-355cc9f79a) [`openMatch`](#u-3d2f39cd31) |
+| <a id="u-68d62527da"></a>L206–216 | 函数 | `showRules(rules, terrain)` | 打开本局规约的说明，有地形时列出用到的职业。 | → [`jobIcon`](#u-69299c51a9)<br>← [`ACTIONS.rules`](#u-9251015517) |
+| <a id="u-5ca49987bc"></a>L207–210 | 回调 | ↳ `rules.map(fn) callback(code)` | 一条规约的名字和说明。 |  |
+| <a id="u-d7d32f926f"></a>L211 | 回调 | ↳ `[...new Set(terrain.filter(Boolean))].map(fn) callback(job)` | （内联小回调） |  |
+| <a id="u-355cc9f79a"></a>L218–233 | 函数 | `async forfeit()` | 确认后认输并结算。 | → [`reach`](#u-4070641ba6) [`finish`](#u-ffb2515ede) [`resync`](#u-fc1087dbd8) |
+| <a id="u-65735673c0"></a>L225 | 回调 | ↳ `reach(fn) callback()` | （内联小回调） |  |
+| <a id="u-2eaf1efcca"></a>L235–244 | const | `ACTIONS` 键：`leave` `skip` `rules` `forfeit` `retry` | 对局画面里按钮的处理，按 `data-do` 取。 |  |
+| <a id="u-67b1c00c86"></a>L236 | 函数 | ↳ `ACTIONS.leave()` | 退出对局画面，局面留在服务器。 | → [`closeMatch`](#u-573297ce77) |
+| <a id="u-3f8cf5752c"></a>L237 | 函数 | ↳ `ACTIONS.skip()` | 跳过引导，直接收起练习局。 | → [`closeMatch`](#u-573297ce77) |
+| <a id="u-9251015517"></a>L238 | 函数 | ↳ `ACTIONS.rules()` | 看本局规约。 | → [`showRules`](#u-68d62527da) |
+| <a id="u-c2de895c0b"></a>L240–243 | 函数 | ↳ `ACTIONS.retry()` | 点重试，继续卡住的请求。 |  |
+| <a id="u-573297ce77"></a>L246–256 | 函数 | `closeMatch()` | 收起对局：解除操作和返回键，删掉画面并回调。 | ← [`resync`](#u-fc1087dbd8) [`ACTIONS.leave`](#u-67b1c00c86) [`ACTIONS.skip`](#u-3f8cf5752c) [`openMatch`](#u-3d2f39cd31) |
+| <a id="u-3d2f39cd31"></a>L262–324 | 函数 | `async openMatch(opening, { driver = serverDriver, practice = false, done, onClose, resumed = false })` | 进入对局：建画面、接操作、发牌、演先手，之后轮到玩家；对手先手时先退回它那一步再演。 | → [`closeMatch`](#u-573297ce77) [`tableHtml`](#u-c44f29c563) [`warmArt`](#u-4792efc09c) [`bindPointer`](#u-17110f05ee) [`syncTable`](#u-e0e9147601) [`finish`](#u-ffb2515ede) …+6<br>← [`openLesson`](#u-17199d56d7) [`enter`](#u-4cb1994e87) |
+| <a id="u-653d806900"></a>L266 | 回调 | ↳ `events.find(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-c70fa669f9"></a>L272 | 回调 | ↳ `view.foe_hand.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-c5be7db835"></a>L274 | 回调 | ↳ `view.foe_hand.sort(fn) callback(one, other)` | （内联小回调） |  |
+| <a id="u-955f46eb36"></a>L283 | 回调 | ↳ `pushBack(fn) callback()` | （内联小回调） |  |
+| <a id="u-0ddc360495"></a>L288 | 函数 | ↳ `ready()` | 现在能不能操作。 |  |
+| <a id="u-fb6b5d354a"></a>L289 | 函数 | ↳ `picked()` | 选中的手牌位置。 |  |
+| <a id="u-92d96673ca"></a>L296 | 函数 | ↳ `slots()` | 手里还剩哪些位置。 |  |
+| <a id="u-37e85bc05b"></a>L296 | 回调 | 　↳ `mine.view.hand.map(fn) callback({ slot })` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e9e28dbff2"></a>L298–301 | 回调 | ↳ `root.addEventListener('click') callback(event)` | 把对局画面里的按钮点击交给 `ACTIONS`。 |  |
+| <a id="u-d6504c7013"></a>L327–333 | 语句 | `onShow(fn)` | 切回来时和服务器核对，局面变了就重画。 | → [`serverDriver.current`](#u-90d337ca55) [`resync`](#u-fc1087dbd8) |
+| <a id="u-657e54b09e"></a>L327–333 | 回调 | ↳ `async onShow(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1a7981038a"></a>L330 | 回调 | 　↳ `serverDriver.current().catch(fn) callback()` | （内联小回调） |  |
+
+### `public/_v024/minigames/pass/duel/js/piece.js` <a id="f-aeaf407ffa"></a>
+
+> 一张牌的 HTML 和就地更新，手牌、棋子、牌组、头像和地形小棋盘共用。
+
+- 类型 js · 65 行 · 3,495 字节 · blob `09eb39acd3` · 解析：acorn (module) · 索引单元 15
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea)、[`public/_v024/minigames/pass/duel/js/deck.js`](#f-ce791b6bd6)、[`public/_v024/minigames/pass/duel/js/home.js`](#f-c0bf814b64)、[`public/_v024/minigames/pass/duel/js/manual.js`](#f-bcf8614c43)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/pointer.js`](#f-56e8f587ec)、[`public/_v024/minigames/pass/duel/js/result.js`](#f-9e889e49ae)、[`public/_v024/minigames/pass/duel/js/table-motion.js`](#f-9bea383265)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)
+- 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-d691e900df"></a>L2 | `./data.js?v=20261229-85` | `JOBS, bust, info` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+
+**导出**：[`jobIcon`](#u-69299c51a9)、[`digit`](#u-0db6ace3c7)、[`edgesHtml`](#u-cb333ce0b2)、[`pieceHtml`](#u-82ada33956)、[`backHtml`](#u-3ab3bc6f5d)、[`dressPiece`](#u-c938ed3a89)、[`faceHtml`](#u-f434896684)、[`terrainHtml`](#u-0952d1f9ec)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-f92e6d0732"></a>L4–13 | const | `JOB_PATHS` 键：`pioneer` `warrior` `tank` `sniper` `caster` `medic` `support` `special` | 八个职业图标的路径。 |  |
+| <a id="u-69299c51a9"></a>L15–17 | 函数 | `jobIcon(job)` | 职业图标的 SVG。 | ← [`row`](#u-80c0c26caa) [`demoHtml`](#u-bf3537d1c0) [`showRules`](#u-68d62527da) [`pieceHtml`](#u-82ada33956) [`terrainHtml`](#u-0952d1f9ec) [`cellHtml`](#u-9aa791cf77) |
+| <a id="u-0db6ace3c7"></a>L19 | 函数 | `digit(edge)` | 点数的显示，10 写成 A。 | ← [`edgesHtml`](#u-cb333ce0b2) [`say`](#u-8af85f0d87) [`dressPiece`](#u-c938ed3a89) |
+| <a id="u-3908f18b71"></a>L21 | const | `EDGES` | 四个方向的字，读屏用。 |  |
+| <a id="u-cb333ce0b2"></a>L23–28 | 函数 | `edgesHtml(edges, base = edges)` | 四边点数的 HTML，比牌面高变绿、低变红。 | → [`digit`](#u-0db6ace3c7)<br>← [`pieceHtml`](#u-82ada33956) |
+| <a id="u-3ceb85cfe0"></a>L24–27 | 回调 | ↳ `edges.map(fn) callback(edge, at)` | 一条边的点数和颜色。 |  |
+| <a id="u-8af85f0d87"></a>L30 | 函数 | `say({ name, stars }, edges)` | 读屏软件念的内容：名字、星级和四边点数。 | → [`digit`](#u-0db6ace3c7)<br>← [`pieceHtml`](#u-82ada33956) |
+| <a id="u-e5d8c3ea87"></a>L30 | 回调 | ↳ `EDGES.map(fn) callback(word, at)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-82ada33956"></a>L33–41 | 函数 | `pieceHtml(key, { side = '', edges, more = '', attrs = '', tag = 'span' } = {})` | 一张牌的 HTML，可带归属、现在的点数、附加内容和标签名。 | → [`info`](#u-d3bddcfc4f) [`say`](#u-8af85f0d87) [`bust`](#u-5de2779542) [`edgesHtml`](#u-cb333ce0b2) [`jobIcon`](#u-69299c51a9)<br>← [`guardHtml`](#u-0406361bfe) [`rivalHtml`](#u-316bb33a4f) [`tileHtml`](#u-2b30a9b4c6) [`slotsHtml`](#u-57ed35c7ea) [`demoHtml`](#u-bf3537d1c0) [`playDemo`](#u-3896707c62) …+7 |
+| <a id="u-3ab3bc6f5d"></a>L44–46 | 函数 | `backHtml(side = '', attrs = '')` | 盖着的牌的 HTML。 | ← [`rivalHtml`](#u-316bb33a4f) [`playDemo`](#u-3896707c62) [`handHtml`](#u-90dad4047a) |
+| <a id="u-c938ed3a89"></a>L49–59 | 函数 | `dressPiece(node, { side, edges })` | 就地改棋子的归属和点数，不重画图片。 | → [`info`](#u-d3bddcfc4f) [`digit`](#u-0db6ace3c7)<br>← [`playDemo`](#u-3896707c62) [`flipOne`](#u-ed1ba4b1c6) [`boostPieces`](#u-524582bb6d) [`syncTable`](#u-e0e9147601) |
+| <a id="u-f434896684"></a>L62 | 函数 | `faceHtml(key)` | 方形小头像的 HTML。 | → [`bust`](#u-5de2779542)<br>← [`resumeHtml`](#u-149b78db0f) [`rowsHtml`](#u-438a14e1ff) |
+| <a id="u-0952d1f9ec"></a>L65 | 函数 | `terrainHtml(terrain)` | 标出地形的九格小图。 | → [`jobIcon`](#u-69299c51a9)<br>← [`ruleRows`](#u-21b3f460b2) |
+| <a id="u-eb592765a7"></a>L65 | 回调 | ↳ `terrain.map(fn) callback(job)` | （与所在语句同范围，说明见其上级） |  |
+
+### `public/_v024/minigames/pass/duel/js/pointer.js` <a id="f-56e8f587ec"></a>
+
+> 对局的操作：点选、拖动、悬停预览和键盘，只判断意图，由 `match.js` 决定能不能做。
+
+- 类型 js · 154 行 · 6,244 字节 · blob `eccae46083` · 解析：acorn (module) · 索引单元 19
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)
+- 引用：[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-cc7ff4f0a1"></a>L2 | `./piece.js?v=20261229-85` | `pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+
+**导出**：[`bindPointer`](#u-17110f05ee)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-c191d80bf9"></a>L5 | const | `DRAG_FROM` | 移动超过多少像素算拖动。 |  |
+| <a id="u-86efdd8964"></a>L7 | const | `LIFT` | 手指拖动时牌抬高多少像素。 |  |
+| <a id="u-1d82971b93"></a>L9 | 函数 | `slotOf(node)` | 元素属于自己的哪个手牌位。 | ← [`onDown`](#u-e908c6ed37) [`onClick`](#u-96588ca28f) |
+| <a id="u-0885361e9c"></a>L10 | 函数 | `cellOf(node)` | 元素属于棋盘哪一格。 | ← [`target`](#u-f3db664599) [`onDown`](#u-e908c6ed37) [`onClick`](#u-96588ca28f) |
+| <a id="u-17110f05ee"></a>L16–154 | 函数 | `bindPointer(table)` | 给对局画面接上全部操作，返回取消函数。 | → [`letGo`](#u-16dabbbc8f)<br>← [`openMatch`](#u-3d2f39cd31) |
+| <a id="u-8f2af7be0f"></a>L21–30 | 函数 | ↳ `lift(event)` | 开始拖动：生成跟手的牌。 | → [`pieceHtml`](#u-82ada33956) [`follow`](#u-cc1e192327)<br>← [`onMove`](#u-24b31caed7) |
+| <a id="u-cc1e192327"></a>L32–37 | 函数 | ↳ `follow({ clientX, clientY, pointerType })` | 让跟手的牌跟着指针走，触屏时抬高。 | ← [`lift`](#u-8f2af7be0f) [`onMove`](#u-24b31caed7) |
+| <a id="u-f3db664599"></a>L40–43 | 函数 | ↳ `target(x, y)` | 指着的空格，没有返回 null。 | → [`cellOf`](#u-0885361e9c)<br>← [`onMove`](#u-24b31caed7) [`onUp`](#u-f721577159) |
+| <a id="u-16dabbbc8f"></a>L45–50 | 函数 | ↳ `letGo()` | 结束按住，去掉跟手的牌。 | ← [`bindPointer`](#u-17110f05ee) [`onUp`](#u-f721577159) [`onCancel`](#u-f77de2c265) |
+| <a id="u-e908c6ed37"></a>L52–69 | 函数 | ↳ `onDown(event)` | 按下：按手牌就选中，按空格就预览。 | → [`slotOf`](#u-1d82971b93) [`cellOf`](#u-0885361e9c) |
+| <a id="u-24b31caed7"></a>L71–83 | 函数 | ↳ `onMove(event)` | 移动：没按住时鼠标悬停预览，按住时拖动或换预览的格子。 | → [`target`](#u-f3db664599) [`lift`](#u-8f2af7be0f) [`follow`](#u-cc1e192327) |
+| <a id="u-f721577159"></a>L85–96 | 函数 | ↳ `onUp(event)` | 松手：停在空格就落子，点两次同一张就取消选中，否则收起预览。 | → [`target`](#u-f3db664599) [`letGo`](#u-16dabbbc8f) |
+| <a id="u-f77de2c265"></a>L98–102 | 函数 | ↳ `onCancel()` | 触摸被打断时收起。 | → [`letGo`](#u-16dabbbc8f) |
+| <a id="u-96588ca28f"></a>L105–111 | 函数 | ↳ `onClick(event)` | 读屏和键盘触发的点击，没有指针事件时走这里。 | → [`slotOf`](#u-1d82971b93) [`cellOf`](#u-0885361e9c) |
+| <a id="u-790ae5cb77"></a>L116–131 | 函数 | ↳ `onKey(event)` | 键盘：1 到 5 选牌，方向键移动，回车落子；焦点在按钮上时回车留给按钮。 | → [`step`](#u-78a8784e6c) |
+| <a id="u-78a8784e6c"></a>L134–144 | 函数 | ↳ `step(from, by)` | 光标往一个方向走到下一个空格。 | ← [`onKey`](#u-790ae5cb77) |
+| <a id="u-3dfeb71f19"></a>L141 | 回调 | 　↳ `free.filter(fn) callback(at)` | （内联小回调） |  |
+| <a id="u-6a5c3d5d11"></a>L150–153 | 回调 | ↳ `(returned fn)()` | 取消函数：收起拖动并去掉全局监听。 |  |
+
+### `public/_v024/minigames/pass/duel/js/rank.js` <a id="f-4c0cbca9ca"></a>
+
+> 榜单页：本周前 50 名，自己那一行贴在底部。
+
+- 类型 js · 61 行 · 2,446 字节 · blob `625c806012` · 解析：acorn (module) · 索引单元 12
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)
+- 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-5b8391d876"></a>L2 | `../../play/shell.js?v=20261229-85` | `api, esc, icon` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+
+**导出**：[`rankPage`](#u-c269971a13)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-3a7439982e"></a>L4 | let | `board` | 最近一次取到的榜单。 |  |
+| <a id="u-f8cc52adb6"></a>L5 | let | `stage` | 页面挂载的主区域。 |  |
+| <a id="u-d0054f30c0"></a>L8–11 | 函数 | `faceOf({ name, avatar })` | 榜上的头像，没传图用名字第一个字。 | ← [`rowHtml`](#u-abd68b741a) |
+| <a id="u-abd68b741a"></a>L13–17 | 函数 | `rowHtml(row)` | 榜单的一行。 | → [`faceOf`](#u-d0054f30c0) |
+| <a id="u-da4134c675"></a>L19–23 | 函数 | `mineHtml({ rank, points, wins, games })` | 底部自己的一行，没打过时写明。 | ← [`paint`](#u-aa884ad4f4) |
+| <a id="u-aa884ad4f4"></a>L25–32 | 函数 | `paint()` | 画榜单和自己的一行，没人时给去擂台的按钮。 | → [`mineHtml`](#u-da4134c675)<br>← [`load`](#u-51cc79727a) [`rankPage.mount`](#u-ff1b3ba8d5) |
+| <a id="u-51cc79727a"></a>L34–44 | 函数 | `async load()` | 取榜单，第一次就失败时留重试按钮。 | → [`paint`](#u-aa884ad4f4)<br>← [`rankPage.mount`](#u-ff1b3ba8d5) |
+| <a id="u-c269971a13"></a>L46–61 | const | `rankPage` 键：`html` `mount` `actions` | 榜单页对象，供 `app.js` 使用。 |  |
+| <a id="u-64ea557361"></a>L47–49 | 函数 | ↳ `rankPage.html()` | 榜单页的骨架。 |  |
+| <a id="u-ff1b3ba8d5"></a>L51–55 | 函数 | ↳ `rankPage.mount(node)` | 先画上次的榜单，再重新取。 | → [`paint`](#u-aa884ad4f4) [`load`](#u-51cc79727a) |
+| <a id="u-c9d3c63f6d"></a>L59 | 函数 | ↳ `rankPage.actions.fight(button, go)` | 榜上没人时点按钮去擂台页。 |  |
+
+### `public/_v024/minigames/pass/duel/js/result.js` <a id="f-9e889e49ae"></a>
+
+> 结算画面：胜负大字、比分、怎么赢的、台词、到账和去向按钮。
+
+- 类型 js · 79 行 · 3,764 字节 · blob `b5243fb7bd` · 解析：acorn (module) · 索引单元 14
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)
+- 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-031259a103"></a>L2 | `../../play/shell.js?v=20261229-85` | `esc, isStill, pushBack, rollNumber, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-76fae43c12"></a>L3 | `./data.js?v=20261229-85` | `bust, nameOf, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-d283fa7ec1"></a>L4 | `./piece.js?v=20261229-85` | `faceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+
+**导出**：[`showResult`](#u-3c6349d9ce)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-524d3f609b"></a>L7 | 函数 | `reasonOf(reason, won)` | 不靠张数分胜负时的说明：谁最后翻子，或认输。 | ← [`showResult`](#u-3c6349d9ce) |
+| <a id="u-4904e4f682"></a>L8 | 函数 | `signed(value)` | 带正负号的数字，负号用全角减号。 | ← [`rowsHtml`](#u-438a14e1ff) |
+| <a id="u-438a14e1ff"></a>L10–21 | 函数 | `rowsHtml({ outcome, coins, points, unlocked })` | 到账的几行：缘元、积分、新对手；赢了但没有奖励时写已领过。 | → [`signed`](#u-4904e4f682) [`faceHtml`](#u-f434896684) [`nameOf`](#u-3ea2fbb776)<br>← [`showResult`](#u-3c6349d9ce) |
+| <a id="u-778c85e8fb"></a>L17 | 回调 | ↳ `store.home.chapters.flatMap(fn) callback({ keepers })` | （内联小回调） |  |
+| <a id="u-c237239f7d"></a>L17 | 回调 | ↳ `store.home.chapters.flatMap(({ keepers }) => keepers).find(…({ id })` | （内联小回调） |  |
+| <a id="u-3c6349d9ce"></a>L27–79 | 函数 | `showResult(view, { buttons, leave })` | 盖上结算画面，播声音、滚动数字，按钮和返回键都先收起结算。 | → [`bust`](#u-5de2779542) [`reasonOf`](#u-524d3f609b) [`rowsHtml`](#u-438a14e1ff) [`close`](#u-e51567c01c) [`rollNumber`](#u-b851db43ad) [`isStill`](#u-80e9b8f3e6)<br>← [`done`](#u-6f5e46c57c) |
+| <a id="u-24d786dde7"></a>L43–44 | 回调 | ↳ `buttons.map(fn) callback({ label, tone }, at)` | （内联小回调） |  |
+| <a id="u-e51567c01c"></a>L49–52 | 函数 | ↳ `close()` | 收起结算画面。 | ← [`showResult`](#u-3c6349d9ce) |
+| <a id="u-4791e76c4e"></a>L53–56 | 回调 | ↳ `pushBack(fn) callback()` | 按返回键时收起结算并离开对局。 |  |
+| <a id="u-80f64ed70f"></a>L57–62 | 回调 | ↳ `root.querySelector('.du-result-go').addEventListener('click…(event)` | 点按钮时收起结算并执行它的去向。 |  |
+| <a id="u-29e9585858"></a>L66–78 | 回调 | ↳ `setTimeout(fn) callback()` | 大字落定后滚动缘元和积分。 |  |
+
+### `public/_v024/minigames/pass/duel/js/rules.js` <a id="f-19d99fa81a"></a>
+
+> 棋盘规则的前端版：预览和先演自己那一步用，结果和 `app/duel/rules.js` 一致。
+
+- 类型 js · 97 行 · 4,588 字节 · blob `b2c8ce8f9f` · 解析：acorn (module) · 索引单元 28
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/lesson.js`](#f-98c0c5aa30)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`test/duel-ui.test.mjs`](10-deploy-meta.md#f-38cb8475f2)
+- 引用：[`app/duel/rules.js`](02-backend.md#f-85c4c7e626)、[`test/duel-ui.test.mjs`](10-deploy-meta.md#f-38cb8475f2)
+
+**导出**：[`NEIGHBORS`](#u-c580646737)、[`playOut`](#u-5b0aa255f3)、[`applyEvent`](#u-6441f822cc)、[`winnerOf`](#u-68722e7c72)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-766acd7bf8"></a>L1 | 注释 | `棋盘规则的前端版：落子前预览会翻哪几格，落子后不等服务器先演出来。和 app/duel/rules…` |  |  |
+| <a id="u-ee94432449"></a>L2 | 注释 | `局面 view 就是接口里的 match：board 里的 edges 已经带加成，算之前用 in…` |  |  |
+| <a id="u-b7bf939ce2"></a>L4 | const | `EDGE_MAX` | 一条边的点数上限。 |  |
+| <a id="u-c580646737"></a>L6–11 | const | `NEIGHBORS` | 每格的相邻格和朝向。 |  |
+| <a id="u-eb7ca1320b"></a>L6–11 | 回调 | ↳ `Array.from({ length: 9 }) callback(_, cell)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a6c0c362bf"></a>L13 | 函数 | `facing(dir)` | 相对的那条边的朝向。 | ← [`contactsOf`](#u-a6a73ab527) |
+| <a id="u-9387b363b6"></a>L14 | 函数 | `clamp(value)` | 把点数限制在 1 到上限。 | ← [`edgesAt`](#u-79efad9360) |
+| <a id="u-bf62302b82"></a>L17–26 | 函数 | `boostsOf(cells, rules, terrain)` | 每格的加成：地形对上加一、对不上减一，共鸣按同阵营枚数加。 | ← [`playOut`](#u-5b0aa255f3) |
+| <a id="u-f295730ee4"></a>L20–25 | 回调 | ↳ `cells.map(fn) callback(piece, cell)` | 算一格棋子的地形和共鸣加成。 |  |
+| <a id="u-0a71dc5c62"></a>L28–32 | 函数 | `beats(rules, a, b)` | 点数 a 能不能翻掉 b，考虑逆位和破王。 | ← [`wins`](#u-aade6be8c7) |
+| <a id="u-5b0aa255f3"></a>L38–75 | 函数 | `playOut(view, side, key, cell, info)` | 推演一方把牌放到某格会发生的事件，格式和接口一样，不改局面。 | → [`boostsOf`](#u-bf62302b82) [`edgesAt`](#u-79efad9360) [`contactsOf`](#u-a6a73ab527) [`flip`](#u-783ac199c0)<br>← [`act`](#u-e31f618e98) [`aim`](#u-a21133fc5a) [`place`](#u-d746a50247) [`test('前端推演和服务端逐步一致：翻面、连锁、加成、比分、同分归谁')`](10-deploy-meta.md#u-d1db0c62cb) |
+| <a id="u-7386392fc1"></a>L40 | 回调 | ↳ `view.board.map(fn) callback(piece)` | （内联小回调） |  |
+| <a id="u-79efad9360"></a>L44 | 函数 | ↳ `edgesAt(at)` | 某格棋子加成后的四边点数。 | → [`clamp`](#u-9387b363b6)<br>← [`playOut`](#u-5b0aa255f3) [`contactsOf`](#u-a6a73ab527) |
+| <a id="u-125cb442ae"></a>L44 | 回调 | 　↳ `cells[at].edges.map(fn) callback(edge)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-999d5291d7"></a>L47 | 回调 | ↳ `boosts.flatMap(fn) callback(boost, at)` | （内联小回调） |  |
+| <a id="u-a6a73ab527"></a>L50–52 | 函数 | ↳ `contactsOf(from)` | 某格和相邻棋子的接触：对方在哪、双方点数。 | → [`edgesAt`](#u-79efad9360) [`facing`](#u-a6c0c362bf)<br>← [`playOut`](#u-5b0aa255f3) |
+| <a id="u-f65e85ba3f"></a>L50–52 | 回调 | 　↳ `NEIGHBORS[from].flatMap(fn) callback([dir, at])` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-783ac199c0"></a>L53–58 | 函数 | ↳ `flip(reason, from, contacts)` | 翻掉接触里不属于自己的棋子，记一条事件并返回翻了哪几格。 | ← [`playOut`](#u-5b0aa255f3) |
+| <a id="u-6eb0dfc447"></a>L54 | 回调 | 　↳ `contacts.map(fn) callback({ at })` | （内联小回调） |  |
+| <a id="u-963c296be6"></a>L54 | 回调 | 　↳ `contacts.map(({ at }) => at).filter(fn) callback(at)` | （内联小回调） |  |
+| <a id="u-aade6be8c7"></a>L59 | 函数 | ↳ `wins({ a, b })` | 这处接触按普通规则能不能翻。 | → [`beats`](#u-0a71dc5c62) |
+| <a id="u-866bb1cb02"></a>L64 | 回调 | ↳ `contacts.filter(fn) callback({ a, b })` | （内联小回调） |  |
+| <a id="u-7197c921e9"></a>L68 | 回调 | ↳ `contacts.filter(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-c8732d0d50"></a>L68 | 回调 | 　↳ `contacts.some(fn) callback(other)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d9d15de006"></a>L73 | 回调 | ↳ `queue.flatMap(fn) callback(from)` | （内联小回调） |  |
+| <a id="u-6441f822cc"></a>L78–94 | 函数 | `applyEvent(view, event)` | 把一件事记进局面：棋盘、手牌、比分和同分归谁。 | ← [`act`](#u-e31f618e98) [`perform`](#u-461cca5b25) [`test('前端推演和服务端逐步一致：翻面、连锁、加成、比分、同分归谁')`](10-deploy-meta.md#u-d1db0c62cb) |
+| <a id="u-c03cad274e"></a>L83 | 回调 | ↳ `view[hand].filter(fn) callback({ slot })` | （内联小回调） |  |
+| <a id="u-68722e7c72"></a>L97 | 函数 | `winnerOf({ score, tie })` | 下满后谁赢，张数一样看最后翻子的一方，练习局用。 | ← [`move`](#u-ceb77f2aea) [`test('前端推演和服务端逐步一致：翻面、连锁、加成、比分、同分归谁')`](10-deploy-meta.md#u-d1db0c62cb) |
+
+### `public/_v024/minigames/pass/duel/js/table-motion.js` <a id="f-9bea383265"></a>
+
+> 对局里的动画：发牌、落子、翻面、大字、比分拉锯和点数跳动，只动 transform、scale 和 opacity。
+
+- 类型 js · 141 行 · 6,545 字节 · blob `078a8abbb2` · 解析：acorn (module) · 索引单元 23
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)
+- 引用：[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-be45ca0dec"></a>L2 | `../../play/shell.js?v=20261229-85` | `isStill, sound` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-cd85beecef"></a>L3 | `./piece.js?v=20261229-85` | `dressPiece, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+| <a id="u-a3ba671ddd"></a>L4 | `./table-view.js?v=20261229-85` | `paintScore` | [`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f) |
+
+**导出**：[`sleep`](#u-94d94a3fe3)、[`deal`](#u-9680f01776)、[`shout`](#u-f83808462e)、[`dropPiece`](#u-6e24383deb)、[`flipWave`](#u-504d29d89a)、[`paintTug`](#u-45db0b791b)、[`boostPieces`](#u-524582bb6d)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-94d94a3fe3"></a>L6 | 函数 | `sleep(ms)` | 等一段时间。 | ← [`place`](#u-d746a50247) [`openMatch`](#u-3d2f39cd31) [`shout`](#u-f83808462e) [`flipWave`](#u-504d29d89a) [`boostPieces`](#u-524582bb6d) |
+| <a id="u-e3baf966e2"></a>L6 | 回调 | ↳ `Promise(fn) callback(resolve)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-adc63f26c6"></a>L7 | const | `OUT` | 默认的缓动曲线。 |  |
+| <a id="u-aadb1ea214"></a>L10–13 | 函数 | `move(node, frames, options)` | 播一段动画并等它结束；减少动态效果或元素已不在时立即返回。 | → [`isStill`](#u-80e9b8f3e6)<br>← [`deal`](#u-9680f01776) [`shout`](#u-f83808462e) [`dropPiece`](#u-6e24383deb) [`flipOne`](#u-ed1ba4b1c6) [`paintTug`](#u-45db0b791b) [`boostPieces`](#u-524582bb6d) |
+| <a id="u-28a5ed1cc9"></a>L12 | 回调 | ↳ `node.animate(frames, { easing: OUT, ...options }).finished.…()` | （内联小回调） |  |
+| <a id="u-e5fd17c50e"></a>L16–23 | 函数 | `between(from, node)` | 从一个位置和大小移到元素现在的位置要用的位移和缩放。 | ← [`dropPiece`](#u-6e24383deb) |
+| <a id="u-9680f01776"></a>L26–34 | 函数 | `deal(root)` | 开局发牌，双方的牌从各自一边依次滑入。 | → [`slots`](#u-8c772bc545) [`move`](#u-aadb1ea214)<br>← [`openMatch`](#u-3d2f39cd31) |
+| <a id="u-8c772bc545"></a>L27 | 函数 | ↳ `slots(side)` | 某一方的手牌元素。 | ← [`deal`](#u-9680f01776) |
+| <a id="u-0b6b6860d3"></a>L29–31 | 回调 | ↳ `slots(side).forEach(fn) callback(node, at)` | 让一张手牌错开时间滑入。 |  |
+| <a id="u-f83808462e"></a>L37–51 | 函数 | `async shout(root, text, side, hold = 420)` | 在棋盘中间喊出大字，停留后淡出。 | → [`move`](#u-aadb1ea214) [`sleep`](#u-94d94a3fe3)<br>← [`openMatch`](#u-3d2f39cd31) [`flipWave`](#u-504d29d89a) |
+| <a id="u-19c29752d2"></a>L48–50 | 回调 | ↳ `move(node.firstElementChild, [{ opacity: 1 }, { opacity: 0,…()` | 淡出后，若没有换成别的字就隐藏。 |  |
+| <a id="u-6e24383deb"></a>L54–80 | 函数 | `async dropPiece(root, { side, slot, cell, key, edges }, origin)` | 落子：牌从手里或松手处飞到格子上压下，带光圈和棋盘一沉。 | → [`pieceHtml`](#u-82ada33956) [`between`](#u-e5fd17c50e) [`move`](#u-aadb1ea214)<br>← [`perform`](#u-461cca5b25) |
+| <a id="u-2133bfddea"></a>L78 | 回调 | ↳ `move(ring, [{ transform: 'scale(.9)', opacity: 0.9 }, { tra…()` | （内联小回调） |  |
+| <a id="u-b58627558b"></a>L83–87 | 函数 | `axisOf(from, to)` | 按翻动方向选转轴和正反。 | ← [`flipOne`](#u-ed1ba4b1c6) |
+| <a id="u-ed1ba4b1c6"></a>L89–104 | 函数 | `async flipOne(root, cell, from, piece)` | 一枚棋子的 3D 翻面，转到侧面时换归属和点数。 | → [`axisOf`](#u-b58627558b) [`move`](#u-aadb1ea214) [`dressPiece`](#u-c938ed3a89)<br>← [`flipWave`](#u-504d29d89a) |
+| <a id="u-4355a52c35"></a>L106 | const | `WORDS` 键：`same` `plus` `chain` | 同数、加算、连锁的大字。 |  |
+| <a id="u-504d29d89a"></a>L109–117 | 函数 | `async flipWave(root, event, view)` | 演一批翻面：先喊大字、更新比分，再错开着翻。 | → [`shout`](#u-f83808462e) [`paintTug`](#u-45db0b791b) [`sleep`](#u-94d94a3fe3) [`isStill`](#u-80e9b8f3e6) [`flipOne`](#u-ed1ba4b1c6)<br>← [`perform`](#u-461cca5b25) |
+| <a id="u-687d9312a1"></a>L112–116 | 回调 | ↳ `async event.cells.map(fn) callback(cell, at)` | 等到自己的次序后翻一枚并播声音。 |  |
+| <a id="u-45db0b791b"></a>L120–131 | 函数 | `paintTug(root, view)` | 更新比分条，数字弹一下，同分归谁易主时标记也弹一下。 | → [`paintScore`](#u-69b544e8f4) [`move`](#u-aadb1ea214)<br>← [`flipWave`](#u-504d29d89a) |
+| <a id="u-524582bb6d"></a>L134–141 | 函数 | `async boostPieces(root, event, view)` | 共鸣改了点数的棋子换上新数字并跳一下。 | → [`dressPiece`](#u-c938ed3a89) [`move`](#u-aadb1ea214) [`sleep`](#u-94d94a3fe3) [`isStill`](#u-80e9b8f3e6)<br>← [`perform`](#u-461cca5b25) |
+
+### `public/_v024/minigames/pass/duel/js/table-view.js` <a id="f-2f0310f98f"></a>
+
+> 对局画面的静态部分：骨架、手牌、棋盘、比分、提示条和按局面校准。
+
+- 类型 js · 103 行 · 5,735 字节 · blob `81c071be3d` · 解析：acorn (module) · 索引单元 22
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/table-motion.js`](#f-9bea383265)
+- 引用：[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/duel/js/table-motion.js`](#f-9bea383265)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-e6ffb203f2"></a>L2 | `../../play/shell.js?v=20261229-85` | `esc, icon` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-f8f17e0d01"></a>L3 | `./data.js?v=20261229-85` | `JOBS, bust, info, store` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-6525e08310"></a>L4 | `./piece.js?v=20261229-85` | `backHtml, dressPiece, jobIcon, pieceHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+
+**导出**：[`foeFace`](#u-84d5608c18)、[`ruleTags`](#u-2fe82b6f91)、[`tableHtml`](#u-c44f29c563)、[`paintScore`](#u-69b544e8f4)、[`paintPrompt`](#u-a02a0bbb4b)、[`syncTable`](#u-e0e9147601)、[`warmArt`](#u-4792efc09c)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-54484dd380"></a>L6 | const | `CELL_NAMES` | 九格的方位名，读屏用。 |  |
+| <a id="u-90dad4047a"></a>L8–18 | 函数 | `handHtml(view, side)` | 一方五个手牌位的 HTML，盖着的画牌背，自己的暗手加角标。 | → [`backHtml`](#u-3ab3bc6f5d) [`pieceHtml`](#u-82ada33956)<br>← [`tableHtml`](#u-c44f29c563) [`syncTable`](#u-e0e9147601) |
+| <a id="u-5576330de0"></a>L10–17 | 回调 | ↳ `Array.from({ length: 5 }) callback(_, slot)` | 一个手牌位：空位、牌背或牌面。 |  |
+| <a id="u-a53050a45c"></a>L11 | 回调 | 　↳ `cards.find(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-9aa791cf77"></a>L20–26 | 函数 | `cellHtml(view, cell)` | 棋盘一格的 HTML：地形标记和棋子。 | → [`jobIcon`](#u-69299c51a9) [`pieceHtml`](#u-82ada33956)<br>← [`tableHtml`](#u-c44f29c563) |
+| <a id="u-84d5608c18"></a>L29–34 | 函数 | `foeFace({ avatar, key })` | 对手头像，真人传过图用图，否则用门面牌的半身像。 | → [`bust`](#u-5de2779542)<br>← [`rivalHtml`](#u-316bb33a4f) [`tableHtml`](#u-c44f29c563) |
+| <a id="u-2fe82b6f91"></a>L36 | 函数 | `ruleTags(rules)` | 规约名的标签。 | ← [`tableHtml`](#u-c44f29c563) |
+| <a id="u-2e3c7fb2c3"></a>L36 | 回调 | ↳ `rules.map(fn) callback(code)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c44f29c563"></a>L39–60 | 函数 | `tableHtml(view, { practice = false } = {})` | 整个对局画面的 HTML，练习局把认输换成跳过。 | → [`foeFace`](#u-84d5608c18) [`ruleTags`](#u-2fe82b6f91) [`handHtml`](#u-90dad4047a) [`cellHtml`](#u-9aa791cf77)<br>← [`openMatch`](#u-3d2f39cd31) |
+| <a id="u-c1be117750"></a>L57 | 回调 | ↳ `view.board.map(fn) callback(_, cell)` | （内联小回调） |  |
+| <a id="u-69b544e8f4"></a>L63–70 | 函数 | `paintScore(root, { score, tie })` | 更新拉锯条、双方数字和同分归谁。 | ← [`paintTug`](#u-45db0b791b) [`syncTable`](#u-e0e9147601) |
+| <a id="u-a02a0bbb4b"></a>L73–78 | 函数 | `paintPrompt(root, text, tone = '', action = '')` | 更新提示条的字、颜色和可带的按钮，并在画面上记下轮到谁。 | ← [`paintTurn`](#u-5b1d63d5e4) [`reach`](#u-4070641ba6) [`place`](#u-d746a50247) [`finish`](#u-ffb2515ede) [`openMatch`](#u-3d2f39cd31) |
+| <a id="u-e0e9147601"></a>L81–97 | 函数 | `syncTable(root, view)` | 按局面补缺、删多、改错棋子和手牌，已经对上就不动。 | → [`pieceHtml`](#u-82ada33956) [`dressPiece`](#u-c938ed3a89) [`handHtml`](#u-90dad4047a) [`paintScore`](#u-69b544e8f4)<br>← [`resync`](#u-fc1087dbd8) [`place`](#u-d746a50247) [`openMatch`](#u-3d2f39cd31) |
+| <a id="u-0eb259f04f"></a>L93 | 回调 | ↳ `[...hand.querySelectorAll('.du-slot')].filter(fn) callback(slot)` | （内联小回调） |  |
+| <a id="u-6c174416d1"></a>L93 | 回调 | ↳ `[...hand.querySelectorAll('.du-slot')].filter((slot) => slo…(slot)` | （内联小回调） |  |
+| <a id="u-680266d8b7"></a>L94 | 回调 | ↳ `cards.map(fn) callback({ slot })` | （内联小回调） |  |
+| <a id="u-4792efc09c"></a>L100–103 | 函数 | `warmArt(view)` | 预取这一局要用的半身像。 | → [`info`](#u-d3bddcfc4f) [`bust`](#u-5de2779542)<br>← [`openMatch`](#u-3d2f39cd31) |
+| <a id="u-61a22d9810"></a>L101 | 回调 | ↳ `[...view.hand, ...view.foe_hand, ...view.board].filter(fn) …(one)` | （内联小回调） |  |
+| <a id="u-a04ac7aaa5"></a>L101 | 回调 | ↳ `[...view.hand, ...view.foe_hand, ...view.board].filter((one…({ key })` | （内联小回调） |  |
+
+### `public/_v024/minigames/pass/duel/js/versus.js` <a id="f-1a8c1da923"></a>
+
+> 开打前的弹层，以及开局、接着下和下完以后的去处。
+
+- 类型 js · 153 行 · 6,892 字节 · blob `f5034823db` · 解析：acorn (module) · 索引单元 42
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)、[`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea)、[`public/_v024/minigames/pass/duel/js/home.js`](#f-c0bf814b64)
+- 引用：[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)、[`public/_v024/minigames/pass/duel/js/auto-deck.js`](#f-713ad0bbfb)、[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa)、[`public/_v024/minigames/pass/duel/js/result.js`](#f-9e889e49ae)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-9516e18634"></a>L2 | `../../play/shell.js?v=20261229-85` | `api, ask, closeSheets, esc, openSheet, run, setBalance, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
+| <a id="u-952ca7115e"></a>L3 | `./auto-deck.js?v=20261229-85` | `autoDeck` | [`public/_v024/minigames/pass/duel/js/auto-deck.js`](#f-713ad0bbfb) |
+| <a id="u-938e293b07"></a>L4 | `./data.js?v=20261229-85` | `bust, canBring, info, loadHome, nameOf, recall, remember, store, usable` | [`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57) |
+| <a id="u-3616076c6c"></a>L5 | `./match.js?v=20261229-85` | `openMatch, serverDriver` | [`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f) |
+| <a id="u-91e5535b7b"></a>L6 | `./piece.js?v=20261229-85` | `pieceHtml, terrainHtml` | [`public/_v024/minigames/pass/duel/js/piece.js`](#f-aeaf407ffa) |
+| <a id="u-df74996905"></a>L7 | `./result.js?v=20261229-85` | `showResult` | [`public/_v024/minigames/pass/duel/js/result.js`](#f-9e889e49ae) |
+
+**导出**：[`nav`](#u-1bbf030e27)、[`deckChoices`](#u-72f3a8bd18)、[`openVersus`](#u-c2aba074c8)、[`begin`](#u-a3903af70b)、[`keeperFoe`](#u-932f98ac4b)、[`resume`](#u-db2f489a5d)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-1bbf030e27"></a>L10 | const | `nav` 键：`go` `refresh` | 换页和刷新的入口，由 `app.js` 填上真正的函数。 |  |
+| <a id="u-b2470551b7"></a>L10 | 函数 | ↳ `nav.go()` | 换页的占位，由 `app.js` 替换。 | ← [`actions.edit`](#u-abbbbffe26) [`home`](#u-92a87f575e) [`nextFoe`](#u-00abbb6c1a) |
+| <a id="u-37155491c5"></a>L10 | 函数 | ↳ `nav.refresh()` | 刷新大厅的占位，由 `app.js` 替换。 | ← [`begin`](#u-a3903af70b) [`onClose`](#u-d9387ebe00) |
+| <a id="u-72f3a8bd18"></a>L13–17 | 函数 | `deckChoices()` | 能选的牌组：存好的几套，一套都没有时给自动组的推荐牌组。 | → [`autoDeck`](#u-f7f39e897c) [`usable`](#u-8bfcb220fc)<br>← [`openVersus`](#u-c2aba074c8) [`resume`](#u-db2f489a5d) |
+| <a id="u-8f31dd8bce"></a>L14 | 回调 | ↳ `store.home.decks.flatMap(fn) callback(deck, slot)` | （内联小回调） |  |
+| <a id="u-1193fbb200"></a>L14 | 回调 | 　↳ `deck.cards.map(fn) callback({ key })` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-21b3f460b2"></a>L19–22 | 函数 | `ruleRows(rules, terrain)` | 本局规约的名字和说明，有地形时附小棋盘。 | → [`terrainHtml`](#u-0952d1f9ec)<br>← [`openVersus`](#u-c2aba074c8) |
+| <a id="u-360423a569"></a>L19–22 | 回调 | ↳ `rules.map(fn) callback(code)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d45c9f524c"></a>L24–30 | 函数 | `deckHtml(choices, picked)` | 牌组页签、换牌链接和选中那套的五张小牌。 | → [`canBring`](#u-54bd4fc910) [`pieceHtml`](#u-82ada33956)<br>← [`paint`](#u-42c14b7d56) |
+| <a id="u-0a717e4e28"></a>L25–26 | 回调 | ↳ `choices.map(fn) callback({ label }, at)` | （内联小回调） |  |
+| <a id="u-1cb6135fd5"></a>L27–28 | 回调 | ↳ `choices[picked].keys.map(fn) callback(key)` | （内联小回调） |  |
+| <a id="u-c2aba074c8"></a>L35–64 | 函数 | `openVersus(foe)` | 打开开打弹层：对手海报、规约、牌组、奖励和开始按钮。 | → [`deckChoices`](#u-72f3a8bd18) [`recall`](#u-f1ce0a5e82) [`bust`](#u-5de2779542) [`ruleRows`](#u-21b3f460b2) [`paint`](#u-42c14b7d56)<br>← [`lesson`](#u-cd7ab84f86) [`arenaPage.actions.fight`](#u-820ccf68e4) [`homePage.actions.today`](#u-46df2c9b63) [`homePage.actions.keeper`](#u-3ea551eea6) [`nextFoe`](#u-00abbb6c1a) |
+| <a id="u-5298f41b58"></a>L37 | 回调 | ↳ `choices.findIndex(fn) callback({ slot })` | （内联小回调） |  |
+| <a id="u-42c14b7d56"></a>L38–41 | 函数 | ↳ `paint(sheet)` | 重画牌组部分，有带不了的牌时禁用开始。 | → [`deckHtml`](#u-d45c9f524c)<br>← [`openVersus`](#u-c2aba074c8) [`actions.deck`](#u-8982fa72bc) |
+| <a id="u-8982fa72bc"></a>L51–55 | 函数 | ↳ `actions.deck(button, self)` | 换一套牌并记在本机。 | → [`remember`](#u-c05f98c69c) [`paint`](#u-42c14b7d56) |
+| <a id="u-abbbbffe26"></a>L56–59 | 函数 | ↳ `actions.edit(button, self)` | 关掉弹层去牌组页。 | → [`nav.go`](#u-b2470551b7) |
+| <a id="u-4e8db2c804"></a>L60 | 函数 | ↳ `actions.go(button, self)` | 用选中的牌组开局。 | → [`begin`](#u-a3903af70b) |
+| <a id="u-a3903af70b"></a>L67–95 | 函数 | `async begin(foe, cards, button, sheet)` | 开局：成功就进棋盘，顺带提示到账的上赛季奖励；有没下完的一局时问要不要接着下。 | → [`run`](#u-2bce4433bc) [`loadHome`](#u-2c94ca1cc0) [`nav.refresh`](#u-37155491c5) [`nameOf`](#u-3ea2fbb776) [`resume`](#u-db2f489a5d) [`setBalance`](#u-ed0fb42357) …+1<br>← [`actions.go`](#u-4e8db2c804) [`again`](#u-261b4e7025) |
+| <a id="u-d82bc827fe"></a>L68–80 | 回调 | ↳ `async run(button) callback()` | 发开局请求；冲突时重取大厅，有残局就返回残局，没有就抛出原错误。 |  |
+| <a id="u-67e8626423"></a>L98–113 | 函数 | `afterwards(view, foe, cards, close)` | 结算按钮的安排，按擂台、解锁新对手和接着下的局分别给。 | → [`home`](#u-92a87f575e)<br>← [`done`](#u-6f5e46c57c) |
+| <a id="u-261b4e7025"></a>L99–102 | 函数 | ↳ `again()` | 同一个对手、同一套牌再来一局。 | → [`begin`](#u-a3903af70b) |
+| <a id="u-92a87f575e"></a>L103–106 | 函数 | ↳ `home(page)` | 收起对局并去某一页。 | → [`nav.go`](#u-b2470551b7)<br>← [`afterwards`](#u-67e8626423) |
+| <a id="u-b1b826682d"></a>L103–106 | 回调 | 　↳ `(anonymous fn)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d7c485f46f"></a>L109 | 函数 | ↳ `next.run()` | 找下一位对手。 | → [`nextFoe`](#u-00abbb6c1a) |
+| <a id="u-932f98ac4b"></a>L116–120 | 函数 | `keeperFoe(keeper, chapter)` | 把守擂人的资料整理成开打弹层要的样子。 | ← [`lesson`](#u-cd7ab84f86) [`homePage.actions.keeper`](#u-3ea551eea6) [`nextFoe`](#u-00abbb6c1a) [`resume`](#u-db2f489a5d) |
+| <a id="u-00abbb6c1a"></a>L123–134 | 函数 | `async nextFoe(close)` | 打开下一位能打且本周没赢过的守擂人，都赢过就留在首页。 | → [`nav.go`](#u-b2470551b7) [`loadHome`](#u-2c94ca1cc0) [`openVersus`](#u-c2aba074c8) [`keeperFoe`](#u-932f98ac4b)<br>← [`next.run`](#u-d7c485f46f) |
+| <a id="u-e695af8d07"></a>L126 | 回调 | ↳ `loadHome().catch(fn) callback()` | （内联小回调） |  |
+| <a id="u-a1b8b54c43"></a>L128 | 回调 | ↳ `chapter.keepers.find(fn) callback({ open, beaten })` | （内联小回调） |  |
+| <a id="u-4cb1994e87"></a>L136–143 | 函数 | `enter(opening, foe, cards, resumed = false)` | 用正式接口打开对局，下完显示结算，收起后刷新大厅。 | → [`openMatch`](#u-3d2f39cd31)<br>← [`begin`](#u-a3903af70b) [`resume`](#u-db2f489a5d) |
+| <a id="u-6f5e46c57c"></a>L140 | 函数 | ↳ `done(view, close)` | 下完后显示结算画面。 | → [`showResult`](#u-3c6349d9ce) [`afterwards`](#u-67e8626423) |
+| <a id="u-d9387ebe00"></a>L141 | 函数 | ↳ `onClose()` | 对局收起后刷新大厅。 | → [`nav.refresh`](#u-37155491c5) |
+| <a id="u-db2f489a5d"></a>L146–153 | 函数 | `async resume(button = null)` | 取回没下完的局面接着下，并找回守擂人资料供结算按钮用。 | → [`run`](#u-2bce4433bc) [`keeperFoe`](#u-932f98ac4b) [`enter`](#u-4cb1994e87) [`deckChoices`](#u-72f3a8bd18)<br>← [`homePage.actions.resume`](#u-a2cbcef0bf) [`begin`](#u-a3903af70b) |
+| <a id="u-85e671e15c"></a>L147 | 回调 | ↳ `run(button) callback()` | （内联小回调） |  |
+| <a id="u-aba5f5a576"></a>L149 | 回调 | ↳ `store.home.chapters.find(fn) callback({ keepers })` | （内联小回调） |  |
+| <a id="u-60986314c4"></a>L149 | 回调 | 　↳ `keepers.some(fn) callback({ id })` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c10ea58a92"></a>L150 | 回调 | ↳ `chapter?.keepers.find(fn) callback({ id })` | （内联小回调） |  |
+
 ### `public/_v024/minigames/pass/farm/js/app.js` <a id="f-265954f7fd"></a>
 
 > 农庄页的主程序：登录与接口、换页、弹窗、按钮操作、好友串门、定时同步、全屏和返回键，以及嵌在主页里时的显示与收起。
@@ -884,7 +1677,7 @@
 > 网页端数值表和查询函数，由 tools/sync-farm.mjs 从 data/farm-catalog.json 生成，不要手改。
 
 - 类型 js · 1,288 行 · 24,928 字节 · blob `13102beaed` · 解析：acorn (module) · 索引单元 6
-- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/sync-farm.mjs`](10-deploy-meta.md#f-d3c24d9802)
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -2781,7 +3574,7 @@
 > 两个新玩法共用外壳的入口（ES module），玩法页面只引用它。汇总导出接口、弹层、返回、音效等功能，另有余额、防连点和导航；加载后自动接好顶栏按钮、声音、明暗和主站。
 
 - 类型 js · 138 行 · 5,231 字节 · blob `9f70cecf72` · 解析：acorn (module) · 索引单元 34
-- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/play/demo.html`](04-frontend-html.md#f-850d4d785a)、[`public/_v024/minigames/pass/play/demo.js`](#f-3f1c97809b)、[`public/_v024/minigames/pass/play/net.js`](#f-b4d7c39c26)、[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](#f-f2d5e29409)、[`public/_v024/minigames/pass/duel/js/arena.js`](#f-a80c8cd6ea)、[`public/_v024/minigames/pass/duel/js/data.js`](#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/deck.js`](#f-ce791b6bd6)、[`public/_v024/minigames/pass/duel/js/home.js`](#f-c0bf814b64)、[`public/_v024/minigames/pass/duel/js/lesson.js`](#f-98c0c5aa30)、[`public/_v024/minigames/pass/duel/js/manual.js`](#f-bcf8614c43)、[`public/_v024/minigames/pass/duel/js/match.js`](#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/rank.js`](#f-4c0cbca9ca)、[`public/_v024/minigames/pass/duel/js/result.js`](#f-9e889e49ae)、[`public/_v024/minigames/pass/duel/js/table-motion.js`](#f-9bea383265)、[`public/_v024/minigames/pass/duel/js/table-view.js`](#f-2f0310f98f)、[`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/play/demo.html`](04-frontend-html.md#f-850d4d785a)、[`public/_v024/minigames/pass/play/demo.js`](#f-3f1c97809b)、[`public/_v024/minigames/pass/play/net.js`](#f-b4d7c39c26)、[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
 - 引用：[`public/_v024/minigames/pass/play/host.js`](#f-d538705158)、[`public/_v024/minigames/pass/play/icons.js`](#f-aaf546d4c2)、[`public/_v024/minigames/pass/play/net.js`](#f-b4d7c39c26)、[`public/_v024/minigames/pass/play/sheet.js`](#f-f0ff7ba4a0)、[`public/_v024/minigames/pass/play/sound.js`](#f-a0cf01c595)
 
 **导入**
@@ -2800,18 +3593,18 @@
 |---|---|---|---|---|
 | <a id="u-4f21555c30"></a>L8–10 | export | `{ api, ask, back, backDepth, closeSheets, esc, icon, isAwake, leave, onHide, on…` |  |  |
 | <a id="u-2af02c47ee"></a>L12 | const | `still` | 系统「减少动态效果」设置的查询。 |  |
-| <a id="u-80e9b8f3e6"></a>L14 | 函数 | `isStill()` | 玩家是不是要求减少动态效果。 |  |
+| <a id="u-80e9b8f3e6"></a>L14 | 函数 | `isStill()` | 玩家是不是要求减少动态效果。 | ← [`turn`](#u-9fab260aca) [`playDemo`](#u-3896707c62) [`loop`](#u-180a7f6673) [`showResult`](#u-3c6349d9ce) [`move`](#u-aadb1ea214) [`flipWave`](#u-504d29d89a) …+1 |
 | <a id="u-b74f08f3cd"></a>L17–23 | 函数 | `money(value)` | 数量的短写法，过万写成万、过亿写成亿，最多两位小数。 | → [`trim`](#u-a9fe8a5f7e) |
 | <a id="u-a9fe8a5f7e"></a>L19 | 函数 | ↳ `trim(number)` | 保留两位小数并去掉末尾的零。 | ← [`money`](#u-b74f08f3cd) |
 | <a id="u-4d01daf99c"></a>L25 | const | `rolls` | 每个数字节点现在滚到哪里，用来接着滚。 |  |
-| <a id="u-b851db43ad"></a>L27–38 | 函数 | `rollNumber(node, to, { format = String, ms = 700 } = {})` | 让节点里的数字滚到新值，连着调用时从一半接着滚；要求减少动态效果时直接换。 | → [`step`](#u-8b0ce1fdb3)<br>← [`setBalance`](#u-ed0fb42357) |
+| <a id="u-b851db43ad"></a>L27–38 | 函数 | `rollNumber(node, to, { format = String, ms = 700 } = {})` | 让节点里的数字滚到新值，连着调用时从一半接着滚；要求减少动态效果时直接换。 | → [`step`](#u-8b0ce1fdb3)<br>← [`showResult`](#u-3c6349d9ce) [`setBalance`](#u-ed0fb42357) |
 | <a id="u-8b0ce1fdb3"></a>L31–36 | 函数 | ↳ `step(time)` | 滚动的一帧：先快后慢算出现在的数，没到头就排下一帧。 | ← [`rollNumber`](#u-b851db43ad) |
 | <a id="u-212f8991f9"></a>L40 | let | `balance` | 最新的缘元，回主站时带回去。 |  |
-| <a id="u-ed0fb42357"></a>L42–49 | 函数 | `setBalance(next, { quiet = false } = {})` | 更新所有显示缘元的地方，`quiet` 时不滚动。 | → [`rollNumber`](#u-b851db43ad)<br>← [`DEMOS.reward`](#u-f248cb2c9a) [`onShow(fn)`](#u-f2c5077591) [`onShow(fn)`](#u-8b2687c366) [`if (!host)`](#u-1b3be48cea) |
+| <a id="u-ed0fb42357"></a>L42–49 | 函数 | `setBalance(next, { quiet = false } = {})` | 更新所有显示缘元的地方，`quiet` 时不滚动。 | → [`rollNumber`](#u-b851db43ad)<br>← [`arenaPage.actions.claim`](#u-c440fb3ee4) [`loadHome`](#u-2c94ca1cc0) [`finish`](#u-ffb2515ede) [`begin`](#u-a3903af70b) [`DEMOS.reward`](#u-f248cb2c9a) [`onShow(fn)`](#u-f2c5077591) …+2 |
 | <a id="u-d2f61b451a"></a>L50 | 函数 | `getBalance()` | 取最新的缘元，还不知道时是 `undefined`。 | ← [`DEMOS.reward`](#u-f248cb2c9a) [`onShow(fn)`](#u-f2c5077591) |
 | <a id="u-52ca27307e"></a>L52 | let | `working` | 是不是有操作正在进行。 |  |
-| <a id="u-2bce4433bc"></a>L57–77 | 函数 | `async run(button, task)` | 执行一次操作：整页同时只跑一个，按钮置灰，出错用提示条说明；成功返回结果，出错或被挡下返回 `undefined`。 | → [`toast`](#u-a8055d8350)<br>← [`DEMOS.busy`](#u-77ab650bb7) [`DEMOS.fail`](#u-6821fd5211) |
-| <a id="u-ca95e995af"></a>L80–98 | 函数 | `createTabs(nav, onPick)` | 接好底部导航的点击，返回切换高亮的函数。 | ← [`setTab`](#u-6e943f4072) |
+| <a id="u-2bce4433bc"></a>L57–77 | 函数 | `async run(button, task)` | 执行一次操作：整页同时只跑一个，按钮置灰，出错用提示条说明；成功返回结果，出错或被挡下返回 `undefined`。 | → [`toast`](#u-a8055d8350)<br>← [`arenaPage.actions.refresh`](#u-0721dc1668) [`arenaPage.actions.claim`](#u-c440fb3ee4) [`begin`](#u-a3903af70b) [`resume`](#u-db2f489a5d) [`DEMOS.busy`](#u-77ab650bb7) [`DEMOS.fail`](#u-6821fd5211) |
+| <a id="u-ca95e995af"></a>L80–98 | 函数 | `createTabs(nav, onPick)` | 接好底部导航的点击，返回切换高亮的函数。 | ← [`setTab`](#u-aaac7101ad) [`setTab`](#u-6e943f4072) |
 | <a id="u-23f17f9d63"></a>L83–92 | 函数 | ↳ `set(name)` | 把高亮和滑块移到指定名字的按钮。 |  |
 | <a id="u-34132fa464"></a>L84 | 回调 | 　↳ `tabs.findIndex(fn) callback(tab)` | （内联小回调） |  |
 | <a id="u-0f7f147ac5"></a>L93–96 | 回调 | ↳ `nav.addEventListener('click') callback(event)` | 点导航按钮时把名字交给页面。 |  |
@@ -3127,14 +3920,14 @@
 > 让几千张卡的仓库也滑得动：只保留屏幕附近几行的网格列表。
 
 - 类型 js · 76 行 · 3,071 字节 · blob `fb9b09cf8a` · 解析：acorn (module) · 索引单元 9
-- 被引用：[`public/_v024/minigames/pass/warehouse.css`](05-frontend-css.md#f-d4eac4d787)、[`public/_v024/minigames/pass/warehouse.js`](#f-78ef9aa21a)
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/deck.js`](#f-ce791b6bd6)、[`public/_v024/minigames/pass/warehouse.css`](05-frontend-css.md#f-d4eac4d787)、[`public/_v024/minigames/pass/warehouse.js`](#f-78ef9aa21a)
 
 **导出**：[`createTileWindow`](#u-4ac1b27487)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-bbabe31425"></a>L3 | const | `SPARE` | 屏幕上下各多画几屏，1.2 屏。 |  |
-| <a id="u-4ac1b27487"></a>L9–76 | 函数 | `createTileWindow({ list, scroller, draw })` | 只把屏幕附近几行放进页面的网格列表：滚动时补上靠近的行、去掉离远的，其余高度用上下留白撑开。返回 `reset(count)`。 | → [`measure`](#u-2483159a2e) [`later`](#u-acf09c7bfc)<br>← [`createWarehouse`](#u-d0f3d452c5) |
+| <a id="u-4ac1b27487"></a>L9–76 | 函数 | `createTileWindow({ list, scroller, draw })` | 只把屏幕附近几行放进页面的网格列表：滚动时补上靠近的行、去掉离远的，其余高度用上下留白撑开。返回 `reset(count)`。 | → [`measure`](#u-2483159a2e) [`later`](#u-acf09c7bfc)<br>← [`deckPage.mount`](#u-e8b41cf058) [`createWarehouse`](#u-d0f3d452c5) |
 | <a id="u-33dc33cc07"></a>L17 | 函数 | ↳ `html(start, end)` | 拼出从第几格到第几格的 HTML。 | ← [`place`](#u-8941b1d5b0) [`reset`](#u-9ce7eb419b) |
 | <a id="u-e9bf96a8f0"></a>L17 | 回调 | 　↳ `Array.from({ length: Math.max(0, end - start) }) callback(_, n)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-2483159a2e"></a>L20–27 | 函数 | ↳ `measure()` | 按已经画出来的第一格量出每行几格和行距，还没有高度时返回 `false`。 | ← [`createTileWindow`](#u-4ac1b27487) [`reset`](#u-9ce7eb419b) |

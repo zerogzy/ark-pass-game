@@ -10,6 +10,10 @@
 |---|---|---|---|
 | [`public/_v024/minigames/pass/card-viewer.css`](#f-1199764fdd) | 142 | 106 | 通行证检视器样式表（`.cv` 前缀），由 `index.html` 和 `showcase.html` 用 `<link>` 引入。全屏深色展台（大隐藏另有自己的底色）、准备立… |
 | [`public/_v024/minigames/pass/draw.css`](#f-900fc6774e) | 172 | 119 | 抽卡页的样式，由 `index.html` 在 `ui.css` 之后、`reveal.css` 之前加载：卡池按钮、待机盒子与说明、本池卡面、次要入口、抽卡按钮、结果面板和抽卡… |
+| [`public/_v024/minigames/pass/duel/css/deck.css`](#f-adc9df6746) | 83 | 46 | 九宫对弈牌组页的样式：牌组面板、五个位置、费用条、筛选按钮和牌的网格。 |
+| [`public/_v024/minigames/pass/duel/css/match.css`](#f-2d5e01e200) | 214 | 120 | 全屏对局和结算的样式：手机竖排、电脑和横屏左右排，棋盘、手牌、比分条、大字和结算卡。 |
+| [`public/_v024/minigames/pass/duel/css/pages.css`](#f-b78b3eb230) | 152 | 105 | 九宫对弈首页、擂台、榜单、规则和开打前弹层的样式。 |
+| [`public/_v024/minigames/pass/duel/css/piece.css`](#f-f89de94bc9) | 131 | 50 | 一张牌的样式，手牌、棋子、牌组和小牌共用；还有双方颜色和切换小按钮。 |
 | [`public/_v024/minigames/pass/farm/css/frame.css`](#f-8d7306e5d2) | 266 | 116 | 农庄外框：顶栏、导航、滚动区、按钮、提示和响应式布局，配色和字体来自主站的 `theme.css`。 |
 | [`public/_v024/minigames/pass/farm/css/pages.css`](#f-ab212943ff) | 132 | 121 | 农庄各页自己的样式：总览的产业卡和庄务、加工台的流水线、客栈的客人和菜单、好友。 |
 | [`public/_v024/minigames/pass/farm/css/parts.css`](#f-31f1da38ff) | 217 | 166 | 农庄各页共用的零件：海报、面板、标签、进度条、选择条、格子卡、列表行和升级面板。 |
@@ -360,6 +364,533 @@
 | <a id="u-a6fee6493a"></a>L168 | `.draw-pool` | `@media (max-height: 560px)` | 1 |
 | <a id="u-0f751c2a4b"></a>L170–172 | `@media (max-height: 420px)` |  | 1 条子规则 |
 | <a id="u-e763632674"></a>L171 | `.draw-roster` | `@media (max-height: 420px)` | 1 |
+
+### `public/_v024/minigames/pass/duel/css/deck.css` <a id="f-adc9df6746"></a>
+
+> 九宫对弈牌组页的样式：牌组面板、五个位置、费用条、筛选按钮和牌的网格。
+
+- 类型 css · 83 行 · 4,679 字节 · blob `205572859c` · 解析：postcss · 索引单元 46
+- 被引用：[`public/_v024/minigames/pass/duel/css/pages.css`](#f-b78b3eb230)、[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)
+
+#### <a id="u-6edf857adb"></a>L1–33 · 牌组页：电脑上左边是牌组、右边是牌；手机上选好的五张和费用吸在顶上，牌往下滚。
+
+牌组页的布局、五个位置、费用角标、借用角标、费用条和按钮排布。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-d63a07f460"></a>L3 | `.du-builder` |  | 4 |
+| <a id="u-87fddd36db"></a>L4 | `.du-side` |  | 3 |
+| <a id="u-dc4e1da519"></a>L5 | `.du-setup` |  | 2 |
+| <a id="u-a7acb57789"></a>L6 | `.du-setup > .du-pills` |  | 2 |
+| <a id="u-eb05a82b7f"></a>L7 | `.du-guard-mark` |  | 11 |
+| <a id="u-4137ffe3a4"></a>L8 | `.du-places` |  | 4 |
+| <a id="u-f172f46fc0"></a>L9 | `.du-loan` |  | 12 |
+| <a id="u-14a85d8f8d"></a>L10 | `.du-place` |  | 8 |
+| <a id="u-2d21085781"></a>L11 | `span.du-place` |  | 2 |
+| <a id="u-f4b9530185"></a>L12–24 | `.du-cost` |  | 11 |
+| <a id="u-3a32998ae5"></a>L25 | `.du-budget` |  | 4 |
+| <a id="u-facc3ad2a4"></a>L26 | `.du-budget small, .du-budget span` |  | 2 |
+| <a id="u-ef3ded001f"></a>L27 | `.du-budget b` |  | 2 |
+| <a id="u-69f9d21483"></a>L28 | `.du-deck-go` |  | 3 |
+| <a id="u-7c00bcc60d"></a>L30 | `.du-filters` |  | 1 |
+| <a id="u-e94c2e869a"></a>L31 | `.du-filters span` |  | 4 |
+| <a id="u-c21f98b821"></a>L32 | `.du-grid` |  | 3 |
+| <a id="u-bdd256f5e3"></a>L33 | `.du-tile` |  | 8 |
+
+#### <a id="u-1bb69722fb"></a>L34–83 · 屏幕外的牌不排版不绘制，快速滑动才跟得上；牌的大小由宽度定，不影响每格一样高
+
+网格里的牌用 `content-visibility` 跳过屏幕外的绘制，字号单位改成固定像素；还有选中、不能带的遮条、筛选选项和手机上的吸顶。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-809db69066"></a>L35 | `.du-tile .du-piece` |  | 3 |
+| <a id="u-8bab72b60a"></a>L36 | `.du-tile b` |  | 7 |
+| <a id="u-7a2e9bd793"></a>L37 | `.du-tile .du-piece` |  | 1 |
+| <a id="u-d4bd9470bf"></a>L38 | `.du-tile:not(.is-off):hover .du-piece` |  | 1 |
+| <a id="u-15152cb804"></a>L39 | `.du-tile.is-off .du-piece` |  | 1 |
+| <a id="u-bf807b5e35"></a>L40 | `.du-tile.is-off b` |  | 1 |
+| <a id="u-03457aec94"></a>L41 | `.du-tile.is-chosen .du-piece` |  | 2 |
+| <a id="u-b38c251b3f"></a>L42 | `.du-why` |  | 9 |
+| <a id="u-c53018d3a3"></a>L43–53 | `.is-off .du-why` |  | 9 |
+| <a id="u-0b360c4e4e"></a>L54 | `.du-why .pl-icon` |  | 7 |
+| <a id="u-d60b60ebef"></a>L56 | `.du-options` |  | 3 |
+| <a id="u-87316967e7"></a>L57 | `.du-option` |  | 10 |
+| <a id="u-fc852074e0"></a>L58 | `.du-option.is-on` |  | 4 |
+| <a id="u-a8ef9a1cf4"></a>L60–74 | `@media (max-width: 1000px)` |  | 5 条子规则 |
+| <a id="u-8bd74b0317"></a>L61 | `.du-builder` | `@media (max-width: 1000px)` | 2 |
+| <a id="u-f803946bb8"></a>L63 | `.du-side` | `@media (max-width: 1000px)` | 1 |
+| <a id="u-4566fcc558"></a>L64–72 | `.du-hold` | `@media (max-width: 1000px)` | 7 |
+| <a id="u-f249b4e19f"></a>L73 | `.du-hold .du-places` | `@media (max-width: 1000px)` | 2 |
+| <a id="u-e11260e568"></a>L75–83 | `@media (max-width: 760px)` |  | 7 条子规则 |
+| <a id="u-8f41b16877"></a>L76 | `.du-hold` | `@media (max-width: 760px)` | 3 |
+| <a id="u-651059e5dd"></a>L77 | `.du-hold .du-places` | `@media (max-width: 760px)` | 1 |
+| <a id="u-0978aa8d7e"></a>L78 | `.du-filters` | `@media (max-width: 760px)` | 1 |
+| <a id="u-694dd738fa"></a>L79 | `.du-tile .du-piece` | `@media (max-width: 760px)` | 1 |
+| <a id="u-00a2a154e4"></a>L80 | `.du-filters .du-pill` | `@media (max-width: 760px)` | 1 |
+| <a id="u-2f851a1841"></a>L81 | `.du-grid` | `@media (max-width: 760px)` | 2 |
+| <a id="u-432ecc142a"></a>L82 | `.du-tile b` | `@media (max-width: 760px)` | 1 |
+
+### `public/_v024/minigames/pass/duel/css/match.css` <a id="f-2d5e01e200"></a>
+
+> 全屏对局和结算的样式：手机竖排、电脑和横屏左右排，棋盘、手牌、比分条、大字和结算卡。
+
+- 类型 css · 214 行 · 11,537 字节 · blob `5885a1ee6b` · 解析：postcss · 索引单元 120
+- 被引用：[`public/_v024/minigames/pass/duel/css/pages.css`](#f-b78b3eb230)、[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)
+
+#### <a id="u-5426fa2f21"></a>L1–22 · 全屏对局。手机竖着排：对手、对手的牌、比分、棋盘、我的牌，一屏放完；电脑和横屏时手牌在两边、棋盘居中。
+
+对局画面的整体网格、上下两端的双方颜色渐变，并在对局时藏起后面的页面。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-6e1fc05bef"></a>L3–21 | `.du-match` |  | 14 |
+| <a id="u-8583bff213"></a>L22 | `.is-playing > :is(.pl-top, .pl-stage, .pl-tabs)` |  | 1 |
+
+#### <a id="u-f724008a4f"></a>L24–35 · 对手
+
+顶上一行：对手头像、名字、台词、规约标签和认输按钮。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-ac0866cb31"></a>L26 | `.du-foe` |  | 5 |
+| <a id="u-f661c4540d"></a>L27 | `.du-foe .pl-row-art` |  | 2 |
+| <a id="u-bb37eaa0bd"></a>L28 | `.du-foe-copy` |  | 3 |
+| <a id="u-5f1c6b0d16"></a>L29 | `.du-foe-copy > *` |  | 3 |
+| <a id="u-704e54e4b8"></a>L30 | `.du-foe-copy b` |  | 2 |
+| <a id="u-24793cd28f"></a>L31 | `.du-foe-copy small` |  | 2 |
+| <a id="u-80286e1e20"></a>L32 | `.du-rules` |  | 8 |
+| <a id="u-ed2b72c44e"></a>L33 | `.du-rules .pl-tag` |  | 3 |
+| <a id="u-d7231e27e9"></a>L34 | `.du-foe .pl-top-btn` |  | 2 |
+| <a id="u-e9ddb274fa"></a>L35 | `.du-leave` |  | 1 |
+
+#### <a id="u-101ec11339"></a>L37–50 · 手牌
+
+双方五个手牌位、选中抬起、轮不到时变淡、暗手角标和拖动时跟手的牌。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-893f246545"></a>L39 | `.du-hand` |  | 4 |
+| <a id="u-5731475aee"></a>L40 | `.du-hand.is-foe` |  | 4 |
+| <a id="u-fc313f1d9f"></a>L41 | `.du-hand.is-mine` |  | 3 |
+| <a id="u-7740a3e5fd"></a>L42 | `.du-slot` |  | 4 |
+| <a id="u-019751c0ae"></a>L43 | `.du-slot:empty` |  | 1 |
+| <a id="u-6b91e2d6ef"></a>L44 | `.is-mine .du-piece` |  | 2 |
+| <a id="u-063cf451ad"></a>L45 | `.is-mine .du-slot.is-picked .du-piece` |  | 1 |
+| <a id="u-20aeb40c27"></a>L46 | `.is-mine .du-slot.is-picked` |  | 1 |
+| <a id="u-012ab7a27e"></a>L47 | `.is-mine .du-slot.is-away .du-piece` |  | 1 |
+| <a id="u-b0397b5274"></a>L48 | `.du-match[data-turn="foe"] .is-mine .du-piece, .du-match[data-turn="wait"] .is-mine .du-piece` |  | 1 |
+| <a id="u-762d18fc61"></a>L49 | `.du-veil` |  | 12 |
+| <a id="u-8d31754910"></a>L50 | `.du-ghost` |  | 7 |
+
+#### <a id="u-7bd4e61c55"></a>L52–57 · 比分：两种颜色从两头拉
+
+比分一行的三列布局和双方数字的颜色。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-3771248ef9"></a>L54 | `.du-score` |  | 7 |
+| <a id="u-552f295851"></a>L55 | `.du-count` |  | 3 |
+| <a id="u-18015c007b"></a>L56 | `.du-count.is-me` |  | 1 |
+| <a id="u-9054bcaede"></a>L57 | `.du-count.is-foe` |  | 1 |
+
+#### <a id="u-0fa89f70da"></a>L58–81 · 条在上，同分归谁挂在正中下面，不挡住两边拉锯的分界
+
+拉锯条的两种颜色、分界动画，以及正中下方的「同分归谁」标记。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-58db77c250"></a>L59 | `.du-tug` |  | 3 |
+| <a id="u-f083c9a751"></a>L60 | `.du-tug i` |  | 4 |
+| <a id="u-0159e08234"></a>L61 | `.du-tug-foe` |  | 1 |
+| <a id="u-e2852dad2d"></a>L62 | `.du-tug-me` |  | 5 |
+| <a id="u-49bd7a18fa"></a>L63 | `.du-tug .du-tug-me` |  | 1 |
+| <a id="u-4c3710765f"></a>L64–77 | `.du-tie` |  | 12 |
+| <a id="u-18153adabc"></a>L78 | `.du-tie::before` |  | 8 |
+| <a id="u-9976e6f310"></a>L79 | `[data-theme="dark"] .du-tie::before` |  | 1 |
+| <a id="u-da77cdf899"></a>L80 | `.du-tie[data-side="me"]` |  | 1 |
+| <a id="u-318f445b6c"></a>L81 | `.du-tie[data-side="foe"]` |  | 2 |
+
+#### <a id="u-ab83ff7de6"></a>L83–115 · 棋盘
+
+棋盘按可用空间定大小，格子、预览的淡牌、将要翻面的虚线框、地形标记和落子的光圈。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-152903ec78"></a>L85 | `.du-arena` |  | 5 |
+| <a id="u-68e43abd45"></a>L86–96 | `.du-board` |  | 8 |
+| <a id="u-f5f19984fd"></a>L97–110 | `.du-cell` |  | 11 |
+| <a id="u-66875b0b73"></a>L111 | `.du-cell > .du-piece` |  | 5 |
+| <a id="u-e23e9c5a4c"></a>L112 | `.du-cell:has(> .du-piece:not(.is-ghost))` |  | 2 |
+| <a id="u-074009ac85"></a>L113 | `.du-cell.is-landing` |  | 1 |
+| <a id="u-4e8e62b8ce"></a>L114 | `.is-choosing .du-cell:not(:has(.du-piece:not(.is-ghost)))` |  | 2 |
+| <a id="u-590737c02f"></a>L115 | `.du-piece.is-ghost` |  | 1 |
+
+#### <a id="u-7053cfee12"></a>L116–143 · 拖到格子上时，手里的那张吸进格子
+
+拖到格子上时隐去手里的牌、把格子里的预览变实，并给出引导提示框和棋盘中间的大字样式。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-f253f4dc74"></a>L117 | `.is-aiming .du-ghost` |  | 1 |
+| <a id="u-4fc78d540d"></a>L118 | `.is-aiming:has(.du-ghost) .du-piece.is-ghost` |  | 1 |
+| <a id="u-532c24f10d"></a>L119 | `.du-cell > .du-piece` |  | 1 |
+| <a id="u-cd1bae5f04"></a>L120 | `.du-cell.will-flip` |  | 1 |
+| <a id="u-2171dceeaa"></a>L121 | `.du-cell.will-flip > .du-piece` |  | 1 |
+| <a id="u-0c6f98ed9d"></a>L122 | `.du-cell.will-flip::after` |  | 7 |
+| <a id="u-e34faa599f"></a>L123 | `.du-mark` |  | 9 |
+| <a id="u-3a001700b4"></a>L124 | `.du-mark .pl-icon` |  | 2 |
+| <a id="u-eb60a3ee4f"></a>L125 | `.du-mark small` |  | 2 |
+| <a id="u-27214d7ccb"></a>L126 | `.du-ring` |  | 6 |
+| <a id="u-b5dabb80ec"></a>L127 | `.du-ring[data-side="foe"]` |  | 1 |
+| <a id="u-c42d0ad566"></a>L128 | `.is-hinted::before` |  | 8 |
+| <a id="u-a1260e233b"></a>L129 | `@keyframes du-hint` |  | 1 条子规则 |
+| <a id="u-3ca563f0e7"></a>L129 | `to` | `@keyframes du-hint` | 2 |
+| <a id="u-9142726a74"></a>L131 | `.du-shout` |  | 7 |
+| <a id="u-cb007e07ec"></a>L132 | `.du-shout.is-on` |  | 1 |
+| <a id="u-509d47f431"></a>L133–142 | `.du-shout b` |  | 8 |
+| <a id="u-a77230898d"></a>L143 | `.du-shout[data-side="foe"] b` |  | 1 |
+
+#### <a id="u-d253d5444e"></a>L145–151 · 轮到谁
+
+棋盘下面的提示条，颜色跟着轮到哪一方，没有字时不显示。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-fca4478f33"></a>L147 | `.du-prompt` |  | 9 |
+| <a id="u-a1f8a2075c"></a>L148 | `.du-prompt span` |  | 3 |
+| <a id="u-9fca822ced"></a>L149 | `.du-prompt span:empty` |  | 1 |
+| <a id="u-8038f6cf9a"></a>L150 | `.du-prompt[data-tone="me"] span` |  | 2 |
+| <a id="u-cbcc76428e"></a>L151 | `.du-prompt[data-tone="foe"] span` |  | 3 |
+
+#### <a id="u-e53818ffe3"></a>L153–179 · 电脑和横屏
+
+宽屏横放时把双方手牌移到棋盘两侧，电脑上再放大比分并露出返回按钮。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-848ef293af"></a>L155–173 | `@media (min-width: 700px) and (orientation: landscape)` |  | 4 条子规则 |
+| <a id="u-211baf4ee8"></a>L156–169 | `.du-match` | `@media (min-width: 700px) and (orientation: landscape)` | 6 |
+| <a id="u-3d30a18676"></a>L170 | `.du-hand.is-foe, .du-hand.is-mine` | `@media (min-width: 700px) and (orientation: landscape)` | 5 |
+| <a id="u-e7174216c4"></a>L171 | `.du-hand .du-slot:last-child` | `@media (min-width: 700px) and (orientation: landscape)` | 3 |
+| <a id="u-47f3b2703e"></a>L172 | `.du-score` | `@media (min-width: 700px) and (orientation: landscape)` | 1 |
+| <a id="u-9d25b89963"></a>L174–179 | `@media (min-width: 1001px)` |  | 4 条子规则 |
+| <a id="u-9bc5ff03a3"></a>L175 | `.du-leave` | `@media (min-width: 1001px)` | 4 |
+| <a id="u-37aa1f86dd"></a>L176 | `.du-count` | `@media (min-width: 1001px)` | 1 |
+| <a id="u-2271af3f21"></a>L177 | `.du-tug` | `@media (min-width: 1001px)` | 2 |
+| <a id="u-ccbd1be3f8"></a>L178 | `.du-tie` | `@media (min-width: 1001px)` | 2 |
+
+#### <a id="u-de7e3d9a1b"></a>L181–214 · 结算
+
+结算卡：海报上的胜负大字、比分、台词、到账和去向按钮，窄屏缩小大字。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-1ff930ce5e"></a>L183 | `.du-result` |  | 8 |
+| <a id="u-e3a4ce1a92"></a>L184 | `.du-result-card` |  | 8 |
+| <a id="u-8876dcaeb6"></a>L185 | `.du-result .pl-poster` |  | 2 |
+| <a id="u-5ddd3efaaf"></a>L186 | `.du-result.is-win .pl-poster` |  | 1 |
+| <a id="u-070c8a353b"></a>L187 | `.du-result h1` |  | 4 |
+| <a id="u-44f2b2d42f"></a>L188 | `@keyframes du-slam` |  | 1 条子规则 |
+| <a id="u-cdf86746ed"></a>L188 | `from` | `@keyframes du-slam` | 2 |
+| <a id="u-5d73acb64d"></a>L189 | `.du-result .pl-poster-foot` |  | 2 |
+| <a id="u-b7d1e28689"></a>L190 | `.du-result .pl-poster-foot b` |  | 1 |
+| <a id="u-54e36384e3"></a>L191 | `.du-result .pl-poster-foot i` |  | 3 |
+| <a id="u-a3fb4dca8c"></a>L192 | `.du-result .pl-poster-foot small` |  | 1 |
+| <a id="u-3c84fa1ac4"></a>L193–196 | `@media (max-width: 760px)` |  | 2 条子规则 |
+| <a id="u-18b8913b41"></a>L194 | `.du-result .pl-poster .pl-poster-cast` | `@media (max-width: 760px)` | 1 |
+| <a id="u-6b77b9b618"></a>L195 | `.du-result h1` | `@media (max-width: 760px)` | 1 |
+| <a id="u-d50f38c476"></a>L197 | `.du-line` |  | 3 |
+| <a id="u-6fe8b7bb44"></a>L198 | `.du-gains` |  | 2 |
+| <a id="u-b2ba1dfeee"></a>L199 | `.du-gain` |  | 5 |
+| <a id="u-c007d98238"></a>L200 | `.du-gain + .du-gain` |  | 1 |
+| <a id="u-0c42c4e8e4"></a>L201 | `.du-gain b` |  | 2 |
+| <a id="u-e94e0b3bd5"></a>L202 | `.du-gain .du-quiet` |  | 1 |
+| <a id="u-dcb1bb6e93"></a>L203 | `.du-gain small` |  | 2 |
+| <a id="u-5ccd036845"></a>L204 | `.du-next` |  | 3 |
+| <a id="u-c8e9059911"></a>L205 | `.du-gain .du-next` |  | 1 |
+| <a id="u-c987a68aeb"></a>L206 | `.du-next .pl-row-art` |  | 2 |
+| <a id="u-0ea200e0f9"></a>L207 | `.du-result-go` |  | 3 |
+| <a id="u-9e0250186c"></a>L208 | `.du-result-go .btn:first-child` |  | 3 |
+| <a id="u-703ce8baa2"></a>L209 | `.du-result-go .btn:nth-child(2):last-child` |  | 1 |
+| <a id="u-56b89ab190"></a>L210–214 | `@media (max-width: 380px)` |  | 3 条子规则 |
+| <a id="u-d9ae8f4f22"></a>L211 | `.du-foe` | `@media (max-width: 380px)` | 1 |
+| <a id="u-2e7dd7787d"></a>L212 | `.du-foe-copy small` | `@media (max-width: 380px)` | 1 |
+| <a id="u-d545e37ad1"></a>L213 | `.du-result h1` | `@media (max-width: 380px)` | 1 |
+
+### `public/_v024/minigames/pass/duel/css/pages.css` <a id="f-b78b3eb230"></a>
+
+> 九宫对弈首页、擂台、榜单、规则和开打前弹层的样式。
+
+- 类型 css · 152 行 · 7,955 字节 · blob `1939735461` · 解析：postcss · 索引单元 105
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)
+- 引用：[`public/_v024/minigames/pass/duel/css/deck.css`](#f-adc9df6746)、[`public/_v024/minigames/pass/duel/css/match.css`](#f-2d5e01e200)
+
+#### <a id="u-864717306f"></a>L1–4 · 对局首页、擂台、榜单、规则和开打前的弹层。棋盘在 match.css，牌组页在 deck.css。
+
+文件开头，加减分用的绿、红两个文字颜色类。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-0b5c2f49a1"></a>L3 | `.is-up` |  | 1 |
+| <a id="u-1ce527436e"></a>L4 | `.is-down` |  | 1 |
+
+#### <a id="u-45365d2356"></a>L6–24 · 没下完的一局、待领的奖励
+
+「接着下」和「上赛季奖励」共用的横条。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-aa95b926f0"></a>L8–19 | `.du-resume` |  | 10 |
+| <a id="u-be7cf283c7"></a>L20 | `.du-resume > span:not(.pl-row-art)` |  | 4 |
+| <a id="u-68f088bde0"></a>L21 | `.du-resume b` |  | 4 |
+| <a id="u-4cbef2af46"></a>L22 | `.du-resume small` |  | 2 |
+| <a id="u-3723d24201"></a>L23 | `.du-resume .btn` |  | 1 |
+| <a id="u-c59f7890e4"></a>L24 | `.du-resume.is-prize` |  | 1 |
+
+#### <a id="u-145270e560"></a>L26 · 海报
+
+海报一节的标题，具体样式在下一段。
+
+#### <a id="u-bf3335c2ce"></a>L28–37 · 人物贴着画框，左边沿着画框的斜边收住，肩膀不会被切出一条直边。--tall 是人物比画框高多少
+
+海报人物按画框斜边裁切，今日对局的大小、深色按钮、底条文字和擂台积分大字。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-28566ef4cf"></a>L29 | `.pl-poster .pl-poster-cast` |  | 2 |
+| <a id="u-04fdd21554"></a>L30 | `.pl-poster .pl-poster-cast img` |  | 2 |
+| <a id="u-95049ff370"></a>L32 | `.du-today` |  | 1 |
+| <a id="u-2a70998b8c"></a>L33 | `.du-today h1` |  | 1 |
+| <a id="u-d498ce0973"></a>L34 | `.du-ink` |  | 6 |
+| <a id="u-ab348d438e"></a>L35 | `.du-ink:hover` |  | 1 |
+| <a id="u-2341857fe1"></a>L36 | `.pl-poster-foot .du-names` |  | 1 |
+| <a id="u-0265c6b2bd"></a>L37 | `.du-points` |  | 3 |
+
+#### <a id="u-8358269ece"></a>L39–65 · 守擂人
+
+四章守擂人的两列排布，三位一行的立绘卡和已胜、奖励、未解锁的状态。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-f6e41b57c7"></a>L41 | `.du-chapters` |  | 3 |
+| <a id="u-746a097b30"></a>L42 | `.du-chapters .pl-panel-head` |  | 1 |
+| <a id="u-6c24a4e9dd"></a>L43 | `.du-tally` |  | 3 |
+| <a id="u-957969f8d2"></a>L44 | `.du-keepers` |  | 3 |
+| <a id="u-d7ea3f9741"></a>L45–57 | `.du-keeper` |  | 11 |
+| <a id="u-cf752602e3"></a>L58 | `.du-keeper-art` |  | 5 |
+| <a id="u-e3fc407e43"></a>L59 | `.du-keeper-art img` |  | 7 |
+| <a id="u-524f0f3541"></a>L60 | `.du-keeper:not(:disabled):hover img` |  | 1 |
+| <a id="u-b130dea547"></a>L61 | `.du-keeper b` |  | 5 |
+| <a id="u-5da8a9ea8d"></a>L62 | `.du-state` |  | 5 |
+| <a id="u-ed8d568b55"></a>L63 | `.du-state .pl-price` |  | 1 |
+| <a id="u-3b5a88eff2"></a>L64 | `.du-state .pl-icon` |  | 2 |
+| <a id="u-191ed6f121"></a>L65 | `.du-state.is-done` |  | 2 |
+
+#### <a id="u-4163d93047"></a>L66–76 · 现在该打的这一位：玩法底色加斜纹
+
+下一位可挑战的守擂人用玩法底色加斜纹突出，未解锁的变灰变淡。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-2d3772713d"></a>L67 | `.du-keeper.is-next` |  | 1 |
+| <a id="u-a0b174be63"></a>L68–73 | `.du-keeper.is-next .du-keeper-art` |  | 1 |
+| <a id="u-000ddd6d07"></a>L74 | `.du-keeper.is-locked .du-keeper-art` |  | 1 |
+| <a id="u-72ae056d74"></a>L75 | `.du-keeper.is-locked img` |  | 2 |
+| <a id="u-fd6f3e1be2"></a>L76 | `.du-keeper.is-locked b` |  | 1 |
+
+#### <a id="u-8b08258a16"></a>L78–97 · 开打前的弹层
+
+对手小海报、规约列表、地形小棋盘、牌组选择和奖励一栏。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-c56d3242db"></a>L80 | `.du-meet` |  | 1 |
+| <a id="u-7bccb65533"></a>L81 | `.du-meet .pl-poster-copy` |  | 2 |
+| <a id="u-93de478fa9"></a>L82 | `.du-meet p` |  | 4 |
+| <a id="u-0eeeefe0af"></a>L83 | `.du-meet .pl-poster-cast` |  | 3 |
+| <a id="u-6d7b2cdb1f"></a>L84 | `.du-rule-list` |  | 1 |
+| <a id="u-44e72117b2"></a>L85 | `.du-rule` |  | 4 |
+| <a id="u-4426e8b183"></a>L86 | `.du-rule + .du-rule` |  | 1 |
+| <a id="u-281d42165a"></a>L87 | `.du-rule .pl-tag` |  | 2 |
+| <a id="u-6d378618b3"></a>L88 | `.du-rule p` |  | 5 |
+| <a id="u-d801d59523"></a>L89 | `.du-ground` |  | 4 |
+| <a id="u-38f3236caf"></a>L90 | `.du-ground i` |  | 6 |
+| <a id="u-0e802b869c"></a>L91 | `.du-ground i:not(:empty)` |  | 2 |
+| <a id="u-cab18cca86"></a>L92 | `.du-ground .pl-icon` |  | 3 |
+| <a id="u-6de3b90eab"></a>L93 | `.du-jobs` |  | 6 |
+| <a id="u-099789778f"></a>L94 | `.du-jobs span` |  | 3 |
+| <a id="u-4b0d53c9d3"></a>L95 | `[data-decks] .du-pills` |  | 1 |
+| <a id="u-fb0da6cabd"></a>L96 | `.du-stake` |  | 5 |
+| <a id="u-44a6c8bc94"></a>L97 | `.du-stake small` |  | 2 |
+
+#### <a id="u-e6c363351c"></a>L99–110 · 擂台
+
+三位对手的卡片、换一批的标题行、胜负加减分和守阵空状态。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-4a15fa36b3"></a>L101 | `.du-rival-head` |  | 4 |
+| <a id="u-2bf0b55bfa"></a>L102 | `.du-rival-head h2` |  | 1 |
+| <a id="u-069e5f8706"></a>L103 | `.du-rivals` |  | 3 |
+| <a id="u-d5f52da260"></a>L104 | `.du-rival` |  | 2 |
+| <a id="u-1a62b4fa41"></a>L105 | `.du-rival-who` |  | 4 |
+| <a id="u-a351d782ba"></a>L106 | `.du-rival-who .pl-tag` |  | 1 |
+| <a id="u-3d45e63a8b"></a>L107 | `.du-rival-go` |  | 6 |
+| <a id="u-cda718e12c"></a>L108 | `.du-rival-go .btn` |  | 1 |
+| <a id="u-b947bf1b09"></a>L109 | `.du-empty-guard` |  | 4 |
+| <a id="u-bb385e2c0a"></a>L110 | `[data-page="arena"] > .pl-panel .du-five` |  | 1 |
+
+#### <a id="u-e109e13a2b"></a>L112–122 · 榜单
+
+榜单页撑满高度，名次和积分的数字，自己那一行贴在底部。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-db26de6139"></a>L114 | `.pl-stage[data-page="rank"]` |  | 3 |
+| <a id="u-c8f9aafa27"></a>L115 | `.pl-stage > .du-rank, .pl-stage > .du-mine-box` |  | 2 |
+| <a id="u-ff759b379b"></a>L116 | `.pl-stage > .du-rank` |  | 1 |
+| <a id="u-219c5f074f"></a>L117 | `.du-score-no` |  | 3 |
+| <a id="u-d0fa18d717"></a>L118 | `.pl-row-no.is-top` |  | 2 |
+| <a id="u-142b0545bc"></a>L119 | `.pl-stage > .du-mine-box` |  | 4 |
+| <a id="u-9e73739db9"></a>L120 | `.du-mine` |  | 8 |
+| <a id="u-63437c4ac4"></a>L121 | `.du-mine .pl-row-no, .du-mine small` |  | 2 |
+| <a id="u-7b28535f43"></a>L122 | `.du-ranks > .pl-skel + .pl-skel` |  | 1 |
+
+#### <a id="u-2989b768cc"></a>L124–152 · 规则
+
+规则弹层里小棋盘加文字的两列布局，以及各页在平板和手机上的调整。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-e7b3f1aa23"></a>L126 | `.du-lesson` |  | 5 |
+| <a id="u-2d0270852b"></a>L127 | `.du-lesson + .du-lesson` |  | 1 |
+| <a id="u-5ecd2a4d3b"></a>L128 | `.du-lesson.is-plain` |  | 1 |
+| <a id="u-d9b5313283"></a>L129 | `.du-lesson h3` |  | 2 |
+| <a id="u-19d667f5d5"></a>L130 | `.du-lesson p` |  | 4 |
+| <a id="u-01030002fe"></a>L131 | `.du-demo` |  | 3 |
+| <a id="u-743d6d59ed"></a>L132 | `.du-tile-demo` |  | 4 |
+| <a id="u-f3a1717b04"></a>L133 | `.du-tile-demo .du-piece` |  | 2 |
+| <a id="u-25c14a5c14"></a>L134 | `.du-demo:not(.is-tinted) .du-edge` |  | 1 |
+| <a id="u-1b0e3a13a2"></a>L136–138 | `@media (max-width: 1000px)` |  | 1 条子规则 |
+| <a id="u-4ae6380e7e"></a>L137 | `.du-rivals` | `@media (max-width: 1000px)` | 2 |
+| <a id="u-136f88ef51"></a>L139–152 | `@media (max-width: 760px)` |  | 12 条子规则 |
+| <a id="u-0b7aa311b0"></a>L140 | `.du-today` | `@media (max-width: 760px)` | 1 |
+| <a id="u-3ca2ec2926"></a>L141 | `.du-today h1` | `@media (max-width: 760px)` | 2 |
+| <a id="u-c2edeefa03"></a>L142 | `.du-today h1[data-long="5"]` | `@media (max-width: 760px)` | 1 |
+| <a id="u-03f6957db5"></a>L143 | `.du-today h1[data-long="7"]` | `@media (max-width: 760px)` | 1 |
+| <a id="u-1ab340bde6"></a>L144 | `.du-today .pl-poster-cast` | `@media (max-width: 760px)` | 1 |
+| <a id="u-29cdfd8d91"></a>L145 | `.du-ink` | `@media (max-width: 760px)` | 2 |
+| <a id="u-f0be08ef06"></a>L146 | `.du-points` | `@media (max-width: 760px)` | 1 |
+| <a id="u-79ed3fb433"></a>L147 | `.du-chapters` | `@media (max-width: 760px)` | 2 |
+| <a id="u-5b5d434fbf"></a>L148 | `.du-keepers` | `@media (max-width: 760px)` | 1 |
+| <a id="u-659b03d415"></a>L149 | `.du-mine` | `@media (max-width: 760px)` | 1 |
+| <a id="u-9a95d278fb"></a>L150 | `.du-lesson` | `@media (max-width: 760px)` | 2 |
+| <a id="u-01f8a9aed1"></a>L151 | `.du-lesson p` | `@media (max-width: 760px)` | 1 |
+
+### `public/_v024/minigames/pass/duel/css/piece.css` <a id="f-f89de94bc9"></a>
+
+> 一张牌的样式，手牌、棋子、牌组和小牌共用；还有双方颜色和切换小按钮。
+
+- 类型 css · 131 行 · 5,005 字节 · blob `d54e7d0ecd` · 解析：postcss · 索引单元 50
+- 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)
+
+#### <a id="u-bdf59aeea6"></a>L1–27 · 一张牌：半身像铺满，四边点数，职业和星级。大小跟着外面的格子，字号按 --u（宽度的百分之一）算。
+
+双方颜色变量、牌的比例和圆角、半身像铺法；字号单位 `--u` 默认是牌宽的百分之一。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-003dfd0e70"></a>L3–11 | `[data-mode="duel"]` |  | 6 |
+| <a id="u-8f79c45902"></a>L13–25 | `.du-piece` |  | 11 |
+| <a id="u-9d3311fa38"></a>L26 | `.du-art` |  | 5 |
+| <a id="u-c1d569eb23"></a>L27 | `.du-art img` |  | 8 |
+
+#### <a id="u-d55282ec1c"></a>L29–42 · 我方：圆角、实色框。对方：切角、斜纹框
+
+我方圆角实色框，对方切角斜纹框，不只靠颜色区分。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-1864c1071a"></a>L30 | `.du-piece.is-me` |  | 1 |
+| <a id="u-60936010a5"></a>L31 | `.du-piece.is-me .du-art` |  | 2 |
+| <a id="u-c3b68db5d4"></a>L32–36 | `.du-piece.is-foe` |  | 3 |
+| <a id="u-ee75431e82"></a>L37–42 | `.du-piece.is-foe .du-art` |  | 4 |
+
+#### <a id="u-a275943dc0"></a>L44–82 · 四边的点数：贴着边的小深块
+
+四边点数的小深块和加减变色，左下职业图标、右下星级。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-d4d359b0be"></a>L45–56 | `.du-edge` |  | 10 |
+| <a id="u-1d8741b67e"></a>L57 | `.du-edge[data-at="0"]` |  | 3 |
+| <a id="u-19d3248cab"></a>L58 | `.du-edge[data-at="1"]` |  | 3 |
+| <a id="u-dd1ae67ace"></a>L59 | `.du-edge[data-at="2"]` |  | 3 |
+| <a id="u-82a1e56370"></a>L60 | `.du-edge[data-at="3"]` |  | 3 |
+| <a id="u-1437aadfeb"></a>L61 | `.du-edge.is-up` |  | 1 |
+| <a id="u-21977454c3"></a>L62 | `.du-edge.is-down` |  | 1 |
+| <a id="u-6fd5abe09b"></a>L64–73 | `.du-job, .du-stars` |  | 8 |
+| <a id="u-78a8450e10"></a>L74 | `.du-job` |  | 2 |
+| <a id="u-221548f950"></a>L75 | `.du-job .pl-icon` |  | 3 |
+| <a id="u-c4c98c9c16"></a>L76 | `.du-stars` |  | 3 |
+| <a id="u-0824f524b9"></a>L77 | `.is-foe .du-job` |  | 1 |
+| <a id="u-6b0c250b4b"></a>L78 | `.is-foe .du-stars` |  | 1 |
+| <a id="u-79ae368817"></a>L79 | `.du-stars[data-stars="6"]` |  | 1 |
+| <a id="u-6a7e321faf"></a>L80 | `.du-stars[data-stars="5"]` |  | 1 |
+| <a id="u-55db67efd2"></a>L81 | `.du-stars[data-stars="4"]` |  | 1 |
+| <a id="u-f830b96edc"></a>L82 | `.du-stars[data-stars="3"]` |  | 1 |
+
+#### <a id="u-8ae9bb3cfe"></a>L83–89 · 小牌上把脸放大些，才认得出是谁
+
+牌窄时放大半身像，更窄时藏起职业和星级。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-32c1a4e85f"></a>L84–86 | `@container (max-width: 92px)` |  | 1 条子规则 |
+| <a id="u-033792df05"></a>L85 | `.du-art img` | `@container (max-width: 92px)` | 2 |
+| <a id="u-87a77f7306"></a>L87–89 | `@container (max-width: 60px)` |  | 1 条子规则 |
+| <a id="u-d649223c90"></a>L88 | `.du-job, .du-stars` | `@container (max-width: 60px)` | 1 |
+
+#### <a id="u-16202e5ca1"></a>L91–105 · 盖着的牌
+
+牌背：深色斜纹加九宫格图案，对方的牌背同样切角。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-b1409a1901"></a>L92 | `.du-back` |  | 3 |
+| <a id="u-9a60b0a5d0"></a>L93–103 | `.du-back::after` |  | 9 |
+| <a id="u-75b910afa1"></a>L104 | `.is-foe .du-back` |  | 1 |
+| <a id="u-4fd2c530e0"></a>L105 | `.du-piece.is-back:not(.is-foe) .du-back` |  | 1 |
+
+#### <a id="u-19ba5d1e63"></a>L107–109 · 一排五张小牌
+
+五张并排的小牌，带不了的变淡。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-0d8110ddea"></a>L108 | `.du-five` |  | 3 |
+| <a id="u-12454e40f5"></a>L109 | `.du-mini.is-missing` |  | 1 |
+
+#### <a id="u-635e1a42e2"></a>L111–113 · 真人头像不用放大对脸；没传图的放一个字
+
+真人头像不放大，没传图的显示一个字。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-f2c06b87d2"></a>L112 | `.pl-row-art.is-photo img` |  | 2 |
+| <a id="u-070286684d"></a>L113 | `.pl-row-art.is-glyph` |  | 5 |
+
+#### <a id="u-982c06f0ea"></a>L115–131 · 切换用的小按钮：选中是深底
+
+牌组切换、筛选共用的小按钮，选中变深底，另有文字链接样式。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-6f45b0bdbc"></a>L116 | `.du-pills` |  | 3 |
+| <a id="u-700c429359"></a>L117–128 | `.du-pill` |  | 10 |
+| <a id="u-bb92bd9251"></a>L129 | `.du-pill:hover` |  | 1 |
+| <a id="u-abc7dc3cf4"></a>L130 | `.du-pill.is-on` |  | 4 |
+| <a id="u-11fe9c9a2e"></a>L131 | `.du-pill.is-link` |  | 6 |
 
 ### `public/_v024/minigames/pass/farm/css/frame.css` <a id="f-8d7306e5d2"></a>
 

@@ -48,10 +48,10 @@ export function autoDeck(cards, budget) {
 
   const score = (keys) => {
     const deck = keys.map((key) => byKey.get(key).edges);
-    // 每个方向看最大的两条，只有一张能打的方向很容易被针对
+    // 每个方向先要有一条大的，再看第二条：只有一张能打的方向很容易被针对
     const sides = [0, 1, 2, 3].map((at) => deck.map((edges) => edges[at]).sort((a, b) => b - a));
-    const pairs = sides.map(([top, second]) => top + second);
-    return deck.reduce((sum, edges) => sum + worth(edges), 0) + Math.min(...pairs) * 4 + pairs.reduce((sum, pair) => sum + pair, 0);
+    const weakest = (nth) => Math.min(...sides.map((side) => side[nth]));
+    return deck.reduce((sum, edges) => sum + worth(edges), 0) + weakest(0) * 6 + weakest(1) * 3;
   };
   const decks = LEANS.map((lean) => pack([...people.values()], budget, lean)).filter(Boolean);
   const winner = decks.sort((a, b) => score(b) - score(a))[0];

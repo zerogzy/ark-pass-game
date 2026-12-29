@@ -225,11 +225,6 @@ export const deckPage = {
     paintPool();
   },
 
-  /** 指定打开哪一套。 */
-  choose(at) {
-    if (at >= 0) slot = at;
-  },
-
   actions: {
     slot(button) {
       slot = Number(button.dataset.slot);

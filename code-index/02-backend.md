@@ -16,13 +16,13 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | [`app/dev.js`](#f-533c6ec596) | 94 | 28 | 本地预览：`npm run dev` 运行，在一个进程里启动服务端，再起一个网页服务器提供 `public/` 并转发接口，路径规则和 `deploy/ark-game.ngin… |
 | [`app/draw.js`](#f-4d730287a9) | 363 | 37 | 抽卡与自动回收的服务端逻辑。导出 `draw`（`POST /api/draw`）和 `setAutoSell`（`POST /api/set_auto_sell`），以及管理命… |
 | [`app/duel/ai.js`](#f-f4f068864b) | 135 | 24 | 九宫对弈的电脑：四档水平的搜索和打分，每次思考有步数和时间上限；看不见的牌只当成一张中等牌。 |
-| [`app/duel/arena.js`](#f-1c919fc4be) | 164 | 30 | 九宫对弈的擂台：挑对手和陪练、算双方积分、榜单、上赛季奖励。 |
+| [`app/duel/arena.js`](#f-1c919fc4be) | 167 | 30 | 九宫对弈的擂台：挑对手和陪练、算双方积分、记守阵胜负、榜单、上赛季奖励。 |
 | [`app/duel/builder.js`](#f-0b847ac357) | 31 | 13 | 按费用上限随机凑牌组，给今日对局的对手和擂台陪练用。 |
 | [`app/duel/decks.js`](#f-f0cabccdfd) | 56 | 17 | 九宫对弈的组牌：检查五张牌能不能用，改三套牌组和守阵。 |
 | [`app/duel/index.js`](#f-12e541d2b8) | 53 | 25 | 九宫对弈的对外入口：`registerDuel` 注册全部路由，`duelSummary` 给玩法列表提供一行状态。 |
 | [`app/duel/keepers.js`](#f-76e8e363b9) | 143 | 29 | 九宫对弈的对手数据：12 位守擂人、按日期生成的今日对局、按赛季生成的擂台规约和陪练。 |
 | [`app/duel/match.js`](#f-722e6539c4) | 154 | 34 | 一局对弈的开局、走步和给前端看的局面；对手盖着的牌只在这里过滤。 |
-| [`app/duel/play.js`](#f-104ee3933e) | 249 | 54 | 九宫对弈各接口的实现：大厅、组牌、开局、走棋、认输、结算发奖、重发处理和玩法列表的一行字。 |
+| [`app/duel/play.js`](#f-104ee3933e) | 251 | 54 | 九宫对弈各接口的实现：大厅、组牌、开局、走棋、认输、结算发奖、重发处理和玩法列表的一行字。 |
 | [`app/duel/points.js`](#f-5132f7d3b1) | 81 | 28 | 九宫对弈的点数表和费用：由干员编号、星级、阶段、职业推出，启动时算好。 |
 | [`app/duel/rules.js`](#f-85c4c7e626) | 163 | 35 | 九宫对弈的棋盘规则，纯函数：落子、七条规约的翻面先后、撤回、计分和判胜负（张数一样看最后翻子）。 |
 | [`app/duel/seed.js`](#f-8755817912) | 31 | 6 | 由字符串推出的固定随机数，以及随机取一个和打乱数组。 |
@@ -395,9 +395,9 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 ### `app/duel/arena.js` <a id="f-1c919fc4be"></a>
 
-> 九宫对弈的擂台：挑对手和陪练、算双方积分、榜单、上赛季奖励。
+> 九宫对弈的擂台：挑对手和陪练、算双方积分、记守阵胜负、榜单、上赛季奖励。
 
-- 类型 js · 164 行 · 7,442 字节 · blob `447d31e176` · 解析：acorn (module) · 索引单元 30
+- 类型 js · 167 行 · 7,531 字节 · blob `c489171f09` · 解析：acorn (module) · 索引单元 30
 - 被引用：[`app/duel/play.js`](#f-104ee3933e)、[`test/duel-arena.test.mjs`](10-deploy-meta.md#f-979e29991e)
 - 引用：[`app/duel/keepers.js`](#f-76e8e363b9)、[`app/duel/points.js`](#f-5132f7d3b1)、[`app/duel/seed.js`](#f-8755817912)、[`app/duel/values.js`](#f-04ba689abb)、[`app/errors.js`](#f-e9332ddcda)、[`app/play/rewards.js`](#f-64c2f9da22)、[`app/profile.js`](#f-cac0d9f37d)、[`app/util.js`](#f-232b5e880d)
 
@@ -414,7 +414,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-d6abf4b162"></a>L8 | `./seed.js` | `shuffled` | [`app/duel/seed.js`](#f-8755817912) |
 | <a id="u-42184e76cb"></a>L9 | `./values.js` | `ARENA, defenseLevel, seasonCoins` | [`app/duel/values.js`](#f-04ba689abb) |
 
-**导出**：[`arenaOffers`](#u-e04bd705fe)、[`pickRival`](#u-dda4314f3a)、[`pointsChange`](#u-61ab36c567)、[`settleArena`](#u-5d8b621dfe)、[`seasonPrize`](#u-29bbdf59a1)、[`claimSeason`](#u-6299341d15)、[`arenaRank`](#u-0d302d923d)
+**导出**：[`arenaOffers`](#u-e04bd705fe)、[`pickRival`](#u-dda4314f3a)、[`pointsChange`](#u-61ab36c567)、[`settleArena`](#u-5d8b621dfe)、[`seasonPrize`](#u-75db02575d)、[`claimSeason`](#u-227f0f611c)、[`arenaRank`](#u-967aa255a8)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -428,18 +428,18 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-5c8b657440"></a>L35 | 回调 | ↳ `SPARRING_IDS.filter(fn) callback(id)` | （内联小回调） |  |
 | <a id="u-1c25de5d64"></a>L44–60 | 函数 | `async rivalOf(conn, row, offer)` | 把一条对手记录换成现在的名字、积分和牌组；陪练名字前加「陪练·」，玩家不在了或撤了守阵返回 null。 | → [`sparringPartner`](#u-b9fa904df7) [`ownerLabel`](#u-3b320a2c77)<br>← [`readRivals`](#u-c58c4f5b86) [`pickRival`](#u-dda4314f3a) |
 | <a id="u-c58c4f5b86"></a>L62–66 | 函数 | `async readRivals(conn, row)` | 依次用 `rivalOf` 读出 row 里存着的三位对手。 | → [`rivalOf`](#u-1c25de5d64)<br>← [`arenaOffers`](#u-e04bd705fe) |
-| <a id="u-e04bd705fe"></a>L69–89 | 函数 | `async arenaOffers(conn, row, now, { refresh = false, rand = Math.random } = {})` | 返回给前端看的三位对手；要求刷新、换了天、有人失效或打满次数时先重新挑。只给门面卡、费用和输赢各变多少分，不给牌组。 | → [`freshDay`](#u-59818139e9) [`readRivals`](#u-c58c4f5b86) [`drawOffers`](#u-2eeff66d7b) [`costOf`](#u-ac106d019d) [`triesOf`](#u-3c0b5b60b8) [`pointsChange`](#u-61ab36c567)<br>← [`duelArena`](#u-a7bc480c25) |
+| <a id="u-e04bd705fe"></a>L69–89 | 函数 | `async arenaOffers(conn, row, now, { refresh = false, rand = Math.random } = {})` | 返回给前端看的三位对手；要求刷新、换了天、有人失效或打满次数时先重新挑。只给门面卡、费用和输赢各变多少分，不给牌组。 | → [`freshDay`](#u-59818139e9) [`readRivals`](#u-c58c4f5b86) [`drawOffers`](#u-2eeff66d7b) [`costOf`](#u-ac106d019d) [`triesOf`](#u-3c0b5b60b8) [`pointsChange`](#u-61ab36c567)<br>← [`duelArena`](#u-4ad8392637) |
 | <a id="u-292842bfd5"></a>L72 | 函数 | ↳ `stale({ offer, rival })` | 这位对手已经不能打了：找不到人，或今天次数用完。 | → [`triesOf`](#u-3c0b5b60b8) |
 | <a id="u-2b6b091749"></a>L77–88 | 回调 | ↳ `rivals.map(fn) callback({ offer, rival: { deck, key, name, avatar, bot, points } })` | 把一位对手整理成前端要的字段，附带剩余次数和输赢时的积分变化。 |  |
-| <a id="u-dda4314f3a"></a>L92–103 | 函数 | `async pickRival(conn, row, offerId, now)` | 按前端给的随机编号挑定对手，检查还在不在、次数够不够，记一次次数，返回开局要的对手、水平和赛季规约。 | → [`freshDay`](#u-59818139e9) [`HttpError`](#u-3d8d4af116) [`triesOf`](#u-3c0b5b60b8) [`rivalOf`](#u-1c25de5d64) [`defenseLevel`](#u-d1ef760905) [`seasonRules`](#u-1047717078)<br>← [`findFoe`](#u-17b958446a) |
+| <a id="u-dda4314f3a"></a>L92–103 | 函数 | `async pickRival(conn, row, offerId, now)` | 按前端给的随机编号挑定对手，检查还在不在、次数够不够，记一次次数，返回开局要的对手、水平和赛季规约。 | → [`freshDay`](#u-59818139e9) [`HttpError`](#u-3d8d4af116) [`triesOf`](#u-3c0b5b60b8) [`rivalOf`](#u-1c25de5d64) [`defenseLevel`](#u-d1ef760905) [`seasonRules`](#u-1047717078)<br>← [`findFoe`](#u-c3b39e1289) |
 | <a id="u-af441a885a"></a>L94 | 回调 | ↳ `row.arena.offers.find(fn) callback(one)` | （内联小回调） |  |
 | <a id="u-f70fab9fdb"></a>L105 | 函数 | `clamp(value, [low, high])` | 把数值限制在给定的上下限之间。 | ← [`pointsChange`](#u-61ab36c567) |
 | <a id="u-61ab36c567"></a>L108–113 | 函数 | `pointsChange(mine, theirs, outcome, bot)` | 进攻方的积分变化：按双方积分差算预期胜率，赢加输扣，打赢陪练只给一半。 | → [`clamp`](#u-f70fab9fdb)<br>← [`arenaOffers`](#u-e04bd705fe) [`settleArena`](#u-5d8b621dfe) |
-| <a id="u-5d8b621dfe"></a>L116–129 | 函数 | `async settleArena(conn, row, match, outcome)` | 一局擂台下完后改双方积分和赛季战绩，清掉旧对手；守方被打赢小扣、守住小加，陪练不动。返回进攻方的前后积分。 | → [`pointsChange`](#u-61ab36c567)<br>← [`finish`](#u-4fc2a76d60) |
-| <a id="u-29bbdf59a1"></a>L132–134 | 函数 | `seasonPrize(row)` | 上赛季待领的奖励：赛季、积分和缘元，没有是 null。 | → [`seasonCoins`](#u-7724294c5e)<br>← [`claimSeason`](#u-6299341d15) [`duelHome`](#u-d84ff2caee) [`claimPrize`](#u-5b61387eb4) |
-| <a id="u-6299341d15"></a>L137–143 | 函数 | `async claimSeason(conn, session, row, now)` | 领上赛季奖励并清掉待领标记，走 `payReward`，同一台设备领过时到账 0。 | → [`seasonPrize`](#u-29bbdf59a1) [`payReward`](#u-1fc9ed95b5)<br>← [`claimPrize`](#u-5b61387eb4) [`startMatch`](#u-98ee17e7ac) |
-| <a id="u-0d302d923d"></a>L146–164 | 函数 | `async arenaRank(conn, row)` | 本赛季榜单前 50 名和自己的名次；只算主动打过的人，不返回玩家编号。 | → [`profileColumns`](#u-da4d0cddf4) [`ownerLabel`](#u-3b320a2c77)<br>← [`duelHome`](#u-d84ff2caee) [`duelRank`](#u-5c9d5063f1) |
-| <a id="u-d929271bc9"></a>L159–161 | 回调 | ↳ `rows.map(fn) callback({ player_id: id, nickname, avatar, points, wins, games }, index)` | 把一行榜单数据整理成名次、显示名、头像、积分、胜场，并标出是不是自己。 |  |
+| <a id="u-5d8b621dfe"></a>L116–132 | 函数 | `async settleArena(conn, row, match, outcome)` | 一局擂台下完后改双方积分和赛季战绩，清掉旧对手；守方是真人时，被打赢小扣并记一次失守，守住小加并记一次守住，陪练不动。返回进攻方的前后积分。 | → [`pointsChange`](#u-61ab36c567)<br>← [`finish`](#u-546f966a23) |
+| <a id="u-75db02575d"></a>L135–137 | 函数 | `seasonPrize(row)` | 上赛季待领的奖励：赛季、积分和缘元，没有是 null。 | → [`seasonCoins`](#u-7724294c5e)<br>← [`claimSeason`](#u-227f0f611c) [`duelHome`](#u-d84ff2caee) [`claimPrize`](#u-af4a5b6b76) |
+| <a id="u-227f0f611c"></a>L140–146 | 函数 | `async claimSeason(conn, session, row, now)` | 领上赛季奖励并清掉待领标记，走 `payReward`，同一台设备领过时到账 0。 | → [`seasonPrize`](#u-75db02575d) [`payReward`](#u-1fc9ed95b5)<br>← [`claimPrize`](#u-af4a5b6b76) [`startMatch`](#u-d893a156fb) |
+| <a id="u-967aa255a8"></a>L149–167 | 函数 | `async arenaRank(conn, row)` | 本赛季榜单前 50 名和自己的名次；只算主动打过的人，不返回玩家编号。 | → [`profileColumns`](#u-da4d0cddf4) [`ownerLabel`](#u-3b320a2c77)<br>← [`duelHome`](#u-d84ff2caee) [`duelRank`](#u-7c83ee1563) |
+| <a id="u-df7990b5ee"></a>L162–164 | 回调 | ↳ `rows.map(fn) callback({ player_id: id, nickname, avatar, points, wins, games }, index)` | 把一行榜单数据整理成名次、显示名、头像、积分、胜场，并标出是不是自己。 |  |
 
 ### `app/duel/builder.js` <a id="f-0b847ac357"></a>
 
@@ -492,20 +492,20 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-527e1a804c"></a>L7–15 | 函数 | `async ownedKeys(conn, playerId)` | 读玩家手里有哪些卡，每款一次，返回 Set；直接用 SQL 从存档里取，不解析整份存档。 | ← [`duelHome`](#u-d84ff2caee) [`saveDeck`](#u-dec505419c) [`startMatch`](#u-98ee17e7ac) |
+| <a id="u-527e1a804c"></a>L7–15 | 函数 | `async ownedKeys(conn, playerId)` | 读玩家手里有哪些卡，每款一次，返回 Set；直接用 SQL 从存档里取，不解析整份存档。 | ← [`duelHome`](#u-d84ff2caee) [`saveDeck`](#u-ab7f0379b6) [`startMatch`](#u-d893a156fb) |
 | <a id="u-19958a3cab"></a>L14 | 回调 | ↳ `rows.map(fn) callback(row)` | （内联小回调） |  |
-| <a id="u-cbb0d4bb45"></a>L18–28 | 函数 | `checkDeck(cards, owned)` | 检查五张牌：张数、认不认识、干员重复、费用上限、有没有；不合规报错，合规返回其中借来的牌。 | → [`HttpError`](#u-3d8d4af116) [`duelCard`](#u-dbbfe98bc1) [`costOf`](#u-ac106d019d)<br>← [`editDeck`](#u-3cf9ba0b59) [`startMatch`](#u-98ee17e7ac) [`test('借用牌：8–10 张低星，干员不重复，随便挑五张都合规')`](10-deploy-meta.md#u-b0879a6eeb) [`test('组牌校验：张数、认不认识、重复干员、费用、没有的牌')`](10-deploy-meta.md#u-3457ef120c) [`test('守擂人：四章各三位，牌组合规，规约不超过两条，奖励递增')`](10-deploy-meta.md#u-d6e8042cdc) [`test('今日对局和赛季规约：同一天一样，规约 1–2 条，牌组合规')`](10-deploy-meta.md#u-3bd925f737) …+1 |
+| <a id="u-cbb0d4bb45"></a>L18–28 | 函数 | `checkDeck(cards, owned)` | 检查五张牌：张数、认不认识、干员重复、费用上限、有没有；不合规报错，合规返回其中借来的牌。 | → [`HttpError`](#u-3d8d4af116) [`duelCard`](#u-dbbfe98bc1) [`costOf`](#u-ac106d019d)<br>← [`editDeck`](#u-3cf9ba0b59) [`startMatch`](#u-d893a156fb) [`test('借用牌：8–10 张低星，干员不重复，随便挑五张都合规')`](10-deploy-meta.md#u-b0879a6eeb) [`test('组牌校验：张数、认不认识、重复干员、费用、没有的牌')`](10-deploy-meta.md#u-3457ef120c) [`test('守擂人：四章各三位，牌组合规，规约不超过两条，奖励递增')`](10-deploy-meta.md#u-d6e8042cdc) [`test('今日对局和赛季规约：同一天一样，规约 1–2 条，牌组合规')`](10-deploy-meta.md#u-3bd925f737) …+1 |
 | <a id="u-e056f2d4d0"></a>L20 | 回调 | ↳ `cards.map(fn) callback(key)` | （内联小回调） |  |
 | <a id="u-9c82fa7430"></a>L21 | 回调 | ↳ `picked.some(fn) callback(card)` | （内联小回调） |  |
 | <a id="u-9bd6425d82"></a>L22 | 回调 | ↳ `picked.map(fn) callback(card)` | （内联小回调） |  |
 | <a id="u-db0e221666"></a>L25 | 回调 | ↳ `cards.filter(fn) callback(key)` | （内联小回调） |  |
 | <a id="u-e83cb7c1db"></a>L26 | 回调 | ↳ `loans.some(fn) callback(key)` | （内联小回调） |  |
 | <a id="u-115f61b916"></a>L30–33 | 函数 | `readSlot(value)` | 检查牌组序号是不是 0–2 的整数。 | → [`HttpError`](#u-3d8d4af116)<br>← [`editDeck`](#u-3cf9ba0b59) [`setDefense`](#u-945f67869d) |
-| <a id="u-3d3eac1cf9"></a>L36–40 | 函数 | `decksView(decks, owned)` | 把三套牌组整理成前端要的样子：费用，以及每张牌是不是借来的；空的是 null。 | → [`costOf`](#u-ac106d019d)<br>← [`duelHome`](#u-d84ff2caee) [`saveDeck`](#u-dec505419c) [`test('存牌组：清空守阵那套会一起撤掉守阵，空牌组不能守阵')`](10-deploy-meta.md#u-fb1dce15d0) |
+| <a id="u-3d3eac1cf9"></a>L36–40 | 函数 | `decksView(decks, owned)` | 把三套牌组整理成前端要的样子：费用，以及每张牌是不是借来的；空的是 null。 | → [`costOf`](#u-ac106d019d)<br>← [`duelHome`](#u-d84ff2caee) [`saveDeck`](#u-ab7f0379b6) [`test('存牌组：清空守阵那套会一起撤掉守阵，空牌组不能守阵')`](10-deploy-meta.md#u-fb1dce15d0) |
 | <a id="u-89c20a19ee"></a>L36–40 | 回调 | ↳ `decks.map(fn) callback(cards, slot)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-93b266d90c"></a>L39 | 回调 | 　↳ `cards.map(fn) callback(key)` | （内联小回调） |  |
-| <a id="u-3cf9ba0b59"></a>L43–50 | 函数 | `editDeck(row, body, owned)` | 改或清空一套牌组，可顺便设为守阵；清空的正好是守阵时一起撤掉。 | → [`readSlot`](#u-115f61b916) [`checkDeck`](#u-cbb0d4bb45)<br>← [`saveDeck`](#u-dec505419c) [`test('存牌组：清空守阵那套会一起撤掉守阵，空牌组不能守阵')`](10-deploy-meta.md#u-fb1dce15d0) |
-| <a id="u-945f67869d"></a>L52–56 | 函数 | `setDefense(row, body)` | 把一套不为空的牌组设为守阵。 | → [`readSlot`](#u-115f61b916) [`HttpError`](#u-3d8d4af116)<br>← [`saveDefense`](#u-3f67208d41) [`test('存牌组：清空守阵那套会一起撤掉守阵，空牌组不能守阵')`](10-deploy-meta.md#u-fb1dce15d0) |
+| <a id="u-3cf9ba0b59"></a>L43–50 | 函数 | `editDeck(row, body, owned)` | 改或清空一套牌组，可顺便设为守阵；清空的正好是守阵时一起撤掉。 | → [`readSlot`](#u-115f61b916) [`checkDeck`](#u-cbb0d4bb45)<br>← [`saveDeck`](#u-ab7f0379b6) [`test('存牌组：清空守阵那套会一起撤掉守阵，空牌组不能守阵')`](10-deploy-meta.md#u-fb1dce15d0) |
+| <a id="u-945f67869d"></a>L52–56 | 函数 | `setDefense(row, body)` | 把一套不为空的牌组设为守阵。 | → [`readSlot`](#u-115f61b916) [`HttpError`](#u-3d8d4af116)<br>← [`saveDefense`](#u-f8c5c45b29) [`test('存牌组：清空守阵那套会一起撤掉守阵，空牌组不能守阵')`](10-deploy-meta.md#u-fb1dce15d0) |
 
 ### `app/duel/index.js` <a id="f-12e541d2b8"></a>
 
@@ -531,7 +531,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-3f2eff0036"></a>L13 | 函数 | `duelSummary(session)` | 玩法列表上的一行状态，只收 session，交给 `play.js` 的同名函数按当前时间算。 | → [`duelSummary`](#u-022ef95185) |
+| <a id="u-3f2eff0036"></a>L13 | 函数 | `duelSummary(session)` | 玩法列表上的一行状态，只收 session，交给 `play.js` 的同名函数按当前时间算。 | → [`duelSummary`](#u-ef8eff253d) |
 | <a id="u-aee4b65433"></a>L16–26 | const | `cardsPayload` 键：`budget` `hand_size` `deck_slots` `loans` `rules` `tie` `rewards` `arena` `cards` | `GET /api/duel/cards` 的固定内容：费用上限、借用牌、规约和比分相等时的说明、奖励数值、每张牌的点数与费用。 | → [`allDuelCards`](#u-56af3282e0) |
 | <a id="u-e780c022d4"></a>L25 | 回调 | ↳ `allDuelCards().map(fn) callback(card)` | （内联小回调） |  |
 | <a id="u-97ef956395"></a>L28–32 | 函数 | `async duelCall(req, handler)` | 每条对弈路由共用的处理：检查登录、按 `duel` 限流（每分钟 240 次），再交给对应的处理函数。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-53478323f0)<br>← [`registerDuel`](#u-f1b02bfcb7) |
@@ -577,7 +577,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-87737df6a4"></a>L16 | 回调 | ↳ `Array.from({ length: 9 }) callback(_, cell)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-c90fb54f98"></a>L19–29 | 函数 | `keeper(id, chapter, level, lead, rest, lines, rules = [], marks = {})` | 组装一位守擂人：主角卡排牌组第一张，名字取自卡目录，附上三句台词、规约和地形。 | → [`getCard`](#u-f490bffee4) [`field`](#u-ce5729363b)<br>← [`KEEPERS`](#u-5f67774bb4) |
 | <a id="u-5f67774bb4"></a>L31–69 | const | `KEEPERS` | 12 位守擂人，按出场顺序排，每章三位，依次解锁；奖励按这个顺序对应 `REWARDS.keepers`。 | → [`keeper`](#u-c90fb54f98) |
-| <a id="u-ea0cf9353f"></a>L71 | 函数 | `keeperById(id)` | 按编号找守擂人，没有返回 null。 | ← [`findFoe`](#u-17b958446a) |
+| <a id="u-ea0cf9353f"></a>L71 | 函数 | `keeperById(id)` | 按编号找守擂人，没有返回 null。 | ← [`findFoe`](#u-c3b39e1289) |
 | <a id="u-f7566f8725"></a>L71 | 回调 | ↳ `KEEPERS.find(fn) callback(one)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-6105b28436"></a>L74 | const | `CLASH` | 抽规约时不放在一起的组合：逆位和破王。 |  |
 | <a id="u-ada26adcdc"></a>L75 | const | `PROFESSIONS` | 地形标记可能出现的八种职业。 |  |
@@ -590,8 +590,8 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-bbef744951"></a>L95–99 | 函数 | `deckAround(rand, lead)` | 围着主角随机凑一套满费牌，偏向同阵营；罗德岛人太多，不偏向。 | → [`duelCard`](#u-dbbfe98bc1) [`buildDeck`](#u-98bd2a17d4)<br>← [`todayMatch`](#u-438fe6214e) [`sparringPartner`](#u-b9fa904df7) |
 | <a id="u-f340894bd8"></a>L98 | 函数 | ↳ `like(card)` | 同阵营的牌有一半机会被优先选中，罗德岛不算。 |  |
 | <a id="u-cbcc8588c6"></a>L101–107 | const | `TODAY_LINES` | 今日对局的几组通用台词，每组依次是开场、对手赢、对手输。 |  |
-| <a id="u-438fe6214e"></a>L110–123 | 函数 | `todayMatch(day)` | 由日期算出当天的对手、牌组、台词和 1–2 条规约，全服一样。 | → [`seededRandom`](#u-a207a44440) [`pick`](#u-828034bebf) [`getCard`](#u-f490bffee4) [`deckAround`](#u-bbef744951) [`drawRules`](#u-7aba18af9e)<br>← [`duelHome`](#u-d84ff2caee) [`findFoe`](#u-17b958446a) [`test('今日对局和赛季规约：同一天一样，规约 1–2 条，牌组合规')`](10-deploy-meta.md#u-3bd925f737) |
-| <a id="u-1047717078"></a>L126–129 | 函数 | `seasonRules(week)` | 由赛季的周一日期算出这一赛季擂台的 1–2 条规约和地形。 | → [`seededRandom`](#u-a207a44440) [`drawRules`](#u-7aba18af9e)<br>← [`pickRival`](#u-dda4314f3a) [`duelHome`](#u-d84ff2caee) [`duelArena`](#u-a7bc480c25) [`test('今日对局和赛季规约：同一天一样，规约 1–2 条，牌组合规')`](10-deploy-meta.md#u-3bd925f737) |
+| <a id="u-438fe6214e"></a>L110–123 | 函数 | `todayMatch(day)` | 由日期算出当天的对手、牌组、台词和 1–2 条规约，全服一样。 | → [`seededRandom`](#u-a207a44440) [`pick`](#u-828034bebf) [`getCard`](#u-f490bffee4) [`deckAround`](#u-bbef744951) [`drawRules`](#u-7aba18af9e)<br>← [`duelHome`](#u-d84ff2caee) [`findFoe`](#u-c3b39e1289) [`test('今日对局和赛季规约：同一天一样，规约 1–2 条，牌组合规')`](10-deploy-meta.md#u-3bd925f737) |
+| <a id="u-1047717078"></a>L126–129 | 函数 | `seasonRules(week)` | 由赛季的周一日期算出这一赛季擂台的 1–2 条规约和地形。 | → [`seededRandom`](#u-a207a44440) [`drawRules`](#u-7aba18af9e)<br>← [`pickRival`](#u-dda4314f3a) [`duelHome`](#u-d84ff2caee) [`duelArena`](#u-4ad8392637) [`test('今日对局和赛季规约：同一天一样，规约 1–2 条，牌组合规')`](10-deploy-meta.md#u-3bd925f737) |
 | <a id="u-f7adf735d2"></a>L131–136 | const | `SPARRING` | 24 位陪练的门面卡。 |  |
 | <a id="u-cf3b5438d8"></a>L137 | const | `SPARRING_IDS` | 陪练的干员编号，也当作对手编号记次数。 | → [`duelCard`](#u-dbbfe98bc1) |
 | <a id="u-7ccc734576"></a>L137 | 回调 | ↳ `SPARRING.map(fn) callback(key)` | （与所在语句同范围，说明见其上级） |  |
@@ -602,7 +602,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 > 一局对弈的开局、走步和给前端看的局面；对手盖着的牌只在这里过滤。
 
 - 类型 js · 154 行 · 5,917 字节 · blob `e072fafab2` · 解析：acorn (module) · 索引单元 34
-- 被引用：[`app/duel/play.js`](#f-104ee3933e)
+- 被引用：[`app/duel/play.js`](#f-104ee3933e)、[`test/duel-ui.test.mjs`](10-deploy-meta.md#f-38cb8475f2)
 - 引用：[`app/duel/ai.js`](#f-f4f068864b)、[`app/duel/points.js`](#f-5132f7d3b1)、[`app/duel/rules.js`](#f-85c4c7e626)、[`app/duel/seed.js`](#f-8755817912)、[`app/errors.js`](#f-e9332ddcda)
 
 **导入**
@@ -627,7 +627,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-16525b65db"></a>L24–29 | 函数 | `coverSlots(hands, cover, rand)` | 暗手局里给双方各随机选两张盖住；对手的门面卡已经给玩家看过，不拿来盖。 | → [`shuffled`](#u-c3c94d6637)<br>← [`openMatch`](#u-1fa4be4925) |
 | <a id="u-297e20818b"></a>L25–28 | 回调 | ↳ `hands.map(fn) callback(hand, side)` | 给一方选盖哪两张：对手一方先排除门面卡，再随机取两张。 |  |
 | <a id="u-5b130de433"></a>L26 | 回调 | 　↳ `[0, 1, 2, 3, 4].filter(fn) callback(slot)` | （内联小回调） |  |
-| <a id="u-1fa4be4925"></a>L35–51 | 函数 | `openMatch({ id, mode, ref, deck, loans, foe, rules, terrain, now }, rand = Math.random)` | 建一局：把牌的点数写进局面、打乱对手手牌、随机先手、选盖牌；对手先手时顺便走第一步。 | → [`shuffled`](#u-c3c94d6637) [`coverSlots`](#u-16525b65db) [`createTable`](#u-c2cc4c3d91) [`foeTurn`](#u-545e6e6f39)<br>← [`startMatch`](#u-98ee17e7ac) |
+| <a id="u-1fa4be4925"></a>L35–51 | 函数 | `openMatch({ id, mode, ref, deck, loans, foe, rules, terrain, now }, rand = Math.random)` | 建一局：把牌的点数写进局面、打乱对手手牌、随机先手、选盖牌；对手先手时顺便走第一步。 | → [`shuffled`](#u-c3c94d6637) [`coverSlots`](#u-16525b65db) [`createTable`](#u-c2cc4c3d91) [`foeTurn`](#u-545e6e6f39)<br>← [`startMatch`](#u-d893a156fb) [`randomMatch`](10-deploy-meta.md#u-e7f814e67a) |
 | <a id="u-cd41c0af41"></a>L37 | 回调 | ↳ `[deck, shuffled(foeDeck, rand)].map(fn) callback(keys)` | （内联小回调） |  |
 | <a id="u-4a21f79e12"></a>L54–76 | 函数 | `place(match, side, slot, cell)` | 落一枚子并返回按先后排好的事件：放下、共鸣让其他棋子变了点数、每一批翻面。 | → [`boostsOf`](#u-732a256bc4) [`playCard`](#u-23c6a52e94) [`edgesAt`](#u-b84c276956)<br>← [`foeTurn`](#u-545e6e6f39) [`takeTurn`](#u-0e319f86dd) |
 | <a id="u-d640146a13"></a>L70 | 回调 | ↳ `[...after.keys()].filter(fn) callback(at)` | （内联小回调） |  |
@@ -637,12 +637,12 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-4fccb9484f"></a>L81 | 回调 | ↳ `table.cells.map(fn) callback(piece)` | （内联小回调） |  |
 | <a id="u-545e6e6f39"></a>L84–88 | 函数 | `foeTurn(match, rand)` | 轮到对手时让电脑选一步并落子，返回事件；没轮到返回空数组。 | → [`sideToMove`](#u-69fee9ca9a) [`chooseMove`](#u-5c10ba3a98) [`foeSight`](#u-b2490cb724) [`place`](#u-4a21f79e12)<br>← [`openMatch`](#u-1fa4be4925) [`takeTurn`](#u-0e319f86dd) |
 | <a id="u-3db2eb88a6"></a>L90 | 函数 | `inRange(value, end)` | 是不是 0 到上限之间的整数，用来检查前端传来的手牌和格子。 | ← [`takeTurn`](#u-0e319f86dd) |
-| <a id="u-0e319f86dd"></a>L93–100 | 函数 | `takeTurn(match, slot, cell, rand = Math.random)` | 玩家走一步再由电脑接着走，返回这一回合的事件；牌打过了或格子不空时报错，不动局面。 | → [`inRange`](#u-3db2eb88a6) [`HttpError`](#u-3d8d4af116) [`place`](#u-4a21f79e12) [`foeTurn`](#u-545e6e6f39)<br>← [`moveMatch`](#u-d1d30809a8) |
-| <a id="u-86643b38fa"></a>L102 | 函数 | `isFull(match)` | 九格是不是下满了。 | → [`sideToMove`](#u-69fee9ca9a)<br>← [`moveMatch`](#u-d1d30809a8) |
-| <a id="u-5d1eb2ba40"></a>L105–108 | 函数 | `outcomeOf({ table })` | 下满后从玩家角度看是赢还是输，并说明是张数分出的，还是张数一样、靠最后翻子分出的。 | → [`scoreOf`](#u-1c1e4f1053) [`winnerOf`](#u-6f80a88aba)<br>← [`moveMatch`](#u-d1d30809a8) |
+| <a id="u-0e319f86dd"></a>L93–100 | 函数 | `takeTurn(match, slot, cell, rand = Math.random)` | 玩家走一步再由电脑接着走，返回这一回合的事件；牌打过了或格子不空时报错，不动局面。 | → [`inRange`](#u-3db2eb88a6) [`HttpError`](#u-3d8d4af116) [`place`](#u-4a21f79e12) [`foeTurn`](#u-545e6e6f39)<br>← [`moveMatch`](#u-4ff8847a1a) [`test('前端推演和服务端逐步一致：翻面、连锁、加成、比分、同分归谁')`](10-deploy-meta.md#u-d1db0c62cb) |
+| <a id="u-86643b38fa"></a>L102 | 函数 | `isFull(match)` | 九格是不是下满了。 | → [`sideToMove`](#u-69fee9ca9a)<br>← [`moveMatch`](#u-4ff8847a1a) |
+| <a id="u-5d1eb2ba40"></a>L105–108 | 函数 | `outcomeOf({ table })` | 下满后从玩家角度看是赢还是输，并说明是张数分出的，还是张数一样、靠最后翻子分出的。 | → [`scoreOf`](#u-1c1e4f1053) [`winnerOf`](#u-6f80a88aba)<br>← [`moveMatch`](#u-4ff8847a1a) |
 | <a id="u-39fd3cedf4"></a>L110–113 | 函数 | `scoreView(table)` | 把双方张数换成 { me, foe }。 | → [`scoreOf`](#u-1c1e4f1053)<br>← [`matchScore`](#u-ebee07a8de) [`viewOf`](#u-08ae0e58fc) |
-| <a id="u-ebee07a8de"></a>L114 | 函数 | `matchScore(match)` | 一局当前的双方张数。 | → [`scoreView`](#u-39fd3cedf4)<br>← [`finish`](#u-4fc2a76d60) |
-| <a id="u-08ae0e58fc"></a>L117–154 | 函数 | `viewOf(match)` | 把一局整理成能发给前端的完整局面，包括现在比分相等的话算谁赢（tie）；对手盖着的牌只给位置，擂台不给对手编号。 | → [`boostsOf`](#u-732a256bc4) [`sideToMove`](#u-69fee9ca9a) [`edgesAt`](#u-b84c276956) [`handOf`](#u-ed8ae0c300) [`scoreView`](#u-39fd3cedf4)<br>← [`startMatch`](#u-98ee17e7ac) [`currentMatch`](#u-202faa08ba) [`respond`](#u-d5173fb418) |
+| <a id="u-ebee07a8de"></a>L114 | 函数 | `matchScore(match)` | 一局当前的双方张数。 | → [`scoreView`](#u-39fd3cedf4)<br>← [`finish`](#u-546f966a23) |
+| <a id="u-08ae0e58fc"></a>L117–154 | 函数 | `viewOf(match)` | 把一局整理成能发给前端的完整局面，包括现在比分相等的话算谁赢（tie）；对手盖着的牌只给位置，擂台不给对手编号。 | → [`boostsOf`](#u-732a256bc4) [`sideToMove`](#u-69fee9ca9a) [`edgesAt`](#u-b84c276956) [`handOf`](#u-ed8ae0c300) [`scoreView`](#u-39fd3cedf4)<br>← [`startMatch`](#u-d893a156fb) [`currentMatch`](#u-b6635977b9) [`respond`](#u-f21745237f) [`test('前端推演和服务端逐步一致：翻面、连锁、加成、比分、同分归谁')`](10-deploy-meta.md#u-d1db0c62cb) |
 | <a id="u-ed8ae0c300"></a>L121 | 函数 | ↳ `handOf(side, more)` | 列出一方还没打掉的手牌，按传入的函数整理每张。 | ← [`viewOf`](#u-08ae0e58fc) |
 | <a id="u-30efcee100"></a>L121 | 回调 | 　↳ `table.hands[side].flatMap(fn) callback(card, slot)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-f1ca8d7fbd"></a>L134–139 | 回调 | ↳ `table.cells.map(fn) callback(piece, cell)` | 把一格棋子整理成方位、键、加成后的四边和加成，空格是 null。 |  |
@@ -653,7 +653,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 > 九宫对弈各接口的实现：大厅、组牌、开局、走棋、认输、结算发奖、重发处理和玩法列表的一行字。
 
-- 类型 js · 249 行 · 12,163 字节 · blob `85f99b8b09` · 解析：acorn (module) · 索引单元 54
+- 类型 js · 251 行 · 12,255 字节 · blob `fed1c7f0ad` · 解析：acorn (module) · 索引单元 54
 - 被引用：[`app/duel/index.js`](#f-12e541d2b8)、[`test/duel-lab.mjs`](10-deploy-meta.md#f-a28a634870)
 - 引用：[`app/db.js`](#f-c18ecdc614)、[`app/duel/arena.js`](#f-1c919fc4be)、[`app/duel/decks.js`](#f-f0cabccdfd)、[`app/duel/keepers.js`](#f-76e8e363b9)、[`app/duel/match.js`](#f-722e6539c4)、[`app/duel/store.js`](#f-0b95c1e1bc)、[`app/duel/values.js`](#f-04ba689abb)、[`app/errors.js`](#f-e9332ddcda)、[`app/market.js`](#f-e2b32bc91f)、[`app/play/rewards.js`](#f-64c2f9da22)、[`app/util.js`](#f-232b5e880d)
 
@@ -673,60 +673,60 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-ec13c47c3d"></a>L11 | `./store.js` | `loadMatch, loadPlayer, saveMatch, savePlayer` | [`app/duel/store.js`](#f-0b95c1e1bc) |
 | <a id="u-33ab3e3ecb"></a>L12 | `./values.js` | `REWARDS` | [`app/duel/values.js`](#f-04ba689abb) |
 
-**导出**：[`duelHome`](#u-d84ff2caee)、[`saveDeck`](#u-dec505419c)、[`saveDefense`](#u-3f67208d41)、[`duelArena`](#u-a7bc480c25)、[`duelRank`](#u-5c9d5063f1)、[`claimPrize`](#u-5b61387eb4)、[`startMatch`](#u-98ee17e7ac)、[`currentMatch`](#u-202faa08ba)、[`moveMatch`](#u-d1d30809a8)、[`forfeitMatch`](#u-fa8efe8269)、[`duelSummary`](#u-022ef95185)
+**导出**：[`duelHome`](#u-d84ff2caee)、[`saveDeck`](#u-ab7f0379b6)、[`saveDefense`](#u-f8c5c45b29)、[`duelArena`](#u-4ad8392637)、[`duelRank`](#u-7c83ee1563)、[`claimPrize`](#u-af4a5b6b76)、[`startMatch`](#u-d893a156fb)、[`currentMatch`](#u-b6635977b9)、[`moveMatch`](#u-4ff8847a1a)、[`forfeitMatch`](#u-fcdc1b9a9a)、[`duelSummary`](#u-ef8eff253d)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-fd1a39b367"></a>L15 | 函数 | `isOpen(row, index)` | 这位守擂人解锁了没有：第一位总是开着，后面的要赢过前一位。 | ← [`chaptersView`](#u-ff32ef28f8) [`findFoe`](#u-17b958446a) |
-| <a id="u-fa8153f5e6"></a>L16 | 函数 | `beatenThisWeek(row, week)` | 数这一周击败了几位守擂人。 | ← [`duelHome`](#u-d84ff2caee) [`duelSummary`](#u-022ef95185) |
+| <a id="u-fd1a39b367"></a>L15 | 函数 | `isOpen(row, index)` | 这位守擂人解锁了没有：第一位总是开着，后面的要赢过前一位。 | ← [`chaptersView`](#u-ff32ef28f8) [`findFoe`](#u-c3b39e1289) |
+| <a id="u-fa8153f5e6"></a>L16 | 函数 | `beatenThisWeek(row, week)` | 数这一周击败了几位守擂人。 | ← [`duelHome`](#u-d84ff2caee) [`duelSummary`](#u-ef8eff253d) |
 | <a id="u-2ad67f3b59"></a>L16 | 回调 | ↳ `KEEPERS.filter(fn) callback(one)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-b3c06de21a"></a>L18 | 函数 | `faceOf({ id, key, name, level, lines, rules, terrain })` | 对手给大厅看的部分，不含牌组。 | ← [`chaptersView`](#u-ff32ef28f8) [`duelHome`](#u-d84ff2caee) |
 | <a id="u-ff32ef28f8"></a>L20–29 | 函数 | `chaptersView(row, week)` | 把四章守擂人连同解锁、通过、本周击败和奖励整理给前端。 | → [`faceOf`](#u-b3c06de21a) [`isOpen`](#u-fd1a39b367)<br>← [`duelHome`](#u-d84ff2caee) |
 | <a id="u-0695ca909d"></a>L20–29 | 回调 | ↳ `CHAPTERS.map(fn) callback(chapter)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-edaee55c8e"></a>L22–28 | 回调 | 　↳ `KEEPERS.flatMap(fn) callback(one, index)` | 只留属于当前这一章的守擂人，并附上玩家的进度。 |  |
 | <a id="u-81371e34b8"></a>L31–35 | 函数 | `activeView(saved)` | 没下完的那一局的简要信息，没有返回 null。 | ← [`duelHome`](#u-d84ff2caee) |
-| <a id="u-d84ff2caee"></a>L38–69 | 函数 | `async duelHome(session, _body, now = nowSec())` | `/api/duel/home`：一次给齐残局、牌组、守擂进度、今日对局、擂台概况、战绩和缘元。 | → [`nowSec`](#u-7ef54d3d0b) [`withTransaction`](#u-a1db5820a4) [`loadPlayer`](#u-6d474d3766) [`dayStringShanghai`](#u-c34320818e) [`weekKey`](#u-28d27eeb57) [`ownedKeys`](#u-527e1a804c) …+12 |
-| <a id="u-39e86f78ec"></a>L39–68 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 在一个事务里读齐大厅要的数据并拼成响应。 |  |
-| <a id="u-ae4d88a426"></a>L72–77 | 函数 | `withPlayer(session, now, edit)` | 读出玩家这一行、执行修改、再存回去的共用事务。 | → [`withTransaction`](#u-a1db5820a4) [`loadPlayer`](#u-6d474d3766) [`savePlayer`](#u-fb37a97010)<br>← [`saveDeck`](#u-dec505419c) [`saveDefense`](#u-3f67208d41) [`duelArena`](#u-a7bc480c25) [`duelRank`](#u-5c9d5063f1) [`claimPrize`](#u-5b61387eb4) |
-| <a id="u-6896e15e22"></a>L72–77 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-dec505419c"></a>L79–83 | 函数 | `saveDeck(session, body, now = nowSec())` | `/api/duel/deck`：存或清空一套牌组，返回全部牌组和守阵。 | → [`nowSec`](#u-7ef54d3d0b) [`withPlayer`](#u-ae4d88a426) [`ownedKeys`](#u-527e1a804c) [`editDeck`](#u-3cf9ba0b59) [`decksView`](#u-3d3eac1cf9) |
-| <a id="u-cde8c90fe9"></a>L79–83 | 回调 | ↳ `async withPlayer(session) callback(conn, row)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-3f67208d41"></a>L85–88 | 函数 | `saveDefense(session, body, now = nowSec())` | `/api/duel/defense`：换守阵用哪一套。 | → [`nowSec`](#u-7ef54d3d0b) [`withPlayer`](#u-ae4d88a426) [`setDefense`](#u-945f67869d) |
-| <a id="u-ea0026d9a8"></a>L85–88 | 回调 | ↳ `async withPlayer(session) callback(_conn, row)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-a7bc480c25"></a>L90–95 | 函数 | `duelArena(session, body, now = nowSec())` | `/api/duel/arena`：返回赛季规约、积分和三位对手，refresh 为真时换一批。 | → [`nowSec`](#u-7ef54d3d0b) [`withPlayer`](#u-ae4d88a426) [`seasonRules`](#u-1047717078) [`arenaOffers`](#u-e04bd705fe) |
-| <a id="u-5887f9308b"></a>L90–95 | 回调 | ↳ `async withPlayer(session) callback(conn, row)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-5c9d5063f1"></a>L97 | 函数 | `duelRank(session, _body, now = nowSec())` | `/api/duel/rank`：擂台榜单。 | → [`nowSec`](#u-7ef54d3d0b) [`withPlayer`](#u-ae4d88a426) [`arenaRank`](#u-0d302d923d) |
-| <a id="u-d2132a32d1"></a>L97 | 回调 | ↳ `withPlayer(session) callback(conn, row)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-5b61387eb4"></a>L99–103 | 函数 | `claimPrize(session, _body, now = nowSec())` | `/api/duel/claim`：领上赛季奖励，返回到账数和余额。 | → [`nowSec`](#u-7ef54d3d0b) [`withPlayer`](#u-ae4d88a426) [`seasonPrize`](#u-29bbdf59a1) [`HttpError`](#u-3d8d4af116) [`claimSeason`](#u-6299341d15) [`balanceOf`](#u-bfa149142b) |
-| <a id="u-1a184f1823"></a>L99–103 | 回调 | ↳ `async withPlayer(session) callback(conn, row)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-17b958446a"></a>L106–115 | 函数 | `async findFoe(conn, row, { mode, target }, now)` | 按玩法找出对手、规约和地形：擂台按编号挑人，守擂人要先解锁，今日对局按日期算。 | → [`pickRival`](#u-dda4314f3a) [`HttpError`](#u-3d8d4af116) [`todayMatch`](#u-438fe6214e) [`dayStringShanghai`](#u-c34320818e) [`keeperById`](#u-ea0cf9353f) [`isOpen`](#u-fd1a39b367)<br>← [`startMatch`](#u-98ee17e7ac) |
-| <a id="u-794a35f05b"></a>L117–121 | 函数 | `readRequestId(body)` | 读开局请求的编号，缺少或超过 64 字符报错。 | → [`HttpError`](#u-3d8d4af116)<br>← [`startMatch`](#u-98ee17e7ac) |
-| <a id="u-98ee17e7ac"></a>L124–147 | 函数 | `async startMatch(session, body, now = nowSec())` | `/api/duel/start`：检查牌组和对手后开局并存档；同一编号重发给回同一局，还有残局时拒绝。 | → [`nowSec`](#u-7ef54d3d0b) [`readRequestId`](#u-794a35f05b) [`sha256Hex`](#u-34351acb76) [`withTransaction`](#u-a1db5820a4) [`loadPlayer`](#u-6d474d3766) [`loadMatch`](#u-2ce8ebef7f) …+11 |
-| <a id="u-7516d93ecf"></a>L127–146 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 开局的事务：先处理重发和残局，再核对牌、自动发掉没领的赛季奖励、找对手、建局、存档。 |  |
-| <a id="u-202faa08ba"></a>L150–155 | 函数 | `async currentMatch(session)` | `/api/duel/match`：返回最近一局的完整局面，断线回来用。 | → [`withTransaction`](#u-a1db5820a4) [`loadMatch`](#u-2ce8ebef7f) [`viewOf`](#u-08ae0e58fc) |
-| <a id="u-538aa35320"></a>L151–154 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 读出最近一局并整理成前端局面，没有时 match 是 null。 |  |
-| <a id="u-cf150069b6"></a>L158–165 | 函数 | `rewardOf(match, now)` | 赢了该按哪个名目、哪个周期发多少：守擂人按周，今日对局按开局那天，擂台按当天前五胜。 | → [`weekKey`](#u-28d27eeb57) [`dayStringShanghai`](#u-c34320818e)<br>← [`finish`](#u-4fc2a76d60) |
-| <a id="u-ebb3c398f9"></a>L160 | 回调 | ↳ `KEEPERS.findIndex(fn) callback(one)` | （内联小回调） |  |
-| <a id="u-2c84163766"></a>L167 | const | `COUNTERS` 键：`win` `lose` | 赢和输各记到哪个战绩字段。 |  |
-| <a id="u-4fc2a76d60"></a>L170–191 | 函数 | `async finish(conn, session, match, { outcome, reason }, now)` | 结算一局：按传入的结果和原因记战绩、改擂台积分、记守擂进度、发奖，把结果写进 match 并返回结束事件。 | → [`loadPlayer`](#u-6d474d3766) [`settleArena`](#u-5d8b621dfe) [`weekKey`](#u-28d27eeb57) [`payReward`](#u-1fc9ed95b5) [`rewardOf`](#u-cf150069b6) [`savePlayer`](#u-fb37a97010) …+1<br>← [`moveMatch`](#u-d1d30809a8) [`forfeitMatch`](#u-fa8efe8269) |
-| <a id="u-7342321d30"></a>L179 | 回调 | ↳ `KEEPERS.findIndex(fn) callback(one)` | （内联小回调） |  |
-| <a id="u-3250df960f"></a>L194–200 | 函数 | `async openSaved(conn, session, body, same)` | 取出请求指的那一局：重发就给回上次的响应，局不在了或已经下完报错。 | → [`loadMatch`](#u-2ce8ebef7f) [`HttpError`](#u-3d8d4af116) [`same`](#u-5ffe0c63c0)<br>← [`moveMatch`](#u-d1d30809a8) [`forfeitMatch`](#u-fa8efe8269) |
-| <a id="u-d5173fb418"></a>L202–206 | 函数 | `async respond(conn, session, saved, events, last, now)` | 拼好这一步的响应，连同它一起把局面存回去，供重发时原样返回。 | → [`viewOf`](#u-08ae0e58fc) [`balanceOf`](#u-bfa149142b) [`saveMatch`](#u-47c36c3f08)<br>← [`moveMatch`](#u-d1d30809a8) [`forfeitMatch`](#u-fa8efe8269) |
-| <a id="u-d1d30809a8"></a>L209–222 | 函数 | `async moveMatch(session, body, now = nowSec())` | `/api/duel/move`：走一步，turn 对不上报错；下满时结算。同一步重发返回同样的结果。 | → [`nowSec`](#u-7ef54d3d0b) [`withTransaction`](#u-a1db5820a4) [`openSaved`](#u-3250df960f) [`HttpError`](#u-3d8d4af116) [`takeTurn`](#u-0e319f86dd) [`isFull`](#u-86643b38fa) …+3 |
-| <a id="u-f7c60e7caf"></a>L211–221 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 走一步的事务：认重发、核对步数、落子、下满时结算、存档。 |  |
-| <a id="u-5ffe0c63c0"></a>L212 | 函数 | 　↳ `same(last)` | 这次请求和上次走的那一步完全一样，说明是重发。 | ← [`openSaved`](#u-3250df960f) |
-| <a id="u-fa8efe8269"></a>L225–232 | 函数 | `async forfeitMatch(session, body, now = nowSec())` | `/api/duel/forfeit`：认输，按输一局结算；重发返回同样的结果。 | → [`nowSec`](#u-7ef54d3d0b) [`withTransaction`](#u-a1db5820a4) [`openSaved`](#u-3250df960f) [`finish`](#u-4fc2a76d60) [`respond`](#u-d5173fb418) |
-| <a id="u-ffd275dfc6"></a>L226–231 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 认输的事务：认重发、按输结算、存档。 |  |
-| <a id="u-24c3d53f4a"></a>L227 | 回调 | 　↳ `openSaved(conn) callback(last)` | （内联小回调） |  |
-| <a id="u-022ef95185"></a>L235–249 | 函数 | `async duelSummary(session, now = nowSec())` | 玩法列表上的一行字和要不要提醒：先提残局，再提上赛季奖励，否则是本周击败几位。不建存档。 | → [`nowSec`](#u-7ef54d3d0b) [`withTransaction`](#u-a1db5820a4) [`weekKey`](#u-28d27eeb57) [`beatenThisWeek`](#u-fa8153f5e6)<br>← [`duelSummary`](#u-3f2eff0036) |
-| <a id="u-1a38e1b4af"></a>L236–248 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 一次查出对弈存档和残局标记，算出那一行字。 |  |
+| <a id="u-d84ff2caee"></a>L38–71 | 函数 | `async duelHome(session, _body, now = nowSec())` | `/api/duel/home`：一次给齐残局、拥有的牌、牌组、守擂进度、今日对局、擂台概况（含守阵守住和失守次数）、战绩和缘元。 | → [`nowSec`](#u-7ef54d3d0b) [`withTransaction`](#u-a1db5820a4) [`loadPlayer`](#u-6d474d3766) [`dayStringShanghai`](#u-c34320818e) [`weekKey`](#u-28d27eeb57) [`ownedKeys`](#u-527e1a804c) …+12 |
+| <a id="u-39e86f78ec"></a>L39–70 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 在一个事务里读齐大厅要的数据并拼成响应。 |  |
+| <a id="u-bb99e43821"></a>L74–79 | 函数 | `withPlayer(session, now, edit)` | 读出玩家这一行、执行修改、再存回去的共用事务。 | → [`withTransaction`](#u-a1db5820a4) [`loadPlayer`](#u-6d474d3766) [`savePlayer`](#u-fb37a97010)<br>← [`saveDeck`](#u-ab7f0379b6) [`saveDefense`](#u-f8c5c45b29) [`duelArena`](#u-4ad8392637) [`duelRank`](#u-7c83ee1563) [`claimPrize`](#u-af4a5b6b76) |
+| <a id="u-9c28e5a4ff"></a>L74–79 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ab7f0379b6"></a>L81–85 | 函数 | `saveDeck(session, body, now = nowSec())` | `/api/duel/deck`：存或清空一套牌组，返回全部牌组和守阵。 | → [`nowSec`](#u-7ef54d3d0b) [`withPlayer`](#u-bb99e43821) [`ownedKeys`](#u-527e1a804c) [`editDeck`](#u-3cf9ba0b59) [`decksView`](#u-3d3eac1cf9) |
+| <a id="u-4206623e0c"></a>L81–85 | 回调 | ↳ `async withPlayer(session) callback(conn, row)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f8c5c45b29"></a>L87–90 | 函数 | `saveDefense(session, body, now = nowSec())` | `/api/duel/defense`：换守阵用哪一套。 | → [`nowSec`](#u-7ef54d3d0b) [`withPlayer`](#u-bb99e43821) [`setDefense`](#u-945f67869d) |
+| <a id="u-8437ca2cc3"></a>L87–90 | 回调 | ↳ `async withPlayer(session) callback(_conn, row)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4ad8392637"></a>L92–97 | 函数 | `duelArena(session, body, now = nowSec())` | `/api/duel/arena`：返回赛季规约、积分和三位对手，refresh 为真时换一批。 | → [`nowSec`](#u-7ef54d3d0b) [`withPlayer`](#u-bb99e43821) [`seasonRules`](#u-1047717078) [`arenaOffers`](#u-e04bd705fe) |
+| <a id="u-8c81875014"></a>L92–97 | 回调 | ↳ `async withPlayer(session) callback(conn, row)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7c83ee1563"></a>L99 | 函数 | `duelRank(session, _body, now = nowSec())` | `/api/duel/rank`：擂台榜单。 | → [`nowSec`](#u-7ef54d3d0b) [`withPlayer`](#u-bb99e43821) [`arenaRank`](#u-967aa255a8) |
+| <a id="u-1a184f1823"></a>L99 | 回调 | ↳ `withPlayer(session) callback(conn, row)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-af4a5b6b76"></a>L101–105 | 函数 | `claimPrize(session, _body, now = nowSec())` | `/api/duel/claim`：领上赛季奖励，返回到账数和余额。 | → [`nowSec`](#u-7ef54d3d0b) [`withPlayer`](#u-bb99e43821) [`seasonPrize`](#u-75db02575d) [`HttpError`](#u-3d8d4af116) [`claimSeason`](#u-227f0f611c) [`balanceOf`](#u-bfa149142b) |
+| <a id="u-bb482ce655"></a>L101–105 | 回调 | ↳ `async withPlayer(session) callback(conn, row)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c3b39e1289"></a>L108–117 | 函数 | `async findFoe(conn, row, { mode, target }, now)` | 按玩法找出对手、规约和地形：擂台按编号挑人，守擂人要先解锁，今日对局按日期算。 | → [`pickRival`](#u-dda4314f3a) [`HttpError`](#u-3d8d4af116) [`todayMatch`](#u-438fe6214e) [`dayStringShanghai`](#u-c34320818e) [`keeperById`](#u-ea0cf9353f) [`isOpen`](#u-fd1a39b367)<br>← [`startMatch`](#u-d893a156fb) |
+| <a id="u-e0843dc140"></a>L119–123 | 函数 | `readRequestId(body)` | 读开局请求的编号，缺少或超过 64 字符报错。 | → [`HttpError`](#u-3d8d4af116)<br>← [`startMatch`](#u-d893a156fb) |
+| <a id="u-d893a156fb"></a>L126–149 | 函数 | `async startMatch(session, body, now = nowSec())` | `/api/duel/start`：检查牌组和对手后开局并存档；同一编号重发给回同一局，还有残局时拒绝。 | → [`nowSec`](#u-7ef54d3d0b) [`readRequestId`](#u-e0843dc140) [`sha256Hex`](#u-34351acb76) [`withTransaction`](#u-a1db5820a4) [`loadPlayer`](#u-6d474d3766) [`loadMatch`](#u-2ce8ebef7f) …+11 |
+| <a id="u-4775bbd871"></a>L129–148 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 开局的事务：先处理重发和残局，再核对牌、自动发掉没领的赛季奖励、找对手、建局、存档。 |  |
+| <a id="u-b6635977b9"></a>L152–157 | 函数 | `async currentMatch(session)` | `/api/duel/match`：返回最近一局的完整局面，断线回来用。 | → [`withTransaction`](#u-a1db5820a4) [`loadMatch`](#u-2ce8ebef7f) [`viewOf`](#u-08ae0e58fc) |
+| <a id="u-83a5615535"></a>L153–156 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 读出最近一局并整理成前端局面，没有时 match 是 null。 |  |
+| <a id="u-80bfc6efa0"></a>L160–167 | 函数 | `rewardOf(match, now)` | 赢了该按哪个名目、哪个周期发多少：守擂人按周，今日对局按开局那天，擂台按当天前五胜。 | → [`weekKey`](#u-28d27eeb57) [`dayStringShanghai`](#u-c34320818e)<br>← [`finish`](#u-546f966a23) |
+| <a id="u-1afe59dd5d"></a>L162 | 回调 | ↳ `KEEPERS.findIndex(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-4bab8ea418"></a>L169 | const | `COUNTERS` 键：`win` `lose` | 赢和输各记到哪个战绩字段。 |  |
+| <a id="u-546f966a23"></a>L172–193 | 函数 | `async finish(conn, session, match, { outcome, reason }, now)` | 结算一局：按传入的结果和原因记战绩、改擂台积分、记守擂进度、发奖，把结果写进 match 并返回结束事件。 | → [`loadPlayer`](#u-6d474d3766) [`settleArena`](#u-5d8b621dfe) [`weekKey`](#u-28d27eeb57) [`payReward`](#u-1fc9ed95b5) [`rewardOf`](#u-80bfc6efa0) [`savePlayer`](#u-fb37a97010) …+1<br>← [`moveMatch`](#u-4ff8847a1a) [`forfeitMatch`](#u-fcdc1b9a9a) |
+| <a id="u-3b93c9c6c9"></a>L181 | 回调 | ↳ `KEEPERS.findIndex(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-5fc2841c96"></a>L196–202 | 函数 | `async openSaved(conn, session, body, same)` | 取出请求指的那一局：重发就给回上次的响应，局不在了或已经下完报错。 | → [`loadMatch`](#u-2ce8ebef7f) [`HttpError`](#u-3d8d4af116) [`same`](#u-88064d2db5)<br>← [`moveMatch`](#u-4ff8847a1a) [`forfeitMatch`](#u-fcdc1b9a9a) |
+| <a id="u-f21745237f"></a>L204–208 | 函数 | `async respond(conn, session, saved, events, last, now)` | 拼好这一步的响应，连同它一起把局面存回去，供重发时原样返回。 | → [`viewOf`](#u-08ae0e58fc) [`balanceOf`](#u-bfa149142b) [`saveMatch`](#u-47c36c3f08)<br>← [`moveMatch`](#u-4ff8847a1a) [`forfeitMatch`](#u-fcdc1b9a9a) |
+| <a id="u-4ff8847a1a"></a>L211–224 | 函数 | `async moveMatch(session, body, now = nowSec())` | `/api/duel/move`：走一步，turn 对不上报错；下满时结算。同一步重发返回同样的结果。 | → [`nowSec`](#u-7ef54d3d0b) [`withTransaction`](#u-a1db5820a4) [`openSaved`](#u-5fc2841c96) [`HttpError`](#u-3d8d4af116) [`takeTurn`](#u-0e319f86dd) [`isFull`](#u-86643b38fa) …+3 |
+| <a id="u-821264ed8d"></a>L213–223 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 走一步的事务：认重发、核对步数、落子、下满时结算、存档。 |  |
+| <a id="u-88064d2db5"></a>L214 | 函数 | 　↳ `same(last)` | 这次请求和上次走的那一步完全一样，说明是重发。 | ← [`openSaved`](#u-5fc2841c96) |
+| <a id="u-fcdc1b9a9a"></a>L227–234 | 函数 | `async forfeitMatch(session, body, now = nowSec())` | `/api/duel/forfeit`：认输，按输一局结算；重发返回同样的结果。 | → [`nowSec`](#u-7ef54d3d0b) [`withTransaction`](#u-a1db5820a4) [`openSaved`](#u-5fc2841c96) [`finish`](#u-546f966a23) [`respond`](#u-f21745237f) |
+| <a id="u-1013162ca0"></a>L228–233 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 认输的事务：认重发、按输结算、存档。 |  |
+| <a id="u-2ecbf6d05f"></a>L229 | 回调 | 　↳ `openSaved(conn) callback(last)` | （内联小回调） |  |
+| <a id="u-ef8eff253d"></a>L237–251 | 函数 | `async duelSummary(session, now = nowSec())` | 玩法列表上的一行字和要不要提醒：先提残局，再提上赛季奖励，否则是本周击败几位。不建存档。 | → [`nowSec`](#u-7ef54d3d0b) [`withTransaction`](#u-a1db5820a4) [`weekKey`](#u-28d27eeb57) [`beatenThisWeek`](#u-fa8153f5e6)<br>← [`duelSummary`](#u-3f2eff0036) |
+| <a id="u-d143fb8b8e"></a>L238–250 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 一次查出对弈存档和残局标记，算出那一行字。 |  |
 
 ### `app/duel/points.js` <a id="f-5132f7d3b1"></a>
 
 > 九宫对弈的点数表和费用：由干员编号、星级、阶段、职业推出，启动时算好。
 
 - 类型 js · 81 行 · 2,954 字节 · blob `6e7f9e0b32` · 解析：acorn (module) · 索引单元 28
-- 被引用：[`app/duel/arena.js`](#f-1c919fc4be)、[`app/duel/builder.js`](#f-0b847ac357)、[`app/duel/decks.js`](#f-f0cabccdfd)、[`app/duel/index.js`](#f-12e541d2b8)、[`app/duel/keepers.js`](#f-76e8e363b9)、[`app/duel/match.js`](#f-722e6539c4)、[`test/duel-points.test.mjs`](10-deploy-meta.md#f-7d5a80c6da)、[`test/duel-rules.test.mjs`](10-deploy-meta.md#f-a14eb4aa97)、[`tools/duel-sim.mjs`](10-deploy-meta.md#f-8daede52f2)
+- 被引用：[`app/duel/arena.js`](#f-1c919fc4be)、[`app/duel/builder.js`](#f-0b847ac357)、[`app/duel/decks.js`](#f-f0cabccdfd)、[`app/duel/index.js`](#f-12e541d2b8)、[`app/duel/keepers.js`](#f-76e8e363b9)、[`app/duel/match.js`](#f-722e6539c4)、[`test/duel-points.test.mjs`](10-deploy-meta.md#f-7d5a80c6da)、[`test/duel-rules.test.mjs`](10-deploy-meta.md#f-a14eb4aa97)、[`test/duel-ui.test.mjs`](10-deploy-meta.md#f-38cb8475f2)、[`tools/duel-sim.mjs`](10-deploy-meta.md#f-8daede52f2)
 - 引用：[`app/catalog.js`](#f-46d4d69acf)、[`app/duel/seed.js`](#f-8755817912)、[`app/duel/values.js`](#f-04ba689abb)
 
 **导入**
@@ -761,9 +761,9 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-2b410256fc"></a>L59–64 | 函数 | `edgesOf(card)` | 用干员编号做种子算出一张卡的四边点数，总点数由星级、阶段和 0–1 的随机数决定。 | → [`seededRandom`](#u-a207a44440) [`weightsOf`](#u-cc652214eb) [`spread`](#u-fa1ca2781b)<br>← [`table`](#u-c76935eb6c) |
 | <a id="u-c76935eb6c"></a>L66–75 | const | `table` | 启动时算好的全部对弈牌：键、干员、点数、费用、星级、阶段、阵营、职业。 | → [`getCatalogPayload`](#u-07c75f3369) [`edgesOf`](#u-2b410256fc) |
 | <a id="u-24280eabb1"></a>L66–75 | 回调 | ↳ `getCatalogPayload().cards.map(fn) callback(card)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-dbbfe98bc1"></a>L78 | 函数 | `duelCard(key)` | 按键取对弈牌，没有返回 null。 | ← [`buildDeck`](#u-98bd2a17d4) [`checkDeck`](#u-cbb0d4bb45) [`deckAround`](#u-bbef744951) [`SPARRING_IDS`](#u-cf3b5438d8) [`handCard`](#u-0049afc4a0) [`costOf`](#u-ac106d019d) …+2 |
-| <a id="u-56af3282e0"></a>L79 | 函数 | `allDuelCards()` | 全部对弈牌的数组。 | ← [`pool`](#u-7c74e246cd) [`cardsPayload`](#u-aee4b65433) [`LEADS`](#u-f4ecfdd95f) [`cards`](10-deploy-meta.md#u-efc0b304c2) [`costs`](10-deploy-meta.md#u-dff3598ef6) |
-| <a id="u-ac106d019d"></a>L80 | 函数 | `costOf(keys)` | 几张牌的费用之和。 | → [`duelCard`](#u-dbbfe98bc1)<br>← [`arenaOffers`](#u-e04bd705fe) [`checkDeck`](#u-cbb0d4bb45) [`decksView`](#u-3d3eac1cf9) [`test('陪练和随机牌组都合规，费用基本用满')`](10-deploy-meta.md#u-6fe28e62fc) [`keepers`](10-deploy-meta.md#u-5423721072) |
+| <a id="u-dbbfe98bc1"></a>L78 | 函数 | `duelCard(key)` | 按键取对弈牌，没有返回 null。 | ← [`buildDeck`](#u-98bd2a17d4) [`checkDeck`](#u-cbb0d4bb45) [`deckAround`](#u-bbef744951) [`SPARRING_IDS`](#u-cf3b5438d8) [`handCard`](#u-0049afc4a0) [`costOf`](#u-ac106d019d) …+4 |
+| <a id="u-56af3282e0"></a>L79 | 函数 | `allDuelCards()` | 全部对弈牌的数组。 | ← [`pool`](#u-7c74e246cd) [`cardsPayload`](#u-aee4b65433) [`LEADS`](#u-f4ecfdd95f) [`cards`](10-deploy-meta.md#u-efc0b304c2) [`randomMatch`](10-deploy-meta.md#u-e7f814e67a) [`test('自动组牌：五位不同的干员，不超费用，四个方向都有硬边；只有借用牌也能组')`](10-deploy-meta.md#u-6309b80eb8) …+1 |
+| <a id="u-ac106d019d"></a>L80 | 函数 | `costOf(keys)` | 几张牌的费用之和。 | → [`duelCard`](#u-dbbfe98bc1)<br>← [`arenaOffers`](#u-e04bd705fe) [`checkDeck`](#u-cbb0d4bb45) [`decksView`](#u-3d3eac1cf9) [`test('陪练和随机牌组都合规，费用基本用满')`](10-deploy-meta.md#u-6fe28e62fc) [`test('自动组牌：五位不同的干员，不超费用，四个方向都有硬边；只有借用牌也能组')`](10-deploy-meta.md#u-6309b80eb8) [`keepers`](10-deploy-meta.md#u-5423721072) |
 | <a id="u-98d7e65e2f"></a>L80 | 回调 | ↳ `keys.reduce(fn) callback(sum, key)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-6783d92f4f"></a>L81 | 函数 | `nameOf(key)` | 卡对应的干员中文名。 | → [`getCard`](#u-f490bffee4) |
 
@@ -772,7 +772,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 > 九宫对弈的棋盘规则，纯函数：落子、七条规约的翻面先后、撤回、计分和判胜负（张数一样看最后翻子）。
 
 - 类型 js · 163 行 · 6,675 字节 · blob `dd7d1bfc4d` · 解析：acorn (module) · 索引单元 35
-- 被引用：[`app/duel/ai.js`](#f-f4f068864b)、[`app/duel/index.js`](#f-12e541d2b8)、[`app/duel/keepers.js`](#f-76e8e363b9)、[`app/duel/match.js`](#f-722e6539c4)、[`test/duel-points.test.mjs`](10-deploy-meta.md#f-7d5a80c6da)、[`test/duel-rules.test.mjs`](10-deploy-meta.md#f-a14eb4aa97)、[`tools/duel-sim.mjs`](10-deploy-meta.md#f-8daede52f2)
+- 被引用：[`app/duel/ai.js`](#f-f4f068864b)、[`app/duel/index.js`](#f-12e541d2b8)、[`app/duel/keepers.js`](#f-76e8e363b9)、[`app/duel/match.js`](#f-722e6539c4)、[`public/_v024/minigames/pass/duel/js/rules.js`](03-frontend-js.md#f-19d99fa81a)、[`test/duel-points.test.mjs`](10-deploy-meta.md#f-7d5a80c6da)、[`test/duel-rules.test.mjs`](10-deploy-meta.md#f-a14eb4aa97)、[`test/duel-ui.test.mjs`](10-deploy-meta.md#f-38cb8475f2)、[`tools/duel-sim.mjs`](10-deploy-meta.md#f-8daede52f2)
 
 **导出**：[`RULES`](#u-db76464d4c)、[`RULE_CODES`](#u-facf2d5545)、[`TIE_TEXT`](#u-c36c7a95c4)、[`NEIGHBORS`](#u-406af4e724)、[`createTable`](#u-c2cc4c3d91)、[`sideToMove`](#u-69fee9ca9a)、[`boostsOf`](#u-732a256bc4)、[`edgesAt`](#u-b84c276956)、[`beats`](#u-00725183b4)、[`playCard`](#u-23c6a52e94)、[`undoCard`](#u-dd13356da7)、[`scoreOf`](#u-1c1e4f1053)、[`winnerOf`](#u-6f80a88aba)
 
@@ -819,7 +819,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 > 由字符串推出的固定随机数，以及随机取一个和打乱数组。
 
 - 类型 js · 31 行 · 907 字节 · blob `0482e492d4` · 解析：acorn (module) · 索引单元 6
-- 被引用：[`app/duel/arena.js`](#f-1c919fc4be)、[`app/duel/builder.js`](#f-0b847ac357)、[`app/duel/keepers.js`](#f-76e8e363b9)、[`app/duel/match.js`](#f-722e6539c4)、[`app/duel/points.js`](#f-5132f7d3b1)、[`test/duel-points.test.mjs`](10-deploy-meta.md#f-7d5a80c6da)、[`test/duel-rules.test.mjs`](10-deploy-meta.md#f-a14eb4aa97)、[`tools/duel-sim.mjs`](10-deploy-meta.md#f-8daede52f2)
+- 被引用：[`app/duel/arena.js`](#f-1c919fc4be)、[`app/duel/builder.js`](#f-0b847ac357)、[`app/duel/keepers.js`](#f-76e8e363b9)、[`app/duel/match.js`](#f-722e6539c4)、[`app/duel/points.js`](#f-5132f7d3b1)、[`test/duel-points.test.mjs`](10-deploy-meta.md#f-7d5a80c6da)、[`test/duel-rules.test.mjs`](10-deploy-meta.md#f-a14eb4aa97)、[`test/duel-ui.test.mjs`](10-deploy-meta.md#f-38cb8475f2)、[`tools/duel-sim.mjs`](10-deploy-meta.md#f-8daede52f2)
 
 **导出**：[`seededRandom`](#u-a207a44440)、[`pick`](#u-828034bebf)、[`shuffled`](#u-c3c94d6637)
 
@@ -830,13 +830,13 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-a207a44440"></a>L12–20 | 函数 | `seededRandom(text)` | 由字符串得到固定的随机数函数，用法同 `Math.random`。 | → [`hash`](#u-5fd619143e)<br>← [`todayMatch`](#u-438fe6214e) [`seasonRules`](#u-1047717078) [`sparringPartner`](#u-b9fa904df7) [`edgesOf`](#u-2b410256fc) [`test('陪练和随机牌组都合规，费用基本用满')`](10-deploy-meta.md#u-6fe28e62fc) [`test('撤回一步后局面和原来一模一样')`](10-deploy-meta.md#u-bb808ddcd6) …+2 |
 | <a id="u-dbf12a4062"></a>L14–19 | 回调 | ↳ `(returned fn)()` | 生成下一个伪随机数并推进内部状态。 |  |
 | <a id="u-828034bebf"></a>L22 | 函数 | `pick(list, rand)` | 从数组里随机取一个。 | ← [`drawRules`](#u-7aba18af9e) [`todayMatch`](#u-438fe6214e) [`weightsOf`](#u-cc652214eb) [`costs`](10-deploy-meta.md#u-dff3598ef6) [`make`](10-deploy-meta.md#u-d3c36e4d4a) |
-| <a id="u-c3c94d6637"></a>L24–31 | 函数 | `shuffled(list, rand)` | 返回打乱顺序的新数组，不改原数组。 | ← [`drawOffers`](#u-2eeff66d7b) [`buildDeck`](#u-98bd2a17d4) [`coverSlots`](#u-16525b65db) [`openMatch`](#u-1fa4be4925) [`duel`](10-deploy-meta.md#u-97370efab4) [`keepers`](10-deploy-meta.md#u-5423721072) |
+| <a id="u-c3c94d6637"></a>L24–31 | 函数 | `shuffled(list, rand)` | 返回打乱顺序的新数组，不改原数组。 | ← [`drawOffers`](#u-2eeff66d7b) [`buildDeck`](#u-98bd2a17d4) [`coverSlots`](#u-16525b65db) [`openMatch`](#u-1fa4be4925) [`randomMatch`](10-deploy-meta.md#u-e7f814e67a) [`test('前端推演和服务端逐步一致：翻面、连锁、加成、比分、同分归谁')`](10-deploy-meta.md#u-d1db0c62cb) …+3 |
 
 ### `app/duel/store.js` <a id="f-0b95c1e1bc"></a>
 
 > 九宫对弈的存取：每人一行的存档、最近一局、每周一换赛季。
 
-- 类型 js · 80 行 · 3,576 字节 · blob `31ddcd8bf2` · 解析：acorn (module) · 索引单元 9
+- 类型 js · 80 行 · 3,705 字节 · blob `e4ab46ed2c` · 解析：acorn (module) · 索引单元 9
 - 被引用：[`app/duel/play.js`](#f-104ee3933e)
 - 引用：[`app/duel/values.js`](#f-04ba689abb)、[`app/market.js`](#f-e2b32bc91f)
 
@@ -851,20 +851,20 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-a34936cc4b"></a>L9–19 | 函数 | `async rollSeason(conn, week)` | 把还停在旧赛季的人一起换到新赛季：积分向 1000 收一半，清掉战绩和对手，打过的人记下待领奖励。 | ← [`loadPlayer`](#u-6d474d3766) |
+| <a id="u-a34936cc4b"></a>L9–19 | 函数 | `async rollSeason(conn, week)` | 把还停在旧赛季的人一起换到新赛季：积分向 1000 收一半，清掉战绩、守阵胜负和对手，打过的人记下待领奖励。 | ← [`loadPlayer`](#u-6d474d3766) |
 | <a id="u-0628e8ebea"></a>L21–30 | 函数 | `readPlayer(row)` | 把数据库里的一行还原成对象：三套牌组补齐、守擂进度和擂台数据解析好。 | ← [`loadPlayer`](#u-6d474d3766) |
 | <a id="u-df033c72a6"></a>L26 | 回调 | ↳ `Array.from({ length: DECK_SLOTS }) callback(_, slot)` | （内联小回调） |  |
-| <a id="u-6d474d3766"></a>L33–42 | 函数 | `async loadPlayer(conn, playerId, now)` | 先换赛季，没有存档就建一行，再读出玩家的对弈存档。 | → [`weekKey`](#u-28d27eeb57) [`rollSeason`](#u-a34936cc4b) [`readPlayer`](#u-0628e8ebea)<br>← [`duelHome`](#u-d84ff2caee) [`withPlayer`](#u-ae4d88a426) [`startMatch`](#u-98ee17e7ac) [`finish`](#u-4fc2a76d60) |
-| <a id="u-fb37a97010"></a>L44–56 | 函数 | `async savePlayer(conn, row)` | 把玩家的对弈存档写回去，不含赛季字段。 | ← [`withPlayer`](#u-ae4d88a426) [`startMatch`](#u-98ee17e7ac) [`finish`](#u-4fc2a76d60) |
-| <a id="u-2ce8ebef7f"></a>L59–68 | 函数 | `async loadMatch(conn, playerId)` | 读最近一局：局面、上次请求和响应、开局编号，没有返回 null。 | ← [`duelHome`](#u-d84ff2caee) [`startMatch`](#u-98ee17e7ac) [`currentMatch`](#u-202faa08ba) [`openSaved`](#u-3250df960f) |
-| <a id="u-47c36c3f08"></a>L71–80 | 函数 | `async saveMatch(conn, playerId, { match, last, requestId, requestHash }, now)` | 存最近一局，每人只有一行，新开的局会盖掉旧的。 | ← [`startMatch`](#u-98ee17e7ac) [`respond`](#u-d5173fb418) |
+| <a id="u-6d474d3766"></a>L33–42 | 函数 | `async loadPlayer(conn, playerId, now)` | 先换赛季，没有存档就建一行，再读出玩家的对弈存档。 | → [`weekKey`](#u-28d27eeb57) [`rollSeason`](#u-a34936cc4b) [`readPlayer`](#u-0628e8ebea)<br>← [`duelHome`](#u-d84ff2caee) [`withPlayer`](#u-bb99e43821) [`startMatch`](#u-d893a156fb) [`finish`](#u-546f966a23) |
+| <a id="u-fb37a97010"></a>L44–56 | 函数 | `async savePlayer(conn, row)` | 把玩家的对弈存档写回去，不含赛季字段。 | ← [`withPlayer`](#u-bb99e43821) [`startMatch`](#u-d893a156fb) [`finish`](#u-546f966a23) |
+| <a id="u-2ce8ebef7f"></a>L59–68 | 函数 | `async loadMatch(conn, playerId)` | 读最近一局：局面、上次请求和响应、开局编号，没有返回 null。 | ← [`duelHome`](#u-d84ff2caee) [`startMatch`](#u-d893a156fb) [`currentMatch`](#u-b6635977b9) [`openSaved`](#u-5fc2841c96) |
+| <a id="u-47c36c3f08"></a>L71–80 | 函数 | `async saveMatch(conn, playerId, { match, last, requestId, requestHash }, now)` | 存最近一局，每人只有一行，新开的局会盖掉旧的。 | ← [`startMatch`](#u-d893a156fb) [`respond`](#u-f21745237f) |
 
 ### `app/duel/values.js` <a id="f-04ba689abb"></a>
 
 > 九宫对弈的全部数值：费用、点数、借用牌、奖励、擂台积分。
 
 - 类型 js · 73 行 · 2,112 字节 · blob `a3451f8698` · 解析：acorn (module) · 索引单元 13
-- 被引用：[`app/duel/arena.js`](#f-1c919fc4be)、[`app/duel/builder.js`](#f-0b847ac357)、[`app/duel/decks.js`](#f-f0cabccdfd)、[`app/duel/index.js`](#f-12e541d2b8)、[`app/duel/play.js`](#f-104ee3933e)、[`app/duel/points.js`](#f-5132f7d3b1)、[`app/duel/store.js`](#f-0b95c1e1bc)、[`test/duel-lab.mjs`](10-deploy-meta.md#f-a28a634870)、[`test/duel-points.test.mjs`](10-deploy-meta.md#f-7d5a80c6da)、[`tools/duel-sim.mjs`](10-deploy-meta.md#f-8daede52f2)
+- 被引用：[`app/duel/arena.js`](#f-1c919fc4be)、[`app/duel/builder.js`](#f-0b847ac357)、[`app/duel/decks.js`](#f-f0cabccdfd)、[`app/duel/index.js`](#f-12e541d2b8)、[`app/duel/play.js`](#f-104ee3933e)、[`app/duel/points.js`](#f-5132f7d3b1)、[`app/duel/store.js`](#f-0b95c1e1bc)、[`test/duel-lab.mjs`](10-deploy-meta.md#f-a28a634870)、[`test/duel-points.test.mjs`](10-deploy-meta.md#f-7d5a80c6da)、[`test/duel-ui.test.mjs`](10-deploy-meta.md#f-38cb8475f2)、[`tools/duel-sim.mjs`](10-deploy-meta.md#f-8daede52f2)
 
 **导出**：[`HAND_SIZE`](#u-60462d2dc7)、[`DECK_SLOTS`](#u-b855b1b6f2)、[`BUDGET`](#u-15e1279cb8)、[`COSTS`](#u-bcc20d541c)、[`TOTALS`](#u-fbd8c9e92e)、[`STAGE_BONUS`](#u-8322a13cff)、[`LOAN_KEYS`](#u-2acb7c8f4f)、[`REWARDS`](#u-cd67266cb8)、[`ARENA`](#u-61c404e3c6)、[`defenseLevel`](#u-d1ef760905)、[`seasonCoins`](#u-7724294c5e)
 
@@ -881,7 +881,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-cd67266cb8"></a>L37–51 | const | `REWARDS` 键：`keepers` `today` `arena` `season` | 全部奖励数值：守擂人、今日对局、擂台、上赛季结算。 |  |
 | <a id="u-61c404e3c6"></a>L53–68 | const | `ARENA` 键：`start` `offers` `tries` `spread` `factor` `win` `lose` `sparring` `defenseWin` `defenseLose` `rankSize` | 擂台的全部数值：起始积分、每次几位对手、每天次数、积分增减幅度、陪练折扣、守方增减、榜单人数。 |  |
 | <a id="u-d1ef760905"></a>L71 | 函数 | `defenseLevel(points)` | 守阵由电脑代打的水平，由守方积分决定。 | ← [`pickRival`](#u-dda4314f3a) |
-| <a id="u-7724294c5e"></a>L73 | 函数 | `seasonCoins(points)` | 按积分查上赛季结算发多少缘元。 | ← [`seasonPrize`](#u-29bbdf59a1) |
+| <a id="u-7724294c5e"></a>L73 | 函数 | `seasonCoins(points)` | 按积分查上赛季结算发多少缘元。 | ← [`seasonPrize`](#u-75db02575d) |
 | <a id="u-f5db0948d1"></a>L73 | 回调 | ↳ `REWARDS.season.find(fn) callback(tier)` | （与所在语句同范围，说明见其上级） |  |
 
 ### `app/errors.js` <a id="f-e9332ddcda"></a>
@@ -1518,7 +1518,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-5d33b688c0"></a>L155–160 | 函数 | `async saveCandle(conn, code, bar)` | 写入一根走完的 K 线到 `market_candles`，同键覆盖。 | ← [`initMarket`](#u-e8400d3fae) [`tickMarket`](#u-73d5ec90aa) |
 | <a id="u-a7cdb13f08"></a>L162–167 | 函数 | `async saveSymbol(conn, state, time)` | 把标的的当前价和完整行情状态写入 `market_symbols`。 | ← [`initMarket`](#u-e8400d3fae) [`tickMarket`](#u-73d5ec90aa) |
 | <a id="u-9994312a85"></a>L169–176 | 函数 | `async addFeed(conn, time, item)` | 写入一条快讯；未给出价格时取该标的的内存现价，空项直接跳过。 | ← [`refreshMacro`](#u-05e7f09526) [`tickMarket`](#u-73d5ec90aa) |
-| <a id="u-28d27eeb57"></a>L179–182 | 函数 | `weekKey(time)` | 返回所在周的周一日期（北京时间），作为周榜的键。 | → [`dayStringShanghai`](#u-c34320818e)<br>← [`duelHome`](#u-d84ff2caee) [`rewardOf`](#u-cf150069b6) [`finish`](#u-4fc2a76d60) [`duelSummary`](#u-022ef95185) [`loadPlayer`](#u-6d474d3766) [`initMarket`](#u-e8400d3fae) …+5 |
+| <a id="u-28d27eeb57"></a>L179–182 | 函数 | `weekKey(time)` | 返回所在周的周一日期（北京时间），作为周榜的键。 | → [`dayStringShanghai`](#u-c34320818e)<br>← [`duelHome`](#u-d84ff2caee) [`rewardOf`](#u-80bfc6efa0) [`finish`](#u-546f966a23) [`duelSummary`](#u-ef8eff253d) [`loadPlayer`](#u-6d474d3766) [`initMarket`](#u-e8400d3fae) …+5 |
 | <a id="u-82da60e3e4"></a>L185–193 | 函数 | `marketMood(time, volIndex = 1, leads = [], crowdOf = crowdShare)` | 给出本跳传给 `stepMarket` 的选项；财报夜期间放大整体波动和共同涨跌，并点名主角标的。 | → [`earningsAt`](#u-1361580a8f)<br>← [`backfill`](#u-abd23c776d) [`tickMarket`](#u-73d5ec90aa) |
 | <a id="u-aaee40ca20"></a>L195 | 注释 | `---------- 启动 ----------` |  |  |
 | <a id="u-b358691da0"></a>L198 | 函数 | `tickVolume(state, before)` | 生成展示用的成交量：随机基数乘以随本跳波幅增大的系数。 | ← [`backfill`](#u-abd23c776d) [`tickMarket`](#u-73d5ec90aa) |
@@ -1649,8 +1649,8 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-0e33ab6e10"></a>L13 | 回调 | ↳ `owners.map(fn) callback()` | （内联小回调） |  |
 | <a id="u-87be962d53"></a>L17 | 回调 | ↳ `rows.map(fn) callback(row)` | （内联小回调） |  |
 | <a id="u-9f148668ac"></a>L18 | 回调 | ↳ `rows.map(fn) callback(row)` | （内联小回调） |  |
-| <a id="u-1fc9ed95b5"></a>L26–49 | 函数 | `async payReward(conn, session, { mode, period, coins, limit, now })` | 发一次奖：没超过 `limit` 次就给玩家和设备各记一次，并把缘元加进存档，返回到账数；次数用完或金额不是正数时返回 0。要在 `withTransaction` 里调用。 | → [`rewardUsed`](#u-7437e8cd5c) [`ownersOf`](#u-675168fb9c)<br>← [`claimSeason`](#u-6299341d15) [`finish`](#u-4fc2a76d60) |
-| <a id="u-bfa149142b"></a>L52–58 | 函数 | `async balanceOf(conn, playerId)` | 从玩家存档里读当前缘元，发奖后一起返回给前端。 | ← [`duelHome`](#u-d84ff2caee) [`claimPrize`](#u-5b61387eb4) [`startMatch`](#u-98ee17e7ac) [`respond`](#u-d5173fb418) |
+| <a id="u-1fc9ed95b5"></a>L26–49 | 函数 | `async payReward(conn, session, { mode, period, coins, limit, now })` | 发一次奖：没超过 `limit` 次就给玩家和设备各记一次，并把缘元加进存档，返回到账数；次数用完或金额不是正数时返回 0。要在 `withTransaction` 里调用。 | → [`rewardUsed`](#u-7437e8cd5c) [`ownersOf`](#u-675168fb9c)<br>← [`claimSeason`](#u-227f0f611c) [`finish`](#u-546f966a23) |
+| <a id="u-bfa149142b"></a>L52–58 | 函数 | `async balanceOf(conn, playerId)` | 从玩家存档里读当前缘元，发奖后一起返回给前端。 | ← [`duelHome`](#u-d84ff2caee) [`claimPrize`](#u-af4a5b6b76) [`startMatch`](#u-d893a156fb) [`respond`](#u-f21745237f) |
 
 ### `app/play/routes.js` <a id="f-d25a189084"></a>
 
@@ -1703,9 +1703,9 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-83abaaf442"></a>L11 | const | `NICKNAME_MAX` | 昵称的字数上限（按字符算）；前端 `profile-edit.js` 里有同样的限制。 |  |
 | <a id="u-044beaaef0"></a>L12 | const | `AVATAR_BYTES` | 头像图片的大小上限 200 KB，用来限制 Base64 文本的长度。 |  |
 | <a id="u-105d1111c2"></a>L13 | const | `AVATAR_SIDE` | 头像边长允许的范围：64 到 512 像素。 |  |
-| <a id="u-3b320a2c77"></a>L16–20 | 函数 | `ownerLabel(playerId, nickname = '')` | 生成对外显示的玩家名：有昵称就用昵称，否则取玩家编号的字母数字最后 4 位大写拼成 `PASS-XXXX`；编号为空时返回 `PASS-OWNER`。展示页、周榜、爆仓快讯和农庄好友共用。 | ← [`rivalOf`](#u-1c25de5d64) [`arenaRank`](#u-0d302d923d) [`load`](#u-f55bd1dad9) [`people`](#u-b19b2652f7) [`visitView`](#u-253fec0ca5) [`nameOf`](#u-4a6c293a87) …+3 |
+| <a id="u-3b320a2c77"></a>L16–20 | 函数 | `ownerLabel(playerId, nickname = '')` | 生成对外显示的玩家名：有昵称就用昵称，否则取玩家编号的字母数字最后 4 位大写拼成 `PASS-XXXX`；编号为空时返回 `PASS-OWNER`。展示页、周榜、爆仓快讯和农庄好友共用。 | ← [`rivalOf`](#u-1c25de5d64) [`arenaRank`](#u-967aa255a8) [`load`](#u-f55bd1dad9) [`people`](#u-b19b2652f7) [`visitView`](#u-253fec0ca5) [`nameOf`](#u-4a6c293a87) …+3 |
 | <a id="u-68fed1d0e2"></a>L22 | 函数 | `profileOf(state)` | 从存档取出 `{ nickname, avatar }`，缺的补空字符串；`avatar` 是图片的随机编号。 | ← [`load`](#u-f55bd1dad9) [`saveProfile`](#u-065404bd39) [`showcasePayload`](#u-04acfd3ac6) |
-| <a id="u-da4d0cddf4"></a>L25 | 函数 | `profileColumns(alias)` | 返回一段 SQL 列表达式，从指定别名的 `players.state_json` 里取昵称和头像编号；别名只由代码写死，不接受外部输入。 | ← [`defenderSql`](#u-3a92161179) [`arenaRank`](#u-0d302d923d) [`people`](#u-b19b2652f7) [`nameOf`](#u-4a6c293a87) [`marketRank`](#u-68c256220a) |
+| <a id="u-da4d0cddf4"></a>L25 | 函数 | `profileColumns(alias)` | 返回一段 SQL 列表达式，从指定别名的 `players.state_json` 里取昵称和头像编号；别名只由代码写死，不接受外部输入。 | ← [`defenderSql`](#u-3a92161179) [`arenaRank`](#u-967aa255a8) [`people`](#u-b19b2652f7) [`nameOf`](#u-4a6c293a87) [`marketRank`](#u-68c256220a) |
 | <a id="u-9eac466d46"></a>L28–35 | 函数 | `cleanNickname(raw)` | 整理昵称：非字符串报错；空白统一成单个空格，去掉控制、零宽、改变文字方向的字符和看不见的填充字符，再检查字数、是否只有空白、组合符号是否过多。返回空字符串表示不用昵称。 | → [`HttpError`](#u-3d8d4af116)<br>← [`saveProfile`](#u-065404bd39) |
 | <a id="u-10987d38d7"></a>L38–47 | 函数 | `jpegSize(data)` | 从 JPEG 数据的分段里读出宽高；文件头不对或找不到尺寸段时返回 `null`。 | ← [`readAvatar`](#u-8a3c5b047d) |
 | <a id="u-8a3c5b047d"></a>L50–56 | 函数 | `readAvatar(raw)` | 把上传的 Base64 解成图片数据；过大、不是 JPEG、不是正方形或边长超出 `AVATAR_SIDE` 都抛 400。 | → [`HttpError`](#u-3d8d4af116) [`jpegSize`](#u-10987d38d7)<br>← [`saveProfile`](#u-065404bd39) |
@@ -2023,15 +2023,15 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 |---|---|---|---|---|
 | <a id="u-7ef54d3d0b"></a>L3–5 | 函数 | `nowSec()` | 返回当前 Unix 时间（秒，向下取整）。会话与恢复码的 `expires_at`、`sessions.last_seen`、`recovery_codes.used_at`、响应里的 `server_time` 以及传给 `applyDynamicState` 的 `now` 都取自它（单位秒）；但各表的 `created_at`/`updated_at` 和 `guest_devices.last_seen_at` 是 SQL `CURRENT_TIMESTAMP` 文本，不经过它。被 `auth.js`、`draw.js`、`server.js`、`admin.js` 使用。 | ← [`try`](#u-64e9367b24) [`sessionByToken`](#u-f9bdcb70cb) [`createSession`](#u-c28c16e364) [`createGuest`](#u-ac08392931) [`resetPassword`](#u-a4d1f9b498) [`issueRecoveryCode`](#u-c4b14c6ac0) …+26 |
 | <a id="u-19dec1fc63"></a>L7–9 | 函数 | `randomPlayerId()` | 生成随机玩家编号：`'RI-'` 加 5 个随机字节的大写十六进制（共 10 位，如 `RI-3FA91C07B2`）。仅 `createGuest` 新建游客存档时使用，撞主键靠事务重试解决。 | ← [`createGuest`](#u-ac08392931) |
-| <a id="u-809d558bb3"></a>L11–13 | 函数 | `randomToken(bytes = 32)` | 生成密码学安全的随机令牌，返回 `bytes`（默认 32）个随机字节的 `base64url` 字符串（32 字节约 43 字符）。目前只被 `createSession` 用作会话 Cookie 的明文值。 | ← [`createSession`](#u-c28c16e364) [`drawOffers`](#u-2eeff66d7b) [`startMatch`](#u-98ee17e7ac) [`processSpot`](#u-b1a13bb030) [`saveProfile`](#u-065404bd39) |
-| <a id="u-34351acb76"></a>L15–17 | 函数 | `sha256Hex(value)` | 把入参转成字符串后求 SHA-256，返回 64 位小写十六进制。用于会话令牌散列（`sessions.token_hash`）、设备 id 散列（`device_hash`），以及 `app/draw.js` 中对请求体 JSON 求 `requestHash` 做幂等比对。 | ← [`requestDeviceHash`](#u-f29d5d2c54) [`sessionByToken`](#u-f9bdcb70cb) [`createSession`](#u-c28c16e364) [`login`](#u-f53ca726ec) [`logout`](#u-431889965b) [`startMatch`](#u-98ee17e7ac) …+1 |
+| <a id="u-809d558bb3"></a>L11–13 | 函数 | `randomToken(bytes = 32)` | 生成密码学安全的随机令牌，返回 `bytes`（默认 32）个随机字节的 `base64url` 字符串（32 字节约 43 字符）。目前只被 `createSession` 用作会话 Cookie 的明文值。 | ← [`createSession`](#u-c28c16e364) [`drawOffers`](#u-2eeff66d7b) [`startMatch`](#u-d893a156fb) [`processSpot`](#u-b1a13bb030) [`saveProfile`](#u-065404bd39) |
+| <a id="u-34351acb76"></a>L15–17 | 函数 | `sha256Hex(value)` | 把入参转成字符串后求 SHA-256，返回 64 位小写十六进制。用于会话令牌散列（`sessions.token_hash`）、设备 id 散列（`device_hash`），以及 `app/draw.js` 中对请求体 JSON 求 `requestHash` 做幂等比对。 | ← [`requestDeviceHash`](#u-f29d5d2c54) [`sessionByToken`](#u-f9bdcb70cb) [`createSession`](#u-c28c16e364) [`login`](#u-f53ca726ec) [`logout`](#u-431889965b) [`startMatch`](#u-d893a156fb) …+1 |
 | <a id="u-fb531b29ce"></a>L19–36 | 函数 | `parseCookies(header)` | 把 `Cookie` 请求头解析成无原型对象（`Object.create(null)`）：按 `;` 切分，以第一个 `=` 分名和值并去空白，值尝试 `decodeURIComponent`，解码失败保留原值；没有 `=` 或名字为空的片段被跳过，同名取后者。头为空时返回空对象；仅被 `getCookie` 调用。 | ← [`getCookie`](#u-8384069343) |
 | <a id="u-8384069343"></a>L38–40 | 函数 | `getCookie(req, name)` | 从 `req.headers.cookie` 取指定名字的 Cookie 值，不存在或为空串时返回 `null`。`auth.js` 用它读取 `config.cookieName` 对应的会话令牌（`getSessionDetailed`、`login`、`logout`）。 | → [`parseCookies`](#u-fb531b29ce)<br>← [`getSessionDetailed`](#u-3f4e269678) [`login`](#u-f53ca726ec) [`logout`](#u-431889965b) |
 | <a id="u-2d52560640"></a>L42–44 | 函数 | `normalizeEmail(value)` | 邮箱规范化：字符串则去首尾空白并转小写，非字符串返回空串 `''`。所有按邮箱查 `accounts` 的入口（登录、注册、重置密码、签发恢复码以及 `app/admin.js` 的 `findAccount`）都先经过它，所以库里的邮箱一律是小写。 | ← [`findAccount`](#u-89fcf03381) [`login`](#u-f53ca726ec) [`registerAccount`](#u-effdcde5fb) [`resetPassword`](#u-a4d1f9b498) [`issueRecoveryCode`](#u-c4b14c6ac0) |
 | <a id="u-2f19e4653c"></a>L47–52 | 函数 | `isValidEmail(value)` | 邮箱格式校验：必须是字符串、长度不超过 254、匹配 `/^[\x21-\x7e]+@[a-zA-Z0-9.-]+$/`（本地部分为可见 ASCII，域名只含字母数字点和连字符，不要求含点）且恰好只有一个 `@`。返回布尔值，被 `login`、`registerAccount`、`resetPassword`、`issueRecoveryCode` 使用。源码注释称与客户端规则一致，但当前前端 `public/_v024/minigames/pass/app.js` 的表单都是 `novalidate`、提交时只判邮箱非空（输入框仅有 `maxlength="254"`），邮箱格式实际只由这里把关。 | ← [`login`](#u-f53ca726ec) [`registerAccount`](#u-effdcde5fb) [`resetPassword`](#u-a4d1f9b498) [`issueRecoveryCode`](#u-c4b14c6ac0) |
 | <a id="u-e5b8065756"></a>L54–60 | 函数 | `isValidPassword(value)` | 密码规则校验：必须是字符串，按 Unicode 码点计数（`[...value].length`）在 8 至 128 之间，且不能全是空白。返回布尔值，被 `registerAccount` 和 `resetPassword` 使用，不合格时它们抛 400「密码需要 8 至 128 个字符。」。 | ← [`registerAccount`](#u-effdcde5fb) [`resetPassword`](#u-a4d1f9b498) |
 | <a id="u-ff61cbfb8b"></a>L62–69 | 函数 | `maskEmail(email)` | 邮箱打码用于展示：保留本地部分的第一个字符，其余替换成 `***`，域名原样保留（如 `a***@example.com`）；入参为空、非字符串或 `@` 不在有效位置时返回空串。被 `app/state.js` 的 `applyDynamicState` 用来填充 `state.account.email_hint`。 | ← [`applyDynamicState`](#u-7b55c6c3a8) |
-| <a id="u-c34320818e"></a>L71–74 | 函数 | `dayStringShanghai(epochSeconds)` | 把 Unix 秒转换成 Asia/Shanghai 的日期串 `YYYY-MM-DD`（实现是固定加 8 小时后取 ISO 日期，按自然日零点切换，与每日重置小时无关）。被 `app/state.js` 用来写 `state.day`。 | ← [`freshDay`](#u-59818139e9) [`duelHome`](#u-d84ff2caee) [`findFoe`](#u-17b958446a) [`rewardOf`](#u-cf150069b6) [`engine.dayKey`](#u-91cbe9bfb9) [`upgradeOldFarm`](#u-aa44bd1c23) …+5 |
+| <a id="u-c34320818e"></a>L71–74 | 函数 | `dayStringShanghai(epochSeconds)` | 把 Unix 秒转换成 Asia/Shanghai 的日期串 `YYYY-MM-DD`（实现是固定加 8 小时后取 ISO 日期，按自然日零点切换，与每日重置小时无关）。被 `app/state.js` 用来写 `state.day`。 | ← [`freshDay`](#u-59818139e9) [`duelHome`](#u-d84ff2caee) [`findFoe`](#u-c3b39e1289) [`rewardOf`](#u-80bfc6efa0) [`engine.dayKey`](#u-91cbe9bfb9) [`upgradeOldFarm`](#u-aa44bd1c23) …+5 |
 | <a id="u-67071e5f51"></a>L77–84 | 函数 | `nextDailyResetShanghai(epochSeconds, resetHour = 4)` | 计算给定时刻之后下一次每日重置的 Unix 秒：重置点为上海时间 `resetHour` 点整（默认 4，非法值回退 4，并取整后夹到 0~23）；若当前时刻正好等于或已过当天重置点则返回次日的。被 `app/state.js` 以 `config.dailyResetHour` 调用，写入 `state.reset_at`。 | ← [`applyDynamicState`](#u-7b55c6c3a8) |
 | <a id="u-54b052b8bb"></a>L86–88 | 函数 | `sleep(ms)` | 返回一个在 `ms` 毫秒后通过 `setTimeout` 兑现的 Promise，供 `await sleep(ms)` 延时用。已导出，但当前 `app/` 目录内没有任何调用方。 |  |
 | <a id="u-3470a69b08"></a>L87 | 回调 | ↳ `Promise(fn) callback(resolve)` | （内联小回调） |  |
