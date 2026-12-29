@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>重画小图</title>
+<base href="/site/">
+</head>
+<body>
+<script type="module">
+// 由 tools/make-thumbs.mjs 打开：用网页里画 3D 卡的那套代码，正对着把一张卡画成小图。
+import * as THREE from '/site/vendor/three.module.min.js';
+import { makePass, release } from '/site/pass-model.js';
+import { passArt } from '/site/pass-art.js';
+
+const [WIDTH, HEIGHT] = [360, 720];
+const canvas = document.createElement('canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+// 先画成两倍大再缩小，字和星星的边才干净。
+renderer.setSize(WIDTH * 2, HEIGHT * 2, false);
+const camera = new THREE.OrthographicCamera(-0.9, 0.9, 1.8, -1.8, 0.1, 20);
+camera.position.z = 8;
+const small = document.createElement('canvas');
+small.width = WIDTH;
+small.height = HEIGHT;
+const ctx = small.getContext('2d');
+ctx.imageSmoothingQuality = 'high';
+
+/** 画一张，返回 webp 的 data 网址。挂带不画，圆角外面和挂绳孔是透明的。 */
+window.shoot = async (card, time) => {
+  const pass = makePass(await passArt(card));
+  pass.userData.fitting.visible = false;
+  for (const face of pass.userData.faces) face.uniforms.time.value = time;
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9bb0c2, 2.25), pass);
+  renderer.render(scene, camera);
+  ctx.clearRect(0, 0, WIDTH, HEIGHT);
+  ctx.drawImage(canvas, 0, 0, WIDTH, HEIGHT);
+  release(pass);
+  return small.toDataURL('image/webp', 0.8);
+};
+document.title = 'ready';
+</script>
+</body>
+</html>

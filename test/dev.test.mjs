@@ -53,9 +53,9 @@ test('打开根路径跳到游戏，页面和图片都能取到', async () => {
   assert.equal(page.status, 200);
   assert.match(page.headers['content-type'], /text\/html/);
   assert.match(String(page.body), /app\.js/);
-  const image = await get(`${HOME}media/thumbs/char_002_amiya_1.jpg?v=7`);
+  const image = await get(`${HOME}media/thumbs/char_002_amiya_1.webp?v=7`);
   assert.equal(image.status, 200);
-  assert.equal(image.headers['content-type'], 'image/jpeg');
+  assert.equal(image.headers['content-type'], 'image/webp');
 });
 
 test('农庄页有没有斜杠都能打开，图片能取到', async () => {

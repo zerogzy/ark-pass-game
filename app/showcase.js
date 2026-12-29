@@ -69,6 +69,7 @@ export function showcasePayload(state) {
       rarity: card.rarity,
       issue: card.number,
       face: card.face,
+      thumb: card.thumb,
       art: card.art,
       artKind: card.artKind,
       pair: card.pair,

@@ -1,11 +1,11 @@
 // 通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { labelArt, strapArt } from './box-art.js?v=20261229-79';
-import { isLens } from './pass-art.js?v=20261229-79';
-import { PRINT_FRAGMENT, PRINT_VERTEX } from './pass-shader.js?v=20261229-79';
-import { marksOf } from './pass-traits.js?v=20261229-79';
-import { bakeWear } from './pass-wear.js?v=20261229-79';
+import { labelArt, strapArt } from './box-art.js?v=20261229-82';
+import { isLens } from './pass-art.js?v=20261229-82';
+import { PRINT_FRAGMENT, PRINT_VERTEX } from './pass-shader.js?v=20261229-82';
+import { marksOf } from './pass-traits.js?v=20261229-82';
+import { bakeWear } from './pass-wear.js?v=20261229-82';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {

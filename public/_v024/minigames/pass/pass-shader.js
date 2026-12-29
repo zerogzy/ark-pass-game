@@ -1,6 +1,6 @@
 // 通行证印刷面的着色器主体。各款式的光效在 pass-effects.js，文字栏上立体字的画法在 pass-letters.js。
-import { EFFECTS } from './pass-effects.js?v=20261229-79';
-import { CARVE, WORDS } from './pass-letters.js?v=20261229-79';
+import { EFFECTS } from './pass-effects.js?v=20261229-82';
+import { CARVE, WORDS } from './pass-letters.js?v=20261229-82';
 
 export const PRINT_VERTEX = `
 varying vec2 coord; varying vec3 plane;
@@ -220,10 +220,8 @@ ${WORDS}  float band = coord.x * .62 + coord.y * .64 + tilt * 1.6;
     glow += mix(vec3(1., .08, .08), vec3(1., .74, .36), shine) * shine * .22;
     glow += vec3(1., .7, .32) * smoothstep(.4, .9, tone) * pow(.5 + .5 * cos((band - .63) * 6.2832), 3.) * .5;
     rgb = screen(rgb, glow * room + vec3(1., .36, .24) * edge * open * fresh * (.6 + .4 * fall.x));
-    // 血滴贴着卡面滑下来，大的几滴、小的多一些；人物下半身上看得见，上半身有脸，从后面过去。字和星星在它们上面。
-    float show = open * fresh * (1. - person * smoothstep(-.7, .1, p.y));
-    bleed(p, .45, .06, show, toward, rgb);
-    bleed(p + vec2(.11, 0.), .3, .036, show, toward, rgb);
+    // 血从卡顶渗出来，一股股顺着背景往下淌，人物站在前面。
+    bleed(deep, room, toward, rgb);
   }
   #else
   if (special) {
@@ -254,6 +252,7 @@ ${WORDS}  float band = coord.x * .62 + coord.y * .64 + tilt * 1.6;
   rgb = mix(rgb, (vec3(gray) * .82 + .13) * vec3(1.03, .99, .87), wear * .4 * (1. - .7 * veil)); // 字和星星是另外镶上去的，褪得少
   float grime = smoothstep(.44, .82, aged.b) * wear + corner * wear * .22;
   rgb *= 1. - grime * vec3(.32, .39, .52);
+  rgb = mix(rgb, crest.rgb, crest.a); // 右上角的星级是镶上去的，不褪色、不积灰，也不蒙扫过的光，一直是原来的颜色
   rgb = mix(rgb, vec3(.8, .79, .75), mark.b * .34);
   float raking = .1 + 1.3 * pow(max(0., cos((band - .63) * 6.28)), 7.);
   rgb += mark.r * (.09 + .5 * raking) * (.35 + .65 * gray);

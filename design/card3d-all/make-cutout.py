@@ -1,4 +1,4 @@
-"""精一卡面共用一张底图。把人物从成品卡面里抠出来，做成没印字、带透明的立绘；顺便给精一、精二的卡面做缩略图。
+"""精一卡面共用一张底图。把人物从成品卡面里抠出来，做成没印字、带透明的立绘。
 
 3D 检视要把人物和底分开才能前后错开（box-art.js 的 passLayers），而精一只有成品卡面，没有单独的立绘。
 人物和底的差别够大时直接相减；衣服和底一样深的地方，靠 anime-seg（Apache-2.0）认出人物来补实。都是离线用，运行时不需要。
@@ -8,9 +8,9 @@
   模型：https://huggingface.co/skytnt/anime-seg 的 isnetis.onnx
   在仓库根目录运行：python design/card3d-all/make-cutout.py isnetis.onnx 临时目录 [第几份/共几份 | --only-new]
 给了份数就只认人物，结果存进临时目录，可以几份同时跑；都跑完再不带份数运行一次，认过的不会重做。
-推算出来的底图存成 e1-ground.png；加上 --only-new 就直接用它，只补还没有立绘或缩略图的卡，已有的不动。
+推算出来的底图存成 e1-ground.png；加上 --only-new 就直接用它，只补还没有立绘的卡，已有的不动。
 
-输入 media/card-faces/，输出 media/card-art/<干员>_1.webp 和 media/thumbs/<干员>_<阶段>.jpg。
+输入 media/card-faces/，输出 media/card-art/<干员>_1.webp。
 换了卡面要重新生成，再跑 make-depth.py，并把 app/catalog.js 的 ART_VERSION 加 1。
 """
 import json
@@ -158,11 +158,10 @@ def cutout(face, body, base, trust):
 
 def main():
     model, folder = sys.argv[1], Path(sys.argv[2])
-    every, only_new = cards(), '--only-new' in sys.argv
-    if only_new:
-        every = [(name, stage, path) for name, stage, path in every
-                 if not (MEDIA / f'thumbs/{name}_{stage}.jpg').exists() or stage == '1' and not (MEDIA / f'card-art/{name}_1.webp').exists()]
-    faces = [path for _, stage, path in every if stage == '1']
+    only_new = '--only-new' in sys.argv
+    every = [(name, path) for name, stage, path in cards()
+             if stage == '1' and not (only_new and (MEDIA / f'card-art/{name}_1.webp').exists())]
+    faces = [path for _, path in every]
     if len(sys.argv) > 3 and not only_new:
         part, total = map(int, sys.argv[3].split('/'))
         find_people(model, faces[part - 1::total], folder)
@@ -176,10 +175,8 @@ def main():
         Image.fromarray(np.dstack([base.round(), trust * 255]).clip(0, 255).astype(np.uint8), 'RGBA').save(GROUND, optimize=True)
 
     def make(card):
-        name, stage, path = card
-        Image.open(path).convert('RGB').resize((180, 360), Image.LANCZOS).save(MEDIA / f'thumbs/{name}_{stage}.jpg', quality=88)
-        if stage == '1':
-            Image.fromarray(cutout(read(path), person(folder, path), base, trust), 'RGBA').save(MEDIA / f'card-art/{name}_1.webp', quality=88, method=4)
+        name, path = card
+        Image.fromarray(cutout(read(path), person(folder, path), base, trust), 'RGBA').save(MEDIA / f'card-art/{name}_1.webp', quality=88, method=4)
 
     with ThreadPoolExecutor(8) as pool:
         print(f'{len(list(pool.map(make, every)))} 张')

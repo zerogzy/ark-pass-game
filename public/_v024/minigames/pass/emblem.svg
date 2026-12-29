@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  
+  <g><polygon points="44,86 178,168 178,204" fill="#ffffff"/>
+  <polygon points="44,86 178,204 178,240 106,196" fill="#c4cdd7"/>
+  <polygon points="468,86 334,168 334,204" fill="#a3aebb"/>
+  <polygon points="468,86 334,204 334,240 406,196" fill="#667280"/>
+  <polygon points="78,206 178,262 178,292" fill="#ffffff"/>
+  <polygon points="78,206 178,292 178,322 126,284" fill="#c4cdd7"/>
+  <polygon points="434,206 334,262 334,292" fill="#a3aebb"/>
+  <polygon points="434,206 334,292 334,322 386,284" fill="#667280"/>
+  <polygon points="112,318 178,344 178,368" fill="#ffffff"/>
+  <polygon points="112,318 178,368 178,392 146,364" fill="#c4cdd7"/>
+  <polygon points="400,318 334,344 334,368" fill="#a3aebb"/>
+  <polygon points="400,318 334,368 334,392 366,364" fill="#667280"/>
+  <polygon points="216,76 296,76 320,100 320,394 256,458 192,394 192,100" fill="#ffffff"/>
+  <polygon points="256,76 296,76 320,100 320,394 256,458" fill="#a3aebb"/>
+  <polygon points="226,122 286,122 302,138 302,387 256,433 210,387 210,138" fill="#0c0f13"/>
+  <polygon points="228,92 284,92 284,105 228,105" fill="#0c0f13"/>
+  <polygon points="256,156 256,254 220,242" fill="#fff3c4"/>
+  <polygon points="256,156 292,242 256,254" fill="#ffc21a"/>
+  <polygon points="220,242 256,254 256,380" fill="#ffab00"/>
+  <polygon points="292,242 256,380 256,254" fill="#c96f00"/></g>
+</svg>

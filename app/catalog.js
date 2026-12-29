@@ -42,8 +42,8 @@ export const SERIAL_LUCKY = new Set([
 export const SERIAL_LUCKY_ODDS = 0.1;
 export const lowSerialOdds = (range = SERIAL_RANGE) => (SERIAL_LOW / range) ** SERIAL_CURVE;
 
-/** 卡面、立绘、缩略图和深度图换过之后加 1，否则浏览器会接着用旧缓存。 */
-const ART_VERSION = 10;
+/** 卡面、立绘、小图（tools/make-thumbs.mjs 画的）和深度图换过之后加 1，否则浏览器会接着用旧缓存。 */
+const ART_VERSION = 12;
 const versioned = (url) => (url ? `${url}?v=${ART_VERSION}` : url);
 
 /** "char_002_amiya:1" -> card metadata, issue number -> card keys。issueCards 只有能直接抽到的，不含大隐藏。 */
@@ -75,7 +75,7 @@ for (const issue of catalog) {
       ...assets,
       face: versioned(assets.face),
       art: versioned(assets.art),
-      thumb: versioned(`./media/thumbs/${operator.id}_${stage}.jpg`),
+      thumb: versioned(`./media/thumbs/${operator.id}_${stage}.webp`),
     });
     return key;
   };

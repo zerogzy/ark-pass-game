@@ -1,6 +1,6 @@
 # 图片素材（按目录）
 
-共 4,502 张图片，分布在 14 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
+共 4,503 张图片，分布在 14 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
 
 [← 返回索引首页](README.md)
 
@@ -13,13 +13,13 @@
 | [`public/_v024/minigames/pass/farm/assets/art/dishes`](#g-46cdee277a) | 12 | 142,530 | webp×12 | 0 | 12 |
 | [`public/_v024/minigames/pass/farm/assets/art/ingredients`](#g-ba78f6fb01) | 15 | 175,422 | webp×15 | 0 | 15 |
 | [`public/_v024/minigames/pass/farm/assets/customers`](#g-6329da2559) | 3 | 174,724 | webp×3 | 0 | 3 |
-| [`public/_v024/minigames/pass`](#g-e6f970a1ef) | 2 | 152,323 | png×2 | 2 | 0 |
+| [`public/_v024/minigames/pass`](#g-e6f970a1ef) | 3 | 53,463 | png×3 | 3 | 0 |
 | [`public/_v024/minigames/pass/media/card-art`](#g-e13e9665c7) | 1062 | 232,903,338 | webp×1062 | 1062 | 0 |
-| [`public/_v024/minigames/pass/media/card-depth`](#g-c3dc03e02e) | 790 | 14,265,554 | webp×790 | 0 | 790 |
+| [`public/_v024/minigames/pass/media/card-depth`](#g-c3dc03e02e) | 790 | 14,265,554 | webp×790 | 135 | 655 |
 | [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 1062 | 283,891,927 | jpg×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/cards`](#g-ed7c37d9c0) | 407 | 15,797,832 | jpg×407 | 407 | 0 |
 | [`public/_v024/minigames/pass/media/showcase`](#g-a7128e5d40) | 36 | 7,074,380 | webp×36 | 0 | 36 |
-| [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 24,862,221 | jpg×1062 | 1062 | 0 |
+| [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 47,025,414 | webp×1062 | 1062 | 0 |
 
 ## `design/card3d-all` <a id="g-eddf8d8231"></a>
 
@@ -100,13 +100,13 @@
 
 ## `public/_v024/minigames/pass` <a id="g-e6f970a1ef"></a>
 
-> 应用图标的两张 PNG，图案与 `favicon.svg` 相同：`icon-180.png` 供苹果设备添加到主屏幕（`apple-touch-icon`），`icon-512.png` 供 manifest 使用，可被系统裁切形状。
+> 应用图标的三张 PNG，图案与 `favicon.svg` 相同，由 `design/icon/make-icon.mjs` 生成：`icon-180.png` 供苹果设备添加到主屏幕（`apple-touch-icon`），`icon-512.png` 和底色铺满、图案缩小的 `icon-mask-512.png` 供 manifest 使用，后者可被系统裁切形状。
 
-- 数量 2 · 总字节 152,323 · 格式 png×2
-- 尺寸分布：180x180×1、512x512×1
-- 命名形态（数字记作 #）：`icon-#.png`×2
-- 首尾文件名：`icon-180.png` `icon-512.png` … `icon-180.png` `icon-512.png`
-- 引用来源：`public/_v024/minigames/pass/manifest.webmanifest :: $.icons[].src`（2 张）；`public/_v024/minigames/pass/index.html :: html:link[href]`（1 张）
+- 数量 3 · 总字节 53,463 · 格式 png×3
+- 尺寸分布：512x512×2、180x180×1
+- 命名形态（数字记作 #）：`icon-#.png`×2、`icon-mask-#.png`×1
+- 首尾文件名：`icon-180.png` `icon-512.png` `icon-mask-512.png` … `icon-512.png` `icon-mask-512.png`
+- 引用来源：`public/_v024/minigames/pass/manifest.webmanifest :: $.icons[].src`（3 张）；`public/_v024/minigames/pass/index.html :: html:link[href]`（1 张）；`tools/shader-bench.mjs :: 模板 ${name}-${view}-${side}.png (L78)`（1 张）
 
 ## `public/_v024/minigames/pass/media/card-art` <a id="g-e13e9665c7"></a>
 
@@ -116,7 +116,7 @@
 - 尺寸分布：700x1400×686、768x1536×376
 - 命名形态（数字记作 #）：`char_#_chen#_#.webp`×8、`char_#_amiya_#.webp`×4、`char_#_kalts_#.webp`×4、`char_#_chen_#.webp`×4、`char_#_huang_#.webp`×4、`char_#_skadi#_#.webp`×4
 - 首尾文件名：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_002_amiya_3.webp` … `char_502_nblade_1.webp` `char_503_rang_1.webp`
-- 引用来源：`data/card-assets.json :: $.*.art`（1062 张）；`design/card3d-all/card-assets.json :: $.*.art`（1062 张）
+- 引用来源：`data/card-assets.json :: $.*.art`（1062 张）；`design/card3d-all/card-assets.json :: $.*.art`（1062 张）；`public/_v024/minigames/pass/intro-scene.js :: 模板 ./media/card-art/${id}_1.webp (L13)`（407 张）；`public/_v024/minigames/pass/intro-scene.js :: 模板 ./media/card-art/${id}_2.webp (L13)`（377 张）
 
 ## `public/_v024/minigames/pass/media/card-depth` <a id="g-c3dc03e02e"></a>
 
@@ -126,8 +126,8 @@
 - 尺寸分布：196x392×790
 - 命名形态（数字记作 #）：`char_#_chen#_#.webp`×8、`char_#_amiya_#.webp`×4、`char_#_kalts_#.webp`×4、`char_#_chen_#.webp`×4、`char_#_huang_#.webp`×4、`char_#_skadi#_#.webp`×4
 - 首尾文件名：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_002_amiya_3.webp` … `char_498_inside_2.webp` `char_499_kaitou_2.webp`
-- 引用来源：仓库内没有找到对它们的引用
-- 未被引用的文件（790）：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_002_amiya_3.webp` `char_002_amiya_4.webp` `char_003_kalts_1.webp` `char_003_kalts_2.webp` `char_003_kalts_3.webp` `char_003_kalts_4.webp` `char_010_chen_1.webp` `char_010_chen_2.webp` `char_010_chen_3.webp` `char_010_chen_4.webp` `char_017_huang_1.webp` `char_017_huang_2.webp` `char_017_huang_3.webp` `char_017_huang_4.webp` `char_1011_lava2_2.webp` `char_1012_skadi2_1.webp` `char_1012_skadi2_2.webp` `char_1012_skadi2_3.webp` `char_1012_skadi2_4.webp` `char_1013_chen2_1.webp` `char_1013_chen2_2.webp` `char_1013_chen2_3.webp` `char_1013_chen2_4.webp` `char_1014_nearl2_1.webp` `char_1014_nearl2_2.webp` `char_1014_nearl2_3.webp` `char_1014_nearl2_4.webp` `char_1015_aglna2_1.webp` `char_1015_aglna2_2.webp` `char_1015_aglna2_3.webp` `char_1015_aglna2_4.webp` `char_1016_agoat2_1.webp` `char_1016_agoat2_2.webp` `char_1016_agoat2_3.webp` `char_1016_agoat2_4.webp` `char_1019_siege2_1.webp` `char_1019_siege2_2.webp` `char_1019_siege2_3.webp` …
+- 引用来源：`public/_v024/minigames/pass/intro-scene.js :: 模板 ./media/card-depth/${id}_1.webp (L13)`（135 张）
+- 未被引用的文件（655）：`char_002_amiya_2.webp` `char_002_amiya_3.webp` `char_002_amiya_4.webp` `char_003_kalts_2.webp` `char_003_kalts_3.webp` `char_003_kalts_4.webp` `char_010_chen_2.webp` `char_010_chen_3.webp` `char_010_chen_4.webp` `char_017_huang_2.webp` `char_017_huang_3.webp` `char_017_huang_4.webp` `char_1011_lava2_2.webp` `char_1012_skadi2_2.webp` `char_1012_skadi2_3.webp` `char_1012_skadi2_4.webp` `char_1013_chen2_2.webp` `char_1013_chen2_3.webp` `char_1013_chen2_4.webp` `char_1014_nearl2_2.webp` `char_1014_nearl2_3.webp` `char_1014_nearl2_4.webp` `char_1015_aglna2_2.webp` `char_1015_aglna2_3.webp` `char_1015_aglna2_4.webp` `char_1016_agoat2_2.webp` `char_1016_agoat2_3.webp` `char_1016_agoat2_4.webp` `char_1019_siege2_2.webp` `char_1019_siege2_3.webp` `char_1019_siege2_4.webp` `char_101_sora_2.webp` `char_1020_reed2_2.webp` `char_1020_reed2_3.webp` `char_1020_reed2_4.webp` `char_1021_kroos2_2.webp` `char_1022_flwr2_2.webp` `char_1023_ghost2_2.webp` `char_1023_ghost2_3.webp` `char_1023_ghost2_4.webp` …
 
 ## `public/_v024/minigames/pass/media/card-faces` <a id="g-3e819efeb5"></a>
 
@@ -147,7 +147,7 @@
 - 尺寸分布：187x375×400、137x136×7
 - 命名形态（数字记作 #）：`char_#_chen#.jpg`×2、`char_#_amiya.jpg`×1、`char_#_kalts.jpg`×1、`char_#_#fce.jpg`×1、`char_#_chen.jpg`×1、`char_#_huang.jpg`×1
 - 首尾文件名：`char_002_amiya.jpg` `char_003_kalts.jpg` `char_009_12fce.jpg` … `char_502_nblade.jpg` `char_503_rang.jpg`
-- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L503)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L140)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L230)`（407 张）
+- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L375)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L140)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L230)`（407 张）；`tools/make-thumbs.mjs :: 模板 ./media/cards/${card.id}.jpg (L47)`（407 张）
 
 ## `public/_v024/minigames/pass/media/showcase` <a id="g-a7128e5d40"></a>
 
@@ -162,13 +162,13 @@
 
 ## `public/_v024/minigames/pass/media/thumbs` <a id="g-3b47fcdf48"></a>
 
-> 每个卡牌 key 一张的小缩略图，1062 张 180×360 的 JPEG，命名 `{干员id}_{stage}.jpg`，由 `design/card3d-all/make-cutout.py` 和 `make-stars.py` 从 `media/card-faces/` 缩小而来，画面和成品卡面一致。`app/catalog.js` 把带版本号的地址放在 `card.thumb`，前端 `performDraw()` 传给开盒动画：连抽进度条和张数多的卡墙用它代替大图；卡片没有 `face` 时 `cardFaceSrc()` 也用它。
+> 每个卡牌 key 一张的小图，1062 张 360×720 的 WebP，圆角外和挂绳孔透明，不印钢印号，命名 `{干员id}_{stage}.webp`，由 `tools/make-thumbs.mjs` 用 3D 卡的同一套画法画成。`app/catalog.js` 把带版本号的地址放在 `card.thumb`；仓库、图鉴、首页、抽卡结果、开盒卡墙、展示页和看卡弹窗的垫图都用它。
 
-- 数量 1062 · 总字节 24,862,221 · 格式 jpg×1062
-- 尺寸分布：180x360×1062
-- 命名形态（数字记作 #）：`char_#_chen#_#.jpg`×8、`char_#_amiya_#.jpg`×4、`char_#_kalts_#.jpg`×4、`char_#_chen_#.jpg`×4、`char_#_huang_#.jpg`×4、`char_#_skadi#_#.jpg`×4
-- 首尾文件名：`char_002_amiya_1.jpg` `char_002_amiya_2.jpg` `char_002_amiya_3.jpg` … `char_502_nblade_1.jpg` `char_503_rang_1.jpg`
-- 引用来源：`app/catalog.js :: 模板 ./media/thumbs/${operator.id}_${stage}.jpg (L78)`（1062 张）；`public/_v024/minigames/pass/index.html :: html:img[src]`（5 张）
+- 数量 1062 · 总字节 47,025,414 · 格式 webp×1062
+- 尺寸分布：360x720×1062
+- 命名形态（数字记作 #）：`char_#_chen#_#.webp`×8、`char_#_amiya_#.webp`×4、`char_#_kalts_#.webp`×4、`char_#_chen_#.webp`×4、`char_#_huang_#.webp`×4、`char_#_skadi#_#.webp`×4
+- 首尾文件名：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_002_amiya_3.webp` … `char_502_nblade_1.webp` `char_503_rang_1.webp`
+- 引用来源：`app/catalog.js :: 模板 ./media/thumbs/${operator.id}_${stage}.webp (L78)`（1062 张）
 
 ## 内容完全相同的图片
 

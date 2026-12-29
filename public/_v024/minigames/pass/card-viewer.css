@@ -45,7 +45,7 @@
 .cv-stage.live > canvas { opacity: 1; }
 .cv-word { position: absolute; left: 50%; top: 50%; color: var(--tier); font: 900 min(calc(138vw / var(--n)), 34vw)/1 "Pass Print", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: -.03em; white-space: nowrap; opacity: .13; translate: -50% -50%; pointer-events: none; }
 /* 垫图：立体的在后台准备时先弹出来，这段动画不占主线程，准备得再慢也不卡。 */
-.cv-poster { position: absolute; left: 0; right: 0; margin: 0 auto; border-radius: 3.4% / 1.7%; background: center / cover; animation: cv-rise .5s cubic-bezier(.2, 1.15, .4, 1) both; pointer-events: none; }
+.cv-poster { position: absolute; left: 0; right: 0; margin: 0 auto; border-radius: 3.4% / 1.7%; animation: cv-rise .5s cubic-bezier(.2, 1.15, .4, 1) both; pointer-events: none; }
 .cv-hint { margin: 0; padding: 0 16px; color: #b3bac3; font-size: 12px; line-height: 18px; text-align: center; white-space: nowrap; animation: cv-hint 5s ease both; }
 .cv-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: min(calc(100% - 32px), 380px); margin: 8px auto 14px; padding: 4px; border-radius: 26px; background: rgb(255 255 255 / .08); }
 .cv-tools button { border-radius: 22px; background: none; }

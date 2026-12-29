@@ -54,7 +54,7 @@
 @media (max-width: 720px) {
   .topbar { gap: 9px; padding: 0 12px; }
   .brand { gap: 8px; }
-  .brand-mark { width: 35px; height: 35px; border-radius: 10px; font-size: 21px; }
+  .brand-mark { width: 35px; height: 35px; }
   .brand-copy b { font-size: 16px; }
   .brand-copy small { display: none; }
   .top-btn { padding: 0 7px; }

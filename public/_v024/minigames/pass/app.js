@@ -1,15 +1,18 @@
-﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261229-79';
-import { createMarketView } from './market.js?v=20261229-79';
-import { createHomeView } from './home.js?v=20261229-79';
-import { coatOf } from './box-art.js?v=20261229-79';
-import { createDrawStage } from './draw-stage.js?v=20261229-79';
-import { playReveal, preloadReveal } from './reveal.js?v=20261229-79';
-import { createUpdater } from './update.js?v=20261229-79';
-import { avatarElement } from './avatar.js?v=20261229-79';
-import { openProfileEditor } from './profile-edit.js?v=20261229-79';
-import { copyText } from './copy.js?v=20261229-79';
-import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261229-79';
-import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261229-79';
+﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261229-82';
+import { createMarketView } from './market.js?v=20261229-82';
+import { createHomeView } from './home.js?v=20261229-82';
+import { createIntro } from './intro.js?v=20261229-82';
+import { GUIDE_EVENTS, GUIDE_NOTICES, GUIDE_SLIDES } from './guide-content.js?v=20261229-82';
+import { createWarehouse } from './warehouse.js?v=20261229-82';
+import { coatOf } from './box-art.js?v=20261229-82';
+import { createDrawStage } from './draw-stage.js?v=20261229-82';
+import { playReveal, preloadReveal } from './reveal.js?v=20261229-82';
+import { createUpdater } from './update.js?v=20261229-82';
+import { avatarElement } from './avatar.js?v=20261229-82';
+import { openProfileEditor } from './profile-edit.js?v=20261229-82';
+import { copyText } from './copy.js?v=20261229-82';
+import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261229-82';
+import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261229-82';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -27,136 +30,6 @@ const DEFAULT_AUTO_SELL = {
   keep_last: false,
 };
 
-const GUIDE_SLIDES = [
-  {
-    badge: '农庄',
-    title: '缘缘农庄开张',
-    desc: '种田、养鱼、开客栈，还能去好友家串门',
-    cta: '去种田',
-    action: 'farm',
-  },
-  {
-    badge: '赛事',
-    title: '缘缘庄杯周赛',
-    desc: '周末晚 8 点开赛，冠军领取限定外观',
-    cta: '立即报名',
-    detail: '缘缘庄杯周赛报名信息：周末晚 8 点开赛，冠军可领取限定外观。\n赛事入口筹备中，敬请期待。',
-  },
-  {
-    badge: '股市',
-    title: '模拟股市开盘',
-    desc: '15 个标的 · 最高 50 倍杠杆 · 小心诱多诱空',
-    cta: '进场看盘',
-    action: 'market',
-  },
-  {
-    badge: '活动',
-    title: '冬日签到',
-    desc: '12.20 - 12.31 · 累计领取 800 缘元',
-    cta: '查看活动',
-    detail: '冬日签到：12.20 - 12.31 活动期间，累计签到可领取 800 缘元。\n活动入口筹备中，敬请期待。',
-  },
-  {
-    badge: '公告',
-    title: '「通行证抽卡」页面调整说明',
-    desc: '新的引导页与通行证入口已上线',
-    cta: '查看公告',
-    detail: '新版引导页已上线：首页提供活动广告、系统公告和活动入口。\n抽卡入口在底部导航，抽卡改为每次独立概率。',
-  },
-  {
-    badge: '通行证',
-    title: '缘缘庄通行证',
-    desc: '十连抽 · 每日精选 · 现在就去抽卡',
-    cta: '前往抽卡',
-    action: 'draw',
-  },
-];
-
-const GUIDE_NOTICES = [
-  {
-    kind: '更新',
-    title: '星级改为官方星级，六星红卡和棱彩卡改为大隐藏',
-    date: '12.29',
-    detail: '卡面和界面上的星星改为干员的官方星级，从 1 星到 6 星；同一位干员的精一和精二星级相同，另外标明阶段。\n红色和白色棱彩的六星卡改为大隐藏：抽到六星干员或阿米娅的精二，并且出了特殊款式时，才有机会变成大隐藏，概率见抽卡页的概率说明。大隐藏不会被自动售卖。\n图鉴总数改为 784 款，不含大隐藏；抽到过的大隐藏会显示在图鉴里。\n已经拿到的通行证都还在，磨损和回收价不变。\n大隐藏的默认款式也有了立体感，猩红、日冕和流火重新做过。红色大隐藏不再有特殊款式，棱彩的只留幻晶；取消的款式里，熔金换成日冕，红卡的换回猩红，棱彩的换成幻晶。\n挂带改为从卡顶的长孔里穿过去。\n猩红再次重做：背景压成深红，一道道红光慢慢淌下来，人物带一圈轮廓光，歪过去背景会泛金；还有一滴滴血贴着卡面滑下来，走走停停，滑过就没了，不挡脸和字。\n点开看的卡面不再切画面：所有的卡，画面和人物的腿一直铺到卡底，没有单独一块文字栏，下面也不压暗；精一换成了全身立绘，从头到脚都有，棱彩卡下面也不再淡成白纸（列表里的小图不变）。\n名字、钢印号这些字和右上角的星星是最上面的一层，做成有厚度的立体样子，转动卡片时会错开、露出侧面，影子留在卡面上，所有的卡都有。字重新排过，整体放大了；星星比原来大了近一半，换成更浓更亮的颜色，每颗镶一圈亮边，用旧了也不容易发灰；名字和钢印号的侧边镶成金色（6 星精二和猩红卡）、彩虹色（棱彩卡）或钢蓝色。画面本身前后错开的，仍然是特殊款式和大隐藏。\n猩红卡的人物从头到脚都是原来的颜色，背景从上到下一样红，腿上不再有横着的分界线和过渡。',
-  },
-  {
-    kind: '更新',
-    title: '农庄换成新版，多了加工台、游商和客栈营业',
-    date: '12.29',
-    detail: '农庄搬到单独的页面，从底部导航进入。收成先在加工台做成半成品，再到客栈做菜招待客人；游商会定期上门收购。\n作物不会枯死，离线时照常生长。施肥把剩下的时间减半，每茬一次。\n旧农庄的存档会自动换过来：互相关注的变成好友，只有一方关注的变成待处理的申请。',
-  },
-  {
-    kind: '更新',
-    title: '五星干员全部有了六星卡',
-    date: '12.28',
-    detail: '六星卡从 24 张增加到 278 张：139 位有五星卡的干员，每位都有红色和白色棱彩两种。\n每一期卡池现在都能抽到六星卡，六星的总概率不变，概率见抽卡页的概率说明。',
-  },
-  {
-    kind: '更新',
-    title: '钢印号改为随机，同一款不会重复',
-    date: '12.28',
-    detail: '新抽到的通行证，钢印号从 0001 到 9999 随机，同一款不会重复，号码越小越难出，0520、1314 这类有特殊含义的号也更难出。\n小于 0100 的钢印只出现在特殊款式上。\n已经拿到的通行证，钢印号不变。\n六星红卡和棱彩卡的默认款式改名为「猩红」和「殿堂」。',
-  },
-  {
-    kind: '更新',
-    title: '卡面换新，改为 2–6 星，新增六星卡',
-    date: '12.27',
-    detail: '通行证改用星级，从 ★★ 到 ★★★★★★。\n新增 24 张六星卡：12 位干员各有红色和白色棱彩两种，混盒池和有六星卡的单期池都能抽到，概率见抽卡页的概率说明。\n全部卡面换新；每抽有小概率出特殊款式，成色更好，磨损最高 50%。\n仓库、图鉴等处的干员名字改用中文。',
-  },
-  {
-    kind: '更新',
-    title: '逐张揭晓、十二种卡面工艺，界面全面翻新',
-    date: '12.27',
-    detail: '十连、百连改为一张张翻开，点一下看下一张，点跳过直接看全部。\n三星以上各有四种工艺：镭射、极光、星河、日冕、流火等，检视和开盒时的光效都不同。\n通行证可以生成图片分享或保存。登录页跟随系统明暗，换了新图标，页面切换更顺。\n农庄修复田地状态错乱，牧场可以放走动物。',
-  },
-  {
-    kind: '更新',
-    title: '农庄开张，股市和通行证检视换新',
-    date: '12.27',
-    detail: '农庄上线：种田、养殖、鱼塘、客栈和好友串门，每天最多净赚 300 缘元，做完当日庄务另领 80。\n股市改版：行情列表带当日走势，新增分时图、布林带、MACD、RSI、KDJ、自选和全屏看图。\n通行证检视改为立体实物，磨损会直接显示在卡面上，三星以上带镭射效果。',
-  },
-  {
-    kind: '公告',
-    title: '「通行证抽卡」页面调整说明',
-    date: '12.24',
-    detail: '引导页、轮播位和系统公告已加入首页；抽卡入口在底部导航。',
-  },
-  {
-    kind: '更新',
-    title: '12 月 24 日例行维护公告',
-    date: '12.21',
-    detail: '12 月 24 日例行维护：账号、抽卡、图鉴与自动售卖数据已同步；测试数据已清理。',
-  },
-  {
-    kind: '活动',
-    title: '冬日签到开始，累计领 800 缘元',
-    date: '12.20',
-    detail: '12.20 - 12.31 活动期间，累计签到可领取 800 缘元。活动入口筹备中。',
-  },
-];
-
-const GUIDE_EVENTS = [
-  {
-    badge: '每日',
-    title: '每日签到与低保',
-    period: '每天 0 点刷新 · 50 缘元起',
-    detail: '每天签到领 50 缘元，有机会额外多领，最多 20 缘元。余额低于 20 且没有持仓时，每周可领 100 缘元低保。',
-    action: 'welfare',
-  },
-  {
-    badge: '签到',
-    title: '冬日签到',
-    period: '12.20 - 12.31 · 领 800 缘元',
-    detail: '12.20 - 12.31 活动期间，累计签到可领取 800 缘元。活动入口筹备中。',
-  },
-  {
-    badge: '抽奖',
-    title: '幸运轮盘',
-    period: '12.15 - 12.25 · 每日免费 1 次',
-    detail: '12.15 - 12.25 活动期间，每日免费参与 1 次幸运轮盘。活动入口筹备中。',
-  },
-];
-
 const SHOWCASE_CARD_IDS = [
   'char_002_amiya',
   'char_113_cqbw',
@@ -170,8 +43,6 @@ const SHOWCASE_CARD_IDS = [
 const SUB_VIEWS = new Set(['inventory', 'collection']);
 
 const refs = {
-  boot: $('#boot'),
-  entry: $('#entry'),
   game: $('#game'),
   content: $('.content'),
   authLoginTab: $('#authLoginTab'),
@@ -239,8 +110,6 @@ const refs = {
   drawResultsClose: $('#drawResultsClose'),
   resultSummary: $('#resultSummary'),
   results: $('#results'),
-  inventorySummary: $('#inventorySummary'),
-  inventoryList: $('#inventoryList'),
   collectionSummary: $('#collectionSummary'),
   collectionIssue: $('#collectionIssue'),
   collectionGrid: $('#collectionGrid'),
@@ -291,6 +160,8 @@ let guideAutoHoldUntil = 0;
 
 let marketView = null;
 let homeView = null;
+let warehouse = null;
+let intro = null;
 let updater = null;
 let moveTab = null;
 
@@ -495,8 +366,9 @@ function poolInfo(series = S.selectedSeries) {
   };
 }
 
+/** 列表里用的小图，和点开的 3D 卡是同一套画法，由 tools/make-thumbs.mjs 画好；读不到才用卡面图。 */
 function cardFaceSrc(card) {
-  return (card && (card.face || card.thumb)) || '';
+  return card?.thumb || card?.face || '';
 }
 
 function cardImageFallback(card) {
@@ -553,11 +425,11 @@ function openItemViewer(card, item, context = {}) {
   openCardViewer({ card, item, context, onClose: typeof context.onClose === 'function' ? context.onClose : null });
 }
 
-function openInventoryViewer(instanceId) {
+function openInventoryViewer(instanceId, onClose) {
   const item = ownedInstances().find((entry) => Number(entry.instance_id) === Number(instanceId));
   if (!item) return;
   const card = S.cardMap.get(item.key);
-  if (card) openItemViewer(card, item, { owned: true, boxLabel: '仓库持有' });
+  if (card) openItemViewer(card, item, { owned: true, boxLabel: '仓库持有', onClose });
 }
 
 function absoluteOdds(series) {
@@ -620,6 +492,7 @@ function applyTheme(theme, persist = true) {
   document.body.classList.toggle('theme-light', !dark);
   if (refs.themeToggle) refs.themeToggle.setAttribute('aria-checked', String(dark));
   setSystemBars(dark);
+  intro?.setDark(dark);
   if (marketView) marketView.redraw();
   if (persist) {
     try { localStorage.setItem('ark-theme', S.theme); } catch { /* ignore */ }
@@ -691,7 +564,7 @@ function ownerLabel() {
   const { profile, player } = S.state;
   return profile?.nickname || `PASS-${String(player || '').replace(/[^a-zA-Z0-9]/g, '').slice(-4).toUpperCase()}`;
 }
-const avatarGlyph = () => [...(S.state.profile?.nickname || '缘')][0];
+const avatarGlyph = () => [...(S.state.profile?.nickname || '')][0] || '';
 
 function openProfileModal() {
   if (!S.state) return;
@@ -850,13 +723,13 @@ function renderActions() {
 }
 
 /** 仓库和抽卡结果共用的小卡片：卡面、名字、钢印和磨损等级。attrs 是定位用的 data 属性。 */
-function passTile(card, item, { key, attrs, fresh = false, sold = 0, lazy = true }) {
+function passTile(card, item, { key, attrs, fresh = false, sold = 0, lazy = true, count = 1 }) {
   const rarity = item.rarity || (card && card.rarity) || 'common';
   const name = displayName(card, key);
   const tone = toneOf({ ...card, rarity });
   const finish = finishOf(tone, item, passSeed(key, item.serial_number));
-  return `<article class="pass-tile ${esc(tierClass(card, rarity))}" tabindex="0" role="button" ${attrs} aria-label="查看 ${esc(name)} 的 3D 通行证">
-    <div class="art">${cardFaceHtml(card, lazy)}${fresh ? '<span class="tag-new">新</span>' : ''}${finish || card?.hidden ? `<span class="tile-finish">${FINISHES[tone][finish]}</span>` : ''}${sold ? `<span class="tile-sold">已回收 +${sold}</span>` : ''}</div>
+  return `<article class="pass-tile ${esc(tierClass(card, rarity))}${count > 1 ? ' stacked' : ''}" tabindex="0" role="button" ${attrs} aria-label="查看 ${esc(name)} 的 3D 通行证">
+    <div class="art">${cardFaceHtml(card, lazy)}${fresh ? '<span class="tag-new">新</span>' : ''}${finish || card?.hidden ? `<span class="tile-finish">${FINISHES[tone][finish]}</span>` : ''}${sold ? `<span class="tile-sold">已回收 +${sold}</span>` : ''}</div>${count > 1 ? `<span class="tile-count">×${count}</span>` : ''}
     <h3 title="${esc(name)}">${esc(name)}</h3>
     <p><b>${starsOf(card)}</b><span>${stageOf(card)}</span></p>
     <p class="tile-serial"><span>${wearGrade(Number(item.wear_float) || 0)}</span><span>#${pad(Number(item.serial_number || 0), 4)}</span></p>
@@ -897,25 +770,23 @@ function renderDrawView() {
   renderResults();
 }
 
-function renderInventoryView() {
-  if (!S.state) return;
-  const instances = Array.isArray(S.state.instances) ? S.state.instances : [];
-  const { unlocked, total } = codexProgress();
-  refs.inventorySummary.textContent = `已点亮 ${unlocked} / ${total} · 持有 ${instances.length} 张`;
-  if (!instances.length) {
-    refs.inventoryList.innerHTML = '<div class="empty">还没有通行证。去“抽通行证”抽一发吧。</div>';
-    return;
-  }
-  const sorted = [...instances].sort((a, b) => {
-    const cardA = S.cardMap.get(a.key);
-    const cardB = S.cardMap.get(b.key);
-    const rankA = rankOf(cardA && cardA.rarity);
-    const rankB = rankOf(cardB && cardB.rarity);
-    if (rankA !== rankB) return rankB - rankA;
-    return Number(b.instance_id || 0) - Number(a.instance_id || 0);
-  });
-  refs.inventoryList.innerHTML = sorted.map((item) => passTile(S.cardMap.get(item.key), item, { key: item.key, attrs: `data-instance-id="${esc(item.instance_id)}"` })).join('');
-}
+/** 仓库界面在 warehouse.js，这里给它存档、图鉴和回收接口。 */
+const warehouseDeps = {
+  read: () => ({
+    instances: ownedInstances(), cardMap: S.cardMap, shown: latestShowcaseSlot()?.instance_id ?? null, ...codexProgress(),
+  }),
+  esc, passTile, openModal, closeModal, showToast,
+  finishOf: (card, item) => finishOf(toneOf(card), item, passSeed(item.key, item.serial_number)),
+  openCard: openInventoryViewer,
+  onError: (error) => handleApiError(error),
+  async recycle(ids) {
+    const { state, ...result } = await api('recycle', { instance_ids: ids, request_id: requestId() });
+    applyServerState(state);
+    renderHeader();
+    renderActiveView();
+    return result;
+  },
+};
 
 function buildCollectionSelect() {
   if (S.collectionSelectBuilt || !S.catalog) return;
@@ -1262,7 +1133,7 @@ function renderActiveView() {
     renderGuideView();
     homeView.show();
   } else if (S.view === 'me') renderMeView();
-  else if (S.view === 'inventory') renderInventoryView();
+  else if (S.view === 'inventory') warehouse.render();
   else if (S.view === 'collection') renderCollectionView();
   else renderDrawView();
 }
@@ -1310,21 +1181,23 @@ function paintView(view) {
   if (refs.content) refs.content.scrollTop = 0;
 }
 
+/** 进游戏：入场画面的过场盖满时换成游戏界面。 */
 function showGame() {
-  refs.boot.classList.add('hidden');
-  refs.entry.classList.add('hidden');
-  refs.game.classList.remove('hidden');
-  document.body.classList.add('game-open');
-  document.documentElement.classList.add('game-locked');
-  applyTheme(S.theme, false);
-  closeBalancePopover();
-  closeModal();
   S.busy = false;
-  renderHeader();
-  setView(S.view || 'draw', { quiet: true });
+  intro.leave(() => {
+    refs.game.classList.remove('hidden');
+    document.body.classList.add('game-open');
+    document.documentElement.classList.add('game-locked');
+    applyTheme(S.theme, false);
+    closeBalancePopover();
+    closeModal();
+    renderHeader();
+    setView(S.view || 'draw', { quiet: true });
+  });
 }
 
-function showEntry(error = '') {
+/** 回到入场画面。direct 为真直接打开账号面板，否则先放标题画面；有错误要说时总是打开面板。 */
+function showEntry(error = '', direct = true) {
   S.state = null;
   if (marketView) marketView.reset();
   if (homeView) homeView.hide();
@@ -1337,9 +1210,8 @@ function showEntry(error = '') {
   S.subReturnView = 'me';
   closeDrawConfirm();
   leaveFullscreenForEntry();
-  refs.boot.classList.add('hidden');
   refs.game.classList.add('hidden');
-  refs.entry.classList.remove('hidden');
+  intro.show(direct || Boolean(error));
   document.body.classList.remove('game-open', 'view-draw');
   document.documentElement.classList.remove('game-locked');
   closeBalancePopover();
@@ -1351,8 +1223,6 @@ function showEntry(error = '') {
   refs.authConfirm.value = '';
   refs.authSubmit.disabled = false;
   refs.guestButton.disabled = false;
-  // 手机上自动聚焦会弹出键盘，把页面顶走。
-  if (!error && window.matchMedia('(pointer: fine)').matches) refs.authEmail.focus();
 }
 
 function setAuthMode(mode) {
@@ -1368,7 +1238,8 @@ function setAuthMode(mode) {
   refs.authError.textContent = '';
 }
 
-async function loadSession() {
+/** 取回存档并进游戏。loading 为真表示正在放载入画面，要等进度条走满。 */
+async function loadSession(loading = false) {
   const next = await api('state', {});
   applyServerState(next);
   if (!S.catalog) await loadCatalog();
@@ -1383,6 +1254,7 @@ async function loadSession() {
   S.collectionIssue = '0';
   S.collectionSelectBuilt = false;
   S.busy = false;
+  if (loading) await intro.full();
   showGame();
 }
 
@@ -1636,8 +1508,8 @@ async function performDraw(mode, extra = {}) {
         name: displayName(card, result.key),
         title: card?.title,
         sub: `${card?.hidden ? '大隐藏' : stageOf(card)} · ${finish || card?.hidden ? `${FINISHES[tone][finish]} · ` : ''}#${pad(Number(item.serial_number || 0), 4)} · 磨损 ${wearParts(item.wear_float).percent}`,
-        image: cardFaceSrc(card),
-        thumb: card?.thumb || '',
+        image: card?.face || '',
+        thumb: cardFaceSrc(card),
         fallback: cardImageFallback(card),
         cutout: card?.art,
         pair: card?.pair,
@@ -1993,17 +1865,6 @@ function initEvents() {
     event.preventDefault();
     openResultViewer(Number(card.dataset.resultIndex));
   });
-  refs.inventoryList.addEventListener('click', (event) => {
-    const card = event.target.closest?.('.pass-tile');
-    if (card) openInventoryViewer(card.dataset.instanceId);
-  });
-  refs.inventoryList.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    const card = event.target.closest?.('.pass-tile');
-    if (!card) return;
-    event.preventDefault();
-    openInventoryViewer(card.dataset.instanceId);
-  });
   refs.collectionGrid.addEventListener('click', (event) => {
     const form = event.target.closest?.('.dex-form');
     if (form) openCodexFormViewer(form.dataset.cardKey);
@@ -2258,7 +2119,9 @@ async function cleanupLegacyWorkers() {
 async function boot() {
   window.arkBack = handleBack;
   document.documentElement.classList.toggle('in-app', Boolean(window.ArkApp));
+  intro = createIntro();
   applyTheme(readStoredTheme(), false);
+  const drawn = intro.start();
   moveTab = createTabGlide(document.querySelector('.tab-bar'));
   ensureDeviceId();
   marketView = createMarketView({
@@ -2272,6 +2135,7 @@ async function boot() {
     onAuthError: (error) => handleApiError(error),
   });
   drawStage = createDrawStage(refs.drawBox);
+  warehouse = createWarehouse(warehouseDeps);
   homeView = createHomeView({
     api,
     esc,
@@ -2305,16 +2169,21 @@ async function boot() {
   cleanupLegacyWorkers();
   try {
     const probe = await api('session', {});
-    if (probe && probe.authenticated) {
-      await loadSession();
+    const member = Boolean(probe && probe.authenticated);
+    intro.progress(0.65, member);
+    if (member) {
+      await loadSession(true);
     } else {
       let message = '';
       if (probe && probe.reason === 'guest_device') message = '游客存档仅限原设备使用，请使用账号登录。';
       else if (probe && probe.reason === 'device_missing') message = '无法识别当前设备，请刷新页面后重试。';
       else if (probe && probe.reason === 'expired') message = '登录已过期，请重新登录。';
-      showEntry(message);
+      await Promise.all([drawn, intro.full()]);
+      showEntry(message, false);
+      loadCatalog().catch(() => {}); // 先取回图鉴，登录后就不用等
     }
   } catch (error) {
+    await intro.full();
     showEntry();
     if (!error || error.status !== 401) {
       showToast(error && error.message ? error.message : '无法连接服务器。', 'error');

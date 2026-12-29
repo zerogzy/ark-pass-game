@@ -123,36 +123,67 @@ vec3 cascade(vec2 q, float tilt) {
   float mist = fbm(vec2(q.x * 1.6 - t * .8 + seed, q.y * 2.6 + t * .5)) * exp(-max(0., q.y + 1.75) * 1.5);
   return vec3(smoothstep(.44, .8, sheet), 1. - smoothstep(.24, .56, sheet), clamp(mist * 1.5, 0., 1.));
 }
-/** 血滴往下滑的路线：在 y 这么高的地方偏左还是偏右。id 是这一滴的编号。 */
-float course(float y, vec2 id) { return .034 * sin(y * 2.3 + id.x * 40.) + .016 * sin(y * 5.9 + id.y * 40.); }
+/** 两块液体挨在一起时慢慢融成一块；有一边是干的就不融。 */
+float melt(float a, float b, float soft) {
+  float mixed = clamp(.5 + .5 * (a - b) / soft, 0., 1.);
+  return mix(b, a, mixed) + mixed * (1. - mixed) * min(soft, 4. * min(a, b));
+}
 /**
- * 猩红：一滴滴血贴着卡面滑下来，走走停停，身后拖一道湿痕，越远越窄越淡，滑过去就没了。每一列同时最多一滴，lane 是一列多宽，size 是血滴多大。
- * 叠在 rgb 上：血滴是鼓起来的，左上有一点高光，光透过去在右下照亮一片。show 是这里能露出多少，lean 是卡面歪了多少，高光跟着动。
+ * 猩红：一股往下淌的血在 q 这里有多厚。一列最多一股，lane 是一列多宽，size 是血头多大，pace 是快慢。
+ * 血头鼓着，走走停停；身后拖着弯弯曲曲、有粗有细的一道，里面还有小血珠追着往下跑。越往上越细，断了就没了，不留印子。
  */
-void bleed(vec2 p, float lane, float size, float show, vec2 lean, inout vec3 rgb) {
-  float row = floor(p.x / lane), own = row + lane * 31.7 + seed, pace = time * (.085 + .05 * hash(vec2(own, 2.))) + hash(vec2(own, 5.)) * 7.;
-  vec2 id = hash2(vec2(own, floor(pace)));
-  float way = fract(pace), r = size * (.7 + .5 * id.y);
-  if (show < .01 || id.x > .82) return; // 有的时候这一列空着
-  // 走走停停：快的时候差不多两倍快，慢的时候几乎停住。
-  way += sin(way * 25.13 + id.y * 6.28) * .036 - sin(id.y * 6.28) * .036;
-  float head = 1.9 - way * 4.6, middle = (row + .5 + (id.x / .82 - .5) * .3) * lane;
-  float above = p.y - head, aside = p.x - middle - course(p.y, id);
-  // 湿痕：贴着血滴的地方和它差不多宽，往上变淡，两边是虚的，中间略亮，不留线。
-  float fade = clamp(1. - above / (r * 24.), 0., 1.) * step(0., above);
-  float film = fade * fade * (1. - smoothstep(.1, 1., abs(aside) / (r * (.6 + .3 * fade)))) * show;
-  rgb = mix(rgb, rgb * vec3(.7, .06, .08) + vec3(.3, .005, .02), film * .85);
-  // 血滴本身：下面圆，上面收成一个尖。
+float rivulet(vec2 q, float lane, float size, float pace) {
+  float row = floor(q.x / lane), own = row * 1.7 + lane * 31.7 + seed;
+  float clock = time * pace * (.75 + .5 * hash(vec2(own, 2.))) + hash(vec2(own, 5.)) * 7.;
+  vec2 id = hash2(vec2(own, floor(clock)));
+  if (id.x > .88) return 0.; // 有的时候这一列空着
+  float way = fract(clock), turn = id.y * 6.2832, r = size * (.7 + .6 * id.y), tail = 1.1 + 1.5 * id.y;
+  way += (sin(way * 18.85 + turn) - sin(turn)) * .042; // 快的时候将近两倍快，慢的时候几乎停住
+  float above = q.y - 2. + way * (3.95 + tail);
+  float aside = q.x - (row + .5 + (id.x / .88 - .5) * .36 + .13 * sin(q.y * 2.1 + turn * 3.) + .06 * sin(q.y * 5.3 + turn * 7.)) * lane;
+  if (abs(aside) > r * 1.1 || above < -r * 1.1 || above > tail) return 0.; // 这一点离得远，后面的不用算
+  float left = clamp(1. - above / tail, 0., 1.) * smoothstep(-.4, .2, above / r);
+  float chase = pow(.5 + .5 * sin(q.y * (5. + 5. * id.x) + time * (1.1 + id.y) + turn), 9.);
+  float wide = r * (.36 + .4 * noise(vec2(q.y * 3.4 + own, turn)) + .3 * chase) * sqrt(left) + 1e-4;
+  float trail = sqrt(max(0., 1. - aside * aside / (wide * wide))) * wide * (1.1 + .7 * chase);
   vec2 d = vec2(aside, above) / r;
-  d = vec2(d.x * (1. + .55 * max(0., d.y)), d.y * (d.y > 0. ? .52 : .92));
-  float far = length(d);
-  rgb *= 1. - .5 * show * (1. - smoothstep(.75, 1.45, length(d - vec2(.16, -.2)))) * smoothstep(.9, 1.05, far); // 落在卡面上的影子
-  float bead = (1. - smoothstep(.9, 1.02, far)) * show;
-  vec3 blood = mix(vec3(.5, 0., .025), vec3(.16, 0., .01), smoothstep(.2, 1., far));
-  blood += vec3(1., .1, .07) * smoothstep(.15, .95, dot(d, vec2(.6, -.8))) * (1. - smoothstep(.8, 1., far)) * .85;
-  vec2 spot = d - vec2(-.3, .3) - lean * .35;
-  blood += vec3(1., .86, .82) * exp(-dot(spot, spot) * 16.) * .95;
-  rgb = mix(rgb, blood, bead * .95);
+  d *= vec2(1. + .32 * max(0., d.y), d.y > 0. ? .42 : .94);
+  return melt(trail, sqrt(max(0., 1. - dot(d, d))) * r * 1.15, r * .3);
+}
+/** 猩红：背景上的血一共有多厚。卡顶渗出来的一层边缘一直在动，下面接着大大小小几排往下淌的。 */
+float bleeding(vec2 q) {
+  // 卡顶边缘鼓一圈，像快要滴下来；几处垂得长，垂多长一直在变。
+  float hang = 0., rag = 0.;
+  if (q.y > 1.5) {
+    hang = noise(vec2(q.x * 4.6 + seed, time * .16));
+    rag = noise(vec2(q.x * 11. + 3., time * .27 + seed));
+  }
+  float over = q.y - 1.9 + .06 * rag + .34 * hang * hang * hang;
+  float brim = q.y < 1.5 ? 0. : sqrt(smoothstep(0., .07, over)) * (.026 + .03 * exp(-over * over * 90.) + .014 * noise(vec2(q.x * 6., q.y * 3. + time * .5)));
+  float runs = melt(rivulet(q, .42, .088, .04), rivulet(q + vec2(.17, 0.), .27, .05, .055), .02);
+  return melt(melt(runs, rivulet(q + vec2(.05, 0.), .15, .027, .075), .01), brim, .03);
+}
+/**
+ * 把血画在 rgb 上。薄的地方透出底下的画面，厚的地方深；鼓起来的边上压暗，迎光的一侧有一长条亮光，光穿过去在另一侧照出一片透亮的红。
+ * show 是这里能露出多少，lean 是卡面歪了多少，亮光跟着动。
+ */
+void bleed(vec2 q, float show, vec2 lean, inout vec3 rgb) {
+  if (show < .01) return;
+  const float STEP = .006;
+  float thick = bleeding(q), wet = smoothstep(.002, .012, thick) * show;
+  // 落在墙上的影子，血就从墙面上鼓出来了。
+  if (wet < .99) rgb *= 1. - .55 * show * smoothstep(0., .05, bleeding(q + vec2(-.022, .034))) * (1. - wet);
+  if (wet < .004) return;
+  float body = 1. - exp(-thick * 38.);
+  vec2 grade = (vec2(bleeding(q + vec2(STEP, 0.)), bleeding(q + vec2(0., STEP))) - thick) / STEP;
+  vec3 facing = normalize(vec3(-grade * .95, 1.));
+  vec3 key = normalize(vec3(-.5 - lean.x * .8, .62 - lean.y * .8, .75));
+  float lit = max(0., dot(facing, key)), through = max(0., dot(facing.xy, normalize(vec2(.55, -.8)))) * (1. - facing.z * .4);
+  vec3 blood = mix(vec3(.62, .012, .035), vec3(.2, 0., .014), body) * (.45 + .75 * lit) + vec3(1., .07, .05) * through * .62;
+  rgb = mix(rgb, mix(rgb * vec3(.62, .05, .06) + vec3(.1, 0., .004), blood, .5 + .5 * body), wet);
+  // 亮光：一条窄的白，外面一圈宽的暖光，像湿的漆面。
+  float gloss = max(0., dot(facing, normalize(key + vec3(0., 0., 1.))));
+  rgb += (vec3(1., .9, .86) * pow(gloss, 90.) * 1.15 + vec3(1., .3, .22) * pow(gloss, 14.) * .38) * wet * smoothstep(.05, .45, length(facing.xy));
 }
 #endif
 #ifdef PRISM

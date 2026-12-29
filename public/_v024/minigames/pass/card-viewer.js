@@ -4,11 +4,11 @@
  * 用的是开盒时那张立体通行证（pass-model.js）。拖动旋转，点一下翻面，双指或滚轮放大；
  * 放大后拖动是平移，用来看磨损。没有 WebGL2 时换成平面版，仍能翻面和看到划痕。
  */
-import { FINISHES, PRISM_TINTS, WEAR_GRADES, colorOf, finishOf, flatMarks, seatOf, seedOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-79';
-import { coverSystemBars } from './motion.js?v=20261229-79';
-import { openShare } from './share-card.js?v=20261229-79';
+import { FINISHES, PRISM_TINTS, WEAR_GRADES, colorOf, finishOf, flatMarks, seatOf, seedOf, stageOf, starsOf, toneOf, wearGrade } from './pass-traits.js?v=20261229-82';
+import { coverSystemBars } from './motion.js?v=20261229-82';
+import { openShare } from './share-card.js?v=20261229-82';
 
-const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261229-79'), import('./pass-art.js?v=20261229-79')]);
+const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261229-82'), import('./pass-art.js?v=20261229-82')]);
 // 空闲时先把模型代码取回来，点开第一张卡就不用等。
 (window.requestIdleCallback || ((run) => setTimeout(run, 1500)))(() => loadStage().catch(() => {}), { timeout: 6000 });
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -106,7 +106,7 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
       <button type="button" data-close aria-label="返回">${ICON.back}</button>
       <button type="button" data-share aria-label="分享">${ICON.share}</button>
     </header>
-    <div class="cv-stage"><span class="cv-word" style="--n:${Math.max(4, spanOf(title))}" aria-hidden="true">${esc(title)}</span><img class="cv-poster" src="${esc(image)}" alt=""></div>
+    <div class="cv-stage"><span class="cv-word" style="--n:${Math.max(4, spanOf(title))}" aria-hidden="true">${esc(title)}</span><img class="cv-poster" src="${esc(card.thumb || image)}" alt=""></div>
     <p class="cv-hint" aria-hidden="true">拖动旋转 · 点击翻面 · 双指放大</p>
     <div class="cv-tools" role="group" aria-label="检视方式">
       <button type="button" data-tool="flip">${ICON.flip}翻面</button>
@@ -132,10 +132,10 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
   const find = (selector) => root.querySelector(selector);
   const stage = find('.cv-stage');
   const poster = find('.cv-poster');
-  // 垫图摆在立体通行证要出现的位置；大图取回来之前先显示列表里已经有的小图。
+  // 垫图用列表里的小图，和立体的是同一套画法，摆在立体通行证要出现的位置。
   const seat = seatOf(stage.clientWidth, stage.clientHeight);
   for (const key of ['width', 'height', 'top']) poster.style[key] = `${seat[key]}px`;
-  if (card.thumb) poster.style.backgroundImage = `url("${card.thumb}")`;
+  if (image) new Image().src = image; // 立体的要用原画，和模型代码一起取
   poster.addEventListener('error', () => {
     poster.src = `./media/cards/${card.id}.jpg`;
   }, { once: true });

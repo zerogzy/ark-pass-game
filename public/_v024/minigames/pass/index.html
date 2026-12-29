@@ -6,15 +6,18 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#16191e">
   <title>缘缘庄通行证</title>
-  <link rel="icon" href="./favicon.svg?v=20261229-79" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icon-180.png?v=20261229-79">
-  <link rel="manifest" href="./manifest.webmanifest?v=20261229-79">
-  <link rel="stylesheet" href="./style.css?v=20261229-79">
-  <link rel="stylesheet" href="./market.css?v=20261229-79">
-  <link rel="stylesheet" href="./ui.css?v=20261229-79">
-  <link rel="stylesheet" href="./draw.css?v=20261229-79">
-  <link rel="stylesheet" href="./reveal.css?v=20261229-79">
-  <link rel="stylesheet" href="./card-viewer.css?v=20261229-79">
+  <link rel="icon" href="./favicon.svg?v=20261229-82" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-180.png?v=20261229-82">
+  <link rel="manifest" href="./manifest.webmanifest?v=20261229-82">
+  <link rel="stylesheet" href="./style.css?v=20261229-82">
+  <link rel="stylesheet" href="./market.css?v=20261229-82">
+  <link rel="stylesheet" href="./ui.css?v=20261229-82">
+  <link rel="stylesheet" href="./draw.css?v=20261229-82">
+  <link rel="stylesheet" href="./warehouse.css?v=20261229-82">
+  <link rel="stylesheet" href="./reveal.css?v=20261229-82">
+  <link rel="stylesheet" href="./card-viewer.css?v=20261229-82">
+  <link rel="stylesheet" href="./intro.css?v=20261229-82">
+  <link rel="preload" href="./emblem.svg?v=20261229-82" as="image">
 </head>
 <body>
   <script>
@@ -70,48 +73,19 @@
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
   </svg>
   <div id="boot" class="boot" aria-live="polite">
-    <img class="brand-logo" src="./favicon.svg?v=20261229-79" alt="">
+    <img class="brand-logo" src="./favicon.svg?v=20261229-82" alt="">
     <div class="brand-mark">缘缘庄通行证</div>
     <div class="boot-note">正在载入</div>
     <button id="bootRetry" class="btn primary" type="button" onclick="location.reload()" hidden>重新加载</button>
   </div>
 
-  <section id="entry" class="entry hidden" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
-    <button id="entryTheme" class="entry-theme" type="button" aria-label="切换明暗"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
-    <div class="entry-hero" aria-hidden="true"><div class="entry-fan"><i style="--n:-2"><img src="./media/thumbs/char_010_chen_2.jpg" alt="" draggable="false"></i><i style="--n:2"><img src="./media/thumbs/char_4247_oxi_2.jpg" alt="" draggable="false"></i><i style="--n:-1"><img src="./media/thumbs/char_113_cqbw_2.jpg" alt="" draggable="false"></i><i style="--n:1"><img src="./media/thumbs/char_400_weedy_2.jpg" alt="" draggable="false"></i><i style="--n:0"><img src="./media/thumbs/char_002_amiya_2.jpg" alt="" draggable="false"></i></div></div>
-    <div class="entry-card">
-      <div class="entry-brand">
-        <img class="brand-logo" src="./favicon.svg?v=20261229-79" alt="">
-        <div><h1 id="entryTitle">缘缘庄通行证</h1><p>开盒、种田、看盘，都在这里</p></div>
-      </div>
-
-      <div class="auth-tabs" role="tablist" aria-label="账号方式">
-        <button id="authLoginTab" class="auth-tab active" type="button" role="tab" aria-selected="true">登录</button>
-        <button id="authRegisterTab" class="auth-tab" type="button" role="tab" aria-selected="false">注册</button>
-      </div>
-
-      <form id="authForm" class="auth-form" novalidate>
-        <div class="auth-field"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><input id="authEmail" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="邮箱" aria-label="邮箱" required></div>
-        <div class="auth-field"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><input id="authPassword" type="password" autocomplete="current-password" maxlength="128" placeholder="密码" aria-label="密码" required></div>
-        <div id="authConfirmWrap" class="auth-field hidden"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><input id="authConfirm" type="password" autocomplete="new-password" maxlength="128" placeholder="再输一次密码" aria-label="确认密码"></div>
-        <div id="authError" class="form-error" role="alert"></div>
-        <button id="authSubmit" class="btn primary wide" type="submit">登录</button>
-      </form>
-
-      <button id="guestButton" class="btn wide" type="button">先逛逛，游客进入</button>
-      <div class="entry-links">
-        <button id="recoverLink" class="link-btn" type="button">找回密码</button>
-        <a id="entryApp" class="link-btn hidden" href="./api/app_download">下载安卓 APP</a>
-      </div>
-      <p class="entry-note">游客存档只存在这台设备上，之后可以绑定邮箱。</p>
-    </div>
-  </section>
+  <section id="entry" class="entry hidden" role="dialog" aria-modal="true" aria-labelledby="entryTitle"></section>
 
   <section id="game" class="game hidden">
     <header class="topbar">
       <div class="topbar-left">
         <div class="brand-lockup">
-          <img class="brand-logo" src="./favicon.svg?v=20261229-79" alt="">
+          <img class="brand-logo" src="./favicon.svg?v=20261229-82" alt="">
           <div class="brand-text">
             <div class="brand-mark">缘缘庄通行证</div>
             <div class="brand-sub">YUANYUANZHUANG PASS</div>
@@ -387,8 +361,11 @@
               <h2>通行证仓库</h2>
               <p id="inventorySummary" class="muted"></p>
             </div>
+            <button id="warehouseTidy" class="btn wh-open" type="button" hidden>整理重复<span></span></button>
           </div>
+          <div id="warehouseBar" class="wh-bar" hidden></div>
           <div id="inventoryList" class="inventory-list"></div>
+          <div id="warehouseEnd" aria-hidden="true"></div>
         </div>
       </section>
 
@@ -478,7 +455,7 @@
 
   <div id="themeWash" class="theme-wash" aria-hidden="true"></div>
 
-  <script type="module" src="./app.js?v=20261229-79" onload="arkLoaded()" onerror="arkLoadFailed()"></script>
+  <script type="module" src="./app.js?v=20261229-82" onload="arkLoaded()" onerror="arkLoadFailed()"></script>
 </body>
 </html>
 

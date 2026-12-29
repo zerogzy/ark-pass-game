@@ -16,11 +16,12 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`android/AndroidManifest.xml`](#f-b6e80bbb65) | 30 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
 | [`android/assets/offline.html`](#f-80750b0a06) | 21 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
 | [`android/build.mjs`](#f-d790f97635) | 81 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本… |
-| [`android/res/drawable/icon_back.xml`](#f-18ee9117c0) | 15 | 1 | 安卓自适应桌面图标的背景层：铺满整个画布的朱红渐变，前景是 `icon_card.xml` 的通行证。 |
-| [`android/res/drawable/icon_card.xml`](#f-7310c85b4a) | 57 | 1 | 桌面图标的前景：挂着织带的「缘」字通行证和露出一角的镭射卡，启动底图也用它。 |
-| [`android/res/drawable/icon_mono.xml`](#f-cc2f4c56a1) | 7 | 1 | 安卓 13 起主题图标用的单色剪影。 |
+| [`android/res/drawable/icon_back.xml`](#f-18ee9117c0) | 7 | 1 | 安卓自适应桌面图标的背景层：深色底板和很淡的准星，前景是 `icon_card.xml`。由 `design/icon/make-icon.mjs` 生成。 |
+| [`android/res/drawable/icon_card.xml`](#f-7310c85b4a) | 24 | 1 | 桌面图标的前景：带翼的通行证，卡心是琥珀色晶体。由 `design/icon/make-icon.mjs` 生成。 |
+| [`android/res/drawable/icon_mono.xml`](#f-cc2f4c56a1) | 5 | 1 | 安卓 13 起主题图标用的单色剪影。由 `design/icon/make-icon.mjs` 生成。 |
 | [`android/res/drawable/splash.xml`](#f-0fd546d69a) | 5 | 1 | 安卓 11 及以下的启动底图，底色随系统明暗。 |
-| [`android/res/mipmap-anydpi-v26/icon.xml`](#f-26bffa6725) | 6 | 1 | 自适应桌面图标，由朱红渐变底、通行证前景和单色剪影组成。 |
+| [`android/res/drawable/splash_icon.xml`](#f-3aa1ee5a2c) | 25 | 1 | 启动图中间的图案：切角底板加徽记，由 `splash.xml` 引用；由 `design/icon/make-icon.mjs` 生成。 |
+| [`android/res/mipmap-anydpi-v26/icon.xml`](#f-26bffa6725) | 6 | 1 | 自适应桌面图标，由深色底板、带翼的通行证前景和单色剪影组成。 |
 | [`android/res/values-night/app.xml`](#f-342f13911d) | 6 | 1 | 系统为深色时替换的底色、状态栏图标深浅和基础主题。 |
 | [`android/res/values-v31/app.xml`](#f-6787c25368) | 11 | 1 | 安卓 12 及以上使用的主题，启动图交给系统显示。 |
 | [`android/res/values/app.xml`](#f-4df54152c2) | 17 | 1 | APP 的文字、浅色配色和默认主题。 |
@@ -40,13 +41,17 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`test/fixtures/farm-v1-saves.json`](#f-0b96e445b8) | 9 | 222 | 旧版农庄的存档样本，由升级前的引擎生成，供 `test/farm.test.mjs` 检查升级；不含真实玩家数据。 |
 | [`test/market-engine.test.mjs`](#f-ee7c61ab26) | 156 | 35 | 行情引擎的性质测试，不用数据库：单跳上限、涨跌对称、不穿仓、强平价一致、盯盘等级单调、汇率系数有界、散户一边倒时仍无正期望、囤股估值和财报夜日程。 |
 | [`test/market.test.mjs`](#f-0e40c5d9ad) | 320 | 59 | 股市流程测试：在系统临时目录建库，跑初始化与当日走势、下单、撤单、容量限制、随机交易守恒、囤股买卖、自动卖出、匿名、注销、拆股、每周结算、签到与低保，结束后删除临时目录。 |
+| [`test/recycle.test.mjs`](#f-b949e3efa4) | 95 | 40 | 仓库测试：筛选、归组、哪些重复卡能回收，以及回收接口记账；`npm test` 运行。 |
 | [`test/release.test.mjs`](#f-bf40e70210) | 59 | 30 | `app/release.js` 的测试：未发布、缺文件、正常发布、下载、越界路径和损坏的发布信息。 |
 | [`test/seeded.mjs`](#f-c3eaed9d23) | 10 | 2 | 测试共用的可复现随机源，不用于线上行情。 |
 | [`test/upgrade.test.mjs`](#f-6c48c7e7e7) | 84 | 33 | 旧数据库升级、定时清理和停服的测试，用临时数据库和真正的服务端进程。`npm test` 运行。 |
-| [`tools/code-style-baseline.json`](#f-e52031e5cc) | 96 | 7 | 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。 |
+| [`tools/browser.mjs`](#f-82ba74ceb9) | 79 | 19 | 开发工具共用：无头启动本机的 Edge 或 Chrome 打开网页并在里面执行脚本。导出 `TYPES`、`openPage`、`untilReady`，由 `shader-be… |
+| [`tools/code-style-baseline.json`](#f-e52031e5cc) | 95 | 7 | 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。 |
 | [`tools/code-style.mjs`](#f-3cfa920ff2) | 225 | 46 | 代码行数规范的检查器：单文件不超过 400 行，并拦截靠删空行、并行、超长行凑行数的做法；旧文件按 `tools/code-style-baseline.json` 只减不增。由… |
+| [`tools/make-thumbs.html`](#f-a48917567a) | 44 | 28 | 画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-art.js` 和 `pass-model.js`。 |
+| [`tools/make-thumbs.mjs`](#f-b48060cc43) | 78 | 30 | 重画仓库、图鉴和抽卡结果里的小图，和点开的 3D 卡同一套画法。改了卡面画法或加了新卡后运行，再把 `ART_VERSION` 加 1；`--only-new` 只补缺的，`--… |
 | [`tools/shader-bench.html`](#f-d116798ec8) | 116 | 28 | 着色器新旧对比的测速页，由 `tools/shader-bench.mjs` 打开，只用于开发。 |
-| [`tools/shader-bench.mjs`](#f-98f9a24828) | 156 | 41 | 着色器新旧对比工具：无头启动本机的 Edge 或 Chrome，对样本卡在同一时刻、同一角度量每帧耗时并逐像素比较。只用于开发。 |
+| [`tools/shader-bench.mjs`](#f-98f9a24828) | 88 | 26 | 着色器新旧对比工具：用 `browser.mjs` 无头启动本机的 Edge 或 Chrome，对样本卡在同一时刻、同一角度量每帧耗时并逐像素比较。只用于开发。 |
 | [`tools/sync-farm.mjs`](#f-d3c24d9802) | 127 | 46 | 把农庄的规则引擎和数值表从服务端同步到网页端，并按深色样式生成浅色主题 `light.css`；加 `--check` 只检查。 |
 
 ## 逐文件索引
@@ -118,10 +123,10 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `README.md` <a id="f-8ec9a00bfd"></a>
 
-> 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来、仓库、图鉴、3D 卡面检视、默认款式（素面，红色大隐藏叫猩红、棱彩大隐藏叫殿堂）与小概率特殊款式（6 星精二三种，其余三类各四种，大隐藏另有自己的，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥、加工与客栈、每天 04:00 换庄务天气、加好友要对方同意、旧存档自动升级，以及改数值、引擎或样式后要运行 `tools/sync-farm.mjs`，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明；仓库目录结构里也列出改着色器时对比耗时和画面的 `tools/shader-bench.mjs`。
+> 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来、仓库、图鉴、3D 卡面检视、默认款式（素面，红色大隐藏叫猩红、棱彩大隐藏叫殿堂）与小概率特殊款式（6 星精二三种，其余三类各四种，大隐藏另有自己的，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥、加工与客栈、每天 04:00 换庄务天气、加好友要对方同意、旧存档自动升级，以及改数值、引擎或样式后要运行 `tools/sync-farm.mjs`，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明；做卡一节说明小图由 `tools/make-thumbs.mjs` 画（要 Node 22 和 Edge 或 Chrome）；仓库目录结构里也列出改着色器时对比耗时和画面的 `tools/shader-bench.mjs`。
 
-- 类型 markdown · 296 行 · 19,823 字节 · blob `183387798e` · 解析：Markdown 标题 · 索引单元 19
-- 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/build-cards.mjs`](06-design-code.md#f-9302ab176e)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-figure.py`](06-design-code.md#f-c82105049c)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)、[`tools/code-style.mjs`](#f-3cfa920ff2)、[`tools/shader-bench.mjs`](#f-98f9a24828)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
+- 类型 markdown · 296 行 · 19,964 字节 · blob `c327edce62` · 解析：Markdown 标题 · 索引单元 19
+- 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/build-cards.mjs`](06-design-code.md#f-9302ab176e)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-figure.py`](06-design-code.md#f-c82105049c)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)、[`tools/code-style.mjs`](#f-3cfa920ff2)、[`tools/make-thumbs.mjs`](#f-b48060cc43)、[`tools/shader-bench.mjs`](#f-98f9a24828)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
 
 - <a id="u-175d58d8fa"></a>L1–296 `# 缘缘庄通行证 · Ark Pass Game`
   - <a id="u-046c57aca3"></a>L7–36 `## 功能`
@@ -198,7 +203,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `release.json`。需要 JDK 17 以上和安卓 SDK 35；签名密码从 `ARK_KEYSTORE_PASSWORD` 读取，签名文件不存在时会新建。在系统临时目录里打包，因为 `aapt2` 不认中文路径。
 
-- 类型 js · 81 行 · 5,554 字节 · blob `6efde6cf87` · 解析：acorn (module) · 索引单元 47
+- 类型 js · 81 行 · 5,554 字节 · blob `637376ce3e` · 解析：acorn (module) · 索引单元 47
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/release.js`](02-backend.md#f-39429b437c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
 - 引用：[`android/AndroidManifest.xml`](#f-b6e80bbb65)
 
@@ -259,47 +264,65 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `android/res/drawable/icon_back.xml` <a id="f-18ee9117c0"></a>
 
-> 安卓自适应桌面图标的背景层：铺满整个画布的朱红渐变，前景是 `icon_card.xml` 的通行证。
+> 安卓自适应桌面图标的背景层：深色底板和很淡的准星，前景是 `icon_card.xml`。由 `design/icon/make-icon.mjs` 生成。
 
-- 类型 other · 15 行 · 883 字节 · blob `25431a94c9` · 解析：整文件 · 索引单元 1
+- 类型 other · 7 行 · 626 字节 · blob `4fb28fa1e5` · 解析：整文件 · 索引单元 1
+- 被引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
+- 引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-99828093db"></a>L1–15 | 文件 | `(整个文件)` | 桌面图标的底层：铺满 108×108 画布的朱红斜向渐变。 |
+| <a id="u-99828093db"></a>L1–7 | 文件 | `(整个文件)` | 桌面图标的底层：铺满 108×108 画布的深色底，右半略亮，叠一圈很淡的瞄准框线。由 `design/icon/make-icon.mjs` 生成。 |
 
 ### `android/res/drawable/icon_card.xml` <a id="f-7310c85b4a"></a>
 
-> 桌面图标的前景：挂着织带的「缘」字通行证和露出一角的镭射卡，启动底图也用它。
+> 桌面图标的前景：带翼的通行证，卡心是琥珀色晶体。由 `design/icon/make-icon.mjs` 生成。
 
-- 类型 other · 57 行 · 7,208 字节 · blob `aa7d12621d` · 解析：整文件 · 索引单元 1
+- 类型 other · 24 行 · 2,426 字节 · blob `d52bcc6510` · 解析：整文件 · 索引单元 1
+- 被引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
+- 引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-8f466e70e8"></a>L1–57 | 文件 | `(整个文件)` | 桌面图标的前景，启动底图也用它：一张挂着黑色织带、写着朱红「缘」字的米白通行证，微微左斜，后面露出一张右斜的镭射渐变卡，主体放在自适应图标的安全区内。 |
+| <a id="u-8f466e70e8"></a>L1–24 | 文件 | `(整个文件)` | 桌面图标的前景：带翼的通行证，两侧各三片金属翼，卡心一颗琥珀色晶体，主体放在自适应图标的安全区内。由 `design/icon/make-icon.mjs` 生成。 |
 
 ### `android/res/drawable/icon_mono.xml` <a id="f-cc2f4c56a1"></a>
 
-> 安卓 13 起主题图标用的单色剪影。
+> 安卓 13 起主题图标用的单色剪影。由 `design/icon/make-icon.mjs` 生成。
 
-- 类型 other · 7 行 · 3,864 字节 · blob `9090ec19bc` · 解析：整文件 · 索引单元 1
+- 类型 other · 5 行 · 955 字节 · blob `42fc4e1107` · 解析：整文件 · 索引单元 1
+- 被引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
+- 引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-35127476d3"></a>L1–7 | 文件 | `(整个文件)` | 单色图标：通行证外形的白色剪影，「缘」字镂空；安卓 13 起系统按壁纸给它上色。 |
+| <a id="u-35127476d3"></a>L1–5 | 文件 | `(整个文件)` | 单色图标：带翼通行证的白色剪影，卡心和挂绳孔镂空；安卓 13 起系统按壁纸给它上色。由 `design/icon/make-icon.mjs` 生成。 |
 
 ### `android/res/drawable/splash.xml` <a id="f-0fd546d69a"></a>
 
 > 安卓 11 及以下的启动底图，底色随系统明暗。
 
-- 类型 other · 5 行 · 290 字节 · blob `3677c4d7b1` · 解析：整文件 · 索引单元 1
+- 类型 other · 5 行 · 292 字节 · blob `ec295a1b47` · 解析：整文件 · 索引单元 1
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-4ff27aaaa8"></a>L1–5 | 文件 | `(整个文件)` | 安卓 11 及以下的启动底图：`ink` 底色（浅色或深色随系统），中间放 200dp 的 `icon_card`。 |
+| <a id="u-4ff27aaaa8"></a>L1–5 | 文件 | `(整个文件)` | 安卓 11 及以下的启动底图：`ink` 底色（浅色或深色随系统），中间放 200dp 的 `splash_icon`。 |
+
+### `android/res/drawable/splash_icon.xml` <a id="f-3aa1ee5a2c"></a>
+
+> 启动图中间的图案：切角底板加徽记，由 `splash.xml` 引用；由 `design/icon/make-icon.mjs` 生成。
+
+- 类型 other · 25 行 · 2,512 字节 · blob `08a9d1f4f0` · 解析：整文件 · 索引单元 1
+- 被引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
+- 引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-926bd37ae7"></a>L1–25 | 文件 | `(整个文件)` | 启动图中间的图案：切掉两角的深色底板上放带翼通行证的徽记。由 `design/icon/make-icon.mjs` 生成。 |
 
 ### `android/res/mipmap-anydpi-v26/icon.xml` <a id="f-26bffa6725"></a>
 
-> 自适应桌面图标，由朱红渐变底、通行证前景和单色剪影组成。
+> 自适应桌面图标，由深色底板、带翼的通行证前景和单色剪影组成。
 
 - 类型 other · 6 行 · 305 字节 · blob `30e4336a65` · 解析：整文件 · 索引单元 1
 
@@ -742,7 +765,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面、图片、接口转发、登录状态和越界路径；`npm test` 运行。
 
-- 类型 js · 90 行 · 4,087 字节 · blob `18eb61cc20` · 解析：acorn (module) · 索引单元 30
+- 类型 js · 90 行 · 4,088 字节 · blob `5c64f9247c` · 解析：acorn (module) · 索引单元 30
 - 被引用：[`tools/code-style-baseline.json`](#f-e52031e5cc)
 - 引用：[`app/dev.js`](02-backend.md#f-533c6ec596)
 
@@ -1323,6 +1346,61 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-067bb233e1"></a>L293–320 | 语句 | `test('签到每天一次，加成从返还基金出；低保只给破产且没有持仓的人')` | 检查签到每天一次且加成出自返还基金，低保每周一次，并确认把钱换成囤股后不能冒领低保。 | → [`session`](#u-bf5f191634) [`totalMilli`](#u-340cbf5221) [`rejects`](#u-c7f5e6c648) [`balanceOf`](#u-2f8c2ddf87) |
 | <a id="u-5812995092"></a>L293–320 | 回调 | ↳ `async test('签到每天一次，加成从返还基金出；低保只给破产且没有持仓的人') callback()` | （与所在语句同范围，说明见其上级） |  |
 
+### `test/recycle.test.mjs` <a id="f-b949e3efa4"></a>
+
+> 仓库测试：筛选、归组、哪些重复卡能回收，以及回收接口记账；`npm test` 运行。
+
+- 类型 js · 95 行 · 5,809 字节 · blob `53cb028b5f` · 解析：acorn (module) · 索引单元 40
+- 引用：[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/recycle.js`](02-backend.md#f-1979374fe1)、[`public/_v024/minigames/pass/warehouse-list.js`](03-frontend-js.md#f-41660e9e2e)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-5fbd3a3584"></a>L4 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-76dcb09711"></a>L5 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-7311ec1fe2"></a>L6 | `node:os` | `os` | 外部模块 |
+| <a id="u-1555f81e2d"></a>L7 | `node:path` | `path` | 外部模块 |
+| <a id="u-d64a073549"></a>L8 | `node:test` | `after, test` | 外部模块 |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-56882d460f"></a>L10 | const | `dir` | 测试用的临时目录，放数据库。 |  |
+| <a id="u-01fd1df9a5"></a>L11 | 语句 | `process.env.ARK_DB_PATH =` | 在导入后端模块前把数据库指向临时目录，避免碰到真实存档。 |  |
+| <a id="u-72fcffc506"></a>L12 | 语句 | `process.env.ARK_FX_ENABLED =` | 测试时关闭汇率请求，不访问外网。 |  |
+| <a id="u-cb96c49cb5"></a>L14 | const | `{ createGuest, requestDeviceHash }` | 被测的服务端函数：建游客、算设备指纹。 |  |
+| <a id="u-10d9ef6ba4"></a>L15 | const | `{ getCard, getCatalogPayload }` | 取卡牌资料。 |  |
+| <a id="u-d40cec2116"></a>L16 | const | `{ closeDb, one, query }` | 动态导入数据库的 `closeDb`、`one`、`query`。 |  |
+| <a id="u-9fda488d7f"></a>L17 | const | `{ recycle }` | 被测的回收接口。 |  |
+| <a id="u-c91eada0f6"></a>L18–20 | const | `{ DEFAULTS, countGroups, filterShelf, priceOf, readShelf, sortStacks, spareOf, …` | 被测的前端纯计算函数，直接从 `warehouse-list.js` 导入。 |  |
+| <a id="u-ae2e724f05"></a>L22–25 | 语句 | `after(fn)` | 全部测试结束后关闭数据库并删除临时目录。 |  |
+| <a id="u-981d863a00"></a>L22–25 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e4e7706708"></a>L27 | const | `KEYS` 键：`plain` `top` `red` | 测试用的三张卡：低星、6 星精二和红色大隐藏。 |  |
+| <a id="u-e2f293f49f"></a>L28 | let | `last` | 实例号计数。 |  |
+| <a id="u-fba6529138"></a>L29–32 | 函数 | `pass(key, wear, more = {})` | 造一张持有的卡，磨损可指定，其他字段可用 `more` 覆盖。 | ← [`test('分类：按官方星级数张数，大隐藏单独一类，阶段和款式也能筛')`](#u-b16bf83e60) [`test('归组：同款叠成一摞，磨损最低的在最前；大隐藏排在 6 星前面')`](#u-88481610c2) [`test('整理重复：留磨损最低的，特殊款式默认不动，展示中和锁定的都留着')`](#u-9fa99f78f0) [`test('回收接口：按定好的单价入账，图鉴记录不变，重发同一个请求不会多得')`](#u-d07ea9903d) |
+| <a id="u-f9e520bc08"></a>L33 | const | `cardMap` | 图鉴里的全部卡牌，按 key 查。 |  |
+| <a id="u-2fe7e57027"></a>L33 | 回调 | ↳ `getCatalogPayload().cards.map(fn) callback(card)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-464d340983"></a>L34 | 函数 | `shelfOf(items)` | 把造的卡配上图鉴资料。 | ← [`test('分类：按官方星级数张数，大隐藏单独一类，阶段和款式也能筛')`](#u-b16bf83e60) [`test('归组：同款叠成一摞，磨损最低的在最前；大隐藏排在 6 星前面')`](#u-88481610c2) [`test('整理重复：留磨损最低的，特殊款式默认不动，展示中和锁定的都留着')`](#u-9fa99f78f0) |
+| <a id="u-f6bade6414"></a>L34 | 回调 | ↳ `readShelf(items) callback(card, item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f061e66bd4"></a>L35 | 函数 | `idsOf(entries)` | 取出一组卡的实例号并排序，方便比较。 | ← [`test('整理重复：留磨损最低的，特殊款式默认不动，展示中和锁定的都留着')`](#u-9fa99f78f0) |
+| <a id="u-5c5b28e9e0"></a>L35 | 回调 | ↳ `entries.map(fn) callback({ item })` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-62889c19e4"></a>L35 | 回调 | ↳ `entries.map(({ item }) => item.instance_id).sort(fn) callba…(a, b)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-b16bf83e60"></a>L37–46 | 语句 | `test('分类：按官方星级数张数，大隐藏单独一类，阶段和款式也能筛')` | 核对每类星级的张数、大隐藏单独一类，以及阶段和款式筛选。 | → [`shelfOf`](#u-464d340983) [`pass`](#u-fba6529138) |
+| <a id="u-241cbcc86d"></a>L37–46 | 回调 | ↳ `test('分类：按官方星级数张数，大隐藏单独一类，阶段和款式也能筛') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-88481610c2"></a>L48–55 | 语句 | `test('归组：同款叠成一摞，磨损最低的在最前；大隐藏排在 6 星前面')` | 核对同款归成一摞、磨损最低的在前、大隐藏排在最前，关掉叠放时每张单独一摞。 | → [`pass`](#u-fba6529138) [`shelfOf`](#u-464d340983) |
+| <a id="u-18e54fbb41"></a>L48–55 | 回调 | ↳ `test('归组：同款叠成一摞，磨损最低的在最前；大隐藏排在 6 星前面') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ab04f37b53"></a>L51 | 回调 | 　↳ `stacks.map(fn) callback(stack)` | （内联小回调） |  |
+| <a id="u-b96997397f"></a>L52 | 回调 | 　↳ `stacks.find(fn) callback(stack)` | （内联小回调） |  |
+| <a id="u-60795b4c8c"></a>L53 | 回调 | 　↳ `pair.map(fn) callback({ item })` | （内联小回调） |  |
+| <a id="u-9fa99f78f0"></a>L57–66 | 语句 | `test('整理重复：留磨损最低的，特殊款式默认不动，展示中和锁定的都留着')` | 核对可回收的卡：默认不动特殊款式，锁定和展示中的留着，勾选后才算上特殊款式，以及总价。 | → [`pass`](#u-fba6529138) [`shelfOf`](#u-464d340983) [`idsOf`](#u-f061e66bd4) |
+| <a id="u-149e6043ee"></a>L57–66 | 回调 | ↳ `test('整理重复：留磨损最低的，特殊款式默认不动，展示中和锁定的都留着') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d07ea9903d"></a>L68–95 | 语句 | `test('回收接口：按定好的单价入账，图鉴记录不变，重发同一个请求不会多得')` | 用临时数据库核对回收接口：参数错误、不存在、展示中、锁定、会让一款一张不剩的都拒绝；成功后余额、持有、计数正确，点亮记录不变，重发同一编号结果一样。 | → [`pass`](#u-fba6529138) [`send`](#u-c7c2e5e65e) [`ids`](#u-dddede8651) |
+| <a id="u-4790b3d333"></a>L68–95 | 回调 | ↳ `async test('回收接口：按定好的单价入账，图鉴记录不变，重发同一个请求不会多得') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-dddede8651"></a>L77 | 函数 | 　↳ `ids(...picked)` | 按序号取测试卡的实例号。 | ← [`test('回收接口：按定好的单价入账，图鉴记录不变，重发同一个请求不会多得')`](#u-d07ea9903d) |
+| <a id="u-5c630648a3"></a>L77 | 回调 | 　　↳ `picked.map(fn) callback(index)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c7c2e5e65e"></a>L78 | 函数 | 　↳ `` send(instance_ids, request_id = `r${Math.random()}`) `` | 调用一次回收接口。 | ← [`test('回收接口：按定好的单价入账，图鉴记录不变，重发同一个请求不会多得')`](#u-d07ea9903d) |
+| <a id="u-a9490dc87b"></a>L90 | 回调 | 　↳ `first.state.instances.map(fn) callback(item)` | （内联小回调） |  |
+
 ### `test/release.test.mjs` <a id="f-bf40e70210"></a>
 
 > `app/release.js` 的测试：未发布、缺文件、正常发布、下载、越界路径和损坏的发布信息。
@@ -1431,26 +1509,62 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-998d70e31b"></a>L76 | 回调 | 　↳ `child.stdout.on('data') callback(text)` | （内联小回调） |  |
 | <a id="u-febf2f5129"></a>L77 | 回调 | 　↳ `child.stderr.on('data') callback(text)` | （内联小回调） |  |
 
+### `tools/browser.mjs` <a id="f-82ba74ceb9"></a>
+
+> 开发工具共用：无头启动本机的 Edge 或 Chrome 打开网页并在里面执行脚本。导出 `TYPES`、`openPage`、`untilReady`，由 `shader-bench.mjs`、`make-thumbs.mjs` 和 `design/icon/make-icon.mjs` 使用；需要 Node 22 以上。
+
+- 类型 js · 79 行 · 3,367 字节 · blob `bd138b566e` · 解析：acorn (module) · 索引单元 19
+- 被引用：[`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3)、[`tools/make-thumbs.mjs`](#f-b48060cc43)、[`tools/shader-bench.mjs`](#f-98f9a24828)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-8786a45fd3"></a>L2 | `node:child_process` | `spawn` | 外部模块 |
+| <a id="u-1d267cd2a0"></a>L3 | `node:fs` | `fs` | 外部模块 |
+
+**导出**：[`TYPES`](#u-4bad449e00)、[`openPage`](#u-8c343bad1b)、[`untilReady`](#u-539e49fbf8)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-4bad449e00"></a>L6 | const | `TYPES` 键：`.js` `.html` `.webp` `.jpg` `.woff2` | 后缀对应的 Content-Type。 |  |
+| <a id="u-07328fa082"></a>L9–21 | 函数 | `browserPath()` | 找到本机的 Edge 或 Chrome，`ARK_BROWSER` 优先；找不到就抛错。 | ← [`openPage`](#u-8c343bad1b) |
+| <a id="u-cf1c16f975"></a>L18 | 回调 | ↳ `spots.find(fn) callback(spot)` | （内联小回调） |  |
+| <a id="u-8c343bad1b"></a>L24–71 | 函数 | `async openPage(url, profile)` | 无头启动浏览器打开网址，通过调试协议连上页面，返回 `evaluate` 和 `close`。 | → [`browserPath`](#u-07328fa082)<br>← [`page`](06-design-code.md#u-e3ddcb2ba0) [`work`](#u-279f381294) [`page`](#u-75f2a340a3) |
+| <a id="u-ae73a6363c"></a>L29–37 | 回调 | ↳ `Promise(fn) callback(resolve, reject)` | 等浏览器在错误输出里报出调试端口；提前退出就报错。 |  |
+| <a id="u-11e99ea3d4"></a>L31–35 | 回调 | 　↳ `child.stderr.on('data') callback(chunk)` | 攒错误输出，从中找调试端口。 |  |
+| <a id="u-473857a11f"></a>L36 | 回调 | 　↳ `child.on('exit') callback()` | （内联小回调） |  |
+| <a id="u-bb02627a2c"></a>L41 | 回调 | ↳ `pages.find(fn) callback(page)` | （内联小回调） |  |
+| <a id="u-4ee7a846d3"></a>L42 | 回调 | ↳ `Promise(fn) callback(resolve)` | （内联小回调） |  |
+| <a id="u-e499481f50"></a>L46–49 | 回调 | ↳ `Promise(fn) callback(resolve, reject)` | 等调试连接打开。 |  |
+| <a id="u-79dfc8f8a5"></a>L52–56 | 函数 | ↳ `socket.onmessage({ data })` | 按编号把调试协议的回复交给等待的调用。 |  |
+| <a id="u-aa947feae0"></a>L58–66 | 函数 | ↳ `async evaluate(expression)` | 在页面里执行表达式并等它完成，返回结果；页面里出错就抛出。 |  |
+| <a id="u-10e732b683"></a>L61 | 回调 | 　↳ `Promise(fn) callback(resolve)` | （内联小回调） |  |
+| <a id="u-ec5198f066"></a>L67–70 | 函数 | ↳ `close()` | 关掉浏览器并等它退出。 |  |
+| <a id="u-ad7cebef3d"></a>L67–70 | 回调 | 　↳ `Promise(fn) callback(resolve)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-539e49fbf8"></a>L74–79 | 函数 | `async untilReady(page)` | 等网页把标题换成 `ready`，每 0.1 秒看一次，约 10 秒还没好就抛错。 | ← [`work`](#u-279f381294) [`try`](#u-3f90b7aec4) |
+| <a id="u-bc3b4a550d"></a>L77 | 回调 | ↳ `Promise(fn) callback(resolve)` | （内联小回调） |  |
+
 ### `tools/code-style-baseline.json` <a id="f-e52031e5cc"></a>
 
 > 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。
 
-- 类型 json · 96 行 · 5,917 字节 · blob `21138c54d8` · 解析：JSON.parse + 结构推断 · 索引单元 7
+- 类型 json · 95 行 · 5,873 字节 · blob `36852431ce` · 解析：JSON.parse + 结构推断 · 索引单元 7
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`tools/code-style.mjs`](#f-3cfa920ff2)
-- 引用：[`android/assets/offline.html`](#f-80750b0a06)、[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/errors.js`](02-backend.md#f-e9332ddcda)、[`app/farm-engine/engine-farm.js`](02-backend.md#f-47338bda5b)、[`app/farm-engine/engine-state.js`](02-backend.md#f-8630b70415)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/market.js`](02-backend.md#f-e2b32bc91f)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`design/card3d-all/cards-resolved-print.js`](07-design-data.md#f-c5a9674f84)、[`design/card3d-all/cards-resolved.js`](07-design-data.md#f-452fde6c62)、[`design/card3d-all/crop-print-sheets.py`](06-design-code.md#f-464fe36cd2)、[`design/card3d-all/download-print-art.mjs`](06-design-code.md#f-c276006639)、[`design/card3d-all/gallery.css`](06-design-code.md#f-f86a247b9a)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/render-cards-fast.mjs`](06-design-code.md#f-1567f6a653)、[`design/card3d-all/render-cards-print.mjs`](06-design-code.md#f-6456f9a6ca)、[`design/card3d-all/render-cards-skip.mjs`](06-design-code.md#f-8ab3360f2f)、[`design/card3d-all/render-cards.mjs`](06-design-code.md#f-7ce67e8e54)、[`design/card3d-all/render-print-sheets.mjs`](06-design-code.md#f-d590e967f6)、[`design/card3d-all/render.css`](06-design-code.md#f-dc122beb8d)、[`design/card3d-all/viewer.css`](06-design-code.md#f-5f1175c25a)、[`design/card3d/index.html`](06-design-code.md#f-2820f42f84)、[`design/card3d/viewer.css`](06-design-code.md#f-2e05c654fb)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd)、[`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72)、[`public/_v024/minigames/pass/copy.js`](03-frontend-js.md#f-38d015bce4)、[`public/_v024/minigames/pass/draw.css`](05-frontend-css.md#f-900fc6774e)、[`public/_v024/minigames/pass/farm/css/base.css`](05-frontend-css.md#f-54cda42fda)、[`public/_v024/minigames/pass/farm/css/farm-compact.css`](05-frontend-css.md#f-8787db2a5a)、[`public/_v024/minigames/pass/farm/css/farm.css`](05-frontend-css.md#f-95ce087537)、[`public/_v024/minigames/pass/farm/css/friends.css`](05-frontend-css.md#f-9344542fe9)、[`public/_v024/minigames/pass/farm/css/inn.css`](05-frontend-css.md#f-8123613e2f)、[`public/_v024/minigames/pass/farm/css/overlays.css`](05-frontend-css.md#f-0c27bd146c)、[`public/_v024/minigames/pass/farm/css/overview.css`](05-frontend-css.md#f-69fe19e06c)、[`public/_v024/minigames/pass/farm/css/process.css`](05-frontend-css.md#f-907c28e674)、[`public/_v024/minigames/pass/farm/css/ranch.css`](05-frontend-css.md#f-61f80bc776)、[`public/_v024/minigames/pass/farm/css/responsive.css`](05-frontend-css.md#f-ea88775ab2)、[`public/_v024/minigames/pass/farm/css/ui-refresh.css`](05-frontend-css.md#f-b549fb529d)、[`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd)、[`public/_v024/minigames/pass/farm/js/art-assets.js`](03-frontend-js.md#f-940375dd4f)、[`public/_v024/minigames/pass/farm/js/art-creatures.js`](03-frontend-js.md#f-d89bc04ea5)、[`public/_v024/minigames/pass/farm/js/art-hero.js`](03-frontend-js.md#f-e5b5065e44)、[`public/_v024/minigames/pass/farm/js/art-icons.js`](03-frontend-js.md#f-1b5b007c90)、[`public/_v024/minigames/pass/farm/js/ui-farm.js`](03-frontend-js.md#f-bdf962131f)、[`public/_v024/minigames/pass/farm/js/ui-friends.js`](03-frontend-js.md#f-3c971efc14)、[`public/_v024/minigames/pass/farm/js/ui-inn.js`](03-frontend-js.md#f-a36b20c172)、[`public/_v024/minigames/pass/farm/js/ui-modals.js`](03-frontend-js.md#f-e86196e316)、[`public/_v024/minigames/pass/farm/js/ui-overview.js`](03-frontend-js.md#f-f1fca7abfe)、[`public/_v024/minigames/pass/farm/js/ui-process.js`](03-frontend-js.md#f-e39a12c103)、[`public/_v024/minigames/pass/farm/js/ui-ranch.js`](03-frontend-js.md#f-c6698cbf1d)、[`public/_v024/minigames/pass/foley.js`](03-frontend-js.md#f-dd3658b1c8)、[`public/_v024/minigames/pass/home.js`](03-frontend-js.md#f-bb7b01695a)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/market-chart.js`](03-frontend-js.md#f-c4e3dc4c2d)、[`public/_v024/minigames/pass/market.css`](05-frontend-css.md#f-dfdbc2d1e1)、[`public/_v024/minigames/pass/market.js`](03-frontend-js.md#f-010ff28e7d)、[`public/_v024/minigames/pass/pass-glow.js`](03-frontend-js.md#f-cbf964e954)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)、[`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea)、[`public/_v024/minigames/pass/reveal.js`](03-frontend-js.md#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`public/_v024/minigames/pass/showcase.js`](03-frontend-js.md#f-eebb43dc84)、[`public/_v024/minigames/pass/style.css`](05-frontend-css.md#f-a56c69a095)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)、[`public/_v024/minigames/pass/unbox.js`](03-frontend-js.md#f-6db4a31dcd)、[`public/_v024/minigames/pass/vendor/three.core.min.js`](04-frontend-html.md#f-35a5a5bf60)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`test/dev.test.mjs`](#f-74e3acff70)、[`test/farm-engine.test.mjs`](#f-03ffc72a11)、[`test/farm.test.mjs`](#f-2992658507)、[`test/market.test.mjs`](#f-0e40c5d9ad)、[`test/seeded.mjs`](#f-c3eaed9d23)、[`test/upgrade.test.mjs`](#f-6c48c7e7e7)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
+- 引用：[`android/assets/offline.html`](#f-80750b0a06)、[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/errors.js`](02-backend.md#f-e9332ddcda)、[`app/farm-engine/engine-farm.js`](02-backend.md#f-47338bda5b)、[`app/farm-engine/engine-state.js`](02-backend.md#f-8630b70415)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/market.js`](02-backend.md#f-e2b32bc91f)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`design/card3d-all/cards-resolved-print.js`](07-design-data.md#f-c5a9674f84)、[`design/card3d-all/cards-resolved.js`](07-design-data.md#f-452fde6c62)、[`design/card3d-all/crop-print-sheets.py`](06-design-code.md#f-464fe36cd2)、[`design/card3d-all/download-print-art.mjs`](06-design-code.md#f-c276006639)、[`design/card3d-all/gallery.css`](06-design-code.md#f-f86a247b9a)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/render-cards-fast.mjs`](06-design-code.md#f-1567f6a653)、[`design/card3d-all/render-cards-print.mjs`](06-design-code.md#f-6456f9a6ca)、[`design/card3d-all/render-cards-skip.mjs`](06-design-code.md#f-8ab3360f2f)、[`design/card3d-all/render-cards.mjs`](06-design-code.md#f-7ce67e8e54)、[`design/card3d-all/render-print-sheets.mjs`](06-design-code.md#f-d590e967f6)、[`design/card3d-all/render.css`](06-design-code.md#f-dc122beb8d)、[`design/card3d-all/viewer.css`](06-design-code.md#f-5f1175c25a)、[`design/card3d/index.html`](06-design-code.md#f-2820f42f84)、[`design/card3d/viewer.css`](06-design-code.md#f-2e05c654fb)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd)、[`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72)、[`public/_v024/minigames/pass/copy.js`](03-frontend-js.md#f-38d015bce4)、[`public/_v024/minigames/pass/draw.css`](05-frontend-css.md#f-900fc6774e)、[`public/_v024/minigames/pass/farm/css/base.css`](05-frontend-css.md#f-54cda42fda)、[`public/_v024/minigames/pass/farm/css/farm-compact.css`](05-frontend-css.md#f-8787db2a5a)、[`public/_v024/minigames/pass/farm/css/farm.css`](05-frontend-css.md#f-95ce087537)、[`public/_v024/minigames/pass/farm/css/friends.css`](05-frontend-css.md#f-9344542fe9)、[`public/_v024/minigames/pass/farm/css/inn.css`](05-frontend-css.md#f-8123613e2f)、[`public/_v024/minigames/pass/farm/css/overlays.css`](05-frontend-css.md#f-0c27bd146c)、[`public/_v024/minigames/pass/farm/css/overview.css`](05-frontend-css.md#f-69fe19e06c)、[`public/_v024/minigames/pass/farm/css/process.css`](05-frontend-css.md#f-907c28e674)、[`public/_v024/minigames/pass/farm/css/ranch.css`](05-frontend-css.md#f-61f80bc776)、[`public/_v024/minigames/pass/farm/css/responsive.css`](05-frontend-css.md#f-ea88775ab2)、[`public/_v024/minigames/pass/farm/css/ui-refresh.css`](05-frontend-css.md#f-b549fb529d)、[`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd)、[`public/_v024/minigames/pass/farm/js/art-assets.js`](03-frontend-js.md#f-940375dd4f)、[`public/_v024/minigames/pass/farm/js/art-creatures.js`](03-frontend-js.md#f-d89bc04ea5)、[`public/_v024/minigames/pass/farm/js/art-hero.js`](03-frontend-js.md#f-e5b5065e44)、[`public/_v024/minigames/pass/farm/js/art-icons.js`](03-frontend-js.md#f-1b5b007c90)、[`public/_v024/minigames/pass/farm/js/ui-farm.js`](03-frontend-js.md#f-bdf962131f)、[`public/_v024/minigames/pass/farm/js/ui-friends.js`](03-frontend-js.md#f-3c971efc14)、[`public/_v024/minigames/pass/farm/js/ui-inn.js`](03-frontend-js.md#f-a36b20c172)、[`public/_v024/minigames/pass/farm/js/ui-modals.js`](03-frontend-js.md#f-e86196e316)、[`public/_v024/minigames/pass/farm/js/ui-overview.js`](03-frontend-js.md#f-f1fca7abfe)、[`public/_v024/minigames/pass/farm/js/ui-process.js`](03-frontend-js.md#f-e39a12c103)、[`public/_v024/minigames/pass/farm/js/ui-ranch.js`](03-frontend-js.md#f-c6698cbf1d)、[`public/_v024/minigames/pass/foley.js`](03-frontend-js.md#f-dd3658b1c8)、[`public/_v024/minigames/pass/home.js`](03-frontend-js.md#f-bb7b01695a)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/market-chart.js`](03-frontend-js.md#f-c4e3dc4c2d)、[`public/_v024/minigames/pass/market.css`](05-frontend-css.md#f-dfdbc2d1e1)、[`public/_v024/minigames/pass/market.js`](03-frontend-js.md#f-010ff28e7d)、[`public/_v024/minigames/pass/pass-glow.js`](03-frontend-js.md#f-cbf964e954)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)、[`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea)、[`public/_v024/minigames/pass/reveal.js`](03-frontend-js.md#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`public/_v024/minigames/pass/showcase.js`](03-frontend-js.md#f-eebb43dc84)、[`public/_v024/minigames/pass/style.css`](05-frontend-css.md#f-a56c69a095)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)、[`public/_v024/minigames/pass/unbox.js`](03-frontend-js.md#f-6db4a31dcd)、[`public/_v024/minigames/pass/vendor/three.core.min.js`](04-frontend-html.md#f-35a5a5bf60)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`test/dev.test.mjs`](#f-74e3acff70)、[`test/farm-engine.test.mjs`](#f-03ffc72a11)、[`test/farm.test.mjs`](#f-2992658507)、[`test/market.test.mjs`](#f-0e40c5d9ad)、[`test/seeded.mjs`](#f-c3eaed9d23)、[`test/upgrade.test.mjs`](#f-6c48c7e7e7)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-97ef7a2ab3"></a>L1–96 | 文件 | `(整个文件)` |  |
+| <a id="u-97ef7a2ab3"></a>L1–95 | 文件 | `(整个文件)` |  |
 
 | 路径 | 类型 | 出现次数 | 取值 | 说明 |
 |---|---|---|---|---|
 | <a id="u-89838fb93d"></a>`$` | object | 1 | 映射表，键例：`android/assets/offline.html` `android/build.mjs` `app/admin.js` | 旧文件的超标记录：键是仓库相对路径，值是该文件允许保留的超标量。由 `tools/code-style.mjs --tighten` 写出，`report` 读取。 |
-| <a id="u-b632148e03"></a>`$.*` | object | 94 | 1–4 个键 | 一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-b632148e03"></a>`$.*` | object | 93 | 1–4 个键 | 一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
 | <a id="u-7a67728d59"></a>`$.*.long` | number | 79 | 例：`2` `3` `1`（不同值 18）；范围 1–58 | 允许保留的超过 160 字符的行数。 |
-| <a id="u-e53d7da67b"></a>`$.*.lines` | number | 25 | 例：`414` `409` `818`（不同值 23）；范围 403–2326 | 总行数上限，只有超过 400 行的旧文件才有。 |
+| <a id="u-e53d7da67b"></a>`$.*.lines` | number | 23 | 例：`414` `818` `524`（不同值 22）；范围 403–2195 | 总行数上限，只有超过 400 行的旧文件才有。 |
 | <a id="u-3cd791251e"></a>`$.*.blankPct` | number | 20 | `0`×13 `3.7`×1 `2.7`×2 `1.1`×2 `1.9`×1 `1.4`×1 | 空行占比（%）的下限，只有低于常规下限的旧文件才有。 |
-| <a id="u-86614764cd"></a>`$.*.crowded` | number | 38 | 例：`3` `12` `1`（不同值 24）；范围 1–74 | 允许保留的一行挤了多条语句的行数。 |
+| <a id="u-86614764cd"></a>`$.*.crowded` | number | 38 | 例：`3` `12` `1`（不同值 24）；范围 1–71 | 允许保留的一行挤了多条语句的行数。 |
 
 ### `tools/code-style.mjs` <a id="f-3cfa920ff2"></a>
 
@@ -1516,6 +1630,101 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-22211e2b46"></a>L211 | 回调 | ↳ `Object.keys(next).sort().map(fn) callback(file)` | （内联小回调） |  |
 | <a id="u-7efea54d1a"></a>L216–225 | 语句 | `if (process.argv[1] && path.resolve(process.argv[1]) …)` | 直接运行时的入口：带 `--tighten` 就收紧旧账，否则打印检查结果，不通过时退出码为 1。 | → [`tighten`](#u-7dcc43b790) [`report`](#u-600ed1df63) |
 
+### `tools/make-thumbs.html` <a id="f-a48917567a"></a>
+
+> 画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-art.js` 和 `pass-model.js`。
+
+- 类型 html · 44 行 · 1,651 字节 · blob `c052684677` · 解析：parse5 · 索引单元 28
+- 被引用：[`tools/make-thumbs.mjs`](#f-b48060cc43)
+- 引用：[`tools/make-thumbs.mjs`](#f-b48060cc43)
+
+| 位置 | 类型 | 元素 | 说明 |
+|---|---|---|---|
+| <a id="u-949c984407"></a>L1 | 结构 | `<!DOCTYPE>` |  |
+| <a id="u-97d11c5c5f"></a>L2 | 结构 | `<html>` |  |
+| <a id="u-9d35aac70a"></a>L3 | 结构 | `<head>` |  |
+| <a id="u-0e1294c012"></a>L4 | head | `meta charset=utf-8` |  |
+| <a id="u-7be48b61a3"></a>L5 | head | `title: 重画小图` |  |
+| <a id="u-c6fdc55e5e"></a>L6 | head | `base` |  |
+| <a id="u-8fca610d86"></a>L7 | 结构 | `</head>` |  |
+| <a id="u-cd2c370ecf"></a>L8 | 结构 | `<body>` |  |
+| <a id="u-0dd35f9389"></a>L9–42 | script | `script (inline) [type=module]` | 由 `make-thumbs.mjs` 打开的页面：用网页里画 3D 卡的同一套代码，正对着把一张卡画成小图，挂到 `window.shoot`。 |
+| <a id="u-3364564b87"></a>L43 | 结构 | `</body>` |  |
+| <a id="u-2eeac6c97e"></a>L44 | 结构 | `</html>` |  |
+
+**内联脚本**
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-9b48e8c759"></a>L11 | `/site/vendor/three.module.min.js` | `THREE` | — |
+| <a id="u-89a14feb60"></a>L12 | `/site/pass-model.js` | `makePass, release` | — |
+| <a id="u-6ec12522c6"></a>L13 | `/site/pass-art.js` | `passArt` | — |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-09dadd3a53"></a>L15 | const | ↳ `[WIDTH, HEIGHT]` | 小图的宽高，360×720。 |  |
+| <a id="u-84adbb984b"></a>L16 | const | ↳ `canvas` | 画 3D 的画布。 |  |
+| <a id="u-c9f01a5a72"></a>L17 | const | ↳ `renderer` | 透明底、抗锯齿的渲染器。 |  |
+| <a id="u-e22a98b0c5"></a>L19 | 语句 | ↳ `renderer.setSize(WIDTH * 2)` | 先按两倍大画。 |  |
+| <a id="u-95d97e2d7e"></a>L20 | const | ↳ `camera` | 正交相机，正好框住一张卡。 |  |
+| <a id="u-24070296c1"></a>L21 | 语句 | ↳ `camera.position.z =` | 相机放在卡的正前方。 |  |
+| <a id="u-0fc30f03a6"></a>L22 | const | ↳ `small` | 缩小后的画布。 |  |
+| <a id="u-d6ce04a393"></a>L23 | 语句 | ↳ `small.width =` | 设定缩小后画布的宽度，360 像素。 |  |
+| <a id="u-545fae5167"></a>L24 | 语句 | ↳ `small.height =` | 设定缩小后画布的高度，720 像素。 |  |
+| <a id="u-6fb30c2d60"></a>L25 | const | ↳ `ctx` | 小图的画笔。 |  |
+| <a id="u-b1d09ed592"></a>L26 | 语句 | ↳ `ctx.imageSmoothingQuality =` | 缩小时用最好的插值。 |  |
+| <a id="u-1b3321dfb8"></a>L29–40 | 语句 | ↳ `window.shoot =` | 把 `shoot` 挂到 `window`，供脚本调用。 |  |
+| <a id="u-cba81cad46"></a>L29–40 | 函数 | 　↳ `async window.shoot(card, time)` | 画一张卡：备贴图、搭模型、藏起挂带、把特效定在指定时刻，画好缩小，返回 WebP 的 data 网址；圆角外和挂绳孔是透明的。 |  |
+| <a id="u-68df3e1c1b"></a>L41 | 语句 | ↳ `document.title =` | 标题改成 `ready`，表示可以开始画。 |  |
+
+### `tools/make-thumbs.mjs` <a id="f-b48060cc43"></a>
+
+> 重画仓库、图鉴和抽卡结果里的小图，和点开的 3D 卡同一套画法。改了卡面画法或加了新卡后运行，再把 `ART_VERSION` 加 1；`--only-new` 只补缺的，`--cards` 只画点名的。
+
+- 类型 js · 78 行 · 3,592 字节 · blob `d607bb787a` · 解析：acorn (module) · 索引单元 30
+- 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`tools/make-thumbs.html`](#f-a48917567a)
+- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`tools/browser.mjs`](#f-82ba74ceb9)、[`tools/make-thumbs.html`](#f-a48917567a)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-0d4217e88c"></a>L10 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-e4efdf821f"></a>L11 | `node:http` | `http` | 外部模块 |
+| <a id="u-ab556edef7"></a>L12 | `node:os` | `os` | 外部模块 |
+| <a id="u-f4e475f49d"></a>L13 | `node:path` | `path` | 外部模块 |
+| <a id="u-c1ab1f414e"></a>L14 | `node:url` | `fileURLToPath` | 外部模块 |
+| <a id="u-53a17cacf9"></a>L15 | `../app/catalog.js` | `getCatalogPayload` | [`app/catalog.js`](02-backend.md#f-46d4d69acf) |
+| <a id="u-8b0a2fc85b"></a>L16 | `./browser.mjs` | `TYPES, openPage, untilReady` | [`tools/browser.mjs`](#f-82ba74ceb9) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-2a58f34beb"></a>L18 | const | `root` | 仓库根目录，由本文件的位置推出。 |  |
+| <a id="u-73842a7976"></a>L19 | const | `site` | 网页素材目录。 |  |
+| <a id="u-f7fed47090"></a>L20 | const | `folder` | 小图的输出目录 `media/thumbs`。 |  |
+| <a id="u-f520150b40"></a>L21 | 函数 | `option(name)` | 读取 `--名称=值` 形式的命令行参数，没有时是 `undefined`。 | ← [`picked`](#u-888df80392) [`try`](#u-b7e5c31ddf) |
+| <a id="u-d9d4ea8cb5"></a>L21 | 回调 | ↳ `process.argv.find(fn) callback(arg)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0ecfc7ce93"></a>L22 | 函数 | `fileOf(card)` | 一张卡的小图路径，`<干员>_<阶段>.webp`。 | ← [`queue`](#u-7d7943db5e) [`work`](#u-279f381294) |
+| <a id="u-888df80392"></a>L24 | const | `picked` | `--cards` 点名的卡，没有就是 `undefined`。 | → [`option`](#u-f520150b40) |
+| <a id="u-7d7943db5e"></a>L25 | const | `queue` | 要画的卡：点名的，或带 `--only-new` 时还没有小图的，否则全部。 | → [`getCatalogPayload`](02-backend.md#u-07c75f3369) [`fileOf`](#u-0ecfc7ce93) |
+| <a id="u-4e4a8851bd"></a>L25 | 回调 | ↳ `getCatalogPayload().cards.filter(fn) callback(card)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-04080b1e52"></a>L26 | const | `total` | 一共要画几张。 |  |
+| <a id="u-c1a49cd737"></a>L27–30 | 语句 | `if (!total)` | 没有要画的就提示并退出。 |  |
+| <a id="u-65dc1c69f6"></a>L32–39 | 函数 | `serve(req, res)` | 本地小服务：`/thumbs` 给画图页面，`/site/` 下给网页素材；带 `..` 的路径和读不到的返回 404。 |  |
+| <a id="u-3848862ea0"></a>L35–38 | 回调 | ↳ `fs.readFile(file) callback(error, body)` | 读到文件就按扩展名返回，否则 404。 |  |
+| <a id="u-937fa17706"></a>L42 | 函数 | `seedOf(key)` | 由 key 算出花纹种子，同一张卡每次画出来都一样。 | ← [`sheetOf`](#u-778a7f616e) |
+| <a id="u-dc1540d386"></a>L42 | 回调 | ↳ `[...key].reduce(fn) callback(sum, letter)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-778a7f616e"></a>L44–49 | 函数 | `sheetOf(card)` | 画一张卡要的资料：默认款式、全新、不印钢印号。 | → [`seedOf`](#u-937fa17706)<br>← [`work`](#u-279f381294) |
+| <a id="u-2b16dc3cec"></a>L51 | const | `server` | 本地服务，端口随机，只监听本机。 |  |
+| <a id="u-1dafe7f4fe"></a>L52 | 语句 | `Promise(fn)` | 等本地服务开始监听。 |  |
+| <a id="u-0ca269041c"></a>L52 | 回调 | ↳ `Promise(fn) callback(resolve)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2cd6ea8c1f"></a>L53 | 语句 | `fs.mkdirSync(folder)` | 确保输出目录存在。 |  |
+| <a id="u-e7c452b47e"></a>L54 | let | `done` | 已经画好几张。 |  |
+| <a id="u-279f381294"></a>L56–72 | 函数 | `async work()` | 一个浏览器的活：打开画图页，从队列里一张张取来画并存成 WebP，每 50 张报一次进度，最后关浏览器、删临时目录。 | → [`openPage`](#u-8c343bad1b) [`untilReady`](#u-539e49fbf8) [`sheetOf`](#u-778a7f616e) [`fileOf`](#u-0ecfc7ce93) |
+| <a id="u-b7e5c31ddf"></a>L74–78 | 语句 | `try` | 同时开几个浏览器一起画（默认 3 个），画完停掉本地服务。 | → [`option`](#u-f520150b40) |
+
 ### `tools/shader-bench.html` <a id="f-d116798ec8"></a>
 
 > 着色器新旧对比的测速页，由 `tools/shader-bench.mjs` 打开，只用于开发。
@@ -1562,60 +1771,45 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `tools/shader-bench.mjs` <a id="f-98f9a24828"></a>
 
-> 着色器新旧对比工具：无头启动本机的 Edge 或 Chrome，对样本卡在同一时刻、同一角度量每帧耗时并逐像素比较。只用于开发。
+> 着色器新旧对比工具：用 `browser.mjs` 无头启动本机的 Edge 或 Chrome，对样本卡在同一时刻、同一角度量每帧耗时并逐像素比较。只用于开发。
 
-- 类型 js · 156 行 · 7,356 字节 · blob `e504dc4052` · 解析：acorn (module) · 索引单元 41
+- 类型 js · 88 行 · 4,511 字节 · blob `765717539c` · 解析：acorn (module) · 索引单元 26
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`tools/shader-bench.html`](#f-d116798ec8)
-- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`tools/shader-bench.html`](#f-d116798ec8)
+- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`tools/browser.mjs`](#f-82ba74ceb9)、[`tools/shader-bench.html`](#f-d116798ec8)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-ed45a0ff78"></a>L10 | `node:child_process` | `execFileSync, spawn` | 外部模块 |
+| <a id="u-ed45a0ff78"></a>L10 | `node:child_process` | `execFileSync` | 外部模块 |
 | <a id="u-a117860d39"></a>L11 | `node:fs` | `fs` | 外部模块 |
 | <a id="u-8fcff18efa"></a>L12 | `node:http` | `http` | 外部模块 |
 | <a id="u-8525184f7b"></a>L13 | `node:os` | `os` | 外部模块 |
 | <a id="u-a64757d6df"></a>L14 | `node:path` | `path` | 外部模块 |
 | <a id="u-39d23c418d"></a>L15 | `node:url` | `fileURLToPath` | 外部模块 |
 | <a id="u-014ffb907a"></a>L16 | `../app/catalog.js` | `getCard` | [`app/catalog.js`](02-backend.md#f-46d4d69acf) |
+| <a id="u-033f1f3b2e"></a>L17 | `./browser.mjs` | `TYPES, openPage, untilReady` | [`tools/browser.mjs`](#f-82ba74ceb9) |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-a9eecc40db"></a>L18 | const | `root` | 仓库根目录，由本文件的位置推出。 |  |
-| <a id="u-99a011aede"></a>L19 | const | `site` | 网页文件在仓库里的目录。 |  |
-| <a id="u-c47e54d7c8"></a>L20 | 函数 | `option(name)` | 读取 `--名称=值` 形式的命令行参数，没有时是 `undefined`。 | ← [`try`](#u-c1828e8982) |
-| <a id="u-0035e5a390"></a>L20 | 回调 | ↳ `process.argv.find(fn) callback(arg)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-fa012059fc"></a>L21–22 | const | `base` | 对比基准的提交：命令行给的，默认是本分支从 `main` 分出来的地方。 |  |
-| <a id="u-4f0302f416"></a>L21 | 回调 | ↳ `process.argv.slice(2).find(fn) callback(arg)` | （内联小回调） |  |
-| <a id="u-35bdf61342"></a>L25–34 | const | `SAMPLES` 键：`普通素面` `普通珠光旧` `立体` `星河` `流火` `日冕很旧` `猩红` `幻晶` | 八张样本卡：卡片 key、款式、磨损，每种着色器和新旧程度都占到。 |  |
-| <a id="u-6d88fde4aa"></a>L36 | const | `TYPES` 键：`.js` `.html` `.webp` `.jpg` `.woff2` | 后缀对应的 Content-Type。 |  |
-| <a id="u-51c03a34c3"></a>L38–51 | 函数 | `serve(req, res)` | 测速用的本地服务：`/bench` 是测速页，`/old/` 的脚本取自基准提交，其余取自工作目录。 |  |
-| <a id="u-a227a8c38b"></a>L53–65 | 函数 | `browserPath()` | 找到本机的 Edge 或 Chrome，`ARK_BROWSER` 优先；找不到就抛错。 | ← [`openPage`](#u-71459c98e3) |
-| <a id="u-9ca0d57446"></a>L62 | 回调 | ↳ `spots.find(fn) callback(spot)` | （内联小回调） |  |
-| <a id="u-71459c98e3"></a>L68–115 | 函数 | `async openPage(url, profile)` | 无头启动浏览器打开网址，通过调试协议连上页面，返回 `evaluate` 和 `close`。 | → [`browserPath`](#u-a227a8c38b)<br>← [`page`](#u-fc09445713) |
-| <a id="u-adc3a2fc51"></a>L73–81 | 回调 | ↳ `Promise(fn) callback(resolve, reject)` | 等浏览器在错误输出里报出调试端口；提前退出就报错。 |  |
-| <a id="u-03d9455aba"></a>L75–79 | 回调 | 　↳ `child.stderr.on('data') callback(chunk)` | 攒错误输出，从中找调试端口。 |  |
-| <a id="u-b1b38eed6d"></a>L80 | 回调 | 　↳ `child.on('exit') callback()` | （内联小回调） |  |
-| <a id="u-06737aa534"></a>L85 | 回调 | ↳ `pages.find(fn) callback(page)` | （内联小回调） |  |
-| <a id="u-e1ca59875d"></a>L86 | 回调 | ↳ `Promise(fn) callback(resolve)` | （内联小回调） |  |
-| <a id="u-b6c8d94f8e"></a>L90–93 | 回调 | ↳ `Promise(fn) callback(resolve, reject)` | 等调试连接打开。 |  |
-| <a id="u-bda0daa77b"></a>L96–100 | 函数 | ↳ `socket.onmessage({ data })` | 按编号把调试协议的回复交给等待的调用。 |  |
-| <a id="u-5e0989a29b"></a>L102–110 | 函数 | ↳ `async evaluate(expression)` | 在页面里执行表达式并等它完成，返回结果；页面里出错就抛出。 |  |
-| <a id="u-4543390594"></a>L105 | 回调 | 　↳ `Promise(fn) callback(resolve)` | （内联小回调） |  |
-| <a id="u-04f97ba013"></a>L111–114 | 函数 | ↳ `close()` | 关掉浏览器并等它退出。 |  |
-| <a id="u-e82d01c654"></a>L111–114 | 回调 | 　↳ `Promise(fn) callback(resolve)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-5b7dc055c6"></a>L117–123 | 函数 | `cardOf([key, finish, wear])` | 把样本换成 `passArt` 要的卡片参数，钢印号和种子固定。 | → [`getCard`](02-backend.md#u-f490bffee4)<br>← [`try`](#u-c1828e8982) |
-| <a id="u-d33c563bef"></a>L125 | const | `server` | 本地服务，端口随机，只监听本机。 |  |
-| <a id="u-6ce6e4f2e2"></a>L126 | 语句 | `Promise(fn)` | 等本地服务开始监听。 |  |
-| <a id="u-69c880faae"></a>L126 | 回调 | ↳ `Promise(fn) callback(resolve)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-600b72d8e0"></a>L127 | const | `profile` | 浏览器用的临时用户目录，结束时删掉。 |  |
-| <a id="u-fc09445713"></a>L128 | const | `page` | 打开的测速页。 | → [`openPage`](#u-71459c98e3) |
-| <a id="u-c1828e8982"></a>L129–156 | 语句 | `try` | 等页面准备好后逐张测，打印各角度的耗时和色差，给了 `--shots` 就存截图；最后关浏览器、停服务、删临时目录。 | → [`option`](#u-c47e54d7c8) [`cardOf`](#u-5b7dc055c6) [`total`](#u-451c3a7791) |
-| <a id="u-564f32ebeb"></a>L132 | 回调 | ↳ `Promise(fn) callback(resolve)` | （内联小回调） |  |
-| <a id="u-451c3a7791"></a>L150 | 函数 | ↳ `total(side)` | 各角度耗时的合计。 | ← [`try`](#u-c1828e8982) |
-| <a id="u-fc025fd756"></a>L150 | 回调 | 　↳ `rows.reduce(fn) callback(sum, row)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-244370c3dd"></a>L151 | 回调 | ↳ `rows.map(fn) callback(row)` | （内联小回调） |  |
+| <a id="u-e778e8b90f"></a>L19 | const | `root` | 仓库根目录，由本文件的位置推出。 |  |
+| <a id="u-1919cecbd3"></a>L20 | const | `site` | 网页文件在仓库里的目录。 |  |
+| <a id="u-f0aa394475"></a>L21 | 函数 | `option(name)` | 读取 `--名称=值` 形式的命令行参数，没有时是 `undefined`。 | ← [`try`](#u-3f90b7aec4) |
+| <a id="u-d4f324e72d"></a>L21 | 回调 | ↳ `process.argv.find(fn) callback(arg)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-8d5c9d0b26"></a>L22–23 | const | `base` | 对比基准的提交：命令行给的，默认是本分支从 `main` 分出来的地方。 |  |
+| <a id="u-0ba6f9aa2d"></a>L22 | 回调 | ↳ `process.argv.slice(2).find(fn) callback(arg)` | （内联小回调） |  |
+| <a id="u-1605e32a64"></a>L26–35 | const | `SAMPLES` 键：`普通素面` `普通珠光旧` `立体` `星河` `流火` `日冕很旧` `猩红` `幻晶` | 八张样本卡：卡片 key、款式、磨损，每种着色器和新旧程度都占到。 |  |
+| <a id="u-b2b3529f2f"></a>L37–50 | 函数 | `serve(req, res)` | 测速用的本地服务：`/bench` 是测速页，`/old/` 的脚本取自基准提交，其余取自工作目录。 |  |
+| <a id="u-a05553ad48"></a>L52–58 | 函数 | `cardOf([key, finish, wear])` | 把样本换成 `passArt` 要的卡片参数，钢印号和种子固定。 | → [`getCard`](02-backend.md#u-f490bffee4)<br>← [`try`](#u-3f90b7aec4) |
+| <a id="u-656e1ded95"></a>L60 | const | `server` | 本地服务，端口随机，只监听本机。 |  |
+| <a id="u-a02e008931"></a>L61 | 语句 | `Promise(fn)` | 等本地服务开始监听。 |  |
+| <a id="u-0c6baaf487"></a>L61 | 回调 | ↳ `Promise(fn) callback(resolve)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d002845317"></a>L62 | const | `profile` | 浏览器用的临时用户目录，结束时删掉。 |  |
+| <a id="u-75f2a340a3"></a>L63 | const | `page` | 打开的测速页。 | → [`openPage`](#u-8c343bad1b) |
+| <a id="u-3f90b7aec4"></a>L64–88 | 语句 | `try` | 等页面准备好后逐张测，打印各角度的耗时和色差，给了 `--shots` 就存截图；最后关浏览器、停服务、删临时目录。 | → [`untilReady`](#u-539e49fbf8) [`option`](#u-f0aa394475) [`cardOf`](#u-a05553ad48) [`total`](#u-9669ca3fea) |
+| <a id="u-9669ca3fea"></a>L82 | 函数 | ↳ `total(side)` | 各角度耗时的合计。 | ← [`try`](#u-3f90b7aec4) |
+| <a id="u-316d2f9952"></a>L82 | 回调 | 　↳ `rows.reduce(fn) callback(sum, row)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-5d50c139e0"></a>L83 | 回调 | ↳ `rows.map(fn) callback(row)` | （内联小回调） |  |
 
 ### `tools/sync-farm.mjs` <a id="f-d3c24d9802"></a>
 

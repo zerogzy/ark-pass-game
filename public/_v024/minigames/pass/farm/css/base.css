@@ -89,13 +89,7 @@ em { font-style: normal; }
   width: 40px;
   height: 40px;
   flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  color: #24190c;
-  font: 900 24px/1 var(--serif);
-  background: linear-gradient(145deg, #f0cc83, #c08e42);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 7px 22px rgba(193, 139, 59, .2);
+  display: block;
 }
 .brand-copy { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
 .brand-copy b { font: 600 19px/1.15 var(--serif); letter-spacing: .08em; color: #f7edda; white-space: nowrap; }

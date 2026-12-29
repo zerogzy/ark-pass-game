@@ -5,12 +5,12 @@
   先跑 make-people.py，自动认不准的人物由它来抠；其余的用和 make-cutout.py 一样的模型：https://huggingface.co/skytnt/anime-seg 的 isnetis.onnx
   在仓库根目录运行：python design/card3d-all/make-stars.py isnetis.onnx 临时目录 [--only-ultimate]，加上最后一项就只做大隐藏
 
-1. 品质标：抹掉里面的字，按 catalog.json 里的 stars 画 1–6 颗星，框换成同一个颜色，直接改写 media/card-faces/ 和 media/thumbs/。重复运行结果一样。
+1. 品质标：抹掉里面的字，按 catalog.json 里的 stars 画 1–6 颗星，框换成同一个颜色，直接改写 media/card-faces/。重复运行结果一样。
 2. 大隐藏：core 的干员（6 星和阿米娅）都有，用精二的画面，人物不变，各做两张，星星的数量也是官方星级：
    _3 背景换成红色调，人物从头到脚都是原来的颜色；_4 是棱彩版，原画的场景都留着，深色的底换成白底加几道棱镜分出来的彩光，文字栏也是白的。
    卡面图下面都有文字栏，立绘和深度图一直到卡底：网页里点开的卡不切画面，字由网页另外排上去。
-   每张输出 card-faces、card-art、card-depth、thumbs 四张图，并写进两份 card-assets.json。已经有的不重做，编号也不变，要重做先删掉卡面。
-外来的整套新卡面要先跑 make-cutout.py 和 make-depth.py，再跑这个。跑完把 app/catalog.js 的 ART_VERSION 加 1。
+   每张输出 card-faces、card-art、card-depth 三张图，并写进两份 card-assets.json。已经有的不重做，编号也不变，要重做先删掉卡面。
+外来的整套新卡面要先跑 make-cutout.py 和 make-depth.py，再跑这个。跑完用 node tools/make-thumbs.mjs 重画小图，把 app/catalog.js 的 ART_VERSION 加 1。
 """
 import importlib
 import json
@@ -78,10 +78,6 @@ def relabel(image, mask, count):
     patch.paste(stars, (0, 0), stars)
     image.paste(patch, LABEL[:2])
     ImageDraw.Draw(image).rounded_rectangle(FRAME, 7, outline=tuple(int(tone * 0.7) for tone in INK[count - 1]), width=2)
-
-
-def thumb(image, target):
-    image.convert('RGB').resize((180, 360), Image.LANCZOS).save(target, quality=88)
 
 
 def crimson(image):
@@ -184,7 +180,6 @@ def ultimate(name, source, serial, digits, people, count, mask):
     ImageDraw.Draw(page).rounded_rectangle(FRAME, 7, outline=(214, 66, 60), width=2)
     stars = label(count, [RED] * count)
     page.paste(stars, LABEL[:2], stars)
-    thumb(page, MEDIA / f'thumbs/{name}_3.jpg')
 
     colored = bleed(art[..., :3], person)
     Image.fromarray(np.dstack([colored, art[..., 3]]).clip(0, 255).astype(np.uint8), 'RGBA').save(MEDIA / f'card-art/{name}_3.webp', quality=90, method=4)
@@ -274,7 +269,6 @@ def prism(name, source, serial, digits, people, count, siblings):
     page.paste(gleam(x / WIDE * 0.7 + y / TALL * 1.3), (0, 0), lines)
     stars = label(count, PRISM[:count])
     page.paste(stars, LABEL[:2], stars)
-    thumb(page, MEDIA / f'thumbs/{name}_4.jpg')
     Image.fromarray((np.dstack([drawn, art[..., 3]]) * 255).clip(0, 255).astype(np.uint8), 'RGBA').save(MEDIA / f'card-art/{name}_4.webp', quality=90, method=4)
     relief(name, 4, person[..., 0])
     # 卡面最后存：有卡面就说明这张做完了，中途停下再跑会接着做。
@@ -325,7 +319,6 @@ def main():
                 name, stage, path = card
                 image = Image.open(path)
                 relabel(image, masks[kind], stars[name])
-                thumb(image, MEDIA / f'thumbs/{name}_{stage}.jpg')
                 image.save(path, quality='keep')
 
             with ThreadPoolExecutor(8) as pool:

@@ -1,9 +1,9 @@
 // 把成品卡面拆开：画面铺到卡底、不留文字栏，印在上面的字和星星抹掉，另外做成立体的盖在最上面（pass-letters.js）。
 // 要前后错开的卡再分成立绘、补好洞的底、边框和深度图几层，交给 pass-shader.js 的着色器。
-import { surface } from './box-art.js?v=20261229-79';
-import { PRINTED } from './card-badge.js?v=20261229-79';
-import { BAR_DARK, BAR_LIGHT, readBitmap, readFace, spread } from './card-face.js?v=20261229-79';
-import { rubbed, splitBar, typeset } from './card-words.js?v=20261229-79';
+import { surface } from './box-art.js?v=20261229-82';
+import { PRINTED } from './card-badge.js?v=20261229-82';
+import { BAR_DARK, BAR_LIGHT, readBitmap, readFace, spread } from './card-face.js?v=20261229-82';
+import { rubbed, splitBar, typeset } from './card-words.js?v=20261229-82';
 
 /** 读取立绘，铺满卡面大小的画布；读不到或不是 1:2 的返回 null。立绘从头到脚一直画到卡底。 */
 async function readFigure(url) {

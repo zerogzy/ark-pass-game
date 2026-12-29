@@ -1,7 +1,7 @@
-"""一条命令做卡：下载模型，按顺序调用 make-cutout.py、make-figure.py、make-depth.py、make-people.py、make-stars.py。
+"""一条命令做卡：下载模型，按顺序调用 make-cutout.py、make-figure.py、make-depth.py、make-people.py、make-stars.py，最后用 tools/make-thumbs.mjs 画小图（要 Node 22 和 Edge 或 Chrome）。
 
   pip install -r design/card3d-all/requirements.txt
-  python design/card3d-all/make-cards.py                补做缺的：精一立绘、缩略图、深度图、大隐藏。已有的不动
+  python design/card3d-all/make-cards.py                补做缺的：精一立绘、深度图、大隐藏、小图。已有的不动
   python design/card3d-all/make-cards.py --add 文件夹    登记新干员，再补做缺的（素材要求见 README 的「加新干员」）
   python design/card3d-all/make-cards.py --all          整套换了精一和精二的卡面以后，从头全部重做
 
@@ -162,11 +162,10 @@ def fill():
                 sys.exit(f"{one['name']} 的精{'一二'[stage - 1]}卡面还没有，先用 --add 登记。")
     plain = [(one, stage) for _, one in operators for stage in stages(one)]
     bare = [f"{one['id']}:1" for one, stage in plain if stage == 1 and not (MEDIA / f"card-art/{one['id']}_1.webp").exists()]
-    cutout = bare or any(not (MEDIA / f"thumbs/{one['id']}_{stage}.jpg").exists() for one, stage in plain)
     depth = any((one['core'] or stage == 2) and not (MEDIA / f"card-depth/{one['id']}_{stage}.webp").exists() for one, stage in plain)
     six = [one['id'] for _, one in operators if (one['core'] and one['editions'] > 1 or f"{one['id']}:3" in assets)
            and any(f"{one['id']}:{stage}" not in assets or not face(assets[f"{one['id']}:{stage}"]).exists() for stage in (3, 4))]
-    if cutout:
+    if bare:
         fetch('people')
         run('make-cutout.py', MODELS / 'isnetis.onnx', WORK, '--only-new')
     if bare:
@@ -182,7 +181,9 @@ def fill():
             run('make-people.py', MODELS / 'sam2', WORK, *fix)
         fetch('people')
         run('make-stars.py', MODELS / 'isnetis.onnx', WORK, '--only-ultimate')
-    print('做好了。' if cutout or depth or six else '都齐了，没有要补的。')
+    # 小图用网页里那套 3D 画法来画，仓库、图鉴和抽卡结果里用。
+    subprocess.run(['node', 'tools/make-thumbs.mjs', '--only-new'], check=True)
+    print('做好了。' if bare or depth or six else '都齐了，没有要补的。')
 
 
 def remake():
@@ -205,6 +206,7 @@ def remake():
     run('make-depth.py', MODELS / 'depth.onnx')
     run('make-people.py', MODELS / 'sam2', WORK)
     run('make-stars.py', MODELS / 'isnetis.onnx', WORK)
+    subprocess.run(['node', 'tools/make-thumbs.mjs'], check=True)
     print(f"做好了。看一下 {WORK / 'people.png'}，人物认错的在 make-people.py 的 SPOTS 里改点；最后把 app/catalog.js 的 ART_VERSION 加 1。")
 
 

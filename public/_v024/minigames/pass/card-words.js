@@ -1,7 +1,7 @@
 // 卡面文字栏上的字：从成品卡面上拆出来，再用字体重新排一遍，交给着色器做成有厚度的立体字。
-import { NARROW, PRINT, surface, type } from './box-art.js?v=20261229-79';
-import { PATCH } from './card-badge.js?v=20261229-79';
-import { BAR_DARK, BAR_LIGHT } from './card-face.js?v=20261229-79';
+import { NARROW, PRINT, surface, type } from './box-art.js?v=20261229-82';
+import { PATCH } from './card-badge.js?v=20261229-82';
+import { BAR_DARK, BAR_LIGHT } from './card-face.js?v=20261229-82';
 
 /** 把一条文字栏上的字抹掉：深色文字栏上的字是亮的，每一点取周围最暗的颜色；棱彩版（open）反过来。bar 是只有文字栏那么高的画布。 */
 export function rubbed(bar, open) {
@@ -155,7 +155,7 @@ function riseOf(ctx) {
   return rise;
 }
 
-/** 没有 3D 的平面版：把一层字或星星连同一道影子直接印在卡面 front 上。spots 是一块块的位置：先是在 sheet 上的（可以不给，就是整张），后是在卡面上的。 */
+/** 没有 3D 的平面版：把一层字连同一道影子直接印在卡面 front 上。spots 是一块块的位置：先是在 sheet 上的，后是在卡面上的。 */
 function stamp(front, sheet, spots) {
   const ctx = front.getContext('2d');
   ctx.save();
@@ -169,5 +169,9 @@ function stamp(front, sheet, spots) {
 
 /** 印字，words 是 typeset 画的。 */
 export const stampWords = (front, words) => stamp(front, words, Object.values(GROUPS).map(({ spot, at }) => [...[...at, spot[2], spot[3]].map((n) => n * 2), ...spot]));
-/** 印右上角的星星，badge 是 badgeArt 画的。 */
-export const stampBadge = (front, badge) => stamp(front, badge, [PATCH]);
+/** 印右上角的星星，badge 是 badgeArt 画的：下半是底板，上半是星星和框。 */
+export function stampBadge(front, badge) {
+  const ctx = front.getContext('2d');
+  const half = badge.height / 2;
+  for (const from of [half, 0]) ctx.drawImage(badge, 0, from, badge.width, half, ...PATCH);
+}

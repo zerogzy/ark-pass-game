@@ -1,10 +1,10 @@
 // 备好一张通行证两面的贴图，立体的（pass-model.js）和平面的画面都用它。不依赖 three.js。
-import { badgeArt } from './card-badge.js?v=20261229-79';
-import { passFront } from './card-face.js?v=20261229-79';
-import { passLayers, passPair, wholeFace } from './card-layers.js?v=20261229-79';
-import { stampBadge, stampWords } from './card-words.js?v=20261229-79';
-import { passRear } from './box-art.js?v=20261229-79';
-import { colorOf, rankOf, starCount } from './pass-traits.js?v=20261229-79';
+import { badgeArt } from './card-badge.js?v=20261229-82';
+import { passFront } from './card-face.js?v=20261229-82';
+import { passLayers, passPair, wholeFace } from './card-layers.js?v=20261229-82';
+import { stampBadge, stampWords } from './card-words.js?v=20261229-82';
+import { passRear } from './box-art.js?v=20261229-82';
+import { colorOf, rankOf, starCount } from './pass-traits.js?v=20261229-82';
 
 /** 稀有的光栅卡是两张图叠印在一起，不再分前后层。 */
 export const isLens = (tier, finish) => tier === 1 && finish === 3;
@@ -27,12 +27,12 @@ export async function passArt(card) {
   // 所有的卡都不切画面：画面铺到卡底，字和星星是最上面的一层，做成立体的。
   // 画面本身前后错开的只有特殊款式和大隐藏（大隐藏的默认款式也有立体感），光栅卡要和另一张对得上，不错开。
   const deep = Boolean(finish || tier > 3) && !lens;
-  // 文字栏上的字重新排：英文名、精英几阶段、钢印号。没给钢印号（没抽到的卡）就用卡面图文件名开头的样卡编号。
+  // 文字栏上的字重新排：英文名、精英几阶段、钢印号。没给钢印号（没抽到的卡）就用卡面图文件名开头的样卡编号，给 false 就不印号。
   const text = {
     title: card.title || card.name,
     elite: /_e1\.|_1\.webp/.test(`${card.image} ${card.cutout}`) ? 1 : 2,
     accent: tier > 3 && !open ? '#ffd596' : null,
-    serial: card.serial ?? /(?:^|\/)(\d{4})_issue/.exec(card.image || '')?.[1],
+    serial: card.serial === false ? null : card.serial ?? /(?:^|\/)(\d{4})_issue/.exec(card.image || '')?.[1],
   };
   const [parts, pair] = await Promise.all([
     printed ? passLayers(face, card.cutout, { deep, raised: tier > 0, open, text }) : null,

@@ -159,7 +159,7 @@
 .rv-spot.show { opacity: 1; }
 .rv-spot.show.hold { pointer-events: auto; cursor: pointer; }
 .spot-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; animation: hb-pop .34s cubic-bezier(.2, 1.1, .4, 1) both; }
-.spot-face { display: block; height: min(70cqh, 600px, 150cqw); aspect-ratio: 1 / 2; border-radius: 8px; box-shadow: 0 0 0 2px rgb(var(--g)), 0 0 26px 4px rgb(var(--g) / .9), 0 0 90px 18px rgb(var(--g) / .55); }
+.spot-face { display: block; height: min(70cqh, 600px, 150cqw); aspect-ratio: 1 / 2; border-radius: 8px; background: #0b0d11; box-shadow: 0 0 0 2px rgb(var(--g)), 0 0 26px 4px rgb(var(--g) / .9), 0 0 90px 18px rgb(var(--g) / .55); }
 .spot-face img { display: block; width: 100%; height: 100%; border-radius: 8px; object-fit: cover; }
 .spot-card:is(.r-legendary, .r-ultimate)::before { content: ""; position: absolute; left: 50%; top: 44%; z-index: -1; width: min(150cqh, 1100px); aspect-ratio: 1; translate: -50% -50%; background: var(--rays) 50% / 100% 100% no-repeat; animation: hb-spin 18s linear infinite; }
 .spot-card p { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: center; gap: 2px 8px; margin: 0; font-size: 18px; }

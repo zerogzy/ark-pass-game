@@ -28,6 +28,7 @@ import {
   tradeSpot,
 } from './market.js';
 import { saveProfile, sendAvatar } from './profile.js';
+import { recycle } from './recycle.js';
 import { releaseInfo, sendApk } from './release.js';
 import { getPublicShowcase, setShowcase } from './showcase.js';
 import {
@@ -149,6 +150,11 @@ app.post('/api/draw', async (req) => {
 app.post('/api/set_auto_sell', async (req) => {
   const session = await requireSession(req);
   return setAutoSell(session, req.body || {});
+});
+
+app.post('/api/recycle', async (req) => {
+  const session = await requireSession(req);
+  return recycle(session, req.body || {});
 });
 
 app.post('/api/showcase', async (req) => {

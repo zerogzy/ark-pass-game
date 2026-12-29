@@ -58,7 +58,7 @@ data/                        初始种子、卡池、卡面资源映射；不包
 sql/                         SQLite schema；MySQL 文件仅作历史参考
 public/
   _v024/minigames/pass/      前端 UI + 全部运行时素材
-    media/                   卡面、卡面原图、深度图、缩略图、展示图等
+    media/                   卡面、卡面原图、深度图、小图（thumbs）、展示图等
     farm/                    农庄页面，自己的 HTML、CSS、JS 和图片
     fonts/                   标题用的思源宋体子集，附 OFL 许可
 android/                     安卓 APP 外壳与打包脚本
@@ -250,7 +250,7 @@ node app/admin.js market-status
 
 ### 做卡
 
-从精一和精二的成品卡面做出其余素材：精一立绘、缩略图、深度图和两种大隐藏。需要 Python 3.9 以上，不用显卡。
+从精一和精二的成品卡面做出其余素材：精一立绘、深度图、两种大隐藏和仓库、图鉴里用的小图。需要 Python 3.9 以上，不用显卡；画小图还要 Node 22 以上和本机的 Edge 或 Chrome，只改了卡面画法时单独跑 `node tools/make-thumbs.mjs`。
 
 ```bash
 pip install -r design/card3d-all/requirements.txt
@@ -267,7 +267,7 @@ python design/card3d-all/make-cards.py
 
 重做过已有的图，要把 `app/catalog.js` 的 `ART_VERSION` 加 1，不然玩家会看到浏览器里的旧图。
 
-它依次调用 `make-cutout.py`（抠精一立绘、做缩略图）、`make-figure.py`（下载官方全身立绘，按卡面上的位置摆好，换掉抠出来的精一立绘；连不上时把环境变量 `ARK_ART_HOST` 设成镜像的网址）、`make-depth.py`（深度图）、`make-people.py`（重抠自动认不准的人物）和 `make-stars.py`（画星星、做大隐藏），单独的用法写在各自开头。
+它依次调用 `make-cutout.py`（抠精一立绘）、`make-figure.py`（下载官方全身立绘，按卡面上的位置摆好，换掉抠出来的精一立绘；连不上时把环境变量 `ARK_ART_HOST` 设成镜像的网址）、`make-depth.py`（深度图）、`make-people.py`（重抠自动认不准的人物）和 `make-stars.py`（画星星、做大隐藏），单独的用法写在各自开头。
 
 ### 加新干员
 

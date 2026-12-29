@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 启动图：切角底板加徽记。由 design/icon/make-icon.mjs 生成，不要手改 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#12161C" android:pathData="M23,14H94V85L85,94H14V23Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M26.86,30.83L44.02,41.33L44.02,45.94Z" />
+    <path android:fillColor="#C4CDD7" android:pathData="M26.86,30.83L44.02,45.94L44.02,50.54L34.8,44.91Z" />
+    <path android:fillColor="#A3AEBB" android:pathData="M81.14,30.83L63.98,41.33L63.98,45.94Z" />
+    <path android:fillColor="#667280" android:pathData="M81.14,30.83L63.98,45.94L63.98,50.54L73.2,44.91Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M31.22,46.19L44.02,53.36L44.02,57.2Z" />
+    <path android:fillColor="#C4CDD7" android:pathData="M31.22,46.19L44.02,57.2L44.02,61.04L37.36,56.18Z" />
+    <path android:fillColor="#A3AEBB" android:pathData="M76.78,46.19L63.98,53.36L63.98,57.2Z" />
+    <path android:fillColor="#667280" android:pathData="M76.78,46.19L63.98,57.2L63.98,61.04L70.64,56.18Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M35.57,60.53L44.02,63.86L44.02,66.93Z" />
+    <path android:fillColor="#C4CDD7" android:pathData="M35.57,60.53L44.02,66.93L44.02,70L39.92,66.42Z" />
+    <path android:fillColor="#A3AEBB" android:pathData="M72.43,60.53L63.98,63.86L63.98,66.93Z" />
+    <path android:fillColor="#667280" android:pathData="M72.43,60.53L63.98,66.93L63.98,70L68.08,66.42Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M48.88,29.55L59.12,29.55L62.19,32.62L62.19,70.26L54,78.45L45.81,70.26L45.81,32.62Z" />
+    <path android:fillColor="#A3AEBB" android:pathData="M54,29.55L59.12,29.55L62.19,32.62L62.19,70.26L54,78.45Z" />
+    <path android:fillColor="#0C0F13" android:pathData="M50.16,35.44L57.84,35.44L59.89,37.49L59.89,69.36L54,75.25L48.11,69.36L48.11,37.49Z" />
+    <path android:fillColor="#0C0F13" android:pathData="M50.42,31.6L57.58,31.6L57.58,33.26L50.42,33.26Z" />
+    <path android:fillColor="#FFF3C4" android:pathData="M54,39.79L54,52.34L49.39,50.8Z" />
+    <path android:fillColor="#FFC21A" android:pathData="M54,39.79L58.61,50.8L54,52.34Z" />
+    <path android:fillColor="#FFAB00" android:pathData="M49.39,50.8L54,52.34L54,68.46Z" />
+    <path android:fillColor="#C96F00" android:pathData="M58.61,50.8L54,68.46L54,52.34Z" />
+</vector>
