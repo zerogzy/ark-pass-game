@@ -14,11 +14,12 @@
 | [`design/card3d-all/gallery.css`](#f-f86a247b9a) | 70 | 27 | 预览画廊页 `gallery.html` 的全部样式：深色主题变量、页头与筛选控件、自适应列数的卡面缩略图网格（1:2 比例图、hover 上浮描金边）、空状态，以及 `max-… |
 | [`design/card3d-all/gallery.html`](#f-e963d66534) | 37 | 20 | 「通行证 v6 · 全卡面预览」页面骨架：页头（标题、计数行 `#countLabel`、搜索框 `#search` 与 `#issue`/`#stage`/`#rarity` … |
 | [`design/card3d-all/gallery.js`](#f-c7e09e310e) | 64 | 24 | 本地全卡面预览页 `gallery.html` 的脚本（普通 `<script>`，无导出）。从 `window.CARDS` 读取 784 张卡的数据，动态填充期数下拉，按搜索… |
-| [`design/card3d-all/make-cards.py`](#f-3f3bcfa378) | 229 | 34 | 做卡的总入口：自动下载模型并按顺序调用 `make-cutout.py`、`make-depth.py`、`make-people.py`、`make-stars.py`。默认只… |
-| [`design/card3d-all/make-cutout.py`](#f-c17ab7df34) | 188 | 27 | 离线脚本：精一只有成品卡面，用它求出共用底图（存成 `e1-ground.png`），把人物抠成透明立绘写到 `media/card-art/`，并给精一、精二的卡面做缩略图写到… |
+| [`design/card3d-all/make-cards.py`](#f-3f3bcfa378) | 233 | 34 | 做卡的总入口：自动下载模型并按顺序调用 `make-cutout.py`、`make-figure.py`、`make-depth.py`、`make-people.py`、`m… |
+| [`design/card3d-all/make-cutout.py`](#f-c17ab7df34) | 189 | 27 | 离线脚本：精一只有成品卡面，用它求出共用底图（存成 `e1-ground.png`），把人物抠成透明立绘写到 `media/card-art/`，并给精一、精二的卡面做缩略图写到… |
 | [`design/card3d-all/make-depth.py`](#f-2c3ea336fb) | 96 | 19 | 离线脚本：用 Depth Anything V2 Small 给稀有及以上的卡面生成 196×392 的深度图，写到 `media/card-depth/`，文件名与立绘相同，可… |
+| [`design/card3d-all/make-figure.py`](#f-c82105049c) | 126 | 25 | 离线脚本：下载官方的精一全身立绘，按特征点对到成品卡面上人物的位置，换掉 `make-cutout.py` 抠出来的、没有腿脚的 `media/card-art/<id>_1.w… |
 | [`design/card3d-all/make-people.py`](#f-7deb328357) | 137 | 18 | 离线脚本：用 SAM 2.1 按手工指定的点，重新抠 39 名 `make-stars.py` 自动认不准的干员，结果放进临时目录，要在 `make-stars.py` 之前运行… |
-| [`design/card3d-all/make-stars.py`](#f-65bb56b07f) | 340 | 41 | 离线脚本：把精一和精二成品卡面上的品质标换成官方星级的 1–6 颗星，重做缩略图；再给每名 `core` 干员从精二卡面做出红色背景（人物从头到脚保持原色）和白色棱彩两种大隐藏，… |
+| [`design/card3d-all/make-stars.py`](#f-65bb56b07f) | 341 | 41 | 离线脚本：把精一和精二成品卡面上的品质标换成官方星级的 1–6 颗星，重做缩略图；再给每名 `core` 干员从精二卡面做出红色背景（人物从头到脚保持原色）和白色棱彩两种大隐藏，… |
 | [`design/card3d-all/render-cards-fast.mjs`](#f-1567f6a653) | 73 | 32 | `render-cards.mjs` 的并发「快速」变体：同样用 Playwright 逐期打开 `render.html?issue=N` 并把 `.render-card` … |
 | [`design/card3d-all/render-cards-print.mjs`](#f-6456f9a6ca) | 46 | 31 | v6.1 印刷版（1:2 print 素材、人物居中修复）卡面的并发导出脚本：读取 `cards-resolved-print.json`，按期打开 `render-print.… |
 | [`design/card3d-all/render-cards-skip.mjs`](#f-8ab3360f2f) | 49 | 34 | v6 卡面批量导出的「断点续跑」版：读取 `cards-resolved.json`（784 张，full/portrait 素材），按 `fileName` 逐张检查 `car… |
@@ -235,15 +236,15 @@
 
 ### `design/card3d-all/make-cards.py` <a id="f-3f3bcfa378"></a>
 
-> 做卡的总入口：自动下载模型并按顺序调用 `make-cutout.py`、`make-depth.py`、`make-people.py`、`make-stars.py`。默认只补缺的素材，`--add` 登记新干员，`--all` 在整套换卡面后全部重做。不能从头画精一和精二的卡面。
+> 做卡的总入口：自动下载模型并按顺序调用 `make-cutout.py`、`make-figure.py`、`make-depth.py`、`make-people.py`、`make-stars.py`。默认只补缺的素材，`--add` 登记新干员，`--all` 在整套换卡面后全部重做。不能从头画精一和精二的卡面。
 
-- 类型 python · 229 行 · 11,085 字节 · blob `c466fc194c` · 解析：python ast · 索引单元 34
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
-- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`design/card3d-all/card-assets.json`](07-design-data.md#f-0189182de6)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](#f-7deb328357)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)
+- 类型 python · 233 行 · 11,240 字节 · blob `867af66f19` · 解析：python ast · 索引单元 34
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-figure.py`](#f-c82105049c)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
+- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`design/card3d-all/card-assets.json`](07-design-data.md#f-0189182de6)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](#f-2c3ea336fb)、[`design/card3d-all/make-figure.py`](#f-c82105049c)、[`design/card3d-all/make-people.py`](#f-7deb328357)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-96cdf7fb6b"></a>L1–10 | 语句 | `"""一条命令做卡：下载模型，按顺序调用 make-cutout.py、make-depth.py、make-people.py、make-` | 文件头说明：安装依赖的命令，三种用法（默认补做缺的、`--add` 登记新干员、`--all` 全部重做），模型的存放位置、续传和校验，以及用 `HF_ENDPOINT` 换镜像。 |  |
+| <a id="u-d59b12107d"></a>L1–10 | 语句 | `"""一条命令做卡：下载模型，按顺序调用 make-cutout.py、make-figure.py、make-depth.py、make-` | 文件头说明：一条命令做卡，依次调用哪五个脚本；三种用法（补缺的、`--add` 登记新干员、`--all` 全部重做），以及模型下载到哪里、连不上时用 `HF_ENDPOINT` 换镜像。 |  |
 | <a id="u-e9839f1dc9"></a>L11 | import | `import argparse` | （仅为副作用导入） |  |
 | <a id="u-bb8850cadd"></a>L12 | import | `import hashlib` | （仅为副作用导入） |  |
 | <a id="u-6d327b990a"></a>L13 | import | `import importlib` | （仅为副作用导入） |  |
@@ -263,65 +264,65 @@
 | <a id="u-37a84a4b42"></a>L28 | 赋值 | `SAM` | SAM 2.1 模型所在的仓库名，`SOURCES` 里四个文件共用。 |  |
 | <a id="u-8d449b363e"></a>L30–39 | 赋值 | `SOURCES` | 三组模型的下载清单：`people` 认人物、`depth` 估深度、`sam` 按点抠人物。每个文件记着来源、存放名、大小和 SHA-256。 |  |
 | <a id="u-4899c14690"></a>L42–71 | 函数 | `download` | 下载一个模型文件，已有就跳过。先写到 `.part`，断了从已有的位置接着下，最多试 8 次；大小和 SHA-256 都对才改成正式名字，校验不对就删掉并退出。 | ← [`fetch`](#u-76afaabd86) |
-| <a id="u-76afaabd86"></a>L74–76 | 函数 | `fetch` | 下载一组模型的全部文件。 | → [`download`](#u-4899c14690)<br>← [`fill`](#u-db4f3df830) [`remake`](#u-63c6da1c52) |
-| <a id="u-a568b0cb16"></a>L79–82 | 函数 | `run` | 用当前的 Python 运行同目录的一个脚本，出错就停下并提示可以再运行。 | ← [`fill`](#u-db4f3df830) [`remake`](#u-63c6da1c52) |
-| <a id="u-fa78b0a339"></a>L85–87 | 函数 | `load` | 读取目录和卡面资源表，返回（期号, 干员）列表和资源表。 | ← [`add`](#u-0324af684a) [`fill`](#u-db4f3df830) [`remake`](#u-63c6da1c52) |
+| <a id="u-76afaabd86"></a>L74–76 | 函数 | `fetch` | 下载一组模型的全部文件。 | → [`download`](#u-4899c14690)<br>← [`fill`](#u-db4f3df830) [`remake`](#u-5867b42430) |
+| <a id="u-a568b0cb16"></a>L79–82 | 函数 | `run` | 用当前的 Python 运行同目录的一个脚本，出错就停下并提示可以再运行。 | ← [`fill`](#u-db4f3df830) [`remake`](#u-5867b42430) |
+| <a id="u-fa78b0a339"></a>L85–87 | 函数 | `load` | 读取目录和卡面资源表，返回（期号, 干员）列表和资源表。 | ← [`add`](#u-0324af684a) [`fill`](#u-db4f3df830) [`remake`](#u-5867b42430) |
 | <a id="u-724289ad2b"></a>L90–91 | 函数 | `stages` | 这位干员有哪几个阶段的 2–5 星卡，规则与 `app/catalog.js` 相同（`editions` 限制在 1–2）。 | ← [`add`](#u-0324af684a) [`fill`](#u-db4f3df830) |
-| <a id="u-5e9f313c2d"></a>L94–95 | 函数 | `face` | 资源记录对应的成品卡面在磁盘上的路径。 | ← [`add`](#u-0324af684a) [`fill`](#u-db4f3df830) [`remake`](#u-63c6da1c52) |
-| <a id="u-0324af684a"></a>L98–147 | 函数 | `add` | 登记新干员：找出目录里有、资源表里没有的卡，先检查素材是否齐全、卡面是否 700×1400，有问题就全部列出并退出，什么都不写。然后接着现有总数编号，在卡面上印编号和星星，存进 `media/card-faces/`，复制精二立绘，最后更新两份资源表。 | → [`face`](#u-5e9f313c2d) [`find`](#u-69eb54db61) [`load`](#u-fa78b0a339) [`save`](#u-ac1be9efbf) [`stages`](#u-724289ad2b)<br>← [`main`](#u-eef99c1d54) |
+| <a id="u-5e9f313c2d"></a>L94–95 | 函数 | `face` | 资源记录对应的成品卡面在磁盘上的路径。 | ← [`add`](#u-0324af684a) [`fill`](#u-db4f3df830) [`remake`](#u-5867b42430) |
+| <a id="u-0324af684a"></a>L98–147 | 函数 | `add` | 登记新干员：找出目录里有、资源表里没有的卡，先检查素材是否齐全、卡面是否 700×1400，有问题就全部列出并退出，什么都不写。然后接着现有总数编号，在卡面上印编号和星星，存进 `media/card-faces/`，复制精二立绘，最后更新两份资源表。 | → [`face`](#u-5e9f313c2d) [`find`](#u-69eb54db61) [`load`](#u-fa78b0a339) [`save`](#u-ac1be9efbf) [`stages`](#u-724289ad2b)<br>← [`main`](#u-4de7da6ead) |
 | <a id="u-322c4e4775"></a>L100 | import | ↳ `from PIL import Image` | （仅为副作用导入） |  |
 | <a id="u-69eb54db61"></a>L106–112 | 函数 | ↳ `find` | 在素材文件夹里按几种扩展名找文件，缺少或尺寸不对就记进 `problems`。 | ← [`add`](#u-0324af684a) |
 | <a id="u-8ae8ca9e40"></a>L123 | import | ↳ `import numpy as np` | （仅为副作用导入） |  |
 | <a id="u-ac1be9efbf"></a>L150–152 | 函数 | `save` | 把资源表写进两份 `card-assets.json`，格式和 `make-stars.py` 写的一致。 | ← [`add`](#u-0324af684a) |
-| <a id="u-db4f3df830"></a>L155–182 | 函数 | `fill` | 检查缺什么素材，只下载并运行用得到的：缺精一立绘或缩略图跑 `make-cutout.py --only-new`，缺深度图跑 `make-depth.py`，缺大隐藏卡面（`core` 的干员，以及以前做过、现在已停发的）先给 `SPOTS` 里的干员跑 `make-people.py`，再跑 `make-stars.py --only-ultimate`。有卡还没登记就退出并提示用 `--add`。 | → [`face`](#u-5e9f313c2d) [`fetch`](#u-76afaabd86) [`load`](#u-fa78b0a339) [`run`](#u-a568b0cb16) [`stages`](#u-724289ad2b)<br>← [`main`](#u-eef99c1d54) |
-| <a id="u-63c6da1c52"></a>L185–204 | 函数 | `remake` | 全部重做：先下好全部模型，再清空临时目录、删掉旧的深度图和大隐藏卡面，分三份同时认人物，然后依次完整运行四个脚本，编号不变。结束时提醒检查 `people.png` 并把 `ART_VERSION` 加 1。 | → [`face`](#u-5e9f313c2d) [`fetch`](#u-76afaabd86) [`load`](#u-fa78b0a339) [`run`](#u-a568b0cb16)<br>← [`main`](#u-eef99c1d54) |
-| <a id="u-eef99c1d54"></a>L207–225 | 函数 | `main` | 入口：解析参数，切到仓库根目录（在哪里运行都行），检查依赖是否装好；有 `--add` 先登记，最后全部重做或补做缺的。 | → [`add`](#u-0324af684a) [`fill`](#u-db4f3df830) [`remake`](#u-63c6da1c52)<br>← [`if __name__ == '__main__': main()`](#u-e8e6b7f2d1) |
-| <a id="u-e8e6b7f2d1"></a>L228–229 | 语句 | `if __name__ == '__main__': main()` | 直接运行脚本时执行 `main`。 | → [`main`](#u-eef99c1d54) |
+| <a id="u-db4f3df830"></a>L155–185 | 函数 | `fill` | 检查缺什么素材，只下载并运行用得到的：缺精一立绘或缩略图跑 `make-cutout.py --only-new`，其中新抠的精一立绘再用 `make-figure.py` 换成官方全身立绘，缺深度图跑 `make-depth.py`，缺大隐藏卡面（`core` 的干员，以及以前做过、现在已停发的）先给 `SPOTS` 里的干员跑 `make-people.py`，再跑 `make-stars.py --only-ultimate`。有卡还没登记就退出并提示用 `--add`。 | → [`face`](#u-5e9f313c2d) [`fetch`](#u-76afaabd86) [`load`](#u-fa78b0a339) [`run`](#u-a568b0cb16) [`stages`](#u-724289ad2b)<br>← [`main`](#u-4de7da6ead) |
+| <a id="u-5867b42430"></a>L188–208 | 函数 | `remake` | 全部重做：先下好全部模型，再清空临时目录、删掉旧的深度图和大隐藏卡面，分三份同时认人物，然后依次完整运行五个脚本（`make-figure.py` 排在 `make-cutout.py` 之后、`make-depth.py` 之前），编号不变。结束时提醒检查 `people.png` 并把 `ART_VERSION` 加 1。 | → [`face`](#u-5e9f313c2d) [`fetch`](#u-76afaabd86) [`load`](#u-fa78b0a339) [`run`](#u-a568b0cb16)<br>← [`main`](#u-4de7da6ead) |
+| <a id="u-4de7da6ead"></a>L211–229 | 函数 | `main` | 入口：解析参数，切到仓库根目录（在哪里运行都行），检查依赖是否装好；有 `--add` 先登记，最后全部重做或补做缺的。 | → [`add`](#u-0324af684a) [`fill`](#u-db4f3df830) [`remake`](#u-5867b42430)<br>← [`if __name__ == '__main__': main()`](#u-bee1fd3ca0) |
+| <a id="u-bee1fd3ca0"></a>L232–233 | 语句 | `if __name__ == '__main__': main()` | 直接运行脚本时执行 `main`。 | → [`main`](#u-4de7da6ead) |
 
 ### `design/card3d-all/make-cutout.py` <a id="f-c17ab7df34"></a>
 
-> 离线脚本：精一只有成品卡面，用它求出共用底图（存成 `e1-ground.png`），把人物抠成透明立绘写到 `media/card-art/`，并给精一、精二的卡面做缩略图写到 `media/thumbs/`。人物识别用 anime-seg，可分几份同时跑；`--only-new` 只补缺的。一般由 `make-cards.py` 调用。
+> 离线脚本：精一只有成品卡面，用它求出共用底图（存成 `e1-ground.png`），把人物抠成透明立绘写到 `media/card-art/`，并给精一、精二的卡面做缩略图写到 `media/thumbs/`。人物识别用 anime-seg，可分几份同时跑；`--only-new` 只补缺的。抠出来的精一立绘没有腿脚，随后由 `make-figure.py` 换成官方全身立绘。一般由 `make-cards.py` 调用。
 
-- 类型 python · 188 行 · 10,575 字节 · blob `de0a08f3bb` · 解析：python ast · 索引单元 27
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)
-- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-depth.py`](#f-2c3ea336fb)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401)
+- 类型 python · 189 行 · 10,730 字节 · blob `d694aa8fec` · 解析：python ast · 索引单元 27
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-figure.py`](#f-c82105049c)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)
+- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-depth.py`](#f-2c3ea336fb)、[`design/card3d-all/make-figure.py`](#f-c82105049c)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-3952f1e796"></a>L1–14 | 语句 | `"""精一卡面共用一张底图。把人物从成品卡面里抠出来，做成没印字、带透明的立绘；顺便给精一、精二的卡面做缩略图。 3D 检视要把人物和底分开` | 文件头说明：为什么要抠图、怎么抠，一般由 `make-cards.py` 调用；依赖、模型来源和许可、运行命令，分份参数和 `--only-new`（用存好的底图，只补缺的）的用法，以及输入输出和换卡面后的步骤。 |  |
-| <a id="u-aeecd33ae5"></a>L15 | import | `import json` | （仅为副作用导入） |  |
-| <a id="u-8a2ff9cc18"></a>L16 | import | `import sys` | （仅为副作用导入） |  |
-| <a id="u-9592efa381"></a>L17 | import | `from concurrent.futures import ThreadPoolExecutor` | （仅为副作用导入） |  |
-| <a id="u-0b453c44f9"></a>L18 | import | `from pathlib import Path` | （仅为副作用导入） |  |
-| <a id="u-08ffb0d3c7"></a>L20 | import | `import cv2` | （仅为副作用导入） |  |
-| <a id="u-b6a6336e66"></a>L21 | import | `import numpy as np` | （仅为副作用导入） |  |
-| <a id="u-f417b44f02"></a>L22 | import | `import onnxruntime as ort` | （仅为副作用导入） |  |
-| <a id="u-6a0e33d68e"></a>L23 | import | `from PIL import Image` | （仅为副作用导入） |  |
-| <a id="u-a914ed685e"></a>L25 | 赋值 | `MEDIA` | 素材根目录 `public/_v024/minigames/pass/media`，要在仓库根目录运行。 |  |
-| <a id="u-e54c9c74cd"></a>L26 | 赋值 | `WIDE, TALL` | 卡面的宽和高：700×1400。 |  |
-| <a id="u-e2a30679fd"></a>L28 | 赋值 | `TYPE` | 卡面上印着字的四块区域（左上小字、右上期号、左侧竖字、品质标），抠图时把字去掉；卡面版式变了要改。 |  |
-| <a id="u-8cb5aa8352"></a>L29 | 赋值 | `EDGE` | 卡面四周边框和旁边压缩噪点占的宽度（像素），这一圈的画面改用里侧的往外延。 |  |
-| <a id="u-c70547457d"></a>L30 | 赋值 | `GROUND` | 推算好的精一共用底图，透明通道记着哪些像素可信；完整运行时重新生成，`--only-new` 时直接读取，新增几张卡就不用再认全部人物。 |  |
-| <a id="u-c26ae7975e"></a>L31 | 赋值 | `PANEL` | 底部文字栏开始压暗和完全盖住的纵坐标，立绘在这之间渐渐变透明。 |  |
-| <a id="u-4afc2f49f4"></a>L34–37 | 函数 | `cards` | 读 `data/card-assets.json`，列出精一和精二每张卡的干员 id、阶段和卡面文件路径；大隐藏不在内，由 `make-stars.py` 管。 | ← [`picture`](#u-56aa270d93) [`main`](#u-9b72653647) |
-| <a id="u-6e8a9bcda0"></a>L40–41 | 函数 | `read` | 把一张图读成 RGB 数组。 | ← [`picture`](#u-56aa270d93) [`find_people`](#u-4e027ffff8) [`main`](#u-9b72653647) [`make`](#u-5ea18b8917) |
-| <a id="u-56aa270d93"></a>L44–48 | 函数 | `picture` | 取一张精二卡面对应的整幅画面（700×1400，从头到卡底都没有字），用的是 `media/card-art/` 里的精二立绘；立绘不是 1:2、和卡面对不上的，退回卡面上文字栏以上的一段。`make-stars.py` 和 `make-people.py` 认人物时用，蒙版才能一直到卡底。 | → [`cards`](#u-4afc2f49f4) [`read`](#u-6e8a9bcda0) |
-| <a id="u-4e027ffff8"></a>L51–69 | 函数 | `find_people` | 用 anime-seg 认出每张卡面里的人物，存成灰度 PNG 到临时目录；`look` 决定看哪一幅画面：不给就是卡面上文字栏以上的一段（精一抠图用），给 `picture` 就从头认到卡底（大隐藏用），蒙版和画面一样高。已经认过的跳过，全部认过就不加载模型。 | → [`read`](#u-6e8a9bcda0)<br>← [`main`](#u-9b72653647) |
-| <a id="u-4ca311ca5e"></a>L72–74 | 函数 | `person` | 读一张卡面的人物灰度图，转成 0–1，并把文字栏那一段补成 0。 | ← [`ground`](#u-368d996a2e) [`main`](#u-9b72653647) [`make`](#u-5ea18b8917) |
-| <a id="u-368d996a2e"></a>L77–107 | 函数 | `ground` | 求所有精一卡面共用的底图：每个像素只看没有人物的那些卡面，取最常见的颜色；样本不到 6 张的地方不可信，用四周的颜色由近及远补平。返回底图和哪里可信。 | → [`person`](#u-4ca311ca5e)<br>← [`main`](#u-9b72653647) |
-| <a id="u-3ea587827f"></a>L83–94 | 函数 | ↳ `strip` | 算底图的一条（50 行高）：按亮度统计没有人物的卡面，取最密集的一档求平均颜色，并返回这一档有多少张。 |  |
-| <a id="u-39d609b40d"></a>L110–115 | 函数 | `spots` | 画出 `TYPE` 四块印字区域的遮罩。 | ← [`cutout`](#u-c4e2953288) |
-| <a id="u-c4e2953288"></a>L118–155 | 函数 | `cutout` | 把一张精一卡面抠成带透明的立绘：和底图的差别决定透明度，和底一样深的衣服靠识别出的人物补实；底图不可信的地方只信识别结果，右边缘的渐变有深浅两种，放宽几个色阶。随后去掉零星噪点、补上人物身上的小洞、修补印字盖住的地方、把边框底下用里侧画面延出去，文字栏处渐隐。 | → [`spots`](#u-39d609b40d)<br>← [`main`](#u-9b72653647) [`make`](#u-5ea18b8917) |
-| <a id="u-9b72653647"></a>L158–184 | 函数 | `main` | 入口：带份数时只认人物。不带时认完剩下的，求出底图并存成 `GROUND`，再用 8 个线程生成全部精一立绘和精一、精二的缩略图。带 `--only-new` 时只处理缺立绘或缺缩略图的卡，底图直接读存好的。 | → [`cards`](#u-4afc2f49f4) [`cutout`](#u-c4e2953288) [`find_people`](#u-4e027ffff8) [`ground`](#u-368d996a2e) [`person`](#u-4ca311ca5e) [`read`](#u-6e8a9bcda0)<br>← [`if __name__ == '__main__': main()`](#u-00cece8f3d) |
-| <a id="u-5ea18b8917"></a>L177–181 | 函数 | ↳ `make` | 处理一张卡：缩成 180×360 的缩略图；精一的再抠出立绘，存为 WebP。 | → [`cutout`](#u-c4e2953288) [`person`](#u-4ca311ca5e) [`read`](#u-6e8a9bcda0) |
-| <a id="u-00cece8f3d"></a>L187–188 | 语句 | `if __name__ == '__main__': main()` | 直接运行脚本时执行 `main`。 | → [`main`](#u-9b72653647) |
+| <a id="u-3952f1e796"></a>L1–15 | 语句 | `"""精一卡面共用一张底图。把人物从成品卡面里抠出来，做成没印字、带透明的立绘；顺便给精一、精二的卡面做缩略图。 3D 检视要把人物和底分开` | 文件头说明：为什么要抠图、怎么抠，抠出来的没有腿脚，随后由 `make-figure.py` 换成官方全身立绘；一般由 `make-cards.py` 调用；依赖、模型来源和许可、运行命令，分份参数和 `--only-new`（用存好的底图，只补缺的）的用法，以及输入输出和换卡面后的步骤。 |  |
+| <a id="u-724933a77d"></a>L16 | import | `import json` | （仅为副作用导入） |  |
+| <a id="u-dc3aa8739a"></a>L17 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-3128c5c632"></a>L18 | import | `from concurrent.futures import ThreadPoolExecutor` | （仅为副作用导入） |  |
+| <a id="u-c2a3ec0975"></a>L19 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-95dbadc8e0"></a>L21 | import | `import cv2` | （仅为副作用导入） |  |
+| <a id="u-2656ab372b"></a>L22 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-6d534d7c6e"></a>L23 | import | `import onnxruntime as ort` | （仅为副作用导入） |  |
+| <a id="u-6548813228"></a>L24 | import | `from PIL import Image` | （仅为副作用导入） |  |
+| <a id="u-9df73842d6"></a>L26 | 赋值 | `MEDIA` | 素材根目录 `public/_v024/minigames/pass/media`，要在仓库根目录运行。 |  |
+| <a id="u-37de6ee868"></a>L27 | 赋值 | `WIDE, TALL` | 卡面的宽和高：700×1400。 |  |
+| <a id="u-6290d12e17"></a>L29 | 赋值 | `TYPE` | 卡面上印着字的四块区域（左上小字、右上期号、左侧竖字、品质标），抠图时把字去掉；卡面版式变了要改。 |  |
+| <a id="u-961b9c0e70"></a>L30 | 赋值 | `EDGE` | 卡面四周边框和旁边压缩噪点占的宽度（像素），这一圈的画面改用里侧的往外延。 |  |
+| <a id="u-605de11cbd"></a>L31 | 赋值 | `GROUND` | 推算好的精一共用底图，透明通道记着哪些像素可信；完整运行时重新生成，`--only-new` 时直接读取，新增几张卡就不用再认全部人物。 |  |
+| <a id="u-914df89cbc"></a>L32 | 赋值 | `PANEL` | 底部文字栏开始压暗和完全盖住的纵坐标，立绘在这之间渐渐变透明。 |  |
+| <a id="u-e486951831"></a>L35–38 | 函数 | `cards` | 读 `data/card-assets.json`，列出精一和精二每张卡的干员 id、阶段和卡面文件路径；大隐藏不在内，由 `make-stars.py` 管。 | ← [`picture`](#u-ba87d5c061) [`main`](#u-9b7b62f72f) |
+| <a id="u-7408502cec"></a>L41–42 | 函数 | `read` | 把一张图读成 RGB 数组。 | ← [`picture`](#u-ba87d5c061) [`find_people`](#u-1b815b97d3) [`main`](#u-9b7b62f72f) [`make`](#u-c9c0a696d5) |
+| <a id="u-ba87d5c061"></a>L45–49 | 函数 | `picture` | 取一张精二卡面对应的整幅画面（700×1400，从头到卡底都没有字），用的是 `media/card-art/` 里的精二立绘；立绘不是 1:2、和卡面对不上的，退回卡面上文字栏以上的一段。`make-stars.py` 和 `make-people.py` 认人物时用，蒙版才能一直到卡底。 | → [`cards`](#u-e486951831) [`read`](#u-7408502cec) |
+| <a id="u-1b815b97d3"></a>L52–70 | 函数 | `find_people` | 用 anime-seg 认出每张卡面里的人物，存成灰度 PNG 到临时目录；`look` 决定看哪一幅画面：不给就是卡面上文字栏以上的一段（精一抠图用），给 `picture` 就从头认到卡底（大隐藏用），蒙版和画面一样高。已经认过的跳过，全部认过就不加载模型。 | → [`read`](#u-7408502cec)<br>← [`main`](#u-9b7b62f72f) |
+| <a id="u-81f6865d25"></a>L73–75 | 函数 | `person` | 读一张卡面的人物灰度图，转成 0–1，并把文字栏那一段补成 0。 | ← [`ground`](#u-c8bb1a71e9) [`main`](#u-9b7b62f72f) [`make`](#u-c9c0a696d5) |
+| <a id="u-c8bb1a71e9"></a>L78–108 | 函数 | `ground` | 求所有精一卡面共用的底图：每个像素只看没有人物的那些卡面，取最常见的颜色；样本不到 6 张的地方不可信，用四周的颜色由近及远补平。返回底图和哪里可信。 | → [`person`](#u-81f6865d25)<br>← [`main`](#u-9b7b62f72f) |
+| <a id="u-c3cb3fb706"></a>L84–95 | 函数 | ↳ `strip` | 算底图的一条（50 行高）：按亮度统计没有人物的卡面，取最密集的一档求平均颜色，并返回这一档有多少张。 |  |
+| <a id="u-7c92633534"></a>L111–116 | 函数 | `spots` | 画出 `TYPE` 四块印字区域的遮罩。 | ← [`cutout`](#u-d83a50525e) |
+| <a id="u-d83a50525e"></a>L119–156 | 函数 | `cutout` | 把一张精一卡面抠成带透明的立绘：和底图的差别决定透明度，和底一样深的衣服靠识别出的人物补实；底图不可信的地方只信识别结果，右边缘的渐变有深浅两种，放宽几个色阶。随后去掉零星噪点、补上人物身上的小洞、修补印字盖住的地方、把边框底下用里侧画面延出去，文字栏处渐隐。 | → [`spots`](#u-7c92633534)<br>← [`main`](#u-9b7b62f72f) [`make`](#u-c9c0a696d5) |
+| <a id="u-9b7b62f72f"></a>L159–185 | 函数 | `main` | 入口：带份数时只认人物。不带时认完剩下的，求出底图并存成 `GROUND`，再用 8 个线程生成全部精一立绘和精一、精二的缩略图。带 `--only-new` 时只处理缺立绘或缺缩略图的卡，底图直接读存好的。 | → [`cards`](#u-e486951831) [`cutout`](#u-d83a50525e) [`find_people`](#u-1b815b97d3) [`ground`](#u-c8bb1a71e9) [`person`](#u-81f6865d25) [`read`](#u-7408502cec)<br>← [`if __name__ == '__main__': main()`](#u-39350f5950) |
+| <a id="u-c9c0a696d5"></a>L178–182 | 函数 | ↳ `make` | 处理一张卡：缩成 180×360 的缩略图；精一的再抠出立绘，存为 WebP。 | → [`cutout`](#u-d83a50525e) [`person`](#u-81f6865d25) [`read`](#u-7408502cec) |
+| <a id="u-39350f5950"></a>L188–189 | 语句 | `if __name__ == '__main__': main()` | 直接运行脚本时执行 `main`。 | → [`main`](#u-9b7b62f72f) |
 
 ### `design/card3d-all/make-depth.py` <a id="f-2c3ea336fb"></a>
 
 > 离线脚本：用 Depth Anything V2 Small 给稀有及以上的卡面生成 196×392 的深度图，写到 `media/card-depth/`，文件名与立绘相同，可分几份同时跑；人物保持高度、旁边的背景缓降，侧看时边缘才不会扯开。网页的 `passLayers` 读取这些图；换了立绘要删掉旧图重新生成。
 
-- 类型 python · 96 行 · 4,856 字节 · blob `39573d733f` · 解析：python ast · 索引单元 19
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)、[`public/_v024/minigames/pass/pass-shader.js`](03-frontend-js.md#f-1e2d9ec4e7)
+- 类型 python · 96 行 · 4,928 字节 · blob `2fde76e9d5` · 解析：python ast · 索引单元 19
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-figure.py`](#f-c82105049c)、[`design/card3d-all/make-stars.py`](#f-65bb56b07f)、[`public/_v024/minigames/pass/pass-shader.js`](03-frontend-js.md#f-1e2d9ec4e7)
 - 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
@@ -341,10 +342,46 @@
 | <a id="u-18e6859e43"></a>L26 | 赋值 | `SLOPE` | 深度图相邻像素最多差多少，由 `REACH` 算出，留了四分之一的余量；差到 `1 / REACH` 时两处画面会抢同一个像素，侧看边缘会扯开。 |  |
 | <a id="u-c5aef46e22"></a>L29–37 | 函数 | `sources` | 逐张列出要算深度的卡面（精二和核心干员，即稀有及以上），给出立绘文件名、立绘路径和成品卡面路径；精一借用精二立绘时文件名相同，由 `main` 去重。 | ← [`main`](#u-64d2e57bfc) |
 | <a id="u-1608947139"></a>L40–47 | 函数 | `flatten` | 把立绘铺在深蓝底上，返回图片和看得见的范围；立绘比例不是 1:2 时改用成品卡面，和网页的处理一致。 | ← [`main`](#u-64d2e57bfc) |
-| <a id="u-ef0ee94e4b"></a>L50–62 | 函数 | `depth_of` | 用模型估算一张图的深度，越亮越靠前。远近只按底部两成以上、看得见的部分归一化，透明处记为 0；最后把前景外扩一点，交给 `ease_down` 处理旁边的背景。 | → [`ease_down`](#u-e1315356cb)<br>← [`main`](#u-64d2e57bfc) |
+| <a id="u-ef0ee94e4b"></a>L50–62 | 函数 | `depth_of` | 用模型估算一张图的深度，越亮越靠前。远近只按上面八成里看得见的部分归一化（底部两成是腿脚和地面，算进来会把上半身的起伏压扁），透明处记为 0；最后把前景外扩一点，交给 `ease_down` 处理旁边的背景。 | → [`ease_down`](#u-e1315356cb)<br>← [`main`](#u-64d2e57bfc) |
 | <a id="u-e1315356cb"></a>L65–80 | 函数 | `ease_down` | 让人物保持原来的高度，旁边的背景从轮廓往外按 `SLOPE` 的坡降下去，这样既不扯开也不损失立体感；左右和上边挨着边框的地方限制错开量，免得露出画面外面，最后轻微柔化。返回灰度图。 | ← [`depth_of`](#u-ef0ee94e4b) |
 | <a id="u-64d2e57bfc"></a>L83–93 | 函数 | `main` | 入口：按命令行给的模型路径和「第几份/共几份」处理自己那一份，跳过已有的，存成无损 WebP（有损压缩会带进起伏，坡度又会超限）。 | → [`depth_of`](#u-ef0ee94e4b) [`flatten`](#u-1608947139) [`sources`](#u-c5aef46e22)<br>← [`main()`](#u-e41a264cf8) |
 | <a id="u-e41a264cf8"></a>L96 | 语句 | `main()` | 直接运行时执行 `main`。 | → [`main`](#u-64d2e57bfc) |
+
+### `design/card3d-all/make-figure.py` <a id="f-c82105049c"></a>
+
+> 离线脚本：下载官方的精一全身立绘，按特征点对到成品卡面上人物的位置，换掉 `make-cutout.py` 抠出来的、没有腿脚的 `media/card-art/<id>_1.webp`，这样画面才能铺到卡底。也可以给出 `干员id:2` 修立绘不是 1:2 的精二。官方没有或对不上的保留原来的。一般由 `make-cards.py` 调用。
+
+- 类型 python · 126 行 · 6,367 字节 · blob `c6c84058a5` · 解析：python ast · 索引单元 25
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)
+- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](#f-2c3ea336fb)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-6b78fa4bf4"></a>L1–11 | 语句 | `"""用官方的全身立绘换掉从卡面里抠的精一立绘，人物从头到脚都有，画面才能一直铺到卡底。 成品卡面的下面两成是文字栏，make-cutout` | 文件头说明：为什么要用官方的全身立绘换掉抠出来的精一立绘，怎么按特征点对到卡面上，排在哪个脚本之后，运行命令，原图下载到 `.tools/card-source/`，对不上时怎么办，以及换了立绘要重做深度图并把 `ART_VERSION` 加 1。 |  |
+| <a id="u-105372c44d"></a>L12 | import | `import io` | （仅为副作用导入） |  |
+| <a id="u-eb3f7be96b"></a>L13 | import | `import json` | （仅为副作用导入） |  |
+| <a id="u-af60e66bf4"></a>L14 | import | `import os` | （仅为副作用导入） |  |
+| <a id="u-7467f9a90f"></a>L15 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-ff7a612f75"></a>L16 | import | `import urllib.error` | （仅为副作用导入） |  |
+| <a id="u-c0c3de9ba0"></a>L17 | import | `import urllib.parse` | （仅为副作用导入） |  |
+| <a id="u-c859db21ed"></a>L18 | import | `import urllib.request` | （仅为副作用导入） |  |
+| <a id="u-30a349b5ba"></a>L19 | import | `from concurrent.futures import ThreadPoolExecutor` | （仅为副作用导入） |  |
+| <a id="u-d966d110de"></a>L20 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-2a013fafee"></a>L22 | import | `import cv2` | （仅为副作用导入） |  |
+| <a id="u-c3a2a6777a"></a>L23 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-2693534660"></a>L24 | import | `from PIL import Image` | （仅为副作用导入） |  |
+| <a id="u-cf006ca810"></a>L26 | 赋值 | `MEDIA` | 素材根目录 `public/_v024/minigames/pass/media`，要在仓库根目录运行。 |  |
+| <a id="u-dd1d6403a5"></a>L27 | 赋值 | `SOURCE` | 官方原图下载到的目录 `.tools/card-source`，不进仓库，下过的不再下。 |  |
+| <a id="u-b515091e1d"></a>L29 | 赋值 | `HOST` | 官方立绘的下载地址前缀（GitHub 上的游戏资源仓库）；连不上时用环境变量 `ARK_ART_HOST` 换成镜像。 |  |
+| <a id="u-65b9502ce5"></a>L30 | 赋值 | `WIDE, TALL` | 卡面的宽和高：700×1400。 |  |
+| <a id="u-b977475516"></a>L31 | 赋值 | `SEEN` | 成品卡面从上往下到 1050 像素为止都是画面，再往下渐渐变成文字栏；对位置时只用上面这一段。 |  |
+| <a id="u-db6a7b9af2"></a>L32 | 赋值 | `GROUND` | 精一卡面底色的大概颜色，找特征点之前垫在官方立绘透明的地方。 |  |
+| <a id="u-d25f05e521"></a>L35–54 | 函数 | `fetch` | 取一位干员某阶段的官方立绘，返回本地路径：已经下过的直接用；先试高清的 `<id>_<阶段>b.png`，再试 `<id>_<阶段>.png`，各最多三次，下完用 PIL 核对是不是完整的图；官方没有（404）时返回 `None`。 | ← [`main`](#u-a9458c0947) |
+| <a id="u-2e521e154e"></a>L57–80 | 函数 | `place` | 算出官方立绘在成品卡面上的缩放和平移 `(scale, x, y)`：用 SIFT 特征点配对，`estimateAffinePartial2D` 剔除配错的，再按最小二乘只算等比缩放和平移。对得上的点不到 40 个、算出来带旋转、或误差中位数超过 0.8 像素时返回 `None`。 | ← [`main`](#u-a9458c0947) [`make`](#u-50492850eb) |
+| <a id="u-07bfbc05a4"></a>L83–98 | 函数 | `lay` | 把官方立绘按缩放和平移摆到 700×1400 的透明画布上，返回 RGBA 图。先乘上透明度再缩放，边上不会带进底色；缩小时用面积平均，剩下的零头和平移交给 `warpAffine`。 | ← [`main`](#u-a9458c0947) [`make`](#u-50492850eb) |
+| <a id="u-a9458c0947"></a>L101–122 | 函数 | `main` | 入口：读 `data/card-assets.json`，命令行给了 `干员id:阶段` 就只做这些，不给就做全部精一；先并行下载，再逐张调用 `make`，最后打印换了几张、哪些保留原来的。 | → [`fetch`](#u-d25f05e521) [`lay`](#u-07bfbc05a4) [`place`](#u-2e521e154e)<br>← [`if __name__ == '__main__': main()`](#u-1267e6f724) |
+| <a id="u-50492850eb"></a>L110–118 | 函数 | ↳ `make` | `main` 里处理一张卡：下载到的官方立绘用 `place` 对到成品卡面上，`lay` 摆好，存成 `media/card-art/<id>_<阶段>.webp`；没有原图或对不上时返回说明文字、不动原来的图。 | → [`lay`](#u-07bfbc05a4) [`place`](#u-2e521e154e) |
+| <a id="u-1267e6f724"></a>L125–126 | 语句 | `if __name__ == '__main__': main()` | 直接运行脚本时执行 `main`。 | → [`main`](#u-a9458c0947) |
 
 ### `design/card3d-all/make-people.py` <a id="f-7deb328357"></a>
 
@@ -377,55 +414,55 @@
 
 ### `design/card3d-all/make-stars.py` <a id="f-65bb56b07f"></a>
 
-> 离线脚本：把精一和精二成品卡面上的品质标换成官方星级的 1–6 颗星，重做缩略图；再给每名 `core` 干员从精二卡面做出红色背景（人物从头到脚保持原色）和白色棱彩两种大隐藏，并更新两份 `card-assets.json`。人物识别复用 `make-cutout.py`，认不准的由 `make-people.py` 先抠好。
+> 离线脚本：把精一和精二成品卡面上的品质标换成官方星级的 1–6 颗星，重做缩略图；再给每名 `core` 干员从精二卡面做出红色背景（人物从头到脚保持原色）和白色棱彩两种大隐藏，并更新两份 `card-assets.json`。卡面图留着文字栏，立绘和深度图一直到卡底。人物识别复用 `make-cutout.py`，认不准的由 `make-people.py` 先抠好。
 
-- 类型 python · 340 行 · 18,611 字节 · blob `a6ee65c556` · 解析：python ast · 索引单元 41
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-people.py`](#f-7deb328357)、[`public/_v024/minigames/pass/pass-effects.js`](03-frontend-js.md#f-cc4d603bb4)、[`public/_v024/minigames/pass/pass-traits.js`](03-frontend-js.md#f-ecaf34567e)
+- 类型 python · 341 行 · 18,828 字节 · blob `6f9046a00e` · 解析：python ast · 索引单元 41
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-people.py`](#f-7deb328357)、[`public/_v024/minigames/pass/card-badge.js`](03-frontend-js.md#f-474d50e5f4)、[`public/_v024/minigames/pass/pass-effects.js`](03-frontend-js.md#f-cc4d603bb4)、[`public/_v024/minigames/pass/pass-traits.js`](03-frontend-js.md#f-ecaf34567e)
 - 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`design/card3d-all/card-assets.json`](07-design-data.md#f-0189182de6)、[`design/card3d-all/make-cards.py`](#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](#f-7deb328357)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-traits.js`](03-frontend-js.md#f-ecaf34567e)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-46bf82bb96"></a>L1–13 | 语句 | `"""把成品卡面上的品质标换成干员官方星级的星星，并从 6 星干员的精二做出两种大隐藏。 一般不用单独跑，make-cards.py 会按顺` | 文件头说明：依赖、模型来源和运行命令，两步各做什么（按官方星级画星星和框；给 `core` 干员的精二做红色和棱彩两种大隐藏）、哪些会重做，以及跑完要把 `ART_VERSION` 加 1。 |  |
-| <a id="u-3e795709b2"></a>L14 | import | `import importlib` | （仅为副作用导入） |  |
-| <a id="u-5b74bcd4e3"></a>L15 | import | `import json` | （仅为副作用导入） |  |
-| <a id="u-2030a4665d"></a>L16 | import | `import sys` | （仅为副作用导入） |  |
-| <a id="u-d23420502c"></a>L17 | import | `from concurrent.futures import ThreadPoolExecutor` | （仅为副作用导入） |  |
-| <a id="u-b8fa69660b"></a>L18 | import | `from functools import cache` | （仅为副作用导入） |  |
-| <a id="u-3e58b28a04"></a>L19 | import | `from pathlib import Path` | （仅为副作用导入） |  |
-| <a id="u-83d6d40b8b"></a>L21 | import | `import cv2` | （仅为副作用导入） |  |
-| <a id="u-662faa7ea5"></a>L22 | import | `import numpy as np` | （仅为副作用导入） |  |
-| <a id="u-4943c5523e"></a>L23 | import | `from PIL import Image, ImageDraw` | （仅为副作用导入） |  |
-| <a id="u-e51e9a0c63"></a>L25 | 赋值 | `cut` | 导入同目录的 `make-cutout.py`（文件名带短横线，只能用 `importlib`），复用它的尺寸常量、读图和人物识别。 |  |
-| <a id="u-38e8651249"></a>L26 | 赋值 | `MEDIA, WIDE, TALL, PANEL` | 从 `make-cutout.py` 取素材目录、卡面宽高和文字栏渐隐的范围。 |  |
-| <a id="u-d34a4e433a"></a>L28 | 赋值 | `LABEL` | 品质标框内写字的区域，换星星时只动这一块。 |  |
-| <a id="u-583aa6cfd0"></a>L29 | 赋值 | `FRAME` | 品质标外框的位置（左、上、右、下），`relabel`、`ultimate`、`prism` 描框时用。 |  |
-| <a id="u-32b8f5cc36"></a>L30 | 赋值 | `SERIAL` | 卡面左下角编号所在的行范围，剪数字和写新编号都用它。 |  |
-| <a id="u-2babb77e51"></a>L32 | 赋值 | `PAPER, DARK, LIGHT` | 棱彩版的白底亮度，以及画面上小字的深、浅两种颜色，和 `pass-model.js` 着色器里写的一致。 |  |
-| <a id="u-5be1d258df"></a>L33 | 赋值 | `PRISM` | 棱彩版星星的颜色，从左到右是红、橙、黄、绿、蓝、紫，星星不到六颗就取前几个；边框的彩虹渐变也用这一组。 |  |
-| <a id="u-7b1ee79876"></a>L35 | 赋值 | `INK` | 1–6 星各自的星星颜色，和前端 `pass-traits.js` 的 `STAR_COLOR` 一致；品质标的外框是同色压暗一点。 |  |
-| <a id="u-0fc8a45d67"></a>L36 | 赋值 | `RED` | 红色大隐藏的星星颜色，不分星级。 |  |
-| <a id="u-46e2d8a664"></a>L39–42 | 函数 | `star` | 在画布上画一颗五角星。 | ← [`label`](#u-4a7af42b87) |
-| <a id="u-4a7af42b87"></a>L45–55 | 函数 | `label` | 画出 `count` 颗星的一排，透明底、和 `LABEL` 一样大；先放大 8 倍再缩小，边缘才平滑，星数多时排得更密。不给 `colors` 就用这个星级的颜色，给了就每颗各用一个，大隐藏用。 | → [`star`](#u-46e2d8a664)<br>← [`relabel`](#u-919e603922) [`ultimate`](#u-308120058e) [`prism`](#u-7c0423f7e1) |
-| <a id="u-027e4b018e"></a>L58–69 | 函数 | `strokes` | 找出一组卡品质标里旧字或旧星星的位置：同一组印的东西位置都一样，把所有卡面的这一块平均后和周围比，差得多的就是。不到 20 张平均不出来，改为抹掉中间整条。 | ← [`main`](#u-5e611c34f3) |
-| <a id="u-919e603922"></a>L72–79 | 函数 | `relabel` | 用周围的颜色抹掉旧字，再贴上 `count` 颗星、把外框描成这个星级的颜色；直接改传入的图，保存时才能沿用原来的 JPEG 压缩参数。 | → [`label`](#u-4a7af42b87)<br>← [`main`](#u-5e611c34f3) |
-| <a id="u-032e04f467"></a>L82–83 | 函数 | `thumb` | 存一张 180×360 的缩略图。 | ← [`ultimate`](#u-308120058e) [`prism`](#u-7c0423f7e1) [`main`](#u-5e611c34f3) |
-| <a id="u-5faa768dfa"></a>L86–91 | 函数 | `crimson` | 把图按明暗换成黑、红、橙白的色调，保留少量原色。 | ← [`bleed`](#u-c1fbccaac3) |
-| <a id="u-c1fbccaac3"></a>L94–99 | 函数 | `bleed` | 按人物遮罩把背景换成红色调，人物不变，只在轮廓上带一点红光。 | → [`crimson`](#u-5faa768dfa)<br>← [`ultimate`](#u-308120058e) |
-| <a id="u-71799a79b0"></a>L102–108 | 函数 | `recolor` | 把文字栏和边框里的金色换成红色，黑底往下带一点红。 | ← [`ultimate`](#u-308120058e) |
-| <a id="u-9d6225a2df"></a>L111–124 | 函数 | `numerals` | 从现有卡面的编号里按空隙切出 0–9 的字形，给新卡面拼编号用。 | ← [`main`](#u-5e611c34f3) |
-| <a id="u-753f822c3d"></a>L127–129 | 函数 | `record` | 拼出一张 6 星卡在 `card-assets.json` 里的记录：由精二卡面的文件名换上新编号和阶段得到 `face`，另有 `art`、固定为 `print` 的 `artKind` 和 4 位 `previewSerial`。 | ← [`ultimate`](#u-308120058e) [`prism`](#u-7c0423f7e1) [`main`](#u-5e611c34f3) |
-| <a id="u-e8ef509cf4"></a>L132–140 | 函数 | `number` | 就地改卡面上的预览编号：先用旁边一列像素盖住旧号码，再把 `numerals` 剪下的数字按亮度取大贴上去。 | ← [`ultimate`](#u-308120058e) [`prism`](#u-7c0423f7e1) |
-| <a id="u-ac1e8a009b"></a>L143–145 | 函数 | `figure` | 取一张卡面的人物蒙版（0–1），一直到卡底，边缘略微柔化。红色和棱彩两种大隐藏共用。 | ← [`ultimate`](#u-308120058e) [`prism`](#u-7c0423f7e1) |
-| <a id="u-9ce2c56f17"></a>L148–159 | 函数 | `drawing` | 取精二立绘并缩到卡面大小，返回带透明通道的浮点数组。立绘不是 1:2 时和卡面对不上（目前只有 `char_4037_demetr`），改用成品卡面里的画面：抹掉印在上面的小字和边框，再往文字栏方向渐隐。`ultimate` 和 `prism` 都用它。 | ← [`ultimate`](#u-308120058e) [`prism`](#u-7c0423f7e1) |
-| <a id="u-b3e3f08e88"></a>L162–166 | 函数 | `relief` | 存一张大隐藏的深度图：取精二的深度图，绿色通道换成缩小的人物蒙版 `person`，无损保存成 `{name}_{stage}.webp`。着色器靠绿色通道让棱彩的彩光、猩红的红光避开人物。 | ← [`ultimate`](#u-308120058e) [`prism`](#u-7c0423f7e1) |
-| <a id="u-308120058e"></a>L169–192 | 函数 | `ultimate` | 做一张红色的大隐藏：取精二卡面，抹掉旧品质标，用 `number` 换编号，背景和文字栏改红，人物保持原来的颜色，边框和品质标描红，画官方星级那么多颗红星；再把 `drawing` 取到的立绘同样处理，人物从头到脚都是原色、背景一直红到卡底；深度图由 `relief` 存，带人物蒙版。卡面留到最后存，中途停下时没做完的卡下次会重做。没有返回值，资源记录由 `record` 另外生成。 | → [`bleed`](#u-c1fbccaac3) [`drawing`](#u-9ce2c56f17) [`figure`](#u-ac1e8a009b) [`label`](#u-4a7af42b87) [`number`](#u-e8ef509cf4) [`recolor`](#u-71799a79b0) …+3 |
-| <a id="u-e3486cefa2"></a>L195–200 | 函数 | `spread` | 算出一道道彩带：白光经棱镜分成粉、橙、黄、青、蓝、紫，`turn` 每过 1 重复一道，`width` 是一道占多宽，返回每种颜色被吸掉多少，两端淡出。 | ← [`beams`](#u-8245c8dc0f) |
-| <a id="u-8245c8dc0f"></a>L203–209 | 函数 | `beams` | 棱彩版印在卡面上的彩光：两组斜着交叉的 `spread` 光带加一层很淡的底色，返回乘到画面上的颜色，结果缓存。算法和 `pass-model.js` 的 `beams` 一致，网页里才能让它随角度移动。 | → [`spread`](#u-e3486cefa2)<br>← [`prism`](#u-7c0423f7e1) |
-| <a id="u-6b0805e392"></a>L212–218 | 函数 | `gleam` | 把相位换成 `PRISM` 六色循环的彩虹渐变图，给棱彩版的边框和品质标的框上色。 | ← [`prism`](#u-7c0423f7e1) |
-| <a id="u-3f2516a939"></a>L221–233 | 函数 | `lettering` | 从同一期的精一卡面取出顶上和左侧小字的浓淡：每张减去周围亮度后取中位数，画面不同的部分抵消，只留下位置相同的字，并限制在 `make-cutout.py` 的 `TYPE` 前三块区域内。 | ← [`prism`](#u-7c0423f7e1) |
-| <a id="u-7c0423f7e1"></a>L236–280 | 函数 | `prism` | 做一张白色棱彩的大隐藏：`drawing` 取到的精二立绘，场景提亮后放在白底上，人物保持原样，往下淡进白色的文字栏；再乘上 `beams` 的彩光，空白处最浓、场景上淡一些、人物身上没有。文字栏的字改成深色，画面上的小字用 `lettering` 重描，底下亮印深色、底下暗印白色；边框用 `gleam`，品质标白底、星星按官方星级用 `PRISM` 各一个颜色。存卡面、缩略图和带透明的立绘（不含彩光）；深度图由 `relief` 存，带 `figure` 的人物蒙版。卡面留到最后存，中途停下时没做完的卡下次会重做。 | → [`beams`](#u-8245c8dc0f) [`drawing`](#u-9ce2c56f17) [`figure`](#u-ac1e8a009b) [`gleam`](#u-6b0805e392) [`label`](#u-4a7af42b87) [`lettering`](#u-3f2516a939) …+4 |
-| <a id="u-5e611c34f3"></a>L283–336 | 函数 | `main` | 入口：精一和精二按是否 `core`、阶段、星级分组，找出每组旧字或旧星星的位置；选出 `core` 且有两个阶段的干员，加上以前做过大隐藏、现在已停发的（玩家手里还有），剪出数字，列出还没有卡面的大隐藏（先排红色 `_3`，再排棱彩 `_4`），只给这些卡识别人物，再用四个线程并行做。已有记录的卡沿用原编号，新卡接着往后编，中途停下可以再跑。然后给全部精一和精二的卡面重画官方星级并重做缩略图，最后写回两份 `card-assets.json`。带 `--only-ultimate` 时只做大隐藏。 | → [`numerals`](#u-9d6225a2df) [`record`](#u-753f822c3d) [`relabel`](#u-919e603922) [`strokes`](#u-027e4b018e) [`thumb`](#u-032e04f467)<br>← [`if __name__ == '__main__': main()`](#u-5abad2ce38) |
-| <a id="u-5abad2ce38"></a>L339–340 | 语句 | `if __name__ == '__main__': main()` | 直接运行脚本时执行 `main`。 | → [`main`](#u-5e611c34f3) |
+| <a id="u-46bf82bb96"></a>L1–14 | 语句 | `"""把成品卡面上的品质标换成干员官方星级的星星，并从 6 星干员的精二做出两种大隐藏。 一般不用单独跑，make-cards.py 会按顺` | 文件头说明：依赖、模型来源和运行命令，两步各做什么（按官方星级画星星和框；给 `core` 干员的精二做红色和棱彩两种大隐藏）、卡面图有文字栏而立绘和深度图一直到卡底、哪些会重做，以及跑完要把 `ART_VERSION` 加 1。 |  |
+| <a id="u-81cebf4135"></a>L15 | import | `import importlib` | （仅为副作用导入） |  |
+| <a id="u-a2fb9b5f9d"></a>L16 | import | `import json` | （仅为副作用导入） |  |
+| <a id="u-91dd89f4d6"></a>L17 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-eea29950c5"></a>L18 | import | `from concurrent.futures import ThreadPoolExecutor` | （仅为副作用导入） |  |
+| <a id="u-e47580e10d"></a>L19 | import | `from functools import cache` | （仅为副作用导入） |  |
+| <a id="u-a79cb8a613"></a>L20 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-8babb56dbd"></a>L22 | import | `import cv2` | （仅为副作用导入） |  |
+| <a id="u-990d59d059"></a>L23 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-aa377cd0d0"></a>L24 | import | `from PIL import Image, ImageDraw` | （仅为副作用导入） |  |
+| <a id="u-2f94a3ece1"></a>L26 | 赋值 | `cut` | 导入同目录的 `make-cutout.py`（文件名带短横线，只能用 `importlib`），复用它的尺寸常量、读图和人物识别。 |  |
+| <a id="u-26fc72983f"></a>L27 | 赋值 | `MEDIA, WIDE, TALL, PANEL` | 从 `make-cutout.py` 取素材目录、卡面宽高和文字栏渐隐的范围。 |  |
+| <a id="u-37867e2aab"></a>L29 | 赋值 | `LABEL` | 品质标框内写字的区域，换星星时只动这一块。 |  |
+| <a id="u-1280c566aa"></a>L30 | 赋值 | `FRAME` | 品质标外框的位置（左、上、右、下），`relabel`、`ultimate`、`prism` 描框时用。 |  |
+| <a id="u-b4b4a44fb6"></a>L31 | 赋值 | `SERIAL` | 卡面左下角编号所在的行范围，剪数字和写新编号都用它。 |  |
+| <a id="u-6f18d6c501"></a>L33 | 赋值 | `PAPER, DARK, LIGHT` | 棱彩版的白底亮度，以及画面上小字的深、浅两种颜色，和 `pass-model.js` 着色器里写的一致。 |  |
+| <a id="u-41d13e7ed0"></a>L34 | 赋值 | `PRISM` | 棱彩版星星的颜色，从左到右是红、橙、黄、绿、蓝、紫，星星不到六颗就取前几个；边框的彩虹渐变也用这一组。 |  |
+| <a id="u-77f4175831"></a>L36 | 赋值 | `INK` | 1–6 星各自的星星颜色，和前端 `pass-traits.js` 的 `STAR_COLOR` 一致；品质标的外框是同色压暗一点。 |  |
+| <a id="u-cbd72ddbe6"></a>L37 | 赋值 | `RED` | 红色大隐藏的星星颜色，不分星级。 |  |
+| <a id="u-5c091300de"></a>L40–43 | 函数 | `star` | 在画布上画一颗五角星。 | ← [`label`](#u-751a9b9a18) |
+| <a id="u-751a9b9a18"></a>L46–56 | 函数 | `label` | 画出 `count` 颗星的一排，透明底、和 `LABEL` 一样大；先放大 8 倍再缩小，边缘才平滑，星数多时排得更密。不给 `colors` 就用这个星级的颜色，给了就每颗各用一个，大隐藏用。 | → [`star`](#u-5c091300de)<br>← [`relabel`](#u-635533d182) [`ultimate`](#u-b642470449) [`prism`](#u-edfc9cc413) |
+| <a id="u-c56ad6b7d6"></a>L59–70 | 函数 | `strokes` | 找出一组卡品质标里旧字或旧星星的位置：同一组印的东西位置都一样，把所有卡面的这一块平均后和周围比，差得多的就是。不到 20 张平均不出来，改为抹掉中间整条。 | ← [`main`](#u-2449dd13e2) |
+| <a id="u-635533d182"></a>L73–80 | 函数 | `relabel` | 用周围的颜色抹掉旧字，再贴上 `count` 颗星、把外框描成这个星级的颜色；直接改传入的图，保存时才能沿用原来的 JPEG 压缩参数。 | → [`label`](#u-751a9b9a18)<br>← [`main`](#u-2449dd13e2) |
+| <a id="u-e81c889bc2"></a>L83–84 | 函数 | `thumb` | 存一张 180×360 的缩略图。 | ← [`ultimate`](#u-b642470449) [`prism`](#u-edfc9cc413) [`main`](#u-2449dd13e2) |
+| <a id="u-24f8ffe69e"></a>L87–92 | 函数 | `crimson` | 把图按明暗换成黑、红、橙白的色调，保留少量原色。 | ← [`bleed`](#u-e687dc47d9) |
+| <a id="u-e687dc47d9"></a>L95–100 | 函数 | `bleed` | 按人物遮罩把背景换成红色调，人物不变，只在轮廓上带一点红光。 | → [`crimson`](#u-24f8ffe69e)<br>← [`ultimate`](#u-b642470449) |
+| <a id="u-1fb8f1a9a4"></a>L103–109 | 函数 | `recolor` | 把文字栏和边框里的金色换成红色，黑底往下带一点红。 | ← [`ultimate`](#u-b642470449) |
+| <a id="u-2645e7c612"></a>L112–125 | 函数 | `numerals` | 从现有卡面的编号里按空隙切出 0–9 的字形，给新卡面拼编号用。 | ← [`main`](#u-2449dd13e2) |
+| <a id="u-722f1f8294"></a>L128–130 | 函数 | `record` | 拼出一张 6 星卡在 `card-assets.json` 里的记录：由精二卡面的文件名换上新编号和阶段得到 `face`，另有 `art`、固定为 `print` 的 `artKind` 和 4 位 `previewSerial`。 | ← [`ultimate`](#u-b642470449) [`prism`](#u-edfc9cc413) [`main`](#u-2449dd13e2) |
+| <a id="u-8a74dec32b"></a>L133–141 | 函数 | `number` | 就地改卡面上的预览编号：先用旁边一列像素盖住旧号码，再把 `numerals` 剪下的数字按亮度取大贴上去。 | ← [`ultimate`](#u-b642470449) [`prism`](#u-edfc9cc413) |
+| <a id="u-9c494f4143"></a>L144–146 | 函数 | `figure` | 取一张卡面的人物蒙版（0–1），一直到卡底，边缘略微柔化。红色和棱彩两种大隐藏共用。 | ← [`ultimate`](#u-b642470449) [`prism`](#u-edfc9cc413) |
+| <a id="u-0bf050a3af"></a>L149–160 | 函数 | `drawing` | 取精二立绘并缩到卡面大小，返回带透明通道的浮点数组。立绘不是 1:2 时和卡面对不上（目前只有 `char_4037_demetr`），改用成品卡面里的画面：抹掉印在上面的小字和边框，再往文字栏方向渐隐。`ultimate` 和 `prism` 都用它。 | ← [`ultimate`](#u-b642470449) [`prism`](#u-edfc9cc413) |
+| <a id="u-08953cc48c"></a>L163–167 | 函数 | `relief` | 存一张大隐藏的深度图：取精二的深度图，绿色通道换成缩小的人物蒙版 `person`，无损保存成 `{name}_{stage}.webp`。着色器靠绿色通道让棱彩的彩光、猩红的红光避开人物。 | ← [`ultimate`](#u-b642470449) [`prism`](#u-edfc9cc413) |
+| <a id="u-b642470449"></a>L170–193 | 函数 | `ultimate` | 做一张红色的大隐藏：取精二卡面，抹掉旧品质标，用 `number` 换编号，背景和文字栏改红，人物保持原来的颜色，边框和品质标描红，画官方星级那么多颗红星；再把 `drawing` 取到的立绘同样处理，人物从头到脚都是原色、背景一直红到卡底；深度图由 `relief` 存，带人物蒙版。卡面留到最后存，中途停下时没做完的卡下次会重做。没有返回值，资源记录由 `record` 另外生成。 | → [`bleed`](#u-e687dc47d9) [`drawing`](#u-0bf050a3af) [`figure`](#u-9c494f4143) [`label`](#u-751a9b9a18) [`number`](#u-8a74dec32b) [`recolor`](#u-1fb8f1a9a4) …+3 |
+| <a id="u-59e838682c"></a>L196–201 | 函数 | `spread` | 算出一道道彩带：白光经棱镜分成粉、橙、黄、青、蓝、紫，`turn` 每过 1 重复一道，`width` 是一道占多宽，返回每种颜色被吸掉多少，两端淡出。 | ← [`beams`](#u-3578bd38bd) |
+| <a id="u-3578bd38bd"></a>L204–210 | 函数 | `beams` | 棱彩版印在卡面上的彩光：两组斜着交叉的 `spread` 光带加一层很淡的底色，返回乘到画面上的颜色，结果缓存。算法和 `pass-model.js` 的 `beams` 一致，网页里才能让它随角度移动。 | → [`spread`](#u-59e838682c)<br>← [`prism`](#u-edfc9cc413) |
+| <a id="u-0997c52056"></a>L213–219 | 函数 | `gleam` | 把相位换成 `PRISM` 六色循环的彩虹渐变图，给棱彩版的边框和品质标的框上色。 | ← [`prism`](#u-edfc9cc413) |
+| <a id="u-2f35f27976"></a>L222–234 | 函数 | `lettering` | 从同一期的精一卡面取出顶上和左侧小字的浓淡：每张减去周围亮度后取中位数，画面不同的部分抵消，只留下位置相同的字，并限制在 `make-cutout.py` 的 `TYPE` 前三块区域内。 | ← [`prism`](#u-edfc9cc413) |
+| <a id="u-edfc9cc413"></a>L237–281 | 函数 | `prism` | 做一张白色棱彩的大隐藏：`drawing` 取到的精二立绘，场景提亮后放在白底上，人物保持原样，卡面往下淡进白色的文字栏，立绘则一直画到卡底（网页里点开的卡没有文字栏）；再乘上 `beams` 的彩光，空白处最浓、场景上淡一些、人物身上没有。文字栏的字改成深色，画面上的小字用 `lettering` 重描，底下亮印深色、底下暗印白色；边框用 `gleam`，品质标白底、星星按官方星级用 `PRISM` 各一个颜色。存卡面、缩略图和带透明的立绘（不含彩光）；深度图由 `relief` 存，带 `figure` 的人物蒙版。卡面留到最后存，中途停下时没做完的卡下次会重做。 | → [`beams`](#u-3578bd38bd) [`drawing`](#u-0bf050a3af) [`figure`](#u-9c494f4143) [`gleam`](#u-0997c52056) [`label`](#u-751a9b9a18) [`lettering`](#u-2f35f27976) …+4 |
+| <a id="u-2449dd13e2"></a>L284–337 | 函数 | `main` | 入口：精一和精二按是否 `core`、阶段、星级分组，找出每组旧字或旧星星的位置；选出 `core` 且有两个阶段的干员，加上以前做过大隐藏、现在已停发的（玩家手里还有），剪出数字，列出还没有卡面的大隐藏（先排红色 `_3`，再排棱彩 `_4`），只给这些卡识别人物，再用四个线程并行做。已有记录的卡沿用原编号，新卡接着往后编，中途停下可以再跑。然后给全部精一和精二的卡面重画官方星级并重做缩略图，最后写回两份 `card-assets.json`。带 `--only-ultimate` 时只做大隐藏。 | → [`numerals`](#u-2645e7c612) [`record`](#u-722f1f8294) [`relabel`](#u-635533d182) [`strokes`](#u-c56ad6b7d6) [`thumb`](#u-e81c889bc2)<br>← [`if __name__ == '__main__': main()`](#u-bd2210ae6b) |
+| <a id="u-bd2210ae6b"></a>L340–341 | 语句 | `if __name__ == '__main__': main()` | 直接运行脚本时执行 `main`。 | → [`main`](#u-2449dd13e2) |
 
 ### `design/card3d-all/render-cards-fast.mjs` <a id="f-1567f6a653"></a>
 

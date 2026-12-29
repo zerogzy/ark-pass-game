@@ -1,6 +1,7 @@
 // 卡面文字栏上的字：从成品卡面上拆出来，再用字体重新排一遍，交给着色器做成有厚度的立体字。
-import { NARROW, PRINT, surface, type } from './box-art.js?v=20261229-77';
-import { BARS, BAR_DARK, BAR_LIGHT } from './card-face.js?v=20261229-77';
+import { NARROW, PRINT, surface, type } from './box-art.js?v=20261229-78';
+import { PATCH } from './card-badge.js?v=20261229-78';
+import { BAR_DARK, BAR_LIGHT } from './card-face.js?v=20261229-78';
 
 /** 把一条文字栏上的字抹掉：深色文字栏上的字是亮的，每一点取周围最暗的颜色；棱彩版（open）反过来。bar 是只有文字栏那么高的画布。 */
 export function rubbed(bar, open) {
@@ -15,15 +16,14 @@ export function rubbed(bar, open) {
 }
 
 /**
- * 把文字栏拆成底和字。在垫倒影之前的文字栏上找（BARS），那时候底是平的，字才分得干净：先把字抹掉（rubbed），再和原来的比，差出来的就是字。
+ * 把文字栏拆成底和字：先把字抹掉（rubbed），再和原来的比，差出来的就是字。
  * 返回 plain（抹掉字的底）和 words（字，只有文字栏那么高）。
  */
 export function splitBar(face, open) {
   const to = (open ? BAR_LIGHT : BAR_DARK)[1];
   const tall = 1400 - to;
-  const bare = BARS.get(face);
   const bar = surface(700, tall);
-  bar.drawImage(bare || face, 0, bare ? 0 : to, 700, tall, 0, 0, 700, tall);
+  bar.drawImage(face, 0, to, 700, tall, 0, 0, 700, tall);
   const plain = rubbed(bar.canvas, open);
   // 浓淡取刚好够的那么多，盖回原来的底上和卡面一模一样。
   const printed = bar.getImageData(0, 0, 700, tall);
@@ -46,7 +46,7 @@ export function splitBar(face, open) {
   // 贴着卡边的一圈是边框，不算字：字会错开，边框不动。
   words.globalCompositeOperation = 'destination-in';
   words.fillRect(18, 0, 664, 1382 - to);
-  // 最上面十几行没有字，只有画面变暗剩下的一点渐变，会被当成字留下一道浅色的横带：从上沿起渐渐才算。
+  // 最上面十几行没有字，只有画面变暗剩下的一点渐变，会被当成字：从上沿起渐渐才算。
   words.fillStyle = riseOf(words);
   words.fillRect(0, 0, 700, tall);
   return { plain: plain.canvas, words: words.canvas };
@@ -57,13 +57,14 @@ const WORDS_TOP = 1080;
 
 /**
  * 文字栏上的字重新排一遍：比印在卡面上的大一圈，画在两倍大的画布上，放大了看也清楚。返回的画布对应卡面从 WORDS_TOP 到卡底的一截，其余透明。
- * printed 是 splitBar 从卡面上拆出来的字（从 to 那一行起），只用来取各处字的颜色和条码的粗细；text 是 { title, elite, serial, accent }：
+ * printed 是 splitBar 从卡面上拆出来的字（从 to 那一行起），用来取条码的粗细和各处字的颜色；棱彩版（open）印的是深色字，压在画面上看不清，一律换成白的。text 是 { title, elite, serial, accent }：
  * 干员的英文名、精英几阶段、钢印号（没有就不印）、小字的颜色（不给就照卡面上的；红色大隐藏原来是红字，压在红底上看不清，另给浅金色）。名字太长时缩到放得下。
  */
 export function typeset(printed, to, text, open) {
   const old = printed.getContext('2d').getImageData(0, 0, 700, printed.height).data;
   // 卡面上一块地方的字是什么颜色：只算够实的点。
   const hue = (left, top, right, bottom, fallback) => {
+    if (open) return fallback;
     const sum = [0, 0, 0, 0];
     for (let y = Math.max(0, top - to); y < Math.min(printed.height, bottom - to); y += 1) {
       for (let x = left; x < right; x += 1) {
@@ -75,8 +76,8 @@ export function typeset(printed, to, text, open) {
     }
     return sum[3] > 12 ? `rgb(${sum.slice(0, 3).map((part) => Math.round(part / sum[3])).join(',')})` : fallback;
   };
-  const ink = hue(28, 1172, 672, 1230, open ? '#1e202a' : '#f4efe2');
-  const accent = text.accent || hue(28, 1236, 300, 1254, open ? '#5c6476' : '#d8b25c');
+  const ink = hue(28, 1172, 672, 1230, open ? '#fff' : '#f4efe2');
+  const accent = text.accent || hue(28, 1236, 300, 1254, open ? '#fff' : '#d8b25c');
   const numeral = hue(28, 1340, 100, 1368, ink);
   const ctx = surface(1400, (1400 - WORDS_TOP) * 2);
   ctx.scale(2, 2);
@@ -141,14 +142,19 @@ function riseOf(ctx) {
   return rise;
 }
 
-/** 没有 3D 的平面版：把字（typeset 画的，比卡面清楚一倍）连同一道影子直接印在卡面 front 上。 */
-export function stampWords(front, words) {
+/** 没有 3D 的平面版：把一层字或星星连同一道影子直接印在卡面 front 上，spot 是它在卡面上的位置。 */
+function stamp(front, sheet, spot) {
   const ctx = front.getContext('2d');
   ctx.save();
   ctx.shadowColor = 'rgba(0,0,0,.7)';
   ctx.shadowBlur = 5;
   ctx.shadowOffsetX = 3;
   ctx.shadowOffsetY = 4;
-  ctx.drawImage(words, 0, 1400 - words.height / 2, 700, words.height / 2);
+  ctx.drawImage(sheet, ...spot);
   ctx.restore();
 }
+
+/** 印字，words 是 typeset 画的。 */
+export const stampWords = (front, words) => stamp(front, words, [0, 1400 - words.height / 2, 700, words.height / 2]);
+/** 印右上角的星星，badge 是 badgeArt 画的。 */
+export const stampBadge = (front, badge) => stamp(front, badge, PATCH);

@@ -1,4 +1,4 @@
-"""一条命令做卡：下载模型，按顺序调用 make-cutout.py、make-depth.py、make-people.py、make-stars.py。
+"""一条命令做卡：下载模型，按顺序调用 make-cutout.py、make-figure.py、make-depth.py、make-people.py、make-stars.py。
 
   pip install -r design/card3d-all/requirements.txt
   python design/card3d-all/make-cards.py                补做缺的：精一立绘、缩略图、深度图、大隐藏。已有的不动
@@ -161,13 +161,16 @@ def fill():
             if not asset or not face(asset).exists():
                 sys.exit(f"{one['name']} 的精{'一二'[stage - 1]}卡面还没有，先用 --add 登记。")
     plain = [(one, stage) for _, one in operators for stage in stages(one)]
-    cutout = any(not (MEDIA / f"thumbs/{one['id']}_{stage}.jpg").exists() or stage == 1 and not (MEDIA / f"card-art/{one['id']}_1.webp").exists() for one, stage in plain)
+    bare = [f"{one['id']}:1" for one, stage in plain if stage == 1 and not (MEDIA / f"card-art/{one['id']}_1.webp").exists()]
+    cutout = bare or any(not (MEDIA / f"thumbs/{one['id']}_{stage}.jpg").exists() for one, stage in plain)
     depth = any((one['core'] or stage == 2) and not (MEDIA / f"card-depth/{one['id']}_{stage}.webp").exists() for one, stage in plain)
     six = [one['id'] for _, one in operators if (one['core'] and one['editions'] > 1 or f"{one['id']}:3" in assets)
            and any(f"{one['id']}:{stage}" not in assets or not face(assets[f"{one['id']}:{stage}"]).exists() for stage in (3, 4))]
     if cutout:
         fetch('people')
         run('make-cutout.py', MODELS / 'isnetis.onnx', WORK, '--only-new')
+    if bare:
+        run('make-figure.py', *bare)
     if depth:
         fetch('depth')
         run('make-depth.py', MODELS / 'depth.onnx')
@@ -198,6 +201,7 @@ def remake():
     if any([part.wait() for part in parts]):
         sys.exit('make-cutout.py 出错停下了。')
     run('make-cutout.py', MODELS / 'isnetis.onnx', WORK)
+    run('make-figure.py')
     run('make-depth.py', MODELS / 'depth.onnx')
     run('make-people.py', MODELS / 'sam2', WORK)
     run('make-stars.py', MODELS / 'isnetis.onnx', WORK)

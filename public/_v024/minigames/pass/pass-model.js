@@ -1,12 +1,10 @@
 // 通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { labelArt, passRear, strapArt } from './box-art.js?v=20261229-77';
-import { passFront, passPair } from './card-face.js?v=20261229-77';
-import { passLayers, passWhole } from './card-layers.js?v=20261229-77';
-import { stampWords } from './card-words.js?v=20261229-77';
-import { PRINT_FRAGMENT, PRINT_VERTEX } from './pass-shader.js?v=20261229-77';
-import { colorOf, marksOf, rankOf } from './pass-traits.js?v=20261229-77';
+import { labelArt, strapArt } from './box-art.js?v=20261229-78';
+import { isLens } from './pass-art.js?v=20261229-78';
+import { PRINT_FRAGMENT, PRINT_VERTEX } from './pass-shader.js?v=20261229-78';
+import { marksOf } from './pass-traits.js?v=20261229-78';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -68,8 +66,6 @@ function passShape() {
   return shape;
 }
 
-/** 稀有的光栅卡是两张图叠印在一起，不再分前后层。 */
-const isLens = (tier, finish) => tier === 1 && finish === 3;
 /** 画面最前和最后之间的高低差：立体卡最高，史诗以上次之，其余稀有卡只有一点；普通卡和默认款式是平的，大隐藏的默认款式也有立体感。 */
 const depthOf = (tier, finish) => (!finish && tier < 4 ? 0 : tier === 1 ? [0.6, 1, 0, 0.6][finish - 1] : [0, 0, 0.85, 0.95, 0.95][tier]);
 
@@ -91,7 +87,8 @@ function print(parent, shape, art, rear = false) {
   const figure = extra(layers?.figure);
   const cover = extra(layers?.cover);
   const words = rear ? null : extra(art.words);
-  if (words) words.premultiplyAlpha = true;
+  const badge = rear ? null : extra(art.badge);
+  for (const texture of [words, badge]) if (texture) texture.premultiplyAlpha = true;
   const relief = extra(layers?.relief);
   for (const texture of layers ? [figure, cover] : []) texture.premultiplyAlpha = true;
   // 错开后边上会露出立绘以外的地方，用镜像接上。
@@ -105,6 +102,8 @@ function print(parent, shape, art, rear = false) {
       cover: { value: cover },
       words: { value: words },
       worded: { value: words ? 1 : 0 },
+      badge: { value: badge },
+      badged: { value: badge ? 1 : 0 },
       shelf: { value: words ? art.words.height / art.words.width / 2 : 0.2 },
       strips: { value: extra(layers?.strips) },
       pair: { value: lens ? extra(art.pair) : null },
@@ -166,49 +165,6 @@ function makeStrap(parent, wear) {
   const fold = add(parent, new THREE.CylinderGeometry(0.072, 0.072, 0.747, 20), metal);
   fold.position.y = 3.51;
   fold.rotation.z = Math.PI / 2;
-}
-
-/** 备好通行证两面的贴图。card: { rarity, stars, prism, finish, name, title, sub, image, fallback, cutout, pair, serial, wear, seed }，title 是印在卡背上的英文名，finish 不给就是素面，wear 不给就是全新的。 */
-export async function passArt(card) {
-  const color = colorOf(card);
-  const front = await passFront(card, color);
-  const rear = passRear(card, color);
-  const tier = rankOf(card.rarity);
-  const finish = card.finish || 0;
-  const lens = isLens(tier, finish);
-  // 大隐藏的默认款式也有立体感，也要分层。不分层的由 passWhole 把字拆出来、画面铺到卡底；精一的立绘是从成品卡面抠的，下面没有画面，不给它立绘，文字栏留着。
-  // 光栅卡要和另一张对得上，用原来的卡面，字不拆。
-  const split = front && (finish || tier > 3) && !lens;
-  // 文字栏上的字重新排：英文名、精英几阶段、钢印号。没给钢印号（没抽到的卡）就用卡面图文件名开头的样卡编号。
-  const first = /_e1\.|_1\.webp/.test(`${card.image} ${card.cutout}`);
-  const text = { title: card.title || card.name, elite: first ? 1 : 2, accent: tier > 3 && !card.prism ? '#ffd596' : null, serial: card.serial ?? /(?:^|\/)(\d{4})_issue/.exec(card.image || '')?.[1] };
-  const [layers, pair, whole] = await Promise.all([
-    split ? passLayers(front, card.cutout, tier > 0, card.prism, text) : null,
-    lens ? passPair(card) : null,
-    front && !split && !lens ? passWhole(front, first ? null : card.cutout, text) : null,
-  ]);
-  const words = layers?.words || whole?.words || null;
-  const face = whole?.front || front || rear;
-  let bare = Boolean(whole?.words); // 正面的画布上还没有字
-  return {
-    front: face,
-    rear,
-    layers,
-    pair,
-    words,
-    tier,
-    color,
-    prism: Boolean(card.prism),
-    finish,
-    wear: clamp(Number(card.wear) || 0),
-    seed: card.seed || 0,
-    /** 没有 3D 时用的平面正面：字直接印在卡面上。 */
-    flat() {
-      if (bare) stampWords(face, words);
-      bare = false;
-      return face;
-    },
-  };
 }
 
 /** 按 passArt() 的结果搭出通行证。userData 里 faces 是两面的材质，fitting 是挂带。 */

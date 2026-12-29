@@ -2,6 +2,7 @@
 
 3D 检视要把人物和底分开才能前后错开（box-art.js 的 passLayers），而精一只有成品卡面，没有单独的立绘。
 人物和底的差别够大时直接相减；衣服和底一样深的地方，靠 anime-seg（Apache-2.0）认出人物来补实。都是离线用，运行时不需要。
+卡面下面两成是文字栏，抠出来的人没有腿脚；随后 make-figure.py 会用官方的全身立绘换掉它，官方没有的才留着用。
 一般不用单独跑，make-cards.py 会按顺序调用。
   pip install -r design/card3d-all/requirements.txt
   模型：https://huggingface.co/skytnt/anime-seg 的 isnetis.onnx

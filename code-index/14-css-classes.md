@@ -385,7 +385,7 @@
 | `menu-state` | inn.css:251 inn.css:252 light.css:216 light.css:217 responsive.css:202 ui-refresh.css:195 |  | ui-inn.js:62 |
 | `merchant-panel` | light.css:268 overlays.css:136 overlays.css:137 |  | ui-modals.js:61 |
 | `meter` | base.css:578 base.css:584 farm.css:90 farm.css:123 light.css:76 light.css:77 …+2 |  | ui-farm.js:67 ui-ranch.js:53 ui-ranch.js:78 |
-| `mix` | draw.css:37 |  | app.js:755 pass-effects.js:2 pass-glow.js:6 pass-glow.js:72 pass-glow.js:91 pass-letters.js:8 …+3 |
+| `mix` | draw.css:37 |  | app.js:755 pass-effects.js:2 pass-glow.js:6 pass-glow.js:72 pass-glow.js:91 pass-letters.js:7 …+4 |
 | `mk-account` | market.css:284 market.css:285 market.css:286 market.css:433 market.css:434 | index.html:372 |  |
 | `mk-back` | market.css:121 market.css:123 market.css:219 market.css:448 | index.html:274 |  |
 | `mk-bg-down` | market.css:276 |  |  |
@@ -641,7 +641,7 @@
 | `seeds-foot` | farm-compact.css:27 farm.css:192 farm.css:203 light.css:157 responsive.css:128 |  | ui-farm.js:150 |
 | `seeds-panel` | farm-compact.css:8 farm-compact.css:9 responsive.css:116 |  | ui-farm.js:147 |
 | `select-label` | style.css:113 style.css:410 style.css:411 style.css:567 style.css:568 | index.html:405 |  |
-| `sheet` | base.css:494 light.css:67 responsive.css:173 |  | ui-friends.js:183 ui-modals.js:92 pass-effects.js:2 |
+| `sheet` | base.css:494 light.css:67 responsive.css:173 |  | ui-friends.js:183 ui-modals.js:92 pass-effects.js:2 pass-letters.js:7 |
 | `sheet-body` | base.css:512 responsive.css:175 |  | ui-friends.js:188 ui-modals.js:97 |
 | `sheet-close` | base.css:513 base.css:524 light.css:70 light.css:71 |  | ui-friends.js:186 ui-modals.js:95 |
 | `sheet-head` | base.css:509 light.css:68 responsive.css:174 |  | ui-friends.js:184 ui-modals.js:93 |
@@ -773,7 +773,7 @@
 | `visit-note` | friends.css:190 friends.css:191 |  | ui-friends.js:78 ui-friends.js:79 ui-friends.js:80 ui-friends.js:81 ui-friends.js:82 |
 | `visit-token` | friends.css:167 friends.css:168 friends.css:246 |  | ui-friends.js:87 |
 | `visit-visitors` | friends.css:181 friends.css:248 |  | ui-friends.js:91 |
-| `wide` | market.css:438 style.css:150 ui.css:128 ui.css:129 | index.html:98 index.html:101 | market.js:384 pass-glow.js:72 pass-letters.js:8 |
+| `wide` | market.css:438 style.css:150 ui.css:128 ui.css:129 | index.html:98 index.html:101 | market.js:384 pass-glow.js:72 pass-letters.js:7 |
 | `workspace` | base.css:270 responsive.css:36 responsive.css:71 responsive.css:194 | index.html:125 | app.js:33 |
 
 ## `design/card3d-all`（108 个 class）

@@ -8,6 +8,7 @@
 1. 品质标：抹掉里面的字，按 catalog.json 里的 stars 画 1–6 颗星，框换成同一个颜色，直接改写 media/card-faces/ 和 media/thumbs/。重复运行结果一样。
 2. 大隐藏：core 的干员（6 星和阿米娅）都有，用精二的画面，人物不变，各做两张，星星的数量也是官方星级：
    _3 背景换成红色调，人物从头到脚都是原来的颜色；_4 是棱彩版，原画的场景都留着，深色的底换成白底加几道棱镜分出来的彩光，文字栏也是白的。
+   卡面图下面都有文字栏，立绘和深度图一直到卡底：网页里点开的卡不切画面，字由网页另外排上去。
    每张输出 card-faces、card-art、card-depth、thumbs 四张图，并写进两份 card-assets.json。已经有的不重做，编号也不变，要重做先删掉卡面。
 外来的整套新卡面要先跑 make-cutout.py 和 make-depth.py，再跑这个。跑完把 app/catalog.js 的 ART_VERSION 加 1。
 """
@@ -237,7 +238,7 @@ def prism(name, source, serial, digits, people, count, siblings):
     face = cut.read(source).astype(np.float32)
     art = drawing(name, source) / 255
     person = figure(source, people)[..., None]
-    # 场景提亮，像印在白卡上；人物保持原样。往下慢慢淡进白色的文字栏。
+    # 场景提亮，像印在白卡上；人物保持原样。卡面往下慢慢淡进白色的文字栏；立绘一直画到卡底，网页里点开的卡没有文字栏。
     drawn = art[..., :3] * person + (1 - (1 - art[..., :3] ** 0.75) * 0.74) * (1 - person)
     fall = np.clip((np.arange(TALL) - 1000) / (PANEL[1] - 1000), 0, 1)[:, None, None]
     fall = fall * fall * (3 - 2 * fall)
@@ -274,7 +275,7 @@ def prism(name, source, serial, digits, people, count, siblings):
     stars = label(count, PRISM[:count])
     page.paste(stars, LABEL[:2], stars)
     thumb(page, MEDIA / f'thumbs/{name}_4.jpg')
-    Image.fromarray((np.dstack([drawn, alpha]) * 255).clip(0, 255).astype(np.uint8), 'RGBA').save(MEDIA / f'card-art/{name}_4.webp', quality=90, method=4)
+    Image.fromarray((np.dstack([drawn, art[..., 3]]) * 255).clip(0, 255).astype(np.uint8), 'RGBA').save(MEDIA / f'card-art/{name}_4.webp', quality=90, method=4)
     relief(name, 4, person[..., 0])
     # 卡面最后存：有卡面就说明这张做完了，中途停下再跑会接着做。
     page.save(MEDIA / 'card-faces' / Path(record(name, 4, serial, source)['face']).name, quality=93, subsampling=0)

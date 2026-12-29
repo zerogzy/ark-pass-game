@@ -11,10 +11,11 @@
 | [`public/_v024/minigames/pass/app.js`](#f-c21d574608) | 2,326 | 281 | 「缘缘庄通行证」抽卡小游戏的前端主脚本（ES module），由 `public/_v024/minigames/pass/index.html` 末尾的 `<script ty… |
 | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) | 25 | 4 | 头像组件：有上传就用图片，否则显示一个字。导出 `avatarElement` 和 `avatarHtml`，被 `app.js`、`profile-edit.js`、`farm… |
 | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) | 677 | 77 | 盒子、挂带、布标和卡背的印刷面，全部用 canvas 现画。导出盒子尺寸 `PACK`/`CASE`/`TEAR`、盒色 `coatOf`、各盒面与盒墙图、`strapArt`/… |
-| [`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15) | 125 | 16 | 卡面图：读图、铺成 700×1400 的画布、印钢印号、给文字栏垫倒影和底光（`passFront`），以及光栅卡另一面的 `passPair`。记下文字栏的位置 `BAR_DA… |
-| [`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1) | 120 | 9 | 把卡面拆成可以错开的几层：`passLayers` 给要分层的卡（立绘、补好洞的底、边框、文字、深度图），`passWhole` 给不分层的卡把字换成重新排的并把画面铺到卡底。由… |
-| [`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72) | 275 | 52 | 通行证检视器：仓库、图鉴、抽卡结果和公开展示页共用。先弹出一张垫图，检视舞台 `pass-inspect.js` 和立体模型 `pass-model.js`（空闲时预取）在后台备… |
-| [`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a) | 154 | 11 | 卡面文字栏上的字：`splitBar` 从成品卡面上拆出原字，`typeset` 用字体重新排一遍、放大，`rubbed` 抹掉原字，`stampWords` 给没有 3D 的平… |
+| [`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4) | 61 | 10 | 卡面右上角的品质标：`badgeArt` 按官方星级画几颗切成棱面的星星和圆角框，单独一层，由 `pass-letters.js` 的着色器做成立体的；另外记下印在成品卡面上的旧… |
+| [`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15) | 47 | 13 | 卡面图：把图铺成 700×1400 的画布（`spread`、`readFace`、`readBitmap`），读卡的正面（`passFront`），并记下成品卡面上文字栏的位置… |
+| [`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1) | 206 | 23 | 把成品卡面拆开：去掉文字栏、抹掉印的字和星星，画面铺到卡底。`passLayers` 给所有的卡用，要前后错开的再分成立绘、底、边框和深度图几层；`wholeFace` 合成不错… |
+| [`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72) | 275 | 52 | 通行证检视器：仓库、图鉴、抽卡结果和公开展示页共用。先弹出一张垫图，检视舞台 `pass-inspect.js`、立体模型 `pass-model.js` 和备贴图的 `pass… |
+| [`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a) | 160 | 14 | 卡面最下面的字：`splitBar` 从成品卡面上拆出原字，`typeset` 用字体重新排一遍、放大，`rubbed` 抹掉原字，`stampWords`、`stampBadg… |
 | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) | 28 | 1 | 复制文字的公用函数 `copyText`，http 网页和安卓外壳里没有剪贴板接口时用老办法。`app.js`、`farm.js`、`share-card.js`、`showca… |
 | [`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558) | 56 | 5 | 抽卡页待机盒子的脚本（ES module），导出 `createDrawStage`，由 `app.js` 在 `boot()` 中用 `#drawBox` 创建。先垫一张 `b… |
 | [`public/_v024/minigames/pass/farm/js/app.js`](#f-265954f7fd) | 805 | 99 | 农庄页的主程序：登录与接口、换页、弹窗、按钮操作、好友串门、定时同步、进度条、全屏和返回键。 |
@@ -42,18 +43,19 @@
 | [`public/_v024/minigames/pass/market-chart.js`](#f-c4e3dc4c2d) | 700 | 84 | 看盘图表模块（ES module），由 `market.js` 导入 `createChart` 和几个格式化函数。用一张 canvas 画分时或 K 线主图、均线或布林带、成交… |
 | [`public/_v024/minigames/pass/market.js`](#f-010ff28e7d) | 914 | 162 | 模拟股市页面脚本（ES module），由 `app.js` 导入 `createMarketView` 并注入 `api`、提示和弹窗等能力。负责每 2 秒轮询行情、行情列表（… |
 | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) | 82 | 16 | 页面切换过渡 `glide`、导航滑块 `createTabGlide`，以及系统栏颜色 `setSystemBars`、`coverSystemBars`。 |
+| [`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41) | 66 | 11 | 备好一张通行证两面的贴图：`passArt` 决定画面要不要前后错开、字怎么排，卡面交给 `card-face.js`、`card-layers.js`，星星交给 `card-b… |
 | [`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4) | 144 | 1 | 印刷面着色器里各种款式的光效（GLSL 文本），导出 `EFFECTS`，只由 `pass-shader.js` 拼接使用。 |
 | [`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954) | 147 | 10 | 通行证背后的光晕和飘动的光点，以及亮相时的一闪；默认款式和前两档只有柔光，第三档的特殊款式有四种、第四档有三种，红色大隐藏是深红色的，背后有往下淌的光和慢慢落下的火星，棱彩版是掺… |
 | [`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c) | 217 | 29 | 检视用的 3D 舞台：`Inspect` 在 `Stage` 上实现准备好才露面、拖动旋转、翻面、缩放平移、对光、卡顿时自动降清晰度和分享用的拍照，背景光来自 `pass-glo… |
-| [`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc) | 57 | 2 | 印刷面着色器里文字栏上立体字的画法（GLSL 文本），导出 `WORDS_AT` 和 `WORDS`，只由 `pass-shader.js` 拼接使用。 |
-| [`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8) | 381 | 49 | 通行证立体模型与公共 3D 工具：外形、把正反印刷贴上去（着色器在 `pass-shader.js`）、挂带、资源释放和画布舞台基类 `Stage`（含露面前后台编译和上传贴图的… |
-| [`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7) | 262 | 4 | 通行证印刷面的着色器主体：导出顶点着色器 `PRINT_VERTEX` 和片元着色器 `PRINT_FRAGMENT`，后者拼入 `pass-effects.js` 的光效和 `… |
+| [`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc) | 72 | 4 | 印刷面着色器里立体的字和星星的画法（GLSL 文本），导出 `CARVE`（函数）和 `WORDS`（`main` 里的一段），只由 `pass-shader.js` 拼接使用。 |
+| [`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8) | 337 | 44 | 通行证立体模型与公共 3D 工具：外形、把正反印刷贴上去（着色器在 `pass-shader.js`）、挂带、资源释放和画布舞台基类 `Stage`（含露面前后台编译和上传贴图的… |
+| [`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7) | 260 | 4 | 通行证印刷面的着色器主体：导出顶点着色器 `PRINT_VERTEX` 和片元着色器 `PRINT_FRAGMENT`，后者拼入 `pass-effects.js` 的光效和 `… |
 | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) | 167 | 35 | 通行证星级、分档与磨损的纯数据和绘制，不依赖 three.js：官方星级的文字和颜色（`starsOf`、`colorOf`）、阶段（`stageOf`）、抽取分档的名称和序号、… |
 | [`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91) | 162 | 23 | 「编辑资料」弹窗：在本机把图片裁成 256 像素的正方形再上传，并修改昵称。导出 `openProfileEditor`，由 `app.js` 在「我的」页调用；头像显示用 `a… |
 | [`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7) | 442 | 78 | 开盒演出：撕一次封条后自动播放，单抽亮出一张，连抽一张张翻开，翻完或点跳过后在卡墙摊开全部结果；3D 部分按需加载 `unbox.js`，不可用时用平面版。只做展示。导出 `pl… |
 | [`public/_v024/minigames/pass/share-card.js`](#f-584053fb2b) | 109 | 16 | 分享通行证：把当前这张画成图片，再走系统分享、保存或复制文字。只由 `card-viewer.js` 使用。 |
 | [`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84) | 84 | 17 | 展示页入口脚本：按地址参数 `u` 请求 `./api/public_showcase/<u>`，渲染展示卡片，支持复制链接，并调用 `card-viewer.js` 的 `op… |
-| [`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd) | 774 | 82 | 3D 盒子：单盒撕易撕条、自动开盖出卡，整盒撕开后逐张发卡翻面，以及抽卡页的待机盒子（`Showcase`）；舞台基类和通行证模型来自 `pass-model.js`，背景光来自… |
+| [`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd) | 773 | 83 | 3D 盒子：单盒撕易撕条、自动开盖出卡，整盒撕开后逐张发卡翻面，以及抽卡页的待机盒子（`Showcase`）；舞台基类和通行证模型来自 `pass-model.js`，贴图由 `… |
 | [`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c) | 155 | 22 | 在线更新脚本（ES module），由 `app.js` 导入 `createUpdater`。负责安卓安装包的下载入口与新版提示、旧页面的刷新提示，以及和安卓外壳（`windo… |
 
 ## 逐文件索引
@@ -62,7 +64,7 @@
 
 > 「缘缘庄通行证」抽卡小游戏的前端主脚本（ES module），由 `public/_v024/minigames/pass/index.html` 末尾的 `<script type="module" src="./app.js?v=…">` 加载，import `./card-viewer.js` 的 `openCardViewer`、`closeCardViewer` 与 `isCardViewerOpen`、`./home.js` 的 `createHomeView`、`./market.js` 的 `createMarketView`、`./box-art.js` 的 `coatOf`、`./draw-stage.js` 的 `createDrawStage`、`./reveal.js` 的 `playReveal` 与 `preloadReveal`、`./update.js` 的 `createUpdater`、`./copy.js` 的 `copyText`、`./motion.js` 的 `glide`、`createTabGlide` 与 `setSystemBars`、`./avatar.js` 的 `avatarElement`、`./profile-edit.js` 的 `openProfileEditor`，以及 `./pass-traits.js` 的星级、款式和磨损等级，自身没有导出。模块加载时把 DOM 节点缓存进 `refs`、建立全局状态 `S`，文件末尾调用 `boot()`：读取主题、生成设备 ID、绑定事件，再探测 `./api/session` 决定进入登录页还是游戏。它负责登录/注册/游客入口、首页（轮播、公告、活动，卡片部分交给 `home.js`）、「我的」页、签到与低保弹窗、抽卡（单抽/十连/百连）、仓库、图鉴与展示位、自动售卖和概率表弹窗、主题与全屏，以及安卓 APP 的返回键（`window.arkBack`）；所有后端交互经 `api()` 以 POST 发往 `./api/<action>`，卡池资料经 `loadCatalog()` 取自 `./api/catalog`。
 
-- 类型 js · 2,326 行 · 94,708 字节 · blob `e3c8fbad30` · 解析：acorn (module) · 带 BOM · 索引单元 281
+- 类型 js · 2,326 行 · 94,698 字节 · blob `799d6f540e` · 解析：acorn (module) · 带 BOM · 索引单元 281
 - 被引用：[`public/_v024/minigames/pass/home.js`](#f-bb7b01695a)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)、[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/copy.js`](#f-38d015bce4)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/home.js`](#f-bb7b01695a)、[`public/_v024/minigames/pass/market.js`](#f-010ff28e7d)、[`public/_v024/minigames/pass/motion.js`](#f-eb085def8e)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)、[`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c)
 
@@ -70,18 +72,18 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-fba7ecbbbd"></a>L1 | `./card-viewer.js?v=20261229-77` | `closeCardViewer, isCardViewerOpen, openCardViewer, passSeed` | [`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72) |
-| <a id="u-38aeb23dd5"></a>L2 | `./market.js?v=20261229-77` | `createMarketView` | [`public/_v024/minigames/pass/market.js`](#f-010ff28e7d) |
-| <a id="u-e0911079b9"></a>L3 | `./home.js?v=20261229-77` | `createHomeView` | [`public/_v024/minigames/pass/home.js`](#f-bb7b01695a) |
-| <a id="u-a989f45b2b"></a>L4 | `./box-art.js?v=20261229-77` | `coatOf` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-5a2bb2f73a"></a>L5 | `./draw-stage.js?v=20261229-77` | `createDrawStage` | [`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558) |
-| <a id="u-7e0ef7699a"></a>L6 | `./reveal.js?v=20261229-77` | `playReveal, preloadReveal` | [`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7) |
-| <a id="u-c3a5ba8bb7"></a>L7 | `./update.js?v=20261229-77` | `createUpdater` | [`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c) |
-| <a id="u-4ec7bfc184"></a>L8 | `./avatar.js?v=20261229-77` | `avatarElement` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
-| <a id="u-2117b76408"></a>L9 | `./profile-edit.js?v=20261229-77` | `openProfileEditor` | [`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91) |
-| <a id="u-63d6b682d1"></a>L10 | `./copy.js?v=20261229-77` | `copyText` | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) |
-| <a id="u-02bb2a1077"></a>L11 | `./motion.js?v=20261229-77` | `createTabGlide, glide, setSystemBars` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
-| <a id="u-4f156c44b3"></a>L12 | `./pass-traits.js?v=20261229-77` | `FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+| <a id="u-2f44f1400b"></a>L1 | `./card-viewer.js?v=20261229-78` | `closeCardViewer, isCardViewerOpen, openCardViewer, passSeed` | [`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72) |
+| <a id="u-f0c4ef033f"></a>L2 | `./market.js?v=20261229-78` | `createMarketView` | [`public/_v024/minigames/pass/market.js`](#f-010ff28e7d) |
+| <a id="u-a4329151ae"></a>L3 | `./home.js?v=20261229-78` | `createHomeView` | [`public/_v024/minigames/pass/home.js`](#f-bb7b01695a) |
+| <a id="u-e4334536f4"></a>L4 | `./box-art.js?v=20261229-78` | `coatOf` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-b422b2201c"></a>L5 | `./draw-stage.js?v=20261229-78` | `createDrawStage` | [`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558) |
+| <a id="u-18cb45e3d7"></a>L6 | `./reveal.js?v=20261229-78` | `playReveal, preloadReveal` | [`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7) |
+| <a id="u-de8fca27df"></a>L7 | `./update.js?v=20261229-78` | `createUpdater` | [`public/_v024/minigames/pass/update.js`](#f-3998f3fd8c) |
+| <a id="u-90ca78f312"></a>L8 | `./avatar.js?v=20261229-78` | `avatarElement` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
+| <a id="u-28239ba584"></a>L9 | `./profile-edit.js?v=20261229-78` | `openProfileEditor` | [`public/_v024/minigames/pass/profile-edit.js`](#f-8dabb4dc91) |
+| <a id="u-0a3ac065d3"></a>L10 | `./copy.js?v=20261229-78` | `copyText` | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) |
+| <a id="u-746cff04ec"></a>L11 | `./motion.js?v=20261229-78` | `createTabGlide, glide, setSystemBars` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
+| <a id="u-e3bc18b43f"></a>L12 | `./pass-traits.js?v=20261229-78` | `FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -376,7 +378,7 @@
 > 盒子、挂带、布标和卡背的印刷面，全部用 canvas 现画。导出盒子尺寸 `PACK`/`CASE`/`TEAR`、盒色 `coatOf`、各盒面与盒墙图、`strapArt`/`labelArt`/`passRear`、`artFonts` 和 `raysUrl`，以及给 `card-face.js`、`card-words.js`、`card-layers.js` 用的画布 `surface`、写字 `type` 和两种字体名；另被 `unbox.js`、`pass-model.js`、`reveal.js`、`draw-stage.js`、`app.js` 导入。
 
 - 类型 js · 677 行 · 28,260 字节 · blob `5eced133e9` · 解析：acorn (module) · 索引单元 77
-- 被引用：[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
+- 被引用：[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4)、[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)
 
 **导出**：[`PRINT`](#u-b3974c697f)、[`NARROW`](#u-7c6b29aba9)、[`PACK`](#u-7fd3617c5f)、[`CASE`](#u-fb5b0d9b8b)、[`TEAR`](#u-cd9dc7e44c)、[`coatOf`](#u-d8d126a0b1)、[`artFonts`](#u-d33f14a4ca)、[`surface`](#u-63fec7964b)、[`type`](#u-d2ba553007)、[`packFront`](#u-b59c662c74)、[`packRear`](#u-09ba85b917)、[`packSide`](#u-7258fc6c51)、[`toothAt`](#u-af2035f520)、[`packTop`](#u-a31b66b479)、[`innerFlap`](#u-1f6d140d65)、[`caseTop`](#u-4679867d5c)、[`caseFront`](#u-93c1a12423)、[`caseSide`](#u-da8e6d00fb)、[`caseInside`](#u-1c16e894da)、[`foilFlat`](#u-a8c72b837d)、[`wallPackUrls`](#u-be31cbeb71)、[`packUrl`](#u-f907049fda)、[`strapArt`](#u-c081ef2494)、[`labelArt`](#u-9da28f4ee8)、[`passRear`](#u-e694bf2d35)、[`raysUrl`](#u-301de483de)
@@ -402,12 +404,12 @@
 | <a id="u-d8d126a0b1"></a>L47–62 | 函数 | `coatOf(pool, slot = 1)` | 决定一盒的镭射纸色和横条色，返回 `{ base, stripe }`。混盒池（`pool.number` 为 0）按 `slot`（从 1 起）在 `MIX` 八色里轮换；`KNOWN` 有的期数直接用实物色；其余按 `pool.tint` 的色相推算，黄色和灰白期色另有固定盒色。本文件各盒面函数和 `unbox.js` 用它上色，`app.js`、`draw-stage.js` 取 `base` 写进 CSS 变量 `--coat`。 | → [`pick`](#u-351739b519) [`hueOf`](#u-027392d403) [`fromHsl`](#u-b910ca4d98)<br>← [`renderPoolBar`](#u-f40c26617e) [`packFront`](#u-b59c662c74) [`packRear`](#u-09ba85b917) [`packSide`](#u-7258fc6c51) [`packTop`](#u-a31b66b479) [`caseTop`](#u-4679867d5c) …+7 |
 | <a id="u-351739b519"></a>L48–55 | 函数 | ↳ `pick(base, seed)` | `coatOf` 的内部函数：给定盒色 `base`，从 `STRIPES` 里筛出色相拉得开的颜色，按 `seed` 取模选一种，返回 `{ base, stripe }`。 | → [`hueOf`](#u-027392d403)<br>← [`coatOf`](#u-d8d126a0b1) |
 | <a id="u-818c8ad5f3"></a>L50–53 | 回调 | 　↳ `STRIPES.filter(fn) callback(color)` | `pick` 的筛选条件：横条色与盒色在色环上相差超过 60 度才保留；盒色是灰色（色相 -1）时全部保留。 |  |
-| <a id="u-d33f14a4ca"></a>L65–72 | 函数 | `artFonts()` | 等 `Pass Print`、`Pass Narrow`、`Pass Print SC` 三种印刷字体加载好，最多等 1.5 秒；超时或加载失败也照常完成，画布改用后备字体。`reveal.js` 搭 3D 盒子时和 `draw-stage.js` 画待机盒面前会等它。 | ← [`passFront`](#u-0f0a6e8c32) [`show`](#u-68c3fdfb96) [`build`](#u-7cedb25832) |
+| <a id="u-d33f14a4ca"></a>L65–72 | 函数 | `artFonts()` | 等 `Pass Print`、`Pass Narrow`、`Pass Print SC` 三种印刷字体加载好，最多等 1.5 秒；超时或加载失败也照常完成，画布改用后备字体。`reveal.js` 搭 3D 盒子时和 `draw-stage.js` 画待机盒面前会等它。 | ← [`passFront`](#u-90d6f80f5f) [`show`](#u-68c3fdfb96) [`build`](#u-7cedb25832) |
 | <a id="u-bf4e346fac"></a>L70 | 回调 | ↳ `` Promise.all([ document.fonts?.load(`900 100px "Pass Print"`…() `` | （内联小回调） |  |
 | <a id="u-56d7f5423c"></a>L71 | 回调 | ↳ `Promise(fn) callback(resolve)` | （内联小回调） |  |
 | <a id="u-d7171e0006"></a>L74 | 注释 | `---------- 画笔 ----------` |  |  |
-| <a id="u-63fec7964b"></a>L76–88 | 函数 | `surface(width, height, color)` | 新建指定尺寸的画布并返回 2D 上下文；给了 `color` 就先铺满底色，否则保持透明（透明处代表没有油墨的镭射纸）。填充和描边默认设为 `INK`。本文件所有贴图都从它开始。 | ← [`packFront`](#u-b59c662c74) [`packRear`](#u-09ba85b917) [`packSide`](#u-7258fc6c51) [`packTop`](#u-a31b66b479) [`innerFlap`](#u-1f6d140d65) [`caseTop`](#u-4679867d5c) …+19 |
-| <a id="u-d2ba553007"></a>L91–107 | 函数 | `type(ctx, value, x, y, size, { font = PRINT, weight = 800, color = INK, align = 'left', width, slant = 0…)` | 写一行字的通用画笔，`x` 按 `align` 对齐，`y` 是基线，`size` 是字号。可选参数有字体、字重、颜色、字距 `spacing`、倾斜 `slant`、描边加粗线宽 `heavy`；给了 `width` 就把文字横向缩放到这个宽度。画完恢复上下文状态。 | ← [`choearth`](#u-e8cbd1115a) [`tower`](#u-8766038843) [`lockup`](#u-8c90f1ac3a) [`plate`](#u-c4e306ff30) [`barcode`](#u-7bd0b7b9e9) [`packFront`](#u-b59c662c74) …+9 |
+| <a id="u-63fec7964b"></a>L76–88 | 函数 | `surface(width, height, color)` | 新建指定尺寸的画布并返回 2D 上下文；给了 `color` 就先铺满底色，否则保持透明（透明处代表没有油墨的镭射纸）。填充和描边默认设为 `INK`。本文件所有贴图都从它开始。 | ← [`packFront`](#u-b59c662c74) [`packRear`](#u-09ba85b917) [`packSide`](#u-7258fc6c51) [`packTop`](#u-a31b66b479) [`innerFlap`](#u-1f6d140d65) [`caseTop`](#u-4679867d5c) …+23 |
+| <a id="u-d2ba553007"></a>L91–107 | 函数 | `type(ctx, value, x, y, size, { font = PRINT, weight = 800, color = INK, align = 'left', width, slant = 0…)` | 写一行字的通用画笔，`x` 按 `align` 对齐，`y` 是基线，`size` 是字号。可选参数有字体、字重、颜色、字距 `spacing`、倾斜 `slant`、描边加粗线宽 `heavy`；给了 `width` 就把文字横向缩放到这个宽度。画完恢复上下文状态。 | ← [`choearth`](#u-e8cbd1115a) [`tower`](#u-8766038843) [`lockup`](#u-8c90f1ac3a) [`plate`](#u-c4e306ff30) [`barcode`](#u-7bd0b7b9e9) [`packFront`](#u-b59c662c74) …+8 |
 | <a id="u-b7f7850c9f"></a>L110–120 | 函数 | `headline(ctx, value, x, y, width, height)` | 画大号期号：量出文字的实际左右边界和数字 0 的高度，再缩放到正好填满 `x, y, width, height` 给定的框。用于单盒正面、背面、盒顶和整盒正面。 | ← [`packFront`](#u-b59c662c74) [`packRear`](#u-09ba85b917) [`packTop`](#u-a31b66b479) [`caseFront`](#u-93c1a12423) |
 | <a id="u-0b5876a7d0"></a>L122–126 | 函数 | `polygon(ctx, points)` | 往当前路径里加一个闭合多边形，`points` 是 `[x1, y1, x2, y2, …]` 平铺坐标；不负责 `beginPath` 和填充，由调用方处理。 | ← [`ticks`](#u-d0a060de7f) [`hatch`](#u-34a2166f66) [`wordmark`](#u-0222e02264) [`tower`](#u-8766038843) |
 | <a id="u-d0a060de7f"></a>L129–143 | 函数 | `ticks(ctx, x, y, size)` | 在边长 `size` 的方框里画四道沿对角方向、朝向中心的短斜杠，两头削尖。用于单盒正面、侧面和整盒盒盖。 | → [`polygon`](#u-0b5876a7d0)<br>← [`packFront`](#u-b59c662c74) [`packSide`](#u-7258fc6c51) [`caseTop`](#u-4679867d5c) |
@@ -426,24 +428,24 @@
 | <a id="u-7bd0b7b9e9"></a>L310–319 | 函数 | `barcode(ctx, pool, x, y, width, height)` | 画装饰用条码：以期号为随机种子生成粗细、间隔不一的竖条，同一期每次结果相同，下方写 `YYZ-PASS-期号`。不是真实商品码，只用在 `packRear`。 | → [`next`](#u-abcfaaeb17) [`type`](#u-d2ba553007) [`codeOf`](#u-7fd7411068)<br>← [`packRear`](#u-09ba85b917) |
 | <a id="u-abcfaaeb17"></a>L312 | 函数 | ↳ `next()` | `barcode` 的伪随机数：线性同余，每次更新 `seed` 并返回 0–1 的小数，保证同一期的条纹固定。 | ← [`barcode`](#u-7bd0b7b9e9) |
 | <a id="u-0a9394078b"></a>L321 | 注释 | `---------- 单盒 ----------` |  |  |
-| <a id="u-b59c662c74"></a>L324–340 | 函数 | `packFront(pool, slot)` | 画单盒正面并返回画布：短斜杠、大号期号、标准字、朝陇山标志、两行小字、横条、标签和版权字样。没有底色，透明处由 `unbox.js` 的着色器或 `foilFlat` 补镭射纸。`slot` 是盒号，只影响混盒池的横条色。 | → [`coatOf`](#u-d8d126a0b1) [`surface`](#u-63fec7964b) [`ticks`](#u-d0a060de7f) [`headline`](#u-b7f7850c9f) [`titleOf`](#u-f5aff4d4a2) [`wordmark`](#u-0222e02264) …+4<br>← [`wallPackUrls`](#u-be31cbeb71) [`packUrl`](#u-f907049fda) [`makeBox`](#u-302b05089c) |
-| <a id="u-09ba85b917"></a>L343–378 | 函数 | `packRear(pool, slot)` | 画单盒背面并返回画布：左上圆形镭射贴、期号、款数说明、横条、斜纹、系列名、四行道具说明、条码和塔徽。文案是本游戏自己的信息，注明同人作品、非实体商品；单期与混盒池文字不同。由 `unbox.js` 的 `makeBox` 贴图。 | → [`coatOf`](#u-d8d126a0b1) [`surface`](#u-63fec7964b) [`headline`](#u-b7f7850c9f) [`titleOf`](#u-f5aff4d4a2) [`type`](#u-d2ba553007) [`hatch`](#u-34a2166f66) …+2<br>← [`makeBox`](#u-302b05089c) |
+| <a id="u-b59c662c74"></a>L324–340 | 函数 | `packFront(pool, slot)` | 画单盒正面并返回画布：短斜杠、大号期号、标准字、朝陇山标志、两行小字、横条、标签和版权字样。没有底色，透明处由 `unbox.js` 的着色器或 `foilFlat` 补镭射纸。`slot` 是盒号，只影响混盒池的横条色。 | → [`coatOf`](#u-d8d126a0b1) [`surface`](#u-63fec7964b) [`ticks`](#u-d0a060de7f) [`headline`](#u-b7f7850c9f) [`titleOf`](#u-f5aff4d4a2) [`wordmark`](#u-0222e02264) …+4<br>← [`wallPackUrls`](#u-be31cbeb71) [`packUrl`](#u-f907049fda) [`makeBox`](#u-a67b7a8adc) |
+| <a id="u-09ba85b917"></a>L343–378 | 函数 | `packRear(pool, slot)` | 画单盒背面并返回画布：左上圆形镭射贴、期号、款数说明、横条、斜纹、系列名、四行道具说明、条码和塔徽。文案是本游戏自己的信息，注明同人作品、非实体商品；单期与混盒池文字不同。由 `unbox.js` 的 `makeBox` 贴图。 | → [`coatOf`](#u-d8d126a0b1) [`surface`](#u-63fec7964b) [`headline`](#u-b7f7850c9f) [`titleOf`](#u-f5aff4d4a2) [`type`](#u-d2ba553007) [`hatch`](#u-34a2166f66) …+2<br>← [`makeBox`](#u-a67b7a8adc) |
 | <a id="u-9f49e669d5"></a>L348 | 回调 | ↳ `['#e9edf1', '#c3ccd8', '#f4f1e2', '#b9c9d6', '#e5dbe8'].for…(color, index)` | （内联小回调） |  |
 | <a id="u-09944fb544"></a>L366–370 | 回调 | ↳ `[['类别', '网页抽卡游戏道具，非实体商品'], ['价格', '每盒缘元 10 起，缘元仅限游戏内使用'], […([label, value], index)` | `packRear` 里逐行写出类别、价格、原型、说明四行信息，左列粗体标签、右列正文，行距 41 像素。 |  |
-| <a id="u-7258fc6c51"></a>L381–394 | 函数 | `packSide(pool, slot)` | 画单盒侧面并返回画布：上下两组短斜杠、`RHODES ISLAND`、本期干员名单，以及与正面等高的横条。混盒池没有干员名单，改写 `ALL SERIES` 和期数范围；超过 7 个字符的名字压到固定宽度。左右两侧共用。 | → [`coatOf`](#u-d8d126a0b1) [`surface`](#u-63fec7964b) [`ticks`](#u-d0a060de7f) [`type`](#u-d2ba553007) [`two`](#u-d619cc51ac)<br>← [`makeBox`](#u-302b05089c) |
+| <a id="u-7258fc6c51"></a>L381–394 | 函数 | `packSide(pool, slot)` | 画单盒侧面并返回画布：上下两组短斜杠、`RHODES ISLAND`、本期干员名单，以及与正面等高的横条。混盒池没有干员名单，改写 `ALL SERIES` 和期数范围；超过 7 个字符的名字压到固定宽度。左右两侧共用。 | → [`coatOf`](#u-d8d126a0b1) [`surface`](#u-63fec7964b) [`ticks`](#u-d0a060de7f) [`type`](#u-d2ba553007) [`two`](#u-d619cc51ac)<br>← [`makeBox`](#u-a67b7a8adc) |
 | <a id="u-24cb278778"></a>L387 | 回调 | ↳ `pool.operators.map(fn) callback(operator)` | （内联小回调） |  |
 | <a id="u-bf8f6ab398"></a>L388 | 回调 | ↳ `names.forEach(fn) callback(name, index)` | （内联小回调） |  |
-| <a id="u-af2035f520"></a>L397–400 | 函数 | `toothAt(x, teeth)` | 计算易撕条一侧的齿形：`x` 是 0–1 的横向位置，`teeth` 是齿数，返回 0–1 的伸入量。每个齿前 72% 平直，之后斜着升到 1。`unbox.js` 用它切出盒顶和易撕条网格的边缘。 | ← [`backLine`](#u-78a326cc39) [`frontLine`](#u-b95f83cfe9) |
+| <a id="u-af2035f520"></a>L397–400 | 函数 | `toothAt(x, teeth)` | 计算易撕条一侧的齿形：`x` 是 0–1 的横向位置，`teeth` 是齿数，返回 0–1 的伸入量。每个齿前 72% 平直，之后斜着升到 1。`unbox.js` 用它切出盒顶和易撕条网格的边缘。 | ← [`backLine`](#u-b31eae825d) [`frontLine`](#u-e95af107c9) |
 | <a id="u-a2cf3c6df6"></a>L403–418 | 函数 | `scoreLine(ctx, width, y, reach, teeth)` | 画一条齿刀线：先画半透明暗缝，再叠一道偏白亮边，每个齿是一段平线加一段斜线，齿间留出断口。`y` 是平直段位置，`reach` 是斜进的距离，正负决定方向；画完把描边色还原为 `INK`。`packTop` 和 `caseTop` 用。 | ← [`packTop`](#u-a31b66b479) [`caseTop`](#u-4679867d5c) |
-| <a id="u-a31b66b479"></a>L421–440 | 函数 | `packTop(pool, slot)` | 画单盒盒顶并返回画布，上边是后侧、下边是前侧：后片印倒置的两行小字，前片印款数、期号和细横条，中间按 `TEAR.pack` 画两道 11 齿的刀线。`unbox.js` 把它贴到盒顶三片上，`caseInside` 用它铺小盒。 | → [`coatOf`](#u-d8d126a0b1) [`surface`](#u-63fec7964b) [`lockup`](#u-8c90f1ac3a) [`type`](#u-d2ba553007) [`headline`](#u-b7f7850c9f) [`titleOf`](#u-f5aff4d4a2) …+1<br>← [`caseInside`](#u-1c16e894da) [`makeBox`](#u-302b05089c) |
+| <a id="u-a31b66b479"></a>L421–440 | 函数 | `packTop(pool, slot)` | 画单盒盒顶并返回画布，上边是后侧、下边是前侧：后片印倒置的两行小字，前片印款数、期号和细横条，中间按 `TEAR.pack` 画两道 11 齿的刀线。`unbox.js` 把它贴到盒顶三片上，`caseInside` 用它铺小盒。 | → [`coatOf`](#u-d8d126a0b1) [`surface`](#u-63fec7964b) [`lockup`](#u-8c90f1ac3a) [`type`](#u-d2ba553007) [`headline`](#u-b7f7850c9f) [`titleOf`](#u-f5aff4d4a2) …+1<br>← [`caseInside`](#u-1c16e894da) [`makeBox`](#u-a67b7a8adc) |
 | <a id="u-1d3351d0f9"></a>L431 | 回调 | ↳ `TEAR.pack.map(fn) callback(at)` | （内联小回调） |  |
-| <a id="u-1f6d140d65"></a>L443–455 | 函数 | `innerFlap()` | 画撕开后露出的内层糊口并返回画布：没有印刷，只有六道略斜的白色虚线刀点。由 `unbox.js` 的 `makeBox` 贴在前盖片下的内层上，单盒和整盒都用。 | → [`surface`](#u-63fec7964b)<br>← [`makeBox`](#u-302b05089c) |
+| <a id="u-1f6d140d65"></a>L443–455 | 函数 | `innerFlap()` | 画撕开后露出的内层糊口并返回画布：没有印刷，只有六道略斜的白色虚线刀点。由 `unbox.js` 的 `makeBox` 贴在前盖片下的内层上，单盒和整盒都用。 | → [`surface`](#u-63fec7964b)<br>← [`makeBox`](#u-a67b7a8adc) |
 | <a id="u-37c212ec07"></a>L457 | 注释 | `---------- 整盒 ----------` |  |  |
-| <a id="u-4679867d5c"></a>L460–479 | 函数 | `caseTop(pool, slot)` | 画整盒盒盖并返回画布：斜纹、四道短斜杠、按 `TEAR.case` 画的两道 13 齿刀线、两行小字、横条、标准字、朝陇山标志和标签。由 `unbox.js` 的 `makeBox` 使用。 | → [`coatOf`](#u-d8d126a0b1) [`surface`](#u-63fec7964b) [`hatch`](#u-34a2166f66) [`ticks`](#u-d0a060de7f) [`scoreLine`](#u-a2cf3c6df6) [`lockup`](#u-8c90f1ac3a) …+3<br>← [`makeBox`](#u-302b05089c) |
+| <a id="u-4679867d5c"></a>L460–479 | 函数 | `caseTop(pool, slot)` | 画整盒盒盖并返回画布：斜纹、四道短斜杠、按 `TEAR.case` 画的两道 13 齿刀线、两行小字、横条、标准字、朝陇山标志和标签。由 `unbox.js` 的 `makeBox` 使用。 | → [`coatOf`](#u-d8d126a0b1) [`surface`](#u-63fec7964b) [`hatch`](#u-34a2166f66) [`ticks`](#u-d0a060de7f) [`scoreLine`](#u-a2cf3c6df6) [`lockup`](#u-8c90f1ac3a) …+3<br>← [`makeBox`](#u-a67b7a8adc) |
 | <a id="u-75b1bd56fa"></a>L466 | 回调 | ↳ `TEAR.case.map(fn) callback(at)` | （内联小回调） |  |
-| <a id="u-93c1a12423"></a>L482–501 | 函数 | `caseFront(pool, slot)` | 画整盒正面并返回画布：斜纹、标准字、朝陇山标志、系列名黑牌、「亚克力挂饰」黑牌、大号期号、横条和版权字样。`unbox.js` 的 `makeBox` 把它同时用在整盒正面和背面。 | → [`coatOf`](#u-d8d126a0b1) [`surface`](#u-63fec7964b) [`hatch`](#u-34a2166f66) [`wordmark`](#u-0222e02264) [`choearth`](#u-e8cbd1115a) [`type`](#u-d2ba553007) …+2<br>← [`makeBox`](#u-302b05089c) |
-| <a id="u-da8e6d00fb"></a>L504–508 | 函数 | `caseSide(pool, slot)` | 画整盒侧面并返回画布：四周留白，中间是一整块横条色的粗斜纹。左右两侧共用。 | → [`surface`](#u-63fec7964b) [`hatch`](#u-34a2166f66) [`coatOf`](#u-d8d126a0b1)<br>← [`makeBox`](#u-302b05089c) |
-| <a id="u-1c16e894da"></a>L511–524 | 函数 | `caseInside(pool, slot)` | 画掀开盒盖后看到的盒内：深灰底上铺两列、每列七个小盒盒顶，用 `foilFlat` 垫好镭射纸底，反光位置各不相同；混盒池每个小盒按序换盒色。返回不透明画布，由 `unbox.js` 贴在整盒内部。 | → [`surface`](#u-63fec7964b) [`foilFlat`](#u-a8c72b837d) [`packTop`](#u-a31b66b479) [`coatOf`](#u-d8d126a0b1)<br>← [`makeBox`](#u-302b05089c) |
+| <a id="u-93c1a12423"></a>L482–501 | 函数 | `caseFront(pool, slot)` | 画整盒正面并返回画布：斜纹、标准字、朝陇山标志、系列名黑牌、「亚克力挂饰」黑牌、大号期号、横条和版权字样。`unbox.js` 的 `makeBox` 把它同时用在整盒正面和背面。 | → [`coatOf`](#u-d8d126a0b1) [`surface`](#u-63fec7964b) [`hatch`](#u-34a2166f66) [`wordmark`](#u-0222e02264) [`choearth`](#u-e8cbd1115a) [`type`](#u-d2ba553007) …+2<br>← [`makeBox`](#u-a67b7a8adc) |
+| <a id="u-da8e6d00fb"></a>L504–508 | 函数 | `caseSide(pool, slot)` | 画整盒侧面并返回画布：四周留白，中间是一整块横条色的粗斜纹。左右两侧共用。 | → [`surface`](#u-63fec7964b) [`hatch`](#u-34a2166f66) [`coatOf`](#u-d8d126a0b1)<br>← [`makeBox`](#u-a67b7a8adc) |
+| <a id="u-1c16e894da"></a>L511–524 | 函数 | `caseInside(pool, slot)` | 画掀开盒盖后看到的盒内：深灰底上铺两列、每列七个小盒盒顶，用 `foilFlat` 垫好镭射纸底，反光位置各不相同；混盒池每个小盒按序换盒色。返回不透明画布，由 `unbox.js` 贴在整盒内部。 | → [`surface`](#u-63fec7964b) [`foilFlat`](#u-a8c72b837d) [`packTop`](#u-a31b66b479) [`coatOf`](#u-d8d126a0b1)<br>← [`makeBox`](#u-a67b7a8adc) |
 | <a id="u-b509b4456a"></a>L526 | 注释 | `---------- 平面镭射（不经过 WebGL 的地方用） ----------` |  |  |
 | <a id="u-d1e416ace7"></a>L528 | const | `RAINBOW` | 镭射反光用的七种彩虹色，`foilFlat` 按顺序排成横向渐变。 |  |
 | <a id="u-a8c72b837d"></a>L531–564 | 函数 | `foilFlat(art, base, glow = 0.7)` | 给印刷画布垫上平面镭射纸底，返回同尺寸的不透明画布：先铺盒色 `base` 和明暗渐变，再用 `hard-light` 叠一片四周淡出的七色反光，最后画上 `art`。`glow`（0–1）是反光中心的横向位置。用于不经过 WebGL 的盒墙、平面盒面和 `caseInside`。 | → [`surface`](#u-63fec7964b)<br>← [`caseInside`](#u-1c16e894da) [`wallPackUrls`](#u-be31cbeb71) [`packUrl`](#u-f907049fda) |
@@ -453,96 +455,135 @@
 | <a id="u-a94833a3c1"></a>L576–579 | 回调 | ↳ `MIX.map(fn) callback(_, index)` | `wallPackUrls` 里生成一张盒面：盒号为序号加 1，画正面、垫镭射底，再缩小转成 `url()`；只借用 `MIX` 的序号，不用颜色值。 |  |
 | <a id="u-f907049fda"></a>L583 | 函数 | `packUrl(pool, width)` | 生成一张 1 号盒的平面盒面，缩到 `width` 宽，返回 CSS `url()`。`draw-stage.js` 把它写进 `--pack`，在抽卡页 3D 盒子就绪前垫着，3D 不可用时就一直显示它。 | → [`urlOf`](#u-6346dbb96b) [`foilFlat`](#u-a8c72b837d) [`packFront`](#u-b59c662c74) [`coatOf`](#u-d8d126a0b1)<br>← [`show`](#u-68c3fdfb96) |
 | <a id="u-a7d799feb9"></a>L585 | 注释 | `---------- 通行证 ----------` |  |  |
-| <a id="u-c081ef2494"></a>L588–607 | 函数 | `strapArt()` | 画黑色挂带并返回 400×1000 的画布：点状平纹、两侧缝线、中间偏左一块米白斜纹和竖排的 `RHODES ISLAND`。由 `unbox.js` 贴在通行证挂带的正反两面。 | → [`surface`](#u-63fec7964b) [`hatch`](#u-34a2166f66) [`type`](#u-d2ba553007)<br>← [`makeStrap`](#u-f129e1d595) |
-| <a id="u-9da28f4ee8"></a>L610–620 | 函数 | `labelArt()` | 画缝在挂带侧面的米白布标并返回 640×180 的画布：横向织纹、罗德岛塔徽、系列名、`ARKNIGHTS AUTHORIZATION` 和官网地址。由 `unbox.js` 贴到挂带上。 | → [`surface`](#u-63fec7964b) [`tower`](#u-8766038843) [`type`](#u-d2ba553007)<br>← [`makeStrap`](#u-f129e1d595) |
-| <a id="u-e694bf2d35"></a>L623–649 | 函数 | `passRear(card, color)` | 画通行证背面并返回 700×1400 的画布：左侧留浅灰边，印竖排 `RHODES ISLAND` 和条纹；右侧铺品质色 `color`，叠半透明白斜纹、塔徽、大写的英文名 `card.title`（没有时用 `card.name`；在 THE 前面折行，再按最长一行缩到放得下）和副标题 `card.sub`。由 `pass-model.js` 的 `passArt` 调用，卡面图读不到时也拿它当正面。 | → [`surface`](#u-63fec7964b) [`hatch`](#u-34a2166f66) [`type`](#u-d2ba553007) [`tower`](#u-8766038843)<br>← [`passArt`](#u-c9b4542c57) |
+| <a id="u-c081ef2494"></a>L588–607 | 函数 | `strapArt()` | 画黑色挂带并返回 400×1000 的画布：点状平纹、两侧缝线、中间偏左一块米白斜纹和竖排的 `RHODES ISLAND`。由 `unbox.js` 贴在通行证挂带的正反两面。 | → [`surface`](#u-63fec7964b) [`hatch`](#u-34a2166f66) [`type`](#u-d2ba553007)<br>← [`makeStrap`](#u-9c8a2eafe1) |
+| <a id="u-9da28f4ee8"></a>L610–620 | 函数 | `labelArt()` | 画缝在挂带侧面的米白布标并返回 640×180 的画布：横向织纹、罗德岛塔徽、系列名、`ARKNIGHTS AUTHORIZATION` 和官网地址。由 `unbox.js` 贴到挂带上。 | → [`surface`](#u-63fec7964b) [`tower`](#u-8766038843) [`type`](#u-d2ba553007)<br>← [`makeStrap`](#u-9c8a2eafe1) |
+| <a id="u-e694bf2d35"></a>L623–649 | 函数 | `passRear(card, color)` | 画通行证背面并返回 700×1400 的画布：左侧留浅灰边，印竖排 `RHODES ISLAND` 和条纹；右侧铺品质色 `color`，叠半透明白斜纹、塔徽、大写的英文名 `card.title`（没有时用 `card.name`；在 THE 前面折行，再按最长一行缩到放得下）和副标题 `card.sub`。由 `pass-model.js` 的 `passArt` 调用，卡面图读不到时也拿它当正面。 | → [`surface`](#u-63fec7964b) [`hatch`](#u-34a2166f66) [`type`](#u-d2ba553007) [`tower`](#u-8766038843)<br>← [`passArt`](#u-ebddfe8eba) |
 | <a id="u-7138f009a8"></a>L644 | 回调 | ↳ `lines.map(fn) callback(line)` | （内联小回调） |  |
 | <a id="u-e793109996"></a>L645 | 回调 | ↳ `lines.reverse().forEach(fn) callback(line, index)` | （内联小回调） |  |
 | <a id="u-a73ea2c374"></a>L652 | let | `rays` | 金色光芒图的 `url(...)` 缓存，只画一次。 |  |
 | <a id="u-301de483de"></a>L653–677 | 函数 | `raysUrl()` | 画一张 22 道放射光的静态图并返回可用于 CSS 的 `url(...)`；旋转静态图比实时渐变加遮罩省。结果有缓存。 | → [`surface`](#u-63fec7964b)<br>← [`createShell`](#u-68afc30a35) |
 
-### `public/_v024/minigames/pass/card-face.js` <a id="f-2ba62f7a15"></a>
+### `public/_v024/minigames/pass/card-badge.js` <a id="f-474d50e5f4"></a>
 
-> 卡面图：读图、铺成 700×1400 的画布、印钢印号、给文字栏垫倒影和底光（`passFront`），以及光栅卡另一面的 `passPair`。记下文字栏的位置 `BAR_DARK`、`BAR_LIGHT` 和垫倒影之前的文字栏 `BARS`，供 `card-words.js`、`card-layers.js` 拆字拆层用；由 `pass-model.js` 导入。
+> 卡面右上角的品质标：`badgeArt` 按官方星级画几颗切成棱面的星星和圆角框，单独一层，由 `pass-letters.js` 的着色器做成立体的；另外记下印在成品卡面上的旧品质标在哪里（`PRINTED`）和新的一块在哪里（`PATCH`）。
 
-- 类型 js · 125 行 · 6,141 字节 · blob `4d0781a7cf` · 解析：acorn (module) · 索引单元 16
-- 被引用：[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)
-- 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)
+- 类型 js · 61 行 · 2,788 字节 · blob `f86b7eefa5` · 解析：acorn (module) · 索引单元 10
+- 被引用：[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)
+- 引用：[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-6a66694cc1"></a>L2 | `./box-art.js?v=20261229-77` | `NARROW, artFonts, surface, type` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-787ad83686"></a>L2 | `./box-art.js?v=20261229-78` | `surface` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
 
-**导出**：[`BAR_DARK`](#u-8af4c53027)、[`BAR_LIGHT`](#u-0021104656)、[`BARS`](#u-3842dfe3c3)、[`spread`](#u-464b2e1a0d)、[`readBitmap`](#u-0f9be0b550)、[`passPair`](#u-5f5998a411)、[`passFront`](#u-0f0a6e8c32)
+**导出**：[`PRINTED`](#u-fb1771c1d2)、[`PATCH`](#u-1b8041c597)、[`badgeArt`](#u-d071d8ac83)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-8af4c53027"></a>L5 | const | `BAR_DARK` | 深色文字栏的卡面上，画面渐渐换成文字栏的那一段从哪一行到哪一行（卡面高 1400）：1064 到 1120，即 76%–80%。`adornBar` 和 `passLayers` 用；`pass-shader.js` 着色器里的 `sink` 是同一组数换算成的。 |  |
-| <a id="u-0021104656"></a>L6 | const | `BAR_LIGHT` | 棱彩版（白色文字栏）的同一段：988 到 1096，比深色的长。用处同 `BAR_DARK`。 |  |
-| <a id="u-3842dfe3c3"></a>L8 | const | `BARS` | 卡面画布到垫倒影之前的文字栏（一块画布，从文字栏上沿那一行起）的弱引用表。`adornBar` 写入，`passLayers` 从它上面拆出文字栏上的字。 |  |
-| <a id="u-464b2e1a0d"></a>L11–20 | 函数 | `spread(image)` | 把图片、位图或画布按铺满方式画到 700×1400 画布，返回绘图上下文。 | → [`surface`](#u-63fec7964b)<br>← [`passPair`](#u-5f5998a411) [`passFront`](#u-0f0a6e8c32) [`passLayers`](#u-e2bb1e311d) [`passWhole`](#u-9582e550b9) |
-| <a id="u-178a0e3ccf"></a>L23–27 | 函数 | `stampSerial(ctx, serial, dark)` | 给卡面图换钢印号：把号码上方 76×28 的空白底色复制下来盖住样卡编号，再用窄体字写上补零到 4 位的 `serial`；字是米白色，`dark` 为真（棱彩版的白底）时改用深色。由 `passFront` 调用，字体要先就绪。 | → [`type`](#u-d2ba553007)<br>← [`passFront`](#u-0f0a6e8c32) |
-| <a id="u-a3896c25a4"></a>L29–34 | 函数 | `async readImage(url)` | 读取并解码一张图片；地址为空或读不到时返回 `null`，不抛错。 | ← [`passPair`](#u-5f5998a411) [`passFront`](#u-0f0a6e8c32) |
-| <a id="u-7a8706ce34"></a>L33 | 回调 | ↳ `image.decode().then(fn) callback #0()` | （内联小回调） |  |
-| <a id="u-e639e267a0"></a>L33 | 回调 | ↳ `image.decode().then(fn) callback #1()` | （内联小回调） |  |
-| <a id="u-0f9be0b550"></a>L37 | 函数 | `readBitmap(url)` | 用 `fetch` 加 `createImageBitmap` 在后台线程解码图片，避免大图卡住动画；读不到时返回 `null`。 | ← [`passLayers`](#u-e2bb1e311d) [`passWhole`](#u-9582e550b9) |
-| <a id="u-9f7c74c376"></a>L37 | 回调 | ↳ `fetch(url).then(fn) callback(reply)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-32c8be20d8"></a>L37 | 回调 | ↳ `fetch(url).then((reply) => (reply.ok ? reply.blob() : Promi…(blob)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-75511863db"></a>L37 | 回调 | ↳ `fetch(url).then((reply) => (reply.ok ? reply.blob() : Promi…()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-5f5998a411"></a>L40–43 | 函数 | `async passPair({ pair })` | 读取光栅卡倾斜时露出的另一张卡面（`card.pair`），返回画布；没有或读不到返回 `null`。 | → [`readImage`](#u-a3896c25a4) [`spread`](#u-464b2e1a0d)<br>← [`passArt`](#u-c9b4542c57) |
-| <a id="u-b67119ea0d"></a>L51–111 | 函数 | `adornBar(ctx, dark, tint)` | 给卡面的文字栏垫装饰：把文字栏上面那一截画面一半一半地缩小再放大，糊成一片颜色、提鲜一点并往星级颜色 `tint` 上靠，上下颠倒后淡淡地映在文字栏上；从画面开始变暗的地方接上，到文字栏上沿最清楚，再往下越来越淡，中间没有黑边。深色文字栏用提亮的方式叠上去，字不受影响，最底下再托一层 `tint` 颜色的微光；`dark` 为真（棱彩版的白底）改成压上去的淡彩，不加底光。垫之前的文字栏记进 `BARS`。只由 `passFront` 调用；分了层的卡看不到这层装饰（深色的卡画面一直铺到卡底，棱彩版下面是白纸），只有不分层的卡面看得到。 | → [`surface`](#u-63fec7964b)<br>← [`passFront`](#u-0f0a6e8c32) |
-| <a id="u-0f0a6e8c32"></a>L114–125 | 函数 | `async passFront(card, tint)` | 先等印刷字体就绪，再依次尝试 `card.image`、`card.fallback`，读到后按铺满方式画到 700×1400 画布并返回；给了 `card.serial`（0 也算）且用的是主图时经 `stampSerial` 印钢印号，棱彩版用深色字（备用图不印）；用主图时再经 `adornBar` 给文字栏垫上倒影和 `tint` 颜色的底光。两张都读不到返回 `null`。 | → [`artFonts`](#u-d33f14a4ca) [`readImage`](#u-a3896c25a4) [`spread`](#u-464b2e1a0d) [`stampSerial`](#u-178a0e3ccf) [`adornBar`](#u-b67119ea0d)<br>← [`passArt`](#u-c9b4542c57) |
+| <a id="u-fb1771c1d2"></a>L5 | const | `PRINTED` | 成品卡面上印的品质标占的地方 `[左, 上, 宽, 高]`（卡面 700×1400），`card-layers.js` 拆层时把它抹掉。 |  |
+| <a id="u-ab51ecbe0e"></a>L7 | const | `BADGE` | 新画的品质标在卡面上的位置和大小 `[左, 上, 宽, 高]`，比印的大一圈。 |  |
+| <a id="u-1b8041c597"></a>L8 | const | `PATCH` | 导出：品质标连同四周留给侧壁和影子的整块地方 `[左, 上, 宽, 高]`。`badgeArt` 的画布就是这一块，`pass-letters.js` 按它算着色器里的位置，平面版的 `stampBadge` 按它贴。 |  |
+| <a id="u-0ea058ccf0"></a>L10 | const | `ZOOM` | 品质标的画布比卡面清楚几倍（4 倍）。 |  |
+| <a id="u-857293de2c"></a>L13 | const | `PRISM` | 棱彩版的星星一颗一个颜色，外框是这几种颜色的渐变；色相和 `make-stars.py` 的 `PRISM` 一致，更亮。 |  |
+| <a id="u-aead797f0a"></a>L16–38 | 函数 | `star(ctx, x, y, size, color)` | 画一颗切成棱面的五角星：每个角从中线分成两半，朝左上的提亮、另一半压暗。 | → [`point`](#u-9795447cd7)<br>← [`badgeArt`](#u-d071d8ac83) |
+| <a id="u-9795447cd7"></a>L17 | 函数 | ↳ `point(turn, reach)` | `star` 里的小函数：按角度和到中心的距离算出一个顶点的坐标。 | ← [`star`](#u-aead797f0a) |
+| <a id="u-d071d8ac83"></a>L41–61 | 函数 | `badgeArt(count, color, prism)` | 导出：画右上角的品质标（圆角框和 `count` 颗星），返回 `PATCH` 那么大、清楚四倍的透明画布。`color` 是星级颜色，`prism` 为真时星星一颗一个颜色、外框是彩虹渐变。由 `passArt` 调用，着色器把它做成立体的。 | → [`surface`](#u-63fec7964b) [`star`](#u-aead797f0a)<br>← [`passArt`](#u-ebddfe8eba) |
+| <a id="u-1b7a2b27ee"></a>L51 | 回调 | ↳ `PRISM.forEach(fn) callback(tone, n)` | （内联小回调） |  |
+
+### `public/_v024/minigames/pass/card-face.js` <a id="f-2ba62f7a15"></a>
+
+> 卡面图：把图铺成 700×1400 的画布（`spread`、`readFace`、`readBitmap`），读卡的正面（`passFront`），并记下成品卡面上文字栏的位置 `BAR_DARK`、`BAR_LIGHT`，供 `card-words.js`、`card-layers.js` 拆字和擦掉文字栏用。
+
+- 类型 js · 47 行 · 2,106 字节 · blob `c1b6608578` · 解析：acorn (module) · 索引单元 13
+- 被引用：[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)
+- 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-1b9fd75a82"></a>L2 | `./box-art.js?v=20261229-78` | `artFonts, surface` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+
+**导出**：[`BAR_DARK`](#u-0c12e3a049)、[`BAR_LIGHT`](#u-d314b3ad96)、[`spread`](#u-508c64cea6)、[`readBitmap`](#u-3aca57f04c)、[`readFace`](#u-fcc1197583)、[`passFront`](#u-90d6f80f5f)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-0c12e3a049"></a>L8 | const | `BAR_DARK` | 成品卡面上画面渐渐换成深色文字栏的那一段，从哪一行到哪一行（卡面高 1400）：1064 到 1120。`splitBar` 从第二个数起拆字，`card-layers.js` 从第一个数往上一点起把文字栏擦掉。 |  |
+| <a id="u-d314b3ad96"></a>L9 | const | `BAR_LIGHT` | 棱彩版（白色文字栏）的同一段：988 到 1096，比深色的长。用处同 `BAR_DARK`。 |  |
+| <a id="u-508c64cea6"></a>L12–21 | 函数 | `spread(image)` | 把图片、位图或画布按铺满方式画到 700×1400 画布，返回绘图上下文。 | → [`surface`](#u-63fec7964b)<br>← [`readFace`](#u-fcc1197583) [`readFigure`](#u-aa450ebbcb) [`rubbedFace`](#u-10485b7919) |
+| <a id="u-d4745259d2"></a>L23–28 | 函数 | `async readImage(url)` | 读取并解码一张图片；地址为空或读不到时返回 `null`，不抛错。 | ← [`readFace`](#u-fcc1197583) |
+| <a id="u-72efb4f49d"></a>L27 | 回调 | ↳ `image.decode().then(fn) callback #0()` | （内联小回调） |  |
+| <a id="u-8757684480"></a>L27 | 回调 | ↳ `image.decode().then(fn) callback #1()` | （内联小回调） |  |
+| <a id="u-3aca57f04c"></a>L31 | 函数 | `readBitmap(url)` | 用 `fetch` 加 `createImageBitmap` 在后台线程解码图片，避免大图卡住动画；读不到时返回 `null`。 | ← [`readFigure`](#u-aa450ebbcb) [`depthOf`](#u-7ce9e59a2f) |
+| <a id="u-723020cd6c"></a>L31 | 回调 | ↳ `fetch(url).then(fn) callback(reply)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-35a4adba0f"></a>L31 | 回调 | ↳ `fetch(url).then((reply) => (reply.ok ? reply.blob() : Promi…(blob)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a921f5c56c"></a>L31 | 回调 | ↳ `fetch(url).then((reply) => (reply.ok ? reply.blob() : Promi…()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-fcc1197583"></a>L34–37 | 函数 | `async readFace(url)` | 导出：读一张成品卡面，铺满到 700×1400 的画布并返回；读不到返回 `null`。`passFront` 和 `passPair` 用。 | → [`readImage`](#u-d4745259d2) [`spread`](#u-508c64cea6)<br>← [`passFront`](#u-90d6f80f5f) [`passPair`](#u-98ff160356) |
+| <a id="u-90d6f80f5f"></a>L43–47 | 函数 | `async passFront(card)` | 导出：等印刷字体就绪后读卡的正面，返回 `{ face, printed }`。`card.image` 读得到时 `printed` 为真，表示是成品卡面、字和星星在固定的位置，可以拆下来换掉；读不到就用 `card.fallback` 原样铺上，`printed` 为假；都读不到时 `face` 是 `null`。 | → [`artFonts`](#u-d33f14a4ca) [`readFace`](#u-fcc1197583)<br>← [`passArt`](#u-ebddfe8eba) |
 
 ### `public/_v024/minigames/pass/card-layers.js` <a id="f-352a7c0ce1"></a>
 
-> 把卡面拆成可以错开的几层：`passLayers` 给要分层的卡（立绘、补好洞的底、边框、文字、深度图），`passWhole` 给不分层的卡把字换成重新排的并把画面铺到卡底。由 `pass-model.js` 的 `passArt` 调用。
+> 把成品卡面拆开：去掉文字栏、抹掉印的字和星星，画面铺到卡底。`passLayers` 给所有的卡用，要前后错开的再分成立绘、底、边框和深度图几层；`wholeFace` 合成不错开的一整张；`passPair` 备好光栅卡翻出来的另一张。由 `pass-art.js` 的 `passArt` 调用。
 
-- 类型 js · 120 行 · 6,689 字节 · blob `e3b329f57a` · 解析：acorn (module) · 索引单元 9
-- 被引用：[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)
-- 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)
+- 类型 js · 206 行 · 9,482 字节 · blob `7f1acc4899` · 解析：acorn (module) · 索引单元 23
+- 被引用：[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)
+- 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4)、[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-e8a74ba5f9"></a>L2 | `./box-art.js?v=20261229-77` | `surface` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-7b45c1f5e8"></a>L3 | `./card-face.js?v=20261229-77` | `BARS, BAR_DARK, BAR_LIGHT, readBitmap, spread` | [`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15) |
-| <a id="u-1f72592abe"></a>L4 | `./card-words.js?v=20261229-77` | `rubbed, splitBar, typeset` | [`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a) |
+| <a id="u-a56c6de26a"></a>L3 | `./box-art.js?v=20261229-78` | `surface` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-c1209599b9"></a>L4 | `./card-badge.js?v=20261229-78` | `PRINTED` | [`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4) |
+| <a id="u-9e3cccffb7"></a>L5 | `./card-face.js?v=20261229-78` | `BAR_DARK, BAR_LIGHT, readBitmap, readFace, spread` | [`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15) |
+| <a id="u-ec64f85af1"></a>L6 | `./card-words.js?v=20261229-78` | `rubbed, splitBar, typeset` | [`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a) |
 
-**导出**：[`passLayers`](#u-e2bb1e311d)、[`passWhole`](#u-9582e550b9)
+**导出**：[`wholeFace`](#u-d71bee61f8)、[`passLayers`](#u-79488242a4)、[`passPair`](#u-98ff160356)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-97e47485ae"></a>L7–13 | 函数 | `typeStrips(face)` | 从卡面上取出顶部一行小字和左侧竖字所在的两条，拼成 700×56 的画布，竖的那条转成横的；着色器拿它和没印字的立绘相减描出小字。 | → [`surface`](#u-63fec7964b)<br>← [`passLayers`](#u-e2bb1e311d) |
-| <a id="u-c4ccb2afff"></a>L16–25 | 函数 | `wipeBar(ctx)` | 在一张卡面大小的画布上，从深色文字栏上面一段起往下渐渐擦成透明（那里是渐渐变黑的画面和文字栏的黑底），留给铺到卡底的画面。`backOf` 和 `passWhole` 用。 | ← [`backOf`](#u-e19fe12641) [`passWhole`](#u-9582e550b9) |
-| <a id="u-e19fe12641"></a>L28–44 | 函数 | `backOf(face, figure)` | 深色卡面的底：卡面挖掉立绘（`figure`，铺满卡面的画布）和文字栏那块黑底（`wipeBar`），再从越来越小的缩略图里取周围画面的颜色垫在洞下面，返回画布的绘图环境。`passLayers` 和 `passWhole` 用。 | → [`surface`](#u-63fec7964b) [`wipeBar`](#u-c4ccb2afff)<br>← [`passLayers`](#u-e2bb1e311d) [`passWhole`](#u-9582e550b9) |
-| <a id="u-d94f6fc791"></a>L47–56 | 函数 | `frameOf(face, ...rest)` | 从卡面上取最外面一圈边框，其余透明；`rest` 是另外要留下的矩形（品质标）。返回画布。`passLayers` 用它做 `cover`，`passWhole` 用它把边框盖回最上面。 | → [`surface`](#u-63fec7964b)<br>← [`passLayers`](#u-e2bb1e311d) [`passWhole`](#u-9582e550b9) |
-| <a id="u-e2bb1e311d"></a>L67–84 | 函数 | `async passLayers(face, cutout, raised, open = false, text = {})` | 把卡面拆成可以错开的几层，返回 `{ figure, back, cover, words, strips, relief }`：没印字的立绘、补好洞的底、盖在最前面不动的边框和品质标（`frameOf`）、文字栏上的字、描小字用的两条、深度图。`words` 不是卡面上原来的字，是 `typeset` 按 `text`（`{ title, elite, serial, accent }`）重新排的，大一圈、两倍清楚，着色器把它做成最上面一层有厚度的字；`splitBar` 拆出来的原字只给 `typeset` 取颜色和条码。深色的卡不切画面，没有单独一块文字栏，下面也不压暗：`back` 由 `backOf` 做，文字栏那块黑底连同上面渐渐变黑的一段都去掉，和挖掉人物留下的洞一样由周围画面的颜色补上；立绘画到卡底的，画面和腿就一直铺下去。深度图地址由立绘地址换目录得来，共用同一个版本号，大隐藏的深度图在绿色通道里带着人物蒙版，原样交给着色器；`raised` 为假（普通卡）时不读深度图；`open` 为真（棱彩版）时底是白纸，不做 `back`，返回里没有这一层。立绘读不到或不是 1:2 时 `figure` 用整张卡面，并把文字栏上的字抹掉；没有深度图时用一块均匀的灰，整幅一起浮起来。 | → [`readBitmap`](#u-0f9be0b550) [`spread`](#u-464b2e1a0d) [`splitBar`](#u-25a0ad1caf) [`typeset`](#u-2cd21d9842) [`backOf`](#u-e19fe12641) [`surface`](#u-63fec7964b) …+2<br>← [`passArt`](#u-c9b4542c57) |
-| <a id="u-9582e550b9"></a>L91–120 | 函数 | `async passWhole(face, cutout, text = {})` | 导出：处理不分层的深色卡面，字单独一层，返回 `{ front, words }`，`front` 是没有字的卡面，`words` 是 `typeset` 按 `text`（`{ title, elite, serial }`）重新排的字，交给着色器做成最上面一层有厚度的字。给了画到卡底的立绘 `cutout` 就不切画面：用 `backOf` 做底、铺上立绘，上面大半张再盖回卡面本身（文字栏上面一段起渐渐擦掉，`wipeBar`），最后盖回边框（`frameOf`），和分了层的卡正着看是一个样子；没给、读不到或不是 1:2 的，文字栏留着，只把原来的字和它周围几个像素换成 `rubbed` 抹过的底（直接改 `face`，整块换会看出一个方框）。卡面不是主图（`BARS` 里没有）时原样返回，`words` 为 `null`。由 `pass-model.js` 的 `passArt` 调用。 | → [`splitBar`](#u-25a0ad1caf) [`typeset`](#u-2cd21d9842) [`readBitmap`](#u-0f9be0b550) [`surface`](#u-63fec7964b) [`rubbed`](#u-28ecb3e2bf) [`spread`](#u-464b2e1a0d) …+3<br>← [`passArt`](#u-c9b4542c57) |
+| <a id="u-aa450ebbcb"></a>L9–15 | 函数 | `async readFigure(url)` | 读取立绘并铺满到 700×1400 的画布，返回绘图环境；没给地址、读不到或不是 1:2 的返回 `null`。 | → [`readBitmap`](#u-3aca57f04c) [`spread`](#u-508c64cea6)<br>← [`passLayers`](#u-79488242a4) [`passPair`](#u-98ff160356) |
+| <a id="u-0f5d0d5f52"></a>L18–24 | 函数 | `typeStrips(face)` | 从卡面上取出顶部一行小字和左侧竖字所在的两条，拼成 700×56 的画布，竖的那条转成横的；着色器拿它和没印字的立绘相减描出小字。 | → [`surface`](#u-63fec7964b)<br>← [`passLayers`](#u-79488242a4) |
+| <a id="u-20764f37ab"></a>L27–35 | 函数 | `wipe(ctx, from, to)` | 把画布从 `from` 行到 `to` 行渐渐擦成透明，`to` 以下全部擦掉。用来去掉成品卡面的文字栏和渐渐变黑的底。 | ← [`backOf`](#u-abfb1f49c4) [`wholeFace`](#u-d71bee61f8) |
+| <a id="u-058774f777"></a>L38–45 | 函数 | `isAiry(figure)` | 判断立绘透明的地方多不多（缩小后超过 6% 的点是透明的）：精一都是，背后露出卡面共用的底色；精二大多整幅画满。 | → [`surface`](#u-63fec7964b)<br>← [`backOf`](#u-abfb1f49c4) [`wholeFace`](#u-d71bee61f8) |
+| <a id="u-7482cfe0bc"></a>L48–65 | 函数 | `liftGround(ctx)` | 把共用底色的下半截提亮：从中段往下按上面画面的平均颜色铺一层取亮的渐变，只略暗一点，卡底不发黑。`backOf` 在立绘透明处多时用。 | → [`surface`](#u-63fec7964b) [`tone`](#u-383f695938)<br>← [`backOf`](#u-abfb1f49c4) |
+| <a id="u-383f695938"></a>L52–56 | 函数 | ↳ `tone(power)` | `liftGround` 里的小函数：取到的平均颜色乘上 `power`，返回 `rgb(...)`。 | ← [`liftGround`](#u-7482cfe0bc) |
+| <a id="u-f15b4d8441"></a>L52–56 | 回调 | 　↳ `[0, 1, 2].map(fn) callback(c)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-cb9a9b61aa"></a>L68–78 | 函数 | `fillHoles(ctx)` | 把画布上透明的洞用周围的颜色补上：从越来越小的缩略图里取，垫在下面。`backOf` 和 `rubbedFace` 用。 | → [`surface`](#u-63fec7964b)<br>← [`backOf`](#u-abfb1f49c4) [`rubbedFace`](#u-10485b7919) |
+| <a id="u-abfb1f49c4"></a>L81–98 | 函数 | `backOf(face, figure, open)` | 画面后面的底，返回画布的绘图环境。棱彩版（`open`）是一张白纸；其余从卡面上挖掉人物（往外多挖两个像素，免得留一圈影子）、印的星星和文字栏，用 `fillHoles` 补上，立绘透明处多的再用 `liftGround` 提亮下半截。`wholeFace` 和 `passLayers` 用。 | → [`surface`](#u-63fec7964b) [`wipe`](#u-20764f37ab) [`fillHoles`](#u-cb9a9b61aa) [`isAiry`](#u-058774f777) [`liftGround`](#u-7482cfe0bc)<br>← [`wholeFace`](#u-d71bee61f8) [`passLayers`](#u-79488242a4) |
+| <a id="u-63f4359035"></a>L101–109 | 函数 | `frameOf(face)` | 从卡面上取最外面一圈边框，其余透明，返回画布。`passLayers` 用它做盖在最前面不动的 `cover`，`wholeFace` 用它把边框盖回最上面。 | → [`surface`](#u-63fec7964b)<br>← [`wholeFace`](#u-d71bee61f8) [`passLayers`](#u-79488242a4) |
+| <a id="u-d7bec6ace7"></a>L114–141 | 函数 | `mendBadge(top, whole)` | 把卡面上印的星星（`PRINTED`）抹掉，换成底下的画面 `whole`。卡面上有一道淡淡的反光、立绘上没有，所以逐行量出左右两侧差多少，按比例补上，看不出方框。 | → [`gap`](#u-7f9844d920)<br>← [`wholeFace`](#u-d71bee61f8) |
+| <a id="u-7f9844d920"></a>L118–129 | 函数 | ↳ `gap(row, col, c)` | `mendBadge` 里的小函数：某一行某一侧，卡面比底下的画面亮多少，取周围一小块的平均。 | ← [`mendBadge`](#u-d7bec6ace7) |
+| <a id="u-39dad19277"></a>L130 | 回调 | ↳ `Array.from({ length: high }) callback(_, row)` | （内联小回调） |  |
+| <a id="u-c918fb091d"></a>L130 | 回调 | 　↳ `[0, 1, 2].map(fn) callback(c)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d71bee61f8"></a>L144–157 | 函数 | `wholeFace(face, figure, open)` | 导出：合成一整张没有字、没有星星、画面铺到卡底的卡面，返回画布。先铺 `backOf` 的底和立绘，再盖上抹掉星星、擦掉文字栏的成品卡面（上面的小字和反光还在），最后盖回边框；立绘透明处多的从左侧竖字下面就换成新的底，中间不会留一截发黑的。素面卡、光栅卡的两面和平面版用。 | → [`backOf`](#u-abfb1f49c4) [`surface`](#u-63fec7964b) [`mendBadge`](#u-d7bec6ace7) [`isAiry`](#u-058774f777) [`wipe`](#u-20764f37ab) [`frameOf`](#u-63f4359035)<br>← [`passLayers`](#u-79488242a4) [`passPair`](#u-98ff160356) [`flat`](#u-aa094348e3) |
+| <a id="u-10485b7919"></a>L160–176 | 函数 | `rubbedFace(face, plain, printed, to)` | 立绘用不了时的退路：留着文字栏，把上面的字换成抹过的底 `plain`（只换字和它周围几个像素），再把印的星星挖掉补平，返回画布。 | → [`surface`](#u-63fec7964b) [`spread`](#u-508c64cea6) [`fillHoles`](#u-cb9a9b61aa)<br>← [`passLayers`](#u-79488242a4) |
+| <a id="u-79488242a4"></a>L184–200 | 函数 | `async passLayers(face, cutout, { deep, raised, open = false, text = {} })` | 导出：拆一张成品卡面，返回 `{ front, words }`，要前后错开的（`deep`）另有 `layers`。所有的卡都用 `splitBar` 和 `typeset` 把字换成重新排的；不错开的 `front` 是 `wholeFace` 合好的一整张；错开的 `layers` 是 `{ figure, back, cover, strips, relief }`：没印字的立绘、补好洞的底、边框、描小字用的两条、深度图（`raised` 为假时不读，整幅在同一层），`front` 是原来的卡面。立绘用不了时用 `rubbedFace`。`open` 为真是棱彩版。由 `passArt` 调用。 | → [`readFigure`](#u-aa450ebbcb) [`depthOf`](#u-7ce9e59a2f) [`splitBar`](#u-1113f02a78) [`typeset`](#u-2cd21d9842) [`rubbedFace`](#u-10485b7919) [`wholeFace`](#u-d71bee61f8) …+4<br>← [`passArt`](#u-ebddfe8eba) |
+| <a id="u-7ce9e59a2f"></a>L185 | 函数 | ↳ `depthOf()` | `passLayers` 里的小函数：读取和立绘同名的深度图。 | → [`readBitmap`](#u-3aca57f04c)<br>← [`passLayers`](#u-79488242a4) |
+| <a id="u-98ff160356"></a>L203–206 | 函数 | `async passPair(url, cutout)` | 导出：读取光栅卡倾斜时翻出来的另一张卡面，用它的立绘 `cutout` 合成铺到卡底、没有字和星星的一整张；立绘读不到就原样返回卡面，卡面读不到返回 `null`。 | → [`readFace`](#u-fcc1197583) [`readFigure`](#u-aa450ebbcb) [`wholeFace`](#u-d71bee61f8)<br>← [`passArt`](#u-ebddfe8eba) |
 
 ### `public/_v024/minigames/pass/card-viewer.js` <a id="f-c95f212e72"></a>
 
-> 通行证检视器：仓库、图鉴、抽卡结果和公开展示页共用。先弹出一张垫图，检视舞台 `pass-inspect.js` 和立体模型 `pass-model.js`（空闲时预取）在后台备好后淡入接上，画面丢失时重摆一次，失败时用平面版；分享面板在 `share-card.js`。导出 `openCardViewer`、`closeCardViewer`、`isCardViewerOpen`、`passSeed`；被 `app.js` 和 `showcase.js` 导入。
+> 通行证检视器：仓库、图鉴、抽卡结果和公开展示页共用。先弹出一张垫图，检视舞台 `pass-inspect.js`、立体模型 `pass-model.js` 和备贴图的 `pass-art.js`（空闲时预取）在后台备好后淡入接上，画面丢失时重摆一次，失败时用平面版；分享面板在 `share-card.js`。导出 `openCardViewer`、`closeCardViewer`、`isCardViewerOpen`、`passSeed`；被 `app.js` 和 `showcase.js` 导入。
 
-- 类型 js · 275 行 · 12,629 字节 · blob `f10962d24c` · 解析：acorn (module) · 索引单元 52
+- 类型 js · 275 行 · 12,627 字节 · blob `ee06218a8f` · 解析：acorn (module) · 索引单元 52
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
-- 引用：[`public/_v024/minigames/pass/motion.js`](#f-eb085def8e)、[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/share-card.js`](#f-584053fb2b)
+- 引用：[`public/_v024/minigames/pass/motion.js`](#f-eb085def8e)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/share-card.js`](#f-584053fb2b)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-27a7afec3c"></a>L7 | `./pass-traits.js?v=20261229-77` | `FINISHES, PRISM_TINTS, WEAR_GRADES, colorOf, finishOf, flatMarks, seatOf, seedOf, stageOf, starsOf, toneOf, wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
-| <a id="u-49afcf003a"></a>L8 | `./motion.js?v=20261229-77` | `coverSystemBars` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
-| <a id="u-862d802985"></a>L9 | `./share-card.js?v=20261229-77` | `openShare` | [`public/_v024/minigames/pass/share-card.js`](#f-584053fb2b) |
+| <a id="u-1bc3ed9228"></a>L7 | `./pass-traits.js?v=20261229-78` | `FINISHES, PRISM_TINTS, WEAR_GRADES, colorOf, finishOf, flatMarks, seatOf, seedOf, stageOf, starsOf, toneOf, wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+| <a id="u-8f2e0c2380"></a>L8 | `./motion.js?v=20261229-78` | `coverSystemBars` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
+| <a id="u-80458bbbe5"></a>L9 | `./share-card.js?v=20261229-78` | `openShare` | [`public/_v024/minigames/pass/share-card.js`](#f-584053fb2b) |
 
 **导出**：[`passSeed`](#u-fa4e382f19)、[`openCardViewer`](#u-8d5f76ace0)、[`isCardViewerOpen`](#u-cd55ba450b)、[`closeCardViewer`](#u-0f19541fe6)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-80712b9622"></a>L11 | 函数 | `loadStage()` | 按需并行导入 `pass-inspect.js` 和 `pass-model.js`（连带 three.js），打开检视器时才加载，返回两个模块。 | ← [`window.requestIdleCallback \|\| ((run) => setTimeout(run, 150…(fn)`](#u-ab6775ea5a) [`openCardViewer`](#u-8d5f76ace0) |
+| <a id="u-80712b9622"></a>L11 | 函数 | `loadStage()` | 按需并行导入 `pass-inspect.js`（连带 `pass-model.js` 和 three.js）和 `pass-art.js`，打开检视器时才加载，返回两个模块。 | ← [`window.requestIdleCallback \|\| ((run) => setTimeout(run, 150…(fn)`](#u-ab6775ea5a) [`openCardViewer`](#u-8d5f76ace0) |
 | <a id="u-ab6775ea5a"></a>L13 | 语句 | `window.requestIdleCallback \|\| ((run) => setTimeout(run, 150…(fn)` | 浏览器空闲时（最多等 6 秒，不支持 `requestIdleCallback` 就等 1.5 秒）先调 `loadStage` 把检视舞台和模型代码取回来，点开第一张卡不用再等；取不到就忽略。 | → [`loadStage`](#u-80712b9622) |
 | <a id="u-ed7212a30c"></a>L13 | 回调 | ↳ `(anonymous fn)(run)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-8358ad31ca"></a>L13 | 回调 | ↳ `window.requestIdleCallback \|\| ((run) => setTimeout(run, 150…()` | （与所在语句同范围，说明见其上级） |  |
@@ -594,32 +635,35 @@
 
 ### `public/_v024/minigames/pass/card-words.js` <a id="f-0b8303225a"></a>
 
-> 卡面文字栏上的字：`splitBar` 从成品卡面上拆出原字，`typeset` 用字体重新排一遍、放大，`rubbed` 抹掉原字，`stampWords` 给没有 3D 的平面版直接印字。由 `card-layers.js` 和 `pass-model.js` 导入。
+> 卡面最下面的字：`splitBar` 从成品卡面上拆出原字，`typeset` 用字体重新排一遍、放大，`rubbed` 抹掉原字，`stampWords`、`stampBadge` 给没有 3D 的平面版直接印字和星星。由 `card-layers.js` 和 `pass-art.js` 导入。
 
-- 类型 js · 154 行 · 7,967 字节 · blob `5005f0a05f` · 解析：acorn (module) · 索引单元 11
-- 被引用：[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)
-- 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)
+- 类型 js · 160 行 · 8,208 字节 · blob `a9df2bea89` · 解析：acorn (module) · 索引单元 14
+- 被引用：[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)
+- 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4)、[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-39e32c42ae"></a>L2 | `./box-art.js?v=20261229-77` | `NARROW, PRINT, surface, type` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-83c75de650"></a>L3 | `./card-face.js?v=20261229-77` | `BARS, BAR_DARK, BAR_LIGHT` | [`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15) |
+| <a id="u-bd46cb3ee3"></a>L2 | `./box-art.js?v=20261229-78` | `NARROW, PRINT, surface, type` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-bc69da29cc"></a>L3 | `./card-badge.js?v=20261229-78` | `PATCH` | [`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4) |
+| <a id="u-1865e063a4"></a>L4 | `./card-face.js?v=20261229-78` | `BAR_DARK, BAR_LIGHT` | [`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15) |
 
-**导出**：[`rubbed`](#u-28ecb3e2bf)、[`splitBar`](#u-25a0ad1caf)、[`typeset`](#u-2cd21d9842)、[`stampWords`](#u-d8190f4af3)
+**导出**：[`rubbed`](#u-b98e142c6d)、[`splitBar`](#u-1113f02a78)、[`typeset`](#u-2cd21d9842)、[`stampWords`](#u-8b14b1b686)、[`stampBadge`](#u-053c6e83ef)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-28ecb3e2bf"></a>L6–15 | 函数 | `rubbed(bar, open)` | 把一条文字栏上的字抹掉，返回抹好的画布的绘图环境：深色文字栏上的字是亮的，每一点取周围最暗的颜色（往八个方向各偏两个距离叠上去取暗）；`open` 为真的棱彩版反过来取最亮。`bar` 是只有文字栏那么高的画布。`splitBar` 和 `passWhole` 用。 | → [`surface`](#u-63fec7964b)<br>← [`passWhole`](#u-9582e550b9) [`splitBar`](#u-25a0ad1caf) |
-| <a id="u-25a0ad1caf"></a>L21–53 | 函数 | `splitBar(face, open)` | 把文字栏拆成底和字，返回 `{ plain, words }`。在垫倒影之前的文字栏（取自 `BARS`，没有就直接用卡面）上，用 `rubbed` 把字抹掉得到 `plain`；再和原来的比，差出来的就是字，浓淡取刚好够的那么多，放进只有文字栏那么高的 `words`（贴着卡边的一圈是边框，不算字；最上面十几行只有画面变暗剩下的渐变，按 `riseOf` 从上沿起渐渐才算，免得留下一道浅色的横带；差得很少的是噪点，不算字）。`passLayers` 和 `passWhole` 共用。 | → [`surface`](#u-63fec7964b) [`rubbed`](#u-28ecb3e2bf) [`riseOf`](#u-4927febc6d)<br>← [`passLayers`](#u-e2bb1e311d) [`passWhole`](#u-9582e550b9) |
+| <a id="u-b98e142c6d"></a>L7–16 | 函数 | `rubbed(bar, open)` | 把一条文字栏上的字抹掉，返回抹好的画布的绘图环境：深色文字栏上的字是亮的，每一点取周围最暗的颜色（往八个方向各偏两个距离叠上去取暗）；`open` 为真的棱彩版反过来取最亮。`bar` 是只有文字栏那么高的画布。`splitBar` 用。 | → [`surface`](#u-63fec7964b)<br>← [`splitBar`](#u-1113f02a78) |
+| <a id="u-1113f02a78"></a>L22–53 | 函数 | `splitBar(face, open)` | 把成品卡面的文字栏拆成底和字，返回 `{ plain, words }`。用 `rubbed` 把字抹掉得到 `plain`；再和原来的比，差出来的就是字，浓淡取刚好够的那么多，放进只有文字栏那么高的 `words`（贴着卡边的一圈是边框，不算字；最上面十几行只有画面变暗剩下的渐变，用 `riseOf` 渐渐才算）。由 `passLayers` 调用。 | → [`surface`](#u-63fec7964b) [`rubbed`](#u-b98e142c6d) [`riseOf`](#u-f774655a4d)<br>← [`passLayers`](#u-79488242a4) |
 | <a id="u-1e841e9591"></a>L56 | const | `WORDS_TOP` | 重新排的文字栏的字从卡面的哪一行开始（卡面高 1400）：`typeset` 的画布对应卡面从这一行到卡底的一截。 |  |
-| <a id="u-2cd21d9842"></a>L63–134 | 函数 | `typeset(printed, to, text, open)` | 把文字栏上的字用字体重新排一遍，比印在卡面上的大一圈，画在两倍大的画布上（宽 1400，对应卡面从 `WORDS_TOP` 到卡底的一截，其余透明），放大了看也清楚。`printed` 是 `splitBar` 从卡面上拆出来的原字（从 `to` 那一行起），只用来取各处字的颜色（`hue`）和条码的粗细（`column`）；`text` 是 `{ title, elite, serial, accent }`，`accent` 是小字的颜色，不给就照卡面上的，猩红卡另给浅金色，免得红字压在红底上。依次排：阶段（精英一/二阶段）和圆角框里的 E1/E2、大写的英文名（太长时缩到放得下）、RHODES ISLAND、NO.、钢印号（`serial` 为空就不印）、条码、「非卖品 · FAN PASS」。条码照原卡面的粗细重画：一列比左右几列里最实的一半还实就算在一条里，整条画成实心的，浓淡照原样；有钢印号时从固定的位置开始，因为着色器按这条界线给钢印号和条码不同的厚度；原卡面上找不到条码就不画。`open`（棱彩版）只决定取不到颜色时用深色还是浅色。由 `passLayers` 和 `passWhole` 调用。 | → [`hue`](#u-883e7f7553) [`surface`](#u-63fec7964b) [`type`](#u-d2ba553007) [`column`](#u-7d7727e7c3)<br>← [`passLayers`](#u-e2bb1e311d) [`passWhole`](#u-9582e550b9) |
-| <a id="u-883e7f7553"></a>L66–77 | 函数 | ↳ `hue(left, top, right, bottom, fallback)` | `typeset` 里的小函数：卡面上一块地方（卡面坐标的左、上、右、下）的字是什么颜色，只算够实的点取平均，返回 `rgb(...)`；够实的点太少时返回 `fallback`。 | ← [`typeset`](#u-2cd21d9842) |
-| <a id="u-190c7da4b0"></a>L76 | 回调 | 　↳ `sum.slice(0, 3).map(fn) callback(part)` | （内联小回调） |  |
-| <a id="u-7d7727e7c3"></a>L105–109 | 函数 | ↳ `column(x)` | `typeset` 里的小函数：原卡面条码那几行里，第 `x` 列有多实（0–1）。 | ← [`typeset`](#u-2cd21d9842) |
-| <a id="u-4927febc6d"></a>L137–142 | 函数 | `riseOf(ctx)` | 文字栏最上面十几行从透明到不透明的竖向渐变，给 `ctx` 当填充用；`splitBar` 拆字时用它让字从上沿起渐渐才算。 | ← [`splitBar`](#u-25a0ad1caf) |
-| <a id="u-d8190f4af3"></a>L145–154 | 函数 | `stampWords(front, words)` | 导出：没有 3D 的平面版用，把字 `words`（`typeset` 画的两倍大的画布）缩回卡面的大小，连同一道偏右下的影子直接印在卡面画布 `front` 最下面一截。由 `pass-model.js` 的 `passArt` 返回的 `flat` 调用。 | ← [`flat`](#u-e72d77bd74) |
+| <a id="u-2cd21d9842"></a>L63–135 | 函数 | `typeset(printed, to, text, open)` | 把文字栏上的字用字体重新排一遍，比印在卡面上的大一圈，画在两倍大的画布上（宽 1400，对应卡面从 `WORDS_TOP` 到卡底的一截，其余透明），放大了看也清楚。`printed` 是 `splitBar` 从卡面上拆出来的原字（从 `to` 那一行起），用来取条码的粗细（`column`）和各处字的颜色（`hue`；棱彩版印的是深色字，压在画面上看不清，一律换成白的）；`text` 是 `{ title, elite, serial, accent }`，`accent` 是小字的颜色，不给就照卡面上的，猩红卡另给浅金色，免得红字压在红底上。依次排：阶段（精英一/二阶段）和圆角框里的 E1/E2、大写的英文名（太长时缩到放得下）、RHODES ISLAND、NO.、钢印号（`serial` 为空就不印）、条码、「非卖品 · FAN PASS」。条码照原卡面的粗细重画：一列比左右几列里最实的一半还实就算在一条里，整条画成实心的，浓淡照原样；有钢印号时从固定的位置开始，因为着色器按这条界线给钢印号和条码不同的厚度；原卡面上找不到条码就不画。`open`（棱彩版）只决定取不到颜色时用深色还是浅色。由 `passLayers` 和 `passWhole` 调用。 | → [`hue`](#u-883e7f7553) [`surface`](#u-63fec7964b) [`type`](#u-d2ba553007) [`column`](#u-ad7b9d0094)<br>← [`passLayers`](#u-79488242a4) |
+| <a id="u-883e7f7553"></a>L66–78 | 函数 | ↳ `hue(left, top, right, bottom, fallback)` | `typeset` 里的小函数，棱彩版（`open`）直接返回 `fallback`；其余看卡面上一块地方（卡面坐标的左、上、右、下）的字是什么颜色，只算够实的点取平均，返回 `rgb(...)`；够实的点太少时返回 `fallback`。 | ← [`typeset`](#u-2cd21d9842) |
+| <a id="u-e1010631fa"></a>L77 | 回调 | 　↳ `sum.slice(0, 3).map(fn) callback(part)` | （内联小回调） |  |
+| <a id="u-ad7b9d0094"></a>L106–110 | 函数 | ↳ `column(x)` | `typeset` 里的小函数：原卡面条码那几行里，第 `x` 列有多实（0–1）。 | ← [`typeset`](#u-2cd21d9842) |
+| <a id="u-f774655a4d"></a>L138–143 | 函数 | `riseOf(ctx)` | 文字栏最上面十几行从透明到不透明的竖向渐变，给 `ctx` 当填充用；`splitBar` 拆字时用它让字从上沿起渐渐才算。 | ← [`splitBar`](#u-1113f02a78) |
+| <a id="u-8309ec6b13"></a>L146–155 | 函数 | `stamp(front, sheet, spot)` | 没有 3D 的平面版：把一层字或星星连同一道偏右下的影子印在卡面 `front` 上，`spot` 是它在卡面上的位置 `[左, 上, 宽, 高]`。 | ← [`stampWords`](#u-8b14b1b686) [`stampBadge`](#u-053c6e83ef) |
+| <a id="u-8b14b1b686"></a>L158 | 函数 | `stampWords(front, words)` | 导出：平面版印字，把 `typeset` 画的两倍大的画布缩回卡面大小，印在最下面一截。由 `passArt` 返回的 `flat` 调用。 | → [`stamp`](#u-8309ec6b13)<br>← [`flat`](#u-aa094348e3) |
+| <a id="u-053c6e83ef"></a>L160 | 函数 | `stampBadge(front, badge)` | 导出：平面版印右上角的星星，把 `badgeArt` 画的画布贴到 `PATCH` 的位置。由 `passArt` 返回的 `flat` 调用。 | → [`stamp`](#u-8309ec6b13)<br>← [`flat`](#u-aa094348e3) |
 
 ### `public/_v024/minigames/pass/copy.js` <a id="f-38d015bce4"></a>
 
@@ -638,7 +682,7 @@
 
 > 抽卡页待机盒子的脚本（ES module），导出 `createDrawStage`，由 `app.js` 在 `boot()` 中用 `#drawBox` 创建。先垫一张 `box-art.js` 画的平面盒面，再按需加载 `unbox.js` 换成能拖着转的 3D 盒子；不支持 WebGL、加载失败或系统要求减少动态效果时一直用平面盒面。样式在 `draw.css` 的 `.draw-box`。
 
-- 类型 js · 56 行 · 1,821 字节 · blob `2f02550c63` · 解析：acorn (module) · 索引单元 5
+- 类型 js · 56 行 · 1,821 字节 · blob `ca0b613949` · 解析：acorn (module) · 索引单元 5
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)
 - 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)
 
@@ -646,7 +690,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-44dc6d5c20"></a>L3 | `./box-art.js?v=20261229-77` | `artFonts, coatOf, packUrl` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-05bfead3c7"></a>L3 | `./box-art.js?v=20261229-78` | `artFonts, coatOf, packUrl` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
 
 **导出**：[`createDrawStage`](#u-bcef969d5c)
 
@@ -1462,7 +1506,7 @@
 
 > 模拟股市页面脚本（ES module），由 `app.js` 导入 `createMarketView` 并注入 `api`、提示和弹窗等能力。负责每 2 秒轮询行情、行情列表（筛选、排序、自选、当日走势）、个股报价与消息、囤股和杠杆下单、持仓与历史、资讯和榜单；图表交给 `market-chart.js`。宽屏三栏，1100px 以下下单收进抽屉，760px 以下分列表和详情两级。周期、指标和自选存在本机。
 
-- 类型 js · 914 行 · 41,906 字节 · blob `987d3dfcd7` · 解析：acorn (module) · 索引单元 162
+- 类型 js · 914 行 · 41,906 字节 · blob `a8d34888c9` · 解析：acorn (module) · 索引单元 162
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)、[`public/_v024/minigames/pass/market-chart.js`](#f-c4e3dc4c2d)
 
@@ -1470,8 +1514,8 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-8f3aeb7241"></a>L8 | `./avatar.js?v=20261229-77` | `avatarHtml` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
-| <a id="u-d7e9e50c0f"></a>L9 | `./market-chart.js?v=20261229-77` | `createChart, formatPercent, formatPrice, formatTime, formatVolume, pad2, toneOf` | [`public/_v024/minigames/pass/market-chart.js`](#f-c4e3dc4c2d) |
+| <a id="u-59ba8b422f"></a>L8 | `./avatar.js?v=20261229-78` | `avatarHtml` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
+| <a id="u-d671d0d9a3"></a>L9 | `./market-chart.js?v=20261229-78` | `createChart, formatPercent, formatPrice, formatTime, formatVolume, pad2, toneOf` | [`public/_v024/minigames/pass/market-chart.js`](#f-c4e3dc4c2d) |
 
 **导出**：[`createMarketView`](#u-94ef03f7dd)
 
@@ -1666,6 +1710,35 @@
 | <a id="u-ec9fb715c5"></a>L73–76 | 函数 | `setSystemBars(dark)` | 系统栏跟随主题，由 `app.js` 的 `applyTheme` 调用。 | → [`paintBars`](#u-be4973176a)<br>← [`applyTheme`](#u-aaba1b8aad) |
 | <a id="u-77334cd7ea"></a>L79–82 | 函数 | `coverSystemBars(on)` | 检视、开盒这类全屏深色画面打开时让系统栏也变深，关掉时传假换回来。 | → [`paintBars`](#u-be4973176a)<br>← [`openCardViewer`](#u-8d5f76ace0) [`close`](#u-2d7ae86330) [`playReveal`](#u-22f3b6a6f3) |
 
+### `public/_v024/minigames/pass/pass-art.js` <a id="f-fa313c4d41"></a>
+
+> 备好一张通行证两面的贴图：`passArt` 决定画面要不要前后错开、字怎么排，卡面交给 `card-face.js`、`card-layers.js`，星星交给 `card-badge.js`，返回立体模型和平面版都用的结果。另导出 `isLens`。不依赖 three.js；由 `pass-model.js`（只用 `isLens`）、`unbox.js` 和 `card-viewer.js` 导入。
+
+- 类型 js · 66 行 · 3,109 字节 · blob `599cc53d9e` · 解析：acorn (module) · 索引单元 11
+- 被引用：[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)
+- 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4)、[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-4a7db15eca"></a>L2 | `./card-badge.js?v=20261229-78` | `badgeArt` | [`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4) |
+| <a id="u-b0d0863347"></a>L3 | `./card-face.js?v=20261229-78` | `passFront` | [`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15) |
+| <a id="u-c560630084"></a>L4 | `./card-layers.js?v=20261229-78` | `passLayers, passPair, wholeFace` | [`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1) |
+| <a id="u-cdb855d8b6"></a>L5 | `./card-words.js?v=20261229-78` | `stampBadge, stampWords` | [`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a) |
+| <a id="u-bf04347534"></a>L6 | `./box-art.js?v=20261229-78` | `passRear` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-d269bd7d8c"></a>L7 | `./pass-traits.js?v=20261229-78` | `colorOf, rankOf, starCount` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+
+**导出**：[`isLens`](#u-2795a2b8c8)、[`passArt`](#u-ebddfe8eba)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-2795a2b8c8"></a>L10 | 函数 | `isLens(tier, finish)` | 判断是不是光栅卡：稀有品质、`finish` 为 3。 | ← [`passArt`](#u-ebddfe8eba) [`print`](#u-569d51b29a) |
+| <a id="u-c48948817b"></a>L13 | 函数 | `otherArt(url)` | 由立绘地址得到同一位干员另一阶段（精一换精二，精二换精一）的立绘地址，光栅卡翻出来的另一张卡面用。 | ← [`passArt`](#u-ebddfe8eba) |
+| <a id="u-70dd61bc1e"></a>L13 | 回调 | ↳ `url?.replace(/_([12])\.webp/) callback(_, stage)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ebddfe8eba"></a>L19–66 | 函数 | `async passArt(card)` | 导出：备好通行证两面的贴图。返回 `{ front, rear, layers, pair, words, badge, tier, color, prism, finish, wear, seed, flat }`。所有的成品卡面都交给 `passLayers` 去掉文字栏、把字换成重新排的，星星用 `badgeArt` 按官方星级另画；`deep` 决定画面要不要前后错开：特殊款式（光栅除外）和大隐藏的所有款式才错开，其余是合好的一整张，最低一档不读深度图。这里备好排字用的 `text`：英文名（`card.title`，没有就用 `card.name`）、精英几阶段（卡面图或立绘的地址带 `_e1.` 或 `_1.webp` 的是精一）、钢印号（`card.serial`，没有就用卡面图文件名开头的四位样卡编号）、小字的颜色（红色大隐藏给浅金色，其余照卡面上的）。光栅卡另用 `passPair` 备好翻出来的另一张。卡面读不到时用备用图或卡背，没有字和星星。`color` 是 `colorOf` 给出的星级颜色；`wear` 限制在 0–1，缺省为全新。 | → [`colorOf`](#u-7f371a21de) [`passFront`](#u-90d6f80f5f) [`passRear`](#u-e694bf2d35) [`rankOf`](#u-df7a9b6489) [`isLens`](#u-2795a2b8c8) [`passLayers`](#u-79488242a4) …+4<br>← [`Unbox.prepare`](#u-3c2bbbe4b6) [`createUnbox`](#u-4b23db5451) |
+| <a id="u-aa094348e3"></a>L58–64 | 函数 | ↳ `flat()` | `passArt` 返回的方法：没有 3D 时用的平面正面。分了层的先用 `wholeFace` 合成一整张，再用 `stampWords`、`stampBadge` 把字和星星印上去，只做一次，返回画布。`card-viewer.js` 的 `flatStage` 调用。 | → [`wholeFace`](#u-d71bee61f8) [`stampWords`](#u-8b14b1b686) [`stampBadge`](#u-053c6e83ef) |
+
 ### `public/_v024/minigames/pass/pass-effects.js` <a id="f-cc4d603bb4"></a>
 
 > 印刷面着色器里各种款式的光效（GLSL 文本），导出 `EFFECTS`，只由 `pass-shader.js` 拼接使用。
@@ -1703,7 +1776,7 @@
 | <a id="u-495ee9165a"></a>L72–90 | const | `MOTE_VERTEX` | 光点顶点着色器：每个点按 `born` 里的起点、相位和速度循环运动，`flow` 决定往上飘、往下落、绕着卡转还是像火星往上窜；亮相时（`burst`）从中心往外散开并放大，点大小随距离缩放；把明暗 `life` 传给片元着色器。 |  |
 | <a id="u-ca7364cb86"></a>L91–97 | const | `MOTE_FRAGMENT` | 光点片元着色器：在点精灵里画带十字星芒的亮点，颜色是 `tint` 按 `pale` 掺白（平时一半，红色大隐藏的火星只掺一点）。 |  |
 | <a id="u-d934e8b877"></a>L98 | const | `FLOW` 键：`2` `3` `4` | 史诗（2）、传说（3）和大隐藏（4）的各款式（首位是默认款式）各自用哪种光点动法，数字含义见 `MOTE_VERTEX` 的 `flow`；红色大隐藏的默认款式是往下落。 |  |
-| <a id="u-15a4883787"></a>L101–147 | 函数 | `makeGlow({ tier, finish, prism }, color)` | 按分档、款式和是否棱彩版建一组背景光，最低一档的素面卡返回 `null`。含一块光晕平面，第三档以上的特殊款式再加一群光点（第三档 52 个，再往上 120 个）；红色大隐藏的默认款式猩红也有 48 个橙红的火星慢慢往下落；棱彩版不带光点。返回 `group`、`tick`、`dispose`。由 `pass-inspect.js` 和 `unbox.js` 使用。 | → [`glowing`](#u-15d22216a5)<br>← [`Inspect.constructor`](#u-62e9cc355a) [`Unbox.hang`](#u-6553dcb837) [`Unbox.warm`](#u-09a0d5e966) |
+| <a id="u-15a4883787"></a>L101–147 | 函数 | `makeGlow({ tier, finish, prism }, color)` | 按分档、款式和是否棱彩版建一组背景光，最低一档的素面卡返回 `null`。含一块光晕平面，第三档以上的特殊款式再加一群光点（第三档 52 个，再往上 120 个）；红色大隐藏的默认款式猩红也有 48 个橙红的火星慢慢往下落；棱彩版不带光点。返回 `group`、`tick`、`dispose`。由 `pass-inspect.js` 和 `unbox.js` 使用。 | → [`glowing`](#u-15d22216a5)<br>← [`Inspect.constructor`](#u-62e9cc355a) [`Unbox.hang`](#u-0fe6bd4f3c) [`Unbox.warm`](#u-b594c89c13) |
 | <a id="u-15d22216a5"></a>L108–110 | 函数 | ↳ `glowing(vertexShader, fragmentShader, extra)` | 用给定着色器和 uniforms 造一个叠加混合、透明、不写深度的发光材质，颜色、时间、亮度、亮相进度共用同一份 uniforms，另带是否棱彩版的 `prism`。 | ← [`makeGlow`](#u-15a4883787) |
 | <a id="u-e2b76d4563"></a>L134–138 | 函数 | ↳ `tick(now, level = 1, flash = 1)` | 每帧更新时间、亮度和亮相闪光的进度（1 表示放完）。 |  |
 | <a id="u-3d4691bafe"></a>L139–145 | 函数 | ↳ `dispose()` | 从场景移除并释放几何和材质。 |  |
@@ -1712,7 +1785,7 @@
 
 > 检视用的 3D 舞台：`Inspect` 在 `Stage` 上实现准备好才露面、拖动旋转、翻面、缩放平移、对光、卡顿时自动降清晰度和分享用的拍照，背景光来自 `pass-glow.js`。导出 `createInspect`，只由 `card-viewer.js` 按需导入。
 
-- 类型 js · 217 行 · 7,648 字节 · blob `4fbbf5a361` · 解析：acorn (module) · 索引单元 29
+- 类型 js · 217 行 · 7,648 字节 · blob `c2d082edc4` · 解析：acorn (module) · 索引单元 29
 - 被引用：[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)
 - 引用：[`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8)、[`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)
 
@@ -1720,10 +1793,10 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-ca6233e15e"></a>L2 | `./pass-model.js?v=20261229-77` | `Stage, clamp, makePass` | [`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8) |
-| <a id="u-48461d153b"></a>L3 | `./pass-traits.js?v=20261229-77` | `LOW, ROOM` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
-| <a id="u-19e211f1d7"></a>L4 | `./pass-glow.js?v=20261229-77` | `makeGlow` | [`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954) |
-| <a id="u-14e6d186af"></a>L5 | `./foley.js?v=20261229-77` | `foley` | [`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8) |
+| <a id="u-5fbb6dfcd8"></a>L2 | `./pass-model.js?v=20261229-78` | `Stage, clamp, makePass` | [`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8) |
+| <a id="u-0d236f6847"></a>L3 | `./pass-traits.js?v=20261229-78` | `LOW, ROOM` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+| <a id="u-6fee62de55"></a>L4 | `./pass-glow.js?v=20261229-78` | `makeGlow` | [`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954) |
+| <a id="u-40ea3d4420"></a>L5 | `./foley.js?v=20261229-78` | `foley` | [`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8) |
 
 **导出**：[`createInspect`](#u-c63b223d41)
 
@@ -1735,18 +1808,18 @@
 | <a id="u-2a3344ad73"></a>L12 | const | `RATIO_MIN` | 自动降清晰度时像素比的下限（0.75）。 |  |
 | <a id="u-a4cb8dc8e9"></a>L13 | const | `still` | 系统「减少动态效果」的媒体查询；命中时不做待机摆动，静止后停止重绘。 |  |
 | <a id="u-241d3b86c7"></a>L15–214 | 类 | `class Inspect extends Stage` | 检视舞台，继承 `Stage`：准备好才露面，拖动旋转、点按翻面、双指或滚轮放大后平移，可对光摆动和凑近看磨损，背后的光由 `makeGlow` 提供，显卡跟不上时自动降低清晰度，还能拍正面照给分享用。由 `createInspect` 创建。 | ← [`createInspect`](#u-c63b223d41) |
-| <a id="u-62e9cc355a"></a>L16–39 | 方法 | ↳ `Inspect.constructor(stage, art, { color, onZoom, onReady, lost })` | 初始化视角与缩放状态，用 `makePass` 摆出通行证，用 `makeGlow` 加上背景光（最低一档的素面卡没有），绑定滚轮缩放，先摆好一帧的位置，再调 `enter` 在后台准备。`color` 是星级颜色，`onZoom` 在放大/还原切换时回调，`onReady` 在能露面时回调。 | → [`makePass`](#u-c54671564f) [`makeGlow`](#u-15a4883787) |
+| <a id="u-62e9cc355a"></a>L16–39 | 方法 | ↳ `Inspect.constructor(stage, art, { color, onZoom, onReady, lost })` | 初始化视角与缩放状态，用 `makePass` 摆出通行证，用 `makeGlow` 加上背景光（最低一档的素面卡没有），绑定滚轮缩放，先摆好一帧的位置，再调 `enter` 在后台准备。`color` 是星级颜色，`onZoom` 在放大/还原切换时回调，`onReady` 在能露面时回调。 | → [`makePass`](#u-1497d3e21f) [`makeGlow`](#u-15a4883787) |
 | <a id="u-e20e4020df"></a>L33–36 | 函数 | 　↳ `stage.onwheel(event)` | 滚轮缩放：按 `deltaY` 指数调整目标倍数，并阻止页面滚动。 |  |
 | <a id="u-d4b3cbd8d8"></a>L42–49 | 方法 | ↳ `async Inspect.enter(onReady)` | 入场：等 `prime` 把着色器和贴图备好（期间关掉就停下），调 `onReady`、播放音效，再从正对着的位置左右晃一下，1.3 秒收住；起点和垫图重合，换成立体时看不出来。 |  |
 | <a id="u-1c4a485f0c"></a>L46–48 | 回调 | 　↳ `this.animate(1300) callback(t)` | 入场补间的每一帧：让角度按一个逐渐收小的正弦左右晃一次。 |  |
 | <a id="u-2f3edb4954"></a>L53–57 | 方法 | ↳ `Inspect.flip()` | 翻面：播放音效，目标角度对齐到整面后再转半圈。 |  |
 | <a id="u-204e880421"></a>L60–65 | 方法 | ↳ `Inspect.light()` | 开关「对光」左右摆动，记录起始时间，返回现在是否开着。 |  |
 | <a id="u-83e4c1e43f"></a>L68–73 | 方法 | ↳ `Inspect.closeUp()` | 未放大时放到 2.5 倍并对准右上角看磨损，已放大则退回；返回是否进入了近看。 |  |
-| <a id="u-55726f20b8"></a>L75–82 | 方法 | ↳ `Inspect.setZoom(value)` | 设置目标倍数（限制在 1 到 `ZOOM_MAX`，低于 1.05 归 1）并按新倍数收紧平移范围；跨过 1.2 倍阈值时调用 `onZoom`。 | → [`clamp`](#u-888341c3c6) |
-| <a id="u-e7bbbd7f6d"></a>L84–88 | 方法 | ↳ `Inspect.pan(dx, dy)` | 按增量移动平移目标，可移范围随放大倍数增大，未放大时为零。 | → [`clamp`](#u-888341c3c6) |
+| <a id="u-55726f20b8"></a>L75–82 | 方法 | ↳ `Inspect.setZoom(value)` | 设置目标倍数（限制在 1 到 `ZOOM_MAX`，低于 1.05 归 1）并按新倍数收紧平移范围；跨过 1.2 倍阈值时调用 `onZoom`。 | → [`clamp`](#u-d4d64cf36c) |
+| <a id="u-e7bbbd7f6d"></a>L84–88 | 方法 | ↳ `Inspect.pan(dx, dy)` | 按增量移动平移目标，可移范围随放大倍数增大，未放大时为零。 | → [`clamp`](#u-d4d64cf36c) |
 | <a id="u-b163eebbfe"></a>L92–100 | 方法 | ↳ `Inspect.down(event)` | 记录按下的指针（只认主键，最多两指），解锁音频并重置拖动状态。 |  |
-| <a id="u-c015fa82ce"></a>L102–126 | 方法 | ↳ `Inspect.move(event)` | 指针移动（超过 6px 才算拖动）：双指按间距缩放；放大超过 1.2 倍时单指平移；否则横向旋转、纵向俯仰。 | → [`clamp`](#u-888341c3c6) |
-| <a id="u-7318b15e78"></a>L128–139 | 方法 | ↳ `Inspect.up(event)` | 所有指针松开后：没拖动则翻面；未放大时顺着甩动方向停到最近的一面并回正俯仰。 | → [`clamp`](#u-888341c3c6) |
+| <a id="u-c015fa82ce"></a>L102–126 | 方法 | ↳ `Inspect.move(event)` | 指针移动（超过 6px 才算拖动）：双指按间距缩放；放大超过 1.2 倍时单指平移；否则横向旋转、纵向俯仰。 | → [`clamp`](#u-d4d64cf36c) |
+| <a id="u-7318b15e78"></a>L128–139 | 方法 | ↳ `Inspect.up(event)` | 所有指针松开后：没拖动则翻面；未放大时顺着甩动方向停到最近的一面并回正俯仰。 | → [`clamp`](#u-d4d64cf36c) |
 | <a id="u-03e4b04ec5"></a>L144–153 | 方法 | ↳ `Inspect.render(now)` | 覆盖 `Stage.render` 做限帧：没有补间也没有指针按着时约 30 帧，拖动和入场时全速；不在补间时把两帧间隔交给 `pace`。 |  |
 | <a id="u-a5451c660d"></a>L156–162 | 方法 | ↳ `Inspect.pace(gap)` | 两帧间隔超过 `SLOW` 就累计，攒够 6 次把像素比乘 0.7（不低于 `RATIO_MIN`）；间隔正常时累计往回减。这样显卡慢的设备拖动时特效不会像停住一样。 |  |
 | <a id="u-ba1f1961d3"></a>L164–186 | 方法 | ↳ `Inspect.draw(now, damping)` | 每帧让角度、俯仰、缩放、平移和摆幅平滑趋近目标，摆好通行证、更新光效时间和镜头距离；始终返回真，一直画下去。系统要求减少动态效果时只停卡的自动摆动，特效照常流动。 | → [`glide`](#u-92ef4fd1dc) |
@@ -1757,114 +1830,116 @@
 
 ### `public/_v024/minigames/pass/pass-letters.js` <a id="f-a442a0a5dc"></a>
 
-> 印刷面着色器里文字栏上立体字的画法（GLSL 文本），导出 `WORDS_AT` 和 `WORDS`，只由 `pass-shader.js` 拼接使用。
+> 印刷面着色器里立体的字和星星的画法（GLSL 文本），导出 `CARVE`（函数）和 `WORDS`（`main` 里的一段），只由 `pass-shader.js` 拼接使用。
 
-- 类型 js · 57 行 · 4,482 字节 · blob `8a2d3f6358` · 解析：acorn (module) · 索引单元 2
-- 被引用：[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)
-- 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)
+- 类型 js · 72 行 · 5,638 字节 · blob `312d393473` · 解析：acorn (module) · 索引单元 4
+- 被引用：[`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)
+- 引用：[`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)
 
-**导出**：[`WORDS_AT`](#u-e7586e2a36)、[`WORDS`](#u-49a058c7d5)
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-15e3505671"></a>L2 | `./card-badge.js?v=20261229-78` | `PATCH` | [`public/_v024/minigames/pass/card-badge.js`](#f-474d50e5f4) |
+
+**导出**：[`CARVE`](#u-85b00aa6d1)、[`WORDS`](#u-c7a30a41de)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-e7586e2a36"></a>L3–5 | const | `WORDS_AT` | GLSL 文本：`wordAt`，把卡面上的一点换算成在文字图 `words` 里的位置，整层缩小一点，字错开时碰不到边框。拼在着色器 `main` 前面。 |  |
-| <a id="u-49a058c7d5"></a>L8–57 | const | `WORDS` | GLSL 文本：着色器 `main` 里画文字栏立体字的一段。按离字的远近叠出影子、侧壁和顶面，字越大越厚；棱彩版是深色字配灰蓝侧壁，其余是白字镶金色或钢蓝色侧壁；最后把字盖住的地方记进 `veil`，特效不盖它。 |  |
+| <a id="u-8fdfd36d19"></a>L4 | 函数 | `number(value)` | 把数字写成着色器里的小数，保留五位。 | ← [`WORDS`](#u-c7a30a41de) |
+| <a id="u-85b00aa6d1"></a>L7–46 | const | `CARVE` | GLSL 文本：`shelfFit` 给出卡面坐标和 `words` 的换算（整层缩小一点，错开时碰不到边框）；`carve` 把一张透明底的图做成 2.5D 画在画面上，字和星星共用：顶面随倾斜错开（`rise`），底脚留在卡面上，侧壁从顶面往底脚一层层叠出来、朝下的一面更暗，顶面左上的边迎光、右下的边暗一线，影子落在底脚旁边，四周压一圈贴着字的暗边，最后记进 `veil`。`trim` 是侧壁的颜色，不给就用字本身压暗的颜色；取图都写明密度或层级，否则部分手机会画出虚线。 |  |
+| <a id="u-c7a30a41de"></a>L49–72 | const | `WORDS` | GLSL 文本：着色器 `main` 里画最上面一层的一段，所有的卡都有。先画文字栏上的字（`worded`）：字越大越厚，名字最厚、钢印号次之、条码最薄，大字的侧壁镶成金色（6 星精二和猩红）、钢蓝色（其余）或随转动变化的彩虹色（棱彩版）；再在 `PATCH` 的位置画星星和框（`badged`）。都交给 `carve`。 | → [`number`](#u-8fdfd36d19) |
 
 ### `public/_v024/minigames/pass/pass-model.js` <a id="f-176f0e65b8"></a>
 
-> 通行证立体模型与公共 3D 工具：外形、把正反印刷贴上去（着色器在 `pass-shader.js`）、挂带、资源释放和画布舞台基类 `Stage`（含露面前后台编译和上传贴图的 `prime`）。`passArt` 决定一张卡要不要分层、字怎么排，卡面交给 `card-face.js`、`card-layers.js` 处理。导出 `passArt`、`makePass`、`release`、`Stage` 及 `clamp` 等小工具，由 `unbox.js` 和 `pass-inspect.js` 共用。
+> 通行证立体模型与公共 3D 工具：外形、把正反印刷贴上去（着色器在 `pass-shader.js`）、挂带、资源释放和画布舞台基类 `Stage`（含露面前后台编译和上传贴图的 `prime`）。两面的贴图由 `pass-art.js` 的 `passArt` 备好传进来。导出 `makePass`、`release`、`Stage` 及 `clamp` 等小工具，由 `unbox.js` 和 `pass-inspect.js` 共用。
 
-- 类型 js · 381 行 · 16,499 字节 · blob `7cc8333e84` · 解析：acorn (module) · 索引单元 49
-- 被引用：[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
-- 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)
+- 类型 js · 337 行 · 14,233 字节 · blob `602b3190b4` · 解析：acorn (module) · 索引单元 44
+- 被引用：[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
+- 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
 | <a id="u-5c77d70ff3"></a>L3 | `./vendor/three.module.min.js` | `THREE` | [`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94) |
-| <a id="u-ad91100c7c"></a>L4 | `./box-art.js?v=20261229-77` | `labelArt, passRear, strapArt` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-113bf6f571"></a>L5 | `./card-face.js?v=20261229-77` | `passFront, passPair` | [`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15) |
-| <a id="u-875fafab27"></a>L6 | `./card-layers.js?v=20261229-77` | `passLayers, passWhole` | [`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1) |
-| <a id="u-9f606659bc"></a>L7 | `./card-words.js?v=20261229-77` | `stampWords` | [`public/_v024/minigames/pass/card-words.js`](#f-0b8303225a) |
-| <a id="u-8388418534"></a>L8 | `./pass-shader.js?v=20261229-77` | `PRINT_FRAGMENT, PRINT_VERTEX` | [`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7) |
-| <a id="u-9a0bb55717"></a>L9 | `./pass-traits.js?v=20261229-77` | `colorOf, marksOf, rankOf` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+| <a id="u-1a7da1c514"></a>L4 | `./box-art.js?v=20261229-78` | `labelArt, strapArt` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-2cf76d75e0"></a>L5 | `./pass-art.js?v=20261229-78` | `isLens` | [`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41) |
+| <a id="u-bf364cd7bc"></a>L6 | `./pass-shader.js?v=20261229-78` | `PRINT_FRAGMENT, PRINT_VERTEX` | [`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7) |
+| <a id="u-485db8de5e"></a>L7 | `./pass-traits.js?v=20261229-78` | `marksOf` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
 
-**导出**：[`clamp`](#u-888341c3c6)、[`ease`](#u-11a500681b)、[`textureOf`](#u-cb60cd300f)、[`add`](#u-c816357151)、[`pivot`](#u-e984b4ff4c)、[`block`](#u-b26705df34)、[`passArt`](#u-c9b4542c57)、[`makePass`](#u-c54671564f)、[`release`](#u-975bd48f82)、[`Stage`](#u-dc877c486b)
+**导出**：[`clamp`](#u-d4d64cf36c)、[`ease`](#u-2431d02328)、[`textureOf`](#u-1094c8b34c)、[`add`](#u-64cf3c4393)、[`pivot`](#u-da562b964a)、[`block`](#u-048b999dc4)、[`makePass`](#u-1497d3e21f)、[`release`](#u-0283eabd2c)、[`Stage`](#u-e50189bbd0)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-888341c3c6"></a>L11 | 函数 | `clamp(value, low = 0, high = 1)` | 导出：把数值限制在 `low` 到 `high` 之间，默认 0 到 1；动画进度、手势、缩放和像素比都用它。 | ← [`Inspect.setZoom`](#u-55726f20b8) [`Inspect.pan`](#u-e7bbbd7f6d) [`Inspect.move`](#u-c015fa82ce) [`Inspect.up`](#u-7318b15e78) [`ease`](#u-11a500681b) [`passArt`](#u-c9b4542c57) …+9 |
-| <a id="u-11a500681b"></a>L12–15 | 函数 | `ease(value)` | 导出的平滑缓动：先限制在 0 到 1，再按两端平缓的曲线映射。 | → [`clamp`](#u-888341c3c6)<br>← [`Unbox.enter`](#u-6f18efcb00) [`Unbox.unseal`](#u-b3681cbadb) [`Unbox.suspense`](#u-fcf8da635b) [`Unbox.present`](#u-506b1517c5) [`Unbox.deal`](#u-c023c97e85) [`Unbox.show`](#u-edf040ac64) …+3 |
-| <a id="u-cb60cd300f"></a>L17–21 | 函数 | `textureOf(canvas)` | 导出：把画布变成贴图，并开 8 倍各向异性过滤让斜看时更清楚。 | ← [`print`](#u-5b941fce8d) [`extra`](#u-46901e9de7) [`textile`](#u-9642088314) [`foilMaterial`](#u-0ce110af60) [`makeBox`](#u-302b05089c) |
-| <a id="u-c816357151"></a>L23–28 | 函数 | `add(parent, geometry, material, z = 0)` | 导出：建一个网格，设好前后位置 `z` 并加到父节点，返回网格。 | ← [`block`](#u-b26705df34) [`print`](#u-5b941fce8d) [`makeStrap`](#u-f129e1d595) [`makePass`](#u-c54671564f) [`makeBox`](#u-302b05089c) [`lid`](#u-bc238ac8b9) |
-| <a id="u-e984b4ff4c"></a>L30–35 | 函数 | `pivot(parent, x, y, z)` | 导出：在 `parent` 下建一个位于 (x, y, z) 的空组并返回，当作转轴或挂点。 | ← [`makeStrap`](#u-f129e1d595) [`makePass`](#u-c54671564f) [`makeBox`](#u-302b05089c) [`lid`](#u-bc238ac8b9) |
-| <a id="u-b26705df34"></a>L37–39 | 函数 | `block(group, w, h, d, material)` | 导出：往组里加一个 w × h × d 的长方体网格并返回。 | → [`add`](#u-c816357151)<br>← [`makeStrap`](#u-f129e1d595) [`makeBox`](#u-302b05089c) |
-| <a id="u-cfe293dd01"></a>L41 | 注释 | `---------- 通行证 ----------` |  |  |
-| <a id="u-36b9597636"></a>L43–57 | 函数 | `roundedRect(width, height, radius)` | 生成圆角长方形的 three.js 外形。 | ← [`passShape`](#u-3e8a973636) |
-| <a id="u-3e8a973636"></a>L59–69 | 函数 | `passShape()` | 生成通行证外形：圆角长方形，顶部开一条穿挂带的长孔，比挂带宽一圈；尺寸要和着色器里的 `rimOf` 一致。 | → [`roundedRect`](#u-36b9597636)<br>← [`makePass`](#u-c54671564f) |
-| <a id="u-34d653ac45"></a>L72 | 函数 | `isLens(tier, finish)` | 判断是不是光栅卡：稀有品质、`finish` 为 3。 | ← [`print`](#u-5b941fce8d) [`passArt`](#u-c9b4542c57) |
-| <a id="u-23e6a32f3e"></a>L74 | 函数 | `depthOf(tier, finish)` | 画面最前和最后之间的高低差：立体款式最高（1），6 星精二和大隐藏 0.95（大隐藏的默认款式也有），6 星精一 0.85，镭射和水纹 0.6；光栅、最低一档和其余默认款式为 0。 | ← [`print`](#u-5b941fce8d) |
-| <a id="u-5b941fce8d"></a>L77–131 | 函数 | `print(parent, shape, art, rear = false)` | 把一面印刷贴到通行证外形上，`rear` 为真时左右翻转、调换绕向并朝背面。按 `art` 的分档、款式、磨损、种子配置着色器、`passLayers` 的各层贴图、文字栏上的字 `art.words`（只在正面，有字时 `worded` 为 1，`shelf` 是它占卡面多高，按画布的宽高比算，字的画布是卡面的两倍大）、光栅的另一张图和伤痕图（背面光效弱一档、种子错开，大隐藏的背面不降档）；棱彩版定义 `PRISM` 宏和白底亮度 `PAPER`、关掉金属感 `foil`，第四档以上定义 `HIGH`；立绘和深度图在边上镜像延伸。返回材质供更新 `time`。 | → [`isLens`](#u-34d653ac45) [`extra`](#u-46901e9de7) [`textureOf`](#u-cb60cd300f) [`depthOf`](#u-23e6a32f3e) [`marksOf`](#u-0bc5f64802) [`add`](#u-c816357151)<br>← [`makePass`](#u-c54671564f) |
-| <a id="u-46901e9de7"></a>L90 | 函数 | ↳ `extra(canvas)` | 把画布转成贴图，没有画布时返回 `null`。 | → [`textureOf`](#u-cb60cd300f)<br>← [`print`](#u-5b941fce8d) |
-| <a id="u-f129e1d595"></a>L134–169 | 函数 | `makeStrap(parent, wear)` | 搭出扣环、扣针、黑色挂带、侧面布标（`labelArt`）和顶上一道圆柱折边，加到 `parent`。挂带是前后两层贴着 `strapArt` 的织带，中间的芯到卡顶上面为止，两层夹着卡顶的横梁往下，在长孔里由半个圆筒兜个弯接上，花纹接着前面那层往下织。`wear` 越高织带和布标越发灰黄。由 `makePass` 调用。 | → [`pivot`](#u-e984b4ff4c) [`add`](#u-c816357151) [`point`](#u-99830da33e) [`block`](#u-b26705df34) [`textile`](#u-9642088314) [`strapArt`](#u-c081ef2494) …+1<br>← [`makePass`](#u-c54671564f) |
-| <a id="u-99830da33e"></a>L137 | 函数 | ↳ `point([x, y])` | 把二维坐标变成曲线用的三维点。 | ← [`makeStrap`](#u-f129e1d595) |
-| <a id="u-9642088314"></a>L144–148 | 函数 | ↳ `textile(canvas)` | 把画布做成双面布料材质（sRGB），按磨损程度向灰黄色调色；用于挂带和布标。 | → [`textureOf`](#u-cb60cd300f)<br>← [`makeStrap`](#u-f129e1d595) |
-| <a id="u-c9b4542c57"></a>L172–212 | 函数 | `async passArt(card)` | 导出：备好通行证两面画布，`card.title` 是印在卡背上的英文名；返回 `{ front, rear, layers, pair, words, tier, color, prism, finish, wear, seed, flat }`，`color` 是 `colorOf` 给出的星级颜色，卡背和背景光用。等字体和卡面图就绪（星级颜色也传给 `passFront` 做文字栏的底光），卡面读不到时正面用卡背代替；款式取 `card.finish`，不给就是素面。文字栏上的字要重新排，这里备好 `text`：英文名（`card.title`，没有就用 `card.name`）、精英几阶段（卡面图或立绘的地址带 `_e1.` 或 `_1.webp` 的是精一）、钢印号（`card.serial`，没有就用卡面图文件名开头的四位样卡编号）、小字的颜色（红色大隐藏给浅金色，其余照卡面上的）。特殊款式（光栅除外）和大隐藏的所有款式都用 `passLayers` 拆出人物层，普通卡不读深度图；不分层的卡面交给 `passWhole` 把字换成重新排的、画面铺到卡底（精一的立绘是从成品卡面抠的，下面没有画面，不给它立绘，文字栏留着）；`words` 是重新排的字，着色器把它做成最上面一层有厚度的字，这时 `front` 上没有字。光栅卡用 `passPair` 取另一张卡面，用原来的卡面，字不重排；`wear` 限制在 0–1，缺省为全新。`flat()` 返回没有 3D 时用的平面正面。 | → [`colorOf`](#u-7f371a21de) [`passFront`](#u-0f0a6e8c32) [`passRear`](#u-e694bf2d35) [`rankOf`](#u-df7a9b6489) [`isLens`](#u-34d653ac45) [`passLayers`](#u-e2bb1e311d) …+3<br>← [`Unbox.prepare`](#u-9aed9b4b44) [`createUnbox`](#u-245e6018e3) |
-| <a id="u-e72d77bd74"></a>L206–210 | 函数 | ↳ `flat()` | `passArt` 返回的方法：没有 3D 时用的平面正面。正面画布上还没有字时先用 `stampWords` 把字印上去（只印一次），返回正面画布。`card-viewer.js` 的 `flatStage` 调用。 | → [`stampWords`](#u-d8190f4af3) |
-| <a id="u-c54671564f"></a>L215–226 | 函数 | `makePass(art)` | 导出：按 `passArt()` 的结果搭出带厚度倒角的通行证（机身随磨损发黄变糙）、正反印刷面和挂带；`userData` 存 `art`、挂带转轴 `fitting` 和两面材质 `faces`。 | → [`passShape`](#u-3e8a973636) [`add`](#u-c816357151) [`print`](#u-5b941fce8d) [`pivot`](#u-e984b4ff4c) [`makeStrap`](#u-f129e1d595)<br>← [`Inspect.constructor`](#u-62e9cc355a) [`Unbox.hang`](#u-6553dcb837) [`Unbox.warm`](#u-09a0d5e966) |
-| <a id="u-975bd48f82"></a>L229–238 | 函数 | `release(group)` | 导出：把一个组从场景移除，并释放其中网格的几何体、普通贴图、着色器里的贴图和材质；传空值时什么也不做。 | ← [`Stage.dispose`](#u-da127ec956) [`Unbox.clearOld`](#u-33eb14118c) [`Unbox.present`](#u-506b1517c5) [`Unbox.show`](#u-edf040ac64) [`Unbox.dispose`](#u-3d30992ece) [`swap`](#u-8d85833368) |
-| <a id="u-a3ea33e90e"></a>L231–237 | 回调 | ↳ `group?.traverse(fn) callback(object)` | 释放单个网格的几何体、`map` 贴图、uniforms 里的所有贴图和材质；非网格对象跳过。 |  |
-| <a id="u-31a4cfe7b6"></a>L240 | 注释 | `---------- 舞台 ----------` |  |  |
-| <a id="u-dd54a54032"></a>L243–249 | 函数 | `nextFrame()` | 等下一帧的 Promise；页面在后台时没有下一帧，最多等 100 毫秒。`Stage.prime` 用它把准备工作拆到各帧里。 | ← [`Stage.prime`](#u-fd260a6a5e) |
-| <a id="u-d7756dad32"></a>L243–249 | 回调 | ↳ `Promise(fn) callback(resolve)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-1fc7b3c99b"></a>L245–248 | 回调 | 　↳ `requestAnimationFrame(fn) callback()` | 下一帧到了：取消 100 毫秒的兜底计时并放行。 |  |
-| <a id="u-dc877c486b"></a>L252–381 | 类 | `class Stage` | 导出的 3D 舞台基类：管理画布、WebGL2 渲染器、镜头、灯光、单个补间、尺寸监听、按需绘制、露面前的准备（`prime`）和指针事件，`Unbox`、`Showcase`、`Inspect` 都继承它。子类实现 `draw(now, damping)`（返回真表示继续画）和 `down`/`move`/`up`；不支持 WebGL2 时抛错。 |  |
-| <a id="u-5e811b960b"></a>L253–282 | 方法 | ↳ `Stage.constructor(stage, lost)` | 在 `stage` 元素里建好场景、镜头、灯光和透明画布，像素比限制在 1.5 到 2，绑定尺寸监听和指针事件；不支持 WebGL2 时抛错。画面丢失时先销毁自己再调 `lost()`。 | → [`clamp`](#u-888341c3c6) |
-| <a id="u-5a74376a87"></a>L264–269 | 回调 | 　↳ `canvas.addEventListener('webglcontextlost') callback(event)` | WebGL 画面丢失时释放舞台并通知调用方；主动释放引起的不处理。 |  |
-| <a id="u-39e7afb382"></a>L276 | 回调 | 　↳ `ResizeObserver(fn) callback()` | （内联小回调） |  |
-| <a id="u-54bd1d4007"></a>L279 | 函数 | 　↳ `stage.onpointerdown(event)` | 把按下事件交给 `down`。 |  |
-| <a id="u-fdf4c9fb38"></a>L280 | 函数 | 　↳ `stage.onpointermove(event)` | 把移动事件交给 `move`。 |  |
-| <a id="u-e9db1fd2e3"></a>L281 | 函数 | 　↳ `stage.onlostpointercapture(event)` | 抬起、取消和失去捕获都交给 `up`。 |  |
-| <a id="u-fc85f5342f"></a>L284–291 | 方法 | ↳ `Stage.resize()` | 按舞台元素当前大小更新画布尺寸和镜头宽高比，并请求重画；构造时调一次，之后由 ResizeObserver 触发。 |  |
-| <a id="u-43fe9e48ab"></a>L294–297 | 方法 | ↳ `Stage.fit(width, height)` | 返回镜头要退到多远，才能在当前宽高比下完整看到 `width` × `height` 的范围；子类的 `draw` 用它定镜头距离。 |  |
-| <a id="u-fd260a6a5e"></a>L303–328 | 方法 | ↳ `async Stage.prime()` | 露面前的准备：暂停绘制，用 `compileAsync` 在后台编译着色器，把用到的贴图一帧传一张，再空画一遍，之后动起来不会卡。都好了返回真，期间舞台被销毁返回假。 | → [`nextFrame`](#u-dd54a54032) |
-| <a id="u-6c6f214112"></a>L311–314 | 回调 | 　↳ `scene.traverse(fn) callback({ material })` | 遍历场景，收集材质的 `map` 和着色器参数里的所有贴图，供 `prime` 逐张上传。 |  |
-| <a id="u-03495ff0c4"></a>L330–332 | 方法 | ↳ `Stage.request()` | 请求下一帧绘制；已经排了一帧、已销毁或已暂停时不重复请求。 |  |
-| <a id="u-28d61febc1"></a>L334–341 | 方法 | ↳ `Stage.animate(ms, update)` | 开始一段 `ms` 毫秒的补间，每帧用 0 到 1 的进度调用 `update`，播完或被打断都会兑现返回的 Promise。同时只有一段，新的会先停掉旧的；已销毁时直接兑现，不播放。 |  |
-| <a id="u-c7b516d5f3"></a>L337–340 | 回调 | 　↳ `Promise(fn) callback(resolve)` | 记录补间参数并请求绘制，结束时由 `render` 或 `stop` 完成它。 |  |
-| <a id="u-ea4843a34c"></a>L343–347 | 方法 | ↳ `Stage.stop()` | 中止当前补间并兑现它的 Promise，不会补调最后一次 `update`；没有补间时什么也不做。 |  |
-| <a id="u-659bc8fc36"></a>L349–367 | 方法 | ↳ `Stage.render(now)` | 每帧的绘制入口：推进补间，按帧间隔算出与帧率无关的阻尼系数，调用子类 `draw` 后渲染；还有补间或 `draw` 返回真就继续请求下一帧，否则停下来。 | → [`clamp`](#u-888341c3c6) |
-| <a id="u-da127ec956"></a>L369–380 | 方法 | ↳ `Stage.dispose()` | 销毁舞台：停掉补间、动画帧和尺寸监听，解绑指针事件，释放盒子和通行证，销毁渲染器并移除画布；重复调用无效。画面丢失和 `reveal.js`、`draw-stage.js` 收尾时调用。 | → [`release`](#u-975bd48f82) |
+| <a id="u-d4d64cf36c"></a>L9 | 函数 | `clamp(value, low = 0, high = 1)` | 导出：把数值限制在 `low` 到 `high` 之间，默认 0 到 1；动画进度、手势、缩放和像素比都用它。 | ← [`Inspect.setZoom`](#u-55726f20b8) [`Inspect.pan`](#u-e7bbbd7f6d) [`Inspect.move`](#u-c015fa82ce) [`Inspect.up`](#u-7318b15e78) [`ease`](#u-2431d02328) [`Stage.constructor`](#u-b92aa9dc34) …+8 |
+| <a id="u-2431d02328"></a>L10–13 | 函数 | `ease(value)` | 导出的平滑缓动：先限制在 0 到 1，再按两端平缓的曲线映射。 | → [`clamp`](#u-d4d64cf36c)<br>← [`Unbox.enter`](#u-1b8bd8e97a) [`Unbox.unseal`](#u-b618227a2a) [`Unbox.suspense`](#u-98820c9385) [`Unbox.present`](#u-652e22e1a6) [`Unbox.deal`](#u-ba8a089c93) [`Unbox.show`](#u-acb34f8d9c) …+3 |
+| <a id="u-1094c8b34c"></a>L15–19 | 函数 | `textureOf(canvas)` | 导出：把画布变成贴图，并开 8 倍各向异性过滤让斜看时更清楚。 | ← [`print`](#u-569d51b29a) [`extra`](#u-75372b2666) [`textile`](#u-ab6d089e6e) [`foilMaterial`](#u-9d7b604103) [`makeBox`](#u-a67b7a8adc) |
+| <a id="u-64cf3c4393"></a>L21–26 | 函数 | `add(parent, geometry, material, z = 0)` | 导出：建一个网格，设好前后位置 `z` 并加到父节点，返回网格。 | ← [`block`](#u-048b999dc4) [`print`](#u-569d51b29a) [`makeStrap`](#u-9c8a2eafe1) [`makePass`](#u-1497d3e21f) [`makeBox`](#u-a67b7a8adc) [`lid`](#u-ac6007b54d) |
+| <a id="u-da562b964a"></a>L28–33 | 函数 | `pivot(parent, x, y, z)` | 导出：在 `parent` 下建一个位于 (x, y, z) 的空组并返回，当作转轴或挂点。 | ← [`makeStrap`](#u-9c8a2eafe1) [`makePass`](#u-1497d3e21f) [`makeBox`](#u-a67b7a8adc) [`lid`](#u-ac6007b54d) |
+| <a id="u-048b999dc4"></a>L35–37 | 函数 | `block(group, w, h, d, material)` | 导出：往组里加一个 w × h × d 的长方体网格并返回。 | → [`add`](#u-64cf3c4393)<br>← [`makeStrap`](#u-9c8a2eafe1) [`makeBox`](#u-a67b7a8adc) |
+| <a id="u-e21d79e56e"></a>L39 | 注释 | `---------- 通行证 ----------` |  |  |
+| <a id="u-c3d1f72fd5"></a>L41–55 | 函数 | `roundedRect(width, height, radius)` | 生成圆角长方形的 three.js 外形。 | ← [`passShape`](#u-1d163026fb) |
+| <a id="u-1d163026fb"></a>L57–67 | 函数 | `passShape()` | 生成通行证外形：圆角长方形，顶部开一条穿挂带的长孔，比挂带宽一圈；尺寸要和着色器里的 `rimOf` 一致。 | → [`roundedRect`](#u-c3d1f72fd5)<br>← [`makePass`](#u-1497d3e21f) |
+| <a id="u-a57677294b"></a>L70 | 函数 | `depthOf(tier, finish)` | 画面最前和最后之间的高低差：立体款式最高（1），6 星精二和大隐藏 0.95（大隐藏的默认款式也有），6 星精一 0.85，镭射和水纹 0.6；光栅、最低一档和其余默认款式为 0。 | ← [`print`](#u-569d51b29a) |
+| <a id="u-569d51b29a"></a>L73–130 | 函数 | `print(parent, shape, art, rear = false)` | 把一面印刷贴到通行证外形上，`rear` 为真时左右翻转、调换绕向并朝背面。按 `art` 的分档、款式、磨损、种子配置着色器、`passLayers` 的各层贴图、最上面一层的字 `art.words` 和星星 `art.badge`（只在正面，有的时候 `worded`、`badged` 为 1；`shelf` 是字占卡面多高，按画布的宽高比算，字的画布是卡面的两倍大）、光栅的另一张图和伤痕图（背面光效弱一档、种子错开，大隐藏的背面不降档）；棱彩版定义 `PRISM` 宏和白底亮度 `PAPER`、关掉金属感 `foil`，第四档以上定义 `HIGH`；立绘和深度图在边上镜像延伸。返回材质供更新 `time`。 | → [`isLens`](#u-2795a2b8c8) [`extra`](#u-75372b2666) [`textureOf`](#u-1094c8b34c) [`depthOf`](#u-a57677294b) [`marksOf`](#u-0bc5f64802) [`add`](#u-64cf3c4393)<br>← [`makePass`](#u-1497d3e21f) |
+| <a id="u-75372b2666"></a>L86 | 函数 | ↳ `extra(canvas)` | 把画布转成贴图，没有画布时返回 `null`。 | → [`textureOf`](#u-1094c8b34c)<br>← [`print`](#u-569d51b29a) |
+| <a id="u-9c8a2eafe1"></a>L133–168 | 函数 | `makeStrap(parent, wear)` | 搭出扣环、扣针、黑色挂带、侧面布标（`labelArt`）和顶上一道圆柱折边，加到 `parent`。挂带是前后两层贴着 `strapArt` 的织带，中间的芯到卡顶上面为止，两层夹着卡顶的横梁往下，在长孔里由半个圆筒兜个弯接上，花纹接着前面那层往下织。`wear` 越高织带和布标越发灰黄。由 `makePass` 调用。 | → [`pivot`](#u-da562b964a) [`add`](#u-64cf3c4393) [`point`](#u-0d26ed7f04) [`block`](#u-048b999dc4) [`textile`](#u-ab6d089e6e) [`strapArt`](#u-c081ef2494) …+1<br>← [`makePass`](#u-1497d3e21f) |
+| <a id="u-0d26ed7f04"></a>L136 | 函数 | ↳ `point([x, y])` | 把二维坐标变成曲线用的三维点。 | ← [`makeStrap`](#u-9c8a2eafe1) |
+| <a id="u-ab6d089e6e"></a>L143–147 | 函数 | ↳ `textile(canvas)` | 把画布做成双面布料材质（sRGB），按磨损程度向灰黄色调色；用于挂带和布标。 | → [`textureOf`](#u-1094c8b34c)<br>← [`makeStrap`](#u-9c8a2eafe1) |
+| <a id="u-1497d3e21f"></a>L171–182 | 函数 | `makePass(art)` | 导出：按 `passArt()` 的结果搭出带厚度倒角的通行证（机身随磨损发黄变糙）、正反印刷面和挂带；`userData` 存 `art`、挂带转轴 `fitting` 和两面材质 `faces`。 | → [`passShape`](#u-1d163026fb) [`add`](#u-64cf3c4393) [`print`](#u-569d51b29a) [`pivot`](#u-da562b964a) [`makeStrap`](#u-9c8a2eafe1)<br>← [`Inspect.constructor`](#u-62e9cc355a) [`Unbox.hang`](#u-0fe6bd4f3c) [`Unbox.warm`](#u-b594c89c13) |
+| <a id="u-0283eabd2c"></a>L185–194 | 函数 | `release(group)` | 导出：把一个组从场景移除，并释放其中网格的几何体、普通贴图、着色器里的贴图和材质；传空值时什么也不做。 | ← [`Stage.dispose`](#u-8f81931e16) [`Unbox.clearOld`](#u-6ae8778b46) [`Unbox.present`](#u-652e22e1a6) [`Unbox.show`](#u-acb34f8d9c) [`Unbox.dispose`](#u-55cfd4c735) [`swap`](#u-a1b757b8c4) |
+| <a id="u-2239e3c8d4"></a>L187–193 | 回调 | ↳ `group?.traverse(fn) callback(object)` | 释放单个网格的几何体、`map` 贴图、uniforms 里的所有贴图和材质；非网格对象跳过。 |  |
+| <a id="u-976e1842dc"></a>L196 | 注释 | `---------- 舞台 ----------` |  |  |
+| <a id="u-ca3c181926"></a>L199–205 | 函数 | `nextFrame()` | 等下一帧的 Promise；页面在后台时没有下一帧，最多等 100 毫秒。`Stage.prime` 用它把准备工作拆到各帧里。 | ← [`Stage.prime`](#u-d5f0b27290) |
+| <a id="u-d296a62e3a"></a>L199–205 | 回调 | ↳ `Promise(fn) callback(resolve)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1063f408ca"></a>L201–204 | 回调 | 　↳ `requestAnimationFrame(fn) callback()` | 下一帧到了：取消 100 毫秒的兜底计时并放行。 |  |
+| <a id="u-e50189bbd0"></a>L208–337 | 类 | `class Stage` | 导出的 3D 舞台基类：管理画布、WebGL2 渲染器、镜头、灯光、单个补间、尺寸监听、按需绘制、露面前的准备（`prime`）和指针事件，`Unbox`、`Showcase`、`Inspect` 都继承它。子类实现 `draw(now, damping)`（返回真表示继续画）和 `down`/`move`/`up`；不支持 WebGL2 时抛错。 |  |
+| <a id="u-b92aa9dc34"></a>L209–238 | 方法 | ↳ `Stage.constructor(stage, lost)` | 在 `stage` 元素里建好场景、镜头、灯光和透明画布，像素比限制在 1.5 到 2，绑定尺寸监听和指针事件；不支持 WebGL2 时抛错。画面丢失时先销毁自己再调 `lost()`。 | → [`clamp`](#u-d4d64cf36c) |
+| <a id="u-eab72ad91e"></a>L220–225 | 回调 | 　↳ `canvas.addEventListener('webglcontextlost') callback(event)` | WebGL 画面丢失时释放舞台并通知调用方；主动释放引起的不处理。 |  |
+| <a id="u-e0f07344de"></a>L232 | 回调 | 　↳ `ResizeObserver(fn) callback()` | （内联小回调） |  |
+| <a id="u-0d323d0bac"></a>L235 | 函数 | 　↳ `stage.onpointerdown(event)` | 把按下事件交给 `down`。 |  |
+| <a id="u-c320a3cba6"></a>L236 | 函数 | 　↳ `stage.onpointermove(event)` | 把移动事件交给 `move`。 |  |
+| <a id="u-5ce8e01ec2"></a>L237 | 函数 | 　↳ `stage.onlostpointercapture(event)` | 抬起、取消和失去捕获都交给 `up`。 |  |
+| <a id="u-2f0ad5deb5"></a>L240–247 | 方法 | ↳ `Stage.resize()` | 按舞台元素当前大小更新画布尺寸和镜头宽高比，并请求重画；构造时调一次，之后由 ResizeObserver 触发。 |  |
+| <a id="u-7f0ce2c91f"></a>L250–253 | 方法 | ↳ `Stage.fit(width, height)` | 返回镜头要退到多远，才能在当前宽高比下完整看到 `width` × `height` 的范围；子类的 `draw` 用它定镜头距离。 |  |
+| <a id="u-d5f0b27290"></a>L259–284 | 方法 | ↳ `async Stage.prime()` | 露面前的准备：暂停绘制，用 `compileAsync` 在后台编译着色器，把用到的贴图一帧传一张，再空画一遍，之后动起来不会卡。都好了返回真，期间舞台被销毁返回假。 | → [`nextFrame`](#u-ca3c181926) |
+| <a id="u-b5b75bbfc0"></a>L267–270 | 回调 | 　↳ `scene.traverse(fn) callback({ material })` | 遍历场景，收集材质的 `map` 和着色器参数里的所有贴图，供 `prime` 逐张上传。 |  |
+| <a id="u-17f754bb30"></a>L286–288 | 方法 | ↳ `Stage.request()` | 请求下一帧绘制；已经排了一帧、已销毁或已暂停时不重复请求。 |  |
+| <a id="u-edd9af6c53"></a>L290–297 | 方法 | ↳ `Stage.animate(ms, update)` | 开始一段 `ms` 毫秒的补间，每帧用 0 到 1 的进度调用 `update`，播完或被打断都会兑现返回的 Promise。同时只有一段，新的会先停掉旧的；已销毁时直接兑现，不播放。 |  |
+| <a id="u-3fc8666038"></a>L293–296 | 回调 | 　↳ `Promise(fn) callback(resolve)` | 记录补间参数并请求绘制，结束时由 `render` 或 `stop` 完成它。 |  |
+| <a id="u-abb05e3e90"></a>L299–303 | 方法 | ↳ `Stage.stop()` | 中止当前补间并兑现它的 Promise，不会补调最后一次 `update`；没有补间时什么也不做。 |  |
+| <a id="u-83ef34701d"></a>L305–323 | 方法 | ↳ `Stage.render(now)` | 每帧的绘制入口：推进补间，按帧间隔算出与帧率无关的阻尼系数，调用子类 `draw` 后渲染；还有补间或 `draw` 返回真就继续请求下一帧，否则停下来。 | → [`clamp`](#u-d4d64cf36c) |
+| <a id="u-8f81931e16"></a>L325–336 | 方法 | ↳ `Stage.dispose()` | 销毁舞台：停掉补间、动画帧和尺寸监听，解绑指针事件，释放盒子和通行证，销毁渲染器并移除画布；重复调用无效。画面丢失和 `reveal.js`、`draw-stage.js` 收尾时调用。 | → [`release`](#u-0283eabd2c) |
 
 ### `public/_v024/minigames/pass/pass-shader.js` <a id="f-1e2d9ec4e7"></a>
 
-> 通行证印刷面的着色器主体：导出顶点着色器 `PRINT_VERTEX` 和片元着色器 `PRINT_FRAGMENT`，后者拼入 `pass-effects.js` 的光效和 `pass-letters.js` 的立体字；分层错位、棱彩底色、光栅翻图、边框、磨损都在它的 `main` 里。由 `pass-model.js` 的 `print` 使用。
+> 通行证印刷面的着色器主体：导出顶点着色器 `PRINT_VERTEX` 和片元着色器 `PRINT_FRAGMENT`，后者拼入 `pass-effects.js` 的光效和 `pass-letters.js` 的立体的字和星星；分层错位、棱彩底色、光栅翻图、边框、磨损都在它的 `main` 里。由 `pass-model.js` 的 `print` 使用。
 
-- 类型 js · 262 行 · 18,414 字节 · blob `14030de6e0` · 解析：acorn (module) · 索引单元 4
-- 被引用：[`public/_v024/minigames/pass/card-face.js`](#f-2ba62f7a15)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)
-- 引用：[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)
+- 类型 js · 260 行 · 17,696 字节 · blob `3d51b7e081` · 解析：acorn (module) · 索引单元 4
+- 被引用：[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)
+- 引用：[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`public/_v024/minigames/pass/card-layers.js`](#f-352a7c0ce1)、[`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4)、[`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-270db29dd2"></a>L2 | `./pass-effects.js?v=20261229-77` | `EFFECTS` | [`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4) |
-| <a id="u-0119ad7821"></a>L3 | `./pass-letters.js?v=20261229-77` | `WORDS, WORDS_AT` | [`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc) |
+| <a id="u-dd48a62ead"></a>L2 | `./pass-effects.js?v=20261229-78` | `EFFECTS` | [`public/_v024/minigames/pass/pass-effects.js`](#f-cc4d603bb4) |
+| <a id="u-1cd288fee2"></a>L3 | `./pass-letters.js?v=20261229-78` | `CARVE, WORDS` | [`public/_v024/minigames/pass/pass-letters.js`](#f-a442a0a5dc) |
 
 **导出**：[`PRINT_VERTEX`](#u-e66b532e38)、[`PRINT_FRAGMENT`](#u-3d79055ef2)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-e66b532e38"></a>L5–7 | const | `PRINT_VERTEX` | 印刷面的顶点着色器：传出贴图坐标和法线。 |  |
-| <a id="u-3d79055ef2"></a>L21–262 | const | `PRINT_FRAGMENT` | 通行证印刷面片元着色器，从下往上是底图、立绘、不动的前景、特效、磨损。分层时（`split`）用固定步数的对半查找，在 `heightAt` 给出的高度上找出错开到当前像素的画面，整幅立绘各处按自己的深度错开；`heightAt` 取深度图 `relief`，一直到文字栏都是立体的；深色的卡不切画面，没有单独一块文字栏：画面和人物的腿一直铺到卡底，下面也不压暗；棱彩版的画面按错开后的位置渐渐换成白纸（`sink`）。文字栏上的字（`words`，有字时 `worded` 为 1，分不分层的卡都有）是最上面的一层，做成 2.5D：像一块块立着的字，歪过去时顶面错开得最多（`rise`），字脚留在卡面上，侧壁跟着变宽变窄，影子落在字脚旁边，正着看也露出右边和下边的侧壁；字越大越厚（`heft`）：名字最厚，钢印号次之，其余小字薄一些，条码最薄；侧壁从顶面往字脚一层层叠出来，朝下的一面比朝右的暗，顶面左上的边迎光、右下的边暗一线；白字的侧壁镶成金色（6 星精二和猩红）或钢蓝色（其余），小字的侧壁是字本身压暗的颜色；字是 `card-words.js` 的 `typeset` 重新排的、比卡面清楚一倍的图，阶段、钢印号、条码这些小字也有厚度，取糊的影子和暗边要多退一级；整层由 `wordAt` 缩小一点（`shelf` 是文字栏占卡面多高），错开时碰不到边框；深色的卡在字的四周压一圈贴着字的暗边，底下的画面再亮也看得清，棱彩版的侧壁是比深色的字浅的灰蓝、影子淡一些。取图的密度由深度图的坡度直接算出来，侧着看人物不发虚；取图都写明层级或密度，否则部分手机显卡会画出虚线；再按坡向加明暗和影子，远处略暗，立体款式在远处另蒙一层蓝雾。`cover`（边框和品质标）盖在最前面不动，小字由 `smallType` 描出来，它们和文字栏上的字都记在 `veil` 里，第四档以上的特效不盖它们。特效主要上在背景上，人物身上正看几乎不加光，倾斜时也只泛出很淡的一层。光栅卡（`lens`）向两侧转过一定角度后竖条纹翻到 `pair` 那张，没有就翻成银蓝单色，品质标不翻。`finish` 为 0 是默认款式，第二档以上加一圈边框；1–4 是特殊款式。着色器按宏分三份编译，每份只带自己用得到的款式，免得编译变慢。不带宏的一份给前三档：`simple`（流光、珠光、星点、柔晕）、`rare`（镭射和水纹；立体和光栅不加光）、`epic`（碎冰、极光、星河、棱镜）。`HIGH` 给第四档和红色大隐藏：日冕 `corona` 是人物背后的一轮太阳和往外流的光；流火 `flames` 是从文字栏后面烧上来、两侧窜得高的火和火星，热气让背景微微晃动，画面下半截可以烧到人物身前一点；虹彩 `iris` 是绕着人物转的彩光；日冕和流火还在人物朝光的一侧打一道光，特殊款式另有流动的金边。红色大隐藏没有特殊款式，边框是红金色、带流动的光；它的默认款式猩红只在正面：背景按明暗换成从近黑到朱红的一套红，原画都看得见，`cascade` 给出一道道往下淌的红光、光幕之间的暗处和积在卡底的雾，从上到下一直到卡底都一样红、不留过渡，人物按深度图绿色通道里的蒙版避开，歪过去时扫过一道红金色的光、背景亮处泛金，人物不盖，只在朝上的轮廓打一圈光。棱彩版用宏 `PRISM` 编译：分层时从白纸开始放立绘，再乘上 `beams` 的彩光，倾斜时两组光带往相反方向移动，文字栏上的彩光淡一些，背面的色块上也照一层；人物蒙版取自深度图的绿色通道，彩光和款式都避开人物。特殊款式只有幻晶，由 `prismatic` 给出颜色和浓淡，空白处先退成白色再上色，画了东西的地方减半，不盖住星星；边框是彩虹渐变。最后按 `wear` 和 `seed` 画磨损。 |  |
+| <a id="u-3d79055ef2"></a>L21–260 | const | `PRINT_FRAGMENT` | 通行证印刷面片元着色器，从下往上是底图、立绘、不动的边框、立体的字和星星、特效、磨损。分层时（`split`）用固定步数的对半查找，在 `heightAt` 给出的高度上找出错开到当前像素的画面，整幅立绘各处按深度图 `relief` 错开，从上到下都是立体的；所有的卡都不切画面，没有单独一块文字栏，下面也不压暗。取图的密度由深度图的坡度直接算出来，侧着看人物不发虚；取图都写明层级或密度，否则部分手机显卡会画出虚线；再按坡向加明暗和影子，远处略暗，立体款式在远处另蒙一层蓝雾。`cover`（边框）盖在前面不动，画面上的小字由 `smallType` 描出来。光栅卡（`lens`）向两侧转过一定角度后竖条纹翻到 `pair` 那张，没有就翻成银蓝单色；翻图在画字之前，字和星星不翻。然后由 `pass-letters.js` 的 `WORDS` 画最上面一层的字和星星。边框、小字、字和星星盖住了多少都记在 `veil` 里，特效不盖它们。特效正面一直到卡底（背面到印字的地方为止，`low`），主要上在背景上，人物身上正看几乎不加光，倾斜时也只泛出很淡的一层。`finish` 为 0 是默认款式，第二档以上加一圈边框；1–4 是特殊款式。着色器按宏分三份编译，每份只带自己用得到的款式，免得编译变慢。不带宏的一份给前三档：`simple`（流光、珠光、星点、柔晕）、`rare`（镭射和水纹；立体和光栅不加光）、`epic`（碎冰、极光、星河、棱镜）。`HIGH` 给第四档和红色大隐藏：日冕 `corona` 是人物背后的一轮太阳和往外流的光；流火 `flames` 是从下面烧上来、两侧窜得高的火和火星，热气让背景微微晃动，画面下半截可以烧到人物身前一点；虹彩 `iris` 是绕着人物转的彩光；日冕和流火还在人物朝光的一侧打一道光，特殊款式另有流动的金边。红色大隐藏没有特殊款式，边框是红金色、带流动的光；它的默认款式猩红只在正面：背景按明暗换成从近黑到朱红的一套红，原画都看得见，`cascade` 给出一道道往下淌的红光、光幕之间的暗处和积在卡底的雾，歪过去时扫过一道红金色的光、背景亮处泛金，人物不盖，只在朝上的轮廓打一圈光。两种大隐藏的人物按深度图绿色通道里的蒙版避开，从头到脚。棱彩版用宏 `PRISM` 编译：分层时从白纸开始放立绘，再乘上 `beams` 的彩光，空白处最浓、场景上淡一些，倾斜时两组光带往相反方向移动，背面的色块上也照一层；特殊款式只有幻晶，由 `prismatic` 给出颜色和浓淡，空白处先退成白色再上色，画了东西的地方减半；边框是彩虹渐变。最后按 `wear` 和 `seed` 画磨损。 |  |
 
 ### `public/_v024/minigames/pass/pass-traits.js` <a id="f-ecaf34567e"></a>
 
 > 通行证星级、分档与磨损的纯数据和绘制，不依赖 three.js：官方星级的文字和颜色（`starsOf`、`colorOf`）、阶段（`stageOf`）、抽取分档的名称和序号、各档的款式名和取款式的 `finishOf`（取消了的款式在这里换掉）、区分红色与棱彩大隐藏的 `toneOf` 和 `tierClass`、棱彩渐变色 `PRISM_TINTS`、检视时通行证的位置（`ROOM`、`LOW`、`seatOf`）、磨损等级、固定种子和划痕图。由 `app.js`、`card-viewer.js`、`pass-model.js`、`reveal.js`、`showcase.js` 等使用。
 
 - 类型 js · 167 行 · 8,916 字节 · blob `b8e96c9701` · 解析：acorn (module) · 索引单元 35
-- 被引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954)、[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)
+- 被引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954)、[`public/_v024/minigames/pass/pass-inspect.js`](#f-796b92f88c)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/pass-shader.js`](#f-1e2d9ec4e7)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`public/_v024/minigames/pass/showcase.js`](#f-eebb43dc84)
 - 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)
 
 **导出**：[`TIERS`](#u-b8155af232)、[`TIER_NAME`](#u-58f8fbc2b6)、[`PRISM_TINTS`](#u-d57e7afc7e)、[`toneOf`](#u-71b4665825)、[`starCount`](#u-d93dba6bfb)、[`starsOf`](#u-5ea7d55951)、[`tierClass`](#u-727946a769)、[`colorOf`](#u-7f371a21de)、[`stageOf`](#u-492ee297e9)、[`rankOf`](#u-df7a9b6489)、[`FINISHES`](#u-784acbf72a)、[`finishOf`](#u-669e0448bc)、[`ROOM`](#u-ab81edab96)、[`LOW`](#u-954eb83529)、[`seatOf`](#u-d3af391d64)、[`WEAR_GRADES`](#u-a41b0001ce)、[`wearGrade`](#u-938c5a85d8)、[`seedOf`](#u-ddc84bfc15)、[`marksOf`](#u-0bc5f64802)、[`flatMarks`](#u-eff220f585)
@@ -1876,12 +1951,12 @@
 | <a id="u-af90e2a5cb"></a>L9 | const | `STAR_COLOR` | 1–6 星的颜色，下标是星级减一；和 `make-stars.py` 印在卡面上的 `INK` 一致。只被 `colorOf` 使用。 |  |
 | <a id="u-d57e7afc7e"></a>L11 | const | `PRISM_TINTS` | 棱彩版从粉到紫的六个颜色，检视器的星级标签（`--badge`）和分享图上的星级文字用它做渐变。 |  |
 | <a id="u-71b4665825"></a>L13 | 函数 | `toneOf(card)` | 导出：查 `FINISHES` 用的键，棱彩版返回 `prism`，其余返回分档，没有卡时返回 `common`。 | ← [`passTile`](#u-724e87c782) [`renderCodexShowcase`](#u-fb86ac9cec) [`performDraw`](#u-bebfea4343) [`openCardViewer`](#u-8d5f76ace0) [`load`](#u-b5f37e92d0) |
-| <a id="u-d93dba6bfb"></a>L14 | 函数 | `starCount(card)` | 导出：干员的官方星级，取整并钳制到 1–6，缺省按 1 算。 | ← [`renderCollectionView`](#u-97db902f10) [`performDraw`](#u-bebfea4343) [`starsOf`](#u-5ea7d55951) [`tierClass`](#u-727946a769) [`colorOf`](#u-7f371a21de) [`ui.tally`](#u-b9680b37b1) …+1 |
+| <a id="u-d93dba6bfb"></a>L14 | 函数 | `starCount(card)` | 导出：干员的官方星级，取整并钳制到 1–6，缺省按 1 算。 | ← [`renderCollectionView`](#u-97db902f10) [`performDraw`](#u-bebfea4343) [`passArt`](#u-ebddfe8eba) [`starsOf`](#u-5ea7d55951) [`tierClass`](#u-727946a769) [`colorOf`](#u-7f371a21de) …+2 |
 | <a id="u-5ea7d55951"></a>L15 | 函数 | `starsOf(card)` | 导出：官方星级那么多颗「★」。 | → [`starCount`](#u-d93dba6bfb)<br>← [`passTile`](#u-724e87c782) [`renderCodexShowcase`](#u-fb86ac9cec) [`showcaseOptionMarkup`](#u-92051d10d3) [`renderCollectionView`](#u-97db902f10) [`openCardViewer`](#u-8d5f76ace0) [`captionOf`](#u-42984584d9) …+1 |
 | <a id="u-727946a769"></a>L17 | 函数 | `tierClass(card, rarity = card?.rarity \|\| 'common')` | 导出：一张卡的 CSS 类名 `r-<分档> s-<官方星级>`，棱彩版后面再加 `prism`：`r-` 管光效强弱，`s-` 管颜色，大隐藏和棱彩的颜色盖过星级；`rarity` 可以另给，缺省取卡的分档。 | → [`starCount`](#u-d93dba6bfb)<br>← [`recentCards`](#u-4f99b45153) [`renderDrawShowcase`](#u-89d7fca0b8) [`passTile`](#u-724e87c782) [`renderCodexShowcase`](#u-fb86ac9cec) [`captionOf`](#u-42984584d9) [`reveal`](#u-091c546b03) …+5 |
-| <a id="u-7f371a21de"></a>L18 | 函数 | `colorOf(card, rarity = card?.rarity)` | 导出：一张卡的主色，棱彩版近白、红色大隐藏是红，其余按官方星级取 `STAR_COLOR`；检视、开盒的光和展示页用。 | → [`starCount`](#u-d93dba6bfb)<br>← [`openCardViewer`](#u-8d5f76ace0) [`passArt`](#u-c9b4542c57) [`build`](#u-7cedb25832) [`load`](#u-b5f37e92d0) |
+| <a id="u-7f371a21de"></a>L18 | 函数 | `colorOf(card, rarity = card?.rarity)` | 导出：一张卡的主色，棱彩版近白、红色大隐藏是红，其余按官方星级取 `STAR_COLOR`；检视、开盒的光和展示页用。 | → [`starCount`](#u-d93dba6bfb)<br>← [`openCardViewer`](#u-8d5f76ace0) [`passArt`](#u-ebddfe8eba) [`build`](#u-7cedb25832) [`load`](#u-b5f37e92d0) |
 | <a id="u-492ee297e9"></a>L20 | 函数 | `stageOf(card)` | 导出：阶段文字，阶段 1 是「精一」，其余（包括大隐藏）是「精二」。 | ← [`passTile`](#u-724e87c782) [`renderCodexShowcase`](#u-fb86ac9cec) [`showcaseOptionMarkup`](#u-92051d10d3) [`renderCollectionView`](#u-97db902f10) [`performDraw`](#u-bebfea4343) [`factsOf`](#u-b52791baaf) …+3 |
-| <a id="u-df7a9b6489"></a>L21 | 函数 | `rankOf(rarity)` | 导出：返回品质序号，0 为普通、3 为传说，未知品质按 0。 | ← [`bestInstanceFor`](#u-75dbf04a05) [`renderInventoryView`](#u-cff961d250) [`openShowcasePicker`](#u-8495a29d45) [`passArt`](#u-c9b4542c57) [`buzz`](#u-c3c647dc43) [`dealAll`](#u-3ec6290f0b) …+2 |
+| <a id="u-df7a9b6489"></a>L21 | 函数 | `rankOf(rarity)` | 导出：返回品质序号，0 为普通、3 为传说，未知品质按 0。 | ← [`bestInstanceFor`](#u-75dbf04a05) [`renderInventoryView`](#u-cff961d250) [`openShowcasePicker`](#u-8495a29d45) [`passArt`](#u-ebddfe8eba) [`buzz`](#u-c3c647dc43) [`dealAll`](#u-3ec6290f0b) …+2 |
 | <a id="u-784acbf72a"></a>L24–31 | const | `FINISHES` 键：`common` `rare` `epic` `legendary` `ultimate` `prism` | 各档的款式名，每档五个位置：第一个是默认款式（红色大隐藏叫猩红，棱彩大隐藏叫殿堂，其余叫素面），后面四个是特殊款式（`common`：流光、珠光、星点、柔晕；`rare`：镭射、立体、光栅、水纹；`epic`：碎冰、极光、星河、棱镜；`legendary`：日冕、空、流火、虹彩；`ultimate`：没有；`prism`：只有第 4 种幻晶），`null` 是取消了的款式。位置与 `pass-model.js`、`pass-glow.js` 着色器里 `finish` 的取值一致，也要和服务端 `catalog.js` 的 `FINISH_KINDS` 一致。 |  |
 | <a id="u-e3cab8a8e0"></a>L34 | const | `REPLACED` 键：`legendary` `ultimate` `prism` | 取消了的款式改成哪一种：`legendary` 的第 2 种改成日冕，`ultimate` 的四种特殊款式都改回默认的猩红，`prism` 的第 1–3 种改成幻晶。`finishOf` 用它换掉早先抽到的卡，存档不改。 |  |
 | <a id="u-669e0448bc"></a>L40–46 | 函数 | `finishOf(tone, item, seed)` | 取一张通行证的款式序号：没有 `item`（图鉴预览）是默认款式；有 `item.finish` 就用它；早先抽到、没记款式的卡，`common` 是素面，其余按种子算，和当时看到的一样。取消了的款式再按 `REPLACED` 换掉，查不到名字的当默认款式。 | ← [`passTile`](#u-724e87c782) [`renderCodexShowcase`](#u-fb86ac9cec) [`performDraw`](#u-bebfea4343) [`openCardViewer`](#u-8d5f76ace0) [`load`](#u-b5f37e92d0) |
@@ -1902,7 +1977,7 @@
 | <a id="u-0b41266639"></a>L132–136 | 函数 | `stroke(ctx, points)` | 按点列描一条折线。 | ← [`marksOf`](#u-0bc5f64802) [`flatMarks`](#u-eff220f585) |
 | <a id="u-284ae5a9ac"></a>L134 | 回调 | ↳ `points.forEach(fn) callback([x, y], index)` | （内联小回调） |  |
 | <a id="u-6164ae8891"></a>L138–142 | 函数 | `blank(width, height)` | 建一个指定尺寸的离屏画布，返回圆头圆角的 2D 上下文。 | ← [`marksOf`](#u-0bc5f64802) [`flatMarks`](#u-eff220f585) |
-| <a id="u-0bc5f64802"></a>L145–156 | 函数 | `marksOf(seed, wear)` | 导出：生成给着色器用的 700×1400 黑底伤痕图，红、绿、蓝通道分别是细划痕、深划痕、蹭花。 | → [`blank`](#u-6164ae8891) [`drawMarks`](#u-56fad0e436) [`stroke`](#u-0b41266639)<br>← [`print`](#u-5b941fce8d) |
+| <a id="u-0bc5f64802"></a>L145–156 | 函数 | `marksOf(seed, wear)` | 导出：生成给着色器用的 700×1400 黑底伤痕图，红、绿、蓝通道分别是细划痕、深划痕、蹭花。 | → [`blank`](#u-6164ae8891) [`drawMarks`](#u-56fad0e436) [`stroke`](#u-0b41266639)<br>← [`print`](#u-569d51b29a) |
 | <a id="u-97d745b401"></a>L150–154 | 回调 | ↳ `drawMarks(seed) callback(kind, alpha, width, points)` | 把一笔划痕按种类写进对应颜色通道（叠加混合）。 |  |
 | <a id="u-eff220f585"></a>L159–167 | 函数 | `flatMarks(seed, wear)` | 导出：生成透明底的浅色划痕画布，供没有 WebGL 时盖在平面卡面上。 | → [`blank`](#u-6164ae8891) [`drawMarks`](#u-56fad0e436) [`stroke`](#u-0b41266639)<br>← [`flatStage`](#u-caffdaa770) |
 | <a id="u-67366d5cb5"></a>L161–165 | 回调 | ↳ `drawMarks(seed) callback(kind, alpha, width, points)` | 用米白色画一笔划痕，不透明度按种类打折（深划痕最明显）。 |  |
@@ -1911,7 +1986,7 @@
 
 > 「编辑资料」弹窗：在本机把图片裁成 256 像素的正方形再上传，并修改昵称。导出 `openProfileEditor`，由 `app.js` 在「我的」页调用；头像显示用 `avatar.js`，样式在 `ui.css` 的 `.pf-*`。
 
-- 类型 js · 162 行 · 6,481 字节 · blob `126b1eaa94` · 解析：acorn (module) · 索引单元 23
+- 类型 js · 162 行 · 6,481 字节 · blob `8d0f9fd5be` · 解析：acorn (module) · 索引单元 23
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)
 - 引用：[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)
 
@@ -1919,7 +1994,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-713d60f8df"></a>L6 | `./avatar.js?v=20261229-77` | `avatarElement` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
+| <a id="u-f3eed6ec1e"></a>L6 | `./avatar.js?v=20261229-78` | `avatarElement` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
 
 **导出**：[`openProfileEditor`](#u-1b1f7e4b0e)
 
@@ -1952,7 +2027,7 @@
 
 > 开盒演出：撕一次封条后自动播放，单抽亮出一张，连抽一张张翻开，翻完或点跳过后在卡墙摊开全部结果；3D 部分按需加载 `unbox.js`，不可用时用平面版。只做展示。导出 `playReveal`、`preloadReveal`，由 `app.js` 调用。
 
-- 类型 js · 442 行 · 17,214 字节 · blob `e80d3a1648` · 解析：acorn (module) · 索引单元 78
+- 类型 js · 442 行 · 17,214 字节 · blob `6bf8f6a767` · 解析：acorn (module) · 索引单元 78
 - 被引用：[`public/_v024/minigames/pass/app.js`](#f-c21d574608)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8)、[`public/_v024/minigames/pass/motion.js`](#f-eb085def8e)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)、[`public/_v024/minigames/pass/unbox.js`](#f-6db4a31dcd)
 
@@ -1960,10 +2035,10 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-955f1534bf"></a>L3 | `./box-art.js?v=20261229-77` | `artFonts, raysUrl, wallPackUrls` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-af36e077b4"></a>L4 | `./motion.js?v=20261229-77` | `coverSystemBars` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
-| <a id="u-a612dc268e"></a>L5 | `./foley.js?v=20261229-77` | `foley` | [`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8) |
-| <a id="u-7805a7a95e"></a>L6 | `./pass-traits.js?v=20261229-77` | `colorOf, rankOf, starCount, starsOf, tierClass` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+| <a id="u-65a9943438"></a>L3 | `./box-art.js?v=20261229-78` | `artFonts, raysUrl, wallPackUrls` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-6b34498d89"></a>L4 | `./motion.js?v=20261229-78` | `coverSystemBars` | [`public/_v024/minigames/pass/motion.js`](#f-eb085def8e) |
+| <a id="u-cbd73686f8"></a>L5 | `./foley.js?v=20261229-78` | `foley` | [`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8) |
+| <a id="u-2d16f8736d"></a>L6 | `./pass-traits.js?v=20261229-78` | `colorOf, rankOf, starCount, starsOf, tierClass` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
 
 **导出**：[`preloadReveal`](#u-d8757ed9a2)、[`playReveal`](#u-22f3b6a6f3)
 
@@ -2048,7 +2123,7 @@
 
 > 分享通行证：把当前这张画成图片，再走系统分享、保存或复制文字。只由 `card-viewer.js` 使用。
 
-- 类型 js · 109 行 · 4,939 字节 · blob `dbdd52baba` · 解析：acorn (module) · 索引单元 16
+- 类型 js · 109 行 · 4,939 字节 · blob `8149278f56` · 解析：acorn (module) · 索引单元 16
 - 被引用：[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)
 - 引用：[`public/_v024/minigames/pass/copy.js`](#f-38d015bce4)
 
@@ -2056,7 +2131,7 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-f7e347fd68"></a>L3 | `./copy.js?v=20261229-77` | `copyText` | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) |
+| <a id="u-48afef1a28"></a>L3 | `./copy.js?v=20261229-78` | `copyText` | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) |
 
 **导出**：[`openShare`](#u-a90ba77157)
 
@@ -2082,7 +2157,7 @@
 
 > 展示页入口脚本：按地址参数 `u` 请求 `./api/public_showcase/<u>`，渲染展示卡片，支持复制链接，并调用 `card-viewer.js` 的 `openCardViewer` 打开 3D 检视（渲染后自动弹一次）；无导出。
 
-- 类型 js · 84 行 · 3,766 字节 · blob `fedfc8a25e` · 解析：acorn (module) · 带 BOM · 索引单元 17
+- 类型 js · 84 行 · 3,766 字节 · blob `6de61bc8b9` · 解析：acorn (module) · 带 BOM · 索引单元 17
 - 被引用：[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047)、[`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72)、[`public/_v024/minigames/pass/copy.js`](#f-38d015bce4)、[`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e)
 
@@ -2090,10 +2165,10 @@
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-7529ee996f"></a>L1 | `./card-viewer.js?v=20261229-77` | `openCardViewer, passSeed` | [`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72) |
-| <a id="u-a1bca970a0"></a>L2 | `./pass-traits.js?v=20261229-77` | `FINISHES, colorOf, finishOf, stageOf, starsOf, toneOf, wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
-| <a id="u-4d8ac42aea"></a>L3 | `./avatar.js?v=20261229-77` | `avatarHtml` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
-| <a id="u-2861639e3b"></a>L4 | `./copy.js?v=20261229-77` | `copyText` | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) |
+| <a id="u-1c69164d73"></a>L1 | `./card-viewer.js?v=20261229-78` | `openCardViewer, passSeed` | [`public/_v024/minigames/pass/card-viewer.js`](#f-c95f212e72) |
+| <a id="u-b3b41a09d6"></a>L2 | `./pass-traits.js?v=20261229-78` | `FINISHES, colorOf, finishOf, stageOf, starsOf, toneOf, wearGrade` | [`public/_v024/minigames/pass/pass-traits.js`](#f-ecaf34567e) |
+| <a id="u-02d5d32e47"></a>L3 | `./avatar.js?v=20261229-78` | `avatarHtml` | [`public/_v024/minigames/pass/avatar.js`](#f-b0f5c85047) |
+| <a id="u-8f04665d4c"></a>L4 | `./copy.js?v=20261229-78` | `copyText` | [`public/_v024/minigames/pass/copy.js`](#f-38d015bce4) |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -2113,103 +2188,104 @@
 
 ### `public/_v024/minigames/pass/unbox.js` <a id="f-6db4a31dcd"></a>
 
-> 3D 盒子：单盒撕易撕条、自动开盖出卡，整盒撕开后逐张发卡翻面，以及抽卡页的待机盒子（`Showcase`）；舞台基类和通行证模型来自 `pass-model.js`，背景光来自 `pass-glow.js`。导出 `createUnbox`（`reveal.js` 按需导入）和 `createShowcase`（`draw-stage.js` 按需导入）。
+> 3D 盒子：单盒撕易撕条、自动开盖出卡，整盒撕开后逐张发卡翻面，以及抽卡页的待机盒子（`Showcase`）；舞台基类和通行证模型来自 `pass-model.js`，贴图由 `pass-art.js` 备好，背景光来自 `pass-glow.js`。导出 `createUnbox`（`reveal.js` 按需导入）和 `createShowcase`（`draw-stage.js` 按需导入）。
 
-- 类型 js · 774 行 · 31,248 字节 · blob `10b3772dfb` · 解析：acorn (module) · 索引单元 82
+- 类型 js · 773 行 · 31,273 字节 · blob `4e9d49dc2a` · 解析：acorn (module) · 索引单元 83
 - 被引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/draw-stage.js`](#f-ee77c81558)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/reveal.js`](#f-64eba894c7)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
-- 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8)、[`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)
+- 引用：[`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401)、[`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8)、[`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41)、[`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954)、[`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8)、[`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
 | <a id="u-04acc3d34e"></a>L3 | `./vendor/three.module.min.js` | `THREE` | [`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94) |
-| <a id="u-89511e75ce"></a>L4 | `./box-art.js?v=20261229-77` | `CASE, PACK, TEAR, caseFront, caseInside, caseSide, caseTop, coatOf, innerFlap, packFront, packRear, packSide, packTop, toothAt` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
-| <a id="u-78a00449f5"></a>L5 | `./pass-model.js?v=20261229-77` | `Stage, add, block, clamp, ease, makePass, passArt, pivot, release, textureOf` | [`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8) |
-| <a id="u-780057ee60"></a>L6 | `./pass-glow.js?v=20261229-77` | `makeGlow` | [`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954) |
-| <a id="u-f3a3534963"></a>L7 | `./foley.js?v=20261229-77` | `foley` | [`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8) |
+| <a id="u-0f427edb51"></a>L4 | `./box-art.js?v=20261229-78` | `CASE, PACK, TEAR, caseFront, caseInside, caseSide, caseTop, coatOf, innerFlap, packFront, packRear, packSide, packTop, toothAt` | [`public/_v024/minigames/pass/box-art.js`](#f-d0ed9ca401) |
+| <a id="u-e930b76fd9"></a>L5 | `./pass-model.js?v=20261229-78` | `Stage, add, block, clamp, ease, makePass, pivot, release, textureOf` | [`public/_v024/minigames/pass/pass-model.js`](#f-176f0e65b8) |
+| <a id="u-e6baad2966"></a>L6 | `./pass-art.js?v=20261229-78` | `passArt` | [`public/_v024/minigames/pass/pass-art.js`](#f-fa313c4d41) |
+| <a id="u-a82233e603"></a>L7 | `./pass-glow.js?v=20261229-78` | `makeGlow` | [`public/_v024/minigames/pass/pass-glow.js`](#f-cbf964e954) |
+| <a id="u-5c204e2ae7"></a>L8 | `./foley.js?v=20261229-78` | `foley` | [`public/_v024/minigames/pass/foley.js`](#f-dd3658b1c8) |
 
-**导出**：[`createUnbox`](#u-245e6018e3)、[`createShowcase`](#u-27ac6a20cb)
+**导出**：[`createUnbox`](#u-4b23db5451)、[`createShowcase`](#u-201b66deed)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-1d4684f0d5"></a>L9 | 函数 | `settle(value)` | 先快后慢的三次缓出曲线，输入会先限制在 0 到 1；盒子入场升起、待机盒子换期时用。 | → [`clamp`](#u-888341c3c6)<br>← [`Unbox.enter`](#u-6f18efcb00) [`Unbox.placePass`](#u-668d9029d3) [`Showcase.setPool`](#u-10269c069f) |
-| <a id="u-674f27f9cf"></a>L11–14 | 函数 | `spring(value)` | 带一点回弹的缓动：从 0 升到略超过 1 再落回 1，输入先限制在 0 到 1。盒盖和防尘翼弹开、通行证翻到正面时用。 | → [`clamp`](#u-888341c3c6)<br>← [`Unbox.present`](#u-506b1517c5) [`Unbox.deal`](#u-c023c97e85) [`Unbox.placeBox`](#u-42b0a8918d) |
-| <a id="u-9dd62e64b5"></a>L16 | 函数 | `part(t, from, to)` | 取整段进度 `t` 中 `from` 到 `to` 这一截，换算成 0 到 1 的分段进度，超出部分截断；用来把一段补间拆成先后错开的几个动作。 | → [`clamp`](#u-888341c3c6)<br>← [`Unbox.enter`](#u-6f18efcb00) [`Unbox.unseal`](#u-b3681cbadb) [`Unbox.suspense`](#u-fcf8da635b) [`Unbox.present`](#u-506b1517c5) [`Unbox.deal`](#u-c023c97e85) [`Unbox.draw`](#u-48c6d0cdbc) …+2 |
-| <a id="u-281a91f0f1"></a>L19–22 | const | `SHAPES` 键：`pack` `case` | 单盒 `pack` 和整盒 `case` 的外形参数：场景单位的宽高深、易撕条前后边位置 `tear`、齿数 `teeth` 和齿深 `reach`（与 `box-art.js` 的刀线一致）、防尘翼长 `flap`、俯身角 `lean`、初始偏转 `yaw`。`makeBox` 读取并存进 `userData`。 |  |
-| <a id="u-e9e4240963"></a>L24 | 注释 | `---------- 镭射纸 ----------` |  |  |
-| <a id="u-10e2e8012b"></a>L26–35 | const | `FOIL_VERTEX` | 镭射纸的顶点着色器：把贴图坐标、视图空间里的法线、纸面横向和顶点位置传给 `FOIL_FRAGMENT` 算反光。 |  |
-| <a id="u-9d11b40ef1"></a>L38–78 | const | `FOIL_FRAGMENT` | 镭射纸的片元着色器：用三盏写死的灯和视线的半向量，沿纸面分量算出光栅虹彩、高光和细颗粒；画布透明处露出底色为 `base` 的镭射纸，有油墨处只留一点光泽，四边加亮成折痕。 |  |
-| <a id="u-0ce110af60"></a>L80–93 | 函数 | `foilMaterial(canvas, base, width, height)` | 用盒面画布建镭射纸着色器材质：`base` 是 `#rrggbb` 底色，`width` / `height` 是这一面的场景尺寸，用来算颗粒和折痕的大小。贴图设为预乘透明度，避免缩小时标签四周出黑边。`makeBox` 的各印刷面都用它。 | → [`textureOf`](#u-cb60cd300f)<br>← [`makeBox`](#u-302b05089c) |
-| <a id="u-2fbea9c839"></a>L87 | 回调 | ↳ `[1, 3, 5].map(fn) callback(at)` | （内联小回调） |  |
-| <a id="u-b468fcc69a"></a>L95 | const | `GLOW_VERTEX` | 发光面的顶点着色器：只传贴图坐标并做常规投影，供 `glowMaterial` 的两种光共用。 |  |
-| <a id="u-714718f634"></a>L97–121 | 函数 | `glowMaterial(beam)` | 建发光面材质：`beam` 为真是从盒口往上散开、带光束纹理的光柱，否则是铺在盒口、边缘渐隐的一片光。加色混合、双面、不写深度；颜色由 `tint`、强度由 `power`（初始 0）控制，`Unbox` 逐帧改强度。 | ← [`makeBox`](#u-302b05089c) |
-| <a id="u-b974ca3338"></a>L123 | 注释 | `---------- 盒子 ----------` |  |  |
-| <a id="u-be980e45a6"></a>L126–147 | 函数 | `slab(width, depth, columns, from, to, rows = 1)` | 生成一片平躺盒顶的几何体：宽 `width`、盒深 `depth`，横向分 `columns` 格、前后分 `rows` 格，后边和前边由函数 `from(x)`、`to(x)`（0 到 1）给出，所以能切成齿形。坐标以盒顶中心为原点，贴图坐标按整张盒顶算，几片可共用一张图。 | ← [`makeBox`](#u-302b05089c) |
-| <a id="u-302b05089c"></a>L150–229 | 函数 | `makeBox(kind, pool, slot)` | 照实物搭纸盒并返回组：四面镭射印刷加内衬、盒底、分成后片 / 易撕条 / 前片的盒顶、前片下的内层糊口、两片防尘翼，以及盒口漏光、盒内光和光柱；`kind` 为 `case` 时盒内再铺一张 `caseInside` 图。`pool`、`slot` 决定印刷和底色；可动部件与外形参数存进 `userData`，供 `Unbox`、`curlStrip` 使用。 | → [`coatOf`](#u-d8d126a0b1) [`packSide`](#u-7258fc6c51) [`caseSide`](#u-da8e6d00fb) [`packFront`](#u-b59c662c74) [`caseFront`](#u-93c1a12423) [`packRear`](#u-09ba85b917) …+12<br>← [`Unbox.enter`](#u-6f18efcb00) [`swap`](#u-8d85833368) |
-| <a id="u-78a326cc39"></a>L178 | 函数 | ↳ `backLine(x)` | 盒顶后片与易撕条之间的齿形切线：给横向位置 x（0 到 1），返回前后方向的位置（0 到 1），齿尖朝前。 | → [`toothAt`](#u-af2035f520) |
-| <a id="u-b95f83cfe9"></a>L179 | 函数 | ↳ `frontLine(x)` | 易撕条与盒顶前片之间的齿形切线：给横向位置 x（0 到 1），返回前后方向的位置，齿尖朝后，与 `backLine` 相对。 | → [`toothAt`](#u-af2035f520) |
-| <a id="u-bc238ac8b9"></a>L180–187 | 函数 | ↳ `lid(geometry, z)` | 把一片盒顶几何体挂到盒子顶边、前后位置为 `z` 的转轴上，正面贴盒顶镭射纸，下方叠一层双面纸板，返回转轴；前后两片盒盖绕它翻开。 | → [`pivot`](#u-e984b4ff4c) [`add`](#u-c816357151)<br>← [`makeBox`](#u-302b05089c) |
-| <a id="u-31885bdadc"></a>L188 | 回调 | ↳ `slab(w) callback()` | （内联小回调） |  |
+| <a id="u-917611799e"></a>L10 | 函数 | `settle(value)` | 先快后慢的三次缓出曲线，输入会先限制在 0 到 1；盒子入场升起、待机盒子换期时用。 | → [`clamp`](#u-d4d64cf36c)<br>← [`Unbox.enter`](#u-1b8bd8e97a) [`Unbox.placePass`](#u-34a8b3496a) [`Showcase.setPool`](#u-f07e04cec6) |
+| <a id="u-d709a45620"></a>L12–15 | 函数 | `spring(value)` | 带一点回弹的缓动：从 0 升到略超过 1 再落回 1，输入先限制在 0 到 1。盒盖和防尘翼弹开、通行证翻到正面时用。 | → [`clamp`](#u-d4d64cf36c)<br>← [`Unbox.present`](#u-652e22e1a6) [`Unbox.deal`](#u-ba8a089c93) [`Unbox.placeBox`](#u-abe6cb58aa) |
+| <a id="u-adb19af6d4"></a>L17 | 函数 | `part(t, from, to)` | 取整段进度 `t` 中 `from` 到 `to` 这一截，换算成 0 到 1 的分段进度，超出部分截断；用来把一段补间拆成先后错开的几个动作。 | → [`clamp`](#u-d4d64cf36c)<br>← [`Unbox.enter`](#u-1b8bd8e97a) [`Unbox.unseal`](#u-b618227a2a) [`Unbox.suspense`](#u-98820c9385) [`Unbox.present`](#u-652e22e1a6) [`Unbox.deal`](#u-ba8a089c93) [`Unbox.draw`](#u-39e264b977) …+2 |
+| <a id="u-e2df1959cd"></a>L20–23 | const | `SHAPES` 键：`pack` `case` | 单盒 `pack` 和整盒 `case` 的外形参数：场景单位的宽高深、易撕条前后边位置 `tear`、齿数 `teeth` 和齿深 `reach`（与 `box-art.js` 的刀线一致）、防尘翼长 `flap`、俯身角 `lean`、初始偏转 `yaw`。`makeBox` 读取并存进 `userData`。 |  |
+| <a id="u-e3cfbfd63b"></a>L25 | 注释 | `---------- 镭射纸 ----------` |  |  |
+| <a id="u-1304df2277"></a>L27–36 | const | `FOIL_VERTEX` | 镭射纸的顶点着色器：把贴图坐标、视图空间里的法线、纸面横向和顶点位置传给 `FOIL_FRAGMENT` 算反光。 |  |
+| <a id="u-99333913f7"></a>L39–79 | const | `FOIL_FRAGMENT` | 镭射纸的片元着色器：用三盏写死的灯和视线的半向量，沿纸面分量算出光栅虹彩、高光和细颗粒；画布透明处露出底色为 `base` 的镭射纸，有油墨处只留一点光泽，四边加亮成折痕。 |  |
+| <a id="u-9d7b604103"></a>L81–94 | 函数 | `foilMaterial(canvas, base, width, height)` | 用盒面画布建镭射纸着色器材质：`base` 是 `#rrggbb` 底色，`width` / `height` 是这一面的场景尺寸，用来算颗粒和折痕的大小。贴图设为预乘透明度，避免缩小时标签四周出黑边。`makeBox` 的各印刷面都用它。 | → [`textureOf`](#u-1094c8b34c)<br>← [`makeBox`](#u-a67b7a8adc) |
+| <a id="u-77cb450ab3"></a>L88 | 回调 | ↳ `[1, 3, 5].map(fn) callback(at)` | （内联小回调） |  |
+| <a id="u-6b4f7ee3d1"></a>L96 | const | `GLOW_VERTEX` | 发光面的顶点着色器：只传贴图坐标并做常规投影，供 `glowMaterial` 的两种光共用。 |  |
+| <a id="u-eb44f9b6cf"></a>L98–122 | 函数 | `glowMaterial(beam)` | 建发光面材质：`beam` 为真是从盒口往上散开、带光束纹理的光柱，否则是铺在盒口、边缘渐隐的一片光。加色混合、双面、不写深度；颜色由 `tint`、强度由 `power`（初始 0）控制，`Unbox` 逐帧改强度。 | ← [`makeBox`](#u-a67b7a8adc) |
+| <a id="u-6cd2fd4e07"></a>L124 | 注释 | `---------- 盒子 ----------` |  |  |
+| <a id="u-8d0f644db8"></a>L127–148 | 函数 | `slab(width, depth, columns, from, to, rows = 1)` | 生成一片平躺盒顶的几何体：宽 `width`、盒深 `depth`，横向分 `columns` 格、前后分 `rows` 格，后边和前边由函数 `from(x)`、`to(x)`（0 到 1）给出，所以能切成齿形。坐标以盒顶中心为原点，贴图坐标按整张盒顶算，几片可共用一张图。 | ← [`makeBox`](#u-a67b7a8adc) |
+| <a id="u-a67b7a8adc"></a>L151–230 | 函数 | `makeBox(kind, pool, slot)` | 照实物搭纸盒并返回组：四面镭射印刷加内衬、盒底、分成后片 / 易撕条 / 前片的盒顶、前片下的内层糊口、两片防尘翼，以及盒口漏光、盒内光和光柱；`kind` 为 `case` 时盒内再铺一张 `caseInside` 图。`pool`、`slot` 决定印刷和底色；可动部件与外形参数存进 `userData`，供 `Unbox`、`curlStrip` 使用。 | → [`coatOf`](#u-d8d126a0b1) [`packSide`](#u-7258fc6c51) [`caseSide`](#u-da8e6d00fb) [`packFront`](#u-b59c662c74) [`caseFront`](#u-93c1a12423) [`packRear`](#u-09ba85b917) …+12<br>← [`Unbox.enter`](#u-1b8bd8e97a) [`swap`](#u-a1b757b8c4) |
+| <a id="u-b31eae825d"></a>L179 | 函数 | ↳ `backLine(x)` | 盒顶后片与易撕条之间的齿形切线：给横向位置 x（0 到 1），返回前后方向的位置（0 到 1），齿尖朝前。 | → [`toothAt`](#u-af2035f520) |
+| <a id="u-e95af107c9"></a>L180 | 函数 | ↳ `frontLine(x)` | 易撕条与盒顶前片之间的齿形切线：给横向位置 x（0 到 1），返回前后方向的位置，齿尖朝后，与 `backLine` 相对。 | → [`toothAt`](#u-af2035f520) |
+| <a id="u-ac6007b54d"></a>L181–188 | 函数 | ↳ `lid(geometry, z)` | 把一片盒顶几何体挂到盒子顶边、前后位置为 `z` 的转轴上，正面贴盒顶镭射纸，下方叠一层双面纸板，返回转轴；前后两片盒盖绕它翻开。 | → [`pivot`](#u-da562b964a) [`add`](#u-64cf3c4393)<br>← [`makeBox`](#u-a67b7a8adc) |
 | <a id="u-36908498dc"></a>L189 | 回调 | ↳ `slab(w) callback()` | （内联小回调） |  |
-| <a id="u-f74d2609f6"></a>L191 | 回调 | ↳ `slab(w - 0.03) callback #3()` | （内联小回调） |  |
-| <a id="u-d0e4016646"></a>L191 | 回调 | ↳ `slab(w - 0.03) callback #4()` | （内联小回调） |  |
-| <a id="u-f5bc6f1a0a"></a>L197–201 | 回调 | ↳ `[-1, 1].map(fn) callback(sign)` | 建一侧的防尘翼：转轴放在左（-1）或右（1）侧壁顶端，翼片朝盒内平伸，返回转轴；两侧左右对称。 |  |
-| <a id="u-0c4b33cc42"></a>L232–250 | 函数 | `curlStrip(box, peel, dir)` | 把易撕条从一端卷起来：`peel` 是撕开的比例，`dir` 为 -1 从右往左撕、1 从左往右。按 `userData` 里存的原始顶点重算每个点，撕开的部分绕圆弧翘起再拖成尾巴并带轻微波纹，直接改写几何体顶点和法线。由 `Unbox.placeBox` 在比例变化时调用。 | ← [`Unbox.placeBox`](#u-42b0a8918d) |
-| <a id="u-44b93bdea8"></a>L252 | 注释 | `---------- 拆盒 ----------` |  |  |
-| <a id="u-46cec61774"></a>L255 | const | `FLASH` | 翻到正面时背景光闪光的时长（毫秒），按品质从低到高。 |  |
-| <a id="u-7c7ffa158b"></a>L257–661 | 类 | `class Unbox extends Stage` | 拆盒舞台，继承 `Stage`：单盒撕开后出一张通行证，整盒撕开后可以用 `deal` 接着一张张翻。`mode` 依次为 `enter`、`sealed`、`auto`、`pass`。撕够了调 `on.open`，等待时用 `on.seam` 报告撕条位置，画面丢失调 `on.lost`；流程由 `reveal.js` 的 `playBox` 驱动。 | ← [`createUnbox`](#u-245e6018e3) |
-| <a id="u-f1af9049c7"></a>L259–273 | 方法 | ↳ `Unbox.constructor(stage, kind, color, on)` | 调基类建舞台，记下盒子种类 `kind`（`pack` 单盒 / `case` 整盒）、光色 `color` 和回调 `on`，把撕开、开盖、出卡、发光、转角等动画状态清零；模式从 `enter` 开始，默认从右往左撕。 |  |
-| <a id="u-6553dcb837"></a>L276–286 | 方法 | ↳ `Unbox.hang(art)` | 换上一张通行证和它的背景光（颜色是 `passArt` 给的 `color`）（有 `warm` 提前搭好的就直接用），光先压暗，翻到正面再亮。 | → [`makePass`](#u-c54671564f) [`makeGlow`](#u-15a4883787) |
-| <a id="u-9fb13a160c"></a>L289–292 | 方法 | ↳ `Unbox.blaze()` | 翻到正面时让背景光亮起并开始闪光。 |  |
-| <a id="u-6e08bd5fff"></a>L295–299 | 方法 | ↳ `Unbox.rest()` | 动画放完停在正面，转入 `pass` 模式并继续绘制，光效才会一直流动。 |  |
-| <a id="u-09a0d5e966"></a>L302–307 | 方法 | ↳ `Unbox.warm(art)` | 趁玩家还没撕开，先搭好第一张通行证和一组最复杂的背景光，编译好着色器，出卡时不会卡一下。 | → [`makePass`](#u-c54671564f) [`makeGlow`](#u-15a4883787) |
-| <a id="u-33eb14118c"></a>L310–314 | 方法 | ↳ `Unbox.clearOld()` | 释放上一张通行证和它的背景光。 | → [`release`](#u-975bd48f82) |
-| <a id="u-6f18efcb00"></a>L319–333 | 方法 | ↳ `async Unbox.enter(pool)` | 放入纸盒（盒号随机取 1 到 8）并给三处光上色，播放从下方旋转升起、先给正面再俯身露出盒顶的入场动画；播完把模式改为 `sealed` 等玩家撕，中途被跳过则不改。 | → [`makeBox`](#u-302b05089c) [`settle`](#u-1d4684f0d5) [`ease`](#u-11a500681b) [`part`](#u-9dd62e64b5) |
-| <a id="u-f68a88555b"></a>L325–328 | 回调 | 　↳ `this.animate(1500) callback(t)` | 入场动画的一帧：前半段盒子从下方升到位，后半段逐渐俯身，把盒顶转到眼前。 |  |
-| <a id="u-b3681cbadb"></a>L336–360 | 方法 | ↳ `async Unbox.unseal()` | 拆封：转回正面，把剩下的易撕条撕完，再播放条子飞走、盒盖和防尘翼弹开、盒内光亮起，沿途配音效。模式改为 `auto` 不再响应手势；撕完时若已被跳过就停止。 | → [`ease`](#u-11a500681b) [`part`](#u-9dd62e64b5) |
-| <a id="u-2f3881926b"></a>L342–345 | 回调 | 　↳ `this.animate(120 + 420 * (1 - from)) callback(t)` | 自动撕完剩余部分的一帧：从松手时的比例推进到 1，并按进度播放撕纸声；剩得越多播得越久。 |  |
-| <a id="u-4c5088e7cb"></a>L351–359 | 回调 | 　↳ `this.animate(860) callback(t)` | 开盖动画的一帧：易撕条先飞走，稍后响一次弹开声，盒盖打开、光逐渐变亮。 |  |
-| <a id="u-fcf8da635b"></a>L363–371 | 方法 | ↳ `async Unbox.suspense(rank)` | 出卡前的悬念：按品质等级 `rank`（0 到 4）让盒子抖动并加强光，2 级 460 毫秒、3 级 820 毫秒、4 级 1200 毫秒，0 和 1 级不播；不在 `auto` 模式时也直接返回，结束后抖动归零。 | → [`ease`](#u-11a500681b) [`part`](#u-9dd62e64b5) |
-| <a id="u-10f892dbf8"></a>L366–369 | 回调 | 　↳ `this.animate(ms) callback(t)` | 悬念动画的一帧：抖动逐渐加强、临近结束时收住，光强从 1 升到 1.55。 |  |
-| <a id="u-506b1517c5"></a>L374–400 | 方法 | ↳ `async Unbox.present(art, onReveal)` | 出卡：用 `hang` 挂上通行证，让它背面朝外从盒里升出，盒子退场并释放，再凑近翻到正面，翻面途中调一次 `onReveal`，最后 `rest()`。`art` 是 `passArt` 备好的贴图；每段之前都检查模式，被跳过就停止。 | → [`ease`](#u-11a500681b) [`part`](#u-9dd62e64b5) [`release`](#u-975bd48f82) [`spring`](#u-674f27f9cf) |
-| <a id="u-98193b82eb"></a>L380–384 | 回调 | 　↳ `this.animate(1050) callback(t)` | 升出动画的一帧：盒子从俯身转回直立，通行证抽出、盒子下沉，后半段光渐暗。 |  |
-| <a id="u-2f5fffaf2e"></a>L389–398 | 回调 | 　↳ `this.animate(700) callback(t)` | 翻面动画的一帧：通行证凑近并带回弹地从背面转到正面，进度过 0.42 时亮起背景光、播放翻面声并调用一次 `onReveal`。 |  |
-| <a id="u-9aed9b4b44"></a>L403–405 | 方法 | ↳ `Unbox.prepare(card)` | 提前备好一张卡的贴图，交给 `present` 或 `deal`；卡背不印名字和编号，翻开前看不出是谁。 | → [`passArt`](#u-c9b4542c57) |
-| <a id="u-c023c97e85"></a>L411–442 | 方法 | ↳ `async Unbox.deal(art, { speed, charge }, onReveal)` | 连抽的下一张：上一张往下收走，新的背面朝外落下来，抖 `charge` 毫秒再翻开。`speed` 是时长倍率，翻面途中调一次 `onReveal`，最后 `rest()`。 | → [`ease`](#u-11a500681b) [`part`](#u-9dd62e64b5) [`spring`](#u-674f27f9cf) |
-| <a id="u-2af6ae4894"></a>L420–422 | 回调 | 　↳ `this.animate(320 * speed) callback(t)` | 落下动画的一帧，新旧两张的位置都由 `drop` 决定。 |  |
-| <a id="u-85a07c0953"></a>L425–427 | 回调 | 　↳ `this.animate(charge) callback(t)` | 翻开前的抖动，越来越强，最后一小段停住。 |  |
-| <a id="u-bc31550d5a"></a>L432–440 | 回调 | 　↳ `this.animate(460 * speed) callback(t)` | 翻面动画的一帧：带回弹地转到正面，进度过 0.24 时亮起背景光、播放翻面声并调用一次 `onReveal`。 |  |
-| <a id="u-dbbddeb2ab"></a>L445–450 | 方法 | ↳ `Unbox.hasten()` | 把正在播的这一段动画剩下的时间缩到约三分之一。 |  |
-| <a id="u-edf040ac64"></a>L453–467 | 方法 | ↳ `Unbox.show(art)` | 跳过时用：停掉当前动画、移除盒子，直接展示正面朝前的通行证（没有就用 `art` 现建）并亮起背景光，再用 360 毫秒凑近到位，模式改为 `pass`。 | → [`release`](#u-975bd48f82) [`ease`](#u-11a500681b) |
-| <a id="u-3eb699ed11"></a>L464–466 | 回调 | 　↳ `this.animate(360) callback(t)` | 跳过后凑近通行证的一帧：从当前的靠近程度缓动到 1。 |  |
-| <a id="u-1505d3b8f5"></a>L472–484 | 方法 | ↳ `Unbox.seam()` | 把易撕条左右两端投影成舞台里的像素坐标，返回 `{ left, right, reach }`，其中 `left`、`right` 各为 `{ x, y }`，`reach` 是上下可触发的距离（至少 46 像素）。`near` 用它判定手势，`draw` 等待时把它交给 `on.seam` 摆提示。 | → [`at`](#u-a81c112931) |
-| <a id="u-a81c112931"></a>L478–481 | 函数 | 　↳ `at(x, depth)` | 把盒顶上一点（横向 -1 到 1、前后位置 `depth`）经盒子变换和镜头投影，换成舞台内的像素坐标 `{ x, y }`。 | ← [`Unbox.seam`](#u-1505d3b8f5) |
-| <a id="u-a0b7b4b31d"></a>L487–497 | 方法 | ↳ `Unbox.near(event)` | 判断指针是否落在易撕条附近，左右可越界 60 像素，上下按 `seam` 的 `reach` 放宽；命中返回撕条的像素宽度 `{ width }`，否则或不在 `sealed` 模式时返回 `null`。 | → [`clamp`](#u-888341c3c6) |
-| <a id="u-83f7f14bb5"></a>L499–507 | 方法 | ↳ `Unbox.down(event)` | 按下时决定手势：落在易撕条附近是撕（`tear`），其余是转动（`rotate`），记下起点并捕获指针，顺便解锁音效。补间播放中、入场和自动阶段、已有指针、非主指针或非左键都不响应。 |  |
-| <a id="u-9f3536d1ed"></a>L509–537 | 方法 | ↳ `Unbox.move(event)` | 处理拖动，移动超过 5 像素才算。撕：按横向距离增加撕开比例，只增不减，未撕开时由划动方向决定从哪头撕，到 0.97 就调 `on.open`；转动：改目标转角和俯仰，未拆封时左右限制在 0.7 弧度。没按下时只切换鼠标光标。 | → [`clamp`](#u-888341c3c6) |
-| <a id="u-0fefe73afe"></a>L539–557 | 方法 | ↳ `Unbox.up(event)` | 松手时结算：撕到 0.42 以上就调 `on.open` 自动拆完，不够则盒子转回正面、已撕部分保留；未拆封时的转动也回正；看通行证时吸附到最近一面，单抽轻点则翻面，连抽的轻点由 `reveal.js` 处理。 |  |
-| <a id="u-ef3296f6e5"></a>L559–563 | 方法 | ↳ `Unbox.flip()` | 把目标角度转到另一面并播放翻面声。 |  |
-| <a id="u-48c6d0cdbc"></a>L567–595 | 方法 | ↳ `Unbox.draw(now, damping)` | 每帧让转角和俯仰趋近目标，等待撕条时让拉舌隔一会儿翘一下，摆好盒子和通行证、按阶段算镜头距离并回报撕条位置，更新卡面和背景光的时间。返回是否继续画：等待中、转动未停，或亮出的是稀有以上（有流动的光）。 | → [`ease`](#u-11a500681b) [`part`](#u-9dd62e64b5) [`clamp`](#u-888341c3c6) |
-| <a id="u-42b0a8918d"></a>L597–623 | 方法 | ↳ `Unbox.placeBox(now)` | 按当前动画状态摆放盒子：整体位置、转角和抖动，易撕条的卷起与飞走，前后盒盖和防尘翼的开合，以及漏光、盒内光、光柱的强度；强度接近 0 的光会隐藏。 | → [`curlStrip`](#u-0c4b33cc42) [`spring`](#u-674f27f9cf) [`part`](#u-9dd62e64b5) |
-| <a id="u-668d9029d3"></a>L626–651 | 方法 | ↳ `Unbox.placePass(now)` | 按当前动画状态摆放通行证：还有盒子时先跟着盒子走，抽出的后半程逐渐摆正，随 `close` 放大凑近，最后叠加翻面角度 `turn`；挂带在抽出时跟着升起并轻微摆动。连抽时新的一张按 `drop` 从上方落下，上一张缩小往下退场、光一起暗下去。 | → [`settle`](#u-1d4684f0d5) [`ease`](#u-11a500681b) [`part`](#u-9dd62e64b5) |
-| <a id="u-3d30992ece"></a>L653–660 | 方法 | ↳ `Unbox.dispose()` | 释放整个舞台：先释放上一张、背景光和 `warm` 提前搭好的东西，再走 `Stage.dispose`。重复调用无效果。 | → [`release`](#u-975bd48f82) |
-| <a id="u-245e6018e3"></a>L664–669 | 函数 | `async createUnbox(stage, kind, color, on, card)` | 导出：建拆盒舞台并返回 `Unbox`。给了 `card`（单盒）时先用 `passArt` 备好两面贴图存进 `viewer.art`；`stage` 需已在页面上，不支持 WebGL2 时抛错。由 `reveal.js` 的 `playBox` 调用。 | → [`passArt`](#u-c9b4542c57) [`Unbox`](#u-7c7ffa158b) |
-| <a id="u-7d97bbf8cb"></a>L671 | 注释 | `---------- 抽卡页的待机盒子 ----------` |  |  |
-| <a id="u-26ec194bb6"></a>L673 | const | `IDLE_FRAME` | 待机盒子的最短帧间隔（毫秒），约合每秒 30 帧；`Showcase.render` 用它限帧省电。 |  |
-| <a id="u-f2848f6de5"></a>L675–771 | 类 | `class Showcase extends Stage` | 抽卡页的待机盒子，继承 `Stage`：单盒慢慢左右摆，可拖着转，换期时转一圈换新盒，可暂停。由 `createShowcase` 创建，`draw-stage.js` 使用。 | ← [`createShowcase`](#u-27ac6a20cb) |
-| <a id="u-8ae5919a08"></a>L676–684 | 方法 | ↳ `Showcase.constructor(stage, lost)` | 调基类建舞台，并把转角、换期旋转、俯仰、升起和限帧时间等状态清零；盒子要等 `setPool` 才放进来。 |  |
-| <a id="u-10269c069f"></a>L687–714 | 方法 | ↳ `async Showcase.setPool(pool)` | 换成 `pool` 这一期的单盒：首次显示时盒子从下方旋转升起，之后转一圈并在途中换上新盒，暂停时直接换。用 `ticket` 标记最近一次调用，过期的调用不会再换盒；动画被打断也会补换。 | → [`swap`](#u-8d85833368) [`settle`](#u-1d4684f0d5) [`ease`](#u-11a500681b) |
-| <a id="u-8d85833368"></a>L689–694 | 函数 | 　↳ `swap()` | 释放旧盒子并放入这一期的新盒子（盒号固定为 1）；调用已过期或舞台已销毁时不做。 | → [`release`](#u-975bd48f82) [`makeBox`](#u-302b05089c)<br>← [`Showcase.setPool`](#u-10269c069f) |
-| <a id="u-fea4252235"></a>L697–700 | 回调 | 　↳ `this.animate(this.paused ? 0 : 620) callback(t)` | 首次显示的一帧：盒子从下方升起并转到位；暂停时时长为 0。 |  |
-| <a id="u-689cc686ef"></a>L704–710 | 回调 | 　↳ `this.animate(560) callback(t)` | 换期动画的一帧：盒子转满一圈，进度过 0.42 时换上新盒，只换一次。 |  |
-| <a id="u-6816885fa5"></a>L716–728 | 方法 | ↳ `Showcase.pause(value)` | 暂停或恢复待机盒子：暂停时取消动画帧、中止补间并复位换期旋转和升起，恢复时重新请求绘制；状态没变则不处理。`draw-stage.js` 在离开或回到抽卡页时调用。 |  |
-| <a id="u-5d4075d182"></a>L730–734 | 方法 | ↳ `Showcase.down(event)` | 按下时记录起点、当时的转角和是否触屏，并捕获指针；已有指针、非主指针或非左键不响应。 |  |
-| <a id="u-9989e72d21"></a>L736–742 | 方法 | ↳ `Showcase.move(event)` | 拖动时按横向距离转动盒子；鼠标还能上下拖改俯仰，触屏不改。 | → [`clamp`](#u-888341c3c6) |
-| <a id="u-6bc7af0a54"></a>L744–749 | 方法 | ↳ `Showcase.up(event)` | 松手时让俯仰回零，并把目标转角设为离当前最近的正面或背面，由 `draw` 平滑转过去。 |  |
-| <a id="u-6698be438c"></a>L752–760 | 方法 | ↳ `Showcase.render(now)` | 覆盖基类的绘制入口：没有补间也没在拖动时限制在约 30 帧，间隔不够就跳过这一帧，否则交给 `Stage.render`。 |  |
-| <a id="u-039c520f50"></a>L762–770 | 方法 | ↳ `Showcase.draw(now, damping)` | 每帧给盒子叠加缓慢的左右摆动、点头和上下浮动，再加上拖动转角、换期旋转和升起偏移，并调好镜头距离；还没有盒子时返回假停止绘制，否则一直返回真。 |  |
-| <a id="u-27ac6a20cb"></a>L774 | 函数 | `createShowcase(stage, lost)` | 创建抽卡页的待机盒子并返回 `Showcase` 实例，`draw-stage.js` 用它的 `setPool`、`pause`、`dispose`；画面丢失时调 `lost()`，不支持 WebGL2 时抛错。 | → [`Showcase`](#u-f2848f6de5) |
+| <a id="u-8cbee0e21c"></a>L190 | 回调 | ↳ `slab(w) callback()` | （内联小回调） |  |
+| <a id="u-6cb8de3068"></a>L192 | 回调 | ↳ `slab(w - 0.03) callback #3()` | （内联小回调） |  |
+| <a id="u-c6598c788f"></a>L192 | 回调 | ↳ `slab(w - 0.03) callback #4()` | （内联小回调） |  |
+| <a id="u-f9e924f9e4"></a>L198–202 | 回调 | ↳ `[-1, 1].map(fn) callback(sign)` | 建一侧的防尘翼：转轴放在左（-1）或右（1）侧壁顶端，翼片朝盒内平伸，返回转轴；两侧左右对称。 |  |
+| <a id="u-eeb4c5bfe7"></a>L233–251 | 函数 | `curlStrip(box, peel, dir)` | 把易撕条从一端卷起来：`peel` 是撕开的比例，`dir` 为 -1 从右往左撕、1 从左往右。按 `userData` 里存的原始顶点重算每个点，撕开的部分绕圆弧翘起再拖成尾巴并带轻微波纹，直接改写几何体顶点和法线。由 `Unbox.placeBox` 在比例变化时调用。 | ← [`Unbox.placeBox`](#u-abe6cb58aa) |
+| <a id="u-3ac139173c"></a>L253 | 注释 | `---------- 拆盒 ----------` |  |  |
+| <a id="u-906f7f371d"></a>L256 | const | `FLASH` | 翻到正面时背景光闪光的时长（毫秒），按品质从低到高。 |  |
+| <a id="u-a1875213f4"></a>L258–662 | 类 | `class Unbox extends Stage` | 拆盒舞台，继承 `Stage`：单盒撕开后出一张通行证，整盒撕开后可以用 `deal` 接着一张张翻。`mode` 依次为 `enter`、`sealed`、`auto`、`pass`。撕够了调 `on.open`，等待时用 `on.seam` 报告撕条位置，画面丢失调 `on.lost`；流程由 `reveal.js` 的 `playBox` 驱动。 | ← [`createUnbox`](#u-4b23db5451) |
+| <a id="u-0911cbf4b9"></a>L260–274 | 方法 | ↳ `Unbox.constructor(stage, kind, color, on)` | 调基类建舞台，记下盒子种类 `kind`（`pack` 单盒 / `case` 整盒）、光色 `color` 和回调 `on`，把撕开、开盖、出卡、发光、转角等动画状态清零；模式从 `enter` 开始，默认从右往左撕。 |  |
+| <a id="u-0fe6bd4f3c"></a>L277–287 | 方法 | ↳ `Unbox.hang(art)` | 换上一张通行证和它的背景光（颜色是 `passArt` 给的 `color`）（有 `warm` 提前搭好的就直接用），光先压暗，翻到正面再亮。 | → [`makePass`](#u-1497d3e21f) [`makeGlow`](#u-15a4883787) |
+| <a id="u-a0690957bb"></a>L290–293 | 方法 | ↳ `Unbox.blaze()` | 翻到正面时让背景光亮起并开始闪光。 |  |
+| <a id="u-225884b43b"></a>L296–300 | 方法 | ↳ `Unbox.rest()` | 动画放完停在正面，转入 `pass` 模式并继续绘制，光效才会一直流动。 |  |
+| <a id="u-b594c89c13"></a>L303–308 | 方法 | ↳ `Unbox.warm(art)` | 趁玩家还没撕开，先搭好第一张通行证和一组最复杂的背景光，编译好着色器，出卡时不会卡一下。 | → [`makePass`](#u-1497d3e21f) [`makeGlow`](#u-15a4883787) |
+| <a id="u-6ae8778b46"></a>L311–315 | 方法 | ↳ `Unbox.clearOld()` | 释放上一张通行证和它的背景光。 | → [`release`](#u-0283eabd2c) |
+| <a id="u-1b8bd8e97a"></a>L320–334 | 方法 | ↳ `async Unbox.enter(pool)` | 放入纸盒（盒号随机取 1 到 8）并给三处光上色，播放从下方旋转升起、先给正面再俯身露出盒顶的入场动画；播完把模式改为 `sealed` 等玩家撕，中途被跳过则不改。 | → [`makeBox`](#u-a67b7a8adc) [`settle`](#u-917611799e) [`ease`](#u-2431d02328) [`part`](#u-adb19af6d4) |
+| <a id="u-c704c7d5fa"></a>L326–329 | 回调 | 　↳ `this.animate(1500) callback(t)` | 入场动画的一帧：前半段盒子从下方升到位，后半段逐渐俯身，把盒顶转到眼前。 |  |
+| <a id="u-b618227a2a"></a>L337–361 | 方法 | ↳ `async Unbox.unseal()` | 拆封：转回正面，把剩下的易撕条撕完，再播放条子飞走、盒盖和防尘翼弹开、盒内光亮起，沿途配音效。模式改为 `auto` 不再响应手势；撕完时若已被跳过就停止。 | → [`ease`](#u-2431d02328) [`part`](#u-adb19af6d4) |
+| <a id="u-b2a0920b53"></a>L343–346 | 回调 | 　↳ `this.animate(120 + 420 * (1 - from)) callback(t)` | 自动撕完剩余部分的一帧：从松手时的比例推进到 1，并按进度播放撕纸声；剩得越多播得越久。 |  |
+| <a id="u-65bcbb8234"></a>L352–360 | 回调 | 　↳ `this.animate(860) callback(t)` | 开盖动画的一帧：易撕条先飞走，稍后响一次弹开声，盒盖打开、光逐渐变亮。 |  |
+| <a id="u-98820c9385"></a>L364–372 | 方法 | ↳ `async Unbox.suspense(rank)` | 出卡前的悬念：按品质等级 `rank`（0 到 4）让盒子抖动并加强光，2 级 460 毫秒、3 级 820 毫秒、4 级 1200 毫秒，0 和 1 级不播；不在 `auto` 模式时也直接返回，结束后抖动归零。 | → [`ease`](#u-2431d02328) [`part`](#u-adb19af6d4) |
+| <a id="u-4eb4c5f805"></a>L367–370 | 回调 | 　↳ `this.animate(ms) callback(t)` | 悬念动画的一帧：抖动逐渐加强、临近结束时收住，光强从 1 升到 1.55。 |  |
+| <a id="u-652e22e1a6"></a>L375–401 | 方法 | ↳ `async Unbox.present(art, onReveal)` | 出卡：用 `hang` 挂上通行证，让它背面朝外从盒里升出，盒子退场并释放，再凑近翻到正面，翻面途中调一次 `onReveal`，最后 `rest()`。`art` 是 `passArt` 备好的贴图；每段之前都检查模式，被跳过就停止。 | → [`ease`](#u-2431d02328) [`part`](#u-adb19af6d4) [`release`](#u-0283eabd2c) [`spring`](#u-d709a45620) |
+| <a id="u-dfb77d39cc"></a>L381–385 | 回调 | 　↳ `this.animate(1050) callback(t)` | 升出动画的一帧：盒子从俯身转回直立，通行证抽出、盒子下沉，后半段光渐暗。 |  |
+| <a id="u-ceb5a18219"></a>L390–399 | 回调 | 　↳ `this.animate(700) callback(t)` | 翻面动画的一帧：通行证凑近并带回弹地从背面转到正面，进度过 0.42 时亮起背景光、播放翻面声并调用一次 `onReveal`。 |  |
+| <a id="u-3c2bbbe4b6"></a>L404–406 | 方法 | ↳ `Unbox.prepare(card)` | 提前备好一张卡的贴图，交给 `present` 或 `deal`；卡背不印名字和编号，翻开前看不出是谁。 | → [`passArt`](#u-ebddfe8eba) |
+| <a id="u-ba8a089c93"></a>L412–443 | 方法 | ↳ `async Unbox.deal(art, { speed, charge }, onReveal)` | 连抽的下一张：上一张往下收走，新的背面朝外落下来，抖 `charge` 毫秒再翻开。`speed` 是时长倍率，翻面途中调一次 `onReveal`，最后 `rest()`。 | → [`ease`](#u-2431d02328) [`part`](#u-adb19af6d4) [`spring`](#u-d709a45620) |
+| <a id="u-48b53788ce"></a>L421–423 | 回调 | 　↳ `this.animate(320 * speed) callback(t)` | 落下动画的一帧，新旧两张的位置都由 `drop` 决定。 |  |
+| <a id="u-8af63f2f35"></a>L426–428 | 回调 | 　↳ `this.animate(charge) callback(t)` | 翻开前的抖动，越来越强，最后一小段停住。 |  |
+| <a id="u-48ea6e7e21"></a>L433–441 | 回调 | 　↳ `this.animate(460 * speed) callback(t)` | 翻面动画的一帧：带回弹地转到正面，进度过 0.24 时亮起背景光、播放翻面声并调用一次 `onReveal`。 |  |
+| <a id="u-b311ebb765"></a>L446–451 | 方法 | ↳ `Unbox.hasten()` | 把正在播的这一段动画剩下的时间缩到约三分之一。 |  |
+| <a id="u-acb34f8d9c"></a>L454–468 | 方法 | ↳ `Unbox.show(art)` | 跳过时用：停掉当前动画、移除盒子，直接展示正面朝前的通行证（没有就用 `art` 现建）并亮起背景光，再用 360 毫秒凑近到位，模式改为 `pass`。 | → [`release`](#u-0283eabd2c) [`ease`](#u-2431d02328) |
+| <a id="u-06a24b6d77"></a>L465–467 | 回调 | 　↳ `this.animate(360) callback(t)` | 跳过后凑近通行证的一帧：从当前的靠近程度缓动到 1。 |  |
+| <a id="u-c19dc67dde"></a>L473–485 | 方法 | ↳ `Unbox.seam()` | 把易撕条左右两端投影成舞台里的像素坐标，返回 `{ left, right, reach }`，其中 `left`、`right` 各为 `{ x, y }`，`reach` 是上下可触发的距离（至少 46 像素）。`near` 用它判定手势，`draw` 等待时把它交给 `on.seam` 摆提示。 | → [`at`](#u-18a27ede1a) |
+| <a id="u-18a27ede1a"></a>L479–482 | 函数 | 　↳ `at(x, depth)` | 把盒顶上一点（横向 -1 到 1、前后位置 `depth`）经盒子变换和镜头投影，换成舞台内的像素坐标 `{ x, y }`。 | ← [`Unbox.seam`](#u-c19dc67dde) |
+| <a id="u-798710ba2e"></a>L488–498 | 方法 | ↳ `Unbox.near(event)` | 判断指针是否落在易撕条附近，左右可越界 60 像素，上下按 `seam` 的 `reach` 放宽；命中返回撕条的像素宽度 `{ width }`，否则或不在 `sealed` 模式时返回 `null`。 | → [`clamp`](#u-d4d64cf36c) |
+| <a id="u-0093d36ffe"></a>L500–508 | 方法 | ↳ `Unbox.down(event)` | 按下时决定手势：落在易撕条附近是撕（`tear`），其余是转动（`rotate`），记下起点并捕获指针，顺便解锁音效。补间播放中、入场和自动阶段、已有指针、非主指针或非左键都不响应。 |  |
+| <a id="u-5bd4f59d0c"></a>L510–538 | 方法 | ↳ `Unbox.move(event)` | 处理拖动，移动超过 5 像素才算。撕：按横向距离增加撕开比例，只增不减，未撕开时由划动方向决定从哪头撕，到 0.97 就调 `on.open`；转动：改目标转角和俯仰，未拆封时左右限制在 0.7 弧度。没按下时只切换鼠标光标。 | → [`clamp`](#u-d4d64cf36c) |
+| <a id="u-70acc553be"></a>L540–558 | 方法 | ↳ `Unbox.up(event)` | 松手时结算：撕到 0.42 以上就调 `on.open` 自动拆完，不够则盒子转回正面、已撕部分保留；未拆封时的转动也回正；看通行证时吸附到最近一面，单抽轻点则翻面，连抽的轻点由 `reveal.js` 处理。 |  |
+| <a id="u-8d21200915"></a>L560–564 | 方法 | ↳ `Unbox.flip()` | 把目标角度转到另一面并播放翻面声。 |  |
+| <a id="u-39e264b977"></a>L568–596 | 方法 | ↳ `Unbox.draw(now, damping)` | 每帧让转角和俯仰趋近目标，等待撕条时让拉舌隔一会儿翘一下，摆好盒子和通行证、按阶段算镜头距离并回报撕条位置，更新卡面和背景光的时间。返回是否继续画：等待中、转动未停，或亮出的是稀有以上（有流动的光）。 | → [`ease`](#u-2431d02328) [`part`](#u-adb19af6d4) [`clamp`](#u-d4d64cf36c) |
+| <a id="u-abe6cb58aa"></a>L598–624 | 方法 | ↳ `Unbox.placeBox(now)` | 按当前动画状态摆放盒子：整体位置、转角和抖动，易撕条的卷起与飞走，前后盒盖和防尘翼的开合，以及漏光、盒内光、光柱的强度；强度接近 0 的光会隐藏。 | → [`curlStrip`](#u-eeb4c5bfe7) [`spring`](#u-d709a45620) [`part`](#u-adb19af6d4) |
+| <a id="u-34a8b3496a"></a>L627–652 | 方法 | ↳ `Unbox.placePass(now)` | 按当前动画状态摆放通行证：还有盒子时先跟着盒子走，抽出的后半程逐渐摆正，随 `close` 放大凑近，最后叠加翻面角度 `turn`；挂带在抽出时跟着升起并轻微摆动。连抽时新的一张按 `drop` 从上方落下，上一张缩小往下退场、光一起暗下去。 | → [`settle`](#u-917611799e) [`ease`](#u-2431d02328) [`part`](#u-adb19af6d4) |
+| <a id="u-55cfd4c735"></a>L654–661 | 方法 | ↳ `Unbox.dispose()` | 释放整个舞台：先释放上一张、背景光和 `warm` 提前搭好的东西，再走 `Stage.dispose`。重复调用无效果。 | → [`release`](#u-0283eabd2c) |
+| <a id="u-4b23db5451"></a>L665–668 | 函数 | `async createUnbox(stage, kind, color, on, card)` | 导出：建拆盒舞台并返回 `Unbox`。给了 `card`（单盒）时先用 `passArt`（`pass-art.js`）备好两面贴图，存进返回的 `Unbox` 的 `art`；`stage` 需已在页面上，不支持 WebGL2 时抛错。由 `reveal.js` 的 `playBox` 调用。 | → [`passArt`](#u-ebddfe8eba) [`Unbox`](#u-a1875213f4) |
+| <a id="u-24f1e04dc1"></a>L670 | 注释 | `---------- 抽卡页的待机盒子 ----------` |  |  |
+| <a id="u-88a4223944"></a>L672 | const | `IDLE_FRAME` | 待机盒子的最短帧间隔（毫秒），约合每秒 30 帧；`Showcase.render` 用它限帧省电。 |  |
+| <a id="u-f9218977f2"></a>L674–770 | 类 | `class Showcase extends Stage` | 抽卡页的待机盒子，继承 `Stage`：单盒慢慢左右摆，可拖着转，换期时转一圈换新盒，可暂停。由 `createShowcase` 创建，`draw-stage.js` 使用。 | ← [`createShowcase`](#u-201b66deed) |
+| <a id="u-47073751cd"></a>L675–683 | 方法 | ↳ `Showcase.constructor(stage, lost)` | 调基类建舞台，并把转角、换期旋转、俯仰、升起和限帧时间等状态清零；盒子要等 `setPool` 才放进来。 |  |
+| <a id="u-f07e04cec6"></a>L686–713 | 方法 | ↳ `async Showcase.setPool(pool)` | 换成 `pool` 这一期的单盒：首次显示时盒子从下方旋转升起，之后转一圈并在途中换上新盒，暂停时直接换。用 `ticket` 标记最近一次调用，过期的调用不会再换盒；动画被打断也会补换。 | → [`swap`](#u-a1b757b8c4) [`settle`](#u-917611799e) [`ease`](#u-2431d02328) |
+| <a id="u-a1b757b8c4"></a>L688–693 | 函数 | 　↳ `swap()` | 释放旧盒子并放入这一期的新盒子（盒号固定为 1）；调用已过期或舞台已销毁时不做。 | → [`release`](#u-0283eabd2c) [`makeBox`](#u-a67b7a8adc)<br>← [`Showcase.setPool`](#u-f07e04cec6) |
+| <a id="u-4fd46a3d9f"></a>L696–699 | 回调 | 　↳ `this.animate(this.paused ? 0 : 620) callback(t)` | 首次显示的一帧：盒子从下方升起并转到位；暂停时时长为 0。 |  |
+| <a id="u-6ac74c3d1b"></a>L703–709 | 回调 | 　↳ `this.animate(560) callback(t)` | 换期动画的一帧：盒子转满一圈，进度过 0.42 时换上新盒，只换一次。 |  |
+| <a id="u-6f13a0bea0"></a>L715–727 | 方法 | ↳ `Showcase.pause(value)` | 暂停或恢复待机盒子：暂停时取消动画帧、中止补间并复位换期旋转和升起，恢复时重新请求绘制；状态没变则不处理。`draw-stage.js` 在离开或回到抽卡页时调用。 |  |
+| <a id="u-3409bb37a5"></a>L729–733 | 方法 | ↳ `Showcase.down(event)` | 按下时记录起点、当时的转角和是否触屏，并捕获指针；已有指针、非主指针或非左键不响应。 |  |
+| <a id="u-c0d4be0efa"></a>L735–741 | 方法 | ↳ `Showcase.move(event)` | 拖动时按横向距离转动盒子；鼠标还能上下拖改俯仰，触屏不改。 | → [`clamp`](#u-d4d64cf36c) |
+| <a id="u-7e2f9381cc"></a>L743–748 | 方法 | ↳ `Showcase.up(event)` | 松手时让俯仰回零，并把目标转角设为离当前最近的正面或背面，由 `draw` 平滑转过去。 |  |
+| <a id="u-23333459fc"></a>L751–759 | 方法 | ↳ `Showcase.render(now)` | 覆盖基类的绘制入口：没有补间也没在拖动时限制在约 30 帧，间隔不够就跳过这一帧，否则交给 `Stage.render`。 |  |
+| <a id="u-8aadc35087"></a>L761–769 | 方法 | ↳ `Showcase.draw(now, damping)` | 每帧给盒子叠加缓慢的左右摆动、点头和上下浮动，再加上拖动转角、换期旋转和升起偏移，并调好镜头距离；还没有盒子时返回假停止绘制，否则一直返回真。 |  |
+| <a id="u-201b66deed"></a>L773 | 函数 | `createShowcase(stage, lost)` | 创建抽卡页的待机盒子并返回 `Showcase` 实例，`draw-stage.js` 用它的 `setPool`、`pause`、`dispose`；画面丢失时调 `lost()`，不支持 WebGL2 时抛错。 | → [`Showcase`](#u-f9218977f2) |
 
 ### `public/_v024/minigames/pass/update.js` <a id="f-3998f3fd8c"></a>
 

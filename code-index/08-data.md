@@ -19,8 +19,8 @@
 
 > 卡片 key（`<干员id>:<stage>`）到卡面资源的映射，共 1062 条、多行格式化 JSON，为每张卡补上成品卡面 `face`、立绘 `art`、立绘类型 `artKind` 和预览序号 `previewSerial`。`app/catalog.js` 启动时从 `config.dataDir` 可选加载（读不到就当空对象），把每条记录摊平进卡片元数据，再经 `GET /api/catalog` 的 `cards[]` 和展示接口下发给前端 `app.js`、`card-viewer.js`、`showcase.js`。所有路径都相对前端目录 `public/_v024/minigames/pass/`；`design/card3d-all/card-assets.json` 是内容完全相同的副本。
 
-- 类型 json · 6,374 行 · 212,645 字节 · blob `699d6ef504` · 解析：JSON.parse + 结构推断 · 索引单元 7
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)
+- 类型 json · 6,374 行 · 212,646 字节 · blob `e7ba7ef13e` · 解析：JSON.parse + 结构推断 · 索引单元 7
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-figure.py`](06-design-code.md#f-c82105049c)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)
 - 内容完全相同的副本：[`design/card3d-all/card-assets.json`](07-design-data.md#f-0189182de6)
 
 | 位置 | 类型 | 名称 | 说明 |
@@ -33,7 +33,7 @@
 | <a id="u-93894c3adb"></a>`$.*` | object | 1062 | 4 个键 | 单张卡的资源记录，固定 4 个字符串字段 `face`、`art`、`artKind`、`previewSerial`。`app/catalog.js` 把它摊平到卡片对象上，并给 `face`、`art` 加上版本号，所以前端直接读 `card.face`、`card.art`；某张卡没有记录时，前端 `cardFaceSrc()` 回退到缩略图 `card.thumb`。 |
 | <a id="u-4a1f9e1884"></a>`$.*.face` | string | 1062 | 例：`./media/card-faces/0001_issue-01_amiya_e1.jpg` `./media/card-faces/0002_issue-01_amiya_e2.jpg` `./media/card-faces/0003_issue-01_w_e1.jpg`（不同值 >40） | 预渲染成品卡面（700×1400 的 JPG，已含边框、星星标、英文名和 `NO.` 编号）的路径，相对前端目录 `public/_v024/minigames/pass/`，指向 `media/card-faces/`，命名为 `<previewSerial>_issue-<两位期号>_<英文名 slug>_e<stage>.jpg`，1062 条互不重复；英文名是西里尔字母等非拉丁字符时 slug 为空（如 `0029_issue-03__e1.jpg`，共 38 条）。前端 `app.js` 的 `cardFaceSrc()`/`cardFaceHtml()` 用它渲染小卡片、图鉴格子、展示通行证预览和自定义展示候选项，`card-viewer.js` 用它做 3D 卡的正面，`app/showcase.js` 的 `showcasePayload` 原样返回。 |
 | <a id="u-68b8504dae"></a>`$.*.art` | string | 1062 | 例：`./media/card-art/char_002_amiya_1.webp` `./media/card-art/char_002_amiya_2.webp` `./media/card-art/char_113_cqbw_1.webp`（不同值 >40） | 不带卡框和文字的立绘路径，形如 `./media/card-art/<干员id>_<stage>.webp`，1062 条各指向自己的文件：精一 407 张是 `make-cutout.py` 从成品卡面抠出的 700×1400 透明图，精二除 `char_4037_demetr_2.webp`（2048×2048，唯一 `artKind` 为 `full`）外是 768×1536，6 星 278 张是 `make-stars.py` 做的 700×1400 图：`_3` 是红色背景版，`_4` 是棱彩版，场景提亮、人物不变，没画东西的地方透明。前端把它当作 `cutout` 传给 `box-art.js` 的 `passLayers`，用来把卡面拆成能前后错开的几层；检视器和展示页缺 `face` 时也用它垫底。`app/showcase.js` 的 `showcasePayload` 原样透传。 |
-| <a id="u-27b55c9c0e"></a>`$.*.artKind` | string | 1062 | `print`×1061 `full`×1 | 立绘来源类型：`print`（783 条，1:2 的印刷版式立绘）、`full`（仅 `char_4037_demetr:2` 一条，方形立绘）。取值最初由 `design/card3d-all/` 下的 `resolve-art.mjs`、`resolve-print.mjs` 标注，精一换成抠图后统一为 `print`；运行时只由 `app/showcase.js` 的 `showcasePayload` 透传给展示页，前端不据此分支。 |
+| <a id="u-27b55c9c0e"></a>`$.*.artKind` | string | 1062 | `print`×1062 | 立绘来源类型，现在全部是 `print`（1:2 的立绘；`char_4037_demetr:2` 原来是方形的 `full`，用 `make-figure.py` 按卡面对好以后也改了）。取值最初由 `design/card3d-all/` 下的 `resolve-art.mjs`、`resolve-print.mjs` 标注；运行时只由 `app/showcase.js` 的 `showcasePayload` 透传给展示页，前端不据此分支。 |
 | <a id="u-97318b6e61"></a>`$.*.previewSerial` | string | 1062 | 例：`0001` `0002` `0003`（不同值 >40） | 四位补零的预览序号字符串，取值 `0001`~`0784`，即该卡在整个目录中的顺序号，与 `face` 文件名前缀以及成品卡面上印的 `NO.` 一致。`card-viewer.js` 在没有实际持有实例（图鉴预览）时用它充当卡面编号，有实例时改用实例自己的 `serial_number`；它不是全服铸造编号（后者由 `pass_serials` 表在抽卡时分配）。 |
 
 ### `data/catalog.json` <a id="f-1ae6b22425"></a>
@@ -1062,7 +1062,7 @@
 | <a id="u-e912649605"></a>`$.auto_sell_cfg.protect_serial_lte` | number | 1 | `10`×1 |  |  |
 | <a id="u-597ea03473"></a>`$.auto_sell_cfg.protect_heavy` | boolean | 1 | `false`×1 |  |  |
 | <a id="u-d2212332c3"></a>`$.auto_sell_cfg.keep_last` | boolean | 1 | `false`×1 |  |  |
-| <a id="u-978915db97"></a>`$.relief` | object | 1 | 8 个键 | 原版救济金状态 `{eligible: false, claimed: false, claimed_this_week: false, amount: 1000, threshold: 20, locked_funds: 0, week: 2026-W52, next_reset_at: 1798387200}`，是抓取当周的静态快照；当前代码不读写；现在的每周低保由 `app/welfare.js` 实现，标记写在 `relief_week`，与这个字段无关。 | welfare.js: 39,89,90,91；app.js: 1131,1132,1134,1141,1142；card-layers.js: 68,81,82,83；home.js: 57,61；pass-model.js: 95,98,104；pass-shader.js: 22,57,92,115,121 |
+| <a id="u-978915db97"></a>`$.relief` | object | 1 | 8 个键 | 原版救济金状态 `{eligible: false, claimed: false, claimed_this_week: false, amount: 1000, threshold: 20, locked_funds: 0, week: 2026-W52, next_reset_at: 1798387200}`，是抓取当周的静态快照；当前代码不读写；现在的每周低保由 `app/welfare.js` 实现，标记写在 `relief_week`，与这个字段无关。 | welfare.js: 39,89,90,91；app.js: 1131,1132,1134,1141,1142；card-layers.js: 186,196,197,198；home.js: 57,61；pass-model.js: 92,95,101；pass-shader.js: 22,61,98,119 |
 | <a id="u-f0e3e373b1"></a>`$.relief.eligible` | boolean | 1 | `false`×1 |  |  |
 | <a id="u-8a2fba453c"></a>`$.relief.claimed` | boolean | 1 | `false`×1 |  | welfare.js: 90；app.js: 1132,1142 |
 | <a id="u-35b093b8b6"></a>`$.relief.claimed_this_week` | boolean | 1 | `false`×1 |  |  |

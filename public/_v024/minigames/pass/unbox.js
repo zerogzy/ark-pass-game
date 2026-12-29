@@ -1,10 +1,11 @@
 // 3D 盒子：撕开盒顶的易撕条就自动开盖出卡，十连和百连拆整盒，再一张张落下来翻开；抽卡页的待机盒子也用同一个模型。
 // 只负责画面和手势，结果由服务端决定；需要 WebGL2，不支持时抛错，由调用方换成平面版。
 import * as THREE from './vendor/three.module.min.js';
-import { CASE, PACK, TEAR, caseFront, caseInside, caseSide, caseTop, coatOf, innerFlap, packFront, packRear, packSide, packTop, toothAt } from './box-art.js?v=20261229-77';
-import { Stage, add, block, clamp, ease, makePass, passArt, pivot, release, textureOf } from './pass-model.js?v=20261229-77';
-import { makeGlow } from './pass-glow.js?v=20261229-77';
-import { foley } from './foley.js?v=20261229-77';
+import { CASE, PACK, TEAR, caseFront, caseInside, caseSide, caseTop, coatOf, innerFlap, packFront, packRear, packSide, packTop, toothAt } from './box-art.js?v=20261229-78';
+import { Stage, add, block, clamp, ease, makePass, pivot, release, textureOf } from './pass-model.js?v=20261229-78';
+import { passArt } from './pass-art.js?v=20261229-78';
+import { makeGlow } from './pass-glow.js?v=20261229-78';
+import { foley } from './foley.js?v=20261229-78';
 
 const settle = (value) => 1 - (1 - clamp(value)) ** 3;
 /** 带一点回弹的缓动，盒盖弹开时用。 */
@@ -663,9 +664,7 @@ class Unbox extends Stage {
 /** 建好拆盒舞台。kind 为 pack 时要给 card，会一并备好通行证两面的贴图；stage 需要已经在页面上。 */
 export async function createUnbox(stage, kind, color, on, card) {
   const art = card ? await passArt(card) : null;
-  const viewer = new Unbox(stage, kind, color, on);
-  viewer.art = art;
-  return viewer;
+  return Object.assign(new Unbox(stage, kind, color, on), { art });
 }
 
 // ---------- 抽卡页的待机盒子 ----------

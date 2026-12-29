@@ -1,15 +1,15 @@
-﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261229-77';
-import { createMarketView } from './market.js?v=20261229-77';
-import { createHomeView } from './home.js?v=20261229-77';
-import { coatOf } from './box-art.js?v=20261229-77';
-import { createDrawStage } from './draw-stage.js?v=20261229-77';
-import { playReveal, preloadReveal } from './reveal.js?v=20261229-77';
-import { createUpdater } from './update.js?v=20261229-77';
-import { avatarElement } from './avatar.js?v=20261229-77';
-import { openProfileEditor } from './profile-edit.js?v=20261229-77';
-import { copyText } from './copy.js?v=20261229-77';
-import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261229-77';
-import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261229-77';
+﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261229-78';
+import { createMarketView } from './market.js?v=20261229-78';
+import { createHomeView } from './home.js?v=20261229-78';
+import { coatOf } from './box-art.js?v=20261229-78';
+import { createDrawStage } from './draw-stage.js?v=20261229-78';
+import { playReveal, preloadReveal } from './reveal.js?v=20261229-78';
+import { createUpdater } from './update.js?v=20261229-78';
+import { avatarElement } from './avatar.js?v=20261229-78';
+import { openProfileEditor } from './profile-edit.js?v=20261229-78';
+import { copyText } from './copy.js?v=20261229-78';
+import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261229-78';
+import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, stageOf, starCount, starsOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261229-78';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -77,7 +77,7 @@ const GUIDE_NOTICES = [
     kind: '更新',
     title: '星级改为官方星级，六星红卡和棱彩卡改为大隐藏',
     date: '12.29',
-    detail: '卡面和界面上的星星改为干员的官方星级，从 1 星到 6 星；同一位干员的精一和精二星级相同，另外标明阶段。\n红色和白色棱彩的六星卡改为大隐藏：抽到六星干员或阿米娅的精二，并且出了特殊款式时，才有机会变成大隐藏，概率见抽卡页的概率说明。大隐藏不会被自动售卖。\n图鉴总数改为 784 款，不含大隐藏；抽到过的大隐藏会显示在图鉴里。\n已经拿到的通行证都还在，磨损和回收价不变。\n大隐藏的默认款式也有了立体感，猩红、日冕和流火重新做过。红色大隐藏不再有特殊款式，棱彩的只留幻晶；取消的款式里，熔金换成日冕，红卡的换回猩红，棱彩的换成幻晶。\n挂带改为从卡顶的长孔里穿过去。\n猩红再次重做：背景压成深红，一道道红光慢慢淌下来，人物带一圈轮廓光，歪过去背景会泛金。\n点开看的卡面不再切画面：精二和猩红的卡，画面和人物的腿一直铺到卡底，不再有单独一块黑色的文字栏，下面也不压暗；名字、钢印号这些字是最上面的一层，做成有厚度的立体字，转动卡片时字会错开、露出侧面，影子留在卡面上（精一的立绘只画到小腿，再往下仍是深色的底；棱彩卡下面还是白纸；列表里的小图不变）。\n点开后卡面下面的字重新排过，整体放大了：阶段、RHODES ISLAND、钢印号和条码这些小字也都是立体字；名字和钢印号更厚，侧边镶成金色（6 星精二和猩红卡）或钢蓝色，猩红卡上的小字换成浅金色。\n猩红卡的人物从头到脚都是原来的颜色，背景从上到下一样红，腿上不再有横着的分界线和过渡。',
+    detail: '卡面和界面上的星星改为干员的官方星级，从 1 星到 6 星；同一位干员的精一和精二星级相同，另外标明阶段。\n红色和白色棱彩的六星卡改为大隐藏：抽到六星干员或阿米娅的精二，并且出了特殊款式时，才有机会变成大隐藏，概率见抽卡页的概率说明。大隐藏不会被自动售卖。\n图鉴总数改为 784 款，不含大隐藏；抽到过的大隐藏会显示在图鉴里。\n已经拿到的通行证都还在，磨损和回收价不变。\n大隐藏的默认款式也有了立体感，猩红、日冕和流火重新做过。红色大隐藏不再有特殊款式，棱彩的只留幻晶；取消的款式里，熔金换成日冕，红卡的换回猩红，棱彩的换成幻晶。\n挂带改为从卡顶的长孔里穿过去。\n猩红再次重做：背景压成深红，一道道红光慢慢淌下来，人物带一圈轮廓光，歪过去背景会泛金。\n点开看的卡面不再切画面：所有的卡，画面和人物的腿一直铺到卡底，没有单独一块文字栏，下面也不压暗；精一换成了全身立绘，从头到脚都有，棱彩卡下面也不再淡成白纸（列表里的小图不变）。\n名字、钢印号这些字和右上角的星星是最上面的一层，做成有厚度的立体样子，转动卡片时会错开、露出侧面，影子留在卡面上，所有的卡都有。字重新排过，整体放大了，星星也大了一圈；名字和钢印号的侧边镶成金色（6 星精二和猩红卡）、彩虹色（棱彩卡）或钢蓝色。画面本身前后错开的，仍然是特殊款式和大隐藏。\n猩红卡的人物从头到脚都是原来的颜色，背景从上到下一样红，腿上不再有横着的分界线和过渡。',
   },
   {
     kind: '更新',

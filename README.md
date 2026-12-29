@@ -266,7 +266,7 @@ python design/card3d-all/make-cards.py
 
 重做过已有的图，要把 `app/catalog.js` 的 `ART_VERSION` 加 1，不然玩家会看到浏览器里的旧图。
 
-它依次调用 `make-cutout.py`（抠精一立绘、做缩略图）、`make-depth.py`（深度图）、`make-people.py`（重抠自动认不准的人物）和 `make-stars.py`（画星星、做大隐藏），单独的用法写在各自开头。
+它依次调用 `make-cutout.py`（抠精一立绘、做缩略图）、`make-figure.py`（下载官方全身立绘，按卡面上的位置摆好，换掉抠出来的精一立绘；连不上时把环境变量 `ARK_ART_HOST` 设成镜像的网址）、`make-depth.py`（深度图）、`make-people.py`（重抠自动认不准的人物）和 `make-stars.py`（画星星、做大隐藏），单独的用法写在各自开头。
 
 ### 加新干员
 

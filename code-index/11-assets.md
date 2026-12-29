@@ -1,6 +1,6 @@
 # 图片素材（按目录）
 
-共 4,506 张图片，分布在 14 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
+共 4,502 张图片，分布在 14 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
 
 [← 返回索引首页](README.md)
 
@@ -14,12 +14,12 @@
 | [`public/_v024/minigames/pass/farm/assets/art/ingredients`](#g-ba78f6fb01) | 15 | 175,422 | webp×15 | 0 | 15 |
 | [`public/_v024/minigames/pass/farm/assets/customers`](#g-6329da2559) | 3 | 174,724 | webp×3 | 0 | 3 |
 | [`public/_v024/minigames/pass`](#g-e6f970a1ef) | 2 | 152,323 | png×2 | 2 | 0 |
-| [`public/_v024/minigames/pass/media/card-art`](#g-e13e9665c7) | 1062 | 210,057,454 | webp×1062 | 1062 | 0 |
-| [`public/_v024/minigames/pass/media/card-depth`](#g-c3dc03e02e) | 794 | 13,479,992 | webp×794 | 0 | 794 |
-| [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 1062 | 283,757,100 | jpg×1062 | 1062 | 0 |
+| [`public/_v024/minigames/pass/media/card-art`](#g-e13e9665c7) | 1062 | 232,903,338 | webp×1062 | 1062 | 0 |
+| [`public/_v024/minigames/pass/media/card-depth`](#g-c3dc03e02e) | 790 | 14,265,554 | webp×790 | 0 | 790 |
+| [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 1062 | 283,891,927 | jpg×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/cards`](#g-ed7c37d9c0) | 407 | 15,797,832 | jpg×407 | 407 | 0 |
 | [`public/_v024/minigames/pass/media/showcase`](#g-a7128e5d40) | 36 | 7,074,380 | webp×36 | 0 | 36 |
-| [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 24,848,926 | jpg×1062 | 1062 | 0 |
+| [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 24,862,221 | jpg×1062 | 1062 | 0 |
 
 ## `design/card3d-all` <a id="g-eddf8d8231"></a>
 
@@ -110,30 +110,30 @@
 
 ## `public/_v024/minigames/pass/media/card-art` <a id="g-e13e9665c7"></a>
 
-> 没有边框和文字的干员立绘目录，1062 张 WebP，命名 `{干员id}_{stage}.webp`，每张卡一张。407 张精一是 `design/card3d-all/make-cutout.py` 从成品卡面抠出来的，700×1400，带透明，底部文字栏处渐隐；377 张精二是源站的 1:2 印刷版式图 768×1536，唯一例外 `char_4037_demetr_2.webp` 是 2048×2048 的方形立绘；另有 278 张是 `make-stars.py` 做的 6 星立绘，700×1400：`_3.webp` 背景为红色、一直红到卡底，人物从头到脚保持原色，`_4.webp` 是棱彩版，场景提亮、人物不变，没画东西的地方透明。由 `data/card-assets.json` 的 `art` 字段引用，前端把它作为 `cutout` 交给 `box-art.js` 的 `passLayers`，让人物和底分开错动；检视器和公开展示页缺卡面时也用它垫底。
+> 没有边框和文字的干员立绘目录，1062 张 WebP，命名 `{干员id}_{stage}.webp`，每张卡一张，全都从头到脚画到卡底。407 张精一是官方的全身立绘，由 `design/card3d-all/make-figure.py` 按卡面上的位置摆好，700×1400，背景透明；377 张精二是源站的 1:2 印刷版式图 768×1536（`char_4037_demetr_2.webp` 原来是方形的，也用 `make-figure.py` 摆成了 700×1400）；另有 278 张是 `make-stars.py` 做的大隐藏立绘，700×1400：`_3.webp` 背景为红色，`_4.webp` 是棱彩版、场景提亮，人物都保持原色，没画东西的地方透明。由 `data/card-assets.json` 的 `art` 字段引用，前端把它作为 `cutout` 交给 `card-layers.js`；检视器和公开展示页缺卡面时也用它垫底。
 
-- 数量 1062 · 总字节 210,057,454 · 格式 webp×1062
-- 尺寸分布：700x1400×685、768x1536×376、2048x2048×1
+- 数量 1062 · 总字节 232,903,338 · 格式 webp×1062
+- 尺寸分布：700x1400×686、768x1536×376
 - 命名形态（数字记作 #）：`char_#_chen#_#.webp`×8、`char_#_amiya_#.webp`×4、`char_#_kalts_#.webp`×4、`char_#_chen_#.webp`×4、`char_#_huang_#.webp`×4、`char_#_skadi#_#.webp`×4
 - 首尾文件名：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_002_amiya_3.webp` … `char_502_nblade_1.webp` `char_503_rang_1.webp`
 - 引用来源：`data/card-assets.json :: $.*.art`（1062 张）；`design/card3d-all/card-assets.json :: $.*.art`（1062 张）
 
 ## `public/_v024/minigames/pass/media/card-depth` <a id="g-c3dc03e02e"></a>
 
-> 稀有及以上卡面的深度图，灰度无损 WebP，人物轮廓外是有上限的缓坡，196×392，共 794 张（精二 377 张、精一史诗 139 张、6 星 278 张，大隐藏的取自精二，绿色通道另存人物蒙版：红色版 `_3.webp` 的一直到卡底，棱彩版 `_4.webp` 的只到文字栏上沿），文件名与 `media/card-art/` 里的立绘相同，越亮越靠前；由 `design/card3d-all/make-depth.py` 生成，`box-art.js` 的 `passLayers` 读取。
+> 稀有及以上卡面的深度图，灰度无损 WebP，人物轮廓外是有上限的缓坡，196×392，共 790 张（精二 377 张、精一史诗 135 张、大隐藏 278 张；大隐藏的取自精二，绿色通道另存人物蒙版，从头到脚），文件名与 `media/card-art/` 里的立绘相同，越亮越靠前；由 `design/card3d-all/make-depth.py` 生成，`card-layers.js` 的 `passLayers` 读取。
 
-- 数量 794 · 总字节 13,479,992 · 格式 webp×794
-- 尺寸分布：196x392×794
+- 数量 790 · 总字节 14,265,554 · 格式 webp×790
+- 尺寸分布：196x392×790
 - 命名形态（数字记作 #）：`char_#_chen#_#.webp`×8、`char_#_amiya_#.webp`×4、`char_#_kalts_#.webp`×4、`char_#_chen_#.webp`×4、`char_#_huang_#.webp`×4、`char_#_skadi#_#.webp`×4
 - 首尾文件名：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_002_amiya_3.webp` … `char_498_inside_2.webp` `char_499_kaitou_2.webp`
 - 引用来源：仓库内没有找到对它们的引用
-- 未被引用的文件（794）：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_002_amiya_3.webp` `char_002_amiya_4.webp` `char_003_kalts_1.webp` `char_003_kalts_2.webp` `char_003_kalts_3.webp` `char_003_kalts_4.webp` `char_010_chen_1.webp` `char_010_chen_2.webp` `char_010_chen_3.webp` `char_010_chen_4.webp` `char_017_huang_1.webp` `char_017_huang_2.webp` `char_017_huang_3.webp` `char_017_huang_4.webp` `char_1011_lava2_2.webp` `char_1012_skadi2_1.webp` `char_1012_skadi2_2.webp` `char_1012_skadi2_3.webp` `char_1012_skadi2_4.webp` `char_1013_chen2_1.webp` `char_1013_chen2_2.webp` `char_1013_chen2_3.webp` `char_1013_chen2_4.webp` `char_1014_nearl2_1.webp` `char_1014_nearl2_2.webp` `char_1014_nearl2_3.webp` `char_1014_nearl2_4.webp` `char_1015_aglna2_1.webp` `char_1015_aglna2_2.webp` `char_1015_aglna2_3.webp` `char_1015_aglna2_4.webp` `char_1016_agoat2_1.webp` `char_1016_agoat2_2.webp` `char_1016_agoat2_3.webp` `char_1016_agoat2_4.webp` `char_1019_siege2_1.webp` `char_1019_siege2_2.webp` `char_1019_siege2_3.webp` …
+- 未被引用的文件（790）：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_002_amiya_3.webp` `char_002_amiya_4.webp` `char_003_kalts_1.webp` `char_003_kalts_2.webp` `char_003_kalts_3.webp` `char_003_kalts_4.webp` `char_010_chen_1.webp` `char_010_chen_2.webp` `char_010_chen_3.webp` `char_010_chen_4.webp` `char_017_huang_1.webp` `char_017_huang_2.webp` `char_017_huang_3.webp` `char_017_huang_4.webp` `char_1011_lava2_2.webp` `char_1012_skadi2_1.webp` `char_1012_skadi2_2.webp` `char_1012_skadi2_3.webp` `char_1012_skadi2_4.webp` `char_1013_chen2_1.webp` `char_1013_chen2_2.webp` `char_1013_chen2_3.webp` `char_1013_chen2_4.webp` `char_1014_nearl2_1.webp` `char_1014_nearl2_2.webp` `char_1014_nearl2_3.webp` `char_1014_nearl2_4.webp` `char_1015_aglna2_1.webp` `char_1015_aglna2_2.webp` `char_1015_aglna2_3.webp` `char_1015_aglna2_4.webp` `char_1016_agoat2_1.webp` `char_1016_agoat2_2.webp` `char_1016_agoat2_3.webp` `char_1016_agoat2_4.webp` `char_1019_siege2_1.webp` `char_1019_siege2_2.webp` `char_1019_siege2_3.webp` …
 
 ## `public/_v024/minigames/pass/media/card-faces` <a id="g-3e819efeb5"></a>
 
-> 成品卡面目录：1062 张 700×1400 JPEG（约 273 MB），每个卡牌 key 一张（56 期 × 14 张，加 278 张大隐藏）。画面是立绘加 `RHODES ISLAND` 与 `PASS ARCHIVE / 期号` 顶栏、左侧竖字、官方星级的星星标（`make-stars.py` 画的）、「精英一/二阶段 E1/E2」、大写英文干员名、`NO.` 预览编号与条码；精一是各自的精一立绘，共用同一张深蓝底图，精二是满幅插画，大隐藏是精二画面，`_e3` 配红色背景、人物保持原色，`_e4` 是白底，保留原画场景，加几道棱镜彩光。文件名 `{previewSerial 4 位}_issue-{期号 2 位}_{title 的 ASCII slug}_e{stage}.jpg`，沿用早先 `design/card3d-all/render-cards*.mjs` 的命名，现在的图是外部成套换入的，不是那几个脚本的产物；slug 只保留字母数字，所以 14 个 `title` 为西里尔字母的干员（如 `Роса`）共 38 个文件（含其中 5 名的 6 星卡）的 slug 为空（形如 `0029_issue-03__e1.jpg`）。由 `data/card-assets.json` 的 `face` 字段引用，前端 `cardFaceSrc()`/`cardFaceHtml()` 用它显示抽卡结果与仓库的小卡片、图鉴、个人展示和自定义展示选项，3D 卡的正面和光栅卡的另一面也用它；`make-cutout.py` 从它抠精一立绘、缩出缩略图。图上的编号是预览序号，`box-art.js` 的 `stampSerial` 会换成真实钢印号；nginx 对 `media/` 缓存 7 天，换图后要把 `app/catalog.js` 的 `ART_VERSION` 加 1。
+> 成品卡面目录：1062 张 700×1400 JPEG（约 273 MB），每个卡牌 key 一张（56 期 × 14 张，加 278 张大隐藏）。画面是立绘加 `RHODES ISLAND` 与 `PASS ARCHIVE / 期号` 顶栏、左侧竖字、官方星级的星星标（`make-stars.py` 画的）、「精英一/二阶段 E1/E2」、大写英文干员名、`NO.` 预览编号与条码；精一是各自的精一立绘，共用同一张深蓝底图，精二是满幅插画，大隐藏是精二画面，`_e3` 配红色背景、人物保持原色，`_e4` 是白底，保留原画场景，加几道棱镜彩光。文件名 `{previewSerial 4 位}_issue-{期号 2 位}_{title 的 ASCII slug}_e{stage}.jpg`，沿用早先 `design/card3d-all/render-cards*.mjs` 的命名，现在的图是外部成套换入的，不是那几个脚本的产物；slug 只保留字母数字，所以 14 个 `title` 为西里尔字母的干员（如 `Роса`）共 38 个文件（含其中 5 名的 6 星卡）的 slug 为空（形如 `0029_issue-03__e1.jpg`）。由 `data/card-assets.json` 的 `face` 字段引用，前端 `cardFaceSrc()`/`cardFaceHtml()` 用它显示抽卡结果与仓库的小卡片、图鉴、个人展示和自定义展示选项，3D 卡的正面和光栅卡的另一面也用它；`make-cutout.py` 从它抠精一立绘、缩出缩略图。3D 检视只用它上面大半张和边框，文字栏擦掉、画面用立绘铺到卡底，字、钢印号和星星另外做（`card-layers.js`、`card-words.js`、`card-badge.js`）；图上的编号是预览序号；nginx 对 `media/` 缓存 7 天，换图后要把 `app/catalog.js` 的 `ART_VERSION` 加 1。
 
-- 数量 1062 · 总字节 283,757,100 · 格式 jpg×1062
+- 数量 1062 · 总字节 283,891,927 · 格式 jpg×1062
 - 尺寸分布：700x1400×1062
 - 命名形态（数字记作 #）：`#_issue-#__e#.jpg`×38、`#_issue-#_amiya_e#.jpg`×4、`#_issue-#_w_e#.jpg`×4、`#_issue-#_weedy_e#.jpg`×4、`#_issue-#_phantom_e#.jpg`×4、`#_issue-#_eyjafjalla_e#.jpg`×4
 - 首尾文件名：`0001_issue-01_amiya_e1.jpg` `0002_issue-01_amiya_e2.jpg` `0003_issue-01_w_e1.jpg` … `1061_issue-56__e4.jpg` `1062_issue-56_mechanist_e4.jpg`
@@ -164,7 +164,7 @@
 
 > 每个卡牌 key 一张的小缩略图，1062 张 180×360 的 JPEG，命名 `{干员id}_{stage}.jpg`，由 `design/card3d-all/make-cutout.py` 和 `make-stars.py` 从 `media/card-faces/` 缩小而来，画面和成品卡面一致。`app/catalog.js` 把带版本号的地址放在 `card.thumb`，前端 `performDraw()` 传给开盒动画：连抽进度条和张数多的卡墙用它代替大图；卡片没有 `face` 时 `cardFaceSrc()` 也用它。
 
-- 数量 1062 · 总字节 24,848,926 · 格式 jpg×1062
+- 数量 1062 · 总字节 24,862,221 · 格式 jpg×1062
 - 尺寸分布：180x360×1062
 - 命名形态（数字记作 #）：`char_#_chen#_#.jpg`×8、`char_#_amiya_#.jpg`×4、`char_#_kalts_#.jpg`×4、`char_#_chen_#.jpg`×4、`char_#_huang_#.jpg`×4、`char_#_skadi#_#.jpg`×4
 - 首尾文件名：`char_002_amiya_1.jpg` `char_002_amiya_2.jpg` `char_002_amiya_3.jpg` … `char_502_nblade_1.jpg` `char_503_rang_1.jpg`
@@ -172,12 +172,12 @@
 
 ## 内容完全相同的图片
 
-共 5 组（按 git blob 判定，字节级相同）。按所在目录归类：
+共 143 组（按 git blob 判定，字节级相同）。按所在目录归类：
 
 | 目录组合 | 组数 | 示例 |
 |---|---|---|
 | `design/card3d/assets ＝ public/_v024/minigames/pass/media/cards` | 1 | `amiya_card.jpg` ＝ `char_002_amiya.jpg` |
 | `design/card3d/assets ＝ public/_v024/minigames/pass/media/showcase` | 1 | `amiya_hd.webp` ＝ `char_002_amiya_2.webp` |
 | `design/card3d` | 2 | `card3d-v2-desktop-back.png` ＝ `card3d-v3-desktop-back.png` ＝ `card3d-v4-desktop-back.png` ＝ `card3d-v5-desktop-back.png` |
-| `public/_v024/minigames/pass/media/card-depth` | 1 | `char_4037_demetr_3.webp` ＝ `char_4037_demetr_4.webp` |
+| `public/_v024/minigames/pass/media/card-depth` | 139 | `char_002_amiya_3.webp` ＝ `char_002_amiya_4.webp` |
 

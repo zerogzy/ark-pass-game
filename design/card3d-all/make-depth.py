@@ -52,7 +52,7 @@ def depth_of(session, image, seen):
     pixels = (pixels - [0.485, 0.456, 0.406]) / [0.229, 0.224, 0.225]
     near = session.run(None, {'pixel_values': pixels.transpose(2, 0, 1)[None].astype(np.float32)})[0][0]
     near = np.asarray(Image.fromarray(near).resize(SIZE, Image.BOX))
-    # 底部两成被文字栏盖住，透明处看不见，都不参与定远近。
+    # 底部两成是腿脚和地面，上面还压着字，算进来会把上半身的起伏压扁；透明处看不见。都不参与定远近。
     body = seen.copy()
     body[int(SIZE[1] * 0.8):] = False
     low, high = np.percentile(near[body], [2, 98])
@@ -73,7 +73,7 @@ def ease_down(level):
             drop = np.hypot(x, y) * SLOPE
             if 0 < drop < 1:
                 np.maximum(slope, padded[reach + y:reach + y + high, reach + x:reach + x + wide] - drop, out=slope)
-    # 左右和上边挨着边框的地方少错开一些，不然会露出画面外面；底边在文字栏后面，不用管。
+    # 左右和上边挨着边框的地方少错开一些，不然会露出画面外面；底边只有很矮的一截会露，不用管。
     down, across = np.mgrid[:high, :wide]
     room = 0.2 + np.minimum(np.minimum(across, wide - 1 - across), down) * SLOPE
     slope = np.clip(slope, STILL - room, STILL + room)
