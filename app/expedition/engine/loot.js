@@ -1,10 +1,9 @@
-/** 途中的收获：拿牌的三选一、收藏品、行商的货。 */
-import { LOOT, PRICES } from '../content/balance.js';
+/** 途中的收获：拿牌的三选一和收藏品。 */
+import { LOOT } from '../content/balance.js';
 import { ACE, CARDS, cardsOf, linksOf, neutralsOf } from '../content/cards.js';
 import { BOSS_RELICS, NORMAL_RELICS, RELICS } from '../content/relics.js';
 import { runOp } from './run-effects.js';
 import { pickOne, pickSome, pickWeighted, random } from './rng.js';
-import { modOf } from './values.js';
 
 const NEUTRAL_POWER = 1;
 
@@ -71,17 +70,4 @@ export function gainCard(run, card, events) {
   run.deck.push(own);
   events.push({ type: 'card_gain', uid: own.uid, id });
   return own;
-}
-
-export const priceOf = (run, base) => Math.round(base * Math.max(0.3, 1 + modOf(run, 'price')));
-export const removePrice = (run) => priceOf(run, PRICES.remove + PRICES.removeStep * run.removed);
-
-const cardPrice = (id) => [PRICES.card, PRICES.card, PRICES.rareCard, PRICES.aceCard][CARDS.get(id).tier];
-
-/** 行商：五张牌、三件收藏品，价格上下浮动一成。 */
-export function openShop(run) {
-  const wobble = () => 0.9 + random(run) * 0.2;
-  const cards = rollCards(run, 'shop', 5).map((card) => ({ ...card, price: Math.round(cardPrice(card.id) * wobble()), sold: false }));
-  const relics = rollRelics(run, 3).map((id) => ({ id, price: Math.round(PRICES.relic * wobble()), sold: false }));
-  run.shop = { cards, relics, removed: false };
 }

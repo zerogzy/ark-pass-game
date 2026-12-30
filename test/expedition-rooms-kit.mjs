@@ -11,7 +11,8 @@ export const PLAIN = ['texas', 'chen', 'hoshiguma'];
 
 export const newRun = ({ seed = 7, squad = PLAIN, depth = 1 } = {}) => {
   const run = createRun({ runId: 'test', seed, depth, squad: squad.map((code) => memberOf(getCard(`${OPERATORS.get(code).id}:1`))) });
-  run.screen = 'map';
+  // 大多数测试不关心分队，直接站到地图上。
+  Object.assign(run, { screen: 'map', bands: [] });
   return run;
 };
 

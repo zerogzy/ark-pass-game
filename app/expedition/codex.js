@@ -3,7 +3,8 @@ import { CARD_IDS, CARDS } from './content/cards.js';
 import { ENEMIES } from './content/enemies.js';
 import { RELICS } from './content/relics.js';
 import { OPERATORS } from './content/roster.js';
-import { cardView, relicView } from './engine/view.js';
+import { relicView } from './engine/describe.js';
+import { cardView } from './engine/view.js';
 
 const KINDS = ['cards', 'relics', 'enemies'];
 

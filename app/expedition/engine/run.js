@@ -3,20 +3,24 @@
  * 引擎不碰数据库和时间。createRun 开局；perform 执行一个动作，直接改传进来的局面；step 先复制一份再执行，原来的不动。
  */
 import { HttpError } from '../../errors.js';
-import { ACT_HEAL, REST_HEAL, SUPPLY } from '../content/balance.js';
+import { ACT_HEAL, SUPPLY } from '../content/balance.js';
 import { depthMods } from '../content/depths.js';
 import { ENCOUNTERS } from '../content/enemies-normal.js';
-import { BANDS } from '../content/bands.js';
+import { BAND_LIST } from '../content/bands.js';
 import { ENEMIES } from '../content/enemies.js';
 import { BOSSES_BY_ACT, ELITES_BY_ACT } from '../content/enemies-strong.js';
+import { choice } from './actions.js';
+import { chooseBand } from './bands.js';
 import { endTurn, pickCards, playCard, startBattle } from './battle.js';
 import { installChip } from './install.js';
-import { gainCard, gainRelic, openShop, priceOf, removePrice, rollCards, rollRelics } from './loot.js';
+import { gainCard, gainRelic, rollCards, rollRelics } from './loot.js';
 import { createMap, nextNodes } from './map.js';
 import { backToRoom, chooseRoom, leaveRoom, openRoom } from './rooms.js';
-import { changeHp, changeSupply, refinable, refineCard, removeCard } from './run-effects.js';
+import { changeHp, changeSupply } from './run-effects.js';
 import { pickOne, randomInt } from './rng.js';
 import { scoreOf } from './score.js';
+import { openRest, REST_ACTIONS } from './rest.js';
+import { closeShop, openShop, SHOP_ACTIONS } from './shop.js';
 import { note } from './notes.js';
 import { squadCards, squadHp } from './squad.js';
 import { modOf } from './values.js';
@@ -25,7 +29,7 @@ import { dueVisit, interrupt, pickRoom, revealUnknown } from './visits.js';
 export const ACTS = 3;
 
 /** 局面的版本，旧的接不上就加 1。 */
-export const RUN_VERSION = 3;
+export const RUN_VERSION = 4;
 
 function newMap(run) {
   const id = pickOne(run, BOSSES_BY_ACT[run.act - 1]);
@@ -33,8 +37,8 @@ function newMap(run) {
   run.map = createMap(run, depthMods(run.depth), { id, name, model });
 }
 
-/** squad 是 memberOf 的结果。seed 是 32 位整数。 */
-export function createRun({ runId, seed, depth, squad }) {
+/** squad 是 memberOf 的结果。seed 是 32 位整数。bands 是这位玩家能选的分队。 */
+export function createRun({ runId, seed, depth, squad, bands = BAND_LIST.map(({ id }) => id) }) {
   const run = {
     v: RUN_VERSION,
     id: runId,
@@ -42,9 +46,11 @@ export function createRun({ runId, seed, depth, squad }) {
     nextUid: 1,
     depth,
     act: 1,
-    screen: BANDS.size ? 'band' : 'map',
+    screen: 'band',
     squad,
     band: '',
+    bands,
+    task: null,
     /** 行囊里还没装的芯片；整局的长期标记（欠的账、种下的种子、问号的机会）；干员机制的整局数据。 */
     chips: [],
     flags: {},
@@ -61,6 +67,7 @@ export function createRun({ runId, seed, depth, squad }) {
     battle: null,
     reward: null,
     shop: null,
+    rest: null,
     event: null,
     result: null,
   };
@@ -101,12 +108,13 @@ const ENTER = {
   elite: (run, events) => startBattle(run, 'elite', [unseen(run, 'fights', ELITES_BY_ACT[run.act - 1], (id) => id)], events),
   boss: (run, events) => startBattle(run, 'boss', [run.map.boss.id], events),
   shop: (run) => openShop(run),
-  rest: () => {},
+  rest: (run) => openRest(run),
   chest(run, events) {
     openRoom(run, 'chest', events);
     note(run, 'chest', {}, events);
   },
   event(run, events) {
+    changeSupply(run, modOf(run, 'unknownSupply'), events);
     const becomes = revealUnknown(run, events);
     if (becomes === 'visit') openRoom(run, dueVisit(run), events);
     else if (becomes === 'room') openRoom(run, pickRoom(run), events);
@@ -134,7 +142,8 @@ function move(run, { node: id }, events) {
 
 /** 战斗分出胜负后：输了结束，赢了发补给、收藏品，摆出三选一。 */
 function afterBattle(run, events) {
-  const { kind, over, turn, harmed = false, room } = run.battle;
+  const { kind, over, turn, harmed = false, room, enemies } = run.battle;
+  const kills = enemies.filter((enemy) => enemy.hp <= 0).length;
   if (!over) return;
   if (over === 'lose') {
     finishRun(run, 'lose', events);
@@ -146,7 +155,7 @@ function afterBattle(run, events) {
   }
   run.battle = null;
   run.stats[{ battle: 'battles', elite: 'elites', boss: 'bosses' }[kind]] += 1;
-  note(run, 'battle_won', { kind, turns: turn, harmed }, events);
+  note(run, 'battle_won', { kind, turns: turn, harmed, kills }, events);
   if (room) {
     backToRoom(run, 'win', events);
     return;
@@ -182,32 +191,6 @@ function closeReward(run, events) {
   events.push({ type: 'act', n: run.act });
   note(run, 'act', { act: run.act }, events);
   changeHp(run, Math.round(run.maxHp * ACT_HEAL), events);
-}
-
-function choice(list, index, message) {
-  const item = Number.isInteger(index) ? list?.[index] : null;
-  if (!item) throw new HttpError(400, message);
-  return item;
-}
-
-function deckCard(run, uid, test = () => true) {
-  const card = run.deck.find((item) => item.uid === Number(uid));
-  if (!card || !test(card)) throw new HttpError(400, '这张牌不能选。');
-  return card;
-}
-
-function pay(run, price, events) {
-  if (run.supply < price) throw new HttpError(400, '补给不够。');
-  changeSupply(run, -price, events);
-}
-
-function buy(run, kind, index, events) {
-  const item = choice(run.shop[kind], index, '没有这件货。');
-  if (item.sold) throw new HttpError(400, '已经卖出去了。');
-  pay(run, priceOf(run, item.price), events);
-  item.sold = true;
-  if (kind === 'cards') gainCard(run, item, events);
-  else gainRelic(run, item.id, events);
 }
 
 /** 每个画面能做的动作。 */
@@ -250,35 +233,17 @@ const ACTIONS = {
     },
   },
   shop: {
-    buy_card: (run, { index }, events) => buy(run, 'cards', index, events),
-    buy_relic: (run, { index }, events) => buy(run, 'relics', index, events),
-    buy_remove(run, { uid }, events) {
-      if (run.shop.removed) throw new HttpError(400, '这里只能删一张。');
-      const card = deckCard(run, uid);
-      pay(run, removePrice(run), events);
-      removeCard(run, card, events);
-      run.removed += 1;
-      run.shop.removed = true;
-    },
-    leave(run) {
-      run.shop = null;
+    ...SHOP_ACTIONS,
+    leave(run, action, events) {
+      closeShop(run, events);
       toMap(run);
     },
   },
-  rest: {
-    rest(run, action, events) {
-      changeHp(run, restAmount(run), events);
-      toMap(run);
-    },
-    refine(run, { uid }, events) {
-      refineCard(deckCard(run, uid, refinable), events);
-      toMap(run);
-    },
-    trim(run, { uid }, events) {
-      removeCard(run, deckCard(run, uid), events);
-      toMap(run);
-    },
-  },
+  rest: Object.fromEntries(Object.entries(REST_ACTIONS).map(([type, act]) => [type, (run, action, events) => {
+    act(run, action, events);
+    run.rest = null;
+    toMap(run);
+  }])),
   event: {
     choose: chooseRoom,
     leave(run, action, events) {
@@ -289,16 +254,12 @@ const ACTIONS = {
   },
   band: {
     choose_band(run, { id }, events) {
-      if (!BANDS.has(id)) throw new HttpError(400, '没有这支分队。');
-      run.band = id;
-      events.push({ type: 'band_chosen', id });
+      chooseBand(run, id, events);
       toMap(run);
     },
   },
   over: {},
 };
-
-export const restAmount = (run) => Math.round(run.maxHp * Math.max(0.05, REST_HEAL + depthMods(run.depth).restHeal + modOf(run, 'restHeal')));
 
 /** 执行一个动作，直接改 run，返回按先后排好的事件。动作不合法会抛错，这时 run 可能改了一半，不能再用。 */
 export function perform(run, action) {

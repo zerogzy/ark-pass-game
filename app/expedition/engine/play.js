@@ -6,7 +6,7 @@ import { hook, MECH_AIMED } from './mechs.js';
 import { pickOne } from './rng.js';
 import { face, isExhausted, powerOf } from './traits.js';
 import { fire } from './triggers.js';
-import { alive } from './values.js';
+import { alive, endAim } from './values.js';
 
 const AIMED = ['hit', 'status', 'lose', 'burst', 'spread', 'amplify', 'shatter', 'slay', 'stun'];
 
@@ -32,7 +32,7 @@ const playEvent = (run, card, foe, more) => {
 
 /** 一张牌打一遍。目标在前一遍倒下了，就换成还站着的随机一名。 */
 function once(ctx, def, times) {
-  if (ctx.target && ctx.target.hp <= 0 && alive(ctx.battle).length) ctx.target = pickOne(ctx.run, alive(ctx.battle));
+  if (ctx.target && ctx.target.hp <= 0 && alive(ctx.battle).length) ctx.target = endAim(ctx.battle) || pickOne(ctx.run, alive(ctx.battle));
   ctx.tossed = 0;
   ctx.again = times;
   ctx.moreTimes = 0;
@@ -74,7 +74,10 @@ export function payAndPlay(run, card, foe, cost, events) {
   resolveCard(run, card, foe, { spent: cost }, events);
 }
 
-/** 免费打掉牌堆里的一张，灵动走这里（从弃牌堆）。from 写 null 表示牌已经从牌堆里拿出来了。foe 不写就随机。这回合打牌太多就不再触发，免得停不下来。 */
+/**
+ * 免费打掉牌堆里的一张，灵动走这里（从弃牌堆）。from 写 null 表示牌已经从牌堆里拿出来了。foe 不写就随机，
+ * 回合结束时打生命最低的。这回合打牌太多就不再触发，免得停不下来。
+ */
 export function autoPlay(ctx, card, { from = 'discard', foe: aim = null } = {}) {
   const { run, battle, events } = ctx;
   const foes = alive(battle);
@@ -82,8 +85,9 @@ export function autoPlay(ctx, card, { from = 'discard', foe: aim = null } = {}) 
   if (from) battle[from] = battle[from].filter((item) => item !== card);
   let foe = null;
   if (needsTarget(face(card))) {
-    foe = aim?.hp > 0 ? aim : pickOne(run, foes);
-    battle.random = battle.random || foe !== aim;
+    const sure = aim?.hp > 0 ? aim : endAim(battle);
+    foe = sure || pickOne(run, foes);
+    battle.random = battle.random || !sure;
   }
   events.push(playEvent(run, card, foe, { cost: 0, auto: true }));
   resolveCard(run, card, foe, { depth: (ctx.depth || 0) + 1, auto: true }, events);
