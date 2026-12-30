@@ -7,7 +7,7 @@ import { answerAsk, clearAsks } from './ask.js';
 import { addStatus, drawCards, healUnit, loseHp, runEffects } from './effects.js';
 import { forkBattle } from './fork.js';
 import { settled } from './hand.js';
-import { intentOf, nextMove } from './intent.js';
+import { intentOf, nextMove, willSkip } from './intent.js';
 import { hook } from './mechs.js';
 import { needsTarget, payAndPlay } from './play.js';
 import { shuffle } from './rng.js';
@@ -34,6 +34,7 @@ export function startBattle(run, kind, ids, events, extra = {}) {
     turn: 0,
     energy: 0,
     played: 0,
+    shuffles: 0,
     attacks: 0,
     discards: 0,
     wounds: 0,
@@ -126,7 +127,7 @@ function startTurn(run, events) {
   const { battle } = run;
   const { me } = battle;
   const ctx = contextOf(run, events);
-  Object.assign(battle, { turn: battle.turn + 1, played: 0, attacks: 0, discards: 0, wounds: 0, last: '', drawStopped: false });
+  Object.assign(battle, { turn: battle.turn + 1, played: 0, shuffles: 0, attacks: 0, discards: 0, wounds: 0, last: '', drawStopped: false });
   battle.auras = battle.auras.filter((aura) => aura.fx?.until !== 'next');
   run.stats.turns += 1;
   events.push({ type: 'turn', n: battle.turn });
@@ -235,12 +236,14 @@ function enemyAct(ctx, enemy) {
   const [skipped] = hook({ ...ctx, target: enemy }, 'skipAct', enemy);
   if (enemy.hp <= 0 || battle.over) return;
   if (skipped) {
+    enemy.idle = (enemy.idle || 0) + 1;
     ctx.plan?.set(enemy.uid, { move: 'bound', name: skipped, parts: [{ type: 'bound' }] });
     events.push({ type: 'bound', who: enemy.uid, name: skipped });
     return;
   }
   ctx.plan?.set(enemy.uid, intentOf(run, enemy));
-  if (enemy.stunned || stacks(enemy, 'bind') >= enemy.cap) {
+  if (willSkip(enemy)) {
+    enemy.idle = (enemy.idle || 0) + 1;
     if (!enemy.stunned) {
       addStatus(ctx, enemy, 'bind', -stacks(enemy, 'bind'));
       enemy.cap += 1;
@@ -250,6 +253,7 @@ function enemyAct(ctx, enemy) {
     return;
   }
 
+  enemy.idle = 0;
   const move = nextMove(enemy);
   events.push({ type: 'enemy_act', who: enemy.uid, move: move.key, name: move.name });
   // 先换到下一步，这样动作里挨了反击换阶段时，新阶段从头开始。被逼着做的动作不占顺序。

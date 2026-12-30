@@ -1,4 +1,5 @@
 /** 能天使：弹药。子弹是 0 费小牌，一回合打得越多越强。 */
+import { HAND_MAX } from '../../content/balance.js';
 import { emit, targetsOf, strike } from '../effects.js';
 import { addGauge, gaugeOf } from '../gauges.js';
 import { createCard, replaceInHand } from '../hand.js';
@@ -63,7 +64,7 @@ export const EXUSIAI_MECH = {
     reclaim(ctx, fx) {
       const { battle } = ctx;
       for (const card of bulletsIn(battle.exhaust).slice(0, val(fx.n, ctx.up))) {
-        if (battle.hand.length >= 10) return;
+        if (battle.hand.length >= HAND_MAX) return;
         battle.exhaust = battle.exhaust.filter((item) => item !== card);
         battle.hand.push(card);
         emit(ctx, { type: 'recover', uid: card.uid });

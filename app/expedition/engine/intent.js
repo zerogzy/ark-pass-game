@@ -22,9 +22,12 @@ function partOf(run, ctx, fx) {
   return { type: mine ? 'buff' : 'debuff', id: fx.id, name: STATUSES[fx.id].name, n: fx.n, all: fx.to === 'allies' };
 }
 
+/** 这次会不会跳过行动。束缚连停两次后要放它走一次，层数留着，免得控场让人整场动不了。 */
+export const willSkip = (enemy) => Boolean(enemy.stunned) || (stacks(enemy, 'bind') >= enemy.cap && (enemy.idle || 0) < 2);
+
 /** 意图：{ move, name, parts }。束缚已经叠满时 parts 只有 bound，表示这次不会行动。 */
 export function intentOf(run, enemy) {
-  if (enemy.stunned || stacks(enemy, 'bind') >= enemy.cap) return { move: 'bound', name: '动弹不得', parts: [{ type: 'bound' }] };
+  if (willSkip(enemy)) return { move: 'bound', name: '动弹不得', parts: [{ type: 'bound' }] };
   const move = nextMove(enemy);
   const ctx = { run, battle: run.battle, src: enemy, target: run.battle.me, up: false, power: 1 };
   const parts = move.fx.filter((fx) => !fx.when || conditionOf(fx.when).test(ctx)).map((fx) => partOf(run, ctx, fx)).filter(Boolean);

@@ -1,5 +1,5 @@
 /** 手牌和牌堆：抽、弃、消耗、生成、拿回，以及灵动和减费。战斗里的牌不原地改，要改就换成新的一份，副本之间才不会互相影响。 */
-import { HAND_MAX, PLAY_CAP } from '../content/balance.js';
+import { HAND_MAX, PLAY_CAP, SHUFFLE_CAP } from '../content/balance.js';
 import { emit } from './effects.js';
 import { autoPlay } from './play.js';
 import { hook } from './mechs.js';
@@ -15,18 +15,28 @@ export function settled(card) {
   return rest;
 }
 
-/** 抽牌：抽牌堆空了就把弃牌堆洗回去；手牌满了不再抽。这回合打牌太多也不再抽，并提示一次。返回抽到的牌。 */
+/** 这回合不能再抽了，提示一次。why：plays 打牌太多，shuffles 弃牌堆洗得太多。 */
+function stopDrawing({ battle, events }, why, n) {
+  if (!battle.drawStopped) events.push({ type: 'draw_stop', why, n });
+  battle.drawStopped = true;
+}
+
+/** 抽牌：抽牌堆空了就把弃牌堆洗回去；手牌满了不再抽。这回合打牌太多、洗牌太多也不再抽。返回抽到的牌。 */
 export function drawCards(ctx, count) {
   const { run, battle, events } = ctx;
   const drawn = [];
   if (battle.played >= PLAY_CAP) {
-    if (!battle.drawStopped) events.push({ type: 'draw_stop', n: PLAY_CAP });
-    battle.drawStopped = true;
+    stopDrawing(ctx, 'plays', PLAY_CAP);
     return drawn;
   }
   for (let i = 0; i < count && battle.hand.length < HAND_MAX; i += 1) {
     if (!battle.draw.length) {
       if (!battle.discard.length) break;
+      if (battle.shuffles >= SHUFFLE_CAP) {
+        stopDrawing(ctx, 'shuffles', SHUFFLE_CAP);
+        break;
+      }
+      battle.shuffles += 1;
       battle.draw = shuffle(run, battle.discard);
       battle.discard = [];
       events.push({ type: 'shuffle', count: battle.draw.length });

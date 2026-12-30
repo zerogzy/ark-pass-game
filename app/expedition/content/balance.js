@@ -7,6 +7,9 @@ export const ENERGY = 3;
 /** 一回合打出这么多张牌之后不再抽牌，正常打不到，防的是没料到的循环。 */
 export const PLAY_CAP = 60;
 
+/** 一回合里弃牌堆最多洗回来几次。牌组很薄时，零费抽牌的牌才不会转个没完。 */
+export const SHUFFLE_CAP = 2;
+
 /** 牌面数值的倍率：没抽到的干员是 1，抽到的略高，精二再高一点。 */
 export const powerOf = ({ owned, stage }) => (owned ? 1.04 : 1) + (owned && stage >= 2 ? 0.05 : 0);
 

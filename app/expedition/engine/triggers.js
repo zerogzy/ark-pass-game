@@ -69,6 +69,8 @@ export function fire(parent, on) {
     for (const trigger of RELICS.get(relic.id).triggers || []) attempt(relic, trigger, { ...mine }, { type: 'relic', id: relic.id });
   }
   for (const aura of battle.auras.filter((item) => item.fx)) {
+    // 刚打出来的这张自己不算一次。
+    if (on.startsWith('play') && aura.from !== null && aura.from === parent.card?.uid) continue;
     attempt(aura, aura.fx, { ...mine, up: aura.up, power: aura.power, key: aura.key, by: aura.key || null }, { type: 'aura_fire', uid: aura.uid });
   }
   for (const enemy of alive(battle)) {

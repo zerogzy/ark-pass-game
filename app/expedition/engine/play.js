@@ -35,7 +35,9 @@ function once(ctx, def, times) {
   if (ctx.target && ctx.target.hp <= 0 && alive(ctx.battle).length) ctx.target = pickOne(ctx.run, alive(ctx.battle));
   ctx.tossed = 0;
   ctx.again = times;
-  for (const patch of hook(ctx, 'begin', def)) Object.assign(ctx, patch);
+  ctx.moreTimes = 0;
+  // 几个机制同时给多打几段的，加在一起。
+  for (const { moreTimes = 0, ...patch } of hook(ctx, 'begin', def)) Object.assign(ctx, patch, { moreTimes: ctx.moreTimes + moreTimes });
   runEffects(ctx, def.fx);
 }
 
