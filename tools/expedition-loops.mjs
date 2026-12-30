@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { getCard } from '../app/catalog.js';
 import { PLAY_CAP } from '../app/expedition/content/balance.js';
 import { CARD_IDS, CARDS } from '../app/expedition/content/cards.js';
+import { CHIPS } from '../app/expedition/content/chips.js';
 import { RELICS } from '../app/expedition/content/relics.js';
 import { OPERATORS } from '../app/expedition/content/roster.js';
 import { blockedReason, needsTarget, pickCards, playCard, startBattle } from '../app/expedition/engine/battle.js';
@@ -32,6 +33,9 @@ export const LOOP_RELICS = [...RELICS.values()]
   .filter(({ mods = {}, triggers = [], needs }) => !needs && (mods.energy || mods.draw > 0 || triggers.some(({ fx }) => givesMore(fx))))
   .map(({ id }) => id);
 
+/** 能让一回合变长的芯片：减费、抽牌、回费、回到手里。 */
+const LOOP_CHIPS = ['light', 'circuit', 'recall', 'relay', 'charge', 'echo', 'nimble'];
+
 const squads = new Map();
 function blankRun(codes) {
   const key = codes.join();
@@ -53,7 +57,7 @@ export function longestTurn(codes, deck, { limit = PLAY_CAP, before = 1 } = {}) 
   const run = { ...blankRun(codes), stats: { ...blankRun(codes).stats } };
   const keyOf = (id) => run.squad.find((member) => member.code === (CARDS.get(id).link?.[0] || CARDS.get(id).op))?.key || '';
   run.relics = LOOP_RELICS.map((id) => ({ id, n: 0 }));
-  run.deck = deck.map(([id, up], index) => ({ uid: index + 1, id, key: keyOf(id), up, power: 1 }));
+  run.deck = deck.map(([id, up, chip], index) => ({ uid: index + 1, id, key: keyOf(id), up, power: 1, ...(chip && { chip }) }));
   run.nextUid = 100;
   startBattle(run, 'battle', ['soldier', 'soldier'], []);
   const { battle } = run;
@@ -99,7 +103,7 @@ function randomDeck(random) {
   const codes = [...OPERATORS.keys()].sort(() => random() - 0.5).slice(0, 1 + int(3));
   const pool = poolOf(codes);
   const fuel = pool.filter((id) => isFuel(CARDS.get(id)));
-  const kinds = Array.from({ length: 3 + int(4) }, () => [pick(random() < 0.8 ? fuel : pool), random() < 0.8]);
+  const kinds = Array.from({ length: 3 + int(4) }, () => [pick(random() < 0.8 ? fuel : pool), random() < 0.8, random() < 0.3 ? pick(LOOP_CHIPS) : '']);
   return { codes, deck: Array.from({ length: 5 + int(5) }, () => pick(kinds)) };
 }
 
@@ -118,8 +122,8 @@ export const SUSPECTS = [
 
 const nameOf = (codes, deck) => {
   const counts = new Map();
-  for (const [id, up] of deck) {
-    const name = CARDS.get(id).name + (up ? '+' : '');
+  for (const [id, up, chip] of deck) {
+    const name = CARDS.get(id).name + (up ? '+' : '') + (chip ? `（${CHIPS.get(chip).name}）` : '');
     counts.set(name, (counts.get(name) || 0) + 1);
   }
   return `[${codes}] ${[...counts].map(([name, count]) => `${name}×${count}`).join(' ')}`;
@@ -135,6 +139,7 @@ export function findLoops({ seed = 1, extra = 1000 } = {}) {
     if (plays > out.longest) Object.assign(out, { longest: plays, deck: nameOf(codes, deck) });
   };
   for (const [codes, ids] of SUSPECTS) check(codes, ids.map((id) => [id, true]));
+  check(['mlyss'], Array.from({ length: 5 }, () => ['any_backup', true, 'light']));
   const holder = { rng: 1000 + seed };
   for (let i = 0; i < extra; i += 1) {
     const { codes, deck } = randomDeck(() => nextRandom(holder));
