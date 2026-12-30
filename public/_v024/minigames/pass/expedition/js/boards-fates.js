@@ -2,7 +2,7 @@
 import { esc } from '../../play/shell.js?v=20261230-87';
 import { cardHtml } from './card.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
-import { bowl, letter, pouch, prop, shades, stack } from './things.js?v=20261230-87';
+import { letter, prop, shades, stack } from './things.js?v=20261230-87';
 import { faceTile, slotOf, small } from './tiles.js?v=20261230-87';
 
 const isLoss = (text) => !text.startsWith('得到') && /−|失去|偷吃|杂音/.test(text);
@@ -41,7 +41,7 @@ function collector({ offers }, options, { did, done }) {
 const pet = (cls = '') => `<div class="ex-pet ${cls}" data-pet="enemy_1007_slime"></div>`;
 function pup(board, options, { did, done }) {
   if (done) return `${pet(`is-${did?.id}`)}${did?.id === 'keep' ? after(prop('backpack'), 'is-behind') : ''}`;
-  return `${table(`${thing(options, 'keep', prop('backpack'))}${thing(options, 'feed', bowl())}`, 'has-pet')}${pet()}`;
+  return `${table(`${thing(options, 'keep', prop('backpack'))}${thing(options, 'feed', prop('feed_bowl'))}`, 'has-pet')}${pet()}`;
 }
 function grown(board, options, { did, done }) {
   if (done) return `${pet(did?.id === 'stay' ? 'is-big is-keep' : 'is-big is-leave')}`;
@@ -62,8 +62,8 @@ function bounty({ targets }, options, { did, done }) {
   return `<div class="ex-posters">${targets.map(({ kind, reward }, index) => (
     `<button type="button" class="is-${kind}${done && did?.index === index ? ' is-marked' : ''}" ${slotOf(options, 'mark', index)}>${prop('poster')}<b>${FOES[kind] || '目标'}</b>${small(reward)}${prop('dagger', 'is-pin')}</button>`)).join('')}</div>`;
 }
-const paid = ({ offers }, options, { done }) => (done ? after(pouch())
-  : table(`${thing(options, 'take', pouch(), 'is-pouch')}<div class="ex-spill">${offers.map((face) => faceTile(face, { cls: 'is-big' })).join('')}</div>`));
+const paid = ({ offers }, options, { done }) => (done ? after(prop('bounty_bag'))
+  : table(`${thing(options, 'take', prop('bounty_bag'), 'is-pouch')}<div class="ex-spill">${offers.map((face) => faceTile(face, { cls: 'is-big' })).join('')}</div>`));
 
 function post(board, options, { did, done }) {
   if (done) return did?.id === 'leave' ? after(letter('sealed'), 'is-gone') : after(letter(did?.id === 'peek' ? 'torn' : 'sealed'), did?.id === 'peek' ? 'is-peeked' : 'is-kept');

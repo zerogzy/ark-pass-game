@@ -9,7 +9,7 @@
 .is-show > .ex-opts.is-many small { display: none; }
 /* 刚到手的东西摆在话的右边，不另起一行把话顶出去 */
 .ex-event.is-show > .ex-talk { display: flex; align-items: center; justify-content: space-between; gap: .12rem; }
-.is-show .ex-haul { flex: none; justify-content: flex-end; max-width: 3.2rem; }
+.is-show .ex-haul { flex: none; justify-content: flex-end; max-width: 2.3rem; }
 .is-show .ex-haul:first-child { justify-content: flex-start; max-width: 100%; }
 /* 小屏整个画面跟着缩小，按钮能点的范围往外多留一圈 */
 .is-show :is(.ex-opts, .ex-keys, .ex-dial, .ex-throws, .ex-side-acts) > button, .is-show .ex-hatch { position: relative; }
@@ -28,7 +28,6 @@ body.is-tall-field .is-show > .ex-talk { max-height: 1.2rem; }
 body.is-tall-field .is-show > .ex-talk p { font-size: .15rem; }
 
 .ex-prop { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
-.ex-drawn { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .is-show .ex-board button { cursor: pointer; }
 .is-show .ex-board button:disabled { cursor: default; }
 
