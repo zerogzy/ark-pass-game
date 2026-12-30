@@ -8,6 +8,8 @@ import { addStatus, drawCards, exhaustCard, healUnit, loseHp, runEffects } from 
 import { forkBattle } from './fork.js';
 import { intentOf } from './intent.js';
 import { pickOne, randomInt, shuffle } from './rng.js';
+import { ruleBlocked } from './fates.js';
+import { commonHook } from './ops/common.js';
 import { fire } from './triggers.js';
 import { alive, modOf, stacks, val } from './values.js';
 
@@ -36,7 +38,7 @@ const contextOf = (run, events, more = {}) => ({
 });
 
 /** 开战：kind 是 battle、elite 或 boss，ids 是敌人代号。rules 是附加规则，turns 是最多打几回合，label 是哪个房间开的。 */
-export function startBattle(run, kind, ids, events, { rules = [], turns = 0, label = '' } = {}) {
+export function startBattle(run, kind, ids, events, { rules = {}, turns = 0, label = '' } = {}) {
   // 每回合限次的收藏品记着上次生效的回合，换一场要重新记，不然上一场的第三回合会挡住这一场的第三回合。
   for (const relic of run.relics) delete relic.turn;
   run.battle = {
@@ -60,6 +62,7 @@ export function startBattle(run, kind, ids, events, { rules = [], turns = 0, lab
     intents: {},
   };
   events.push({ type: 'battle_start', kind, enemies: run.battle.enemies.map((enemy) => enemy.uid) });
+  commonHook(contextOf(run, events), 'start');
   startTurn(run, events);
 }
 
@@ -134,7 +137,9 @@ function startTurn(run, events) {
   battle.energy = energy;
   events.push({ type: 'energy', n: energy, value: energy });
   drawCards(ctx, HAND_SIZE + modOf(run, 'draw'));
+  if (battle.turn === 1) commonHook(ctx, 'battleStart');
   if (battle.turn === 1) fire(ctx, 'battleStart');
+  commonHook(ctx, 'turnStart');
   fire(ctx, 'turnStart');
   changePhases(ctx);
   if (!settle(run, events)) refreshIntents(run, events);
@@ -170,12 +175,18 @@ function settle(run, events) {
 }
 
 /** 这张牌现在要几点费用。 */
-export const costOf = (run, card) => (run.battle.rules.includes('free') ? 0 : val(CARDS.get(card.id).cost, card.up));
+export function costOf(run, card) {
+  const def = CARDS.get(card.id);
+  const extra = commonHook({ run, battle: run.battle }, 'cost', card, def).reduce((sum, n) => sum + n, 0);
+  return Math.max(0, val(def.cost, card.up) + extra);
+}
 
 /** 这张牌现在能不能打，不能就返回原因。 */
 export function blockedReason(run, card) {
   const def = CARDS.get(card.id);
   if (def.unplayable) return '这张牌打不出去。';
+  const barred = ruleBlocked(run.battle, def);
+  if (barred) return barred;
   return costOf(run, card) > run.battle.energy ? '费用不够。' : '';
 }
 
@@ -218,6 +229,7 @@ export function playCard(run, { uid, target, picks }, events) {
   battle.played += 1;
   if (def.kind === 'attack') battle.attacks += 1;
   run.stats.cards += 1;
+  commonHook(ctx, 'play');
   fire(ctx, 'play');
   if (def.kind === 'attack') fire(ctx, 'playAttack');
   if (def.kind === 'skill') fire(ctx, 'playSkill');
@@ -290,6 +302,7 @@ export function endTurn(run, events) {
   if (enemyPhase(run, events)) return;
   const { battle } = run;
   const ctx = contextOf(run, events);
+  commonHook(ctx, 'roundEnd');
   fire(ctx, 'roundEnd');
   if (battle.turn >= RAGE.from) {
     events.push({ type: 'rage', n: RAGE.strength });

@@ -13,7 +13,7 @@ const ODDS = { battle: [0.1, 0.1], shop: [0.04, 0.04], chest: [0.05, 0.04] };
 const GROUPS = { game: 28, craft: 18, fight: 14, path: 11, fate: 13, story: 26 };
 
 /** 答应过的事对应的后续房间。 */
-const VISITS = { debt: 'collector' };
+const VISITS = { debt: 'collector', bounty: 'bounty_done', pup: 'pup_grown', letter: 'reply', seed: 'harvest', advance: 'dues' };
 
 /** 有没有到期的后续，有就返回房间代号。 */
 export function dueVisit(run) {

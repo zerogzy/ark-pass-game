@@ -57,6 +57,7 @@ const CUPS = {
         },
       }];
     }
+
     const other = 3 - d.mine - d.lifted;
     const settle = (index) => (k) => {
       const card = deckCard(k, d.uid);
@@ -156,6 +157,7 @@ const SEVEN = {
         },
       }];
     }
+
     const good = sum >= TARGET - 2;
     return [
       d.uids.length < run.deck.length ? {
@@ -287,11 +289,13 @@ const BARTER = {
         slots: stock ? range(stock.length) : null,
         locked: stock && !stock.length ? '手里没有' : '',
         act(k, { index, cards }) {
+          // 付出去。
           if (stock) {
             const [gone] = stock.splice(index, 1);
             if (wants === 'relic') k.events.push({ type: 'relic_lose', id: gone.id });
           }
           for (const card of cards) k.remove(card);
+
           d.traders[i].used = true;
           k.take(item);
           k.emit('trade', { index: i, face: faceOf(item) });

@@ -16,6 +16,12 @@ export function fightFor({ run, one }, level) {
   return level === 'elite' ? [one(ELITES_BY_ACT[run.act - 1])] : [...one(ENCOUNTERS[run.act - 1][level])];
 }
 
+/** 首批能上场的 12 位。 */
+export const CREW = [
+  'char_1028_texas2', 'char_103_angel', 'char_113_cqbw', 'char_010_chen', 'char_136_hsguma', 'char_350_surtr',
+  'char_249_mlyss', 'char_4027_heyak', 'char_1046_sbell2', 'char_421_crow', 'char_450_necras', 'char_129_bluep',
+];
+
 export const isRare = ({ id }) => {
   const def = CARDS.get(id);
   return def.slot === 'r' || Boolean(def.op);

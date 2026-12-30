@@ -6,11 +6,13 @@
  * text、board、options 不许读 k.hidden，测试会守着。
  */
 import { CRAFT_ROOMS } from './events-craft.js';
+import { FATE_ROOMS } from './events-fates.js';
 import { FIGHT_ROOMS } from './events-fights.js';
 import { GAME_ROOMS } from './events-games.js';
 import { PATH_ROOMS } from './events-paths.js';
 import { PUZZLE_ROOMS } from './events-puzzles.js';
 import { STORY_ROOMS } from './events-story.js';
+import { STORY_ROOMS_2 } from './events-story2.js';
 import { VISIT_ROOMS } from './events-visits.js';
 
 const tagged = (group, rooms) => rooms.map((room) => ({ group, ...room }));
@@ -22,7 +24,8 @@ export const EVENTS = [
   ...tagged('fight', FIGHT_ROOMS),
   ...tagged('path', PATH_ROOMS),
   ...tagged('fate', VISIT_ROOMS),
-  ...tagged('story', STORY_ROOMS),
+  ...tagged('fate', FATE_ROOMS),
+  ...tagged('story', [...STORY_ROOMS, ...STORY_ROOMS_2]),
 ];
 
 export const EVENT_BY_ID = new Map(EVENTS.map((event) => [event.id, event]));

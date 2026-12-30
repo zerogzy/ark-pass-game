@@ -13,6 +13,7 @@ import { gainCard, gainRelic, openShop, priceOf, removePrice, rollCards, rollRel
 import { createMap, nextNodes } from './map.js';
 import { backToRoom, chooseRoom, leaveRoom, openRoom } from './rooms.js';
 import { changeHp, changeSupply, refinable, refineCard, removeCard } from './run-effects.js';
+import { note } from './notes.js';
 import { pickOne, randomInt } from './rng.js';
 import { scoreOf } from './score.js';
 import { bonusesOf, squadCards, squadHp, squadSupply } from './squad.js';
@@ -129,6 +130,7 @@ function afterBattle(run, events) {
   }
   run.battle = null;
   run.stats[{ battle: 'battles', elite: 'elites', boss: 'bosses' }[kind]] += 1;
+  note(run, 'battle_won', { kind }, events);
   if (room) {
     backToRoom(run, 'win', events);
     return;
@@ -162,6 +164,7 @@ function closeReward(run, events) {
   run.act += 1;
   run.map = createMap(run, depthMods(run.depth));
   events.push({ type: 'act', n: run.act });
+  note(run, 'act', { n: run.act }, events);
   changeHp(run, Math.round(run.maxHp * ACT_HEAL), events);
 }
 

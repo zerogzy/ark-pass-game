@@ -157,6 +157,7 @@ function battleView(run) {
     turn: battle.turn,
     rule: battleRule(battle),
     energy: battle.energy,
+    mimic: (battle.mimic || []).map((uid) => cardView(run.deck.find((card) => card.uid === uid))),
     draw_stopped: Boolean(battle.drawStopped),
     me: { hp: me.hp, max_hp: me.maxHp, block: me.block, statuses: statusList(me), bind_cap: BIND_CAP.me },
     enemies: battle.enemies.map((enemy) => enemyView(run, enemy, plan)),
@@ -198,7 +199,7 @@ function shopView(run) {
 
 function mapView(run) {
   const { nodes, at, path } = run.map;
-  return { nodes, at, path, options: run.screen === 'map' ? nextNodes(run.map) : [] };
+  return { nodes, at, path, bounty: run.flags.bounty?.act === run.act ? run.flags.bounty.node : null, options: run.screen === 'map' ? nextNodes(run.map) : [] };
 }
 
 export const memberView = ({ key, id, name, stars, stage, profession, team, borrowed, hp }) => (

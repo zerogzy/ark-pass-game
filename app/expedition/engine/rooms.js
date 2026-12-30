@@ -38,7 +38,7 @@ export function roomOptions(run) {
   const kit = kitOf(run, []);
   return roomOf(run).options(kit).filter(Boolean).map((option) => {
     const pick = option.pick ? pickOf(run, option.pick) : null;
-    const lack = pick && pick.uids.length < pick.min ? '没有合适的牌' : '';
+    const lack = (pick && pick.uids.length < pick.min && '没有合适的牌') || (option.slots?.length === 0 && '没有可选的') || '';
     return { effects: [], hint: '', slots: null, ...option, pick, locked: option.locked || shortOf(run, option.cost) || lack };
   });
 }
