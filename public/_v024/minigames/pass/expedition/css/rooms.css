@@ -23,7 +23,7 @@
 .ex-scene::after { content: ""; position: absolute; inset: 0 auto 0 4%; width: 34%; background: repeating-linear-gradient(135deg, #17181b 0 .09rem, transparent .09rem .18rem); clip-path: polygon(74% 0, 98% 0, 32% 100%, 8% 100%); }
 .ex-scene-cast { position: absolute; inset: 0 0 0 calc(var(--field-left) + .3rem); }
 .ex-scene-cast img { position: absolute; top: 12%; left: 50%; z-index: 1; width: auto; height: 190%; translate: -50% 0; pointer-events: none; }
-.ex-scene h1 { position: absolute; bottom: calc(var(--field-bottom) + .18rem); left: calc(var(--field-left) + .16rem); z-index: 2; padding: 2px .12rem; background: #17181b; font: 800 .24rem/1.4 var(--title); white-space: nowrap; }
+.ex-scene h1 { position: absolute; bottom: calc(var(--field-bottom) + .18rem); left: calc(var(--field-left) + .16rem); z-index: 2; padding: 2px .12rem; background: #17181b; max-width: calc(100% - var(--field-left) - .62rem); font: 800 .22rem/1.3 var(--title); text-wrap: balance; }
 
 /* ---------- 选项 ---------- */
 
@@ -100,7 +100,13 @@
 .ex-offer { display: grid; grid-template-columns: repeat(var(--count, 3), minmax(0, 1.76rem)); justify-content: center; gap: .16rem; padding-bottom: .5rem; }
 body.is-tall-field .ex-offer { grid-template-columns: repeat(var(--count, 3), minmax(0, 2.2rem)); }
 .ex-offer .ex-card { width: 100%; transition: transform .2s cubic-bezier(.2, .8, .3, 1), box-shadow .2s; }
-.ex-offer > .is-on { transform: translateY(-.04rem); box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent), 0 .16rem .34rem rgb(23 10 16 / .3); }
+.ex-offer .is-on { transform: translateY(-.04rem); box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent), 0 .16rem .34rem rgb(23 10 16 / .3); }
+.ex-mates { display: flex; align-items: center; justify-content: center; gap: .04rem; height: .24rem; margin-top: .06rem; color: var(--muted); font-size: .13rem; font-weight: 600; white-space: nowrap; }
+.ex-running .ex-mates .pl-icon { width: .15rem; height: .15rem; }
+.ex-offer > .is-ace { position: relative; z-index: 0; animation: ex-ace-in .6s cubic-bezier(.2, 1.3, .4, 1) both; }
+.ex-offer > .is-ace::before { content: ""; position: absolute; inset: -.2rem; z-index: -1; background: radial-gradient(closest-side, rgb(255 214 120 / .75), transparent); animation: ex-ace-glow 1.8s ease-in-out infinite alternate; }
+@keyframes ex-ace-in { from { opacity: 0; transform: translateY(.4rem) scale(.8) rotate(-4deg); } }
+@keyframes ex-ace-glow { from { opacity: .45; } }
 .ex-offer.is-relics > button { display: grid; justify-items: center; align-content: start; gap: .1rem; min-height: 2.2rem; padding: .22rem .14rem; border: 0; border-radius: .16rem; background: var(--panel); box-shadow: 0 0 0 1px var(--line); transition: transform .2s, box-shadow .2s; }
 .ex-offer.is-relics > .is-on { box-shadow: 0 0 0 2.5px var(--accent), var(--shadow); }
 .ex-offer.is-relics .ex-relic { width: .68rem; height: .68rem; border-radius: .17rem; }

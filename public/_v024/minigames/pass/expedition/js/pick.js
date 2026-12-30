@@ -2,6 +2,7 @@
 import { esc, sound } from '../../play/shell.js?v=20261230-87';
 import { cardHtml } from './card.js?v=20261230-87';
 import { idOf } from './ops.js?v=20261230-87';
+import { game } from './store.js?v=20261230-87';
 
 /** box 放翻出来的牌和选项；send 把选好的发出去；label(文字, 能不能按) 改写结束回合那个按钮。 */
 export function createPicker({ box, hand, send, label }) {
@@ -41,8 +42,8 @@ export function createPicker({ box, hand, send, label }) {
   function boxHtml() {
     if (ask.zone === 'look') return `<h3>${esc(ask.text)}</h3><div>${ask.cards.map((card) => cardHtml(card, { tag: 'button', attrs: `data-choice="${card.uid}"` })).join('')}</div>`;
     if (ask.zone !== 'option') return '';
-    return `<h3>${esc(ask.text)}</h3><div class="is-options">${ask.options.map(({ id, name, text }) => (
-      `<button type="button" data-choice="${esc(id)}"><b>${esc(name)}</b>${text ? `<small>${esc(text)}</small>` : ''}</button>`)).join('')}</div>`;
+    return `<h3>${esc(ask.text)}</h3><div class="is-options">${ask.options.map(({ id, name = '', text }) => (
+      `<button type="button" data-choice="${esc(id)}"><b>${esc(name || game.run.battle.enemies.find(({ uid }) => uid === id)?.name || '')}</b>${text ? `<small>${esc(text)}</small>` : ''}</button>`)).join('')}</div>`;
   }
 
   function open(next) {

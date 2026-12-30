@@ -195,6 +195,7 @@ utton { position: absolute; top: 0; left: 50%; display: grid; justify-items: cen
 
 /* ---------- 宝箱 ---------- */
 
+.ex-chest { display: grid; place-items: center; min-height: 1.9rem; }
 .ex-chest button { position: relative; width: 2.1rem; height: 1.5rem; padding: 0; border: 0; background: linear-gradient(#8a5a2b, #5e3a17); border-radius: .2rem .2rem .08rem .08rem; box-shadow: inset 0 0 0 .07rem #d9a441, 0 .1rem .24rem rgb(23 10 16 / .35); }
 .ex-chest button::before { content: ""; position: absolute; inset: 38% 0 auto; height: .07rem; background: #d9a441; }
 .ex-chest button::after { content: ""; position: absolute; top: 32%; left: 50%; width: .3rem; height: .36rem; border-radius: .06rem; background: radial-gradient(circle at 50% 42%, #2b1a08 .05rem, transparent .055rem), linear-gradient(#ffdf92, #d9a441); translate: -50% 0; }

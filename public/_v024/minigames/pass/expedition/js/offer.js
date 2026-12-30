@@ -20,8 +20,20 @@ function headHtml({ kind, supply, relic, chip }) {
   </div></header>`;
 }
 
+/** 哪张牌都有的要点，不算配合。 */
+const COMMON = ['hit', 'block', 'draw', 'energy', 'rule', 'heal', 'keep', 'recover'];
+const themes = ({ brief = [] }) => brief.map(({ id }) => id).filter((id) => id && !COMMON.includes(id));
+
+/** 和现有牌组同一套打法的有几张。 */
+function matesHtml(card) {
+  const mine = themes(card);
+  const mates = game.run.deck.filter((item) => themes(item).some((id) => mine.includes(id))).length;
+  return mates ? `<span class="ex-mates">${icon('cards')}牌组里 ${mates} 张同类</span>` : '<span class="ex-mates"></span>';
+}
+
 function cardsHtml(cards) {
-  const big = (card, index) => cardHtml(card, { tag: 'button', cls: index === chosen ? 'is-on' : '', attrs: `data-pick="${index}"` });
+  const big = (card, index) => `<div${card.tier === 3 ? ' class="is-ace"' : ''}>
+    ${cardHtml(card, { tag: 'button', cls: index === chosen ? 'is-on' : '', attrs: `data-pick="${index}"` })}${matesHtml(card)}</div>`;
   return `<div class="ex-offer" style="--count:${cards.length}">${cards.map(big).join('')}</div>`;
 }
 
