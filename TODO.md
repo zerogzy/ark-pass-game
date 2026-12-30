@@ -21,7 +21,7 @@
 
 ## 代码索引
 
-- [ ] `node code-index/tools/update.mjs` 后有约 4800 条说明要对照源码写，1.34.0 发布时没写。
+- [ ] 跑 `node code-index/tools/update.mjs` 后有约 4800 条说明要对照源码写；文件、行号和总览已是 1.34.0 的，说明文字没写。校验 C4 还报几处转手导出（`export { x } from`）没标记，要改提取工具。
 
 ## 更早留下的
 
