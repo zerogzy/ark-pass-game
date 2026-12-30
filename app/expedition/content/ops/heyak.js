@@ -36,12 +36,12 @@ export const HEYAK = {
     attack('heyak_stars', '群星逶迤', 1, 2, [hit(4, { ...RANDOM, times: 4, timesPer: per('sifted', 1) })], {
       skill: true, up: { fx: [hit(4, { ...RANDOM, times: 4, timesPer: per('sifted', 1) }), { op: 'plume', n: 3 }] },
     }),
-    power('heyak_heading', '风之所向', 1, 2, [rule('heading', '求索每弃掉一张，随机敌人失去 5 点生命', { n: 1 })], {
-      up: { fx: [rule('heading', '求索每弃掉一张，随机敌人失去 5 点生命；弃的是攻击牌就改为所有敌人', { n: 2 })] },
+    power('heyak_heading', '风之所向', 1, 2, [rule('heading', '求索每弃掉一张，随机敌人失去 5 点生命', { n: 1, short: '求索弃牌打5' })], {
+      up: { fx: [rule('heading', '求索每弃掉一张，随机敌人失去 5 点生命；弃的是攻击牌就改为所有敌人', { n: 2, short: '弃攻击牌全体5' })] },
     }),
-    power('heyak_legacy', '传承终焉', 0, 2, [rule('legacy', '有敌人浮空时，牌的费用 −1，每回合 {n} 张', { n: [3, 5] })]),
-    power('heyak_recall', '过目不忘', 1, 2, [rule('recall', '每回合前 {n} 次求索，可以把看到的一张拿到手里', { n: [1, 2] })]),
-    power('heyak_reread', '重读', 1, 2, [rule('reread', '每次洗牌，羽翼 +4，下一张牌免费')], { up: { cost: 0 } }),
+    power('heyak_legacy', '传承终焉', 0, 2, [rule('legacy', '有敌人浮空时，牌的费用 −1，每回合 {n} 张', { n: [3, 5], short: ['浮空时3张减费', '浮空时5张减费'] })]),
+    power('heyak_recall', '过目不忘', 1, 2, [rule('recall', '每回合前 {n} 次求索，可以把看到的一张拿到手里', { n: [1, 2], short: ['求索可拿1张', '两次求索各拿1'] })]),
+    power('heyak_reread', '重读', 1, 2, [rule('reread', '每次洗牌，羽翼 +4，下一张牌免费', { short: '洗牌得4羽翼' })], { up: { cost: 0 } }),
 
     attack('heyak_raving', '博览者的狂语', 2, 3, [{ op: 'rave', n: 12 }], {
       skill: true, up: { fx: [{ op: 'rave', n: 12 }, { op: 'liftTop' }] },

@@ -150,10 +150,10 @@ export const SBELL_MECH = {
     melt: (env, fx) => ({ id: 'snow', label: '花积雪', n: val(fx.n, env.up) ?? null, cost: true }),
     refreeze: () => ({ id: 'snow', label: '返还', n: null }),
     trample: () => ({ id: 'snow', label: '踩雪', n: null, scope: '全体' }),
-    slippery: () => ({ id: 'snow', label: '踩雪', n: null, times: 2 }),
+    slippery: () => ({ id: 'snow', label: '踩雪算两次', n: null }),
     hush: () => ({ id: 'snow', label: '攻击掉雪', n: 2, cost: true }),
     gift: (env, fx) => ({ id: 'bomb', label: '炸弹', n: fx.n, plus: true }),
-    echoBell: () => ({ id: 'recover', label: '回堆顶', n: null }),
+    echoBell: () => ({ id: 'recover', label: '踩雪后回堆顶', n: null }),
     moreSnow: (env, fx) => ({ id: 'snow', label: '积雪', n: val(fx.n, env.up), lead: '每回合' }),
   },
 

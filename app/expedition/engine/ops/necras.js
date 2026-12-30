@@ -10,8 +10,8 @@ export const SERVANT = 'servant';
 const MAX = 3;
 /** 每级打多少。 */
 const BITE = 3;
-/** 生成出来的小牌被消耗，每回合前几张才化成仆役。 */
-const TOKEN_FEED = 3;
+/** 每回合前几张被消耗的牌才化成仆役。不限的话，塔拉的长夜一次就能喂满还升几级。 */
+const FEED = 5;
 /** 回光黯淡：生命不足这个比例的敌人，死芒和仆役打得更疼。 */
 const DIM = 0.6;
 const DIM_BOOST = 1.25;
@@ -203,13 +203,13 @@ export const NECRAS_MECH = {
     gnaw: () => ({ id: 'hit', label: '伤害', n: BITE, plus: true }),
     offer: () => ({ id: 'servant', label: '献祭', n: 1, cost: true }),
     offerAll: (env, fx) => ({ id: 'servant', label: '全献祭', n: val(fx.n, env.up), scope: '全体', plus: true }),
-    send: () => ({ id: 'servant', label: '全出手', n: null }),
+    send: () => ({ id: 'servant', label: '仆役全体出手', n: null }),
     dig: (env, fx) => ({ id: 'exhaust', label: '耗弃牌', n: val(fx.n, env.up) }),
     elegy: () => ({ id: 'recover', label: '拿回', n: 1 }),
     doom: (env, fx) => ({ id: 'servant', label: '仆役', n: val(fx.n, env.up) ?? 1, lead: '倒下' }),
-    crown: () => ({ id: 'servant', label: '加冕', n: null }),
-    merge: () => ({ id: 'servant', label: '合一', n: null }),
-    longNight: () => ({ id: 'exhaust', label: '换一手', n: null }),
+    crown: () => ({ id: 'servant', label: '一名仆役打全体', n: null }),
+    merge: () => ({ id: 'servant', label: '仆役合成一名', n: null }),
+    longNight: () => ({ id: 'exhaust', label: '烧光手牌重抽', n: null }),
   },
 
   counts: {
@@ -231,10 +231,8 @@ export const NECRAS_MECH = {
     wake: ({ battle }) => { Object.assign(stateOf(battle), { fed: 0, stayed: 0 }); },
     exhaust(ctx) {
       const state = stateOf(ctx.battle);
-      if (ctx.gone?.token) {
-        if (state.fed >= TOKEN_FEED) return;
-        state.fed += 1;
-      }
+      if (state.fed >= FEED) return;
+      state.fed += 1;
       raise(ctx);
     },
     /** 悼词拿回来的牌，打完又回到消耗堆。 */
