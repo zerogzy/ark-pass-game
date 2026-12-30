@@ -5,12 +5,12 @@ import { addGauge, gaugeOf } from '../gauges.js';
 import { alive, has, isOurs, stacks, val } from '../values.js';
 import { canHold, markHeld } from './hold.js';
 
-const CAP = 8;
+const CAP = 5;
 /** 雪到这么厚，踩上去才挨冻。 */
 const DEEP = 3;
-const NEED = { normal: 3, elite: 4, boss: 5 };
+const NEED = { normal: 4, elite: 5, boss: 6 };
 const FROZEN_BOOST = 1.5;
-const QUIET_BLOCK = 3;
+const QUIET_BLOCK = 2;
 const THAW = { rate: 0.12, boss: 25 };
 
 const stateOf = (battle) => battle.ops.sbell;
@@ -76,9 +76,9 @@ function thaw(ctx, foe) {
 
 export const SBELL_MECH = {
   code: 'sbell',
-  gauges: { snow: { name: '积雪', text: '敌人每次行动前踩雪，失去等同层数的生命；3 层起还会挨冻。平时最多 8 层。' } },
+  gauges: { snow: { name: '积雪', text: '敌人每次行动前踩雪，失去等同层数的生命；3 层起还会挨冻。平时最多 5 层。' } },
   statuses: {
-    cold: { name: '寒冷', debuff: true, text: '叠满就冻结：一般敌人 3 层，强敌 4 层，首领 5 层，每冻过一次多要 1 层。' },
+    cold: { name: '寒冷', debuff: true, text: '叠满就冻结：一般敌人 4 层，强敌 5 层，首领 6 层，每冻过一次多要 1 层。' },
     frozen: { name: '冻结', debuff: true, text: '跳过下一次行动，期间受到的攻击伤害增加 50%。' },
   },
   aimed: ['ring', 'cold', 'freeze', 'gift'],
@@ -165,7 +165,7 @@ export const SBELL_MECH = {
     quiet: { text: '若这回合至多打过 1 张攻击牌', test: ({ battle }) => isQuiet(battle) },
     foeFrozen: { text: '若目标冻结', test: ({ target }) => isFrozen(target) },
     foeWarm: { text: '若目标没有冻结', test: ({ target }) => Boolean(target) && !isFrozen(target) },
-    snowDeep: { text: '若积雪超过 8 层', test: ({ battle }) => snowOf(battle) > CAP },
+    snowDeep: { text: '若积雪超过 5 层', test: ({ battle }) => snowOf(battle) > CAP },
   },
 
   hooks: {

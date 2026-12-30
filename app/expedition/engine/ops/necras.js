@@ -11,7 +11,7 @@ const MAX = 3;
 /** 每级打多少。 */
 const BITE = 3;
 /** 每回合前几张被消耗的牌才化成仆役。不限的话，塔拉的长夜一次就能喂满还升几级。 */
-const FEED = 5;
+const FEED = 4;
 /** 回光黯淡：生命不足这个比例的敌人，死芒和仆役打得更疼。 */
 const DIM = 0.6;
 const DIM_BOOST = 1.25;

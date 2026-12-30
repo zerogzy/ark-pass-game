@@ -7,7 +7,7 @@ export const NECRAS = {
   code: 'necras',
   id: 'char_450_necras',
   name: '死芒',
-  mech: { name: '仆役', text: '敌人倒下，或每回合前 5 张牌被消耗，都会化成一名仆役替你打人；最多三名，再来就升级。' },
+  mech: { name: '仆役', text: '敌人倒下，或每回合前 4 张牌被消耗，都会化成一名仆役替你打人；最多三名，再来就升级。' },
   talent: { name: '回光黯淡', text: '开场自带一名仆役。她和仆役打生命不足六成的敌人，伤害 +25%。' },
   paths: [
     { name: '烧牌喂养', text: '越烧牌组越薄，仆役越强。' },
@@ -50,7 +50,7 @@ export const NECRAS = {
     power('necras_restless', '不得安息', 1, 2, [rule('restless', '每回合前 {n} 次献祭，仆役降为 1 级留下', { n: [1, 2], short: ['献祭后留1级', '两次献祭留1级'] })]),
     power('necras_crown', '加冕', 1, 2, [{ op: 'crown', n: [0, 2] }]),
 
-    skill('necras_coronation', '冠死以冕', 1, 3, [lose(14, 'foes'), { op: 'merge' }], { skill: true, up: { cost: 0 } }),
+    skill('necras_coronation', '冠死以冕', 1, 3, [lose(12, 'foes'), { op: 'merge' }], { skill: true, up: { cost: 0 } }),
     skill('necras_requiem', '万灵同葬', 1, 3, [{ op: 'offerAll', n: 6 }, draw(0, { per: per('offeredCount', 1) })], {
       up: { fx: [{ op: 'offerAll', n: 6 }, draw(0, { per: per('offeredCount', 1) }), { op: 'raise' }] },
     }),
