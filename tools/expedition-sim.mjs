@@ -5,6 +5,7 @@
  * --team 指定队伍（队伍之间用 / 隔开），--size 跑这几种人数的全部组合。--tier：new 都没抽到，mid 精一，high 精二。
  * --band 指定分队，all 是每支都跑这么多局，不写就随机选；--bands 列出每支分队的通关率和做成了几档任务。
  * --bare 再跑一遍不带收藏品的（每场开打前清空），看收藏品值多少；--sources 列出收藏品从哪来、第三层首领前有几件；--give=whetstone,dart 开局先给这几件。
+ * --sprinkle=3 每局开局随机多给几件，用来估单件的影响：带着它的局比同队伍的平均高多少。
  * --foes=0.9 敌人的生命和攻击临时乘这个数，只影响这次模拟。
  * --cards 列出每张牌的影响、选取率（奖励里出现几次、拿了几次）、出手率（到手几次、打出几次），--relics 列出收藏品的。几个子进程一起跑，尽量在一分钟内跑完。
  */
@@ -16,7 +17,7 @@ import { ACT_ATTACK, ACT_HP } from '../app/expedition/content/balance.js';
 import { BANDS } from '../app/expedition/content/bands.js';
 import { CHIPS } from '../app/expedition/content/chips.js';
 import { CARDS } from '../app/expedition/content/cards.js';
-import { RELICS } from '../app/expedition/content/relics.js';
+import { BOSS_RELICS, NORMAL_RELICS, RELICS, suitsSquad } from '../app/expedition/content/relics.js';
 import { OPERATORS } from '../app/expedition/content/roster.js';
 import { gainRelic } from '../app/expedition/engine/loot.js';
 import { createRun, perform } from '../app/expedition/engine/run.js';
@@ -61,6 +62,18 @@ function idOf(run, uid) {
   return [...piles, run.deck].flat().find((card) => card.uid === uid)?.id;
 }
 
+/** 开局随机给几件本队用得上的，每件机会相同；首领的也算在内。 */
+function sprinkled(run, count, random) {
+  const pool = [...NORMAL_RELICS, ...BOSS_RELICS].filter((id) => suitsSquad(RELICS.get(id), run.squad));
+  const picked = [];
+  while (picked.length < count) {
+    const [id] = pool.splice(Math.floor(random() * pool.length), 1);
+    gainRelic(run, id, []);
+    picked.push(id);
+  }
+  return picked;
+}
+
 /** 奖励里给了哪几张、拿了哪一张。 */
 function offers(run, action, tally) {
   if (run.screen !== 'reward' || !['take_card', 'skip_card'].includes(action.type)) return;
@@ -84,12 +97,13 @@ function track(run, action, events, tally) {
   if (action.type === 'end_turn') tally.turns += 1;
 }
 
-export function playRun(codes, tier, depth, seed, band = '', { bare = false, give = [], foes = 1 } = {}) {
+export function playRun(codes, tier, depth, seed, band = '', { bare = false, give = [], foes = 1, sprinkle = 0 } = {}) {
   scaleFoes(foes);
   const random = sampler(seed * 7919 + depth);
   const run = createRun({ runId: `sim-${seed}`, seed: Math.floor(random() * 2 ** 32), depth, squad: squadOf(codes, tier) });
   if (band) run.bands = [band];
   for (const id of give) gainRelic(run, id, []);
+  const extra = sprinkled(run, sprinkle, random);
   const tally = { seen: 0, played: 0, turns: 0, stuck: 0, held: 0, longest: 0, cards: {} };
   const fights = [];
   const sources = {};
@@ -98,7 +112,7 @@ export function playRun(codes, tier, depth, seed, band = '', { bare = false, giv
   let steps = 0;
   while (run.screen !== 'over') {
     steps += 1;
-    if (steps > STEP_LIMIT) throw new Error(`${codes} 第 ${seed} 局停不下来`);
+    if (steps > STEP_LIMIT) break;
     const { battle, act } = run;
     if (bare && battle) run.relics = [];
     if (battle?.kind === 'boss' && act === 3) bag ??= run.relics.length;
@@ -119,7 +133,9 @@ export function playRun(codes, tier, depth, seed, band = '', { bare = false, giv
     if (battle?.over) fights.push([battle.kind, act, battle.turn]);
     if (run.act >= 2) for (const card of run.deck) cards.add(card.id);
   }
-  return { ...run.result, team: codes.join('+'), size: codes.length, depth, steps, tally, fights, cards: [...cards], sources, bag, bare, band: run.band, tasks: run.task.done, chips: run.deck.map((card) => card.chip).filter(Boolean), relics: run.relics.map((relic) => relic.id) };
+  // 停不下来的算没通关，main 会把它们单独列出来，不会悄悄混过去。
+  const stuck = run.screen === 'over' ? null : `${codes} 第 ${seed} 局`;
+  return { ...(run.result || { outcome: 'stuck', act: run.act, score: 0 }), stuck, team: codes.join('+'), size: codes.length, depth, steps, tally, fights, cards: [...cards], sources, bag, bare, extra, band: run.band, tasks: run.task.done, chips: run.deck.map((card) => card.chip).filter(Boolean), relics: run.relics.map((relic) => relic.id) };
 }
 
 const percent = (part, all) => `${((100 * part) / Math.max(1, all)).toFixed(0)}%`;
@@ -143,7 +159,7 @@ function lineOf(name, list) {
 
 /** 带着它的局比同队伍同深度的平均通关率高多少。 */
 function reportItems(results, field, names) {
-  const groups = Map.groupBy(results.filter((item) => item.act > 1 || won(item)), (item) => `${item.team}${item.depth}`);
+  const groups = Map.groupBy(results.filter((item) => field === 'extra' || item.act > 1 || won(item)), (item) => `${item.team}${item.depth}`);
   const stats = new Map();
   for (const group of groups.values()) {
     const average = group.filter(won).length / group.length;
@@ -216,12 +232,18 @@ async function main() {
   const bands = option('band', '') === 'all' ? [...BANDS.keys()] : [option('band', '')];
   const give = option('give', '').split(',').filter(Boolean);
   const foes = Number(option('foes', 1));
+  const sprinkle = Number(option('sprinkle', 0));
   const jobs = depths.flatMap((depth) => teams.flatMap((team) => bands.flatMap((band) => (
-    Array.from({ length: count }, (_, i) => [team, tier, depth, i + 1, band, { give, foes }])
+    Array.from({ length: count }, (_, i) => [team, tier, depth, i + 1, band, { give, foes, sprinkle }])
   ))));
   const bareJobs = args.includes('--bare') ? jobs.map((job) => [...job.slice(0, 5), { give, foes, bare: true }]) : [];
   const all = await runAll([...jobs, ...bareJobs], procs);
   const results = all.filter((item) => !item.bare);
+  const endless = all.filter((item) => item.stuck);
+  if (endless.length) {
+    console.log(`停不下来 ${endless.length} 局：${endless.map((item) => item.stuck).join('，')}`);
+    process.exitCode = 1;
+  }
   for (const depth of depths) {
     const here = results.filter((item) => item.depth === depth);
     console.log(`深度 ${depth} ${tier}`);
@@ -245,6 +267,7 @@ async function main() {
     reportItems(results, 'cards', CARDS);
     reportUse(results);
   }
+  if (sprinkle) reportItems(results, 'extra', RELICS);
   if (args.includes('--relics')) reportItems(results, 'relics', RELICS);
 }
 

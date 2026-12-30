@@ -224,7 +224,7 @@ const ST_NECRASS = {
       pick: { text: '选要献出的牌', min: 1, max: ROLL_CALL.length, of: 'real' },
       act(k, { cards }) {
         for (const card of cards) k.remove(card);
-        const loot = ROLL_CALL[cards.length - 1].loot.map((what) => (typeof what === 'string' ? k.roll(what) : cardItem(cardOfOwner(k, NECRASS, what))));
+        const loot = ROLL_CALL[cards.length - 1].loot.map((what) => (typeof what === 'string' ? k.promised(what) : cardItem(cardOfOwner(k, NECRASS, what))));
         k.emit('found', { faces: loot.map(faceOf) });
         k.takeAll(loot);
         k.end('“到。”黑暗里有人应声。那不是你认识的声音。');
