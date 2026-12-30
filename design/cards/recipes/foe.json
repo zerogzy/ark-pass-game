@@ -1,0 +1,10 @@
+{
+  "foe_bite": {"kind": "attack", "layers": [["fx:streaks", {"angle": 0, "count": 50, "color": "orange"}], ["pose/dog", 50, 14, 112, {"halo": 0.8}], ["fx:slash", {"angle": 60, "x": 74, "y": 36, "long": 46, "bend": 10, "thick": 6, "color": "red"}], ["fx:slash", {"angle": 60, "x": 84, "y": 38, "long": 46, "bend": 10, "thick": 6, "color": "red"}]]},
+  "foe_volley": {"kind": "attack", "layers": [["pose/bow", 30, 6, 100, {"alpha": 0.75, "tone": "red", "dye": 0.5}], ["pose/bow", 42, 14, 110, {"halo": 0.8}], ["fx:bolts", {"count": 5, "angle": -4, "x": 74, "y": 30, "color": "orange", "long": 46, "thick": 5}]]},
+  "foe_shield": {"kind": "skill", "layers": [["pose/shield", 16, 12, 74, {"tone": "blue", "dye": 0.4}], ["pose/shield", 86, 12, 74, {"tone": "blue", "dye": 0.4}], ["pose/shield", 50, 9, 86, {"halo": 0.9}]]},
+  "foe_roar": {"kind": "skill", "layers": [["fx:rings", {"x": 50, "y": 24, "sizes": [20, 34, 48, 62], "color": "red", "thick": 5}], ["pose/mob", 50, 8, 90, {"halo": 0.8}]]},
+  "foe_spell": {"kind": "attack", "layers": [["fx:vortex", {"x": 76, "y": 36, "size": 32, "arms": 5, "flat": 0.9, "color": "violet", "thick": 6}], ["pose/caster", 38, 9, 86, {"halo": 0.8}], ["fx:glow", {"x": 76, "y": 36, "size": 18, "color": "violet", "power": 0.9}], ["fx:motes", {"count": 40, "color": "violet"}]]},
+  "foe_crush": {"kind": "attack", "layers": [["fx:burst", {"x": 50, "y": 70, "color": "orange", "count": 40, "inner": 14}], ["pose/heavy", 50, 6, 128, {"halo": 0.8}], ["fx:cracks", {"x": 50, "y": 82, "arms": 9, "size": 60, "color": "orange", "thick": 6}]]},
+  "foe_burst": {"kind": "attack", "layers": [["fx:burst", {"y": 34, "color": "orange", "count": 60, "inner": 26}], ["pose/slime", 50, 18, 92, {"tone": "fire", "dye": 0.55, "halo": 1.5}], ["fx:motes", {"count": 80, "color": "orange", "large": 8}]]},
+  "foe_order": {"kind": "skill", "layers": [["pose/soldier", 16, 20, 62, {"tone": "blue", "dye": 0.6}], ["pose/bow", 88, 20, 62, {"tone": "blue", "dye": 0.6}], ["pose/chief", 50, 8, 72, {"halo": 0.9}]]}
+}

@@ -1,0 +1,22 @@
+{
+  "necras_wither": {"kind": "attack", "layers": [["art/necras_1", 43, 37, 24, {"halo": 0.6}], ["items/rogue_1_relic_m11", 30, 24, 46, {"tone": "ghost", "dye": 0.6, "halo": 0.8}], ["fx:motes", {"count": 60, "color": "violet"}]]},
+  "necras_shroud": {"kind": "skill", "layers": [["art/necras_1", 60, 33, 32, {"halo": 0.5}], ["items/rogue_1_relic_c04", 40, 74, 150, {"tone": "black"}]]},
+  "necras_call": {"kind": "skill", "layers": [["pose/slave", 72, 14, 66, {"alpha": 0.85, "halo": 1.2}], ["fx:rings", {"x": 72, "y": 58, "sizes": [16, 26], "flat": 0.3, "color": "violet"}], ["pose/necras_skill1", 34, 8, 92, {"halo": 0.7}]]},
+  "necras_send": {"kind": "skill", "layers": [["fx:streaks", {"angle": 20, "color": "violet", "count": 60, "thick": 3}], ["pose/slave_attack", 14, 12, 60, {"alpha": 0.8}], ["pose/slave_attack", 86, 14, 60, {"flip": 1, "alpha": 0.8}], ["pose/slave_attack", 50, 8, 88, {"halo": 1.2}]]},
+  "necras_offer": {"kind": "skill", "layers": [["fx:burst", {"y": 30, "color": "violet", "count": 50}], ["pose/slave", 50, 8, 100, {"tone": "black", "dye": 0.7, "halo": 1.4}], ["fx:cracks", {"x": 46, "y": 32, "arms": 10, "size": 70, "color": "violet", "thick": 4}], ["items/rogue_4_relic_explore_3", 16, 62, 40, {"tone": "black"}], ["items/rogue_4_relic_explore_3", 84, 56, 40, {"tone": "black", "flip": 1}], ["items/rogue_4_relic_explore_3", 60, 82, 40, {"tone": "black"}]]},
+  "necras_vigil": {"kind": "skill", "layers": [["images/pic_rogue_1_22", 50, 56, 34, {"gain": 1.3}], ["pose/slave", 50, 12, 62, {"halo": 1.2, "alpha": 0.9}]]},
+  "necras_grave": {"kind": "skill", "layers": [["images/pic_rogue_1_14", 54, 60, 34, {"gain": 1.2}], ["fx:glow", {"x": 50, "y": 34, "size": 24, "color": "violet", "power": 0.4}]]},
+  "necras_dig": {"kind": "skill", "layers": [["backgrounds/50_g18_originiumcave", 60, 55, 36, {"gain": 1.6}], ["fx:glow", {"x": 50, "y": 34, "size": 36, "color": "violet", "power": 0.6}], ["items/rogue_1_relic_m04", 50, 32, 84, {"halo": 1}], ["fx:motes", {"count": 60, "color": "violet"}]]},
+  "necras_whisper": {"kind": "attack", "layers": [["art/necras_1", 58.5, 27.5, 15], ["fx:slash", {"angle": 12, "y": 60, "bend": 16, "thick": 5, "color": "violet"}], ["fx:motes", {"count": 40, "color": "violet"}]]},
+  "necras_debt": {"kind": "attack", "layers": [["fx:drops", {"count": 30, "color": "red", "angle": 90}], ["items/rogue_4_relic_fight_3", 50, 32, 92, {"halo": 0.8}], ["art/necras_1", 78, 20, 26, {"halo": 0.7, "turn": -24}]]},
+  "necras_elegy": {"kind": "skill", "layers": [["items/rogue_2_relic_grace_61", 50, 52, 170, {"tone": "ghost", "dye": 0.6, "alpha": 0.8}], ["pose/necras_skill3_3", 50, 8, 100, {"halo": 1}]]},
+  "necras_mare": {"kind": "attack", "layers": [["art/necras_2", 40, 23, 16], ["fx:streaks", {"angle": 90, "color": "violet", "count": 30, "near": 24}], ["fx:glow", {"x": 50, "y": 34, "size": 20, "color": "violet", "power": 0.5}]]},
+  "necras_decay": {"kind": "skill", "layers": [["images/50_i38", 56, 50, 36], ["skills/necras_1", 50, 6, 170, {"glyph": 0.85}]]},
+  "necras_malice": {"kind": "power", "layers": [["skills/necras_2", 50, 72, 100, {"glyph": 0.7}], ["fx:rings", {"y": 32, "sizes": [22, 36, 50, 64], "color": "violet", "thick": 5}], ["pose/necras_skill2", 46, 8, 100, {"halo": 0.9}]]},
+  "necras_rekindle": {"kind": "power", "layers": [["art/necras_1", 20, 62, 36, {"halo": 0.6}], ["fx:motes", {"count": 110, "color": "orange", "large": 6}], ["fx:glow", {"x": 60, "y": 32, "size": 24, "color": "orange", "power": 0.7}]]},
+  "necras_restless": {"kind": "power", "layers": [["pose/slave", 58, 2, 190, {"halo": 1}], ["fx:motes", {"count": 40, "color": "violet"}]]},
+  "necras_crown": {"kind": "power", "layers": [["fx:burst", {"y": 28, "color": "gold", "count": 50}], ["pose/slave", 50, 24, 84, {"halo": 1.2}], ["items/rogue_1_relic_c02", 52, 17, 50, {"halo": 0.8}]]},
+  "necras_coronation": {"kind": "skill", "layers": [["art/necras_2", 47, 58, 40], ["skills/necras_3", 50, -8, 180, {"glyph": 0.8}]]},
+  "necras_requiem": {"kind": "skill", "layers": [["fx:burst", {"y": 14, "color": "white", "count": 60, "inner": 8}], ["pose/slave", 14, 26, 56, {"tone": "black", "dye": 0.6}], ["pose/slave", 86, 26, 56, {"tone": "black", "dye": 0.6, "flip": 1}], ["pose/slave", 34, 40, 62, {"halo": 0.8}], ["pose/slave", 68, 40, 62, {"halo": 0.8, "flip": 1}], ["pose/necras_skill3_7", 50, 4, 60, {"halo": 1.2}]]},
+  "necras_tara": {"kind": "skill", "layers": [["images/ac11_2", 60, 46, 38, {"gain": 1.35}], ["pose/necras_idle", 40, 30, 46, {"halo": 0.8}]]}
+}
