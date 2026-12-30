@@ -3,7 +3,8 @@ import { PLAY_CAP } from '../../content/balance.js';
 import { askChoice } from '../ask.js';
 import { addStatus, exhaustCard, loseHp, runEffects } from '../effects.js';
 import { addGauge, gaugeOf } from '../gauges.js';
-import { shuffle, pickOne } from '../rng.js';
+import { refill } from '../hand.js';
+import { pickOne } from '../rng.js';
 import { autoPlay } from '../play.js';
 import { costOf, face, isNimble } from '../traits.js';
 import { fire } from '../triggers.js';
@@ -11,12 +12,11 @@ import { alive, has, isOurs, stacks, val } from '../values.js';
 import { canHold, markHeld } from './hold.js';
 import { replayCard } from './mlyss.js';
 
-const LIFT_BASE = 4;
+const LIFT_BASE = 3;
 const LIFT_MORE = 2;
-const AIR_BOOST = 1.3;
+const AIR_BOOST = 1.5;
 /** 曾有羽翼：打中生命高于这个比例的敌人得 1 点羽翼。 */
-const HIGH = 0.8;
-const LEGACY_LIMIT = 3;
+const HIGH = 0.5;
 
 const stateOf = (battle) => battle.ops.heyak;
 export const isAfloat = (foe) => Boolean(foe) && stacks(foe, 'afloat') > 0;
@@ -30,17 +30,11 @@ function lift(ctx, foe) {
   return true;
 }
 
-/** 从抽牌堆顶拿出 n 张来看，第一张在最前。抽牌堆空了先把弃牌堆洗回来。 */
+/** 从抽牌堆顶拿出 n 张来看，第一张在最前。抽牌堆空了先把弃牌堆洗回来，次数上限和抽牌一起算。 */
 function takeTop(ctx, n) {
-  const { run, battle, events } = ctx;
-  if (!battle.draw.length && battle.discard.length) {
-    battle.draw = shuffle(run, battle.discard);
-    battle.discard = [];
-    events.push({ type: 'shuffle', count: battle.draw.length });
-    fire(ctx, 'shuffle');
-  }
+  refill(ctx);
   // 重读触发时牌堆可能又动过，以现在的为准。
-  return battle.draw.splice(-n).reverse();
+  return ctx.battle.draw.splice(-n).reverse();
 }
 
 const putBack = (battle, cards) => { battle.draw.push(...[...cards].reverse()); };
@@ -69,7 +63,7 @@ function sift(ctx, cards, any = false) {
     if (!heading || !foes.length) continue;
     const hurt = heading > 1 && face(card).kind === 'attack' ? foes : [pickOne(ctx.run, foes)];
     battle.random = true;
-    for (const foe of hurt) loseHp(ctx, foe, 4, 'effect');
+    for (const foe of hurt) loseHp(ctx, foe, 5, 'effect');
   }
   for (const card of cards) if (any || isNimble(card)) autoPlay(ctx, card);
 }
@@ -91,7 +85,7 @@ const seek = (ctx, n, rest, data = {}) => look(ctx, n, { mode: 'seek', text: '�
 export const HEYAK_MECH = {
   code: 'heyak',
   gauges: { plume: { name: '羽翼', text: '求索每看一张得 1 点，花掉可以把敌人卷上天。' } },
-  statuses: { afloat: { name: '浮空', debuff: true, text: '跳过下一次行动，特殊能力失效，受到的攻击伤害增加 30%。' } },
+  statuses: { afloat: { name: '浮空', debuff: true, text: '跳过下一次行动，特殊能力失效，受到的攻击伤害增加 50%。' } },
   aimed: ['gust', 'ground', 'proof'],
 
   ops: {
@@ -257,8 +251,8 @@ export const HEYAK_MECH = {
     },
     mutes: (ctx, foe) => (isAfloat(foe) ? true : null),
     damage: ({ battle }, src, target) => (isAfloat(target) && target !== battle.me && isOurs(battle, src) ? { mul: AIR_BOOST } : null),
-    /** 传承终焉：有敌人浮空时牌便宜 1，每回合最多三张。 */
-    cost: ({ battle }) => (has(battle, 'legacy') && stateOf(battle).cheap < LEGACY_LIMIT && alive(battle).some(isAfloat) ? -1 : null),
+    /** 传承终焉：有敌人浮空时牌便宜 1，每回合有张数上限。 */
+    cost: ({ battle }) => (stateOf(battle).cheap < (battle.rules.legacy || 0) && alive(battle).some(isAfloat) ? -1 : null),
     play({ battle, played }) {
       const state = stateOf(battle);
       state.wind = null;
@@ -282,7 +276,7 @@ export const HEYAK_MECH = {
     id: 'plume', name: '羽翼', n: plumeOf(battle), max: null, text: '求索每看一张得 1 点，花掉能把敌人卷上天。',
     lifts: Object.fromEntries(alive(battle).map((foe) => [foe.uid, liftCost(foe)])),
   }],
-  rate: ({ battle }) => Math.min(plumeOf(battle), 14) * 1.1 + alive(battle).filter(isAfloat).length * 3,
+  rate: ({ battle }) => Math.min(plumeOf(battle), 14) * 0.5 + alive(battle).filter(isAfloat).length * 3,
   /** 电脑玩家：弃掉杂音和太贵的，拿、打费用高的。 */
   answer(run, ask) {
     const worth = (card) => {

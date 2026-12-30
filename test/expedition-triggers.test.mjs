@@ -5,11 +5,12 @@ import { CARD_IDS, CARDS } from '../app/expedition/content/cards.js';
 import { RELICS } from '../app/expedition/content/relics.js';
 import { endTurn, startBattle } from '../app/expedition/engine/battle.js';
 import { drawCards, exhaustCard, gainBlock, healUnit, loseHp } from '../app/expedition/engine/effects.js';
-import { gainRelic, priceOf } from '../app/expedition/engine/loot.js';
-import { restAmount } from '../app/expedition/engine/run.js';
+import { gainRelic } from '../app/expedition/engine/loot.js';
+import { priceOf } from '../app/expedition/engine/shop.js';
+import { restAmount } from '../app/expedition/engine/rest.js';
 import { triggerText } from '../app/expedition/engine/text.js';
 import { val } from '../app/expedition/engine/values.js';
-import { relicView } from '../app/expedition/engine/view.js';
+import { relicView } from '../app/expedition/engine/describe.js';
 import { card, cast, fight, happened, newRun, numbers, promised, use } from './expedition-kit.mjs';
 
 const context = ({ run, battle }, events) => ({ run, battle, events, src: battle.me, target: null, up: false, power: 1 });
@@ -213,7 +214,7 @@ test('收藏品的常驻修正逐个生效', () => {
       const before = events.filter((event) => event.type === 'hit').at(-1).block;
       assert.equal(scene.me.block, Math.floor(before / 2));
     },
-    card: () => assert.equal(priceOf(has('card').run, 100), 80),
+    card: () => assert.equal(priceOf(has('card').run, { price: 100 }), 80),
     lunchbox: () => assert.equal(restAmount(has('lunchbox').run), 45),
     map: () => assert.match(relicView('map').text, /\+30%/),
     sketchbook: () => assert.match(relicView('sketchbook').text, /多 1 张/),
