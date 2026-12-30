@@ -9,17 +9,19 @@ import { backTile, faceArt, faceTile, head, offerRow, pips, slotOf, small } from
 export const SLICE = 45;
 
 function pairs({ cards }, options) {
-  return `<div class="ex-cells" style="--cols:6">${cards.map((card, index) => (card.open || card.got
+  return `<div class="ex-cells" style="--cols:4">${cards.map((card, index) => (card.open || card.got
     ? faceTile(card.face, { cls: card.got ? 'is-got' : 'is-open' })
     : backTile({ mark: 'cards', attrs: slotOf(options, 'flip', index) }))).join('')}</div>`;
 }
 
 function crates({ boxes, table, pocket, bombs, left }, options) {
-  const box = ({ open, face }, index) => (open ? faceTile(face, { cls: 'is-spent' }) : backTile({ mark: 'chest', attrs: slotOf(options, 'open', index) }));
+  const box = ({ open, face }, index) => (open
+    ? faceTile(face, { cls: 'is-opened' })
+    : `<button type="button" class="ex-crate" ${slotOf(options, 'open', index)} aria-label="第 ${index + 1} 箱"><i></i><b>${index + 1}</b></button>`);
   const loot = table.length
     ? table.map((face, index) => faceTile(face, { tag: 'button', attrs: slotOf(options, 'pocket', index) })).join('')
     : '<em>还没开出东西</em>';
-  return `<div class="ex-cells" style="--cols:9">${boxes.map(box).join('')}</div>
+  return `<div class="ex-cells" style="--cols:3">${boxes.map(box).join('')}</div>
     <div class="ex-shelves">
       <section><h3>桌上 <small>一炸全没，点一件塞进口袋</small></h3><div class="ex-minis">${loot}</div></section>
       <section class="is-safe"><h3>口袋 <small>保住了</small></h3>${pocket ? small([pocket]) : '<em>空着</em>'}</section>
@@ -41,10 +43,10 @@ function wheel({ slots, landed, price }, options) {
 
 const TELLS = ['看不出来', '在擦汗', '手在抖'];
 function auction({ lot, lots, item, price, leading, bidders }) {
-  const bidder = ({ name, who, out, tell }) => `<li class="${out ? 'is-out' : ''}${leading === name ? ' is-lead' : ''} is-tell-${tell}">${head(who)}<b>${esc(name)}</b>
+  const bidder = ({ name, who, out, tell }) => `<li class="${out ? 'is-out' : ''}${leading === name ? ' is-lead' : ''} is-tell-${tell}" data-who="${who}"><i class="ex-paddle">${price}</i>${head(who)}<b>${esc(name)}</b>
     <small>${out ? '不跟了' : TELLS[tell]}</small></li>`;
   return `<div class="ex-auction"><div class="ex-lot"><small class="pl-stamp">第 ${lot} 件 / ${lots}</small>${item.card ? cardHtml(item.card) : offerRow([item])}</div>
-    <div><p>${icon('supply')}<b>${price}</b><small>${leading ? `${esc(leading)}领先` : '起拍'}</small></p><ul>${bidders.map(bidder).join('')}</ul></div></div>`;
+    <div><p class="ex-price-now">${icon('supply')}<b>${price}</b><small>${leading ? `${esc(leading)}领先` : '起拍'}</small></p><ul>${bidders.map(bidder).join('')}</ul></div></div>`;
 }
 
 function fight({ rule, reward }) {
@@ -76,11 +78,13 @@ function cups({ card, cups: list, mine }, options) {
 }
 
 const RESULTS = { win: '赢', lose: '输', tie: '平' };
+/** 上一把的两只手摆得很大，下面一排小的是整场的输赢。 */
 function rps({ rounds, mine, theirs, result }) {
-  const row = (list, name) => `<li><b>${name}</b>${Array.from({ length: rounds }, (_, index) => (
-    `<i class="${list[index] ? `is-${result[index]}` : ''}">${list[index] ? icon(list[index]) : ''}</i>`)).join('')}</li>`;
-  const marks = `<li><b></b>${Array.from({ length: rounds }, (_, index) => `<small>${RESULTS[result[index]] || ''}</small>`).join('')}</li>`;
-  return `<ul class="ex-rps">${row(theirs, '她')}${row(mine, '你')}${marks}</ul>`;
+  const last = result.length - 1;
+  const hand = (id, side) => `<i class="ex-fist is-${side}${last < 0 ? ' is-idle' : ''}">${icon(id || 'rock')}</i>`;
+  const track = Array.from({ length: rounds }, (_, index) => `<li class="${result[index] ? `is-${result[index]}` : ''}">${RESULTS[result[index]] || index + 1}</li>`).join('');
+  return `<div class="ex-duel is-${result[last] || 'ready'}">${hand(theirs[last], 'her')}<b>${RESULTS[result[last]] || 'VS'}</b>${hand(mine[last], 'me')}</div>
+    <ol class="ex-rounds">${track}</ol>`;
 }
 
 function seven({ target, sum, cards, left }) {

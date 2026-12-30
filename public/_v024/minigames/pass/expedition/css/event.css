@@ -1,12 +1,6 @@
-/* 问号房间：左边一条人物，右边从上到下是话、棋盘、选项。只在横屏的局内出现，长度都按设计稿写。 */
+/* 问号房间里的话、选项和各种棋盘。版式和大件在 set.css，长度都按设计稿写。 */
 
-.ex-running .pl-stage.ex-event { grid-template-rows: repeat(3, max-content); align-content: safe center; gap: .1rem; padding-left: calc(var(--field-left) + 2.3rem); }
-.ex-running .ex-event > .ex-scene { width: calc(var(--field-left) + 2.2rem); }
-.ex-event .ex-scene-cast { inset-inline-start: var(--field-left); }
-.ex-event .ex-scene h1 { max-width: calc(100% - .42rem - var(--field-left)); font-size: .19rem; line-height: 1.35; white-space: normal; text-wrap: balance; }
-.ex-scene-mark .pl-icon { position: absolute; top: 34%; left: 26%; z-index: 1; width: 1rem !important; height: 1rem !important; color: #17181b; }
-
-.ex-talk { display: grid; gap: .08rem; padding-right: .3rem; }
+.ex-talk { display: grid; gap: .08rem; }
 .ex-talk p { font-size: .15rem; line-height: 1.55; text-wrap: pretty; white-space: pre-line; }
 .is-plain .ex-talk p { font-size: .18rem; line-height: 1.75; }
 .ex-haul { display: flex; flex-wrap: wrap; gap: .06rem; }
@@ -98,7 +92,7 @@ button.ex-tile.is-big { box-shadow: inset 0 0 0 1.5px var(--btn-border); }
 .ex-board.is-wheel { display: flex; align-items: center; gap: .3rem; padding: .1rem 0 0 .1rem; }
 .ex-wheel { position: relative; flex: 0 0 auto; width: 2.16rem; height: 2.16rem; }
 .ex-wheel > div { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 .05rem #17181b, 0 .08rem .2rem rgb(23 10 16 / .3); rotate: var(--rest); }
-utton { position: absolute; top: 0; left: 50%; display: grid; justify-items: center; align-content: start; width: .72rem; height: 50%; margin-left: -.36rem; padding: .08rem 0 0; border: 0; background: none; color: #17181b; transform: rotate(var(--turn)); transform-origin: 50% 100%; }
+.ex-wheel button { position: absolute; top: 0; left: 50%; display: grid; justify-items: center; align-content: start; width: .72rem; height: 50%; margin-left: -.36rem; padding: .08rem 0 0; border: 0; background: none; color: #17181b; transform: rotate(var(--turn)); transform-origin: 50% 100%; }
 .ex-wheel button.is-bad { color: #fff; }
 .ex-wheel button.is-erased { color: rgb(255 255 255 / .45); }
 .ex-wheel button i { width: .26rem; height: .26rem; overflow: hidden; border-radius: .05rem; }
@@ -156,15 +150,6 @@ utton { position: absolute; top: 0; left: 50%; display: grid; justify-items: cen
 .ex-cups .ex-card { position: absolute; bottom: .16rem; left: 10%; width: 80%; }
 .ex-cups small { position: absolute; inset: auto 0 0; font-size: .12rem; text-align: center; }
 .ex-cups .is-mine small { color: var(--accent); font-weight: 700; }
-.ex-rps { display: grid; gap: .08rem; }
-.ex-rps li { display: flex; align-items: center; gap: .1rem; }
-.ex-rps li > b { width: .3rem; font-size: .15rem; }
-.ex-rps li > :is(i, small) { display: grid; place-items: center; width: .66rem; }
-.ex-rps li > i { height: .66rem; border-radius: .14rem; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
-.ex-running .ex-rps .pl-icon { width: .42rem; height: .42rem; }
-.ex-rps .is-win { background: #17805a; color: #fff; }
-.ex-rps .is-lose { background: #a32640; color: #fff; }
-.ex-rps small { font-size: .13rem; }
 .ex-seven { display: flex; align-items: center; gap: .16rem; }
 .ex-seven > p { display: grid; justify-items: center; }
 .ex-seven > p b { font: 800 .6rem/1 var(--display); }
