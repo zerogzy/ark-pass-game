@@ -6,7 +6,7 @@ import { move, shake } from './fx.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { MORE_TALES } from './tales-b.js?v=20261230-87';
 import { acts, flash, flood, markCard, prop, react, scatter, slice, spotIn, tagOf, weather } from './tales-kit.js?v=20261230-87';
-import { pips, slotOf } from './tiles.js?v=20261230-87';
+import { bigTile, pips, slotOf } from './tiles.js?v=20261230-87';
 
 const told = (events, what) => events.find((event) => event.type === 'room' && event.what === what);
 const canPick = (options, id) => options.find((option) => option.id === id)?.pick?.uids || [];
@@ -104,8 +104,16 @@ const chen = {
   board({ board, options, done }) {
     const able = canPick(options, 'drop');
     return `<div class="ta-rail${done ? ' is-done' : ''}"><div class="ta-badge">${prop('badge')}</div>
-      <div class="ta-row">${board.offers.map(({ card }) => markCard(card, able.includes(card.uid))).join('')}</div>
+      <div class="ta-row">${done ? '' : board.offers.map(({ card }) => markCard(card, able.includes(card.uid))).join('')}</div>
       <div class="ta-sword">${prop('sword')}${prop('sheath')}</div></div>`;
+  },
+  /** 剑出过鞘以后，她的牌站在光里。 */
+  after({ box, events }) {
+    const card = told(events, 'found')?.face.card;
+    if (!card) return;
+    const row = box.querySelector('.ta-row');
+    row.innerHTML = `<div class="ta-lit">${cardHtml(card)}</div>`;
+    move(row.firstElementChild, [{ transform: 'translateY(.5rem)', opacity: 0 }, { transform: 'none', opacity: 1 }], 420, { delay: 860, fill: 'backwards' });
   },
   play({ box, stage, events, sent, spots }) {
     const got = told(events, 'found');
@@ -139,7 +147,8 @@ const hoshiguma = {
     const { at, punches } = board;
     const taken = done && did?.id === 'punch' ? punches.length : at;
     const step = ({ name, pain, reward }, index) => `<li class="${index < taken ? 'is-past' : ''}${index === at && !done ? ' is-at' : ''}"><b>${esc(name)}</b><strong>${icon('heart')}−${pain}</strong>${reward.map(tagOf).join('')}</li>`;
-    return `<div class="ta-street is-crack-${taken}">${CRACK}</div>
+    const last = taken === punches.length ? `<div class="ta-prize">${punches.at(-1).reward.map((face) => bigTile(face, '', 'div')).join('')}</div>` : '';
+    return `<div class="ta-street is-crack-${taken}">${CRACK}</div>${last}
       <button type="button" class="ta-fist is-${at}" ${acts(options, 'punch')} aria-label="${esc(punches[at].name)}">${prop('hand_rock')}<span>再来</span></button>
       <ol class="ta-punches">${punches.map(step).join('')}</ol>`;
   },

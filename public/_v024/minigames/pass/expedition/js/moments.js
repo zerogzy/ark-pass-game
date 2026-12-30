@@ -22,6 +22,7 @@ const TITLES = {
   reply: { deny: ['他看出来了', 'bad'] },
   advance: { take: ['记在账上', 'even'] },
   dues: { give: ['还了', 'good'] },
+  st_hoshiguma: { punch: ['站住了', 'good'] },
 };
 
 /** 这一步算什么结果，没有值得演的返回 null。 */

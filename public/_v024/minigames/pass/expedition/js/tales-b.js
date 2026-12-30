@@ -20,18 +20,21 @@ let crowd = null;
 function standIn(pool, { asked, found }, melted) {
   crowd?.destroy();
   const canvas = document.createElement('canvas');
-  pool.append(canvas);
+  const host = document.createElement('div');
+  host.className = 'ta-crowd';
+  host.append(canvas);
+  pool.append(host);
   const units = createUnits(canvas);
   crowd = units;
   const gone = new Set(asked.map(({ at }) => at));
-  const { width, height } = boxOf(pool);
+  const { height } = boxOf(pool);
   const cells = [...pool.querySelectorAll('button')];
   const here = new Map();
   cells.forEach((cell, index) => {
     const stays = found === null ? !gone.has(index) : index === found;
     if (!stays && !melted.includes(index)) return;
-    const { x, y } = spotIn(pool, cell);
-    const unit = units.add(MLYSS, { x: x + width / 2 - width / 2, y: y + height * 0.03, scale: (height * 0.44) / UNIT, flip: index % 2 === 1, z: index });
+    const { x, y } = spotIn(host, cell);
+    const unit = units.add(MLYSS, { x, y: y + height * 0.1, scale: (height * 0.44) / UNIT, flip: index % 2 === 1, z: index });
     here.set(index, unit);
     // 各做各的：错开一点开始，偶尔有人挥挥手。
     if (!isStill()) unit.ready.then(() => setTimeout(() => crowd === units && canvas.isConnected && units.play(unit, index % 3 ? 'idle' : 'skill1'), index * 420));
@@ -159,7 +162,7 @@ const crow = {
   board({ board, options }) {
     const { size, cells } = board;
     const cut = (index, down) => `<button type="button" class="ta-cut${down ? ' is-down' : ''}" ${slotOf(options, 'swing', index)} aria-label="割第 ${(index % size) + 1} ${down ? '列' : '行'}">${prop('sickle')}</button>`;
-    const cell = ({ face, cut: gone }) => `<div class="ta-wheat${gone ? ' is-cut' : ''}">${prop(gone ? 'wheat_down' : 'wheat_up')}${gone ? prop('wheat_down') : prop('wheat_up')}${gone ? '' : tagOf(face)}</div>`;
+    const cell = ({ face, cut: gone }) => `<div class="ta-wheat${gone ? ' is-cut' : ''}">${prop(gone ? 'wheat_down' : 'wheat_up').repeat(3)}${gone ? '' : tagOf(face)}</div>`;
     const rows = Array.from({ length: size }, (_, row) => cut(row, false) + cells.slice(row * size, row * size + size).map(cell).join(''));
     return `<div class="ta-land${board.cuts ? '' : ' is-dusk'}"><i></i>${[0, 1, 2].map((col) => cut(size + col, true)).join('')}${rows.join('')}</div>`;
   },
@@ -198,8 +201,9 @@ const necras = {
     const able = call?.pick?.uids || [];
     const gains = (call?.effects || []).map((text, index) => `<li data-tier="${index + 1}"><b>${index + 1}</b>${esc(text.replace(/^\d 张：/, ''))}</li>`).join('');
     const names = done ? '' : `<div class="ta-row">${run.deck.map((card) => markCard(card, able.includes(card.uid))).join('')}</div>`;
+    const candles = Array.from({ length: 6 }, (_, index) => `<i style="--i:${index}"></i>`).join('');
     return `<div class="ta-coffin${done ? ' is-open' : ''}" style="--open:${done ? 1 : 0}"><i></i><b></b></div>
-      <div class="ta-roll">${prop('book_open')}<ul></ul>${prop('pen', 'is-pen')}<ol>${gains}</ol></div>${names}`;
+      <div class="ta-roll">${prop('book_open')}<ul></ul>${prop('pen', 'is-pen')}<ol>${gains}</ol></div><div class="ta-candles" aria-hidden="true">${candles}</div>${names}`;
   },
   marked(box, cards) {
     box.querySelector('.ta-roll ul').innerHTML = cards.map((card) => `<li>${esc(card.name)}</li>`).join('');

@@ -39,7 +39,7 @@ export function flash(box, html, cls, frames, ms, options = {}) {
 /** 元素中心在 box 里的位置。 */
 export function spotIn(box, node) {
   const [outer, inner] = [boxOf(box), boxOf(node)];
-  return { x: inner.x - outer.x, y: inner.y - outer.y, width: inner.width, height: inner.height };
+  return { x: inner.x - outer.left, y: inner.y - outer.top, width: inner.width, height: inner.height };
 }
 
 /** 一把碎片朝外飞。at 是 box 里的位置，tone 是颜色。 */
