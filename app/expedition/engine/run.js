@@ -7,16 +7,17 @@ import { ACT_HEAL, REST_HEAL, SUPPLY } from '../content/balance.js';
 import { depthMods } from '../content/depths.js';
 import { ENCOUNTERS } from '../content/enemies-normal.js';
 import { BOSS_BY_ACT, ELITES_BY_ACT } from '../content/enemies-strong.js';
-import { EVENTS } from '../content/events.js';
 import { endTurn, playCard, startBattle } from './battle.js';
-import { chooseOption, leaveEvent } from './event.js';
+import { installChip } from './install.js';
 import { gainCard, gainRelic, openShop, priceOf, removePrice, rollCards, rollRelics } from './loot.js';
 import { createMap, nextNodes } from './map.js';
+import { backToRoom, chooseRoom, leaveRoom, openRoom } from './rooms.js';
 import { changeHp, changeSupply, refinable, refineCard, removeCard } from './run-effects.js';
 import { pickOne, randomInt } from './rng.js';
 import { scoreOf } from './score.js';
 import { bonusesOf, squadCards, squadHp, squadSupply } from './squad.js';
 import { modOf } from './values.js';
+import { interrupt, pickRoom, dueVisit, revealUnknown } from './visits.js';
 
 export const ACTS = 3;
 
@@ -38,6 +39,9 @@ export function createRun({ runId, seed, depth, squad, guests }) {
     supply: SUPPLY.start + squadSupply(squad),
     deck: [],
     relics: [],
+    chips: [],
+    /** 整局的长期标记：欠的账、种下的种子、问号的机会。 */
+    flags: {},
     removed: 0,
     seen: { events: [], fights: [] },
     stats: { nodes: 0, depthNodes: 0, battles: 0, elites: 0, bosses: 0, kills: 0, turns: 0, cards: 0, damage: 0 },
@@ -85,10 +89,19 @@ const ENTER = {
   boss: (run, events) => startBattle(run, 'boss', [BOSS_BY_ACT[run.act - 1]], events),
   shop: (run) => openShop(run),
   rest: () => {},
-  event(run) {
-    run.event = { id: unseen(run, 'events', EVENTS, (event) => event.id).id, done: null };
+  chest: (run, events) => openRoom(run, 'chest', events),
+  event(run, events) {
+    const becomes = revealUnknown(run, events);
+    if (becomes === 'visit') openRoom(run, dueVisit(run), events);
+    else if (becomes === 'room') openRoom(run, pickRoom(run), events);
+    else enter(run, becomes, events);
   },
 };
+
+function enter(run, kind, events) {
+  run.screen = ['elite', 'boss'].includes(kind) ? 'battle' : kind;
+  ENTER[kind](run, events);
+}
 
 function move(run, { node: id }, events) {
   const node = nextNodes(run.map).includes(id) ? run.map.nodes.find((item) => item.id === id) : null;
@@ -98,20 +111,28 @@ function move(run, { node: id }, events) {
   run.stats.nodes += 1;
   run.stats.depthNodes += run.act;
   events.push({ type: 'node', id, kind: node.kind });
-  run.screen = ['elite', 'boss'].includes(node.kind) ? 'battle' : node.kind;
-  ENTER[node.kind](run, events);
+  if (['shop', 'rest'].includes(node.kind) && interrupt(run, node.kind, events)) return;
+  enter(run, node.kind, events);
 }
 
 /** 战斗分出胜负后：输了结束，赢了发补给、收藏品，摆出三选一。 */
 function afterBattle(run, events) {
-  const { kind, over } = run.battle;
+  const { kind, over, room } = run.battle;
   if (!over) return;
   if (over === 'lose') {
     finishRun(run, 'lose', events);
     return;
   }
+  if (over === 'draw') {
+    backToRoom(run, 'draw', events);
+    return;
+  }
   run.battle = null;
   run.stats[{ battle: 'battles', elite: 'elites', boss: 'bosses' }[kind]] += 1;
+  if (room) {
+    backToRoom(run, 'win', events);
+    return;
+  }
   if (kind === 'boss' && run.act === ACTS) {
     finishRun(run, 'win', events);
     return;
@@ -230,13 +251,11 @@ const ACTIONS = {
     },
   },
   event: {
-    choose(run, action, events) {
-      chooseOption(run, action, deckCard, events);
-      if (run.hp <= 0) finishRun(run, 'lose', events);
-    },
-    leave(run) {
-      leaveEvent(run);
-      toMap(run);
+    choose: chooseRoom,
+    leave(run, action, events) {
+      const then = leaveRoom(run);
+      if (then) enter(run, then, events);
+      else toMap(run);
     },
   },
   over: {},
@@ -250,6 +269,10 @@ export function perform(run, action) {
   if (run.screen === 'over') throw new HttpError(409, '这一局已经结束了。');
   if (action.type === 'abandon') {
     finishRun(run, 'abandon', events);
+    return events;
+  }
+  if (action.type === 'install' && run.screen !== 'battle') {
+    installChip(run, action, events);
     return events;
   }
   const actions = ACTIONS[run.screen];

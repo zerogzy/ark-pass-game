@@ -35,8 +35,8 @@ const contextOf = (run, events, more = {}) => ({
   run, battle: run.battle, events, src: run.battle.me, target: null, up: false, power: 1, picked: [], ...more,
 });
 
-/** 开战：kind 是 battle、elite 或 boss，ids 是敌人代号。 */
-export function startBattle(run, kind, ids, events) {
+/** 开战：kind 是 battle、elite 或 boss，ids 是敌人代号。rules 是附加规则，turns 是最多打几回合，label 是哪个房间开的。 */
+export function startBattle(run, kind, ids, events, { rules = [], turns = 0, label = '' } = {}) {
   // 每回合限次的收藏品记着上次生效的回合，换一场要重新记，不然上一场的第三回合会挡住这一场的第三回合。
   for (const relic of run.relics) delete relic.turn;
   run.battle = {
@@ -47,6 +47,9 @@ export function startBattle(run, kind, ids, events) {
     attacks: 0,
     acting: false,
     over: '',
+    rules,
+    turns,
+    label,
     me: unitOf('me', run.hp, run.maxHp),
     enemies: ids.map((id, index) => spawn(run, id, index)),
     draw: shuffle(run, run.deck.map((card) => ({ ...card }))),
@@ -166,11 +169,14 @@ function settle(run, events) {
   return true;
 }
 
+/** 这张牌现在要几点费用。 */
+export const costOf = (run, card) => (run.battle.rules.includes('free') ? 0 : val(CARDS.get(card.id).cost, card.up));
+
 /** 这张牌现在能不能打，不能就返回原因。 */
 export function blockedReason(run, card) {
   const def = CARDS.get(card.id);
   if (def.unplayable) return '这张牌打不出去。';
-  return val(def.cost, card.up) > run.battle.energy ? '费用不够。' : '';
+  return costOf(run, card) > run.battle.energy ? '费用不够。' : '';
 }
 
 /** 需要玩家指定目标的牌：有一条效果是打向单个目标的。 */
@@ -199,7 +205,7 @@ export function playCard(run, { uid, target, picks }, events) {
   if (needsTarget(def) && !foe) throw new HttpError(400, '请选择一名敌人。');
   const picked = pickedCards(battle, card, def, picks);
 
-  const cost = val(def.cost, card.up);
+  const cost = costOf(run, card);
   battle.energy -= cost;
   battle.hand = battle.hand.filter((item) => item !== card && !picked.includes(item));
   events.push({ type: 'play', uid: card.uid, target: foe?.uid || null, cost, energy: battle.energy });
@@ -291,5 +297,11 @@ export function endTurn(run, events) {
   }
   fadeStatuses(ctx);
   changePhases(ctx);
-  if (!settle(run, events)) startTurn(run, events);
+  if (settle(run, events)) return;
+  if (battle.turns && battle.turn >= battle.turns) {
+    battle.over = 'draw';
+    events.push({ type: 'battle_end', win: false, draw: true });
+    return;
+  }
+  startTurn(run, events);
 }

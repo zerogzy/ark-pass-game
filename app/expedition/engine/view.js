@@ -5,14 +5,15 @@
 import { getCard } from '../../catalog.js';
 import { BIND_CAP } from '../content/balance.js';
 import { CARDS } from '../content/cards.js';
+import { CHIPS } from '../content/chips.js';
 import { ENEMIES } from '../content/enemies.js';
 import { EVENT_BY_ID } from '../content/events.js';
 import { RELICS } from '../content/relics.js';
-import { blockedReason, forecast, needsTarget, pickCount } from './battle.js';
-import { optionLocked, PICKS } from './event.js';
+import { blockedReason, costOf, forecast, needsTarget, pickCount } from './battle.js';
 import { priceOf, removePrice } from './loot.js';
 import { nextNodes } from './map.js';
 import { previewCard } from './preview.js';
+import { roomView } from './rooms.js';
 import { effectTexts, refinable } from './run-effects.js';
 import { restAmount } from './run.js';
 import { bonusesOf } from './squad.js';
@@ -57,6 +58,12 @@ function ownerOf(key) {
   return card && { key, id: card.id, name: card.name, stars: card.stars, stage: card.stage };
 }
 
+export function chipView(id) {
+  if (!id) return null;
+  const { name, text } = CHIPS.get(id);
+  return { id, name, text };
+}
+
 export function cardView(card) {
   const def = CARDS.get(card.id);
   const parts = cardParts(card);
@@ -75,6 +82,7 @@ export function cardView(card) {
     pick: def.pick || null,
     signature: Boolean(def.op),
     owner: ownerOf(card.key),
+    chip: chipView(card.chip),
   };
 }
 
@@ -89,6 +97,7 @@ function handView(run, card) {
   const def = CARDS.get(card.id);
   return {
     ...cardView(card),
+    cost: def.unplayable ? null : costOf(run, card),
     playable: !reason,
     reason,
     live: cardParts(card, run),
@@ -133,6 +142,12 @@ function pile(cards, sorted = false) {
   return { count: cards.length, cards: list.map(cardView) };
 }
 
+/** 特殊作战的附加规则：名字和说明取自开打的那个房间。 */
+function battleRule({ label, turns, turn }) {
+  const rule = label && EVENT_BY_ID.get(label).rule;
+  return rule ? { id: label, ...rule, left: turns ? turns - turn + 1 : null } : null;
+}
+
 function battleView(run) {
   const { battle } = run;
   const { me } = battle;
@@ -140,6 +155,7 @@ function battleView(run) {
   return {
     kind: battle.kind,
     turn: battle.turn,
+    rule: battleRule(battle),
     energy: battle.energy,
     draw_stopped: Boolean(battle.drawStopped),
     me: { hp: me.hp, max_hp: me.maxHp, block: me.block, statuses: statusList(me), bind_cap: BIND_CAP.me },
@@ -180,23 +196,6 @@ function shopView(run) {
   };
 }
 
-function optionView(run, option, index) {
-  const { odds, pick } = option;
-  return {
-    index,
-    label: option.label,
-    effects: effectTexts(option.fx || [], run),
-    odds: odds ? { chance: Math.round(odds.chance * 100), win: effectTexts(odds.win, run), lose: effectTexts(odds.lose, run) } : null,
-    locked: optionLocked(run, option),
-    pick: pick ? { mode: pick, text: PICKS[pick].text, uids: run.deck.filter(PICKS[pick].test).map((card) => card.uid) } : null,
-  };
-}
-
-function eventView(run) {
-  const { id, name, text, options } = EVENT_BY_ID.get(run.event.id);
-  return { id, name, text, options: options.map((option, index) => optionView(run, option, index)), done: run.event.done };
-}
-
 function mapView(run) {
   const { nodes, at, path } = run.map;
   return { nodes, at, path, options: run.screen === 'map' ? nextNodes(run.map) : [] };
@@ -219,6 +218,7 @@ export function publicRun(run) {
     supply: run.supply,
     squad: run.squad.map(memberView),
     bonuses: bonusesOf(run.squad).map(bonusView),
+    chips: run.chips.map(({ id }) => chipView(id)),
     relics: run.relics.map((relic) => ({ ...relicView(relic.id), n: relic.n || 0, used: relic.id === 'needle' && Boolean(relic.used) })),
     deck: run.deck.map(deckView),
     map: mapView(run),
@@ -226,7 +226,7 @@ export function publicRun(run) {
     reward: screen === 'reward' ? rewardView(run) : null,
     shop: screen === 'shop' ? shopView(run) : null,
     rest: screen === 'rest' ? { heal: restAmount(run), refine: run.deck.filter(refinable).map((card) => card.uid) } : null,
-    event: screen === 'event' ? eventView(run) : null,
+    event: screen === 'event' ? roomView(run) : null,
     result: run.result,
     stats: { ...run.stats },
   };

@@ -20,7 +20,7 @@ import { publicRun } from './engine/view.js';
 import { checkSquad, ownedKeys, previewSquad, roster } from './guide.js';
 
 /** 引擎或内容改得旧局接不上时加 1，旧局作废。 */
-const RUN_VERSION = 1;
+const RUN_VERSION = 2;
 /** 三选一里会出现的队外干员最多记多少位。 */
 const GUEST_MAX = 60;
 const RANK_SIZE = 50;

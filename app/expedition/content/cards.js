@@ -1,10 +1,13 @@
 /** 全部牌，以及每位干员固定带哪三张。 */
 import { BACK_CARDS } from './cards-back.js';
 import { FRONT_CARDS } from './cards-front.js';
+import { ROOM_CARDS } from './cards-room.js';
 import { SIGNATURE_CARDS } from './cards-signature.js';
+import { CardBook } from './fuse.js';
 
 const all = [...FRONT_CARDS, ...BACK_CARDS, ...SIGNATURE_CARDS];
-export const CARDS = new Map(all.map((card) => [card.id, card]));
+/** 房间里专用的牌只查得到牌面，不会从别处拿到。 */
+export const CARDS = new CardBook([...all, ...ROOM_CARDS].map((card) => [card.id, card]));
 export const CARD_IDS = all.filter((card) => card.kind !== 'junk').map((card) => card.id);
 
 const signatures = new Map(SIGNATURE_CARDS.map((card) => [card.op, card.id]));

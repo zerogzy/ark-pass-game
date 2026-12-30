@@ -48,11 +48,12 @@ export function gainRelic(run, id, events) {
 }
 
 export function gainCard(run, card, events) {
-  const { id, key, up, power } = card;
-  const own = { uid: run.nextUid, id, key, up, power };
+  const { id, key, up, power, chip, notch } = card;
+  const own = { uid: run.nextUid, id, key, up, power, ...(chip ? { chip } : {}), ...(notch ? { notch } : {}) };
   run.nextUid += 1;
   run.deck.push(own);
   events.push({ type: 'card_gain', uid: own.uid, id });
+  return own;
 }
 
 export const priceOf = (run, base) => Math.round(base * Math.max(0.3, 1 + modOf(run, 'price')));

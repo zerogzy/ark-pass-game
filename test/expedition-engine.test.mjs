@@ -5,7 +5,6 @@ import { REWARD } from '../app/expedition/content/balance.js';
 import { depthMods, MAX_DEPTH } from '../app/expedition/content/depths.js';
 import { ENCOUNTERS } from '../app/expedition/content/enemies-normal.js';
 import { BOSS_BY_ACT, ELITES_BY_ACT } from '../app/expedition/content/enemies-strong.js';
-import { EVENTS } from '../app/expedition/content/events.js';
 import { endTurn, playCard } from '../app/expedition/engine/battle.js';
 import { intentOf } from '../app/expedition/engine/intent.js';
 import { createMap, nextNodes, ROWS } from '../app/expedition/engine/map.js';
@@ -293,26 +292,6 @@ test('战斗奖励：强敌给收藏品，速写本多一张可选，路线图�
   perform(boss, { type: 'skip_card' });
   assert.deepEqual([boss.act, boss.screen, boss.map.at], [2, 'map', null]);
   assert.ok(boss.hp > 30);
-});
-
-test('际遇：每个选项都能选，补给和牌的条件挡得住，选完才能走', () => {
-  for (const { id, options } of EVENTS) {
-    options.forEach((option, index) => {
-      for (const seed of [1, 2, 3, 4]) {
-        const run = at('event', { event: { id, done: null }, supply: 200, rng: seed });
-        const uid = option.pick ? run.deck[0].uid : undefined;
-        assert.throws(() => perform(structuredClone(run), { type: 'leave' }), /先做个选择/);
-        perform(run, { type: 'choose', index, uid });
-        assert.ok(run.event.done.text, `${id} ${index}`);
-        perform(run, { type: 'leave' });
-        assert.equal(run.screen, 'map');
-      }
-      if (option.need) assert.throws(() => perform(at('event', { event: { id, done: null }, supply: 0 }), { type: 'choose', index }), /补给不够/);
-    });
-  }
-  const weak = at('event', { event: { id: 'convoy', done: null }, hp: 3 });
-  perform(weak, { type: 'choose', index: 1 });
-  assert.equal(weak.result.outcome, 'lose');
 });
 
 test('深度：限制逐级叠加，起始生命和敌人数值跟着变', () => {
