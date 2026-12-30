@@ -16,7 +16,7 @@
   "w_splash": {"kind": "power", "layers": [["images/50_i13", 50, 44, 36]]},
   "w_prank": {"kind": "power", "layers": [["art/w_2", 43, 36, 19]]},
   "w_timer": {"kind": "power", "layers": [["fx:rings", {"y": 32, "sizes": [20, 34, 48], "color": "red", "thick": 3}], ["items/rogue_4_relic_fight_9", 50, 32, 100, {"halo": 1.1}]]},
-  "w_remote": {"kind": "power", "layers": [["images/27_i18_1", 62, 50, 26, {"gain": 2}], ["fx:glow", {"x": 52, "y": 34, "size": 20, "color": "cyan", "power": 0.5}]]},
+  "w_remote": {"kind": "power", "layers": [["fx:rings", {"y": 30, "sizes": [18, 32, 46, 60], "color": "red", "thick": 4}], ["pose/w_skill3_7", 50, 9, 92, {"halo": 0.8}], ["fx:motes", {"count": 40, "color": "red"}]]},
   "w_d12": {"kind": "skill", "layers": [["skills/cqbw_3", 50, 70, 104, {"glyph": 0.9}], ["pose/w_skill3", 50, 8, 92, {"halo": 0.7}], ["fx:burst", {"y": 80, "color": "orange", "count": 30, "inner": 30, "power": 0.5}]]},
   "w_dawn": {"kind": "skill", "layers": [["art/w_2", 46, 48, 60], ["fx:burst", {"y": 36, "color": "orange", "count": 50, "inner": 36, "power": 0.7}]]},
   "w_game": {"kind": "skill", "layers": [["art/w_epoque", 46, 43, 30]]}
