@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ACE, CARDS } from '../app/expedition/content/cards.js';
-import { BOSS_RELICS, NORMAL_RELICS, RELIC_TAGS, RELICS } from '../app/expedition/content/relics.js';
+import { BOSS_RELICS, NORMAL_RELICS, OP_TAGS, RELIC_TAGS, RELICS } from '../app/expedition/content/relics.js';
 import { OPERATORS } from '../app/expedition/content/roster.js';
 import { endTurn, startBattle } from '../app/expedition/engine/battle.js';
 import { relicView } from '../app/expedition/engine/describe.js';
@@ -141,7 +141,7 @@ const RULE_TESTS = {
     play(scene, first);
     play(scene, second);
     assert.equal(scene.foe.maxHp - scene.foe.hp, 18);
-    assert.equal(scene.opening.filter((event) => event.type === 'draw').length, 4);
+    assert.equal(scene.opening.filter((event) => event.type === 'draw').length, 5);
   },
 
   anchor() {
@@ -271,7 +271,7 @@ const MOD_TESTS = {
     assert.equal(scene.battle.over, 'lose');
   },
   energy: () => assert.equal(fight({ relics: ['reactor'] }).opening.find((event) => event.type === 'energy').value, 4),
-  draw: () => assert.equal(fight({ relics: ['spring'] }).opening.filter((event) => event.type === 'draw').length, 4),
+  draw: () => assert.equal(fight({ relics: ['recorder'] }).opening.filter((event) => event.type === 'draw').length, 7),
   price: () => assert.equal(priceOf(holding('card'), { price: 100 }), 80),
   restHeal: () => assert.ok(restAmount(holding('lunchbox')) > restAmount(newRun())),
   supply: () => assert.equal(modOf(holding('map'), 'supply'), 0.3),
@@ -313,6 +313,16 @@ test('一共一百多件：每个流派至少 6 件，首领 12 件，名字和�
   assert.ok(list.every((relic) => relic.text && RELIC_TAGS[relic.tag]));
   const flat = NORMAL_RELICS.filter((id) => RELICS.get(id).triggers?.some(({ on }) => on === 'battleStart'));
   assert.deepEqual(flat, [], '普通收藏品不做「开局加几点」');
+});
+
+test('每位干员对应的流派：第一个就是 TA 的专属收藏品最多的那个', () => {
+  assert.deepEqual(Object.keys(OP_TAGS).sort(), [...OPERATORS.keys()].sort());
+  for (const [code, tags] of Object.entries(OP_TAGS)) {
+    assert.ok(tags.length >= 2 && tags.every((tag) => RELIC_TAGS[tag]), code);
+    const own = [...RELICS.values()].filter((relic) => [relic.needs].flat().includes(code));
+    assert.ok(own.filter((relic) => relic.tag === tags[0]).length * 2 >= own.length, code);
+    assert.ok(own.every((relic) => tags.includes(relic.tag)), code);
+  }
 });
 
 test('同一流派已经有几件，更容易再遇到同伴', () => {
