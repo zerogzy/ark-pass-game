@@ -22,7 +22,7 @@ export const MIDDLE_RELICS = [
     { id: 'bookmark', name: '羽毛书签', triggers: [{ on: 'turnStart', fx: [plume(1)] }] },
     { id: 'marginalia', name: '密密麻麻的脚注', tag: 'discard', triggers: [{ on: 'discard', every: 4, limit: 1, fx: [plume(1), draw(1)] }] },
     { id: 'vane', name: '风向标', triggers: [{ on: 'playAttack', when: 'foeAfloat', limit: 1, fx: [energy(1)] }] },
-    { id: 'monocle', name: '单片镜', tag: 'discard', triggers: [{ on: 'shuffle', fx: [plume(2), lose(4)] }] },
+    { id: 'monocle', name: '单片镜', tag: 'discard', triggers: [{ on: 'shuffle', fx: [plume(3), lose(6)] }] },
   ]),
   ...own('sbell', 'control', [
     { id: 'snow_globe', name: '雪景球', triggers: [{ on: 'turnStart', fx: [snow(1)] }] },
@@ -31,7 +31,7 @@ export const MIDDLE_RELICS = [
     { id: 'sled', name: '旧雪橇', triggers: [{ on: 'playSkill', every: 4, fx: [snow(1), draw(1)] }] },
   ]),
   ...own('crow', 'heal', [
-    { id: 'inkwell', name: '见底的墨水瓶', triggers: [{ on: 'kill', limit: 1, fx: [{ op: 'ink' }] }] },
+    { id: 'inkwell', name: '见底的墨水瓶', triggers: [{ on: 'kill', limit: 1, fx: [{ op: 'ink' }, draw(1)] }] },
     { id: 'quill', name: '写秃的笔', triggers: [{ on: 'heal', limit: 2, fx: [block(2)] }] },
     { id: 'receipt', name: '签过字的收条', triggers: [{ on: 'playAttack', when: 'anyLow', limit: 1, fx: [energy(1)] }] },
     { id: 'whetsteel', name: '镰刀磨石', triggers: [{ on: 'struck', every: 6, fx: [heal(2)] }] },

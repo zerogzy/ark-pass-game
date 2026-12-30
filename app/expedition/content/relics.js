@@ -15,6 +15,22 @@ export const RELIC_TAGS = {
   debuff: '减益', control: '控制', summon: '随从', bomb: '炸弹', sword: '剑势', any: '百搭', travel: '行路',
 };
 
+/** 每位干员吃哪几个流派，掉落时按队伍加权用；第一个是主流派，和 TA 的专属收藏品一致。 */
+export const OP_TAGS = {
+  texas: ['discard', 'many', 'lean'],
+  exusiai: ['many', 'exhaust', 'discard'],
+  w: ['bomb', 'discard', 'debuff'],
+  chen: ['sword', 'many'],
+  hoshiguma: ['block', 'heal'],
+  surtr: ['blood', 'heal', 'many'],
+  mlyss: ['summon', 'block'],
+  heyak: ['control', 'discard', 'lean'],
+  sbell: ['control', 'block'],
+  crow: ['heal', 'many', 'blood'],
+  necras: ['summon', 'exhaust', 'blood'],
+  bluep: ['debuff', 'many'],
+};
+
 const status = (id, n, to = 'self') => ({ op: 'status', id, n, to });
 const draw = (n) => ({ op: 'draw', n });
 const energy = (n) => ({ op: 'energy', n });
@@ -25,7 +41,7 @@ const later = (...fx) => ({ op: 'later', fx });
 const FIGHT = [
   // 连打
   { id: 'whetstone', name: '磨刀石', tag: 'many', triggers: [{ on: 'playAttack', every: 9, fx: [status('strength', 1)] }] },
-  { id: 'windbell', name: '车窗风铃', tag: 'many', triggers: [{ on: 'play', every: 6, fx: [draw(1)] }] },
+  { id: 'windbell', name: '车窗风铃', tag: 'many', triggers: [{ on: 'play', every: 5, fx: [draw(1)] }] },
   { id: 'domino', name: '多米诺骨牌', tag: 'many', text: '打出的牌比上一张贵 1 点费用时，抽 1 张牌（每回合 2 次）。' },
   { id: 'fifth', name: '第五乐章', tag: 'many', text: '每回合的第 5 张牌打两遍。' },
 
@@ -36,9 +52,9 @@ const FIGHT = [
   // 小牌组：牌少，洗得勤
   { id: 'magazine', name: '空弹匣', tag: 'lean', triggers: [{ on: 'shuffle', fx: [block(7)] }] },
   { id: 'sandglass', name: '倒放的沙漏', tag: 'lean', triggers: [{ on: 'shuffle', limit: 1, fx: [energy(1), draw(1)] }] },
-  { id: 'record', name: '跳针的唱片', tag: 'lean', triggers: [{ on: 'shuffle', every: 2, fx: [status('strength', 1)] }] },
+  { id: 'record', name: '跳针的唱片', tag: 'lean', triggers: [{ on: 'shuffle', fx: [status('strength', 1)] }] },
   { id: 'feather', name: '一根羽毛', tag: 'lean', triggers: [{ on: 'turnStart', when: 'leanDeck', fx: [draw(1)] }] },
-  { id: 'daypack', name: '单日背包', tag: 'lean', triggers: [{ on: 'turnStart', when: 'leanDeck', every: 2, fx: [energy(1)] }] },
+  { id: 'daypack', name: '单日背包', tag: 'lean', triggers: [{ on: 'turnStart', when: 'leanDeck', every: 2, fx: [energy(1), draw(1)] }] },
   { id: 'scissors', name: '裁纸刀', tag: 'lean', outside: { on: 'card_removed', fx: [{ op: 'maxHp', n: 3 }] } },
 
   // 消耗

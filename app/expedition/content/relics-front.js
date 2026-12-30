@@ -28,12 +28,12 @@ export const FRONT_RELICS = [
     { id: 'nails', name: '一把钉子', triggers: [{ on: 'boom', fx: [status('vulnerable', 1, 'foes')], limit: 1 }] },
     { id: 'music_box', name: '定时音乐盒', triggers: [{ on: 'turnStart', every: 2, fx: [plant(9, 1)] }] },
     { id: 'red_wire', name: '剪剩的红线', triggers: [{ on: 'plant', every: 3, limit: 2, fx: [draw(1)] }] },
-    { id: 'clown_nose', name: '小丑鼻子', triggers: [{ on: 'taken', limit: 2, fx: [plant(5, 1, 'foe')] }] },
-    { id: 'joker', name: '划烂的鬼牌', tag: 'bomb', triggers: [{ on: 'discard', limit: 2, fx: [plant(5, 1)] }] },
+    { id: 'clown_nose', name: '小丑鼻子', triggers: [{ on: 'taken', limit: 2, fx: [plant(4, 1, 'foe')] }] },
+    { id: 'joker', name: '划烂的鬼牌', tag: 'bomb', triggers: [{ on: 'discard', limit: 2, fx: [plant(7, 1)] }] },
   ]),
   ...own('chen', 'sword', [
     { id: 'tassel', name: '褪色剑穗', text: '拔刀后剑势留下 2 点。' },
-    { id: 'herbal_tea', name: '廿四味凉茶', triggers: [{ on: 'sword', every: 6, fx: [block(5)] }] },
+    { id: 'herbal_tea', name: '廿四味凉茶', triggers: [{ on: 'sword', every: 8, fx: [block(5)] }] },
     { id: 'badge', name: '督察证', triggers: [{ on: 'playSkill', every: 2, fx: [sword(2)] }] },
     { id: 'oilcloth', name: '擦刀布', triggers: [{ on: 'turnEnd', when: 'sword5', fx: [later(draw(1))] }] },
     { id: 'umbrella', name: '红伞', triggers: [{ on: 'struck', every: 8, limit: 1, fx: [energy(1)] }] },
@@ -48,7 +48,7 @@ export const FRONT_RELICS = [
   ...own('surtr', 'blood', [
     { id: 'popsicle', name: '啃剩的冰棍棍', triggers: [{ on: 'hurt', every: 3, fx: [heal(4)] }] },
     { id: 'burnt_page', name: '烧焦的日记', triggers: [{ on: 'turnStart', when: 'inDusk', fx: [draw(1)] }] },
-    { id: 'stopped_watch', name: '停在黄昏的表', triggers: [{ on: 'kill', when: 'inDusk', fx: [status('strength', 1), energy(1)] }] },
+    { id: 'stopped_watch', name: '停在黄昏的表', triggers: [{ on: 'kill', when: 'inDusk', fx: [status('strength', 2), energy(1)] }] },
     { id: 'ember_jar', name: '余烬罐', triggers: [{ on: 'turnStart', when: 'lowHp', fx: [status('strength', 2)] }] },
   ]),
 ];

@@ -2,9 +2,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { BOSSES_BY_ACT } from '../app/expedition/content/enemies-strong.js';
-import { fitsSquad } from '../app/expedition/content/relic-fit.js';
 import { CHEST_ROW, createMap, nextNodes, ROWS } from '../app/expedition/engine/map.js';
-import { rollRelics } from '../app/expedition/engine/loot.js';
+import { fitsSquad, rollRelics } from '../app/expedition/engine/loot.js';
 import { perform, step } from '../app/expedition/engine/run.js';
 import { publicRun } from '../app/expedition/engine/view.js';
 import { card, fight, newRun } from './expedition-kit.mjs';
