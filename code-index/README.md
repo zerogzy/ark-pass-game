@@ -1,6 +1,6 @@
 # 代码索引 · 缘缘庄通行证（ark-pass-game）
 
-这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `4b28bd64e5`（zerogzy/modes-base），加上 98 个文件的未提交改动。
+这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `82ef798e0c`（zerogzy/mode-duel），加上 1 个文件的未提交改动。
 
 「有没有漏」不靠人看，靠程序比对：见 **[完整性证据](EVIDENCE.md)**（当前：校验 21/21 通过，变异自测 17/17 被检出）。
 
@@ -81,31 +81,31 @@ app/server.js（Fastify，64 条路由）
 | 项 | 数量 |
 |---|---|
 | 文件 | 6,761（图片 6,389 + 非图片 372） |
-| 文本行 | 140,043 |
-| 索引单元 | 13,881，其中附文字说明 5,825 |
+| 文本行 | 140,400 |
+| 索引单元 | 13,971，其中附文字说明 5,881 |
 | HTTP 路由 | 64 |
 | 数据库表（SQLite） | 29 |
-| 事件绑定 / DOM 选择器调用 | 229 / 529 |
-| CSS 规则 | 3328 |
+| 事件绑定 / DOM 选择器调用 | 229 / 530 |
+| CSS 规则 | 3331 |
 
 ## 文档目录
 
 | 文档 | 内容 | 行数 |
 |---|---|---|
 | [01-files.md](01-files.md) | 文件清单：全部文件一览 | 427 |
-| [02-backend.md](02-backend.md) | 后端 app/：逐文件、逐函数 | 3,304 |
-| [03-frontend-js.md](03-frontend-js.md) | 前端脚本：app.js、card-viewer.js、showcase.js | 5,373 |
+| [02-backend.md](02-backend.md) | 后端 app/：逐文件、逐函数 | 3,328 |
+| [03-frontend-js.md](03-frontend-js.md) | 前端脚本：app.js、card-viewer.js、showcase.js | 5,385 |
 | [04-frontend-html.md](04-frontend-html.md) | 前端页面：index.html、showcase.html、图标、PWA 清单 | 639 |
-| [05-frontend-css.md](05-frontend-css.md) | 前端样式：分段说明 + 全部规则 | 4,758 |
+| [05-frontend-css.md](05-frontend-css.md) | 前端样式：分段说明 + 全部规则 | 4,784 |
 | [06-design-code.md](06-design-code.md) | 设计脚本与原型页 | 2,051 |
 | [07-design-data.md](07-design-data.md) | 设计数据与文档 | 451 |
 | [08-data.md](08-data.md) | 运行时数据：卡池、资源映射、种子存档 | 1,082 |
 | [09-sql.md](09-sql.md) | 数据库结构 | 419 |
-| [10-deploy-meta.md](10-deploy-meta.md) | 部署与仓库元文件 | 3,017 |
+| [10-deploy-meta.md](10-deploy-meta.md) | 部署与仓库元文件 | 3,064 |
 | [11-assets.md](11-assets.md) | 图片素材：按目录 | 267 |
 | [12-assets-list.md](12-assets-list.md) | 图片素材：逐条清单 | 6,535 |
-| [13-xref.md](13-xref.md) | 交叉引用：路由、环境变量、SQL、事件、DOM、依赖… | 4,503 |
-| [14-css-classes.md](14-css-classes.md) | CSS 类索引、变量、动画、断点 | 1,425 |
+| [13-xref.md](13-xref.md) | 交叉引用：路由、环境变量、SQL、事件、DOM、依赖… | 4,530 |
+| [14-css-classes.md](14-css-classes.md) | CSS 类索引、变量、动画、断点 | 1,430 |
 | [EVIDENCE.md](EVIDENCE.md) | 完整性证据：校验结果、变异自测、复现方法 | — |
 
 ## 索引粒度
@@ -114,21 +114,21 @@ app/server.js（Fastify，64 条路由）
 
 | 类型 | 数量 | 含义 |
 |---|---|---|
-| 规则 | 3328 | CSS 规则 |
-| 函数 | 2803 | ✎ 具名函数（声明、赋值给变量 / 属性的函数） |
-| 回调 | 2212 | 匿名回调；3 行及以上的 ✎ 有说明 |
+| 规则 | 3331 | CSS 规则 |
+| 函数 | 2830 | ✎ 具名函数（声明、赋值给变量 / 属性的函数） |
+| 回调 | 2238 | 匿名回调；3 行及以上的 ✎ 有说明 |
 | 字段 | 1534 | JSON 字段路径；浅层的 ✎ 有说明 |
-| import | 946 | import 语句 |
-| const | 786 | ✎ 模块级 const |
-| 语句 | 522 | ✎ 模块级语句（路由注册、启动调用等） |
-| 段 | 265 | ✎ CSS 段（按注释划分） |
+| import | 952 | import 语句 |
+| const | 799 | ✎ 模块级 const |
+| 语句 | 531 | ✎ 模块级语句（路由注册、启动调用等） |
+| 段 | 268 | ✎ CSS 段（按注释划分） |
 | 列 | 246 | ✎ 数据库列 / CSV 列 |
 | 区块 | 234 | HTML 区块（带 id 或语义标签）；跨多行的 ✎ 有说明 |
 | head | 175 | <head> 内的元素 |
-| @规则 | 155 | CSS @规则（@media、@keyframes…） |
+| @规则 | 157 | CSS @规则（@media、@keyframes…） |
 | 赋值 | 100 | ✎ Python 模块级赋值 |
+| let | 99 | ✎ 模块级 let |
 | 结构 | 98 | html/head/body 标签行 |
-| let | 98 | ✎ 模块级 let |
 | 注释 | 60 | 独立注释块 |
 | 方法 | 59 | ✎ 类方法 |
 | 文件 | 43 | 整文件条目 |
