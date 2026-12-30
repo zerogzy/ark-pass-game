@@ -19,7 +19,7 @@ export const CHEN = {
 
   cards: [
     attack('chen_sheath', '鞘击', 1, 0, [hit(3, { times: [3, 4] })], { skill: true }),
-    skill('chen_stance', '格斗架势', 1, 0, [block([7, 9]), draw(1, { when: 'sword5' })]),
+    skill('chen_stance', '格斗架势', 1, 0, [block([8, 10]), draw(1, { when: 'sword5' })]),
     attack('chen_draw', '拔刀', 1, 0, [UNSHEATHE, hit(5, { per: per('drawn', [3, 4]) })]),
 
     attack('chen_combo', '连斩', 1, 1, [hit([3, 4], { times: 4 })]),
