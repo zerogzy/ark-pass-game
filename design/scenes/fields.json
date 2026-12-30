@@ -1,0 +1,14 @@
+{
+  "1-1": { "from": "bg_cher_1", "horizon": 0.7, "tone": "#6b2426" },
+  "1-2": { "from": "bg_ruins_2", "horizon": 0.66, "tone": "#6b2426" },
+  "2-1": { "from": "40_g2_glacier", "horizon": 0.53, "tone": "#2f6690" },
+  "2-2": { "from": "bg_snowconutry_2", "horizon": 0.5, "tone": "#2f6690" },
+  "3-1": { "from": "bg_topout", "horizon": 0.62, "tone": "#80512e" },
+  "3-2": { "from": "bg_top", "horizon": 0.55, "tone": "#80512e" },
+  "boss-skullshatterer": { "from": "bg_cher_10", "horizon": 0.7, "tone": "#a03a1c" },
+  "boss-crownslayer": { "from": "bg_cher_5", "horizon": 0.62, "tone": "#5f2b30" },
+  "boss-frostnova": { "from": "42_g12_snowfield", "horizon": 0.42, "tone": "#3a7fb8" },
+  "boss-patriot": { "from": "bg_battlefield", "horizon": 0.52, "tone": "#41597a" },
+  "boss-talulah": { "from": "bg_topburning", "horizon": 0.55, "tone": "#b8431a" },
+  "boss-blacksnake": { "from": "bg_topruins", "horizon": 0.55, "tone": "#5e2440" }
+}

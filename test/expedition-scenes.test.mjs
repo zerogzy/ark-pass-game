@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { test } from 'node:test';
 import { ENEMIES } from '../app/expedition/content/enemies.js';
 import { EVENTS } from '../app/expedition/content/events.js';
+import { fieldOf } from '../public/_v024/minigames/pass/expedition/js/field-art.js';
 import { PLACE_SCENES, ROOM_SCENES, sceneOf } from '../public/_v024/minigames/pass/expedition/js/scene-art.js';
 
 const MEDIA = new URL('../public/_v024/minigames/pass/media/expedition/', import.meta.url);
@@ -36,9 +37,17 @@ const PROPS = `chest_closed chest_open chest_burst mimic_body mimic_lid mimic_te
   file_pouch file_flap hand_rock hand_paper hand_scissors bottle_thin bottle_middle bottle_thick bottle_shards bomb_case bomb_panel
   furnace_body furnace_fire furnace_mold slug_husk book_open book_page bell_body bell_tongue sickle wheat_up wheat_down
   pot pot_sprout pot_branch claw pen envelope seal seal_broken clock_face clock_hour clock_second tuning_fork poster dagger
-  cash bill umbrella sword sheath badge lamp backpack gate_left gate_right dessert`.split(/\s+/);
+  cash bill umbrella sword sheath badge lamp backpack gate_left gate_right dessert
+  bounty_bag feed_bowl drawer_door drawer_open shadow_hat shadow_big shadow_fur`.split(/\s+/);
 
 test('房间物件一张不缺，没有多余的，每张不超过 80 KB', () => {
   assert.deepEqual([...PROPS].sort(), inside('props').sort());
   for (const name of PROPS) assert.ok(weight('props', name) <= 80, `${name} 太大`);
+});
+
+test('作战背景：每层两张轮换，每位首领一张，不超过 120 KB', () => {
+  const bosses = [...ENEMIES.values()].filter((one) => one.kind === 'boss').map((one) => fieldOf({ act: one.act, foes: ['soldier', one.id] }));
+  const plain = [1, 2, 3].flatMap((act) => [0, 1].map((floor) => fieldOf({ act, floor })));
+  assert.deepEqual([...bosses, ...plain].sort(), inside('fields').sort());
+  for (const name of inside('fields')) assert.ok(weight('fields', name) <= 120, `${name} 太大`);
 });
