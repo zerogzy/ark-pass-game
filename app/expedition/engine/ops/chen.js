@@ -44,7 +44,7 @@ export const CHEN_MECH = {
     resheathe: () => ['花掉的剑势全部返还'],
   },
   briefs: {
-    unsheathe: () => ({ id: 'sword', label: '拔刀', n: null, cost: true }),
+    unsheathe: () => ({ id: 'sword', label: '花光剑势', n: null, cost: true }),
     sword: (env, fx) => ({ id: 'sword', label: '剑势', n: val(fx.n, env.up), plus: Boolean(fx.each) }),
     resheathe: () => ({ id: 'sword', label: '返还', n: null }),
   },

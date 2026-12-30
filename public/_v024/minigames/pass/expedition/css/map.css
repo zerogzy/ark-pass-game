@@ -69,7 +69,7 @@
 [data-act="2"] > .ex-boss { background: linear-gradient(112deg, transparent 34%, rgb(255 255 255 / .2) 48%, transparent 60%), linear-gradient(200deg, #6fa5c9, #2e5f86 55%, #163248); }
 [data-act="3"] > .ex-boss { background: linear-gradient(112deg, transparent 34%, rgb(255 255 255 / .18) 48%, transparent 60%), linear-gradient(200deg, #c98a4e, #86482a 55%, #431f16); }
 .ex-boss::before { content: ""; position: absolute; inset: 0 auto 0 0; width: .5rem; background: repeating-linear-gradient(135deg, #17181b 0 .09rem, transparent .09rem .18rem); clip-path: polygon(.34rem 0, 100% 0, .16rem 100%, 0 100%); }
-.ex-boss img { position: absolute; left: 50%; width: auto; height: 104%; top: 8%; pointer-events: none; translate: -50% 0; }
+.ex-boss img { position: absolute; left: 50%; width: auto; height: 150%; top: 6%; pointer-events: none; translate: -50% 0; }
 .ex-boss::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(20 8 14 / .78)); }
 .ex-boss span { position: absolute; right: calc(var(--field-right) + .12rem); bottom: .16rem; z-index: 1; display: grid; justify-items: end; gap: .05rem; }
 .ex-boss b { padding: 0 .1rem; background: #17181b; font: 800 .18rem/1.5 var(--title); white-space: nowrap; }

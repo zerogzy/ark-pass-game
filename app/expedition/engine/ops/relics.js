@@ -11,7 +11,7 @@ import { val } from '../values.js';
 const LEFTOVER = 2;
 const FREE = -99;
 /** 牌组多小才算小。 */
-const LEAN = 14;
+const LEAN = 15;
 
 const usedTimes = (battle, id) => {
   const [turn, n] = battle.relicUsed?.[id] || [0, 0];

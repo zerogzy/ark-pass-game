@@ -56,6 +56,10 @@
 .ex-banner span { position: absolute; top: 50%; left: 8%; z-index: 1; display: grid; justify-items: start; gap: .08rem; max-width: 62%; translate: 0 -50%; }
 .ex-banner b { font: 800 .34rem/1.2 var(--title); text-shadow: 0 2px 0 #17181b; }
 .ex-banner em { font-size: .15rem; font-style: normal; }
+.ex-banner.is-boss { top: 12%; height: 2.5rem; }
+.ex-banner.is-boss b { font-size: .6rem; }
+/* 大立绘只露上半身，头伸出色带上边 */
+.ex-banner.is-boss img { top: -14%; bottom: auto; height: 210%; clip-path: inset(0 0 45.8% 0); }
 .ex-banner.is-signature { top: 14%; height: .92rem; }
 .ex-banner.is-phase b { font-size: .26rem; }
 

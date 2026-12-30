@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { BOSSES_BY_ACT } from '../app/expedition/content/enemies-strong.js';
 import { CHEST_ROW, createMap, nextNodes, ROWS } from '../app/expedition/engine/map.js';
+import { fitsSquad, rollRelics } from '../app/expedition/engine/loot.js';
 import { perform, step } from '../app/expedition/engine/run.js';
 import { publicRun } from '../app/expedition/engine/view.js';
 import { card, fight, newRun } from './expedition-kit.mjs';
@@ -127,4 +128,15 @@ test('战斗奖励：强敌给收藏品，速写本多一张可选，路线图�
   perform(boss, { type: 'skip_card' });
   assert.deepEqual([boss.act, boss.screen, boss.map.at], [2, 'map', null]);
   assert.ok(boss.hp > 25);
+});
+
+test('收藏品偏向本队：三选一至少一件和本队有关，其余仍会给别的流派', () => {
+  let fit = 0;
+  for (let seed = 1; seed <= 200; seed += 1) {
+    const run = newRun({ seed, squad: ['chen'] });
+    const related = rollRelics(run, 3).filter((id) => fitsSquad(id, run.squad)).length;
+    assert.ok(related >= 1);
+    fit += related;
+  }
+  assert.ok(fit > 300 && fit < 500, `600 件里有 ${fit} 件有关`);
 });

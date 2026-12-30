@@ -9,12 +9,19 @@ export const STEPS = [3, 7, 12, 18, 25];
 /** 每张牌最多靠收割回这么多。 */
 const REAP_MAX = 3;
 const REAPING = 1.5;
+/** 汲取一次最多回这么多。不封顶的话，回血快过所有敌人的伤害。 */
+const DRINK_MAX = 4;
+/** 每回合最多靠收割回这么多，以血为墨那次除外；快意、余温都按它算，不会越滚越大。 */
+const REAPED_MAX = 4;
 
 const marksOf = (run) => run.ops?.crow?.marks || 0;
 export const flowLevel = (run) => STEPS.filter((need) => marksOf(run) >= need).length;
 const stateOf = (battle) => battle.ops.crow;
 
 const isLow = (battle, foe) => foe.hp * 2 < foe.maxHp || (has(battle, 'inked') && stacks(foe, 'venom') > 0);
+
+/** 只打一名敌人的攻击牌。 */
+const isSingle = (def) => def.kind === 'attack' && def.fx.some((fx) => fx.op === 'hit' && (fx.to || 'foe') === 'foe');
 
 function addMark(ctx) {
   const { run } = ctx;
@@ -26,7 +33,8 @@ function addMark(ctx) {
 function reap(ctx) {
   const { battle, target } = ctx;
   const state = stateOf(battle);
-  if (state.hit.includes(target.uid) || (state.hit.length >= REAP_MAX && !state.gorge)) return;
+  if (state.hit.includes(target.uid)) return;
+  if (!state.gorge && (state.hit.length >= REAP_MAX || state.healed >= REAPED_MAX)) return;
   state.hit = [...state.hit, target.uid];
   state.healed += 1;
   healUnit(ctx, battle.me, 1);
@@ -100,7 +108,8 @@ export const CROW_MECH = {
     },
     /** 收割的第二下：对残血翻倍。 */
     mow(ctx, fx) {
-      for (const foe of alive(ctx.battle)) strike(ctx, foe, { op: 'hit', n: fx.n * (isLow(ctx.battle, foe) ? 2 : 1) }, 1, 1);
+      const n = val(fx.n, ctx.up);
+      for (const foe of alive(ctx.battle)) strike(ctx, foe, { op: 'hit', n: n * (isLow(ctx.battle, foe) ? 2 : 1) }, 1, 1);
     },
     /** 以血为墨：这张牌的收割没有上限。 */
     gorge: ({ battle }) => { stateOf(battle).gorge = true; },
@@ -111,14 +120,17 @@ export const CROW_MECH = {
       run.deck = run.deck.map((item) => (item.uid === card.uid ? { ...item, inked: (item.inked || 0) + n } : item));
       emit(ctx, { type: 'engrave', uid: card.uid, n });
     },
-    /** 汲取：按这张牌打掉的生命回复。 */
-    drink: (ctx, fx) => healUnit(ctx, ctx.battle.me, Math.floor(((ctx.battle.ops.crow.lost || 0) * val(fx.n, ctx.up)) / 100)),
+    /** 汲取：按这张牌打掉的生命回复，有上限。 */
+    drink(ctx, fx) {
+      const share = Math.floor(((stateOf(ctx.battle).lost || 0) * val(fx.n, ctx.up)) / 100);
+      healUnit(ctx, ctx.battle.me, Math.min(DRINK_MAX, share));
+    },
   },
 
   says: {
     reach: () => ['本回合下一张单体攻击牌打向所有敌人'],
     circle: () => ['圈住目标：它倒下时抽 2 张牌，得 1 点费用'],
-    ink: () => ['下一张攻击牌多打一遍'],
+    ink: () => ['下一张单体攻击牌多打一遍'],
     comeBack: (env, fx) => [
       '这张牌回到手里', ...(val(fx.cut, env.up) ? ['，每回合第一次费用 −', env.number(val(fx.cut, env.up))] : []), ...(fx.once ? ['（每回合一次）'] : []),
     ],
@@ -129,19 +141,19 @@ export const CROW_MECH = {
     mow: (env, fx) => ['再对所有敌人造成 ', env.number(env.damage(fx.n)), ' 点伤害，生命不足一半的翻倍'],
     gorge: () => ['这次收割没有上限'],
     engrave: (env, fx) => ['这张牌整局伤害 +', env.number(val(fx.n, env.up))],
-    drink: (env, fx) => ['回复打掉生命的 ', env.number(val(fx.n, env.up)), '%'],
+    drink: (env, fx) => ['回复打掉生命的 ', env.number(val(fx.n, env.up)), `%，最多 ${DRINK_MAX} 点`],
   },
   briefs: {
-    reach: () => ({ id: 'hit', label: '下张全体', n: null }),
-    circle: () => ({ id: 'mark', label: '圈住', n: null }),
-    ink: () => ({ id: 'hit', label: '下张再打', n: null }),
+    reach: () => ({ id: 'hit', label: '下张单体打全体', n: null }),
+    circle: () => ({ id: 'mark', label: '倒下抽2得1费', n: null }),
+    ink: () => ({ id: 'hit', label: '下张单体打两遍', n: null }),
     comeBack: () => ({ id: 'recover', label: '回手', n: null }),
     pass: (env, fx) => ({ id: 'hit', label: '最弱', n: env.damage(fx.n), plus: true }),
     cull: (env, fx) => ({ id: 'hit', label: '', scope: '全体', n: env.damage(fx.n), plus: true }),
     mow: (env, fx) => ({ id: 'hit', label: '', scope: '全体', n: env.damage(fx.n), plus: true }),
     gorge: () => ({ id: 'heal', label: '收割不限', n: null }),
     engrave: (env, fx) => ({ id: 'flow', label: '永久', n: val(fx.n, env.up), plus: true }),
-    drink: () => ({ id: 'heal', label: '回复', n: null, plus: true }),
+    drink: () => ({ id: 'heal', label: '打多少回一半', n: null, plus: true }),
   },
 
   counts: {
@@ -170,7 +182,7 @@ export const CROW_MECH = {
       const state = stateOf(battle);
       Object.assign(state, { hit: [], lost: 0, gorge: false });
       if (def.kind !== 'attack') return null;
-      const single = def.fx.some((fx) => fx.op === 'hit' && (fx.to || 'foe') === 'foe');
+      const single = isSingle(def);
       const patch = {};
       if (state.reach && single) {
         patch.sweep = true;
@@ -182,10 +194,10 @@ export const CROW_MECH = {
     },
     repeat(ctx, def) {
       const state = stateOf(ctx.battle);
-      if (def.kind !== 'attack' || !state.ink) return null;
-      const n = state.ink;
-      state.ink = 0;
-      return n;
+      if (!isSingle(def) || !state.ink) return null;
+      // 只认单体攻击：收割这样的全体牌打两遍，一回合就能清场。几张蘸血也不叠在同一张牌上。
+      state.ink -= 1;
+      return 1;
     },
     plus: (ctx) => (ctx.actor === ctx.key && isOurs(ctx.battle, ctx.src) && !ctx.src.ally ? flowLevel(ctx.run) + (ctx.card?.inked || 0) : null),
     damage: (ctx, src, target) => (

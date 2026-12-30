@@ -11,7 +11,7 @@ const snow = (n) => ({ op: 'snow', n });
 const own = (needs, tag, list) => list.map((relic) => ({ needs, tag, ...relic }));
 
 export const MIDDLE_RELICS = [
-  { id: 'doorbell', name: '没人应的门铃', needs: ['mlyss', 'necras'], tag: 'summon', triggers: [{ on: 'summon', limit: 1, fx: [draw(1)] }] },
+  { id: 'doorbell', name: '没人应的门铃', needs: ['mlyss', 'necras'], tag: 'summon', triggers: [{ on: 'summon', limit: 2, fx: [draw(1), block(4)] }] },
   ...own('mlyss', 'summon', [
     { id: 'vial', name: '备用水样', triggers: [{ on: 'summon', fx: [block(6)] }] },
     { id: 'terrarium', name: '生态瓶', triggers: [{ on: 'allyDown', fx: [lose(7), later(draw(1))] }] },
@@ -22,16 +22,16 @@ export const MIDDLE_RELICS = [
     { id: 'bookmark', name: '羽毛书签', triggers: [{ on: 'turnStart', fx: [plume(1)] }] },
     { id: 'marginalia', name: '密密麻麻的脚注', tag: 'discard', triggers: [{ on: 'discard', every: 4, limit: 1, fx: [plume(1), draw(1)] }] },
     { id: 'vane', name: '风向标', triggers: [{ on: 'playAttack', when: 'foeAfloat', limit: 1, fx: [energy(1)] }] },
-    { id: 'monocle', name: '单片镜', tag: 'discard', triggers: [{ on: 'shuffle', fx: [plume(2), lose(4)] }] },
+    { id: 'monocle', name: '单片镜', tag: 'discard', triggers: [{ on: 'shuffle', fx: [plume(3), lose(6)] }] },
   ]),
   ...own('sbell', 'control', [
-    { id: 'snow_globe', name: '雪景球', triggers: [{ on: 'turnStart', every: 2, fx: [snow(1)] }] },
+    { id: 'snow_globe', name: '雪景球', triggers: [{ on: 'turnStart', fx: [snow(1)] }] },
     { id: 'wool', name: '羊毛毯', triggers: [{ on: 'turnEnd', when: 'quiet', fx: [block(4)] }] },
-    { id: 'clapper', name: '冻住的铃舌', triggers: [{ on: 'struck', when: 'foeFrozen', limit: 3, fx: [lose(4)] }] },
+    { id: 'clapper', name: '冻住的铃舌', triggers: [{ on: 'struck', when: 'foeFrozen', limit: 1, fx: [energy(1), lose(6)] }] },
     { id: 'sled', name: '旧雪橇', triggers: [{ on: 'playSkill', every: 4, fx: [snow(1), draw(1)] }] },
   ]),
   ...own('crow', 'heal', [
-    { id: 'inkwell', name: '见底的墨水瓶', triggers: [{ on: 'kill', limit: 1, fx: [{ op: 'ink' }] }] },
+    { id: 'inkwell', name: '见底的墨水瓶', triggers: [{ on: 'kill', limit: 2, fx: [{ op: 'ink' }, draw(1)] }] },
     { id: 'quill', name: '写秃的笔', triggers: [{ on: 'heal', limit: 2, fx: [block(2)] }] },
     { id: 'receipt', name: '签过字的收条', triggers: [{ on: 'playAttack', when: 'anyLow', limit: 1, fx: [energy(1)] }] },
     { id: 'whetsteel', name: '镰刀磨石', triggers: [{ on: 'struck', every: 6, fx: [heal(2)] }] },

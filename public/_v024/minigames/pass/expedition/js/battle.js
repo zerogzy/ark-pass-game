@@ -12,6 +12,7 @@ import { fly, forgetSpots, spotOf, useLayer } from './fx.js?v=20261230-87';
 import { createGauges } from './gauges.js?v=20261230-87';
 import { createHand } from './hand.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
+import { idOf } from './ops.js?v=20261230-87';
 import { createPicker } from './pick.js?v=20261230-87';
 import { createPlayer } from './player.js?v=20261230-87';
 import { act, game, isStale, report } from './store.js?v=20261230-87';
@@ -111,6 +112,7 @@ function createScene({ onDone, onLost }) {
   const player = createPlayer(board);
   const picker = createPicker({
     box: $('.ex-ask'), hand, send: (action) => send(action),
+    where: (id) => [id, idOf(id)].filter((one) => cast.has(one)).map((one) => cast.chest(one))[0] || null,
     label(next) {
       me.asking = next;
       paintEnd();

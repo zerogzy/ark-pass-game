@@ -2,6 +2,7 @@
 import { esc } from '../../play/shell.js?v=20261230-87';
 import { TALES } from './boards-tale.js?v=20261230-87';
 import { cardHtml } from './card.js?v=20261230-87';
+import { chest } from './chest.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { backTile, faceArt, faceTile, head, offerRow, pips, slotOf, small } from './tiles.js?v=20261230-87';
 
@@ -113,7 +114,5 @@ function barter({ traders }, options) {
 }
 
 const offers = ({ offers: list }, options) => (list?.length ? offerRow(list, options) : '');
-const chest = (board, options) => (board.offers ? offers(board, options)
-  : '<div class="ex-chest"><button type="button" data-choose="open" data-claims="open" aria-label="打开"></button></div>');
 
 export const BOARDS = { pairs, crates, wheel, auction, fight, path, cups, rps, seven, vault, barter, chest, cards: offers, choice: offers, ...TALES };

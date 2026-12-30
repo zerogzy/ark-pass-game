@@ -88,11 +88,11 @@ test('能天使：手牌满了不再加子弹；X 费按花掉的费用给', () 
 
 test('W：炸弹倒数到 0 才炸，挂上束缚；提前引爆、延后、转手', () => {
   const scene = cast('w_jack');
-  assert.deepEqual(publicRun(scene.run).battle.enemies[0].bombs.map(({ n, left }) => [n, left]), [[14, 2]]);
+  assert.deepEqual(publicRun(scene.run).battle.enemies[0].bombs.map(({ n, left }) => [n, left]), [[17, 2]]);
   assert.ok(!finish(scene).some((event) => event.type === 'boom'));
   const events = finish(scene);
   assert.equal(events.filter((event) => event.type === 'boom').length, 1);
-  assert.equal(scene.foe.hp, 486);
+  assert.equal(scene.foe.hp, 483);
   assert.equal(scene.foe.status.bind, 1);
 
   const now = cast('w_now', { prepare: ({ foe }) => { foe.bombs = [{ n: 10, left: 3 }]; } });
@@ -179,7 +179,7 @@ test('史尔特尔：黄昏里攻击多一半，每回合失血 2、4、6，不�
   const squad = ['surtr'];
   const scene = fight({ squad, enemies: ['soldier'], hand: [card('surtr_ember'), card('surtr_slash')] });
   use(scene, scene.battle.hand[0]);
-  assert.deepEqual(numbers(use(scene, scene.battle.hand.find((item) => item.id === 'surtr_slash'))), [10]);
+  assert.deepEqual(numbers(use(scene, scene.battle.hand.find((item) => item.id === 'surtr_slash'))), [12]);
   const bleed = () => {
     scene.me.hp = 100;
     return finish(scene).filter((event) => event.type === 'lose' && event.who === 'me').map((event) => event.n);
@@ -203,7 +203,7 @@ test('史尔特尔：焚尽拿一半生命换全体伤害，莱万汀溅射一�
   const splash = fight({ squad, hand: [card('surtr_laevatain'), card('surtr_slash')] });
   use(splash, splash.battle.hand[0]);
   use(splash, splash.battle.hand[0]);
-  assert.deepEqual([splash.foe.hp, splash.battle.enemies[1].hp], [493, 497]);
+  assert.deepEqual([splash.foe.hp, splash.battle.enemies[1].hp], [492, 496]);
 });
 
 test('保留的牌过回合还在手里，守夜越留越厚，打出后从头算', () => {

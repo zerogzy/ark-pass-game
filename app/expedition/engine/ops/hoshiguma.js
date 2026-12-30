@@ -61,7 +61,7 @@ export const HOSHIGUMA_MECH = {
     taunt: (env, fx) => ({ id: 'taunt', label: '嘲讽', n: null, scope: fx.to === 'foes' ? '全体' : '' }),
     spendBlock: (env, fx) => ({ id: 'block', label: '花护盾', n: fx.n ? val(fx.n, env.up) : null, cost: true }),
     swell: (env, fx) => ({ id: 'block', label: '翻倍', n: val(fx.n, env.up) }),
-    steal: () => ({ id: 'block', label: '夺盾', n: null }),
+    steal: () => ({ id: 'block', label: '抢光护盾', n: null }),
     harden: () => ({ id: 'thorns', label: '反击', n: null, plus: true }),
   },
 

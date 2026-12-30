@@ -22,6 +22,9 @@ export const modelOf = ({ model }) => (/^\d/.test(model) ? `enemy_${model}` : mo
 /** 敌人、首领、召唤物的半身图，384×384 透明底，敌人朝左。 */
 export const faceOf = (data) => `${MEDIA}/units/face/${modelOf(data)}.webp${STAMP}`;
 
+/** 首领的大立绘，高 1400，海报和登场用。 */
+export const bossArt = ({ id }) => `${MEDIA}/expedition/bosses/${id}.webp${STAMP}`;
+
 export const bossOf = (run) => run.map.boss;
 
 /** 牌面、收藏品、分队、芯片的图：没有这张图时把自己拿掉，给外面加上 is-bare，露出后备的线条图标。 */

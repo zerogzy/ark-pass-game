@@ -1,6 +1,6 @@
 // 按先后播放服务器给的事件。数值以事件里写的为准，播完由 battle.js 用最新局面校准。
 import { sound, toast } from '../../play/shell.js?v=20261230-87';
-import { artImage, bust, cardArt, faceOf, figure } from './art.js?v=20261230-87';
+import { artImage, bossArt, bust, cardArt, faceOf, figure } from './art.js?v=20261230-87';
 import { bandReward, bandStep } from './band.js?v=20261230-87';
 import { banner, move, pop, powerBeat, span, spotOf } from './fx.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
@@ -77,8 +77,8 @@ export function createPlayer(board) {
       const line = [...foes.values()];
       const { data } = line.find((foe) => foe.data.kind === kind) || line[0];
       return banner({
-        stamp: kind === 'boss' ? '首领' : '强敌', title: data.name, art: faceOf(data), cls: `is-${kind}`,
-      }, kind === 'boss' ? 1500 : 1000) * 0.8;
+        stamp: kind === 'boss' ? '首领' : '强敌', title: data.name, art: kind === 'boss' ? bossArt(data) : faceOf(data), cls: `is-${kind}`,
+      }, kind === 'boss' ? 1900 : 1000) * 0.8;
     },
     turn({ n }) {
       board.turn(n);

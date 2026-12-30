@@ -5,19 +5,22 @@ import { faceOf } from './art.js?v=20261230-87';
 import { cardHtml } from './card.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { getRoster } from './roster.js?v=20261230-87';
+import { getGuide } from './store.js?v=20261230-87';
 import { relicMark, zoomCard } from './views.js?v=20261230-87';
 
 const stage = document.querySelector('#stage');
 const FOE_KIND = { normal: '残响', elite: '强敌', boss: '首领' };
 const TABS = [['cards', '牌'], ['relics', '收藏品'], ['enemies', '敌人']];
-/** 每一类再分几段：牌看是谁的，收藏品看是不是首领给的，敌人看强弱。 */
+/** 每一类再分几段：牌看是谁的，收藏品看是哪个流派、是不是首领给的，敌人看强弱。 */
 const GROUP = {
   cards: ({ op, link }) => names.get(op) || (op || link ? '联动' : '通用'),
-  relics: ({ boss }) => (boss ? '首领级' : '普通'),
+  relics: ({ boss }, index) => (boss ? '首领级' : schools[index] || '其他'),
   enemies: ({ kind }) => FOE_KIND[kind],
 };
 /** 干员代号对应的名字，画牌的时候要用。 */
 const names = new Map();
+/** 每件收藏品是哪个流派，和图录同一个顺序；没见过的也能归到段里。 */
+let schools = [];
 let book = null;
 let tab = 'cards';
 
@@ -49,7 +52,7 @@ function paintBook() {
     `<button class="${id === tab ? 'is-on' : ''}" type="button" data-book="${id}">${name}</button>`)).join('') + `<b>${seen} / ${list.length}</b>`;
   const shelf = stage.querySelector('.ex-shelf');
   shelf.className = `ex-shelf is-${tab}`;
-  const groups = Map.groupBy(list.map((item, index) => ({ item, index })), ({ item }) => GROUP[tab](item));
+  const groups = Map.groupBy(list.map((item, index) => ({ item, index })), ({ item, index }) => GROUP[tab](item, index));
   shelf.innerHTML = [...groups].map(([name, items]) => {
     const got = items.filter(({ item }) => item.seen).length;
     items.sort((a, b) => b.item.seen - a.item.seen);
@@ -78,7 +81,9 @@ export async function showCodex() {
   stage.scrollTop = 0;
   stage.innerHTML = '<div class="ex-seg"></div><div class="ex-shelf"></div>';
   if (book) paintBook();
-  const [next, roster] = await Promise.all([guard(null, () => api('expedition/codex')), getRoster()]);
+  const [next, roster, guide] = await Promise.all([guard(null, () => api('expedition/codex')), getRoster(), getGuide()]);
+  const tags = new Map(guide.relic_tags.map(({ id, name }) => [id, name]));
+  schools = guide.relics.map(({ tag }) => tags.get(tag));
   for (const { code, name } of roster) names.set(code, name);
   if (!stage.classList.contains('ex-codex')) return;
   if (next) {

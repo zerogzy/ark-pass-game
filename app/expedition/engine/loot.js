@@ -1,7 +1,7 @@
 /** 途中的收获：拿牌的三选一和收藏品。 */
-import { LOOT } from '../content/balance.js';
+import { LOOT, RELIC_FIT } from '../content/balance.js';
 import { ACE, CARDS, cardsOf, linksOf, neutralsOf } from '../content/cards.js';
-import { BOSS_RELICS, NORMAL_RELICS, RELICS, suitsSquad } from '../content/relics.js';
+import { BOSS_RELICS, NORMAL_RELICS, OP_TAGS, RELICS, suitsSquad } from '../content/relics.js';
 import { runOp } from './run-effects.js';
 import { pickOne, pickWeighted, random } from './rng.js';
 
@@ -62,12 +62,23 @@ function relicWeight(run, id) {
   return (needs ? 20 : 10) + 5 * Math.min(2, mates);
 }
 
+/** 这件是队里某位专属的，或者和队里某位的流派对得上。 */
+export function fitsSquad(id, squad) {
+  const { needs = [], tag } = RELICS.get(id);
+  const owners = [needs].flat();
+  return squad.some(({ code }) => owners.includes(code) || OP_TAGS[code].includes(tag));
+}
+
+/** 三件里挑的时候，至少一件和本队有关；其余每件一半的机会从有关的里挑。 */
 export function rollRelics(run, count, boss = false) {
   const owned = new Set([...run.relics.map((relic) => relic.id), ...(run.shop?.relics || []).map((item) => item.id)]);
   let left = (boss ? BOSS_RELICS : NORMAL_RELICS).filter((id) => !owned.has(id) && usable(run, id));
   const picked = [];
   while (left.length && picked.length < count) {
-    const id = boss ? pickOne(run, left) : pickWeighted(run, left.map((item) => [item, relicWeight(run, item)]));
+    const fitting = left.filter((id) => fitsSquad(id, run.squad));
+    const must = picked.length === 2 && !picked.some((id) => fitsSquad(id, run.squad));
+    const from = fitting.length && (must || random(run) < RELIC_FIT) ? fitting : left;
+    const id = boss ? pickOne(run, from) : pickWeighted(run, from.map((item) => [item, relicWeight(run, item)]));
     picked.push(id);
     left = left.filter((item) => item !== id);
   }
