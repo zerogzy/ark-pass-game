@@ -6,7 +6,7 @@ export function scoreOf(run, outcome) {
   const { stats } = run;
   const won = outcome === 'win';
   const lines = [
-    { id: 'nodes', name: '走过的节点', count: stats.nodes, score: stats.depthNodes * SCORE.node },
+    { id: 'nodes', name: '走过的节点', count: stats.nodes, score: Math.round(stats.depthNodes * SCORE.node) },
     { id: 'battles', name: '击退残响', count: stats.battles, score: stats.battles * SCORE.battle },
     { id: 'elites', name: '击败强敌', count: stats.elites, score: stats.elites * SCORE.elite },
     { id: 'bosses', name: '击败首领', count: stats.bosses, score: stats.bosses * SCORE.boss },

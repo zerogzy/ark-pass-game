@@ -33,10 +33,10 @@ export const W = {
 
     skill('w_minid12', '人人有份', 2, 2, [plant([12, 15], 2, { to: 'foes' })]),
     attack('w_sweep', '大扫除', 1, 2, [all([5, 7], { per: per('bombs', [3, 4]) })]),
-    power('w_splash', '塑性炸药', 1, 2, [rule('splash', '炸弹会波及其他敌人，造成一半伤害')], { up: { cost: 0 } }),
-    power('w_prank', '恶作剧', 1, 2, [rule('prank', '炸弹爆炸后，原地再留一颗一半伤害的')], { up: { cost: 0 } }),
+    power('w_splash', '塑性炸药', 1, 2, [rule('splash', '炸弹会波及其他敌人，造成一半伤害', { short: '爆炸波及一半' })], { up: { cost: 0 } }),
+    power('w_prank', '恶作剧', 1, 2, [rule('prank', '炸弹爆炸后，原地再留一颗一半伤害的', { short: '炸完再留一颗' })], { up: { cost: 0 } }),
     power('w_timer', '倒计时爱好者', 1, 2, [aura('boom', [draw(1)], { limit: 3 })], { up: { cost: 0 } }),
-    power('w_remote', '遥控器', 1, 2, [rule('remote', '每回合第一次打中有炸弹的敌人时，引爆最快要爆的那颗')], { up: { cost: 0 } }),
+    power('w_remote', '遥控器', 1, 2, [rule('remote', '每回合第一次打中有炸弹的敌人时，引爆最快要爆的那颗', { short: '首次命中引爆' })], { up: { cost: 0 } }),
 
     skill('w_d12', 'D12', 3, 3, [plant(8, 2, { to: 'random', times: [6, 8] })], { skill: true }),
     skill('w_dawn', '爆裂黎明', 2, 3, [{ op: 'detonate', to: 'foes', rate: 2 }], { skill: true, exhaust: true, up: { exhaust: false } }),

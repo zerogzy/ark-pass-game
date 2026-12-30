@@ -40,7 +40,7 @@ const ownedPower = (run, id) => CARDS.get(id).kind === 'power' && run.deck.some(
 export function rollCards(run, kind, count) {
   const used = new Set();
   const cards = [];
-  for (let tries = 0; cards.length < count && tries < 200; tries += 1) {
+  for (let tries = 0; cards.length < count && tries < 50; tries += 1) {
     const id = rollId(run, kind);
     if (!id || used.has(id) || ownedPower(run, id)) continue;
     used.add(id);
