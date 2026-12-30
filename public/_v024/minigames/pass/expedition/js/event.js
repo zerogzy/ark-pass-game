@@ -1,10 +1,11 @@
-// 问号房间：左边是在场的人，右边是话、棋盘和选项。棋盘怎么画在 boards.js，刚才那一步的动静在 event-fx.js。
+// 问号房间：铺满的场景里站着在场的人，中间是棋盘，旁边是话和选项。棋盘怎么画在 boards.js，刚才那一步的动静在 event-fx.js。
 import { esc, sound } from '../../play/shell.js?v=20261230-87';
-import { figure } from './art.js?v=20261230-87';
 import { BOARDS } from './boards.js?v=20261230-87';
 import { playRoom, haulOf } from './event-fx.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
+import { clearMinis, showMinis } from './minis.js?v=20261230-87';
+import { playMoment } from './moments.js?v=20261230-87';
 import { idTone } from './ops.js?v=20261230-87';
+import { setHtml } from './scenes.js?v=20261230-87';
 import { game } from './store.js?v=20261230-87';
 import { faceTile } from './tiles.js?v=20261230-87';
 import { pickCards, pickThing } from './views.js?v=20261230-87';
@@ -21,15 +22,10 @@ const optionOf = (id) => room().options.find((option) => option.id === id);
 
 /* ---------- 画面 ---------- */
 
-/** 没有人在场的房间，用一个大图标撑住画面。 */
-const MARKS = { fight: 'elite', chest: 'chest', auction: 'supply', barter: 'shop', mimic: 'chest', path: 'route' };
+/** 主体摆中间、话和选项靠右的几种；其余的棋盘宽，话在上、选项在下。 */
+const SIDE = ['crates', 'pairs', 'wheel', 'seek', 'field', 'rps', 'vault', 'cups', 'wires'];
 
-function sceneHtml({ who, name, kind }) {
-  const cast = who
-    ? `<img src="${figure(`${who}:1`)}" alt="" draggable="false">`
-    : `<span class="ex-scene-mark">${icon(MARKS[kind] || 'event')}</span>`;
-  return `<div class="ex-scene is-half" style="--tone:${idTone(who || name)}"><div class="ex-scene-cast">${cast}</div><h1>${esc(name)}</h1></div>`;
-}
+const sceneHtml = ({ id, who, name, kind }) => setHtml({ id: kind === 'chest' ? 'chest' : id, who, tone: idTone(who || name), title: name });
 
 /** 得失的颜色：带减号、失去、杂音算失，其余算得。 */
 const effect = (text) => (
@@ -107,6 +103,14 @@ stage.addEventListener('click', (event) => {
   else choose(node.dataset.choose);
 });
 
+/** 没有人在场的房间，自己的队伍站过来。 */
+function showCrowd() {
+  const crowd = document.createElement('div');
+  crowd.className = 'ex-crowd';
+  stage.querySelector('.ex-set').append(crowd);
+  showMinis(crowd, game.run.squad);
+}
+
 /** 画房间。events 是刚才那一步发生的事，画完以后在棋盘上放一遍。 */
 export function showEvent(act, { fresh, events }) {
   send = act;
@@ -116,8 +120,14 @@ export function showEvent(act, { fresh, events }) {
   }
   const { scrollTop } = stage;
   stage.className = `pl-stage ex-room ex-event${fresh ? ' is-fresh' : ''}`;
-  stage.innerHTML = pageHtml(room(), haulOf(events, game.run));
-  stage.classList.toggle('is-plain', !stage.querySelector('.ex-board').childElementCount);
+  const haul = haulOf(events, game.run);
+  clearMinis();
+  stage.innerHTML = pageHtml(room(), haul);
+  const { kind } = room();
+  const bare = !stage.querySelector('.ex-board').childElementCount;
+  stage.classList.add(bare ? 'is-plain' : `is-${SIDE.includes(kind) ? 'side' : 'wide'}`, `at-${kind}`);
+  if (!room().who) showCrowd();
   stage.scrollTop = fresh ? 0 : scrollTop;
-  playRoom(stage.querySelector('.ex-board'), events, before);
+  playRoom(stage.querySelector('.ex-board'), events, before, room());
+  playMoment(stage, events, haul, room().board);
 }
