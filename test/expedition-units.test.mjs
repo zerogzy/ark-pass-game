@@ -45,6 +45,13 @@ test('对照表和素材一一对应，没有多余的文件', () => {
   assert.deepEqual(Object.keys(index).sort(), roster().map(({ id }) => id).sort());
 });
 
+test('敌人和召唤物都有静态半身图', () => {
+  const faces = new Set(fs.readdirSync(new URL('face/', MEDIA)));
+  for (const { id, kind } of roster()) {
+    if (kind !== 'op') assert.ok(faces.has(`${id}.webp`), `${id} 没有半身图`);
+  }
+});
+
 test('自带的解压和系统的结果一样', () => {
   const { packed } = open('char_010_chen');
   assert.ok(Buffer.from(inflateHere(new Uint8Array(packed))).equals(zlib.inflateRawSync(packed)));
