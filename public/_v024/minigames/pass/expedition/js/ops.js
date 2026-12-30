@@ -16,6 +16,8 @@ const OPS = {
 
 export const opOf = (code) => OPS[code] || null;
 export const toneOf = (code) => OPS[code]?.tone || '#6b7078';
+/** 头像底下写不下全名的，写平时叫的那个。 */
+export const shortOf = ({ id, name }) => (id === 'char_1028_texas2' ? '德克萨斯' : name);
 export const easeOf = (code) => OPS[code]?.ease || 1;
 /** 局面里认人用的 key 带阶段，小人和立绘只认编号。 */
 export const idOf = (key) => (key ? key.split(':')[0] : '');

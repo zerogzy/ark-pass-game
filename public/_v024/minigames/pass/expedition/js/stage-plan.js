@@ -16,19 +16,22 @@ export const UNIT = 170;
 const FRONT = ['tank', 'warrior', 'pioneer', 'special', 'support', 'medic', 'caster', 'sniper'];
 export const byFront = (squad) => [...squad].sort((a, b) => FRONT.indexOf(a.profession) - FRONT.indexOf(b.profession));
 
-const line = (count, middle, gap) => Array.from({ length: count }, (_, index) => middle + (index - (count - 1) / 2) * gap);
+/** 一到五名敌人各缩到多大。 */
+const CROWD = [1, 1, 0.92, 0.82, 0.7];
 
 /**
- * 返回 { floor 脚底的高度, hand 手牌露出多高, roomy 够不够地方写名字, scale 普通小人的缩放, tall 一个小人最高能画多高, ops, summons, foes, tag 敌人血条的宽度, mine 我方血条的位置 }。
- * summons 传每个召唤物是不是小跟班；ops 从最前面那位排起，每个位置是 { x, y }，召唤物多一个 size。
+ * 返回 { floor 脚底的高度, hand 手牌露出多高, roomy 够不够地方写名字, scale 普通小人的缩放, tall 一个小人最高能画多高, ops, summons, foes, middle 两边的分界, grand 首领最高能画多高, mine 我方血条的位置 }。
+ * summons 传每个召唤物是不是小跟班；ops 从最前面那位排起，每个位置是 { x, y }，召唤物多一个 size，敌人还有占多宽 wide、血条多宽 tag。
+ * boss 是首领在 foes 里排第几，没有就是 -1。
  */
-export function planStage({ width, height, rem, ops = 3, summons = [], foes = 1 }) {
+export function planStage({ width, height, rem, ops = 3, summons = [], foes = 1, boss = -1 }) {
   const spare = Math.max(0, height / rem - 3.9);
   const roomy = spare > 0.8;
   const floor = Math.round(height - (DESK + spare * 0.3 + (roomy ? NAME : 0)) * rem);
   // 手机上能多高就多高；大屏要给左右留位置，不跟着场地一直长。
   const tall = Math.min(floor - (HUD + INTENT) * rem, (1.66 + spare * 0.22) * rem);
-  const scale = (tall * 0.94) / UNIT;
+  // 首领要比干员高出三成，头上没地方了，就让干员让一点。
+  const scale = (tall * (boss < 0 ? 0.94 : 0.86)) / UNIT;
 
   const crowded = summons.some((small) => !small);
   const front = width * (ops > 1 ? 0.43 : 0.34) - (crowded ? 0.42 * rem : 0);
@@ -48,17 +51,31 @@ export function planStage({ width, height, rem, ops = 3, summons = [], foes = 1 
     return { x: Math.round(front + (0.2 + before * 0.5) * rem), y: Math.round(floor + (before % 2 ? -stagger : stagger)), size: 0.76 };
   });
 
-  const right = width - 0.9 * rem;
-  const left = width * 0.55;
-  const step = foes > 1 ? Math.min((right - left) / (foes - 1), 1.9 * rem) : 0;
-  const middle = Math.min(width * 0.755, right - (step * (foes - 1)) / 2);
-  const foeSpots = line(foes, middle, step).map((x, index) => ({ x: Math.round(x), y: floor + (foes > 2 && index % 2 ? -stagger : stagger) }));
+  // 敌人从中线右边排到屏幕边，人一多就一起缩小；首领占的地方大，站在最里面。
+  const middle = width * 0.5;
+  const size = CROWD[Math.min(foes, CROWD.length) - 1];
+  const from = middle + 0.12 * rem;
+  const room = width - 0.12 * rem - from;
+  const shares = Array.from({ length: foes }, (_, index) => (index === boss ? 1.9 : 1));
+  const total = shares.reduce((sum, share) => sum + share, 0);
+  const slot = Math.min(room / total, 1.95 * rem);
+  const order = shares.map((_, index) => index).sort((a, b) => (a === boss) - (b === boss) || a - b);
+  const foeSpots = [];
+  let edge = from + (room - slot * total) * 0.55;
+  order.forEach((index, seat) => {
+    const wide = slot * shares[index];
+    foeSpots[index] = {
+      x: Math.round(edge + wide / 2), y: Math.round(floor + (foes > 2 && seat % 2 ? -stagger : stagger)),
+      size, wide: Math.round(wide), tag: Math.round(Math.min(wide - 0.12 * rem, (index === boss ? 2.2 : 1.6) * rem)), boss: index === boss,
+    };
+    edge += wide;
+  });
 
   const span = opSpots[0].x - opSpots.at(-1).x;
   const mineWidth = Math.min(Math.max(span + 0.5 * rem, 1.9 * rem), 2.9 * rem);
   return {
     floor, scale, tall, hand: Math.round((HAND + spare * 0.2) * rem), roomy, ops: opSpots, summons: summonSpots, foes: foeSpots,
-    tag: Math.round(foes > 1 ? Math.min(step - 0.1 * rem, 1.5 * rem) : 1.9 * rem),
+    middle, grand: Math.round(Math.min(floor - (HUD + 0.08) * rem, scale * UNIT * 1.42)),
     mine: { x: Math.round((opSpots[0].x + opSpots.at(-1).x) / 2), y: floor + 0.14 * rem, width: Math.round(mineWidth) },
   };
 }

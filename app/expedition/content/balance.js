@@ -18,11 +18,11 @@ export const TEAM_HP = 72;
 export const hpOf = ({ owned, stage }) => (owned ? 3 : 0) + (owned && stage >= 2 ? 3 : 0);
 
 /** 三层敌人的生命和攻击倍率。 */
-export const ACT_HP = [1, 1, 1];
-export const ACT_ATTACK = [1, 1, 1];
+export const ACT_HP = [1.05, 1.15, 1.2];
+export const ACT_ATTACK = [1.05, 1.1, 1.15];
 
 /** 按队伍人数给敌人加减生命：人多联动多，人少牌少，不补就差出二十个百分点。编队页会写出来。 */
-export const SIZE_HP = { 1: 1, 2: 1.05, 3: 1.15 };
+export const SIZE_HP = { 1: 1, 2: 1.1, 3: 1.15 };
 
 /** 拖到这一回合之后，敌人每回合攻势增加，免得无限拖下去。 */
 export const RAGE = { from: 13, strength: 2 };

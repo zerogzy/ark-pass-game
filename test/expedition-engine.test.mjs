@@ -27,8 +27,8 @@ test('伤害顺序：先加攻势，再算虚弱，再算易伤，最后取整�
     },
   });
   const [hit] = hitsIn(events);
-  // (18 + 3) × 0.75 × 1.5 = 23.6
-  assert.deepEqual([hit.n, hit.blocked, hit.lost, hit.hp], [23, 5, 18, 482]);
+  // (12 + 3) × 0.75 × 1.5 = 16.9
+  assert.deepEqual([hit.n, hit.blocked, hit.lost, hit.hp], [16, 5, 11, 489]);
 });
 
 test('装甲每段减伤，隐匿减半，闪避抵掉一段', () => {
@@ -97,7 +97,7 @@ test('不合规矩的出牌会被挡下，局面不变', () => {
   bad({ uid: 1 }, /不在手里/);
   bad({ uid: junk.uid }, /打不出去/);
   bad({ uid: heavy.uid }, /选择一名敌人/);
-  scene.battle.energy = 1;
+  scene.battle.energy = 0;
   bad({ uid: heavy.uid, target: 'e1' }, /费用不够/);
   assert.equal(scene.battle.hand.length, 2);
 });

@@ -1,6 +1,6 @@
-// 路线图：从左往右走，能拖着看，打开时停在现在的位置。首领在路的尽头，滑到头才看得见整张脸，平时右下角只留一块名牌。
+// 路线图：从左往右走，能拖着看，打开时停在现在的位置。首领在路的尽头，滑到头才看得见整张脸，平时右上角只留一块名牌。
 import { sound } from '../../play/shell.js?v=20261230-87';
-import { bossOf, faceOf } from './art.js?v=20261230-87';
+import { bossArt, bossOf } from './art.js?v=20261230-87';
 import { field, pointOf } from './field.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { act, game } from './store.js?v=20261230-87';
@@ -11,7 +11,7 @@ export const ACT_NAMES = ['第一层', '第二层', '第三层'];
 const LANES = 5;
 /** 长度都是设计稿上的像素：每排隔多远，上下、左右各留多少。 */
 const STEP = 96;
-const PAD = { top: 86, bottom: 42, left: 74, right: 10 };
+const PAD = { top: 104, bottom: 42, left: 74, right: 10 };
 /** 连线到节点边上为止，不从图标底下穿过。 */
 const EDGE = 24;
 let onMove = () => undefined;
@@ -117,7 +117,7 @@ export function showMap(move) {
       ${map.nodes.filter((node) => node !== bossNode).map((node) => nodeHtml(node, rows)).join('')}
     </div>
     <button class="ex-boss${open ? ' is-open' : ''}" type="button" data-node="${bossNode.id}" ${open ? '' : 'disabled'}>
-      <img src="${faceOf(boss)}" alt=""><span><small class="pl-stamp">首领</small><b>${boss.name}</b></span>
+      <img src="${bossArt(boss)}" alt=""><span><small class="pl-stamp">首领</small><b>${boss.name}</b></span>
     </button>
     <button class="ex-ahead" type="button"><small>还有 ${left} 步</small><b>${boss.name}</b>${icon('chevron')}</button>`;
   settle(rows);

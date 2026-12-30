@@ -17,7 +17,7 @@ import { RELICS } from '../app/expedition/content/relics.js';
 import { OPERATORS } from '../app/expedition/content/roster.js';
 import { createRun, perform } from '../app/expedition/engine/run.js';
 import { memberOf } from '../app/expedition/engine/squad.js';
-import { face } from '../app/expedition/engine/traits.js';
+import { costOf, face } from '../app/expedition/engine/traits.js';
 import { nextAction } from './expedition-bot.mjs';
 
 const TIERS = { new: [1, false], mid: [1, true], high: [2, true] };
@@ -90,7 +90,7 @@ export function playRun(codes, tier, depth, seed, band = '') {
     if (battle && action.type === 'end_turn') {
       tally.longest = Math.max(tally.longest, battle.played);
       if (act === 3) {
-        tally.stuck += battle.hand.filter((card) => face(card).unplayable || face(card).cost > battle.energy).length;
+        tally.stuck += battle.hand.filter((card) => face(card).unplayable || costOf(run, card) > battle.energy).length;
         tally.held += battle.hand.length + battle.played;
       }
     }

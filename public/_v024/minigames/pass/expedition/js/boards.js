@@ -3,8 +3,8 @@ import { esc } from '../../play/shell.js?v=20261230-87';
 import { FATES } from './boards-fates.js?v=20261230-87';
 import { GAMES } from './boards-games.js?v=20261230-87';
 import { TALES } from './boards-tale.js?v=20261230-87';
+import { chest } from './chest.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
-import { prop } from './things.js?v=20261230-87';
 import { faceTile, offerRow, pips, slotOf, small } from './tiles.js?v=20261230-87';
 
 function fight({ rule, reward }) {
@@ -28,8 +28,6 @@ function path({ steps, at, meter, doors, bag, bag_max: room, found }, options) {
 }
 
 const offers = ({ offers: list }, options) => (list?.length ? offerRow(list, options) : '');
-const chest = (board, options) => (board.offers ? offers(board, options)
-  : `<div class="ex-chest"><button type="button" data-choose="open" data-claims="open" aria-label="打开">${prop('chest_closed')}</button></div>`);
 
 const KINDS = { ...GAMES, fight, path, chest, cards: offers, choice: offers, ...TALES };
 

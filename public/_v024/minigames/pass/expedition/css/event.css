@@ -102,13 +102,6 @@ button.ex-tile.is-big { box-shadow: inset 0 0 0 1.5px var(--btn-border); }
 .ex-doors .is-good { background: linear-gradient(200deg, #3d9a72, #1d5a41); }
 .ex-doors .is-bad { background: linear-gradient(200deg, #b5405a, #641c30); }
 
-/* ---------- 宝箱 ---------- */
-
-.ex-chest { display: grid; place-items: center; min-height: 1.9rem; }
-.ex-chest button { position: relative; width: 2.1rem; height: 1.5rem; padding: 0; border: 0; background: none; filter: drop-shadow(0 .1rem .12rem rgb(0 0 0 / .5)); }
-.ex-chest button:hover .ex-prop { filter: brightness(1.15); }
-.ex-chest button:active { scale: .96; }
-
 /* ---------- 剧情类 ---------- */
 
 .ex-ammo { display: flex; align-items: center; margin-bottom: .08rem; font-size: .13rem; }

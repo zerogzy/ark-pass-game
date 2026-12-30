@@ -15,7 +15,7 @@ let chosen = 0;
 const TITLES = { battle: '作战胜利', elite: '强敌退散', boss: '首领倒下' };
 
 function headHtml({ kind, supply, relic, chip }) {
-  return `${setHtml({ id: `act${game.run.act}`, tone: '#86304f', title: TITLES[kind] })}<header class="ex-loot"><div>
+  return `${setHtml({ id: 'pick', tone: '#86304f', title: TITLES[kind] })}<header class="ex-loot"><div>
     <span>${icon('supply')}<b>+${supply}</b></span>
     ${chip ? `<button type="button" data-chip>${chipMark(chip)}<b>${esc(chip.name)}</b></button>` : ''}
     ${relic ? `<button type="button" data-relic>${relicMark(relic)}<b>${esc(relic.name)}</b></button>` : ''}
