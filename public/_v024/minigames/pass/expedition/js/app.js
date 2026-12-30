@@ -1,8 +1,9 @@
 // 残响远征的总控：大厅、图录、榜单三个分页，编队，和局内各个画面之间怎么走。
 import { createTabs, icon as shellIcon, onHide, onShow, pushBack, run as guard, sound, toast } from '../../play/shell.js?v=20261230-87';
 import { closeBattle, openBattle, settleBattle } from './battle.js?v=20261230-87';
+import { setField } from './field.js?v=20261230-87';
 import { banner, useLayer } from './fx.js?v=20261230-87';
-import { bust, BOSSES } from './art.js?v=20261230-87';
+import { bossOf, faceOf } from './art.js?v=20261230-87';
 import { paintHud, setAbandon } from './hud.js?v=20261230-87';
 import { showCodex, showRank } from './library.js?v=20261230-87';
 import { showLobby } from './lobby.js?v=20261230-87';
@@ -36,6 +37,7 @@ function enter(next, onBack) {
   foot.hidden = true;
   foot.onclick = null;
   body.classList.toggle('ex-running', next === 'run');
+  setField(next === 'run');
   body.classList.toggle('ex-deeper', next !== 'tab');
   if (next !== 'run') {
     closeBattle();
@@ -99,8 +101,7 @@ function showRun(events = []) {
   else showRoom(step);
   const level = events.find((event) => event.type === 'act');
   if (level) {
-    const boss = BOSSES[level.n - 1];
-    banner({ stamp: '往下走', title: ACT_NAMES[level.n - 1], art: bust(boss.key), cls: 'is-boss' }, 1500);
+    banner({ stamp: '往下走', title: ACT_NAMES[level.n - 1], art: faceOf(bossOf(run)), cls: 'is-boss' }, 1500);
   }
 }
 

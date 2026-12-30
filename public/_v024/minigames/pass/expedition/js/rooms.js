@@ -4,7 +4,7 @@ import { cardHtml } from './card.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { eventScene, restScene, shopScene } from './scenes.js?v=20261230-87';
 import { game } from './store.js?v=20261230-87';
-import { confirmCard, pickCard, relicRow } from './views.js?v=20261230-87';
+import { confirmCard, pickCard, relicMark } from './views.js?v=20261230-87';
 
 const stage = document.querySelector('#stage');
 let send = () => undefined;
@@ -25,15 +25,14 @@ function shopHtml() {
   const { cards, relics, remove } = game.run.shop;
   const goods = cards.map((card, index) => `<div class="ex-good${card.sold ? ' is-sold' : ''}">
     ${cardHtml(card, { tag: 'button', attrs: `data-room="card" data-index="${index}"${card.sold ? ' disabled' : ''}` })}${price(card)}</div>`).join('');
-  const rows = relics.map((relic, index) => `<button class="ex-buy${relic.sold ? ' is-sold' : ''}" type="button" data-room="relic" data-index="${index}"
-    ${relic.sold ? 'disabled' : ''}>${relicRow(relic, price(relic))}</button>`).join('');
+  const wares = relics.map((relic, index) => `<button class="ex-buy${relic.sold ? ' is-sold' : ''}" type="button" data-room="relic" data-index="${index}"
+    ${relic.sold ? 'disabled' : ''}>${relicMark(relic)}<b>${esc(relic.name)}</b>${price(relic)}</button>`).join('');
   return `${shopScene('')}
     <div class="ex-goods">${goods}</div>
-    <section class="pl-panel"><div class="pl-rows">${rows}
+    <div class="ex-wares">${wares}
       <button class="ex-buy${remove.sold ? ' is-sold' : ''}" type="button" data-room="remove" ${remove.sold ? 'disabled' : ''}>
-        <div class="pl-row ex-relic-row"><i class="ex-relic">${icon('scissors')}</i>
-        <span class="ex-row-copy"><b>删一张牌</b><small>牌组越薄，越容易抽到想要的。</small></span>${price(remove)}</div></button>
-    </div></section>`;
+        <i class="ex-relic">${icon('scissors')}</i><b>删一张牌</b>${price(remove)}</button>
+    </div>`;
 }
 
 const short = (item) => {

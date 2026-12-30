@@ -1,57 +1,76 @@
-/* 路线图：手机上一条竖着的路，首领横在最上面；宽屏左边是首领的大海报，右边是路。节点间距在 js/map.js 里。 */
+/* 路线图：一条横着的长路，首领钉在右边。节点间距在 js/map.js 里。 */
 
-.ex-trail { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 620px); justify-content: center; gap: 40px; max-width: 1080px; }
-.ex-boss {
-  position: sticky;
-  top: 0;
-  display: block;
-  height: min(640px, calc(100vh - 116px));
+.ex-running .pl-stage.ex-map {
+  --lit: rgb(255 255 255 / .75);
+  --bar: rgb(134 48 79 / .1);
+  display: flex;
   padding: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: 16px;
-  background:
-    linear-gradient(112deg, transparent 30%, rgb(255 255 255 / .16) 44%, transparent 56%, rgb(150 110 255 / .24) 72%, transparent 92%),
-    linear-gradient(200deg, #c4506f, #7a2545 55%, #451429);
-  color: #fff;
-  text-align: left;
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  background: linear-gradient(#f3e8eb, #e2d0d6);
 }
-.ex-boss::before { content: ""; position: absolute; inset: 0 auto 0 -40px; width: 130px; background: repeating-linear-gradient(135deg, #17181b 0 12px, transparent 12px 24px); clip-path: polygon(60% 0, 100% 0, 40% 100%, 0 100%); }
-.ex-boss img { position: absolute; top: 3%; left: 50%; width: auto; height: 100%; translate: -46% 0; pointer-events: none; }
-.ex-boss span { position: absolute; bottom: 18px; left: 18px; z-index: 1; display: grid; justify-items: start; gap: 8px; }
-.ex-boss b { padding: 2px 12px; background: #17181b; font: 800 26px/1.4 var(--title); white-space: nowrap; }
+.ex-running .ex-map[data-act="2"] { --bar: rgb(42 92 132 / .1); background: linear-gradient(#edf2f6, #cfdce6); }
+.ex-running .ex-map[data-act="3"] { --bar: rgb(98 60 40 / .1); background: linear-gradient(#f2ede7, #decfc5); }
+[data-theme="dark"] .ex-running .ex-map { --lit: rgb(255 140 170 / .09); --bar: rgb(0 0 0 / .28); background: linear-gradient(#2a1d24, #181115); }
+[data-theme="dark"] .ex-running .ex-map[data-act="2"] { --lit: rgb(130 200 255 / .09); background: linear-gradient(#1a2a39, #0f1820); }
+[data-theme="dark"] .ex-running .ex-map[data-act="3"] { --lit: rgb(255 200 140 / .08); background: linear-gradient(#2b211b, #17110e); }
 
-.ex-route { position: relative; width: 100%; }
-.ex-route > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ex-route { position: relative; flex: 1 0 auto; margin-left: var(--field-left) !important; cursor: grab; }
+/* 跟着路一起走的斜切亮面和斜条纹，拖动时看得出走了多远 */
+.ex-route::before {
+  content: "";
+  position: absolute;
+  inset: 0 -.4rem 0 -.6rem;
+  background:
+    linear-gradient(108deg, transparent 0 2.2rem, var(--lit) 2.2rem 4.6rem, transparent 4.6rem) 0 0 / 7.4rem 100%,
+    repeating-linear-gradient(135deg, var(--bar) 0 .1rem, transparent .1rem .2rem);
+  mask: linear-gradient(108deg, transparent 0 1.6rem, #000 1.6rem 4.6rem, transparent 4.6rem) 0 0 / 7.4rem 100%;
+}
+.ex-route > svg { position: absolute; top: .62rem; right: 0; bottom: .3rem; left: 0; width: 100%; height: calc(100% - .92rem); overflow: visible; }
 .ex-route > svg path { fill: none; stroke: var(--btn-border); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
 .ex-route > svg .is-walked { stroke: var(--coat-deep); stroke-width: 5; stroke-dasharray: none; }
 .ex-route > svg .is-open { stroke: var(--text); stroke-width: 3; stroke-dasharray: 8 8; }
 
-.ex-node { --tone: var(--muted); position: absolute; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; background: none; translate: -50% -50%; }
-.ex-node > i { display: grid; place-items: center; width: 46px; height: 46px; border: 1.5px solid var(--btn-border); border-radius: 14px; background: var(--panel); color: var(--tone); transform: rotate(0deg); }
-.ex-node .pl-icon { width: 25px; height: 25px; }
-.ex-node > b { position: absolute; top: 52px; padding: 0 6px; border-radius: 5px; background: var(--bg); font-size: 12px; line-height: 17px; white-space: nowrap; }
-.ex-node.is-elite { --tone: var(--ex-hit); }
-.ex-node.is-event { --tone: var(--ex-violet); }
-.ex-node.is-shop { --tone: var(--ex-gold); }
-.ex-node.is-rest { --tone: var(--ex-heal); }
-
-.ex-node.is-open > i { border-color: transparent; background: var(--accent); color: var(--accent-ink); animation: ex-breathe 1.5s ease-in-out infinite alternate; }
-.ex-node.is-open:not(.is-battle) > i { background: var(--tone); color: #fff; }
-[data-theme="dark"] .ex-node.is-open:not(.is-battle) > i { color: #14161a; }
+.ex-node { --tone: #5d646e; position: absolute; display: grid; place-items: center; width: .54rem; height: .54rem; padding: 0; border: 0; background: none; translate: -50% -50%; }
+.ex-node > i { display: grid; place-items: center; width: .42rem; height: .42rem; border-radius: .12rem; background: var(--tone); color: #fff; }
+.ex-running .ex-node .pl-icon { width: .25rem; height: .25rem; }
+.ex-node > b { position: absolute; top: calc(100% - .05rem); padding: 0 .06rem; border-radius: .04rem; background: #17181b; color: #fff; font-size: .12rem; line-height: .17rem; white-space: nowrap; }
+.ex-node.is-elite { --tone: #c9243f; }
+.ex-node.is-event { --tone: #7a4bb0; }
+.ex-node.is-shop { --tone: #a8730f; }
+.ex-node.is-rest { --tone: #17805a; }
+.ex-node.is-chest { --tone: #2a6fb5; }
+/* 走不到的往后退，但还看得出是什么 */
+.ex-node:not(.is-open, .is-past) > i { width: .36rem; height: .36rem; opacity: .72; }
+.ex-node.is-open > i { width: .44rem; height: .44rem; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--tone); animation: ex-breathe 1.3s ease-in-out infinite alternate; }
 .ex-node.is-going > i { animation: none; transform: scale(.88); }
-.ex-node.is-past > i { border-color: transparent; background: var(--coat); color: var(--coat-ink); }
+.ex-node.is-past > i { background: #17181b; color: #fff; }
+[data-theme="dark"] .ex-node.is-past > i { background: #f3f3ef; color: #17181b; }
 .ex-node.is-at > i { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--coat-deep); }
-/* 走不到的往后退 */
-.ex-node:not(.is-open, .is-past) > i { width: 40px; height: 40px; border-color: var(--line); border-radius: 12px; }
-.ex-node:not(.is-open, .is-past) .pl-icon { width: 21px; height: 21px; }
-.ex-boss.is-open { animation: ex-breathe 1.5s ease-in-out infinite alternate; }
-@keyframes ex-breathe { from { transform: scale(1); } to { transform: scale(1.08); } }
-.ex-boss.is-open { animation-name: ex-breathe-soft; }
-@keyframes ex-breathe-soft { to { transform: scale(1.015); } }
+@keyframes ex-breathe { to { transform: scale(1.1); } }
 
-@media (max-width: 1000px) {
-  .ex-trail { grid-template-columns: minmax(0, 560px); gap: 8px; }
-  .ex-boss { position: relative; height: 168px; }
-  .ex-boss img { top: 4%; left: auto; right: 4%; height: 440px; translate: none; }
+/* 首领钉在右边，路从它身后过来 */
+.ex-boss {
+  position: sticky;
+  right: 0;
+  z-index: 3;
+  flex: 0 0 auto;
+  width: calc(1.7rem + var(--field-right));
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(112deg, transparent 34%, rgb(255 255 255 / .18) 48%, transparent 60%), linear-gradient(200deg, #c4506f, #7a2545 55%, #451429);
+  color: #fff;
+  text-align: left;
+  clip-path: polygon(.34rem 0, 100% 0, 100% 100%, 0 100%);
 }
+[data-act="2"] > .ex-boss { background: linear-gradient(112deg, transparent 34%, rgb(255 255 255 / .2) 48%, transparent 60%), linear-gradient(200deg, #6fa5c9, #2e5f86 55%, #163248); }
+[data-act="3"] > .ex-boss { background: linear-gradient(112deg, transparent 34%, rgb(255 255 255 / .18) 48%, transparent 60%), linear-gradient(200deg, #c98a4e, #86482a 55%, #431f16); }
+.ex-boss::before { content: ""; position: absolute; inset: 0 auto 0 0; width: .5rem; background: repeating-linear-gradient(135deg, #17181b 0 .09rem, transparent .09rem .18rem); clip-path: polygon(.34rem 0, 100% 0, .16rem 100%, 0 100%); }
+.ex-boss img { position: absolute; bottom: 0; left: 50%; width: auto; height: 94%; pointer-events: none; translate: -50% 0; }
+.ex-boss::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(20 8 14 / .78)); }
+.ex-boss span { position: absolute; right: calc(var(--field-right) + .12rem); bottom: .16rem; z-index: 1; display: grid; justify-items: end; gap: .05rem; }
+.ex-boss b { padding: 0 .1rem; background: #17181b; font: 800 .18rem/1.5 var(--title); white-space: nowrap; }
+.ex-boss.is-open { animation: ex-glow 1.3s ease-in-out infinite alternate; }
+@keyframes ex-glow { to { filter: brightness(1.18); } }

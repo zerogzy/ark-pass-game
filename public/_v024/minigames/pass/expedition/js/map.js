@@ -1,51 +1,48 @@
-// 路线图：从下往上走，走过的连成实线，能走的在呼吸，首领在最上面。
+// 路线图：从左往右走，能拖着看，打开时停在现在的位置。首领钉在右边，一直看得见。
 import { sound } from '../../play/shell.js?v=20261230-87';
-import { BOSSES, figure } from './art.js?v=20261230-87';
+import { bossOf, faceOf } from './art.js?v=20261230-87';
+import { field, pointOf } from './field.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { act, game } from './store.js?v=20261230-87';
 
 const stage = document.querySelector('#stage');
-export const NODE_NAMES = { battle: '作战', elite: '强敌', event: '际遇', shop: '行商', rest: '休整', boss: '首领' };
+export const NODE_NAMES = { battle: '作战', elite: '强敌', event: '际遇', shop: '行商', rest: '休整', chest: '宝箱', boss: '首领' };
 export const ACT_NAMES = ['第一层', '第二层', '第三层'];
-const ROWS = 7;
-/** 每排的间距和上下留白，和 map.css 的节点大小配套。 */
-const GAP = 84;
-const EDGE = 46;
+const LANES = 5;
+/** 长度都是设计稿上的像素：每排隔多远，上下、左右各留多少。 */
+const STEP = 96;
+const PAD = { top: 62, bottom: 30, left: 60, right: 40 };
 let onMove = () => undefined;
 let moving = false;
 
-/** 这一层的路偏向哪边就往回挪，让整张图居中。 */
-function shift() {
-  const cols = game.run.map.nodes.filter((node) => node.id !== 'boss').map((node) => node.col);
-  return 40 - (Math.min(...cols) + Math.max(...cols)) * 10;
-}
+/** 除了首领有几排。 */
+const rowsOf = (nodes) => Math.max(...nodes.filter((node) => node.kind !== 'boss').map((node) => node.row)) + 1;
 
-/** 节点位置稍微错开一点，不排成死板的格子；同一个节点每次都落在同一处。 */
-function spot({ id, row, col }) {
-  if (id === 'boss') return { x: 50, y: 0 };
+/** 节点放在哪：x 是设计稿像素，y 是高度的百分比。稍微错开一点，不排成死板的格子；同一个节点每次都落在同一处。 */
+function spot({ row, col, kind }, rows) {
+  if (kind === 'boss') return { x: PAD.left + rows * STEP, y: 50 };
   const seed = (row * 7 + col * 13 + game.run.act * 5) % 9;
-  return { x: 10 + shift() + col * 20 + (seed - 4) * 0.7, y: (ROWS - row) * GAP - EDGE + 10 + ((seed * 5) % 9) - 4 };
+  return { x: PAD.left + row * STEP + ((seed * 5) % 9) * 2 - 8, y: 5 + (col / (LANES - 1)) * 90 + (seed - 4) * 0.4 };
 }
 
-function edgesHtml(nodes, path) {
+function edgesHtml(nodes, rows) {
+  const { at, options, path } = game.run.map;
   const walked = new Set(path.slice(1).map((id, index) => `${path[index]}>${id}`));
-  const { at, options } = game.run.map;
   const byId = new Map(nodes.map((node) => [node.id, node]));
   return nodes.flatMap((node) => node.next.map((next) => {
-    const [from, to] = [spot(node), spot(byId.get(next))];
-    const key = `${node.id}>${next}`;
-    const cls = [walked.has(key) && 'is-walked', node.id === at && options.includes(next) && 'is-open'].filter(Boolean).join(' ');
-    const mid = (from.y + to.y) / 2;
-    return `<path class="${cls}" d="M${from.x} ${from.y}C${from.x} ${mid} ${to.x} ${mid} ${to.x} ${to.y}" vector-effect="non-scaling-stroke"/>`;
+    const [from, to] = [spot(node, rows), spot(byId.get(next), rows)];
+    const cls = [walked.has(`${node.id}>${next}`) && 'is-walked', node.id === at && options.includes(next) && 'is-open'].filter(Boolean).join(' ');
+    const mid = (from.x + to.x) / 2;
+    return `<path class="${cls}" d="M${from.x} ${from.y}C${mid} ${from.y} ${mid} ${to.y} ${to.x} ${to.y}" vector-effect="non-scaling-stroke"/>`;
   })).join('');
 }
 
-function nodeHtml(node) {
+function nodeHtml(node, rows) {
   const { path, options, at } = game.run.map;
   const open = options.includes(node.id);
-  const { x, y } = spot(node);
+  const { x, y } = spot(node, rows);
   const cls = ['ex-node', `is-${node.kind}`, open && 'is-open', path.includes(node.id) && 'is-past', node.id === at && 'is-at'].filter(Boolean).join(' ');
-  return `<button class="${cls}" type="button" data-node="${node.id}" style="left:${x}%;top:${y}px" ${open ? '' : 'disabled'}
+  return `<button class="${cls}" type="button" data-node="${node.id}" style="left:${x / 100}rem;top:calc(${PAD.top / 100}rem + (100% - ${(PAD.top + PAD.bottom) / 100}rem) * ${y / 100})" ${open ? '' : 'disabled'}
     aria-label="${NODE_NAMES[node.kind]}"><i>${icon(node.kind)}</i>${open ? `<b>${NODE_NAMES[node.kind]}</b>` : ''}</button>`;
 }
 
@@ -64,39 +61,55 @@ async function go(button) {
   }
 }
 
+/* ---------- 拖动：手指用浏览器自己的滚动，鼠标按住拖、滚轮横着走 ---------- */
+
+let drag = null;
+const onMap = () => stage.classList.contains('ex-map');
 stage.addEventListener('click', (event) => {
   const button = event.target.closest('.ex-node.is-open, .ex-boss.is-open');
-  if (button) go(button);
+  if (button && onMap() && !drag?.moved) go(button);
 });
+stage.addEventListener('pointerdown', (event) => {
+  drag = onMap() && event.pointerType === 'mouse' && !event.button ? { x: pointOf(event).x, from: stage.scrollLeft, moved: false } : null;
+});
+window.addEventListener('pointermove', (event) => {
+  if (!drag || !event.buttons) return;
+  const gone = pointOf(event).x - drag.x;
+  if (Math.abs(gone) > 6) drag.moved = true;
+  if (drag.moved) stage.scrollLeft = drag.from - gone;
+});
+stage.addEventListener('wheel', (event) => {
+  if (!onMap() || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  stage.scrollLeft += event.deltaY;
+  event.preventDefault();
+}, { passive: false });
 
-/** 当前位置滚到偏下的地方，往上能看见接下来的路。 */
-function settle() {
-  const { at, options } = game.run.map;
-  const node = stage.querySelector(`[data-node="${options[0] || at}"]`);
-  if (!node || node.classList.contains('ex-boss')) {
-    stage.scrollTop = 0;
-    return;
-  }
-  const box = node.getBoundingClientRect();
-  stage.scrollTop += box.top - stage.getBoundingClientRect().top - stage.clientHeight * 0.62;
+/** 现在的位置停在左边三分之一，右边留给后面的路。 */
+function settle(rows) {
+  const { at, nodes } = game.run.map;
+  const here = nodes.find((node) => node.id === at);
+  stage.scrollLeft = here ? spot(here, rows).x * field.unit - stage.clientWidth * 0.26 : 0;
 }
 
 export function showMap(move) {
   onMove = move;
+  drag = null;
   const { act: level, map } = game.run;
-  const boss = BOSSES[level - 1];
-  const bossOpen = map.options.includes('boss');
-  const nodes = map.nodes.filter((node) => node.id !== 'boss');
+  const rows = rowsOf(map.nodes);
+  const boss = bossOf(game.run);
+  const bossNode = map.nodes.find((node) => node.kind === 'boss');
+  const open = map.options.includes(bossNode.id);
+  const here = map.nodes.find((node) => node.id === map.at);
+  const left = rows - (here ? here.row : -1);
+  const width = PAD.left + rows * STEP + PAD.right;
   stage.className = 'pl-stage ex-map is-fresh';
-  stage.innerHTML = `<div class="ex-trail">
-    <button class="ex-boss${bossOpen ? ' is-open' : ''}" type="button" data-node="boss" ${bossOpen ? '' : 'disabled'}>
-      <img src="${figure(boss.key)}" alt="">
-      <span><small class="pl-stamp">${ACT_NAMES[level - 1]} · 首领</small><b>${boss.name}</b></span>
-    </button>
-    <div class="ex-route" style="height:${ROWS * GAP + 6}px">
-      <svg viewBox="0 0 100 ${ROWS * GAP + 6}" preserveAspectRatio="none" aria-hidden="true">${edgesHtml(map.nodes, map.path)}</svg>
-      ${nodes.map(nodeHtml).join('')}
+  stage.dataset.act = level;
+  stage.innerHTML = `<div class="ex-route" style="width:${width / 100}rem">
+      <svg viewBox="0 0 ${width} 100" preserveAspectRatio="none" aria-hidden="true">${edgesHtml(map.nodes, rows)}</svg>
+      ${map.nodes.filter((node) => node !== bossNode).map((node) => nodeHtml(node, rows)).join('')}
     </div>
-  </div>`;
-  settle();
+    <button class="ex-boss${open ? ' is-open' : ''}" type="button" data-node="${bossNode.id}" ${open ? '' : 'disabled'}>
+      <img src="${faceOf(boss)}" alt=""><span><small class="pl-stamp">${open ? '首领' : `还有 ${left} 步`}</small><b>${boss.name}</b></span>
+    </button>`;
+  settle(rows);
 }

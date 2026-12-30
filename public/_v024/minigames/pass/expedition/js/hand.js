@@ -1,13 +1,16 @@
-// 手牌：扇形排在底下。按住左右滑可以挨张看，抬起放大；往上拖打出，要选目标的牵一条线到敌人身上。
+// 手牌：扇形排在底下，平时只露出上半截。按住左右滑可以挨张看，鼠标悬停也放大；往上拖打出，要选目标的牵一条线到敌人身上。
 import { sound } from '../../play/shell.js?v=20261230-87';
 import { cardElement, cardFace } from './card.js?v=20261230-87';
+import { boxOf, field, onField, pointOf } from './field.js?v=20261230-87';
 import { centerOf, fly, move } from './fx.js?v=20261230-87';
 
-/** 往上拖过这么多像素才算要打出去。 */
-const LIFT = 34;
-const TAP = 8;
-/** 选弃牌时拎起来的高度，再高就压住上面的按钮。 */
-const PICKED = 11;
+/** 都是设计稿上的像素。往上拖过 LIFT 才算要打出去，动得比 TAP 少算点。 */
+const LIFT = 30;
+/** 滑到一张牌上停这么久（毫秒），算是在看它。 */
+const DWELL = 160;
+const TAP = 7;
+/** 选弃牌时拎起来的高度。 */
+const PICKED = 20;
 
 /**
  * root 是手牌区，focusBox 放放大的那张，aim 是指向线的 svg。
@@ -20,38 +23,38 @@ export function createHand({ root, focusBox, aim, on }) {
   let press = null;
   let picking = null;
 
-  /** 手牌区和一张牌的大小，量一次记住，窗口变了再量。 */
+  /** 手指按着、点过以后留着没放下的是 held；鼠标只是停在上面的不算。 */
+  let held = false;
+
+  /** 手牌区和一张牌的大小，量一次记住，场地变了再量。 */
   let size = null;
   function measure() {
     if (!size && root.firstElementChild) {
-      const box = root.getBoundingClientRect();
+      const box = boxOf(root);
       const card = root.firstElementChild;
-      size = { width: root.clientWidth, middle: box.left + box.width / 2, top: box.top + card.offsetTop, card: card.offsetWidth, tall: card.offsetHeight };
+      size = { width: box.width, middle: box.x, top: box.top + card.offsetTop, card: card.offsetWidth, tall: card.offsetHeight };
     }
-    return size || { width: root.clientWidth, card: 108 };
+    return size || { width: root.clientWidth, card: 106 * field.unit };
   }
 
   const cardOf = (uid) => items.get(uid)?.card;
 
   function place(index, count) {
     const { width, card } = measure();
-    const gap = Math.min(card * 0.9, (width - card - 30) / Math.max(1, count - 1));
+    const gap = Math.min(card * 0.94, (width - card) / Math.max(1, count - 1));
     const middle = index - (count - 1) / 2;
-    const turn = middle * Math.min(2.6, 13 / count);
-    return { x: middle * gap, y: Math.abs(middle) ** 1.7 * Math.min(2, 9 / count), turn };
+    const turn = middle * Math.min(2, 10 / count);
+    return { x: middle * gap, y: Math.abs(middle) ** 1.7 * Math.min(1.6, 7 / count) * field.unit, turn };
   }
 
   const shape = ({ x, y, turn }) => `translate(calc(-50% + ${x.toFixed(1)}px), ${y.toFixed(1)}px) rotate(${turn.toFixed(2)}deg)`;
 
   function layout() {
-    // 牌挤到互相盖住时，宽牌也只写要点，露出来的一条就能看懂。
-    const step = order.length > 1 ? place(1, order.length).x - place(0, order.length).x : Infinity;
-    root.classList.toggle('is-tight', step < measure().card * 0.86);
     order.forEach((uid, index) => {
       const item = items.get(uid);
       item.at = place(index, order.length);
       const chosen = picking?.chosen.includes(uid) || picking?.uid === uid;
-      item.el.style.transform = shape(chosen ? { ...item.at, y: item.at.y - PICKED } : item.at);
+      item.el.style.transform = shape(chosen ? { ...item.at, y: item.at.y - PICKED * field.unit } : item.at);
       item.el.style.zIndex = index + 1;
       item.el.classList.toggle('is-held', picking?.uid === uid);
       item.el.classList.toggle('is-chosen', Boolean(picking?.chosen.includes(uid)));
@@ -129,19 +132,21 @@ export function createHand({ root, focusBox, aim, on }) {
     focusBox.replaceChildren(el);
   }
 
-  function focus(uid, { quiet = false } = {}) {
+  /** 放大一张；hover 为真是鼠标停在上面，移开就收。 */
+  function focus(uid, { quiet = false, hover = false } = {}) {
+    held = uid !== null && !hover;
+    focusBox.classList.toggle('is-held', held);
     if (uid === focused) return;
     focused = uid;
     if (uid === null) focusBox.replaceChildren();
     else {
       paintFocus();
-      const item = items.get(uid);
-      // 窄屏放正中，两边的费用和结束回合都不会被盖住。
+      // 大牌只在两队中间那一段挪动，尽量不挡住人。
       const { width } = measure();
-      const limit = width < 700 ? 0 : (width - focusBox.offsetWidth) / 2 - 8;
-      focusBox.style.setProperty('--x', `${Math.max(-limit, Math.min(limit, item.at.x))}px`);
-      move(focusBox.firstElementChild, [{ transform: 'translateY(70px) scale(.62)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], 170);
-      if (!quiet) sound.play('tap');
+      const limit = width * 0.14;
+      focusBox.style.setProperty('--x', `${Math.max(-limit, Math.min(limit, items.get(uid).at.x))}px`);
+      if (!hover) move(focusBox.firstElementChild, [{ transform: 'translateY(30%) scale(.62)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], 150);
+      if (!quiet && !hover) sound.play('tap');
     }
     layout();
     on.focus(uid === null ? null : cardOf(uid));
@@ -151,9 +156,9 @@ export function createHand({ root, focusBox, aim, on }) {
 
   function drawAim(x, y) {
     const from = centerOf(focusBox);
-    const top = from.y - from.height / 2 + 14;
+    const top = from.y - from.height / 2 + 14 * field.unit;
     const [edge, path, head] = aim.children;
-    const bend = Math.min(top, y) - 40;
+    const bend = Math.min(top, y) - 40 * field.unit;
     for (const line of [edge, path]) line.setAttribute('d', `M${from.x} ${top}Q${from.x} ${bend} ${x} ${y}`);
     const angle = Math.atan2(y - bend, x - from.x) * (180 / Math.PI);
     head.setAttribute('transform', `translate(${x} ${y}) rotate(${angle})`);
@@ -188,34 +193,52 @@ export function createHand({ root, focusBox, aim, on }) {
       on.choose(uid);
       return;
     }
-    press = { id: event.pointerId, uid, x: event.clientX, y: event.clientY, again: focused === uid, drag: false, slid: false };
+    press = { id: event.pointerId, uid, ...pointOf(event), again: focused === uid && held, drag: false, slid: false, pick: uid, since: event.timeStamp };
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
     } catch { /* 手指已经离开了 */ }
     focus(uid);
   }
 
+  /** 鼠标停在哪张上就放大哪张，移开收起；点过的那张不受影响。 */
+  function hover(event) {
+    if (event.pointerType !== 'mouse' || held || picking) return;
+    const over = event.type !== 'pointerleave' && event.target.closest('[data-uid]');
+    focus(over ? Number(over.dataset.uid) : null, { hover: true });
+  }
+
+  /** 手指离开手牌区就是要打：用按住的那张，或者滑过去后停下来看过的那张，一路扫过的不算。 */
+  function aimWith(uid) {
+    if (cardOf(uid)?.playable === false) return;
+    press.uid = uid;
+    press.drag = true;
+    focus(uid);
+    focusBox.classList.add('is-dragging');
+  }
+
   function slide(event) {
+    if (!press) hover(event);
     if (!press || event.pointerId !== press.id) return;
-    const [dx, dy] = [event.clientX - press.x, event.clientY - press.y];
+    const { x, y } = pointOf(event);
+    const { unit } = field;
+    const [dx, dy] = [x - press.x, y - press.y];
+    if (event.timeStamp - press.since > DWELL) press.pick = press.uid;
+    if (!press.drag && y < measure().top && dy < -LIFT * unit * 0.5) aimWith(press.pick);
     const card = cardOf(press.uid);
     if (!card) return;
-    if (!press.drag && dy < -LIFT && -dy > Math.abs(dx) * 0.6 && card.playable !== false) {
-      press.drag = true;
-      focusBox.classList.add('is-dragging');
-    }
+    if (!press.drag && dy < -LIFT * unit && -dy > Math.abs(dx) * 0.6) aimWith(press.uid);
     if (press.drag) {
       if (card.target) {
-        drawAim(event.clientX, event.clientY);
-        on.over(on.foeAt(event.clientX, event.clientY));
+        drawAim(x, y);
+        on.over(on.foeAt(x, y));
       } else focusBox.style.translate = `${dx}px ${dy}px`;
       return;
     }
-    if (Math.abs(dx) > TAP) {
+    if (Math.abs(dx) > TAP * unit) {
       press.slid = true;
-      const next = under(event.clientX);
-      if (next !== press.uid && Math.abs(dy) < 70) {
-        Object.assign(press, { uid: next, x: event.clientX, y: event.clientY, again: false });
+      const next = under(x);
+      if (next !== press.uid && Math.abs(dy) < 70 * unit) {
+        Object.assign(press, { uid: next, x, y, again: false, since: event.timeStamp });
         focus(next);
       }
     }
@@ -224,14 +247,15 @@ export function createHand({ root, focusBox, aim, on }) {
   function up(event) {
     if (!press || event.pointerId !== press.id) return;
     const { uid, drag, again, slid, y } = press;
+    const at = pointOf(event);
     const card = cardOf(uid);
     press = null;
     endDrag();
     if (!card || event.type === 'pointercancel') return;
     const alone = on.alone();
     if (drag) {
-      const foe = card.target ? on.foeAt(event.clientX, event.clientY) || alone : null;
-      if (event.clientY < y - LIFT && (!card.target || foe)) on.play(uid, foe);
+      const foe = card.target ? on.foeAt(at.x, at.y) || alone : null;
+      if (at.y < y - LIFT * field.unit && (!card.target || foe)) on.play(uid, foe);
       return;
     }
     if (!again || slid) return;
@@ -245,11 +269,11 @@ export function createHand({ root, focusBox, aim, on }) {
     node.addEventListener('pointerup', up);
     node.addEventListener('pointercancel', up);
   }
-  const watcher = new ResizeObserver(() => {
+  root.addEventListener('pointerleave', (event) => !press && hover(event));
+  const release = onField(() => {
     size = null;
     layout();
   });
-  watcher.observe(root);
 
   return {
     add, remove, sync, focus, layout,
@@ -266,6 +290,6 @@ export function createHand({ root, focusBox, aim, on }) {
     },
     /** 打出去时从哪里起飞：放大的牌在就从那里。 */
     spot: () => (focusBox.firstElementChild ? centerOf(focusBox.firstElementChild) : null),
-    destroy: () => watcher.disconnect(),
+    destroy: release,
   };
 }

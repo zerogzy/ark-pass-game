@@ -1,12 +1,14 @@
-// 局内顶上的常驻条：生命、补给、收藏品、牌组和菜单。战斗里生命在手牌旁边，这里换成在第几层。
+// 局内顶上的常驻条：第几层、生命、补给、一排收藏品、牌组和菜单。作战时生命在四人脚下，这里只留层数和补给。
 import { ask, back, icon as shellIcon, openSheet, rollNumber, sound } from '../../play/shell.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { showRules } from './rules.js?v=20261230-87';
 import { game, pace } from './store.js?v=20261230-87';
+import { relicIcon } from './relic-icons.js?v=20261230-87';
 import { showCards, showRelics } from './views.js?v=20261230-87';
 
 const hud = document.querySelector('#hud');
 const KIND = { battle: '作战', elite: '强敌', boss: '首领' };
+const ACTS = ['第一层', '第二层', '第三层'];
 let onAbandon = () => undefined;
 
 const toggle = (name, act, label, on) => `<button class="pl-row ex-toggle" type="button" data-act="${act}" aria-pressed="${on}">
@@ -66,6 +68,17 @@ export const setAbandon = (run) => {
   onAbandon = run;
 };
 
+/** 一排小图标，新得的在最前；放不下的点开看。 */
+function paintStrip(relics) {
+  const strip = hud.querySelector('.ex-strip');
+  const html = [...relics].reverse().map((relic) => (
+    `<i class="ex-relic${relic.boss ? ' is-boss' : ''}${relic.used ? ' is-used' : ''}" data-relic="${relic.id}">${relicIcon(relic.id)}${relic.n ? `<b>${relic.n}</b>` : ''}</i>`
+  )).join('');
+  if (strip.dataset.html === html) return;
+  strip.dataset.html = html;
+  strip.innerHTML = html;
+}
+
 let last = '';
 /** 按现在的局面画。只有数字变了就让数字滚过去，不重画。 */
 export function paintHud() {
@@ -79,17 +92,16 @@ export function paintHud() {
   const shape = `${run.run_id}${run.act}${battle?.kind}`;
   if (shape !== last) {
     last = shape;
-    const title = battle
-      ? `<span class="pl-stamp">第 ${run.act} 层 · ${KIND[battle.kind]}</span>`
-      : `<span class="ex-hud-hp">${icon('heart')}<b data-n="hp">${run.hp}</b><small>/ <i data-n="max">${run.max_hp}</i></small></span>
-        <span class="ex-hud-supply">${icon('supply')}<b data-n="supply">${run.supply}</b></span>`;
+    const hp = battle ? '' : `<span class="ex-hud-hp">${icon('heart')}<b data-n="hp">${run.hp}</b><small>/ <i data-n="max">${run.max_hp}</i></small></span>`;
     hud.innerHTML = `<button class="ex-hud-back" type="button" data-hud="back" aria-label="回大厅">${shellIcon('back')}</button>
-      <div class="ex-hud-main">${title}</div>
-      <button type="button" data-hud="relics" aria-label="收藏品">${icon('relic')}<b data-n="relics"></b></button>
+      <span class="pl-stamp">${ACTS[run.act - 1]}${battle && battle.kind !== 'battle' ? ` · ${KIND[battle.kind]}` : ''}</span>
+      ${hp}<span class="ex-hud-supply">${icon('supply')}<b data-n="supply">${run.supply}</b></span>
+      <button class="ex-strip" type="button" data-hud="relics" aria-label="收藏品"></button>
       <button type="button" data-hud="deck" aria-label="牌组">${icon('cards')}<b data-n="deck"></b></button>
       <button type="button" data-hud="menu" aria-label="菜单">${icon('menu')}</button>`;
   }
-  const values = { hp: run.hp, max: run.max_hp, supply: run.supply, relics: run.relics.length, deck: run.deck.length };
+  const values = { hp: run.hp, max: run.max_hp, supply: run.supply, deck: run.deck.length };
+  paintStrip(run.relics);
   for (const node of hud.querySelectorAll('[data-n]')) {
     const next = values[node.dataset.n];
     if (node.textContent === '') node.textContent = next;

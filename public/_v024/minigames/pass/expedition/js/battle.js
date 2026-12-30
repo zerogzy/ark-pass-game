@@ -1,11 +1,12 @@
 // 战斗画面的总控：搭出场面、接手牌和点击、把动作发出去、播事件，最后按服务器的局面校准。
-import { esc, pushBack, sound, toast } from '../../play/shell.js?v=20261230-87';
-import { bust } from './art.js?v=20261230-87';
+import { pushBack, sound, toast } from '../../play/shell.js?v=20261230-87';
 import { createBoard } from './board.js?v=20261230-87';
 import { cardElement } from './card.js?v=20261230-87';
+import { createCast } from './cast.js?v=20261230-87';
 import { coach } from './coach.js?v=20261230-87';
+import { pointOf } from './field.js?v=20261230-87';
 import { barHtml, createFoe, foeLines, statusName } from './foe.js?v=20261230-87';
-import { centerOf, fly, forgetSpots, spotOf, useLayer } from './fx.js?v=20261230-87';
+import { fly, forgetSpots, spotOf, useLayer } from './fx.js?v=20261230-87';
 import { createHand } from './hand.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { createPlayer } from './player.js?v=20261230-87';
@@ -16,15 +17,17 @@ import { showCards } from './views.js?v=20261230-87';
 const root = document.querySelector('#battle');
 const pileHtml = (name, label) => `<button class="ex-pile" type="button" data-pile="${name}" aria-label="${label}">${icon(name)}<b>0</b></button>`;
 
-const frame = (squad) => `
+/** 按 HTML 里的先后叠放：背景、小人、贴着小人的数值、手牌、特效。 */
+const FRAME = `
   <div class="ex-ground" aria-hidden="true"><i></i></div>
-  <div class="ex-foes"></div>
-  <div class="ex-me"><div class="ex-heads">${squad.map((member) => (
-    `<i data-op="${member.id}"><img src="${bust(member.key)}" alt="${esc(member.name)}"></i>`)).join('')}</div>
-    <div class="ex-mine"><div class="ex-vital">${barHtml()}</div><div class="ex-statuses"></div></div></div>
-  <div class="ex-desk"><span class="ex-energy" aria-label="费用"><b>0</b></span>${pileHtml('draw', '抽牌堆')}${pileHtml('discard', '弃牌堆')}
-    <button class="btn ex-end" type="button" data-end data-sfx="none"><b></b><small></small></button></div>
+  <div class="ex-view">
+    <canvas class="ex-units" aria-hidden="true"></canvas>
+    <div class="ex-foes"></div>
+    <div class="ex-mine"><div class="ex-vital">${barHtml()}</div><div class="ex-statuses"></div></div>
+  </div>
   <div class="ex-hand"></div>
+  <div class="ex-left"><span class="ex-energy" aria-label="费用"><b>0</b></span>${pileHtml('draw', '抽牌堆')}</div>
+  <div class="ex-right"><button class="btn ex-end" type="button" data-end data-sfx="none"><b></b><small></small></button>${pileHtml('discard', '弃牌堆')}</div>
   <div class="ex-focus"></div>
   <svg class="ex-aim" aria-hidden="true"><path/><path/><path d="M-22 -13 6 0-22 13-14 0z"/></svg>
   <div class="ex-edge" aria-hidden="true"></div>
@@ -35,7 +38,7 @@ let scene = null;
 /** 搭一场战斗。onDone(返回) 在分出胜负、播完以后调用，onLost() 在进度对不上、要重画时调用。 */
 function createScene({ onDone, onLost }) {
   root.className = 'ex-battle';
-  root.innerHTML = frame(game.run.squad);
+  root.innerHTML = FRAME;
   root.hidden = false;
   const $ = (selector) => root.querySelector(selector);
   useLayer($('.ex-layer'));
@@ -44,7 +47,7 @@ function createScene({ onDone, onLost }) {
   const first = battle();
   root.dataset.act = game.run.act;
   root.dataset.kind = first.kind;
-  $('.ex-foes').dataset.count = first.enemies.length;
+  const cast = createCast({ view: $('.ex-view'), canvas: $('.ex-units'), squad: game.run.squad, foes: first.enemies });
 
   const foes = new Map();
   const me = { status: new Map() };
@@ -57,17 +60,10 @@ function createScene({ onDone, onLost }) {
   const alive = () => [...foes.values()].filter((foe) => foe.state.hp > 0);
   const alone = () => (alive().length === 1 ? alive()[0].uid : null);
 
-  /** 手指点在哪名敌人上：不用点准立绘，按最近的一列算。 */
-  function foeAt(x, y) {
-    const area = $('.ex-foes').getBoundingClientRect();
-    if (y > area.bottom + 6 || y < area.top) return null;
-    const near = alive().map((foe) => ({ uid: foe.uid, gap: Math.abs(centerOf(foe.el).x - x), half: foe.el.offsetWidth / 2 + 24 }));
-    const best = near.sort((a, b) => a.gap - b.gap)[0];
-    return best && best.gap < best.half ? best.uid : null;
-  }
+  const foeAt = (x, y) => cast.foeAt(x, y, alive().map((foe) => foe.uid));
 
   const board = createBoard({
-    root, me, foes, piles, battle,
+    root, cast, me, foes, piles, battle,
     launch: (uid, target) => hand.has(uid) && throwCard(uid, target),
   });
   const { paintMe, paintEnergy, paintPiles, paintEnd } = board;
@@ -88,7 +84,10 @@ function createScene({ onDone, onLost }) {
   function over(uid) {
     if (uid === hot) return;
     hot = uid;
-    for (const foe of foes.values()) foe.el.classList.toggle('is-hot', foe.uid === uid);
+    for (const foe of foes.values()) {
+      foe.el.classList.toggle('is-hot', foe.uid === uid);
+      cast.mark(foe.uid, foe.uid === uid);
+    }
   }
 
   const hand = createHand({
@@ -104,11 +103,24 @@ function createScene({ onDone, onLost }) {
     if (!card) return;
     const el = cardElement(card);
     const foe = target && foes.get(target);
-    const middle = spotOf($('.ex-foes'));
-    const to = foe ? foe.at() : { ...middle, y: middle.y + 40 };
-    const start = from || { ...board.meSpot(), width: 120, height: 168 };
-    fly(el, start, card.kind === 'attack' || foe ? to : { ...board.meSpot(), y: board.meSpot().y - 60 }, { ms: 210, scale: 0.35, spin: 8 });
+    const start = from || { ...spotOf($('.ex-hand')), width: 120, height: 168 };
+    const line = alive();
+    const to = foe || card.kind === 'attack' ? (foe || line[Math.floor(line.length / 2)])?.at() : null;
+    fly(el, start, to || cast.team(), { ms: 190, scale: 0.3, spin: 8 });
   }
+
+  /** 台上的东西跟着站位走：血条贴脚下，意图贴头顶。 */
+  function place(plan) {
+    board.place(plan);
+    [...foes.values()].forEach((foe, index) => {
+      const spot = plan.foes[index];
+      foe.place(spot, cast.chest(foe.uid).height, plan.tag);
+    });
+    root.style.setProperty('--floor', `${plan.floor}px`);
+    root.style.setProperty('--hand', `${plan.hand}px`);
+    root.classList.toggle('is-roomy', plan.roomy);
+  }
+  cast.onLayout = place;
 
   /* ---------- 发动作 ---------- */
 
@@ -262,12 +274,13 @@ function createScene({ onDone, onLost }) {
     const status = event.target.closest('[data-status]');
     const foe = foes.get(event.target.closest('[data-foe]')?.dataset.foe);
     const card = hand.focused === null ? null : battle()?.hand.find((item) => item.uid === hand.focused);
-    if (card && event.target.closest('.ex-foes')) {
-      const target = card.target ? foeAt(event.clientX, event.clientY) : null;
+    if (card && event.target.closest('.ex-view, .ex-ground')) {
+      const { x, y } = pointOf(event);
+      const target = card.target ? foeAt(x, y) : null;
       if (target || (!card.target && foe)) tryPlay(card.uid, target);
       else hand.focus(null);
     } else if (status && battle()) explain(status).catch((error) => toast(error.message, 'bad'));
-    else if (foe && foe.state.hp > 0) showTip(foe.el, foeLines(foe), foe.el.querySelector('.ex-under')); // 贴着名字往上，盖腿不盖脸
+    else if (foe && foe.state.hp > 0) showTip(foe.el, foeLines(foe), foe.el.querySelector('.ex-intent'));
     else if (event.target.closest('[data-end]')) {
       if (picking) stopPick();
       else endTurn();
@@ -301,21 +314,18 @@ function createScene({ onDone, onLost }) {
     event.preventDefault();
     event.stopImmediatePropagation();
   }
-  const idle = setInterval(() => {
-    const line = alive();
-    if (!locked && !document.hidden && line.length) line[Math.floor(Math.random() * line.length)].flicker();
-  }, 3600);
   root.onclick = click;
   window.addEventListener('keydown', key, true);
 
   return {
     async open(events) {
-      const height = Math.round($('.ex-foes').clientHeight * Math.min(3, devicePixelRatio) * (first.enemies.length > 2 ? 0.75 : 1));
       for (const data of first.enemies) {
-        const foe = createFoe(data, height);
+        const foe = createFoe(data, cast);
         foes.set(data.uid, foe);
         $('.ex-foes').append(foe.el);
       }
+      place(cast.plan);
+      for (const { unit } of cast.all()) unit.ready.then(() => !gone && place(cast.plan));
       if (events.length) {
         const all = first.draw.count + first.discard.count + first.hand.length;
         Object.assign(me, { hp: first.me.hp, max: first.me.max_hp, block: first.me.block, energy: first.energy, draw: all, discard: 0 });
@@ -332,12 +342,12 @@ function createScene({ onDone, onLost }) {
     finish: () => player.finish(),
     close() {
       gone = true;
-      clearInterval(idle);
       window.removeEventListener('keydown', key, true);
       hand.destroy();
       stopPick();
       closeTip();
       player.stop();
+      cast.destroy();
       root.hidden = true;
       root.replaceChildren();
     },

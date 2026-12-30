@@ -1,0 +1,196 @@
+// 台上的小人：谁站在哪、谁出手、谁挨打。小人怎么画在 units/，站位在 stage-plan.js，这里只做调度。
+import { isStill } from '../../play/shell.js?v=20261230-87';
+import { boxOf, field, onField } from './field.js?v=20261230-87';
+import { byFront, planStage } from './stage-plan.js?v=20261230-87';
+import { pace } from './store.js?v=20261230-87';
+import { createUnits } from './units/index.js?v=20261230-87';
+
+/** 从出手到命中最多等这么久，起手长的动作加快播。 */
+const CONTACT = 230;
+const FASTEST = 3;
+/** 冲上去打的职业；其余的站在原地出手。 */
+const MELEE = ['warrior', 'tank', 'pioneer', 'special'];
+
+const opId = (key) => key.split(':')[0];
+/** 敌人和召唤物用哪个小人：服务器给编号，旧数据只有干员的就用那位干员。 */
+export const modelOf = (data) => data.model || opId(data.key);
+
+/** view 是舞台（去掉留边的那一块），canvas 铺满它。squad 是四位队员，foes 是敌人数据。 */
+export function createCast({ view, canvas, squad, foes }) {
+  const units = createUnits(canvas);
+  const actors = new Map();
+  let plan = null;
+  let frame = null;
+  let summonIds = [];
+
+  function measure() {
+    frame = boxOf(view);
+    plan = planStage({ width: frame.width, height: frame.height, rem: field.unit * 100, ops: squad.length, summons: summonIds.length, foes: foes.length });
+  }
+
+  /** 个头特别大的压到台子放得下的高度。 */
+  function fit(actor) {
+    const { height } = units.box(actor.unit);
+    const base = plan.scale * actor.size;
+    const limit = actor.side === 'foe' ? plan.tall * 1.06 : plan.tall;
+    const natural = (height / actor.unit.scale) * base;
+    actor.scale = natural > limit ? (base * limit) / natural : base;
+    units.set(actor.unit, { ...actor.spot, scale: actor.scale });
+  }
+
+  function add(id, model, side, spot, { melee = false, size = 1, enter = false } = {}) {
+    const unit = units.add(model, { ...spot, scale: plan.scale * size, flip: side === 'foe', enter });
+    const actor = { id, unit, side, spot, melee, size, scale: plan.scale * size, gone: false };
+    actors.set(id, actor);
+    unit.ready.then(() => !actor.gone && fit(actor));
+    return actor;
+  }
+
+  measure();
+  byFront(squad).forEach((member, index) => add(member.id, member.model || member.id, 'op', plan.ops[index], { melee: MELEE.includes(member.profession) }));
+  foes.forEach((data, index) => {
+    if (data.hp > 0) add(data.uid, modelOf(data), 'foe', plan.foes[index], { melee: data.melee !== false, enter: true });
+  });
+
+  function relayout() {
+    measure();
+    units.resize();
+    byFront(squad).forEach((member, index) => {
+      actors.get(member.id).spot = plan.ops[index];
+    });
+    foes.forEach((data, index) => {
+      if (actors.has(data.uid)) actors.get(data.uid).spot = plan.foes[index];
+    });
+    summonIds.forEach((id, index) => {
+      actors.get(id).spot = plan.summons[index];
+    });
+    for (const actor of actors.values()) if (!actor.gone) fit(actor);
+    cast.onLayout?.(plan);
+  }
+
+  const live = (id) => {
+    const actor = actors.get(id);
+    return actor && !actor.gone ? actor : null;
+  };
+  const fast = (ms) => (pace.fast ? ms * 0.55 : ms);
+
+  /** 冲出去一段再回来。 */
+  async function dash(actor, reach, out, home) {
+    actor.trip = (actor.trip || 0) + 1;
+    const { trip } = actor;
+    const way = actor.side === 'foe' ? -1 : 1;
+    await units.glide(actor.unit, { x: actor.spot.x + way * reach }, out);
+    if (actor.gone || actor.trip !== trip) return;
+    await units.glide(actor.unit, { x: actor.spot.x, y: actor.spot.y }, home);
+  }
+
+  const cast = {
+    units,
+    onLayout: null,
+    get plan() {
+      return plan;
+    },
+
+    /** 出手。返回从现在到命中要等多少毫秒，播放器按这个时间结算。 */
+    strike(id, { skill = false, still = false } = {}) {
+      const actor = live(id);
+      if (!actor) return 60;
+      const name = skill ? 'skill' : 'attack';
+      const info = units.info(actor.unit, name) || units.info(actor.unit, 'attack');
+      const lead = info?.hits?.[0] ?? 160;
+      const speed = Math.min(FASTEST, Math.max(1, lead / fast(CONTACT)));
+      const contact = Math.min(lead / speed, fast(skill ? 420 : 320));
+      units.play(actor.unit, name, { speed });
+      if (actor.melee && !still && !isStill()) {
+        const reach = actor.side === 'foe' ? 0.5 : 0.62;
+        dash(actor, reach * field.unit * 100, contact * 0.8, fast(260));
+      }
+      return isStill() ? 80 : contact;
+    },
+
+    /** 挨了一下：闪白、后退半步。 */
+    hurt(id, kind = 'hit') {
+      const actor = live(id);
+      if (!actor) return;
+      units.flash(actor.unit, { color: { block: '#9fd0ff', burn: '#ffb067' }[kind] || '#ffffff', ms: 150 });
+      if (kind !== 'block' && !isStill()) dash(actor, -0.09 * field.unit * 100, 50, 150);
+    },
+    /** 我方挨打：全队闪一下，站最前的后退。 */
+    hurtTeam(kind) {
+      byFront(squad).forEach((member, index) => {
+        const actor = live(member.id);
+        if (!actor) return;
+        if (index) units.flash(actor.unit, { color: kind === 'block' ? '#9fd0ff' : '#ffffff', ms: 130 });
+        else cast.hurt(member.id, kind);
+      });
+    },
+    async die(id) {
+      const actor = live(id);
+      if (!actor) return;
+      actor.gone = true;
+      units.tint(actor.unit, null);
+      await units.play(actor.unit, 'die', { speed: pace.fast ? 2 : 1.35 });
+      units.remove(actor.unit, { ms: 260 });
+      actors.delete(id);
+    },
+    /** 全队倒下。 */
+    fall: () => Promise.all([...squad.map((member) => member.id), ...summonIds].map((id) => cast.die(id))),
+
+    /** 换阶段以后身上带色。 */
+    rage(id, on) {
+      const actor = live(id);
+      if (actor) units.tint(actor.unit, on ? '#ff5a3c' : null, 0.22);
+    },
+    /** 瞄准时把目标提亮。 */
+    mark(id, on) {
+      const actor = live(id);
+      if (actor) units.set(actor.unit, { scale: actor.scale * (on ? 1.06 : 1) });
+    },
+
+    /** 场上的召唤物对齐成这几个：多的退场，新的入场。list 是 [{ uid, model, melee }]。 */
+    summons(list) {
+      const ids = list.map((item) => item.uid);
+      if (ids.join() === summonIds.join()) return;
+      for (const id of summonIds) if (!ids.includes(id)) cast.die(id);
+      summonIds = ids;
+      measure();
+      list.forEach((item, index) => {
+        const actor = live(item.uid);
+        if (actor) {
+          actor.spot = plan.summons[index];
+          units.glide(actor.unit, actor.spot, 200);
+        } else add(item.uid, modelOf(item), 'op', plan.summons[index], { melee: item.melee !== false, enter: true });
+      });
+    },
+
+    all: () => [...actors.values()],
+    has: (id) => Boolean(live(id)),
+    /** 身上落特效的地方（胸口），用场地坐标。 */
+    chest(id) {
+      const actor = actors.get(id);
+      const { x, y } = actor?.spot || { x: plan.ops[0].x, y: plan.floor };
+      const height = actor ? units.box(actor.unit).height : plan.tall * 0.6;
+      return { x: frame.left + x, y: frame.top + y - height * 0.5, width: height * 0.6, height };
+    },
+    /** 我方中间，回复、护盾的数字从这里跳。 */
+    team() {
+      const { x } = plan.mine;
+      return { x: frame.left + x, y: frame.top + plan.floor - plan.tall * 0.4, width: plan.mine.width, height: plan.tall * 0.7 };
+    },
+    /** 场地里的这一点离哪名敌人最近：不用点准身子，按最近的一列算。 */
+    foeAt(x, y, alive) {
+      const at = { x: x - frame.left, y: y - frame.top };
+      if (y < 0 || at.y > plan.floor + field.unit * 52) return null;
+      const reach = Math.max(plan.tag / 2 + 0.2 * field.unit * 100, 0.6 * field.unit * 100);
+      const near = alive.filter(live).map((id) => ({ id, gap: Math.abs(actors.get(id).spot.x - at.x) })).sort((a, b) => a.gap - b.gap)[0];
+      return near && near.gap < reach ? near.id : null;
+    },
+    destroy() {
+      release();
+      for (const actor of actors.values()) actor.gone = true;
+      units.destroy();
+    },
+  };
+  const release = onField(relayout);
+  return cast;
+}

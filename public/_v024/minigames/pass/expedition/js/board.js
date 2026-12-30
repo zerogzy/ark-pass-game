@@ -1,12 +1,13 @@
-// 战斗画面里我方这一边：生命、状态、费用、两叠牌、结束回合，还有播事件时要用的几个动作。
+// 战斗画面里我方这一边：共用的生命和护盾、状态、费用、两叠牌、结束回合，还有播事件时要用的几个动作。
 import { isStill } from '../../play/shell.js?v=20261230-87';
 import { paintBar, statusHtml } from './foe.js?v=20261230-87';
-import { move, shake, spotOf } from './fx.js?v=20261230-87';
+import { boxOf } from './field.js?v=20261230-87';
+import { move, shake } from './fx.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { game } from './store.js?v=20261230-87';
 
 /** me 是播放中的我方数值，battle() 取服务器最新的战斗局面，launch(uid, 敌人 uid) 把牌打出去。 */
-export function createBoard({ root, me, foes, piles, battle, launch }) {
+export function createBoard({ root, cast, me, foes, piles, battle, launch }) {
   const $ = (selector) => root.querySelector(selector);
 
   const auraHtml = () => (battle()?.auras.length
@@ -26,10 +27,14 @@ export function createBoard({ root, me, foes, piles, battle, launch }) {
   }
 
   const board = {
-    me, foes, piles, paintMe, find, launch,
-    meBox: $('.ex-me'),
-    meSpot: () => spotOf($('.ex-mine')),
+    me, foes, piles, cast, paintMe, find, launch,
+    meSpot: cast.team,
     aura: paintMe,
+
+    /** 血条摆在四人脚下。 */
+    place({ mine }) {
+      $('.ex-mine').style.cssText = `left:${mine.x}px;top:${mine.y}px;width:${mine.width}px`;
+    },
 
     paintEnergy() {
       const orb = $('.ex-energy');
@@ -66,23 +71,24 @@ export function createBoard({ root, me, foes, piles, battle, launch }) {
       root.classList.toggle('is-foe-turn', on);
     },
 
-    /** 牌的主人在头像那里跳一下。 */
-    hop(uid) {
-      const id = find(uid)?.owner?.id;
-      const head = id && $(`[data-op="${id}"]`);
-      if (head) move(head, [{ transform: 'none' }, { transform: 'translateY(-14px) scale(1.18)' }, { transform: 'none' }], 340);
-    },
     hurt(lost) {
-      shake(board.meBox, lost ? 9 : 4);
+      cast.hurtTeam(lost ? 'hit' : 'block');
+      shake($('.ex-view'), lost ? 7 : 3);
       if (lost && !isStill()) $('.ex-edge').animate([{ opacity: 1 }, { opacity: 0 }], 280);
     },
-    /** 收藏品、队伍加成起作用时，图标在我方头上冒一下。 */
-    badge(html) {
+    /** 收藏品起作用：顶上那排里它自己跳一下；没露出来的、队伍加成，图标在我方头上冒一下。 */
+    badge(html, id) {
+      const own = id && document.querySelector(`.ex-strip [data-relic="${id}"]`);
+      const strip = own && boxOf(own.parentElement);
+      if (own && boxOf(own).right <= strip.right + 1) {
+        move(own, [{ transform: 'none' }, { transform: 'translateY(35%) scale(1.5)' }, { transform: 'none' }], 460);
+        return;
+      }
       const el = document.createElement('i');
       el.className = 'ex-relic ex-badge';
       el.innerHTML = html;
       const spot = board.meSpot();
-      Object.assign(el.style, { left: `${spot.x}px`, top: `${spot.y - 46}px` });
+      Object.assign(el.style, { left: `${spot.x}px`, top: `${spot.y - spot.height * 0.4}px` });
       $('.ex-layer').append(el);
       move(el, [
         { transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: 0.3 }, { transform: 'translateY(-16px)', opacity: 0 },

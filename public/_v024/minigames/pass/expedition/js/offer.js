@@ -1,4 +1,4 @@
-// 三选一：手机上中间一张大牌，底下几张小的点着换；宽屏直接把大牌摆成一排。战利品和首领的收藏品都用它。
+// 三选一：左边是战果，右边三张大牌摆成一排，点一张选中。战利品和首领的收藏品都用它。
 import { esc, openSheet, sound } from '../../play/shell.js?v=20261230-87';
 import { cardHtml } from './card.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
@@ -21,8 +21,7 @@ function headHtml({ kind, supply, relic }) {
 
 function cardsHtml(cards) {
   const big = (card, index) => cardHtml(card, { tag: 'button', cls: index === chosen ? 'is-on' : '', attrs: `data-pick="${index}"` });
-  return `<div class="ex-offer" style="--count:${cards.length}">${cards.map(big).join('')}</div>
-    <div class="ex-minis">${cards.map(big).join('')}</div>`;
+  return `<div class="ex-offer" style="--count:${cards.length}">${cards.map(big).join('')}</div>`;
 }
 
 const relicsHtml = (relics) => `<div class="ex-offer is-relics">${relics.map((relic, index) => (

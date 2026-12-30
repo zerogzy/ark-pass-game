@@ -15,23 +15,13 @@ export function bust(key, stage = split(key).stage) {
 /** 全身立绘，700×1400，透明底。 */
 export const figure = (key) => `${MEDIA}/card-art/${split(key).id}_1.webp${STAMP}`;
 
-/** 每层的首领，路线图最上面要先露脸。 */
-export const BOSSES = [
+/** 敌人和首领登场时用的头像：有小人头像的用头像，旧数据是干员就用半身像。 */
+export const faceOf = (data) => (data.model ? `${MEDIA}/units/face/${data.model}.webp${STAMP}` : bust(data.key));
+
+/** 每层的首领，路线图上要先露脸。新规则由服务器在局里写明是谁。 */
+const BOSSES = [
   { key: 'char_350_surtr:2', name: '史尔特尔' },
   { key: 'char_1012_skadi2:2', name: '浊心斯卡蒂' },
   { key: 'char_4134_cetsyr:2', name: '魔王' },
 ];
-
-const loading = new Map();
-/** 先把图取好，返回解码完的图片；取不到时返回 null，不拦着玩。 */
-export function loadImage(url) {
-  if (!loading.has(url)) {
-    const image = new Image();
-    image.src = url;
-    loading.set(url, image.decode().then(() => image, () => {
-      loading.delete(url);
-      return null;
-    }));
-  }
-  return loading.get(url);
-}
+export const bossOf = (run) => run.map.boss || BOSSES[run.act - 1];
