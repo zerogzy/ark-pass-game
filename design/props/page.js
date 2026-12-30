@@ -6,10 +6,11 @@ import { GEAR } from './gear.js';
 import { KEEPSAKES } from './keepsakes.js';
 import { ROOMS_A } from './rooms-a.js';
 import { ROOMS_B } from './rooms-b.js';
+import { ROOMS_C } from './rooms-c.js';
 import { TRINKETS } from './trinkets.js';
 
 const SIDE = 1024;
-const SETS = { relics: { ...GEAR, ...KEEPSAKES, ...TRINKETS }, props: { ...FURNITURE, ...ROOMS_A, ...ROOMS_B } };
+const SETS = { relics: { ...GEAR, ...KEEPSAKES, ...TRINKETS }, props: { ...FURNITURE, ...ROOMS_A, ...ROOMS_B, ...ROOMS_C } };
 const canvas = document.createElement('canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(SIDE, SIDE, false);

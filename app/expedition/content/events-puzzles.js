@@ -229,7 +229,7 @@ const VAULT = {
           k.emit('guess', { code, exact, near });
           const used = d.guesses.length;
           if (exact === LENGTH) {
-            const loot = [...(used <= 4 ? [k.roll('relic')] : []), ...(used === 4 ? [] : [k.roll('chip')])];
+            const loot = [...(used <= 4 ? [k.promised('relic')] : []), ...(used === 4 ? [] : [k.roll('chip')])];
             k.emit('found', { faces: loot.map(faceOf) });
             k.takeAll(loot);
             k.end(`咔哒。门开了，里面是${listItems(loot).join('和')}。`);

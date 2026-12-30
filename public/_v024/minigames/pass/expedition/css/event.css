@@ -5,6 +5,8 @@
 .is-plain .ex-talk p { font-size: .18rem; line-height: 1.75; }
 .ex-haul { display: flex; flex-wrap: wrap; gap: .06rem; }
 .ex-haul .ex-tile { grid-auto-flow: column; align-items: center; grid-template-columns: auto auto; min-height: .32rem; padding: 0 .1rem 0 .04rem; }
+/* 得失的数字和名字任何时候都要完整 */
+.ex-haul .ex-tile > b { max-width: none; overflow: visible; }
 .ex-haul .ex-tile > i { width: .26rem; height: .26rem; }
 .ex-running .ex-haul .ex-tile { animation: ex-tile-in .26s backwards; }
 @keyframes ex-tile-in { from { opacity: 0; transform: translateY(.1rem); } }

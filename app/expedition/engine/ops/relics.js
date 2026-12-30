@@ -9,7 +9,9 @@ import { isNimble } from '../traits.js';
 import { val } from '../values.js';
 
 const LEFTOVER = 2;
-const FREE = -99;
+/** 剑雨残片每场战斗管用几次。 */
+const SHARDS = 3;
+const CROWN_CUT = 2;
 /** 牌组多小才算小。 */
 const LEAN = 15;
 
@@ -30,7 +32,7 @@ const RULES = {
       const cost = def.cost === 'x' ? null : val(def.cost, card.up);
       const before = battle.lastCost ?? null;
       battle.lastCost = cost;
-      if (before === null || cost !== before + 1 || usedTimes(battle, 'domino') >= 2 || battle.over) return;
+      if (before === null || cost !== before + 1 || usedTimes(battle, 'domino') >= 1 || battle.over) return;
       use(ctx, 'domino');
       drawCards(ctx, 1);
     },
@@ -44,9 +46,10 @@ const RULES = {
     },
   },
 
+  /** 隔一回合一次：每回合都有的话，比别的首领收藏品强出一截。 */
   spring: {
     repeat(ctx) {
-      if (ctx.battle.played !== 0 || usedTimes(ctx.battle, 'spring')) return 0;
+      if (ctx.battle.played !== 0 || ctx.battle.turn % 2 === 0 || usedTimes(ctx.battle, 'spring')) return 0;
       use(ctx, 'spring');
       return 1;
     },
@@ -69,7 +72,8 @@ const RULES = {
 
   rain_shard: {
     repeat(ctx) {
-      if (!ctx.auto || !isNimble(ctx.card) || usedTimes(ctx.battle, 'rain_shard')) return 0;
+      if (!ctx.auto || !isNimble(ctx.card) || (ctx.battle.shards || 0) >= SHARDS) return 0;
+      ctx.battle.shards = (ctx.battle.shards || 0) + 1;
       use(ctx, 'rain_shard');
       return 1;
     },
@@ -84,7 +88,7 @@ const RULES = {
   },
 
   crown: {
-    cost: ({ battle }, card, def) => (def.tier === ACE && !usedTimes(battle, 'crown') ? FREE : 0),
+    cost: ({ battle }, card, def) => (def.tier === ACE && !usedTimes(battle, 'crown') ? -CROWN_CUT : 0),
     resolved(ctx, card, def) {
       if (def.tier === ACE && !ctx.auto && !usedTimes(ctx.battle, 'crown')) use(ctx, 'crown');
     },

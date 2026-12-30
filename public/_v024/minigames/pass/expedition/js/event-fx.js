@@ -113,6 +113,18 @@ const pulse = (box, selector, frames = POP) => {
   for (const node of box.querySelectorAll(selector)) move(node, frames, 320);
 };
 
+/** 推开的那扇门：亮、黑或者一片红，然后电梯往下走一层。 */
+function door(box, { index, result }) {
+  const gate = box.querySelectorAll('.ex-gates > *')[index];
+  if (!gate) return;
+  const light = document.createElement('i');
+  light.className = `ex-flash is-${result}`;
+  gate.append(light);
+  move(light, [{ opacity: 1 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], 900, { then: () => light.remove() });
+  if (result === 'bad') shake(box, 14);
+  pulse(box, '.ex-lift li.is-at');
+}
+
 const PLAYS = {
   flip: (box, { index }) => cellOf(box, index) && move(cellOf(box, index), FLIP, 220),
   match(box, { slots }) {
@@ -163,8 +175,17 @@ const PLAYS = {
   swing(box, { cells }) {
     for (const cell of cells) if (box.querySelectorAll('.ex-field > .ex-tile')[cell]) move(box.querySelectorAll('.ex-field > .ex-tile')[cell], RATTLE, 300);
   },
-  water: (box) => pulse(box, '.ex-meter', RATTLE),
-  door: (box) => pulse(box, '.ex-track .is-at'),
+  water: (box) => pulse(box, '.ex-sea', [{ transform: 'translateY(30%)' }, { transform: 'translateY(-4%)' }, { transform: 'none' }]),
+  door,
+  step: (box) => pulse(box, '.ex-lamp', RATTLE),
+  transform: (box) => pulse(box, '.is-pen > i', [{ transform: 'none' }, { transform: 'translate(-60%, 10%) rotate(-14deg)' }, { transform: 'translate(-40%, -14%) rotate(6deg)' }, { transform: 'none' }]),
+  fuse(box) {
+    [0, 180, 360].forEach((wait) => setTimeout(() => {
+      shake(box, 8);
+      sound.play('hit');
+    }, wait));
+  },
+  lost: (box) => pulse(box, '.is-claw > i, .ex-kit', RATTLE),
   page: (box) => pulse(box, '.ex-pages .ex-row-offer > *', FLIP),
   trade: (box, { index }) => pulse(box, `.ex-stalls > :nth-child(${index + 1})`),
 };
@@ -180,7 +201,9 @@ export function playRoom(box, events, before, { kind, board }) {
 /** 这一步到手或失去的东西，摆在话下面。房间自己说了的用它的样子，其余按得失事件补。 */
 export function haulOf(events, run) {
   const told = events.filter((event) => event.type === 'room' && ['found', 'trade', 'fuse', 'transform', 'sold', 'match'].includes(event.what));
-  const faces = told.flatMap(({ face, faces: list }) => list || (face ? [face] : []));
+  // 沉船里看见的东西还没装进背包，不算到手。
+  const mine = run.event.id === 'wreck' ? told.filter(({ what }) => what !== 'found') : told;
+  const faces = mine.flatMap(({ face, faces: list }) => list || (face ? [face] : []));
   const signed = (n) => `${n > 0 ? '+' : '−'}${Math.abs(n)}`;
   const extra = events.flatMap((event) => {
     if (event.type === 'hp') return { type: event.n > 0 ? 'heal' : 'hp', n: event.n, name: `生命 ${signed(event.n)}`, text: '' };
@@ -188,7 +211,7 @@ export function haulOf(events, run) {
     if (event.type === 'supply') return { type: 'supply', n: event.n, name: `补给 ${signed(event.n)}`, text: '' };
     if (event.type === 'card_refine') return { type: 'refine', name: `精修 ${run.deck.find((card) => card.uid === event.uid)?.name || ''}`, text: '' };
     if (event.type === 'card_remove') return { type: 'remove', name: '移除一张牌', text: '' };
-    if (told.length) return [];
+    if (mine.length) return [];
     if (event.type === 'relic_gain') return { type: 'relic', ...run.relics.find((relic) => relic.id === event.id) };
     if (event.type === 'chip_gain') return { type: 'chip', ...run.chips.find((chip) => chip.id === event.id) };
     const card = event.type === 'card_gain' && run.deck.find((item) => item.uid === event.uid);

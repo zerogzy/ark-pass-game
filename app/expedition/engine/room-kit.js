@@ -3,11 +3,20 @@
  * k.d 里的都能给玩家看，k.hidden 里的（没翻开的、对手的底价、密码）永远不下发，画面和选项的文字不许读它。
  */
 import { CARDS } from '../content/cards.js';
+import { ROOM_RELICS } from '../content/balance.js';
 import { startBattle } from './battle.js';
 import { faceOf, gainChip, hurt, itemName, rollChips, rollItem, scaleBy, takeItem } from './items.js';
 import { gainCard } from './loot.js';
 import { pickOne, pickSome, random, randomInt, shuffle } from './rng.js';
 import { changeHp, changeMaxHp, changeSupply, refinable, refineCard, removeCard } from './run-effects.js';
+
+const relicsFound = (run) => run.flags.roomRelics || 0;
+
+/** 房间给的东西都从这里拿到手，顺便记下整局的房间给过几件收藏品。 */
+function takeFound(run, item, events) {
+  if (item.type === 'relic') run.flags.roomRelics = relicsFound(run) + 1;
+  takeItem(run, item, events);
+}
 
 export function kitOf(run, events) {
   const room = run.event;
@@ -38,10 +47,13 @@ export function kitOf(run, events) {
     mix: (list) => shuffle(run, list),
     scale: (n) => scaleBy(run, n),
 
-    roll: (what, n) => rollItem(run, what, n),
+    /** 随机一样东西。房间给的收藏品够数了，就换成难得的牌，免得一路捡东西就能赢。 */
+    roll: (what, n) => rollItem(run, what === 'relic' && relicsFound(run) >= ROOM_RELICS ? 'rare' : what, n),
+    /** 文字里已经说好给什么的，照给。 */
+    promised: (what) => rollItem(run, what),
     chips: (count) => rollChips(run, count),
-    take: (item) => takeItem(run, item, events),
-    takeAll: (items) => items.forEach((item) => takeItem(run, item, events)),
+    take: (item) => takeFound(run, item, events),
+    takeAll: (items) => items.forEach((item) => takeFound(run, item, events)),
     hurt: (n) => hurt(run, n, events),
     heal: (n) => changeHp(run, n, events),
     maxHp: (n) => changeMaxHp(run, n, events),

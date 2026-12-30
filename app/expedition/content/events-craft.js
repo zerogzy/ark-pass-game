@@ -16,11 +16,11 @@ const FURNACE = {
   who: 'char_163_hpsts',
   text: '“两块料，一把刀。同一类的才焊得住。”火神拉下护目镜。\n费用取高的那张，两边的效果都留着。摆上去先看成品，不满意可以换。',
   open(k) {
-    k.d.pair = null;
+    Object.assign(k.d, { pair: null, made: null });
   },
   board({ d, run }) {
     const pair = d.pair?.map((uid) => run.deck.find((card) => card.uid === uid));
-    return { offers: pair ? [...pair, fuseCards(...pair)].map(cardFace) : [] };
+    return { offers: pair ? [...pair, fuseCards(...pair)].map(cardFace) : [], made: d.made };
   },
   options({ d }) {
     return [
@@ -35,7 +35,7 @@ const FURNACE = {
           k.remove(a);
           k.remove(b);
           k.gainCard(made);
-          d.pair = null;
+          Object.assign(d, { pair: null, made: cardFace(made) });
           k.end(`${CARDS.get(made.id).name}。“好刀。别问我它叫什么。”`);
         },
       } : null,

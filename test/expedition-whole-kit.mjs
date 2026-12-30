@@ -42,6 +42,10 @@ export function playWhole(seeds) {
         assert.ok(run.hp >= 0 && run.hp <= run.maxHp && run.supply >= 0);
         assert.equal(new Set(run.deck.map((item) => item.uid)).size, run.deck.length);
       }
+      // 走过的每一层都有一条，走完的层以首领收尾。
+      const { trail } = publicRun(run);
+      assert.equal(trail.length, run.act);
+      assert.ok(trail.slice(0, -1).every((kinds) => kinds.at(-1) === 'boss'));
       return JSON.stringify([run, log]);
     };
     assert.equal(play(true), play(false), `第 ${seed} 局`);

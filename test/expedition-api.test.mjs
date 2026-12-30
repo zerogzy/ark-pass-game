@@ -10,6 +10,7 @@ process.env.ARK_DB_PATH = path.join(dir, 'test.sqlite');
 
 const store = await import('../app/expedition/store.js');
 const { registerExpedition } = await import('../app/expedition/index.js');
+const { SIZE_HP } = await import('../app/expedition/content/balance.js');
 const { guide } = await import('../app/expedition/guide.js');
 const { closeDb, one, query } = await import('../app/db.js');
 const { sha256Hex } = await import('../app/util.js');
@@ -251,7 +252,9 @@ test('路由都要登录，登录后能用', async () => {
   );
   const headers = { cookie: `${config.cookieName}=token` };
   for (const name of ['state', 'guide', 'roster', 'rank', 'codex']) assert.equal((await post(name, {}, headers)).statusCode, 200, name);
-  assert.equal((await post('preview', { squad: SQUAD }, headers)).json().hp > 60, true);
+  const preview = (await post('preview', { squad: SQUAD }, headers)).json();
+  assert.equal(preview.hp > 60, true);
+  assert.equal(preview.foe_hp, SIZE_HP[SQUAD.length]);
   const { run } = (await post('start', { request_id: 'web', depth: 1, squad: SQUAD }, headers)).json();
   const reply = await post('action', { run_id: run.run_id, step: 0, action: { type: 'choose_band', id: run.bands.find((band) => !band.locked).id } }, headers);
   assert.equal(reply.json().run.screen, 'map');

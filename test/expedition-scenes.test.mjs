@@ -37,7 +37,8 @@ const PROPS = `chest_closed chest_open chest_burst mimic_body mimic_lid mimic_te
   file_pouch file_flap hand_rock hand_paper hand_scissors bottle_thin bottle_middle bottle_thick bottle_shards bomb_case bomb_panel
   furnace_body furnace_fire furnace_mold slug_husk book_open book_page bell_body bell_tongue sickle wheat_up wheat_down
   pot pot_sprout pot_branch claw pen envelope seal seal_broken clock_face clock_hour clock_second tuning_fork poster dagger
-  cash bill umbrella sword sheath badge lamp backpack gate_left gate_right dessert`.split(/\s+/);
+  cash bill umbrella sword sheath badge lamp backpack gate_left gate_right dessert
+  bounty_bag feed_bowl drawer_door drawer_open shadow_hat shadow_big shadow_fur`.split(/\s+/);
 
 test('房间物件一张不缺，没有多余的，每张不超过 80 KB', () => {
   assert.deepEqual([...PROPS].sort(), inside('props').sort());

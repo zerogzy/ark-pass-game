@@ -328,7 +328,7 @@ const DUES = {
           run.relics.splice(at, 1);
           k.events.push({ type: 'relic_lose', id: d.relic });
           k.maxHp(10);
-          k.take(k.roll('relic'));
+          k.take(k.promised('relic'));
           k.end('“……有意思。”TA 第一次笑出了声。');
         },
       } : null,

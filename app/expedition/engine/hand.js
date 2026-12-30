@@ -108,8 +108,9 @@ export const PICK_MODES = {
   stage: ({ battle }, cards, n) => replaceInHand(battle, cards, (card) => ({ kept: true, cut: (card.cut || 0) + n })),
   cut: ({ battle }, cards, n) => replaceInHand(battle, cards, (card) => ({ cut: (card.cut || 0) + n })),
   hone: ({ battle }, cards) => replaceInHand(battle, cards.filter(refinable), () => ({ up: true })),
+  /** 复制出来的不带芯片：两张装了减费芯片的备份会免费互相复制，没有尽头。 */
   copy(ctx, cards) {
-    for (const { id, key, power, up, chip } of cards) createCard({ ...ctx, key, power }, id, { up, chip });
+    for (const { id, key, power, up } of cards) createCard({ ...ctx, key, power }, id, { up });
   },
   top({ battle }, cards) {
     battle.hand = battle.hand.filter((card) => !cards.includes(card));

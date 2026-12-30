@@ -173,7 +173,9 @@ export function showEvent(act, { fresh, events }) {
   const bare = !stage.querySelector('.ex-board').childElementCount;
   stage.classList.add(tale ? 'is-tale' : (bare && 'is-plain') || `is-${layoutOf(room())}`, `at-${kind}`, `in-${id}`);
   const pet = stage.querySelector('[data-pet]');
+  const mirror = stage.querySelector('[data-crowd]');
   if (pet) showPet(pet, room().did?.id);
+  else if (mirror) showMinis(mirror, game.run.squad);
   else if (!room().who) showCrowd();
   stage.scrollTop = fresh ? 0 : scrollTop;
   if (tale) {

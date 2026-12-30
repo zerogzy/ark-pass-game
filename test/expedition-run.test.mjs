@@ -89,7 +89,7 @@ test('休整三选一：回复、精修、移除', () => {
 
 test('行商买牌、买收藏品、删牌，补给不够就买不了', () => {
   const run = enter('shop');
-  assert.deepEqual([run.shop.cards.length, run.shop.relics.length], [5, 3]);
+  assert.deepEqual([run.shop.cards.length, run.shop.relics.length], [5, 2]);
   run.supply = 1000;
   const size = run.deck.length;
   perform(run, { type: 'buy_card', index: 0 });
