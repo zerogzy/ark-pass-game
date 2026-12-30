@@ -1,9 +1,10 @@
 // 按先后播放服务器给的事件。数值以事件里写的为准，播完由 battle.js 用最新局面校准。
 import { sound, toast } from '../../play/shell.js?v=20261230-87';
-import { bust } from './art.js?v=20261230-87';
-import { banner, move, pop, shake, span, spotOf } from './fx.js?v=20261230-87';
+import { artImage, bust, faceOf } from './art.js?v=20261230-87';
+import { bandReward, bandStep } from './band.js?v=20261230-87';
+import { banner, move, pop, span, spotOf } from './fx.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
-import { relicIcon } from './relic-icons.js?v=20261230-87';
+import { idOf } from './ops.js?v=20261230-87';
 import { statusName } from './foe.js?v=20261230-87';
 
 const GOOD = ['strength', 'regen', 'thorns'];
@@ -13,13 +14,15 @@ const GOOD = ['strength', 'regen', 'thorns'];
  * 每个事件返回要停多久（毫秒），0 就是和下一个一起放。
  */
 export function createPlayer(board) {
-  const { me, foes, hand } = board;
+  const { me, foes, hand, cast } = board;
   let hurried = false;
   let stopped = false;
   let wake = null;
   let running = null;
   let soundAt = 0;
   let next = null;
+  /** 这张牌打出去以后、下一张牌之前的事件，用来看它打不打人。 */
+  let rest = [];
 
   /** 连着响的音隔开一点，快进时不出声。 */
   function play(name) {
@@ -40,22 +43,40 @@ export function createPlayer(board) {
     };
   });
 
-  const unit = (who) => (who === 'me' ? null : foes.get(who));
-  const spot = (who) => unit(who)?.at() || board.meSpot();
+  const unit = (who) => foes.get(who) || null;
+  /** 召唤物也会挨打、回血，数值画在自己脚下。 */
+  const isAlly = (who) => who !== 'me' && !foes.has(who);
+  const spot = (who) => unit(who)?.at() || (isAlly(who) && cast.has(who) ? cast.chest(who) : board.meSpot());
+
+  /** 把新数值记到挨着的那一位身上，再重画。 */
+  function note(who, change) {
+    if (isAlly(who)) {
+      board.gauges.ally(who, change);
+      return;
+    }
+    Object.assign(unit(who)?.state || me, change);
+    repaint(who);
+  }
 
   function setStatus(who, id, value) {
     const { status } = unit(who)?.state || me;
     if (value) status.set(id, value);
     else status.delete(id);
   }
-  const repaint = (who) => (who === 'me' ? board.paintMe() : unit(who).paint());
+  const repaint = (who) => (unit(who) ? unit(who).paint() : board.paintMe());
+
+  /** 接下来到换人行动之前，有没有打出去的攻击。 */
+  function strikesNext() {
+    const end = rest.findIndex((event) => ['play', 'enemy_act', 'turn', 'turn_end', 'battle_end'].includes(event.type));
+    return (end < 0 ? rest : rest.slice(0, end)).some((event) => event.type === 'hit');
+  }
 
   const HANDLERS = {
     battle_start({ kind }) {
       if (kind === 'battle') return 160;
       const { data } = [...foes.values()][0];
       return banner({
-        stamp: kind === 'boss' ? '首领' : '强敌', title: data.name, art: bust(data.key), cls: `is-${kind}`,
+        stamp: kind === 'boss' ? '首领' : '强敌', title: data.name, art: faceOf(data), cls: `is-${kind}`,
       }, kind === 'boss' ? 1500 : 1000) * 0.8;
     },
     turn({ n }) {
@@ -71,6 +92,7 @@ export function createPlayer(board) {
       board.paintEnergy();
       return n > 0 ? 60 : 0;
     },
+
     draw({ uid }) {
       const card = board.find(uid);
       me.draw = Math.max(0, me.draw - 1);
@@ -91,62 +113,73 @@ export function createPlayer(board) {
       play('flip');
       return 180;
     },
+
     play(event) {
       me.energy = event.energy;
       board.paintEnergy();
-      board.launch(event.uid, event.target);
-      board.hop(event.uid);
       const card = board.find(event.uid);
-      if (card?.kind !== 'power') me.discard += 1;
-      if (card?.signature) {
-        return banner({ stamp: card.owner.name, title: card.name, art: bust(card.owner.key), cls: 'is-signature' }, 760) * 0.55;
+      board.launch(event.uid, event.target, event.auto);
+      if (card?.kind !== 'power' && !event.auto) me.discard += 1;
+      const strikes = strikesNext();
+      const moves = { skill: event.act === 'skill' || !strikes, still: !strikes };
+      const contact = cast.strike(idOf(event.by), moves);
+      // 联动牌两个人一起上。
+      if (event.with) cast.strike(idOf(event.with), { ...moves, skill: true });
+      if (event.auto) board.word(event.by, '自动打出');
+      if (card?.owner && !event.again && (card.tier === 3 || event.with)) {
+        banner({ stamp: event.with ? '联动' : card.owner.name, title: card.name, art: bust(card.owner.key), cls: 'is-signature' }, 760);
+        return Math.max(contact, 240);
       }
-      return 130;
+      return strikes ? contact : 90;
     },
-    hit({ from, to, n, lost, hp, block, count }) {
+    hit({ from, to, n, lost, hp, block, index, count }) {
       const foe = unit(to);
-      Object.assign(foe ? foe.state : me, { hp, block });
-      const text = lost ? String(lost) : '挡住';
-      pop(spot(to), text, lost ? 'hit' : 'block');
+      pop(spot(to), lost ? String(lost) : '挡住', lost ? 'hit' : 'block');
       if (foe) foe.hurt(lost ? 'hit' : 'block');
+      else if (isAlly(to)) cast.hurt(to);
       else board.hurt(lost, n);
-      repaint(to);
+      note(to, { hp, block });
       play(lost ? 'hit' : 'guard');
-      return from === 'me' && count > 3 ? 90 : 130;
+      // 群攻是同一下打到好几个，一起受击。
+      if (next?.type === 'hit' && next.from === from && next.to !== to && next.index === index) return 0;
+      return from === 'me' && count > 3 ? 80 : 110;
     },
+
     lose({ who, n, hp, why }) {
       const foe = unit(who);
-      (foe ? foe.state : me).hp = hp;
       pop(spot(who), n, why === 'burn' ? 'burn' : 'hit');
       if (foe) foe.hurt(why === 'burn' ? 'burn' : 'hit');
-      else shake(board.meBox, 5);
-      repaint(who);
+      else if (!isAlly(who)) board.hurt(n);
+      note(who, { hp });
       play('hit');
       return 150;
     },
+
     block({ who, n, value }) {
-      (unit(who)?.state || me).block = value;
-      repaint(who);
+      note(who, { block: value });
       if (n <= 0) return 0;
       pop(spot(who), `+${n}`, 'block');
       play('guard');
       return 130;
     },
     heal({ who, n, hp }) {
-      (unit(who)?.state || me).hp = hp;
-      repaint(who);
+      note(who, { hp });
       if (!n) return 0;
       pop(spot(who), `+${n}`, 'heal');
       play('coin');
       return 140;
     },
+
     status({ who, id, n, value }) {
-      setStatus(who, id, value);
-      repaint(who);
+      if (!isAlly(who)) {
+        setStatus(who, id, value);
+        repaint(who);
+      }
       if (n <= 0) return 0;
       pop(spot(who), `${statusName(id)} ${n}`, GOOD.includes(id) ? 'gain' : 'curse');
       return 110;
     },
+
     discard({ uid, why }) {
       hand.remove(uid, spotOf(board.piles.discard), { ms: 220, scale: 0.25 });
       me.discard += 1;
@@ -154,42 +187,98 @@ export function createPlayer(board) {
       return why === 'turn' ? 30 : 90;
     },
     exhaust({ uid }) {
-      if (hand.has(uid)) hand.remove(uid, { ...board.meSpot(), y: 0 }, { ms: 360, scale: 0.7, spin: 0 });
+      if (hand.has(uid)) hand.remove(uid, { ...spotOf(board.piles.discard), y: 0 }, { ms: 360, scale: 0.7, spin: 0 });
       else me.discard = Math.max(0, me.discard - 1);
       board.paintPiles();
       return 60;
     },
-    add_card() {
-      me.discard += 1;
+
+    create({ uid, to }) {
+      const card = board.find(uid);
+      if (to === 'hand' && card) {
+        hand.add(card, board.meSpot());
+        return 90;
+      }
+      if (to === 'discard') me.discard += 1;
+      else me.draw += 1;
       board.paintPiles();
-      pop(spotOf(board.piles.discard), '杂音', 'curse');
+      const pile = board.piles[to] || board.piles.discard;
+      pop(spotOf(pile), card?.name || '杂音', card?.kind === 'junk' ? 'curse' : 'gain');
       return 120;
     },
+
+    gauge({ id, value }) {
+      board.gauges.set(id, value);
+      return 0;
+    },
+    bombs({ who, bombs }) {
+      const foe = unit(who);
+      if (!foe) return 0;
+      foe.state.bombs = bombs;
+      foe.paint();
+      return 60;
+    },
+    summon(event) {
+      board.summoned(event);
+      play('place');
+      return 220;
+    },
+    /** 流形换了照着的人：近战的样子还是远程的样子。 */
+    flow_form({ form }) {
+      board.reshape(form);
+      return 60;
+    },
+    ally_level({ who, level }) {
+      board.gauges.ally(who, { level });
+      cast.stance(who, Math.min(3, level));
+      return 80;
+    },
+    summon_act: ({ who }) => cast.strike(who, { still: !strikesNext() }),
+    talent({ key }) {
+      board.word(key, '天赋');
+      return 80;
+    },
+    band() {
+      const own = document.querySelector('.ex-hud [data-band]');
+      if (own) move(own, [{ transform: 'none' }, { transform: 'scale(1.3)' }, { transform: 'none' }], 420);
+      return 80;
+    },
+    band_task(event) {
+      bandStep(event);
+      return 0;
+    },
+    band_reward(event) {
+      bandReward(event);
+      return 500;
+    },
+    stun({ who }) {
+      unit(who)?.word('动弹不得');
+      return 180;
+    },
+
     aura({ uid }) {
       board.aura(uid);
       return 60;
     },
     aura_fire: () => 60,
     relic({ id }) {
-      board.badge(relicIcon(id));
+      board.badge(artImage('relics', id), id);
       return 90;
     },
-    bonus({ id }) {
-      board.badge(icon(id.split(':')[0]) || icon('users'));
-      return 90;
-    },
+
     passive({ who, name }) {
       unit(who)?.word(name);
       return 160;
     },
+
     enemy_act({ who }) {
-      unit(who).windup();
-      // 后面跟着攻击就等到压过来的那一刻再结算。
-      return next?.type === 'hit' ? 330 : 260;
+      const strikes = strikesNext();
+      const contact = cast.strike(who, { skill: !strikes, still: !strikes });
+      return strikes ? contact : 200;
     },
-    bound({ who }) {
+    bound({ who, name }) {
       if (who === 'me') pop(board.meSpot(), '束缚 费用 −1', 'curse');
-      else unit(who).word('动弹不得');
+      else unit(who)?.word(name || '动弹不得');
       return 260;
     },
     phase: (event) => unit(event.who).phase(event) * 0.85,
@@ -198,12 +287,17 @@ export function createPlayer(board) {
       return 200;
     },
     intent({ who, intent }) {
-      unit(who).intent(intent);
+      unit(who)?.intent(intent);
       return 0;
     },
+
     death({ who }) {
-      if (who === 'me') return 300;
-      unit(who).die();
+      if (who === 'me') {
+        cast.fall();
+        return 700;
+      }
+      if (unit(who)) unit(who).die();
+      else cast.die(who);
       play('place');
       return 200;
     },
@@ -214,6 +308,7 @@ export function createPlayer(board) {
     for (let index = 0; index < events.length && !stopped; index += 1) {
       const event = events[index];
       next = events[index + 1];
+      rest = events.slice(index + 1, index + 24);
       await wait(HANDLERS[event.type]?.(event) || 0);
     }
   }

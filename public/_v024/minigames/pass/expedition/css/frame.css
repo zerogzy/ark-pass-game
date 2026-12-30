@@ -1,4 +1,5 @@
-/* 远征自己的外框：颜色、局内常驻条、底部按钮条、说明气泡、菜单和规则。共用的外框在 ../play/shell.css。 */
+/* 远征自己的外框：颜色、底部按钮条、说明气泡、菜单和规则。共用的外框在 ../play/shell.css，局内的横屏外框在 run.css。
+   长度大多写 rem：大厅里 1rem 就是 100 像素，局内由 js/field.js 按场地大小换算。 */
 
 /* 标题字，只含远征里会出现的字，由 design/play/make-font.py 裁出 */
 @font-face {
@@ -8,6 +9,7 @@
   font-display: swap;
 }
 
+html { font-size: 100px; }
 body {
   --title: "Pass Print", "Echo Print SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --ex-hit: #cf2f4c;
@@ -30,44 +32,7 @@ body {
 }
 
 .ex-running :is(.pl-top, .pl-tabs), .ex-deeper .pl-tabs { display: none; }
-.ex-fighting .pl-stage { display: none; }
-
-/* ---------- 局内常驻条 ---------- */
-
-.ex-hud {
-  position: relative;
-  z-index: 15;
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 8px;
-  height: calc(64px + var(--edge-top));
-  padding: var(--edge-top) 24px 0;
-  border-bottom: 1px solid var(--line);
-  background: var(--panel);
-}
-.ex-hud button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: 44px;
-  height: 40px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--field-bg);
-}
-.ex-hud button:hover { border-color: var(--btn-border); background: var(--btn-hover); }
-.ex-hud button b { font: 700 16px/1 var(--display); font-variant-numeric: tabular-nums; }
-.ex-hud .ex-hud-back { width: 40px; min-width: 40px; padding: 0; }
-.ex-hud-main { display: flex; flex: 1 1 auto; align-items: center; gap: 20px; min-width: 0; padding-left: 6px; }
-.ex-hud-main > span:not(.pl-stamp) { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.ex-hud-main b { font: 800 22px/1 var(--display); font-variant-numeric: tabular-nums; }
-.ex-hud-main small { color: var(--muted); font: 600 14px/1 var(--display); }
-.ex-hud-main i { font-style: normal; }
-.ex-hud-hp .pl-icon { color: var(--ex-hit); }
-.ex-hud-supply .pl-icon { color: var(--ex-gold); }
+.ex-fighting .pl-stage { display: none !important; }
 
 /* ---------- 底部按钮条 ---------- */
 
@@ -77,12 +42,12 @@ body {
   display: flex;
   flex: 0 0 auto;
   justify-content: center;
-  gap: 12px;
-  padding: 12px 24px calc(12px + var(--edge-bottom));
+  gap: .12rem;
+  padding: .12rem .24rem calc(.12rem + var(--edge-bottom));
   border-top: 1px solid var(--line);
   background: var(--panel);
 }
-.ex-go .btn { flex: 0 1 240px; min-height: 48px; font-size: 15px; }
+.ex-go .btn { flex: 0 1 2.4rem; min-height: .48rem; font-size: .15rem; }
 
 /* ---------- 说明气泡 ---------- */
 
@@ -90,80 +55,69 @@ body {
   position: fixed;
   z-index: 70;
   display: grid;
-  gap: 8px;
+  gap: .08rem;
   width: max-content;
-  max-width: min(300px, calc(100vw - 20px));
-  padding: 12px 14px;
+  max-width: min(3rem, calc(100% - .2rem));
+  padding: .12rem .14rem;
   border: 1px solid var(--toast-border);
-  border-radius: 12px;
+  border-radius: .12rem;
   background: var(--toast-bg);
   box-shadow: var(--shadow);
   animation: pl-fade .12s;
 }
-.ex-tip p { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 8px; }
+.ex-tip p { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px .08rem; }
 .ex-tip p > b:first-child { grid-column: 1 / -1; }
-.ex-tip b { font-size: 14px; }
-.ex-tip span { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+.ex-tip b { font-size: .14rem; }
+.ex-tip span { grid-column: 1 / -1; color: var(--muted); font-size: .13rem; }
 
 /* ---------- 菜单、规则、弹层里的零件 ---------- */
 
-.ex-toggle > i { position: relative; flex: 0 0 auto; width: 44px; height: 26px; border-radius: 13px; background: var(--line); transition: background .2s; }
-.ex-toggle > i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.ex-toggle > i { position: relative; flex: 0 0 auto; width: .44rem; height: .26rem; border-radius: .13rem; background: var(--line); transition: background .2s; }
+.ex-toggle > i::after { content: ""; position: absolute; top: 3px; left: 3px; width: .2rem; height: .2rem; border-radius: 50%; background: #fff; transition: transform .2s; }
 .ex-toggle[aria-pressed="true"] > i { background: var(--good); }
-.ex-toggle[aria-pressed="true"] > i::after { transform: translateX(18px); }
+.ex-toggle[aria-pressed="true"] > i::after { transform: translateX(.18rem); }
 
-.ex-rules { display: grid; gap: 16px; padding-top: 4px; }
-.ex-rules li { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 1px 14px; }
-.ex-rules i { display: grid; grid-row: span 2; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--coat); color: var(--coat-ink); }
-.ex-rules i .pl-icon { width: 25px; height: 25px; }
-.ex-rules b { align-self: end; font-size: 15px; }
-.ex-rules span { align-self: start; color: var(--muted); font-size: 13px; }
+.ex-rules { display: grid; gap: .16rem; padding-top: .04rem; }
+.ex-rules li { display: grid; grid-template-columns: .48rem 1fr; align-items: center; gap: 1px .14rem; }
+.ex-rules i { display: grid; grid-row: span 2; place-items: center; width: .48rem; height: .48rem; border-radius: .12rem; background: var(--coat); color: var(--coat-ink); }
+.ex-rules i .pl-icon { width: .25rem; height: .25rem; }
+.ex-rules b { align-self: end; font-size: .15rem; }
+.ex-rules span { align-self: start; color: var(--muted); font-size: .13rem; }
 
 /* 键盘操作，只给用鼠标的电脑看 */
-.ex-keys { display: none; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 2; }
-.ex-keys kbd { padding: 1px 7px; border: 1px solid var(--btn-border); border-radius: 5px; background: var(--field-bg); color: var(--text); font: 700 12px/1.5 var(--display); }
+.ex-keys { display: none; margin-top: .18rem; padding-top: .14rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .13rem; line-height: 2; }
+.ex-keys kbd { padding: 1px .07rem; border: 1px solid var(--btn-border); border-radius: .05rem; background: var(--field-bg); color: var(--text); font: 700 .12rem/1.5 var(--display); }
 @media (hover: hover) and (pointer: fine) {
   .ex-keys { display: block; }
 }
 
-.ex-zoom { display: grid; justify-content: center; padding: 4px 0 8px; }
-.ex-zoom .ex-card { width: 232px; }
-.ex-zoom.is-pair { grid-template-columns: minmax(0, 200px) auto minmax(0, 200px); align-items: center; gap: 6px; }
+.ex-zoom { display: grid; justify-content: center; padding: .04rem 0 .08rem; }
+.ex-zoom .ex-card { width: 2.32rem; }
+.ex-zoom.is-pair { grid-template-columns: minmax(0, 2rem) auto minmax(0, 2rem); align-items: center; gap: .06rem; }
 .ex-zoom.is-pair .ex-card { width: 100%; }
 .ex-zoom > .pl-icon { color: var(--faint); }
-.ex-words { display: grid; gap: 10px; margin-top: 10px; }
+.ex-words { display: grid; gap: .1rem; margin-top: .1rem; }
 .ex-words:empty { display: none; }
-.ex-word { display: grid; grid-template-columns: 20px 40px 1fr; align-items: start; gap: 8px; font-size: 13px; }
+.ex-word { display: grid; grid-template-columns: .2rem .4rem 1fr; align-items: start; gap: .08rem; font-size: .13rem; }
 .ex-word span { color: var(--muted); }
-.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; }
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(1.04rem, 1fr)); gap: .12rem; }
 
-.ex-relic { display: grid; flex: 0 0 auto; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--ex-ink); color: #fff; }
-.ex-relic .pl-icon { width: 28px; height: 28px; }
-.ex-relic.is-boss { background: var(--coat); color: var(--coat-ink); }
-[data-theme="dark"] .ex-relic:not(.is-boss) { background: #f4f3ef; color: var(--ex-ink); }
+.ex-relic { display: grid; flex: 0 0 auto; place-items: center; width: .48rem; height: .48rem; border-radius: .12rem; background: radial-gradient(circle at 50% 38%, #4a505c, #1b1e24); color: #fff; }
+.ex-relic img { width: 90%; height: 90%; object-fit: contain; }
+.ex-running .ex-relic img ~ .pl-icon, .ex-relic img ~ .pl-icon, .ex-tile > i img ~ .pl-icon { display: none; }
+.ex-relic .pl-icon { width: .28rem; height: .28rem; }
+.ex-relic.is-boss { background: radial-gradient(circle at 50% 38%, #b0476a, #4a1428); color: #fff; }
 .ex-row-copy { display: grid; flex: 1 1 auto; gap: 2px; min-width: 0; }
-.ex-row-copy b { font-size: 15px; }
-.ex-row-copy small { color: var(--muted); font-size: 13px; line-height: 1.45; text-wrap: pretty; }
-.ex-count { margin-left: auto; font: 700 18px/1 var(--display); font-variant-numeric: tabular-nums; }
-.ex-relic-big { display: flex; align-items: center; gap: 16px; padding: 4px 0 8px; font-size: 15px; }
-.ex-relic-big .ex-relic { width: 72px; height: 72px; border-radius: 16px; }
-.ex-relic-big .pl-icon { width: 42px; height: 42px; }
+.ex-row-copy b { font-size: .15rem; }
+.ex-row-copy small { color: var(--muted); font-size: .13rem; line-height: 1.45; text-wrap: pretty; }
+.ex-count { margin-left: auto; font: 700 .18rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.ex-relic-big { display: flex; align-items: center; gap: .16rem; padding: .04rem 0 .08rem; font-size: .15rem; }
+.ex-relic-big .ex-relic { width: .72rem; height: .72rem; border-radius: .16rem; }
+.ex-relic-big .pl-icon { width: .42rem; height: .42rem; }
 
 @media (max-width: 760px) {
-  .ex-hud { gap: 6px; height: calc(52px + var(--edge-top)); padding: var(--edge-top) 12px 0; }
-  .ex-hud .ex-hud-back { display: none; }
-  .ex-hud-main { gap: 14px; padding-left: 2px; }
-  .ex-hud-main b { font-size: 20px; }
-  .ex-hud button { gap: 4px; padding: 0 10px; }
-  .ex-go { gap: 10px; padding: 10px 14px calc(12px + var(--edge-bottom)); }
-  .ex-go .btn { flex: 1 1 0; }
-  .ex-go .btn:first-child:not(:last-child) { flex: 0 0 auto; }
-  .ex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-}
-@media (max-width: 380px) {
-  .ex-hud { gap: 5px; }
-  .ex-hud-main { gap: 10px; }
-  .ex-hud-main b { font-size: 18px; }
-  .ex-hud-main > span:not(.pl-stamp) { gap: 4px; }
-  .ex-hud button { min-width: 40px; padding: 0 8px; }
+  body:not(.ex-running) .ex-go { gap: .1rem; padding: .1rem .14rem calc(.12rem + var(--edge-bottom)); }
+  body:not(.ex-running) .ex-go .btn { flex: 1 1 0; }
+  body:not(.ex-running) .ex-go .btn:first-child:not(:last-child) { flex: 0 0 auto; }
+  body:not(.ex-running) .ex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .1rem; }
 }
