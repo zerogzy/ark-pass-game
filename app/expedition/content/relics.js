@@ -44,7 +44,7 @@ const FIGHT = [
   // 消耗
   { id: 'shredder', name: '碎纸机', tag: 'exhaust', triggers: [{ on: 'exhaust', fx: [block(3), draw(1)], limit: 3 }] },
   { id: 'stove', name: '酒精炉', tag: 'exhaust', triggers: [{ on: 'exhaust', fx: [status('burn', 2, 'foes')] }] },
-  { id: 'compost', name: '堆肥桶', tag: 'exhaust', triggers: [{ on: 'exhaust', every: 3, fx: [energy(1)] }] },
+  { id: 'compost', name: '堆肥桶', tag: 'exhaust', triggers: [{ on: 'exhaust', every: 3, limit: 1, fx: [energy(1)] }] },
   { id: 'ash', name: '烟灰缸', tag: 'exhaust', triggers: [{ on: 'turnStart', fx: [{ op: 'lose', n: 0, to: 'random', per: { what: 'exhausted', n: 1 } }] }] },
   { id: 'thermometer', name: '裂开的温度计', tag: 'exhaust', after: ['stove', 'core'], mods: { burnPlus: 1 } },
 
@@ -66,7 +66,7 @@ const FIGHT = [
 
   // 减益和控制
   { id: 'flare', name: '信号枪', tag: 'debuff', triggers: [{ on: 'turnStart', every: 3, fx: [status('vulnerable', 1, 'foes')] }] },
-  { id: 'gasmask', name: '旧防毒面具', tag: 'debuff', triggers: [{ on: 'taken', limit: 1, fx: [status('weak', 1, 'foe')] }] },
+  { id: 'gasmask', name: '旧防毒面具', tag: 'debuff', triggers: [{ on: 'turnStart', every: 3, fx: [status('weak', 1, 'foes')] }] },
   { id: 'lens', name: '观测镜片', tag: 'debuff', mods: { vulnerable: 0.25 } },
   { id: 'pin', name: '一盒图钉', tag: 'debuff', triggers: [{ on: 'debuff', every: 3, fx: [lose(7)] }] },
   { id: 'rope', name: '登山绳结', tag: 'control', mods: { bindPlus: 1 } },

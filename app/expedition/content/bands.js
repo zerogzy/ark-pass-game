@@ -59,14 +59,14 @@ export const BAND_LIST = [
     unlock: { text: '累计赢下 20 场作战', key: 'battles', need: 20 },
     task: {
       text: '一回合打出的牌', on: 'turn_done', mode: 'best', count: (run, { played }) => played,
-      steps: [{ need: 6, reward: 'chip' }, { need: 8, reward: 'relic' }, { need: 11, reward: 'relic' }, { need: 14, reward: 'bossRelic' }],
+      steps: [{ need: 7, reward: 'chip' }, { need: 9, reward: 'relic' }, { need: 11, reward: 'relic' }, { need: 14, reward: 'bossRelic' }],
     },
   },
   {
     id: 'summit', name: '高规格分队', line: '只接最难的单子。',
     unlock: { text: '累计击败 5 名强敌', key: 'elites', need: 5 },
     task: {
-      text: '5 回合内击败强敌或首领', on: 'battle_won', count: (run, { kind, turns }) => (kind !== 'battle' && turns <= 5 ? 1 : 0),
+      text: '4 回合内击败强敌或首领', on: 'battle_won', count: (run, { kind, turns }) => (kind !== 'battle' && turns <= 4 ? 1 : 0),
       steps: [{ need: 1, reward: 'relic' }], loop: true,
     },
     acts: [{ op: 'refineRandom', n: 1 }],
@@ -74,7 +74,7 @@ export const BAND_LIST = [
   {
     id: 'salvage', name: '物尽其用分队', line: '没有废品，只有还没谈拢的价钱。',
     unlock: { text: '打到深度 2', key: 'depth', need: 2 },
-    mods: { sell: 3, refresh: 1 }, pickup: [{ op: 'supply', n: 60 }, { op: 'relic' }],
+    mods: { sell: 3, refresh: 1 }, pickup: [{ op: 'supply', n: 80 }, { op: 'relic' }],
   },
   {
     id: 'people', name: '以人为本分队', line: '行李越少，走得越远。',
@@ -95,7 +95,7 @@ export const BAND_LIST = [
     unlock: { text: '累计击败 3 名首领', key: 'bosses', need: 3 },
     task: {
       text: '击倒敌人', on: 'battle_won', count: (run, { kills }) => kills,
-      steps: [{ need: 15, reward: 'relic' }], loop: true,
+      steps: [{ need: 22, reward: 'bossRelic' }], loop: true,
     },
   },
 ];

@@ -12,7 +12,7 @@ const own = (needs, tag, list) => list.map((relic) => ({ needs, tag, ...relic })
 
 export const FRONT_RELICS = [
   ...own('texas', 'discard', [
-    { id: 'spare_key', name: '备用车钥匙', triggers: [{ on: 'nimble', every: 3, fx: [energy(1)] }] },
+    { id: 'spare_key', name: '备用车钥匙', triggers: [{ on: 'nimble', every: 3, limit: 1, fx: [energy(1)] }] },
     { id: 'raincoat', name: '雨夜的外套', triggers: [{ on: 'nimble', limit: 3, fx: [block(3)] }] },
     { id: 'rain_shard', name: '剑雨残片', text: '每回合第一次自动打出的灵动牌打两遍。' },
     { id: 'wolf_tag', name: '磨花的狼牌', text: '回合结束时，灵动牌留在手里。' },
