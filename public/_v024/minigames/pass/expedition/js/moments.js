@@ -10,8 +10,24 @@ const WAIT = { spin: 1750, boom: 380, found: 380, sold: 900, hand: 480, cut: 260
 const BIG = ['relic', 'chip', 'card', 'refine'];
 const LOSS = ['hp', 'noise', 'bomb'];
 
+/** 有后果的几间，选了什么就写什么；没列出来的按得失算。 */
+const TITLES = {
+  loan: { small: ['按了手印', 'even'], big: ['按了手印', 'even'] },
+  collector: { pay: ['两清', 'good'], pawn: ['两清', 'even'], part: ['拿命抵', 'bad'] },
+  pup: { keep: ['跟定你了', 'good'], feed: ['吃饱了', 'good'] },
+  pup_grown: { free: ['再见', 'good'], stay: ['还要背', 'good'] },
+  planter: { card: ['种下了', 'even'], supply: ['种下了', 'even'] },
+  bounty: { mark: ['圈上了', 'even'] },
+  letter: { carry: ['收好了', 'even'], peek: ['拆开了', 'bad'] },
+  reply: { deny: ['他看出来了', 'bad'] },
+  advance: { take: ['记在账上', 'even'] },
+  dues: { give: ['还了', 'good'] },
+};
+
 /** 这一步算什么结果，没有值得演的返回 null。 */
-function verdict(events, haul, board) {
+function verdict(events, haul, { id, board, did }) {
+  const title = events.some(({ type }) => type === 'event_choice') && TITLES[id]?.[did?.id];
+  if (title) return title;
   const told = events.filter(({ type }) => type === 'room');
   const has = (what) => told.findLast((event) => event.what === what);
   if (has('boom') || has('cut')?.right === false) return ['炸了', 'bad'];
@@ -32,8 +48,8 @@ function verdict(events, haul, board) {
 const hold = (ms) => (pace.fast ? ms * 0.7 : ms);
 const RAYS = Array.from({ length: 12 }, (_, index) => `<i style="rotate:${index * 30}deg"></i>`).join('');
 
-export function playMoment(stage, events, haul, board) {
-  const result = verdict(events, haul, board);
+export function playMoment(stage, events, haul, room) {
+  const result = verdict(events, haul, room);
   if (!result) return;
   const [title, tone] = result;
   const wait = Math.max(0, ...events.filter(({ type }) => type === 'room').map(({ what }) => WAIT[what] || 0));

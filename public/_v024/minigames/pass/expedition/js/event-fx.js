@@ -1,9 +1,10 @@
 // 房间里每一步的动静：翻开、开箱、转盘、砸中、打响。棋盘已经画成最新的样子，这里在上面补播一遍。
 import { sound } from '../../play/shell.js?v=20261230-87';
-import { SLICE } from './boards.js?v=20261230-87';
+import { SLICE } from './boards-games.js?v=20261230-87';
 import { field } from './field.js?v=20261230-87';
 import { move, shake } from './fx.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
+import { prop } from './things.js?v=20261230-87';
 import { faceTile } from './tiles.js?v=20261230-87';
 
 const FLIP = [{ transform: 'rotateY(90deg)' }, { transform: 'none' }];
@@ -18,7 +19,7 @@ function flash(box, slots, faces) {
     const cell = cellOf(box, slot);
     if (!cell) return;
     const shown = document.createElement('div');
-    shown.innerHTML = faceTile(faces[order], { cls: 'is-open is-wrong' });
+    shown.innerHTML = `<div class="ex-file is-open is-wrong"><u></u>${faceTile(faces[order])}<s></s></div>`;
     const face = shown.firstElementChild;
     cell.replaceWith(face);
     if (order) move(face, FLIP, 200);
@@ -34,7 +35,7 @@ function boom(box) {
   sound.play('hit');
   const blast = document.createElement('i');
   blast.className = 'ex-blast';
-  blast.innerHTML = icon('bomb');
+  blast.innerHTML = prop('chest_burst');
   box.append(blast);
   move(blast, [{ transform: 'scale(.3)', opacity: 1 }, { transform: 'scale(2.6)', opacity: 0 }], 620, { then: () => blast.remove() });
 }
@@ -83,8 +84,8 @@ function bids(box, events) {
 function gavel(box) {
   const el = document.createElement('i');
   el.className = 'ex-gavel';
-  el.innerHTML = icon('hammer');
-  box.append(el);
+  el.innerHTML = prop('gavel');
+  (box.querySelector('.ex-block') || box).append(el);
   const down = { transform: 'rotate(18deg)', opacity: 1 };
   move(el, [{ transform: 'rotate(-70deg)', opacity: 0 }, { transform: 'rotate(-60deg)', opacity: 1, offset: 0.3 }, { ...down, offset: 0.55 }, { ...down, offset: 0.85 }, { opacity: 0 }], 900, { then: () => el.remove() });
   setTimeout(() => {
@@ -95,8 +96,8 @@ function gavel(box) {
 
 /** 押上牌以后三只杯子来回换位置。 */
 function shuffle(box) {
-  const cups = [...box.querySelectorAll('.ex-cups > *')];
-  const width = 124 * field.unit;
+  const cups = [...box.querySelectorAll('.ex-cups > :not(.ex-stake)')];
+  const width = cups[1].offsetLeft - cups[0].offsetLeft;
   const ways = [[0, 1, 2, 0, 0], [0, -1, -1, 1, 0], [0, 0, -1, -1, 0]];
   cups.forEach((cup, index) => move(cup, ways[index].map((step) => ({ transform: `translateX(${step * width}px)` })), 1300, { easing: 'linear' }));
 }
@@ -123,6 +124,7 @@ const PLAYS = {
   },
   boom,
   spin,
+  found: (box) => pulse(box, '.ex-safe', [{ transform: 'none' }, { transform: 'scale(1.08)' }, { transform: 'none' }]),
   erase: (box) => pulse(box, '.is-erased', RATTLE),
   pass: (box) => pulse(box, '.ex-auction .is-out', RATTLE),
   sold: gavel,
@@ -134,10 +136,13 @@ const PLAYS = {
     if (me) move(me, slam(60 * field.unit), 520);
   },
   draw(box) {
-    pulse(box, '.ex-seven .ex-card:last-child', FLIP);
+    pulse(box, '.ex-fan > :last-child', FLIP);
     pulse(box, '.ex-seven > p b', [{ transform: 'scale(2.1)' }, { transform: 'scale(.9)' }, { transform: 'none' }]);
   },
-  guess: (box) => pulse(box, '.ex-vault li:last-child'),
+  guess(box, { exact }) {
+    pulse(box, '.ex-vault li:last-child');
+    if (exact < 3) pulse(box, '.ex-safe', RATTLE);
+  },
   shoot(box, { index }) {
     const cell = cellOf(box, index);
     if (cell) move(cell, RATTLE, 300);
@@ -161,7 +166,7 @@ const PLAYS = {
   water: (box) => pulse(box, '.ex-meter', RATTLE),
   door: (box) => pulse(box, '.ex-track .is-at'),
   page: (box) => pulse(box, '.ex-pages .ex-row-offer > *', FLIP),
-  trade: (box, { index }) => pulse(box, `.ex-traders > :nth-child(${index + 1})`),
+  trade: (box, { index }) => pulse(box, `.ex-stalls > :nth-child(${index + 1})`),
 };
 
 export function playRoom(box, events, before, { kind, board }) {
