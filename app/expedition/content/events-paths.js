@@ -116,4 +116,134 @@ const CHEST = {
   }],
 };
 
-export const PATH_ROOMS = [WRECK, CHEST];
+const SOUNDS = ['水声', '钟声', '风声'];
+/** 四层的好门后面是什么，坏门掉多少生命。 */
+const FLOORS = [
+  { what: ['supply', 40], pain: 4 },
+  { what: ['chip'], pain: 5 },
+  { what: ['rare'], pain: 7 },
+  { what: ['relic'], pain: 9 },
+];
+const DOOR_TEXT = { good: '门后有东西', empty: '门后是空的', bad: '门后有埋伏' };
+
+function openFloor(k) {
+  k.d.doors = k.some([0, 1, 2], 2);
+}
+
+/** 三种声音：每种声音在这一趟里固定对应好门、空门、坏门，开过一次就知道了。 */
+const LIFT = {
+  id: 'lift',
+  kind: 'path',
+  name: '三种声音',
+  who: null,
+  text: '电梯只往下。每层两扇门，门缝里漏出声音：水声、钟声、风声。\n有一种后面是好东西，一种什么都没有，一种不该开。整趟都不会变。',
+  open(k) {
+    k.hidden.map = k.mix(['good', 'empty', 'bad']);
+    Object.assign(k.d, { at: 0, known: [null, null, null], got: [] });
+    openFloor(k);
+  },
+  board: ({ d }) => ({
+    steps: FLOORS.map((floor, i) => `地下 ${i + 1} 层`),
+    at: d.at,
+    meter: null,
+    doors: d.doors.map((sound) => ({ sound, name: SOUNDS[sound], known: d.known[sound] })),
+    bag: d.got.map(faceOf),
+    bag_max: null,
+    found: [],
+  }),
+  options: ({ d }) => [
+    {
+      id: 'door',
+      label: '推开一扇',
+      effects: [`好门：${['补给', '一枚芯片', '一张难得的牌', '一件收藏品'][d.at]}`, `坏门：生命 −${FLOORS[d.at].pain}`],
+      slots: [0, 1],
+      act(k, { index }) {
+        const sound = d.doors[index];
+        const what = k.hidden.map[sound];
+        const { what: loot, pain } = FLOORS[d.at];
+        d.known[sound] = what;
+        k.emit('door', { index, sound, result: what });
+        if (what === 'good') {
+          const item = k.roll(...loot);
+          d.got.push(item);
+          k.take(item);
+        }
+        if (what === 'bad') k.hurt(pain);
+        k.say(`${SOUNDS[sound]}：${DOOR_TEXT[what]}。`);
+        d.at += 1;
+        if (d.at < FLOORS.length) openFloor(k);
+        else {
+          d.at -= 1;
+          k.end('电梯到底了。灯闪了两下，换成了向上的箭头。');
+        }
+      },
+    },
+    { id: 'leave', label: '按向上键', act: (k) => k.end('门合上的时候，你好像又听见了什么。') },
+  ],
+};
+
+const WARMTH = 6;
+const STRETCH = ['林线', '冰河', '风口', '山脊'];
+const FINDS = [['supply', 30], ['card'], ['chip'], ['supply', 45]];
+
+function openStretch(k) {
+  const { d } = k;
+  d.steep = k.int(3, 5);
+  d.item = k.roll(...FINDS[d.at]);
+}
+
+/** 跟着脚印：陡路伤人，缓路费体温但能捡东西。体温耗尽就倒在半路。 */
+const SNOW = {
+  id: 'snow',
+  kind: 'path',
+  name: '跟着脚印',
+  who: 'char_199_yak',
+  text: '一串脚印往山里去，很新，又很旧。角峰裹紧披风：“走陡坡伤膝盖，走缓坡耗体温。四段路，别冻僵在半道上。”',
+  open(k) {
+    Object.assign(k.d, { at: 0, warm: WARMTH, got: [] });
+    openStretch(k);
+  },
+  board: ({ d }) => ({
+    steps: STRETCH,
+    at: d.at,
+    meter: { name: '体温', value: Math.max(0, d.warm), max: WARMTH },
+    doors: null,
+    bag: d.got.map(faceOf),
+    bag_max: null,
+    found: d.item ? [faceOf(d.item)] : [],
+  }),
+  options({ d }) {
+    const walk = (warmth, item) => (k) => {
+      d.warm -= warmth;
+      k.emit('step', { warmth: d.warm });
+      if (d.warm <= 0) {
+        k.hurt(10);
+        k.end('你在雪里坐了下去。醒来时已经在山脚，角峰一句话也没说。');
+        return;
+      }
+      if (item) {
+        d.got.push(item);
+        k.take(item);
+      }
+      if (d.at < STRETCH.length - 1) {
+        d.at += 1;
+        openStretch(k);
+        return;
+      }
+      const pack = [k.roll('relic'), k.roll('rare')];
+      d.item = null;
+      k.emit('found', { faces: pack.map(faceOf) });
+      k.takeAll(pack);
+      k.end(`脚印停在一块石头前。人早就不在了，包还在：${listItems(pack).join('、')}。`);
+    };
+    return [
+      { id: 'steep', label: '走陡坡', cost: { hp: d.steep }, effects: [`生命 −${d.steep}`, '体温 −1'], act: walk(1, null) },
+      {
+        id: 'gentle', label: '走缓坡', effects: ['体温 −2', `捡到${listItems([d.item])[0]}`], hint: d.warm <= 2 ? '体温归零会倒下，生命 −10' : '', act: walk(2, d.item),
+      },
+      { id: 'leave', label: '掉头下山', act: (k) => k.end('你最后看了一眼那串脚印。雪很快就把它盖住了。') },
+    ];
+  },
+};
+
+export const PATH_ROOMS = [WRECK, LIFT, SNOW, CHEST];

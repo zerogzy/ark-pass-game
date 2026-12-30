@@ -9,6 +9,7 @@ import { CRAFT_ROOMS } from './events-craft.js';
 import { FIGHT_ROOMS } from './events-fights.js';
 import { GAME_ROOMS } from './events-games.js';
 import { PATH_ROOMS } from './events-paths.js';
+import { PUZZLE_ROOMS } from './events-puzzles.js';
 import { STORY_ROOMS } from './events-story.js';
 import { VISIT_ROOMS } from './events-visits.js';
 
@@ -16,6 +17,7 @@ const tagged = (group, rooms) => rooms.map((room) => ({ group, ...room }));
 
 export const EVENTS = [
   ...tagged('game', GAME_ROOMS),
+  ...tagged('game', PUZZLE_ROOMS),
   ...tagged('craft', CRAFT_ROOMS),
   ...tagged('fight', FIGHT_ROOMS),
   ...tagged('path', PATH_ROOMS),
