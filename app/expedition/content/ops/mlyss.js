@@ -15,7 +15,7 @@ export const MLYSS = {
     { name: '原样奉还', text: '照着敌人，把它的重击打回它自己身上。' },
   ],
   deck: ['mlyss_bolt', 'mlyss_veil', 'mlyss_shape', 'mlyss_bolt', 'mlyss_veil', 'mlyss_bolt', 'mlyss_veil', 'mlyss_press', 'mlyss_veil', 'mlyss_bolt'],
-  summons: [{ id: 'flow', name: '流形', model: 'char_249_mlyss', hp: 14, max: 1, act: [] }],
+  summons: [{ id: 'flow', name: '流形', model: 'token_10030_mlyss_wtrman', hp: 18, max: 1, act: [] }],
 
   cards: [
     attack('mlyss_bolt', '水箭', 1, 0, [hit(7), hit(3, { when: 'fresh' })], { up: { fx: [hit(7), hit(7, { when: 'fresh' })] } }),

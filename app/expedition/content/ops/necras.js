@@ -17,7 +17,7 @@ export const NECRAS = {
   deck: [
     'necras_wither', 'necras_shroud', 'necras_call', 'necras_wither', 'necras_shroud', 'necras_whisper', 'necras_shroud', 'necras_wither', 'necras_shroud', 'necras_call',
   ],
-  summons: [{ id: 'servant', name: '悲叹的仆役', model: 'token_10053_necras_soul', hp: 1, max: 3, auto: true, act: [{ op: 'gnaw' }] }],
+  summons: [{ id: 'servant', name: '悲叹的仆役', model: 'token_10043_necras_skeltn', hp: 1, max: 3, auto: true, act: [{ op: 'gnaw' }] }],
 
   cards: [
     attack('necras_wither', '凋零', 1, 0, [hit([5, 6]), pick('exhaust', 1, { upTo: true }), hit([5, 6], { when: 'burnt' })], {
