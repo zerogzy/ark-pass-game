@@ -104,7 +104,7 @@ export const W_MECH = {
     plant: (env, fx) => ({ id: 'bomb', label: '炸弹', n: scaled(fx.n, env), times: val(fx.times, env.up) ?? 1, scope: { foes: '全体', random: '随机' }[fx.to] || '' }),
     detonate: (env, fx) => ({ id: 'bomb', label: '引爆', n: null, scope: fx.to === 'foes' ? '全体' : '' }),
     delay: (env, fx) => ({ id: 'bomb', label: '推迟', n: val(fx.n, env.up), plus: true }),
-    handOver: (env, fx) => ({ id: 'bomb', label: '转手', n: val(fx.n, env.up), plus: true }),
+    handOver: (env, fx) => ({ id: 'bomb', label: '移炸弹', n: val(fx.n, env.up), plus: true }),
     defuse: () => ({ id: 'bomb', label: '拆弹', n: null, cost: true }),
   },
 

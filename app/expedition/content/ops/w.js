@@ -14,7 +14,7 @@ export const W = {
     { name: '随埋随炸', text: '用引爆和遥控器，不等倒数。' },
     { name: '炸个没完', text: '恶作剧和塑性炸药，一颗连着一颗。' },
   ],
-  deck: ['w_grenade', 'w_ambush', 'w_jack', 'w_gift', 'w_look', 'w_grenade', 'w_ambush', 'w_jack', 'w_ambush', 'w_grenade'],
+  deck: ['w_grenade', 'w_ambush', 'w_jack', 'w_gift', 'w_look', 'w_grenade', 'w_ambush', 'w_jack', 'w_ambush', 'w_now'],
 
   cards: [
     attack('w_grenade', '榴弹', 1, 0, [hit([8, 11]), draw(1, { when: 'foeBombed' })]),
