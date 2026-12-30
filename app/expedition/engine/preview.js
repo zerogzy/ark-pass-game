@@ -6,13 +6,33 @@ import { alive } from './values.js';
 
 const HARM = ['hit', 'boom', 'lose'];
 
-/** 真打一遍。中途随机挑过目标的返回 null，不能提前告诉前端会打谁。 */
+/** 牌堆顺序和随机种子不能让前端猜到，所以预演时换成和真实顺序无关的几种假顺序。 */
+const SHAMS = [
+  { rng: 1, order: (a, b) => a.uid - b.uid },
+  { rng: 77, order: (a, b) => b.uid - a.uid },
+  { rng: 4099, order: (a, b) => ((a.uid * 7) % 11) - ((b.uid * 7) % 11) || a.uid - b.uid },
+];
+
+/** 真打一遍。中途随机挑过目标的、几种假顺序打出来不一样的，返回 null，只能说是随机。 */
 function hitsOf(run, card, target) {
+  const first = playOnce(run, card, target, SHAMS[0]);
+  if (!first.lucky || !first.hits) return first.hits;
+  const mark = JSON.stringify(first.hits);
+  const same = SHAMS.slice(1).every((sham) => JSON.stringify(playOnce(run, card, target, sham).hits) === mark);
+  return same ? first.hits : null;
+}
+
+/** lucky 表示动过牌堆或随机数，结果可能靠运气。 */
+function playOnce(run, card, target, { rng, order }) {
   const copy = forkBattle(run);
+  copy.rng = rng;
   copy.battle.random = false;
+  copy.battle.draw.sort(order);
+  const { length } = copy.battle.draw;
   const events = [];
   playCard(copy, { uid: card.uid, target }, events);
-  if (copy.battle.random) return null;
+  const lucky = copy.rng !== rng || copy.battle.draw.length !== length;
+  if (copy.battle.random) return { lucky, hits: null };
   const hits = new Map();
   for (const event of events) {
     const to = event.to || event.who;
@@ -24,7 +44,7 @@ function hitsOf(run, card, target) {
     entry.kill = event.hp <= 0;
     hits.set(to, entry);
   }
-  return [...hits.values()];
+  return { lucky, hits: [...hits.values()] };
 }
 
 /**

@@ -92,7 +92,7 @@ export function briefOf(card, live = null) {
   const out = [];
   let main = null;
   for (const fx of def.fx) {
-    if (fx.when && main?.fx.op === fx.op && main.fx.to === fx.to) {
+    if (fx.when && main?.fx.op === fx.op && main.fx.to === fx.to && main.fx.id === fx.id) {
       main.item.plus = true; // 「再造成」「再获得」：并进前面那个数，后面带加号
       continue;
     }
