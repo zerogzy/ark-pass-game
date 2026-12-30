@@ -26,7 +26,7 @@ export const MLYSS = {
     skill('mlyss_couple', '生态耦合', 0, 1, [{ op: 'moreReplay', n: 1 }, draw([1, 2])], { skill: true }),
     skill('mlyss_sip', '分一杯水', 0, 1, [draw(1), draw(1, { when: 'hasFlow' }), { op: 'sip', n: [4, 2] }]),
     attack('mlyss_press', '水压', 1, 1, [{ op: 'pressure' }], { up: { fx: [{ op: 'pressure' }, mend(3)] } }),
-    attack('mlyss_splash', '泼洒', 1, 1, [all(6), all(6, { when: 'noFlow' })], { up: { fx: [all(6), all(6, { when: 'noFlow' }), draw(1)] } }),
+    attack('mlyss_splash', '泼洒', 1, 1, [all(6), all(6, { when: 'noFlow' })], { up: { fx: [all(6), all(6, { when: 'noFlow' }), mend(4, { wake: 1 })] } }),
     skill('mlyss_mirror', '倒影', 0, 1, [{ op: 'mirror' }], { up: { fx: [{ op: 'mirror' }, draw(1)] } }),
     skill('mlyss_tide', '涨潮', 1, 1, [block(7), mend(5, { when: 'near' }), draw(1, { when: 'far' })], { up: { fx: [block(7), mend(5), draw(1)] } }),
     attack('mlyss_sample', '样本采集', 1, 1, [hit([5, 7]), { op: 'sample' }], { up: { fx: [hit(7), { op: 'sample' }, inflict('weak', 1)] } }),

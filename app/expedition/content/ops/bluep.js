@@ -31,7 +31,7 @@ export const BLUEP = {
     skill('bluep_extract', '提取', 0, 1, [{ op: 'extract', n: 2 }, draw([1, 2])]),
     skill('bluep_onset', '发作', 0, 1, [{ op: 'onset' }], { up: { fx: [{ op: 'onset' }, draw(1)] } }),
     attack('bluep_pierce', '穿心', 2, 1, [hit(6, { times: [3, 4] })], { cheaper: per('deepVenom', 2) }),
-    skill('bluep_antidote', '以毒攻毒', 1, 1, [{ op: 'antidote', n: [5, 8] }]),
+    skill('bluep_antidote', '以毒攻毒', 1, 1, [{ op: 'antidote', n: [5, 8] }, { op: 'cleanse' }]),
 
     skill('bluep_catalyze', '催化', 1, 2, [{ op: 'amplify', id: 'venom', n: [2, 3] }, draw(1)], { exhaust: true }),
     skill('bluep_spread', '传染', 1, 2, [{ op: 'contagion', n: 5 }], { up: { cost: 0 } }),
