@@ -92,3 +92,6 @@ export function nextNodes(map) {
   if (!map.at) return map.nodes.filter((node) => node.row === 0).map((node) => node.id);
   return map.nodes.find((node) => node.id === map.at).next;
 }
+
+/** 这张图上走过的节点种类，按先后排。 */
+export const walked = ({ nodes, path }) => path.map((id) => nodes.find((node) => node.id === id).kind);
