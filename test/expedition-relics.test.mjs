@@ -267,7 +267,7 @@ const MOD_TESTS = {
   revive: () => {
     const scene = fight({ relics: ['needle'] });
     loseHp(contextOf(scene, []), scene.me, 999, 'effect');
-    assert.equal(scene.me.hp, 7);
+    assert.equal(scene.me.hp, 10);
     loseHp(contextOf(scene, []), scene.me, 999, 'effect');
     assert.equal(scene.battle.over, 'lose');
   },
