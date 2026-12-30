@@ -5,12 +5,12 @@ import { addGauge, gaugeOf } from '../gauges.js';
 import { alive, has, isOurs, stacks, val } from '../values.js';
 import { canHold, markHeld } from './hold.js';
 
-const CAP = 10;
+const CAP = 8;
 /** 雪到这么厚，踩上去才挨冻。 */
 const DEEP = 3;
 const NEED = { normal: 3, elite: 4, boss: 5 };
 const FROZEN_BOOST = 1.5;
-const QUIET_BLOCK = 4;
+const QUIET_BLOCK = 3;
 const THAW = { rate: 0.12, boss: 25 };
 
 const stateOf = (battle) => battle.ops.sbell;
@@ -150,10 +150,10 @@ export const SBELL_MECH = {
     melt: (env, fx) => ({ id: 'snow', label: '花积雪', n: val(fx.n, env.up) ?? null, cost: true }),
     refreeze: () => ({ id: 'snow', label: '返还', n: null }),
     trample: () => ({ id: 'snow', label: '踩雪', n: null, scope: '全体' }),
-    slippery: () => ({ id: 'snow', label: '踩雪', n: null, times: 2 }),
+    slippery: () => ({ id: 'snow', label: '踩雪算两次', n: null }),
     hush: () => ({ id: 'snow', label: '攻击掉雪', n: 2, cost: true }),
     gift: (env, fx) => ({ id: 'bomb', label: '炸弹', n: fx.n, plus: true }),
-    echoBell: () => ({ id: 'recover', label: '回堆顶', n: null }),
+    echoBell: () => ({ id: 'recover', label: '踩雪后回堆顶', n: null }),
     moreSnow: (env, fx) => ({ id: 'snow', label: '积雪', n: val(fx.n, env.up), lead: '每回合' }),
   },
 
@@ -226,6 +226,7 @@ export const SBELL_MECH = {
   }],
   rate({ battle }) {
     const chill = alive(battle).reduce((sum, foe) => sum + stacks(foe, 'cold') * 3 + (isFrozen(foe) ? 6 : 0), 0);
-    return snowOf(battle) * (2.2 + alive(battle).length * 1.6) + chill + (isQuiet(battle) ? 10 : 0) + stateOf(battle).daily * 14 + (stateOf(battle).saved ? 0 : 8);
+    const steps = stateOf(battle).slippery ? snowOf(battle) * alive(battle).length * 0.9 : 0;
+    return steps + snowOf(battle) * (2.2 + alive(battle).length * 1.6) + chill + (isQuiet(battle) ? 10 : 0) + stateOf(battle).daily * 14 + (stateOf(battle).saved ? 0 : 8);
   },
 };

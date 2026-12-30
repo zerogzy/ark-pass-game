@@ -10,7 +10,7 @@ const ID = 'venom';
 /** 皮肤之下：中毒的敌人每段多挨这么多。 */
 const RAW = 1;
 /** 中毒的敌人打你，每段轻这么多。 */
-const NUMB = 3;
+const NUMB = 2;
 
 const venomOf = (foe) => (foe ? stacks(foe, ID) : 0);
 const stateOf = (battle) => battle.ops.bluep;
@@ -117,14 +117,14 @@ export const BLUEP_MECH = {
   },
   briefs: {
     venom: (env, fx) => ({ id: ID, label: '毒素', n: val(fx.n, env.up), scope: { foes: '全体', random: '随机' }[fx.to] || '', plus: Boolean(fx.fresh) }),
-    onset: (env, fx) => ({ id: ID, label: '发作', n: null, scope: fx.to === 'foes' ? '全体' : '', times: val(fx.n, env.up) ?? 1 }),
+    onset: (env, fx) => ({ id: ID, label: '毒立刻发作', n: null, scope: fx.to === 'foes' ? '全体' : '', times: val(fx.n, env.up) ?? 1 }),
     prick: (env, fx) => ({ id: ID, label: '反咬', n: val(fx.n, env.up), lead: '挨打' }),
     hop: (env, fx) => ({ id: 'hit', label: '下张加段', n: val(fx.n, env.up), plus: true }),
     numb: () => ({ id: 'bind', label: '束缚', n: null, plus: true }),
-    extract: () => ({ id: 'energy', label: '换费用', n: null }),
+    extract: () => ({ id: 'energy', label: '一半毒换费用', n: null }),
     antidote: (env, fx) => ({ id: ID, label: '毒素', scope: '随机', n: val(fx.n, env.up), plus: true }),
-    contagion: () => ({ id: ID, label: '传染', n: null, scope: '全体' }),
-    venomBlast: () => ({ id: ID, label: '毒素', n: null, plus: true }),
+    contagion: () => ({ id: ID, label: '毒传给别的敌人', n: null }),
+    venomBlast: () => ({ id: ID, label: '炸弹伤害变毒', n: null }),
   },
 
   counts: {

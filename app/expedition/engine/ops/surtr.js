@@ -48,7 +48,7 @@ export const SURTR_MECH = {
     sacrifice: () => ['失去一半当前生命'],
   },
   briefs: {
-    enterDusk: (env, fx) => ({ id: 'dusk', label: '黄昏', n: val(fx.n, env.up) ?? 1 }),
+    enterDusk: (env, fx) => ({ id: 'dusk', label: '进黄昏', n: val(fx.n, env.up) ?? 1 }),
     calmDusk: (env, fx) => ({ id: 'dusk', label: '黄昏', n: val(fx.n, env.up) }),
     leaveDusk: () => ({ id: 'dusk', label: '离开黄昏', n: null }),
     sacrifice: () => ({ id: 'heart', label: '失血一半', n: null, cost: true }),

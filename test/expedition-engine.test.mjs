@@ -33,9 +33,9 @@ test('伤害顺序：先加攻势，再算虚弱，再算易伤，最后取整�
 
 test('装甲每段减伤，隐匿减半，闪避抵掉一段', () => {
   const four = (status) => numbers(cast('exusiai_burst', { up: true, prepare: ({ foe }) => { foe.status = status; } }).events);
-  assert.deepEqual(four({ plate: 2 }), [1, 1, 1, 1]);
-  assert.deepEqual(four({ veil: 1 }), [1, 1, 1, 1]);
-  assert.equal(four({ dodge: 1 }).filter((n) => n === 3).length, 3);
+  assert.deepEqual(four({ plate: 2 }), [2, 2, 2, 2]);
+  assert.deepEqual(four({ veil: 1 }), [2, 2, 2, 2]);
+  assert.equal(four({ dodge: 1 }).filter((n) => n === 4).length, 3);
 });
 
 test('穿透不看护盾；连击逐段结算，每段都挨反击', () => {

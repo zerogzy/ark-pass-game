@@ -70,7 +70,7 @@ test('小牌面：服务器给的每条要点都画出来，时机、对象、�
     view.brief.forEach((item, index) => {
       const row = rows[index];
       for (const word of [item.lead, item.scope].filter(Boolean)) assert.ok(row.includes(`<i>${word}</i>`), `${view.name} ${word}`);
-      const number = item.n === null ? '' : `${item.n}${item.times > 1 ? `×${item.times}` : ''}${item.plus ? '+' : ''}`;
+      const number = item.n === null ? '' : `${item.n}${item.percent ? '%' : ''}${item.times > 1 ? `×${item.times}` : ''}${item.plus ? '+' : ''}`;
       assert.ok(row.includes(`>${number}</b>`), `${view.name} ${number}`);
       assert.equal(row.includes('is-cost'), item.cost, view.name);
     });

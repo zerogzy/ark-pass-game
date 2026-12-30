@@ -66,3 +66,15 @@ test('小牌面：手牌里的数字跟着局面变，和整句里的一样', ()
   assert.deepEqual([brief[0].n, brief[0].base], [8, 5]);
   assert.ok(live.some((part) => part.n === 8 && part.base === 5));
 });
+
+test('小牌面：不说「改规则」，不重复牌名；整句的短说明不超过 8 个字', () => {
+  const wrong = [];
+  for (const [id, up] of EVERY) {
+    const { name, brief } = cardView(card(id, up));
+    for (const { label = '', short } of brief) {
+      const long = short && label.replace(/\s/g, '').length > 8;
+      if (label === '改规则' || label === name.replace('+', '') || long) wrong.push(`${name}：${label}`);
+    }
+  }
+  assert.deepEqual(wrong, []);
+});

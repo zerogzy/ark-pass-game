@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { BAND_LIST, BANDS } from '../app/expedition/content/bands.js';
 import { CARDS } from '../app/expedition/content/cards.js';
 import { RELICS } from '../app/expedition/content/relics.js';
-import { openBands } from '../app/expedition/engine/bands.js';
+import { careerOf, lockedBands, openBands } from '../app/expedition/engine/bands.js';
 import { note } from '../app/expedition/engine/notes.js';
 import { perform } from '../app/expedition/engine/run.js';
 import { modOf } from '../app/expedition/engine/values.js';
@@ -47,19 +47,20 @@ bandTest('mind', '毫发无伤赢了才算，一档比一档难，最后一档�
   const { run } = join(id);
   assert.deepEqual(tell(run, 'battle_won', { kind: 'battle', turns: 3, harmed: true, kills: 1 }), []);
   const events = tell(run, 'battle_won', { kind: 'battle', turns: 3, harmed: false, kills: 1 });
-  assert.deepEqual(events.map((event) => event.type), ['band_task', 'band_reward', 'relic_gain']);
+  assert.deepEqual(events.map((event) => event.type), ['band_task']);
   const win = () => tell(run, 'battle_won', { kind: 'battle', turns: 3, harmed: false, kills: 1 });
-  for (let i = 0; i < 8; i += 1) win();
-  assert.equal(run.task.done, 4);
-  assert.equal(run.relics.length, 4);
+  assert.deepEqual(win().map((event) => event.type), ['band_task', 'band_reward', 'relic_gain']);
+  for (let i = 0; i < 6; i += 1) win();
+  assert.equal(run.task.done, 3);
+  assert.equal(run.relics.length, 3);
 });
 
-bandTest('spearhead', '生命上限少两成，开场攻势 3，带一件收藏品', (id) => {
+bandTest('spearhead', '生命上限少两成，开场攻势 2，带一件收藏品', (id) => {
   const base = newRun().maxHp;
   const { run } = join(id);
   assert.equal(run.maxHp, base - Math.round(base * 0.2));
   assert.ok(run.hp <= run.maxHp && run.relics.length === 1);
-  assert.equal(inBattle(id).me.status.strength, 3);
+  assert.equal(inBattle(id).me.status.strength, 2);
 });
 
 bandTest('assault', '近卫先锋的牌精修，每打 5 张攻击牌得 1 点费用', (id) => {
@@ -72,14 +73,14 @@ bandTest('assault', '近卫先锋的牌精修，每打 5 张攻击牌得 1 点�
 bandTest('fortress', '开场护盾，重装的牌精修，护盾多留一点', (id) => {
   assert.equal(refinedOf(join(id).run, 'hoshiguma'), 2);
   const { run, me } = inBattle(id);
-  assert.equal(me.block, 6);
-  assert.equal(modOf(run, 'keepBlock'), 0.25);
+  assert.equal(me.block, 4);
+  assert.equal(modOf(run, 'keepBlock'), 0.2);
 });
 
 bandTest('ranged', '开场敌人易伤，狙击术师的牌精修', (id) => {
-  assert.equal(refinedOf(join(id, { squad: ['w', 'chen'] }).run, 'w'), 2);
+  assert.equal(refinedOf(join(id, { squad: ['w', 'chen'] }).run, 'w'), 1);
   const { battle, foe } = inBattle(id);
-  assert.deepEqual([battle.hand.length, foe.status.vulnerable], [5, 2]);
+  assert.deepEqual([battle.hand.length, foe.status.vulnerable], [5, 1]);
 });
 
 bandTest('ruin', '每回合第一次弃牌和第一次消耗各打全体 3 点，特种的牌精修', (id) => {
@@ -89,9 +90,9 @@ bandTest('ruin', '每回合第一次弃牌和第一次消耗各打全体 3 点�
 
 bandTest('research', '数不同种类的节点，走重复的不算', (id) => {
   const { run } = join(id);
-  for (const kind of ['battle', 'battle', 'event', 'shop', 'rest']) tell(run, 'node', { kind });
-  assert.deepEqual([run.task.n, run.relics.length], [4, 0]);
-  tell(run, 'node', { kind: 'elite' });
+  for (const kind of ['battle', 'battle', 'event', 'shop', 'rest', 'chest', 'elite']) tell(run, 'node', { kind });
+  assert.deepEqual([run.task.n, run.relics.length], [6, 0]);
+  tell(run, 'node', { kind: 'boss' });
   assert.deepEqual([run.task.n, run.task.done, run.relics.length], [0, 1, 1]);
   tell(run, 'node', { kind: 'battle' });
   assert.equal(run.task.n, 1);
@@ -99,12 +100,12 @@ bandTest('research', '数不同种类的节点，走重复的不算', (id) => {
 
 bandTest('swarm', '取一回合里最多的一次，做完四档就没有了', (id) => {
   const { run } = join(id);
-  tell(run, 'turn_done', { played: 5 });
-  tell(run, 'turn_done', { played: 3 });
-  assert.equal(run.task.n, 5);
   tell(run, 'turn_done', { played: 6 });
+  tell(run, 'turn_done', { played: 3 });
+  assert.equal(run.task.n, 6);
+  tell(run, 'turn_done', { played: 7 });
   assert.deepEqual([run.chips.length, run.task.n], [1, 0]);
-  for (const played of [8, 11, 14, 20]) tell(run, 'turn_done', { played });
+  for (const played of [9, 11, 14, 20]) tell(run, 'turn_done', { played });
   assert.deepEqual([run.task.done, run.relics.length], [4, 3]);
   assert.ok(RELICS.get(run.relics[2].id).boss);
   assert.equal(publicRun(run).band.task.active, false);
@@ -112,9 +113,9 @@ bandTest('swarm', '取一回合里最多的一次，做完四档就没有了', (
 
 bandTest('summit', '限回合打掉强敌或首领，每进新一层精修 1 张', (id) => {
   const { run } = join(id);
-  for (const data of [{ kind: 'battle', turns: 2 }, { kind: 'elite', turns: 6 }]) tell(run, 'battle_won', data);
+  for (const data of [{ kind: 'battle', turns: 2 }, { kind: 'elite', turns: 5 }]) tell(run, 'battle_won', data);
   assert.equal(run.relics.length, 0);
-  tell(run, 'battle_won', { kind: 'elite', turns: 5 });
+  tell(run, 'battle_won', { kind: 'elite', turns: 4 });
   assert.equal(run.relics.length, 1);
   tell(run, 'act', { act: 2 });
   assert.equal(run.deck.filter((card) => card.up).length, 1);
@@ -122,7 +123,8 @@ bandTest('summit', '限回合打掉强敌或首领，每进新一层精修 1 张
 
 bandTest('salvage', '能卖牌、能换一轮货', (id) => {
   const { run } = join(id);
-  assert.deepEqual([modOf(run, 'sell'), modOf(run, 'refresh'), run.supply], [3, 1, newRun().supply + 40]);
+  assert.deepEqual([modOf(run, 'sell'), modOf(run, 'refresh'), run.supply], [3, 1, newRun().supply + 110]);
+  assert.equal(run.relics.length, 1);
 });
 
 bandTest('people', '进新一层时牌少才给奖，删牌半价', (id) => {
@@ -130,7 +132,7 @@ bandTest('people', '进新一层时牌少才给奖，删牌半价', (id) => {
   tell(run, 'act', { act: 2 });
   assert.equal(run.relics.length, 1);
   assert.ok(RELICS.get(run.relics[0].id).boss);
-  run.deck = [...run.deck, ...run.deck].slice(0, 16);
+  run.deck = [...run.deck, ...run.deck].slice(0, 17);
   tell(run, 'act', { act: 3 });
   assert.equal(run.relics.length, 1);
 });
@@ -161,8 +163,8 @@ bandTest('hunt', '真打一场，击倒几名记几名', (id) => {
   const foes = run.battle.enemies.length;
   winFight(run);
   assert.equal(run.task.n, foes);
-  tell(run, 'battle_won', { kind: 'battle', kills: 8 });
-  assert.deepEqual([run.task.n, run.chips.length], [foes, 1]);
+  tell(run, 'battle_won', { kind: 'battle', kills: 22 });
+  assert.deepEqual([run.task.n, run.relics.length], [foes, 1]);
 });
 
 test('每一支都测到了，一共 15 支，开局能选 8 支', () => {
@@ -183,4 +185,22 @@ test('开局先选分队：没解锁的看得见条件，选不了；选完不�
   assert.deepEqual([run.screen, publicRun(run).bands], ['map', null]);
   assert.throws(() => perform(run, { type: 'choose_band', id: 'command' }), /不能这样做/);
   assert.equal(guide().bands.length, 15);
+});
+
+test('没解锁的写明条件和做到哪了：累计击败强敌 3/5', () => {
+  const progress = { depth: 1, wins: 0, runs: 2, stats: { nodes: 12, battles: 8, elites: 3, bosses: 0 } };
+  const run = Object.assign(newRun(), { screen: 'band', bands: openBands(progress), locks: lockedBands(progress) });
+  const summit = publicRun(run).bands.find((band) => band.id === 'summit');
+  assert.deepEqual([summit.locked, summit.unlock], [true, { text: '累计击败 5 名强敌', need: 5, n: 3 }]);
+  perform(run, { type: 'choose_band', id: 'mind' });
+  assert.equal(run.locks, null);
+});
+
+test('老玩家：记过的累计数照用，没记过的按出发和通关次数折算，不从零开始', () => {
+  assert.equal(careerOf({ depth: 1, runs: 9, wins: 0, stats: { battles: 5 } }).battles, 5);
+  assert.deepEqual(careerOf({ depth: 1, runs: 0, wins: 0, stats: {} }), { depth: 1, runs: 0, wins: 0, nodes: 0, battles: 0, elites: 0, bosses: 0 });
+  const veteran = { depth: 4, runs: 20, wins: 3, stats: {} };
+  assert.equal(openBands(veteran).length, 15);
+  const casual = openBands({ depth: 1, runs: 6, wins: 0, stats: {} });
+  assert.ok(casual.includes('research') && !casual.includes('people') && !casual.includes('hunt'));
 });

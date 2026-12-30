@@ -29,15 +29,15 @@ export const LINK_CARDS_B = [
     up: { fx: [lose(4), { op: 'gorge' }, all(7), gain('surge', 0, { per: per('reaped', 1) })] },
   })),
   link('crow', 'bluep', attack('link_crow_bluep', '蓝色墨水', 1, 2, [
-    rule('inked', '中毒的敌人都算生命不足一半', { until: 'turn' }), all(4), { op: 'onset', to: 'foes' },
+    rule('inked', '中毒的敌人都算生命不足一半', { until: 'turn', short: '中毒的算残血' }), all(4), { op: 'onset', to: 'foes' },
   ], {
-    up: { fx: [rule('inked', '中毒的敌人都算生命不足一半', { until: 'turn' }), { op: 'venom', n: 1, to: 'foes' }, all(4), { op: 'onset', to: 'foes' }] },
+    up: { fx: [rule('inked', '中毒的敌人都算生命不足一半', { until: 'turn', short: '中毒的算残血' }), { op: 'venom', n: 1, to: 'foes' }, all(4), { op: 'onset', to: 'foes' }] },
   })),
   link('crow', 'texas', attack('link_crow_texas', '雨夜清场', 1, 2, [all(5), { op: 'recover', n: [1, 2], only: 'nimble', when: 'felled' }], { nimble: true })),
   link('necras', 'texas', skill('link_necras_texas', '灰烬与剑雨', 1, 2, [{ op: 'unleash' }, { op: 'burnHand' }, draw([2, 4])])),
   link('necras', 'surtr', skill('link_necras_surtr', '余烬不熄', 1, 2, [lose(4), { op: 'raise', per: per('wounds', 1) }], {
     up: { fx: [{ op: 'raise', level: 2, per: per('wounds', 1) }] },
   })),
-  link('bluep', 'exusiai', power('link_bluep_exusiai', '过载毒弹', 1, 2, [rule('toxicShot', '子弹每段加 1 层毒素')], { up: { cost: 0 } })),
+  link('bluep', 'exusiai', power('link_bluep_exusiai', '过载毒弹', 1, 2, [rule('toxicShot', '子弹每段加 1 层毒素', { short: '子弹每段毒1' })], { up: { cost: 0 } })),
   link('bluep', 'w', skill('link_bluep_w', '小心轻放', 1, 2, [{ op: 'venomBlast', n: [3, 2] }])),
 ];

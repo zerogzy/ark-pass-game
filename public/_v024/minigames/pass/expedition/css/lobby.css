@@ -1,4 +1,4 @@
-/* 大厅：大海报、深度、队伍；结算页也用这张海报。 */
+/* 大厅：大海报、深度、队伍；结算页也用这张海报，横屏排版在 rooms.css。 */
 
 .ex-poster {
   position: relative;
@@ -77,12 +77,4 @@
   .ex-depth-row { grid-template-columns: repeat(4, 1fr); }
   .ex-depth-row button { height: 46px; border-radius: 10px; }
   .ex-depth-row b { font-size: 18px; }
-
-  .ex-poster.is-result { min-height: 230px; }
-  /* 人物只画在标题右边，发色再浅也不会垫在字底下 */
-  .is-result .ex-poster-cast { left: 184px; width: auto; overflow: hidden; clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%); }
-  .is-result .ex-poster-cast::before { clip-path: none; }
-  .is-result .ex-poster-cast::after { left: 0; }
-  .is-result .ex-poster-cast img { top: 4%; right: 50%; width: auto; height: 118%; translate: 50% 0; -webkit-mask: none; mask: none; }
-  .ex-poster.is-result strong { font-size: 54px; }
 }

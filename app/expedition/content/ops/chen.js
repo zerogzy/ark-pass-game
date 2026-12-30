@@ -19,7 +19,7 @@ export const CHEN = {
 
   cards: [
     attack('chen_sheath', '鞘击', 1, 0, [hit(3, { times: [3, 4] })], { skill: true }),
-    skill('chen_stance', '格斗架势', 1, 0, [block([7, 9]), draw(1, { when: 'sword5' })]),
+    skill('chen_stance', '格斗架势', 1, 0, [block([8, 10]), draw(1, { when: 'sword5' })]),
     attack('chen_draw', '拔刀', 1, 0, [UNSHEATHE, hit(5, { per: per('drawn', [3, 4]) })]),
 
     attack('chen_combo', '连斩', 1, 1, [hit([3, 4], { times: 4 })]),
@@ -30,19 +30,19 @@ export const CHEN = {
     skill('chen_borrow', '借势', 0, 1, [UNSHEATHE, draw(0, { per: per('drawn3', 1) })], {
       up: { fx: [UNSHEATHE, draw(0, { per: per('drawn2', 1) })] },
     }),
-    skill('chen_wrist', '转腕', 1, 1, [draw([2, 3]), sword(1), rule('halfDraw', '下一次拔刀只花一半剑势', { until: 'turn' })]),
+    skill('chen_wrist', '转腕', 1, 1, [draw([2, 3]), sword(1), rule('halfDraw', '下一次拔刀只花一半剑势', { short: '拔刀只花一半', until: 'turn' })]),
     skill('chen_focus', '凝神', 1, 1, [sword(2, { each: 'attack' })], { up: { cost: 0 } }),
     attack('chen_step', '踏前斩', 1, 1, [hit([5, 7]), { op: 'discount', kind: 'skill', n: 1 }]),
 
     attack('chen_judge', '断念', 1, 2, [hit([6, 7], { timesPer: per('debuffs', 1) })]),
     attack('chen_unsheathe', '赤霄·拔刀', 1, 2, [UNSHEATHE, all([4, 6], { per: per('drawn', [2, 3]) })], { skill: true }),
-    power('chen_naked', '无鞘', 1, 2, [rule('sheath', '拔刀后剑势留下 {n} 点', { n: [3, 5] })]),
+    power('chen_naked', '无鞘', 1, 2, [rule('sheath', '拔刀后剑势留下 {n} 点', { short: ['拔刀后留 3 点', '拔刀后留 5 点'], n: [3, 5] })]),
     power('chen_hum', '剑鸣', 1, 2, [aura('sword', [draw(1)], { every: [8, 6] })]),
-    power('chen_cloud', '云裂', 1, 2, [rule('cloud', '拔刀牌的单体攻击改为打所有敌人')], { up: { cost: 0 } }),
-    power('chen_longmen', '龙门剑法', 1, 2, [rule('longmen', '打出技巧牌后，下一张攻击牌多打 {n} 段', { n: 1 })], { up: { cost: 0 } }),
+    power('chen_cloud', '云裂', 1, 2, [rule('cloud', '拔刀牌的单体攻击改为打所有敌人', { short: '拔刀打全体' })], { up: { cost: 0 } }),
+    power('chen_longmen', '龙门剑法', 1, 2, [rule('longmen', '打出技巧牌后，下一张攻击牌多打 {n} 段', { short: '技巧后多打一段', n: 1 })], { up: { cost: 0 } }),
 
     attack('chen_shadow', '赤霄·绝影', 3, 3, [hit(3, { times: 10 })], { skill: true, up: { cost: 2 } }),
-    skill('chen_clear', '剑心', 1, 3, [rule('calm', '拔刀不花剑势', { until: 'turn' })], { exhaust: true, up: { cost: 0 } }),
+    skill('chen_clear', '剑心', 1, 3, [rule('calm', '拔刀不花剑势', { short: '拔刀不花剑势', until: 'turn' })], { exhaust: true, up: { cost: 0 } }),
     attack('chen_sever', '一刀两断', 2, 3, [UNSHEATHE, hit(5, { per: per('drawn', [4, 5]) }), { op: 'resheathe', when: 'foeDown' }]),
   ],
 };

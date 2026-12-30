@@ -2,6 +2,7 @@
 import { BAND_LIST, BANDS } from '../content/bands.js';
 import { RELICS } from '../content/relics.js';
 import { stepOf } from './bands.js';
+import { outsideText } from './outside.js';
 import { effectTexts } from './run-effects.js';
 import { triggerText } from './text.js';
 
@@ -28,17 +29,19 @@ const MOD_TEXT = {
   unknownSupply: (n) => `每走进一个问号，补给 ${signed(n)}`,
 };
 
-function describe({ mods = {}, triggers = [], pickup = [] }, lead = '') {
+function describe({ mods = {}, triggers = [], pickup = [], outside, text = '' }, lead = '') {
   return [
     ...(pickup.length ? [`${lead}${effectTexts(pickup).join('，')}。`] : []),
     ...Object.entries(mods).map(([key, n]) => `${MOD_TEXT[key](n)}。`),
+    text,
     ...triggers.map((trigger) => triggerText(trigger)),
+    ...(outside ? [outsideText(outside)] : []),
   ];
 }
 
 export function relicView(id) {
   const relic = RELICS.get(id);
-  return { id, name: relic.name, boss: Boolean(relic.boss), text: describe(relic).join('') };
+  return { id, name: relic.name, boss: Boolean(relic.boss), tag: relic.tag, ops: [relic.needs || []].flat(), text: describe(relic, '拿到时').join('') };
 }
 
 const REWARDS = { relic: '一件收藏品', bossRelic: '一件首领级收藏品', chip: '一枚芯片' };
@@ -53,7 +56,7 @@ export function bandView(id) {
     line,
     text: [...describe(band, '出发时'), ...(acts.length ? [`每进新一层，${effectTexts(acts).join('，')}。`] : [])].join(''),
     suits,
-    unlock: unlock?.text || '',
+    unlock: unlock ? { text: unlock.text, need: unlock.need } : null,
     task: task ? { text: task.text, endless: Boolean(task.loop), steps: task.steps.map(({ need, reward }) => ({ need, reward: REWARDS[reward] })) } : null,
   };
 }
@@ -69,4 +72,9 @@ export function runBand(run) {
 }
 
 /** 开局那一屏：全部分队，没解锁的也列出来。 */
-export const bandChoices = (run) => BAND_LIST.map(({ id }) => ({ ...bandView(id), locked: !run.bands.includes(id) }));
+export const bandChoices = (run) => BAND_LIST.map(({ id }) => {
+  const view = bandView(id);
+  const locked = !run.bands.includes(id);
+  // 解锁了的只给条件；没解锁的带上做到哪了，界面直接写 3/5。
+  return { ...view, locked, unlock: view.unlock && { ...view.unlock, n: locked ? run.locks?.[id] ?? 0 : view.unlock.need } };
+});

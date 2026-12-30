@@ -1,57 +1,122 @@
 /**
- * 收藏品。triggers 是战斗里的触发效果（写法同牌的效果），mods 是常驻修正，pickup 是拿到时立刻生效的。
- * boss 的只从首领处三选一，其余来自强敌、行商和际遇。说明文字由效果生成。
+ * 收藏品。triggers 是战斗里的触发效果（写法同牌的效果），mods 是常驻修正，pickup 是拿到时立刻生效的，
+ * outside 是战斗之外的（时机见 engine/outside.js），改规则的写在 engine/ops/relics.js，说明自己带在 text 里；其余说明由效果生成。
+ *
+ * needs：写干员代号（或几位的数组），有其中一位在队里才会出现。after：手里已经有其中一件才会出现，单拿没有用的写它。
+ * tag 是它属于哪个流派，图录按它分类，也让已经成形的流派更容易遇到同伴。boss 的只从首领处三选一。
  */
+import { BOSS } from './relics-boss.js';
+import { FRONT_RELICS } from './relics-front.js';
+import { MIDDLE_RELICS } from './relics-middle.js';
 import { ROOM_RELICS } from './relics-room.js';
 
-const status = (id, n, to = 'self') => ({ op: 'status', id, n, to });
-const atStart = (...fx) => [{ on: 'battleStart', fx }];
+export const RELIC_TAGS = {
+  many: '连打', discard: '弃牌', lean: '小牌组', exhaust: '消耗', block: '护盾', blood: '失血', heal: '回复',
+  debuff: '减益', control: '控制', summon: '随从', bomb: '炸弹', sword: '剑势', any: '百搭', travel: '行路',
+};
 
-const NORMAL = [
-  { id: 'watch', name: '走快的怀表', triggers: atStart({ op: 'draw', n: 2 }) },
-  { id: 'nameplate', name: '擦亮的铭牌', triggers: atStart(status('strength', 1)) },
-  { id: 'shield', name: '折叠盾', triggers: atStart({ op: 'block', n: 9 }) },
-  { id: 'medkit', name: '野外药箱', triggers: [{ on: 'battleEnd', fx: [{ op: 'heal', n: 4 }] }] },
-  { id: 'flare', name: '信号枪', triggers: atStart(status('vulnerable', 2, 'foes')) },
-  { id: 'gasmask', name: '旧防毒面具', triggers: atStart(status('weak', 1, 'foes')) },
-  { id: 'stove', name: '酒精炉', triggers: atStart(status('burn', 4, 'foes')) },
-  { id: 'glove', name: '荆棘手套', triggers: [{ on: 'hurt', limit: 1, fx: [{ op: 'lose', n: 1, to: 'foes' }] }] },
-  { id: 'metronome', name: '节拍器', triggers: [{ on: 'playAttack', every: 3, fx: [{ op: 'block', n: 4 }] }] },
-  { id: 'whetstone', name: '磨刀石', triggers: [{ on: 'playAttack', every: 9, fx: [status('strength', 1)] }] },
-  { id: 'manual', name: '批注手册', triggers: [{ on: 'playSkill', every: 4, fx: [{ op: 'lose', n: 6, to: 'foes' }] }] },
-  { id: 'windbell', name: '车窗风铃', triggers: [{ on: 'play', every: 6, fx: [{ op: 'draw', n: 1 }] }] },
-  { id: 'casing', name: '弹壳项链', triggers: [{ on: 'kill', fx: [{ op: 'energy', n: 1 }, { op: 'draw', n: 1 }] }] },
-  { id: 'battery', name: '备用电池', triggers: [{ on: 'turnStart', every: 3, fx: [{ op: 'energy', n: 1 }] }] },
-  { id: 'bandage', name: '半卷绷带', triggers: [{ on: 'hurt', limit: 1, fx: [{ op: 'block', n: 4 }] }] },
-  { id: 'magazine', name: '空弹匣', triggers: [{ on: 'shuffle', fx: [{ op: 'block', n: 7 }] }] },
-  { id: 'shredder', name: '碎纸机', triggers: [{ on: 'exhaust', fx: [{ op: 'block', n: 3 }, { op: 'draw', n: 1 }] }] },
-  { id: 'dart', name: '回旋镖', triggers: [{ on: 'discard', fx: [{ op: 'lose', n: 3, to: 'foes' }] }] },
-  { id: 'handwarmer', name: '暖手炉', triggers: [{ on: 'turnEnd', when: 'noBlock', fx: [{ op: 'block', n: 6 }] }] },
-  { id: 'blackbox', name: '黑匣子', triggers: [{ on: 'battleStart', when: 'strongFight', fx: [status('strength', 2), { op: 'block', n: 8 }] }] },
-  { id: 'syrup', name: '枇杷膏', triggers: [{ on: 'heal', limit: 1, fx: [{ op: 'lose', n: 3, to: 'foes' }] }] },
-  { id: 'thermometer', name: '裂开的温度计', mods: { burnPlus: 1 } },
-  { id: 'rope', name: '登山绳结', mods: { bindPlus: 1 } },
-  { id: 'lens', name: '观测镜片', mods: { vulnerable: 0.25 } },
+/** 每位干员吃哪几个流派，掉落时按队伍加权用；第一个是主流派，和 TA 的专属收藏品一致。 */
+export const OP_TAGS = {
+  texas: ['discard', 'many', 'lean'],
+  exusiai: ['many', 'exhaust', 'discard'],
+  w: ['bomb', 'discard', 'debuff'],
+  chen: ['sword', 'many'],
+  hoshiguma: ['block', 'heal'],
+  surtr: ['blood', 'heal', 'many'],
+  mlyss: ['summon', 'block'],
+  heyak: ['control', 'discard', 'lean'],
+  sbell: ['control', 'block'],
+  crow: ['heal', 'many', 'blood'],
+  necras: ['summon', 'exhaust', 'blood'],
+  bluep: ['debuff', 'many'],
+};
+
+const status = (id, n, to = 'self') => ({ op: 'status', id, n, to });
+const draw = (n) => ({ op: 'draw', n });
+const energy = (n) => ({ op: 'energy', n });
+const block = (n) => ({ op: 'block', n });
+const lose = (n, to = 'foes') => ({ op: 'lose', n, to });
+const later = (...fx) => ({ op: 'later', fx });
+
+const FIGHT = [
+  // 连打
+  { id: 'whetstone', name: '磨刀石', tag: 'many', triggers: [{ on: 'playAttack', every: 9, fx: [status('strength', 1)] }] },
+  { id: 'windbell', name: '车窗风铃', tag: 'many', triggers: [{ on: 'play', every: 5, fx: [draw(1)] }] },
+  { id: 'domino', name: '多米诺骨牌', tag: 'many', text: '打出的牌比上一张贵 1 点费用时，抽 1 张牌（每回合 2 次）。' },
+  { id: 'fifth', name: '第五乐章', tag: 'many', text: '每回合的第 5 张牌打两遍。' },
+
+  // 弃牌
+  { id: 'dart', name: '回旋镖', tag: 'discard', triggers: [{ on: 'discard', fx: [lose(3)] }] },
+  { id: 'watch', name: '走快的怀表', tag: 'discard', triggers: [{ on: 'turnEnd', when: 'emptyHand', fx: [later(draw(2))] }] },
+
+  // 小牌组：牌少，洗得勤
+  { id: 'magazine', name: '空弹匣', tag: 'lean', triggers: [{ on: 'shuffle', fx: [block(10)] }] },
+  { id: 'sandglass', name: '倒放的沙漏', tag: 'lean', triggers: [{ on: 'shuffle', limit: 1, fx: [energy(1), draw(1)] }] },
+  { id: 'record', name: '跳针的唱片', tag: 'lean', triggers: [{ on: 'shuffle', fx: [status('strength', 1)] }] },
+  { id: 'feather', name: '一根羽毛', tag: 'lean', triggers: [{ on: 'turnStart', when: 'leanDeck', fx: [draw(1)] }] },
+  { id: 'daypack', name: '单日背包', tag: 'lean', triggers: [{ on: 'turnStart', when: 'leanDeck', every: 2, fx: [energy(1), draw(1)] }] },
+  { id: 'scissors', name: '裁纸刀', tag: 'lean', outside: { on: 'card_removed', fx: [{ op: 'maxHp', n: 3 }] } },
+
+  // 消耗
+  { id: 'shredder', name: '碎纸机', tag: 'exhaust', triggers: [{ on: 'exhaust', fx: [block(3), draw(1)], limit: 3 }] },
+  { id: 'stove', name: '酒精炉', tag: 'exhaust', triggers: [{ on: 'exhaust', fx: [status('burn', 2, 'foes')] }] },
+  { id: 'compost', name: '堆肥桶', tag: 'exhaust', triggers: [{ on: 'exhaust', every: 3, limit: 1, fx: [energy(1)] }] },
+  { id: 'ash', name: '烟灰缸', tag: 'exhaust', triggers: [{ on: 'turnStart', fx: [{ op: 'lose', n: 0, to: 'random', per: { what: 'exhausted', n: 1 } }] }] },
+  { id: 'thermometer', name: '裂开的温度计', tag: 'exhaust', after: ['stove', 'core'], mods: { burnPlus: 1 } },
+
+  // 护盾
+  { id: 'shield', name: '折叠盾', tag: 'block', triggers: [{ on: 'blocked', when: 'wholeBlock', limit: 1, fx: [later(draw(1))] }] },
+  { id: 'ration', name: '没拆封的口粮', tag: 'block', triggers: [{ on: 'roundEnd', when: 'unhurt', fx: [status('strength', 1)] }] },
+  { id: 'sandbag', name: '沙袋', tag: 'block', triggers: [{ on: 'turnEnd', when: 'block20', fx: [lose(6)] }] },
+
+  // 失血
+  { id: 'glove', name: '荆棘手套', tag: 'blood', triggers: [{ on: 'hurt', limit: 1, fx: [lose(2)] }] },
+  { id: 'bandage', name: '半卷绷带', tag: 'blood', triggers: [{ on: 'hurt', limit: 1, fx: [block(4)] }] },
+  { id: 'scarf', name: '旧围巾', tag: 'blood', triggers: [{ on: 'turnStart', when: 'lowHp', fx: [energy(1)] }] },
+  { id: 'ledger', name: '血写的账本', tag: 'blood', triggers: [{ on: 'hurt', every: 3, fx: [draw(2)] }] },
+
+  // 回复
+  { id: 'medkit', name: '野外药箱', tag: 'heal', triggers: [{ on: 'battleEnd', fx: [{ op: 'heal', n: 3 }] }] },
+  { id: 'syrup', name: '枇杷膏', tag: 'heal', triggers: [{ on: 'heal', limit: 1, fx: [lose(6)] }] },
+  { id: 'soda', name: '摇过的汽水', tag: 'heal', triggers: [{ on: 'heal', limit: 1, fx: [status('strength', 1)] }] },
+
+  // 减益和控制
+  { id: 'flare', name: '信号枪', tag: 'debuff', triggers: [{ on: 'turnStart', every: 3, fx: [status('vulnerable', 1, 'foes')] }] },
+  { id: 'gasmask', name: '旧防毒面具', tag: 'debuff', triggers: [{ on: 'turnStart', every: 3, fx: [status('weak', 1, 'foes')] }] },
+  { id: 'lens', name: '观测镜片', tag: 'debuff', mods: { vulnerable: 0.25 } },
+  { id: 'pin', name: '一盒图钉', tag: 'debuff', triggers: [{ on: 'debuff', every: 3, fx: [lose(7)] }] },
+  { id: 'rope', name: '登山绳结', tag: 'control', mods: { bindPlus: 1 } },
+  { id: 'icepick', name: '冰镐', tag: 'control', triggers: [{ on: 'roundEnd', when: 'foeHeld', fx: [later(energy(1), draw(1))] }] },
+
+  // 百搭
+  { id: 'nameplate', name: '擦亮的铭牌', tag: 'any', triggers: [{ on: 'kill', fx: [status('strength', 1)] }] },
+  { id: 'casing', name: '弹壳项链', tag: 'any', triggers: [{ on: 'kill', fx: [energy(1), draw(1)] }] },
+  { id: 'anchor', name: '锚链', tag: 'any', text: '没用完的费用留到下回合，最多 2 点。' },
+  { id: 'dice', name: '灌铅骰子', tag: 'any', triggers: [{ on: 'turnStart', fx: [{ op: 'cut', n: 1 }] }] },
+  { id: 'blackbox', name: '黑匣子', tag: 'any', triggers: [{ on: 'turnStart', when: 'strongFight', every: 2, fx: [status('strength', 1), block(4)] }] },
+];
+
+/** 战斗之外起作用的：路上、行商、休整。 */
+const TRAVEL = [
   { id: 'map', name: '旧路线图', mods: { supply: 0.3 } },
   { id: 'card', name: '商会会员卡', mods: { price: -0.2 } },
   { id: 'sketchbook', name: '速写本', mods: { choices: 1 } },
   { id: 'lunchbox', name: '保温饭盒', mods: { restHeal: 0.15 } },
   { id: 'needle', name: '最后一支针剂', mods: { revive: 0.15 } },
-  { id: 'coin', name: '压岁钱', pickup: [{ op: 'supply', n: 120 }] },
-  { id: 'heart', name: '备用心率带', pickup: [{ op: 'maxHp', n: 10 }] },
-  { id: 'toolbox', name: '工程部工具箱', pickup: [{ op: 'refineRandom', n: 4 }] },
-];
+  { id: 'coin', name: '压岁钱', outside: { on: 'shop_left', when: 'thrifty', fx: [{ op: 'supply', n: 60 }] } },
+  { id: 'heart', name: '备用心率带', outside: { on: 'battle_won', when: 'strong', fx: [{ op: 'maxHp', n: 4 }] } },
+  { id: 'toolbox', name: '工程部工具箱', pickup: [{ op: 'refineRandom', n: 2 }], outside: { on: 'act', fx: [{ op: 'refineRandom', n: 2 }] } },
+  { id: 'stamp', name: '集章卡', outside: { on: 'node', when: 'unknown', every: 3, fx: [{ op: 'chip' }] } },
+].map((relic) => ({ ...relic, tag: 'travel' }));
 
-const BOSS = [
-  { id: 'reactor', name: '过载反应炉', mods: { energy: 1, draw: -1 } },
-  { id: 'backpack', name: '沉重行囊', mods: { energy: 1, restHeal: -0.1 } },
-  { id: 'recorder', name: '循环磁带', mods: { draw: 1 }, triggers: atStart({ op: 'draw', n: 1 }) },
-  { id: 'blade', name: '无鞘之刃', triggers: atStart(status('strength', 4)) },
-  { id: 'core', name: '不熄的炉芯', triggers: [{ on: 'turnStart', fx: [status('burn', 2, 'foes')] }] },
-  { id: 'bulwark', name: '舰桥隔板', mods: { keepBlock: 0.5 }, triggers: atStart({ op: 'block', n: 10 }) },
-  { id: 'banner', name: '褪色的旗', triggers: [...atStart(status('thorns', 2), status('regen', 2))] },
-];
+/** 收藏品写了 needs 的，要有其中一位在队里才有用。 */
+export const suitsSquad = ({ needs = [] }, squad) => {
+  const codes = [needs].flat();
+  return !codes.length || squad.some((member) => codes.includes(member.code));
+};
 
-export const RELICS = new Map([...NORMAL, ...BOSS.map((relic) => ({ ...relic, boss: true })), ...ROOM_RELICS].map((relic) => [relic.id, relic]));
+const NORMAL = [...FIGHT, ...TRAVEL, ...FRONT_RELICS, ...MIDDLE_RELICS];
+
+export const RELICS = new Map([...NORMAL, ...BOSS, ...ROOM_RELICS].map((relic) => [relic.id, relic]));
 export const NORMAL_RELICS = NORMAL.map((relic) => relic.id);
 export const BOSS_RELICS = BOSS.map((relic) => relic.id);
