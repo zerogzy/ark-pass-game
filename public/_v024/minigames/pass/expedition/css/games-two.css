@@ -1,0 +1,111 @@
+/* 小游戏的大件（下）：拍卖、凑七点、金库、换东西的摊子。版式在 games.css。 */
+
+/* ---------- 沉默的拍卖 ---------- */
+
+.ex-auction { display: grid; grid-template-columns: 1.5rem 1.2rem auto; align-items: center; gap: .16rem; }
+.ex-lot { position: relative; display: grid; justify-items: center; gap: .06rem; }
+/* 从上面打下来的一束光 */
+.ex-lot > i { position: absolute; inset: -1rem -.4rem .1rem; background: linear-gradient(rgb(255 236 180 / .5), rgb(255 236 180 / .1)); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); pointer-events: none; }
+.ex-lot > :not(i) { position: relative; }
+.ex-lot .ex-card { width: 1.36rem; }
+.ex-lot .ex-row-offer > .ex-tile.is-big { width: 1.46rem; flex: none; min-height: 1.72rem; background: rgb(17 19 24 / .9); }
+.ex-lot .ex-tile.is-big > i { width: .78rem; height: .78rem; }
+.ex-lot > small { font-size: .13rem; }
+.ex-price-now { position: relative; display: grid; justify-items: center; }
+.ex-price-now > b { color: var(--ex-gold); font: 800 .62rem/1 var(--display); }
+.ex-price-now > small { font-size: .135rem; white-space: nowrap; }
+.ex-block { position: relative; width: 1.1rem; height: .94rem; }
+.ex-block > .ex-prop:first-child { position: absolute; bottom: -.08rem; height: .74rem; }
+.ex-block > .ex-prop:nth-child(2) { position: absolute; bottom: .24rem; left: .22rem; width: .9rem; height: .9rem; transform-origin: 10% 90%; animation: ex-gavel-wait 1.6s ease-in-out infinite alternate; }
+@keyframes ex-gavel-wait { from { transform: rotate(-9deg); } to { transform: rotate(3deg); } }
+.ex-gavel { position: absolute; bottom: .16rem; left: .12rem; z-index: 3; width: 1.2rem; height: 1.2rem; transform-origin: 10% 90%; }
+.ex-block:has(.ex-gavel) > .ex-prop:nth-child(2) { opacity: 0; }
+.ex-auction ul { display: flex; gap: .06rem; }
+.ex-auction li { position: relative; display: grid; align-content: end; width: 1.4rem; height: 2.36rem; }
+.ex-auction li > img { position: absolute; bottom: .36rem; left: 0; width: 100%; height: 1.72rem; object-fit: cover; object-position: 50% 0; mask-image: linear-gradient(#000 82%, transparent); transition: .3s; }
+.ex-auction li > span { position: relative; display: flex; align-items: center; justify-content: space-between; height: .38rem; padding: 0 .1rem; background: #17181b; font-size: .13rem; white-space: nowrap; }
+.ex-auction li small { color: var(--muted); font-size: .12rem; }
+.ex-auction .is-lead > span { background: #f0bd57; color: #17181b; }
+.ex-auction .is-lead small { color: #17181b; }
+.ex-auction .is-out > img { filter: grayscale(1) brightness(.4); translate: 0 .16rem; }
+.ex-auction .is-tell-1:not(.is-out) small { color: #8fd4ff; }
+.ex-auction .is-tell-2:not(.is-out) small { color: var(--ex-hit); }
+.ex-auction .is-lead:is(.is-tell-1, .is-tell-2) small { color: #17181b; }
+.ex-auction .is-tell-1:not(.is-out)::after { content: ""; position: absolute; top: .7rem; right: .3rem; width: .13rem; height: .18rem; border-radius: 50% 50% 50% 50% / 70% 70% 40% 40%; background: #8fd4ff; animation: ex-sweat 1.5s infinite; }
+@keyframes ex-sweat { 0% { opacity: 0; transform: none; } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(.4rem); } }
+.ex-auction .is-tell-2:not(.is-out) > img { animation: ex-jitter .16s infinite alternate; }
+@keyframes ex-jitter { from { transform: translateX(-.012rem); } to { transform: translateX(.014rem); } }
+.ex-paddle { position: absolute; top: 0; right: .04rem; z-index: 2; padding: 0 .1rem; border-radius: .08rem; background: #f4f3ef; box-shadow: 0 .04rem .1rem rgb(0 0 0 / .4); color: #17181b; font: 800 .24rem/.42rem var(--display); opacity: 0; translate: 0 .3rem; transition: .22s; }
+.ex-paddle::after { content: ""; position: absolute; top: 100%; left: 50%; width: .06rem; height: .2rem; background: #cfa76a; }
+.is-lead > .ex-paddle { opacity: 1; translate: none; }
+
+/* ---------- 凑够七点 ---------- */
+
+.ex-seven { --lit: #f0bd57; display: grid; grid-template-columns: .44rem .96rem minmax(0, 3rem) 1.3rem; align-items: center; gap: .16rem; }
+.ex-seven:is(.is-near, .is-hit) { --lit: #57d49a; }
+.ex-seven.is-over { --lit: #ff4d63; }
+.ex-tube { position: relative; display: grid; height: 2.3rem; padding: .04rem; border-radius: .22rem; background: rgb(17 19 24 / .8); box-shadow: inset 0 0 0 .02rem rgb(255 255 255 / .35); overflow: hidden; }
+.ex-tube > i { position: absolute; inset: auto 0 0; height: calc(var(--level) * 100%); background: linear-gradient(90deg, var(--lit), color-mix(in srgb, var(--lit) 70%, #000)); transition: height .4s; }
+.ex-tube > s { position: relative; display: grid; place-items: center; border-bottom: 1px solid rgb(255 255 255 / .16); font: 700 .14rem/1 var(--display); text-decoration: none; text-shadow: 0 0 .04rem #000; }
+.ex-tube > s:first-of-type { color: #ffe2a0; font-size: .2rem; }
+.ex-seven > p { display: grid; justify-items: center; }
+.ex-seven > p b { color: var(--lit); font: 800 1.16rem/1 var(--display); text-shadow: 0 .04rem .1rem rgb(0 0 0 / .6); }
+.ex-seven > p small { font-size: .15rem; white-space: nowrap; }
+.ex-fan { display: flex; justify-content: center; min-width: 3rem; min-height: 1.75rem; }
+.ex-fan > .ex-card { flex: 0 0 1.25rem; box-shadow: 0 0 0 1px rgb(23 24 27 / .5), -.05rem .05rem .12rem rgb(0 0 0 / .4); }
+/* 翻得越多叠得越紧，最多占三张半的宽 */
+.ex-fan > .ex-card + .ex-card { margin-left: calc(min(0rem, (3rem - var(--n) * 1.25rem) / (var(--n) - 1))); }
+.ex-pile { position: relative; width: 1.3rem; height: 2.1rem; padding: 0; border: 0; background: none; color: #fff; }
+.ex-pile > .ex-prop { position: absolute; top: 0; left: .04rem; width: 1.22rem; height: 1.63rem; border-radius: .08rem; object-fit: cover; box-shadow: 0 .05rem .12rem rgb(0 0 0 / .5); transition: translate .16s, rotate .16s; }
+.ex-pile > .ex-prop:first-child { translate: .06rem .06rem; rotate: 3deg; }
+.ex-pile:not(:disabled):hover > .ex-prop:nth-child(2) { translate: -.06rem -.06rem; rotate: -4deg; }
+.ex-pile > b { position: absolute; inset: 1.02rem 0 auto; padding: .02rem 0; background: #a3142c; font: 800 .2rem/1.5 var(--title); }
+.ex-pile > b:empty { display: none; }
+.ex-pile > small { position: absolute; inset: auto 0 .1rem; font-size: .135rem; }
+
+/* ---------- 金库密码 ---------- */
+
+.ex-vault { display: grid; grid-template-columns: 2.3rem 2.72rem 1.62rem; align-items: center; gap: .1rem; }
+.ex-running .is-vault { margin-right: -.1rem; }
+.ex-safe { position: relative; height: 2.3rem; }
+.ex-safe > .ex-prop { position: absolute; inset: -.24rem -.3rem 0 -.3rem; width: 2.9rem; height: 2.62rem; filter: drop-shadow(0 .1rem .12rem rgb(0 0 0 / .6)); }
+/* 警报越响，柜子周围越红 */
+.ex-safe::before { content: ""; position: absolute; inset: -.3rem; background: radial-gradient(closest-side, rgb(255 40 40 / .8), transparent); opacity: var(--alarm); animation: ex-siren .8s infinite alternate; }
+.is-open > .ex-safe::before { background: radial-gradient(closest-side, rgb(255 224 140 / .9), transparent); opacity: 1; }
+@keyframes ex-siren { to { filter: brightness(.45); } }
+.ex-safe > p { position: absolute; inset: auto 0 -.04rem; display: flex; justify-content: center; gap: .09rem; }
+.ex-safe > p i { width: .19rem; height: .19rem; border-radius: 50%; background: #2a1013; box-shadow: 0 0 0 .02rem #000; }
+.ex-safe > p .is-on { background: #ff3b3b; box-shadow: 0 0 .1rem #ff3b3b; }
+.ex-dial { display: flex; gap: .1rem; }
+.ex-dial button { display: grid; place-items: center; width: .84rem; height: 1rem; padding: 0; border: 0; border-radius: .08rem; background: linear-gradient(#07080a, #30343c 50%, #07080a); box-shadow: 0 0 0 .035rem #8b929d, 0 .05rem .12rem rgb(0 0 0 / .5); }
+.ex-dial .ex-sign { width: .48rem; height: .48rem; }
+.ex-keys { display: flex; gap: .06rem; margin-top: .18rem; }
+.ex-keys button { display: grid; place-items: center; width: .496rem; height: .52rem; padding: 0; border: 0; border-radius: .08rem; background: #f4f3ef; box-shadow: 0 .04rem 0 #a9a698; }
+.ex-keys button:active { translate: 0 .03rem; }
+.ex-keys button:disabled { opacity: .3; }
+.ex-sign { --sign: #d99a1c; display: inline-block; flex: none; width: .28rem; height: .28rem; background: var(--sign); }
+.ex-sign.is-0 { border-radius: 50%; }
+.ex-sign.is-1 { --sign: #dc4966; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.ex-sign.is-2 { --sign: #3f96cf; }
+.ex-sign.is-3 { --sign: #35a474; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.ex-sign.is-4 { --sign: #9168d2; clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); }
+.ex-vault ol { display: grid; align-content: center; gap: .04rem; padding: .08rem; background: var(--panel); }
+.ex-vault li { display: flex; align-items: center; gap: .035rem; height: .32rem; font-size: .125rem; white-space: nowrap; }
+.ex-vault li .ex-sign { width: .15rem; height: .15rem; }
+.ex-vault li b { margin-left: .04rem; color: var(--good-ink); }
+.ex-vault li small { color: var(--ex-gold); font-size: .12rem; }
+
+/* ---------- 以物易物 ---------- */
+
+.ex-stalls { display: flex; gap: .1rem; }
+.ex-stalls > button { position: relative; width: 1.42rem; height: 2.42rem; padding: 0; border: 0; background: none; color: #fff; text-align: center; transition: translate .16s; }
+.ex-stalls > button:not(:disabled):hover { translate: 0 -.05rem; }
+.ex-stalls > button > img { position: absolute; bottom: .78rem; left: 0; width: 100%; height: 1.62rem; object-fit: cover; object-position: 50% 0; }
+.ex-stalls > button > em { position: absolute; top: 1.24rem; left: 50%; z-index: 2; padding: 0 .08rem; background: #f4f3ef; color: #17181b !important; font: 700 .13rem/.25rem var(--body); white-space: nowrap; translate: -50% 0; }
+/* 摊子的台面，换来的东西摆在上面 */
+.ex-stalls > button > span { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: .74rem 1fr; align-items: center; gap: 0 .04rem; height: .86rem; padding: .06rem .05rem 0; background: repeating-linear-gradient(90deg, transparent 0 .34rem, rgb(30 15 5 / .4) .34rem .355rem), linear-gradient(#a8733c 0 .08rem, #6f4520 .08rem); box-shadow: 0 .06rem .12rem rgb(0 0 0 / .5); }
+.ex-stalls .ex-tile { grid-row: span 2; width: .74rem; height: .7rem; background: rgb(17 19 24 / .88); }
+.ex-stalls span > b { align-self: end; font-size: .14rem; white-space: nowrap; }
+.ex-stalls span > small { align-self: start; font-size: .11rem; line-height: 1.25; }
+.ex-stalls > :disabled > img { filter: grayscale(.8) brightness(.55); }
+.ex-stalls > .is-used .ex-tile { visibility: hidden; }

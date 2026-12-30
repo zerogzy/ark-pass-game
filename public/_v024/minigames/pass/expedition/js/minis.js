@@ -39,3 +39,25 @@ export function showMinis(host, squad, { cheer = false } = {}) {
     });
   });
 }
+
+/** 跟着你的小虫子：来回溜达，喂了、带上了就蹦，赶走了就越走越远。 */
+export function showPet(host, did) {
+  clearMinis();
+  const canvas = document.createElement('canvas');
+  host.append(canvas);
+  const units = createUnits(canvas);
+  live = units;
+  const { width, height } = boxOf(host);
+  const y = height * 0.92;
+  const unit = units.add(host.dataset.pet, { x: width * 0.5, y, scale: (height * 1.5) / UNIT, enter: true });
+  const alive = () => live === units && host.isConnected;
+  unit.ready.then(async () => {
+    if (isStill()) return;
+    if (did === 'leave' || did === 'free') {
+      await units.glide(unit, { x: width * 1.2, alpha: 0 }, 2600);
+      return;
+    }
+    if (did) await hop(units, unit, y);
+    for (let side = 1; alive() && !did; side = -side) await units.glide(unit, { x: width * (0.5 + side * 0.22) }, 1900);
+  });
+}

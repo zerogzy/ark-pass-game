@@ -68,47 +68,13 @@ body.is-tall-field .ex-event.is-side, body.is-tall-field .ex-event.is-wide { ali
 .ex-moment > div i { position: absolute; bottom: 0; left: -.32rem; width: .64rem; height: 5rem; background: linear-gradient(transparent, rgb(255 230 160 / .4)); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 100%; }
 @keyframes ex-turn { to { rotate: 360deg; } }
 
-/* ---------- 样品箱、猜拳、拍卖的大件 ---------- */
-
-.is-crates .ex-cells { grid-template-columns: repeat(3, .98rem); justify-content: center; }
-.is-crates .ex-cells > * { height: .66rem; }
-.ex-crate { position: relative; padding: 0; border: 0; border-radius: .05rem; background: repeating-linear-gradient(90deg, transparent 0 .22rem, rgb(40 20 6 / .5) .22rem .235rem), linear-gradient(#c08a4c, #8a5a2a); box-shadow: inset 0 0 0 .045rem #6d431b, 0 .05rem .12rem rgb(0 0 0 / .45); }
-.ex-crate i { position: absolute; inset: 0 0 auto; height: .17rem; background: linear-gradient(#d9a465, #a06c35); box-shadow: 0 .02rem 0 #5b3814; border-radius: .05rem .05rem 0 0; transition: translate .16s, rotate .16s; }
-.ex-crate:hover i { translate: 0 -.05rem; rotate: -3deg; }
-.ex-crate b { position: absolute; inset: .2rem 0 0; color: rgb(50 25 5 / .75); font: 800 .3rem/1.4 var(--display); text-align: center; }
-.ex-tile.is-opened { background: #17181b; }
-.ex-duel { display: flex; align-items: center; justify-content: center; gap: .1rem; }
-.ex-duel > b { min-width: .7rem; font: 800 .5rem/1 var(--title); text-align: center; }
-.is-win > b { color: #7ce8b4; }
-.is-lose > b { color: #ff8296; }
-.ex-fist { display: grid; place-items: center; width: 1.24rem; height: 1.24rem; border-radius: 50%; background: #f4f3ef; box-shadow: 0 0 0 .05rem #17181b, 0 .08rem .2rem rgb(0 0 0 / .4); color: #17181b; }
-.ex-fist.is-her { background: var(--ex-paper); rotate: 8deg; }
-.ex-running .ex-fist .pl-icon { width: .8rem; height: .8rem; }
-.ex-fist.is-idle { animation: ex-pump .7s ease-in-out infinite alternate; }
-@keyframes ex-pump { to { transform: translateY(-.1rem); } }
-.ex-rounds { display: flex; justify-content: center; gap: .07rem; margin-top: .16rem; }
-.ex-rounds li { display: grid; place-items: center; width: .36rem; height: .36rem; border-radius: .08rem; background: var(--panel); color: var(--faint); font-weight: 700; }
-.ex-rounds .is-win { background: #17805a; color: #fff; }
-.ex-rounds .is-lose { background: #a32640; color: #fff; }
-.ex-rounds .is-tie { background: #5d646e; color: #fff; }
-.ex-auction li { position: relative; padding: .5rem .06rem .1rem; overflow: visible; }
-.ex-auction .ex-head { width: .74rem; height: .74rem; }
-.ex-paddle { position: absolute; top: .06rem; padding: 0 .1rem; border-radius: .08rem; background: #f4f3ef; color: #17181b; font: 800 .19rem/.36rem var(--display); font-style: normal; opacity: 0; translate: 0 .2rem; transition: .22s; }
-.ex-paddle::after { content: ""; position: absolute; top: 100%; left: 50%; width: .05rem; height: .14rem; background: #f4f3ef; }
-.is-lead > .ex-paddle { opacity: 1; translate: none; }
-.is-tell-1:not(.is-out) .ex-head::after { content: ""; position: absolute; top: .56rem; right: 22%; width: .11rem; height: .15rem; border-radius: 50% 50% 50% 50% / 70% 70% 40% 40%; background: #8fd4ff; animation: ex-sweat 1.5s infinite; }
-@keyframes ex-sweat { 0% { opacity: 0; transform: none; } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(.34rem); } }
-.is-tell-2:not(.is-out) .ex-head { animation: ex-jitter .16s infinite alternate; }
-@keyframes ex-jitter { from { transform: translateX(-.012rem); } to { transform: translateX(.014rem); } }
-.ex-gavel { position: absolute; top: 20%; left: 42%; z-index: 3; color: #ffe2a0; }
-.ex-running .ex-gavel .pl-icon { width: 1.1rem; height: 1.1rem; }
 .ex-shard { position: absolute; z-index: 3; width: .12rem; height: .08rem; background: #b98146; pointer-events: none; }
 
 /* ---------- 宝箱：正中一只，点开出光 ---------- */
 
 .ex-event.at-chest > .ex-board { justify-self: center; }
 .ex-chest { min-height: 0; }
-.ex-running .ex-chest button { width: 2.3rem; height: 1.66rem; }
+.ex-running .ex-chest button { width: 2.7rem; height: 2.2rem; }
 .ex-chest button { animation: ex-chest-call 2.4s infinite; }
 @keyframes ex-chest-call { 0%, 78%, 100% { transform: none; } 82%, 90% { transform: rotate(-2deg); } 86%, 94% { transform: rotate(2deg); } }
 .at-chest .ex-row-offer > * { animation: ex-from-chest .55s cubic-bezier(.2, 1.2, .4, 1) backwards; }

@@ -64,6 +64,7 @@ export function chooseRoom(run, { id, index, uids }, events) {
   events.push({ type: 'event_choice', id, index: option.slots ? index : null });
   if (option.cost?.supply) changeSupply(run, -option.cost.supply, events);
   if (option.cost?.hp) hurt(run, option.cost.hp, events);
+  run.event.did = { id, index: option.slots ? index : null };
   option.act(kitOf(run, events), { index, cards });
 }
 
@@ -86,7 +87,7 @@ export function backToRoom(run, result, events) {
 /** 公开的样子。这里不许碰 hidden，测试会把它换掉再比对。 */
 export function roomView(run) {
   const room = roomOf(run);
-  const { id, scene, log, done } = run.event;
+  const { id, scene, log, done, did = null } = run.event;
   const kit = kitOf(run, []);
   const text = typeof room.text === 'function' ? room.text(kit) : room.text;
   return {
@@ -100,6 +101,8 @@ export function roomView(run) {
     board: room.board ? room.board(kit) : null,
     options: roomOptions(run).map(({ id: key, label, effects, hint, locked, slots, pick }) => ({ id: key, label, effects, hint, locked, slots, pick })),
     done,
+    // 刚才选的是哪一项，画面照着停在那个结果上；重新进来也一样。
+    did,
   };
 }
 
