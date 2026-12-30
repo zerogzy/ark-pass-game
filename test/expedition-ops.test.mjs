@@ -52,20 +52,20 @@ test('德克萨斯：弃牌数算进了结和剑雨滂沱；天赋每回合只�
   assert.equal(pour.events.filter((event) => event.type === 'talent').length, 1);
 });
 
-test('能天使：子弹打出后消耗，没打完的回合末进弃牌堆，每回合开始得一颗', () => {
+test('能天使：子弹打出后消耗，没打完的回合末进弃牌堆，每回合开始得两颗', () => {
   const squad = ['exusiai'];
   const scene = cast('exusiai_reload', { squad });
   assert.equal(count(scene.battle.hand, 'bullet'), 3);
-  assert.deepEqual(numbers(use(scene, scene.battle.hand[0])), [3]);
+  assert.deepEqual(numbers(use(scene, scene.battle.hand[0])), [4]);
   assert.equal(gauge(scene, 'shots'), 1);
   finish(scene);
-  assert.deepEqual([count(scene.battle.exhaust, 'bullet'), count(scene.battle.discard, 'bullet'), count(scene.battle.hand, 'bullet')], [1, 2, 1]);
+  assert.deepEqual([count(scene.battle.exhaust, 'bullet'), count(scene.battle.discard, 'bullet'), count(scene.battle.hand, 'bullet')], [1, 2, 2]);
 });
 
 test('能天使：扫射打光子弹，过载打两次，公证所把子弹留下并越放越疼', () => {
   const squad = ['exusiai'];
   const spray = cast('exusiai_spray', { squad, extra: [card('bullet'), card('bullet')] });
-  assert.deepEqual(numbers(spray.events), [5, 5]);
+  assert.deepEqual(numbers(spray.events), [6, 6]);
   assert.equal(count(spray.battle.hand, 'bullet'), 0);
 
   const over = cast('exusiai_overload', { squad, extra: [card('bullet')] });
@@ -74,7 +74,7 @@ test('能天使：扫射打光子弹，过载打两次，公证所把子弹留�
   const notary = cast('exusiai_notary', { squad, extra: [card('bullet')] });
   finish(notary);
   const old = notary.battle.hand.find((item) => item.id === 'bullet' && item.aged);
-  assert.deepEqual(numbers(use(notary, old)), [5]);
+  assert.deepEqual(numbers(use(notary, old)), [6]);
 });
 
 test('能天使：手牌满了不再加子弹；X 费按花掉的费用给', () => {
@@ -88,11 +88,11 @@ test('能天使：手牌满了不再加子弹；X 费按花掉的费用给', () 
 
 test('W：炸弹倒数到 0 才炸，挂上束缚；提前引爆、延后、转手', () => {
   const scene = cast('w_jack');
-  assert.deepEqual(publicRun(scene.run).battle.enemies[0].bombs.map(({ n, left }) => [n, left]), [[12, 2]]);
+  assert.deepEqual(publicRun(scene.run).battle.enemies[0].bombs.map(({ n, left }) => [n, left]), [[14, 2]]);
   assert.ok(!finish(scene).some((event) => event.type === 'boom'));
   const events = finish(scene);
   assert.equal(events.filter((event) => event.type === 'boom').length, 1);
-  assert.equal(scene.foe.hp, 488);
+  assert.equal(scene.foe.hp, 486);
   assert.equal(scene.foe.status.bind, 1);
 
   const now = cast('w_now', { prepare: ({ foe }) => { foe.bombs = [{ n: 10, left: 3 }]; } });
@@ -116,7 +116,7 @@ test('陈：每段攻击攒 1 点剑势，拔刀花光，上限 12', () => {
   const scene = fight({ squad, hand: [card('chen_combo'), card('chen_draw')] });
   use(scene, scene.battle.hand[0]);
   assert.equal(gauge(scene, 'sword'), 4);
-  assert.deepEqual(numbers(use(scene, scene.battle.hand[0])), [12]);
+  assert.deepEqual(numbers(use(scene, scene.battle.hand[0])), [17]);
   assert.equal(gauge(scene, 'sword'), 1, '拔刀这一下自己也算一段');
   const full = cast('chen_shadow', { squad, prepare: ({ battle }) => { battle.gauge.sword = 9; } });
   assert.equal(gauge(full, 'sword'), 12);
@@ -131,10 +131,10 @@ test('陈：剑心不花剑势，云裂打全体，无鞘留底，归鞘换护�
     return { scene, events: use(scene, scene.battle.hand[0]) };
   };
   assert.equal(gauge(armed('chen_clear').scene, 'sword'), 7);
-  assert.deepEqual(numbers(armed('chen_cloud').events), [16, 16]);
+  assert.deepEqual(numbers(armed('chen_cloud').events), [23, 23]);
   assert.equal(gauge(armed('chen_naked').scene, 'sword'), 4);
   const sheathed = cast('chen_return', { squad, prepare: ({ battle }) => { battle.gauge.sword = 5; } });
-  assert.equal(sheathed.me.block, 13);
+  assert.equal(sheathed.me.block, 12);
 });
 
 test('星熊：护盾回合开始留一半，般若之面不减；反击整场不掉', () => {

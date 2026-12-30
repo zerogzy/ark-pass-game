@@ -193,7 +193,7 @@ test('选人：每位干员一条，用拥有的最高阶段；预览带生命�
   const { operators } = await store.getRoster(me);
   assert.equal(operators.length, 12);
   const chen = operators.find((item) => item.code === 'chen');
-  assert.deepEqual([chen.key, chen.owned, chen.starting.length, chen.aces.length], ['char_010_chen:2', true, 4, 3]);
+  assert.deepEqual([chen.key, chen.owned, chen.starting.length, chen.aces.length], ['char_010_chen:2', true, 5, 3]);
   for (const item of operators) assert.ok(item.mech.text && item.talent.text && item.paths.length === 3, item.name);
   const preview = await store.getPreview(me, { squad: ['chen', 'char_136_hsguma:1'] });
   assert.equal(preview.cards.length, 10);

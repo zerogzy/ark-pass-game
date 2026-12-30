@@ -77,11 +77,10 @@ export const BLUEP_MECH = {
       ctx.battle.energy += gain;
       ctx.events.push({ type: 'energy', n: gain, value: ctx.battle.energy, by: ctx.by, act: ctx.act });
     },
-    /** 清掉自己的减益，给随机敌人毒素，每清一种再给一次。 */
+    /** 给随机敌人毒素，自己每有一种减益再给一次；减益由牌上后面那条净化清掉。 */
     antidote(ctx, fx) {
       const { battle } = ctx;
       const kinds = Object.keys(battle.me.status).filter((id) => STATUSES[id].debuff);
-      for (const id of kinds) addStatus(ctx, battle.me, id, -battle.me.status[id]);
       for (let i = 0; i <= kinds.length; i += 1) addVenom(ctx, randomFoe(ctx), val(fx.n, ctx.up));
     },
     contagion(ctx, fx) {
@@ -112,7 +111,7 @@ export const BLUEP_MECH = {
     hop: (env, fx) => ['下一张攻击牌多打 ', env.number(val(fx.n, env.up)), ' 段'],
     numb: (env, fx) => ['目标每有 ', env.number(val(fx.per6, env.up)), ' 层毒素，束缚 +1'],
     extract: (env, fx) => ['收回目标一半毒素，每 3 层得 1 点费用，最多 ', env.number(val(fx.n, env.up)), ' 点'],
-    antidote: (env, fx) => ['清除自己的减益，随机敌人毒素 +', env.number(val(fx.n, env.up)), '，每清一种再给一次'],
+    antidote: (env, fx) => ['随机敌人毒素 +', env.number(val(fx.n, env.up)), '，自己每有一种减益再给一次'],
     contagion: (env, fx) => ['目标的毒素照样给其他敌人；没有其他敌人就 +', env.number(val(fx.n, env.up))],
     venomBlast: (env, fx) => ['目标的炸弹立刻爆炸，伤害每 ', env.number(val(fx.n, env.up)), ' 点，毒素 +1'],
   },
