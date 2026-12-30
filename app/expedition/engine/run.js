@@ -13,11 +13,12 @@ import { choice } from './actions.js';
 import { chooseBand } from './bands.js';
 import { endTurn, pickCards, playCard, startBattle } from './battle.js';
 import { installChip } from './install.js';
+import { gainChip, rollChips } from './items.js';
 import { gainCard, gainRelic, rollCards, rollRelics } from './loot.js';
 import { createMap, nextNodes } from './map.js';
 import { backToRoom, chooseRoom, leaveRoom, openRoom } from './rooms.js';
 import { changeHp, changeSupply } from './run-effects.js';
-import { pickOne, randomInt } from './rng.js';
+import { pickOne, random, randomInt } from './rng.js';
 import { scoreOf } from './score.js';
 import { openRest, REST_ACTIONS } from './rest.js';
 import { closeShop, openShop, SHOP_ACTIONS } from './shop.js';
@@ -27,6 +28,9 @@ import { modOf } from './values.js';
 import { dueVisit, interrupt, pickRoom, revealUnknown } from './visits.js';
 
 export const ACTS = 3;
+
+/** 强敌身上带着芯片的机会。 */
+const ELITE_CHIP = 0.3;
 
 /** 局面的版本，旧的接不上就加 1。 */
 export const RUN_VERSION = 4;
@@ -168,10 +172,13 @@ function afterBattle(run, events) {
   changeSupply(run, supply, events);
   const relic = kind === 'elite' ? rollRelics(run, 1)[0] || null : null;
   if (relic) gainRelic(run, relic, events);
+  const [chip] = kind === 'elite' && random(run) < ELITE_CHIP ? rollChips(run, 1) : [];
+  if (chip) gainChip(run, chip, events);
   run.reward = {
     kind,
     supply,
     relic,
+    chip: chip || null,
     relics: kind === 'boss' ? rollRelics(run, 3, true) : null,
     cards: rollCards(run, kind, 3 + modOf(run, 'choices')),
   };

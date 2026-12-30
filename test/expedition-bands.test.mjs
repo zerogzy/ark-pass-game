@@ -54,12 +54,12 @@ bandTest('mind', '毫发无伤赢了才算，一档比一档难，最后一档�
   assert.equal(run.relics.length, 4);
 });
 
-bandTest('spearhead', '生命上限少四分之一，开场攻势 2，带一件收藏品', (id) => {
+bandTest('spearhead', '生命上限少两成，开场攻势 3，带一件收藏品', (id) => {
   const base = newRun().maxHp;
   const { run } = join(id);
-  assert.equal(run.maxHp, base - Math.round(base * 0.25));
+  assert.equal(run.maxHp, base - Math.round(base * 0.2));
   assert.ok(run.hp <= run.maxHp && run.relics.length === 1);
-  assert.equal(inBattle(id).me.status.strength, 2);
+  assert.equal(inBattle(id).me.status.strength, 3);
 });
 
 bandTest('assault', '近卫先锋的牌精修，每打 5 张攻击牌得 1 点费用', (id) => {
@@ -76,10 +76,10 @@ bandTest('fortress', '开场护盾，重装的牌精修，护盾多留一点', (
   assert.equal(modOf(run, 'keepBlock'), 0.25);
 });
 
-bandTest('ranged', '开场多抽 1 张，敌人易伤，狙击术师的牌精修', (id) => {
+bandTest('ranged', '开场敌人易伤，狙击术师的牌精修', (id) => {
   assert.equal(refinedOf(join(id, { squad: ['w', 'chen'] }).run, 'w'), 2);
   const { battle, foe } = inBattle(id);
-  assert.deepEqual([battle.hand.length, foe.status.vulnerable], [6, 1]);
+  assert.deepEqual([battle.hand.length, foe.status.vulnerable], [5, 2]);
 });
 
 bandTest('ruin', '每回合第一次弃牌和第一次消耗各打全体 3 点，特种的牌精修', (id) => {
@@ -112,9 +112,9 @@ bandTest('swarm', '取一回合里最多的一次，做完四档就没有了', (
 
 bandTest('summit', '限回合打掉强敌或首领，每进新一层精修 1 张', (id) => {
   const { run } = join(id);
-  for (const data of [{ kind: 'battle', turns: 2 }, { kind: 'elite', turns: 7 }]) tell(run, 'battle_won', data);
+  for (const data of [{ kind: 'battle', turns: 2 }, { kind: 'elite', turns: 6 }]) tell(run, 'battle_won', data);
   assert.equal(run.relics.length, 0);
-  tell(run, 'battle_won', { kind: 'elite', turns: 6 });
+  tell(run, 'battle_won', { kind: 'elite', turns: 5 });
   assert.equal(run.relics.length, 1);
   tell(run, 'act', { act: 2 });
   assert.equal(run.deck.filter((card) => card.up).length, 1);

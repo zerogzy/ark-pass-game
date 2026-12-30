@@ -3,7 +3,7 @@
  * 残响远征的平衡模拟：一个会算计的电脑玩家带着指定的队伍跑很多局，统计通关率和每样东西的影响。只在调数值时用。
  * node tools/expedition-sim.mjs [每队局数，默认 60] [--team=texas,chen/w …] [--size=1,2,3] [--depth=1,8] [--tier=mid] [--cards] [--relics] [--bands] [--band=mind] [--procs=6]
  * --team 指定队伍（队伍之间用 / 隔开），--size 跑这几种人数的全部组合。--tier：new 都没抽到，mid 精一，high 精二。
- * --band 指定分队，不写就随机选；--bands 列出每支分队的通关率和做成了几档任务。
+ * --band 指定分队，all 是每支都跑这么多局，不写就随机选；--bands 列出每支分队的通关率和做成了几档任务。
  * --cards 列出每张牌的影响、选取率（奖励里出现几次、拿了几次）、出手率（到手几次、打出几次），--relics 列出收藏品的。几个子进程一起跑，尽量在一分钟内跑完。
  */
 import { fork } from 'node:child_process';
@@ -183,7 +183,10 @@ async function main() {
   const depths = option('depth', '1').split(',').map(Number);
   const tier = option('tier', 'mid');
   const procs = Number(option('procs', 0)) || Math.max(1, Math.min(8, Math.floor(os.cpus().length / 2)));
-  const jobs = depths.flatMap((depth) => teams.flatMap((team) => Array.from({ length: count }, (_, i) => [team, tier, depth, i + 1, option('band', '')])));
+  const bands = option('band', '') === 'all' ? [...BANDS.keys()] : [option('band', '')];
+  const jobs = depths.flatMap((depth) => teams.flatMap((team) => bands.flatMap((band) => (
+    Array.from({ length: count }, (_, i) => [team, tier, depth, i + 1, band])
+  ))));
   const results = await runAll(jobs, procs);
   for (const depth of depths) {
     const here = results.filter((item) => item.depth === depth);

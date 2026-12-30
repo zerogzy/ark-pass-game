@@ -54,7 +54,7 @@ export function bandView(id) {
     text: [...describe(band, '出发时'), ...(acts.length ? [`每进新一层，${effectTexts(acts).join('，')}。`] : [])].join(''),
     suits,
     unlock: unlock?.text || '',
-    task: task ? { text: task.text, loop: Boolean(task.loop), steps: task.steps.map(({ need, reward }) => ({ need, reward: REWARDS[reward] })) } : null,
+    task: task ? { text: task.text, endless: Boolean(task.loop), steps: task.steps.map(({ need, reward }) => ({ need, reward: REWARDS[reward] })) } : null,
   };
 }
 
