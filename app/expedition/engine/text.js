@@ -127,3 +127,69 @@ export function cardParts(card, live = null) {
 }
 
 export const triggerText = (trigger, env = {}) => plain(finish(triggerParts({ up: false, power: 1, ...env }, trigger)));
+
+/* ---------- 小牌面的要点 ---------- */
+
+/*
+ * 代价、条件、持续都要写出来，免得只看小牌选错。每条 { id 图标, label, scope, n, base, times, lead, plus, cost }：
+ * lead 是写在前面的「若」「每回合」，scope 是「全体」「随机」「穿透」，plus 表示还会随局面增加，cost 表示这是代价。
+ * 手牌小，label 会省掉，其余的任何时候都写。n 和 base 不同说明被攻势、虚弱改过；没有数字的（净化、引爆）n 是 null。
+ */
+const SCOPE = { foes: '全体', random: '随机' };
+const scopeOf = (fx) => SCOPE[fx.to] || (fx.pierce ? '穿透' : '');
+/** 写了对谁就不再写「伤害」，图标和颜色已经说明是伤害。 */
+const hitLabel = (fx) => (scopeOf(fx) ? '' : '伤害');
+
+const BRIEFS = {
+  hit(env, fx) {
+    const base = scaled(fx.n, env);
+    const n = env.live ? finalHit(env.live, env.live.battle.me, null, base) : base;
+    return { id: 'hit', label: hitLabel(fx), scope: scopeOf(fx), n, base, times: val(fx.times, env.up) || 1 };
+  },
+  block: (env, fx) => ({ id: 'block', label: '护盾', n: scaled(fx.n, env) }),
+  heal: (env, fx) => ({ id: 'heal', label: '回复', n: scaled(fx.n, env) }),
+  lose: (env, fx) => (fx.to === 'self'
+    ? { id: 'heart', label: '失血', n: val(fx.n, env.up), cost: true }
+    : { id: 'hit', label: hitLabel(fx), scope: scopeOf(fx), n: val(fx.n, env.up) }),
+  status: (env, fx) => ({ id: fx.id, label: STATUSES[fx.id].name, scope: scopeOf(fx), n: val(fx.n, env.up) }),
+  draw: (env, fx) => ({ id: 'draw', label: '抽牌', n: val(fx.n, env.up) }),
+  energy: (env, fx) => ({ id: 'energy', label: '费用', n: val(fx.n, env.up) }),
+  cleanse: () => ({ id: 'cleanse', label: '净化', n: null }),
+  burst: () => ({ id: 'burn', label: '引爆', n: null }),
+  toss: ({ pick }) => ({ id: pick.mode, label: pick.mode === 'exhaust' ? '耗牌' : '弃牌', n: pick.n, cost: true }),
+};
+
+/** 持续效果的时机，写在要点前面。 */
+const LEADS = {
+  turnStart: () => '每回合',
+  turnEnd: () => '每回合',
+  playAttack: (every) => `每${every}攻击`,
+  heal: () => '回复时',
+  discard: () => '弃牌时',
+};
+
+const item = (env, fx, more = {}) => {
+  const found = BRIEFS[fx.op](env, fx);
+  return { times: 1, lead: '', scope: '', plus: Boolean(fx.per), cost: false, base: found.n, ...found, ...more };
+};
+
+/** 一张牌的要点，代价排在最前。live 传进当前这一局时，伤害按攻势和虚弱算好。 */
+export function briefOf(card, live = null) {
+  const def = CARDS.get(card.id);
+  const env = { up: card.up, power: card.power, pick: def.pick, live };
+  const out = [];
+  let main = null;
+  for (const fx of def.fx) {
+    if (fx.op === 'aura') {
+      const lead = LEADS[fx.on](val(fx.every, env.up));
+      out.push(...fx.fx.map((inner) => item({ ...env, live: null }, inner, { lead })));
+    } else if (fx.when && main?.fx.op === fx.op && main.fx.to === fx.to) {
+      main.item.plus = true; // 「再造成」「再获得」：并进前面那个数，后面带加号
+    } else {
+      const next = item(env, fx, fx.when ? { lead: '若' } : {});
+      out.push(next);
+      main = { fx, item: next };
+    }
+  }
+  return [...out.filter((one) => one.cost), ...out.filter((one) => !one.cost)];
+}

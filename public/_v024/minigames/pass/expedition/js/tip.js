@@ -10,8 +10,8 @@ export function closeTip() {
   shown = null;
 }
 
-/** 贴着 anchor 显示。lines 是 [{ title, text, icon }]，icon 是图标的 HTML。 */
-export function showTip(anchor, lines) {
+/** 点 anchor 冒出来，贴着 at 显示。lines 是 [{ title, text, icon }]，icon 是图标的 HTML。 */
+export function showTip(anchor, lines, at = anchor) {
   const same = shown?.anchor === anchor;
   closeTip();
   if (same || !lines.length) return;
@@ -20,12 +20,12 @@ export function showTip(anchor, lines) {
   el.setAttribute('role', 'tooltip');
   el.innerHTML = lines.map(({ title, text, icon = '' }) => `<p>${icon}<b>${esc(title)}</b><span>${esc(text)}</span></p>`).join('');
   document.body.append(el);
-  const at = anchor.getBoundingClientRect();
+  const spot = at.getBoundingClientRect();
   const { offsetWidth: width, offsetHeight: height } = el;
-  const left = Math.min(innerWidth - width - 10, Math.max(10, at.left + at.width / 2 - width / 2));
-  const above = at.top - height - 10;
+  const left = Math.min(innerWidth - width - 10, Math.max(10, spot.left + spot.width / 2 - width / 2));
+  const above = spot.top - height - 10;
   el.style.left = `${left}px`;
-  el.style.top = `${above > 8 ? above : Math.min(innerHeight - height - 10, at.bottom + 10)}px`;
+  el.style.top = `${above > 8 ? above : Math.min(innerHeight - height - 10, spot.bottom + 10)}px`;
   shown = { el, anchor, release: pushBack(closeTip) };
 }
 

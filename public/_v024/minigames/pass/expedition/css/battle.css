@@ -7,10 +7,11 @@
 .ex-ground::before { content: ""; position: absolute; inset: 0 14% 30% 24%; background: linear-gradient(200deg, #fff, rgb(255 214 224 / .35)); clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%); }
 .ex-ground::after { content: ""; position: absolute; inset: 0 auto 30% 9%; width: 25%; background: repeating-linear-gradient(135deg, rgb(134 48 79 / .32) 0 12px, transparent 12px 24px); clip-path: polygon(70% 0, 92% 0, 22% 100%, 0 100%); }
 .ex-ground i { position: absolute; inset: 70% 0 0; background: linear-gradient(#b592a0, #a98795); clip-path: polygon(0 12px, 100% 0, 100% 100%, 0 100%); }
-[data-theme="dark"] .ex-ground { background: linear-gradient(#3a1a28, #26121b 62%, #1a0e14); }
-[data-theme="dark"] .ex-ground::before { background: linear-gradient(200deg, #a2506b, #5a2438 80%); }
+/* 敌人是红色的残影，深色里第一层的底要偏冷偏灰，轮廓才分得开 */
+[data-theme="dark"] .ex-ground { background: linear-gradient(#2b2a33, #1c1b22 62%, #131217); }
+[data-theme="dark"] .ex-ground::before { background: linear-gradient(200deg, #7d7c8a, #3a3843 80%); }
 [data-theme="dark"] .ex-ground::after { background: repeating-linear-gradient(135deg, #12080d 0 12px, transparent 12px 24px); }
-[data-theme="dark"] .ex-ground i { background: linear-gradient(#1f0f17, #140a0f); }
+[data-theme="dark"] .ex-ground i { background: linear-gradient(#17161c, #0f0e12); }
 /* 第二层偏海蓝，第三层偏灰紫 */
 [data-act="2"] .ex-ground { background: linear-gradient(#e2e9f1, #becdda 62%, #abbccb); }
 [data-act="2"] .ex-ground::before { background: linear-gradient(200deg, #fff, rgb(190 220 240 / .4)); }
@@ -110,14 +111,17 @@
 .ex-end small { color: var(--muted); font-size: 11px; line-height: 13px; }
 .ex-end small:empty { display: none; }
 .is-foe-turn .ex-end { opacity: .45; pointer-events: none; }
-.ex-hint { position: absolute; bottom: calc(100% + 8px); left: 50%; padding: 6px 16px; background: #17181b; color: #fff; font-weight: 700; white-space: nowrap; translate: -50% 0; }
+.ex-end.is-asking { border-color: var(--text); background: var(--text); color: var(--bg); }
+.ex-end.is-asking small { color: inherit; }
 
 /* ---------- 手牌 ---------- */
 
 .ex-hand { position: relative; z-index: 5; flex: 0 0 auto; width: min(100%, 1240px); height: calc(var(--hand) + var(--edge-bottom)); margin: 0 auto; touch-action: none; }
 .ex-hand > .ex-card { position: absolute; top: 12px; left: 50%; width: 150px; transform-origin: 50% 130%; will-change: transform; transition: transform .2s cubic-bezier(.2, .8, .3, 1), opacity .15s; cursor: pointer; }
 /* 叠着时只露出左边一条，只放图标和数字 */
-.ex-hand .ex-card-brief em { display: none; }
+.ex-hand .ex-card-brief :not(.is-cost) > em { display: none; }
+/* 牌叠着时右边会被下一张盖住，数字放在「全体」前面 */
+.ex-hand .ex-card-brief i:not(:first-child):not(:has(+ b:empty)) { order: 1; }
 .ex-hand.is-tight .ex-card-text { display: none; }
 .ex-hand.is-tight .ex-card-brief { display: grid; }
 .ex-hand > .is-lifted { opacity: 0; }

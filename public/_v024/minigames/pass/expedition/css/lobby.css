@@ -79,6 +79,10 @@
   .ex-depth-row b { font-size: 18px; }
 
   .ex-poster.is-result { min-height: 230px; }
-  .is-result .ex-poster-cast img { right: 0; }
+  /* 人物只画在标题右边，发色再浅也不会垫在字底下 */
+  .is-result .ex-poster-cast { left: 184px; width: auto; overflow: hidden; clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%); }
+  .is-result .ex-poster-cast::before { clip-path: none; }
+  .is-result .ex-poster-cast::after { left: 0; }
+  .is-result .ex-poster-cast img { top: 4%; right: 50%; width: auto; height: 118%; translate: 50% 0; -webkit-mask: none; mask: none; }
   .ex-poster.is-result strong { font-size: 54px; }
 }
