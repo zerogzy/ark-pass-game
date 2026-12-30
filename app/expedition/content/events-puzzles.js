@@ -3,6 +3,7 @@ import { isRare } from '../engine/pool.js';
 import { faceOf, listItems } from '../engine/room-kit.js';
 import { refinable } from '../engine/run-effects.js';
 import { val } from '../engine/values.js';
+import { face } from '../engine/traits.js';
 import { CARDS } from './cards.js';
 
 const range = (n) => Array.from({ length: n }, (_, i) => i);
@@ -119,20 +120,20 @@ const RPS = {
 };
 
 const TARGET = 7;
-/** 翻牌时算几点：费用不固定的算 2，打不出去的算 0。 */
+/** 翻牌时算几点：费用加一，费用不固定的算 3，打不出去的算 0。直接用费用的话，便宜的牌组永远爆不了。 */
 const pointsOf = (card) => {
-  const { cost, unplayable } = CARDS.get(card.id);
+  const { cost, unplayable } = face(card);
   if (unplayable) return 0;
-  return cost === 'x' ? 2 : val(cost, card.up);
+  return cost === 'x' ? 3 : val(cost, card.up) + 1;
 };
 
-/** 凑够七点：用自己的牌组当牌堆，一张张翻，费用加起来越近越好，不能超。 */
+/** 凑够七点：用自己的牌组当牌堆，一张张翻，点数加起来越近越好，不能超。 */
 const SEVEN = {
   id: 'seven',
   kind: 'seven',
   name: '凑够七点',
   who: 'char_2014_nian',
-  text: '年把你的牌组洗了洗，扣在桌上。“一张张翻，费用加起来凑七点。正好最好，差一两点也行，超了嘛——”她伸出手，“留一张给我。”',
+  text: '年把你的牌组洗了洗，扣在桌上。“一张牌的点数是费用加一。一张张翻，凑七点。正好最好，差一两点也行，超了嘛——”她伸出手，“留一张给我。”',
   open(k) {
     k.hidden.order = k.mix(k.run.deck).map((card) => card.uid);
     Object.assign(k.d, { uids: [], prize: '' });

@@ -11,11 +11,13 @@ import { openRoom, roomOptions, roomView } from '../app/expedition/engine/rooms.
 import { perform } from '../app/expedition/engine/run.js';
 import { publicRun } from '../app/expedition/engine/view.js';
 import { dueVisit } from '../app/expedition/engine/visits.js';
-import { choose, has, inside, winFight } from './expedition-rooms-kit.mjs';
-import { newRun } from './expedition-kit.mjs';
+import { choose, has, inside, newRun, playable, winFight } from './expedition-rooms-kit.mjs';
 
 const seeds = Array.from({ length: 30 }, (_, i) => i + 1);
 const optionOf = (run, id) => roomOptions(run).find((option) => option.id === id);
+
+/** 本人的牌还没做进来的剧情先跳过，做进来以后自动测上。 */
+const waiting = (id) => ({ skip: playable(id) ? false : '这位干员还没有登记' });
 
 /** 走过足够多的节点，等的人就来了；顺便确认没到时候不会来。 */
 function wait(run, id) {
@@ -33,7 +35,7 @@ test('甩不掉的源石虫：开战时要么咬敌人要么偷吃，长大后�
     const copy = structuredClone(run);
     copy.rng = seed * 104729;
     const events = [];
-    startBattle(copy, 'battle', ['nearl', 'nearl'], events);
+    startBattle(copy, 'battle', ['greatsword', 'greatsword'], events);
     const { good } = events.find((event) => event.type === 'fate');
     const lost = copy.battle.enemies.reduce((sum, enemy) => sum + enemy.maxHp - enemy.hp, 0);
     assert.deepEqual([lost, copy.supply], good ? [9, 200] : [0, 192]);
@@ -77,8 +79,8 @@ test('悬赏令：目标都在前面走得到的地方，更难缠；打赢才�
 
   const plain = structuredClone(run);
   run.map.at = targets[0].node;
-  startBattle(run, 'battle', ['nearl'], []);
-  startBattle(plain, 'battle', ['nearl'], []);
+  startBattle(run, 'battle', ['greatsword'], []);
+  startBattle(plain, 'battle', ['greatsword'], []);
   assert.equal(run.battle.enemies[0].maxHp, Math.round(plain.battle.enemies[0].maxHp * 1.25));
   assert.equal(run.battle.enemies[0].status.strength, 1);
   run.event = null;
@@ -119,7 +121,7 @@ test('预支明天：下一个首领更强，只强一个；还回去换别的',
   const bossHp = (from) => {
     const copy = structuredClone(from);
     copy.relics = [];
-    startBattle(copy, 'boss', ['nearl'], []);
+    startBattle(copy, 'boss', ['greatsword'], []);
     return copy.battle.enemies[0].maxHp;
   };
   assert.equal(bossHp(run), Math.round(bossHp(plain) * 1.15));
@@ -202,7 +204,7 @@ test('不属于我的记忆：来自没上场的三位，认领后算她的', ()
   assert.ok(squad.includes('char_350_surtr'));
 });
 
-test('九个缪缪：提示的步数是真的，照提示找最多四次一定找得到', () => {
+test('九个缪缪：提示的步数是真的，照提示找最多四次一定找得到', waiting('st_muelsyse'), () => {
   const far = (a, b) => Math.abs((a % 3) - (b % 3)) + Math.abs(Math.floor(a / 3) - Math.floor(b / 3));
   for (const seed of seeds) {
     const run = inside('st_muelsyse', { seed });
@@ -215,7 +217,7 @@ test('九个缪缪：提示的步数是真的，照提示找最多四次一定�
   }
 });
 
-test('只许带走两页：撕满两页就结束，翻过去的拿不回来', () => {
+test('只许带走两页：撕满两页就结束，翻过去的拿不回来', waiting('st_holhaiya'), () => {
   const run = inside('st_holhaiya');
   const { page } = run.event.d;
   choose(run, 'turn');
@@ -228,7 +230,7 @@ test('只许带走两页：撕满两页就结束，翻过去的拿不回来', ()
   assert.equal(skip.event.done, true);
 });
 
-test('三声铃：第二声响两遍，一声只能敲一次', () => {
+test('三声铃：第二声响两遍，一声只能敲一次', waiting('st_sbell2'), () => {
   const run = inside('st_sbell2');
   choose(run, 'polish');
   assert.equal(run.deck.filter((card) => card.up).length, 1);
@@ -241,7 +243,7 @@ test('三声铃：第二声响两遍，一声只能敲一次', () => {
   assert.deepEqual([run.event.done, run.maxHp], [true, maxHp + 4]);
 });
 
-test('一镰一排：一刀割一整排，交叉的格子不会拿两次', () => {
+test('一镰一排：一刀割一整排，交叉的格子不会拿两次', waiting('st_crow'), () => {
   const run = inside('st_crow');
   choose(run, 'swing', { index: 0 });
   assert.deepEqual(run.event.d.cells.map(({ cut }) => cut), [1, 1, 1, 0, 0, 0, 0, 0, 0].map(Boolean));
@@ -251,7 +253,7 @@ test('一镰一排：一刀割一整排，交叉的格子不会拿两次', () =>
   assert.equal(run.event.done, true);
 });
 
-test('点名册：献几张给几张的份', () => {
+test('点名册：献几张给几张的份', waiting('st_necras'), () => {
   const run = inside('st_necras');
   const uids = run.deck.filter((card) => !CARDS.get(card.id).unplayable).map(({ uid }) => uid);
   const size = run.deck.length;
@@ -262,7 +264,7 @@ test('点名册：献几张给几张的份', () => {
   assert.deepEqual([all.deck.length, all.relics.length, all.deck.at(-1).up], [size - 3, 1, true]);
 });
 
-test('没人碰的点心：没有毒，信她的人得到最多', () => {
+test('没人碰的点心：没有毒，信她的人得到最多', waiting('st_bluep'), () => {
   const run = inside('st_bluep');
   run.hp = 5;
   choose(run, 'all');

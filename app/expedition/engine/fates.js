@@ -2,31 +2,34 @@
  * 房间在作战里留下的影响：特殊作战的附加规则，和整局的长期标记（跟来的源石虫、悬赏目标、预支的明天、谈话给的一次性增益）。
  * 写法同干员机制：hooks 里的函数挂在时机上。规则存在 battle.rules，标记存在 run.flags。
  */
-import { CARDS } from '../content/cards.js';
 import { SWAP_DECK } from '../content/cards-room.js';
 import { gainBlock, loseHp, runEffects } from './effects.js';
 import { listen } from './notes.js';
-import { pickOne, pickSome, random, shuffle } from './rng.js';
+import { pickOne, random, shuffle } from './rng.js';
 import { changeSupply } from './run-effects.js';
+import { face } from './traits.js';
 import { alive, scaled, val } from './values.js';
 
 /** 静默区里每打出一张牌，全体敌人失去多少生命，按层。 */
-const HUSH = [5, 7, 9];
-/** 角色互换：对手每回合出几张牌，三层各有多少生命。 */
-const MIRROR = { cards: 2, hp: [62, 88, 116] };
+const HUSH = [5, 9, 14];
+/** 角色互换：对手三层各有多少生命。 */
+const MIRROR = { hp: [62, 140, 220] };
 
 /** 一张牌自己写明的伤害或护盾，条件和随局面增加的不算。 */
 function faceValue(card, op) {
-  return CARDS.get(card.id).fx.filter((fx) => fx.op === op && !fx.when)
+  return face(card).fx.filter((fx) => fx.op === op && !fx.when)
     .reduce((sum, fx) => sum + scaled(fx.n, card) * (val(fx.times, card.up) || 1), 0);
 }
 
-/** 对手从我的牌组里抽两张照着打：伤害加起来下回合打过来，护盾马上架好。 */
+/** 对手从我的牌组里抽两张照着打，至少一张是打人的：伤害加起来下回合打过来，护盾马上架好。 */
 function mirrorTurn(ctx) {
   const { run, battle, events } = ctx;
   const [foe] = alive(battle);
   if (!foe) return;
-  const cards = pickSome(run, run.deck.filter((card) => ['hit', 'block'].some((op) => faceValue(card, op))), MIRROR.cards);
+  const hits = run.deck.filter((card) => faceValue(card, 'hit'));
+  const first = hits.length ? [pickOne(run, hits)] : [];
+  const rest = run.deck.filter((card) => !first.includes(card) && ['hit', 'block'].some((op) => faceValue(card, op)));
+  const cards = [...first, ...(rest.length ? [pickOne(run, rest)] : [])];
   foe.attack = cards.reduce((sum, card) => sum + faceValue(card, 'hit'), 0);
   battle.mimic = cards.map(({ uid }) => uid);
   events.push({ type: 'mimic', who: foe.uid, uids: battle.mimic });
@@ -65,9 +68,6 @@ const RULE_HOOKS = {
   },
 };
 
-/** 附加规则让这张牌打不出去时的原因。 */
-export const ruleBlocked = (battle, def) => (battle.rules.hush && def.kind === 'attack' ? '静默区里不能攻击。' : '');
-
 const tougher = (enemy, rate, strength) => {
   const hp = Math.round(enemy.maxHp * rate);
   Object.assign(enemy, { hp, maxHp: hp });
@@ -100,8 +100,8 @@ const FATE_HOOKS = {
   },
 };
 
-export const RULE_MECH = { code: 'rules', hooks: RULE_HOOKS };
-export const FATE_MECH = { code: 'fates', hooks: FATE_HOOKS };
+export const RULE_MECH = { hooks: RULE_HOOKS };
+export const FATE_MECH = { hooks: FATE_HOOKS };
 
 /** 悬赏打掉了就去等着领赏；预支的那位首领倒下后，讨债的会来问一句；进了下一层，没打的悬赏作废。 */
 listen((run, what, data) => {

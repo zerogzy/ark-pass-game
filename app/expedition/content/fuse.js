@@ -16,23 +16,28 @@ function refined(value) {
 }
 
 const at = (value, index) => (Array.isArray(value) ? value[index] : value);
+/** 精修以后的整张牌面：先换掉 up 里写的，再把数都取成精修后的。 */
+const polished = (def) => refined({ ...def, ...def.up, up: undefined });
 
-function weld(id, a, b) {
+/** 两半拼起来的费用、效果和词条。 */
+function joined(a, b) {
   const flags = {};
   for (const half of [a, b]) {
     for (const [key, value] of Object.entries(half)) if (value === true) flags[key] = true;
   }
+  const { grow = b.grow, cheaper = b.cheaper } = a;
   return {
-    id,
-    kind: a.kind,
-    prof: a.prof,
-    slot: 'r',
     ...flags,
-    name: `${a.name}·${b.name}`,
+    ...(grow ? { grow } : {}),
+    ...(cheaper ? { cheaper } : {}),
     cost: [0, 1].map((index) => Math.max(at(a.cost, index), at(b.cost, index))),
     fx: [...a.fx, ...b.fx],
-    ...(a.pick || b.pick ? { pick: a.pick || b.pick } : {}),
   };
+}
+
+/** 焊出来的牌算少见，归第一张的主人。 */
+function weld(id, a, b) {
+  return { id, name: `${a.name}·${b.name}`, kind: a.kind, op: a.op, tier: 2, ...joined(a, b), up: joined(polished(a), polished(b)) };
 }
 
 /** 全部牌面的表。查到焊出来的代号时现拼一份并记住；遍历时只有原本的牌。 */
@@ -44,7 +49,7 @@ export class CardBook extends Map {
     if (!this.#welded.has(id)) {
       const halves = id.slice(PREFIX.length).split('+').map((part) => {
         const def = super.get(part.replace('^', ''));
-        return part.endsWith('^') ? refined(def) : def;
+        return part.endsWith('^') ? polished(def) : def;
       });
       this.#welded.set(id, weld(id, ...halves));
     }

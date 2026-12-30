@@ -68,7 +68,7 @@ export function rollItem(run, what, n = 40) {
     return id ? { type: 'relic', id } : { type: 'supply', n: scaleBy(run, 90) };
   }
   if (what === 'card' || what === 'rare') {
-    const [card] = rollCards(run, what === 'rare' ? 'boss' : 'battle', 1);
+    const [card] = rollCards(run, what === 'rare' ? 'rare' : 'battle', 1);
     return card ? { type: 'card', card } : { type: 'supply', n: scaleBy(run, 40) };
   }
   return { type: 'supply', n: scaleBy(run, randomInt(run, Math.round(n * 0.85), Math.round(n * 1.15))) };

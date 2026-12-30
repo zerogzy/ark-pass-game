@@ -7,7 +7,7 @@ import { openRoom } from './rooms.js';
 import { pickOne, pickWeighted, random } from './rng.js';
 
 /** [起点, 每次没撞上加多少] */
-const ODDS = { battle: [0.1, 0.1], shop: [0.04, 0.04], chest: [0.05, 0.04] };
+const ODDS = { battle: [0.07, 0.04], shop: [0.02, 0.02], chest: [0.03, 0.02] };
 
 /** 各类房间的权重；同一类不会连着来，除非没别的可选。 */
 const GROUPS = { game: 28, craft: 18, fight: 14, path: 11, fate: 13, story: 26 };

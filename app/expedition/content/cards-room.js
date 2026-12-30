@@ -1,5 +1,5 @@
 /** 「角色互换」里我方手上的牌：整合运动的招式。只在那一场里用，别处拿不到。写法同 cards-front.js。 */
-const card = (id, name, kind, cost, ...fx) => ({ id: `foe_${id}`, name, kind, cost, fx, room: true });
+const card = (id, name, kind, cost, ...fx) => ({ id: `foe_${id}`, name, kind, cost, tier: 0, fx, room: true });
 const hit = (n, more = {}) => ({ op: 'hit', n, ...more });
 const inflict = (id, n, to = 'foe') => ({ op: 'status', id, n, to });
 

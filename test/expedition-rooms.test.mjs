@@ -5,14 +5,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CARDS } from '../app/expedition/content/cards.js';
-import { EVENT_BY_ID, EVENTS } from '../app/expedition/content/events.js';
+import { EVENT_BY_ID } from '../app/expedition/content/events.js';
 import { chooseRoom, openRoom, roomOptions, roomView } from '../app/expedition/engine/rooms.js';
 import { perform } from '../app/expedition/engine/run.js';
 import { publicRun } from '../app/expedition/engine/view.js';
 import { pickRoom, revealUnknown } from '../app/expedition/engine/visits.js';
 import { nextAction, roomAction } from '../tools/expedition-bot.mjs';
-import { newRun } from './expedition-kit.mjs';
-import { choose, has, inside, winFight } from './expedition-rooms-kit.mjs';
+import { choose, has, inside, newRun, ROOMS, winFight } from './expedition-rooms-kit.mjs';
 
 function sampler(seed) {
   let state = seed >>> 0;
@@ -23,7 +22,7 @@ function sampler(seed) {
 }
 
 test('每个房间随机走 40 遍：都能走完离开，中途存取不影响，没翻开的不下发', () => {
-  for (const { id } of EVENTS) {
+  for (const { id } of ROOMS) {
     for (let seed = 1; seed <= 40; seed += 1) {
       const random = sampler(seed);
       let run = inside(id, { seed, act: 1 + (seed % 3), supply: [0, 60, 400][seed % 3], relics: seed % 2 ? ['watch', 'flare'] : [] });
@@ -52,7 +51,7 @@ test('每个房间随机走 40 遍：都能走完离开，中途存取不影响�
 });
 
 test('每个房间：文案齐全、选项不重名，乱填的格子、牌和选项都挡得住', () => {
-  for (const { id, name, kind, group } of EVENTS) {
+  for (const { id, name, kind, group } of ROOMS) {
     const run = inside(id, { supply: 400, relics: ['watch'] });
     const view = roomView(run);
     assert.ok(name && kind && group && view.text, id);
@@ -193,7 +192,7 @@ test('火力演习：全部 0 费，打赢拿奖励，三回合没打完撤出�
   const size = run.deck.length;
   choose(run, 'fight');
   assert.equal(publicRun(run).battle.rule.left, 3);
-  assert.ok(publicRun(run).battle.hand.every((card) => card.cost === 0 || card.cost === null));
+  assert.ok(publicRun(run).battle.hand.every((card) => card.cost_now === 0 || card.cost_now === null));
   winFight(run);
   assert.deepEqual([run.screen, run.event.done, run.chips.length, run.deck.length], ['event', true, 1, size + 1]);
 
@@ -280,11 +279,11 @@ test('问号：可能是房间、作战、行商、宝箱；没撞上的机会�
     const becomes = revealUnknown(run, []);
     counts[becomes] = (counts[becomes] || 0) + 1;
   }
-  assert.ok(counts.room > 240 && counts.battle > 60 && counts.shop > 25 && counts.chest > 25 && !counts.visit, JSON.stringify(counts));
+  assert.ok(counts.room > 330 && counts.battle > 60 && counts.shop > 20 && counts.chest > 20 && !counts.visit, JSON.stringify(counts));
   for (let seed = 1; seed <= 60; seed += 1) {
     const each = newRun({ seed });
     const seen = Array.from({ length: 6 }, () => EVENT_BY_ID.get(pickRoom(each)));
-    assert.ok(seen.every((room) => !room.visit && !room.op));
+    assert.ok(seen.every((room) => !room.visit && (!room.op || each.squad.some(({ id }) => id === room.op))));
     assert.ok(seen.every((room, i) => !i || room.group !== seen[i - 1].group));
   }
 });

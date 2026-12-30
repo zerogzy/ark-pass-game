@@ -4,20 +4,24 @@
  */
 import { getCard } from '../../catalog.js';
 import { BIND_CAP } from '../content/balance.js';
-import { CARDS } from '../content/cards.js';
 import { CHIPS } from '../content/chips.js';
+import { SUMMONS } from '../content/roster.js';
 import { ENEMIES } from '../content/enemies.js';
 import { EVENT_BY_ID } from '../content/events.js';
 import { RELICS } from '../content/relics.js';
-import { blockedReason, costOf, forecast, needsTarget, pickCount } from './battle.js';
+import { askRange } from './ask.js';
+import { blockedReason, forecast, needsTarget } from './battle.js';
+import { briefOf } from './brief.js';
 import { priceOf, removePrice } from './loot.js';
 import { nextNodes } from './map.js';
+import { GAUGES, mechsOf } from './mechs.js';
 import { previewCard } from './preview.js';
 import { roomView } from './rooms.js';
-import { effectTexts, refinable } from './run-effects.js';
+import { effectTexts } from './run-effects.js';
 import { restAmount } from './run.js';
-import { bonusesOf } from './squad.js';
-import { briefOf, cardParts, plain, triggerText } from './text.js';
+import { cardParts, plain, triggerText, envOf } from './text.js';
+import { actOf } from './play.js';
+import { costOf, face, isKept, isNimble, powerOf, refinable } from './traits.js';
 import { passiveOf } from './triggers.js';
 import { val } from './values.js';
 
@@ -48,11 +52,6 @@ export function relicView(id) {
   return { id, name, boss, text: lines.join('') };
 }
 
-export function bonusView({ id, name, count, triggers = [], maxHp, supply }) {
-  const parts = [maxHp && `生命上限 +${maxHp}`, supply && `开局补给 +${supply}`].filter(Boolean);
-  return { id, name, count, text: triggers.length ? triggers.map((trigger) => triggerText(trigger)).join('') : `${parts.join('，')}。` };
-}
-
 function ownerOf(key) {
   const card = key ? getCard(key) : null;
   return card && { key, id: card.id, name: card.name, stars: card.stars, stage: card.stage };
@@ -64,45 +63,51 @@ export function chipView(id) {
   return { id, name, text };
 }
 
-export function cardView(card) {
-  const def = CARDS.get(card.id);
-  const parts = cardParts(card);
+/** 牌面。费用 x 写成 -1；link 是联动的两位代号。 */
+export function cardView(card, run = null) {
+  const def = face(card);
+  const shown = run ? { ...card, power: powerOf(run, card) } : card;
+  const parts = cardParts(shown);
   return {
     uid: card.uid ?? null,
     id: card.id,
     name: def.name,
     kind: def.kind,
-    cost: def.unplayable ? null : val(def.cost, card.up),
+    tier: def.tier,
+    op: def.op || null,
+    link: def.link || null,
+    cost: def.unplayable ? null : { x: -1 }[def.cost] ?? val(def.cost, card.up),
     refined: card.up,
     text: plain(parts),
     parts,
-    brief: briefOf(card),
+    brief: briefOf(shown),
+    nimble: isNimble(card),
+    keep: isKept(card),
     exhaust: Boolean(def.exhaust),
     target: needsTarget(def),
-    pick: def.pick || null,
-    signature: Boolean(def.op),
-    owner: ownerOf(card.key),
+    act: actOf(def),
     chip: chipView(card.chip),
+    grown: card.grown || 0,
+    owner: ownerOf(card.key),
   };
 }
 
 /** 牌组里的牌多带一份精修后的样子，给休整和查看牌组用。 */
-function deckView(card) {
-  const next = refinable(card) ? cardView({ ...card, up: true }) : null;
-  return { ...cardView(card), next: next && { cost: next.cost, text: next.text, parts: next.parts, brief: next.brief } };
+function deckView(card, run) {
+  const next = refinable(card) ? cardView({ ...card, up: true }, run) : null;
+  return { ...cardView(card, run), next: next && { cost: next.cost, text: next.text, parts: next.parts, brief: next.brief, nimble: next.nimble } };
 }
 
 function handView(run, card) {
-  const reason = blockedReason(run, card);
-  const def = CARDS.get(card.id);
+  const reason = run.battle.asks.length ? '请先选好。' : blockedReason(run, card);
+  const shown = { ...card, power: powerOf(run, card) };
   return {
-    ...cardView(card),
-    cost: def.unplayable ? null : costOf(run, card),
+    ...cardView(card, run),
+    cost_now: face(card).unplayable ? null : costOf(run, card),
     playable: !reason,
     reason,
-    live: cardParts(card, run),
-    brief: briefOf(card, run),
-    picks: pickCount(run.battle, def),
+    live: cardParts(shown, run),
+    brief: briefOf(shown, run),
     preview: previewCard(run, card),
   };
 }
@@ -112,12 +117,11 @@ const statusList = (unit) => Object.entries(unit.status).map(([id, n]) => ({ id,
 function enemyView(run, enemy, plan) {
   const def = ENEMIES.get(enemy.id);
   const passive = passiveOf(enemy);
-  const { name } = getCard(def.op);
   return {
     uid: enemy.uid,
     id: enemy.id,
-    key: def.op,
-    name,
+    model: def.model,
+    name: def.name,
     kind: def.kind,
     hp: enemy.hp,
     max_hp: enemy.maxHp,
@@ -133,13 +137,59 @@ function enemyView(run, enemy, plan) {
       n: passive.every ? enemy.passive.n || 0 : null,
       every: passive.every || null,
     },
+    bombs: enemy.bombs || [],
     intent: plan.get(enemy.uid) || null,
   };
 }
 
 function pile(cards, sorted = false) {
   const list = sorted ? [...cards].sort((a, b) => a.id.localeCompare(b.id) || a.uid - b.uid) : cards;
-  return { count: cards.length, cards: list.map(cardView) };
+  return { count: cards.length, cards: list.map((card) => cardView(card)) };
+}
+
+/** 上场几位的计数：剑势、弹药、炸弹……按队伍顺序。 */
+function gaugeViews(run) {
+  const { battle } = run;
+  return run.squad.flatMap((member) => {
+    const [mech] = mechsOf({ squad: [member] });
+    if (!mech) return [];
+    const own = Object.keys(mech.gauges || {}).filter((id) => !GAUGES[id].hidden).map((id) => (
+      { id, name: GAUGES[id].name, n: battle.gauge[id] || 0, max: GAUGES[id].max ?? null, text: GAUGES[id].text }
+    ));
+    return [...own, ...(mech.view?.(run) || [])].map((item) => ({ ...item, key: member.key }));
+  });
+}
+
+const MODES = { discard: '弃掉', exhaust: '消耗', keep: '保留', stage: '保留并减费', cut: '减费', hone: '精修', copy: '复制', top: '放回抽牌堆顶' };
+
+/** 正等玩家选什么。look 是翻出来的牌，option 是选项。 */
+function askView(run) {
+  const [ask] = run.battle.asks;
+  if (!ask) return null;
+  const { min, max } = askRange(run.battle);
+  const count = min === max ? `${max}` : `最多 ${max}`;
+  return {
+    zone: ask.zone,
+    mode: ask.mode,
+    min,
+    max,
+    text: ask.text || `选 ${count} 张${MODES[ask.mode]}`,
+    cards: ask.zone === 'look' ? ask.cards.map((card) => cardView(card, run)) : [],
+    options: ask.options || [],
+    owner: ownerOf(ask.ctx.key),
+  };
+}
+
+const allyView = (ally) => {
+  const { name, model } = SUMMONS.get(ally.id);
+  return { uid: ally.uid, id: ally.id, key: ally.key, name, model, hp: ally.hp, max_hp: ally.maxHp, statuses: statusList(ally) };
+};
+
+/** 正在生效的持续牌；没有来源牌的（临时效果）不列。 */
+function auraView(aura) {
+  const card = cardView({ id: aura.card, key: aura.key, up: aura.up, power: aura.power });
+  const env = envOf({ up: aura.up, power: aura.power });
+  return { uid: aura.uid, id: aura.card, name: card.name, owner: card.owner, text: aura.fx ? triggerText(aura.fx, env) : card.text };
 }
 
 /** 特殊作战的附加规则：名字和说明取自开打的那个房间。 */
@@ -155,9 +205,14 @@ function battleView(run) {
   return {
     kind: battle.kind,
     turn: battle.turn,
-    rule: battleRule(battle),
     energy: battle.energy,
-    mimic: (battle.mimic || []).map((uid) => cardView(run.deck.find((card) => card.uid === uid))),
+    label: battle.label,
+    turns: battle.turns,
+    rule: battleRule(battle),
+    mimic: (battle.mimic || []).map((uid) => cardView(run.deck.find((card) => card.uid === uid), run)),
+    ask: askView(run),
+    gauges: gaugeViews(run),
+    allies: battle.allies.map(allyView),
     draw_stopped: Boolean(battle.drawStopped),
     me: { hp: me.hp, max_hp: me.maxHp, block: me.block, statuses: statusList(me), bind_cap: BIND_CAP.me },
     enemies: battle.enemies.map((enemy) => enemyView(run, enemy, plan)),
@@ -165,11 +220,7 @@ function battleView(run) {
     draw: pile(battle.draw, true),
     discard: pile(battle.discard),
     exhaust: pile(battle.exhaust),
-    auras: battle.auras.map((aura) => {
-      const card = cardView({ id: aura.card, key: aura.key, up: aura.up, power: aura.power });
-      const trigger = CARDS.get(aura.card).fx[aura.fx];
-      return { uid: aura.uid, id: aura.card, name: card.name, owner: card.owner, text: triggerText(trigger, { up: aura.up, power: aura.power }) };
-    }),
+    auras: battle.auras.filter((aura) => aura.card).map(auraView),
   };
 }
 
@@ -179,7 +230,7 @@ function rewardView({ reward }) {
     supply: reward.supply,
     relic: reward.relic && relicView(reward.relic),
     relics: reward.relics && reward.relics.map(relicView),
-    cards: reward.cards && reward.cards.map((card) => ({ ...cardView(card), guest: card.guest })),
+    cards: reward.cards && reward.cards.map((card) => cardView(card)),
   };
 }
 
@@ -191,19 +242,21 @@ function shopView(run) {
   };
   const price = removePrice(run);
   return {
-    cards: shop.cards.map((item) => ({ ...cardView(item), guest: item.guest, ...goods(item) })),
+    cards: shop.cards.map((item) => ({ ...cardView(item), ...goods(item) })),
     relics: shop.relics.map((item) => ({ ...relicView(item.id), ...goods(item) })),
     remove: { price, sold: shop.removed, affordable: price <= run.supply },
   };
 }
 
 function mapView(run) {
-  const { nodes, at, path } = run.map;
-  return { nodes, at, path, bounty: run.flags.bounty?.act === run.act && run.flags.bounty.at === undefined ? run.flags.bounty.node : null, options: run.screen === 'map' ? nextNodes(run.map) : [] };
+  const { nodes, at, path, boss } = run.map;
+  const { bounty } = run.flags;
+  const marked = bounty?.act === run.act && bounty.at === undefined ? bounty.node : null;
+  return { nodes, at, path, boss, bounty: marked, options: run.screen === 'map' ? nextNodes(run.map) : [] };
 }
 
-export const memberView = ({ key, id, name, stars, stage, profession, team, borrowed, hp }) => (
-  { key, id, name, stars, stage, profession, team, borrowed, hp }
+export const memberView = ({ key, id, code, name, stars, stage, profession, team, owned }) => (
+  { key, id, code, name, stars, stage, profession, team, owned }
 );
 
 /** 整局的公开局面。 */
@@ -218,15 +271,15 @@ export function publicRun(run) {
     max_hp: run.maxHp,
     supply: run.supply,
     squad: run.squad.map(memberView),
-    bonuses: bonusesOf(run.squad).map(bonusView),
+    band: run.band || null,
     chips: run.chips.map(({ id }) => chipView(id)),
     relics: run.relics.map((relic) => ({ ...relicView(relic.id), n: relic.n || 0, used: relic.id === 'needle' && Boolean(relic.used) })),
-    deck: run.deck.map(deckView),
+    deck: run.deck.map((card) => deckView(card, run)),
     map: mapView(run),
     battle: screen === 'battle' ? battleView(run) : null,
     reward: screen === 'reward' ? rewardView(run) : null,
     shop: screen === 'shop' ? shopView(run) : null,
-    rest: screen === 'rest' ? { heal: restAmount(run), refine: run.deck.filter(refinable).map((card) => card.uid) } : null,
+    rest: screen === 'rest' ? { heal: restAmount(run), refine: run.deck.filter(refinable).map((card) => card.uid), trim: run.deck.map((card) => card.uid) } : null,
     event: screen === 'event' ? roomView(run) : null,
     result: run.result,
     stats: { ...run.stats },

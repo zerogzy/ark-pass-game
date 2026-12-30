@@ -49,7 +49,7 @@ const OPS = {
     if (id) gainRelic(run, id, events);
   },
   card(run, fx, card, events) {
-    const [gained] = rollCards(run, fx.rare ? 'boss' : 'battle', 1);
+    const [gained] = rollCards(run, fx.rare ? 'rare' : 'battle', 1);
     if (gained) gainCard(run, gained, events);
   },
   noise(run, fx, card, events) {

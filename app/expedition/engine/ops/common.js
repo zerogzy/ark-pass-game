@@ -1,8 +1,5 @@
-/** 不属于哪位干员的公共机制：每一场都生效，写法同干员机制。 */
+/** 不属于哪位干员的公共机制（芯片、作战规则、整局长期效果），写法和干员机制一样，在干员之前执行，ctx.key 是空的。 */
 import { FATE_MECH, RULE_MECH } from '../fates.js';
+import { CHIP_MECH } from './chips.js';
 
-export const commonMechs = () => [RULE_MECH, FATE_MECH];
-
-/** 依次执行公共机制里的同名钩子，返回有结果的那些。 */
-export const commonHook = (ctx, name, ...args) => commonMechs()
-  .map((mech) => mech.hooks[name]?.(ctx, ...args)).filter((result) => result !== undefined);
+export const COMMON_MECHS = [RULE_MECH, FATE_MECH, CHIP_MECH];

@@ -1,5 +1,5 @@
 /** 干员剧情（上）：德克萨斯、能天使、W、陈、星熊、史尔特尔。本人上场才会遇到，每局一次。写法见 content/events.js。 */
-import { cardOfOwner, CREW, isStarter } from '../engine/pool.js';
+import { awayCrew, cardOfOwner, isStarter, standsAlone } from '../engine/pool.js';
 import { faceOf, listItems } from '../engine/room-kit.js';
 
 const range = (n) => Array.from({ length: n }, (_, i) => i);
@@ -211,9 +211,8 @@ const ST_SURTR = {
   op: SURTR,
   text: '冰淇淋化了一半，史尔特尔盯着勺子。“我记得这个味道。可吃它的人不是我。”她脑子里还有三段这样的记忆，哪一段都不是她的，哪一段都很清楚。',
   open(k) {
-    const away = CREW.filter((id) => !k.run.squad.some((member) => member.id === id));
     const { key, power } = k.run.squad.find((member) => member.id === SURTR);
-    k.d.offers = k.some(away, 3).map((id) => cardItem({ ...cardOfOwner(k, id, { rare: true }), key, power }));
+    k.d.offers = k.some(awayCrew(k.run), 3).map((id) => cardItem({ ...cardOfOwner(k, id, { rare: true, only: standsAlone }), key, power }));
   },
   board: ({ d }) => ({ offers: d.offers.map(faceOf) }),
   options: ({ d }) => [
