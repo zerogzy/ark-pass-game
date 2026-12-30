@@ -78,7 +78,7 @@ export const SBELL_MECH = {
   code: 'sbell',
   gauges: { snow: { name: '积雪', text: '敌人每次行动前踩雪，失去等同层数的生命；3 层起还会挨冻。平时最多 8 层。' } },
   statuses: {
-    cold: { name: '寒冷', debuff: true, text: '叠满就冻结：普通敌人 3 层，强敌 4 层，首领 5 层，每冻过一次多要 1 层。' },
+    cold: { name: '寒冷', debuff: true, text: '叠满就冻结：一般敌人 3 层，强敌 4 层，首领 5 层，每冻过一次多要 1 层。' },
     frozen: { name: '冻结', debuff: true, text: '跳过下一次行动，期间受到的攻击伤害增加 50%。' },
   },
   aimed: ['ring', 'cold', 'freeze', 'gift'],

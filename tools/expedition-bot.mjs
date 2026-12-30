@@ -24,6 +24,15 @@ function bombWorth(enemy) {
   return Math.min(total, enemy.hp) + Math.max(0, total - enemy.hp) * 0.2;
 }
 
+/** 把敌人打进下一阶段值多少。 */
+const PHASE_WORTH = 45;
+
+/** 持续效果值几份：改规则的同名牌叠着没用，只算一份。 */
+function aurasWorth(battle) {
+  const rules = new Set(battle.auras.filter((item) => !item.fx).map((item) => item.card));
+  return rules.size + battle.auras.filter((item) => item.fx).length;
+}
+
 /** 局面有多好：敌人剩多少血、这回合会挨多少打、状态和持续效果值多少。 */
 function rate(run) {
   const { battle } = run;
@@ -40,13 +49,15 @@ function rate(run) {
     value += Math.min(4, stacks(enemy, 'vulnerable')) * 2.5 + Math.min(4, stacks(enemy, 'weak')) * 1.5;
     value += stacks(enemy, 'bind') * 4 - stacks(enemy, 'strength') * 4;
     left += enemy.hp;
+    // 换阶段后敌人更凶，只看眼前会觉得不如不打，结果一直拖着；把跨过血线本身算成进展。
+    value += enemy.phase * PHASE_WORTH;
     incoming += threat(plan.get(enemy.uid));
   }
   const long = Math.min(1.5, left / 50);
   const lost = Math.max(0, incoming - me.block);
   if (lost >= me.hp) value -= 4000;
   value += me.hp * 1.6 - lost * (me.hp * 2 < me.maxHp ? 2.2 : 1.6) + Math.min(incoming, me.block) * 0.02;
-  value += (stacks(me, 'strength') * 9 + stacks(me, 'thorns') * 4 + battle.auras.length * 13) * long;
+  value += (stacks(me, 'strength') * 9 + stacks(me, 'thorns') * 4 + aurasWorth(battle) * 13) * long;
   value += stacks(me, 'regen') * 2.2 - (stacks(me, 'vulnerable') + stacks(me, 'weak')) * 2 - stacks(me, 'burn') * 2;
   value += mechsOf(run).reduce((sum, mech) => sum + (mech.rate?.(run) || 0), 0);
   value += battle.allies.length * 9 * long + battle.later.length * 4;

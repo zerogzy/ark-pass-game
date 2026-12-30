@@ -33,13 +33,16 @@ function rollId(run, kind) {
   return pickOne(run, cardsOf(pickWeighted(run, ownerWeights(run)), tier));
 }
 
+/** 已经有的持续牌不再给：同名的叠着大多没用，拿到只会卡手。 */
+const ownedPower = (run, id) => CARDS.get(id).kind === 'power' && run.deck.some((card) => card.id === id);
+
 /** 几张各不相同的牌。 */
 export function rollCards(run, kind, count) {
   const used = new Set();
   const cards = [];
   for (let tries = 0; cards.length < count && tries < 200; tries += 1) {
     const id = rollId(run, kind);
-    if (!id || used.has(id)) continue;
+    if (!id || used.has(id) || ownedPower(run, id)) continue;
     used.add(id);
     cards.push(ownedCard(run, id, random(run) < LOOT.refined[run.act - 1]));
   }

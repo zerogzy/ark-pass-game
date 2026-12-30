@@ -11,7 +11,7 @@ const call = (id) => ({ op: 'call', id });
 
 export const STRONG_ENEMIES = [
   // 第一层
-  { id: 'defender', act: 1, model: '1006_shield', name: '重装防御者', kind: 'elite', hp: [62, 68], status: { plate: 3 },
+  { id: 'defender', act: 1, model: '1006_shield', name: '重装防御者', kind: 'elite', hp: [68, 74], status: { plate: 2 },
     moves: { bash: ['盾撞', hit(9)], wall: ['举盾', hit(5), block(12)], crush: ['重压', hit(15)] },
     phases: [{ loop: ['bash', 'wall', 'crush'] }] },
   { id: 'bob', act: 1, model: '1001_bigbo', name: '大鲍勃', kind: 'elite', hp: [84, 90],
