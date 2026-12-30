@@ -131,8 +131,8 @@ def recipes(only):
 
 
 def marks_of(cards, folder):
-    """配方、画法、定格都没变的不重做。"""
-    code = b''.join((HERE / one).read_bytes() for one in ('bake.py', 'pieces.py', 'effects.py', 'poses.json'))
+    """配方和画法都没变的不重做。换了定格要重画，就删掉工作目录里的 done.json。"""
+    code = b''.join((HERE / one).read_bytes() for one in ('pieces.py', 'effects.py'))
     record = Path(folder) / 'done.json'
     old = json.loads(record.read_text(encoding='utf-8')) if record.exists() else {}
     fresh = {name: hashlib.sha1(code + json.dumps(card).encode()).hexdigest() for name, card in cards.items()}
@@ -146,12 +146,15 @@ def main():
     record, old, fresh = marks_of(cards, folder)
     left = {name: card for name, card in cards.items() if old.get(name) != fresh[name] or not (Path(out) / f'{name}.webp').exists()}
     total = len(left)
-    with ProcessPoolExecutor(12) as pool:
+    with ProcessPoolExecutor(5) as pool:
         for _ in range(2):
-            results = list(pool.map(work, [(cache, folder, out, name, card) for name, card in left.items()]))
-            for name, note, _missing in results:
+            results = []
+            for name, note, missing in pool.map(work, [(cache, folder, out, *item) for item in left.items()]):
+                results.append((name, note, missing))
                 if isinstance(note, tuple):
+                    # 做完一张记一张，中途停掉也不用从头来
                     old[name] = fresh[name]
+                    record.write_text(json.dumps(old), encoding='utf-8')
                 if isinstance(note, str):
                     print(f'{name} 出错：{note}')
                 elif note and (note[0] < 0.84):
@@ -160,7 +163,6 @@ def main():
             if not left:
                 break
             enlarge(folder, tool)
-    record.write_text(json.dumps(old), encoding='utf-8')
     print(f'重做 {total} 张，没做成 {len(left)} 张')
 
 

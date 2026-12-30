@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { test } from 'node:test';
 import zlib from 'node:zlib';
 import { roster } from '../design/units/roster.mjs';
+import { gaps, open as inView } from '../design/units/seen.mjs';
 import { inflateHere } from '../public/_v024/minigames/pass/expedition/js/units/inflate.js';
 import { decode } from '../public/_v024/minigames/pass/expedition/js/units/model.js';
 
@@ -58,5 +59,15 @@ test('自带的解压和系统的结果一样', () => {
   const text = Buffer.from('远征 '.repeat(50));
   for (const options of [{ level: 0 }, { strategy: zlib.constants.Z_FIXED }]) {
     assert.ok(Buffer.from(inflateHere(new Uint8Array(zlib.deflateRawSync(text, options)))).equals(text));
+  }
+});
+
+test('干员打人、放技能时人一直在画面里', () => {
+  for (const { id, name, kind } of roster()) {
+    if (kind !== 'op') continue;
+    const model = inView(id);
+    for (const move of Object.keys(model.clips)) {
+      if (/^(idle|attack|skill)/.test(move)) assert.deepEqual(gaps(model, move), [], `${name} ${move} 有几帧人不见了`);
+    }
   }
 });
