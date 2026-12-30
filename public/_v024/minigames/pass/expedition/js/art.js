@@ -1,4 +1,6 @@
 // 图片地址。半身像用在牌面和头像，全身立绘用在战斗和编队；全身一律用精一的，透明底。
+import { FOCUS, USUAL } from './card-focus.js?v=20261230-87';
+
 const MEDIA = '../media';
 const STAMP = '?v=20261230-87';
 
@@ -26,6 +28,8 @@ export const bossOf = (run) => run.map.boss;
 export const artImage = (folder, id) => (
   `<img src="${MEDIA}/expedition/${folder}/${id}.webp${STAMP}" alt="" draggable="false" decoding="async" data-art>`);
 
-/** 窄条里露牌面图的哪一段，按牌的编号写，数字是离顶上百分之几；没写的用 12。 */
-const FOCUS = {};
-export const cardArt = ({ id }) => artImage('cards', id).replace('<img ', `<img style="--focus:${FOCUS[id] ?? 12}%" `);
+/** 扁框里露牌面图的哪一段：焦点落在框的中线上，具体位置由 card.css 按框的大小算。 */
+export function cardArt({ id }) {
+  const [middle, zoom = 1] = [FOCUS[id] ?? USUAL].flat();
+  return artImage('cards', id).replace('<img ', `<img style="--focus:${middle / 100};scale:${zoom}" `);
+}

@@ -1,10 +1,10 @@
 // 按先后播放服务器给的事件。数值以事件里写的为准，播完由 battle.js 用最新局面校准。
 import { sound, toast } from '../../play/shell.js?v=20261230-87';
-import { artImage, bust, faceOf } from './art.js?v=20261230-87';
+import { artImage, bust, cardArt, faceOf, figure } from './art.js?v=20261230-87';
 import { bandReward, bandStep } from './band.js?v=20261230-87';
-import { banner, move, pop, span, spotOf } from './fx.js?v=20261230-87';
+import { banner, move, pop, powerBeat, span, spotOf } from './fx.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
-import { idOf } from './ops.js?v=20261230-87';
+import { idOf, idTone } from './ops.js?v=20261230-87';
 import { statusName } from './foe.js?v=20261230-87';
 
 const GOOD = ['strength', 'regen', 'thorns'];
@@ -74,7 +74,8 @@ export function createPlayer(board) {
   const HANDLERS = {
     battle_start({ kind }) {
       if (kind === 'battle') return 160;
-      const { data } = [...foes.values()][0];
+      const line = [...foes.values()];
+      const { data } = line.find((foe) => foe.data.kind === kind) || line[0];
       return banner({
         stamp: kind === 'boss' ? '首领' : '强敌', title: data.name, art: faceOf(data), cls: `is-${kind}`,
       }, kind === 'boss' ? 1500 : 1000) * 0.8;
@@ -126,6 +127,13 @@ export function createPlayer(board) {
       // 联动牌两个人一起上。
       if (event.with) cast.strike(idOf(event.with), { ...moves, skill: true });
       if (event.auto) board.word(event.by, '自动打出');
+      if (card?.kind === 'power' && !event.auto && !event.again && !hurried) {
+        play('draw');
+        const { owner } = card;
+        return powerBeat({
+          name: card.name, line: card.text, owner: owner && figure(owner.key), art: cardArt(card), tone: owner ? idTone(idOf(owner.key)) : '#5b4a6c',
+        }) * 0.72;
+      }
       if (card?.owner && !event.again && (card.tier === 3 || event.with)) {
         banner({ stamp: event.with ? '联动' : card.owner.name, title: card.name, art: bust(card.owner.key), cls: 'is-signature' }, 760);
         return Math.max(contact, 240);
@@ -260,7 +268,10 @@ export function createPlayer(board) {
       board.aura(uid);
       return 60;
     },
-    aura_fire: () => 60,
+    aura_fire({ uid }) {
+      board.auraFire(uid);
+      return 60;
+    },
     relic({ id }) {
       board.badge(artImage('relics', id), id);
       return 90;

@@ -39,17 +39,20 @@ function prizes({ settle }) {
 export function showResult({ again, home }) {
   const { result, squad, depth } = game.run;
   const { title, stamp } = HEADS[result.outcome];
-  const { relics, deck } = game.run;
+  const { relics, deck, map } = game.run;
+  const kinds = new Map(map.nodes.map((node) => [node.id, node.kind]));
+  const steps = map.path.map((id) => `<i>${icon(kinds.get(id))}</i>`).join('');
   stage.className = `pl-stage ex-result is-${result.outcome} is-fresh`;
   stage.scrollTop = 0;
   clearMinis();
-  stage.innerHTML = `${setHtml({ id: `act${result.act}`, tone: result.outcome === 'win' ? '#86304f' : '#4a5468' })}
+  stage.innerHTML = `${setHtml({ id: result.outcome === 'win' ? 'win' : 'lose', tone: result.outcome === 'win' ? '#86304f' : '#4a5468' })}
     <header><span class="pl-stamp">${stamp}</span><h1>${title}</h1><p>深度 ${depth} · ${ACT_NAMES[result.act - 1]}</p><b class="ex-total">0</b></header>
     <section class="ex-tally"><ul>${result.lines.map(lineHtml).join('')}
       ${result.rate === 100 ? '' : `<li style="--i:${result.lines.length}"><span>深度加成</span><small></small><b>${result.rate}%</b></li>`}</ul>
       ${prizes(result)}</section>
     <section class="ex-keep"><div class="ex-core">${coreOf(deck).map((card) => cardHtml(card)).join('')}</div>
-      <div class="ex-haul-row">${relics.slice(-14).map(relicMark).join('')}</div></section>`;
+      <div class="ex-haul-row">${relics.slice(-14).map(relicMark).join('')}</div>
+      ${steps ? `<div class="ex-result-path"><span>${ACT_NAMES[result.act - 1]}</span>${steps}</div>` : ''}</section>`;
   const crowd = document.createElement('div');
   crowd.className = 'ex-crowd';
   stage.querySelector('.ex-set').append(crowd);

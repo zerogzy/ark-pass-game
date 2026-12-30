@@ -1,4 +1,4 @@
-// 路线图：从左往右走，能拖着看，打开时停在现在的位置。首领在路的尽头，滑到头才看得见整张脸，平时右下角只留一块名牌。
+// 路线图：从左往右走，能拖着看，打开时停在现在的位置。首领在路的尽头，滑到头才看得见整张脸，平时右上角只留一块名牌。
 import { sound } from '../../play/shell.js?v=20261230-87';
 import { bossOf, faceOf } from './art.js?v=20261230-87';
 import { field, pointOf } from './field.js?v=20261230-87';
@@ -11,7 +11,7 @@ export const ACT_NAMES = ['第一层', '第二层', '第三层'];
 const LANES = 5;
 /** 长度都是设计稿上的像素：每排隔多远，上下、左右各留多少。 */
 const STEP = 96;
-const PAD = { top: 86, bottom: 42, left: 74, right: 10 };
+const PAD = { top: 104, bottom: 42, left: 74, right: 10 };
 /** 连线到节点边上为止，不从图标底下穿过。 */
 const EDGE = 24;
 let onMove = () => undefined;

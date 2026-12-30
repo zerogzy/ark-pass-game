@@ -18,7 +18,8 @@
   overflow: hidden;
 }
 .ex-running .pl-stage > .ex-set { position: absolute; inset: 0; z-index: 0; overflow: hidden; max-width: none; background: #14161b; }
-.pl-stage > :not(.ex-set) { position: relative; z-index: 1; }
+/* 只管有场景的页面，地图里吸附着的名牌不能被改掉 */
+.pl-stage:has(> .ex-set) > :not(.ex-set) { position: relative; z-index: 1; }
 .ex-set-back { position: absolute; inset: 0; background: radial-gradient(60% 90% at 58% 30%, color-mix(in srgb, var(--tone) 74%, #fff), transparent 72%), linear-gradient(color-mix(in srgb, var(--tone) 52%, #101218) 64%, color-mix(in srgb, var(--tone) 26%, #0c0d11) 64.2%); }
 .ex-set-back img { width: 100%; height: 100%; object-fit: cover; }
 .ex-set-back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgb(10 11 15 / .5) 76%), linear-gradient(transparent 60%, rgb(10 11 15 / .6)); }

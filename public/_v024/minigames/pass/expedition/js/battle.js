@@ -1,5 +1,6 @@
 // 战斗画面的总控：搭出场面、接手牌和点击、把动作发出去、播事件，最后按服务器的局面校准。
 import { sound, toast } from '../../play/shell.js?v=20261230-87';
+import { figure } from './art.js?v=20261230-87';
 import { createBoard } from './board.js?v=20261230-87';
 import { cardElement } from './card.js?v=20261230-87';
 import { createCast } from './cast.js?v=20261230-87';
@@ -103,7 +104,7 @@ function createScene({ onDone, onLost }) {
   const hand = createHand({
     root: $('.ex-hand'), focusBox: $('.ex-focus'), aim: $('.ex-aim'),
     on: { focus: guess, play: tryPlay, choose: (uid) => picker.card(uid), over, foeAt, alone,
-      edge: () => Math.min(...alive().map((foe) => foe.at().x - cast.plan.tag / 2)),
+      edge: () => Math.min(...alive().map((foe) => foe.at().x - cast.spotOf(foe.uid).tag / 2)),
     },
   });
   board.hand = hand;
@@ -134,7 +135,7 @@ function createScene({ onDone, onLost }) {
   function place(plan) {
     board.place(plan);
     const standing = alive();
-    for (const foe of foes.values()) foe.place(cast.spotOf(foe.uid), cast.chest(foe.uid).height, plan.tag);
+    for (const foe of foes.values()) foe.place(cast.spotOf(foe.uid), cast.chest(foe.uid).height);
     $('.ex-halos').innerHTML = standing.map((foe) => {
       const { x, y } = cast.spotOf(foe.uid);
       return `<i style="left:${x}px;top:${y}px;--body:${Math.round(cast.chest(foe.uid).height)}px"></i>`;
@@ -172,7 +173,7 @@ function createScene({ onDone, onLost }) {
       status: new Map(now.me.statuses.map(({ id, n }) => [id, n])),
     });
     cast.summons(now.allies);
-    gauges.sync(now);
+    gauges.sync(now, now.auras);
     const wings = now.gauges.findLast(({ lifts }) => lifts);
     const snow = now.gauges.findLast(({ id }) => id === 'snow');
     root.style.setProperty('--snow', snow ? Math.min(1, snow.n / 8) : 0);
@@ -283,6 +284,10 @@ function createScene({ onDone, onLost }) {
     const card = hand.focused === null ? null : battle()?.hand.find((item) => item.uid === hand.focused);
     if (picker.open && event.target.closest('.ex-view')) {
       const { x, y } = pointOf(event);
+      if (event.target.closest('[data-aura]')) {
+        explain.mine(event.target);
+        return;
+      }
       if (picker.person(foe?.uid || foeAt(x, y), cast.mineAt(x, y))) return;
     }
     if (card && event.target.closest('.ex-view, .ex-ground')) {
@@ -332,7 +337,8 @@ function createScene({ onDone, onLost }) {
   return {
     async open(events) {
       for (const data of first.enemies) addFoe(data);
-      gauges.sync(first);
+      gauges.sync(first, events.length ? [] : first.auras);
+      for (const { key } of game.run.squad) new Image().src = figure(key);
       cast.summons(first.allies);
       place(cast.plan);
       for (const { unit } of cast.all()) unit.ready.then(() => !gone && place(cast.plan));

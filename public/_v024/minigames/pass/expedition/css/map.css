@@ -28,7 +28,7 @@
     repeating-linear-gradient(135deg, var(--bar) 0 .1rem, transparent .1rem .2rem);
   mask: linear-gradient(108deg, transparent 0 1.6rem, #000 1.6rem 4.6rem, transparent 4.6rem) 0 0 / 7.4rem 100%;
 }
-.ex-route > svg { position: absolute; top: .86rem; right: 0; bottom: .42rem; left: 0; width: 100%; height: calc(100% - 1.28rem); overflow: visible; }
+.ex-route > svg { position: absolute; top: 1.04rem; right: 0; bottom: .42rem; left: 0; width: 100%; height: calc(100% - 1.46rem); overflow: visible; }
 .ex-route > svg path { fill: none; stroke: color-mix(in srgb, var(--text) 38%, transparent); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
 .ex-route > svg .is-walked { stroke: var(--coat-deep); stroke-width: 5; stroke-dasharray: none; }
 .ex-route > svg .is-open { stroke: var(--text); stroke-width: 3; stroke-dasharray: 8 8; }
@@ -36,7 +36,7 @@
 .ex-node { --tone: #5d646e; position: absolute; display: grid; place-items: center; width: .54rem; height: .54rem; padding: 0; border: 0; background: none; translate: -50% -50%; }
 .ex-node > i { display: grid; place-items: center; width: .42rem; height: .42rem; border-radius: .12rem; background: var(--tone); color: #fff; }
 .ex-running .ex-node .pl-icon { width: .25rem; height: .25rem; }
-.ex-node > b { position: absolute; top: calc(100% - .07rem); z-index: 1; padding: 0 .06rem; border-radius: .04rem; background: #17181b; color: #fff; font-size: .12rem; line-height: .15rem; white-space: nowrap; }
+.ex-node > b { position: absolute; top: 50%; left: calc(100% - .02rem); z-index: 1; translate: 0 -50%; padding: 0 .06rem; border-radius: .04rem; background: #17181b; color: #fff; font-size: .12rem; line-height: .15rem; white-space: nowrap; }
 .ex-node.is-elite { --tone: #c9243f; }
 .ex-node.is-event { --tone: #7a4bb0; }
 .ex-node.is-shop { --tone: #a8730f; }
@@ -63,6 +63,7 @@
   background: linear-gradient(112deg, transparent 34%, rgb(255 255 255 / .18) 48%, transparent 60%), linear-gradient(200deg, #c4506f, #7a2545 55%, #451429);
   color: #fff;
   text-align: left;
+  overflow: hidden;
   clip-path: polygon(.34rem 0, 100% 0, 100% 100%, 0 100%);
 }
 [data-act="2"] > .ex-boss { background: linear-gradient(112deg, transparent 34%, rgb(255 255 255 / .2) 48%, transparent 60%), linear-gradient(200deg, #6fa5c9, #2e5f86 55%, #163248); }
@@ -75,18 +76,18 @@
 .ex-boss.is-open { animation: ex-glow 1.3s ease-in-out infinite alternate; }
 @keyframes ex-glow { to { filter: brightness(1.18); } }
 
-/* 还没走到尽头时，右下角的名牌说首领是谁、还有几步；点它滑过去看 */
+/* 还没走到尽头时，右上角的名牌说首领是谁、还有几步；点它滑过去看 */
 .ex-ahead {
   position: sticky;
   right: calc(var(--field-right) + .14rem);
   z-index: 4;
   flex: 0 0 auto;
-  align-self: end;
+  align-self: start;
   display: flex;
   align-items: center;
   gap: .08rem;
-  height: .36rem;
-  margin: 0 0 .14rem -3rem !important;
+  height: .32rem;
+  margin: calc(var(--field-top) + .5rem) 0 0 -3rem !important;
   padding: 0 .08rem 0 .1rem;
   border: 0;
   border-radius: .08rem;

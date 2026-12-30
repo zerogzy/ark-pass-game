@@ -3,7 +3,7 @@
  * 数字是框的中线落在牌面高度的百分之几；数组的第二项是再放大几倍（主体太小时用）。
  * 没写的用 USUAL。换了牌面图就要跟着改，design/cards/README.md 里有自查的办法。
  */
-const USUAL = 30;
+export const USUAL = 30;
 /** 牌面图的宽高比，全部是竖 3:4。 */
 const SHAPE = 3 / 4;
 

@@ -1,7 +1,7 @@
 /* 拿牌和结算：都站在铺满的场景（set.css）上。 */
 
 .ex-running .pl-stage.ex-reward { display: grid; align-content: center; padding-left: calc(var(--field-left) + 2.6rem); }
-.ex-loot { position: absolute !important; top: calc(var(--field-top) + .62rem); left: calc(var(--field-left) + .16rem); }
+.ex-loot { position: absolute !important; width: max-content !important; top: calc(var(--field-top) + .62rem); left: calc(var(--field-left) + .16rem); }
 .ex-loot > div { display: flex; flex-wrap: wrap; gap: .07rem; max-width: 2.2rem; }
 .ex-loot :is(span, button) { display: inline-flex; align-items: center; gap: .06rem; min-height: .38rem; padding: 0 .1rem 0 .05rem; border: 0; border-radius: .1rem; background: #17181b; color: #fff; }
 .ex-loot span { padding-left: .1rem; }
@@ -29,8 +29,13 @@ body.is-tall-field .ex-offer > * { flex-basis: 2.1rem; }
 
 /* ---------- 结算 ---------- */
 
-.ex-running .pl-stage.ex-result { display: grid; grid-template-columns: 2.9rem minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: auto; align-items: center; gap: .16rem; padding-top: calc(var(--field-top) + .2rem); padding-bottom: calc(var(--field-bottom) + .66rem); }
+.ex-running .pl-stage.ex-result { display: grid; grid-template-columns: 2.9rem minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: auto; align-items: center; gap: .16rem; padding-top: calc(var(--field-top) + .16rem); padding-bottom: calc(var(--field-bottom) + .66rem); }
 .ex-result > header { align-self: start; }
+.ex-result-path { display: flex; flex-wrap: wrap; align-items: center; gap: .05rem; margin-top: .1rem; font-size: .13rem; }
+.ex-result-path i { display: grid; place-items: center; width: .26rem; height: .26rem; border-radius: .07rem; background: rgb(17 19 24 / .84); }
+.ex-running .ex-result-path .pl-icon { width: .17rem; height: .17rem; }
+/* 都结束了，顶上那排数值不用再看 */
+body:has(.ex-result) .ex-hud { visibility: hidden; }
 .ex-result h1 { margin: .06rem 0 0; font: 800 .4rem/1.25 var(--title); }
 .ex-result header p { font-size: .14rem; }
 .ex-total { display: block; font: 800 .66rem/1.05 var(--display); font-variant-numeric: tabular-nums; }
@@ -46,3 +51,8 @@ body.is-tall-field .ex-offer > * { flex-basis: 2.1rem; }
 .ex-haul-row { display: flex; flex-wrap: wrap; gap: .06rem; margin-top: .1rem; }
 .ex-haul-row .ex-relic { width: .36rem; height: .36rem; border-radius: .09rem; }
 .is-lose > .ex-set .ex-set-back { filter: saturate(.35); }
+body.is-tall-field .ex-result > section { zoom: 1.25; }
+
+/* 有场景的页面一律深底，浅色主题下底部的按钮也跟着换 */
+body:has(.pl-stage > .ex-set) #go .btn:not(.foil) { border-color: rgb(255 255 255 / .3); background: rgb(17 19 24 / .84); color: #f6f5f1; }
+body:has(.pl-stage > .ex-set) #go .btn.primary { border-color: transparent; background: #f6f5f1; color: #17181b; }

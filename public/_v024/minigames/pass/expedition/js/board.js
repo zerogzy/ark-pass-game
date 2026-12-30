@@ -11,8 +11,10 @@ import { game } from './store.js?v=20261230-87';
 export function createBoard({ root, cast, me, foes, piles, battle, gauges, launch }) {
   const $ = (selector) => root.querySelector(selector);
 
-  const auraHtml = () => (battle()?.auras.length
-    ? `<span class="ex-status is-aura" data-status="aura">${icon('loop')}<b>${battle().auras.length}</b></span>` : '');
+  /** 有主人的持续牌挂在干员头上，剩下的在血条下面写个数。 */
+  const loose = () => (battle()?.auras || []).filter(({ owner }) => !owner);
+  const auraHtml = () => (loose().length
+    ? `<span class="ex-status is-aura" data-status="aura">${icon('loop')}<b>${loose().length}</b></span>` : '');
 
   function paintMe() {
     paintBar($('.ex-mine'), me);
@@ -30,7 +32,13 @@ export function createBoard({ root, cast, me, foes, piles, battle, gauges, launc
   const board = {
     me, foes, piles, cast, gauges, paintMe, find, launch,
     meSpot: cast.team,
-    aura: paintMe,
+    /** 能力牌生效了：图标挂到干员头上，以后触发时闪一下。 */
+    aura(uid) {
+      const fresh = battle()?.auras.find((aura) => aura.uid === uid);
+      if (fresh) gauges.gain(fresh);
+      paintMe();
+    },
+    auraFire: (uid) => gauges.fire(uid),
 
     /** 血条摆在大家脚下。 */
     place({ mine }) {

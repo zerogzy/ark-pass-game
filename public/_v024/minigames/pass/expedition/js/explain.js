@@ -7,7 +7,7 @@ import { showTip } from './tip.js?v=20261230-87';
 export function createExplain({ battle, foes, gauges }) {
   /** 不是通用状态的几个，各有各的写法；是通用状态返回 null。 */
   function special(id, foe) {
-    if (id === 'aura') return battle().auras.map((aura) => ({ title: aura.name, text: aura.text }));
+    if (id === 'aura') return battle().auras.filter(({ owner }) => !owner).map((aura) => ({ title: aura.name, text: aura.text }));
     if (id === 'passive') return [{ title: foe.state.passive.name, text: foe.state.passive.text }];
     if (id === 'bomb') return foe.state.bombs.map(({ n, left }) => ({ title: `炸弹 ${n}`, text: `再过 ${left} 回合爆炸`, icon: icon('bomb') }));
     if (id === 'lift') return [{ title: `羽翼 ${foe.state.lift.n}`, text: '攒够这么多就能把它卷上天，跳过一次行动', icon: icon('plume') }];
@@ -33,9 +33,11 @@ export function createExplain({ battle, foes, gauges }) {
     mine(target) {
       const gauge = target.closest('[data-gauge]');
       const ally = target.closest('[data-ally]');
-      if (gauge) showTip(gauge, gauges.lines(gauge.dataset.gauge));
+      const aura = target.closest('[data-aura]');
+      if (aura) showTip(aura, gauges.auraLines(aura.dataset.aura));
+      else if (gauge) showTip(gauge, gauges.lines(gauge.dataset.gauge));
       else if (ally) showTip(ally, gauges.allyLines(ally.dataset.ally));
-      return Boolean(gauge || ally);
+      return Boolean(gauge || ally || aura);
     },
   };
 }
