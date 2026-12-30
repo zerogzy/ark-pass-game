@@ -2,6 +2,8 @@
  * 收藏品。triggers 是战斗里的触发效果（写法同牌的效果），mods 是常驻修正，pickup 是拿到时立刻生效的。
  * boss 的只从首领处三选一，其余来自强敌、行商和际遇。说明文字由效果生成。
  */
+import { ROOM_RELICS } from './relics-room.js';
+
 const status = (id, n, to = 'self') => ({ op: 'status', id, n, to });
 const atStart = (...fx) => [{ on: 'battleStart', fx }];
 
@@ -50,6 +52,6 @@ const BOSS = [
   { id: 'banner', name: '褪色的旗', triggers: [...atStart(status('thorns', 2), status('regen', 2))] },
 ];
 
-export const RELICS = new Map([...NORMAL, ...BOSS.map((relic) => ({ ...relic, boss: true }))].map((relic) => [relic.id, relic]));
+export const RELICS = new Map([...NORMAL, ...BOSS.map((relic) => ({ ...relic, boss: true })), ...ROOM_RELICS].map((relic) => [relic.id, relic]));
 export const NORMAL_RELICS = NORMAL.map((relic) => relic.id);
 export const BOSS_RELICS = BOSS.map((relic) => relic.id);
