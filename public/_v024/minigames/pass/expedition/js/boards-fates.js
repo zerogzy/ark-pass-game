@@ -8,19 +8,19 @@ import { faceTile, slotOf, small } from './tiles.js?v=20261230-87';
 const isLoss = (text) => !text.startsWith('得到') && /−|失去|偷吃|杂音/.test(text);
 
 /** 贴在物件下面的牌子：叫什么、得失、说明。 */
-const plate = ({ label, effects, hint, locked }) => `<span class="ex-plate"><b>${esc(label)}</b>${locked ? `<span>${esc(locked)}</span>`
+export const plate = ({ label, effects, hint, locked }) => `<span class="ex-plate"><b>${esc(label)}</b>${locked ? `<span>${esc(locked)}</span>`
   : effects.map((text) => `<span class="${isLoss(text) ? 'is-loss' : 'is-gain'}">${esc(text)}</span>`).join('')}${hint ? `<small>${esc(hint)}</small>` : ''}</span>`;
 
 /** 一件东西就是一个选项；选项没开放就不画。 */
-function thing(options, id, art, cls = '') {
+export function thing(options, id, art, cls = '') {
   const option = options.find((item) => item.id === id);
   if (!option) return '';
   return `<button type="button" class="ex-thing ${cls}" ${option.locked ? 'disabled' : `data-choose="${id}"`} data-claims="${id}"><i>${art}</i>${plate(option)}</button>`;
 }
 
-const table = (body, cls = '') => `<div class="ex-table ${cls}">${body}</div>`;
+export const table = (body, cls = '') => `<div class="ex-table ${cls}">${body}</div>`;
 /** 选完以后只剩主角，cls 说明落到了哪种结果。 */
-const after = (art, cls = '') => `<div class="ex-after ${cls}">${art}</div>`;
+export const after = (art, cls = '') => `<div class="ex-after ${cls}">${art}</div>`;
 
 /** 借多少就堆几摞钱；按了手印，留在桌上的是那张账单。 */
 const PILES = { small: 1, big: 2 };

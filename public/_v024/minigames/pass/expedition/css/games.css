@@ -9,7 +9,11 @@
 .is-show > .ex-opts.is-many small { display: none; }
 /* 刚到手的东西摆在话的右边，不另起一行把话顶出去 */
 .ex-event.is-show > .ex-talk { display: flex; align-items: center; justify-content: space-between; gap: .12rem; }
-.is-show .ex-haul { flex: none; flex-wrap: nowrap; }
+.is-show .ex-haul { flex: none; justify-content: flex-end; max-width: 3.2rem; }
+.is-show .ex-haul:first-child { justify-content: flex-start; max-width: 100%; }
+/* 小屏整个画面跟着缩小，按钮能点的范围往外多留一圈 */
+.is-show :is(.ex-opts, .ex-keys, .ex-dial, .ex-throws, .ex-side-acts) > button, .is-show .ex-hatch { position: relative; }
+.is-show :is(.ex-opts, .ex-keys, .ex-dial, .ex-throws, .ex-side-acts) > button::after, .is-show .ex-hatch::after { content: ""; position: absolute; inset: -.05rem -.03rem; }
 .ex-running .is-show > .ex-opts { grid-area: 2 / 2; flex-wrap: nowrap; align-self: end; width: auto; }
 .ex-running .is-show:has(> .ex-opts:empty) > .ex-talk { grid-column: 1 / 3; }
 /* 做完以后右下角是「继续走」，话别压在它下面 */
@@ -97,6 +101,13 @@ body.is-tall-field .is-show > .ex-talk p { font-size: .15rem; }
 .ex-hub:not(:disabled) { animation: ex-call 1.2s infinite alternate; }
 .ex-hub:disabled { opacity: 0; }
 @keyframes ex-call { to { scale: 1.09; } }
+/* 停中的那一格在旁边正着念出来，等转盘停稳了才出现 */
+.ex-landed { display: grid; justify-items: center; gap: .08rem; animation: ex-rest-in .45s 1.65s both; }
+.ex-landed > .ex-tile { width: 1.5rem; min-height: 1.4rem; align-content: center; background: #17181b; }
+.ex-landed > .ex-tile > i { width: .76rem; height: .76rem; }
+.ex-landed > .ex-tile > b { max-width: none; overflow: visible; font-size: .19rem; white-space: normal; }
+.ex-landed > strong { padding: 0 .14rem; background: #17805a; font: 800 .19rem/1.6 var(--title); }
+.ex-landed.is-bad > strong { background: #a3142c; }
 .ex-side-note { display: grid; gap: .16rem; }
 .ex-odds b { display: block; color: var(--ex-gold); font: 800 .5rem/1 var(--display); }
 .ex-odds small { font-size: .14rem; }

@@ -12,6 +12,9 @@ const LOSS = ['hp', 'noise', 'bomb'];
 
 /** 有后果的几间，选了什么就写什么；没列出来的按得失算。 */
 const TITLES = {
+  furnace: { weld: ['焊上了', 'good'] },
+  lake: { throw: ['沉下去了', 'even'] },
+  draft: { start: ['重画', 'even'], again: ['重画', 'even'] },
   loan: { small: ['按了手印', 'even'], big: ['按了手印', 'even'] },
   collector: { pay: ['两清', 'good'], pawn: ['两清', 'even'], part: ['拿命抵', 'bad'] },
   pup: { keep: ['跟定你了', 'good'], feed: ['吃饱了', 'good'] },
@@ -30,9 +33,11 @@ function verdict(events, haul, { id, board, did }) {
   if (title) return title;
   const told = events.filter(({ type }) => type === 'room');
   const has = (what) => told.findLast((event) => event.what === what);
+  if (id === 'snow' && board.meter.value <= 0) return ['冻僵了', 'bad'];
   if (has('boom') || has('cut')?.right === false) return ['炸了', 'bad'];
   if (has('hand')) return HANDS[has('hand').result];
   if (has('draw') && board?.sum >= board?.target) return board.sum === board.target ? ['正好', 'good'] : ['超了', 'bad'];
+  if (has('water')) return board.meter.value >= board.meter.max ? ['被冲走了', 'bad'] : null;
   if (has('lost')) return [has('draw') ? '超了' : '没了', 'bad'];
   if (has('match')) return ['配上了', 'good'];
   if (has('sold')) return ['成交', 'good'];

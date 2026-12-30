@@ -40,6 +40,7 @@ function wheel({ slots, landed, price }, options) {
       <div>${prop('wheel')}<u style="background:conic-gradient(from ${-SLICE / 2}deg, ${shade.join()})"></u>${slots.map(label).join('')}</div>
       ${prop('wheel_pointer', 'is-pointer')}
       <button type="button" class="ex-hub" ${spin ? 'data-choose="spin"' : 'disabled'} data-claims="spin"><b>转</b></button></div>
+    ${landed === null ? '' : `<div class="ex-landed${slots[landed].bad ? ' is-bad' : ''}">${faceTile(slots[landed].face, { cls: 'is-big' })}<strong>${slots[landed].bad ? '坏格' : '好格'}</strong></div>`}
     <div class="ex-side-note">${spin ? `<p class="ex-odds"><b>${spin.hint.match(/\d+%/)?.[0] || '必中'}</b><small>停在好格子</small></p>` : ''}
       ${paint ? `<p class="ex-paint"><i></i><span>点黑格子刷白<b>${icon('supply')}${price}</b></span></p>` : ''}</div>`;
 }
