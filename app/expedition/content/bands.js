@@ -25,7 +25,7 @@ export const BAND_LIST = [
   },
   {
     id: 'spearhead', name: '矛头分队', line: '先到的人先赢。',
-    triggers: [{ on: 'battleStart', fx: [status('strength', 2)] }], pickup: [{ op: 'maxHpPct', n: -25 }, { op: 'relic' }],
+    triggers: [{ on: 'battleStart', fx: [status('strength', 3)] }], pickup: [{ op: 'maxHpPct', n: -20 }, { op: 'relic' }],
   },
   {
     id: 'assault', name: '突击战术分队', line: '别停，停下来才危险。', suits: ['warrior', 'pioneer'],
@@ -38,7 +38,7 @@ export const BAND_LIST = [
   },
   {
     id: 'ranged', name: '远程战术分队', line: '看得远的先开枪。', suits: ['sniper', 'caster'],
-    triggers: [{ on: 'battleStart', fx: [{ op: 'draw', n: 1 }, status('vulnerable', 1, 'foes')] }],
+    triggers: [{ on: 'battleStart', fx: [status('vulnerable', 2, 'foes')] }],
     pickup: [{ op: 'refineOwn', jobs: ['sniper', 'caster'], n: 2 }],
   },
   {
@@ -67,7 +67,7 @@ export const BAND_LIST = [
     id: 'summit', name: '高规格分队', line: '只接最难的单子。',
     unlock: { text: '累计击败 5 名强敌', test: (progress) => total('elites')(progress) >= 5 },
     task: {
-      text: '6 回合内击败强敌或首领', on: 'battle_won', count: (run, { kind, turns }) => (kind !== 'battle' && turns <= 6 ? 1 : 0),
+      text: '5 回合内击败强敌或首领', on: 'battle_won', count: (run, { kind, turns }) => (kind !== 'battle' && turns <= 5 ? 1 : 0),
       steps: [{ need: 1, reward: 'relic' }], loop: true,
     },
     acts: [{ op: 'refineRandom', n: 1 }],
@@ -89,7 +89,7 @@ export const BAND_LIST = [
   {
     id: 'whim', name: '异想天开分队', line: '两扇门？那就都看看。',
     unlock: { text: '累计走过 60 个节点', test: (progress) => total('nodes')(progress) >= 60 },
-    mods: { twinChest: 1, unknownSupply: 10 }, pickup: [{ op: 'chip' }],
+    mods: { twinChest: 1, unknownSupply: 15 }, pickup: [{ op: 'chip' }],
   },
   {
     id: 'hunt', name: '永恒狩猎分队', line: '名单很长，慢慢划。',
