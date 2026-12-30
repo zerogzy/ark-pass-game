@@ -21,27 +21,33 @@ function stopDrawing({ battle, events }, why, n) {
   battle.drawStopped = true;
 }
 
+/** 抽牌堆空了就把弃牌堆洗回来，返回还有没有牌可拿。一回合洗回来的次数有上限；要从牌堆顶拿牌的机制都走这里。 */
+export function refill(ctx) {
+  const { run, battle, events } = ctx;
+  if (battle.draw.length) return true;
+  if (!battle.discard.length) return false;
+  if (battle.shuffles >= SHUFFLE_CAP) {
+    stopDrawing(ctx, 'shuffles', SHUFFLE_CAP);
+    return false;
+  }
+  battle.shuffles += 1;
+  battle.draw = shuffle(run, battle.discard);
+  battle.discard = [];
+  events.push({ type: 'shuffle', count: battle.draw.length });
+  fire(ctx, 'shuffle');
+  return battle.draw.length > 0;
+}
+
 /** 抽牌：抽牌堆空了就把弃牌堆洗回去；手牌满了不再抽。这回合打牌太多、洗牌太多也不再抽。返回抽到的牌。 */
 export function drawCards(ctx, count) {
-  const { run, battle, events } = ctx;
+  const { battle, events } = ctx;
   const drawn = [];
   if (battle.played >= PLAY_CAP) {
     stopDrawing(ctx, 'plays', PLAY_CAP);
     return drawn;
   }
   for (let i = 0; i < count && battle.hand.length < HAND_MAX; i += 1) {
-    if (!battle.draw.length) {
-      if (!battle.discard.length) break;
-      if (battle.shuffles >= SHUFFLE_CAP) {
-        stopDrawing(ctx, 'shuffles', SHUFFLE_CAP);
-        break;
-      }
-      battle.shuffles += 1;
-      battle.draw = shuffle(run, battle.discard);
-      battle.discard = [];
-      events.push({ type: 'shuffle', count: battle.draw.length });
-      fire(ctx, 'shuffle');
-    }
+    if (!refill(ctx)) break;
     const card = battle.draw.pop();
     battle.hand.push(card);
     drawn.push(card);

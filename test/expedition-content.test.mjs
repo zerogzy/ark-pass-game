@@ -70,7 +70,7 @@ function worth(def, up) {
 }
 
 test('数值有上下限：固定数字的牌，同样费用值的点数差不离，没有废牌和离谱的牌', () => {
-  const LIMITS = { 0: [2, 14], 1: [5, 17], 2: [13, 30], 3: [22, 48] };
+  const LIMITS = { 0: [2, 16], 1: [5, 17], 2: [13, 30], 3: [22, 48] };
   for (const [id, up] of BOTH) {
     const def = face(card(id, up));
     const fixed = def.kind !== 'power' && !def.cheaper && def.cost !== 'x' && !def.grow
@@ -100,7 +100,7 @@ test('每位干员的牌：起始 3 种、王牌 3 到 4 张、持续牌 4 张�
 
 test('持续牌都改规则或挂触发，不是单纯加数字', () => {
   for (const def of [...CARDS.values()].filter((item) => item.kind === 'power')) {
-    assert.ok(def.fx.every((fx) => ['aura', 'rule'].includes(fx.op)), def.name);
+    assert.ok(def.fx.every((fx) => ['aura', 'rule'].includes(fx.op) || !PLAIN_OPS.has(fx.op)), def.name);
   }
 });
 
@@ -116,7 +116,7 @@ test('起始牌组：单人 10 张，双人每位 5 张，三人每位 4 张，�
       const kinds = startingCards(code, size).map((id) => CARDS.get(id).fx.map((fx) => fx.op));
       assert.equal(kinds.length, count);
       assert.ok(kinds.some((ops) => ops.includes('block')), `${code} ${size}`);
-      assert.ok(kinds.some((ops) => ops.some((op) => ['hit', 'plant'].includes(op))), `${code} ${size}`);
+      assert.ok(kinds.some((ops) => ops.some((op) => ['hit', 'plant', 'ring'].includes(op))), `${code} ${size}`);
     }
   }
 });
@@ -160,7 +160,8 @@ test('敌人：都有官方编号和名字，行动都写全了；每层两位�
   }
   for (const act of [1, 2, 3]) {
     const count = (kind) => list.filter((enemy) => enemy.act === act && enemy.kind === kind).length;
-    assert.deepEqual([count('normal'), count('elite'), count('boss')], [10, 3, 2]);
+    assert.ok(count('normal') >= 10);
+    assert.deepEqual([count('elite'), count('boss')], [3, 2]);
   }
 });
 

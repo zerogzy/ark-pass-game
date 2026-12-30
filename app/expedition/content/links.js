@@ -1,5 +1,6 @@
 /** 联动牌：link 里的两位都在队里才会出现，打出时两位一起出手。写法同 ops/ 里的牌。 */
 import { attack, aura, block, draw, gain, hit, lose, per, power, skill } from './ops/kit.js';
+import { LINK_CARDS_B } from './links-b.js';
 
 const link = (a, b, card) => ({ tier: 2, ...card, link: [a, b] });
 const UNSHEATHE = { op: 'unsheathe' };
@@ -29,4 +30,5 @@ export const LINK_CARDS = [
   link('chen', 'surtr', attack('link_chen_surtr', '赤与焰', 2, 2, [
     { op: 'enterDusk', n: 1 }, UNSHEATHE, hit(6, { per: per('drawn', 3) }),
   ], { up: { cost: 1 } })),
+  ...LINK_CARDS_B,
 ];

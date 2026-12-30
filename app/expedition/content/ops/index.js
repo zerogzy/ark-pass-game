@@ -5,5 +5,14 @@ import { HOSHIGUMA } from './hoshiguma.js';
 import { SURTR } from './surtr.js';
 import { TEXAS } from './texas.js';
 import { W } from './w.js';
+import { MLYSS } from './mlyss.js';
+import { HEYAK } from './heyak.js';
+import { SBELL } from './sbell.js';
+import { CROW } from './crow.js';
+import { NECRAS } from './necras.js';
+import { BLUEP } from './bluep.js';
 
-export const OPERATOR_LIST = [TEXAS, EXUSIAI, W, CHEN, HOSHIGUMA, SURTR];
+export const OPERATOR_LIST = [
+  TEXAS, EXUSIAI, W, CHEN, HOSHIGUMA, SURTR,
+  MLYSS, HEYAK, SBELL, CROW, NECRAS, BLUEP,
+];

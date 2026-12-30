@@ -69,7 +69,9 @@ test('意图：直接结束回合，每段攻击都等于意图上的数字', ()
     const events = [];
     endTurn(run, events);
     const acts = actsIn(events);
-    const saved = events.some((event) => ['talent', 'status'].includes(event.type) && event.id === 'ember');
+    // 圣聆初雪挨了致命一击会把全场冻住，预演时玩家倒不下，算不到这一步。
+    if (events.some((event) => event.type === 'blessing')) continue;
+    const saved = events.some((event) => event.type === 'status' && event.id === 'ember');
     for (const [who, act] of acts) {
       const wanted = attacksOf(plan.get(who));
       assert.equal(act.move, plan.get(who).move, `第 ${round} 个局面`);
@@ -119,7 +121,7 @@ test('意图：预演不改动局面，也不受随机种子影响', () => {
   }
 });
 
-test('控场：束缚一直叠满，敌人最多连停两次就要动一次', () => {
+test('控场：束缚一直叠满，敌人也不会连续两回合动不了', () => {
   const scene = fight({ enemies: ['frostnova'], kind: 'boss' });
   Object.assign(scene.me, { hp: 9999, maxHp: 9999 });
   const acted = [];
@@ -129,7 +131,7 @@ test('控场：束缚一直叠满，敌人最多连停两次就要动一次', ()
     endTurn(scene.run, events);
     acted.push(events.some((event) => event.type === 'enemy_act'));
   }
-  assert.deepEqual(acted, [false, false, true, false, false, true, false, false, true]);
+  assert.deepEqual(acted, [false, true, false, true, false, true, false, true, false]);
 });
 
 test('循环：点名的危险搭配和随机薄牌组，加上所有抽牌、回费的收藏品，同一回合也打得完', () => {

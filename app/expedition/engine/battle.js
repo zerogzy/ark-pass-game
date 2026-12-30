@@ -9,6 +9,7 @@ import { forkBattle } from './fork.js';
 import { settled } from './hand.js';
 import { intentOf, nextMove, willSkip } from './intent.js';
 import { hook } from './mechs.js';
+import { markHeld } from './ops/hold.js';
 import { needsTarget, payAndPlay } from './play.js';
 import { shuffle } from './rng.js';
 import { spawn, unitOf } from './spawn.js';
@@ -236,14 +237,14 @@ function enemyAct(ctx, enemy) {
   const [skipped] = hook({ ...ctx, target: enemy }, 'skipAct', enemy);
   if (enemy.hp <= 0 || battle.over) return;
   if (skipped) {
-    enemy.idle = (enemy.idle || 0) + 1;
+    markHeld(battle, enemy);
     ctx.plan?.set(enemy.uid, { move: 'bound', name: skipped, parts: [{ type: 'bound' }] });
     events.push({ type: 'bound', who: enemy.uid, name: skipped });
     return;
   }
   ctx.plan?.set(enemy.uid, intentOf(run, enemy));
-  if (willSkip(enemy)) {
-    enemy.idle = (enemy.idle || 0) + 1;
+  if (willSkip(battle, enemy)) {
+    markHeld(battle, enemy);
     if (!enemy.stunned) {
       addStatus(ctx, enemy, 'bind', -stacks(enemy, 'bind'));
       enemy.cap += 1;
@@ -253,7 +254,6 @@ function enemyAct(ctx, enemy) {
     return;
   }
 
-  enemy.idle = 0;
   const move = nextMove(enemy);
   events.push({ type: 'enemy_act', who: enemy.uid, move: move.key, name: move.name });
   // 先换到下一步，这样动作里挨了反击换阶段时，新阶段从头开始。被逼着做的动作不占顺序。
