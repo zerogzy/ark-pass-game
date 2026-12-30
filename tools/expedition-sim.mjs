@@ -4,17 +4,21 @@
  * node tools/expedition-sim.mjs [每队局数，默认 60] [--team=texas,chen/w …] [--size=1,2,3] [--depth=1,8] [--tier=mid] [--cards] [--relics] [--bands] [--band=mind] [--procs=6]
  * --team 指定队伍（队伍之间用 / 隔开），--size 跑这几种人数的全部组合。--tier：new 都没抽到，mid 精一，high 精二。
  * --band 指定分队，all 是每支都跑这么多局，不写就随机选；--bands 列出每支分队的通关率和做成了几档任务。
+ * --bare 再跑一遍不带收藏品的（每场开打前清空），看收藏品值多少；--sources 列出收藏品从哪来、第三层首领前有几件；--give=whetstone,dart 开局先给这几件。
+ * --foes=0.9 敌人的生命和攻击临时乘这个数，只影响这次模拟。
  * --cards 列出每张牌的影响、选取率（奖励里出现几次、拿了几次）、出手率（到手几次、打出几次），--relics 列出收藏品的。几个子进程一起跑，尽量在一分钟内跑完。
  */
 import { fork } from 'node:child_process';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { getCard } from '../app/catalog.js';
+import { ACT_ATTACK, ACT_HP } from '../app/expedition/content/balance.js';
 import { BANDS } from '../app/expedition/content/bands.js';
 import { CHIPS } from '../app/expedition/content/chips.js';
 import { CARDS } from '../app/expedition/content/cards.js';
 import { RELICS } from '../app/expedition/content/relics.js';
 import { OPERATORS } from '../app/expedition/content/roster.js';
+import { gainRelic } from '../app/expedition/engine/loot.js';
 import { createRun, perform } from '../app/expedition/engine/run.js';
 import { memberOf } from '../app/expedition/engine/squad.js';
 import { face } from '../app/expedition/engine/traits.js';
@@ -31,6 +35,12 @@ function sampler(seed) {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
     return state / 4294967296;
   };
+}
+
+const BASE = [[...ACT_HP], [...ACT_ATTACK]];
+
+function scaleFoes(times) {
+  [ACT_HP, ACT_ATTACK].forEach((list, i) => BASE[i].forEach((n, act) => { list[act] = n * times; }));
 }
 
 export function squadOf(codes, tier = 'mid') {
@@ -74,18 +84,25 @@ function track(run, action, events, tally) {
   if (action.type === 'end_turn') tally.turns += 1;
 }
 
-export function playRun(codes, tier, depth, seed, band = '') {
+export function playRun(codes, tier, depth, seed, band = '', { bare = false, give = [], foes = 1 } = {}) {
+  scaleFoes(foes);
   const random = sampler(seed * 7919 + depth);
   const run = createRun({ runId: `sim-${seed}`, seed: Math.floor(random() * 2 ** 32), depth, squad: squadOf(codes, tier) });
   if (band) run.bands = [band];
+  for (const id of give) gainRelic(run, id, []);
   const tally = { seen: 0, played: 0, turns: 0, stuck: 0, held: 0, longest: 0, cards: {} };
   const fights = [];
+  const sources = {};
+  let bag = null;
   const cards = new Set();
   let steps = 0;
   while (run.screen !== 'over') {
     steps += 1;
     if (steps > STEP_LIMIT) throw new Error(`${codes} 第 ${seed} 局停不下来`);
     const { battle, act } = run;
+    if (bare && battle) run.relics = [];
+    if (battle?.kind === 'boss' && act === 3) bag ??= run.relics.length;
+    const from = run.screen === 'reward' ? run.reward.kind : run.screen;
     const action = nextAction(run, random);
     if (battle && action.type === 'end_turn') {
       tally.longest = Math.max(tally.longest, battle.played);
@@ -97,10 +114,12 @@ export function playRun(codes, tier, depth, seed, band = '') {
     offers(run, action, tally);
     const events = perform(run, action);
     track(run, action, events, tally);
+    const gained = events.filter((event) => event.type === 'relic_gain').length;
+    if (gained) sources[battle ? battle.kind : from] = (sources[battle ? battle.kind : from] || 0) + gained;
     if (battle?.over) fights.push([battle.kind, act, battle.turn]);
     if (run.act >= 2) for (const card of run.deck) cards.add(card.id);
   }
-  return { ...run.result, team: codes.join('+'), size: codes.length, depth, steps, tally, fights, cards: [...cards], band: run.band, tasks: run.task.done, chips: run.deck.map((card) => card.chip).filter(Boolean), relics: run.relics.map((relic) => relic.id) };
+  return { ...run.result, team: codes.join('+'), size: codes.length, depth, steps, tally, fights, cards: [...cards], sources, bag, bare, band: run.band, tasks: run.task.done, chips: run.deck.map((card) => card.chip).filter(Boolean), relics: run.relics.map((relic) => relic.id) };
 }
 
 const percent = (part, all) => `${((100 * part) / Math.max(1, all)).toFixed(0)}%`;
@@ -158,6 +177,15 @@ function reportUse(results) {
   }
 }
 
+/** 收藏品平均每局从哪来几件，走到第三层首领面前时有几件。 */
+function reportSources(results) {
+  const total = {};
+  for (const { sources } of results) for (const [from, n] of Object.entries(sources)) total[from] = (total[from] || 0) + n;
+  const rows = Object.entries(total).sort((a, b) => b[1] - a[1]).map(([from, n]) => `${from} ${(n / results.length).toFixed(2)}`);
+  const bags = results.filter((item) => item.bag !== null);
+  console.log(`每局收藏品来源：${rows.join('，')}｜第三层首领前 ${(sum(bags, (item) => item.bag) / (bags.length || 1)).toFixed(1)} 件[${bags.length}]`);
+}
+
 /** 几个子进程分着跑，留一半以上的核给机器上别的活。 */
 async function runAll(jobs, procs) {
   const parts = Array.from({ length: procs }, (_, i) => jobs.filter((job, index) => index % procs === i));
@@ -186,16 +214,26 @@ async function main() {
   const tier = option('tier', 'mid');
   const procs = Number(option('procs', 0)) || Math.max(1, Math.min(8, Math.floor(os.cpus().length / 2)));
   const bands = option('band', '') === 'all' ? [...BANDS.keys()] : [option('band', '')];
+  const give = option('give', '').split(',').filter(Boolean);
+  const foes = Number(option('foes', 1));
   const jobs = depths.flatMap((depth) => teams.flatMap((team) => bands.flatMap((band) => (
-    Array.from({ length: count }, (_, i) => [team, tier, depth, i + 1, band])
+    Array.from({ length: count }, (_, i) => [team, tier, depth, i + 1, band, { give, foes }])
   ))));
-  const results = await runAll(jobs, procs);
+  const bareJobs = args.includes('--bare') ? jobs.map((job) => [...job.slice(0, 5), { give, foes, bare: true }]) : [];
+  const all = await runAll([...jobs, ...bareJobs], procs);
+  const results = all.filter((item) => !item.bare);
   for (const depth of depths) {
     const here = results.filter((item) => item.depth === depth);
     console.log(`深度 ${depth} ${tier}`);
     if (teams.length <= 40) for (const [team, list] of Map.groupBy(here, (item) => item.team)) console.log(lineOf(team, list));
     for (const [size, list] of Map.groupBy(here, (item) => item.size)) console.log(lineOf(`${size} 人合计`, list));
   }
+  if (bareJobs.length) {
+    console.log('不带收藏品');
+    for (const [team, list] of Map.groupBy(all.filter((item) => item.bare), (item) => (teams.length <= 40 ? item.team : `${item.size} 人`))) console.log(lineOf(team, list));
+    console.log(lineOf('合计', all.filter((item) => item.bare)));
+  }
+  if (args.includes('--sources')) reportSources(results);
   if (args.includes('--bands')) {
     for (const [band, list] of Map.groupBy(results, (item) => item.band)) {
       const tasks = `做成过任务 ${percent(list.filter((item) => item.tasks).length, list.length)}，平均 ${(sum(list, (item) => item.tasks) / list.length).toFixed(1)} 档`;
