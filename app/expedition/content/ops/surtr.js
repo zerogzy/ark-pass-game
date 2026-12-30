@@ -25,10 +25,10 @@ export const SURTR = {
     skill('surtr_ember', '余火', 1, 0, [dusk(1), draw(1)], { up: { cost: 0 } }),
 
     attack('surtr_scar', '灼痕', 0, 1, [lose(2), hit([8, 11])]),
-    attack('surtr_core', '熔核', 1, 1, [lose(2), all([7, 9]), all([7, 9], { when: 'alone' })]),
+    attack('surtr_core', '熔核', 1, 1, [lose(2), all([6, 8]), all([6, 8], { when: 'alone' })]),
     attack('surtr_chop', '斩开', 1, 1, [hit(6, { per: per('wounds', [5, 7]) })]),
     skill('surtr_drink', '饮火', 1, 1, [lose(3), draw([3, 4])]),
-    skill('surtr_burn', '燃命', 0, 1, [lose([4, 3]), energy(2)], { exhaust: true, up: { exhaust: false } }),
+    skill('surtr_burn', '燃命', 0, 1, [lose([4, 3]), energy(2)], { exhaust: true, up: { fx: [lose(3), energy(2), draw(1)] } }),
     skill('surtr_tough', '强撑', 1, 1, [block(4, { per: per('missing', [25, 35]) })]),
     skill('surtr_icecream', '冰淇淋', 1, 1, [heal([5, 7]), heal([5, 7], { when: 'inDusk' })], { exhaust: true }),
     skill('surtr_cool', '冷却', 1, 1, [{ op: 'leaveDusk' }, heal(0, { per: per('left', [4, 5]) }), draw(1)], { exhaust: true }),

@@ -1,5 +1,6 @@
 /** 敌人的下一步：动作取自固定的行动顺序，数字按传进来的局面算，和真正行动时用同一套公式。给玩家看的由 battle.js 的 forecast 预演得出。 */
 import { ENEMIES } from '../content/enemies.js';
+import { canHold } from './ops/hold.js';
 import { STATUSES } from './statuses.js';
 import { baseHit, conditionOf, finalHit, scaled, stacks, val } from './values.js';
 
@@ -22,9 +23,12 @@ function partOf(run, ctx, fx) {
   return { type: mine ? 'buff' : 'debuff', id: fx.id, name: STATUSES[fx.id].name, n: fx.n, all: fx.to === 'allies' };
 }
 
+/** 这次会不会跳过行动。上回合刚停过的一定能动，束缚的层数留着，免得控场让人整场动不了。 */
+export const willSkip = (battle, enemy) => canHold(battle, enemy) && (Boolean(enemy.stunned) || stacks(enemy, 'bind') >= enemy.cap);
+
 /** 意图：{ move, name, parts }。束缚已经叠满时 parts 只有 bound，表示这次不会行动。 */
 export function intentOf(run, enemy) {
-  if (enemy.stunned || stacks(enemy, 'bind') >= enemy.cap) return { move: 'bound', name: '动弹不得', parts: [{ type: 'bound' }] };
+  if (willSkip(run.battle, enemy)) return { move: 'bound', name: '动弹不得', parts: [{ type: 'bound' }] };
   const move = nextMove(enemy);
   const ctx = { run, battle: run.battle, src: enemy, target: run.battle.me, up: false, power: 1 };
   const parts = move.fx.filter((fx) => !fx.when || conditionOf(fx.when).test(ctx)).map((fx) => partOf(run, ctx, fx)).filter(Boolean);

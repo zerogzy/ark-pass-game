@@ -62,7 +62,10 @@ const WRITERS = {
       ...(fx.onHit || []).flatMap((item) => ['，每次命中施加 ', number(val(item.n, env.up)), ` 层${STATUSES[item.id].name}`]),
     ];
     if (!base) return [...byPer(env, fx, lead.trim(), '伤害'), ...more];
-    if (times === 0) return [`${countOf(fx.timesPer.what).text}，${lead}`, number(damage(env, fx.n), base), ' 点伤害'];
+    if (times === 0) {
+      const each = val(fx.timesPer.n, env.up);
+      return [`${countOf(fx.timesPer.what).text}，${lead}`, number(damage(env, fx.n), base), ' 点伤害', ...(each > 1 ? [' ', number(each), ' 次'] : [])];
+    }
     return [fx.when && !env.enemy ? `再${lead}` : lead, number(damage(env, fx.n), base), ' 点伤害', ...more, ...perText(env, fx.per, '，伤害')];
   },
   block(env, fx) {

@@ -7,6 +7,9 @@ export const ENERGY = 3;
 /** 一回合打出这么多张牌之后不再抽牌，正常打不到，防的是没料到的循环。 */
 export const PLAY_CAP = 60;
 
+/** 一回合里弃牌堆最多洗回来几次。牌组很薄时，零费抽牌的牌才不会转个没完。 */
+export const SHUFFLE_CAP = 2;
+
 /** 牌面数值的倍率：没抽到的干员是 1，抽到的略高，精二再高一点。 */
 export const powerOf = ({ owned, stage }) => (owned ? 1.04 : 1) + (owned && stage >= 2 ? 0.05 : 0);
 
@@ -35,7 +38,7 @@ export const PRICES = { card: 45, rareCard: 65, aceCard: 105, relic: 140, remove
  * 拿牌时的机会：每一档（常见、少见、王牌）的权重，联动牌和中立牌占多少，已精修的机会按层数。
  */
 export const LOOT = {
-  tiers: { battle: [62, 36, 2], elite: [35, 50, 15], boss: [0, 0, 100], shop: [45, 45, 10] },
+  tiers: { battle: [62, 36, 2], elite: [35, 50, 15], boss: [0, 0, 100], shop: [45, 45, 10], rare: [0, 75, 25] },
   link: 0.08,
   neutral: 0.12,
   refined: [0, 0.15, 0.3],

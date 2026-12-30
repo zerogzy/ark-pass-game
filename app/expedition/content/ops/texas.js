@@ -31,7 +31,7 @@ export const TEXAS = {
       nimble: true, up: { fx: [hit(4), inflict('weak', 1), inflict('vulnerable', 1)] },
     }),
     skill('texas_choco', '巧克力棒', 2, 1, [energy(2)], { nimble: true, up: { fx: [energy(2), draw(1)] } }),
-    skill('texas_uturn', '折返', 1, 1, [{ op: 'recover', n: [1, 2] }], { nimble: true }),
+    skill('texas_uturn', '折返', 1, 1, [{ op: 'recover', n: [1, 2] }], { nimble: true, exhaust: true }),
     skill('texas_feint', '虚晃一枪', 0, 1, [{ op: 'discard', n: 1 }, { op: 'discount', kind: 'attack', n: 1 }], {
       up: { fx: [draw(1), { op: 'discard', n: 1 }, { op: 'discount', kind: 'attack', n: 1 }] },
     }),

@@ -3,14 +3,14 @@
  * 只给 tools/expedition-sim.mjs 和测试用，正式服务端不会引用。
  */
 import { ACE, CARDS } from '../app/expedition/content/cards.js';
-import { EVENT_BY_ID } from '../app/expedition/content/events.js';
 import { askRange } from '../app/expedition/engine/ask.js';
 import { blockedReason, forecast, needsTarget, pickCards, playCard } from '../app/expedition/engine/battle.js';
-import { optionLocked, PICKS } from '../app/expedition/engine/event.js';
+import { chipFits } from '../app/expedition/engine/install.js';
 import { priceOf, removePrice } from '../app/expedition/engine/loot.js';
 import { nextNodes } from '../app/expedition/engine/map.js';
 import { mechsOf } from '../app/expedition/engine/mechs.js';
 import { forkBattle } from '../app/expedition/engine/fork.js';
+import { roomOptions } from '../app/expedition/engine/rooms.js';
 import { face, isNimble, refinable } from '../app/expedition/engine/traits.js';
 import { alive, stacks } from '../app/expedition/engine/values.js';
 
@@ -63,7 +63,7 @@ function handWorth(run, card) {
 }
 
 /** 不细想时怎么选：弃牌先弃灵动的，消耗先挑最没用的，其余挑最好的。 */
-function quickPick(run) {
+export function quickPick(run) {
   const { battle } = run;
   const [ask] = battle.asks;
   const mech = mechsOf(run).find((item) => item.picks?.[ask.mode]);
@@ -170,27 +170,37 @@ function bestToRefine(run) {
   return run.deck.filter(refinable).sort((a, b) => worth(b) - worth(a))[0];
 }
 
-function eventAction(run, random) {
+const some = (list, count, random) => [...list].sort(() => random() - 0.5).slice(0, count);
+
+/** 房间里随便选一个能做的动作；格子和牌也随便挑，两张不同类的焊不上就多试几次。 */
+export function roomAction(run, random) {
   if (run.event.done) return { type: 'leave' };
-  const { options } = EVENT_BY_ID.get(run.event.id);
-  const cost = (list) => list.reduce((sum, fx) => sum + (fx.op === 'hp' ? -fx.n : 0), 0);
-  const fine = options.map((option, index) => ({ option, index }))
-    .filter(({ option }) => !optionLocked(run, option) && cost(option.odds?.lose || option.fx) < run.hp * 0.4);
-  const { option, index } = fine[Math.floor(random() * fine.length)] || { option: options.at(-1), index: options.length - 1 };
-  if (!option.pick) return { type: 'choose', index };
-  const usable = run.deck.filter(PICKS[option.pick].test);
-  const wanted = (item) => (option.pick === 'copy' ? rare(item.id) : item.id === 'noise');
-  const card = option.pick === 'refine' ? bestToRefine(run) : usable.find(wanted) || usable[0];
-  return { type: 'choose', index, uid: card.uid };
+  const able = roomOptions(run).filter((option) => !option.locked);
+  for (let tries = 0; tries < 30; tries += 1) {
+    const { id, slots, pick, check } = able[Math.floor(random() * able.length)];
+    const count = pick ? pick.min + Math.floor(random() * (pick.max - pick.min + 1)) : 0;
+    const uids = pick ? some(pick.uids, count, random) : undefined;
+    const cards = (uids || []).map((uid) => run.deck.find((card) => card.uid === uid));
+    if (!check?.(cards)) return { type: 'choose', id, ...(slots ? { index: slots[Math.floor(random() * slots.length)] } : {}), ...(uids ? { uids } : {}) };
+  }
+  throw new Error(`房间 ${run.event.id} 没有能走的选项`);
+}
+
+/** 行囊里有芯片就装到最好的、还没装过的牌上。 */
+function installAction(run) {
+  if (!run.chips.length) return null;
+  const card = run.deck.filter((item) => chipFits(item) && !item.chip).sort((a, b) => Number(rare(b.id)) - Number(rare(a.id)))[0];
+  return card ? { type: 'install', index: 0, uid: card.uid } : null;
 }
 
 export function nextAction(run, random) {
+  const install = run.screen === 'map' ? installAction(run) : null;
+  if (install) return install;
   if (run.screen === 'map') return moveAction(run, random);
   if (run.screen === 'battle') return fightAction(run);
   if (run.screen === 'reward') return rewardAction(run, random);
   if (run.screen === 'shop') return shopAction(run);
-  if (run.screen === 'chest') return { type: 'open', index: 0 };
-  if (run.screen === 'event') return eventAction(run, random);
+  if (run.screen === 'event') return roomAction(run, random);
   const card = bestToRefine(run);
   return run.hp < run.maxHp * 0.65 || !card ? { type: 'rest' } : { type: 'refine', uid: card.uid };
 }

@@ -4,6 +4,7 @@
  */
 import { getCard } from '../../catalog.js';
 import { BIND_CAP } from '../content/balance.js';
+import { CHIPS } from '../content/chips.js';
 import { SUMMONS } from '../content/roster.js';
 import { ENEMIES } from '../content/enemies.js';
 import { EVENT_BY_ID } from '../content/events.js';
@@ -11,11 +12,11 @@ import { RELICS } from '../content/relics.js';
 import { askRange } from './ask.js';
 import { blockedReason, forecast, needsTarget } from './battle.js';
 import { briefOf } from './brief.js';
-import { optionLocked, PICKS } from './event.js';
 import { priceOf, removePrice } from './loot.js';
 import { nextNodes } from './map.js';
 import { GAUGES, mechsOf } from './mechs.js';
 import { previewCard } from './preview.js';
+import { roomView } from './rooms.js';
 import { effectTexts } from './run-effects.js';
 import { restAmount } from './run.js';
 import { cardParts, plain, triggerText, envOf } from './text.js';
@@ -56,6 +57,12 @@ function ownerOf(key) {
   return card && { key, id: card.id, name: card.name, stars: card.stars, stage: card.stage };
 }
 
+export function chipView(id) {
+  if (!id) return null;
+  const { name, text } = CHIPS.get(id);
+  return { id, name, text };
+}
+
 /** 牌面。费用 x 写成 -1；link 是联动的两位代号。 */
 export function cardView(card, run = null) {
   const def = face(card);
@@ -79,7 +86,7 @@ export function cardView(card, run = null) {
     exhaust: Boolean(def.exhaust),
     target: needsTarget(def),
     act: actOf(def),
-    chip: card.chip || null,
+    chip: chipView(card.chip),
     grown: card.grown || 0,
     owner: ownerOf(card.key),
   };
@@ -185,6 +192,12 @@ function auraView(aura) {
   return { uid: aura.uid, id: aura.card, name: card.name, owner: card.owner, text: aura.fx ? triggerText(aura.fx, env) : card.text };
 }
 
+/** 特殊作战的附加规则：名字和说明取自开打的那个房间。 */
+function battleRule({ label, turns, turn }) {
+  const rule = label && EVENT_BY_ID.get(label).rule;
+  return rule ? { id: label, ...rule, left: turns ? turns - turn + 1 : null } : null;
+}
+
 function battleView(run) {
   const { battle } = run;
   const { me } = battle;
@@ -195,6 +208,8 @@ function battleView(run) {
     energy: battle.energy,
     label: battle.label,
     turns: battle.turns,
+    rule: battleRule(battle),
+    mimic: (battle.mimic || []).map((uid) => cardView(run.deck.find((card) => card.uid === uid), run)),
     ask: askView(run),
     gauges: gaugeViews(run),
     allies: battle.allies.map(allyView),
@@ -233,26 +248,11 @@ function shopView(run) {
   };
 }
 
-function optionView(run, option, index) {
-  const { odds, pick } = option;
-  return {
-    index,
-    label: option.label,
-    effects: effectTexts(option.fx || [], run),
-    odds: odds ? { chance: Math.round(odds.chance * 100), win: effectTexts(odds.win, run), lose: effectTexts(odds.lose, run) } : null,
-    locked: optionLocked(run, option),
-    pick: pick ? { mode: pick, text: PICKS[pick].text, uids: run.deck.filter(PICKS[pick].test).map((card) => card.uid) } : null,
-  };
-}
-
-function eventView(run) {
-  const { id, name, text, options } = EVENT_BY_ID.get(run.event.id);
-  return { id, name, text, options: options.map((option, index) => optionView(run, option, index)), done: run.event.done };
-}
-
 function mapView(run) {
   const { nodes, at, path, boss } = run.map;
-  return { nodes, at, path, boss, options: run.screen === 'map' ? nextNodes(run.map) : [] };
+  const { bounty } = run.flags;
+  const marked = bounty?.act === run.act && bounty.at === undefined ? bounty.node : null;
+  return { nodes, at, path, boss, bounty: marked, options: run.screen === 'map' ? nextNodes(run.map) : [] };
 }
 
 export const memberView = ({ key, id, code, name, stars, stage, profession, team, owned }) => (
@@ -272,6 +272,7 @@ export function publicRun(run) {
     supply: run.supply,
     squad: run.squad.map(memberView),
     band: run.band || null,
+    chips: run.chips.map(({ id }) => chipView(id)),
     relics: run.relics.map((relic) => ({ ...relicView(relic.id), n: relic.n || 0, used: relic.id === 'needle' && Boolean(relic.used) })),
     deck: run.deck.map((card) => deckView(card, run)),
     map: mapView(run),
@@ -279,8 +280,7 @@ export function publicRun(run) {
     reward: screen === 'reward' ? rewardView(run) : null,
     shop: screen === 'shop' ? shopView(run) : null,
     rest: screen === 'rest' ? { heal: restAmount(run), refine: run.deck.filter(refinable).map((card) => card.uid), trim: run.deck.map((card) => card.uid) } : null,
-    chest: screen === 'chest' ? { relics: run.chest.relics.map(relicView) } : null,
-    event: screen === 'event' ? eventView(run) : null,
+    event: screen === 'event' ? roomView(run) : null,
     result: run.result,
     stats: { ...run.stats },
   };
