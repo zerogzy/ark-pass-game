@@ -35,19 +35,19 @@ export const BLUEP = {
 
     skill('bluep_catalyze', '催化', 1, 2, [{ op: 'amplify', id: 'venom', n: [2, 3] }, draw(1)], { exhaust: true }),
     skill('bluep_spread', '传染', 0, 2, [{ op: 'contagion', n: [5, 9] }]),
-    power('bluep_gland', '毒腺', 1, 2, [rule('gland', '毒素发作后最多只少 {n} 层', { n: [3, 2] })]),
+    power('bluep_gland', '毒腺', 1, 2, [rule('gland', '毒素发作后最多只少 {n} 层', { n: [3, 2], short: ['毒最多退3层', '毒最多退2层'] })]),
     power('bluep_quiver', '共用箭袋', 1, 2, [
-      rule('quiver', '队友的攻击每段也加 1 层毒素；每打出一张技巧牌，随机敌人毒素 +{n}', { n: [2, 3] }),
+      rule('quiver', '队友的攻击每段也加 1 层毒素；每打出一张技巧牌，随机敌人毒素 +{n}', { n: [2, 3], short: ['技巧牌上毒2', '技巧牌上毒3'] }),
     ]),
     power('bluep_string', '上弦', 1, 2, [aura('turnStart', [{ op: 'hop', n: [2, 3] }])]),
-    power('bluep_relay', '遗毒', 1, 2, [rule('relay', '中毒的敌人倒下时，毒素全转给生命最高的敌人，抽 1 张牌', { n: 1 })], {
-      up: { fx: [rule('relay', '中毒的敌人倒下时，毒素全转给生命最高的敌人，抽 1 张牌，得 1 点费用', { n: 2 })] },
+    power('bluep_relay', '遗毒', 1, 2, [rule('relay', '中毒的敌人倒下时，毒素全转给生命最高的敌人，抽 1 张牌', { n: 1, short: '倒下毒转走抽1' })], {
+      up: { fx: [rule('relay', '中毒的敌人倒下时，毒素全转给生命最高的敌人，抽 1 张牌，得 1 点费用', { n: 2, short: '毒转走抽1得1费' })] },
     }),
 
     attack('bluep_venom', '毒液散射', 2, 3, [hit(3, { to: 'random', times: 5, timesPer: per('attacks', 1) })], { skill: true, up: { cost: 1 } }),
     skill('bluep_block', '神经阻断', 0, 3, [{ op: 'onset', to: 'foes', n: 2 }], {
       exhaust: true, up: { exhaust: false, fx: [{ op: 'onset', to: 'foes', n: 1 }] },
     }),
-    skill('bluep_lethal', '致命剂量', 1, 3, [rule('lethal', '加上的毒素都翻倍', { until: 'turn' })], { exhaust: true, up: { cost: 0 } }),
+    skill('bluep_lethal', '致命剂量', 1, 3, [rule('lethal', '加上的毒素都翻倍', { until: 'turn', short: '本回合毒翻倍' })], { exhaust: true, up: { cost: 0 } }),
   ],
 };
