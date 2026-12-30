@@ -1,9 +1,9 @@
 // 大厅：海报上一个大按钮（出发或继续），底下选深度、看队伍、看本周成绩。
-import { esc, run as guard, toast } from '../../play/shell.js?v=20261230-88';
-import { bust } from './art.js?v=20261230-88';
-import { icon } from './icons.js?v=20261230-88';
-import { game, getGuide, startRun } from './store.js?v=20261230-88';
-import { getRoster, savedSquad } from './roster.js?v=20261230-88';
+import { esc, run as guard, toast } from '../../play/shell.js?v=20261230-87';
+import { bust } from './art.js?v=20261230-87';
+import { icon } from './icons.js?v=20261230-87';
+import { game, getGuide, startRun } from './store.js?v=20261230-87';
+import { getRoster, savedSquad, SIZE } from './roster.js?v=20261230-87';
 
 const stage = document.querySelector('#stage');
 let depth = 0;
@@ -11,10 +11,10 @@ let squad = [];
 let texts = [];
 
 const poster = () => {
-  const { run, progress, daily } = game;
-  const line = run ? `第 ${run.act} 层 · 生命 ${run.hp} / ${run.max_hp}` : '走到最深处';
+  const { run, progress, daily, outdated } = game;
+  const line = run ? `第 ${run.act} 层 · 生命 ${run.hp} / ${run.max_hp}` : (outdated && '规则换新，上一局作废，深度和成绩都在') || '走到最深处';
   return `<section class="ex-poster">
-    <div class="ex-poster-cast"><img src="../media/play/expedition.webp?v=20261230-88" alt="" fetchpriority="high"></div>
+    <div class="ex-poster-cast"><img src="../media/play/expedition.webp?v=20261230-87" alt="" fetchpriority="high"></div>
     <div class="ex-poster-copy">
       <span class="pl-stamp">${run ? `深度 ${run.depth} · 进行中` : `深度 ${depth}`}</span>
       <h1>残响远征</h1>
@@ -57,8 +57,8 @@ const runPanel = () => `<section class="pl-panel ex-team">
 </section>`;
 
 const squadPanel = () => `<section class="pl-panel ex-team">
-  <div class="pl-panel-head"><h2>队伍</h2><button class="btn small" type="button" data-go="squad">编队</button></div>
-  <button class="ex-team-row" type="button" data-go="squad" aria-label="编队">${Array.from({ length: 4 }, (_, index) => (
+  <div class="pl-panel-head"><h2>队伍</h2><button class="btn small" type="button" data-go="squad">选人</button></div>
+  <button class="ex-team-row" type="button" data-go="squad" aria-label="选人">${Array.from({ length: SIZE }, (_, index) => (
     squad[index]
       ? `<span><i><img src="${bust(squad[index].key)}" alt=""></i><b>${esc(squad[index].name)}</b></span>`
       : `<span class="is-empty"><i>${icon('plus')}</i><b>空位</b></span>`
@@ -85,7 +85,7 @@ function pickDepth(n) {
 }
 
 async function start(button) {
-  if (squad.length < 4) {
+  if (!squad.length) {
     onGo('squad');
     return;
   }

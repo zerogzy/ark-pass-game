@@ -1,5 +1,5 @@
 // 这一局的局面和跟服务器的来往：取总览、开局、执行动作。规则都在服务器，这里只发意图、存回来的局面。
-import { api, requestId, setBalance, toast } from '../../play/shell.js?v=20261230-88';
+import { api, requestId, setBalance, toast } from '../../play/shell.js?v=20261230-87';
 
 /** 当前的总览和进行中的一局，各个画面都读这一份。 */
 export const game = {
@@ -8,6 +8,8 @@ export const game = {
   weekCleared: [],
   step: 0,
   run: null,
+  /** 旧版没打完的一局作废了。 */
+  outdated: false,
 };
 
 let guide;
@@ -24,7 +26,7 @@ export function getGuide() {
 export async function loadState() {
   const state = await api('expedition/state');
   Object.assign(game, {
-    progress: state.progress, daily: state.daily, weekCleared: state.week_cleared, step: state.step, run: state.run,
+    progress: state.progress, daily: state.daily, weekCleared: state.week_cleared, step: state.step, run: state.run, outdated: state.outdated,
   });
   return game;
 }

@@ -1,157 +1,222 @@
-/* 战斗画面的布局：敌人占上面，我方一条、费用和牌堆一条，手牌在最底下。动画和特效在 battle-fx.css。 */
+/* 作战舞台：背景、贴着小人的意图和血条、手牌、左右两角。站位由 js/stage-plan.js 算好写在元素上，特效在 battle-fx.css。 */
 
-.ex-battle { --hand: 244px; position: relative; display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+.ex-battle { position: absolute; inset: 0; overflow: clip; overscroll-behavior: none; touch-action: manipulation; }
 
-/* 背景：冷灰底上一块斜切的暗红，和海报同一套 */
-.ex-ground { position: absolute; inset: 0; background: linear-gradient(#f3e6ea, #d9c3cb 62%, #c9b0ba); }
-.ex-ground::before { content: ""; position: absolute; inset: 0 14% 30% 24%; background: linear-gradient(200deg, #fff, rgb(255 214 224 / .35)); clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%); }
-.ex-ground::after { content: ""; position: absolute; inset: 0 auto 30% 9%; width: 25%; background: repeating-linear-gradient(135deg, rgb(134 48 79 / .32) 0 12px, transparent 12px 24px); clip-path: polygon(70% 0, 92% 0, 22% 100%, 0 100%); }
-.ex-ground i { position: absolute; inset: 70% 0 0; background: linear-gradient(#b592a0, #a98795); clip-path: polygon(0 12px, 100% 0, 100% 100%, 0 100%); }
-/* 敌人是红色的残影，深色里第一层的底要偏冷偏灰，轮廓才分得开 */
-[data-theme="dark"] .ex-ground { background: linear-gradient(#2b2a33, #1c1b22 62%, #131217); }
-[data-theme="dark"] .ex-ground::before { background: linear-gradient(200deg, #7d7c8a, #3a3843 80%); }
-[data-theme="dark"] .ex-ground::after { background: repeating-linear-gradient(135deg, #12080d 0 12px, transparent 12px 24px); }
-[data-theme="dark"] .ex-ground i { background: linear-gradient(#17161c, #0f0e12); }
-/* 第二层偏海蓝，第三层偏灰紫 */
-[data-act="2"] .ex-ground { background: linear-gradient(#e2e9f1, #becdda 62%, #abbccb); }
-[data-act="2"] .ex-ground::before { background: linear-gradient(200deg, #fff, rgb(190 220 240 / .4)); }
-[data-act="2"] .ex-ground i { background: linear-gradient(#859cb0, #7890a4); }
-[data-act="3"] .ex-ground { background: linear-gradient(#ebe7f2, #cdc5da 62%, #bab1ca); }
-[data-act="3"] .ex-ground i { background: linear-gradient(#988db0, #8b80a3); }
-[data-theme="dark"] [data-act="2"] .ex-ground { background: linear-gradient(#17293b, #101c29 62%, #0c141d); }
-[data-theme="dark"] [data-act="2"] .ex-ground::before { background: linear-gradient(200deg, #44708f, #223c52 80%); }
-[data-theme="dark"] [data-act="2"] .ex-ground i { background: linear-gradient(#0e1822, #090f16); }
-[data-theme="dark"] [data-act="3"] .ex-ground { background: linear-gradient(#2a2238, #1b1626 62%, #120f1a); }
-[data-theme="dark"] [data-act="3"] .ex-ground::before { background: linear-gradient(200deg, #75639a, #3b3054 80%); }
-[data-theme="dark"] [data-act="3"] .ex-ground i { background: linear-gradient(#171221, #0e0b15); }
+/* ---------- 背景：一层一套颜色，都是大色块、斜切的亮面、斜条纹 ---------- */
 
-/* ---------- 敌人 ---------- */
+.ex-ground {
+  --sky: #f1e3e6, #dcc3cb;
+  --beam: #fff, rgb(255 226 232 / .3);
+  --bar: rgb(134 48 79 / .2);
+  --far: #cfaeb9;
+  --floor-a: #b3909d;
+  --floor-b: #94707e;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--sky));
+}
+[data-act="2"] .ex-ground { --sky: #e8eff5, #c0d1de; --beam: #fff, rgb(206 230 245 / .35); --bar: rgb(42 92 132 / .18); --far: #aac1d2; --floor-a: #dfe8ee; --floor-b: #a9bfce; }
+[data-act="3"] .ex-ground { --sky: #efe9e2, #d6c7bd; --beam: #fff8ee, rgb(255 226 190 / .3); --bar: rgb(98 60 40 / .2); --far: #bda99c; --floor-a: #a08b80; --floor-b: #7f6a62; }
+[data-theme="dark"] .ex-ground { --sky: #34222c, #1d141a; --beam: #744555, #3b2430 80%; --bar: #120b0f; --far: #261821; --floor-a: #2f2028; --floor-b: #140e12; }
+[data-theme="dark"] [data-act="2"] .ex-ground { --sky: #1c3042, #111d29; --beam: #3f6a88, #20394f 80%; --bar: #0a121a; --far: #16273a; --floor-a: #26394a; --floor-b: #0d151d; }
+[data-theme="dark"] [data-act="3"] .ex-ground { --sky: #33261f, #1b1512; --beam: #7a553c, #3e2c22 80%; --bar: #110c09; --far: #251b16; --floor-a: #30251f; --floor-b: #130e0b; }
+/* 斜切的亮面在敌人身后 */
+.ex-ground::before { content: ""; position: absolute; inset: 0 6% 34% 46%; background: linear-gradient(200deg, var(--beam)); clip-path: polygon(24% 0, 100% 0, 78% 100%, 0 100%); }
+.ex-ground::after { content: ""; position: absolute; inset: 0 auto 34% 33%; width: 20%; background: repeating-linear-gradient(135deg, var(--bar) 0 .12rem, transparent .12rem .24rem); clip-path: polygon(72% 0, 94% 0, 24% 100%, 2% 100%); }
+/* 地面 */
+.ex-ground i { position: absolute; inset: calc(var(--field-top) + var(--floor, 60%) - .3rem) 0 0; background: linear-gradient(var(--floor-a), var(--floor-b) 70%); clip-path: polygon(0 .1rem, 100% 0, 100% 100%, 0 100%); }
 
-.ex-foes { position: relative; display: flex; flex: 1 1 0; justify-content: center; gap: 12px; min-height: 0; padding: 10px 12px 6px; }
-.ex-foe { position: relative; display: flex; flex: 0 1 250px; flex-direction: column; justify-content: flex-end; min-width: 0; cursor: pointer; }
-.ex-foe.is-boss { flex-basis: 340px; }
-.ex-intent { position: relative; z-index: 3; display: flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 5px; min-height: 38px; }
-.ex-intent span { display: inline-flex; align-items: center; gap: 3px; height: 30px; padding: 0 7px; border-radius: 8px; background: #17181b; color: #fff; white-space: nowrap; }
-.ex-intent b { font: 800 16px/1 var(--display); }
-.ex-intent .pl-icon { width: 17px; height: 17px; stroke-width: 1.9; }
-.ex-intent .is-attack { height: 38px; padding: 0 10px 0 8px; background: #c9243f; }
-.ex-intent .is-attack b { font-size: 24px; }
-.ex-intent .is-attack small { font-size: 16px; }
-.ex-intent .is-attack .pl-icon { width: 20px; height: 20px; }
+.ex-view { position: absolute; top: var(--field-top); right: var(--field-right); bottom: var(--field-bottom); left: var(--field-left); }
+/* 敌人身后的一团亮光：黑色的敌人在深色背景上也看得清轮廓 */
+.ex-halos i { position: absolute; width: calc(var(--body) * 1.5); height: calc(var(--body) * 1.45); background: radial-gradient(closest-side, var(--halo) 30%, transparent); translate: -50% -78%; }
+.ex-battle { --halo: rgb(255 255 255 / .8); }
+[data-theme="dark"] .ex-battle { --halo: rgb(236 170 190 / .62); }
+[data-theme="dark"] .ex-battle[data-act="2"] { --halo: rgb(150 205 240 / .6); }
+[data-theme="dark"] .ex-battle[data-act="3"] { --halo: rgb(240 196 150 / .58); }
+.ex-units { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- 敌人：元素的原点在脚底，身子往上，血条往下 ---------- */
+
+.ex-foe { position: absolute; width: 0; height: 0; cursor: pointer; }
+.ex-foe::before { content: ""; position: absolute; bottom: 0; left: calc(var(--tag) / -2); width: var(--tag); height: calc(var(--body) + .3rem); }
+.ex-intent { position: absolute; bottom: calc(var(--body) + .04rem); left: 0; z-index: 3; display: flex; align-items: center; gap: .04rem; translate: -50% 0; }
+.ex-intent span { display: inline-flex; align-items: center; gap: 2px; height: .25rem; padding: 0 .06rem; border-radius: .07rem; background: #17181b; color: #fff; white-space: nowrap; }
+.ex-intent b { font: 800 .14rem/1 var(--display); }
+.ex-running .ex-intent .pl-icon { width: .15rem; height: .15rem; stroke-width: 1.9; }
+.ex-intent .is-attack { height: .3rem; padding: 0 .08rem 0 .06rem; background: #c9243f; }
+.ex-intent .is-attack b { font-size: .2rem; }
+.ex-intent .is-attack small { font-size: .14rem; }
+.ex-running .ex-intent .is-attack .pl-icon { width: .17rem; height: .17rem; }
 .ex-intent :is(.is-block, .is-heal) .pl-icon { color: #8fc6ff; }
 .ex-intent .is-buff .pl-icon { color: #ffd27a; }
 .ex-intent :is(.is-debuff, .is-noise) .pl-icon { color: #ff9db0; }
 .ex-intent:empty { visibility: hidden; }
+/* 首领顶到屏幕上边，意图放在脸的前面 */
+.ex-foe.is-boss .ex-intent { bottom: min(var(--body) + .04rem, var(--floor) - .84rem); left: calc(var(--body) * -.36); }
 
-.ex-figure { position: relative; flex: 1 1 0; min-height: 0; margin-bottom: -4px; }
-.ex-body { position: absolute; bottom: 0; left: 50%; height: 100%; max-height: 560px; aspect-ratio: 1 / 2; margin-left: calc(-1 * min(100%, 280px) / 2); translate: 0 0; transform-origin: 50% 90%; }
-.ex-body > canvas:not(.ex-shard) { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ex-figure { display: flex; justify-content: center; align-items: flex-end; }
-.ex-body { position: relative; left: auto; flex: 0 0 auto; margin: 0; }
-.ex-figure::before { content: ""; position: absolute; bottom: -2px; width: min(76%, 190px); height: 20px; border-radius: 50%; background: rgb(30 8 16 / .34); }
-/* 人多时每位矮一些，意图跟着落到头顶 */
-[data-count="1"] .ex-figure { flex: 0 1 560px; }
-[data-count="2"] .ex-figure { flex: 0 1 430px; }
-[data-count="3"] .ex-figure { flex: 0 1 340px; }
-
-.ex-under { position: relative; z-index: 2; display: grid; flex: 0 0 auto; justify-items: center; gap: 4px; min-height: 66px; align-content: start; }
-.ex-under strong { max-width: 100%; padding: 0 8px; overflow: hidden; background: #17181b; color: #fff; font-size: 12px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
-.ex-foe .ex-vital { width: 100%; max-width: 220px; }
+.ex-under { position: absolute; top: .12rem; left: 0; z-index: 2; display: grid; justify-items: center; gap: .05rem; width: var(--tag); translate: -50% 0; }
+.ex-under strong { max-width: 100%; overflow: hidden; color: var(--ex-label); font-size: .12rem; line-height: .16rem; text-overflow: ellipsis; white-space: nowrap; }
+.ex-foe .ex-vital { width: 100%; }
+/* 矮屏上脚下只够放血条和状态，名字点开看 */
+.ex-battle:not(.is-roomy) .ex-foe strong { display: none; }
+/* 敌人多时每人的地方窄，状态往上折行，不压到旁边的人 */
+.ex-battle:not(.is-roomy) .ex-foe .ex-statuses { flex-wrap: wrap-reverse; gap: 2px; width: max-content; max-width: calc(var(--tag) + .1rem); }
+.ex-battle { --ex-label: #17181b; }
+[data-theme="dark"] .ex-battle { --ex-label: #fff; }
 
 /* ---------- 生命条 ---------- */
 
 .ex-vital { position: relative; display: flex; align-items: center; }
-.ex-hp { --hp: 1; --after: 1; position: relative; flex: 1 1 auto; height: 18px; overflow: hidden; border-radius: 9px; background: #17181b; }
-.ex-hp i { position: absolute; inset: 0; border-radius: 9px; transform: translateX(calc((var(--hp) - 1) * 100%)); }
-.ex-hp-now { background: #c62b47; transition: transform .22s; }
+.ex-hp { --hp: 1; --after: 1; position: relative; flex: 1 1 auto; height: .15rem; overflow: hidden; border-radius: .08rem; background: #17181b; box-shadow: 0 0 0 1.5px #17181b; }
+.ex-hp i { position: absolute; inset: 0; border-radius: .08rem; transform: translateX(calc((var(--hp) - 1) * 100%)); }
+.ex-hp-now { background: #d02f4b; transition: transform .22s; }
 .ex-hp-lose { background: #f7b9c3; transition: transform .5s .22s; }
-.ex-hp b { position: absolute; inset: 0; color: #fff; font: 700 12px/18px var(--display); font-variant-numeric: tabular-nums; text-align: center; text-shadow: 0 1px 2px rgb(0 0 0 / .6); }
+/* 毒素这回合要扣的一段：叠在红条末端，颜色浅 */
+.ex-hp .ex-hp-soon { background: linear-gradient(90deg, transparent calc((1 - var(--soon, 0)) * 100%), #b98cf0 0); }
+.ex-hp b { position: absolute; inset: 0; color: #fff; font: 700 .12rem/.15rem var(--display); font-variant-numeric: tabular-nums; text-align: center; text-shadow: 0 1px 2px rgb(0 0 0 / .6); }
 .is-guarded .ex-hp-now { background: #3576b8; }
-.ex-shield { position: relative; z-index: 1; order: -1; display: grid; flex: 0 0 auto; place-items: center; width: 32px; height: 34px; margin: -8px -9px -8px 0; }
-.ex-shield .pl-icon { position: absolute; width: 36px; height: 36px; fill: #d9ecff; stroke: #1c5388; stroke-width: 1.6; }
-.ex-shield b { position: relative; color: #123a62; font: 800 14px/1 var(--display); }
+.ex-shield { position: relative; z-index: 1; order: -1; display: grid; flex: 0 0 auto; place-items: center; width: .26rem; height: .28rem; margin: -.07rem -.08rem -.07rem 0; }
+.ex-running .ex-shield .pl-icon { position: absolute; width: .31rem; height: .31rem; fill: #d9ecff; stroke: #1c5388; stroke-width: 1.6; }
+.ex-shield b { position: relative; color: #123a62; font: 800 .13rem/1 var(--display); }
 
-.ex-statuses { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 22px; }
-.ex-status { position: relative; display: inline-flex; align-items: center; gap: 2px; height: 22px; padding: 0 6px 0 4px; border-radius: 6px; background: #17181b; color: #fff; cursor: pointer; }
+.ex-statuses { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: .18rem; }
+.ex-status { position: relative; display: inline-flex; align-items: center; gap: 2px; height: .19rem; padding: 0 .05rem 0 3px; border-radius: .05rem; background: #17181b; color: #fff; cursor: pointer; }
 /* 看着小，按得到：把可点的范围往外撑 */
-.ex-status::after { content: ""; position: absolute; inset: -9px -3px; }
-.ex-status .pl-icon { width: 14px; height: 14px; stroke-width: 2; }
-.ex-status b { font: 700 13px/1 var(--display); }
+.ex-status::after { content: ""; position: absolute; inset: -.1rem -.04rem; }
+.ex-running .ex-status .pl-icon { width: .13rem; height: .13rem; stroke-width: 2; }
+.ex-status b { font: 700 .12rem/1 var(--display); }
 .ex-status:is(.is-strength, .is-aura, .is-passive) .pl-icon { color: #ffd27a; }
 .ex-status:is(.is-regen) .pl-icon { color: #7ce3ae; }
 .ex-status.is-thorns .pl-icon { color: #d7b6ff; }
 .ex-status.is-burn .pl-icon { color: #ff9d5c; }
 .ex-status:is(.is-vulnerable, .is-weak, .is-bind) .pl-icon { color: #ff9db0; }
 
-/* ---------- 我方 ---------- */
+/* ---------- 我方：四人脚下一条 ---------- */
 
-.ex-me { position: relative; z-index: 4; display: flex; flex: 0 0 auto; align-items: center; gap: 12px; width: min(100%, 560px); margin: 0 auto; padding: 4px 14px; }
-.ex-heads { display: flex; flex: 0 0 auto; }
-.ex-heads i { width: 38px; height: 38px; margin-left: 4px; overflow: hidden; border-radius: 10px; background: linear-gradient(200deg, #f7dde3, #c98a9d); }
-.ex-heads i:first-child { margin-left: 0; }
-.ex-heads img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; scale: 1.1; transform-origin: 50% 60%; }
-.ex-mine { display: grid; flex: 1 1 auto; gap: 4px; min-width: 0; }
-.ex-mine .ex-hp { height: 24px; border-radius: 12px; }
-.ex-mine .ex-hp i { border-radius: 12px; }
+.ex-mine { position: absolute; display: grid; gap: .04rem; translate: -50% 0; }
+.ex-mine .ex-hp { height: .2rem; border-radius: .1rem; }
+.ex-mine .ex-hp i { border-radius: .1rem; }
 .ex-mine .ex-hp-now { background: #1d8a5b; }
-.ex-mine .ex-hp b { font-size: 15px; line-height: 24px; }
+.ex-mine .ex-hp b { font-size: .15rem; line-height: .2rem; }
 .ex-mine.is-guarded .ex-hp-now { background: #3576b8; }
-.ex-mine .ex-shield { width: 38px; height: 40px; }
-.ex-mine .ex-shield .pl-icon { width: 43px; height: 43px; }
-.ex-mine .ex-shield b { font-size: 17px; }
-.ex-mine .ex-statuses { justify-content: flex-start; }
+.ex-mine .ex-shield { width: .33rem; height: .35rem; }
+.ex-running .ex-mine .ex-shield .pl-icon { width: .39rem; height: .39rem; }
+.ex-mine .ex-shield b { font-size: .16rem; }
 
-.ex-desk { position: relative; z-index: 6; display: flex; flex: 0 0 auto; align-items: center; gap: 8px; width: min(100%, 1040px); height: 60px; margin: 0 auto; padding: 0 14px; }
-.ex-energy { display: grid; flex: 0 0 auto; place-items: center; width: 56px; height: 56px; background: var(--foil); color: #17181b; font: 800 32px/1 var(--display); clip-path: polygon(50% 0, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%); }
+/* ---------- 左右两角 ---------- */
+
+.ex-left, .ex-right { position: absolute; bottom: calc(var(--field-bottom) + .1rem); z-index: 6; display: grid; gap: .06rem; }
+.ex-left { left: calc(var(--field-left) + .14rem); justify-items: center; }
+.ex-right { right: calc(var(--field-right) + .14rem); justify-items: end; }
+.ex-energy { display: grid; place-items: center; width: .56rem; height: .56rem; background: var(--foil); color: #17181b; font: 800 .32rem/1 var(--display); clip-path: polygon(50% 0, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%); }
 .ex-energy.is-empty { background: #6d737d; color: #fff; }
-.ex-pile { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 52px; height: 40px; padding: 0 10px; border: 0; border-radius: 10px; background: #17181b; color: #fff; }
-.ex-pile b { font: 700 16px/1 var(--display); font-variant-numeric: tabular-nums; }
+.ex-pile { display: inline-flex; align-items: center; justify-content: center; gap: .04rem; min-width: .6rem; height: .38rem; padding: 0 .1rem; border: 0; border-radius: .1rem; background: #17181b; color: #fff; }
+.ex-pile b { font: 700 .16rem/1 var(--display); font-variant-numeric: tabular-nums; }
 .ex-pile.is-stopped { background: #6d737d; text-decoration: line-through; }
-.ex-end { display: grid; align-content: center; justify-items: center; gap: 1px; min-width: 112px; height: 52px; margin-left: auto; padding: 0 14px; }
-.ex-end small { color: var(--muted); font-size: 11px; line-height: 13px; }
+.ex-running .ex-end { display: grid; align-content: center; justify-items: center; gap: 1px; min-width: 1.06rem; min-height: .48rem; padding: 0 .12rem; }
+.ex-end small { color: var(--muted); font-size: .11rem; line-height: .13rem; }
+.ex-end.primary small { color: inherit; }
 .ex-end small:empty { display: none; }
-.is-foe-turn .ex-end { opacity: .45; pointer-events: none; }
+.is-foe-turn .ex-end { opacity: .5; pointer-events: none; }
 .ex-end.is-asking { border-color: var(--text); background: var(--text); color: var(--bg); }
 .ex-end.is-asking small { color: inherit; }
 
-/* ---------- 手牌 ---------- */
+/* ---------- 手牌：露出上半截，画面压扁，名字和要点往上提 ---------- */
 
-.ex-hand { position: relative; z-index: 5; flex: 0 0 auto; width: min(100%, 1240px); height: calc(var(--hand) + var(--edge-bottom)); margin: 0 auto; touch-action: none; }
-.ex-hand > .ex-card { position: absolute; top: 12px; left: 50%; width: 150px; transform-origin: 50% 130%; will-change: transform; transition: transform .2s cubic-bezier(.2, .8, .3, 1), opacity .15s; cursor: pointer; }
-/* 叠着时只露出左边一条，只放图标和数字 */
-.ex-hand .ex-card-brief :not(.is-cost) > em { display: none; }
-/* 牌叠着时右边会被下一张盖住，数字放在「全体」前面 */
-.ex-hand .ex-card-brief i:not(:first-child):not(:has(+ b:empty)) { order: 1; }
-.ex-hand.is-tight .ex-card-text { display: none; }
-.ex-hand.is-tight .ex-card-brief { display: grid; }
+/* 每一层都要写：牌自己裁边，外层的 touch-action 管不到里面，手指往上拖会被浏览器当成滚动 */
+:is(.ex-hand, .ex-focus), :is(.ex-hand, .ex-focus) * { touch-action: none; }
+.ex-hand { position: absolute; bottom: 0; left: calc(var(--field-left) + 50% - var(--field-left) / 2 - var(--field-right) / 2); z-index: 5; width: calc(100% - var(--field-left) - var(--field-right) - 2.7rem); max-width: 9rem; height: var(--hand, 1rem); translate: -50% 0; touch-action: none; }
+.ex-hand > .ex-card { position: absolute; top: .04rem; left: 50%; width: 1.08rem; transform-origin: 50% 160%; will-change: transform; transition: transform .18s cubic-bezier(.2, .8, .3, 1), opacity .12s; cursor: pointer; }
+.ex-hand .ex-card-art { flex: 0 0 .36rem; }
+.ex-hand .ex-card-copy { flex: 1 1 auto; min-height: 0; padding: .02rem .07rem; }
+.ex-hand .ex-card-brief { gap: 0; margin-top: 0; line-height: 1.25; }
+.ex-hand .ex-card strong { line-height: .16rem; }
+.ex-hand .ex-card-copy > u { position: absolute; top: .5rem; right: 0; display: block; padding: 0 .05rem; background: #17181b; color: #fff; font-size: .1rem; line-height: .15rem; text-decoration: none; }
 .ex-hand > .is-lifted { opacity: 0; }
-.ex-hand > .is-off .ex-card-art img { opacity: .62; }
+.ex-hand > .is-off .ex-card-art img { opacity: .55; }
 .ex-hand > .is-off { background: #d3d2ce; }
 .ex-hand > .is-off .ex-card-cost { color: #ff8b9d; }
 .is-foe-turn .ex-hand { pointer-events: none; }
 .is-picking > .is-held { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #17181b; }
 .is-picking > .is-chosen { box-shadow: 0 0 0 4px #c9243f; }
 
-.ex-focus { --x: 0px; position: absolute; bottom: calc(26px + var(--edge-bottom)); left: 50%; z-index: 8; width: 214px; touch-action: none; transform: translateX(calc(-50% + var(--x))); }
-.ex-focus:empty { pointer-events: none; }
-.ex-focus .ex-card { width: 100%; box-shadow: 0 0 0 1px rgb(23 24 27 / .6), 0 16px 36px rgb(23 10 16 / .4); }
+.ex-focus { --x: 0px; position: absolute; bottom: calc(var(--field-bottom) + .06rem); left: 50%; z-index: 8; width: 1.9rem; pointer-events: none; touch-action: none; transform: translateX(calc(-50% + var(--x))); }
+.ex-focus.is-held:not(:empty) { pointer-events: auto; }
+.ex-focus .ex-card { width: 100%; box-shadow: 0 0 0 1px rgb(23 24 27 / .6), 0 .14rem .34rem rgb(23 10 16 / .4); }
 .ex-focus .is-off { background: #dddcd8; }
 
-@media (max-width: 760px) {
-  .ex-battle { --hand: 178px; }
-  .ex-foes { gap: 4px; padding: 8px 8px 4px; }
-  .ex-foe { flex-basis: 220px; }
-  .ex-foe .ex-vital { max-width: 168px; }
-  [data-count="3"] .ex-intent .is-attack { height: 34px; padding: 0 7px 0 5px; }
-  [data-count="3"] .ex-intent .is-attack b { font-size: 20px; }
-  .ex-desk { height: 58px; }
-  .ex-hand > .ex-card { width: 108px; }
-  .ex-focus { bottom: calc(14px + var(--edge-bottom)); width: 176px; }
-}
-/* 矮屏：把地方让给敌人和手牌 */
-@media (max-width: 760px) and (max-height: 760px) {
-  .ex-battle { --hand: 160px; }
-  .ex-hand > .ex-card { width: 100px; }
-  .ex-focus { width: 160px; }
-  .ex-foe .ex-under { min-height: 62px; }
-}
+/* ---------- 机制计数：顶在各人头上；召唤物的生命在自己脚下 ---------- */
+
+.ex-gauges { position: absolute; inset: 0; pointer-events: none; }
+.ex-gauges > * { position: absolute; top: 0; left: 0; }
+.ex-gauge { display: grid; justify-items: center; gap: 2px; width: 0; height: 0; align-content: end; justify-content: center; }
+.ex-gauge button { --fill: 0; position: relative; display: inline-flex; align-items: center; gap: .04rem; height: .21rem; padding: 0 .06rem; overflow: hidden; border: 0; border-radius: .05rem; background: #17181b; color: #fff; pointer-events: auto; white-space: nowrap; }
+.ex-gauge button::before { content: ""; position: absolute; inset: 0; background: var(--tone); transform: scaleX(var(--fill)); transform-origin: 0 50%; transition: transform .2s; }
+.ex-gauge :is(b, em) { position: relative; }
+.ex-gauge b { font-size: .11rem; font-weight: 600; }
+.ex-gauge em { font: 800 .15rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.ex-auras { display: flex; gap: .04rem; }
+.ex-gauge .ex-auras button { width: .3rem; height: .3rem; padding: 0; overflow: visible; border-radius: 50%; box-shadow: 0 0 0 2px #ffd98c; container-type: size; }
+.ex-gauge .ex-auras button::before { display: none; }
+.ex-auras img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% calc(var(--focus, .3) * 80%); scale: 1 !important; }
+.ex-auras u { position: absolute; right: -.05rem; bottom: -.04rem; min-width: .14rem; padding: 0 .02rem; border-radius: .04rem; background: #17181b; font: 800 .11rem/.14rem var(--display); text-align: center; text-decoration: none; }
+.ex-auras u:only-child { inset: 0; border-radius: 50%; line-height: .3rem; }
+.ex-gauge .is-zero { opacity: .72; }
+.ex-gauge .is-full { box-shadow: 0 0 0 1.5px #fff; }
+.ex-ally { --hp: 1; display: block; width: .5rem; height: .13rem; margin: .06rem 0 0 -.25rem; padding: 0; overflow: hidden; border: 0; border-radius: .07rem; background: #17181b; pointer-events: auto; }
+.ex-ally i { position: absolute; inset: 1.5px; border-radius: .07rem; background: #1d8a5b; transform: scaleX(var(--hp)); transform-origin: 0 50%; transition: transform .2s; }
+.ex-ally b { position: relative; display: block; color: #fff; font: 700 .1rem/.13rem var(--display); text-align: center; }
+
+/* 炸弹：伤害写大的，几回合后炸写在角上，快炸的变亮 */
+.ex-status.is-bomb { background: #8e1f2c; }
+.ex-status.is-bomb small { margin-left: 1px; padding: 0 3px; border-radius: 3px; background: #fff; color: #8e1f2c; font: 800 .11rem/.14rem var(--display); }
+.ex-status.is-bomb.is-soon { background: #ff4d2e; }
+
+/* ---------- 打出去以后还要选 ---------- */
+
+.ex-ask { position: absolute; inset: 0; bottom: calc(var(--hand, 1rem) + .06rem); z-index: 7; display: grid; align-content: center; justify-items: center; gap: .1rem; background: rgb(20 12 16 / .62); }
+.ex-ask[hidden] { display: none; }
+.ex-ask h3 { color: #fff; font: 800 .18rem/1.3 var(--title); }
+.ex-ask > div { display: flex; justify-content: center; gap: .12rem; }
+.ex-ask .ex-card { width: 1.36rem; transition: transform .16s; }
+.ex-ask .ex-card.is-on { transform: translateY(-.06rem); box-shadow: 0 0 0 3px #fff, 0 0 0 6px #c9243f; }
+/* 选场上的人：只压暗一点，每人身上套一个框 */
+.ex-ask.is-people { bottom: 0; align-content: start; padding-top: calc(var(--field-top) + .5rem); background: rgb(20 12 16 / .34); }
+.ex-ask.is-people h3 { padding: .04rem .16rem; background: #17181b; }
+.ex-person { position: absolute; padding: 0; border: 3px solid #fff; border-radius: .16rem; background: rgb(255 255 255 / .12); color: #17181b; translate: -50% -50%; animation: ex-breathe-line 1s ease-in-out infinite alternate; }
+.ex-person b { position: absolute; bottom: -.12rem; left: 50%; padding: 0 .08rem; background: #fff; font-size: .13rem; line-height: .22rem; white-space: nowrap; translate: -50% 0; }
+.ex-person.is-on { border-color: #ffd98c; }
+@keyframes ex-breathe-line { to { background: rgb(255 255 255 / .28); } }
+.ex-ask .is-options { flex-wrap: wrap; max-width: 6.6rem; }
+.is-options button { display: grid; gap: 2px; min-width: 1.2rem; max-width: 2.2rem; min-height: .52rem; padding: .08rem .14rem; border: 0; border-radius: .1rem; background: #f3f3ef; color: #17181b; text-align: left; }
+.is-options .is-on { box-shadow: 0 0 0 3px #c9243f; }
+.is-options b { font-size: .15rem; }
+.is-options small { font-size: .12rem; line-height: 1.4; }
+.ex-end.is-asking:not(.is-ready) { opacity: .75; }
+.ex-turns { position: absolute; top: calc(var(--field-top) + .1rem); left: 50%; z-index: 6; padding: 0 .12rem; background: #17181b; color: #fff; font-size: .13rem; line-height: .28rem; translate: -50% 0; }
+.ex-turns b { font: 800 .18rem/1 var(--display); }
+.ex-peek { position: absolute; top: calc(var(--field-top) + .1rem); left: 50%; z-index: 9; display: flex; align-items: center; gap: .05rem; height: .36rem; padding: 0 .12rem; border-radius: .08rem; background: #17181b; color: #fff; translate: -50% 0; }
+.ex-peek:empty { display: none; }
+.ex-peek b { font: 800 .2rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.ex-peek .pl-icon { color: #ff8b9d; }
+.ex-peek b + .pl-icon { margin-left: .08rem; color: #8ec5ff; }
+.ex-status.is-lift { opacity: .7; }
+.ex-status.is-lift.is-able { background: #5d7022; opacity: 1; }
+.ex-status.is-venom .pl-icon { color: #c9a2ff; }
+.ex-status:is(.is-cold, .is-frozen) .pl-icon { color: #9adcff; }
+
+/* 冻住的敌人外面罩一层冰 */
+.ex-ice { position: absolute; bottom: -.04rem; left: 0; display: none; width: calc(var(--body) * .95); height: calc(var(--body) * 1.08); background: linear-gradient(112deg, transparent 22%, rgb(255 255 255 / .55) 30%, transparent 38%, transparent 60%, rgb(255 255 255 / .35) 66%, transparent 72%), linear-gradient(rgb(170 225 255 / .42), rgb(110 180 235 / .5)); clip-path: polygon(18% 6%, 46% 0, 78% 8%, 100% 40%, 94% 100%, 6% 100%, 0 46%); translate: -50% 0; }
+.is-frozen > .ex-ice { display: block; }
+
+/* 积雪：层数越多，敌人那半边地面越白 */
+.ex-ground b { position: absolute; inset: calc(var(--field-top) + var(--floor, 60%) - .28rem) 0 0 46%; background: radial-gradient(120% 90% at 60% 0, #fff, rgb(226 240 250 / .85) 46%, transparent 78%); clip-path: polygon(8% .1rem, 100% 0, 100% 100%, 0 100%); opacity: calc(var(--snow, 0) * .92); transition: opacity .4s; }
+
+/* 仆役头顶的等级 */
+.ex-ally.is-small { width: .4rem; height: auto; margin-left: -.2rem; overflow: visible; background: none; }
+.ex-ally.is-small > i { display: none; }
+.ex-ally em { display: flex; justify-content: center; gap: 2px; }
+.ex-ally u { width: .07rem; height: .07rem; background: #b9a4ff; box-shadow: 0 0 0 1.5px #17181b; rotate: 45deg; }
+
+/* 矮屏上血条下面就是手牌：状态挪到血条上方，压在脚边 */
+body:not(.is-tall-field) .ex-under .ex-statuses { position: absolute; bottom: calc(100% + .03rem); left: 50%; flex-wrap: wrap-reverse; width: max-content; max-width: 1.5rem; translate: -50% 0; }

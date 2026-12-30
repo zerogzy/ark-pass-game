@@ -1,9 +1,12 @@
 // 结算：大字海报说走到了哪里，得分一条条滚出来，最后是缘元和解锁。
-import { isStill, rollNumber, sound } from '../../play/shell.js?v=20261230-88';
-import { bust } from './art.js?v=20261230-88';
-import { icon } from './icons.js?v=20261230-88';
-import { ACT_NAMES } from './map.js?v=20261230-88';
-import { game } from './store.js?v=20261230-88';
+import { isStill, rollNumber, sound } from '../../play/shell.js?v=20261230-87';
+import { cardHtml } from './card.js?v=20261230-87';
+import { icon } from './icons.js?v=20261230-87';
+import { ACT_NAMES } from './map.js?v=20261230-87';
+import { clearMinis, showMinis } from './minis.js?v=20261230-87';
+import { setHtml } from './scenes.js?v=20261230-87';
+import { game } from './store.js?v=20261230-87';
+import { relicMark } from './views.js?v=20261230-87';
 
 const stage = document.querySelector('#stage');
 const foot = document.querySelector('#go');
@@ -13,7 +16,14 @@ const HEADS = {
   abandon: { title: '提前收队', stamp: '放弃' },
 };
 
-const lineHtml = ({ name, count, score }, index) => `<li style="--i:${index}"><span>${name}</span><small>×${count}</small><b>${score}</b></li>`;
+const lineHtml = ({ name, count, score }, index) => `<li style="--i:${index}"><span>${name}</span><small>×${count}</small><b>${Math.round(score)}</b></li>`;
+
+/** 这套牌的门面：王牌、装了芯片的、精修过的排前面，同名只留一张。 */
+function coreOf(deck) {
+  const weight = (card) => (card.tier === 3 ? 6 : card.tier) + (card.chip ? 2 : 0) + (card.refined ? 1 : 0);
+  const own = [...new Map(deck.filter(({ kind }) => kind !== 'junk').map((card) => [card.id, card])).values()];
+  return own.sort((a, b) => weight(b) - weight(a)).slice(0, 4);
+}
 
 function prizes({ settle }) {
   const coins = settle.coins + settle.clear_coins;
@@ -29,18 +39,25 @@ function prizes({ settle }) {
 export function showResult({ again, home }) {
   const { result, squad, depth } = game.run;
   const { title, stamp } = HEADS[result.outcome];
-  const lead = squad.reduce((best, member) => (member.stars > best.stars ? member : best));
+  const { relics, deck, map } = game.run;
+  const kinds = new Map(map.nodes.map((node) => [node.id, node.kind]));
+  const steps = map.path.map((id) => `<i>${icon(kinds.get(id))}</i>`).join('');
   stage.className = `pl-stage ex-result is-${result.outcome} is-fresh`;
   stage.scrollTop = 0;
-  stage.innerHTML = `<section class="ex-poster is-result">
-      <div class="ex-poster-cast"><img src="${bust(lead.key, 1)}" alt=""></div>
-      <div class="ex-poster-copy"><span class="pl-stamp">${stamp}</span><h1>${title}</h1>
-        <p>深度 ${depth} · ${ACT_NAMES[result.act - 1]}</p><strong>0</strong></div>
-    </section>
-    <section class="pl-panel ex-tally"><ul>${result.lines.map(lineHtml).join('')}
+  clearMinis();
+  stage.innerHTML = `${setHtml({ id: result.outcome === 'win' ? 'win' : 'lose', tone: result.outcome === 'win' ? '#86304f' : '#4a5468' })}
+    <header><span class="pl-stamp">${stamp}</span><h1>${title}</h1><p>深度 ${depth} · ${ACT_NAMES[result.act - 1]}</p><b class="ex-total">0</b></header>
+    <section class="ex-tally"><ul>${result.lines.map(lineHtml).join('')}
       ${result.rate === 100 ? '' : `<li style="--i:${result.lines.length}"><span>深度加成</span><small></small><b>${result.rate}%</b></li>`}</ul>
-      ${prizes(result)}</section>`;
-  const total = stage.querySelector('strong');
+      ${prizes(result)}</section>
+    <section class="ex-keep"><div class="ex-core">${coreOf(deck).map((card) => cardHtml(card)).join('')}</div>
+      <div class="ex-haul-row">${relics.slice(-14).map(relicMark).join('')}</div>
+      ${steps ? `<div class="ex-result-path"><span>${ACT_NAMES[result.act - 1]}</span>${steps}</div>` : ''}</section>`;
+  const crowd = document.createElement('div');
+  crowd.className = 'ex-crowd';
+  stage.querySelector('.ex-set').append(crowd);
+  showMinis(crowd, squad, { cheer: result.outcome === 'win' });
+  const total = stage.querySelector('.ex-total');
   rollNumber(total, 0);
   setTimeout(() => rollNumber(total, result.score, { ms: 1100 }), isStill() ? 0 : 300);
   sound.play(result.outcome === 'win' ? 'win' : 'lose');

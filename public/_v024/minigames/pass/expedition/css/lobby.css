@@ -1,4 +1,4 @@
-/* 大厅：大海报、深度、队伍；结算页也用这张海报。 */
+/* 大厅：大海报、深度、队伍；结算页也用这张海报，横屏排版在 rooms.css。 */
 
 .ex-poster {
   position: relative;
@@ -49,20 +49,6 @@
 .ex-team-row .is-empty i { border: 1px dashed var(--btn-border); background: var(--field-bg); color: var(--faint); }
 .ex-team-row .is-empty b { color: var(--faint); font-weight: 400; }
 
-/* ---------- 结算 ---------- */
-
-.ex-poster.is-result { min-height: 340px; }
-.is-result .ex-poster-cast { bottom: 0; }
-.is-result .ex-poster-cast img { top: 2%; right: 4%; height: 150%; }
-.ex-poster.is-result strong { margin-top: 12px; font: 800 72px/1 var(--display); font-variant-numeric: tabular-nums; }
-.ex-tally li { display: flex; align-items: baseline; gap: 8px; min-height: 42px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); animation: pl-rise .36s calc(.25s + var(--i) * .13s) backwards; }
-.ex-tally li span { font-size: 15px; }
-.ex-tally li small { color: var(--muted); font: 600 13px/1 var(--display); }
-.ex-tally li b { margin-left: auto; font: 700 19px/1 var(--display); font-variant-numeric: tabular-nums; }
-.ex-prizes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-.ex-prizes span { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 12px; background: var(--field-bg); white-space: nowrap; }
-.ex-prizes .is-coins b { font: 800 22px/1 var(--display); }
-
 @media (max-width: 760px) {
   .ex-poster { min-height: min(356px, 43vh); border-radius: 14px; }
   .ex-poster-cast { bottom: 44px; width: 60%; }
@@ -77,12 +63,4 @@
   .ex-depth-row { grid-template-columns: repeat(4, 1fr); }
   .ex-depth-row button { height: 46px; border-radius: 10px; }
   .ex-depth-row b { font-size: 18px; }
-
-  .ex-poster.is-result { min-height: 230px; }
-  /* 人物只画在标题右边，发色再浅也不会垫在字底下 */
-  .is-result .ex-poster-cast { left: 184px; width: auto; overflow: hidden; clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%); }
-  .is-result .ex-poster-cast::before { clip-path: none; }
-  .is-result .ex-poster-cast::after { left: 0; }
-  .is-result .ex-poster-cast img { top: 4%; right: 50%; width: auto; height: 118%; translate: 50% 0; -webkit-mask: none; mask: none; }
-  .ex-poster.is-result strong { font-size: 54px; }
 }

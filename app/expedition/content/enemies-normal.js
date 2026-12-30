@@ -1,5 +1,6 @@
 /**
- * 一般残响。op 是用谁的立绘；moves 是会做的动作，loop 是固定的行动顺序，starts 是可能的起手位置。
+ * 一般敌人，名字和小人编号（model）都是官方的。moves 是会做的动作，loop 是固定的行动顺序，starts 是可能的起手位置；
+ * status 是登场就有的状态，last 是倒下时的遗招。
  * 效果写法和牌一样，只是站在敌人这边：foe 是玩家，allies 是全体敌人。攻击写在前面，减益和增益写在后面，意图的数字才和实际一致。
  */
 const hit = (n, times = 1) => ({ op: 'hit', n, times });
@@ -9,57 +10,94 @@ const inflict = (id, n) => ({ op: 'status', id, n });
 const noise = (n) => ({ op: 'add', card: 'noise', n });
 
 export const NORMAL_ENEMIES = [
-  // 第一层
-  { id: 'texas', op: 'char_102_texas:1', hp: [30, 34], loop: ['slash', 'rush', 'guard'], starts: [0, 1],
-    moves: { slash: ['斩击', hit(9)], rush: ['快剑', hit(3, 3)], guard: ['收势', hit(5), block(6)] } },
-  { id: 'lappland', op: 'char_140_whitew:1', hp: [32, 36], loop: ['bite', 'howl', 'fang'], starts: [0, 2],
-    moves: { bite: ['撕咬', hit(8)], howl: ['冷笑', hit(5), inflict('weak', 1)], fang: ['双牙', hit(5, 2)] } },
-  { id: 'red', op: 'char_144_red:1', hp: [20, 23], loop: ['stab', 'stab', 'hide'], starts: [0, 1],
-    moves: { stab: ['突刺', hit(3, 2)], hide: ['隐入阴影', block(6), gain('strength', 1)] } },
-  { id: 'nearl', op: 'char_148_nearl:1', hp: [27, 30], loop: ['shine', 'strike', 'strike'], starts: [0, 1],
-    moves: { shine: ['庇护', block(6, 'allies')], strike: ['锤击', hit(6)] } },
-  { id: 'susuro', op: 'char_298_susuro:1', hp: [19, 22], loop: ['jab', 'mend'], starts: [0],
-    moves: { jab: ['针剂', hit(5)], mend: ['急救', { op: 'heal', n: 5, to: 'allies' }] } },
-  { id: 'meteo', op: 'char_219_meteo:1', hp: [22, 25], loop: ['shell', 'crack', 'shell'], starts: [0, 1],
-    moves: { shell: ['榴弹', hit(7)], crack: ['碎甲弹', hit(4), inflict('vulnerable', 1)] } },
+  // 第一层：整合运动
+  { id: 'slime', act: 1, model: '1007_slime', name: '源石虫', hp: [13, 16], loop: ['ram', 'ram', 'swell'], starts: [0, 1],
+    moves: { ram: ['冲撞', hit(5)], swell: ['蠕动', hit(3), gain('strength', 1)] } },
+  { id: 'bslime', act: 1, model: '1021_bslime', name: '高能源石虫', hp: [15, 18], loop: ['ram', 'charge'], starts: [0, 1],
+    last: [hit(6)], moves: { ram: ['冲撞', hit(6)], charge: ['充能', gain('strength', 2)] } },
+  { id: 'hound', act: 1, model: '1000_gopro', name: '猎狗', hp: [18, 21], loop: ['bite', 'chain', 'bite'], starts: [0, 1],
+    moves: { bite: ['扑咬', hit(6)], chain: ['连咬', hit(3, 3)] } },
+  { id: 'soldier', act: 1, model: '1002_nsabr', name: '士兵', hp: [28, 32], loop: ['slash', 'guard', 'slash'], starts: [0, 1],
+    moves: { slash: ['劈砍', hit(8)], guard: ['戒备', hit(5), block(6)] } },
+  { id: 'bow', act: 1, model: '1003_ncbow', name: '弩手', hp: [20, 24], loop: ['shot', 'aim', 'pierce'], starts: [0, 1],
+    moves: { shot: ['射击', hit(7)], aim: ['瞄准', inflict('vulnerable', 1)], pierce: ['重矢', hit(10)] } },
+  { id: 'wizard', act: 1, model: '1011_wizard', name: '术师', hp: [22, 25], loop: ['spark', 'curse', 'spark'], starts: [0, 1],
+    moves: { spark: ['源石技艺', hit(7)], curse: ['烧灼', hit(4), inflict('burn', 2)] } },
+  { id: 'litamr', act: 1, model: '1015_litamr', name: '轻甲卫兵', hp: [30, 34], loop: ['strike', 'cover', 'strike'], starts: [0, 1],
+    moves: { strike: ['挥击', hit(8)], cover: ['掩护', block(6, 'allies')] } },
+  { id: 'mob', act: 1, model: '1027_mob', name: '暴徒', hp: [24, 28], loop: ['club', 'club', 'yell'], starts: [0, 2],
+    moves: { club: ['棍棒', hit(7)], yell: ['起哄', gain('strength', 1, 'allies')] } },
+  { id: 'crab', act: 1, model: '1016_diaman', name: '磐蟹', hp: [16, 19], status: { plate: 2 }, loop: ['pinch', 'shell'], starts: [0, 1],
+    moves: { pinch: ['钳击', hit(7)], shell: ['缩壳', hit(4), block(6)] } },
+  { id: 'hidden', act: 1, model: '1019_jshoot', name: '隐形弩手', hp: [22, 25], status: { veil: 2 }, loop: ['shot', 'fade', 'burst'], starts: [0],
+    moves: { shot: ['暗箭', hit(7)], fade: ['隐入阴影', gain('veil', 2)], burst: ['连弩', hit(4, 2)] } },
 
-  // 第二层
-  { id: 'specter', op: 'char_143_ghost:1', hp: [56, 62], loop: ['saw', 'pray', 'frenzy'], starts: [0, 1],
-    moves: { saw: ['圆锯', hit(13)], pray: ['低语', gain('strength', 2), block(8)], frenzy: ['乱锯', hit(6, 2)] } },
-  { id: 'vulcan', op: 'char_163_hpsts:1', hp: [50, 55], loop: ['forge', 'hammer', 'hammer'], starts: [0],
-    moves: { forge: ['淬火', gain('thorns', 2), block(9)], hammer: ['锻打', hit(11)] } },
-  { id: 'skyfire', op: 'char_166_skfire:1', hp: [36, 40], loop: ['flame', 'meteor'], starts: [0, 1],
-    moves: { flame: ['点火', hit(6), inflict('burn', 3)], meteor: ['坠火', hit(12)] } },
-  { id: 'pramanix', op: 'char_174_slbell:1', hp: [34, 38], loop: ['bell', 'snow', 'snow'], starts: [0, 1],
-    moves: { bell: ['摇铃', inflict('vulnerable', 2), inflict('bind', 1)], snow: ['落雪', hit(9)] } },
-  { id: 'ptilopsis', op: 'char_128_plosis:1', hp: [32, 36], loop: ['scan', 'repair'], starts: [0],
-    moves: { scan: ['扫描', hit(8)], repair: ['修复程序', { op: 'heal', n: 8, to: 'allies' }, gain('strength', 1, 'allies')] } },
+  // 第二层：雪原和游击队
+  { id: 'yeti', act: 2, model: '1064_snsbr', name: '雪怪小队', hp: [44, 49], loop: ['chop', 'frost', 'chop'], starts: [0, 1],
+    moves: { chop: ['劈砍', hit(11)], frost: ['寒气', hit(6), inflict('bind', 1)] } },
+  { id: 'yetibow', act: 2, model: '1066_snbow', name: '雪怪狙击手', hp: [34, 38], loop: ['shot', 'shot', 'aim'], starts: [0, 2],
+    moves: { shot: ['冷箭', hit(10)], aim: ['锁定', hit(6), inflict('vulnerable', 2)] } },
+  { id: 'yetimage', act: 2, model: '1068_snmage', name: '雪怪术师', hp: [36, 40], loop: ['ice', 'snow'], starts: [0, 1],
+    moves: { ice: ['冰锥', hit(12)], snow: ['飞雪', hit(5), inflict('weak', 1), inflict('bind', 1)] } },
+  { id: 'icebreaker', act: 2, model: '1069_icebrk', name: '雪怪小队凿冰人', hp: [56, 62], loop: ['lift', 'smash', 'swing'], starts: [0, 2],
+    moves: { lift: ['举锤', gain('strength', 2), block(8)], smash: ['凿冰', hit(17)], swing: ['横扫', hit(10)] } },
+  { id: 'iceslime', act: 2, model: '1067_snslime', name: '冰爆源石虫', hp: [22, 26], loop: ['ram', 'ram'], starts: [0],
+    last: [hit(5), inflict('bind', 1)], moves: { ram: ['冲撞', hit(8)] } },
+  { id: 'host', act: 2, model: '1043_zomsbr', name: '宿主士兵', hp: [48, 54], status: { regen: 3 }, loop: ['claw', 'mend', 'claw'], starts: [0, 1],
+    moves: { claw: ['抓挠', hit(10)], mend: ['再生', hit(6), gain('regen', 3)] } },
+  { id: 'hostrun', act: 2, model: '1044_zomstr_2', name: '宿主流浪者', hp: [30, 34], loop: ['rush', 'rush', 'rend'], starts: [0, 1],
+    moves: { rush: ['狂奔', hit(4, 2)], rend: ['撕扯', hit(11)] } },
+  { id: 'thrower', act: 2, model: '1063_rageth', name: '狂暴宿主投掷手', hp: [40, 45], loop: ['toss', 'toss', 'rage'], starts: [0, 1],
+    moves: { toss: ['投骨', hit(9), noise(1)], rage: ['狂暴', { op: 'lose', n: 4, to: 'self' }, gain('strength', 3)] } },
+  { id: 'guerrilla', act: 2, model: '1078_sotisc', name: '游击队战士', hp: [50, 55], status: { plate: 2 }, loop: ['stab', 'line', 'stab'], starts: [0, 1],
+    moves: { stab: ['突刺', hit(12)], line: ['结阵', hit(6), block(10)] } },
+  { id: 'herald', act: 2, model: '1080_sotidp', name: '游击队传令兵', hp: [34, 38], loop: ['order', 'shot', 'shield'], starts: [0, 2],
+    moves: { order: ['传令', gain('strength', 2, 'allies')], shot: ['射击', hit(8)], shield: ['掩护撤退', block(9, 'allies')] } },
 
-  // 第三层
-  { id: 'executor', op: 'char_279_excu:1', hp: [72, 78], loop: ['burst', 'reload', 'verdict'], starts: [0, 2],
-    moves: { burst: ['连射', hit(5, 4)], reload: ['装填', block(12), gain('strength', 2)], verdict: ['执行', hit(19)] } },
-  { id: 'lava2', op: 'char_1011_lava2:1', hp: [58, 64], loop: ['blaze', 'curse', 'inferno'], starts: [0, 1],
-    moves: { blaze: ['炎刃', hit(8), inflict('burn', 4)], curse: ['杂念', hit(9), noise(2)], inferno: ['炎狱', hit(8, 2)] } },
-  { id: 'shamare', op: 'char_254_vodfox:1', hp: [50, 55], loop: ['doll', 'hex', 'claw'], starts: [0, 1],
-    moves: { doll: ['诅咒人偶', inflict('vulnerable', 2), inflict('weak', 2)], hex: ['缠缚', hit(8), inflict('bind', 1)], claw: ['夜爪', hit(14)] } },
-  { id: 'mudfall', op: 'char_4025_aprot2:1', hp: [74, 80], loop: ['wall', 'crush', 'crush'], starts: [0, 1],
-    moves: { wall: ['筑垒', block(14, 'allies'), gain('strength', 1, 'allies')], crush: ['碾压', hit(15)] } },
-  { id: 'poison', op: 'char_129_bluep:1', hp: [52, 57], loop: ['venom', 'twin'], starts: [0, 1],
-    moves: { venom: ['毒矢', hit(7), inflict('burn', 3)], twin: ['连矢', hit(7, 2)] } },
+  // 第三层：核心城
+  { id: 'greatsword', act: 3, model: '1010_demon', name: '萨卡兹大剑手', hp: [86, 94], loop: ['cut', 'cut', 'cleave'], starts: [0, 1],
+    moves: { cut: ['重斩', hit(15)], cleave: ['蓄力斩', hit(24)] } },
+  { id: 'sarkazbow', act: 3, model: '1012_dcross', name: '萨卡兹狙击手', hp: [54, 60], loop: ['bolt', 'pin', 'bolt'], starts: [0, 1],
+    moves: { bolt: ['劲弩', hit(15)], pin: ['钉射', hit(8), inflict('bind', 1), inflict('vulnerable', 1)] } },
+  { id: 'sarkazmage', act: 3, model: '1022_dmage', name: '萨卡兹术师', hp: [58, 64], loop: ['flare', 'brand'], starts: [0, 1],
+    moves: { flare: ['邪焰', hit(14)], brand: ['烙印', hit(7), inflict('burn', 4)] } },
+  { id: 'lancer', act: 3, model: '1072_dlancer', name: '萨卡兹穿刺手', hp: [70, 76], loop: ['thrust', 'run', 'thrust'], starts: [0, 1],
+    moves: { thrust: ['穿刺', hit(8, 2)], run: ['冲锋', gain('strength', 2), block(10)] } },
+  { id: 'hexer', act: 3, model: '1074_dbskar_2', name: '萨卡兹恶咒者', hp: [60, 66], loop: ['hex', 'burst', 'hex'], starts: [0, 1],
+    moves: { hex: ['恶咒', hit(8), noise(1), inflict('weak', 1)], burst: ['咒爆', hit(16)] } },
+  { id: 'spellblade', act: 3, model: '1075_dmgswd', name: '萨卡兹魔剑士', hp: [74, 80], loop: ['slash', 'enchant', 'dance'], starts: [0, 1],
+    moves: { slash: ['魔剑', hit(14)], enchant: ['附魔', gain('strength', 3)], dance: ['剑舞', hit(5, 3)] } },
+  { id: 'laser', act: 3, model: '1041_lazerd', name: '法术大师A1', hp: [50, 55], status: { plate: 2 }, loop: ['charge', 'beam', 'scan'], starts: [0, 2],
+    moves: { charge: ['充能', gain('strength', 4)], beam: ['聚能光束', hit(20)], scan: ['扫描', hit(7), inflict('vulnerable', 1)] } },
+  { id: 'mudthrower', act: 3, model: '1090_mdsnpr', name: '泥岩小队掷能者', hp: [60, 66], loop: ['throw', 'wall', 'throw'], starts: [0, 1],
+    moves: { throw: ['投掷', hit(13)], wall: ['垒土', block(14, 'allies')] } },
+  { id: 'mudhammer', act: 3, model: '1091_mdhmmr', name: '泥岩小队践行者', hp: [84, 92], loop: ['wall', 'hammer', 'hammer'], starts: [0, 1],
+    moves: { wall: ['岩甲', block(20)], hammer: ['重锤', hit(17)] } },
+  { id: 'assault', act: 3, model: '1111_ucommd', name: '乌萨斯突击者', hp: [66, 72], loop: ['rush', 'cut', 'smoke'], starts: [0, 2],
+    moves: { rush: ['突击', hit(6, 3)], cut: ['割喉', hit(15), inflict('vulnerable', 1)], smoke: ['烟幕', gain('veil', 1), block(8)] } },
 ];
 
-/** 每层的遭遇：easy 是第一场，hard 是后面的。 */
+/** 每层会遇到的组合：easy 是这层第一场，hard 是之后的。 */
 export const ENCOUNTERS = [
   {
-    easy: [['texas'], ['lappland'], ['red', 'susuro'], ['meteo']],
-    hard: [['red', 'meteo'], ['nearl', 'meteo'], ['texas', 'susuro'], ['lappland', 'red'], ['nearl', 'susuro', 'red']],
+    easy: [['slime', 'slime'], ['hound', 'slime'], ['soldier'], ['crab', 'slime']],
+    hard: [
+      ['soldier', 'bow'], ['hound', 'hound'], ['wizard', 'crab'], ['mob', 'mob'], ['litamr', 'wizard'], ['hidden', 'slime'],
+      ['bslime', 'bslime', 'slime'], ['soldier', 'mob'], ['slime', 'slime', 'slime'], ['litamr', 'bow'],
+    ],
   },
   {
-    easy: [['specter'], ['skyfire'], ['vulcan'], ['pramanix']],
-    hard: [['specter', 'ptilopsis'], ['skyfire', 'pramanix'], ['vulcan', 'skyfire'], ['ptilopsis', 'pramanix']],
+    easy: [['yeti'], ['hostrun', 'hostrun'], ['yetibow', 'iceslime'], ['thrower']],
+    hard: [
+      ['yeti', 'yetibow'], ['icebreaker', 'iceslime'], ['host', 'hostrun'], ['guerrilla', 'herald'], ['yetimage', 'yeti'],
+      ['host', 'thrower'], ['iceslime', 'iceslime', 'yetibow'], ['guerrilla', 'yetimage'], ['hostrun', 'hostrun', 'herald'],
+    ],
   },
   {
-    easy: [['executor'], ['mudfall'], ['lava2']],
-    hard: [['executor', 'shamare'], ['mudfall', 'poison'], ['lava2', 'poison'], ['shamare', 'lava2']],
+    easy: [['greatsword'], ['sarkazmage', 'laser'], ['assault'], ['mudhammer']],
+    hard: [
+      ['greatsword', 'sarkazbow'], ['lancer', 'hexer'], ['mudthrower', 'mudhammer'], ['spellblade', 'sarkazmage'], ['laser', 'laser', 'assault'],
+      ['greatsword', 'sarkazmage'], ['sarkazbow', 'sarkazbow'], ['spellblade', 'laser'], ['lancer', 'assault'],
+    ],
   },
 ];

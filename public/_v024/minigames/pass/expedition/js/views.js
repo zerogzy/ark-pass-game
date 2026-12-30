@@ -1,9 +1,10 @@
 // 弹层里反复用到的几样：放大看一张牌、看牌组、看收藏品、从牌组里挑一张。
-import { esc, openSheet } from '../../play/shell.js?v=20261230-88';
-import { cardHtml, refinedOf } from './card.js?v=20261230-88';
-import { icon } from './icons.js?v=20261230-88';
-import { relicIcon } from './relic-icons.js?v=20261230-88';
-import { getGuide } from './store.js?v=20261230-88';
+import { esc, openSheet } from '../../play/shell.js?v=20261230-87';
+import { artImage } from './art.js?v=20261230-87';
+import { cardHtml, refinedOf } from './card.js?v=20261230-87';
+import { icon } from './icons.js?v=20261230-87';
+import { getGuide } from './store.js?v=20261230-87';
+import { bigTile } from './tiles.js?v=20261230-87';
 
 /** 牌上提到的状态，各配一句说明。 */
 async function keywordRows(text) {
@@ -41,6 +42,64 @@ export function showCards(title, cards) {
   });
 }
 
+/** 从牌组里挑几张：点了亮起来，够数了才能确定。返回选中的牌，没选就返回 null。 */
+export function pickCards({ title, cards, min, max }) {
+  return new Promise((resolve) => {
+    let chosen = [];
+    let done = null;
+    const foot = () => `<button class="btn primary" type="button" data-act="ok" ${chosen.length < min ? 'disabled' : ''}>选好了 ${chosen.length}/${max}</button>`;
+    openSheet({
+      title,
+      note: min === max ? `选 ${max} 张` : `选 ${min} 到 ${max} 张`,
+      wide: true,
+      body: grid(cards),
+      foot: foot(),
+      actions: {
+        pick(button, sheet) {
+          const card = cards[button.dataset.index];
+          if (chosen.includes(card)) chosen = chosen.filter((other) => other !== card);
+          else chosen = [...chosen.slice(chosen.length >= max ? 1 : 0), card];
+          for (const node of sheet.body.querySelectorAll('[data-index]')) node.classList.toggle('is-on', chosen.includes(cards[node.dataset.index]));
+          sheet.update({ foot: foot() });
+        },
+        ok(_, sheet) {
+          done = chosen;
+          sheet.close();
+        },
+      },
+      onClose: () => resolve(done),
+    });
+  });
+}
+
+/** 从收藏品或芯片里挑一样，things 是 [{ index, face }]，返回 index，没选返回 null。 */
+export function pickThing(title, things) {
+  return new Promise((resolve) => {
+    let picked = null;
+    openSheet({
+      title,
+      body: `<div class="ex-row-offer">${things.map(({ index, face }) => bigTile(face, `data-act="take" data-index="${index}"`)).join('')}</div>`,
+      actions: {
+        take(button, sheet) {
+          picked = Number(button.dataset.index);
+          sheet.close();
+        },
+      },
+      onClose: () => resolve(picked),
+    });
+  });
+}
+
+/** 装芯片：先挑一枚，再挑装到哪张牌上，顶掉旧的会写明。返回动作，没选返回 null。 */
+export async function pickInstall(chips, deck) {
+  const index = chips.length > 1 ? await pickThing('装哪一枚芯片', chips.map((chip, at) => ({ index: at, face: { type: 'chip', ...chip } }))) : 0;
+  if (index === null) return null;
+  const chip = chips[index];
+  const cards = deck.filter((card) => card.kind !== 'junk' && card.chip?.id !== chip.id);
+  const picked = await pickCards({ title: `${chip.name}：${chip.text}`, cards, min: 1, max: 1 });
+  return picked && { type: 'install', index, uid: picked[0].uid };
+}
+
 /** 从牌组里挑一张，选中后还要再确认一次。返回这张牌，没选就返回 null。refine 为真时确认画面摆出精修前后。 */
 export function pickCard({ title, cards, ok, refine = false, danger = false }) {
   return new Promise((resolve) => {
@@ -58,7 +117,7 @@ export function pickCard({ title, cards, ok, refine = false, danger = false }) {
             note: card.owner?.name || '',
             body: `<div class="ex-zoom${refine ? ' is-pair' : ''}">${cardHtml(card)}${refine ? icon('chevron') + cardHtml(refinedOf(card)) : ''}</div>`,
             foot: `<button class="btn" type="button" data-act="close">再看看</button>
-              <button class="btn ${danger ? 'danger' : 'primary'}" type="button" data-act="ok">${ok}</button>`,
+              <button class="btn ${danger ? 'danger' : 'primary'}" type="button" data-act="ok">${typeof ok === 'function' ? ok(card) : ok}</button>`,
             actions: {
               ok(_, sheet) {
                 chosen = card;
@@ -95,7 +154,8 @@ export function confirmCard(card, ok) {
 }
 
 /** 一件收藏品的图样。 */
-export const relicMark = (relic) => `<i class="ex-relic${relic.boss ? ' is-boss' : ''}">${relicIcon(relic.id)}</i>`;
+export const relicMark = (relic) => `<i class="ex-relic${relic.boss ? ' is-boss' : ''}">${artImage('relics', relic.id)}${icon('chest')}</i>`;
+export const chipMark = (chip) => `<i class="ex-relic is-chip">${artImage('chips', chip.id)}${icon('chip')}</i>`;
 
 export const relicRow = (relic, end = '') => `<div class="pl-row ex-relic-row">${relicMark(relic)}
   <span class="ex-row-copy"><b>${esc(relic.name)}</b><small>${esc(relic.text)}</small></span>${end}</div>`;

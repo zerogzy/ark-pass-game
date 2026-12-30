@@ -1,0 +1,23 @@
+{
+  "w_grenade": {"kind": "attack", "layers": [["art/w_2", 87, 64, 18, {"halo": 0.8}], ["fx:streaks", {"angle": -40, "count": 30, "color": "orange", "near": 26}]]},
+  "w_ambush": {"kind": "skill", "layers": [["images/37_i05", 30, 50, 32]]},
+  "w_jack": {"kind": "skill", "layers": [["skills/cqbw_2", 50, 68, 104, {"glyph": 0.85}], ["pose/w_skill2", 50, 8, 92, {"halo": 0.7}]]},
+  "w_chain": {"kind": "skill", "layers": [["fx:slash", {"angle": 18, "y": 30, "bend": 20, "thick": 3, "color": "red"}], ["art/w_2", 86, 58, 34], ["art/w_2", 98, 66, 34], ["art/w_2", 76, 72, 34], ["fx:rings", {"x": 54, "y": 36, "sizes": [12], "color": "red"}]]},
+  "w_gift": {"kind": "attack", "layers": [["fx:burst", {"y": 32, "color": "orange", "count": 40}], ["items/rogue_1_relic_sp03", 50, 33, 104, {"halo": 1}], ["items/rogue_1_relic_q02", 40, 20, 40, {"halo": 0.5}]]},
+  "w_now": {"kind": "skill", "layers": [["art/w_1", 65, 46, 38, {"halo": 0.9}], ["fx:glow", {"x": 60, "y": 46, "size": 18, "color": "red", "power": 0.9}]]},
+  "w_pass": {"kind": "skill", "layers": [["art/w_2", 27, 58, 18]]},
+  "w_delay": {"kind": "skill", "layers": [["fx:rings", {"y": 32, "sizes": [36, 42], "color": "red", "thick": 4}], ["items/rogue_1_relic_q35", 50, 32, 96, {"halo": 1.1}]]},
+  "w_defuse": {"kind": "skill", "layers": [["fx:slash", {"angle": 16, "x": 28, "y": 34, "long": 70, "bend": 6, "thick": 4, "color": "red"}], ["fx:slash", {"angle": -10, "x": 84, "y": 42, "long": 50, "bend": -6, "thick": 4, "color": "blue"}], ["items/rogue_1_relic_m17", 52, 32, 98, {"halo": 1}]]},
+  "w_run": {"kind": "skill", "layers": [["images/24_i14", 70, 50, 36, {"blur": 2}], ["fx:streaks", {"angle": 0, "count": 50, "color": "white", "thick": 3, "near": 20}], ["pose/w_skill2_3", 44, 9, 96, {"flip": 1, "halo": 0.9}]]},
+  "w_heart": {"kind": "attack", "layers": [["skills/cqbw_1", 50, 72, 104, {"glyph": 0.85}], ["pose/w_skill1", 50, 8, 96, {"halo": 0.7}], ["fx:motes", {"count": 40, "color": "red"}]]},
+  "w_look": {"kind": "skill", "layers": [["art/w_1", 48, 17, 48, {"halo": 0.7}]]},
+  "w_minid12": {"kind": "skill", "layers": [["items/rogue_1_relic_a08", 26, 20, 48, {"halo": 1, "turn": 20}], ["items/rogue_1_relic_a08", 74, 24, 52, {"halo": 1, "turn": -30}], ["items/rogue_1_relic_a08", 44, 46, 60, {"halo": 1}], ["items/rogue_1_relic_a08", 82, 66, 42, {"halo": 1, "turn": 50}], ["items/rogue_1_relic_a08", 16, 74, 42, {"halo": 1, "turn": 80}]]},
+  "w_sweep": {"kind": "attack", "layers": [["images/24_i14", 56, 50, 38], ["pose/w_skill2_7", 30, 34, 66, {"halo": 0.8}]]},
+  "w_splash": {"kind": "power", "layers": [["images/50_i13", 50, 44, 36]]},
+  "w_prank": {"kind": "power", "layers": [["art/w_2", 43, 36, 19]]},
+  "w_timer": {"kind": "power", "layers": [["fx:rings", {"y": 32, "sizes": [20, 34, 48], "color": "red", "thick": 3}], ["items/rogue_4_relic_fight_9", 50, 32, 100, {"halo": 1.1}]]},
+  "w_remote": {"kind": "power", "layers": [["fx:rings", {"y": 30, "sizes": [18, 32, 46, 60], "color": "red", "thick": 4}], ["pose/w_skill3_7", 50, 9, 92, {"halo": 0.8}], ["fx:motes", {"count": 40, "color": "red"}]]},
+  "w_d12": {"kind": "skill", "layers": [["skills/cqbw_3", 50, 70, 104, {"glyph": 0.9}], ["pose/w_skill3", 50, 8, 92, {"halo": 0.7}], ["fx:burst", {"y": 80, "color": "orange", "count": 30, "inner": 30, "power": 0.5}]]},
+  "w_dawn": {"kind": "skill", "layers": [["art/w_2", 46, 48, 60], ["fx:burst", {"y": 36, "color": "orange", "count": 50, "inner": 36, "power": 0.7}]]},
+  "w_game": {"kind": "skill", "layers": [["art/w_epoque", 46, 43, 30]]}
+}

@@ -10,9 +10,9 @@
   padding: 0;
   overflow: hidden;
   border: 0;
-  border-radius: 10px;
+  border-radius: .1rem;
   background: var(--ex-paper);
-  box-shadow: 0 0 0 1px rgb(23 24 27 / .5), 0 4px 12px rgb(23 24 27 / .22);
+  box-shadow: 0 0 0 1px rgb(23 24 27 / .5), 0 .04rem .12rem rgb(23 24 27 / .22);
   color: var(--ex-ink);
   text-align: left;
   container-type: inline-size;
@@ -32,23 +32,22 @@ button.ex-card:hover:not(:disabled) { filter: brightness(1.04); }
   background: linear-gradient(200deg, #fff, var(--kind-soft) 46%, var(--kind));
 }
 .ex-card-art { container-type: size; }
-.ex-card-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; pointer-events: none; }
-/* 说明长、画面被压扁时往下挪，露出整张脸而不是额头 */
-@container (min-aspect-ratio: 3 / 2) {
-  .ex-card-art img { object-position: 50% 42%; }
-}
-.ex-card-art > .pl-icon { position: absolute; inset: 0; width: 44%; height: 44%; margin: auto; color: #fff; }
+.ex-card-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% min(0px, max(100cqh - 133.4cqw, 50cqh - var(--focus, .3) * 133.4cqw)); pointer-events: none; }
+.ex-card-chip { position: absolute; top: .04rem; right: .04rem; z-index: 1; display: inline-flex; align-items: center; gap: 2px; padding: 0 .05rem 0 3px; border-radius: .04rem; background: var(--foil); color: #17181b; font-size: .1rem; font-style: normal; font-weight: 700; line-height: .16rem; }
+.ex-card-chip img { width: .14rem; height: .14rem; object-fit: contain; }
+.ex-card-art > .pl-icon { display: none; }
+.ex-card-art.is-bare > .pl-icon { display: block; position: absolute; inset: 0; width: 44%; height: 44%; margin: auto; color: #fff; }
 .ex-card-art > small {
   position: absolute;
   right: 0;
   bottom: 0;
-  padding: 1px 6px 1px 8px;
+  padding: 1px .06rem 1px .08rem;
   background: var(--ex-ink);
   color: #fff;
-  font-size: 10px;
-  line-height: 15px;
+  font-size: .1rem;
+  line-height: .15rem;
   white-space: nowrap;
-  clip-path: polygon(5px 0, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(.05rem 0, 100% 0, 100% 100%, 0 100%);
 }
 
 .ex-card-cost {
@@ -67,44 +66,49 @@ button.ex-card:hover:not(:disabled) { filter: brightness(1.04); }
 }
 
 .ex-card-copy { position: relative; display: flex; flex: 0 0 auto; flex-direction: column; min-height: 43cqw; padding: 5cqw 6cqw 5cqw; border-top: 3px solid var(--kind); }
-.ex-card strong { display: flex; font: 800 clamp(12px, 11.5cqw, 21px)/1.25 var(--title); white-space: nowrap; }
+/* 左边一道干员色：混编时一眼看出是谁的牌 */
+.ex-card::after { content: ""; position: absolute; inset: 0 auto 0 0; width: max(4px, 3cqw); background: var(--op, transparent); }
+.ex-card-cost { z-index: 1; }
+.ex-card-cost.is-cheap { color: #8ff0bd; }
+.ex-card strong { display: flex; font: 800 clamp(.12rem, 11.5cqw, .21rem)/1.25 var(--title); white-space: nowrap; }
 .ex-card strong i { color: var(--kind); font-style: normal; }
-.ex-card-brief { display: grid; gap: 0; margin-top: 2cqw; font-size: clamp(11px, 10.5cqw, 16px); line-height: 1.4; }
+.ex-card-brief { display: grid; gap: 0; margin-top: 2cqw; font-size: clamp(.11rem, 10.5cqw, .16rem); line-height: 1.4; }
 .ex-card-brief > span { display: inline-flex; align-items: center; gap: 2cqw; white-space: nowrap; }
 .ex-card-brief .pl-icon { width: 12cqw; height: 12cqw; stroke-width: 2; }
 .ex-card-brief :is(em, i) { font-style: normal; }
 .ex-card-brief i:first-child { color: #55585f; }
 /* 代价：深红底白字，和效果分得开 */
-.ex-card-brief .is-cost { justify-self: start; margin: 0 0 1px -2px; padding: 0 5px 0 3px; border-radius: 4px; background: #8f1f38; color: #fff; line-height: 1.25; }
-.ex-card-brief .is-cost i:first-child { color: #fff; }
-.ex-card-brief b { font: 800 max(11px, 14cqw)/1.3 var(--display); }
+.ex-card-brief .is-cost { justify-self: start; margin: 0 0 1px -2px; padding: 0 .05rem 0 3px; border-radius: .04rem; background: #8f1f38; color: #fff; line-height: 1.25; }
+.ex-card-brief .is-cost, .ex-card-brief .is-cost :is(i, em) { color: #fff !important; }
+.ex-card-brief b { font: 800 max(.11rem, 14cqw)/1.3 var(--display); }
 .ex-card-brief .is-hit { color: #b4203f; }
 .ex-card-brief .is-block { color: #1f629f; }
 .ex-card-brief .is-heal { color: #10714a; }
 .ex-card-brief .is-burn { color: #ad4a0c; }
-.ex-card-text { display: none; margin-top: 2cqw; font-size: 14px; line-height: 1.5; text-wrap: pretty; }
+.ex-card-copy > u { display: none; }
+.ex-card-text { display: none; margin-top: 2cqw; font-size: clamp(.125rem, 6.9cqw, .165rem); line-height: 1.5; text-wrap: pretty; }
 .ex-card-text b { font: 800 1.12em/1 var(--display); }
 /* 数字比牌面写的高或低 */
 .ex-card .is-up { color: #0a6039; }
 .ex-card .is-down { color: #b4203f; }
 
 /* 最窄的牌上「每回合 全体」已经占满，状态名让给图标 */
-@container (max-width: 135px) {
+@container (max-width: 1.35rem) {
   .ex-card-brief i ~ i + em { display: none; }
 }
 
-@container (min-width: 136px) {
+@container (min-width: 1.351rem) {
   .ex-card-brief { display: none; }
   .ex-card-text { display: block; }
   .ex-card-copy { min-height: 62cqw; }
   .ex-card-cost { width: 23cqw; height: 23cqw; font-size: 16cqw; }
-  .ex-card-art > small { padding: 2px 8px 2px 11px; font-size: 12px; line-height: 18px; }
+  .ex-card-art > small { padding: 2px .08rem 2px .11rem; font-size: .12rem; line-height: .18rem; }
 }
 
 /* 专属牌镶一圈镭射边 */
 .ex-card.is-signature { background: linear-gradient(var(--ex-paper), var(--ex-paper)) padding-box, var(--foil) border-box; border: 3px solid transparent; }
-.ex-card.is-refined .ex-card-copy { border-top-width: 5px; }
+.ex-card.is-refined .ex-card-copy { border-top-width: .05rem; }
 
 .ex-card.is-unknown { display: grid; place-items: center; background: var(--field-bg); box-shadow: inset 0 0 0 1px var(--line); color: var(--faint); }
-.ex-card.is-unknown .pl-icon { width: 32px; height: 32px; }
-.ex-card-why { position: absolute; inset: auto 0 0; padding: 7px 8px; background: var(--ex-ink); color: #fff; font-size: 13px; font-weight: 600; line-height: 1.3; text-align: center; }
+.ex-card.is-unknown .pl-icon { width: .32rem; height: .32rem; }
+.ex-card-why { position: absolute; inset: auto 0 0; padding: .07rem .08rem; background: var(--ex-ink); color: #fff; font-size: .13rem; font-weight: 600; line-height: 1.3; text-align: center; }

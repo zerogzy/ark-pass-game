@@ -1,19 +1,22 @@
 // 残响远征的总控：大厅、图录、榜单三个分页，编队，和局内各个画面之间怎么走。
-import { createTabs, icon as shellIcon, onHide, onShow, pushBack, run as guard, sound, toast } from '../../play/shell.js?v=20261230-88';
-import { closeBattle, openBattle, settleBattle } from './battle.js?v=20261230-88';
-import { banner, useLayer } from './fx.js?v=20261230-88';
-import { bust, BOSSES } from './art.js?v=20261230-88';
-import { paintHud, setAbandon } from './hud.js?v=20261230-88';
-import { showCodex, showRank } from './library.js?v=20261230-88';
-import { showLobby } from './lobby.js?v=20261230-88';
-import { ACT_NAMES, showMap } from './map.js?v=20261230-88';
-import { showReward } from './offer.js?v=20261230-88';
-import { showResult } from './result.js?v=20261230-88';
-import { showRoom } from './rooms.js?v=20261230-88';
-import { getRoster } from './roster.js?v=20261230-88';
-import { showRules } from './rules.js?v=20261230-88';
-import { showSquad } from './squad.js?v=20261230-88';
-import { act, game, isStale, loadState, report } from './store.js?v=20261230-88';
+import { createTabs, icon as shellIcon, onHide, onShow, pushBack, run as guard, sound, toast } from '../../play/shell.js?v=20261230-87';
+import { bandReward, showBands } from './band.js?v=20261230-87';
+import { closeBattle, openBattle, settleBattle } from './battle.js?v=20261230-87';
+import { setField } from './field.js?v=20261230-87';
+import { banner, useLayer } from './fx.js?v=20261230-87';
+import { bossOf, faceOf } from './art.js?v=20261230-87';
+import { paintHud, setStep } from './hud.js?v=20261230-87';
+import { showCodex, showRank } from './library.js?v=20261230-87';
+import { showLobby } from './lobby.js?v=20261230-87';
+import { ACT_NAMES, showMap } from './map.js?v=20261230-87';
+import { clearMinis } from './minis.js?v=20261230-87';
+import { showReward } from './offer.js?v=20261230-87';
+import { showResult } from './result.js?v=20261230-87';
+import { showRoom } from './rooms.js?v=20261230-87';
+import { getRoster } from './roster.js?v=20261230-87';
+import { showRules } from './rules.js?v=20261230-87';
+import { showSquad } from './squad.js?v=20261230-87';
+import { act, game, isStale, loadState, report } from './store.js?v=20261230-87';
 
 const { body } = document;
 const foot = document.querySelector('#go');
@@ -36,6 +39,7 @@ function enter(next, onBack) {
   foot.hidden = true;
   foot.onclick = null;
   body.classList.toggle('ex-running', next === 'run');
+  setField(next === 'run');
   body.classList.toggle('ex-deeper', next !== 'tab');
   if (next !== 'run') {
     closeBattle();
@@ -81,6 +85,7 @@ function showRun(events = []) {
   }
   foot.hidden = true;
   foot.onclick = null;
+  clearMinis();
   const { screen } = run;
   body.classList.toggle('ex-fighting', screen === 'battle');
   if (screen !== 'battle') {
@@ -94,13 +99,14 @@ function showRun(events = []) {
   }
   paintHud();
   if (screen === 'map') showMap(arrive);
+  else if (screen === 'band') showBands(step);
   else if (screen === 'reward') showReward(step);
   else if (screen === 'battle') openBattle(events, { onDone: ({ events: list }) => showRun(list), onLost: () => showRun() });
   else showRoom(step);
+  if (screen !== 'battle') for (const event of events) if (event.type === 'band_reward') bandReward(event);
   const level = events.find((event) => event.type === 'act');
   if (level) {
-    const boss = BOSSES[level.n - 1];
-    banner({ stamp: '往下走', title: ACT_NAMES[level.n - 1], art: bust(boss.key), cls: 'is-boss' }, 1500);
+    banner({ stamp: '往下走', title: ACT_NAMES[level.n - 1], art: faceOf(bossOf(run)), cls: 'is-boss' }, 1500);
   }
 }
 
@@ -130,9 +136,14 @@ async function step(action, sfx) {
   });
   if (!reply || place !== 'run') return;
   if (sfx) sound.play(sfx);
+  if (action.type === 'install') {
+    toast('装好了');
+    paintHud();
+    return;
+  }
   if (reply.run.screen === screen && !['reward', 'over'].includes(screen)) {
     paintHud();
-    showRoom(step, { fresh: action.type === 'choose', events: reply.events });
+    showRoom(step, { fresh: false, events: reply.events });
     return;
   }
   showRun(reply.events);
@@ -149,7 +160,14 @@ async function again() {
   go('squad');
 }
 
-setAbandon(() => step({ type: 'abandon' }));
+setStep(step);
+
+/** 图没取到就露出后备的线条图标，见 art.js 的 artImage。 */
+document.addEventListener('error', ({ target }) => {
+  if (!target.matches?.('img[data-art]')) return;
+  target.parentElement?.classList.add('is-bare');
+  target.remove();
+}, true);
 
 /* ---------- 进来和回来 ---------- */
 

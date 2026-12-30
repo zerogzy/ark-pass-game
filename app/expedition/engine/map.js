@@ -1,10 +1,12 @@
 /**
- * 一层的路线：7 排节点加最后的首领，从下往上走，每次选相邻的一个。
- * 第一排都是作战，首领前一排都是休整；中间按权重排，避开连着的重复，每层保证有行商、强敌和际遇。
+ * 一层的路线：11 排节点加最后的首领，每次选相邻的一个。
+ * 第一排都是作战，正中一排都是宝箱，首领前一排都是休整；中间按权重排，避开连着的重复，每层保证有行商、强敌和际遇。
  */
 import { pickWeighted, random, randomInt, shuffle } from './rng.js';
 
-export const ROWS = 7;
+export const ROWS = 11;
+/** 宝箱那一排，走哪条路都会经过。 */
+export const CHEST_ROW = 5;
 const COLS = 5;
 const PATHS = 4;
 const WEIGHTS = { battle: 38, event: 28, elite: 14, shop: 12, rest: 10 };
@@ -36,7 +38,7 @@ function allowed(node, parents, eliteFrom) {
   const kinds = new Set(Object.keys(WEIGHTS));
   if (node.row < eliteFrom) kinds.delete('elite');
   if (node.row === 1) ['shop', 'rest'].forEach((kind) => kinds.delete(kind));
-  if (node.row === ROWS - 2) kinds.delete('rest');
+  if (node.row === ROWS - 2 || node.row === CHEST_ROW - 1) kinds.delete('rest');
   for (const parent of parents) {
     if (parent.kind !== 'battle') kinds.delete(parent.kind);
     else if (parent.afterBattle) kinds.delete('battle');
@@ -46,11 +48,12 @@ function allowed(node, parents, eliteFrom) {
 
 /** 给每个节点定类型。排不下去或缺东西就返回 null，由外面重来。 */
 function assign(run, nodes, eliteEarly) {
-  const eliteFrom = eliteEarly ? 1 : 2;
+  const eliteFrom = eliteEarly ? 1 : 3;
   for (const node of nodes) {
     const parents = nodes.filter((other) => other.row === node.row - 1 && other.next.includes(node.id));
     if (node.row === 0) node.kind = 'battle';
     else if (node.row === ROWS - 1) node.kind = 'rest';
+    else if (node.row === CHEST_ROW) node.kind = 'chest';
     else {
       const kinds = allowed(node, parents, eliteFrom);
       // 同一个岔口的几条路尽量不一样。
@@ -63,7 +66,7 @@ function assign(run, nodes, eliteEarly) {
     node.afterBattle = node.kind === 'battle' && parents.some((parent) => parent.kind === 'battle');
   }
   const count = (kind) => nodes.filter((node) => node.kind === kind).length;
-  return count('shop') >= 1 && count('elite') >= 1 && count('event') >= 2 ? nodes : null;
+  return count('shop') >= 2 && count('elite') >= 2 && count('event') >= 3 ? nodes : null;
 }
 
 function layout(run) {
@@ -76,11 +79,12 @@ function layout(run) {
   return nodes.sort((a, b) => a.row - b.row || a.col - b.col);
 }
 
-export function createMap(run, { eliteEarly = 0 } = {}) {
+/** boss 是这一层的首领：{ id, name, model }，进这一层就看得到。 */
+export function createMap(run, { eliteEarly = 0 } = {}, boss = null) {
   let nodes = null;
   while (!nodes) nodes = assign(run, layout(run), eliteEarly);
   for (const node of nodes) delete node.afterBattle;
-  return { nodes: [...nodes, { id: 'boss', row: ROWS, col: 2, kind: 'boss', next: [] }], at: null, path: [] };
+  return { nodes: [...nodes, { id: 'boss', row: ROWS, col: 2, kind: 'boss', next: [] }], at: null, path: [], boss };
 }
 
 /** 现在能走的节点。 */
@@ -88,3 +92,6 @@ export function nextNodes(map) {
   if (!map.at) return map.nodes.filter((node) => node.row === 0).map((node) => node.id);
   return map.nodes.find((node) => node.id === map.at).next;
 }
+
+/** 这张图上走过的节点种类，按先后排。 */
+export const walked = ({ nodes, path }) => path.map((id) => nodes.find((node) => node.id === id).kind);

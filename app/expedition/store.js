@@ -4,7 +4,6 @@
  * 每次请求在一个事务里读出这一局、执行一步、连同这次的返回一起存回去；同一步重发直接给上次的返回。
  */
 import crypto from 'node:crypto';
-import { getCard } from '../catalog.js';
 import { withTransaction } from '../db.js';
 import { HttpError } from '../errors.js';
 import { weekKey } from '../market.js';
@@ -14,15 +13,12 @@ import { dayStringShanghai, nowSec, sha256Hex } from '../util.js';
 import { codexView, mergeSeen, noteSeen } from './codex.js';
 import { REWARD } from './content/balance.js';
 import { MAX_DEPTH } from './content/depths.js';
-import { createRun, perform } from './engine/run.js';
+import { lockedBands, openBands } from './engine/bands.js';
+import { createRun, perform, RUN_VERSION } from './engine/run.js';
 import { coinsOf } from './engine/score.js';
 import { publicRun } from './engine/view.js';
-import { checkSquad, ownedKeys, previewSquad, roster } from './guide.js';
+import { checkSquad, previewSquad, roster } from './guide.js';
 
-/** 引擎或内容改得旧局接不上时加 1，旧局作废。 */
-const RUN_VERSION = 1;
-/** 三选一里会出现的队外干员最多记多少位。 */
-const GUEST_MAX = 60;
 const RANK_SIZE = 50;
 const MODE = 'expedition';
 const clearMode = (depth) => `${MODE}_clear_${depth}`;
@@ -38,6 +34,12 @@ async function loadRow(conn, playerId) {
   if (!row) return null;
   const run = JSON.parse(row.state_json);
   return run.v === RUN_VERSION ? { ...row, run } : null;
+}
+
+/** 有一局没打完，但规则换过、接不上了：这一局作废，大厅里说一声。 */
+async function hasOldRun(conn, playerId) {
+  const [[row]] = await conn.execute("SELECT over, json_extract(state_json, '$.v') AS v FROM expedition_runs WHERE player_id = ?", [playerId]);
+  return Boolean(row && !row.over && row.v !== RUN_VERSION);
 }
 
 async function loadProgress(conn, playerId, now) {
@@ -72,6 +74,7 @@ export async function getState(session, body, now = nowSec()) {
       step: row && !row.over ? row.step : 0,
       run: row && !row.over ? publicRun(row.run) : null,
       last_result: row?.over ? row.run.result : null,
+      outdated: !row && await hasOldRun(conn, session.player_id),
     };
   });
 }
@@ -91,17 +94,6 @@ async function saveRow(conn, playerId, { run, step, requestId, requestHash, resp
   );
 }
 
-function pickGuests(state, squad) {
-  const inSquad = new Set(squad.map((member) => member.id));
-  const best = new Map();
-  for (const card of ownedKeys(state).map(getCard).sort((a, b) => a.stage - b.stage)) {
-    if (!inSquad.has(card.id)) best.set(card.id, card.key);
-  }
-  const keys = [...best.values()];
-  while (keys.length > GUEST_MAX) keys.splice(crypto.randomInt(keys.length), 1);
-  return keys;
-}
-
 /** 开局：核对队伍和深度。同一个 request_id 重发返回同一局。 */
 export async function startRun(session, body, now = nowSec()) {
   const requestId = typeof body.request_id === 'string' ? body.request_id.trim().slice(0, 64) : '';
@@ -118,7 +110,7 @@ export async function startRun(session, body, now = nowSec()) {
     const state = await loadState(conn, session.player_id);
     const squad = checkSquad(state, body.squad);
     const run = createRun({
-      runId: crypto.randomUUID(), seed: crypto.randomInt(2 ** 32), depth, squad, guests: pickGuests(state, squad),
+      runId: crypto.randomUUID(), seed: crypto.randomInt(2 ** 32), depth, squad, bands: openBands(progress), locks: lockedBands(progress),
     });
     noteSeen(run);
     const response = { step: 0, events: [], run: publicRun(run) };
@@ -231,6 +223,6 @@ export async function getSummary(session) {
     const row = await loadRow(conn, session.player_id);
     if (row && !row.over) return { line: `第 ${row.run.act} 层进行中`, hot: true };
     const { depth, runs } = await loadProgress(conn, session.player_id, nowSec());
-    return { line: runs ? `深度 ${depth} 已解锁` : '选四位干员出发', hot: false };
+    return { line: runs ? `深度 ${depth} 已解锁` : '选一到三位干员出发', hot: false };
   });
 }

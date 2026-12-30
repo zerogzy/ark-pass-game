@@ -1,0 +1,78 @@
+/* 拿牌和结算：都站在铺满的场景（set.css）上。 */
+
+.ex-running .pl-stage.ex-reward { display: grid; align-content: center; padding-left: calc(var(--field-left) + 2.6rem); }
+.ex-loot { position: absolute !important; width: max-content !important; top: calc(var(--field-top) + .62rem); left: calc(var(--field-left) + .16rem); }
+.ex-loot > div { display: flex; flex-wrap: wrap; gap: .07rem; max-width: 2.2rem; }
+.ex-loot :is(span, button) { display: inline-flex; align-items: center; gap: .06rem; min-height: .38rem; padding: 0 .1rem 0 .05rem; border: 0; border-radius: .1rem; background: #17181b; color: #fff; }
+.ex-loot span { padding-left: .1rem; }
+.ex-loot span .pl-icon { color: #ffd98c; }
+.ex-loot b { overflow: hidden; font-size: .14rem; text-overflow: ellipsis; white-space: nowrap; }
+.ex-loot span b { font: 800 .2rem/1 var(--display); }
+.ex-loot .ex-relic { width: .34rem; height: .34rem; }
+
+.ex-offer { display: flex; justify-content: safe center; gap: .16rem; padding: .1rem .06rem .5rem; overflow-x: auto; scrollbar-width: none; }
+.ex-offer > * { flex: 0 0 1.62rem; }
+body.is-tall-field .ex-offer > * { flex-basis: 2.1rem; }
+.ex-offer .ex-card { width: 100%; transition: transform .2s cubic-bezier(.2, .8, .3, 1), box-shadow .2s; }
+.ex-offer .is-on { transform: translateY(-.05rem); box-shadow: 0 0 0 4px #fff, 0 .16rem .34rem rgb(0 0 0 / .5); }
+.ex-mates { display: flex; align-items: center; justify-content: center; gap: .04rem; height: .24rem; margin-top: .07rem; color: #fff; font-size: .13rem; font-weight: 600; white-space: nowrap; }
+.ex-running .ex-mates .pl-icon { width: .15rem; height: .15rem; }
+.ex-offer > .is-ace { position: relative; z-index: 0; animation: ex-ace-in .6s cubic-bezier(.2, 1.3, .4, 1) both; }
+.ex-offer > .is-ace::before { content: ""; position: absolute; inset: -.2rem; z-index: -1; background: radial-gradient(closest-side, rgb(255 214 120 / .85), transparent); animation: ex-ace-glow 1.8s ease-in-out infinite alternate; }
+@keyframes ex-ace-in { from { opacity: 0; transform: translateY(.4rem) scale(.8) rotate(-4deg); } }
+@keyframes ex-ace-glow { from { opacity: .45; } }
+.ex-offer.is-relics > button { display: grid; justify-items: center; align-content: start; gap: .1rem; min-height: 2.2rem; padding: .22rem .14rem; border: 0; border-radius: .16rem; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); transition: transform .2s, box-shadow .2s; }
+.ex-offer.is-relics > .is-on { box-shadow: 0 0 0 3px #fff; }
+.ex-offer.is-relics .ex-relic { width: .8rem; height: .8rem; border-radius: .17rem; }
+.ex-offer.is-relics b { font-size: .17rem; }
+.ex-offer.is-relics span { color: var(--muted); font-size: .14rem; text-align: center; text-wrap: pretty; }
+
+/* ---------- 结算 ---------- */
+
+.ex-running .pl-stage.ex-result { display: grid; grid-template-columns: 2.9rem minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: auto; align-items: center; gap: .16rem; padding-top: calc(var(--field-top) + .16rem); padding-bottom: calc(var(--field-bottom) + .66rem); }
+.ex-result > header { align-self: start; }
+.ex-result-path { display: flex; flex-wrap: wrap; align-items: center; gap: .05rem; margin-top: .1rem; font-size: .13rem; }
+.ex-result-path i { display: grid; place-items: center; width: .26rem; height: .26rem; border-radius: .07rem; background: rgb(17 19 24 / .84); }
+.ex-running .ex-result-path .pl-icon { width: .17rem; height: .17rem; }
+/* 都结束了，顶上那排数值不用再看 */
+body:has(.ex-result) .ex-hud { visibility: hidden; }
+.ex-result h1 { margin: .06rem 0 0; font: 800 .4rem/1.25 var(--title); }
+.ex-result header p { font-size: .14rem; }
+.ex-total { display: block; font: 800 .66rem/1.05 var(--display); font-variant-numeric: tabular-nums; }
+.ex-tally { padding: .08rem .14rem .1rem; background: var(--panel); }
+.ex-tally li { display: flex; align-items: baseline; gap: .08rem; padding: .045rem 0; border-bottom: 1px solid var(--line-soft); animation: pl-rise .36s calc(.25s + var(--i) * .13s) backwards; }
+.ex-tally li span { font-size: .14rem; }
+.ex-tally li small { color: var(--muted); font: 600 .12rem/1 var(--display); }
+.ex-tally li b { margin-left: auto; font: 700 .17rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.ex-prizes { display: flex; flex-wrap: wrap; gap: .06rem; margin-top: .08rem; }
+.ex-prizes span { display: inline-flex; align-items: center; gap: .05rem; height: .3rem; padding: 0 .08rem; border-radius: .08rem; background: var(--field-bg); font-size: .13rem; white-space: nowrap; }
+.ex-core { display: flex; gap: .08rem; }
+.ex-core .ex-card { flex: 1 1 0; min-width: 0; }
+.ex-haul-row { display: flex; flex-wrap: wrap; gap: .06rem; margin-top: .1rem; }
+.ex-haul-row .ex-relic { width: .36rem; height: .36rem; border-radius: .09rem; }
+.is-lose > .ex-set .ex-set-back { filter: saturate(.35); }
+body.is-tall-field .ex-result > section { zoom: 1.25; }
+
+/* 有场景的页面一律深底，浅色主题下底部的按钮也跟着换 */
+body:has(.pl-stage > .ex-set) #go .btn:not(.foil) { border-color: rgb(255 255 255 / .3); background: rgb(17 19 24 / .84); color: #f6f5f1; }
+body:has(.pl-stage > .ex-set) #go .btn.primary { border-color: transparent; background: #f6f5f1; color: #17181b; }
+
+/* ---------- 宝箱 ---------- */
+
+.ex-running .ex-event.at-chest > .ex-board { justify-self: center; }
+.ex-chest { position: relative; display: grid; place-items: center; }
+.ex-chest button { width: 2.5rem; height: 2.3rem; padding: 0; border: 0; background: radial-gradient(closest-side, rgb(255 224 140 / .4), transparent); animation: ex-chest-call 2.4s infinite; }
+.ex-chest button:active { scale: .95; }
+.ex-chest > img, .ex-chest button img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 .1rem .1rem rgb(0 0 0 / .5)); }
+@keyframes ex-chest-call { 0%, 78%, 100% { transform: none; } 82%, 90% { transform: rotate(-2.5deg) scale(1.03); } 86%, 94% { transform: rotate(2.5deg) scale(1.03); } }
+.ex-chest.is-open { min-height: 2.5rem; align-content: end; padding-bottom: .62rem; }
+.ex-chest.is-open::before { content: ""; position: absolute; right: -1rem; bottom: -.3rem; left: -1rem; height: 3rem; background: radial-gradient(closest-side, rgb(255 224 140 / .55), transparent); animation: ex-ace-glow 1.6s infinite alternate; }
+.ex-chest.is-open > img { position: absolute; bottom: -.34rem; left: 50%; width: 1.7rem; height: 1.7rem; translate: -50% 0; }
+.ex-chest-burst { position: absolute; bottom: -.5rem; left: 50%; width: 3rem; height: 3rem; opacity: 0; translate: -50% 0; animation: ex-chest-burst .7s ease-out; }
+.ex-chest-burst img { width: 100%; height: 100%; object-fit: contain; }
+@keyframes ex-chest-burst { 0% { opacity: 1; scale: .5; } 45% { opacity: 1; } 100% { opacity: 0; scale: 1.35; } }
+.ex-chest .ex-row-offer { position: relative; }
+.ex-chest .ex-row-offer > * { animation: ex-from-chest .6s cubic-bezier(.2, 1.2, .4, 1) backwards; }
+.ex-chest .ex-row-offer > :nth-child(2) { animation-delay: .12s; }
+.ex-chest .ex-row-offer > :nth-child(3) { animation-delay: .24s; }
+@keyframes ex-from-chest { from { opacity: 0; transform: translateY(1.2rem) scale(.2) rotate(-20deg); } }
