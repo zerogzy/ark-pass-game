@@ -1,9 +1,9 @@
 /** 途中的收获：拿牌的三选一和收藏品。 */
 import { LOOT } from '../content/balance.js';
 import { ACE, CARDS, cardsOf, linksOf, neutralsOf } from '../content/cards.js';
-import { BOSS_RELICS, NORMAL_RELICS, RELICS } from '../content/relics.js';
+import { BOSS_RELICS, NORMAL_RELICS, RELICS, suitsSquad } from '../content/relics.js';
 import { runOp } from './run-effects.js';
-import { pickOne, pickSome, pickWeighted, random } from './rng.js';
+import { pickOne, pickWeighted, random } from './rng.js';
 
 const NEUTRAL_POWER = 1;
 
@@ -33,28 +33,45 @@ function rollId(run, kind) {
   return pickOne(run, cardsOf(pickWeighted(run, ownerWeights(run)), tier));
 }
 
+/** 已经有的持续牌不再给：同名的叠着大多没用，拿到只会卡手。 */
+const ownedPower = (run, id) => CARDS.get(id).kind === 'power' && run.deck.some((card) => card.id === id);
+
 /** 几张各不相同的牌。 */
 export function rollCards(run, kind, count) {
   const used = new Set();
   const cards = [];
-  for (let tries = 0; cards.length < count && tries < 200; tries += 1) {
+  for (let tries = 0; cards.length < count && tries < 50; tries += 1) {
     const id = rollId(run, kind);
-    if (!id || used.has(id)) continue;
+    if (!id || used.has(id) || ownedPower(run, id)) continue;
     used.add(id);
     cards.push(ownedCard(run, id, random(run) < LOOT.refined[run.act - 1]));
   }
   return cards;
 }
 
-/** 收藏品要的干员在不在场；不写 needs 的谁都能用。 */
+/** 收藏品要的干员在不在场、要搭着用的那件有没有；没写的谁都能用。 */
 const usable = (run, id) => {
-  const { needs } = RELICS.get(id);
-  return !needs || run.squad.some((member) => member.code === needs);
+  const { after = [] } = RELICS.get(id);
+  return suitsSquad(RELICS.get(id), run.squad) && (!after.length || run.relics.some((relic) => after.includes(relic.id)));
 };
+
+/** 干员自己的多出一点；手里已经有同一流派的，再多出一点，几件才凑得到一起。 */
+function relicWeight(run, id) {
+  const { needs, tag } = RELICS.get(id);
+  const mates = run.relics.filter((relic) => RELICS.get(relic.id).tag === tag).length;
+  return (needs ? 20 : 10) + 5 * Math.min(2, mates);
+}
 
 export function rollRelics(run, count, boss = false) {
   const owned = new Set([...run.relics.map((relic) => relic.id), ...(run.shop?.relics || []).map((item) => item.id)]);
-  return pickSome(run, (boss ? BOSS_RELICS : NORMAL_RELICS).filter((id) => !owned.has(id) && usable(run, id)), count);
+  let left = (boss ? BOSS_RELICS : NORMAL_RELICS).filter((id) => !owned.has(id) && usable(run, id));
+  const picked = [];
+  while (left.length && picked.length < count) {
+    const id = boss ? pickOne(run, left) : pickWeighted(run, left.map((item) => [item, relicWeight(run, item)]));
+    picked.push(id);
+    left = left.filter((item) => item !== id);
+  }
+  return picked;
 }
 
 export function gainRelic(run, id, events) {

@@ -13,7 +13,7 @@ const HEADS = {
   abandon: { title: '提前收队', stamp: '放弃' },
 };
 
-const lineHtml = ({ name, count, score }, index) => `<li style="--i:${index}"><span>${name}</span><small>×${count}</small><b>${score}</b></li>`;
+const lineHtml = ({ name, count, score }, index) => `<li style="--i:${index}"><span>${name}</span><small>×${count}</small><b>${Math.round(score)}</b></li>`;
 
 function prizes({ settle }) {
   const coins = settle.coins + settle.clear_coins;

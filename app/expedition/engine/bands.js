@@ -5,14 +5,36 @@ import { faceOf, rollItem, takeItem } from './items.js';
 import { listen } from './notes.js';
 import { runOp } from './run-effects.js';
 
+/** 有的旧进度没有累计数，按每次出发、每次通关至少走过多少来折算，往少里算。 */
+const guess = ({ runs, wins }) => ({ nodes: runs * 4 + wins * 26, battles: runs * 2 + wins * 12, elites: wins * 2, bosses: wins * 3 });
+
+/** 解锁条件要看的几个数：旧进度记过的用记下的，没记过的用折算的。 */
+export function careerOf({ depth = 1, runs = 0, wins = 0, stats = {} }) {
+  // 解锁过更高的深度，说明每一级都通关过一次。
+  const cleared = Math.max(wins, depth - 1);
+  const floor = guess({ runs: Math.max(runs, cleared), wins: cleared });
+  const counted = Object.entries(floor).map(([key, n]) => [key, stats[key] ?? n]);
+  return { depth, runs: Math.max(runs, cleared), wins: cleared, ...Object.fromEntries(counted) };
+}
+
 /** 按玩家的进度，能选哪几支。 */
-export const openBands = (progress) => BAND_LIST.filter(({ unlock }) => !unlock || unlock.test(progress)).map(({ id }) => id);
+export function openBands(progress) {
+  const career = careerOf(progress);
+  return BAND_LIST.filter(({ unlock }) => !unlock || career[unlock.key] >= unlock.need).map(({ id }) => id);
+}
+
+/** 没解锁的几支各做到哪了，存进这一局给选分队的画面看。 */
+export function lockedBands(progress) {
+  const career = careerOf(progress);
+  return Object.fromEntries(BAND_LIST.filter(({ unlock }) => unlock && career[unlock.key] < unlock.need).map(({ id, unlock }) => [id, career[unlock.key]]));
+}
 
 export function chooseBand(run, id, events) {
   if (!BANDS.has(id)) throw new HttpError(400, '没有这支分队。');
   if (!run.bands.includes(id)) throw new HttpError(400, '这支分队还没解锁。');
   run.band = id;
   run.bands = [];
+  run.locks = null;
   run.task = { n: 0, step: 0, done: 0, kinds: [] };
   events.push({ type: 'band_chosen', id });
   for (const fx of BANDS.get(id).pickup || []) runOp(run, fx, null, events);

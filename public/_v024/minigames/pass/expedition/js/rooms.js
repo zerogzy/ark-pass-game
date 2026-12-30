@@ -1,10 +1,13 @@
 // 不打架的节点：行商、休整、际遇。都是一张场景图，加几个能做的选择。
 import { ask, esc, sound, toast } from '../../play/shell.js?v=20261230-87';
+import { bust } from './art.js?v=20261230-87';
 import { cardHtml } from './card.js?v=20261230-87';
+import { showEvent } from './event.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
-import { eventScene, restScene, shopScene } from './scenes.js?v=20261230-87';
+import { restScene, shopScene } from './scenes.js?v=20261230-87';
 import { game } from './store.js?v=20261230-87';
-import { confirmCard, pickCard, relicRow } from './views.js?v=20261230-87';
+import { bigTile } from './tiles.js?v=20261230-87';
+import { chipMark, confirmCard, pickCard, relicMark } from './views.js?v=20261230-87';
 
 const stage = document.querySelector('#stage');
 let send = () => undefined;
@@ -21,19 +24,26 @@ const deckOf = (uids) => game.run.deck.filter((card) => uids.includes(card.uid))
 const price = (item) => (item.sold ? '<span class="ex-price is-sold">售出</span>'
   : `<span class="ex-price${item.affordable ? '' : ' is-short'}">${icon('supply')}${item.price}</span>`);
 
+const tag = (item) => (item.sale && !item.sold ? '<em class="ex-sale">半价</em>' : '');
+
+/** 一件能买的小东西：收藏品、芯片。 */
+const ware = (kind, item, index) => `<button class="ex-buy${item.sold ? ' is-sold' : ''}" type="button" data-room="${kind}" data-index="${index}" ${item.sold ? 'disabled' : ''}>
+  ${kind === 'chip' ? chipMark(item) : relicMark(item)}<b>${esc(item.name)}</b>${price(item)}${tag(item)}</button>`;
+
+const service = (kind, name, label, item) => `<button class="ex-buy is-service${item.sold ? ' is-sold' : ''}" type="button" data-room="${kind}" ${item.sold ? 'disabled' : ''}>
+  <i class="ex-relic">${icon(name)}</i><b>${label}</b>${item.price === undefined ? `<span class="ex-price">${item.note}</span>` : price(item)}</button>`;
+
 function shopHtml() {
-  const { cards, relics, remove } = game.run.shop;
+  const { cards, relics, chips, remove, sell, sell_left: left, refresh } = game.run.shop;
   const goods = cards.map((card, index) => `<div class="ex-good${card.sold ? ' is-sold' : ''}">
-    ${cardHtml(card, { tag: 'button', attrs: `data-room="card" data-index="${index}"${card.sold ? ' disabled' : ''}` })}${price(card)}</div>`).join('');
-  const rows = relics.map((relic, index) => `<button class="ex-buy${relic.sold ? ' is-sold' : ''}" type="button" data-room="relic" data-index="${index}"
-    ${relic.sold ? 'disabled' : ''}>${relicRow(relic, price(relic))}</button>`).join('');
+    ${cardHtml(card, { tag: 'button', attrs: `data-room="card" data-index="${index}"${card.sold ? ' disabled' : ''}` })}${price(card)}${tag(card)}</div>`).join('');
   return `${shopScene('')}
     <div class="ex-goods">${goods}</div>
-    <section class="pl-panel"><div class="pl-rows">${rows}
-      <button class="ex-buy${remove.sold ? ' is-sold' : ''}" type="button" data-room="remove" ${remove.sold ? 'disabled' : ''}>
-        <div class="pl-row ex-relic-row"><i class="ex-relic">${icon('scissors')}</i>
-        <span class="ex-row-copy"><b>删一张牌</b><small>牌组越薄，越容易抽到想要的。</small></span>${price(remove)}</div></button>
-    </div></section>`;
+    <div class="ex-wares">${relics.map((relic, index) => ware('relic', relic, index)).join('')}${chips.map((chip, index) => ware('chip', chip, index)).join('')}
+      ${service('remove', 'scissors', '删一张牌', remove)}
+      ${left && sell.length ? service('sell', 'supply', '卖一张牌', { note: `还能卖 ${left} 张` }) : ''}
+      ${refresh ? service('refresh', 'loop', '换一批货', { note: `还能换 ${refresh} 次` }) : ''}
+    </div>`;
 }
 
 const short = (item) => {
@@ -55,6 +65,18 @@ const SHOP = {
     if (short(relic)) return;
     if (await ask({ title: relic.name, text: relic.text, ok: `花 ${relic.price} 买下` })) send({ type: 'buy_relic', index }, 'coin');
   },
+  async chip(index) {
+    const chip = game.run.shop.chips[index];
+    if (short(chip)) return;
+    if (await ask({ title: `${chip.name}芯片`, text: chip.text, ok: `花 ${chip.price} 买下` })) send({ type: 'buy_chip', index }, 'coin');
+  },
+  async sell() {
+    const { sell } = game.run.shop;
+    const cards = deckOf(sell.map(({ uid }) => uid)).map((card) => ({ ...card, sellFor: sell.find(({ uid }) => uid === card.uid).price }));
+    const card = await pickCard({ title: '卖一张牌', cards, ok: (item) => `卖 ${item.sellFor} 补给` });
+    if (card) send({ type: 'sell', uid: card.uid }, 'coin');
+  },
+  refresh: () => send({ type: 'refresh' }, 'flip'),
   async remove() {
     const { remove } = game.run.shop;
     if (short(remove)) return;
@@ -63,85 +85,40 @@ const SHOP = {
   },
 };
 
-/* ---------- 休整 ---------- */
+/* ---------- 休整：五件事只做一样 ---------- */
 
 const restHtml = () => {
-  const { heal, refine } = game.run.rest;
+  const { heal, refine, trim, chips, talks } = game.run.rest;
   const real = Math.min(heal, game.run.max_hp - game.run.hp);
-  return `${restScene()}<div class="ex-choices is-pair">
+  const box = chips.map((chip, index) => bigTile({ type: 'chip', ...chip }, `data-room="chip" data-index="${index}"`)).join('');
+  const words = talks.map(({ key, name, line, boon }, index) => `<button type="button" data-room="talk" data-index="${index}">
+    <i class="ex-head"><img src="${bust(key)}" alt=""></i><span><b>${esc(name)}</b>${esc(line)}<small class="is-gain">${esc(boon.text)}</small></span></button>`).join('');
+  return `${restScene()}<p class="ex-rest-head">只能做一件事</p><div class="ex-choices is-trio">
     <button type="button" data-room="heal">${icon('heart')}<b>歇一会儿</b><span class="is-gain">生命 +${real}</span></button>
     <button type="button" data-room="refine" ${refine.length ? '' : 'disabled'}>${icon('hammer')}<b>精修</b><span class="is-gain">一张牌变强</span></button>
-  </div>`;
+    <button type="button" data-room="trim" ${trim.length ? '' : 'disabled'}>${icon('scissors')}<b>精简</b><span class="is-gain">删一张牌</span></button>
+  </div>
+  <div class="ex-rest-more"><section><h3>工具箱里拿一枚</h3><div class="ex-row-offer">${box}</div></section>
+    <section><h3>聊一会儿</h3><div class="ex-talks">${words}</div></section></div>`;
 };
 
 const REST = {
   heal: () => send({ type: 'rest' }, 'guard'),
+  chip: (index) => send({ type: 'chip', index }, 'coin'),
+  talk: (index) => send({ type: 'talk', code: game.run.rest.talks[index].code }, 'place'),
+  async trim() {
+    const card = await pickCard({ title: '删一张牌', cards: deckOf(game.run.rest.trim), ok: '删掉', danger: true });
+    if (card) send({ type: 'trim', uid: card.uid }, 'flip');
+  },
   async refine() {
     const card = await pickCard({ title: '精修一张牌', cards: deckOf(game.run.rest.refine), ok: '精修', refine: true });
     if (card) send({ type: 'refine', uid: card.uid }, 'win');
   },
 };
 
-/* ---------- 际遇 ---------- */
-
-/** 得失的颜色：带减号、失去、杂音算失，其余算得。 */
-const effect = (text) => `<span class="${/−|-|失去|杂音/.test(text) && !/移除|清除/.test(text) ? 'is-loss' : 'is-gain'}">${esc(text)}</span>`;
-
-function optionHtml({ index, label, effects, odds, locked }) {
-  const lines = odds
-    ? `<span class="is-odds">${odds.chance}%</span>${odds.win.map(effect).join('')}<span class="is-odds">否则</span>${odds.lose.map(effect).join('')}`
-    : effects.map(effect).join('');
-  return `<button type="button" data-room="choose" data-index="${index}" ${locked ? 'disabled' : ''}>
-    <b>${esc(label)}</b><span class="ex-effects">${locked ? `<span>${esc(locked)}</span>` : lines || '<span>无事发生</span>'}</span></button>`;
-}
-
-/** 选完以后实际发生了什么。 */
-function outcomeHtml(events) {
-  const { deck, relics } = game.run;
-  const signed = (label, n) => `${label} ${n > 0 ? '+' : '−'}${Math.abs(n)}`;
-  const lines = events.flatMap((item) => {
-    if (item.type === 'hp' && item.n) return signed('生命', item.n);
-    if (item.type === 'max_hp') return signed('生命上限', item.n);
-    if (item.type === 'supply') return signed('补给', item.n);
-    if (item.type === 'relic_gain') return relics.find((relic) => relic.id === item.id)?.name || [];
-    if (item.type === 'card_gain') return `得到 ${deck.find((card) => card.uid === item.uid)?.name || '一张牌'}`;
-    if (item.type === 'card_refine') return `精修 ${deck.find((card) => card.uid === item.uid)?.name || '一张牌'}`;
-    return item.type === 'card_remove' ? '移除一张牌' : [];
-  });
-  return lines.length ? `<div class="ex-effects ex-outcome">${lines.map(effect).join('')}</div>` : '';
-}
-
-let outcome = '';
-
-function eventHtml() {
-  const { id, name, text, options, done } = game.run.event;
-  return `${eventScene(id, esc(name))}
-    <p class="ex-story">${esc(done ? done.text : text)}</p>${done ? outcome : ''}
-    <div class="ex-choices">${done ? '' : options.map(optionHtml).join('')}</div>`;
-}
-
-const PICKS = {
-  remove: { title: '移除哪一张', ok: '移除', danger: true },
-  refine: { title: '精修哪一张', ok: '精修', refine: true },
-  swap: { title: '换掉哪一张', ok: '换掉' },
-  copy: { title: '复制哪一张', ok: '复制' },
-};
-const EVENT = {
-  async choose(index) {
-    const { pick } = game.run.event.options[index];
-    if (!pick) {
-      send({ type: 'choose', index }, 'flip');
-      return;
-    }
-    const card = await pickCard({ ...(PICKS[pick.mode] || { title: '选一张牌', ok: '就这张' }), cards: deckOf(pick.uids) });
-    if (card) send({ type: 'choose', index, uid: card.uid }, 'flip');
-  },
-};
-
 const ROOMS = {
   shop: { html: shopHtml, actions: SHOP, leave: () => '离开' },
   rest: { html: restHtml, actions: REST, leave: () => '' },
-  event: { html: eventHtml, actions: EVENT, leave: () => (game.run.event.done ? '继续走' : '') },
 };
 
 /** 底下那条按钮，没有字就不显示。 */
@@ -153,7 +130,7 @@ function paintFoot(label) {
 
 function handle(event) {
   const button = event.target.closest('[data-room]');
-  if (!button || button.disabled || !ROOMS[game.run?.screen]) return;
+  if (!button || button.disabled || !['shop', 'rest', 'event'].includes(game.run?.screen)) return;
   if (button.dataset.room === 'leave') {
     send({ type: 'leave' }, 'tap');
     return;
@@ -167,8 +144,12 @@ document.querySelector('#go').addEventListener('click', handle);
 /** 画行商、休整或际遇。fresh 为假时原地更新，滚动位置不变。 */
 export function showRoom(act, { fresh = true, events = [] } = {}) {
   send = act;
-  outcome = game.run.screen === 'event' ? outcomeHtml(events) : '';
   const { screen } = game.run;
+  if (screen === 'event') {
+    showEvent(act, { fresh, events });
+    paintFoot(game.run.event.done ? '继续走' : '');
+    return;
+  }
   page(screen, ROOMS[screen].html(), fresh);
   paintFoot(ROOMS[screen].leave());
 }

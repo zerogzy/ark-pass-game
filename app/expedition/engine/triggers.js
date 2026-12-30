@@ -9,7 +9,7 @@
  */
 import { BANDS } from '../content/bands.js';
 import { ENEMIES } from '../content/enemies.js';
-import { RELICS } from '../content/relics.js';
+import { RELICS, suitsSquad } from '../content/relics.js';
 import { OPERATORS } from '../content/roster.js';
 import { runEffects } from './effects.js';
 import { hook } from './mechs.js';
@@ -65,8 +65,11 @@ export function fire(parent, on) {
     }
   });
   for (const trigger of BANDS.get(run.band)?.triggers || []) attempt(battle.band, trigger, { ...mine }, { type: 'band', id: run.band });
-  for (const relic of [...run.relics]) {
-    for (const trigger of RELICS.get(relic.id).triggers || []) attempt(relic, trigger, { ...mine }, { type: 'relic', id: relic.id });
+  for (const relic of run.relics) {
+    const def = RELICS.get(relic.id);
+    // 先看有没有这个时机，再核对归不归这支队，模拟里这里一局要走几十万次。
+    if (!def.triggers?.some((trigger) => trigger.on === on) || !suitsSquad(def, run.squad)) continue;
+    for (const trigger of def.triggers) attempt(relic, trigger, { ...mine }, { type: 'relic', id: relic.id });
   }
   for (const aura of battle.auras.filter((item) => item.fx)) {
     // 刚打出来的这张自己不算一次。

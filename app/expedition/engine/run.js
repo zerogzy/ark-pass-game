@@ -41,8 +41,8 @@ function newMap(run) {
   run.map = createMap(run, depthMods(run.depth), { id, name, model });
 }
 
-/** squad 是 memberOf 的结果。seed 是 32 位整数。bands 是这位玩家能选的分队。 */
-export function createRun({ runId, seed, depth, squad, bands = BAND_LIST.map(({ id }) => id) }) {
+/** squad 是 memberOf 的结果。seed 是 32 位整数。bands 是这位玩家能选的分队，locks 是没解锁的各做到哪了。 */
+export function createRun({ runId, seed, depth, squad, bands = BAND_LIST.map(({ id }) => id), locks = null }) {
   const run = {
     v: RUN_VERSION,
     id: runId,
@@ -54,6 +54,7 @@ export function createRun({ runId, seed, depth, squad, bands = BAND_LIST.map(({ 
     squad,
     band: '',
     bands,
+    locks,
     task: null,
     /** 行囊里还没装的芯片；整局的长期标记（欠的账、种下的种子、问号的机会）；干员机制的整局数据。 */
     chips: [],

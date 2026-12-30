@@ -7,7 +7,7 @@ import { ACE, CARDS, cardsOf, linksOf, startingCards } from './content/cards.js'
 import { DEPTHS } from './content/depths.js';
 import { CARD_KINDS, NODES, PROFESSIONS, TEAMS } from './content/keywords.js';
 import { pairNote } from './content/pairs.js';
-import { RELICS } from './content/relics.js';
+import { RELIC_TAGS, RELICS } from './content/relics.js';
 import { OPERATOR_BY_ID, OPERATORS } from './content/roster.js';
 import { mechsOf } from './engine/mechs.js';
 import { memberOf, SQUAD_MAX, SQUAD_MIN, squadCards, squadHp } from './engine/squad.js';
@@ -45,6 +45,7 @@ export function guide() {
     nodes: named(NODES),
     kinds: named(CARD_KINDS),
     relics: [...RELICS.keys()].map(relicView),
+    relic_tags: Object.entries(RELIC_TAGS).map(([id, name]) => ({ id, name })),
     bands: BAND_LIST.map(({ id }) => bandView(id)),
     operators: [...OPERATORS.values()].map(operatorView),
     depths: DEPTHS.map(({ text }, index) => ({ depth: index + 1, text })),
