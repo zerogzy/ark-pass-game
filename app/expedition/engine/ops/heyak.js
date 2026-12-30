@@ -292,10 +292,10 @@ export const HEYAK_MECH = {
       return (def.tier || 0) * 2 + (ask.mode === 'page' ? cost * 2 : 1.5 - Math.abs(cost - 1)) + (isNimble(card) && ask.mode === 'seek' ? -9 : 0);
     };
     const ranked = [...ask.cards].sort((a, b) => worth(b) - worth(a));
-    if (ask.mode === 'seek') return ranked.filter((card) => worth(card) < 1).map((card) => card.uid);
-    if (ask.mode === 'bury') return ranked.slice(-2).map((card) => card.uid);
-    if (ask.mode === 'note') return ranked.slice(-1).map((card) => card.uid);
-    return ranked.slice(0, ask.mode === 'keepOne' ? 1 : ask.max).map((card) => card.uid);
+    if (ask.mode === 'seek') return { uids: ranked.filter((card) => worth(card) < 1).map((card) => card.uid) };
+    if (ask.mode === 'bury') return { uids: ranked.slice(-2).map((card) => card.uid) };
+    if (ask.mode === 'note') return { uids: ranked.slice(-1).map((card) => card.uid) };
+    return { uids: ranked.slice(0, ask.mode === 'keepOne' ? 1 : ask.max).map((card) => card.uid) };
   },
 };
 

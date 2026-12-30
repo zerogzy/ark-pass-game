@@ -3,6 +3,7 @@ import { askChoice } from '../ask.js';
 import { emit, exhaustCard, loseHp, runEffects, targetsOf } from '../effects.js';
 import { drawCards, exhaustCards, replaceInHand } from '../hand.js';
 import { allyAct, alliesOf, removeAlly, summon } from '../summons.js';
+import { face } from '../traits.js';
 import { alive, perBonus, val } from '../values.js';
 
 export const SERVANT = 'servant';
@@ -114,10 +115,10 @@ export const NECRAS_MECH = {
       }
       return askChoice(ctx, { zone: 'look', mode: 'dig', text: '选要消耗的牌', cards: [...battle.discard], min: 0, max: n }, rest);
     },
-    /** 从消耗堆拿回一张，再打出后又会消耗。 */
+    /** 从消耗堆拿回一张，再打出后又会消耗。悼词不能拿悼词，不然两张会互相拿个没完。 */
     elegy(ctx, fx, rest) {
       const { battle } = ctx;
-      const cards = battle.exhaust.filter((card) => !card.token && card.uid !== ctx.card?.uid);
+      const cards = battle.exhaust.filter((card) => !card.token && card.id !== 'necras_elegy');
       if (!cards.length) return null;
       return askChoice(ctx, { zone: 'look', mode: 'elegy', text: '选一张拿回手里', cards, min: 1, max: 1, data: { cut: val(fx.cut, ctx.up) } }, rest);
     },
@@ -185,7 +186,7 @@ export const NECRAS_MECH = {
       const n = env.number(val(fx.n, env.up));
       return env.up ? ['从弃牌堆选最多 ', n, ' 张牌消耗'] : ['消耗弃牌堆最上面 ', n, ' 张牌'];
     },
-    elegy: (env, fx) => ['从消耗堆拿回一张牌', ...(env.up ? ['，这次免费'] : ['，费用 −', env.number(val(fx.cut, env.up))]), '，再打出后又会消耗'],
+    elegy: (env, fx) => ['从消耗堆拿回一张别的牌', ...(env.up ? ['，这次免费'] : ['，费用 −', env.number(val(fx.cut, env.up))]), '，再打出后又会消耗'],
     doom: (env, fx) => {
       const [n, level] = [val(fx.n, env.up) ?? 1, val(fx.level, env.up) ?? 1];
       const when = fx.turns > 1 ? `${fx.turns} 回合内` : '这回合';
@@ -260,6 +261,11 @@ export const NECRAS_MECH = {
     text: '我方回合结束时各打一次，伤害是等级的 3 倍。',
   }],
   rate: ({ battle }) => servantsOf(battle).reduce((sum, ally) => sum + 5 + ally.level * (ally.crown ? 8 : 5), 0),
-  /** 电脑玩家：该烧的烧，该拿的拿第一张。 */
-  answer: (run, ask) => ask.cards.slice(0, Math.max(ask.min, ask.mode === 'dig' ? ask.max : 1)).map((card) => card.uid),
+  /** 电脑玩家：掘墓挑起始牌烧，悼词拿最好的回来。 */
+  answer(run, ask) {
+    const worth = (card) => face(card).tier * 2 + (card.up ? 1 : 0);
+    const ranked = [...ask.cards].sort((a, b) => worth(b) - worth(a));
+    if (ask.mode === 'dig') return { uids: ranked.filter((card) => worth(card) < 2).slice(0, ask.max).map((card) => card.uid) };
+    return { uids: ranked.slice(0, 1).map((card) => card.uid) };
+  },
 };

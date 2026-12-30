@@ -37,7 +37,7 @@ export const NECRAS = {
       up: { fx: [hit(3, { to: 'random', times: 2, timesPer: per('levels', 1) })] },
     }),
     attack('necras_debt', '未了的债', 1, 1, [hit([5, 6], { per: per('exhausted', 2) })], { up: { cheaper: per('deepGrave', 1) } }),
-    skill('necras_elegy', '悼词', 1, 1, [{ op: 'elegy', cut: [1, 9] }]),
+    skill('necras_elegy', '悼词', 1, 1, [{ op: 'elegy', cut: [1, 9] }], { exhaust: true }),
     attack('necras_mare', '噩梦', 1, 1, [hit(7), inflict('weak', 1), doom(1, { level: [1, 2] })]),
 
     skill('necras_decay', '折朽', 2, 2, [inflict('bind', 2), doom(3, { n: 2 })], { skill: true, up: { cost: 1 } }),

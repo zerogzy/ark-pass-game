@@ -226,9 +226,13 @@ export const CROW_MECH = {
     },
   },
 
-  view: ({ run, battle }) => [{
-    id: 'flow', name: '佳境', n: flowLevel(run || {}), max: STEPS.length, text: '她击倒的敌人越多，攻击每段越疼，整局保留。',
-    healed: battle ? stateOf(battle).healed : 0,
+  view: (run) => [{
+    id: 'flow', name: '佳境', n: flowLevel(run), max: STEPS.length, text: '她击倒的敌人越多，攻击每段越疼，整局保留。',
+    healed: run.battle ? stateOf(run.battle).healed : 0,
   }],
-  rate: ({ run, battle }) => marksOf(run) * 5 + stateOf(battle).circled.length * 2 + stateOf(battle).ink * 5 + (stateOf(battle).reach ? alive(battle).length * 1.5 : 0),
+  rate(run) {
+    const { battle } = run;
+    const state = stateOf(battle);
+    return marksOf(run) * 5 + state.circled.length * 2 + state.ink * 5 + (state.reach ? alive(battle).length * 1.5 : 0);
+  },
 };

@@ -17,7 +17,8 @@ export const FLOW_HP = 14;
 const NEAR = new Set(['pioneer', 'warrior', 'tank', 'special']);
 /** 重演只算伤害、护盾、回复、层数，以及各位机制里同类的效果；抽牌、回费、选牌、消耗都不算。 */
 const ECHO = new Set([
-  'hit', 'block', 'heal', 'status', 'lose', 'burst', 'shoot', 'plant', 'unsheathe', 'sword', 'taunt', 'venom', 'onset', 'numb', 'snow', 'cold', 'raise', 'plume', 'pass',
+  'hit', 'block', 'heal', 'status', 'lose', 'burst', 'shoot', 'plant', 'unsheathe', 'sword', 'taunt', 'venom', 'onset', 'numb',
+  'snow', 'cold', 'raise', 'plume', 'pass', 'ring', 'cull', 'mow', 'contagion', 'trample',
 ]);
 
 const stateOf = (battle) => battle.ops.mlyss;
@@ -57,7 +58,10 @@ const halve = (n) => {
   if (Array.isArray(n)) return n.map(halve);
   return typeof n === 'number' ? Math.ceil(n / 2) : n;
 };
-const thin = (fx) => ({ ...fx, ...(fx.n === undefined ? {} : { n: halve(fx.n) }), ...(fx.per ? { per: { ...fx.per, n: [fx.per.n].flat().map((n) => n / 2) } } : {}) });
+const halfPer = (per) => ({ ...per, n: [per.n].flat().map((n) => n / 2) });
+const thin = (fx) => ({
+  ...fx, ...(fx.n === undefined ? {} : { n: halve(fx.n) }), ...(fx.per ? { per: halfPer(fx.per) } : {}),
+});
 
 /** 流形把一张牌演一遍：数值减半，不算打出牌，也不会再引出重演。 */
 export function replayCard(ctx, card, { whole = false, target = null } = {}) {
@@ -70,7 +74,10 @@ export function replayCard(ctx, card, { whole = false, target = null } = {}) {
   if (!list.length) return;
   const full = whole || has(battle, 'twin');
   const foe = target?.hp > 0 ? target : pickOne(run, foes);
-  events.push({ type: 'play', uid: card.uid, id: card.id, by: flow.uid, with: null, act: def.kind === 'attack' ? 'attack' : 'skill', target: foe.uid, cost: 0, energy: battle.energy, again: 1 });
+  events.push({
+    type: 'play', uid: card.uid, id: card.id, by: flow.uid, with: null, act: def.kind === 'attack' ? 'attack' : 'skill',
+    target: foe.uid, cost: 0, energy: battle.energy, again: 1,
+  });
   const mine = {
     run, battle, events, src: battle.me, target: foe, up: card.up, power: card.power, card, key: card.key, by: flow.uid, act: 'attack', spent: 0, tossed: 0,
     depth: (ctx.depth || 0) + 1, again: 1, moreTimes: def.kind === 'attack' && isFar(run) ? 1 : 0,
@@ -105,7 +112,9 @@ function giveBack(ctx, foe, rate) {
 }
 
 const formOptions = (run) => [
-  ...run.squad.map(({ key, name }) => ({ id: key, name, text: key === meKey(run) || !NEAR.has(run.squad.find((item) => item.key === key).profession) ? '重演攻击时多打一段' : '替你挡伤害' })),
+  ...run.squad.map(({ key, name, profession }) => (
+    { id: key, name, text: key === meKey(run) || !NEAR.has(profession) ? '重演攻击时多打一段' : '替你挡伤害' }
+  )),
   ...alive(run.battle).map((foe) => ({ id: foe.uid, name: '', text: '把它的攻击打还给它，也替你挡伤害' })),
 ];
 
@@ -114,7 +123,9 @@ export const MLYSS_MECH = {
   aimed: ['sample', 'standIn', 'pressure'],
 
   ops: {
-    shape: (ctx, fx, rest) => askChoice(ctx, { zone: 'option', mode: 'shape', text: '流形照着谁', options: formOptions(ctx.run), min: 1, max: 1, data: { again: Boolean(val(fx.again, ctx.up)) } }, rest),
+    shape: (ctx, fx, rest) => askChoice(ctx, {
+      zone: 'option', mode: 'shape', text: '流形照着谁', options: formOptions(ctx.run), min: 1, max: 1, data: { again: Boolean(val(fx.again, ctx.up)) },
+    }, rest),
     sample: (ctx) => { if (ctx.target?.hp > 0) setForm(ctx, ctx.target.uid); },
     mend(ctx, fx) {
       if (val(fx.wake, ctx.up) && !flowOf(ctx.battle)) condense(ctx);
@@ -313,10 +324,10 @@ export const MLYSS_MECH = {
   answer(run, ask) {
     if (ask.mode === 'mirror') {
       const cost = (card) => [face(card).cost].flat()[0];
-      return [[...ask.cards].sort((a, b) => (Number(cost(b)) || 0) - (Number(cost(a)) || 0))[0].uid];
+      return { uids: [[...ask.cards].sort((a, b) => (Number(cost(b)) || 0) - (Number(cost(a)) || 0))[0].uid] };
     }
     const heavy = alive(run.battle).find((foe) => willAttack(foe) && run.squad.length === 1);
-    return [heavy?.uid || (run.squad.find((member) => member.code !== 'mlyss') || run.squad[0]).key];
+    return { ids: [heavy?.uid || (run.squad.find((member) => member.code !== 'mlyss') || run.squad[0]).key] };
   },
 };
 

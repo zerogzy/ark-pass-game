@@ -1,5 +1,5 @@
 /** 蓝毒：神经毒素。一段一层，段数越多毒得越快；翻倍和引爆要赶在回合结束前。 */
-import { all, attack, block, draw, hit, inflict, per, power, rule, skill } from './kit.js';
+import { all, attack, aura, block, draw, hit, inflict, per, power, rule, skill } from './kit.js';
 
 const venom = (n, more = {}) => ({ op: 'venom', n, ...more });
 
@@ -41,6 +41,7 @@ export const BLUEP = {
     power('bluep_quiver', '共用箭袋', 1, 2, [
       rule('quiver', '队友的攻击每段也加 1 层毒素；每打出一张技巧牌，随机敌人毒素 +{n}', { n: [1, 2] }),
     ]),
+    power('bluep_string', '上弦', 1, 2, [aura('turnStart', [{ op: 'hop', n: [1, 2] }])]),
     power('bluep_relay', '遗毒', 1, 2, [rule('relay', '中毒的敌人倒下时，毒素全转给生命最高的敌人，抽 1 张牌', { n: 1 })], {
       up: { fx: [rule('relay', '中毒的敌人倒下时，毒素全转给生命最高的敌人，抽 1 张牌，得 1 点费用', { n: 2 })] },
     }),
