@@ -1,6 +1,10 @@
 <!doctype html>
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <title>小人定格</title>
+</head>
+<body>
 <script type="module">
 // 由 still.mjs 打开：领任务单，逐张画成透明底 PNG 交回去。画法和游戏里用的是同一套代码。
 const base = '/_v024/minigames/pass/expedition/js/units/';
@@ -75,3 +79,5 @@ for (const job of jobs) {
 }
 await fetch('/done', { method: 'POST', body: JSON.stringify(troubles) });
 </script>
+</body>
+</html>
