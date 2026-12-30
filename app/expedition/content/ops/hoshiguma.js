@@ -1,5 +1,5 @@
 /** 星熊：护盾留一半，反击不消失，敌人打她就是她在输出。 */
-import { all, attack, aura, block, draw, gain, hit, inflict, later, lose, per, power, rule, skill } from './kit.js';
+import { all, attack, aura, block, draw, energy, gain, hit, inflict, later, lose, per, power, rule, skill } from './kit.js';
 
 const taunt = (to) => ({ op: 'taunt', to });
 const NEXT = { until: 'next' };
@@ -26,7 +26,7 @@ export const HOSHIGUMA = {
     skill('hoshiguma_thorns', '荆棘', 1, 0, [gain('thorns', 2), draw(1)], { skill: true, up: { fx: [gain('thorns', 3), draw(1)] } }),
 
     skill('hoshiguma_hannya', '般若', 1, 1, [taunt('foe'), block(6)], { up: { fx: [taunt('foes'), block(8)] } }),
-    attack('hoshiguma_clash', '硬碰硬', 1, 1, [hit([7, 9]), hit([7, 9], { when: 'foeAttacks' }), draw(1, { when: 'block8' })]),
+    attack('hoshiguma_clash', '硬碰硬', 1, 1, [hit([5, 7]), hit([5, 7], { when: 'foeAttacks' }), energy(1, { when: 'block8' })]),
     skill('hoshiguma_will', '战意', 0, 1, [{ op: 'spendBlock', n: 8, when: 'block8' }, draw([2, 3], { when: 'spentBlock' })], { skill: true }),
     attack('hoshiguma_throw', '投盾', 1, 1, [hit(0, { per: per('block', [100, 140]) }), { op: 'spendBlock' }, draw(1)]),
     attack('hoshiguma_shove', '反手推击', 0, 1, [hit(2, { per: per('thorns', [1, 2]) })]),
@@ -46,6 +46,6 @@ export const HOSHIGUMA = {
 
     attack('hoshiguma_hell', '地狱变', 2, 3, [all(0, { per: per('block', 100) })], { up: { cost: 1 } }),
     skill('hoshiguma_parade', '百鬼夜行', 1, 3, [{ op: 'harden', n: [20, 30] }, taunt('foes')], { exhaust: true }),
-    skill('hoshiguma_mountain', '山岳', 2, 3, [block([12, 14], { per: per('struckAll', [2, 3]) })]),
+    skill('hoshiguma_mountain', '山岳', 1, 3, [block([8, 10], { per: per('struckAll', [1, 2]) })]),
   ],
 };
