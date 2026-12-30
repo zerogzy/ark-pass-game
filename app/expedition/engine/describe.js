@@ -53,7 +53,7 @@ export function bandView(id) {
     line,
     text: [...describe(band, '出发时'), ...(acts.length ? [`每进新一层，${effectTexts(acts).join('，')}。`] : [])].join(''),
     suits,
-    unlock: unlock?.text || '',
+    unlock: unlock ? { text: unlock.text, need: unlock.need } : null,
     task: task ? { text: task.text, endless: Boolean(task.loop), steps: task.steps.map(({ need, reward }) => ({ need, reward: REWARDS[reward] })) } : null,
   };
 }
@@ -69,4 +69,9 @@ export function runBand(run) {
 }
 
 /** 开局那一屏：全部分队，没解锁的也列出来。 */
-export const bandChoices = (run) => BAND_LIST.map(({ id }) => ({ ...bandView(id), locked: !run.bands.includes(id) }));
+export const bandChoices = (run) => BAND_LIST.map(({ id }) => {
+  const view = bandView(id);
+  const locked = !run.bands.includes(id);
+  // 解锁了的只给条件；没解锁的带上做到哪了，界面直接写 3/5。
+  return { ...view, locked, unlock: view.unlock && { ...view.unlock, n: locked ? run.locks?.[id] ?? 0 : view.unlock.need } };
+});

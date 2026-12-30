@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { BAND_LIST, BANDS } from '../app/expedition/content/bands.js';
 import { CARDS } from '../app/expedition/content/cards.js';
 import { RELICS } from '../app/expedition/content/relics.js';
-import { openBands } from '../app/expedition/engine/bands.js';
+import { careerOf, lockedBands, openBands } from '../app/expedition/engine/bands.js';
 import { note } from '../app/expedition/engine/notes.js';
 import { perform } from '../app/expedition/engine/run.js';
 import { modOf } from '../app/expedition/engine/values.js';
@@ -89,8 +89,8 @@ bandTest('ruin', '每回合第一次弃牌和第一次消耗各打全体 3 点�
 
 bandTest('research', '数不同种类的节点，走重复的不算', (id) => {
   const { run } = join(id);
-  for (const kind of ['battle', 'battle', 'event', 'shop', 'rest']) tell(run, 'node', { kind });
-  assert.deepEqual([run.task.n, run.relics.length], [4, 0]);
+  for (const kind of ['battle', 'battle', 'event', 'shop', 'rest', 'chest']) tell(run, 'node', { kind });
+  assert.deepEqual([run.task.n, run.relics.length], [5, 0]);
   tell(run, 'node', { kind: 'elite' });
   assert.deepEqual([run.task.n, run.task.done, run.relics.length], [0, 1, 1]);
   tell(run, 'node', { kind: 'battle' });
@@ -183,4 +183,22 @@ test('开局先选分队：没解锁的看得见条件，选不了；选完不�
   assert.deepEqual([run.screen, publicRun(run).bands], ['map', null]);
   assert.throws(() => perform(run, { type: 'choose_band', id: 'command' }), /不能这样做/);
   assert.equal(guide().bands.length, 15);
+});
+
+test('没解锁的写明条件和做到哪了：累计击败强敌 3/5', () => {
+  const progress = { depth: 1, wins: 0, runs: 2, stats: { nodes: 12, battles: 8, elites: 3, bosses: 0 } };
+  const run = Object.assign(newRun(), { screen: 'band', bands: openBands(progress), locks: lockedBands(progress) });
+  const summit = publicRun(run).bands.find((band) => band.id === 'summit');
+  assert.deepEqual([summit.locked, summit.unlock], [true, { text: '累计击败 5 名强敌', need: 5, n: 3 }]);
+  perform(run, { type: 'choose_band', id: 'mind' });
+  assert.equal(run.locks, null);
+});
+
+test('老玩家：记过的累计数照用，没记过的按出发和通关次数折算，不从零开始', () => {
+  assert.equal(careerOf({ depth: 1, runs: 9, wins: 0, stats: { battles: 5 } }).battles, 5);
+  assert.deepEqual(careerOf({ depth: 1, runs: 0, wins: 0, stats: {} }), { depth: 1, runs: 0, wins: 0, nodes: 0, battles: 0, elites: 0, bosses: 0 });
+  const veteran = { depth: 4, runs: 20, wins: 3, stats: {} };
+  assert.equal(openBands(veteran).length, 15);
+  const casual = openBands({ depth: 1, runs: 6, wins: 0, stats: {} });
+  assert.ok(casual.includes('research') && !casual.includes('people') && !casual.includes('hunt'));
 });
