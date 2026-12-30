@@ -50,6 +50,10 @@ export function createHand({ root, focusBox, aim, on }) {
   const shape = ({ x, y, turn }) => `translate(calc(-50% + ${x.toFixed(1)}px), ${y.toFixed(1)}px) rotate(${turn.toFixed(2)}deg)`;
 
   function layout() {
+    // 后面的牌会盖住前面的右半边，要点只写在露出来的这么宽里。
+    const step = order.length > 1 ? place(1, order.length).x - place(0, order.length).x : 0;
+    root.style.setProperty('--show', `${Math.round(step)}px`);
+    root.classList.toggle('is-tight', step > 0 && step < 78 * field.unit);
     order.forEach((uid, index) => {
       const item = items.get(uid);
       item.at = place(index, order.length);

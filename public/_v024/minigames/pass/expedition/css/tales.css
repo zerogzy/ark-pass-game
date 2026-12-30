@@ -56,7 +56,7 @@ body.is-tall-field .ex-event.in-st_w > .ex-board { --u: calc(100cqw / 5.5); }
 /* ---------- 叙拉古的雨 ---------- */
 
 .ta-hood { position: absolute; inset: 0; }
-.ta-hood::before { content: ""; position: absolute; inset: 34% -.5rem -1.2rem -.7rem; background: linear-gradient(#3a4150, #191d26 60%, #0d0f14); border-top: .04rem solid #7f8ca3; clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%); }
+.ta-hood::before { content: ""; position: absolute; inset: 34% -.5rem -1.2rem -.2rem; background: linear-gradient(#3a4150, #191d26 60%, #0d0f14); border-top: .04rem solid #7f8ca3; clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%); }
 .ta-hood > i { position: absolute; bottom: -.7rem; left: -.6rem; width: 2.4rem; height: 1.6rem; background: radial-gradient(closest-side, rgb(255 238 190 / .85), rgb(255 226 160 / .2) 50%, transparent); }
 .ta-hood > i + i { right: -.5rem; left: auto; }
 .ta-hood > div { position: relative; display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * .06); height: 100%; }

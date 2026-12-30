@@ -74,6 +74,9 @@ button.ex-card:hover:not(:disabled) { filter: brightness(1.04); }
 .ex-card strong i { color: var(--kind); font-style: normal; }
 .ex-card-brief { display: grid; gap: 0; margin-top: 2cqw; font-size: clamp(.11rem, 10.5cqw, .16rem); line-height: 1.4; }
 .ex-card-brief > span { display: inline-flex; align-items: center; gap: 2cqw; white-space: nowrap; }
+/* 没有数字的一条是半句话，写不下就折成两行 */
+.ex-card-brief > .is-name { align-items: flex-start; line-height: 1.2; white-space: normal; }
+.ex-card-brief > .is-name .pl-icon { flex: 0 0 auto; }
 .ex-card-brief .pl-icon { width: 12cqw; height: 12cqw; stroke-width: 2; }
 .ex-card-brief :is(em, i) { font-style: normal; }
 .ex-card-brief i:first-child { color: #55585f; }

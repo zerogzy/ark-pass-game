@@ -2,37 +2,18 @@
 
 .ex-battle { position: absolute; inset: 0; overflow: clip; overscroll-behavior: none; touch-action: manipulation; }
 
-/* ---------- 背景：一层一套颜色，都是大色块、斜切的亮面、斜条纹 ---------- */
+/* ---------- 背景：按层和首领换的场景图，由 field-art.js 选；上面压一道斜切的亮面和斜条纹 ---------- */
 
-.ex-ground {
-  --sky: #f1e3e6, #dcc3cb;
-  --beam: #fff, rgb(255 226 232 / .3);
-  --bar: rgb(134 48 79 / .2);
-  --far: #cfaeb9;
-  --floor-a: #b3909d;
-  --floor-b: #94707e;
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(var(--sky));
-}
-[data-act="2"] .ex-ground { --sky: #e8eff5, #c0d1de; --beam: #fff, rgb(206 230 245 / .35); --bar: rgb(42 92 132 / .18); --far: #aac1d2; --floor-a: #dfe8ee; --floor-b: #a9bfce; }
-[data-act="3"] .ex-ground { --sky: #efe9e2, #d6c7bd; --beam: #fff8ee, rgb(255 226 190 / .3); --bar: rgb(98 60 40 / .2); --far: #bda99c; --floor-a: #a08b80; --floor-b: #7f6a62; }
-[data-theme="dark"] .ex-ground { --sky: #34222c, #1d141a; --beam: #744555, #3b2430 80%; --bar: #120b0f; --far: #261821; --floor-a: #2f2028; --floor-b: #140e12; }
-[data-theme="dark"] [data-act="2"] .ex-ground { --sky: #1c3042, #111d29; --beam: #3f6a88, #20394f 80%; --bar: #0a121a; --far: #16273a; --floor-a: #26394a; --floor-b: #0d151d; }
-[data-theme="dark"] [data-act="3"] .ex-ground { --sky: #33261f, #1b1512; --beam: #7a553c, #3e2c22 80%; --bar: #110c09; --far: #251b16; --floor-a: #30251f; --floor-b: #130e0b; }
-/* 斜切的亮面在敌人身后 */
-.ex-ground::before { content: ""; position: absolute; inset: 0 6% 34% 46%; background: linear-gradient(200deg, var(--beam)); clip-path: polygon(24% 0, 100% 0, 78% 100%, 0 100%); }
-.ex-ground::after { content: ""; position: absolute; inset: 0 auto 34% 33%; width: 20%; background: repeating-linear-gradient(135deg, var(--bar) 0 .12rem, transparent .12rem .24rem); clip-path: polygon(72% 0, 94% 0, 24% 100%, 2% 100%); }
-/* 地面 */
-.ex-ground i { position: absolute; inset: calc(var(--field-top) + var(--floor, 60%) - .3rem) 0 0; background: linear-gradient(var(--floor-a), var(--floor-b) 70%); clip-path: polygon(0 .1rem, 100% 0, 100% 100%, 0 100%); }
+.ex-ground { position: absolute; inset: 0; background: #17131a 50% 55% / cover; }
+.ex-ground::before { content: ""; position: absolute; inset: 0 6% 34% 46%; background: linear-gradient(200deg, #fff, rgb(255 255 255 / .2)); clip-path: polygon(24% 0, 100% 0, 78% 100%, 0 100%); opacity: .16; }
+.ex-ground::after { content: ""; position: absolute; inset: 0 auto 34% 33%; width: 20%; background: repeating-linear-gradient(135deg, #0d0a10 0 .12rem, transparent .12rem .24rem); clip-path: polygon(72% 0, 94% 0, 24% 100%, 2% 100%); opacity: .35; }
 
 .ex-view { position: absolute; top: var(--field-top); right: var(--field-right); bottom: var(--field-bottom); left: var(--field-left); }
 /* 敌人身后的一团亮光：黑色的敌人在深色背景上也看得清轮廓 */
 .ex-halos i { position: absolute; width: calc(var(--body) * 1.5); height: calc(var(--body) * 1.45); background: radial-gradient(closest-side, var(--halo) 30%, transparent); translate: -50% -78%; }
-.ex-battle { --halo: rgb(255 255 255 / .8); }
-[data-theme="dark"] .ex-battle { --halo: rgb(236 170 190 / .62); }
-[data-theme="dark"] .ex-battle[data-act="2"] { --halo: rgb(150 205 240 / .6); }
-[data-theme="dark"] .ex-battle[data-act="3"] { --halo: rgb(240 196 150 / .58); }
+.ex-battle { --halo: rgb(236 170 190 / .62); }
+.ex-battle[data-act="2"] { --halo: rgb(150 205 240 / .6); }
+.ex-battle[data-act="3"] { --halo: rgb(240 196 150 / .58); }
 .ex-units { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* ---------- 敌人：元素的原点在脚底，身子往上，血条往下 ---------- */
@@ -52,7 +33,7 @@
 .ex-intent :is(.is-debuff, .is-noise) .pl-icon { color: #ff9db0; }
 .ex-intent:empty { visibility: hidden; }
 /* 首领顶到屏幕上边，意图放在脸的前面 */
-.ex-foe.is-boss .ex-intent { bottom: min(var(--body) + .04rem, var(--floor) - .84rem); left: calc(var(--body) * -.36); }
+.ex-foe.is-boss .ex-intent { bottom: min(var(--body) + .04rem, var(--floor) - .84rem); left: calc(var(--body) * -.2); translate: -100% 0; }
 
 .ex-under { position: absolute; top: .12rem; left: 0; z-index: 2; display: grid; justify-items: center; gap: .05rem; width: var(--tag); translate: -50% 0; }
 .ex-under strong { max-width: 100%; overflow: hidden; color: var(--ex-label); font-size: .12rem; line-height: .16rem; text-overflow: ellipsis; white-space: nowrap; }
@@ -61,8 +42,7 @@
 .ex-battle:not(.is-roomy) .ex-foe strong { display: none; }
 /* 敌人多时每人的地方窄，状态往上折行，不压到旁边的人 */
 .ex-battle:not(.is-roomy) .ex-foe .ex-statuses { flex-wrap: wrap-reverse; gap: 2px; width: max-content; max-width: calc(var(--tag) + .1rem); }
-.ex-battle { --ex-label: #17181b; }
-[data-theme="dark"] .ex-battle { --ex-label: #fff; }
+.ex-battle { --ex-label: #fff; }
 
 /* ---------- 生命条 ---------- */
 
@@ -130,6 +110,11 @@
 .ex-hand .ex-card-art { flex: 0 0 .36rem; }
 .ex-hand .ex-card-copy { flex: 1 1 auto; min-height: 0; padding: .02rem .07rem; }
 .ex-hand .ex-card-brief { gap: 0; margin-top: 0; line-height: 1.25; }
+.ex-hand > .ex-card:not(:last-child) .ex-card-brief > span { flex-wrap: wrap; max-width: calc(var(--show, 1.08rem) - .09rem); }
+.ex-hand.is-tight > .ex-card:not(:last-child) .is-name .pl-icon { display: none; }
+/* 牌挤在一起时省掉名词，图标和数字都露在外面 */
+.ex-hand.is-tight .ex-card-brief em { display: none; }
+.ex-hand.is-tight > .ex-card:not(:last-child) .ex-card-brief > :not(.is-name) > i:first-child { flex-basis: 100%; }
 .ex-hand .ex-card strong { line-height: .16rem; }
 .ex-hand .ex-card-copy > u { position: absolute; top: .5rem; right: 0; display: block; padding: 0 .05rem; background: #17181b; color: #fff; font-size: .1rem; line-height: .15rem; text-decoration: none; }
 .ex-hand > .is-lifted { opacity: 0; }

@@ -12,6 +12,7 @@ import { fly, forgetSpots, spotOf, useLayer } from './fx.js?v=20261230-87';
 import { createGauges } from './gauges.js?v=20261230-87';
 import { createHand } from './hand.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
+import { fieldOf, fieldUrl } from './field-art.js?v=20261230-87';
 import { idOf } from './ops.js?v=20261230-87';
 import { createPicker } from './pick.js?v=20261230-87';
 import { createPlayer } from './player.js?v=20261230-87';
@@ -24,7 +25,7 @@ const pileHtml = (name, label) => `<button class="ex-pile" type="button" data-pi
 
 /** 按 HTML 里的先后叠放：背景、小人、贴着小人的数值、手牌、特效。 */
 const FRAME = `
-  <div class="ex-ground" aria-hidden="true"><i></i><b></b></div>
+  <div class="ex-ground" aria-hidden="true"></div>
   <div class="ex-view">
     <div class="ex-halos" aria-hidden="true"></div>
     <canvas class="ex-units" aria-hidden="true"></canvas>
@@ -57,6 +58,8 @@ function createScene({ onDone, onLost }) {
   const first = battle();
   root.dataset.act = game.run.act;
   root.dataset.kind = first.kind;
+  const field = fieldOf({ act: game.run.act, floor: game.run.map?.path?.length, foes: first.enemies.map((foe) => foe.id) });
+  $('.ex-ground').style.backgroundImage = `url(${fieldUrl(field)})`;
   const cast = createCast({ view: $('.ex-view'), canvas: $('.ex-units'), squad: game.run.squad, foes: first.enemies });
 
   const foes = new Map();

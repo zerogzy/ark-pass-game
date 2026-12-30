@@ -15,6 +15,8 @@ const GOOD = ['strength', 'regen', 'thorns'];
  */
 export function createPlayer(board) {
   const { me, foes, hand, cast } = board;
+  /** 这一场已经放过特写的能力牌。 */
+  const shown = new Set();
   let hurried = false;
   let stopped = false;
   let wake = null;
@@ -130,8 +132,15 @@ export function createPlayer(board) {
       if (card?.kind === 'power' && !event.auto && !event.again && !hurried) {
         play('draw');
         const { owner } = card;
+        // 同一场里第二次打同一张，只闪一下名字。
+        if (shown.has(card.id) && owner) {
+          board.word(event.by, card.name);
+          return Math.max(contact, 180);
+        }
+        shown.add(card.id);
         return powerBeat({
           name: card.name, line: card.text, owner: owner && figure(owner.key), art: cardArt(card), tone: owner ? idTone(idOf(owner.key)) : '#5b4a6c',
+          onSkip: () => wake?.(),
         }) * 0.72;
       }
       if (card?.owner && !event.again && (card.tier === 3 || event.with)) {

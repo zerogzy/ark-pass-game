@@ -109,12 +109,16 @@ export function fly(el, from, to, { ms = 260, scale = 0.3, spin = 12, then } = {
   ], ms, { easing: 'cubic-bezier(.4, 0, .7, .6)', then: done, fill: 'forwards' });
 }
 
-/** 打出能力牌：全屏压暗停一拍，干员特写从右边压进来，左边是牌名和它做什么。返回停留的毫秒数。 */
-export function powerBeat({ name, line, owner, art, tone }, ms = 1050) {
-  if (isStill()) return 0;
+/** 打出能力牌：全屏压暗停一拍，干员特写从右边压进来，左边是牌名和它做什么。点一下就收走，再执行 onSkip。返回停留的毫秒数。 */
+export function powerBeat({ name, line, owner, art, tone, onSkip }, ms = 1050) {
+  if (isStill()) return banner({ title: name, line }, 900);
   layer.querySelector('.ex-power')?.remove();
   const el = spawn('ex-power', `<i></i><s></s>${owner ? `<img src="${owner}" alt="">` : `<div>${art}</div>`}<span><b>${esc(name)}</b><em>${esc(line)}</em></span>`, { x: 0, y: 0 });
   el.style.setProperty('--tone', tone);
+  el.addEventListener('pointerdown', () => {
+    el.remove();
+    onSkip?.();
+  });
   const [, stripe, who, words] = el.children;
   move(el, [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.82 }, { opacity: 0 }], ms, { easing: 'linear' });
   move(stripe, [{ transform: 'translateX(60%)' }, { transform: 'none', offset: 0.22 }, { transform: 'translateX(-3%)' }], ms);
