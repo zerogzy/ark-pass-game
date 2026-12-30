@@ -37,7 +37,7 @@
 
 .ex-chips { display: flex; gap: 8px; margin-bottom: 10px; overflow-x: auto; scrollbar-width: none; }
 .ex-chip { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 4px; min-width: 48px; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
-.ex-chip .pl-icon { width: 16px; height: 16px; }
+.ex-chip .pl-icon { width: 16px; height: 16px; stroke-width: 2; }
 .ex-chip.is-on { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
 [data-stars] .pl-icon, .ex-tile > i .pl-icon:last-child { width: 13px; height: 13px; fill: currentColor; }
 
@@ -48,7 +48,7 @@
 .ex-tile small { position: absolute; right: 0; bottom: 0; padding: 1px 7px; background: #17181b; color: #fff; font-size: 11px; line-height: 17px; }
 .ex-tile b { padding: 0 9px; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
 .ex-tile > i { display: flex; align-items: center; gap: 2px; padding: 0 9px; color: var(--muted); font-style: normal; }
-.ex-tile > i .pl-icon { width: 15px; height: 15px; }
+.ex-tile > i .pl-icon { width: 16px; height: 16px; stroke-width: 2; }
 .ex-tile em { margin-left: auto; font: 700 13px/1 var(--display); }
 .ex-tile.is-on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
 

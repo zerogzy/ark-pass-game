@@ -2,9 +2,6 @@
 import { api, setBalance } from '../../play/shell.js?v=20261230-87';
 
 const V = 'v=20261230-87';
-export const JOBS = {
-  pioneer: '先锋', warrior: '近卫', tank: '重装', sniper: '狙击', caster: '术师', medic: '医疗', support: '辅助', special: '特种',
-};
 export const STAGES = ['', '精一', '精二', '大隐藏', '大隐藏'];
 
 /** table 是牌表（费用上限、规约说明、奖励），home 是大厅，owned 是拥有的卡。 */

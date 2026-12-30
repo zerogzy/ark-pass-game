@@ -1,4 +1,5 @@
 // 编队：四位干员并排站着，底下是可选的干员。点一位就上场，再点就下场；点台上的看他带来的牌。
+import { JOBS, jobIcon } from '../../play/icons.js?v=20261230-87';
 import { api, esc, run as guard, sound, toast } from '../../play/shell.js?v=20261230-87';
 import { createTileWindow } from '../../tile-window.js?v=20261230-87';
 import { bust, figure } from './art.js?v=20261230-87';
@@ -9,10 +10,6 @@ import { getGuide, startRun } from './store.js?v=20261230-87';
 import { showTip } from './tip.js?v=20261230-87';
 import { showCards, zoomCard } from './views.js?v=20261230-87';
 
-const JOBS = [
-  ['pioneer', '先锋'], ['warrior', '近卫'], ['tank', '重装'], ['sniper', '狙击'],
-  ['caster', '术师'], ['medic', '医疗'], ['support', '辅助'], ['special', '特种'],
-];
 const stage = document.querySelector('#stage');
 const $ = (selector) => stage.querySelector(selector);
 let roster = [];
@@ -91,7 +88,7 @@ function tileHtml(member) {
   const on = slots.some((slot) => slot?.id === member.id);
   return `<button class="ex-tile${on ? ' is-on' : ''}" type="button" data-id="${member.id}">
     <span><img src="${bust(member.key)}" alt="" loading="lazy" decoding="async" draggable="false">${member.borrowed ? '<small>借用</small>' : ''}</span>
-    <b>${esc(member.name)}</b><i>${icon(member.profession)}<em>${member.stars}</em>${icon('star')}</i></button>`;
+    <b>${esc(member.name)}</b><i>${jobIcon(member.profession)}<em>${member.stars}</em>${icon('star')}</i></button>`;
 }
 
 function applyFilter() {
@@ -179,7 +176,7 @@ document.querySelector('#go').addEventListener('click', handle);
 const starChips = () => [0, 6, 5, 4, 3, 2, 1].map((n) => (
   `<button class="ex-chip" type="button" data-stars="${n}">${n ? `${n}${icon('star')}` : '全部'}</button>`
 )).join('');
-const jobChips = () => JOBS.map(([id, name]) => `<button class="ex-chip" type="button" data-job="${id}">${icon(id)}${name}</button>`).join('');
+const jobChips = () => Object.entries(JOBS).map(([id, name]) => `<button class="ex-chip" type="button" data-job="${id}">${icon(id)}${name}</button>`).join('');
 
 export async function showSquad(start) {
   onStart = start;

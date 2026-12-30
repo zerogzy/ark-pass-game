@@ -17,7 +17,24 @@ const PATHS = {
   flag: '<path d="M6 21V4M6 5h12l-2.500 4L18 13H6"/>',
   clock: '<path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 7.500V12l3 2"/>',
   refresh: '<path d="M19 12a7 7 0 1 1-2-5l2 2M19 4.500V9h-4.500"/>',
+
+  // 干员的八个职业
+  pioneer: '<path d="M6 12.500 12 6.500l6 6M6 18.500l6-6 6 6"/>',
+  warrior: '<path d="M20 4 9.500 14.500M20 4h-3.500L8 12.500M20 4v3.500L11.500 16M6.500 12l5.500 5.500M8.700 15.300 4.500 19.500"/>',
+  tank: '<path d="M4.500 19.500v-12h3.700v3h1.900v-3h3.800v3h1.900v-3h3.700v12zM4.500 15h15"/>',
+  sniper: '<path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 3v5M12 16v5M3 12h5M16 12h5"/>',
+  caster: '<path d="M12 3.500 19 12l-7 8.500L5 12zM12 8.500 14.800 12 12 15.500 9.200 12z"/>',
+  medic: '<path d="M9.500 4.500h5v5h5v5h-5v5h-5v-5h-5v-5h5z"/>',
+  support: '<path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 8a5.700 5.700 0 0 0 0 8M16 8a5.700 5.700 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',
+  special: '<path d="M13.500 3 5.500 13.500H11L10 21l8.500-10.500H13z"/>',
+};
+
+export const JOBS = {
+  pioneer: '先锋', warrior: '近卫', tank: '重装', sniper: '狙击', caster: '术师', medic: '医疗', support: '辅助', special: '特种',
 };
 
 /** 图标的 HTML，名字写错时返回空字符串。 */
 export const icon = (name) => (PATHS[name] ? `<svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true">${PATHS[name]}</svg>` : '');
+
+/** 单独出现的职业图标，读屏会念出职业名；旁边已经写了名字的用 icon。 */
+export const jobIcon = (job) => icon(job).replace('aria-hidden="true"', `role="img" aria-label="${JOBS[job]}"`);
