@@ -201,7 +201,7 @@ export const NECRAS_MECH = {
   briefs: {
     raise: (env, fx) => ({ id: 'servant', label: '仆役', n: val(fx.n, env.up) ?? 1, plus: Boolean(fx.per) }),
     gnaw: () => ({ id: 'hit', label: '伤害', n: BITE, plus: true }),
-    offer: () => ({ id: 'servant', label: '献祭', n: 1, cost: true }),
+    offer: () => ({ id: 'servant', label: '献掉仆役', n: 1, cost: true }),
     offerAll: (env, fx) => ({ id: 'servant', label: '全献祭', n: val(fx.n, env.up), scope: '全体', plus: true }),
     send: () => ({ id: 'servant', label: '仆役全体出手', n: null }),
     dig: (env, fx) => ({ id: 'exhaust', label: '耗弃牌', n: val(fx.n, env.up) }),

@@ -1,6 +1,6 @@
 /** 行商：买牌、收藏品和芯片，删牌；有的分队还能卖牌、换一轮货。每层第一次遇到时有一件半价。 */
 import { HttpError } from '../../errors.js';
-import { PRICES } from '../content/balance.js';
+import { PRICES, SHOP_RELICS } from '../content/balance.js';
 import { CARDS } from '../content/cards.js';
 import { choice, deckCard, pay } from './actions.js';
 import { gainChip, rollChips } from './items.js';
@@ -30,7 +30,7 @@ function stock(run) {
   const priced = (item, base) => ({ ...item, price: wobble(run, base), sold: false });
   return {
     cards: rollCards(run, 'shop', 5).map((card) => priced(card, cardPrice(card.id))),
-    relics: rollRelics(run, 3).map((id) => priced({ id }, PRICES.relic)),
+    relics: rollRelics(run, SHOP_RELICS).map((id) => priced({ id }, PRICES.relic)),
     chips: rollChips(run, 2).map((id) => priced({ id }, PRICES.chip)),
   };
 }

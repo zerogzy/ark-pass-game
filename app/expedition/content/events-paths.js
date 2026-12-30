@@ -182,7 +182,7 @@ const LIFT = {
         d.known[sound] = what;
         k.emit('door', { index, sound, result: what });
         if (what === 'good') {
-          const item = k.roll(...loot);
+          const item = loot[0] === 'relic' ? k.promised('relic') : k.roll(...loot);
           d.got.push(item);
           k.take(item);
         }
