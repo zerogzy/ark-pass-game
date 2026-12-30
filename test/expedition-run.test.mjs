@@ -134,8 +134,10 @@ test('战斗奖励：强敌给收藏品，速写本多一张可选，路线图�
 /** 公开局面里不能出现的东西：种子、内部的牌堆、没翻开的遭遇。 */
 function checkHidden(run) {
   const text = JSON.stringify(publicRun(run));
-  for (const key of ['"rng"', '"seed"', '"seen"', '"nextUid"', '"loop"', '"marks"', '"flags"']) assert.ok(!text.includes(key), key);
+  for (const key of ['"rng"', '"seed"', '"seen"', '"nextUid"', '"marks"', '"flags"']) assert.ok(!text.includes(key), key);
   if (!run.battle) return;
+  // 敌人的行动顺序不能提前看到。
+  assert.ok(!JSON.stringify(publicRun(run).battle).includes('"loop"'));
   const shown = publicRun(run).battle.draw.cards.map((item) => item.uid);
   assert.deepEqual([...shown].sort((a, b) => a - b), run.battle.draw.map((item) => item.uid).sort((a, b) => a - b));
   // 换一个抽牌顺序，发出去的内容必须一模一样。

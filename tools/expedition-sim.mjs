@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 /**
  * 残响远征的平衡模拟：一个会算计的电脑玩家带着指定的队伍跑很多局，统计通关率和每样东西的影响。只在调数值时用。
- * node tools/expedition-sim.mjs [每队局数，默认 60] [--team=texas,chen/w …] [--size=1,2,3] [--depth=1,8] [--tier=mid] [--cards] [--relics] [--procs=6]
+ * node tools/expedition-sim.mjs [每队局数，默认 60] [--team=texas,chen/w …] [--size=1,2,3] [--depth=1,8] [--tier=mid] [--cards] [--relics] [--bands] [--band=mind] [--procs=6]
  * --team 指定队伍（队伍之间用 / 隔开），--size 跑这几种人数的全部组合。--tier：new 都没抽到，mid 精一，high 精二。
+ * --band 指定分队，all 是每支都跑这么多局，不写就随机选；--bands 列出每支分队的通关率和做成了几档任务。
  * --cards 列出每张牌的影响、选取率（奖励里出现几次、拿了几次）、出手率（到手几次、打出几次），--relics 列出收藏品的。几个子进程一起跑，尽量在一分钟内跑完。
  */
 import { fork } from 'node:child_process';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { getCard } from '../app/catalog.js';
+import { BANDS } from '../app/expedition/content/bands.js';
+import { CHIPS } from '../app/expedition/content/chips.js';
 import { CARDS } from '../app/expedition/content/cards.js';
 import { RELICS } from '../app/expedition/content/relics.js';
 import { OPERATORS } from '../app/expedition/content/roster.js';
@@ -71,9 +74,10 @@ function track(run, action, events, tally) {
   if (action.type === 'end_turn') tally.turns += 1;
 }
 
-export function playRun(codes, tier, depth, seed) {
+export function playRun(codes, tier, depth, seed, band = '') {
   const random = sampler(seed * 7919 + depth);
   const run = createRun({ runId: `sim-${seed}`, seed: Math.floor(random() * 2 ** 32), depth, squad: squadOf(codes, tier) });
+  if (band) run.bands = [band];
   const tally = { seen: 0, played: 0, turns: 0, stuck: 0, held: 0, longest: 0, cards: {} };
   const fights = [];
   const cards = new Set();
@@ -96,7 +100,7 @@ export function playRun(codes, tier, depth, seed) {
     if (battle?.over) fights.push([battle.kind, act, battle.turn]);
     if (run.act >= 2) for (const card of run.deck) cards.add(card.id);
   }
-  return { ...run.result, team: codes.join('+'), size: codes.length, depth, steps, tally, fights, cards: [...cards], relics: run.relics.map((relic) => relic.id) };
+  return { ...run.result, team: codes.join('+'), size: codes.length, depth, steps, tally, fights, cards: [...cards], band: run.band, tasks: run.task.done, chips: run.deck.map((card) => card.chip).filter(Boolean), relics: run.relics.map((relic) => relic.id) };
 }
 
 const percent = (part, all) => `${((100 * part) / Math.max(1, all)).toFixed(0)}%`;
@@ -179,7 +183,10 @@ async function main() {
   const depths = option('depth', '1').split(',').map(Number);
   const tier = option('tier', 'mid');
   const procs = Number(option('procs', 0)) || Math.max(1, Math.min(8, Math.floor(os.cpus().length / 2)));
-  const jobs = depths.flatMap((depth) => teams.flatMap((team) => Array.from({ length: count }, (_, i) => [team, tier, depth, i + 1])));
+  const bands = option('band', '') === 'all' ? [...BANDS.keys()] : [option('band', '')];
+  const jobs = depths.flatMap((depth) => teams.flatMap((team) => bands.flatMap((band) => (
+    Array.from({ length: count }, (_, i) => [team, tier, depth, i + 1, band])
+  ))));
   const results = await runAll(jobs, procs);
   for (const depth of depths) {
     const here = results.filter((item) => item.depth === depth);
@@ -187,6 +194,13 @@ async function main() {
     if (teams.length <= 40) for (const [team, list] of Map.groupBy(here, (item) => item.team)) console.log(lineOf(team, list));
     for (const [size, list] of Map.groupBy(here, (item) => item.size)) console.log(lineOf(`${size} 人合计`, list));
   }
+  if (args.includes('--bands')) {
+    for (const [band, list] of Map.groupBy(results, (item) => item.band)) {
+      const tasks = `做成过任务 ${percent(list.filter((item) => item.tasks).length, list.length)}，平均 ${(sum(list, (item) => item.tasks) / list.length).toFixed(1)} 档`;
+      console.log(`${BANDS.get(band).name}(${band}) 通关 ${percent(list.filter(won).length, list.length)}[${list.length}]，${tasks}`);
+    }
+  }
+  if (args.includes('--chips')) reportItems(results, 'chips', CHIPS);
   if (args.includes('--cards')) {
     reportItems(results, 'cards', CARDS);
     reportUse(results);

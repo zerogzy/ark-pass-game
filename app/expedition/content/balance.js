@@ -32,7 +32,7 @@ export const REST_HEAL = 0.3;
 export const ACT_HEAL = 0.4;
 
 export const SUPPLY = { start: 60, battle: [14, 20], elite: [30, 38], boss: [70, 85] };
-export const PRICES = { card: 45, rareCard: 65, aceCard: 105, relic: 140, remove: 60, removeStep: 20 };
+export const PRICES = { card: 45, rareCard: 65, aceCard: 105, relic: 140, remove: 60, removeStep: 20, chip: 70, sell: [10, 18, 32, 55], sellChip: 20 };
 
 /**
  * 拿牌时的机会：每一档（常见、少见、王牌）的权重，联动牌和中立牌占多少，已精修的机会按层数。

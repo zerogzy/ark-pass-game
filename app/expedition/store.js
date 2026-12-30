@@ -13,6 +13,7 @@ import { dayStringShanghai, nowSec, sha256Hex } from '../util.js';
 import { codexView, mergeSeen, noteSeen } from './codex.js';
 import { REWARD } from './content/balance.js';
 import { MAX_DEPTH } from './content/depths.js';
+import { openBands } from './engine/bands.js';
 import { createRun, perform, RUN_VERSION } from './engine/run.js';
 import { coinsOf } from './engine/score.js';
 import { publicRun } from './engine/view.js';
@@ -102,7 +103,7 @@ export async function startRun(session, body, now = nowSec()) {
     const state = await loadState(conn, session.player_id);
     const squad = checkSquad(state, body.squad);
     const run = createRun({
-      runId: crypto.randomUUID(), seed: crypto.randomInt(2 ** 32), depth, squad,
+      runId: crypto.randomUUID(), seed: crypto.randomInt(2 ** 32), depth, squad, bands: openBands(progress),
     });
     noteSeen(run);
     const response = { step: 0, events: [], run: publicRun(run) };

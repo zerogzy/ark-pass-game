@@ -24,6 +24,8 @@ export function modOf(run, key) {
 export const stacks = (unit, id) => (id === 'block' ? unit.block : unit.status[id] || 0);
 export const has = (battle, rule) => (battle.rules[rule] || 0) > 0;
 export const alive = (battle) => battle.enemies.filter((enemy) => enemy.hp > 0);
+/** 没人指定目标时打谁：回合结束时打生命最低的。那时意图已经给玩家看了，随机的话会从数字里提前看出结果。返回空表示随便挑。 */
+export const endAim = (battle) => (battle.ending ? alive(battle).reduce((low, foe) => (foe.hp < low.hp ? foe : low)) : null);
 
 /** 玩家自己和召唤物是一边的。 */
 export const isOurs = (battle, unit) => unit === battle.me || Boolean(unit.ally);

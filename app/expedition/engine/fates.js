@@ -96,7 +96,7 @@ const FATE_HOOKS = {
     // 谈话给的增益只管下一场。
     delete run.flags.boon;
     events.push({ type: 'fate', id: 'boon', name: boon.name });
-    runEffects(ctx, boon.fx);
+    runEffects({ ...ctx, key: boon.key || '', by: boon.key || null }, boon.fx);
   },
 };
 

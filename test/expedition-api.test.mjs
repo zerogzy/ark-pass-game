@@ -47,9 +47,17 @@ async function patchRun(me, change) {
   await query('UPDATE expedition_runs SET state_json = ? WHERE player_id = ?', [JSON.stringify(run), me.player_id]);
 }
 
+/** 开一局并跳过选分队，直接站在地图上；选分队在 expedition-bands.test.mjs 里测。 */
+async function depart(me, more = {}, now = NOW) {
+  const { step } = await begin(me, more, now);
+  await patchRun(me, (save) => Object.assign(save, { screen: 'map', bands: [] }));
+  const { run } = await store.getState(me, {}, now);
+  return { run, step };
+}
+
 /** 开一局，直接摆成最后一战只差一击，然后打赢或放弃。 */
 async function finish(me, { win = true, depth = 1, battles = 9, now = NOW } = {}) {
-  const { run, step } = await begin(me, { depth }, now);
+  const { run, step } = await depart(me, { depth }, now);
   await patchRun(me, (save) => {
     Object.assign(save.stats, { nodes: 24, depthNodes: 48, battles, elites: win ? 3 : 0, bosses: win ? 2 : 0 });
     save.act = 3;
@@ -90,7 +98,8 @@ test('同一个开局请求重发，拿到的是同一局；卡被回收了也�
   const first = await begin(me, { request_id: 'same' });
   assert.deepEqual(await begin(me, { request_id: 'same' }), first);
   await query('UPDATE players SET state_json = ? WHERE player_id = ?', [JSON.stringify({ balance: 100, instances: [] }), me.player_id]);
-  const moved = await store.act(me, { run_id: first.run.run_id, step: 0, action: { type: 'move', node: first.run.map.options[0] } }, NOW);
+  const moved = await store.act(me, { run_id: first.run.run_id, step: 0, action: { type: 'choose_band', id: first.run.bands.find((band) => !band.locked).id } }, NOW);
+  assert.equal(moved.run.screen, 'map');
   const state = await store.getState(me, {}, NOW + 5 * DAY);
   assert.deepEqual(state.run, moved.run);
   assert.equal(state.step, 1);
@@ -98,7 +107,7 @@ test('同一个开局请求重发，拿到的是同一局；卡被回收了也�
 
 test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新', async () => {
   const me = await addPlayer();
-  const { run } = await begin(me);
+  const { run } = await depart(me);
   const act = (step, action) => store.act(me, { run_id: run.run_id, step, action }, NOW);
   await act(0, { type: 'move', node: run.map.options[0] });
   const [one1, one2] = await Promise.all([act(1, { type: 'end_turn' }), act(1, { type: 'end_turn' })]);
@@ -204,7 +213,7 @@ test('图录：见过的才给内容，打完一局还在，没见过的只有�
   assert.deepEqual([empty.cards, empty.relics, empty.enemies].map(count), [0, 0, 0]);
   assert.ok(empty.enemies.every((item) => !item.name && !item.key) && empty.cards.every((item) => !item.name));
 
-  const { run } = await begin(me);
+  const { run } = await depart(me);
   await store.act(me, { run_id: run.run_id, step: 0, action: { type: 'move', node: run.map.options[0] } }, NOW);
   const during = await store.getCodex(me, {}, NOW);
   assert.equal(count(during.cards), new Set(run.deck.map((card) => card.id)).size);
@@ -244,7 +253,7 @@ test('路由都要登录，登录后能用', async () => {
   for (const name of ['state', 'guide', 'roster', 'rank', 'codex']) assert.equal((await post(name, {}, headers)).statusCode, 200, name);
   assert.equal((await post('preview', { squad: SQUAD }, headers)).json().hp > 60, true);
   const { run } = (await post('start', { request_id: 'web', depth: 1, squad: SQUAD }, headers)).json();
-  const reply = await post('action', { run_id: run.run_id, step: 0, action: { type: 'move', node: run.map.options[0] } }, headers);
-  assert.equal(reply.json().run.screen, 'battle');
+  const reply = await post('action', { run_id: run.run_id, step: 0, action: { type: 'choose_band', id: run.bands.find((band) => !band.locked).id } }, headers);
+  assert.equal(reply.json().run.screen, 'map');
   await app.close();
 });

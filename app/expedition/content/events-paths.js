@@ -1,5 +1,6 @@
 /** 一步步往里走的房间：越深越值钱，也越危险，随时能收手。写法见 content/events.js。 */
 import { faceOf, listItems } from '../engine/room-kit.js';
+import { modOf } from '../engine/values.js';
 
 const FLOOD = 9;
 const CABINS = [
@@ -101,19 +102,36 @@ const CHEST = {
   text: '锁已经锈断了。',
   open(k) {
     k.hidden.items = [k.roll('relic'), k.chance(0.35) ? k.roll('chip') : k.roll('supply', 30)];
+    // 有的分队能从两件里挑一件，凑不出不重样的两件就照常打开。
+    const other = modOf(k.run, 'twinChest') ? k.roll('relic') : null;
+    k.hidden.other = other?.type === 'relic' && other.id !== k.hidden.items[0].id ? other : null;
     k.d.opened = null;
   },
   board: ({ d }) => ({ offers: d.opened ? d.opened.map(faceOf) : null }),
-  options: ({ d }) => [{
+  options: ({ d }) => (d.opened ? [{
+    id: 'take',
+    label: '拿走这一件',
+    slots: [0, 1],
+    act(k, { index }) {
+      const items = [d.opened[index], d.opened[2]];
+      k.takeAll(items);
+      k.end(`${listItems(items).join('和')}归你了。`);
+    },
+  }] : [{
     id: 'open',
     label: '打开',
     act(k) {
-      d.opened = k.hidden.items;
+      const { items, other } = k.hidden;
+      d.opened = other ? [items[0], other, items[1]] : items;
       k.emit('found', { faces: d.opened.map(faceOf) });
+      if (other) {
+        k.say('两件，只装得下一件。');
+        return;
+      }
       k.takeAll(d.opened);
       k.end(`里面是${listItems(d.opened).join('和')}。`);
     },
-  }],
+  }]),
 };
 
 const SOUNDS = ['水声', '钟声', '风声'];
