@@ -5,11 +5,11 @@
  */
 import crypto from 'node:crypto';
 import { getCard } from '../catalog.js';
-import { query, withTransaction } from '../db.js';
+import { withTransaction } from '../db.js';
 import { HttpError } from '../errors.js';
 import { weekKey } from '../market.js';
 import { balanceOf, payReward, rewardUsed } from '../play/rewards.js';
-import { ownerLabel, profileColumns } from '../profile.js';
+import { ownerLabel, profilesOf } from '../profile.js';
 import { dayStringShanghai, nowSec, sha256Hex } from '../util.js';
 import { codexView, mergeSeen, noteSeen } from './codex.js';
 import { REWARD } from './content/balance.js';
@@ -194,34 +194,27 @@ export async function act(session, body, now = nowSec()) {
 }
 
 /** 本周最高分的前 50 名和自己的名次；同分先到的在前。 */
-export async function getRank(session, body, now = nowSec()) {
+export const getRank = (session, body, now = nowSec()) => withTransaction(async (conn) => {
   const week = weekKey(now);
-  const [rows, mine] = await Promise.all([
-    query(
-      `SELECT e.player_id, e.week_score, e.week_depth, ${profileColumns('p')}
-         FROM expedition_progress e JOIN players p ON p.player_id = e.player_id
-        WHERE e.week = ? AND e.week_score > 0 ORDER BY e.week_score DESC, e.week_at, e.player_id LIMIT ${RANK_SIZE}`,
-      [week]
-    ),
-    query(
-      `SELECT e.player_id, e.week_score, e.week_depth, ${profileColumns('p')},
-              (SELECT COUNT(*) FROM expedition_progress o WHERE o.week = e.week AND (o.week_score > e.week_score
-                OR (o.week_score = e.week_score AND (o.week_at, o.player_id) < (e.week_at, e.player_id)))) + 1 AS place
-         FROM expedition_progress e JOIN players p ON p.player_id = e.player_id
-        WHERE e.week = ? AND e.week_score > 0 AND e.player_id = ?`,
-      [week, session.player_id]
-    ),
-  ]);
-  const view = (row, rank) => ({
-    rank,
-    label: ownerLabel(row.player_id, row.nickname),
-    avatar: row.avatar || '',
-    score: row.week_score,
-    depth: row.week_depth,
-    me: row.player_id === session.player_id,
-  });
-  return { week, top: rows.map((row, index) => view(row, index + 1)), me: mine[0] ? view(mine[0], mine[0].place) : null };
-}
+  const [rows] = await conn.execute(
+    `SELECT player_id, week_score, week_depth FROM expedition_progress
+      WHERE week = ? AND week_score > 0 ORDER BY week_score DESC, week_at, player_id LIMIT ${RANK_SIZE}`,
+    [week]
+  );
+  const [[mine]] = await conn.execute(
+    `SELECT e.player_id, e.week_score, e.week_depth,
+            (SELECT COUNT(*) FROM expedition_progress o WHERE o.week = e.week AND (o.week_score > e.week_score
+              OR (o.week_score = e.week_score AND (o.week_at, o.player_id) < (e.week_at, e.player_id)))) + 1 AS place
+       FROM expedition_progress e WHERE e.week = ? AND e.week_score > 0 AND e.player_id = ?`,
+    [week, session.player_id]
+  );
+  const profiles = await profilesOf(conn, [...rows, ...(mine ? [mine] : [])].map((row) => row.player_id));
+  const view = (row, rank) => {
+    const { nickname, avatar } = profiles.get(row.player_id);
+    return { rank, label: ownerLabel(row.player_id, nickname), avatar, score: row.week_score, depth: row.week_depth, me: row.player_id === session.player_id };
+  };
+  return { week, top: rows.map((row, index) => view(row, index + 1)), me: mine ? view(mine, mine.place) : null };
+});
 
 /** 图录：以前几局见过的，加上正在打的这一局。 */
 export async function getCodex(session, body, now = nowSec()) {

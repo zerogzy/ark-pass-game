@@ -10,7 +10,7 @@ import { CHAPTERS, KEEPERS, SPARRING_IDS, seasonRules, sparringPartner, todayMat
 import { allDuelCards, costOf, duelCard } from '../app/duel/points.js';
 import { RULE_CODES } from '../app/duel/rules.js';
 import { seededRandom } from '../app/duel/seed.js';
-import { BUDGET, LOAN_KEYS, REWARDS, TOTALS, seasonCoins } from '../app/duel/values.js';
+import { ARENA, BUDGET, LOAN_KEYS, REWARDS, SPARRING_TIERS, TODAY_TIERS, TOTALS, seasonCoins, tierOf } from '../app/duel/values.js';
 
 const cards = allDuelCards();
 const sum = (edges) => edges.reduce((total, edge) => total + edge, 0);
@@ -113,9 +113,16 @@ test('今日对局和赛季规约：同一天一样，规约 1–2 条，牌组�
   const seen = new Set();
   for (let i = 1; i <= 28; i += 1) {
     const day = `2027-02-${String(i).padStart(2, '0')}`;
-    const today = todayMatch(day);
-    assert.deepEqual(todayMatch(day), today);
-    checkDeck(today.deck, all);
+    const today = todayMatch(day, 12);
+    assert.deepEqual(todayMatch(day, 12), today);
+    for (const { from, level, budget } of TODAY_TIERS) {
+      const { deck, ...rest } = todayMatch(day, from);
+      const { deck: full, ...same } = today;
+      assert.deepEqual({ ...rest, level: 0 }, { ...same, level: 0 });
+      checkDeck(deck, all);
+      assert.equal(deck[0], full[0]);
+      assert.ok(rest.level === level && costOf(deck) <= budget && costOf(deck) >= budget - 3);
+    }
     seen.add(today.key);
     for (const { rules, terrain } of [today, seasonRules(day)]) {
       assert.ok(rules.length >= 1 && rules.length <= 2 && new Set(rules).size === rules.length);
@@ -128,13 +135,28 @@ test('今日对局和赛季规约：同一天一样，规约 1–2 条，牌组�
 
 test('陪练和随机牌组都合规，费用基本用满', () => {
   const all = new Set(cards.map((one) => one.key));
-  for (const id of SPARRING_IDS) checkDeck(sparringPartner(id, '2027-02-01').deck, all);
+  for (const { from, level, budget } of SPARRING_TIERS) {
+    for (const id of SPARRING_IDS) {
+      const partner = sparringPartner(id, '2027-02-01', from);
+      checkDeck(partner.deck, all);
+      assert.ok(partner.level === level && costOf(partner.deck) <= budget && costOf(partner.deck) >= budget - 3);
+    }
+  }
   const rand = seededRandom('decks');
   for (let i = 0; i < 30; i += 1) {
     const deck = buildDeck(rand);
     checkDeck(deck, all);
     assert.ok(costOf(deck) >= BUDGET - 3);
   }
+});
+
+test('难度分档：最后一档兜底，进度越高越难；起步分上下的陪练在同一档', () => {
+  for (const tiers of [TODAY_TIERS, SPARRING_TIERS]) {
+    assert.equal(tiers.at(-1).from, 0);
+    assert.equal(tiers[0].budget, BUDGET);
+    tiers.slice(1).forEach((tier, at) => assert.ok(tier.from < tiers[at].from && tier.level <= tiers[at].level && tier.budget <= tiers[at].budget));
+  }
+  assert.equal(tierOf(SPARRING_TIERS, ARENA.start - 60), tierOf(SPARRING_TIERS, ARENA.start + 60));
 });
 
 test('赛季奖励分档', () => {

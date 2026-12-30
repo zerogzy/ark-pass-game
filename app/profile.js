@@ -11,6 +11,8 @@ import { randomToken } from './util.js';
 const NICKNAME_MAX = 12;
 const AVATAR_BYTES = 200 * 1024;
 const AVATAR_SIDE = [64, 512];
+/** 内存里最多记多少人的昵称和头像。 */
+const CACHE_MAX = 5000;
 
 /** 对外显示的名字：没取昵称时用编号后 4 位。 */
 export function ownerLabel(playerId, nickname = '') {
@@ -23,6 +25,39 @@ export const profileOf = (state) => ({ nickname: state?.profile?.nickname || '',
 
 /** 取玩家昵称和头像编号的 SQL 片段，alias 是 players 表的别名。 */
 export const profileColumns = (alias) => `json_extract(${alias}.state_json, '$.profile.nickname') AS nickname, json_extract(${alias}.state_json, '$.profile.avatar') AS avatar`;
+
+const cache = new Map();
+let cacheVersion = null;
+
+/**
+ * 按编号取一批人的昵称和头像编号，返回 Map（编号 → { nickname, avatar }），人不在了的不含在内。要在 withTransaction 里调用。
+ *
+ * 存档随卡数变大，每次都从里面解析很慢，所以记在内存里。改资料只有 saveProfile 一处，它在事务里就把旧的删掉；
+ * 别处整份写回存档时 profile 原样带着，不影响。运维命令是另一个进程，改完会让 data_version 变化，这时整个清掉重取。
+ * 注销不用管：编号随机、不会再用，各玩法的表跟着存档一起删，不会再拿它来查。
+ */
+export async function profilesOf(conn, playerIds) {
+  const [[{ data_version: version }]] = await conn.execute('PRAGMA data_version');
+  if (version !== cacheVersion) cache.clear();
+  cacheVersion = version;
+
+  const ids = [...new Set(playerIds)];
+  const found = new Map(ids.filter((id) => cache.has(id)).map((id) => [id, cache.get(id)]));
+  const missing = ids.filter((id) => !found.has(id));
+  if (!missing.length) return found;
+
+  const [rows] = await conn.execute(
+    `SELECT p.player_id, ${profileColumns('p')} FROM players p WHERE p.player_id IN (${missing.map(() => '?').join(', ')})`,
+    missing
+  );
+  for (const { player_id: id, nickname, avatar } of rows) {
+    const profile = { nickname: nickname || '', avatar: avatar || '' };
+    found.set(id, profile);
+    cache.set(id, profile);
+    if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
+  }
+  return found;
+}
 
 /** 去掉控制符、零宽和改变文字方向的字符，连续空白并成一个。 */
 function cleanNickname(raw) {
@@ -73,6 +108,8 @@ export async function saveProfile(session, body) {
       "UPDATE players SET state_json = json_set(state_json, '$.profile', json(?)), version = version + 1, updated_at = CURRENT_TIMESTAMP WHERE player_id = ?",
       [JSON.stringify(profile), session.player_id]
     );
+    // 在事务里删：别的请求要等事务结束才读得到，回滚了也只是多取一次。
+    cache.delete(session.player_id);
     return { profile, label: ownerLabel(session.player_id, profile.nickname) };
   });
 }

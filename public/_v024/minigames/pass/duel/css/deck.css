@@ -9,21 +9,24 @@
 .du-loan { position: absolute; top: 0; right: 0; z-index: 1; padding: 0 5px; border-radius: 0 0 0 6px; background: var(--coat); color: var(--coat-ink); font-size: 11px; font-style: normal; font-weight: 700; line-height: 17px; }
 .du-place { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 6; padding: 0; border: 0; border-radius: 9px; background: none; }
 span.du-place { border: 1.5px dashed var(--btn-border); color: var(--faint); }
+/* 费用：黄色圆牌，放在右下角，和四边的方块点数分得开 */
 .du-cost {
+  --d: max(18px, calc(21 * var(--u)));
   position: absolute;
-  top: 0;
-  left: 0;
+  right: 3px;
+  bottom: 3px;
   z-index: 1;
-  min-width: max(16px, calc(20 * var(--u)));
-  padding: 0 3px;
-  border-radius: 0 0 6px;
-  background: #f3f3ef;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: #ffd45c;
   color: #14171c;
-  font: 800 max(12px, calc(14 * var(--u)))/max(17px, calc(20 * var(--u))) var(--display);
+  font: 800 max(12px, calc(14 * var(--u)))/var(--d) var(--display);
   text-align: center;
 }
 .du-budget { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
 .du-budget small, .du-budget span { color: var(--muted); font-size: 13px; }
+.du-budget .is-alert { color: var(--text); font-weight: 700; }
 .du-budget b { font: 800 16px/1 var(--display); font-variant-numeric: tabular-nums; }
 .du-deck-go { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 

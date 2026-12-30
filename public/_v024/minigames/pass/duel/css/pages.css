@@ -17,7 +17,7 @@
   background: var(--panel);
   text-align: left;
 }
-.du-resume > span:not(.pl-row-art) { display: grid; flex: 1 1 auto; gap: 2px; min-width: 0; }
+.du-resume > span:not(.pl-row-art, .pl-price) { display: grid; flex: 1 1 auto; gap: 2px; min-width: 0; }
 .du-resume b { overflow: hidden; font-size: 16px; text-overflow: ellipsis; white-space: nowrap; }
 .du-resume small { color: var(--muted); font-size: 12px; }
 .du-resume .btn { font-style: normal; }
@@ -35,6 +35,7 @@
 .du-ink:hover { background: #2a2f37; }
 .pl-poster-foot .du-names { font: 700 15px/1 "Pass Print SC", var(--display); }
 .du-points { font-family: var(--display) !important; font-size: 64px !important; line-height: 1 !important; }
+.du-points small { margin-left: 8px; font: 700 15px/1 "Pass Print SC", var(--display); }
 
 /* ---------- 守擂人 ---------- */
 
@@ -77,6 +78,7 @@
 
 /* ---------- 开打前的弹层 ---------- */
 
+.du-clause { display: inline-block; }
 .du-meet { min-height: 150px; }
 .du-meet .pl-poster-copy { max-width: 58%; padding: 14px 16px; }
 .du-meet p { font-size: 15px; font-weight: 600; line-height: 1.5; text-wrap: balance; }
@@ -128,6 +130,11 @@
 .du-lesson.is-plain { grid-template-columns: minmax(0, 1fr); }
 .du-lesson h3 { margin-bottom: 4px; font-size: 16px; }
 .du-lesson p { color: var(--muted); font-size: 14px; line-height: 1.6; text-wrap: pretty; }
+.du-keys kbd { display: inline-block; min-width: 24px; margin: 0 2px; padding: 0 6px; border: 1px solid var(--btn-border); border-radius: 6px; background: var(--field-bg); color: var(--text); font: 700 13px/22px var(--display); text-align: center; }
+.du-keys { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .du-keys { display: grid; }
+}
 .du-demo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
 .du-tile-demo { position: relative; aspect-ratio: 5 / 6; border-radius: 8px; background: var(--field-bg); }
 .du-tile-demo .du-piece { position: absolute; inset: 0; }
@@ -138,6 +145,7 @@
 }
 @media (max-width: 760px) {
   .du-today { min-height: 246px; }
+  .du-today p { max-width: 44.5vw; }
   .du-today h1 { margin-top: 10px; font-size: 32px; }
   .du-today h1[data-long="5"] { font-size: 28px; }
   .du-today h1[data-long="7"] { font-size: 21px; }

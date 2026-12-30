@@ -32,7 +32,10 @@
 .du-rules { display: flex; flex: 0 0 auto; align-items: center; gap: 4px; min-height: 40px; padding: 0; border: 0; background: none; }
 .du-rules .pl-tag { background: var(--ink); color: #fff; font-style: normal; }
 .du-foe .pl-top-btn { flex: 0 0 auto; background: var(--panel); }
-.du-leave { display: none; }
+/* 和外壳的返回按钮一样，手机上用系统返回 */
+@media (max-width: 760px) {
+  .du-leave { display: none; }
+}
 
 /* ---------- 手牌 ---------- */
 
@@ -42,7 +45,7 @@
 .du-slot { position: relative; contain: layout size style; aspect-ratio: 5 / 6; border-radius: 9px; }
 .du-slot:empty { background: color-mix(in srgb, var(--text) 5%, transparent); }
 .is-mine .du-piece { transition: transform .16s cubic-bezier(.2, .8, .3, 1); touch-action: none; }
-.is-mine .du-slot.is-picked .du-piece { transform: translateY(-12px) scale(1.06); }
+.is-mine .du-slot.is-picked .du-piece { transform: translateY(-9px) scale(1.04); }
 .is-mine .du-slot.is-picked { z-index: 2; }
 .is-mine .du-slot.is-away .du-piece { opacity: .25; }
 .du-match[data-turn="foe"] .is-mine .du-piece, .du-match[data-turn="wait"] .is-mine .du-piece { opacity: .62; }
@@ -145,6 +148,8 @@
 /* ---------- 轮到谁 ---------- */
 
 .du-prompt { display: flex; grid-area: prompt; align-items: center; justify-content: center; gap: 10px; min-height: 30px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+/* 拎起的牌会往上冒，提示跟着让开 */
+.is-choosing .du-prompt { transform: translateY(-6px); }
 .du-prompt span { padding: 3px 16px; border-radius: 14px; background: var(--panel); }
 .du-prompt span:empty { display: none; }
 .du-prompt[data-tone="me"] span { background: var(--me); color: var(--me-ink); }
@@ -170,9 +175,9 @@
   .du-hand.is-foe, .du-hand.is-mine { grid-template-columns: repeat(2, var(--card)); align-content: center; width: auto; margin: 0; padding: 0; }
   .du-hand .du-slot:last-child { grid-column: 1 / -1; justify-self: center; width: var(--card); }
   .du-score { width: 100%; }
+  .du-leave { position: absolute; top: clamp(8px, 2vh, 20px); left: clamp(14px, 2.4vw, 24px); }
 }
 @media (min-width: 1001px) {
-  .du-leave { position: absolute; top: 20px; left: 24px; display: grid; }
   .du-count { font-size: 38px; }
   .du-tug { --bar: 16px; height: 42px; }
   .du-tie { font-size: 13px; line-height: 24px; }
@@ -191,10 +196,13 @@
 .du-result .pl-poster-foot i { padding: 0 8px; color: #8b95a3; font-style: normal; }
 .du-result .pl-poster-foot small { font-size: 13px; }
 @media (max-width: 760px) {
-  .du-result .pl-poster .pl-poster-cast { --tall: 1.04; }
-  .du-result h1 { font-size: 116px; }
+  /* 人物收窄，斜纹让到大字右边 */
+  .du-result .pl-poster .pl-poster-cast { --tall: 1; }
+  .du-result .pl-poster-cast img { width: 46vw; max-width: 200px; object-fit: cover; object-position: 50% 0; }
+  .du-result h1 { font-size: 96px; }
 }
 .du-line { padding: 0 6px; font-size: 16px; font-weight: 600; }
+.du-tip { padding: 0 6px; color: var(--muted); font-size: 14px; }
 .du-gains { display: grid; padding: 0 6px; }
 .du-gain { display: flex; align-items: center; justify-content: space-between; min-height: 48px; color: var(--muted); }
 .du-gain + .du-gain { border-top: 1px solid var(--line-soft); }
@@ -210,5 +218,5 @@
 @media (max-width: 380px) {
   .du-foe { gap: 8px; }
   .du-foe-copy small { font-size: 11px; }
-  .du-result h1 { font-size: 96px; }
+  .du-result h1 { font-size: 84px; }
 }

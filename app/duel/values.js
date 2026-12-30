@@ -67,6 +67,26 @@ export const ARENA = {
   rankSize: 50,
 };
 
+/**
+ * 今日对局按打赢过几位守擂人给难度，陪练按积分给，都从高到低取第一个够得着的。level 是电脑水平，budget 是对手牌组的费用。
+ *
+ * 起步那档照顾只有借用牌的玩家：主要降费用，不降水平。水平 2 会漏掉太多好棋，强卡牌组能赢到八九成。
+ * 故意不打进度不划算：今日奖励每天一次、擂台每天五次，都封顶；守擂人自己的奖励更多；积分低了赛季奖励也低。
+ */
+export const TODAY_TIERS = [
+  { from: 9, level: 3, budget: 26 },
+  { from: 6, level: 3, budget: 23 },
+  { from: 3, level: 3, budget: 20 },
+  { from: 0, level: 3, budget: 17 },
+];
+export const SPARRING_TIERS = [
+  { from: 1150, level: 4, budget: 26 },
+  { from: 1070, level: 3, budget: 20 },
+  { from: 930, level: 3, budget: 15 },
+  { from: 0, level: 2, budget: 15 },
+];
+export const tierOf = (tiers, value) => tiers.find((tier) => value >= tier.from);
+
 /** 守阵由电脑代打，按守方积分定水平。 */
 export const defenseLevel = (points) => (points < 950 ? 2 : points < 1150 ? 3 : 4);
 

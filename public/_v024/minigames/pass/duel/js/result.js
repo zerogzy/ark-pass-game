@@ -7,9 +7,10 @@ import { faceHtml } from './piece.js?v=20261230-87';
 const reasonOf = (reason, won) => ({ flips: `${won ? '你' : '对方'}最后翻子`, forfeit: '认输' })[reason];
 const signed = (value) => (value > 0 ? `+${value}` : String(value).replace('-', '−'));
 
-function rowsHtml({ outcome, coins, points, unlocked }) {
+function rowsHtml({ outcome, coins, prize, points, unlocked }) {
   const rows = [];
   if (coins) rows.push('<div class="du-gain"><span>缘元</span><b class="pl-price"><i class="coin-mark"></i>+<span data-coins>0</span></b></div>');
+  if (prize) rows.push(`<div class="du-gain"><span>上赛季奖励</span><b class="pl-price"><i class="coin-mark"></i>+${prize}</b></div>`);
   if (points) {
     rows.push(`<div class="du-gain"><span>积分</span><b class="pl-price"><span data-points>${points.before}</span>
       <small class="${points.change < 0 ? 'is-down' : 'is-up'}">${signed(points.change)}</small></b></div>`);
@@ -22,9 +23,9 @@ function rowsHtml({ outcome, coins, points, unlocked }) {
 
 /**
  * 盖在对局上面。buttons 是 [{ label, run, tone }]，第一个最显眼；点哪个都会先收起结算。
- * leave() 在按返回键时执行。
+ * tip 是给输了的新玩家的一句指引，leave() 在按返回键时执行。
  */
-export function showResult(view, { buttons, leave }) {
+export function showResult(view, { buttons, tip = '', leave }) {
   const { result, foe } = view;
   const won = result.outcome === 'win';
   const root = document.createElement('section');
@@ -39,6 +40,7 @@ export function showResult(view, { buttons, leave }) {
         ${reasonOf(result.reason, won) ? `<small>${reasonOf(result.reason, won)}</small>` : ''}</div>
     </div>
     ${result.line ? `<p class="du-line">${esc(result.line)}</p>` : ''}
+    ${tip ? `<p class="du-tip">${esc(tip)}</p>` : ''}
     <div class="du-gains">${rowsHtml(result)}</div>
     <div class="du-result-go">${buttons.map(({ label, tone }, at) => (
     `<button class="btn ${tone || ''}" type="button" data-at="${at}">${esc(label)}</button>`)).join('')}</div>

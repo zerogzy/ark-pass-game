@@ -4,15 +4,16 @@ import { HttpError } from '../errors.js';
 import { weekKey } from '../market.js';
 import { balanceOf, payReward, rewardUsed } from '../play/rewards.js';
 import { dayStringShanghai, nowSec, randomToken, sha256Hex } from '../util.js';
-import { arenaOffers, arenaRank, claimSeason, pickRival, seasonPrize, settleArena } from './arena.js';
-import { checkDeck, decksView, editDeck, ownedKeys, setDefense } from './decks.js';
+import { arenaOffers, arenaRank, arenaStanding, claimSeason, pickRival, seasonOpen, seasonPrize, settleArena } from './arena.js';
+import { checkDeck, decksView, editDeck, holdings, ownedKeys, setDefense } from './decks.js';
 import { CHAPTERS, KEEPERS, keeperById, seasonRules, todayMatch } from './keepers.js';
 import { isFull, matchScore, openMatch, outcomeOf, takeTurn, viewOf } from './match.js';
-import { loadMatch, loadPlayer, saveMatch, savePlayer } from './store.js';
+import { loadMatch, loadPlayer, matchOpen, saveMatch, savePlayer } from './store.js';
 import { REWARDS } from './values.js';
 
 /** 守擂人依次解锁：第一位直接能打，后面的要先赢过前一位。 */
 const isOpen = (row, index) => index === 0 || Boolean(row.keepers[KEEPERS[index - 1].id]);
+const beatenEver = (row) => Object.keys(row.keepers).length;
 const beatenThisWeek = (row, week) => KEEPERS.filter((one) => row.keepers[one.id] === week).length;
 
 const faceOf = ({ id, key, name, level, lines, rules, terrain }) => ({ id, key, name, level, line: lines.start, rules, terrain });
@@ -40,32 +41,31 @@ export async function duelHome(session, _body, now = nowSec()) {
     const row = await loadPlayer(conn, session.player_id, now);
     const day = dayStringShanghai(now);
     const week = weekKey(now);
-    const owned = await ownedKeys(conn, session.player_id);
+    const { owned, balance } = await holdings(conn, session.player_id);
     const today = await rewardUsed(conn, session, 'duel_today', day);
     const arena = await rewardUsed(conn, session, 'duel_arena', day);
-    const { me } = await arenaRank(conn, row);
 
     return {
       now,
-      active: activeView(await loadMatch(conn, session.player_id)),
+      active: activeView(await loadMatch(conn, session.player_id, now)),
       owned: [...owned],
       decks: decksView(row.decks, owned),
       defense: row.defense,
       chapters: chaptersView(row, week),
       week: { beaten: beatenThisWeek(row, week), total: KEEPERS.length },
-      today: { ...faceOf(todayMatch(day)), done: today.count > 0, reward: REWARDS.today },
+      today: { ...faceOf(todayMatch(day, beatenEver(row))), done: today.count > 0, reward: REWARDS.today },
       arena: {
         season: row.season,
         ...seasonRules(row.season),
-        ...me,
+        ...(await arenaStanding(conn, row)),
         paid: arena.count,
         paid_max: REWARDS.arena.limit,
         reward: REWARDS.arena.coins,
         guard: { wins: row.guard_wins, losses: row.guard_losses },
-        prize: seasonPrize(row),
+        prize: seasonPrize(row, now),
       },
       stats: { wins: row.wins, losses: row.losses },
-      balance: await balanceOf(conn, session.player_id),
+      balance,
     };
   });
 }
@@ -99,7 +99,7 @@ export const duelArena = (session, body, now = nowSec()) => withPlayer(session, 
 export const duelRank = (session, _body, now = nowSec()) => withPlayer(session, now, (conn, row) => arenaRank(conn, row));
 
 export const claimPrize = (session, _body, now = nowSec()) => withPlayer(session, now, async (conn, row) => {
-  if (!seasonPrize(row)) throw new HttpError(409, '没有可以领的赛季奖励。');
+  if (!seasonPrize(row, now)) throw new HttpError(409, '没有可以领的赛季奖励。');
   const coins = await claimSeason(conn, session, row, now);
   return { coins, balance: await balanceOf(conn, session.player_id) };
 });
@@ -109,7 +109,7 @@ async function findFoe(conn, row, { mode, target }, now) {
   if (mode === 'arena') return pickRival(conn, row, target, now);
   if (mode !== 'keeper' && mode !== 'today') throw new HttpError(400, '没有这种对局。');
 
-  const found = mode === 'today' ? todayMatch(dayStringShanghai(now)) : keeperById(target);
+  const found = mode === 'today' ? todayMatch(dayStringShanghai(now), beatenEver(row)) : keeperById(target);
   if (!found) throw new HttpError(400, '没有这位对手。');
   if (mode === 'keeper' && !isOpen(row, KEEPERS.indexOf(found))) throw new HttpError(409, '先赢下前一位守擂人。');
   const { id, name, key, deck, level, lines, rules, terrain } = found;
@@ -128,7 +128,7 @@ export async function startMatch(session, body, now = nowSec()) {
   const requestHash = sha256Hex(JSON.stringify([body.mode, body.target, body.cards]));
   return withTransaction(async (conn) => {
     const row = await loadPlayer(conn, session.player_id, now);
-    const saved = await loadMatch(conn, session.player_id);
+    const saved = await loadMatch(conn, session.player_id, now);
     if (saved?.requestId === requestId) {
       if (saved.requestHash !== requestHash) throw new HttpError(409, '请求编号与内容不一致，请刷新后重试。');
       return saved.last.start ? saved.last.response : { events: [], match: viewOf(saved.match) };
@@ -149,9 +149,9 @@ export async function startMatch(session, body, now = nowSec()) {
 }
 
 /** 正在下的或刚下完的那一局，断线回来用；一局都没开过时 match 是 null。 */
-export async function currentMatch(session) {
+export async function currentMatch(session, _body, now = nowSec()) {
   return withTransaction(async (conn) => {
-    const saved = await loadMatch(conn, session.player_id);
+    const saved = await loadMatch(conn, session.player_id, now);
     return { match: saved && viewOf(saved.match) };
   });
 }
@@ -172,6 +172,8 @@ const COUNTERS = { win: 'wins', lose: 'losses' };
 async function finish(conn, session, match, { outcome, reason }, now) {
   const row = await loadPlayer(conn, session.player_id, now);
   row[COUNTERS[outcome]] += 1;
+  // 跨周下完的局会算进新赛季，下次换赛季就把待领的那份盖掉，所以先发。
+  const prize = match.mode === 'arena' ? await claimSeason(conn, session, row, now) : 0;
   const points = match.mode === 'arena' ? await settleArena(conn, row, match, outcome) : null;
 
   let unlocked = null;
@@ -188,13 +190,13 @@ async function finish(conn, session, match, { outcome, reason }, now) {
 
   // 对手的话按对手的输赢取：玩家赢了，对手说的是输了那句。
   const line = match.foe.lines?.[outcome === 'win' ? 'lose' : 'win'] || '';
-  match.result = { outcome, reason, score: matchScore(match), line, coins, points, unlocked };
+  match.result = { outcome, reason, score: matchScore(match), line, coins, prize, points, unlocked };
   return { type: 'end', ...match.result };
 }
 
 /** 取出进行中的这一局；last 对得上就说明是重发，直接给上次的结果。 */
-async function openSaved(conn, session, body, same) {
-  const saved = await loadMatch(conn, session.player_id);
+async function openSaved(conn, session, body, same, now) {
+  const saved = await loadMatch(conn, session.player_id, now);
   if (!saved || saved.match.id !== body.match_id) throw new HttpError(409, '这一局已经不在了，回大厅看看吧。');
   if (same(saved.last)) return { response: saved.last.response };
   if (saved.match.result) throw new HttpError(409, '这一局已经下完了。');
@@ -212,7 +214,7 @@ export async function moveMatch(session, body, now = nowSec()) {
   const { turn, hand, cell } = body;
   return withTransaction(async (conn) => {
     const same = (last) => Number.isInteger(turn) && last.turn === turn && last.hand === hand && last.cell === cell;
-    const { saved, response } = await openSaved(conn, session, body, same);
+    const { saved, response } = await openSaved(conn, session, body, same, now);
     if (response) return response;
 
     const { match } = saved;
@@ -226,7 +228,7 @@ export async function moveMatch(session, body, now = nowSec()) {
 /** 认输，算输一局。 */
 export async function forfeitMatch(session, body, now = nowSec()) {
   return withTransaction(async (conn) => {
-    const { saved, response } = await openSaved(conn, session, body, (last) => last.forfeit === true);
+    const { saved, response } = await openSaved(conn, session, body, (last) => last.forfeit === true, now);
     if (response) return response;
     const events = [await finish(conn, session, saved.match, { outcome: 'lose', reason: 'forfeit' }, now)];
     return respond(conn, session, saved, events, { forfeit: true }, now);
@@ -237,14 +239,15 @@ export async function forfeitMatch(session, body, now = nowSec()) {
 export async function duelSummary(session, now = nowSec()) {
   return withTransaction(async (conn) => {
     const [[row]] = await conn.execute(
-      `SELECT d.keepers_json, d.season, d.season_games, d.last_season, m.active
+      `SELECT d.keepers_json, d.season, d.season_games, d.last_season, m.active, json_extract(m.state_json, '$.created_at') AS opened
          FROM players p LEFT JOIN duel_players d ON d.player_id = p.player_id LEFT JOIN duel_matches m ON m.player_id = p.player_id
         WHERE p.player_id = ?`,
       [session.player_id]
     );
     const week = weekKey(now);
-    if (row?.active) return { line: '有一局没下完', hot: true };
-    if (row?.last_season || (row?.season < week && row?.season_games > 0)) return { line: '上赛季奖励待领取', hot: true };
+    if (row?.active && matchOpen(row.opened, now)) return { line: '有一局没下完', hot: true };
+    const ended = row?.season < week && row?.season_games > 0 ? row.season : row?.last_season;
+    if (seasonOpen(ended, now)) return { line: '上赛季奖励待领取', hot: true };
     const beaten = beatenThisWeek({ keepers: JSON.parse(row?.keepers_json || '{}') }, week);
     return { line: `本周击败 ${beaten} / ${KEEPERS.length}`, hot: false };
   });

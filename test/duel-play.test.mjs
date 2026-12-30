@@ -8,6 +8,7 @@ import {
 } from './duel-lab.mjs';
 
 const { KEEPERS, todayMatch } = await import('../app/duel/keepers.js');
+const { LOAN_KEYS } = await import('../app/duel/values.js');
 
 after(cleanUp);
 
@@ -33,7 +34,7 @@ test('大厅：新玩家直接能打第一位，其他都没解锁', async () =>
   assert.deepEqual(home.chapters.flatMap((one) => one.keepers).map((one) => one.open), [true, ...Array(11).fill(false)]);
   assert.deepEqual([home.active, home.defense, home.decks, home.today.done, home.arena.rank], [null, null, [null, null, null], false, null]);
   assert.deepEqual(home.owned, []);
-  assert.equal(home.today.key, todayMatch('2027-02-01').key);
+  assert.equal(home.today.key, todayMatch('2027-02-01', 0).key);
   assert.equal(JSON.stringify(home).includes('"deck"'), false);
 });
 
@@ -237,4 +238,34 @@ test('一行字：没玩过不建存档，有残局时提醒', async () => {
   const summary = await play.duelSummary(me, MONDAY);
   assert.deepEqual(summary, { line: '有一局没下完', hot: true });
   assert.equal((await play.duelHome(me, {}, MONDAY)).active.name, KEEPERS[0].name);
+});
+
+test('接着下的局带着原来那五张牌，打出去、被翻走都还在；旧局没有就是 null', async () => {
+  const me = await addPlayer('RI-DECK');
+  const cards = LOAN_KEYS.slice(5, 10);
+  const { match } = await start(me, { ...first, cards }, MONDAY);
+  assert.deepEqual(match.deck, cards);
+  await play.moveMatch(me, { match_id: match.id, turn: match.turn, hand: 0, cell: match.board.indexOf(null) }, MONDAY);
+  assert.deepEqual((await play.currentMatch(me)).match.deck, cards);
+  await query("UPDATE duel_matches SET state_json = json_remove(state_json, '$.deck') WHERE player_id = 'RI-DECK'");
+  assert.equal((await play.currentMatch(me)).match.deck, null);
+});
+
+test('没下完的局 30 天后作废：不能再下完领旧奖励，能直接开新的', async () => {
+  const me = await addPlayer('RI-OLD', { device: 'old' });
+  const alt = await addPlayer('RI-OLD2', { device: 'old' });
+  await start(alt, today, MONDAY);
+  assert.equal((await playOut(me, today, 'win', MONDAY)).match.result.coins, 40);
+  const step = await lastMove(alt, 'win');
+  const end = MONDAY + 30 * DAY;
+  assert.equal((await play.duelSummary(alt, end - 1)).line, '有一局没下完');
+  assert.ok((await play.duelHome(alt, {}, end - 1)).active);
+
+  assert.equal((await play.duelSummary(alt, end)).hot, false);
+  assert.equal((await play.duelHome(alt, {}, end)).active, null);
+  assert.equal((await play.currentMatch(alt, {}, end)).match, null);
+  await assert.rejects(play.moveMatch(alt, step, end), status(409));
+  await assert.rejects(play.forfeitMatch(alt, step, end), status(409));
+  assert.ok((await start(alt, first, end)).match);
+  assert.equal((await play.currentMatch(me, {}, end)).match.result.coins, 40);
 });

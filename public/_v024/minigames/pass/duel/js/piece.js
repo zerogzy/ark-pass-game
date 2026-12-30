@@ -1,4 +1,4 @@
-// 一张牌的样子：半身像铺满，四边的点数，职业和星级。手牌、棋子、牌组里都用它，大小由外面的格子定，字号跟着格子走。
+// 一张牌的样子：半身像铺满，四边的点数和职业。手牌、棋子、牌组里都用它，大小由外面的格子定，字号跟着格子走。
 import { JOBS, bust, info } from './data.js?v=20261230-87';
 
 const JOB_PATHS = {
@@ -29,14 +29,14 @@ export function edgesHtml(edges, base = edges) {
 
 const say = ({ name, stars }, edges) => `${name}，${stars} 星，${EDGES.map((word, at) => `${word} ${digit(edges[at])}`).join(' ')}`;
 
-/** side 是 me、foe 或空；edges 不写就用牌面的点数；more 加在里面，attrs 加在标签上。 */
+/** 星级没有用处，写在牌上又像第五个点数，所以只留给读屏。side 是 me、foe 或空；edges 不写就用牌面的点数；more 加在里面，attrs 加在标签上。 */
 export function pieceHtml(key, { side = '', edges, more = '', attrs = '', tag = 'span' } = {}) {
   const card = info(key);
   const now = edges || card.edges;
   return `<${tag} class="du-piece${side ? ` is-${side}` : ''}" data-key="${key}" aria-label="${say(card, now)}" ${attrs}>
     <span class="du-art"><img src="${bust(key)}" alt="" draggable="false" decoding="async"></span>
     ${edgesHtml(now, card.edges)}
-    <i class="du-job">${jobIcon(card.profession)}</i><i class="du-stars" data-stars="${card.stars}">${card.stars}</i>${more}
+    <i class="du-job">${jobIcon(card.profession)}</i>${more}
   </${tag}>`;
 }
 

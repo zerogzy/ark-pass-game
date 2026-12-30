@@ -13,7 +13,7 @@ process.env.ARK_DB_PATH = path.join(dir, 'test.sqlite');
 const { createGuest, deleteGuestAccount, requestDeviceHash } = await import('../app/auth.js');
 const { closeDb, query, withTransaction } = await import('../app/db.js');
 const { runMaintenance } = await import('../app/maintenance.js');
-const { balanceOf, payReward, rewardUsed } = await import('../app/play/rewards.js');
+const { CLAIM_KEEP, LEDGER_KEEP, balanceOf, payReward, rewardUsed } = await import('../app/play/rewards.js');
 const { playSummary } = await import('../app/play/routes.js');
 
 after(async () => {
@@ -87,6 +87,10 @@ test('清理：45 天前按天按周的次数删掉，只发一次的和近期�
   assert.equal(await count('2026-W01'), 0);
   assert.equal(await count('once'), 1);
   assert.equal(await count('2026-W02'), 1);
+});
+
+test('待领的奖励比记账先过期，至少差一周', () => {
+  assert.ok(CLAIM_KEEP + 7 * 86400 <= LEDGER_KEEP);
 });
 
 test('nginx：新页面不缓存，脚本和样式按版本戳缓存', () => {

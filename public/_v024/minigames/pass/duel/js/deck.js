@@ -79,6 +79,13 @@ function statusText() {
   return saving ? '保存中' : '已保存';
 }
 
+function paintStatus() {
+  const line = page.querySelector('[data-status]');
+  if (!line) return;
+  line.textContent = statusText();
+  line.classList.remove('is-alert');
+}
+
 function paintDeck() {
   if (!page?.isConnected) return;
   const cost = costOf(draft);
@@ -86,7 +93,7 @@ function paintDeck() {
   page.querySelector('.du-places').innerHTML = slotsHtml();
   page.querySelector('[data-cost]').textContent = `${cost} / ${budget}`;
   page.querySelector('.pl-bar').style.setProperty('--done', Math.min(1, cost / budget));
-  page.querySelector('[data-status]').textContent = statusText();
+  paintStatus();
   for (const tab of page.querySelectorAll('[data-do="slot"]')) tab.classList.toggle('is-on', Number(tab.dataset.slot) === slot);
   const guard = page.querySelector('[data-do="guard"]');
   const isGuard = store.home.defense === slot && Boolean(store.home.decks[slot]);
@@ -152,17 +159,26 @@ function changed() {
   if (draft.length === SIZE && draft.join() !== savedKeys(slot).join()) save();
 }
 
+/** 加不进去的原因写在费用那一行，不用浮条，免得盖住上面的牌组按钮。 */
+function refuse(why) {
+  const line = page.querySelector('[data-status]');
+  line.textContent = why;
+  line.classList.add('is-alert');
+  clearTimeout(refuse.timer);
+  refuse.timer = setTimeout(paintStatus, 1800);
+}
+
 function toggle(key) {
   if (draft.includes(key)) {
     draft = draft.filter((one) => one !== key);
     sound.play('draw');
   } else if (draft.length >= SIZE) {
-    toast('先拿下一张');
+    refuse('先拿下一张');
     return;
   } else {
     const why = whyNot(info(key));
     if (why) {
-      toast(why === '同一位' ? '同一位干员只能带一张' : `费用最多 ${store.table.budget}`);
+      refuse(why === '同一位' ? '同一位只能带一张' : `费用最多 ${store.table.budget}`);
       return;
     }
     draft = [...draft, key];
@@ -205,7 +221,7 @@ export const deckPage = {
         </section>
         <section class="du-hold">
           <div class="du-places"></div>
-          <div class="du-budget"><small>费用</small><b data-cost></b><div class="pl-bar"><i></i></div><span data-status></span></div>
+          <div class="du-budget"><small>费用</small><b data-cost></b><div class="pl-bar"><i></i></div><span data-status role="status"></span></div>
         </section>
       </div>
       <section class="du-pool">

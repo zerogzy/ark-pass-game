@@ -1,8 +1,8 @@
 // 对局首页：今日对局的海报，没下完的一局，四章守擂人。
 import { esc, icon } from '../../play/shell.js?v=20261230-87';
-import { bust, nameOf, store } from './data.js?v=20261230-87';
+import { bust, nameOf, starterKeeper, store } from './data.js?v=20261230-87';
 import { faceHtml } from './piece.js?v=20261230-87';
-import { keeperFoe, openVersus, resume } from './versus.js?v=20261230-87';
+import { keeperFoe, lineHtml, openVersus, resume } from './versus.js?v=20261230-87';
 
 const coin = (amount) => `<span class="pl-price"><i class="coin-mark"></i>${amount}</span>`;
 const ruleNames = (rules) => rules.map((code) => store.table.rules[code].name).join(' · ') || '无';
@@ -11,18 +11,37 @@ const resumeHtml = ({ key, name, turn }) => `<button class="du-resume" type="but
     ${faceHtml(key)}<span><b>${esc(name)}</b><small>下到第 ${turn} 手</small></span><i class="btn foil">接着下</i>
   </button>`;
 
-function todayHtml({ key, name, line, rules, done, reward }) {
+/** 首页主位的海报。gain 是右下角那格 [说明, 内容]。 */
+function posterHtml({ key, name, line, rules }, { stamp, action, attrs, gain: [label, value] }) {
   return `<section class="pl-poster du-today">
     <div class="pl-poster-cast"><img src="${bust(key, 1)}" alt=""></div>
     <div class="pl-poster-copy">
-      <span class="pl-stamp">今日对局</span>
-      <h1 data-long="${name.length > 5 ? 7 : name.length}">${esc(name)}</h1><p>${esc(line)}</p>
-      <button class="btn du-ink" type="button" data-do="today">${done ? '再下一局' : '开始挑战'}</button>
+      <span class="pl-stamp">${stamp}</span>
+      <h1 data-long="${name.length > 5 ? 7 : name.length}">${esc(name)}</h1><p>${lineHtml(line)}</p>
+      <button class="btn du-ink" type="button" ${attrs}>${action}</button>
     </div>
     <div class="pl-poster-foot"><span><small>规约</small><b class="du-names">${ruleNames(rules)}</b></span>
-      <span><small>首胜</small>${done ? '<b class="du-names">已领</b>' : `<b>${reward}</b>`}</span></div>
+      <span><small>${label}</small>${value}</span></div>
   </section>`;
 }
+
+const DONE = '<b class="du-names">已领</b>';
+const todayPoster = (today) => posterHtml(today, {
+  stamp: '今日对局',
+  action: today.done ? '再下一局' : '开始挑战',
+  attrs: 'data-do="today"',
+  gain: ['首胜', today.done ? DONE : `<b>${today.reward}</b>`],
+});
+
+/** 新玩家先打守擂人：第一章没打完时主位给下一位，今日对局收成一行。 */
+const starterHtml = (keeper, { key, name, done, reward }) => `${posterHtml(keeper, {
+  stamp: '下一位守擂人',
+  action: '开始挑战',
+  attrs: `data-do="keeper" data-id="${keeper.id}"`,
+  gain: ['首胜', keeper.beaten ? DONE : `<b>${keeper.reward}</b>`],
+})}<button class="du-resume" type="button" data-do="today" data-sfx="tap">
+    ${faceHtml(key)}<span><b>今日对局</b><small>${esc(name)}</small></span>${done ? '<small>已领</small>' : coin(reward)}<i class="btn small">挑战</i>
+  </button>`;
 
 function keeperHtml(keeper, isNext) {
   const { id, key, open, beaten, cleared, reward } = keeper;
@@ -48,7 +67,8 @@ function chaptersHtml(chapters) {
 export const homePage = {
   html() {
     const { active, today, chapters } = store.home;
-    return `${active ? resumeHtml(active) : ''}${todayHtml(today)}${chaptersHtml(chapters)}`;
+    const starter = starterKeeper();
+    return `${active ? resumeHtml(active) : ''}${starter ? starterHtml(starter, today) : todayPoster(today)}${chaptersHtml(chapters)}`;
   },
 
   actions: {

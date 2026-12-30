@@ -19,8 +19,8 @@ function prizeHtml({ points, coins }) {
 function posterHtml({ points, rank, wins, games, paid, paid_max: most, rules }) {
   const lead = guardDeck()?.cards[0].key || 'char_172_svrash:1';
   return `<section class="pl-poster du-season"><div class="pl-poster-cast"><img src="${bust(lead, 1)}" alt=""></div>
-    <div class="pl-poster-copy"><span class="pl-stamp">本周擂台</span><h1 class="du-points">${points}</h1>
-      <p>${rules.map((code) => store.table.rules[code].name).join(' · ') || '无规约'}</p></div>
+    <div class="pl-poster-copy"><span class="pl-stamp">本周擂台</span><h1 class="du-points">${points}<small>积分</small></h1>
+      <p>规约　${rules.map((code) => store.table.rules[code].name).join(' · ') || '无'}</p></div>
     <div class="pl-poster-foot"><span><small>名次</small><b>${rank ?? '—'}</b></span>
       <span><small>战绩</small><b class="du-names">${wins} 胜 ${games - wins} 负</b></span>
       <span><small>奖励</small><b>${paid}/${most}</b></span></div></section>`;

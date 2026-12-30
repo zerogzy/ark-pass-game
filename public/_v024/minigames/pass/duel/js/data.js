@@ -23,7 +23,7 @@ export function bust(key, stage) {
 
 /** 自己有的加上借用的，都能带。 */
 export const usable = () => [...new Set([...store.owned, ...store.table.loans])].filter(info);
-export const isLoan = (key) => !store.owned.has(key);
+export const isLoan = (key) => !store.owned.has(key) && store.table.loans.includes(key);
 export const canBring = (key) => store.owned.has(key) || store.table.loans.includes(key);
 export const costOf = (keys) => keys.reduce((sum, key) => sum + (info(key)?.cost || 0), 0);
 
@@ -57,6 +57,9 @@ export async function loadHome() {
   setBalance(home.balance);
   return home;
 }
+
+/** 第一章没打完时，接下来该打的那位守擂人；打完了是 undefined。 */
+export const starterKeeper = () => store.home.chapters[0].keepers.find(({ open, cleared }) => open && !cleared);
 
 /** 牌组改过之后只更新这两项，不用重取大厅。 */
 export function keepDecks({ decks, defense }) {

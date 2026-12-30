@@ -12,6 +12,7 @@ const store = await import('../app/expedition/store.js');
 const { registerExpedition } = await import('../app/expedition/index.js');
 const { guide } = await import('../app/expedition/guide.js');
 const { closeDb, one, query } = await import('../app/db.js');
+const { saveProfile } = await import('../app/profile.js');
 const { sha256Hex } = await import('../app/util.js');
 const { default: Fastify } = await import('fastify');
 
@@ -173,6 +174,13 @@ test('周榜：按本周最高分排，带自己的名次，换周清空', async
   assert.equal((await store.getRank(c, {}, week)).me, null);
   assert.equal((await store.getRank(a, {}, week + 7 * DAY)).top.length, 0);
   assert.ok(!JSON.stringify(top).includes(a.player_id));
+
+  // 取过一次之后不再读别人的整份存档；改了昵称马上能看到。
+  await query("UPDATE players SET state_json = 'x' || state_json WHERE player_id = ?", [b.player_id]);
+  assert.deepEqual((await store.getRank(a, {}, week)).top, top);
+  await query('UPDATE players SET state_json = substr(state_json, 2) WHERE player_id = ?', [b.player_id]);
+  await saveProfile(b, { nickname: '<i>乙</i>' });
+  assert.equal((await store.getRank(a, {}, week)).top[0].label, '<i>乙</i>');
 });
 
 test('选人：拥有的每位一条，预览带生命、加成和牌；图鉴齐全', async () => {
