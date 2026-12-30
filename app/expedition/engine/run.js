@@ -9,22 +9,23 @@ import { ENCOUNTERS } from '../content/enemies-normal.js';
 import { BANDS } from '../content/bands.js';
 import { ENEMIES } from '../content/enemies.js';
 import { BOSSES_BY_ACT, ELITES_BY_ACT } from '../content/enemies-strong.js';
-import { EVENTS } from '../content/events.js';
 import { endTurn, pickCards, playCard, startBattle } from './battle.js';
-import { chooseOption, leaveEvent } from './event.js';
+import { installChip } from './install.js';
 import { gainCard, gainRelic, openShop, priceOf, removePrice, rollCards, rollRelics } from './loot.js';
 import { createMap, nextNodes } from './map.js';
+import { backToRoom, chooseRoom, leaveRoom, openRoom } from './rooms.js';
 import { changeHp, changeSupply, refinable, refineCard, removeCard } from './run-effects.js';
 import { pickOne, randomInt } from './rng.js';
 import { scoreOf } from './score.js';
 import { note } from './notes.js';
 import { squadCards, squadHp } from './squad.js';
 import { modOf } from './values.js';
+import { dueVisit, interrupt, pickRoom, revealUnknown } from './visits.js';
 
 export const ACTS = 3;
 
 /** 局面的版本，旧的接不上就加 1。 */
-export const RUN_VERSION = 2;
+export const RUN_VERSION = 3;
 
 function newMap(run) {
   const id = pickOne(run, BOSSES_BY_ACT[run.act - 1]);
@@ -44,6 +45,7 @@ export function createRun({ runId, seed, depth, squad }) {
     screen: BANDS.size ? 'band' : 'map',
     squad,
     band: '',
+    /** 行囊里还没装的芯片；整局的长期标记（欠的账、种下的种子、问号的机会）；干员机制的整局数据。 */
     chips: [],
     flags: {},
     marks: {},
@@ -60,7 +62,6 @@ export function createRun({ runId, seed, depth, squad }) {
     reward: null,
     shop: null,
     event: null,
-    chest: null,
     result: null,
   };
   run.hp = Math.round(run.maxHp * (1 + depthMods(depth).startHp));
@@ -75,7 +76,6 @@ export function finishRun(run, outcome, events) {
   run.reward = null;
   run.shop = null;
   run.event = null;
-  run.chest = null;
   run.result = { outcome, act: run.act, ...scoreOf(run, outcome) };
   events.push({ type: 'run_end', outcome, score: run.result.score });
 }
@@ -103,13 +103,21 @@ const ENTER = {
   shop: (run) => openShop(run),
   rest: () => {},
   chest(run, events) {
-    run.chest = { relics: rollRelics(run, 1) };
+    openRoom(run, 'chest', events);
     note(run, 'chest', {}, events);
   },
-  event(run) {
-    run.event = { id: unseen(run, 'events', EVENTS, (event) => event.id).id, done: null };
+  event(run, events) {
+    const becomes = revealUnknown(run, events);
+    if (becomes === 'visit') openRoom(run, dueVisit(run), events);
+    else if (becomes === 'room') openRoom(run, pickRoom(run), events);
+    else enter(run, becomes, events);
   },
 };
+
+function enter(run, kind, events) {
+  run.screen = ['elite', 'boss'].includes(kind) ? 'battle' : kind;
+  ENTER[kind](run, events);
+}
 
 function move(run, { node: id }, events) {
   const node = nextNodes(run.map).includes(id) ? run.map.nodes.find((item) => item.id === id) : null;
@@ -119,22 +127,30 @@ function move(run, { node: id }, events) {
   run.stats.nodes += 1;
   run.stats.depthNodes += run.act;
   events.push({ type: 'node', id, kind: node.kind });
-  run.screen = ['elite', 'boss'].includes(node.kind) ? 'battle' : node.kind;
   note(run, 'node', { kind: node.kind }, events);
-  ENTER[node.kind](run, events);
+  if (['shop', 'rest'].includes(node.kind) && interrupt(run, node.kind, events)) return;
+  enter(run, node.kind, events);
 }
 
 /** 战斗分出胜负后：输了结束，赢了发补给、收藏品，摆出三选一。 */
 function afterBattle(run, events) {
-  const { kind, over, turn, harmed = false } = run.battle;
+  const { kind, over, turn, harmed = false, room } = run.battle;
   if (!over) return;
   if (over === 'lose') {
     finishRun(run, 'lose', events);
     return;
   }
+  if (over === 'draw') {
+    backToRoom(run, 'draw', events);
+    return;
+  }
   run.battle = null;
   run.stats[{ battle: 'battles', elite: 'elites', boss: 'bosses' }[kind]] += 1;
-  if (over === 'win') note(run, 'battle_won', { kind, turns: turn, harmed }, events);
+  note(run, 'battle_won', { kind, turns: turn, harmed }, events);
+  if (room) {
+    backToRoom(run, 'win', events);
+    return;
+  }
   if (kind === 'boss' && run.act === ACTS) {
     finishRun(run, 'win', events);
     return;
@@ -264,21 +280,11 @@ const ACTIONS = {
     },
   },
   event: {
-    choose(run, action, events) {
-      chooseOption(run, action, deckCard, events);
-      if (run.hp <= 0) finishRun(run, 'lose', events);
-    },
-    leave(run) {
-      leaveEvent(run);
-      toMap(run);
-    },
-  },
-  chest: {
-    open(run, { index = 0 }, events) {
-      const relic = run.chest.relics[index];
-      if (relic) gainRelic(run, relic, events);
-      run.chest = null;
-      toMap(run);
+    choose: chooseRoom,
+    leave(run, action, events) {
+      const then = leaveRoom(run);
+      if (then) enter(run, then, events);
+      else toMap(run);
     },
   },
   band: {
@@ -300,6 +306,10 @@ export function perform(run, action) {
   if (run.screen === 'over') throw new HttpError(409, '这一局已经结束了。');
   if (action.type === 'abandon') {
     finishRun(run, 'abandon', events);
+    return events;
+  }
+  if (action.type === 'install' && run.screen !== 'battle') {
+    installChip(run, action, events);
     return events;
   }
   const actions = ACTIONS[run.screen];

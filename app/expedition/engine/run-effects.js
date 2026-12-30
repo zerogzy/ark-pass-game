@@ -21,6 +21,12 @@ export function changeSupply(run, n, events) {
   if (run.supply !== before) events.push({ type: 'supply', n: run.supply - before, value: run.supply });
 }
 
+export function changeMaxHp(run, n, events) {
+  run.maxHp = Math.max(1, run.maxHp + n);
+  run.hp = Math.min(run.maxHp, run.hp + Math.max(0, n));
+  events.push({ type: 'max_hp', n, value: run.maxHp, hp: run.hp });
+}
+
 export function removeCard(run, card, events) {
   run.deck = run.deck.filter((item) => item !== card);
   events.push({ type: 'card_remove', uid: card.uid, id: card.id });
@@ -37,17 +43,13 @@ const OPS = {
   hp: (run, fx, card, events) => changeHp(run, fx.n, events),
   hpPct: (run, fx, card, events) => changeHp(run, percent(run, fx.n), events),
   supply: (run, fx, card, events) => changeSupply(run, fx.n, events),
-  maxHp(run, fx, card, events) {
-    run.maxHp = Math.max(1, run.maxHp + fx.n);
-    run.hp = Math.min(run.maxHp, run.hp + Math.max(0, fx.n));
-    events.push({ type: 'max_hp', n: fx.n, value: run.maxHp, hp: run.hp });
-  },
+  maxHp: (run, fx, card, events) => changeMaxHp(run, fx.n, events),
   relic(run, fx, card, events) {
     const [id] = rollRelics(run, 1);
     if (id) gainRelic(run, id, events);
   },
   card(run, fx, card, events) {
-    const [gained] = rollCards(run, fx.rare ? 'boss' : 'battle', 1);
+    const [gained] = rollCards(run, fx.rare ? 'rare' : 'battle', 1);
     if (gained) gainCard(run, gained, events);
   },
   noise(run, fx, card, events) {

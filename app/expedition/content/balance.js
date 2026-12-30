@@ -38,7 +38,7 @@ export const PRICES = { card: 45, rareCard: 65, aceCard: 105, relic: 140, remove
  * 拿牌时的机会：每一档（常见、少见、王牌）的权重，联动牌和中立牌占多少，已精修的机会按层数。
  */
 export const LOOT = {
-  tiers: { battle: [62, 36, 2], elite: [35, 50, 15], boss: [0, 0, 100], shop: [45, 45, 10] },
+  tiers: { battle: [62, 36, 2], elite: [35, 50, 15], boss: [0, 0, 100], shop: [45, 45, 10], rare: [0, 75, 25] },
   link: 0.08,
   neutral: 0.12,
   refined: [0, 0.15, 0.3],
