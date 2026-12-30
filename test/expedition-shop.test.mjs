@@ -40,7 +40,7 @@ test('每层第一次遇到行商有一件半价，同一层第二次没有，�
   const run = shop();
   const sale = goodsOf(run).filter((item) => item.sale);
   assert.equal(sale.length, 1);
-  assert.ok(sale[0].price <= 85);
+  assert.ok(sale[0].price <= 127, '最贵的收藏品 230 上下浮动一成，再半价');
   openShop(run);
   assert.equal(goodsOf(run).filter((item) => item.sale).length, 0);
   run.act = 2;

@@ -8,10 +8,10 @@ import { replaceInHand } from '../hand.js';
 import { isNimble } from '../traits.js';
 import { val } from '../values.js';
 
-const LEFTOVER = 2;
+const LEFTOVER = 1;
 /** 剑雨残片每场战斗管用几次。 */
-const SHARDS = 3;
-const CROWN_CUT = 2;
+const SHARDS = 2;
+const CROWN_CUT = 1;
 /** 牌组多小才算小。 */
 const LEAN = 15;
 
@@ -40,7 +40,7 @@ const RULES = {
 
   fifth: {
     repeat(ctx) {
-      if (ctx.battle.played !== 4 || usedTimes(ctx.battle, 'fifth')) return 0;
+      if (ctx.battle.played !== 5 || usedTimes(ctx.battle, 'fifth')) return 0;
       use(ctx, 'fifth');
       return 1;
     },

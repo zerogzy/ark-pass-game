@@ -40,17 +40,17 @@ const later = (...fx) => ({ op: 'later', fx });
 
 const FIGHT = [
   // 连打
-  { id: 'whetstone', name: '磨刀石', tag: 'many', triggers: [{ on: 'playAttack', every: 12, fx: [status('strength', 1)] }] },
-  { id: 'windbell', name: '车窗风铃', tag: 'many', triggers: [{ on: 'play', every: 8, fx: [draw(1)] }] },
+  { id: 'whetstone', name: '磨刀石', tag: 'many', triggers: [{ on: 'playAttack', every: 14, fx: [status('strength', 1)] }] },
+  { id: 'windbell', name: '车窗风铃', tag: 'many', triggers: [{ on: 'play', every: 10, fx: [draw(1)] }] },
   { id: 'domino', name: '多米诺骨牌', tag: 'many', text: '打出的牌比上一张贵 1 点费用时，抽 1 张牌（每回合 1 次）。' },
-  { id: 'fifth', name: '第五乐章', tag: 'many', text: '每回合的第 5 张牌打两遍。' },
+  { id: 'fifth', name: '第六乐章', tag: 'many', text: '每回合的第 6 张牌打两遍。' },
 
   // 弃牌
-  { id: 'dart', name: '回旋镖', tag: 'discard', triggers: [{ on: 'discard', fx: [lose(2)] }] },
+  { id: 'dart', name: '回旋镖', tag: 'discard', triggers: [{ on: 'discard', fx: [lose(1)] }] },
   { id: 'watch', name: '走快的怀表', tag: 'discard', triggers: [{ on: 'turnEnd', when: 'emptyHand', fx: [later(draw(1))] }] },
 
   // 小牌组：牌少，洗得勤
-  { id: 'magazine', name: '空弹匣', tag: 'lean', triggers: [{ on: 'shuffle', fx: [block(6)] }] },
+  { id: 'magazine', name: '空弹匣', tag: 'lean', triggers: [{ on: 'shuffle', fx: [block(4)] }] },
   { id: 'sandglass', name: '倒放的沙漏', tag: 'lean', triggers: [{ on: 'shuffle', limit: 1, fx: [energy(1)] }] },
   { id: 'record', name: '跳针的唱片', tag: 'lean', triggers: [{ on: 'shuffle', every: 2, fx: [status('strength', 1)] }] },
   { id: 'feather', name: '一根羽毛', tag: 'lean', triggers: [{ on: 'turnStart', when: 'leanDeck', every: 2, fx: [draw(1)] }] },
@@ -58,9 +58,9 @@ const FIGHT = [
   { id: 'scissors', name: '裁纸刀', tag: 'lean', outside: { on: 'card_removed', fx: [{ op: 'maxHp', n: 2 }] } },
 
   // 消耗
-  { id: 'shredder', name: '碎纸机', tag: 'exhaust', triggers: [{ on: 'exhaust', fx: [block(2), draw(1)], limit: 1 }] },
+  { id: 'shredder', name: '碎纸机', tag: 'exhaust', triggers: [{ on: 'exhaust', fx: [draw(1)], limit: 1 }] },
   { id: 'stove', name: '酒精炉', tag: 'exhaust', triggers: [{ on: 'exhaust', fx: [status('burn', 1, 'foes')] }] },
-  { id: 'compost', name: '堆肥桶', tag: 'exhaust', triggers: [{ on: 'exhaust', every: 4, limit: 1, fx: [energy(1)] }] },
+  { id: 'compost', name: '堆肥桶', tag: 'exhaust', triggers: [{ on: 'exhaust', every: 5, limit: 1, fx: [energy(1)] }] },
   { id: 'ash', name: '烟灰缸', tag: 'exhaust', triggers: [{ on: 'turnStart', fx: [{ op: 'lose', n: 0, to: 'random', per: { what: 'exhausted', n: 1 } }] }] },
   { id: 'thermometer', name: '裂开的温度计', tag: 'exhaust', after: ['stove', 'core'], mods: { burnPlus: 1 } },
 
@@ -72,28 +72,28 @@ const FIGHT = [
   // 失血
   { id: 'glove', name: '荆棘手套', tag: 'blood', triggers: [{ on: 'hurt', limit: 1, fx: [lose(1)] }] },
   { id: 'bandage', name: '半卷绷带', tag: 'blood', triggers: [{ on: 'hurt', limit: 1, fx: [block(2)] }] },
-  { id: 'scarf', name: '旧围巾', tag: 'blood', triggers: [{ on: 'turnStart', when: 'lowHp', fx: [energy(1)] }] },
+  { id: 'scarf', name: '旧围巾', tag: 'blood', triggers: [{ on: 'turnStart', when: 'lowHp', every: 2, fx: [energy(1)] }] },
   { id: 'ledger', name: '血写的账本', tag: 'blood', triggers: [{ on: 'hurt', every: 3, fx: [draw(1)] }] },
 
   // 回复
   { id: 'medkit', name: '野外药箱', tag: 'heal', triggers: [{ on: 'battleEnd', fx: [{ op: 'heal', n: 2 }] }] },
-  { id: 'syrup', name: '枇杷膏', tag: 'heal', triggers: [{ on: 'heal', limit: 1, fx: [lose(4)] }] },
-  { id: 'soda', name: '摇过的汽水', tag: 'heal', triggers: [{ on: 'heal', every: 3, fx: [status('strength', 1)] }] },
+  { id: 'syrup', name: '枇杷膏', tag: 'heal', triggers: [{ on: 'heal', limit: 1, fx: [lose(3)] }] },
+  { id: 'soda', name: '摇过的汽水', tag: 'heal', triggers: [{ on: 'heal', every: 4, fx: [status('strength', 1)] }] },
 
   // 减益和控制
-  { id: 'flare', name: '信号枪', tag: 'debuff', triggers: [{ on: 'turnStart', every: 4, fx: [status('vulnerable', 1, 'foes')] }] },
-  { id: 'gasmask', name: '旧防毒面具', tag: 'debuff', triggers: [{ on: 'turnStart', every: 4, fx: [status('weak', 1, 'foes')] }] },
-  { id: 'lens', name: '观测镜片', tag: 'debuff', mods: { vulnerable: 0.15 } },
-  { id: 'pin', name: '一盒图钉', tag: 'debuff', triggers: [{ on: 'debuff', every: 3, fx: [lose(5)] }] },
+  { id: 'flare', name: '信号枪', tag: 'debuff', triggers: [{ on: 'turnStart', every: 5, fx: [status('vulnerable', 1, 'foes')] }] },
+  { id: 'gasmask', name: '旧防毒面具', tag: 'debuff', triggers: [{ on: 'turnStart', every: 5, fx: [status('weak', 1, 'foes')] }] },
+  { id: 'lens', name: '观测镜片', tag: 'debuff', mods: { vulnerable: 0.25 } },
+  { id: 'pin', name: '一盒图钉', tag: 'debuff', triggers: [{ on: 'debuff', every: 3, fx: [lose(4)] }] },
   { id: 'rope', name: '登山绳结', tag: 'control', mods: { bindPlus: 1 } },
   { id: 'icepick', name: '冰镐', tag: 'control', triggers: [{ on: 'roundEnd', when: 'foeHeld', fx: [later(draw(1))] }] },
 
   // 百搭
   { id: 'nameplate', name: '擦亮的铭牌', tag: 'any', triggers: [{ on: 'kill', every: 2, fx: [status('strength', 1)] }] },
   { id: 'casing', name: '弹壳项链', tag: 'any', triggers: [{ on: 'kill', fx: [draw(1)] }] },
-  { id: 'anchor', name: '锚链', tag: 'any', text: '没用完的费用留到下回合，最多 2 点。' },
+  { id: 'anchor', name: '锚链', tag: 'any', text: '没用完的费用留到下回合，最多 1 点。' },
   { id: 'dice', name: '灌铅骰子', tag: 'any', triggers: [{ on: 'turnStart', every: 3, fx: [{ op: 'cut', n: 1 }] }] },
-  { id: 'blackbox', name: '黑匣子', tag: 'any', triggers: [{ on: 'turnStart', when: 'strongFight', every: 3, fx: [status('strength', 1), block(4)] }] },
+  { id: 'blackbox', name: '黑匣子', tag: 'any', triggers: [{ on: 'turnStart', when: 'strongFight', every: 3, fx: [status('strength', 1), block(2)] }] },
 ];
 
 /** 战斗之外起作用的：路上、行商、休整。 */
@@ -105,7 +105,7 @@ const TRAVEL = [
   { id: 'needle', name: '最后一支针剂', mods: { revive: 0.1 } },
   { id: 'coin', name: '压岁钱', outside: { on: 'shop_left', when: 'thrifty', fx: [{ op: 'supply', n: 40 }] } },
   { id: 'heart', name: '备用心率带', outside: { on: 'battle_won', when: 'strong', fx: [{ op: 'maxHp', n: 2 }] } },
-  { id: 'toolbox', name: '工程部工具箱', pickup: [{ op: 'refineRandom', n: 2 }], outside: { on: 'act', fx: [{ op: 'refineRandom', n: 2 }] } },
+  { id: 'toolbox', name: '工程部工具箱', pickup: [{ op: 'refineRandom', n: 1 }], outside: { on: 'act', fx: [{ op: 'refineRandom', n: 1 }] } },
   { id: 'stamp', name: '集章卡', outside: { on: 'node', when: 'unknown', every: 3, fx: [{ op: 'chip' }] } },
 ].map((relic) => ({ ...relic, tag: 'travel' }));
 
