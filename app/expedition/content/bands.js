@@ -19,7 +19,7 @@ export const BAND_LIST = [
     id: 'mind', name: '心胜于物分队', line: '打不到我的，只会让我更完整。',
     task: {
       text: '没失去生命就赢下作战', on: 'battle_won', count: (run, { harmed }) => (harmed ? 0 : 1),
-      steps: [{ need: 1, reward: 'relic' }, { need: 2, reward: 'relic' }, { need: 3, reward: 'relic' }], loop: true,
+      steps: [{ need: 2, reward: 'relic' }, { need: 3, reward: 'relic' }], loop: true,
     },
   },
   {
@@ -32,12 +32,12 @@ export const BAND_LIST = [
   },
   {
     id: 'fortress', name: '堡垒战术分队', line: '墙在，人就在。', suits: ['tank', 'support'],
-    mods: { keepBlock: 0.25 }, triggers: [{ on: 'battleStart', fx: [{ op: 'block', n: 6 }] }],
+    mods: { keepBlock: 0.2 }, triggers: [{ on: 'battleStart', fx: [{ op: 'block', n: 4 }] }],
     pickup: [{ op: 'refineOwn', jobs: ['tank', 'support'], n: 2 }],
   },
   {
     id: 'ranged', name: '远程战术分队', line: '看得远的先开枪。', suits: ['sniper', 'caster'],
-    triggers: [{ on: 'battleStart', fx: [status('vulnerable', 2, 'foes')] }],
+    triggers: [{ on: 'battleStart', fx: [status('vulnerable', 1, 'foes')] }],
     pickup: [{ op: 'refineOwn', jobs: ['sniper', 'caster'], n: 2 }],
   },
   {
@@ -52,7 +52,7 @@ export const BAND_LIST = [
   {
     id: 'research', name: '研究分队', line: '每一种路都要有人走过。',
     unlock: { text: '出发过 3 次', key: 'runs', need: 3 },
-    task: { text: '走过不同种类的节点', on: 'node', mode: 'kinds', count: (run, { kind }) => kind, steps: [{ need: 6, reward: 'relic' }, { need: 6, reward: 'relic' }], loop: true },
+    task: { text: '走过不同种类的节点', on: 'node', mode: 'kinds', count: (run, { kind }) => kind, steps: [{ need: 7, reward: 'relic' }], loop: true },
   },
   {
     id: 'swarm', name: '集群分队', line: '一个人打不过，就打七下。',
@@ -74,14 +74,14 @@ export const BAND_LIST = [
   {
     id: 'salvage', name: '物尽其用分队', line: '没有废品，只有还没谈拢的价钱。',
     unlock: { text: '打到深度 2', key: 'depth', need: 2 },
-    mods: { sell: 3, refresh: 1 }, pickup: [{ op: 'supply', n: 40 }],
+    mods: { sell: 3, refresh: 1 }, pickup: [{ op: 'supply', n: 60 }, { op: 'relic' }],
   },
   {
     id: 'people', name: '以人为本分队', line: '行李越少，走得越远。',
     unlock: { text: '通关一次', key: 'wins', need: 1 },
     mods: { removeCost: -0.5 },
     task: {
-      text: '进新一层时牌组不超过 15 张', on: 'act', count: (run) => (run.deck.length <= 15 ? 1 : 0),
+      text: '进新一层时牌组不超过 16 张', on: 'act', count: (run) => (run.deck.length <= 16 ? 1 : 0),
       steps: [{ need: 1, reward: 'bossRelic' }], loop: true,
     },
   },
@@ -95,7 +95,7 @@ export const BAND_LIST = [
     unlock: { text: '累计击败 3 名首领', key: 'bosses', need: 3 },
     task: {
       text: '击倒敌人', on: 'battle_won', count: (run, { kills }) => kills,
-      steps: [{ need: 8, reward: 'chip' }, { need: 12, reward: 'relic' }, { need: 15, reward: 'relic' }], loop: true,
+      steps: [{ need: 15, reward: 'relic' }], loop: true,
     },
   },
 ];

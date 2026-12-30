@@ -3,7 +3,7 @@ const listeners = [];
 
 export const listen = (fn) => listeners.push(fn);
 
-/** what：battle_won、turn_done、node、deck_changed、act、event_done、chest、shop_left。data 是这件事的数。 */
+/** what：battle_won、turn_done、node、deck_changed、act、event_done、chest、shop_left、card_removed。data 是这件事的数。 */
 export function note(run, what, data, events) {
   for (const fn of listeners) fn(run, what, data, events);
 }

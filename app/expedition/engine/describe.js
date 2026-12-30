@@ -2,6 +2,7 @@
 import { BAND_LIST, BANDS } from '../content/bands.js';
 import { RELICS } from '../content/relics.js';
 import { stepOf } from './bands.js';
+import { outsideText } from './outside.js';
 import { effectTexts } from './run-effects.js';
 import { triggerText } from './text.js';
 
@@ -28,17 +29,19 @@ const MOD_TEXT = {
   unknownSupply: (n) => `每走进一个问号，补给 ${signed(n)}`,
 };
 
-function describe({ mods = {}, triggers = [], pickup = [] }, lead = '') {
+function describe({ mods = {}, triggers = [], pickup = [], outside, text = '' }, lead = '') {
   return [
     ...(pickup.length ? [`${lead}${effectTexts(pickup).join('，')}。`] : []),
     ...Object.entries(mods).map(([key, n]) => `${MOD_TEXT[key](n)}。`),
+    text,
     ...triggers.map((trigger) => triggerText(trigger)),
+    ...(outside ? [outsideText(outside)] : []),
   ];
 }
 
 export function relicView(id) {
   const relic = RELICS.get(id);
-  return { id, name: relic.name, boss: Boolean(relic.boss), text: describe(relic).join('') };
+  return { id, name: relic.name, boss: Boolean(relic.boss), tag: relic.tag, ops: [relic.needs || []].flat(), text: describe(relic, '拿到时').join('') };
 }
 
 const REWARDS = { relic: '一件收藏品', bossRelic: '一件首领级收藏品', chip: '一枚芯片' };
