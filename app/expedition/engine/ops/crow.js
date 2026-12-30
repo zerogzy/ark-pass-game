@@ -8,7 +8,7 @@ import { alive, has, isOurs, stacks, val } from '../values.js';
 export const STEPS = [3, 7, 12, 18, 25];
 /** 每张牌最多靠收割回这么多。 */
 const REAP_MAX = 3;
-const REAPING = 1.25;
+const REAPING = 1.5;
 
 const marksOf = (run) => run.ops?.crow?.marks || 0;
 export const flowLevel = (run) => STEPS.filter((need) => marksOf(run) >= need).length;
@@ -177,7 +177,7 @@ export const CROW_MECH = {
         state.swept = true;
       }
       // 专注：只会打中一名的攻击多打一段。
-      if (has(battle, 'focus') && card.key === ctx.key && (alive(battle).length === 1 || (single && !patch.sweep))) patch.moreTimes = (ctx.moreTimes || 0) + 1;
+      if (has(battle, 'focus') && card.key === ctx.key && (alive(battle).length === 1 || (single && !patch.sweep))) patch.moreTimes = 1;
       return patch;
     },
     repeat(ctx, def) {

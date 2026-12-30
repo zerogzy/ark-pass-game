@@ -11,33 +11,33 @@ export const SBELL = {
   id: 'char_1046_sbell2',
   name: '圣聆初雪',
   mech: { name: '积雪', text: '每回合积 1 层雪，敌人每次行动前踩雪掉血，踩多了会冻住。' },
-  talent: { name: '圣山的祝福', text: '没打攻击牌的回合结束时，护盾 +4、积雪 +1。每场一次，致命伤后留 1 点生命，冻住所有敌人。' },
+  talent: { name: '圣山的祝福', text: '至多打 1 张攻击牌的回合结束时，护盾 +4、积雪 +1。每场一次，致命伤后留 1 点生命，冻住所有敌人。' },
   paths: [
-    { name: '静候落雪', text: '几乎不打攻击牌，让雪越积越厚。' },
+    { name: '静候落雪', text: '每回合至多出手一次，让雪越积越厚。' },
     { name: '一场雪崩', text: '攒满积雪，一次全推下去。' },
     { name: '冻住再敲', text: '寒冷叠满，趁冻结打三倍的冰棱。' },
   ],
   deck: ['sbell_ring', 'sbell_curtain', 'sbell_fall', 'sbell_curtain', 'sbell_ring', 'sbell_curtain', 'sbell_shove', 'sbell_fall', 'sbell_curtain', 'sbell_ring'],
 
   cards: [
-    attack('sbell_ring', '摇铃', 1, 0, [{ op: 'ring', n: [6, 7], need: [4, 2] }]),
-    skill('sbell_curtain', '雪帘', 1, 0, [block([6, 7]), { ...later(draw(1)), ...QUIET }], { up: { fx: [block(7), { ...later(draw(1), energy(1)), ...QUIET }] } }),
+    attack('sbell_ring', '摇铃', 1, 0, [{ op: 'ring', n: [7, 9], need: [4, 2] }]),
+    skill('sbell_curtain', '雪帘', 1, 0, [block([7, 8]), { ...later(draw(1)), ...QUIET }], { up: { fx: [block(8), { ...later(draw(1), energy(1)), ...QUIET }] } }),
     skill('sbell_fall', '落雪', 1, 0, [snow(2)], { up: { fx: [snow(2), draw(1)] } }),
 
     attack('sbell_chime', '铃音吹雪', 1, 1, [all(4), cold(1, 'foes'), { op: 'echoBell' }], { skill: true, up: { cost: 0 } }),
-    attack('sbell_shove', '推雪', 1, 1, [melt({ n: 3 }), hit(0, { per: per('melted', 6) })], {
-      up: { fx: [melt({ n: 3 }), hit(0, { per: per('melted', 6) }), { op: 'refreeze', when: 'foeDown' }] },
+    attack('sbell_shove', '推雪', 1, 1, [melt({ n: 3 }), hit(0, { per: per('melted', 9) })], {
+      up: { fx: [melt({ n: 3 }), hit(0, { per: per('melted', 9) }), { op: 'refreeze', when: 'foeDown' }] },
     }),
     skill('sbell_wait', '静候', 0, 1, [energy(1), draw([1, 2]), { op: 'hush' }]),
     skill('sbell_blind', '雪盲', 1, 1, [inflict('weak', 1, { to: 'foes' }), cold(1, 'weakest')], {
       up: { fx: [inflict('weak', 1, { to: 'foes' }), cold(1, 'foes')] },
     }),
     skill('sbell_prayer', '祷词', 1, 1, [draw(2), draw([1, 2], QUIET)]),
-    skill('sbell_tread', '踏雪', 1, 1, [{ op: 'slippery' }], { up: { fx: [snow(1), { op: 'slippery' }] } }),
+    skill('sbell_tread', '踏雪', 1, 1, [{ op: 'slippery' }], { up: { cost: 0 } }),
     attack('sbell_icicle', '冰棱', 1, 1, [hit(7), hit(7, { times: 2, when: 'foeFrozen' })], {
       up: { fx: [hit(7), hit(7, { times: 2, when: 'foeFrozen' }), cold(1, 'foe', { when: 'foeWarm' })] },
     }),
-    skill('sbell_hearth', '围炉', 1, 1, [melt(), block(0, { per: per('melted', 4) })], { up: { fx: [melt({ keep: 2 }), block(0, { per: per('melted', 5) })] } }),
+    skill('sbell_hearth', '围炉', 1, 1, [melt({ n: 2 }), block(0, { per: per('melted', 8) })], { up: { fx: [melt({ n: 2 }), block(0, { per: per('melted', 8) }), draw(1)] } }),
     skill('sbell_bough', '积雪压枝', 1, 1, [snow([1, 2], { waited: 1 })], { keep: true }),
     skill('sbell_offering', '供品', 0, 1, [energy([1, 2]), later(snow(2))], { exhaust: true }),
 
@@ -47,14 +47,14 @@ export const SBELL = {
     power('sbell_endless', '无垠的雪景', 1, 2, [rule('flurry', '每积 1 层雪，所有敌人失去 2 点生命', { n: 1 })], {
       up: { fx: [rule('flurry', '每积 1 层雪，所有敌人失去 2 点生命，冻结的失去 4 点', { n: 2 })] },
     }),
-    power('sbell_mount', '不动的圣山', 2, 2, [rule('mount', '没打攻击牌的回合过后，护盾不清空')], { up: { cost: 1 } }),
+    power('sbell_mount', '不动的圣山', 2, 2, [rule('mount', '至多打 1 张攻击牌的回合过后，护盾不清空')], { up: { cost: 1 } }),
     power('sbell_thaw', '解冻的声音', 1, 2, [rule('thawing', '敌人解冻时失去最大生命的 12%，首领最多 25 点', { n: 1 })], {
       up: { fx: [rule('thawing', '敌人解冻时失去最大生命的 12%，首领最多 25 点；其他敌人失去一半', { n: 2 })] },
     }),
     skill('sbell_gaze', '圣女的注视', 2, 2, [{ op: 'freeze', n: 3 }], { exhaust: true, up: { cost: 1 } }),
 
     skill('sbell_bow', '群山俯首', 2, 3, [{ op: 'trample', n: [1, 2] }], { skill: true }),
-    attack('sbell_avalanche', '雪崩', 3, 3, [melt(), all(0, { per: per('melted', 5) })], { up: { cost: 2 } }),
+    attack('sbell_avalanche', '雪崩', 3, 3, [melt(), all(0, { per: per('melted', 8) })], { up: { cost: 2 } }),
     power('sbell_winter', '永冬', 2, 3, [rule('winter', '冻结的敌人也会踩雪；冻住时寒冷不清零')], { up: { cost: 1 } }),
   ],
 };

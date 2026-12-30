@@ -23,14 +23,14 @@ export const NECRAS = {
     attack('necras_wither', '凋零', 1, 0, [hit([5, 6]), pick('exhaust', 1, { upTo: true }), hit([5, 6], { when: 'burnt' })], {
       up: { fx: [hit(6), pick('exhaust', 1, { upTo: true }), hit(6, { when: 'burnt' }), draw(1, { when: 'burnt' })] },
     }),
-    skill('necras_shroud', '裹尸布', 1, 0, [block(5, { per: per('servants', 2) })], { up: { fx: [block(5, { per: per('levels', 2) })] } }),
+    skill('necras_shroud', '裹尸布', 1, 0, [block(6, { per: per('servants', 2) })], { up: { fx: [block(7, { per: per('levels', 2) })] } }),
     skill('necras_call', '唤起', 0, 0, [pick('exhaust', 1), draw([1, 2], { when: 'burnt' })]),
 
     skill('necras_send', '差遣', 1, 1, [{ op: 'send' }], { up: { cost: 0 } }),
-    skill('necras_offer', '献祭', 0, 1, [{ op: 'offer' }, lose(0, 'foes', { per: per('tribute', 6) })], {
-      up: { fx: [{ op: 'offer' }, lose(0, 'foes', { per: per('tribute', 6) }), draw(1)] },
+    skill('necras_offer', '献祭', 0, 1, [{ op: 'offer' }, lose(0, 'foes', { per: per('tribute', 9) })], {
+      up: { fx: [{ op: 'offer' }, lose(0, 'foes', { per: per('tribute', 9) }), draw(1)] },
     }),
-    skill('necras_vigil', '守灵', 1, 1, [{ op: 'offer', empty: [0, 1] }, block(6, { per: per('tribute', 5) })]),
+    skill('necras_vigil', '守灵', 1, 1, [{ op: 'offer', empty: [0, 1] }, block(8, { per: per('tribute', 7) })]),
     skill('necras_grave', '陪葬', 0, 1, [energy([1, 2]), draw(1)], { exhaust: true }),
     skill('necras_dig', '掘墓', 1, 1, [{ op: 'dig', n: 2 }]),
     attack('necras_whisper', '低语', 1, 1, [hit([3, 4], { to: 'random', times: 2, timesPer: per('servants', 1) })], {
@@ -48,9 +48,9 @@ export const NECRAS = {
       up: { fx: [aura('turnStart', [draw(1), pick('exhaust', 1, { upTo: true })])] },
     }),
     power('necras_restless', '不得安息', 1, 2, [rule('restless', '每回合前 {n} 次献祭，仆役降为 1 级留下', { n: [1, 2] })]),
-    power('necras_crown', '加冕', 2, 2, [{ op: 'crown', n: [0, 2] }]),
+    power('necras_crown', '加冕', 1, 2, [{ op: 'crown', n: [0, 2] }]),
 
-    skill('necras_coronation', '冠死以冕', 3, 3, [lose(16, 'foes'), { op: 'merge' }], { skill: true, up: { cost: 2 } }),
+    skill('necras_coronation', '冠死以冕', 2, 3, [lose(22, 'foes'), { op: 'merge' }], { skill: true, up: { cost: 1 } }),
     skill('necras_requiem', '万灵同葬', 2, 3, [{ op: 'offerAll', n: 8 }, draw(0, { per: per('offeredCount', 1) })], {
       up: { fx: [{ op: 'offerAll', n: 8 }, draw(0, { per: per('offeredCount', 1) }), { op: 'raise' }] },
     }),

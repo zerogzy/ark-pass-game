@@ -1,4 +1,4 @@
-/** 蓝毒：神经毒素。她的攻击每命中一段加 1 层，我方回合结束时发作，扣掉等于层数的生命，然后层数减半。 */
+/** 蓝毒：神经毒素。她的攻击每命中一段加 1 层，我方回合结束时发作，扣掉等于层数的生命，然后退掉三分之一。 */
 import { addStatus, loseHp, runEffects, targetsOf } from '../effects.js';
 import { drawCards } from '../hand.js';
 import { pickOne } from '../rng.js';
@@ -28,11 +28,12 @@ function strikeVenom(ctx, foe) {
   if (venomOf(foe) && foe.hp > 0) loseHp(ctx, foe, venomOf(foe), ID);
 }
 
-/** 发作之后剩几层：平时减半，有毒腺时只少几层。 */
+/** 发作之后剩几层：平时退掉三分之一，有毒腺时只少几层。 */
 function fade(ctx, foe) {
   const n = venomOf(foe);
   const { gland = 0 } = ctx.battle.rules;
-  addStatus(ctx, foe, ID, -(gland ? Math.min(n, gland > 1 ? 3 : 4) : Math.ceil(n / 3)));
+  const gone = Math.ceil(n / 3);
+  addStatus(ctx, foe, ID, -(gland ? Math.min(gone, gland) : gone));
 }
 
 const randomFoe = (ctx) => {
@@ -44,7 +45,7 @@ const randomFoe = (ctx) => {
 
 export const BLUEP_MECH = {
   code: 'bluep',
-  statuses: { [ID]: { name: '毒素', debuff: true, text: '我方回合结束时失去等同层数的生命，然后层数减半。' } },
+  statuses: { [ID]: { name: '毒素', debuff: true, text: '我方回合结束时失去等同层数的生命，然后减少三分之一。' } },
   aimed: ['venom', 'onset', 'numb', 'extract', 'contagion', 'venomBlast'],
 
   ops: {
@@ -76,14 +77,12 @@ export const BLUEP_MECH = {
       ctx.battle.energy += gain;
       ctx.events.push({ type: 'energy', n: gain, value: ctx.battle.energy, by: ctx.by, act: ctx.act });
     },
-    /** 清掉自己的减益，每清一种给随机敌人毒素；一种都没有时换成别的好处。 */
+    /** 清掉自己的减益，给随机敌人毒素，每清一种再给一次。 */
     antidote(ctx, fx) {
       const { battle } = ctx;
       const kinds = Object.keys(battle.me.status).filter((id) => STATUSES[id].debuff);
       for (const id of kinds) addStatus(ctx, battle.me, id, -battle.me.status[id]);
-      const n = kinds.length || (ctx.up ? 1 : 0);
-      for (let i = 0; i < n; i += 1) addVenom(ctx, randomFoe(ctx), fx.n);
-      if (!kinds.length) drawCards(ctx, 2);
+      for (let i = 0; i <= kinds.length; i += 1) addVenom(ctx, randomFoe(ctx), val(fx.n, ctx.up));
     },
     contagion(ctx, fx) {
       const n = venomOf(ctx.target);
@@ -113,9 +112,7 @@ export const BLUEP_MECH = {
     hop: (env, fx) => ['下一张攻击牌多打 ', env.number(val(fx.n, env.up)), ' 段'],
     numb: (env, fx) => ['目标每有 ', env.number(val(fx.per6, env.up)), ' 层毒素，束缚 +1'],
     extract: (env, fx) => ['收回目标一半毒素，每 3 层得 1 点费用，最多 ', env.number(val(fx.n, env.up)), ' 点'],
-    antidote: (env, fx) => [
-      '清除自己的减益，每清一种，随机敌人毒素 +', env.number(fx.n), env.up ? '。没有减益就抽 2 张牌，也给一次毒素' : '。没有减益就抽 2 张牌',
-    ],
+    antidote: (env, fx) => ['清除自己的减益，随机敌人毒素 +', env.number(val(fx.n, env.up)), '，每清一种再给一次'],
     contagion: (env, fx) => ['目标的毒素照样给其他敌人；没有其他敌人就 +', env.number(val(fx.n, env.up))],
     venomBlast: (env, fx) => ['目标的炸弹立刻爆炸，伤害每 ', env.number(val(fx.n, env.up)), ' 点，毒素 +1'],
   },
@@ -126,7 +123,7 @@ export const BLUEP_MECH = {
     hop: (env, fx) => ({ id: 'hit', label: '下张加段', n: val(fx.n, env.up), plus: true }),
     numb: () => ({ id: 'bind', label: '束缚', n: null, plus: true }),
     extract: () => ({ id: 'energy', label: '换费用', n: null }),
-    antidote: () => ({ id: 'cleanse', label: '净化', n: null }),
+    antidote: (env, fx) => ({ id: ID, label: '毒素', scope: '随机', n: val(fx.n, env.up), plus: true }),
     contagion: () => ({ id: ID, label: '传染', n: null, scope: '全体' }),
     venomBlast: () => ({ id: ID, label: '毒素', n: null, plus: true }),
   },
@@ -149,7 +146,7 @@ export const BLUEP_MECH = {
       if (def.kind !== 'attack' || !state.hop || ctx.again) return null;
       const moreTimes = state.hop;
       state.hop = 0;
-      return { moreTimes: (ctx.moreTimes || 0) + moreTimes };
+      return { moreTimes };
     },
     /** 神经毒素：中毒的敌人打你，每段轻一点。 */
     damage: ({ battle }, src, target) => (src !== battle.me && target === battle.me && venomOf(src) ? { add: -NUMB } : null),
