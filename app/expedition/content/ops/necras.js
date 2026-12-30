@@ -7,7 +7,7 @@ export const NECRAS = {
   code: 'necras',
   id: 'char_450_necras',
   name: '死芒',
-  mech: { name: '仆役', text: '敌人倒下、牌被消耗，都会化成一名仆役替你打人；最多三名，再来就升级。' },
+  mech: { name: '仆役', text: '敌人倒下，或每回合前 5 张牌被消耗，都会化成一名仆役替你打人；最多三名，再来就升级。' },
   talent: { name: '回光黯淡', text: '开场自带一名仆役。她和仆役打生命不足六成的敌人，伤害 +25%。' },
   paths: [
     { name: '烧牌喂养', text: '越烧牌组越薄，仆役越强。' },
@@ -41,13 +41,13 @@ export const NECRAS = {
     attack('necras_mare', '噩梦', 1, 1, [hit(7), inflict('weak', 1), doom(1, { level: [1, 2] })]),
 
     skill('necras_decay', '折朽', 1, 2, [inflict('bind', 2), doom(3, { n: 2 })], { skill: true, up: { cost: 0 } }),
-    power('necras_malice', '噩愿', 1, 2, [rule('malice', '仆役每出现或升级一次，所有敌人失去 2 点生命', { n: 1 })], {
-      skill: true, up: { fx: [rule('malice', '仆役每出现或升级一次，所有敌人失去 3 点生命；刚出现的立刻行动', { n: 2 })] },
+    power('necras_malice', '噩愿', 1, 2, [rule('malice', '仆役每出现或升级一次，所有敌人失去 2 点生命', { n: 1, short: '仆役来就全体2' })], {
+      skill: true, up: { fx: [rule('malice', '仆役每出现或升级一次，所有敌人失去 3 点生命；刚出现的立刻行动', { n: 2, short: '仆役来就全体3' })] },
     }),
     power('necras_rekindle', '复燃', 1, 2, [aura('turnStart', [draw(1), pick('exhaust', 1)])], {
       up: { fx: [aura('turnStart', [draw(1), pick('exhaust', 1, { upTo: true })])] },
     }),
-    power('necras_restless', '不得安息', 1, 2, [rule('restless', '每回合前 {n} 次献祭，仆役降为 1 级留下', { n: [1, 2] })]),
+    power('necras_restless', '不得安息', 1, 2, [rule('restless', '每回合前 {n} 次献祭，仆役降为 1 级留下', { n: [1, 2], short: ['献祭后留1级', '两次献祭留1级'] })]),
     power('necras_crown', '加冕', 1, 2, [{ op: 'crown', n: [0, 2] }]),
 
     skill('necras_coronation', '冠死以冕', 1, 3, [lose(14, 'foes'), { op: 'merge' }], { skill: true, up: { cost: 0 } }),
