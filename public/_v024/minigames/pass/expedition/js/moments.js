@@ -27,19 +27,28 @@ const TITLES = {
   dues: { give: ['还了', 'good'] },
 };
 
+/** 光看得失分不出好坏的几间：杂音也是进牌组的牌，猜错杯子只是少一张牌。 */
+const BY_ROOM = {
+  wheel: ({ slots, landed }) => landed !== null && (slots[landed].bad ? ['倒霉', 'bad'] : ['好格子', 'good']),
+  cups: ({ cups, mine }) => cups.some(({ card }) => card) && (cups[mine].card ? ['猜中了', 'good'] : ['归她了', 'bad']),
+  vault: ({ guesses, length, alarm, alarm_max: max }) => (guesses.at(-1)?.exact === length && ['门开了', 'good']) || (alarm >= max && ['警报响了', 'bad']),
+  snow: ({ meter }) => meter.value <= 0 && ['冻僵了', 'bad'],
+};
+
 /** 这一步算什么结果，没有值得演的返回 null。 */
 function verdict(events, haul, { id, board, did }) {
   const title = events.some(({ type }) => type === 'event_choice') && TITLES[id]?.[did?.id];
   if (title) return title;
   const told = events.filter(({ type }) => type === 'room');
+  const own = told.length && BY_ROOM[id]?.(board);
+  if (own) return own;
   const has = (what) => told.findLast((event) => event.what === what);
-  if (id === 'snow' && board.meter.value <= 0) return ['冻僵了', 'bad'];
   if (has('boom') || has('cut')?.right === false) return ['炸了', 'bad'];
   if (has('hand')) return HANDS[has('hand').result];
   if (has('draw') && board?.sum >= board?.target) return board.sum === board.target ? ['正好', 'good'] : ['超了', 'bad'];
   if (has('water')) return board.meter.value >= board.meter.max ? ['被冲走了', 'bad'] : null;
   if (has('lost')) return [has('draw') ? '超了' : '没了', 'bad'];
-  if (has('match')) return ['配上了', 'good'];
+  if (has('match')) return has('match').face.type === 'noise' ? ['是杂音', 'bad'] : ['配上了', 'good'];
   if (has('sold')) return ['成交', 'good'];
   if (haul.some(({ type }) => BIG.includes(type))) return ['到手', 'good'];
   if (has('spin') || haul.some(({ type }) => LOSS.includes(type))) {
