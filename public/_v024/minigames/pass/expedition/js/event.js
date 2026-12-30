@@ -1,5 +1,5 @@
 // 问号房间：铺满的场景里站着在场的人，中间是棋盘，旁边是话和选项。棋盘怎么画在 boards.js，刚才那一步的动静在 event-fx.js。
-import { esc, sound } from '../../play/shell.js?v=20261230-87';
+import { esc, isStill, sound, toast } from '../../play/shell.js?v=20261230-87';
 import { boardOf, isShow } from './boards.js?v=20261230-87';
 import { playRoom, haulOf } from './event-fx.js?v=20261230-87';
 import { clearMinis, showMinis, showPet } from './minis.js?v=20261230-87';
@@ -7,6 +7,8 @@ import { playMoment } from './moments.js?v=20261230-87';
 import { idTone } from './ops.js?v=20261230-87';
 import { setHtml } from './scenes.js?v=20261230-87';
 import { game } from './store.js?v=20261230-87';
+import { taleOf } from './tales.js?v=20261230-87';
+import { spotIn } from './tales-kit.js?v=20261230-87';
 import { faceTile } from './tiles.js?v=20261230-87';
 import { pickCards, pickThing } from './views.js?v=20261230-87';
 
@@ -16,6 +18,10 @@ let send = () => undefined;
 let dial = [];
 /** 翻错的牌要先亮一下再盖上，得记着上一步棋盘的样子。 */
 let before = null;
+
+/** 在场景里直接点中的牌；sent 是交出去的那几张和它们原来的位置，演的时候要用。 */
+let marks = [];
+let sent = { cards: [], spots: [], choice: null };
 
 const room = () => game.run.event;
 const optionOf = (id) => room().options.find((option) => option.id === id);
@@ -42,7 +48,8 @@ const onBoard = (html, id) => html.includes(`data-opt="${id}"`) || html.includes
 
 function pageHtml(event, haul) {
   const { kind, text, log, options, done } = event;
-  const boardHtml = boardOf(event, dial);
+  const tale = taleOf(event.id);
+  const boardHtml = tale ? tale.board(event, game.run) : boardOf(event, dial);
   const rest = options.filter(({ id }) => !onBoard(boardHtml, id));
   // 有东西到手、房间又没另外说话时，开场白已经看过，不再占地方。
   const words = log.at(-1) || (haul.length ? '' : text);
@@ -70,7 +77,16 @@ async function choose(id, slot) {
     action.index = await pickThing(option.label, option.slots.map((index) => ({ index, face: { type, ...list[index] } })));
     if (action.index === null) return;
   }
-  if (option.pick) {
+  sent = { cards: [], spots: [], choice: action };
+  if (option.pick && taleOf(room().id)) {
+    if (marks.length < option.pick.min) {
+      toast('先点几张牌');
+      return;
+    }
+    action.uids = marks;
+    sent.cards = marks.map((uid) => game.run.deck.find((card) => card.uid === uid));
+    sent.spots = marks.map((uid) => spotIn(stage.querySelector('.ex-board'), stage.querySelector(`[data-mark="${uid}"]`)));
+  } else if (option.pick) {
     const { uids, text, min, max } = option.pick;
     const cards = await pickCards({ title: text || option.label, cards: game.run.deck.filter((card) => uids.includes(card.uid)), min, max });
     if (!cards) return;
@@ -97,8 +113,33 @@ function turnDial({ dial: symbol, undo }) {
   stage.querySelector('.ex-board').innerHTML = boardOf(room(), dial);
 }
 
+/** 点一张牌选上，再点一次放下；选满了就顶掉最早的那张。 */
+function mark(node) {
+  const { id, label, pick } = room().options.find((option) => option.pick);
+  const uid = Number(node.dataset.mark);
+  marks = marks.includes(uid) ? marks.filter((other) => other !== uid) : [...marks.slice(marks.length >= pick.max ? 1 : 0), uid];
+  sound.play('flip');
+  for (const card of stage.querySelectorAll('[data-mark]')) card.classList.toggle('is-marked', marks.includes(Number(card.dataset.mark)));
+  stage.querySelector(`[data-choose="${id}"] b`).textContent = marks.length ? `${label} ${marks.length} 张` : label;
+  taleOf(room().id).marked?.(stage.querySelector('.ex-board'), marks.map((one) => game.run.deck.find((card) => card.uid === one)));
+}
+
+/** 剧情自己演刚才那一步，演完再亮结果。 */
+function playTale(tale, events, haul) {
+  const context = { stage, box: stage.querySelector('.ex-board'), events, before, board: room().board, sent: sent.cards, spots: sent.spots, choice: sent.choice };
+  tale.after?.(context);
+  const ms = events.length ? tale.play(context) : 0;
+  sent = { cards: [], spots: [], choice: null };
+  setTimeout(() => playMoment(stage, events, haul, room()), isStill() ? 0 : ms);
+}
+
 stage.addEventListener('click', (event) => {
   if (!stage.classList.contains('ex-event')) return;
+  const card = event.target.closest('[data-mark]');
+  if (card) {
+    mark(card);
+    return;
+  }
   const node = event.target.closest('[data-opt], [data-choose], [data-dial], [data-undo]');
   if (!node || node.disabled) return;
   if (node.dataset.dial !== undefined || node.dataset.undo !== undefined) turnDial(node.dataset);
@@ -121,20 +162,26 @@ export function showEvent(act, { fresh, events }) {
     before = null;
     dial = [];
   }
+  marks = [];
   const { scrollTop } = stage;
   stage.className = `pl-stage ex-room ex-event${fresh ? ' is-fresh' : ''}`;
   const haul = haulOf(events, game.run);
   clearMinis();
   stage.innerHTML = pageHtml(room(), haul);
   const { id, kind } = room();
+  const tale = taleOf(id);
   const bare = !stage.querySelector('.ex-board').childElementCount;
-  stage.classList.add(bare ? 'is-plain' : `is-${layoutOf(room())}`, `at-${kind}`, `in-${id}`);
+  stage.classList.add(tale ? 'is-tale' : (bare && 'is-plain') || `is-${layoutOf(room())}`, `at-${kind}`, `in-${id}`);
   const pet = stage.querySelector('[data-pet]');
   const mirror = stage.querySelector('[data-crowd]');
   if (pet) showPet(pet, room().did?.id);
   else if (mirror) showMinis(mirror, game.run.squad);
   else if (!room().who) showCrowd();
   stage.scrollTop = fresh ? 0 : scrollTop;
+  if (tale) {
+    playTale(tale, events, haul);
+    return;
+  }
   playRoom(stage.querySelector('.ex-board'), events, before, room());
   playMoment(stage, events, haul, room());
 }

@@ -25,6 +25,7 @@ const TITLES = {
   reply: { deny: ['他看出来了', 'bad'] },
   advance: { take: ['记在账上', 'even'] },
   dues: { give: ['还了', 'good'] },
+  st_hoshiguma: { punch: ['站住了', 'good'] },
 };
 
 /** 光看得失分不出好坏的几间：杂音也是进牌组的牌，猜错杯子只是少一张牌。 */

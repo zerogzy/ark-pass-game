@@ -64,7 +64,7 @@
 .ex-banner.is-phase b { font-size: .26rem; }
 
 /* 打出能力牌的那一拍 */
-.ex-power { position: absolute; inset: 0; color: #fff; }
+.ex-power { position: absolute; inset: 0; color: #fff; pointer-events: auto; }
 .ex-power > i { position: absolute; inset: 0; background: rgb(10 8 12 / .74); }
 .ex-power > s { position: absolute; inset: 0 -4% 0 40%; background: linear-gradient(112deg, transparent 34%, rgb(255 255 255 / .3) 50%, transparent 66%), linear-gradient(200deg, color-mix(in srgb, var(--tone) 76%, #fff), var(--tone) 60%, color-mix(in srgb, var(--tone) 50%, #000)); clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
 .ex-power > s::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, #17181b 0 .14rem, transparent .14rem .28rem); clip-path: polygon(22% 0, 26% 0, 4% 100%, 0 100%); }

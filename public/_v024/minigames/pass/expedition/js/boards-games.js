@@ -89,7 +89,7 @@ function seven({ target, sum, cards, left }, options, dial, { done, did }) {
   return `<div class="ex-seven ${tone}"><div class="ex-tube" style="--level:${bust ? 1 : sum / target}"><i></i>${Array.from({ length: target }, (_, index) => `<s>${target - index}</s>`).join('')}</div>
     <p><b>${bust ? '爆' : sum}</b><small>${bust ? '超过' : '/'} ${target} 点</small></p>
     <div class="ex-fan" style="--n:${cards.length}">${cards.map((card) => cardHtml(card)).join('')}</div>
-    <button type="button" class="ex-pile" ${draw ? 'data-choose="draw"' : 'disabled'} data-claims="draw">${prop('card_back')}${prop('card_back')}<b>${draw ? '翻一张' : ''}</b><small>剩 ${left} 张</small></button></div>`;
+    <button type="button" class="ex-draw-pile" ${draw ? 'data-choose="draw"' : 'disabled'} data-claims="draw">${prop('card_back')}${prop('card_back')}<b>${draw ? '翻一张' : ''}</b><small>剩 ${left} 张</small></button></div>`;
 }
 
 /** 三圈锁从外到里拨。符号在圈上每 72 度一个，拨到哪个就把它转到正上方；刚拨的那圈带着转一下。 */
@@ -112,7 +112,7 @@ function vault({ symbols, length, guesses, alarm, alarm_max: max }, options, dia
   const lamps = Array.from({ length: max }, (_, index) => `<i class="${!open && index < alarm ? 'is-on' : ''}"></i>`);
   return `<div class="ex-vault${open ? ' is-open' : ''}" style="--alarm:${alarm / max}">
       <div class="ex-safe">${open || !live ? prop(open ? 'safe_open' : 'safe_closed') : `<div class="ex-rings">${rings(dial, length)}</div>`}</div>
-      ${live ? `<div class="ex-keys" data-claims="guess">${keys.join('')}</div>` : ''}
+      ${live ? `<div class="ex-key-pad" data-claims="guess">${keys.join('')}</div>` : ''}
       <div class="ex-tries">${live ? `<div class="ex-dial">${slots.join('')}</div>` : ''}<ol>${tries || '<em>从外圈往里拨，三个不重样</em>'}</ol>
         <p aria-label="警报 ${alarm}/${max}">警报${lamps.join('')}</p></div></div>`;
 }
