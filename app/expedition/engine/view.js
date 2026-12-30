@@ -195,6 +195,7 @@ function rewardView({ reward }) {
     kind: reward.kind,
     supply: reward.supply,
     relic: reward.relic && relicView(reward.relic),
+    chip: chipView(reward.chip),
     relics: reward.relics && reward.relics.map(relicView),
     cards: reward.cards && reward.cards.map((card) => cardView(card)),
   };
