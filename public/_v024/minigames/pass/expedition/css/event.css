@@ -4,7 +4,9 @@
 .ex-talk p { font-size: .15rem; line-height: 1.55; text-wrap: pretty; white-space: pre-line; }
 .is-plain .ex-talk p { font-size: .18rem; line-height: 1.75; }
 .ex-haul { display: flex; flex-wrap: wrap; gap: .06rem; }
-.ex-haul .ex-tile { grid-auto-flow: column; grid-template-columns: auto auto; min-height: .32rem; padding: 0 .1rem 0 .04rem; }
+.ex-haul .ex-tile { grid-auto-flow: column; align-items: center; grid-template-columns: auto auto; min-height: .32rem; padding: 0 .1rem 0 .04rem; }
+/* 得失的数字和名字任何时候都要完整 */
+.ex-haul .ex-tile > b { max-width: none; overflow: visible; }
 .ex-haul .ex-tile > i { width: .26rem; height: .26rem; }
 .ex-running .ex-haul .ex-tile { animation: ex-tile-in .26s backwards; }
 @keyframes ex-tile-in { from { opacity: 0; transform: translateY(.1rem); } }
@@ -58,7 +60,6 @@ button.ex-tile:not(:disabled):active { scale: .95; }
 button.ex-tile.is-big { box-shadow: inset 0 0 0 1.5px var(--btn-border); }
 .ex-cells { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, .82rem)); gap: .07rem; }
 .ex-cells .ex-tile { height: .72rem; }
-.is-crates .ex-cells .ex-tile { height: .62rem; }
 .ex-minis { display: flex; flex-wrap: wrap; gap: .05rem; }
 .ex-minis .ex-tile { width: .74rem; min-height: .56rem; }
 .ex-minis .ex-tile > i { width: .3rem; height: .3rem; }
@@ -84,45 +85,7 @@ button.ex-tile.is-big { box-shadow: inset 0 0 0 1.5px var(--btn-border); }
 .ex-pips.is-ammo .is-on { background: #c99a2e; }
 .ex-head { display: block; width: .46rem; height: .46rem; overflow: hidden; border-radius: 50%; background: #c7a3ae; }
 .ex-head img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
-.ex-blast { position: absolute; top: 40%; left: 45%; color: #ff4d2e; }
-.ex-running .ex-blast .pl-icon { width: .8rem; height: .8rem; fill: currentColor; }
-
-/* ---------- 转盘 ---------- */
-
-.ex-board.is-wheel { display: flex; align-items: center; gap: .3rem; padding: .1rem 0 0 .1rem; }
-.ex-wheel { position: relative; flex: 0 0 auto; width: 2.16rem; height: 2.16rem; }
-.ex-wheel > div { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 .05rem #17181b, 0 .08rem .2rem rgb(23 10 16 / .3); rotate: var(--rest); }
-.ex-wheel button { position: absolute; top: 0; left: 50%; display: grid; justify-items: center; align-content: start; width: .72rem; height: 50%; margin-left: -.36rem; padding: .08rem 0 0; border: 0; background: none; color: #17181b; transform: rotate(var(--turn)); transform-origin: 50% 100%; }
-.ex-wheel button.is-bad { color: #fff; }
-.ex-wheel button.is-erased { color: rgb(255 255 255 / .45); }
-.ex-wheel button i { width: .26rem; height: .26rem; overflow: hidden; border-radius: .05rem; }
-.ex-wheel button img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
-.ex-wheel button b { max-width: .6rem; overflow: hidden; font-size: .1rem; text-overflow: ellipsis; white-space: nowrap; }
-.ex-wheel > i { position: absolute; top: -.1rem; left: 50%; width: .22rem; height: .26rem; background: #17181b; clip-path: polygon(0 0, 100% 0, 50% 100%); translate: -50% 0; }
-
-/* ---------- 拍卖、摊子、悬赏 ---------- */
-
-.ex-auction { display: grid; grid-template-columns: 1.5rem 1fr; gap: .2rem; align-items: center; }
-.ex-lot { display: grid; justify-items: start; gap: .06rem; }
-.ex-lot .ex-card { width: 1.4rem; }
-.ex-auction p { display: flex; align-items: center; gap: .07rem; margin-bottom: .1rem; }
-.ex-auction p .pl-icon { color: var(--ex-gold); }
-.ex-auction p b { font: 800 .32rem/1 var(--display); }
-.ex-auction ul { display: flex; gap: .08rem; }
-.ex-auction li, .ex-traders > button { display: grid; flex: 1 1 0; justify-items: center; align-content: start; gap: .04rem; min-width: 0; padding: .09rem .05rem; border: 0; border-radius: .12rem; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
-.ex-auction li b, .ex-traders > button > b { font-size: .135rem; }
-.ex-auction li small, .ex-traders > button > small { color: var(--muted); font-size: .12rem; }
-.ex-auction .is-lead { box-shadow: inset 0 0 0 2.5px var(--accent); }
-.ex-auction .is-out { opacity: .4; }
-.ex-auction .is-tell-1 .ex-head { box-shadow: 0 0 0 .03rem #6fb1d8; }
-.ex-auction .is-tell-2 .ex-head { box-shadow: 0 0 0 .03rem var(--ex-hit); }
-.ex-traders { display: flex; gap: .08rem; }
-.ex-traders > button:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--btn-border); }
-.ex-traders > button:not(:disabled):hover { box-shadow: inset 0 0 0 2px var(--accent); }
-.ex-traders .ex-tile { width: 92%; }
-.ex-traders .is-used { opacity: .42; }
-.ex-traders .ex-minis { justify-content: center; }
-.ex-running .ex-traders .ex-node { position: static; translate: none; }
+.ex-blast { position: absolute; top: 20%; left: 34%; z-index: 4; width: 1.6rem; height: 1.6rem; }
 
 /* ---------- 走一段路：进度、水位、门、背包 ---------- */
 
@@ -140,48 +103,6 @@ button.ex-tile.is-big { box-shadow: inset 0 0 0 1.5px var(--btn-border); }
 .ex-doors small { font-size: .115rem; opacity: .8; }
 .ex-doors .is-good { background: linear-gradient(200deg, #3d9a72, #1d5a41); }
 .ex-doors .is-bad { background: linear-gradient(200deg, #b5405a, #641c30); }
-
-/* ---------- 杯子、猜拳、翻牌凑点 ---------- */
-
-.ex-cups { display: flex; gap: .24rem; }
-.ex-cups > :is(i, button) { position: relative; width: 1rem; height: 1.42rem; padding: 0; border: 0; background: none; }
-.ex-cups > i::before, .ex-cups button > i { content: ""; position: absolute; inset: auto 0 .16rem; height: 1.1rem; background: linear-gradient(100deg, #e8d3a0, #b88a3c 60%, #7e5a20); clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%); transition: translate .3s; }
-.ex-cups .is-lifted > i { translate: 0 -.34rem; opacity: .28; }
-.ex-cups .ex-card { position: absolute; bottom: .16rem; left: 10%; width: 80%; }
-.ex-cups small { position: absolute; inset: auto 0 0; font-size: .12rem; text-align: center; }
-.ex-cups .is-mine small { color: var(--accent); font-weight: 700; }
-.ex-seven { display: flex; align-items: center; gap: .16rem; }
-.ex-seven > p { display: grid; justify-items: center; }
-.ex-seven > p b { font: 800 1.1rem/1 var(--display); }
-.ex-seven .is-hit { color: var(--good-ink); }
-.ex-seven .is-over { color: var(--ex-hit); }
-.ex-seven .ex-row-offer { flex: 1 1 0; min-width: 0; gap: .06rem; }
-.ex-seven .ex-row-offer > .ex-card { flex: 0 1 1.08rem; }
-.ex-seven > small { color: var(--muted); font-size: .13rem; }
-
-/* ---------- 密码 ---------- */
-
-.ex-vault { display: grid; grid-template-columns: 2.7rem 1fr; gap: .24rem; }
-.ex-vault p { display: flex; align-items: center; font-size: .13rem; }
-.ex-dial, .ex-keys { display: flex; gap: .08rem; margin-top: .1rem; }
-.ex-dial button { width: .7rem; height: .7rem; border: 2px dashed var(--faint); border-radius: .12rem; background: var(--panel); }
-.ex-keys button { display: grid; place-items: center; width: .47rem; height: .47rem; padding: 0; border: 0; border-radius: .1rem; background: #17181b; }
-.ex-keys button:disabled { opacity: .3; }
-.ex-sign { --sign: #e8b84a; display: inline-block; width: .24rem; height: .24rem; background: var(--sign); }
-.ex-sign.is-0 { border-radius: 50%; }
-.ex-sign.is-1 { --sign: #e0607a; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.ex-sign.is-2 { --sign: #58a6d8; }
-.ex-sign.is-3 { --sign: #57b88a; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.ex-sign.is-4 { --sign: #a884dc; clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); }
-.ex-dial .ex-sign { width: .38rem; height: .38rem; }
-.ex-vault ol { display: grid; align-content: start; gap: .04rem; }
-.ex-vault li { display: flex; align-items: center; gap: .06rem; font-size: .13rem; }
-.ex-vault li .ex-sign { width: .18rem; height: .18rem; }
-.ex-vault li b { margin-left: .06rem; color: var(--good-ink); }
-.ex-vault li small { color: var(--muted); }
-
-/* ---------- 宝箱 ---------- */
-
 
 /* ---------- 剧情类 ---------- */
 

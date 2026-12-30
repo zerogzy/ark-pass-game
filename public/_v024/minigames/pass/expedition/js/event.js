@@ -1,8 +1,8 @@
 // 问号房间：铺满的场景里站着在场的人，中间是棋盘，旁边是话和选项。棋盘怎么画在 boards.js，刚才那一步的动静在 event-fx.js。
 import { esc, sound } from '../../play/shell.js?v=20261230-87';
-import { BOARDS } from './boards.js?v=20261230-87';
+import { boardOf, isShow } from './boards.js?v=20261230-87';
 import { playRoom, haulOf } from './event-fx.js?v=20261230-87';
-import { clearMinis, showMinis } from './minis.js?v=20261230-87';
+import { clearMinis, showMinis, showPet } from './minis.js?v=20261230-87';
 import { playMoment } from './moments.js?v=20261230-87';
 import { idTone } from './ops.js?v=20261230-87';
 import { setHtml } from './scenes.js?v=20261230-87';
@@ -22,8 +22,9 @@ const optionOf = (id) => room().options.find((option) => option.id === id);
 
 /* ---------- 画面 ---------- */
 
-/** 主体摆中间、话和选项靠右的几种；其余的棋盘宽，话在上、选项在下。 */
-const SIDE = ['crates', 'pairs', 'wheel', 'seek', 'field', 'rps', 'vault', 'cups', 'wires'];
+/** 主体摆中间、话和选项靠右的几种；其余的棋盘宽，话在上、选项在下。主体铺满画面的见 boards.js 的 isShow。 */
+const SIDE = ['seek', 'field', 'wires'];
+const layoutOf = (event) => (isShow(event) && 'show') || (SIDE.includes(event.kind) ? 'side' : 'wide');
 
 const sceneHtml = ({ id, who, name, kind }) => setHtml({ id: kind === 'chest' ? 'chest' : id, who, tone: idTone(who || name), title: name });
 
@@ -40,11 +41,13 @@ function optionHtml({ id, label, effects, hint, locked }) {
 const onBoard = (html, id) => html.includes(`data-opt="${id}"`) || html.includes(`data-claims="${id}"`);
 
 function pageHtml(event, haul) {
-  const { kind, text, log, board, options, done } = event;
-  const boardHtml = board && BOARDS[kind] ? BOARDS[kind](board, options, dial) : '';
+  const { kind, text, log, options, done } = event;
+  const boardHtml = boardOf(event, dial);
   const rest = options.filter(({ id }) => !onBoard(boardHtml, id));
+  // 有东西到手、房间又没另外说话时，开场白已经看过，不再占地方。
+  const words = log.at(-1) || (haul.length ? '' : text);
   const got = haul.length ? `<div class="ex-haul">${haul.map((face) => faceTile(face)).join('')}</div>` : '';
-  return `${sceneHtml(event)}<div class="ex-talk" aria-live="polite"><p>${esc(log.at(-1) || text)}</p>${got}</div>
+  return `${sceneHtml(event)}<div class="ex-talk" aria-live="polite">${words ? `<p>${esc(words)}</p>` : ''}${got}</div>
     <div class="ex-board is-${kind}">${boardHtml}</div>
     ${done ? '' : `<div class="ex-opts${rest.length > 2 ? ' is-many' : ''}">${rest.map(optionHtml).join('')}</div>`}`;
 }
@@ -91,7 +94,7 @@ function turnDial({ dial: symbol, undo }) {
     }
     dial = [];
   }
-  stage.querySelector('.ex-board').innerHTML = BOARDS.vault(room().board, room().options, dial);
+  stage.querySelector('.ex-board').innerHTML = boardOf(room(), dial);
 }
 
 stage.addEventListener('click', (event) => {
@@ -123,11 +126,15 @@ export function showEvent(act, { fresh, events }) {
   const haul = haulOf(events, game.run);
   clearMinis();
   stage.innerHTML = pageHtml(room(), haul);
-  const { kind } = room();
+  const { id, kind } = room();
   const bare = !stage.querySelector('.ex-board').childElementCount;
-  stage.classList.add(bare ? 'is-plain' : `is-${SIDE.includes(kind) ? 'side' : 'wide'}`, `at-${kind}`);
-  if (!room().who) showCrowd();
+  stage.classList.add(bare ? 'is-plain' : `is-${layoutOf(room())}`, `at-${kind}`, `in-${id}`);
+  const pet = stage.querySelector('[data-pet]');
+  const mirror = stage.querySelector('[data-crowd]');
+  if (pet) showPet(pet, room().did?.id);
+  else if (mirror) showMinis(mirror, game.run.squad);
+  else if (!room().who) showCrowd();
   stage.scrollTop = fresh ? 0 : scrollTop;
   playRoom(stage.querySelector('.ex-board'), events, before, room());
-  playMoment(stage, events, haul, room().board);
+  playMoment(stage, events, haul, room());
 }

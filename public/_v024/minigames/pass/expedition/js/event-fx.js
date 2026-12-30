@@ -1,9 +1,10 @@
 // 房间里每一步的动静：翻开、开箱、转盘、砸中、打响。棋盘已经画成最新的样子，这里在上面补播一遍。
 import { sound } from '../../play/shell.js?v=20261230-87';
-import { SLICE } from './boards.js?v=20261230-87';
+import { SLICE } from './boards-games.js?v=20261230-87';
 import { field } from './field.js?v=20261230-87';
 import { move, shake } from './fx.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
+import { prop, stack } from './things.js?v=20261230-87';
 import { faceTile } from './tiles.js?v=20261230-87';
 
 const FLIP = [{ transform: 'rotateY(90deg)' }, { transform: 'none' }];
@@ -18,7 +19,7 @@ function flash(box, slots, faces) {
     const cell = cellOf(box, slot);
     if (!cell) return;
     const shown = document.createElement('div');
-    shown.innerHTML = faceTile(faces[order], { cls: 'is-open is-wrong' });
+    shown.innerHTML = `<div class="ex-file is-open is-wrong">${stack('file_pouch', 'file_flap')}${faceTile(faces[order])}</div>`;
     const face = shown.firstElementChild;
     cell.replaceWith(face);
     if (order) move(face, FLIP, 200);
@@ -34,7 +35,7 @@ function boom(box) {
   sound.play('hit');
   const blast = document.createElement('i');
   blast.className = 'ex-blast';
-  blast.innerHTML = icon('bomb');
+  blast.innerHTML = prop('chest_burst');
   box.append(blast);
   move(blast, [{ transform: 'scale(.3)', opacity: 1 }, { transform: 'scale(2.6)', opacity: 0 }], 620, { then: () => blast.remove() });
 }
@@ -72,7 +73,7 @@ function bids(box, events) {
     const node = nodes.find((item) => item.dataset.who === who);
     const paddle = node?.querySelector('.ex-paddle');
     if (!paddle) return;
-    paddle.textContent = price;
+    paddle.querySelector('b').textContent = price;
     move(paddle, [{ opacity: 0, transform: 'translateY(.3rem)' }, { opacity: 1, transform: 'translateY(-.08rem)', offset: 0.5 }, { opacity: 1, transform: 'none' }], 420, { delay: order * 320 });
     move(node, POP, 300, { delay: order * 320 });
   });
@@ -83,8 +84,8 @@ function bids(box, events) {
 function gavel(box) {
   const el = document.createElement('i');
   el.className = 'ex-gavel';
-  el.innerHTML = icon('hammer');
-  box.append(el);
+  el.innerHTML = prop('gavel');
+  (box.querySelector('.ex-block') || box).append(el);
   const down = { transform: 'rotate(18deg)', opacity: 1 };
   move(el, [{ transform: 'rotate(-70deg)', opacity: 0 }, { transform: 'rotate(-60deg)', opacity: 1, offset: 0.3 }, { ...down, offset: 0.55 }, { ...down, offset: 0.85 }, { opacity: 0 }], 900, { then: () => el.remove() });
   setTimeout(() => {
@@ -95,8 +96,8 @@ function gavel(box) {
 
 /** 押上牌以后三只杯子来回换位置。 */
 function shuffle(box) {
-  const cups = [...box.querySelectorAll('.ex-cups > *')];
-  const width = 124 * field.unit;
+  const cups = [...box.querySelectorAll('.ex-cups > :not(.ex-stake)')];
+  const width = cups[1].offsetLeft - cups[0].offsetLeft;
   const ways = [[0, 1, 2, 0, 0], [0, -1, -1, 1, 0], [0, 0, -1, -1, 0]];
   cups.forEach((cup, index) => move(cup, ways[index].map((step) => ({ transform: `translateX(${step * width}px)` })), 1300, { easing: 'linear' }));
 }
@@ -112,6 +113,18 @@ const pulse = (box, selector, frames = POP) => {
   for (const node of box.querySelectorAll(selector)) move(node, frames, 320);
 };
 
+/** 推开的那扇门：亮、黑或者一片红，然后电梯往下走一层。 */
+function door(box, { index, result }) {
+  const gate = box.querySelectorAll('.ex-gates > *')[index];
+  if (!gate) return;
+  const light = document.createElement('i');
+  light.className = `ex-flash is-${result}`;
+  gate.append(light);
+  move(light, [{ opacity: 1 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], 900, { then: () => light.remove() });
+  if (result === 'bad') shake(box, 14);
+  pulse(box, '.ex-lift li.is-at');
+}
+
 const PLAYS = {
   flip: (box, { index }) => cellOf(box, index) && move(cellOf(box, index), FLIP, 220),
   match(box, { slots }) {
@@ -123,6 +136,7 @@ const PLAYS = {
   },
   boom,
   spin,
+  found: (box) => pulse(box, '.ex-safe', [{ transform: 'none' }, { transform: 'scale(1.08)' }, { transform: 'none' }]),
   erase: (box) => pulse(box, '.is-erased', RATTLE),
   pass: (box) => pulse(box, '.ex-auction .is-out', RATTLE),
   sold: gavel,
@@ -134,10 +148,13 @@ const PLAYS = {
     if (me) move(me, slam(60 * field.unit), 520);
   },
   draw(box) {
-    pulse(box, '.ex-seven .ex-card:last-child', FLIP);
+    pulse(box, '.ex-fan > :last-child', FLIP);
     pulse(box, '.ex-seven > p b', [{ transform: 'scale(2.1)' }, { transform: 'scale(.9)' }, { transform: 'none' }]);
   },
-  guess: (box) => pulse(box, '.ex-vault li:last-child'),
+  guess(box, { exact }) {
+    pulse(box, '.ex-vault li:last-child');
+    if (exact < 3) pulse(box, '.ex-safe', RATTLE);
+  },
   shoot(box, { index }) {
     const cell = cellOf(box, index);
     if (cell) move(cell, RATTLE, 300);
@@ -158,10 +175,19 @@ const PLAYS = {
   swing(box, { cells }) {
     for (const cell of cells) if (box.querySelectorAll('.ex-field > .ex-tile')[cell]) move(box.querySelectorAll('.ex-field > .ex-tile')[cell], RATTLE, 300);
   },
-  water: (box) => pulse(box, '.ex-meter', RATTLE),
-  door: (box) => pulse(box, '.ex-track .is-at'),
+  water: (box) => pulse(box, '.ex-sea', [{ transform: 'translateY(30%)' }, { transform: 'translateY(-4%)' }, { transform: 'none' }]),
+  door,
+  step: (box) => pulse(box, '.ex-lamp', RATTLE),
+  transform: (box) => pulse(box, '.is-pen > i', [{ transform: 'none' }, { transform: 'translate(-60%, 10%) rotate(-14deg)' }, { transform: 'translate(-40%, -14%) rotate(6deg)' }, { transform: 'none' }]),
+  fuse(box) {
+    [0, 180, 360].forEach((wait) => setTimeout(() => {
+      shake(box, 8);
+      sound.play('hit');
+    }, wait));
+  },
+  lost: (box) => pulse(box, '.is-claw > i, .ex-kit', RATTLE),
   page: (box) => pulse(box, '.ex-pages .ex-row-offer > *', FLIP),
-  trade: (box, { index }) => pulse(box, `.ex-traders > :nth-child(${index + 1})`),
+  trade: (box, { index }) => pulse(box, `.ex-stalls > :nth-child(${index + 1})`),
 };
 
 export function playRoom(box, events, before, { kind, board }) {
@@ -175,7 +201,9 @@ export function playRoom(box, events, before, { kind, board }) {
 /** 这一步到手或失去的东西，摆在话下面。房间自己说了的用它的样子，其余按得失事件补。 */
 export function haulOf(events, run) {
   const told = events.filter((event) => event.type === 'room' && ['found', 'trade', 'fuse', 'transform', 'sold', 'match'].includes(event.what));
-  const faces = told.flatMap(({ face, faces: list }) => list || (face ? [face] : []));
+  // 沉船里看见的东西还没装进背包，不算到手。
+  const mine = run.event.id === 'wreck' ? told.filter(({ what }) => what !== 'found') : told;
+  const faces = mine.flatMap(({ face, faces: list }) => list || (face ? [face] : []));
   const signed = (n) => `${n > 0 ? '+' : '−'}${Math.abs(n)}`;
   const extra = events.flatMap((event) => {
     if (event.type === 'hp') return { type: event.n > 0 ? 'heal' : 'hp', n: event.n, name: `生命 ${signed(event.n)}`, text: '' };
@@ -183,7 +211,7 @@ export function haulOf(events, run) {
     if (event.type === 'supply') return { type: 'supply', n: event.n, name: `补给 ${signed(event.n)}`, text: '' };
     if (event.type === 'card_refine') return { type: 'refine', name: `精修 ${run.deck.find((card) => card.uid === event.uid)?.name || ''}`, text: '' };
     if (event.type === 'card_remove') return { type: 'remove', name: '移除一张牌', text: '' };
-    if (told.length) return [];
+    if (mine.length) return [];
     if (event.type === 'relic_gain') return { type: 'relic', ...run.relics.find((relic) => relic.id === event.id) };
     if (event.type === 'chip_gain') return { type: 'chip', ...run.chips.find((chip) => chip.id === event.id) };
     const card = event.type === 'card_gain' && run.deck.find((item) => item.uid === event.uid);
