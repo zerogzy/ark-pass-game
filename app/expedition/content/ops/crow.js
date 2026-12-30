@@ -29,21 +29,21 @@ export const CROW = {
     skill('crow_reach', '展臂', 0, 1, [{ op: 'reach' }], { up: { fx: [{ op: 'reach' }, draw(1)] } }),
     skill('crow_mark', '圈点', 0, 1, [{ op: 'circle' }], { up: { fx: [inflict('vulnerable', 1), { op: 'circle' }] } }),
     skill('crow_lift', '腾笔', 1, 1, [draw(2, { per: per('kills', 1) })], { up: { cost: 0 } }),
-    skill('crow_warmth', '余温', 1, 1, [block(5, { per: per('reaped', [2, 3]) })]),
+    skill('crow_warmth', '余温', 0, 1, [block(3, { per: per('reaped', [2, 3]) })]),
     skill('crow_ink', '蘸血', 0, 1, [lose(3), { op: 'ink' }], { up: { fx: [{ op: 'ink' }], exhaust: true } }),
     attack('crow_weakest', '弱者先行', 1, 1, [{ op: 'pass', n: 9, chain: [1, 9] }]),
 
-    attack('crow_drain', '汲取', 2, 2, [hit(14), { op: 'drink', n: 50 }], { exhaust: true, up: { cost: 1 } }),
+    attack('crow_drain', '汲取', 1, 2, [hit(9), { op: 'drink', n: 50 }], { exhaust: true, up: { cost: 0 } }),
     power('crow_flow', '渐入佳境', 1, 2, [rule('rhythm', '每回合打出第 3 张攻击牌时，得 1 点费用，抽 2 张牌', { n: 1 })], {
       up: { fx: [rule('rhythm', '每回合打出第 2 张攻击牌时，得 1 点费用，抽 2 张牌', { n: 2 })] },
     }),
-    power('crow_relish', '快意', 1, 2, [rule('relish', '收割每回复 1 点，随机敌人失去 {n} 点生命，满血也算', { n: [2, 3] })]),
-    power('crow_focus', '专注', 2, 2, [rule('focus', '她只打中一名敌人的攻击牌多打一段')], { up: { cost: 1 } }),
+    power('crow_relish', '快意', 1, 2, [rule('relish', '收割每回复 1 点，随机敌人失去 {n} 点生命，满血也算', { n: [1, 2] })]),
+    power('crow_focus', '专注', 1, 2, [rule('focus', '她只打中一名敌人的攻击牌多打一段')], { up: { cost: 0 } }),
     power('crow_season', '收割季', 1, 2, [rule('season', '打得敌人第一次生命不足一半时，抽 1 张牌，下一张攻击牌费用 −1', { n: 1 })], {
       up: { fx: [rule('season', '打得敌人第一次生命不足一半时，抽 1 张牌，下一张攻击牌免费', { n: 2 })] },
     }),
 
-    attack('crow_reap', '收割', 3, 3, [all(8), { op: 'mow', n: 8 }], { skill: true, up: { cost: 2 } }),
+    attack('crow_reap', '收割', 2, 3, [all(7), { op: 'mow', n: 7 }], { skill: true, up: { cost: 1 } }),
     attack('crow_pen', '永不落笔', 1, 3, [hit(9), { op: 'engrave', n: [3, 5], when: 'foeDown' }], { exhaust: true }),
     power('crow_coda', '尾声', 1, 3, [aura('kill', [all(4, { per: per('flowLevel', 1) })])], { up: { cost: 0 } }),
   ],

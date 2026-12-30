@@ -32,7 +32,7 @@ function setLevel(ctx, ally, level) {
 function mourn(ctx, ally, fresh) {
   const { malice = 0 } = ctx.battle.rules;
   if (!malice) return;
-  for (const foe of alive(ctx.battle)) loseHp(ctx, foe, malice > 1 ? 4 : 3, 'effect');
+  for (const foe of alive(ctx.battle)) loseHp(ctx, foe, malice > 1 ? 3 : 2, 'effect');
   if (malice > 1 && fresh) allyAct(ctx, ally);
 }
 
@@ -260,7 +260,8 @@ export const NECRAS_MECH = {
     id: 'servants', name: '仆役', n: servantsOf(battle).length, max: MAX, levels: servantsOf(battle).map((ally) => ally.level),
     text: '我方回合结束时各打一次，伤害是等级的 3 倍。',
   }],
-  rate: ({ battle }) => servantsOf(battle).reduce((sum, ally) => sum + 5 + ally.level * (ally.crown ? 8 : 5), 0),
+  /** 通用估分已经按随从个数加过分，这里按等级算，个数往回扣。 */
+  rate: ({ battle }) => servantsOf(battle).reduce((sum, ally) => sum - 6 + ally.level * (ally.crown ? 8 : 5), 0),
   /** 电脑玩家：掘墓挑起始牌烧，悼词拿最好的回来。 */
   answer(run, ask) {
     const worth = (card) => face(card).tier * 2 + (card.up ? 1 : 0);

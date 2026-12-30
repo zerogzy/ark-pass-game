@@ -10,7 +10,7 @@ const ID = 'venom';
 /** 皮肤之下：中毒的敌人每段多挨这么多。 */
 const RAW = 1;
 /** 中毒的敌人打你，每段轻这么多。 */
-const NUMB = 3;
+const NUMB = 2;
 
 const venomOf = (foe) => (foe ? stacks(foe, ID) : 0);
 const stateOf = (battle) => battle.ops.bluep;
