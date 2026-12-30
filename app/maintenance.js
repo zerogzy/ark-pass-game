@@ -1,8 +1,8 @@
 import { query } from './db.js';
+import { LEDGER_KEEP } from './play/rewards.js';
 import { nowSec } from './util.js';
 
 const EVERY_MS = 30 * 60 * 1000;
-const REWARDS_KEEP = 45 * 86400;
 let timer = null;
 
 /**
@@ -14,7 +14,7 @@ export async function runMaintenance(now = nowSec()) {
   await query('DELETE FROM sessions WHERE expires_at <= ?', [now]);
   await query('DELETE FROM recovery_codes WHERE used_at IS NOT NULL OR expires_at <= ?', [now]);
   await query("DELETE FROM idempotency WHERE created_at < datetime(?, 'unixepoch', '-7 days')", [now]);
-  await query("DELETE FROM play_rewards WHERE period <> 'once' AND updated_at < ?", [now - REWARDS_KEEP]);
+  await query("DELETE FROM play_rewards WHERE period <> 'once' AND updated_at < ?", [now - LEDGER_KEEP]);
 }
 
 /** 启动时清一次，之后每半小时一次。清理失败只记日志，不影响开服。 */

@@ -142,12 +142,12 @@ function enter(opening, foe, cards, resumed = false) {
   });
 }
 
-/** 接着下没下完的那局。 */
+/** 接着下没下完的那局；再来一局时用开局带的那五张。 */
 export async function resume(button = null) {
   const view = await run(button, () => serverDriver.current());
   if (!view) return;
   const chapter = store.home.chapters.find(({ keepers }) => keepers.some(({ id }) => id === view.ref));
   const keeper = chapter?.keepers.find(({ id }) => id === view.ref);
   const foe = view.mode === 'keeper' ? keeperFoe(keeper, chapter) : null;
-  enter({ match: view, events: [] }, foe, deckChoices()[0].keys, true);
+  enter({ match: view, events: [] }, foe, view.deck || deckChoices()[0].keys, true);
 }

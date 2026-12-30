@@ -3,6 +3,13 @@
  * 次数按玩家和设备各记一份，取大的那个，注销游客再建新存档也不能重复领。
  */
 
+/**
+ * 记账留多久（maintenance.js 按它清理），和过期的奖励还能领多久。
+ * CLAIM_KEEP 一定要比 LEDGER_KEEP 短：记账先没了的话，同一台设备换个存档就能把同一份奖励再领一次。
+ */
+export const LEDGER_KEEP = 45 * 86400;
+export const CLAIM_KEEP = 30 * 86400;
+
 const ownersOf = (session) => [`p:${session.player_id}`, session.device ? `d:${session.device}` : ''].filter(Boolean);
 
 /** 这个周期已经领了几次、多少缘元。period 用 dayStringShanghai、weekKey 或 'once'。 */

@@ -1,7 +1,7 @@
 /** 擂台：挑对手、算积分、榜单、上赛季奖励。打的是对方的守阵，由电脑代打。 */
 import { HttpError } from '../errors.js';
-import { payReward } from '../play/rewards.js';
-import { ownerLabel, profileColumns } from '../profile.js';
+import { CLAIM_KEEP, payReward } from '../play/rewards.js';
+import { ownerLabel, profilesOf } from '../profile.js';
 import { dayStringShanghai, randomToken } from '../util.js';
 import { SPARRING_IDS, seasonRules, sparringPartner } from './keepers.js';
 import { costOf } from './points.js';
@@ -21,12 +21,10 @@ function freshDay(row, now) {
   return true;
 }
 
-const defenderSql = `SELECT d.player_id, d.points, json_extract(d.decks_json, '$[' || d.defense || ']') AS deck, ${profileColumns('p')}
-  FROM duel_players d JOIN players p ON p.player_id = d.player_id WHERE d.defense IS NOT NULL`;
-
+/** 先只按积分挑编号，资料和牌组等选中了再由 rivalOf 去取。 */
 async function drawOffers(conn, row, rand) {
   const [nearby] = await conn.execute(
-    `${defenderSql} AND d.player_id <> ? ORDER BY ABS(d.points - ?) LIMIT 60`,
+    'SELECT player_id FROM duel_players WHERE defense IS NOT NULL AND player_id <> ? ORDER BY ABS(points - ?) LIMIT 60',
     [row.player_id, row.points]
   );
   const open = nearby.filter((one) => triesOf(row, one.player_id) < ARENA.tries).slice(0, NEARBY);
@@ -46,13 +44,17 @@ async function rivalOf(conn, row, offer) {
     const partner = sparringPartner(offer.ref, row.season);
     return { ...partner, name: `陪练·${partner.name}`, avatar: '', bot: true, points: offer.points };
   }
-  const [[found]] = await conn.execute(`${defenderSql} AND d.player_id = ?`, [offer.ref]);
-  if (!found?.deck) return null;
+  const [[found]] = await conn.execute(
+    "SELECT points, json_extract(decks_json, '$[' || defense || ']') AS deck FROM duel_players WHERE player_id = ? AND defense IS NOT NULL",
+    [offer.ref]
+  );
+  const profile = (await profilesOf(conn, [offer.ref])).get(offer.ref);
+  if (!found?.deck || !profile) return null;
   const deck = JSON.parse(found.deck);
   return {
     key: deck[0],
-    name: ownerLabel(found.player_id, found.nickname),
-    avatar: found.avatar || '',
+    name: ownerLabel(offer.ref, profile.nickname),
+    avatar: profile.avatar,
     bot: false,
     points: found.points,
     deck,
@@ -131,37 +133,48 @@ export async function settleArena(conn, row, match, outcome) {
   return { before, after: row.points, change: row.points - before };
 }
 
-/** 待领的上赛季奖励，没有是 null。 */
-export const seasonPrize = (row) => (
-  row.last_season ? { season: row.last_season, points: row.last_points, coins: seasonCoins(row.last_points) } : null
+/** 赛季编号是那周的周一；赛季结束后过了 CLAIM_KEEP 就不能再领。 */
+export const seasonOpen = (season, now) => (
+  Boolean(season) && now < Date.parse(`${season}T00:00:00+08:00`) / 1000 + 7 * 86400 + CLAIM_KEEP
+);
+
+/** 待领的上赛季奖励，没有或过期了是 null。 */
+export const seasonPrize = (row, now) => (
+  seasonOpen(row.last_season, now) ? { season: row.last_season, points: row.last_points, coins: seasonCoins(row.last_points) } : null
 );
 
 /** 领上赛季奖励，返回到账多少；同一台设备领过的话是 0。 */
 export async function claimSeason(conn, session, row, now) {
-  const prize = seasonPrize(row);
+  const prize = seasonPrize(row, now);
   if (!prize) return 0;
   row.last_season = '';
   row.last_points = 0;
   return payReward(conn, session, { mode: 'duel_season', period: prize.season, coins: prize.coins, limit: 1, now });
 }
 
-/** 榜单只列这个赛季主动打过的人；自己没打过时名次是 null。 */
-export async function arenaRank(conn, row) {
-  const [rows] = await conn.execute(
-    `SELECT d.player_id, d.points, d.season_wins AS wins, d.season_games AS games, ${profileColumns('p')}
-       FROM duel_players d JOIN players p ON p.player_id = d.player_id
-      WHERE d.season_games > 0 ORDER BY d.points DESC, d.season_wins DESC, d.player_id LIMIT ?`,
-    [ARENA.rankSize]
-  );
+/** 自己这个赛季的名次和战绩；没主动打过时名次是 null。 */
+export async function arenaStanding(conn, row) {
   const [[ahead]] = await conn.execute(
     `SELECT COUNT(*) AS count FROM duel_players
       WHERE season_games > 0 AND (points > ? OR (points = ? AND (season_wins > ? OR (season_wins = ? AND player_id < ?))))`,
     [row.points, row.points, row.season_wins, row.season_wins, row.player_id]
   );
+  return { rank: row.season_games ? ahead.count + 1 : null, points: row.points, wins: row.season_wins, games: row.season_games };
+}
+
+/** 榜单只列这个赛季主动打过的人，另附自己的名次。 */
+export async function arenaRank(conn, row) {
+  const [rows] = await conn.execute(
+    `SELECT player_id, points, season_wins AS wins, season_games AS games FROM duel_players
+      WHERE season_games > 0 ORDER BY points DESC, season_wins DESC, player_id LIMIT ?`,
+    [ARENA.rankSize]
+  );
+  const profiles = await profilesOf(conn, rows.map((one) => one.player_id));
   return {
-    list: rows.map(({ player_id: id, nickname, avatar, points, wins, games }, index) => ({
-      rank: index + 1, name: ownerLabel(id, nickname), avatar: avatar || '', points, wins, games, me: id === row.player_id,
-    })),
-    me: { rank: row.season_games ? ahead.count + 1 : null, points: row.points, wins: row.season_wins, games: row.season_games },
+    list: rows.map(({ player_id: id, points, wins, games }, index) => {
+      const { nickname, avatar } = profiles.get(id);
+      return { rank: index + 1, name: ownerLabel(id, nickname), avatar, points, wins, games, me: id === row.player_id };
+    }),
+    me: await arenaStanding(conn, row),
   };
 }

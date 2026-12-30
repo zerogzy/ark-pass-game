@@ -2,12 +2,17 @@
  * 九宫对弈的擂台测试：挑对手、陪练、积分、次数、赛季更替和榜单。用临时数据库，npm test 运行。
  */
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { after, beforeEach, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import {
-  DAY, LOAN, MONDAY, addPlayer, balanceOf, cleanUp, one, play, playOut, query, start, status,
+  DAY, LOAN, MONDAY, addPlayer, balanceOf, cleanUp, lastMove, one, play, playOut, query, start, status,
 } from './duel-lab.mjs';
 
 const { pointsChange } = await import('../app/duel/arena.js');
+const { deleteGuestAccount } = await import('../app/auth.js');
+const { runMaintenance } = await import('../app/maintenance.js');
+const { saveProfile } = await import('../app/profile.js');
 
 after(cleanUp);
 beforeEach(async () => {
@@ -179,4 +184,90 @@ test('榜单：只列打过的，前 50 加自己的名次', async () => {
   assert.deepEqual([rank.me.rank, rank.list.some((row) => row.me)], [53, false]);
   assert.equal(JSON.stringify(rank).includes('RI-R'), false);
   assert.equal((await play.duelRank({ player_id: 'RI-WATCH' }, {}, MONDAY)).me.rank, null);
+});
+
+test('跨周下完的擂台局：结算时先发掉没领的赛季奖励，重发和重进都看得到，不会再发一次', async () => {
+  const me = await addPlayer('RI-ME');
+  await fight(me, 'win');
+  await setPoints('RI-ME', 1350);
+  const sunday = MONDAY + 6 * DAY;
+  await start(me, { mode: 'arena', target: (await offersOf(me, sunday))[0].id }, sunday);
+
+  const step = await lastMove(me, 'win');
+  const before = await balanceOf('RI-ME');
+  const done = await play.moveMatch(me, step, NEXT_WEEK);
+  assert.deepEqual([done.match.result.prize, done.match.result.coins, done.balance], [300, 20, before + 320]);
+  assert.equal(done.events.at(-1).prize, 300);
+  assert.deepEqual(await play.moveMatch(me, step, NEXT_WEEK), done);
+  assert.equal((await play.currentMatch(me)).match.result.prize, 300);
+
+  const third = NEXT_WEEK + 7 * DAY;
+  const { prize } = (await play.duelHome(me, {}, third)).arena;
+  assert.equal(prize.season, '2027-02-08');
+  assert.ok((await play.claimPrize(me, {}, third)).coins > 0);
+  assert.equal((await fight(me, 'win', third)).match.result.prize, 0);
+});
+
+test('赛季奖励在赛季结束 30 天后过期，早于记账清理，换存档领不到第二份', async () => {
+  const [a, b] = [await addPlayer('RI-A', { device: 'same' }), await addPlayer('RI-B', { device: 'same' })];
+  for (const one1 of [a, b]) await fight(one1, 'win');
+  const end = Date.UTC(2027, 1, 7, 16) / 1000;
+  const last = end + 30 * DAY - 1;
+  assert.equal((await play.duelSummary(a, last)).line, '上赛季奖励待领取');
+  assert.equal((await play.claimPrize(a, {}, end)).coins, 100);
+  await runMaintenance(last);
+  assert.equal((await play.duelHome(b, {}, last)).arena.prize.coins, 100);
+  await assert.rejects(play.claimPrize(b, {}, last + 1), status(409));
+  assert.equal((await play.duelHome(b, {}, last + 1)).arena.prize, null);
+  assert.equal((await play.duelSummary(b, last + 1)).hot, false);
+  assert.equal((await play.claimPrize(b, {}, last)).coins, 0);
+});
+
+test('大厅不读别人的存档；换对手和榜单热了以后也不读', async () => {
+  const me = await addPlayer('RI-ME');
+  await fight(me, 'win');
+  for (let i = 0; i < 3; i += 1) await defender(`RI-D${i}`, 1000, { nickname: `守方${i}` });
+  await query("UPDATE duel_players SET season_games = 1 WHERE player_id LIKE 'RI-D%'");
+  const breakSaves = () => query("UPDATE players SET state_json = 'x' || state_json WHERE player_id LIKE 'RI-D%'");
+  const mend = () => query("UPDATE players SET state_json = substr(state_json, 2) WHERE player_id LIKE 'RI-D%'");
+
+  await breakSaves();
+  assert.equal((await play.duelHome(me, {}, MONDAY)).arena.rank, 1);
+  await assert.rejects(play.duelRank(me, {}, MONDAY), /malformed/);
+  await mend();
+  const rank = await play.duelRank(me, {}, MONDAY);
+  await breakSaves();
+  assert.deepEqual(await play.duelRank(me, {}, MONDAY), rank);
+  const names = (await offersOf(me, MONDAY, { refresh: true })).map((offer) => offer.name).sort();
+  assert.deepEqual(names, ['守方0', '守方1', '守方2']);
+});
+
+test('改昵称、运维在另一个进程清掉昵称、注销，榜单和对手马上跟着变', async () => {
+  const me = await addPlayer('RI-ME');
+  const foe = await defender('RI-FOE', 1000, { nickname: '旧名' });
+  await query("UPDATE duel_players SET season_games = 1 WHERE player_id = 'RI-FOE'");
+  const seen = async () => [
+    (await play.duelRank(me, {}, MONDAY)).list[0]?.name,
+    (await offersOf(me)).find((offer) => !offer.bot)?.name,
+  ];
+  assert.deepEqual(await seen(), ['旧名', '旧名']);
+  await saveProfile(foe, { nickname: '新名' });
+  assert.deepEqual(await seen(), ['新名', '新名']);
+
+  const admin = fileURLToPath(new URL('../app/admin.js', import.meta.url));
+  execFileSync(process.execPath, [admin, 'clear-profile', 'RI-FOE'], { env: process.env });
+  assert.deepEqual(await seen(), ['PASS-IFOE', 'PASS-IFOE']);
+  await deleteGuestAccount(foe);
+  assert.deepEqual(await seen(), [undefined, undefined]);
+});
+
+test('守阵里的牌没了：不标成借用，也不能拿来开局', async () => {
+  const chen = 'char_010_chen:1';
+  const cards = [chen, ...LOAN.slice(0, 4)];
+  const me = await addPlayer('RI-ME', { keys: [chen] });
+  await play.saveDeck(me, { slot: 0, cards, defense: true }, MONDAY);
+  await query("UPDATE players SET state_json = json_set(state_json, '$.instances', json('[]'))");
+  const home = await play.duelHome(me, {}, MONDAY);
+  assert.deepEqual(home.decks[0].cards.map((card) => card.loan), [false, true, true, true, true]);
+  await assert.rejects(start(me, { mode: 'today', cards }, MONDAY), status(409));
 });

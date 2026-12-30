@@ -23,7 +23,7 @@ export function bust(key, stage) {
 
 /** 自己有的加上借用的，都能带。 */
 export const usable = () => [...new Set([...store.owned, ...store.table.loans])].filter(info);
-export const isLoan = (key) => !store.owned.has(key);
+export const isLoan = (key) => !store.owned.has(key) && store.table.loans.includes(key);
 export const canBring = (key) => store.owned.has(key) || store.table.loans.includes(key);
 export const costOf = (keys) => keys.reduce((sum, key) => sum + (info(key)?.cost || 0), 0);
 

@@ -7,9 +7,10 @@ import { faceHtml } from './piece.js?v=20261230-87';
 const reasonOf = (reason, won) => ({ flips: `${won ? '你' : '对方'}最后翻子`, forfeit: '认输' })[reason];
 const signed = (value) => (value > 0 ? `+${value}` : String(value).replace('-', '−'));
 
-function rowsHtml({ outcome, coins, points, unlocked }) {
+function rowsHtml({ outcome, coins, prize, points, unlocked }) {
   const rows = [];
   if (coins) rows.push('<div class="du-gain"><span>缘元</span><b class="pl-price"><i class="coin-mark"></i>+<span data-coins>0</span></b></div>');
+  if (prize) rows.push(`<div class="du-gain"><span>上赛季奖励</span><b class="pl-price"><i class="coin-mark"></i>+${prize}</b></div>`);
   if (points) {
     rows.push(`<div class="du-gain"><span>积分</span><b class="pl-price"><span data-points>${points.before}</span>
       <small class="${points.change < 0 ? 'is-down' : 'is-up'}">${signed(points.change)}</small></b></div>`);
