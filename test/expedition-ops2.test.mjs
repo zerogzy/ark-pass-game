@@ -230,7 +230,7 @@ test('乱打 240 场：每张牌都打得出，牌不会多也不会少，数值
     const squad = [...new Set([MINE[round % 6], codes[round % 12], codes[roll(12)]])];
     const pool = [...CARDS.values()].filter((card) => !card.token && !card.unplayable && (squad.includes(card.op) || card.link?.every((code) => squad.includes(code))));
     const run = fight(squad, Array.from({ length: 8 }, () => pool[roll(pool.length)].id), { foes: [enemies[roll(enemies.length)], enemies[roll(enemies.length)]], me: 400, up: round % 2 === 1 });
-    run.battle.draw = Array.from({ length: 12 }, (_, index) => pool[roll(pool.length)]).map((card, index) => ({ uid: 300 + index, id: card.id, key: run.squad.find((item) => (card.op ? item.code === card.op : card.link.includes(item.code))).key, up: index % 2 === 1, power: 1 }));
+    run.battle.draw = Array.from({ length: 12 }, (_, index) => pool[roll(pool.length)]).map((card, index) => ({ uid: 100000 + index, id: card.id, key: run.squad.find((item) => (card.op ? item.code === card.op : card.link.includes(item.code))).key, up: index % 2 === 1, power: 1 }));
     for (let step = 0; step < 90 && !run.battle.over; step += 1) {
       const ready = run.battle.hand.filter((card) => !blockedReason(run, card));
       if (run.battle.asks.length) choose(run, roll);

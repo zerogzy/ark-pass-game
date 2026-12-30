@@ -8,7 +8,7 @@ export const EXUSIAI = {
   id: 'char_103_angel',
   name: '能天使',
   mech: { name: '弹药', text: '子弹是 0 费小牌，打出后消耗。一回合打得越多越强。' },
-  talent: { name: '快速弹匣', triggers: [{ on: 'turnStart', fx: [load(1)] }] },
+  talent: { name: '快速弹匣', triggers: [{ on: 'turnStart', fx: [load(2)] }] },
   paths: [
     { name: '一回合倾泻', text: '攒够子弹，过载模式里一次打光。' },
     { name: '留着更疼', text: '公证所认证让子弹越放越疼，挑回合全射。' },
@@ -21,7 +21,7 @@ export const EXUSIAI = {
 
   cards: [
     attack('exusiai_shot', '点射', 1, 0, [hit([4, 5]), load([1, 2])]),
-    skill('exusiai_cover', '掩体', 1, 0, [block([6, 8], { per: per('shots', [1, 2]) })]),
+    skill('exusiai_cover', '掩体', 1, 0, [block([7, 9], { per: per('shots', [1, 2]) })]),
     skill('exusiai_reload', '装填', 1, 0, [load([3, 4])]),
 
     attack('exusiai_burst', '冲锋模式', 1, 1, [hit(3, { times: [3, 4] })], { skill: true }),
@@ -36,12 +36,12 @@ export const EXUSIAI = {
     skill('exusiai_pie', '苹果派！', 1, 1, [draw(2), energy(1)], { exhaust: true, up: { cost: 0 } }),
     skill('exusiai_party', '开派对吧', 1, 1, [load(1), { op: 'later', fx: [load([3, 4])] }]),
 
-    attack('exusiai_ricochet', '跳弹', 2, 2, [hit([4, 5], { to: 'random', timesPer: per('shots', 1) })], { up: { cost: 1 } }),
+    attack('exusiai_ricochet', '跳弹', 1, 2, [hit([3, 4], { to: 'random', timesPer: per('shots', 1) })]),
     power('exusiai_ap', '穿甲弹头', 1, 2, [rule('ap', '子弹无视护盾，伤害 +{n}', { n: [2, 3] })]),
     power('exusiai_barrel', '过热枪管', 1, 2, [aura('shots', [draw(1)], { every: [4, 3] })]),
-    power('exusiai_belt', '无限弹链', 2, 2, [rule('belt', '子弹不再消耗，打完进弃牌堆')], { up: { cost: 1 } }),
+    power('exusiai_belt', '无限弹链', 1, 2, [rule('belt', '子弹不再消耗，打完进弃牌堆')], { up: { cost: 0 } }),
     power('exusiai_notary', '公证所认证', 1, 2, [rule('notary', '没打完的子弹留到下回合，每留一回合伤害 +2')], { up: { cost: 0 } }),
-    power('exusiai_faith', '铳与信仰', 2, 2, [rule('faith', '每次获得子弹时，多得 1 颗')], { up: { cost: 1 } }),
+    power('exusiai_faith', '铳与信仰', 1, 2, [rule('faith', '每次获得子弹时，多得 1 颗')], { up: { cost: 0 } }),
 
     attack('exusiai_overload', '过载模式', 2, 3, [rule('overload', '每颗子弹打两次', { until: 'turn' }), hit(3, { times: [4, 6] })], { skill: true }),
     skill('exusiai_heaven', '天降火力', 'x', 3, [load(0, { per: per('spent', 3), refined: [0, 1] })]),
@@ -49,6 +49,6 @@ export const EXUSIAI = {
   ],
 
   tokens: [
-    attack('bullet', '子弹', 0, 0, [{ op: 'shoot', n: [3, 5] }], { exhaust: true }),
+    attack('bullet', '子弹', 0, 0, [{ op: 'shoot', n: [4, 6] }], { exhaust: true }),
   ],
 };
