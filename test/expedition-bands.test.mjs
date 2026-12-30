@@ -78,7 +78,7 @@ bandTest('fortress', '开场护盾，重装的牌精修，护盾多留一点', (
 });
 
 bandTest('ranged', '开场敌人易伤，狙击术师的牌精修', (id) => {
-  assert.equal(refinedOf(join(id, { squad: ['w', 'chen'] }).run, 'w'), 2);
+  assert.equal(refinedOf(join(id, { squad: ['w', 'chen'] }).run, 'w'), 1);
   const { battle, foe } = inBattle(id);
   assert.deepEqual([battle.hand.length, foe.status.vulnerable], [5, 1]);
 });

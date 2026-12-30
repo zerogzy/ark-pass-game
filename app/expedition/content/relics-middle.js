@@ -25,7 +25,7 @@ export const MIDDLE_RELICS = [
     { id: 'monocle', name: '单片镜', tag: 'discard', triggers: [{ on: 'shuffle', fx: [plume(2), lose(4)] }] },
   ]),
   ...own('sbell', 'control', [
-    { id: 'snow_globe', name: '雪景球', triggers: [{ on: 'turnStart', every: 2, fx: [snow(1)] }] },
+    { id: 'snow_globe', name: '雪景球', triggers: [{ on: 'turnStart', fx: [snow(1)] }] },
     { id: 'wool', name: '羊毛毯', triggers: [{ on: 'turnEnd', when: 'quiet', fx: [block(4)] }] },
     { id: 'clapper', name: '冻住的铃舌', triggers: [{ on: 'struck', when: 'foeFrozen', limit: 3, fx: [lose(4)] }] },
     { id: 'sled', name: '旧雪橇', triggers: [{ on: 'playSkill', every: 4, fx: [snow(1), draw(1)] }] },

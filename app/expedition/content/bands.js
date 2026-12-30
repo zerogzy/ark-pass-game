@@ -38,7 +38,7 @@ export const BAND_LIST = [
   {
     id: 'ranged', name: '远程战术分队', line: '看得远的先开枪。', suits: ['sniper', 'caster'],
     triggers: [{ on: 'battleStart', fx: [status('vulnerable', 1, 'foes')] }],
-    pickup: [{ op: 'refineOwn', jobs: ['sniper', 'caster'], n: 2 }],
+    pickup: [{ op: 'refineOwn', jobs: ['sniper', 'caster'], n: 1 }],
   },
   {
     id: 'ruin', name: '破坏战术分队', line: '用完就扔，扔也要扔到人。', suits: ['special', 'medic'],
@@ -97,6 +97,7 @@ export const BAND_LIST = [
       text: '击倒敌人', on: 'battle_won', count: (run, { kills }) => kills,
       steps: [{ need: 22, reward: 'bossRelic' }], loop: true,
     },
+    pickup: [{ op: 'refineRandom', n: 2 }],
   },
 ];
 

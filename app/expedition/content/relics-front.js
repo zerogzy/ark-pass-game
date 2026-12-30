@@ -49,6 +49,6 @@ export const FRONT_RELICS = [
     { id: 'popsicle', name: '啃剩的冰棍棍', triggers: [{ on: 'hurt', every: 3, fx: [heal(4)] }] },
     { id: 'burnt_page', name: '烧焦的日记', triggers: [{ on: 'turnStart', when: 'inDusk', fx: [draw(1)] }] },
     { id: 'stopped_watch', name: '停在黄昏的表', triggers: [{ on: 'kill', when: 'inDusk', fx: [status('strength', 1), energy(1)] }] },
-    { id: 'ember_jar', name: '余烬罐', triggers: [{ on: 'turnStart', when: 'lowHp', fx: [status('strength', 1)] }] },
+    { id: 'ember_jar', name: '余烬罐', triggers: [{ on: 'turnStart', when: 'lowHp', fx: [status('strength', 2)] }] },
   ]),
 ];
