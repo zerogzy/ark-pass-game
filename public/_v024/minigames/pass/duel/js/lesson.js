@@ -83,7 +83,7 @@ export function openLesson(onDone) {
       openSheet({
         title: '学会了',
         note: `${view.score.me} : ${view.score.foe}，你赢了`,
-        body: '<p class="pl-text">每赢一位守擂人，都会遇到新的规约。</p>',
+        body: '<p class="pl-text">往后的守擂人，会带来新的规约。</p>',
         foot: '<button class="btn foil" type="button" data-act="close">去打第一局</button>',
         onClose() {
           learned = true;

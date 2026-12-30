@@ -13,6 +13,7 @@ import { REWARDS } from './values.js';
 
 /** 守擂人依次解锁：第一位直接能打，后面的要先赢过前一位。 */
 const isOpen = (row, index) => index === 0 || Boolean(row.keepers[KEEPERS[index - 1].id]);
+const beatenEver = (row) => Object.keys(row.keepers).length;
 const beatenThisWeek = (row, week) => KEEPERS.filter((one) => row.keepers[one.id] === week).length;
 
 const faceOf = ({ id, key, name, level, lines, rules, terrain }) => ({ id, key, name, level, line: lines.start, rules, terrain });
@@ -52,7 +53,7 @@ export async function duelHome(session, _body, now = nowSec()) {
       defense: row.defense,
       chapters: chaptersView(row, week),
       week: { beaten: beatenThisWeek(row, week), total: KEEPERS.length },
-      today: { ...faceOf(todayMatch(day)), done: today.count > 0, reward: REWARDS.today },
+      today: { ...faceOf(todayMatch(day, beatenEver(row))), done: today.count > 0, reward: REWARDS.today },
       arena: {
         season: row.season,
         ...seasonRules(row.season),
@@ -108,7 +109,7 @@ async function findFoe(conn, row, { mode, target }, now) {
   if (mode === 'arena') return pickRival(conn, row, target, now);
   if (mode !== 'keeper' && mode !== 'today') throw new HttpError(400, '没有这种对局。');
 
-  const found = mode === 'today' ? todayMatch(dayStringShanghai(now)) : keeperById(target);
+  const found = mode === 'today' ? todayMatch(dayStringShanghai(now), beatenEver(row)) : keeperById(target);
   if (!found) throw new HttpError(400, '没有这位对手。');
   if (mode === 'keeper' && !isOpen(row, KEEPERS.indexOf(found))) throw new HttpError(409, '先赢下前一位守擂人。');
   const { id, name, key, deck, level, lines, rules, terrain } = found;

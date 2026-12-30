@@ -58,6 +58,9 @@ export async function loadHome() {
   return home;
 }
 
+/** 第一章没打完时，接下来该打的那位守擂人；打完了是 undefined。 */
+export const starterKeeper = () => store.home.chapters[0].keepers.find(({ open, cleared }) => open && !cleared);
+
 /** 牌组改过之后只更新这两项，不用重取大厅。 */
 export function keepDecks({ decks, defense }) {
   if (decks) store.home.decks = decks;

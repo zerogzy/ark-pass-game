@@ -4,6 +4,7 @@ import { buildDeck } from './builder.js';
 import { allDuelCards, duelCard } from './points.js';
 import { RULE_CODES } from './rules.js';
 import { pick, seededRandom } from './seed.js';
+import { SPARRING_TIERS, TODAY_TIERS, tierOf } from './values.js';
 
 export const CHAPTERS = [
   { id: 1, name: '训练场' },
@@ -92,10 +93,10 @@ function drawRules(rand, count) {
 
 /** 能当主角的干员：5 星以上的精二。 */
 const LEADS = allDuelCards().filter((card) => card.stage === 2 && card.stars >= 5).map((card) => card.key);
-const deckAround = (rand, lead) => {
+const deckAround = (rand, lead, budget) => {
   const { team } = duelCard(lead);
   // 罗德岛人太多，优先选同阵营就没有特色了。
-  return buildDeck(rand, { lead, like: (card) => team !== 'rhodes' && card.team === team && rand() < 0.5 });
+  return buildDeck(rand, { lead, budget, like: (card) => team !== 'rhodes' && card.team === team && rand() < 0.5 });
 };
 
 const TODAY_LINES = [
@@ -106,17 +107,18 @@ const TODAY_LINES = [
   ['就一局，别留手。', '多谢指教。', '痛快，明天再来。'],
 ];
 
-/** 今日对局：由日期算出来，全服一样。 */
-export function todayMatch(day) {
+/** 今日对局：对手、台词和规约由日期算出来，全服一样；beaten 是赢过几位守擂人，只影响对手的水平和牌组。 */
+export function todayMatch(day, beaten) {
   const rand = seededRandom(`duel-today:${day}`);
   const lead = pick(LEADS, rand);
   const [start, win, lose] = pick(TODAY_LINES, rand);
+  const { level, budget } = tierOf(TODAY_TIERS, beaten);
   return {
     id: day,
-    level: 3,
+    level,
     key: lead,
     name: getCard(lead).name,
-    deck: deckAround(rand, lead),
+    deck: deckAround(seededRandom(`duel-today-deck:${day}:${budget}`), lead, budget),
     lines: { start, win, lose },
     ...drawRules(rand, 1 + Math.floor(rand() * 2)),
   };
@@ -136,8 +138,9 @@ const SPARRING = [
 ];
 export const SPARRING_IDS = SPARRING.map((key) => duelCard(key).id);
 
-/** 陪练：电脑扮的擂台对手，同一赛季里牌组不变。 */
-export function sparringPartner(id, week) {
+/** 陪练：电脑扮的擂台对手，水平和牌组费用按积分分档，同一赛季同一档里牌组不变。 */
+export function sparringPartner(id, week, points) {
   const lead = SPARRING[SPARRING_IDS.indexOf(id)];
-  return { id, key: lead, name: getCard(lead).name, deck: deckAround(seededRandom(`duel-bot:${week}:${id}`), lead) };
+  const { level, budget } = tierOf(SPARRING_TIERS, points);
+  return { id, key: lead, name: getCard(lead).name, level, deck: deckAround(seededRandom(`duel-bot:${week}:${id}:${budget}`), lead, budget) };
 }

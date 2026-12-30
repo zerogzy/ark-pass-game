@@ -23,9 +23,9 @@ function rowsHtml({ outcome, coins, prize, points, unlocked }) {
 
 /**
  * 盖在对局上面。buttons 是 [{ label, run, tone }]，第一个最显眼；点哪个都会先收起结算。
- * leave() 在按返回键时执行。
+ * tip 是给输了的新玩家的一句指引，leave() 在按返回键时执行。
  */
-export function showResult(view, { buttons, leave }) {
+export function showResult(view, { buttons, tip = '', leave }) {
   const { result, foe } = view;
   const won = result.outcome === 'win';
   const root = document.createElement('section');
@@ -40,6 +40,7 @@ export function showResult(view, { buttons, leave }) {
         ${reasonOf(result.reason, won) ? `<small>${reasonOf(result.reason, won)}</small>` : ''}</div>
     </div>
     ${result.line ? `<p class="du-line">${esc(result.line)}</p>` : ''}
+    ${tip ? `<p class="du-tip">${esc(tip)}</p>` : ''}
     <div class="du-gains">${rowsHtml(result)}</div>
     <div class="du-result-go">${buttons.map(({ label, tone }, at) => (
     `<button class="btn ${tone || ''}" type="button" data-at="${at}">${esc(label)}</button>`)).join('')}</div>

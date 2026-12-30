@@ -34,7 +34,7 @@ test('大厅：新玩家直接能打第一位，其他都没解锁', async () =>
   assert.deepEqual(home.chapters.flatMap((one) => one.keepers).map((one) => one.open), [true, ...Array(11).fill(false)]);
   assert.deepEqual([home.active, home.defense, home.decks, home.today.done, home.arena.rank], [null, null, [null, null, null], false, null]);
   assert.deepEqual(home.owned, []);
-  assert.equal(home.today.key, todayMatch('2027-02-01').key);
+  assert.equal(home.today.key, todayMatch('2027-02-01', 0).key);
   assert.equal(JSON.stringify(home).includes('"deck"'), false);
 });
 

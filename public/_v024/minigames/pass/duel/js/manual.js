@@ -108,6 +108,10 @@ async function playDemo(box, wait) {
 
 const rowHtml = (code, name, text) => `<section class="du-lesson">${demoHtml(code)}<div><h3>${name}</h3><p>${esc(text)}</p></div></section>`;
 
+/** 只在有键盘的电脑上显示，见 pages.css。 */
+const KEYS = `<section class="du-lesson is-plain du-keys"><div><h3>键盘</h3>
+  <p><kbd>1</kbd>–<kbd>5</kbd> 选牌，<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 选格，<kbd>回车</kbd> 落子</p></div></section>`;
+
 /** onLesson 点了「练一局」时执行。 */
 export function openManual(onLesson) {
   const { rules, tie } = store.table;
@@ -117,7 +121,7 @@ export function openManual(onLesson) {
     wide: true,
     body: `${rowHtml('base', '翻面', '挨着的两条边比点数，大的把小的翻成自己的。A 是 10。')}
       <section class="du-lesson is-plain"><div><h3>胜负</h3><p>下满九格，棋子多的赢。${esc(tie)}</p></div></section>
-      ${Object.entries(rules).map(([code, { name, text }]) => rowHtml(code, name, text)).join('')}`,
+      ${KEYS}${Object.entries(rules).map(([code, { name, text }]) => rowHtml(code, name, text)).join('')}`,
     foot: '<button class="btn" type="button" data-act="lesson">练一局</button>',
     actions: {
       lesson(button, self) {

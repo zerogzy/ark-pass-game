@@ -41,7 +41,7 @@ async function drawOffers(conn, row, rand) {
 /** 把一条对手记录换成现在的样子；人不在了或撤了守阵返回 null。 */
 async function rivalOf(conn, row, offer) {
   if (offer.bot) {
-    const partner = sparringPartner(offer.ref, row.season);
+    const partner = sparringPartner(offer.ref, row.season, offer.points);
     return { ...partner, name: `陪练·${partner.name}`, avatar: '', bot: true, points: offer.points };
   }
   const [[found]] = await conn.execute(
@@ -57,6 +57,7 @@ async function rivalOf(conn, row, offer) {
     avatar: profile.avatar,
     bot: false,
     points: found.points,
+    level: defenseLevel(found.points),
     deck,
   };
 }
@@ -100,8 +101,8 @@ export async function pickRival(conn, row, offerId, now) {
   if (!rival) throw new HttpError(409, '这位对手撤了守阵，换一位吧。');
 
   row.arena.tries[offer.ref] = triesOf(row, offer.ref) + 1;
-  const { name, key, avatar, bot, points, deck } = rival;
-  return { ref: offer.ref, foe: { name, key, avatar, bot, points, deck, level: defenseLevel(points) }, ...seasonRules(row.season) };
+  const { name, key, avatar, bot, points, level, deck } = rival;
+  return { ref: offer.ref, foe: { name, key, avatar, bot, points, deck, level }, ...seasonRules(row.season) };
 }
 
 const clamp = (value, [low, high]) => Math.min(high, Math.max(low, value));

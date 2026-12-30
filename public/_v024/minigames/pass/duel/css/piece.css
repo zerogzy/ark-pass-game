@@ -1,4 +1,4 @@
-/* 一张牌：半身像铺满，四边点数，职业和星级。大小跟着外面的格子，字号按 --u（宽度的百分之一）算。 */
+/* 一张牌：半身像铺满，四边点数和职业。大小跟着外面的格子，字号按 --u（宽度的百分之一）算。 */
 
 [data-mode="duel"] {
   /* 双方的颜色：我方冷青、对方暖橙；形状和纹理也不同，不只靠颜色分 */
@@ -61,31 +61,26 @@
 .du-edge.is-up { color: #6df0a8; }
 .du-edge.is-down { color: #ff9a8c; }
 
-.du-job, .du-stars {
+.du-job {
   position: absolute;
   bottom: 4px;
+  left: 4px;
   display: grid;
   place-items: center;
   width: max(15px, 17 * var(--u));
   height: max(15px, 17 * var(--u));
+  border-radius: 0 6px 0 5px;
   background: rgb(20 23 28 / .82);
   font-style: normal;
 }
-.du-job { left: 4px; border-radius: 0 6px 0 5px; }
 .du-job .pl-icon { width: 78%; height: 78%; stroke-width: 2; }
-.du-stars { right: 4px; border-radius: 6px 0 5px; font: 800 max(11px, 11 * var(--u))/1 var(--display); }
 .is-foe .du-job { left: 9%; }
-.is-foe .du-stars { right: 9%; }
-.du-stars[data-stars="6"] { color: #ffb95c; }
-.du-stars[data-stars="5"] { color: #ffe07a; }
-.du-stars[data-stars="4"] { color: #cfb0ff; }
-.du-stars[data-stars="3"] { color: #8cc5ff; }
 /* 小牌上把脸放大些，才认得出是谁 */
 @container (max-width: 92px) {
   .du-art img { scale: 1.28; transform-origin: 50% 32%; }
 }
 @container (max-width: 60px) {
-  .du-job, .du-stars { display: none; }
+  .du-job { display: none; }
 }
 
 /* 盖着的牌 */
