@@ -5,7 +5,7 @@
 .ex-auction { display: grid; grid-template-columns: 1.5rem 1.2rem auto; align-items: center; gap: .16rem; }
 .ex-lot { position: relative; display: grid; justify-items: center; gap: .06rem; }
 /* 从上面打下来的一束光 */
-.ex-lot > i { position: absolute; inset: -1rem -.4rem .1rem; background: linear-gradient(rgb(255 236 180 / .5), rgb(255 236 180 / .1)); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); pointer-events: none; }
+.ex-lot > i { position: absolute; inset: -3rem -.4rem .1rem; background: linear-gradient(rgb(255 236 180 / .5), rgb(255 236 180 / .1)); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); pointer-events: none; }
 .ex-lot > :not(i) { position: relative; }
 .ex-lot .ex-card { width: 1.36rem; }
 .ex-lot .ex-row-offer > .ex-tile.is-big { width: 1.46rem; flex: none; min-height: 1.72rem; background: rgb(17 19 24 / .9); }
@@ -35,8 +35,8 @@
 @keyframes ex-sweat { 0% { opacity: 0; transform: none; } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(.4rem); } }
 .ex-auction .is-tell-2:not(.is-out) > img { animation: ex-jitter .16s infinite alternate; }
 @keyframes ex-jitter { from { transform: translateX(-.012rem); } to { transform: translateX(.014rem); } }
-.ex-paddle { position: absolute; top: 0; right: .04rem; z-index: 2; padding: 0 .1rem; border-radius: .08rem; background: #f4f3ef; box-shadow: 0 .04rem .1rem rgb(0 0 0 / .4); color: #17181b; font: 800 .24rem/.42rem var(--display); opacity: 0; translate: 0 .3rem; transition: .22s; }
-.ex-paddle::after { content: ""; position: absolute; top: 100%; left: 50%; width: .06rem; height: .2rem; background: #cfa76a; }
+.ex-paddle { position: absolute; top: -.16rem; right: -.2rem; z-index: 2; width: 1.16rem; height: 1.16rem; opacity: 0; translate: 0 .3rem; transition: .22s; }
+.ex-paddle > b { position: absolute; inset: .29rem 0 auto; color: #17181b; font: 800 .24rem/1.2 var(--display); font-style: normal; text-align: center; }
 .is-lead > .ex-paddle { opacity: 1; translate: none; }
 
 /* ---------- 凑够七点 ---------- */
@@ -50,6 +50,7 @@
 .ex-tube > s:first-of-type { color: #ffe2a0; font-size: .2rem; }
 .ex-seven > p { display: grid; justify-items: center; }
 .ex-seven > p b { color: var(--lit); font: 800 1.16rem/1 var(--display); text-shadow: 0 .04rem .1rem rgb(0 0 0 / .6); }
+.ex-seven.is-over > p b { font-size: .8rem; }
 .ex-seven > p small { font-size: .15rem; white-space: nowrap; }
 .ex-fan { display: flex; justify-content: center; min-width: 3rem; min-height: 1.75rem; }
 .ex-fan > .ex-card { flex: 0 0 1.25rem; box-shadow: 0 0 0 1px rgb(23 24 27 / .5), -.05rem .05rem .12rem rgb(0 0 0 / .4); }
@@ -65,43 +66,48 @@
 
 /* ---------- 金库密码 ---------- */
 
-.ex-vault { display: grid; grid-template-columns: 2.3rem 2.72rem 1.62rem; align-items: center; gap: .1rem; }
-.ex-running .is-vault { margin-right: -.1rem; }
-.ex-safe { position: relative; height: 2.3rem; }
-.ex-safe > .ex-prop { position: absolute; inset: -.24rem -.3rem 0 -.3rem; width: 2.9rem; height: 2.62rem; filter: drop-shadow(0 .1rem .12rem rgb(0 0 0 / .6)); }
-/* 警报越响，柜子周围越红 */
-.ex-safe::before { content: ""; position: absolute; inset: -.3rem; background: radial-gradient(closest-side, rgb(255 40 40 / .8), transparent); opacity: var(--alarm); animation: ex-siren .8s infinite alternate; }
+.ex-vault { display: grid; grid-template-columns: 2.5rem auto 1.66rem; align-items: center; gap: .16rem; }
+.ex-safe { position: relative; width: 2.5rem; height: 2.44rem; }
+.ex-safe > .ex-prop { position: absolute; inset: -.24rem -.3rem 0 -.3rem; width: 3.1rem; height: 2.8rem; filter: drop-shadow(0 .1rem .12rem rgb(0 0 0 / .6)); }
+/* 警报越响，锁周围越红 */
+.ex-safe::before { content: ""; position: absolute; inset: -.4rem; background: radial-gradient(closest-side, rgb(255 40 40 / .85), transparent); opacity: var(--alarm); animation: ex-siren .8s infinite alternate; }
 .is-open > .ex-safe::before { background: radial-gradient(closest-side, rgb(255 224 140 / .9), transparent); opacity: 1; }
 @keyframes ex-siren { to { filter: brightness(.45); } }
-.ex-safe > p { position: absolute; inset: auto 0 -.04rem; display: flex; justify-content: center; gap: .09rem; }
-.ex-safe > p i { width: .19rem; height: .19rem; border-radius: 50%; background: #2a1013; box-shadow: 0 0 0 .02rem #000; }
-.ex-safe > p .is-on { background: #ff3b3b; box-shadow: 0 0 .1rem #ff3b3b; }
-.ex-dial { display: flex; gap: .1rem; }
-.ex-dial button { display: grid; place-items: center; width: .84rem; height: 1rem; padding: 0; border: 0; border-radius: .08rem; background: linear-gradient(#07080a, #30343c 50%, #07080a); box-shadow: 0 0 0 .035rem #8b929d, 0 .05rem .12rem rgb(0 0 0 / .5); }
-.ex-dial .ex-sign { width: .48rem; height: .48rem; }
-.ex-keys { display: flex; gap: .06rem; margin-top: .18rem; }
-.ex-keys button { display: grid; place-items: center; width: .496rem; height: .52rem; padding: 0; border: 0; border-radius: .08rem; background: #f4f3ef; box-shadow: 0 .04rem 0 #a9a698; }
+.ex-rings { position: absolute; inset: 0; width: 2.44rem; margin: auto; border-radius: 50%; background: radial-gradient(#3b414c, #14161b 70%); box-shadow: 0 .1rem .2rem rgb(0 0 0 / .6); }
+.ex-rings::after { content: ""; position: absolute; top: -.07rem; left: 50%; z-index: 2; width: .2rem; height: .2rem; background: #ff4d63; clip-path: polygon(0 0, 100% 0, 50% 100%); translate: -50% 0; }
+.ex-rings > span { position: absolute; inset: 0; filter: brightness(.62); transform: rotate(var(--to)); }
+.ex-rings > .is-set { filter: brightness(1.35); }
+.ex-rings > .is-fresh { animation: ex-dial-in .45s cubic-bezier(.2, 1.3, .4, 1); }
+@keyframes ex-dial-in { from { transform: rotate(calc(var(--to) + 200deg)); } }
+.ex-keys { display: grid; gap: .05rem; }
+.ex-keys button { display: grid; place-items: center; width: .58rem; height: .44rem; padding: 0; border: 0; border-radius: .07rem; background: #f4f3ef; box-shadow: 0 .03rem 0 #a9a698; }
 .ex-keys button:active { translate: 0 .03rem; }
 .ex-keys button:disabled { opacity: .3; }
-.ex-sign { --sign: #d99a1c; display: inline-block; flex: none; width: .28rem; height: .28rem; background: var(--sign); }
-.ex-sign.is-0 { border-radius: 50%; }
-.ex-sign.is-1 { --sign: #dc4966; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.ex-sign.is-2 { --sign: #3f96cf; }
-.ex-sign.is-3 { --sign: #35a474; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.ex-sign.is-4 { --sign: #9168d2; clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); }
-.ex-vault ol { display: grid; align-content: center; gap: .04rem; padding: .08rem; background: var(--panel); }
-.ex-vault li { display: flex; align-items: center; gap: .035rem; height: .32rem; font-size: .125rem; white-space: nowrap; }
-.ex-vault li .ex-sign { width: .15rem; height: .15rem; }
-.ex-vault li b { margin-left: .04rem; color: var(--good-ink); }
-.ex-vault li small { color: var(--ex-gold); font-size: .12rem; }
+.ex-sign { --sign: #dc4966; display: inline-block; flex: none; width: .26rem; height: .26rem; background: var(--sign); }
+.ex-sign.is-0 { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.ex-sign.is-1 { --sign: #3f96cf; }
+.ex-sign.is-2 { --sign: #35a474; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.ex-sign.is-3 { --sign: #9168d2; clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); }
+.ex-sign.is-4 { --sign: #d99a1c; border-radius: 50%; background: radial-gradient(closest-side, transparent 48%, var(--sign) 52%); }
+.ex-tries { display: grid; gap: .07rem; }
+.ex-dial { display: flex; gap: .06rem; }
+.ex-dial button { display: grid; place-items: center; flex: 1 1 0; height: .46rem; padding: 0; border: 0; border-radius: .06rem; background: linear-gradient(#07080a, #30343c 50%, #07080a); box-shadow: 0 0 0 .02rem #8b929d; }
+.ex-tries ol { display: grid; align-content: start; gap: .02rem; min-height: 1.34rem; padding: .05rem .07rem; background: var(--panel); }
+.ex-tries li { display: flex; align-items: center; gap: .035rem; height: .25rem; font-size: .125rem; white-space: nowrap; }
+.ex-tries li .ex-sign { width: .15rem; height: .15rem; }
+.ex-tries li b { margin-left: .04rem; color: var(--good-ink); }
+.ex-tries li small { color: var(--ex-gold); font-size: .12rem; }
+.ex-tries p { display: flex; align-items: center; gap: .07rem; font-size: .13rem; }
+.ex-tries p i { width: .17rem; height: .17rem; border-radius: 50%; background: #2a1013; box-shadow: 0 0 0 .015rem rgb(255 255 255 / .35); }
+.ex-tries p .is-on { background: #ff3b3b; box-shadow: 0 0 .1rem #ff3b3b; }
 
 /* ---------- 以物易物 ---------- */
 
 .ex-stalls { display: flex; gap: .1rem; }
-.ex-stalls > button { position: relative; width: 1.42rem; height: 2.42rem; padding: 0; border: 0; background: none; color: #fff; text-align: center; transition: translate .16s; }
+.ex-stalls > button { position: relative; width: 1.42rem; height: 2.34rem; padding: 0; border: 0; background: none; color: #fff; text-align: center; transition: translate .16s; }
 .ex-stalls > button:not(:disabled):hover { translate: 0 -.05rem; }
 .ex-stalls > button > img { position: absolute; bottom: .78rem; left: 0; width: 100%; height: 1.62rem; object-fit: cover; object-position: 50% 0; }
-.ex-stalls > button > em { position: absolute; top: 1.24rem; left: 50%; z-index: 2; padding: 0 .08rem; background: #f4f3ef; color: #17181b !important; font: 700 .13rem/.25rem var(--body); white-space: nowrap; translate: -50% 0; }
+.ex-stalls > button > u { position: absolute; top: 1.18rem; left: 50%; z-index: 2; padding: 0 .08rem; background: #f4f3ef; color: #17181b; font: 700 .13rem/.25rem var(--body); text-decoration: none; white-space: nowrap; translate: -50% 0; }
 /* 摊子的台面，换来的东西摆在上面 */
 .ex-stalls > button > span { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: .74rem 1fr; align-items: center; gap: 0 .04rem; height: .86rem; padding: .06rem .05rem 0; background: repeating-linear-gradient(90deg, transparent 0 .34rem, rgb(30 15 5 / .4) .34rem .355rem), linear-gradient(#a8733c 0 .08rem, #6f4520 .08rem); box-shadow: 0 .06rem .12rem rgb(0 0 0 / .5); }
 .ex-stalls .ex-tile { grid-row: span 2; width: .74rem; height: .7rem; background: rgb(17 19 24 / .88); }

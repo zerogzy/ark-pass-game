@@ -4,7 +4,7 @@ import { SLICE } from './boards-games.js?v=20261230-87';
 import { field } from './field.js?v=20261230-87';
 import { move, shake } from './fx.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
-import { prop } from './things.js?v=20261230-87';
+import { prop, stack } from './things.js?v=20261230-87';
 import { faceTile } from './tiles.js?v=20261230-87';
 
 const FLIP = [{ transform: 'rotateY(90deg)' }, { transform: 'none' }];
@@ -19,7 +19,7 @@ function flash(box, slots, faces) {
     const cell = cellOf(box, slot);
     if (!cell) return;
     const shown = document.createElement('div');
-    shown.innerHTML = `<div class="ex-file is-open is-wrong"><u></u>${faceTile(faces[order])}<s></s></div>`;
+    shown.innerHTML = `<div class="ex-file is-open is-wrong">${stack('file_pouch', 'file_flap')}${faceTile(faces[order])}</div>`;
     const face = shown.firstElementChild;
     cell.replaceWith(face);
     if (order) move(face, FLIP, 200);
@@ -73,7 +73,7 @@ function bids(box, events) {
     const node = nodes.find((item) => item.dataset.who === who);
     const paddle = node?.querySelector('.ex-paddle');
     if (!paddle) return;
-    paddle.textContent = price;
+    paddle.querySelector('b').textContent = price;
     move(paddle, [{ opacity: 0, transform: 'translateY(.3rem)' }, { opacity: 1, transform: 'translateY(-.08rem)', offset: 0.5 }, { opacity: 1, transform: 'none' }], 420, { delay: order * 320 });
     move(node, POP, 300, { delay: order * 320 });
   });

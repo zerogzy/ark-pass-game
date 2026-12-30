@@ -51,8 +51,10 @@ function pageHtml(event, haul) {
   const tale = taleOf(event.id);
   const boardHtml = tale ? tale.board(event, game.run) : boardOf(event, dial);
   const rest = options.filter(({ id }) => !onBoard(boardHtml, id));
+  // 有东西到手、房间又没另外说话时，开场白已经看过，不再占地方。
+  const words = log.at(-1) || (haul.length ? '' : text);
   const got = haul.length ? `<div class="ex-haul">${haul.map((face) => faceTile(face)).join('')}</div>` : '';
-  return `${sceneHtml(event)}<div class="ex-talk" aria-live="polite"><p>${esc(log.at(-1) || text)}</p>${got}</div>
+  return `${sceneHtml(event)}<div class="ex-talk" aria-live="polite">${words ? `<p>${esc(words)}</p>` : ''}${got}</div>
     <div class="ex-board is-${kind}">${boardHtml}</div>
     ${done ? '' : `<div class="ex-opts${rest.length > 2 ? ' is-many' : ''}">${rest.map(optionHtml).join('')}</div>`}`;
 }
