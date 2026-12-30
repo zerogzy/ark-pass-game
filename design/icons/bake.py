@@ -1,7 +1,8 @@
 """
 收藏品、分队、芯片图标：裁到内容、统一大小、转成透明底 webp。
-用法：python design/icons/bake.py 藏品图目录 分队图目录 立绘目录 小人定格目录 输出目录
+用法：python design/icons/bake.py 藏品图目录 分队图目录 立绘目录 小人定格目录 模型图目录 输出目录
 输出目录是 media/expedition。对照表在 icons.json，mask.json 是要抠图的几件；芯片是 chips.py 画的。
+model/ 开头的官方没有，是 design/props 渲染的；touch 是在官方图上改色、加划痕。
 """
 import json
 import sys
@@ -11,6 +12,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from chips import GLYPHS, chip
+from touch import touch
 
 SIDE = 192
 MASKS = json.loads(Path(__file__).with_name('mask.json').read_text(encoding='utf8'))
@@ -33,6 +35,17 @@ def relic(path):
     data = np.asarray(picture).astype(float)
     # 官方图偏暗，放在深色卡面上要提一点亮度
     data[..., :3] = 255 * (data[..., :3] / 255) ** 0.82
+    return fit(Image.fromarray(data.astype('uint8'), 'RGBA'), SIDE - 10)
+
+
+def model(path):
+    """渲染图比官方图亮而平：加一点对比，下半边压暗。"""
+    data = np.asarray(Image.open(path).convert('RGBA')).astype(float)
+    color = data[..., :3] / 255
+    grey = color.mean(axis=2, keepdims=True)
+    color = grey + (color - grey) * 0.92
+    color = color ** 1.18 * np.linspace(1.08, 0.82, color.shape[0])[:, None, None]
+    data[..., :3] = np.clip(color, 0, 1) * 255
     return fit(Image.fromarray(data.astype('uint8'), 'RGBA'), SIDE - 10)
 
 
@@ -65,13 +78,17 @@ def band(path):
 
 
 def main():
-    items, bands, arts, poses, out = map(Path, sys.argv[1:6])
+    items, bands, arts, poses, models, out = map(Path, sys.argv[1:7])
     folders = {'art': arts, 'pose': poses}
     table = json.loads(Path(__file__).with_name('icons.json').read_text(encoding='utf8'))
     jobs = {'relics': {}, 'bands': {}, 'chips': {}}
     for name, source in table['relics'].items():
         rule = MASKS.get(source)
-        jobs['relics'][name] = cutout(rule, folders) if rule else relic(items / f'{source}.png')
+        if source.startswith('model/'):
+            icon = model(models / f'{source[6:]}.png')
+        else:
+            icon = cutout(rule, folders) if rule else relic(items / f'{source}.png')
+        jobs['relics'][name] = touch(icon, table['touch'][name]) if name in table['touch'] else icon
     for name, source in table['bands'].items():
         jobs['bands'][name] = band(next(bands.glob(f'*{source}.png')))
     for name in GLYPHS:
@@ -79,6 +96,9 @@ def main():
     for kind, icons in jobs.items():
         folder = out / kind
         folder.mkdir(parents=True, exist_ok=True)
+        for stale in folder.glob('*.webp'):
+            if stale.stem not in icons:
+                stale.unlink()
         for name, icon in icons.items():
             icon.save(folder / f'{name}.webp', quality=86, method=6)
         print(kind, len(icons), '个', sum(f.stat().st_size for f in folder.glob('*.webp')) // 1024, 'KB')
