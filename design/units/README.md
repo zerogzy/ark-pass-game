@@ -28,6 +28,15 @@ node design/units/bake.mjs pack <缓存目录> <工作目录> <spine-core.js>
 - Real-ESRGAN 的 ncnn 版（v0.2.5.0），用它自带的 `realesrgan-x4plus-anime` 模型。
 - Python 的 Pillow、numpy、scipy。
 
+## 静态半身图
+
+```sh
+node design/units/still.mjs design/units/faces.json <定格目录>
+python design/units/face.py <定格目录> public/_v024/minigames/pass/media/units/face
+```
+
+`still.mjs` 开一个无头浏览器，用游戏里同一套代码把小人的某一刻画成透明底 PNG，牌面图里的动作定格也用它。`face.json` 里写哪些要整只、哪些要单独调取景。
+
 ## 动作对照怎么写
 
 `moves.json` 里 `rule` 是各类小人的默认写法，`units` 是单独指定的，`longest` 是每种动作最长几秒（超了整体加快），`hits` 是手写的命中时刻（官方动画里没有攻击事件时用）。
