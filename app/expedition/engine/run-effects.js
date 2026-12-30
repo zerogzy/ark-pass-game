@@ -7,6 +7,7 @@ import { CARDS } from '../content/cards.js';
 import { CHIP_IDS } from '../content/chips.js';
 import { PROFESSIONS } from '../content/keywords.js';
 import { gainCard, gainRelic, rollCards, rollRelics } from './loot.js';
+import { note } from './notes.js';
 import { pickOne, pickSome } from './rng.js';
 
 export const refinable = (card) => CARDS.get(card.id).kind !== 'junk' && !card.up;
@@ -32,6 +33,7 @@ export function changeMaxHp(run, n, events) {
 export function removeCard(run, card, events) {
   run.deck = run.deck.filter((item) => item !== card);
   events.push({ type: 'card_remove', uid: card.uid, id: card.id });
+  note(run, 'card_removed', { id: card.id }, events);
 }
 
 export function refineCard(card, events) {
