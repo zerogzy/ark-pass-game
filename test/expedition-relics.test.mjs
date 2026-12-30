@@ -117,21 +117,22 @@ const RULE_TESTS = {
     const scene = fight({ relics: ['domino'], hand: [makeCard('any_mark'), b, c, a] });
     play(scene, scene.battle.hand[0]);
     assert.equal(flashes(play(scene, b), 'domino'), 1, '0 费后 1 费');
-    assert.equal(flashes(play(scene, c), 'domino'), 1, '1 费后 2 费');
+    assert.equal(flashes(play(scene, c), 'domino'), 0, '每回合只有一次');
+    endTurn(scene.run, []);
     const again = [makeCard('any_mark'), makeCard(CUT)];
     scene.battle.hand = again;
     play(scene, again[0]);
-    assert.equal(flashes(play(scene, again[1]), 'domino'), 0, '每回合只有两次');
+    assert.equal(flashes(play(scene, again[1]), 'domino'), 1, '下回合又有');
   },
 
   fifth() {
-    const scene = fight({ relics: ['fifth'], hand: Array.from({ length: 6 }, () => makeCard(CUT)) });
+    const scene = fight({ relics: ['fifth'], hand: Array.from({ length: 7 }, () => makeCard(CUT)) });
     const lost = [...scene.battle.hand].map((card) => {
       const { hp } = scene.foe;
       play(scene, card);
       return hp - scene.foe.hp;
     });
-    assert.deepEqual(lost, [6, 6, 6, 6, 12, 6]);
+    assert.deepEqual(lost, [6, 6, 6, 6, 6, 12, 6]);
   },
 
   spring() {
@@ -148,7 +149,7 @@ const RULE_TESTS = {
     const scene = fight({ relics: ['anchor'] });
     scene.battle.energy = 5;
     endTurn(scene.run, []);
-    assert.equal(scene.battle.energy, 5);
+    assert.equal(scene.battle.energy, 4);
     scene.battle.energy = 0;
     endTurn(scene.run, []);
     assert.equal(scene.battle.energy, 3);
@@ -190,11 +191,11 @@ const RULE_TESTS = {
     const ace = [...CARDS.values()].find((def) => def.op === 'chen' && def.tier === ACE && def.cost > 0);
     const hand = [makeCard(ace.id), makeCard(ace.id)];
     const scene = fight({ relics: ['crown'], squad: ['chen'], hand });
-    assert.deepEqual(hand.map((card) => costOf(scene.run, card)), [0, 0]);
+    assert.deepEqual(hand.map((card) => costOf(scene.run, card)), [ace.cost - 1, ace.cost - 1]);
     play(scene, hand[0]);
-    assert.ok(costOf(scene.run, hand[1]) > 0);
+    assert.equal(costOf(scene.run, hand[1]), ace.cost);
     endTurn(scene.run, []);
-    assert.equal(costOf(scene.run, hand[1]), 0);
+    assert.equal(costOf(scene.run, hand[1]), ace.cost - 1);
   },
 };
 for (const id of RULE_RELICS) test(`改规则：${RELICS.get(id).name}，${relicView(id).text}`, RULE_TESTS[id]);
@@ -212,17 +213,17 @@ const OUTSIDE_TESTS = {
     tell(run, 'shop_left', { spent: 30 });
     assert.equal(run.supply, supply);
     tell(run, 'shop_left', { spent: 0 });
-    assert.equal(run.supply, supply + 60);
+    assert.equal(run.supply, supply + 40);
   },
   heart(run) {
     const { maxHp } = run;
     tell(run, 'battle_won', { kind: 'battle' });
     tell(run, 'battle_won', { kind: 'elite' });
-    assert.equal(run.maxHp, maxHp + 4);
+    assert.equal(run.maxHp, maxHp + 2);
   },
   toolbox(run) {
     tell(run, 'act', { act: 2 });
-    assert.equal(run.deck.filter((card) => card.up).length, 2);
+    assert.equal(run.deck.filter((card) => card.up).length, 1);
   },
   stamp(run) {
     for (const kind of ['event', 'battle', 'event']) tell(run, 'node', { kind });
@@ -239,7 +240,7 @@ const OUTSIDE_TESTS = {
     run.screen = 'rest';
     openRest(run);
     perform(run, { type: 'trim', uid: run.deck[0].uid });
-    assert.equal(run.maxHp, maxHp + 3);
+    assert.equal(run.maxHp, maxHp + 2);
   },
 };
 for (const [id, { outside, name }] of RELICS) if (outside) test(`行路：${name}`, () => OUTSIDE_TESTS[id](holding(id)));
@@ -248,7 +249,7 @@ const MOD_TESTS = {
   burnPlus: () => {
     const scene = fight({ relics: ['stove', 'thermometer'] });
     fire(contextOf(scene, []), 'exhaust');
-    assert.equal(scene.foe.status.burn, 3);
+    assert.equal(scene.foe.status.burn, 2);
   },
   bindPlus: () => {
     const net = makeCard('any_net', { key: '' });
@@ -266,22 +267,22 @@ const MOD_TESTS = {
   revive: () => {
     const scene = fight({ relics: ['needle'] });
     loseHp(contextOf(scene, []), scene.me, 999, 'effect');
-    assert.equal(scene.me.hp, 15);
+    assert.equal(scene.me.hp, 7);
     loseHp(contextOf(scene, []), scene.me, 999, 'effect');
     assert.equal(scene.battle.over, 'lose');
   },
   energy: () => assert.equal(fight({ relics: ['reactor'] }).opening.find((event) => event.type === 'energy').value, 4),
-  draw: () => assert.equal(fight({ relics: ['recorder'] }).opening.filter((event) => event.type === 'draw').length, 7),
+  draw: () => assert.equal(fight({ relics: ['recorder'] }).opening.filter((event) => event.type === 'draw').length, 6),
   price: () => assert.equal(priceOf(holding('card'), { price: 100 }), 80),
   restHeal: () => assert.ok(restAmount(holding('lunchbox')) > restAmount(newRun())),
-  supply: () => assert.equal(modOf(holding('map'), 'supply'), 0.3),
+  supply: () => assert.equal(modOf(holding('map'), 'supply'), 0.2),
   choices: () => assert.equal(modOf(holding('sketchbook'), 'choices'), 1),
   keepBlock: () => {
     const scene = fight({ relics: ['bulwark'], squad: ['chen'] });
     scene.me.block = 400;
     const events = [];
     endTurn(scene.run, events);
-    assert.equal(scene.me.block, Math.floor(events.filter((event) => event.type === 'hit').at(-1).block / 2));
+    assert.equal(scene.me.block, Math.floor(events.filter((event) => event.type === 'hit').at(-1).block / 4));
   },
 };
 test('常驻修正每一种都生效', () => {
@@ -340,9 +341,9 @@ test('同一流派已经有几件，更容易再遇到同伴', () => {
 test('拿到就生效的；每回合次数换一场重新计', () => {
   const run = newRun();
   gainRelic(run, 'toolbox', []);
-  assert.equal(run.deck.filter((card) => card.up).length, 2);
+  assert.equal(run.deck.filter((card) => card.up).length, 1);
   gainRelic(run, 'contract', []);
-  assert.equal(run.deck.filter((card) => card.id === 'noise').length, 1);
+  assert.equal(run.deck.filter((card) => card.id === 'noise').length, 4);
   const scene = fight({ relics: ['glove'] });
   const hurt = () => {
     const events = [];

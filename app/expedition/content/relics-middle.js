@@ -13,8 +13,8 @@ const own = (needs, tag, list) => list.map((relic) => ({ needs, tag, ...relic })
 export const MIDDLE_RELICS = [
   { id: 'doorbell', name: '没人应的门铃', needs: ['mlyss', 'necras'], tag: 'summon', triggers: [{ on: 'summon', limit: 1, fx: [draw(1)] }] },
   ...own('mlyss', 'summon', [
-    { id: 'vial', name: '备用水样', triggers: [{ on: 'summon', fx: [block(4)] }] },
-    { id: 'terrarium', name: '生态瓶', triggers: [{ on: 'allyDown', fx: [lose(5), later(draw(1))] }] },
+    { id: 'vial', name: '备用水样', triggers: [{ on: 'summon', fx: [block(3)] }] },
+    { id: 'terrarium', name: '生态瓶', triggers: [{ on: 'allyDown', fx: [lose(3), later(draw(1))] }] },
     { id: 'lab_card', name: '主任的门禁卡', triggers: [{ on: 'turnEnd', when: 'hasFlow', fx: [{ op: 'mend', n: 2 }] }] },
     { id: 'ripple', name: '涟漪', triggers: [{ on: 'turnStart', every: 4, fx: [{ op: 'moreReplay', n: 1 }] }] },
   ]),
@@ -26,8 +26,8 @@ export const MIDDLE_RELICS = [
   ]),
   ...own('sbell', 'control', [
     { id: 'snow_globe', name: '雪景球', triggers: [{ on: 'turnStart', every: 3, fx: [snow(1)] }] },
-    { id: 'wool', name: '羊毛毯', triggers: [{ on: 'turnEnd', when: 'quiet', fx: [block(3)] }] },
-    { id: 'clapper', name: '冻住的铃舌', triggers: [{ on: 'struck', when: 'foeFrozen', limit: 1, fx: [lose(6)] }] },
+    { id: 'wool', name: '羊毛毯', triggers: [{ on: 'turnEnd', when: 'quiet', fx: [block(2)] }] },
+    { id: 'clapper', name: '冻住的铃舌', triggers: [{ on: 'struck', when: 'foeFrozen', limit: 1, fx: [lose(4)] }] },
     { id: 'sled', name: '旧雪橇', triggers: [{ on: 'playSkill', every: 5, fx: [snow(1), draw(1)] }] },
   ]),
   ...own('crow', 'heal', [
@@ -39,13 +39,13 @@ export const MIDDLE_RELICS = [
   ...own('necras', 'summon', [
     { id: 'lantern', name: '引魂灯', tag: 'exhaust', triggers: [{ on: 'exhaust', every: 5, fx: [{ op: 'send' }] }] },
     { id: 'bone_dice', name: '骨头骰子', triggers: [{ on: 'summonAct', every: 6, fx: [later(energy(1))] }] },
-    { id: 'ribbon', name: '黑丝带', triggers: [{ on: 'allyDown', fx: [block(4)] }] },
-    { id: 'guestbook', name: '吊唁簿', triggers: [{ on: 'summon', fx: [lose(2)] }] },
+    { id: 'ribbon', name: '黑丝带', triggers: [{ on: 'allyDown', fx: [block(3)] }] },
+    { id: 'guestbook', name: '吊唁簿', triggers: [{ on: 'summon', fx: [lose(1)] }] },
   ]),
   ...own('bluep', 'debuff', [
-    { id: 'rubber_glove', name: '厚橡胶手套', triggers: [{ on: 'debuff', every: 3, limit: 1, fx: [draw(1)] }] },
+    { id: 'rubber_glove', name: '厚橡胶手套', triggers: [{ on: 'debuff', every: 4, limit: 1, fx: [draw(1)] }] },
     { id: 'perfume', name: '太浓的香水', triggers: [{ on: 'turnStart', every: 3, fx: [{ op: 'venom', n: 1, to: 'foes' }] }] },
     { id: 'keep_off', name: '“请勿触碰”告示', triggers: [{ on: 'taken', limit: 2, fx: [{ op: 'venom', n: 2 }] }] },
-    { id: 'arrowhead', name: '淬过的箭头', triggers: [{ on: 'struck', when: 'foePoisoned', every: 8, fx: [status('vulnerable', 1, 'foe'), { op: 'hop', n: 1 }] }] },
+    { id: 'arrowhead', name: '淬过的箭头', triggers: [{ on: 'struck', when: 'foePoisoned', every: 10, fx: [status('vulnerable', 1, 'foe'), { op: 'hop', n: 1 }] }] },
   ]),
 ];
