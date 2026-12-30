@@ -1,0 +1,83 @@
+{
+  "operators": {
+    "char_222_bpipe": "风笛",
+    "char_010_chen": "陈",
+    "char_350_surtr": "史尔特尔",
+    "char_136_hsguma": "星熊",
+    "char_103_angel": "能天使",
+    "char_113_cqbw": "W",
+    "char_002_amiya": "阿米娅",
+    "char_180_amgoat": "艾雅法拉",
+    "char_003_kalts": "凯尔希",
+    "char_358_lisa": "铃兰",
+    "char_1028_texas2": "缄默德克萨斯",
+    "char_250_phatom": "傀影",
+    "char_249_mlyss": "缪尔赛思",
+    "char_4027_heyak": "霍尔海雅",
+    "char_1046_sbell2": "圣聆初雪",
+    "char_421_crow": "羽毛笔",
+    "char_450_necras": "死芒",
+    "char_129_bluep": "蓝毒"
+  },
+  "tokens": {
+    "token_10002_kalts_mon3tr": {
+      "name": "Mon3tr",
+      "owner": "char_003_kalts"
+    },
+    "token_10030_mlyss_wtrman": {
+      "name": "流形",
+      "owner": "char_249_mlyss"
+    },
+    "token_10043_necras_skeltn": {
+      "name": "悲叹的仆役",
+      "owner": "char_450_necras"
+    }
+  },
+  "enemies": {
+    "enemy_1007_slime": "源石虫",
+    "enemy_1021_bslime": "高能源石虫",
+    "enemy_1000_gopro": "猎狗",
+    "enemy_1002_nsabr": "士兵",
+    "enemy_1003_ncbow": "弩手",
+    "enemy_1011_wizard": "术师",
+    "enemy_1015_litamr": "轻甲卫兵",
+    "enemy_1027_mob": "暴徒",
+    "enemy_1016_diaman": "磐蟹",
+    "enemy_1019_jshoot": "隐形弩手",
+    "enemy_1006_shield": "重装防御者",
+    "enemy_1001_bigbo": "大鲍勃",
+    "enemy_1025_reveng": "寻仇者",
+    "enemy_1500_skulsr": "碎骨",
+    "enemy_1502_crowns": "弑君者",
+    "enemy_1064_snsbr": "雪怪小队",
+    "enemy_1066_snbow": "雪怪狙击手",
+    "enemy_1068_snmage": "雪怪术师",
+    "enemy_1069_icebrk": "雪怪小队凿冰人",
+    "enemy_1067_snslime": "冰爆源石虫",
+    "enemy_1043_zomsbr": "宿主士兵",
+    "enemy_1044_zomstr_2": "宿主流浪者",
+    "enemy_1063_rageth": "狂暴宿主投掷手",
+    "enemy_1078_sotisc": "游击队战士",
+    "enemy_1080_sotidp": "游击队传令兵",
+    "enemy_1062_rager_2": "狂暴宿主组长",
+    "enemy_1081_sotisd_2": "游击队盾卫组长",
+    "enemy_1507_mephi": "梅菲斯特",
+    "enemy_1505_frstar": "霜星",
+    "enemy_1506_patrt": "爱国者",
+    "enemy_1010_demon": "萨卡兹大剑手",
+    "enemy_1012_dcross": "萨卡兹狙击手",
+    "enemy_1022_dmage": "萨卡兹术师",
+    "enemy_1072_dlancer": "萨卡兹穿刺手",
+    "enemy_1074_dbskar_2": "萨卡兹恶咒者",
+    "enemy_1075_dmgswd": "萨卡兹魔剑士",
+    "enemy_1041_lazerd": "法术大师A1",
+    "enemy_1090_mdsnpr": "泥岩小队掷能者",
+    "enemy_1091_mdhmmr": "泥岩小队践行者",
+    "enemy_1111_ucommd": "乌萨斯突击者",
+    "enemy_1501_demonk": "萨卡兹百夫长",
+    "enemy_1092_mdgint": "泥岩巨像",
+    "enemy_1508_faust": "浮士德",
+    "enemy_1503_talula": "塔露拉",
+    "enemy_1515_bsnake": "“不死的黑蛇”"
+  }
+}

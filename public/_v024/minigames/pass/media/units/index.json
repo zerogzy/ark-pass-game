@@ -1,0 +1,269 @@
+{
+ "char_222_bpipe": {
+  "name": "风笛",
+  "kind": "op"
+ },
+ "char_010_chen": {
+  "name": "陈",
+  "kind": "op"
+ },
+ "char_350_surtr": {
+  "name": "史尔特尔",
+  "kind": "op"
+ },
+ "char_136_hsguma": {
+  "name": "星熊",
+  "kind": "op"
+ },
+ "char_103_angel": {
+  "name": "能天使",
+  "kind": "op"
+ },
+ "char_113_cqbw": {
+  "name": "W",
+  "kind": "op"
+ },
+ "char_002_amiya": {
+  "name": "阿米娅",
+  "kind": "op"
+ },
+ "char_180_amgoat": {
+  "name": "艾雅法拉",
+  "kind": "op"
+ },
+ "char_003_kalts": {
+  "name": "凯尔希",
+  "kind": "op"
+ },
+ "char_358_lisa": {
+  "name": "铃兰",
+  "kind": "op"
+ },
+ "char_1028_texas2": {
+  "name": "缄默德克萨斯",
+  "kind": "op"
+ },
+ "char_250_phatom": {
+  "name": "傀影",
+  "kind": "op"
+ },
+ "char_249_mlyss": {
+  "name": "缪尔赛思",
+  "kind": "op"
+ },
+ "char_4027_heyak": {
+  "name": "霍尔海雅",
+  "kind": "op"
+ },
+ "char_1046_sbell2": {
+  "name": "圣聆初雪",
+  "kind": "op"
+ },
+ "char_421_crow": {
+  "name": "羽毛笔",
+  "kind": "op"
+ },
+ "char_450_necras": {
+  "name": "死芒",
+  "kind": "op"
+ },
+ "char_129_bluep": {
+  "name": "蓝毒",
+  "kind": "op"
+ },
+ "token_10002_kalts_mon3tr": {
+  "kind": "token",
+  "name": "Mon3tr",
+  "owner": "char_003_kalts"
+ },
+ "token_10030_mlyss_wtrman": {
+  "kind": "token",
+  "name": "流形",
+  "owner": "char_249_mlyss"
+ },
+ "token_10043_necras_skeltn": {
+  "kind": "token",
+  "name": "悲叹的仆役",
+  "owner": "char_450_necras"
+ },
+ "enemy_1007_slime": {
+  "name": "源石虫",
+  "kind": "enemy"
+ },
+ "enemy_1021_bslime": {
+  "name": "高能源石虫",
+  "kind": "enemy"
+ },
+ "enemy_1000_gopro": {
+  "name": "猎狗",
+  "kind": "enemy"
+ },
+ "enemy_1002_nsabr": {
+  "name": "士兵",
+  "kind": "enemy"
+ },
+ "enemy_1003_ncbow": {
+  "name": "弩手",
+  "kind": "enemy"
+ },
+ "enemy_1011_wizard": {
+  "name": "术师",
+  "kind": "enemy"
+ },
+ "enemy_1015_litamr": {
+  "name": "轻甲卫兵",
+  "kind": "enemy"
+ },
+ "enemy_1027_mob": {
+  "name": "暴徒",
+  "kind": "enemy"
+ },
+ "enemy_1016_diaman": {
+  "name": "磐蟹",
+  "kind": "enemy"
+ },
+ "enemy_1019_jshoot": {
+  "name": "隐形弩手",
+  "kind": "enemy"
+ },
+ "enemy_1006_shield": {
+  "name": "重装防御者",
+  "kind": "enemy"
+ },
+ "enemy_1001_bigbo": {
+  "name": "大鲍勃",
+  "kind": "enemy"
+ },
+ "enemy_1025_reveng": {
+  "name": "寻仇者",
+  "kind": "enemy"
+ },
+ "enemy_1500_skulsr": {
+  "name": "碎骨",
+  "kind": "enemy"
+ },
+ "enemy_1502_crowns": {
+  "name": "弑君者",
+  "kind": "enemy"
+ },
+ "enemy_1064_snsbr": {
+  "name": "雪怪小队",
+  "kind": "enemy"
+ },
+ "enemy_1066_snbow": {
+  "name": "雪怪狙击手",
+  "kind": "enemy"
+ },
+ "enemy_1068_snmage": {
+  "name": "雪怪术师",
+  "kind": "enemy"
+ },
+ "enemy_1069_icebrk": {
+  "name": "雪怪小队凿冰人",
+  "kind": "enemy"
+ },
+ "enemy_1067_snslime": {
+  "name": "冰爆源石虫",
+  "kind": "enemy"
+ },
+ "enemy_1043_zomsbr": {
+  "name": "宿主士兵",
+  "kind": "enemy"
+ },
+ "enemy_1044_zomstr_2": {
+  "name": "宿主流浪者",
+  "kind": "enemy"
+ },
+ "enemy_1063_rageth": {
+  "name": "狂暴宿主投掷手",
+  "kind": "enemy"
+ },
+ "enemy_1078_sotisc": {
+  "name": "游击队战士",
+  "kind": "enemy"
+ },
+ "enemy_1080_sotidp": {
+  "name": "游击队传令兵",
+  "kind": "enemy"
+ },
+ "enemy_1062_rager_2": {
+  "name": "狂暴宿主组长",
+  "kind": "enemy"
+ },
+ "enemy_1081_sotisd_2": {
+  "name": "游击队盾卫组长",
+  "kind": "enemy"
+ },
+ "enemy_1507_mephi": {
+  "name": "梅菲斯特",
+  "kind": "enemy"
+ },
+ "enemy_1505_frstar": {
+  "name": "霜星",
+  "kind": "enemy"
+ },
+ "enemy_1506_patrt": {
+  "name": "爱国者",
+  "kind": "enemy"
+ },
+ "enemy_1010_demon": {
+  "name": "萨卡兹大剑手",
+  "kind": "enemy"
+ },
+ "enemy_1012_dcross": {
+  "name": "萨卡兹狙击手",
+  "kind": "enemy"
+ },
+ "enemy_1022_dmage": {
+  "name": "萨卡兹术师",
+  "kind": "enemy"
+ },
+ "enemy_1072_dlancer": {
+  "name": "萨卡兹穿刺手",
+  "kind": "enemy"
+ },
+ "enemy_1074_dbskar_2": {
+  "name": "萨卡兹恶咒者",
+  "kind": "enemy"
+ },
+ "enemy_1075_dmgswd": {
+  "name": "萨卡兹魔剑士",
+  "kind": "enemy"
+ },
+ "enemy_1041_lazerd": {
+  "name": "法术大师A1",
+  "kind": "enemy"
+ },
+ "enemy_1090_mdsnpr": {
+  "name": "泥岩小队掷能者",
+  "kind": "enemy"
+ },
+ "enemy_1091_mdhmmr": {
+  "name": "泥岩小队践行者",
+  "kind": "enemy"
+ },
+ "enemy_1111_ucommd": {
+  "name": "乌萨斯突击者",
+  "kind": "enemy"
+ },
+ "enemy_1501_demonk": {
+  "name": "萨卡兹百夫长",
+  "kind": "enemy"
+ },
+ "enemy_1092_mdgint": {
+  "name": "泥岩巨像",
+  "kind": "enemy"
+ },
+ "enemy_1508_faust": {
+  "name": "浮士德",
+  "kind": "enemy"
+ },
+ "enemy_1503_talula": {
+  "name": "塔露拉",
+  "kind": "enemy"
+ },
+ "enemy_1515_bsnake": {
+  "name": "“不死的黑蛇”",
+  "kind": "enemy"
+ }
+}
