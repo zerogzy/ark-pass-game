@@ -223,6 +223,11 @@ export function createPlayer(board) {
       play('place');
       return 220;
     },
+    /** 流形换了照着的人：近战的样子还是远程的样子。 */
+    flow_form({ form }) {
+      board.reshape(form);
+      return 60;
+    },
     summon_act: ({ who }) => cast.strike(who, { still: !strikesNext() }),
     talent({ key }) {
       board.word(key, '天赋');

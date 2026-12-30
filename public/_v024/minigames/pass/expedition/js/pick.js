@@ -17,7 +17,7 @@ export function createPicker({ box, hand, send, label }) {
     if (!ask) return;
     if (ask.zone === 'hand') hand.pick({ uid: null, chosen });
     for (const node of box.querySelectorAll('[data-choice]')) node.classList.toggle('is-on', chosen.includes(node.dataset.choice));
-    label({ text: ask.text, note: count() || ask.min ? `确定 ${count()}/${ask.max}` : '不选', ready: ready() });
+    label({ text: ask.text.replace(/^选 最多/, '最多选'), note: count() || ask.min ? `确定 ${count()}/${ask.max}` : '不选', ready: ready() });
   }
 
   function confirm() {

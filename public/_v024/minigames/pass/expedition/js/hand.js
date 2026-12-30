@@ -14,7 +14,7 @@ const PICKED = 20;
 
 /**
  * root 是手牌区，focusBox 放放大的那张，aim 是指向线的 svg。
- * on 是回调：focus(牌或 null)、play(uid, 敌人 uid 或 null)、choose(uid)、over(敌人 uid 或 null)、foeAt(x, y)、alone() 只剩一名敌人时返回它的 uid。
+ * on 是回调：focus(牌或 null)、play(uid, 敌人 uid 或 null)、choose(uid)、over(敌人 uid 或 null)、foeAt(x, y)、alone() 只剩一名敌人时返回它的 uid，edge() 最左边那名敌人的左边缘。
  */
 export function createHand({ root, focusBox, aim, on }) {
   const items = new Map();
@@ -132,6 +132,13 @@ export function createHand({ root, focusBox, aim, on }) {
     focusBox.replaceChildren(el);
   }
 
+  /** 大牌往左让：右边缘不越过最左边的敌人，不然点敌人会点在牌上。 */
+  function roomFor(x) {
+    const half = focusBox.offsetWidth / 2;
+    const most = Math.min(-45 * field.unit, on.edge() - half - 8 * field.unit - measure().middle);
+    return Math.max(Math.min(most, -115 * field.unit), Math.min(most, x));
+  }
+
   /** 放大一张；hover 为真是鼠标停在上面，移开就收。 */
   function focus(uid, { quiet = false, hover = false } = {}) {
     held = uid !== null && !hover;
@@ -142,7 +149,7 @@ export function createHand({ root, focusBox, aim, on }) {
     else {
       paintFocus();
       // 大牌停在两队中间偏我方：敌人和他们的意图一直露着，我方的生命写到上面去。
-      focusBox.style.setProperty('--x', `${Math.max(-115 * field.unit, Math.min(-45 * field.unit, items.get(uid).at.x))}px`);
+      focusBox.style.setProperty('--x', `${roomFor(items.get(uid).at.x)}px`);
       if (!hover) move(focusBox.firstElementChild, [{ transform: 'translateY(30%) scale(.62)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], 150);
       if (!quiet && !hover) sound.play('tap');
     }

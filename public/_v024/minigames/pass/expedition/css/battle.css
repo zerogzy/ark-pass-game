@@ -121,7 +121,7 @@
 :is(.ex-hand, .ex-focus), :is(.ex-hand, .ex-focus) * { touch-action: none; }
 .ex-hand { position: absolute; bottom: 0; left: calc(var(--field-left) + 50% - var(--field-left) / 2 - var(--field-right) / 2); z-index: 5; width: calc(100% - var(--field-left) - var(--field-right) - 2.7rem); max-width: 9rem; height: var(--hand, 1rem); translate: -50% 0; touch-action: none; }
 .ex-hand > .ex-card { position: absolute; top: .04rem; left: 50%; width: 1.08rem; transform-origin: 50% 160%; will-change: transform; transition: transform .18s cubic-bezier(.2, .8, .3, 1), opacity .12s; cursor: pointer; }
-.ex-hand .ex-card-art { flex: 0 0 .4rem; }
+.ex-hand .ex-card-art { flex: 0 0 .36rem; }
 .ex-hand .ex-card-copy { flex: 1 1 auto; min-height: 0; padding: .02rem .07rem; }
 .ex-hand .ex-card-brief { gap: 0; margin-top: 0; line-height: 1.25; }
 .ex-hand .ex-card strong { line-height: .16rem; }

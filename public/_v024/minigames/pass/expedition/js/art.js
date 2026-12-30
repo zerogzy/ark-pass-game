@@ -25,8 +25,3 @@ export const bossOf = (run) => run.map.boss;
 /** 牌面、收藏品、分队、芯片的图：没有这张图时把自己拿掉，给外面加上 is-bare，露出后备的线条图标。 */
 export const artImage = (folder, id) => (
   `<img src="${MEDIA}/expedition/${folder}/${id}.webp${STAMP}" alt="" draggable="false" decoding="async" data-art>`);
-document.addEventListener('error', ({ target }) => {
-  if (!target.matches?.('img[data-art]')) return;
-  target.parentElement?.classList.add('is-bare');
-  target.remove();
-}, true);

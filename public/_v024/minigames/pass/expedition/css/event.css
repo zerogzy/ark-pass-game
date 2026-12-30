@@ -1,6 +1,6 @@
 /* 问号房间：左边一条人物，右边从上到下是话、棋盘、选项。只在横屏的局内出现，长度都按设计稿写。 */
 
-.ex-running .pl-stage.ex-event { grid-template-rows: auto auto auto; align-content: safe center; gap: .1rem; padding-left: calc(var(--field-left) + 2.3rem); }
+.ex-running .pl-stage.ex-event { grid-template-rows: repeat(3, max-content); align-content: safe center; gap: .1rem; padding-left: calc(var(--field-left) + 2.3rem); }
 .ex-running .ex-event > .ex-scene { width: calc(var(--field-left) + 2.2rem); }
 .ex-event .ex-scene-cast { inset-inline-start: var(--field-left); }
 .ex-event .ex-scene h1 { max-width: calc(100% - .42rem - var(--field-left)); font-size: .19rem; line-height: 1.35; white-space: normal; text-wrap: balance; }
@@ -26,7 +26,7 @@
 .ex-opts .ex-effects { justify-content: flex-start; font-size: .125rem; }
 .ex-opts small { color: var(--muted); font-size: .12rem; font-weight: 400; }
 .ex-board:empty { display: none; }
-.ex-board { position: relative; min-height: 0; }
+.ex-board { position: relative; }
 .ex-board button:disabled { cursor: default; }
 .ex-board em { color: var(--muted); font-size: .13rem; font-style: normal; }
 .ex-board h3 { margin-bottom: .05rem; font-size: .13rem; }
@@ -76,8 +76,9 @@ button.ex-tile.is-big { box-shadow: inset 0 0 0 1.5px var(--btn-border); }
 .ex-row-offer { display: flex; gap: .12rem; }
 .ex-row-offer > .ex-card { flex: 0 0 1.4rem; }
 .ex-row-offer > .ex-tile.is-big { flex: 0 1 1.4rem; min-height: 1.5rem; }
-.ex-row-offer.is-many { flex-wrap: wrap; }
-.ex-row-offer.is-many > * { flex-basis: .95rem; min-height: 0; }
+/* 一排放不下的横着滑，不叠成两排把选项挤出去 */
+.ex-row-offer.is-many { gap: .08rem; padding-bottom: .04rem; overflow-x: auto; scrollbar-width: none; }
+.ex-row-offer.is-many > * { flex-basis: 1rem; }
 
 .ex-pips { display: inline-flex; gap: .035rem; margin: 0 .07rem; }
 .ex-pips i { width: .13rem; height: .13rem; border-radius: .03rem; box-shadow: inset 0 0 0 1.5px var(--faint); }

@@ -20,11 +20,13 @@ export function createCast({ view, canvas, squad, foes }) {
   let plan = null;
   let frame = null;
   let summonIds = [];
+  /** 只有一点生命的跟班，画小一号。 */
+  const small = new Set();
   let line = foes.map((data) => data.uid);
 
   function measure() {
     frame = boxOf(view);
-    plan = planStage({ width: frame.width, height: frame.height, rem: field.unit * 100, ops: squad.length, summons: summonIds.length, foes: line.length });
+    plan = planStage({ width: frame.width, height: frame.height, rem: field.unit * 100, ops: squad.length, summons: summonIds.map((id) => small.has(id)), foes: line.length });
   }
 
   /** 个头特别大的压到台子放得下的高度。 */
@@ -152,15 +154,22 @@ export function createCast({ view, canvas, squad, foes }) {
       if (ids.join() === summonIds.join()) return;
       for (const id of summonIds) if (!ids.includes(id)) cast.die(id);
       summonIds = ids;
+      for (const item of list) if (item.max_hp <= 1) small.add(item.uid);
       measure();
       list.forEach((item, index) => {
         const actor = live(item.uid);
         if (actor) {
           actor.spot = plan.summons[index];
           units.glide(actor.unit, actor.spot, 200);
-        } else add(item.uid, modelOf(item), 'op', plan.summons[index], { melee: item.melee !== false, enter: true });
+        } else {
+          const { size } = plan.summons[index];
+          add(item.uid, modelOf(item), 'op', plan.summons[index], { size, melee: item.melee !== false, enter: true });
+        }
       });
+      relayout();
     },
+    /** 换个样子：流形照着谁、仆役站到第几级。 */
+    stance: (id, number) => live(id) && units.stance(live(id).unit, number),
 
     /** 打到一半新来的敌人：倒下的让出位置，其余的挪一挪。 */
     enter(data) {

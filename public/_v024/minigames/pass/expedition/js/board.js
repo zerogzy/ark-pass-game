@@ -71,6 +71,13 @@ export function createBoard({ root, cast, me, foes, piles, battle, gauges, launc
       const id = idOf(key);
       if (cast.has(id)) pop(cast.chest(id), text, 'word');
     },
+    /** 流形照着谁：form 是队员的 key，或者敌人的 uid。 */
+    reshape(form) {
+      const flow = battle()?.allies.find((ally) => /mlyss/.test(ally.model));
+      const member = game.run.squad.find(({ key }) => key === form);
+      const near = !member || ['warrior', 'tank', 'pioneer', 'special'].includes(member.profession);
+      if (flow) cast.stance(flow.uid, near ? 2 : 3);
+    },
     /** 召唤物当场站出来，数值先用事件里写的。 */
     summoned({ uid }) {
       const now = battle();

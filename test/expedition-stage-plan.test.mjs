@@ -9,7 +9,7 @@ const plans = SCREENS.flatMap(([width, height, touch]) => {
   const field = planField({ width, height, touch });
   return [1, 2, 3, 4].flatMap((ops) => [1, 2, 3, 4, 5].map((foes) => ({
     name: `${width}×${height} ${ops} 对 ${foes}`, field, ops, foes,
-    plan: planStage({ width: field.width, height: field.height, rem: field.rem, ops, foes, summons: 2 }),
+    plan: planStage({ width: field.width, height: field.height, rem: field.rem, ops, foes, summons: [false, true] }),
   })));
 });
 

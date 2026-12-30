@@ -159,6 +159,13 @@ async function again() {
 
 setStep(step);
 
+/** 图没取到就露出后备的线条图标，见 art.js 的 artImage。 */
+document.addEventListener('error', ({ target }) => {
+  if (!target.matches?.('img[data-art]')) return;
+  target.parentElement?.classList.add('is-bare');
+  target.remove();
+}, true);
+
 /* ---------- 进来和回来 ---------- */
 
 onShow(async () => {

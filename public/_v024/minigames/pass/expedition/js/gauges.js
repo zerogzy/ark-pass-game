@@ -24,7 +24,7 @@ export function createGauges({ root, cast, squad }) {
     if (!Map.groupBy) for (const item of gauges) groups.set(idOf(item.key), [...(groups.get(idOf(item.key)) || []), item]);
     const rows = [...groups].map(([id, list]) => `<div class="ex-gauge" data-op="${id}" style="--tone:${toneOf(codes.get(id))}">${list.map(gaugeHtml).join('')}</div>`);
     const life = allies.map(({ uid, hp, max_hp: max }) => (
-      `<button type="button" class="ex-ally" data-ally="${uid}" style="--hp:${max ? Math.max(0, hp / max) : 1}"><i></i><b>${max ? hp : ''}</b></button>`
+      `<button type="button" class="ex-ally" data-ally="${uid}" style="--hp:${max ? Math.max(0, hp / max) : 1}"><i></i><b>${max > 1 ? hp : ''}</b></button>`
     ));
     const html = rows.concat(life).join('');
     if (root.innerHTML !== html) root.innerHTML = html;

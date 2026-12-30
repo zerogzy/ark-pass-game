@@ -102,7 +102,9 @@ function createScene({ onDone, onLost }) {
 
   const hand = createHand({
     root: $('.ex-hand'), focusBox: $('.ex-focus'), aim: $('.ex-aim'),
-    on: { focus: guess, play: tryPlay, choose: (uid) => picker.card(uid), over, foeAt, alone },
+    on: { focus: guess, play: tryPlay, choose: (uid) => picker.card(uid), over, foeAt, alone,
+      edge: () => Math.min(...alive().map((foe) => foe.at().x - cast.plan.tag / 2)),
+    },
   });
   board.hand = hand;
   const player = createPlayer(board);
@@ -229,6 +231,10 @@ function createScene({ onDone, onLost }) {
     if (locked) return;
     const card = battle()?.hand.find((item) => item.uid === uid);
     if (!card) return;
+    if (battle().ask) {
+      catchUp();
+      return;
+    }
     if (!card.playable) {
       toast(card.reason);
       return;
@@ -248,8 +254,18 @@ function createScene({ onDone, onLost }) {
     });
   }
 
+  /** 规则在等着选牌、画面还没播到那儿：先播完，把选牌打开。 */
+  async function catchUp() {
+    await player.finish();
+    if (!gone && !picker.open) sync();
+  }
+
   function endTurn() {
     if (locked) return;
+    if (battle()?.ask) {
+      catchUp();
+      return;
+    }
     hand.focus(null);
     sound.play('flip');
     send({ type: 'end_turn' }, { before: () => board.foeTurn(true) });
