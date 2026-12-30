@@ -117,7 +117,9 @@ function lineOf(name, list) {
   };
   const pace = `看${(tally('seen') / turns).toFixed(1)} 打${(tally('played') / turns).toFixed(1)} 卡手${percent(tally('stuck'), tally('held'))}`;
   const longest = Math.max(...list.map((item) => item.tally.longest));
-  return `${name} 通关 ${percent(list.filter(won).length, list.length)} 倒在 ${fell}｜${pace}｜回合 普${mean('battle')} 强${mean('elite')} 首${mean('boss')}｜最长一回合 ${longest} 张｜${(sum(list, (item) => item.score) / list.length).toFixed(0)} 分`;
+  const winners = list.filter(won);
+  const bag = sum(winners, (item) => item.relics.length) / (winners.length || 1);
+  return `${name} 通关 ${percent(list.filter(won).length, list.length)} 倒在 ${fell}｜${pace}｜回合 普${mean('battle')} 强${mean('elite')} 首${mean('boss')}｜最长一回合 ${longest} 张｜通关时收藏品 ${bag.toFixed(1)} 件｜${(sum(list, (item) => item.score) / list.length).toFixed(0)} 分`;
 }
 
 /** 带着它的局比同队伍同深度的平均通关率高多少。 */

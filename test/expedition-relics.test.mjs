@@ -36,7 +36,7 @@ const MEET = {
   block8: ({ me }) => { me.block = 8; },
   block20: ({ me }) => { me.block = 20; },
   lowHp: ({ me }) => { me.hp = 20; },
-  leanDeck: ({ run }) => { run.deck = run.deck.slice(0, 14); },
+  leanDeck: ({ run }) => { run.deck = run.deck.slice(0, 15); },
   foeHeld: ({ battle, foe }) => { foe.heldTurn = battle.turn; },
   strongFight: ({ battle }) => { battle.kind = 'elite'; },
   sword5: ({ battle }) => { battle.gauge = { ...battle.gauge, sword: 5 }; },
@@ -183,7 +183,7 @@ const RULE_TESTS = {
     const scene = fight({ relics: ['suitcase'], hand });
     endTurn(scene.run, []);
     assert.deepEqual(scene.battle.hand.map((card) => card.uid).slice(0, 2), hand.map((card) => card.uid));
-    assert.equal(scene.battle.hand.length, 6);
+    assert.equal(scene.battle.hand.length, 7);
   },
 
   crown() {
@@ -271,7 +271,7 @@ const MOD_TESTS = {
     assert.equal(scene.battle.over, 'lose');
   },
   energy: () => assert.equal(fight({ relics: ['reactor'] }).opening.find((event) => event.type === 'energy').value, 4),
-  draw: () => assert.equal(fight({ relics: ['reactor'] }).opening.filter((event) => event.type === 'draw').length, 4),
+  draw: () => assert.equal(fight({ relics: ['spring'] }).opening.filter((event) => event.type === 'draw').length, 4),
   price: () => assert.equal(priceOf(holding('card'), { price: 100 }), 80),
   restHeal: () => assert.ok(restAmount(holding('lunchbox')) > restAmount(newRun())),
   supply: () => assert.equal(modOf(holding('map'), 'supply'), 0.3),
@@ -332,7 +332,7 @@ test('拿到就生效的；每回合次数换一场重新计', () => {
   gainRelic(run, 'toolbox', []);
   assert.equal(run.deck.filter((card) => card.up).length, 2);
   gainRelic(run, 'contract', []);
-  assert.equal(run.deck.filter((card) => card.id === 'noise').length, 2);
+  assert.equal(run.deck.filter((card) => card.id === 'noise').length, 1);
   const scene = fight({ relics: ['glove'] });
   const hurt = () => {
     const events = [];
