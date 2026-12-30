@@ -6,7 +6,7 @@ import { faceTile } from './tiles.js?v=20261230-87';
 
 const HANDS = { win: ['赢了', 'good'], lose: ['输了', 'bad'], tie: ['平手', 'even'] };
 /** 前面还有动作要播的，等它播完再亮结果。 */
-const WAIT = { spin: 1750, boom: 380, found: 380, sold: 900, hand: 480, cut: 260, shoot: 260, draw: 260 };
+const WAIT = { spin: 1750, lift: 700, boom: 380, found: 380, sold: 900, hand: 480, cut: 260, shoot: 260, draw: 260 };
 const BIG = ['relic', 'chip', 'card', 'refine'];
 const LOSS = ['hp', 'noise', 'bomb'];
 
@@ -47,7 +47,7 @@ function verdict(events, haul, { id, board, did }) {
   if (has('hand')) return HANDS[has('hand').result];
   if (has('draw') && board?.sum >= board?.target) return board.sum === board.target ? ['正好', 'good'] : ['超了', 'bad'];
   if (has('water')) return board.meter.value >= board.meter.max ? ['被冲走了', 'bad'] : null;
-  if (has('lost')) return [has('draw') ? '超了' : '没了', 'bad'];
+  if (has('lost') && !haul.some(({ type }) => BIG.includes(type))) return [has('draw') ? '超了' : '没了', 'bad'];
   if (has('match')) return has('match').face.type === 'noise' ? ['是杂音', 'bad'] : ['配上了', 'good'];
   if (has('sold')) return ['成交', 'good'];
   if (haul.some(({ type }) => BIG.includes(type))) return ['到手', 'good'];

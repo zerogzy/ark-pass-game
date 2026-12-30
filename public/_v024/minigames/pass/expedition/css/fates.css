@@ -6,7 +6,7 @@
 .ex-thing:not(:disabled):hover > i { translate: 0 -.08rem; rotate: -2deg; }
 .ex-thing:active > i { scale: .96; }
 .ex-thing:disabled { opacity: .55; }
-.ex-thing > i > :is(.ex-prop, .ex-drawn, .ex-stack, .ex-cash) { position: absolute; inset: -.06rem; width: calc(100% + .12rem); height: calc(100% + .12rem); }
+.ex-thing > i > :is(.ex-prop, .ex-shades, .ex-stack, .ex-cash) { position: absolute; inset: -.06rem; width: calc(100% + .12rem); height: calc(100% + .12rem); }
 .ex-cash > .ex-prop { position: absolute; inset: 0; }
 .ex-cash.is-2 > .ex-prop { inset: 0 auto auto -.34rem; }
 .ex-cash.is-2 > .ex-prop + .ex-prop { inset: .1rem auto auto .4rem; }
@@ -43,19 +43,18 @@
 
 /* ---------- 账单到期 ---------- */
 
+.ex-shades { display: flex; justify-content: center; }
+.ex-shades > .ex-prop { flex: 0 0 .86rem; width: .86rem; margin: 0 -.16rem; }
+
 .is-night > .ex-thing { width: 1.5rem; }
 .is-night > .ex-thing > i { width: 1.3rem; }
 .is-night > .ex-thing > i > .is-2 { scale: .8; }
-.is-shades { fill: #0b0c10; stroke: rgb(255 90 90 / .55); stroke-width: 1.500; }
-.is-shades .is-eyes { stroke: #ff5a5a; stroke-width: 3; animation: ex-blink 3s infinite; }
-@keyframes ex-blink { 0%, 92%, 100% { opacity: 1; } 96% { opacity: 0; } }
 .ex-pawn { width: 2rem; padding: .08rem; background: var(--panel); }
 .ex-pawn > b { display: block; margin-bottom: .06rem; font-size: .14rem; }
 .ex-pawn .ex-minis { max-height: 1.76rem; overflow-y: auto; scrollbar-width: none; }
 .ex-pawn .ex-tile { width: .88rem; min-height: .72rem; box-shadow: inset 0 0 0 1px var(--btn-border); }
 
 /* ---------- 小虫子 ---------- */
-
 
 .ex-running :is(.in-pup, .in-pup_grown) > .ex-board { margin-left: .2rem; }
 .ex-table.has-pet { gap: 2.9rem; }
@@ -64,11 +63,6 @@
 .ex-pet:is(.is-keep, .is-feed, .is-leave, .is-big.is-leave) { width: 3.6rem; }
 .ex-pet canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ex-after.is-behind { width: 1.6rem; height: 1.8rem; translate: -1.7rem 0; }
-.ex-drawn .is-bag { fill: #8a7244; stroke: #5d4b2a; stroke-width: 2; }
-.ex-drawn .is-flap { fill: #a68b57; stroke: #5d4b2a; stroke-width: 2; }
-.ex-drawn .is-bowl { fill: #c4483f; }
-.ex-drawn .is-feed { fill: #d8a352; }
-.ex-drawn .is-shine { fill: none; stroke: rgb(255 255 255 / .4); stroke-width: 5; }
 
 /* ---------- 花盆和收成 ---------- */
 
@@ -108,8 +102,6 @@
 .ex-posters .is-pin { display: none; }
 .ex-posters > .is-marked > .is-pin { position: absolute; top: -.1rem; left: .5rem; display: block; width: 1.5rem; height: 1.5rem; animation: ex-stab .3s .15s cubic-bezier(.5, 0, 1, .6) both; }
 @keyframes ex-stab { from { transform: translate(1.4rem, -1.4rem); opacity: 0; } }
-.ex-drawn .is-rope { fill: none; stroke: #d9a441; stroke-width: 6; }
-.ex-drawn .is-tuft { fill: #c42038; }
 .ex-spill { display: flex; gap: .1rem; }
 .ex-spill > .ex-tile { width: 1.2rem; }
 
