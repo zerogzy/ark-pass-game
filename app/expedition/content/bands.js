@@ -24,7 +24,7 @@ export const BAND_LIST = [
   },
   {
     id: 'spearhead', name: '矛头分队', line: '先到的人先赢。',
-    triggers: [{ on: 'battleStart', fx: [status('strength', 3)] }], pickup: [{ op: 'maxHpPct', n: -20 }, { op: 'relic' }],
+    triggers: [{ on: 'battleStart', fx: [status('strength', 2)] }], pickup: [{ op: 'maxHpPct', n: -20 }, { op: 'relic' }],
   },
   {
     id: 'assault', name: '突击战术分队', line: '别停，停下来才危险。', suits: ['warrior', 'pioneer'],
@@ -74,7 +74,7 @@ export const BAND_LIST = [
   {
     id: 'salvage', name: '物尽其用分队', line: '没有废品，只有还没谈拢的价钱。',
     unlock: { text: '打到深度 2', key: 'depth', need: 2 },
-    mods: { sell: 3, refresh: 1 }, pickup: [{ op: 'supply', n: 80 }, { op: 'relic' }],
+    mods: { sell: 3, refresh: 1 }, pickup: [{ op: 'supply', n: 110 }, { op: 'relic' }],
   },
   {
     id: 'people', name: '以人为本分队', line: '行李越少，走得越远。',

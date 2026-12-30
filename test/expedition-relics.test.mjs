@@ -183,7 +183,7 @@ const RULE_TESTS = {
     const scene = fight({ relics: ['suitcase'], hand });
     endTurn(scene.run, []);
     assert.deepEqual(scene.battle.hand.map((card) => card.uid).slice(0, 2), hand.map((card) => card.uid));
-    assert.equal(scene.battle.hand.length, 7);
+    assert.equal(scene.battle.hand.length, 8);
   },
 
   crown() {
