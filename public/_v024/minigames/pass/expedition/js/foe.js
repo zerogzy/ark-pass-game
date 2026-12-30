@@ -68,7 +68,7 @@ export function createFoe(data, cast) {
   const $ = (selector) => el.querySelector(selector);
   const state = {
     hp: data.hp, max: data.max_hp, block: data.block, phase: data.phase,
-    status: new Map(data.statuses.map(({ id, n }) => [id, n])), intent: data.intent, passive: data.passive,
+    status: new Map(data.statuses.map(({ id, n }) => [id, n])), intent: data.intent, passive: data.passive, bombs: data.bombs || [],
   };
 
   const foe = {
@@ -84,7 +84,8 @@ export function createFoe(data, cast) {
       const passive = state.passive?.every
         ? `<span class="ex-status is-passive" data-status="passive">${icon('loop')}<b>${state.passive.n}/${state.passive.every}</b></span>`
         : state.passive && `<span class="ex-status is-passive" data-status="passive">${icon('loop')}</span>`;
-      const html = statusHtml([...state.status].filter(([, n]) => n), passive || '');
+      const bombs = state.bombs.map(({ n, left }) => `<span class="ex-status is-bomb${left <= 1 ? ' is-soon' : ''}" data-status="bomb" data-n="${n}">${icon('bomb')}<b>${n}</b><small>${left}</small></span>`).join('');
+      const html = bombs + statusHtml([...state.status].filter(([, n]) => n), passive || '');
       if ($('.ex-statuses').innerHTML !== html) $('.ex-statuses').innerHTML = html;
     },
     intent(intent) {
@@ -132,6 +133,7 @@ export function createFoe(data, cast) {
 export function foeLines({ data, state }) {
   const lines = [{ title: data.name, text: `生命 ${Math.max(0, state.hp)} / ${state.max}` }];
   if (state.intent) lines.push({ title: state.intent.name, text: intentText(state.intent), icon: iconOf(state.intent.parts[0]) });
+  for (const { n, left } of state.bombs) lines.push({ title: `炸弹 ${n}`, text: `再过 ${left} 回合爆炸`, icon: icon('bomb') });
   if (state.passive) lines.push({ title: state.passive.name, text: state.passive.text, icon: icon('loop') });
   return lines;
 }

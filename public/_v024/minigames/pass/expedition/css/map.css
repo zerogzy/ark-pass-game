@@ -1,6 +1,7 @@
-/* 路线图：一条横着的长路，首领钉在右边。节点间距在 js/map.js 里。 */
+/* 路线图：一条横着的长路，首领在尽头。节点间距在 js/map.js 里。 */
 
 .ex-running .pl-stage.ex-map {
+  --ex-fade: #cdbcc2;
   --lit: rgb(255 255 255 / .75);
   --bar: rgb(134 48 79 / .1);
   display: flex;
@@ -12,7 +13,7 @@
 }
 .ex-running .ex-map[data-act="2"] { --bar: rgb(42 92 132 / .1); background: linear-gradient(#edf2f6, #cfdce6); }
 .ex-running .ex-map[data-act="3"] { --bar: rgb(98 60 40 / .1); background: linear-gradient(#f2ede7, #decfc5); }
-[data-theme="dark"] .ex-running .ex-map { --lit: rgb(255 140 170 / .09); --bar: rgb(0 0 0 / .28); background: linear-gradient(#2a1d24, #181115); }
+[data-theme="dark"] .ex-running .ex-map { --ex-fade: #2a1d24; --lit: rgb(255 140 170 / .09); --bar: rgb(0 0 0 / .28); background: linear-gradient(#2a1d24, #181115); }
 [data-theme="dark"] .ex-running .ex-map[data-act="2"] { --lit: rgb(130 200 255 / .09); background: linear-gradient(#1a2a39, #0f1820); }
 [data-theme="dark"] .ex-running .ex-map[data-act="3"] { --lit: rgb(255 200 140 / .08); background: linear-gradient(#2b211b, #17110e); }
 
@@ -27,7 +28,7 @@
     repeating-linear-gradient(135deg, var(--bar) 0 .1rem, transparent .1rem .2rem);
   mask: linear-gradient(108deg, transparent 0 1.6rem, #000 1.6rem 4.6rem, transparent 4.6rem) 0 0 / 7.4rem 100%;
 }
-.ex-route > svg { position: absolute; top: .62rem; right: 0; bottom: .3rem; left: 0; width: 100%; height: calc(100% - .92rem); overflow: visible; }
+.ex-route > svg { position: absolute; top: .86rem; right: 0; bottom: .42rem; left: 0; width: 100%; height: calc(100% - 1.28rem); overflow: visible; }
 .ex-route > svg path { fill: none; stroke: color-mix(in srgb, var(--text) 38%, transparent); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
 .ex-route > svg .is-walked { stroke: var(--coat-deep); stroke-width: 5; stroke-dasharray: none; }
 .ex-route > svg .is-open { stroke: var(--text); stroke-width: 3; stroke-dasharray: 8 8; }
@@ -42,7 +43,7 @@
 .ex-node.is-rest { --tone: #17805a; }
 .ex-node.is-chest { --tone: #2a6fb5; }
 /* 走不到的往后退，但还看得出是什么 */
-.ex-node:not(.is-open, .is-past) > i { width: .36rem; height: .36rem; opacity: .72; }
+.ex-node:not(.is-open, .is-past) > i { width: .38rem; height: .38rem; background: color-mix(in srgb, var(--tone) 74%, var(--ex-fade)); color: color-mix(in srgb, #fff 82%, var(--tone)); }
 .ex-node.is-open > i { width: .4rem; height: .4rem; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--tone); animation: ex-breathe 1.3s ease-in-out infinite alternate; }
 .ex-node.is-going > i { animation: none; transform: scale(.88); }
 .ex-node.is-past > i { background: #17181b; color: #fff; }
@@ -50,13 +51,12 @@
 .ex-node.is-at > i { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--coat-deep); }
 @keyframes ex-breathe { to { transform: scale(1.1); } }
 
-/* 首领钉在右边，路从它身后过来 */
+/* 首领在路的尽头 */
 .ex-boss {
-  position: sticky;
-  right: 0;
+  position: relative;
   z-index: 3;
   flex: 0 0 auto;
-  width: calc(1.7rem + var(--field-right));
+  width: calc(3rem + var(--field-right));
   height: 100%;
   padding: 0;
   border: 0;
@@ -68,9 +68,33 @@
 [data-act="2"] > .ex-boss { background: linear-gradient(112deg, transparent 34%, rgb(255 255 255 / .2) 48%, transparent 60%), linear-gradient(200deg, #6fa5c9, #2e5f86 55%, #163248); }
 [data-act="3"] > .ex-boss { background: linear-gradient(112deg, transparent 34%, rgb(255 255 255 / .18) 48%, transparent 60%), linear-gradient(200deg, #c98a4e, #86482a 55%, #431f16); }
 .ex-boss::before { content: ""; position: absolute; inset: 0 auto 0 0; width: .5rem; background: repeating-linear-gradient(135deg, #17181b 0 .09rem, transparent .09rem .18rem); clip-path: polygon(.34rem 0, 100% 0, .16rem 100%, 0 100%); }
-.ex-boss img { position: absolute; left: 52%; width: auto; height: 118%; top: 14%; pointer-events: none; translate: -50% 0; }
+.ex-boss img { position: absolute; left: 50%; width: auto; height: 104%; top: 8%; pointer-events: none; translate: -50% 0; }
 .ex-boss::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(20 8 14 / .78)); }
 .ex-boss span { position: absolute; right: calc(var(--field-right) + .12rem); bottom: .16rem; z-index: 1; display: grid; justify-items: end; gap: .05rem; }
 .ex-boss b { padding: 0 .1rem; background: #17181b; font: 800 .18rem/1.5 var(--title); white-space: nowrap; }
 .ex-boss.is-open { animation: ex-glow 1.3s ease-in-out infinite alternate; }
 @keyframes ex-glow { to { filter: brightness(1.18); } }
+
+/* 还没走到尽头时，右下角的名牌说首领是谁、还有几步；点它滑过去看 */
+.ex-ahead {
+  position: sticky;
+  right: calc(var(--field-right) + .14rem);
+  z-index: 4;
+  flex: 0 0 auto;
+  align-self: end;
+  display: flex;
+  align-items: center;
+  gap: .08rem;
+  height: .36rem;
+  margin: 0 0 .14rem -3rem !important;
+  padding: 0 .08rem 0 .1rem;
+  border: 0;
+  border-radius: .08rem;
+  background: #17181b;
+  color: #fff;
+  white-space: nowrap;
+  transition: opacity .2s;
+}
+.ex-ahead small { font-size: .12rem; opacity: .75; }
+.ex-ahead b { font: 800 .16rem/1 var(--title); }
+.is-end > .ex-ahead { opacity: 0; pointer-events: none; }

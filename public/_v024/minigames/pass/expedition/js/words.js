@@ -19,7 +19,7 @@ export const sentence = (parts) => parts.map((part) => (
 )).join('');
 
 /** 数字的写法：打几下写 3×6，还会随局面增加的后面带加号。 */
-export const amount = ({ n, times = 1, plus = false }) => (n === null ? '' : `${n}${times > 1 ? `×${times}` : ''}${plus ? '+' : ''}`);
+export const amount = ({ n, times = 1, plus = false, percent = false }) => (n === null ? '' : `${n}${percent ? '%' : ''}${times > 1 ? `×${times}` : ''}${plus ? '+' : ''}`);
 
 /** 数字比牌面印的高还是低。 */
 export const toneFor = ({ n, base }) => (n === base ? '' : toneOf(n > base ? '↑' : '↓'));

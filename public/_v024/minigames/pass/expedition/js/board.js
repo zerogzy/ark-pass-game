@@ -2,12 +2,13 @@
 import { isStill } from '../../play/shell.js?v=20261230-87';
 import { paintBar, statusHtml } from './foe.js?v=20261230-87';
 import { boxOf } from './field.js?v=20261230-87';
-import { move, shake } from './fx.js?v=20261230-87';
+import { burst, move, pop, shake } from './fx.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
+import { idOf } from './ops.js?v=20261230-87';
 import { game } from './store.js?v=20261230-87';
 
 /** me 是播放中的我方数值，battle() 取服务器最新的战斗局面，launch(uid, 敌人 uid) 把牌打出去。 */
-export function createBoard({ root, cast, me, foes, piles, battle, launch }) {
+export function createBoard({ root, cast, me, foes, piles, battle, gauges, launch }) {
   const $ = (selector) => root.querySelector(selector);
 
   const auraHtml = () => (battle()?.auras.length
@@ -27,11 +28,11 @@ export function createBoard({ root, cast, me, foes, piles, battle, launch }) {
   }
 
   const board = {
-    me, foes, piles, cast, paintMe, find, launch,
+    me, foes, piles, cast, gauges, paintMe, find, launch,
     meSpot: cast.team,
     aura: paintMe,
 
-    /** 血条摆在四人脚下。 */
+    /** 血条摆在大家脚下。 */
     place({ mine }) {
       $('.ex-mine').style.cssText = `left:${mine.x}px;top:${mine.y}px;width:${mine.width}px`;
     },
@@ -46,22 +47,37 @@ export function createBoard({ root, cast, me, foes, piles, battle, launch }) {
       piles.draw.querySelector('b').textContent = me.draw;
       piles.discard.querySelector('b').textContent = me.discard;
     },
-    /** 还能打的张数写在结束回合底下，都打不了时按钮亮起来；正在选弃哪张时，这个按钮改写要做什么，点它就是不打了。 */
+    /** 还能打的张数写在结束回合底下，都打不了时按钮亮起来；正在选牌时，这个按钮改写要选什么，点它就是选好了。 */
     paintEnd() {
       // 从便宜的数起，数到费用花完，写的是真能打出去的张数。
       let energy = me.energy;
       let left = 0;
-      const playable = (battle()?.hand || []).filter((card) => card.playable).sort((a, b) => a.cost - b.cost);
+      const playable = (battle()?.hand || []).filter((card) => card.playable).sort((a, b) => a.cost_now - b.cost_now);
       for (const card of playable) {
-        energy -= card.cost;
+        energy -= card.cost_now;
         if (energy >= 0) left += 1;
       }
       const button = $('.ex-end');
       button.disabled = !battle();
       button.classList.toggle('primary', !left && !me.asking);
       button.classList.toggle('is-asking', Boolean(me.asking));
-      button.firstElementChild.textContent = me.asking || '结束回合';
-      button.lastElementChild.textContent = me.asking ? '点这里取消' : left ? `还能打 ${left} 张` : '';
+      button.classList.toggle('is-ready', Boolean(me.asking?.ready));
+      button.firstElementChild.textContent = me.asking?.text || '结束回合';
+      if (me.asking) button.lastElementChild.textContent = me.asking.note;
+      else button.lastElementChild.textContent = left ? `还能打 ${left} 张` : '';
+    },
+    /** 在这位干员头上冒一个词。 */
+    word(key, text) {
+      const id = idOf(key);
+      if (cast.has(id)) pop(cast.chest(id), text, 'word');
+    },
+    /** 召唤物当场站出来，数值先用事件里写的。 */
+    summoned({ uid }) {
+      const now = battle();
+      if (!now) return;
+      cast.summons(now.allies);
+      gauges.sync(now);
+      if (cast.has(uid)) burst(cast.chest(uid), 'block');
     },
     turn(n) {
       root.classList.remove('is-foe-turn');

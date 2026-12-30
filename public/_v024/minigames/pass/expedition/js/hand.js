@@ -64,7 +64,7 @@ export function createHand({ root, focusBox, aim, on }) {
 
   /* ---------- 牌的进出 ---------- */
 
-  const signature = (card) => JSON.stringify([card.live, card.cost, card.playable, card.refined]);
+  const signature = (card) => JSON.stringify([card.live, card.cost_now, card.playable, card.refined, card.chip]);
 
   function fill(item, card) {
     const next = signature(card);
@@ -141,10 +141,8 @@ export function createHand({ root, focusBox, aim, on }) {
     if (uid === null) focusBox.replaceChildren();
     else {
       paintFocus();
-      // 大牌只在两队中间那一段挪动，尽量不挡住人。
-      const { width } = measure();
-      const limit = width * 0.14;
-      focusBox.style.setProperty('--x', `${Math.max(-limit, Math.min(limit, items.get(uid).at.x))}px`);
+      // 大牌停在两队中间偏我方：敌人和他们的意图一直露着，我方的生命写到上面去。
+      focusBox.style.setProperty('--x', `${Math.max(-115 * field.unit, Math.min(-45 * field.unit, items.get(uid).at.x))}px`);
       if (!hover) move(focusBox.firstElementChild, [{ transform: 'translateY(30%) scale(.62)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], 150);
       if (!quiet && !hover) sound.play('tap');
     }

@@ -15,13 +15,9 @@ export function bust(key, stage = split(key).stage) {
 /** 全身立绘，700×1400，透明底。 */
 export const figure = (key) => `${MEDIA}/card-art/${split(key).id}_1.webp${STAMP}`;
 
-/** 敌人和首领登场时用的头像：有小人头像的用头像，旧数据是干员就用半身像。 */
-export const faceOf = (data) => (data.model ? `${MEDIA}/units/face/${data.model}.webp${STAMP}` : bust(data.key));
+/** 局面里敌人的编号省了前缀，召唤物的不省；素材一律用全名。 */
+export const modelOf = ({ model }) => (/^\d/.test(model) ? `enemy_${model}` : model);
+/** 敌人、首领、召唤物的半身图，384×384 透明底，敌人朝左。 */
+export const faceOf = (data) => `${MEDIA}/units/face/${modelOf(data)}.webp${STAMP}`;
 
-/** 每层的首领，路线图上要先露脸。新规则由服务器在局里写明是谁。 */
-const BOSSES = [
-  { key: 'char_350_surtr:2', name: '史尔特尔' },
-  { key: 'char_1012_skadi2:2', name: '浊心斯卡蒂' },
-  { key: 'char_4134_cetsyr:2', name: '魔王' },
-];
-export const bossOf = (run) => run.map.boss || BOSSES[run.act - 1];
+export const bossOf = (run) => run.map.boss;

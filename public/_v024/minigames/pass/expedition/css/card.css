@@ -33,6 +33,12 @@ button.ex-card:hover:not(:disabled) { filter: brightness(1.04); }
 }
 .ex-card-art { container-type: size; }
 .ex-card-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; pointer-events: none; }
+/* 联动牌两个人各占一半，中间斜着切开 */
+.ex-card-art.is-link img { width: 58%; }
+.ex-card-art.is-link img:first-of-type { clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%); }
+.ex-card-art.is-link img:last-of-type { left: 42%; clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%); }
+.ex-card-chip { position: absolute; top: .04rem; right: .04rem; z-index: 1; display: inline-flex; align-items: center; gap: 2px; padding: 0 .05rem 0 3px; border-radius: .04rem; background: var(--foil); color: #17181b; font-size: .1rem; font-style: normal; font-weight: 700; line-height: .16rem; }
+.ex-running .ex-card-chip .pl-icon { width: .12rem; height: .12rem; }
 /* 说明长、画面被压扁时往下挪，露出整张脸而不是额头 */
 @container (min-aspect-ratio: 3 / 2) {
   .ex-card-art img { object-position: 50% 42%; }
@@ -67,6 +73,10 @@ button.ex-card:hover:not(:disabled) { filter: brightness(1.04); }
 }
 
 .ex-card-copy { position: relative; display: flex; flex: 0 0 auto; flex-direction: column; min-height: 43cqw; padding: 5cqw 6cqw 5cqw; border-top: 3px solid var(--kind); }
+/* 左边一道干员色：混编时一眼看出是谁的牌 */
+.ex-card::after { content: ""; position: absolute; inset: 0 auto 0 0; width: max(4px, 3cqw); background: var(--op, transparent); }
+.ex-card-cost { z-index: 1; }
+.ex-card-cost.is-cheap { color: #8ff0bd; }
 .ex-card strong { display: flex; font: 800 clamp(.12rem, 11.5cqw, .21rem)/1.25 var(--title); white-space: nowrap; }
 .ex-card strong i { color: var(--kind); font-style: normal; }
 .ex-card-brief { display: grid; gap: 0; margin-top: 2cqw; font-size: clamp(.11rem, 10.5cqw, .16rem); line-height: 1.4; }
@@ -82,6 +92,7 @@ button.ex-card:hover:not(:disabled) { filter: brightness(1.04); }
 .ex-card-brief .is-block { color: #1f629f; }
 .ex-card-brief .is-heal { color: #10714a; }
 .ex-card-brief .is-burn { color: #ad4a0c; }
+.ex-card-copy > u { display: none; }
 .ex-card-text { display: none; margin-top: 2cqw; font-size: clamp(.125rem, 6.9cqw, .165rem); line-height: 1.5; text-wrap: pretty; }
 .ex-card-text b { font: 800 1.12em/1 var(--display); }
 /* 数字比牌面写的高或低 */

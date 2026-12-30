@@ -27,6 +27,12 @@
 .ex-ground i { position: absolute; inset: calc(var(--field-top) + var(--floor, 60%) - .3rem) 0 0; background: linear-gradient(var(--floor-a), var(--floor-b) 70%); clip-path: polygon(0 .1rem, 100% 0, 100% 100%, 0 100%); }
 
 .ex-view { position: absolute; top: var(--field-top); right: var(--field-right); bottom: var(--field-bottom); left: var(--field-left); }
+/* 敌人身后的一团亮光：黑色的敌人在深色背景上也看得清轮廓 */
+.ex-halos i { position: absolute; width: calc(var(--body) * 1.5); height: calc(var(--body) * 1.45); background: radial-gradient(closest-side, var(--halo) 30%, transparent); translate: -50% -78%; }
+.ex-battle { --halo: rgb(255 255 255 / .8); }
+[data-theme="dark"] .ex-battle { --halo: rgb(236 170 190 / .62); }
+[data-theme="dark"] .ex-battle[data-act="2"] { --halo: rgb(150 205 240 / .6); }
+[data-theme="dark"] .ex-battle[data-act="3"] { --halo: rgb(240 196 150 / .58); }
 .ex-units { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* ---------- 敌人：元素的原点在脚底，身子往上，血条往下 ---------- */
@@ -119,6 +125,7 @@
 .ex-hand .ex-card-copy { flex: 1 1 auto; min-height: 0; padding: .02rem .07rem; }
 .ex-hand .ex-card-brief { gap: 0; margin-top: 0; line-height: 1.25; }
 .ex-hand .ex-card strong { line-height: .16rem; }
+.ex-hand .ex-card-copy > u { position: absolute; top: .5rem; right: 0; display: block; padding: 0 .05rem; background: #17181b; color: #fff; font-size: .1rem; line-height: .15rem; text-decoration: none; }
 .ex-hand > .is-lifted { opacity: 0; }
 .ex-hand > .is-off .ex-card-art img { opacity: .55; }
 .ex-hand > .is-off { background: #d3d2ce; }
@@ -131,3 +138,47 @@
 .ex-focus.is-held:not(:empty) { pointer-events: auto; }
 .ex-focus .ex-card { width: 100%; box-shadow: 0 0 0 1px rgb(23 24 27 / .6), 0 .14rem .34rem rgb(23 10 16 / .4); }
 .ex-focus .is-off { background: #dddcd8; }
+
+/* ---------- 机制计数：顶在各人头上；召唤物的生命在自己脚下 ---------- */
+
+.ex-gauges { position: absolute; inset: 0; pointer-events: none; }
+.ex-gauges > * { position: absolute; top: 0; left: 0; }
+.ex-gauge { display: grid; justify-items: center; gap: 2px; width: 0; height: 0; align-content: end; justify-content: center; }
+.ex-gauge button { --fill: 0; position: relative; display: inline-flex; align-items: center; gap: .04rem; height: .21rem; padding: 0 .06rem; overflow: hidden; border: 0; border-radius: .05rem; background: #17181b; color: #fff; pointer-events: auto; white-space: nowrap; }
+.ex-gauge button::before { content: ""; position: absolute; inset: 0; background: var(--tone); transform: scaleX(var(--fill)); transform-origin: 0 50%; transition: transform .2s; }
+.ex-gauge :is(b, em) { position: relative; }
+.ex-gauge b { font-size: .11rem; font-weight: 600; }
+.ex-gauge em { font: 800 .15rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.ex-gauge .is-zero { opacity: .72; }
+.ex-gauge .is-full { box-shadow: 0 0 0 1.5px #fff; }
+.ex-ally { --hp: 1; display: block; width: .5rem; height: .13rem; margin: .06rem 0 0 -.25rem; padding: 0; overflow: hidden; border: 0; border-radius: .07rem; background: #17181b; pointer-events: auto; }
+.ex-ally i { position: absolute; inset: 1.5px; border-radius: .07rem; background: #1d8a5b; transform: scaleX(var(--hp)); transform-origin: 0 50%; transition: transform .2s; }
+.ex-ally b { position: relative; display: block; color: #fff; font: 700 .1rem/.13rem var(--display); text-align: center; }
+.ex-ally:has(b:empty) { display: none; }
+
+/* 炸弹：伤害写大的，几回合后炸写在角上，快炸的变亮 */
+.ex-status.is-bomb { background: #8e1f2c; }
+.ex-status.is-bomb small { margin-left: 1px; padding: 0 3px; border-radius: 3px; background: #fff; color: #8e1f2c; font: 800 .11rem/.14rem var(--display); }
+.ex-status.is-bomb.is-soon { background: #ff4d2e; }
+
+/* ---------- 打出去以后还要选 ---------- */
+
+.ex-ask { position: absolute; inset: 0; bottom: calc(var(--hand, 1rem) + .06rem); z-index: 7; display: grid; align-content: center; justify-items: center; gap: .1rem; background: rgb(20 12 16 / .62); }
+.ex-ask[hidden] { display: none; }
+.ex-ask h3 { color: #fff; font: 800 .18rem/1.3 var(--title); }
+.ex-ask > div { display: flex; justify-content: center; gap: .12rem; }
+.ex-ask .ex-card { width: 1.36rem; transition: transform .16s; }
+.ex-ask .ex-card.is-on { transform: translateY(-.06rem); box-shadow: 0 0 0 3px #fff, 0 0 0 6px #c9243f; }
+.ex-ask .is-options { flex-wrap: wrap; max-width: 6.6rem; }
+.is-options button { display: grid; gap: 2px; min-width: 1.2rem; max-width: 2.2rem; min-height: .52rem; padding: .08rem .14rem; border: 0; border-radius: .1rem; background: #f3f3ef; color: #17181b; text-align: left; }
+.is-options .is-on { box-shadow: 0 0 0 3px #c9243f; }
+.is-options b { font-size: .15rem; }
+.is-options small { font-size: .12rem; line-height: 1.4; }
+.ex-end.is-asking:not(.is-ready) { opacity: .75; }
+.ex-turns { position: absolute; top: calc(var(--field-top) + .1rem); left: 50%; z-index: 6; padding: 0 .12rem; background: #17181b; color: #fff; font-size: .13rem; line-height: .28rem; translate: -50% 0; }
+.ex-turns b { font: 800 .18rem/1 var(--display); }
+.ex-peek { position: absolute; top: calc(var(--field-top) + .1rem); left: 50%; z-index: 9; display: flex; align-items: center; gap: .05rem; height: .36rem; padding: 0 .12rem; border-radius: .08rem; background: #17181b; color: #fff; translate: -50% 0; }
+.ex-peek:empty { display: none; }
+.ex-peek b { font: 800 .2rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.ex-peek .pl-icon { color: #ff8b9d; }
+.ex-peek b + .pl-icon { margin-left: .08rem; color: #8ec5ff; }

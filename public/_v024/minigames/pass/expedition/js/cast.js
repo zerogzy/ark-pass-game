@@ -1,5 +1,6 @@
 // 台上的小人：谁站在哪、谁出手、谁挨打。小人怎么画在 units/，站位在 stage-plan.js，这里只做调度。
 import { isStill } from '../../play/shell.js?v=20261230-87';
+import { modelOf } from './art.js?v=20261230-87';
 import { boxOf, field, onField } from './field.js?v=20261230-87';
 import { byFront, planStage } from './stage-plan.js?v=20261230-87';
 import { pace } from './store.js?v=20261230-87';
@@ -11,9 +12,6 @@ const FASTEST = 3;
 /** 冲上去打的职业；其余的站在原地出手。 */
 const MELEE = ['warrior', 'tank', 'pioneer', 'special'];
 
-const opId = (key) => key.split(':')[0];
-/** 敌人和召唤物用哪个小人：服务器给编号，旧数据只有干员的就用那位干员。名册里敌人的编号省了前缀。 */
-export const modelOf = ({ model, key }) => (model ? model.replace(/^(?=\d)/, 'enemy_') : opId(key));
 
 /** view 是舞台（去掉留边的那一块），canvas 铺满它。squad 是四位队员，foes 是敌人数据。 */
 export function createCast({ view, canvas, squad, foes }) {
@@ -22,10 +20,11 @@ export function createCast({ view, canvas, squad, foes }) {
   let plan = null;
   let frame = null;
   let summonIds = [];
+  let line = foes.map((data) => data.uid);
 
   function measure() {
     frame = boxOf(view);
-    plan = planStage({ width: frame.width, height: frame.height, rem: field.unit * 100, ops: squad.length, summons: summonIds.length, foes: foes.length });
+    plan = planStage({ width: frame.width, height: frame.height, rem: field.unit * 100, ops: squad.length, summons: summonIds.length, foes: line.length });
   }
 
   /** 个头特别大的压到台子放得下的高度。 */
@@ -58,8 +57,8 @@ export function createCast({ view, canvas, squad, foes }) {
     byFront(squad).forEach((member, index) => {
       actors.get(member.id).spot = plan.ops[index];
     });
-    foes.forEach((data, index) => {
-      if (actors.has(data.uid)) actors.get(data.uid).spot = plan.foes[index];
+    line.forEach((uid, index) => {
+      if (actors.has(uid)) actors.get(uid).spot = plan.foes[index];
     });
     summonIds.forEach((id, index) => {
       actors.get(id).spot = plan.summons[index];
@@ -163,7 +162,25 @@ export function createCast({ view, canvas, squad, foes }) {
       });
     },
 
+    /** 打到一半新来的敌人：倒下的让出位置，其余的挪一挪。 */
+    enter(data) {
+      line = [...line.filter(live), data.uid];
+      measure();
+      add(data.uid, modelOf(data), 'foe', plan.foes.at(-1), { melee: data.melee !== false, enter: true });
+      relayout();
+    },
+
     all: () => [...actors.values()],
+    spotOf: (id) => actors.get(id)?.spot || plan.foes[Math.max(0, line.indexOf(id))] || plan.foes[0],
+    /** 头顶和脚底，用舞台里的坐标，贴计数和血条。 */
+    head: (id) => (live(id) ? { x: live(id).spot.x, y: live(id).spot.y - units.box(live(id).unit).height } : null),
+    feet: (id) => (live(id) ? live(id).spot : null),
+    /** 这一点上是我方哪一位。 */
+    mineAt(x, y) {
+      const at = { x: x - frame.left, y: y - frame.top };
+      const hit = squad.map((member) => actors.get(member.id)).find((actor) => actor && Math.abs(actor.spot.x - at.x) < 0.45 * field.unit * 100);
+      return hit && at.y < plan.floor + 0.3 * field.unit * 100 ? hit.id : null;
+    },
     has: (id) => Boolean(live(id)),
     /** 身上落特效的地方（胸口），用场地坐标。 */
     chest(id) {

@@ -3,7 +3,7 @@ import { esc, run as guard, toast } from '../../play/shell.js?v=20261230-87';
 import { bust } from './art.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { game, getGuide, startRun } from './store.js?v=20261230-87';
-import { getRoster, savedSquad } from './roster.js?v=20261230-87';
+import { getRoster, savedSquad, SIZE } from './roster.js?v=20261230-87';
 
 const stage = document.querySelector('#stage');
 let depth = 0;
@@ -57,8 +57,8 @@ const runPanel = () => `<section class="pl-panel ex-team">
 </section>`;
 
 const squadPanel = () => `<section class="pl-panel ex-team">
-  <div class="pl-panel-head"><h2>队伍</h2><button class="btn small" type="button" data-go="squad">编队</button></div>
-  <button class="ex-team-row" type="button" data-go="squad" aria-label="编队">${Array.from({ length: 4 }, (_, index) => (
+  <div class="pl-panel-head"><h2>队伍</h2><button class="btn small" type="button" data-go="squad">选人</button></div>
+  <button class="ex-team-row" type="button" data-go="squad" aria-label="选人">${Array.from({ length: SIZE }, (_, index) => (
     squad[index]
       ? `<span><i><img src="${bust(squad[index].key)}" alt=""></i><b>${esc(squad[index].name)}</b></span>`
       : `<span class="is-empty"><i>${icon('plus')}</i><b>空位</b></span>`
@@ -85,7 +85,7 @@ function pickDepth(n) {
 }
 
 async function start(button) {
-  if (squad.length < 4) {
+  if (!squad.length) {
     onGo('squad');
     return;
   }

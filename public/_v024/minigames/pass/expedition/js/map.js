@@ -1,6 +1,6 @@
-// 路线图：从左往右走，能拖着看，打开时停在现在的位置。首领钉在右边，一直看得见。
+// 路线图：从左往右走，能拖着看，打开时停在现在的位置。首领在路的尽头，滑到头才看得见整张脸，平时右下角只留一块名牌。
 import { sound } from '../../play/shell.js?v=20261230-87';
-import { bossOf, faceOf, figure } from './art.js?v=20261230-87';
+import { bossOf, faceOf } from './art.js?v=20261230-87';
 import { field, pointOf } from './field.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { act, game } from './store.js?v=20261230-87';
@@ -11,7 +11,9 @@ export const ACT_NAMES = ['第一层', '第二层', '第三层'];
 const LANES = 5;
 /** 长度都是设计稿上的像素：每排隔多远，上下、左右各留多少。 */
 const STEP = 96;
-const PAD = { top: 62, bottom: 30, left: 60, right: 40 };
+const PAD = { top: 86, bottom: 42, left: 74, right: 10 };
+/** 连线到节点边上为止，不从图标底下穿过。 */
+const EDGE = 24;
 let onMove = () => undefined;
 let moving = false;
 
@@ -32,8 +34,9 @@ function edgesHtml(nodes, rows) {
   return nodes.flatMap((node) => node.next.map((next) => {
     const [from, to] = [spot(node, rows), spot(byId.get(next), rows)];
     const cls = [walked.has(`${node.id}>${next}`) && 'is-walked', node.id === at && options.includes(next) && 'is-open'].filter(Boolean).join(' ');
-    const mid = (from.x + to.x) / 2;
-    return `<path class="${cls}" d="M${from.x} ${from.y}C${mid} ${from.y} ${mid} ${to.y} ${to.x} ${to.y}" vector-effect="non-scaling-stroke"/>`;
+    const [start, end] = [from.x + EDGE, to.x - EDGE];
+    const mid = (start + end) / 2;
+    return `<path class="${cls}" d="M${start} ${from.y}C${mid} ${from.y} ${mid} ${to.y} ${end} ${to.y}" vector-effect="non-scaling-stroke"/>`;
   })).join('');
 }
 
@@ -66,9 +69,14 @@ async function go(button) {
 let drag = null;
 const onMap = () => stage.classList.contains('ex-map');
 stage.addEventListener('click', (event) => {
+  if (!onMap() || drag?.moved) return;
   const button = event.target.closest('.ex-node.is-open, .ex-boss.is-open');
-  if (button && onMap() && !drag?.moved) go(button);
+  if (button) go(button);
+  else if (event.target.closest('.ex-ahead')) stage.scrollTo({ left: stage.scrollWidth, behavior: 'smooth' });
 });
+stage.addEventListener('scroll', () => {
+  if (onMap()) stage.classList.toggle('is-end', stage.scrollLeft > stage.scrollWidth - stage.clientWidth - 150 * field.unit);
+}, { passive: true });
 stage.addEventListener('pointerdown', (event) => {
   drag = onMap() && event.pointerType === 'mouse' && !event.button ? { x: pointOf(event).x, from: stage.scrollLeft, moved: false } : null;
 });
@@ -109,7 +117,8 @@ export function showMap(move) {
       ${map.nodes.filter((node) => node !== bossNode).map((node) => nodeHtml(node, rows)).join('')}
     </div>
     <button class="ex-boss${open ? ' is-open' : ''}" type="button" data-node="${bossNode.id}" ${open ? '' : 'disabled'}>
-      <img src="${boss.model ? faceOf(boss) : figure(boss.key)}" alt=""><span><small class="pl-stamp">${open ? '首领' : `还有 ${left} 步`}</small><b>${boss.name}</b></span>
-    </button>`;
+      <img src="${faceOf(boss)}" alt=""><span><small class="pl-stamp">首领</small><b>${boss.name}</b></span>
+    </button>
+    <button class="ex-ahead" type="button"><small>还有 ${left} 步</small><b>${boss.name}</b>${icon('chevron')}</button>`;
   settle(rows);
 }
