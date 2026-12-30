@@ -12,8 +12,8 @@ const FASTEST = 3;
 const MELEE = ['warrior', 'tank', 'pioneer', 'special'];
 
 const opId = (key) => key.split(':')[0];
-/** 敌人和召唤物用哪个小人：服务器给编号，旧数据只有干员的就用那位干员。 */
-export const modelOf = (data) => data.model || opId(data.key);
+/** 敌人和召唤物用哪个小人：服务器给编号，旧数据只有干员的就用那位干员。名册里敌人的编号省了前缀。 */
+export const modelOf = ({ model, key }) => (model ? model.replace(/^(?=\d)/, 'enemy_') : opId(key));
 
 /** view 是舞台（去掉留边的那一块），canvas 铺满它。squad 是四位队员，foes 是敌人数据。 */
 export function createCast({ view, canvas, squad, foes }) {

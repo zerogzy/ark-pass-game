@@ -28,14 +28,14 @@
   mask: linear-gradient(108deg, transparent 0 1.6rem, #000 1.6rem 4.6rem, transparent 4.6rem) 0 0 / 7.4rem 100%;
 }
 .ex-route > svg { position: absolute; top: .62rem; right: 0; bottom: .3rem; left: 0; width: 100%; height: calc(100% - .92rem); overflow: visible; }
-.ex-route > svg path { fill: none; stroke: var(--btn-border); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
+.ex-route > svg path { fill: none; stroke: color-mix(in srgb, var(--text) 38%, transparent); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
 .ex-route > svg .is-walked { stroke: var(--coat-deep); stroke-width: 5; stroke-dasharray: none; }
 .ex-route > svg .is-open { stroke: var(--text); stroke-width: 3; stroke-dasharray: 8 8; }
 
 .ex-node { --tone: #5d646e; position: absolute; display: grid; place-items: center; width: .54rem; height: .54rem; padding: 0; border: 0; background: none; translate: -50% -50%; }
 .ex-node > i { display: grid; place-items: center; width: .42rem; height: .42rem; border-radius: .12rem; background: var(--tone); color: #fff; }
 .ex-running .ex-node .pl-icon { width: .25rem; height: .25rem; }
-.ex-node > b { position: absolute; top: calc(100% - .05rem); padding: 0 .06rem; border-radius: .04rem; background: #17181b; color: #fff; font-size: .12rem; line-height: .17rem; white-space: nowrap; }
+.ex-node > b { position: absolute; top: calc(100% - .07rem); z-index: 1; padding: 0 .06rem; border-radius: .04rem; background: #17181b; color: #fff; font-size: .12rem; line-height: .15rem; white-space: nowrap; }
 .ex-node.is-elite { --tone: #c9243f; }
 .ex-node.is-event { --tone: #7a4bb0; }
 .ex-node.is-shop { --tone: #a8730f; }
@@ -43,7 +43,7 @@
 .ex-node.is-chest { --tone: #2a6fb5; }
 /* 走不到的往后退，但还看得出是什么 */
 .ex-node:not(.is-open, .is-past) > i { width: .36rem; height: .36rem; opacity: .72; }
-.ex-node.is-open > i { width: .44rem; height: .44rem; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--tone); animation: ex-breathe 1.3s ease-in-out infinite alternate; }
+.ex-node.is-open > i { width: .4rem; height: .4rem; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--tone); animation: ex-breathe 1.3s ease-in-out infinite alternate; }
 .ex-node.is-going > i { animation: none; transform: scale(.88); }
 .ex-node.is-past > i { background: #17181b; color: #fff; }
 [data-theme="dark"] .ex-node.is-past > i { background: #f3f3ef; color: #17181b; }
@@ -68,7 +68,7 @@
 [data-act="2"] > .ex-boss { background: linear-gradient(112deg, transparent 34%, rgb(255 255 255 / .2) 48%, transparent 60%), linear-gradient(200deg, #6fa5c9, #2e5f86 55%, #163248); }
 [data-act="3"] > .ex-boss { background: linear-gradient(112deg, transparent 34%, rgb(255 255 255 / .18) 48%, transparent 60%), linear-gradient(200deg, #c98a4e, #86482a 55%, #431f16); }
 .ex-boss::before { content: ""; position: absolute; inset: 0 auto 0 0; width: .5rem; background: repeating-linear-gradient(135deg, #17181b 0 .09rem, transparent .09rem .18rem); clip-path: polygon(.34rem 0, 100% 0, .16rem 100%, 0 100%); }
-.ex-boss img { position: absolute; bottom: 0; left: 50%; width: auto; height: 94%; pointer-events: none; translate: -50% 0; }
+.ex-boss img { position: absolute; left: 52%; width: auto; height: 118%; top: 14%; pointer-events: none; translate: -50% 0; }
 .ex-boss::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(20 8 14 / .78)); }
 .ex-boss span { position: absolute; right: calc(var(--field-right) + .12rem); bottom: .16rem; z-index: 1; display: grid; justify-items: end; gap: .05rem; }
 .ex-boss b { padding: 0 .1rem; background: #17181b; font: 800 .18rem/1.5 var(--title); white-space: nowrap; }

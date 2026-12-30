@@ -1,6 +1,6 @@
 // 路线图：从左往右走，能拖着看，打开时停在现在的位置。首领钉在右边，一直看得见。
 import { sound } from '../../play/shell.js?v=20261230-87';
-import { bossOf, faceOf } from './art.js?v=20261230-87';
+import { bossOf, faceOf, figure } from './art.js?v=20261230-87';
 import { field, pointOf } from './field.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { act, game } from './store.js?v=20261230-87';
@@ -22,7 +22,7 @@ const rowsOf = (nodes) => Math.max(...nodes.filter((node) => node.kind !== 'boss
 function spot({ row, col, kind }, rows) {
   if (kind === 'boss') return { x: PAD.left + rows * STEP, y: 50 };
   const seed = (row * 7 + col * 13 + game.run.act * 5) % 9;
-  return { x: PAD.left + row * STEP + ((seed * 5) % 9) * 2 - 8, y: 5 + (col / (LANES - 1)) * 90 + (seed - 4) * 0.4 };
+  return { x: PAD.left + row * STEP + ((seed * 5) % 9) * 2 - 8, y: 3 + (col / (LANES - 1)) * 92 };
 }
 
 function edgesHtml(nodes, rows) {
@@ -109,7 +109,7 @@ export function showMap(move) {
       ${map.nodes.filter((node) => node !== bossNode).map((node) => nodeHtml(node, rows)).join('')}
     </div>
     <button class="ex-boss${open ? ' is-open' : ''}" type="button" data-node="${bossNode.id}" ${open ? '' : 'disabled'}>
-      <img src="${faceOf(boss)}" alt=""><span><small class="pl-stamp">${open ? '首领' : `还有 ${left} 步`}</small><b>${boss.name}</b></span>
+      <img src="${boss.model ? faceOf(boss) : figure(boss.key)}" alt=""><span><small class="pl-stamp">${open ? '首领' : `还有 ${left} 步`}</small><b>${boss.name}</b></span>
     </button>`;
   settle(rows);
 }

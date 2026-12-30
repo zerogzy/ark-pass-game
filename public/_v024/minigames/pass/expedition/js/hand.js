@@ -194,6 +194,7 @@ export function createHand({ root, focusBox, aim, on }) {
       return;
     }
     press = { id: event.pointerId, uid, ...pointOf(event), again: focused === uid && held, drag: false, slid: false, pick: uid, since: event.timeStamp };
+    press.low = press.y;
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
     } catch { /* 手指已经离开了 */ }
@@ -246,7 +247,7 @@ export function createHand({ root, focusBox, aim, on }) {
 
   function up(event) {
     if (!press || event.pointerId !== press.id) return;
-    const { uid, drag, again, slid, y } = press;
+    const { uid, drag, again, slid, low } = press;
     const at = pointOf(event);
     const card = cardOf(uid);
     press = null;
@@ -254,8 +255,9 @@ export function createHand({ root, focusBox, aim, on }) {
     if (!card || event.type === 'pointercancel') return;
     const alone = on.alone();
     if (drag) {
-      const foe = card.target ? on.foeAt(at.x, at.y) || alone : null;
-      if (at.y < y - LIFT * field.unit && (!card.target || foe)) on.play(uid, foe);
+      const hit = card.target ? on.foeAt(at.x, at.y) : null;
+      // 松在敌人身上一定算；别处要抬得够高，免得收回来时误打。
+      if (hit || (at.y < low - LIFT * field.unit && (!card.target || alone))) on.play(uid, hit || (card.target ? alone : null));
       return;
     }
     if (!again || slid) return;
