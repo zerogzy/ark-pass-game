@@ -21,10 +21,13 @@ const optionOf = (id) => room().options.find((option) => option.id === id);
 
 /* ---------- 画面 ---------- */
 
+/** 没有人在场的房间，用一个大图标撑住画面。 */
+const MARKS = { fight: 'elite', chest: 'chest', auction: 'supply', barter: 'shop', mimic: 'chest', path: 'route' };
+
 function sceneHtml({ who, name, kind }) {
   const cast = who
     ? `<img src="${figure(`${who}:1`)}" alt="" draggable="false">`
-    : `<span class="ex-scene-mark">${icon(kind === 'fight' ? 'elite' : 'event')}</span>`;
+    : `<span class="ex-scene-mark">${icon(MARKS[kind] || 'event')}</span>`;
   return `<div class="ex-scene is-half" style="--tone:${idTone(who || name)}"><div class="ex-scene-cast">${cast}</div><h1>${esc(name)}</h1></div>`;
 }
 

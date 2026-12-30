@@ -2,7 +2,8 @@
 import { esc, openSheet, sound, toast } from '../../play/shell.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { game } from './store.js?v=20261230-87';
-import { artImage } from './art.js?v=20261230-87';
+import { faceTile } from './tiles.js?v=20261230-87';
+import { artImage, bust } from './art.js?v=20261230-87';
 
 const stage = document.querySelector('#stage');
 const foot = document.querySelector('#go');
@@ -12,8 +13,22 @@ let chosen = '';
 /** 图案是透明底的浅色线条，叠两层做出发光；图没取到时用旗子代替。 */
 export const bandMark = ({ id }) => `<i class="ex-band-mark">${artImage('bands', id)}${icon('flag')}</i>`;
 
+/** 锁着的写条件和做到哪了；只有任务的分队没有别的效果，直接写任务。 */
+function cardText({ locked, unlock, text, task }) {
+  if (locked) return `${icon('lock')}${esc(unlock.text)}<em>${unlock.n ?? 0} / ${unlock.need}</em>`;
+  return `${text ? esc(text) : ''}${task ? `<strong>${taskLine(task)}</strong>` : ''}`;
+}
+
+const taskLine = ({ text, steps }) => `任务：${esc(text)}，得${esc(steps[0].reward)}`;
+
+/** 队里几位对口。 */
+function fitHtml({ suits, locked }) {
+  const fit = game.run.squad.filter(({ profession }) => suits.includes(profession));
+  return fit.length && !locked ? `<span class="ex-band-fit">${fit.map(({ key }) => `<img src="${bust(key)}" alt="">`).join('')}</span>` : '';
+}
+
 const cardHtml = (band) => `<button type="button" class="${band.id === chosen ? 'is-on' : ''}${band.locked ? ' is-locked' : ''}" data-band-id="${band.id}">
-  ${bandMark(band)}<b>${esc(band.name)}</b><hr><span>${band.locked ? `${icon('lock')}${esc(band.locked)}` : esc(band.text)}</span></button>`;
+  ${bandMark(band)}${fitHtml(band)}<b>${esc(band.name)}</b><hr><p>${cardText(band)}</p></button>`;
 
 function paintFoot() {
   const band = game.run.bands.find(({ id }) => id === chosen);
@@ -25,7 +40,7 @@ stage.addEventListener('click', (event) => {
   if (!node || !stage.classList.contains('ex-bands')) return;
   const band = game.run.bands.find(({ id }) => id === node.dataset.bandId);
   if (band.locked) {
-    toast(band.locked);
+    toast(`${band.unlock.text}后解锁`);
     return;
   }
   chosen = band.id;
@@ -50,11 +65,38 @@ export function showBands(act) {
 }
 
 /** 顶栏上的分队：图标加任务进度，没有任务的只有图标。 */
-export const bandChip = (band) => (band?.name
+export const bandChip = (band) => (band
   ? `<button class="ex-hud-band" type="button" data-hud="band" data-band aria-label="${esc(band.name)}">${bandMark(band)}${band.task ? '<b data-n="task"></b>' : ''}</button>` : '');
 
+/** 任务做到哪了；全做完了打个勾。 */
+export const taskCount = ({ task } = {}) => (task ? (task.active === false && '✓') || `${task.n}/${task.need}` : '');
+
 export function showBand(band) {
-  const { task } = band;
-  const progress = task ? `<p class="ex-band-task"><b>${esc(task.text)}</b><span>${task.n} / ${task.max}</span></p>` : '';
-  openSheet({ title: band.name, body: `<div class="ex-relic-big">${bandMark(band)}<p>${esc(band.text)}</p></div>${progress}` });
+  const { task, text, line, name } = band;
+  const state = task && (task.active === false ? '全部完成' : `${task.n} / ${task.need} · 下一件：${task.reward}`);
+  openSheet({
+    title: name,
+    body: `<div class="ex-relic-big">${bandMark(band)}<p>${esc(text || line)}</p></div>
+      ${task ? `<p class="ex-band-task"><b>${esc(task.text)}</b><span>${esc(state)}</span></p>` : ''}`,
+  });
+}
+
+/** 战斗里任务往前走了一步：顶栏上的数字先变，跳一下。 */
+export function bandStep({ n, need }) {
+  const node = document.querySelector('.ex-hud-band [data-n]');
+  if (!node) return;
+  node.textContent = `${n}/${need}`;
+  node.animate({ transform: ['scale(1.6)', 'none'] }, 420);
+}
+
+/** 做成一档：奖品从中间亮出来，再飞进顶栏。 */
+export function bandReward({ item }) {
+  const band = game.run?.band;
+  if (!band) return;
+  const el = document.createElement('div');
+  el.className = 'ex-band-prize';
+  el.innerHTML = `<small>${esc(band.name)}</small>${faceTile(item, { cls: 'is-big' })}`;
+  document.body.append(el);
+  sound.play('win');
+  setTimeout(() => el.remove(), 1900);
 }

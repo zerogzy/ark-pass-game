@@ -53,6 +53,9 @@ export function createCast({ view, canvas, squad, foes }) {
     if (data.hp > 0) add(data.uid, modelOf(data), 'foe', plan.foes[index], { melee: data.melee !== false, enter: true });
   });
 
+  /** 被卷上天的敌人离地这么高。 */
+  const raised = (spot, aloft) => (aloft ? { ...spot, y: spot.y - 0.34 * field.unit * 100 } : spot);
+
   function relayout() {
     measure();
     units.resize();
@@ -60,7 +63,7 @@ export function createCast({ view, canvas, squad, foes }) {
       actors.get(member.id).spot = plan.ops[index];
     });
     line.forEach((uid, index) => {
-      if (actors.has(uid)) actors.get(uid).spot = plan.foes[index];
+      if (actors.has(uid)) actors.get(uid).spot = raised(plan.foes[index], actors.get(uid).aloft);
     });
     summonIds.forEach((id, index) => {
       actors.get(id).spot = plan.summons[index];
@@ -142,6 +145,22 @@ export function createCast({ view, canvas, squad, foes }) {
       const actor = live(id);
       if (actor) units.tint(actor.unit, on ? '#ff5a3c' : null, 0.22);
     },
+    /** 浮空：真的离开地面，落地时再放下来。 */
+    float(id, on) {
+      const actor = live(id);
+      if (!actor || Boolean(actor.aloft) === on) return;
+      actor.aloft = on;
+      actor.spot = raised(plan.foes[Math.max(0, line.indexOf(id))], on);
+      units.glide(actor.unit, { y: actor.spot.y }, isStill() ? 0 : 260);
+    },
+    /** 冻住：染成冰蓝，动作停在那儿。 */
+    freeze(id, on) {
+      const actor = live(id);
+      if (!actor || Boolean(actor.iced) === on) return;
+      actor.iced = on;
+      units.tint(actor.unit, on ? '#8fd4ff' : null, 0.55);
+    },
+
     /** 瞄准时把目标提亮。 */
     mark(id, on) {
       const actor = live(id);
@@ -180,7 +199,8 @@ export function createCast({ view, canvas, squad, foes }) {
     },
 
     all: () => [...actors.values()],
-    spotOf: (id) => actors.get(id)?.spot || plan.foes[Math.max(0, line.indexOf(id))] || plan.foes[0],
+    /** 血条贴着地面那一点，人飘起来它也不动。 */
+    spotOf: (id) => plan.foes[line.indexOf(id)] || plan.foes[0],
     /** 头顶和脚底，用舞台里的坐标，贴计数和血条。 */
     head: (id) => (live(id) ? { x: live(id).spot.x, y: live(id).spot.y - units.box(live(id).unit).height } : null),
     feet: (id) => (live(id) ? live(id).spot : null),

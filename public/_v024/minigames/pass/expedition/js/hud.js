@@ -1,6 +1,6 @@
 // 局内顶上的常驻条：第几层、生命、补给、一排收藏品、牌组和菜单。作战时生命在四人脚下，这里只留层数和补给。
 import { ask, back, icon as shellIcon, openSheet, rollNumber, sound } from '../../play/shell.js?v=20261230-87';
-import { bandChip, showBand } from './band.js?v=20261230-87';
+import { bandChip, showBand, taskCount } from './band.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { showRules } from './rules.js?v=20261230-87';
 import { game, pace } from './store.js?v=20261230-87';
@@ -108,7 +108,7 @@ export function paintHud() {
       <button type="button" data-hud="deck" aria-label="牌组">${icon('cards')}<b data-n="deck"></b></button>
       <button type="button" data-hud="menu" aria-label="菜单">${icon('menu')}</button>`;
   }
-  const values = { hp: run.hp, max: run.max_hp, supply: run.supply, deck: run.deck.length, chips: run.chips.length, task: `${run.band?.task?.n}/${run.band?.task?.max}` };
+  const values = { hp: run.hp, max: run.max_hp, supply: run.supply, deck: run.deck.length, chips: run.chips.length, task: taskCount(run.band || {}) };
   hud.querySelector('[data-hud="chips"]').hidden = Boolean(battle) || !run.chips.length;
   paintStrip(run.relics);
   for (const node of hud.querySelectorAll('[data-n]')) {

@@ -37,11 +37,24 @@
 .ex-effects > span { white-space: nowrap; }
 :is(.ex-choices, .ex-effects) .is-gain { color: var(--good-ink); }
 .ex-effects .is-loss { color: var(--ex-hit); }
-.ex-choices.is-pair { grid-auto-columns: minmax(0, 1.9rem); grid-auto-flow: column; justify-content: center; gap: .14rem; }
-.is-pair button { flex-direction: column; justify-content: center; gap: .08rem; min-height: 2rem; text-align: center; }
-.ex-running .is-pair button > .pl-icon { width: .48rem; height: .48rem; }
-.is-pair button > b { font-size: .21rem; }
-.is-pair button > span { font-size: .14rem; font-weight: 600; }
+.ex-choices.is-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.is-trio button { display: grid; grid-template-columns: auto 1fr; justify-content: start; gap: 0 .1rem; min-height: .72rem; }
+.ex-running .is-trio button > .pl-icon { grid-row: span 2; width: .34rem; height: .34rem; }
+.is-trio button > b { font-size: .18rem; }
+.is-trio button > span { font-size: .13rem; font-weight: 600; }
+.ex-rest-head { margin-bottom: .06rem !important; color: var(--muted); font-size: .13rem; }
+.ex-rest-more { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); gap: .14rem; margin-top: .12rem !important; }
+.ex-rest-more h3 { margin-bottom: .05rem; font-size: .13rem; }
+.ex-rest-more .ex-row-offer { gap: .08rem; }
+.ex-rest-more .ex-row-offer > .ex-tile.is-big { flex: 1 1 0; min-height: 0; padding: .1rem .06rem .08rem; }
+.ex-rest-more .ex-tile.is-big > i { width: .4rem; height: .4rem; }
+.ex-talks { display: grid; gap: .06rem; }
+.ex-talks button { display: flex; align-items: center; gap: .1rem; min-height: .5rem; padding: .05rem .12rem .05rem .06rem; border: 1px solid var(--btn-border); border-radius: .26rem .12rem .12rem .26rem; background: var(--panel); font-size: .13rem; line-height: 1.4; text-align: left; }
+.ex-talks b { margin-right: .06rem; }
+.ex-talks small { display: block; color: var(--good-ink); font-size: .12rem; }
+.ex-talks .ex-head { flex: 0 0 .42rem; width: .42rem; height: .42rem; }
+.ex-running .pl-stage.ex-rest { align-content: safe center; padding-left: calc(var(--field-left) + 2.3rem); }
+.ex-running .ex-rest > .ex-scene { width: calc(var(--field-left) + 2.2rem); }
 
 /* ---------- 行商：场景收窄，上排牌、下排收藏品 ---------- */
 
@@ -58,11 +71,19 @@
 .ex-good .ex-price.is-short { color: #ff8b9d; }
 .ex-price.is-sold { color: var(--muted); font-size: .13rem; font-weight: 600; }
 .is-sold .ex-card, .is-sold .ex-relic, .is-sold .ex-buy-copy { opacity: .35; }
-.ex-wares { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: .08rem; padding-right: 1.24rem; }
+.ex-wares { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: .06rem; padding-right: 1.2rem; }
 .ex-buy { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px .08rem; min-width: 0; min-height: .72rem; padding: .07rem .08rem; border: 1px solid var(--line); border-radius: .12rem; background: var(--panel); text-align: left; }
 .ex-buy .ex-relic { grid-row: span 2; width: .4rem; height: .4rem; border-radius: .1rem; }
 .ex-running .ex-buy .ex-relic .pl-icon { width: .24rem; height: .24rem; }
 .ex-buy b { overflow: hidden; font-size: .13rem; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+
+.ex-running .ex-wares .ex-buy { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: .05rem .03rem; }
+.ex-running .ex-wares .ex-relic { grid-row: auto; width: .32rem; height: .32rem; }
+.ex-buy { position: relative; }
+.ex-buy b { max-width: 100%; }
+.ex-running .ex-relic.is-chip { background: #4c5bb0; color: #fff; }
+.ex-sale { position: absolute; top: -.05rem; left: -.03rem; z-index: 2; padding: 0 .06rem; background: #c9243f; color: #fff; font-size: .115rem; font-style: normal; font-weight: 700; line-height: .18rem; }
+.ex-good .ex-sale { top: .32rem; left: 0; }
 
 /* ---------- 三选一：左边战果，右边三张大牌 ---------- */
 

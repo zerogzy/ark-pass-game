@@ -42,7 +42,7 @@ export const statusHtml = (statuses, extra = '') => statuses.map(([id, n]) => (
 )).join('') + extra;
 
 /** 生命条：条上写数字，前面是护盾。 */
-export const barHtml = () => `<span class="ex-hp"><i class="ex-hp-lose"></i><i class="ex-hp-now"></i><b></b></span>
+export const barHtml = () => `<span class="ex-hp"><i class="ex-hp-lose"></i><i class="ex-hp-now"></i><i class="ex-hp-soon"></i><b></b></span>
   <span class="ex-shield" hidden>${icon('block')}<b></b></span>`;
 
 export function paintBar(root, { hp, max, block }) {
@@ -62,7 +62,7 @@ export function createFoe(data, cast) {
   el.dataset.foe = data.uid;
   el.setAttribute('role', 'button');
   el.setAttribute('aria-label', data.name);
-  el.innerHTML = `<div class="ex-intent"></div>
+  el.innerHTML = `<div class="ex-ice" aria-hidden="true"></div><div class="ex-intent"></div>
     <div class="ex-under"><div class="ex-vital">${barHtml()}<em class="ex-guess"></em></div>
     <strong>${esc(data.name)}</strong><div class="ex-statuses"></div></div>`;
   const $ = (selector) => el.querySelector(selector);
@@ -81,11 +81,18 @@ export function createFoe(data, cast) {
     },
     paint() {
       paintBar($('.ex-under'), state);
+      // 毒素回合结束时要扣的那一段先标出来；冻住、卷上天的画在小人身上。
+      $('.ex-hp').style.setProperty('--soon', Math.min(state.hp, state.status.get('venom') || 0) / state.max);
+      cast.float(data.uid, state.status.has('afloat'));
+      cast.freeze(data.uid, state.status.has('frozen'));
+      el.classList.toggle('is-frozen', state.status.has('frozen'));
       const passive = state.passive?.every
         ? `<span class="ex-status is-passive" data-status="passive">${icon('loop')}<b>${state.passive.n}/${state.passive.every}</b></span>`
         : state.passive && `<span class="ex-status is-passive" data-status="passive">${icon('loop')}</span>`;
       const bombs = state.bombs.map(({ n, left }) => `<span class="ex-status is-bomb${left <= 1 ? ' is-soon' : ''}" data-status="bomb" data-n="${n}">${icon('bomb')}<b>${n}</b><small>${left}</small></span>`).join('');
-      const html = bombs + statusHtml([...state.status].filter(([, n]) => n), passive || '');
+      const lift = state.lift && !state.status.has('afloat')
+        ? `<span class="ex-status is-lift${state.lift.able ? ' is-able' : ''}" data-status="lift">${icon('plume')}<b>${state.lift.n}</b></span>` : '';
+      const html = lift + bombs + statusHtml([...state.status].filter(([, n]) => n), passive || '');
       if ($('.ex-statuses').innerHTML !== html) $('.ex-statuses').innerHTML = html;
     },
     intent(intent) {

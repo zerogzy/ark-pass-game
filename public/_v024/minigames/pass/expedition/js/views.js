@@ -117,7 +117,7 @@ export function pickCard({ title, cards, ok, refine = false, danger = false }) {
             note: card.owner?.name || '',
             body: `<div class="ex-zoom${refine ? ' is-pair' : ''}">${cardHtml(card)}${refine ? icon('chevron') + cardHtml(refinedOf(card)) : ''}</div>`,
             foot: `<button class="btn" type="button" data-act="close">再看看</button>
-              <button class="btn ${danger ? 'danger' : 'primary'}" type="button" data-act="ok">${ok}</button>`,
+              <button class="btn ${danger ? 'danger' : 'primary'}" type="button" data-act="ok">${typeof ok === 'function' ? ok(card) : ok}</button>`,
             actions: {
               ok(_, sheet) {
                 chosen = card;

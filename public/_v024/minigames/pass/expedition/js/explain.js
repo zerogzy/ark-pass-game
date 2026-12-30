@@ -10,6 +10,7 @@ export function createExplain({ battle, foes, gauges }) {
     if (id === 'aura') return battle().auras.map((aura) => ({ title: aura.name, text: aura.text }));
     if (id === 'passive') return [{ title: foe.state.passive.name, text: foe.state.passive.text }];
     if (id === 'bomb') return foe.state.bombs.map(({ n, left }) => ({ title: `炸弹 ${n}`, text: `再过 ${left} 回合爆炸`, icon: icon('bomb') }));
+    if (id === 'lift') return [{ title: `羽翼 ${foe.state.lift.n}`, text: '攒够这么多就能把它卷上天，跳过一次行动', icon: icon('plume') }];
     return null;
   }
 

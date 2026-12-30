@@ -67,6 +67,8 @@
 .ex-hp i { position: absolute; inset: 0; border-radius: .08rem; transform: translateX(calc((var(--hp) - 1) * 100%)); }
 .ex-hp-now { background: #d02f4b; transition: transform .22s; }
 .ex-hp-lose { background: #f7b9c3; transition: transform .5s .22s; }
+/* 毒素这回合要扣的一段：叠在红条末端，颜色浅 */
+.ex-hp .ex-hp-soon { background: linear-gradient(90deg, transparent calc((1 - var(--soon, 0)) * 100%), #b98cf0 0); }
 .ex-hp b { position: absolute; inset: 0; color: #fff; font: 700 .12rem/.15rem var(--display); font-variant-numeric: tabular-nums; text-align: center; text-shadow: 0 1px 2px rgb(0 0 0 / .6); }
 .is-guarded .ex-hp-now { background: #3576b8; }
 .ex-shield { position: relative; z-index: 1; order: -1; display: grid; flex: 0 0 auto; place-items: center; width: .26rem; height: .28rem; margin: -.07rem -.08rem -.07rem 0; }
@@ -154,7 +156,6 @@
 .ex-ally { --hp: 1; display: block; width: .5rem; height: .13rem; margin: .06rem 0 0 -.25rem; padding: 0; overflow: hidden; border: 0; border-radius: .07rem; background: #17181b; pointer-events: auto; }
 .ex-ally i { position: absolute; inset: 1.5px; border-radius: .07rem; background: #1d8a5b; transform: scaleX(var(--hp)); transform-origin: 0 50%; transition: transform .2s; }
 .ex-ally b { position: relative; display: block; color: #fff; font: 700 .1rem/.13rem var(--display); text-align: center; }
-.ex-ally:has(b:empty) { display: none; }
 
 /* 炸弹：伤害写大的，几回合后炸写在角上，快炸的变亮 */
 .ex-status.is-bomb { background: #8e1f2c; }
@@ -182,3 +183,23 @@
 .ex-peek b { font: 800 .2rem/1 var(--display); font-variant-numeric: tabular-nums; }
 .ex-peek .pl-icon { color: #ff8b9d; }
 .ex-peek b + .pl-icon { margin-left: .08rem; color: #8ec5ff; }
+.ex-status.is-lift { opacity: .7; }
+.ex-status.is-lift.is-able { background: #5d7022; opacity: 1; }
+.ex-status.is-venom .pl-icon { color: #c9a2ff; }
+.ex-status:is(.is-cold, .is-frozen) .pl-icon { color: #9adcff; }
+
+/* 冻住的敌人外面罩一层冰 */
+.ex-ice { position: absolute; bottom: -.04rem; left: 0; display: none; width: calc(var(--body) * .95); height: calc(var(--body) * 1.08); background: linear-gradient(112deg, transparent 22%, rgb(255 255 255 / .55) 30%, transparent 38%, transparent 60%, rgb(255 255 255 / .35) 66%, transparent 72%), linear-gradient(rgb(170 225 255 / .42), rgb(110 180 235 / .5)); clip-path: polygon(18% 6%, 46% 0, 78% 8%, 100% 40%, 94% 100%, 6% 100%, 0 46%); translate: -50% 0; }
+.is-frozen > .ex-ice { display: block; }
+
+/* 积雪：层数越多，敌人那半边地面越白 */
+.ex-ground b { position: absolute; inset: calc(var(--field-top) + var(--floor, 60%) - .28rem) 0 0 46%; background: radial-gradient(120% 90% at 60% 0, #fff, rgb(226 240 250 / .85) 46%, transparent 78%); clip-path: polygon(8% .1rem, 100% 0, 100% 100%, 0 100%); opacity: calc(var(--snow, 0) * .92); transition: opacity .4s; }
+
+/* 仆役头顶的等级 */
+.ex-ally.is-small { width: .4rem; height: auto; margin-left: -.2rem; overflow: visible; background: none; }
+.ex-ally.is-small > i { display: none; }
+.ex-ally em { display: flex; justify-content: center; gap: 2px; }
+.ex-ally u { width: .07rem; height: .07rem; background: #b9a4ff; box-shadow: 0 0 0 1.5px #17181b; rotate: 45deg; }
+
+/* 矮屏上血条下面就是手牌：状态挪到血条上方，压在脚边 */
+body:not(.is-tall-field) .ex-under .ex-statuses { position: absolute; bottom: calc(100% + .03rem); left: 50%; flex-wrap: wrap-reverse; width: max-content; max-width: 1.5rem; translate: -50% 0; }

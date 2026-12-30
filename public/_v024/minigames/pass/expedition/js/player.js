@@ -1,6 +1,7 @@
 // 按先后播放服务器给的事件。数值以事件里写的为准，播完由 battle.js 用最新局面校准。
 import { sound, toast } from '../../play/shell.js?v=20261230-87';
 import { bust, faceOf } from './art.js?v=20261230-87';
+import { bandReward, bandStep } from './band.js?v=20261230-87';
 import { banner, move, pop, span, spotOf } from './fx.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { idOf } from './ops.js?v=20261230-87';
@@ -228,6 +229,11 @@ export function createPlayer(board) {
       board.reshape(form);
       return 60;
     },
+    ally_level({ who, level }) {
+      board.gauges.ally(who, { level });
+      cast.stance(who, Math.min(3, level));
+      return 80;
+    },
     summon_act: ({ who }) => cast.strike(who, { still: !strikesNext() }),
     talent({ key }) {
       board.word(key, '天赋');
@@ -237,6 +243,14 @@ export function createPlayer(board) {
       const own = document.querySelector('.ex-hud [data-band]');
       if (own) move(own, [{ transform: 'none' }, { transform: 'scale(1.3)' }, { transform: 'none' }], 420);
       return 80;
+    },
+    band_task(event) {
+      bandStep(event);
+      return 0;
+    },
+    band_reward(event) {
+      bandReward(event);
+      return 500;
     },
     stun({ who }) {
       unit(who)?.word('动弹不得');

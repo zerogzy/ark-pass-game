@@ -22,7 +22,7 @@ const pileHtml = (name, label) => `<button class="ex-pile" type="button" data-pi
 
 /** 按 HTML 里的先后叠放：背景、小人、贴着小人的数值、手牌、特效。 */
 const FRAME = `
-  <div class="ex-ground" aria-hidden="true"><i></i></div>
+  <div class="ex-ground" aria-hidden="true"><i></i><b></b></div>
   <div class="ex-view">
     <div class="ex-halos" aria-hidden="true"></div>
     <canvas class="ex-units" aria-hidden="true"></canvas>
@@ -173,10 +173,14 @@ function createScene({ onDone, onLost }) {
     });
     cast.summons(now.allies);
     gauges.sync(now);
+    const wings = now.gauges.findLast(({ lifts }) => lifts);
+    const snow = now.gauges.findLast(({ id }) => id === 'snow');
+    root.style.setProperty('--snow', snow ? Math.min(1, snow.n / 8) : 0);
     for (const data of now.enemies) {
       const foe = foes.get(data.uid) || addFoe(data);
       Object.assign(foe.state, {
         hp: data.hp, max: data.max_hp, block: data.block, phase: data.phase, passive: data.passive, bombs: data.bombs,
+        lift: wings?.lifts[data.uid] ? { n: wings.lifts[data.uid], able: wings.n >= wings.lifts[data.uid] } : null,
         status: new Map(data.statuses.map(({ id, n }) => [id, n])),
       });
       if (data.hp <= 0) foe.die();

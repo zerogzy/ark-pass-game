@@ -23,8 +23,8 @@ export function createGauges({ root, cast, squad }) {
     const groups = Map.groupBy ? Map.groupBy(gauges, ({ key }) => idOf(key)) : new Map();
     if (!Map.groupBy) for (const item of gauges) groups.set(idOf(item.key), [...(groups.get(idOf(item.key)) || []), item]);
     const rows = [...groups].map(([id, list]) => `<div class="ex-gauge" data-op="${id}" style="--tone:${toneOf(codes.get(id))}">${list.map(gaugeHtml).join('')}</div>`);
-    const life = allies.map(({ uid, hp, max_hp: max }) => (
-      `<button type="button" class="ex-ally" data-ally="${uid}" style="--hp:${max ? Math.max(0, hp / max) : 1}"><i></i><b>${max > 1 ? hp : ''}</b></button>`
+    const life = allies.map(({ uid, hp, max_hp: max, level }) => (
+      `<button type="button" class="ex-ally${max > 1 ? '' : ' is-small'}" data-ally="${uid}" style="--hp:${max ? Math.max(0, hp / max) : 1}"><i></i><b>${max > 1 ? hp : ''}</b>${level ? `<em>${'<u></u>'.repeat(level)}</em>` : ''}</button>`
     ));
     const html = rows.concat(life).join('');
     if (root.innerHTML !== html) root.innerHTML = html;
@@ -35,7 +35,8 @@ export function createGauges({ root, cast, squad }) {
     place,
     /** 按服务器的局面重写。 */
     sync(next) {
-      gauges = next.gauges.map((item) => ({ ...item }));
+      // 同一个计数服务器可能给两份：后面那份是干员自己算过的，更细，用它。
+      gauges = [...new Map(next.gauges.map((item) => [`${item.key}${item.id}`, { ...item }])).values()];
       allies = next.allies.map((item) => ({ ...item }));
       paint();
     },

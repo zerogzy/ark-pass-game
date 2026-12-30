@@ -12,9 +12,10 @@ let chosen = 0;
 
 const TITLES = { battle: '作战胜利', elite: '强敌退散', boss: '首领倒下' };
 
-function headHtml({ kind, supply, relic }) {
+function headHtml({ kind, supply, relic, chip }) {
   return `<header class="ex-loot"><h1>${TITLES[kind]}</h1><div>
     <span>${icon('supply')}<b>+${supply}</b></span>
+    ${chip ? `<button type="button" data-chip><i class="ex-relic is-chip">${icon('chip')}</i><b>${esc(chip.name)}</b></button>` : ''}
     ${relic ? `<button type="button" data-relic>${relicMark(relic)}<b>${esc(relic.name)}</b></button>` : ''}
   </div></header>`;
 }
@@ -43,7 +44,10 @@ stage.addEventListener('click', (event) => {
   if (!onScreen()) return;
   const pick = event.target.closest('[data-pick]');
   if (pick) choose(Number(pick.dataset.pick));
-  else if (event.target.closest('[data-relic]')) {
+  else if (event.target.closest('[data-chip]')) {
+    const { chip } = game.run.reward;
+    openSheet({ title: `${chip.name}芯片`, body: `<p>${esc(chip.text)}</p>` });
+  } else if (event.target.closest('[data-relic]')) {
     const { relic } = game.run.reward;
     openSheet({ title: relic.name, body: `<div class="ex-relic-big">${relicMark(relic)}<p>${esc(relic.text)}</p></div>` });
   }

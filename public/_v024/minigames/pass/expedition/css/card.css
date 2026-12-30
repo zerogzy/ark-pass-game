@@ -86,7 +86,7 @@ button.ex-card:hover:not(:disabled) { filter: brightness(1.04); }
 .ex-card-brief i:first-child { color: #55585f; }
 /* 代价：深红底白字，和效果分得开 */
 .ex-card-brief .is-cost { justify-self: start; margin: 0 0 1px -2px; padding: 0 .05rem 0 3px; border-radius: .04rem; background: #8f1f38; color: #fff; line-height: 1.25; }
-.ex-card-brief .is-cost i:first-child { color: #fff; }
+.ex-card-brief .is-cost, .ex-card-brief .is-cost :is(i, em) { color: #fff !important; }
 .ex-card-brief b { font: 800 max(.11rem, 14cqw)/1.3 var(--display); }
 .ex-card-brief .is-hit { color: #b4203f; }
 .ex-card-brief .is-block { color: #1f629f; }
