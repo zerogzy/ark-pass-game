@@ -9,6 +9,8 @@ import { alive, has, stacks, val } from '../values.js';
 const ID = 'venom';
 /** 皮肤之下：中毒的敌人每段多挨这么多。 */
 const RAW = 1;
+/** 中毒的敌人打你，每段轻这么多。 */
+const NUMB = 3;
 
 const venomOf = (foe) => (foe ? stacks(foe, ID) : 0);
 const stateOf = (battle) => battle.ops.bluep;
@@ -30,7 +32,7 @@ function strikeVenom(ctx, foe) {
 function fade(ctx, foe) {
   const n = venomOf(foe);
   const { gland = 0 } = ctx.battle.rules;
-  addStatus(ctx, foe, ID, -(gland ? Math.min(n, gland > 1 ? 3 : 4) : Math.ceil(n / 2)));
+  addStatus(ctx, foe, ID, -(gland ? Math.min(n, gland > 1 ? 3 : 4) : Math.ceil(n / 3)));
 }
 
 const randomFoe = (ctx) => {
@@ -149,6 +151,8 @@ export const BLUEP_MECH = {
       state.hop = 0;
       return { moreTimes: (ctx.moreTimes || 0) + moreTimes };
     },
+    /** 神经毒素：中毒的敌人打你，每段轻一点。 */
+    damage: ({ battle }, src, target) => (src !== battle.me && target === battle.me && venomOf(src) ? { add: -NUMB } : null),
     plus: ({ battle, src, target }) => (src === battle.me && target && target !== battle.me && venomOf(target) ? RAW : null),
     struck(ctx) {
       const { battle, played, target } = ctx;
@@ -189,7 +193,7 @@ export const BLUEP_MECH = {
 
   view: ({ battle }) => [{ id: ID, name: '毒素', n: alive(battle).reduce((sum, foe) => sum + venomOf(foe), 0), max: null, text: '她的攻击每命中一段加 1 层。' }],
   rate({ battle }) {
-    const pay = battle.rules.gland ? 2.4 : 1.6;
+    const pay = battle.rules.gland ? 3 : 2.3;
     const value = alive(battle).reduce((sum, foe) => sum + Math.min(foe.hp, venomOf(foe) * pay), 0);
     return value * 0.85 + stateOf(battle).hop * 2 + stateOf(battle).prick * 1.5;
   },

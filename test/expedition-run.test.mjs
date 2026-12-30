@@ -1,8 +1,7 @@
-/** 残响远征的整局流程：路线、节点、奖励、际遇，电脑玩家打完整局时不出错、不泄露。 */
+/** 残响远征的整局流程：路线、节点、奖励，房间在 expedition-rooms 几份里测；电脑玩家打完整局时不出错、不泄露。 */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { BOSSES_BY_ACT } from '../app/expedition/content/enemies-strong.js';
-import { EVENTS } from '../app/expedition/content/events.js';
 import { CHEST_ROW, createMap, nextNodes, ROWS } from '../app/expedition/engine/map.js';
 import { createRun, perform, step } from '../app/expedition/engine/run.js';
 import { publicRun } from '../app/expedition/engine/view.js';
@@ -75,12 +74,7 @@ function enter(kind) {
   return run;
 }
 
-test('宝箱给一件收藏品；休整三选一：回复、精修、移除', () => {
-  const chest = enter('chest');
-  assert.equal(publicRun(chest).chest.relics.length, 1);
-  perform(chest, { type: 'open', index: 0 });
-  assert.deepEqual([chest.relics.length, chest.screen], [1, 'map']);
-
+test('休整三选一：回复、精修、移除', () => {
   const rest = at('rest', { hp: 10 });
   perform(rest, { type: 'rest' });
   assert.deepEqual([rest.hp, rest.screen], [10 + Math.round(rest.maxHp * 0.3), 'map']);
@@ -135,26 +129,6 @@ test('战斗奖励：强敌给收藏品，速写本多一张可选，路线图�
   perform(boss, { type: 'skip_card' });
   assert.deepEqual([boss.act, boss.screen, boss.map.at], [2, 'map', null]);
   assert.ok(boss.hp > 25);
-});
-
-test('际遇：每个选项都能选，补给和牌的条件挡得住，选完才能走', () => {
-  for (const { id, options } of EVENTS) {
-    options.forEach((option, index) => {
-      for (const seed of [1, 2, 3, 4]) {
-        const run = at('event', { event: { id, done: null }, supply: 200, rng: seed });
-        const uid = option.pick ? run.deck[0].uid : undefined;
-        assert.throws(() => perform(structuredClone(run), { type: 'leave' }), /先做个选择/);
-        perform(run, { type: 'choose', index, uid });
-        assert.ok(run.event.done.text, `${id} ${index}`);
-        perform(run, { type: 'leave' });
-        assert.equal(run.screen, 'map');
-      }
-      if (option.need) assert.throws(() => perform(at('event', { event: { id, done: null }, supply: 0 }), { type: 'choose', index }), /补给不够/);
-    });
-  }
-  const weak = at('event', { event: { id: 'convoy', done: null }, hp: 3 });
-  perform(weak, { type: 'choose', index: 1 });
-  assert.equal(weak.result.outcome, 'lose');
 });
 
 /** 公开局面里不能出现的东西：种子、内部的牌堆、没翻开的遭遇。 */

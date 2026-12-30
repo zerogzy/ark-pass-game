@@ -13,7 +13,7 @@ import { face, willAttack } from '../traits.js';
 import { alive, baseHit, finalHit, has, val } from '../values.js';
 
 const FLOW = 'flow';
-export const FLOW_HP = 14;
+export const FLOW_HP = 18;
 const NEAR = new Set(['pioneer', 'warrior', 'tank', 'special']);
 /** 重演只算伤害、护盾、回复、层数，以及各位机制里同类的效果；抽牌、回费、选牌、消耗都不算。 */
 const ECHO = new Set([

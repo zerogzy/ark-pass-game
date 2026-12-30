@@ -55,9 +55,16 @@ const CAUSES = {
   },
 };
 
+/** 另外六位的持续牌在 expedition-ops2.test.mjs 里测。 */
+const FIRST = ['texas', 'exusiai', 'w', 'chen', 'hoshiguma', 'surtr'];
+const POWERS = CARD_IDS.filter((id) => {
+  const { kind, op, link } = CARDS.get(id);
+  return kind === 'power' && (link || (op ? [op] : [])).every((code) => FIRST.includes(code));
+});
+
 test('持续牌：到了时机就触发，不早也不晚', () => {
   let checked = 0;
-  for (const id of CARD_IDS.filter((item) => CARDS.get(item).kind === 'power')) {
+  for (const id of POWERS) {
     for (const aura of CARDS.get(id).fx.filter((fx) => fx.op === 'aura')) {
       for (const up of [false, true]) {
         const def = CARDS.get(id);
@@ -82,7 +89,7 @@ test('持续牌：到了时机就触发，不早也不晚', () => {
 });
 
 test('改规则的持续牌：打出后规则记下来，列在生效的持续牌里', () => {
-  for (const id of CARD_IDS.filter((item) => CARDS.get(item).kind === 'power')) {
+  for (const id of POWERS) {
     const [rule] = CARDS.get(id).fx.filter((fx) => fx.op === 'rule');
     if (!rule) continue;
     const { battle } = cast(id, { squad: [CARDS.get(id).op] });
