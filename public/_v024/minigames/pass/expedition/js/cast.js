@@ -23,24 +23,34 @@ export function createCast({ view, canvas, squad, foes }) {
   /** 只有一点生命的跟班，画小一号。 */
   const small = new Set();
   let line = foes.map((data) => data.uid);
+  const chief = foes.find(({ kind }) => kind === 'boss')?.uid;
 
   function measure() {
     frame = boxOf(view);
-    plan = planStage({ width: frame.width, height: frame.height, rem: field.unit * 100, ops: squad.length, summons: summonIds.map((id) => small.has(id)), foes: line.length });
+    plan = planStage({ width: frame.width, height: frame.height, rem: field.unit * 100, ops: squad.length, summons: summonIds.map((id) => small.has(id)), foes: line.length, boss: line.indexOf(chief) });
   }
 
-  /** 个头特别大的压到台子放得下的高度。 */
+  /** 个头特别大的压到台子放得下的高度；谁都不伸过中线。首领反过来，一律撑到最高。 */
   function fit(actor) {
-    const { height } = units.box(actor.unit);
-    const base = plan.scale * actor.size;
-    const limit = actor.side === 'foe' ? plan.tall * 1.06 : plan.tall;
-    const natural = (height / actor.unit.scale) * base;
-    actor.scale = natural > limit ? (base * limit) / natural : base;
-    units.set(actor.unit, { ...actor.spot, scale: actor.scale });
+    const box = units.box(actor.unit);
+    const now = actor.unit.scale;
+    const { boss = false, wide = 0 } = actor.spot;
+    const foe = actor.side === 'foe';
+    const tall = box.height / now;
+    const inward = (foe ? actor.unit.x - box.x : box.x + box.width - actor.unit.x) / now;
+    const most = foe ? plan.tall * 1.06 * actor.size : plan.tall;
+    let scale = Math.min(plan.scale * actor.size, most / tall);
+    if (boss) scale = Math.min(plan.grand / tall, (wide * 1.3 * now) / box.width);
+    else if (foe && line.length > 2) scale = Math.min(scale, (wide * 1.25 * now) / box.width);
+    // 武器、尾巴伸出去一点没关系，整个人盖住对面才要缩。
+    const space = Math.abs(plan.middle - actor.spot.x) + 0.2 * field.unit * 100;
+    actor.scale = Math.max(scale * 0.62, Math.min(scale, space / inward));
+    units.set(actor.unit, { ...place(actor.spot), scale: actor.scale });
   }
+  const place = ({ x, y }) => ({ x, y });
 
   function add(id, model, side, spot, { melee = false, size = 1, enter = false } = {}) {
-    const unit = units.add(model, { ...spot, scale: plan.scale * size, flip: side === 'foe', enter });
+    const unit = units.add(model, { x: spot.x, y: spot.y, scale: plan.scale * size, flip: side === 'foe', enter });
     const actor = { id, unit, side, spot, melee, size, scale: plan.scale * size, gone: false };
     actors.set(id, actor);
     unit.ready.then(() => !actor.gone && fit(actor));
@@ -50,7 +60,7 @@ export function createCast({ view, canvas, squad, foes }) {
   measure();
   byFront(squad).forEach((member, index) => add(member.id, member.model || member.id, 'op', plan.ops[index], { melee: MELEE.includes(member.profession) }));
   foes.forEach((data, index) => {
-    if (data.hp > 0) add(data.uid, modelOf(data), 'foe', plan.foes[index], { melee: data.melee !== false, enter: true });
+    if (data.hp > 0) add(data.uid, modelOf(data), 'foe', plan.foes[index], { size: plan.foes[index].size, melee: data.melee !== false, enter: true });
   });
 
   /** 被卷上天的敌人离地这么高。 */
@@ -63,7 +73,9 @@ export function createCast({ view, canvas, squad, foes }) {
       actors.get(member.id).spot = plan.ops[index];
     });
     line.forEach((uid, index) => {
-      if (actors.has(uid)) actors.get(uid).spot = raised(plan.foes[index], actors.get(uid).aloft);
+      if (!actors.has(uid)) return;
+      const actor = actors.get(uid);
+      Object.assign(actor, { spot: raised(plan.foes[index], actor.aloft), size: plan.foes[index].size });
     });
     summonIds.forEach((id, index) => {
       actors.get(id).spot = plan.summons[index];
@@ -179,7 +191,7 @@ export function createCast({ view, canvas, squad, foes }) {
         const actor = live(item.uid);
         if (actor) {
           actor.spot = plan.summons[index];
-          units.glide(actor.unit, actor.spot, 200);
+          units.glide(actor.unit, place(actor.spot), 200);
         } else {
           const { size } = plan.summons[index];
           add(item.uid, modelOf(item), 'op', plan.summons[index], { size, melee: item.melee !== false, enter: true });
@@ -194,7 +206,7 @@ export function createCast({ view, canvas, squad, foes }) {
     enter(data) {
       line = [...line.filter(live), data.uid];
       measure();
-      add(data.uid, modelOf(data), 'foe', plan.foes.at(-1), { melee: data.melee !== false, enter: true });
+      add(data.uid, modelOf(data), 'foe', plan.foes.at(-1), { size: plan.foes.at(-1).size, melee: data.melee !== false, enter: true });
       relayout();
     },
 
@@ -227,9 +239,10 @@ export function createCast({ view, canvas, squad, foes }) {
     foeAt(x, y, alive) {
       const at = { x: x - frame.left, y: y - frame.top };
       if (y < 0 || at.y > plan.floor + field.unit * 52) return null;
-      const reach = Math.max(plan.tag / 2 + 0.2 * field.unit * 100, 0.6 * field.unit * 100);
-      const near = alive.filter(live).map((id) => ({ id, gap: Math.abs(actors.get(id).spot.x - at.x) })).sort((a, b) => a.gap - b.gap)[0];
-      return near && near.gap < reach ? near.id : null;
+      const unit = field.unit * 100;
+      const near = alive.filter(live).map((id) => ({ id, gap: Math.abs(actors.get(id).spot.x - at.x), reach: Math.max(actors.get(id).spot.tag / 2 + 0.2 * unit, 0.6 * unit) }))
+        .sort((a, b) => a.gap - b.gap)[0];
+      return near && near.gap < near.reach ? near.id : null;
     },
     destroy() {
       release();

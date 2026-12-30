@@ -51,12 +51,16 @@
 .ex-intent .is-buff .pl-icon { color: #ffd27a; }
 .ex-intent :is(.is-debuff, .is-noise) .pl-icon { color: #ff9db0; }
 .ex-intent:empty { visibility: hidden; }
+/* 首领顶到屏幕上边，意图放在脸的前面 */
+.ex-foe.is-boss .ex-intent { bottom: min(var(--body) + .04rem, var(--floor) - .84rem); left: calc(var(--body) * -.36); }
 
 .ex-under { position: absolute; top: .12rem; left: 0; z-index: 2; display: grid; justify-items: center; gap: .05rem; width: var(--tag); translate: -50% 0; }
 .ex-under strong { max-width: 100%; overflow: hidden; color: var(--ex-label); font-size: .12rem; line-height: .16rem; text-overflow: ellipsis; white-space: nowrap; }
 .ex-foe .ex-vital { width: 100%; }
 /* 矮屏上脚下只够放血条和状态，名字点开看 */
 .ex-battle:not(.is-roomy) .ex-foe strong { display: none; }
+/* 敌人多时每人的地方窄，状态往上折行，不压到旁边的人 */
+.ex-battle:not(.is-roomy) .ex-foe .ex-statuses { flex-wrap: wrap-reverse; gap: 2px; width: max-content; max-width: calc(var(--tag) + .1rem); }
 .ex-battle { --ex-label: #17181b; }
 [data-theme="dark"] .ex-battle { --ex-label: #fff; }
 
@@ -151,6 +155,12 @@
 .ex-gauge :is(b, em) { position: relative; }
 .ex-gauge b { font-size: .11rem; font-weight: 600; }
 .ex-gauge em { font: 800 .15rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.ex-auras { display: flex; gap: .04rem; }
+.ex-gauge .ex-auras button { width: .3rem; height: .3rem; padding: 0; overflow: visible; border-radius: 50%; box-shadow: 0 0 0 2px #ffd98c; container-type: size; }
+.ex-gauge .ex-auras button::before { display: none; }
+.ex-auras img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% calc(var(--focus, .3) * 80%); scale: 1 !important; }
+.ex-auras u { position: absolute; right: -.05rem; bottom: -.04rem; min-width: .14rem; padding: 0 .02rem; border-radius: .04rem; background: #17181b; font: 800 .11rem/.14rem var(--display); text-align: center; text-decoration: none; }
+.ex-auras u:only-child { inset: 0; border-radius: 50%; line-height: .3rem; }
 .ex-gauge .is-zero { opacity: .72; }
 .ex-gauge .is-full { box-shadow: 0 0 0 1.5px #fff; }
 .ex-ally { --hp: 1; display: block; width: .5rem; height: .13rem; margin: .06rem 0 0 -.25rem; padding: 0; overflow: hidden; border: 0; border-radius: .07rem; background: #17181b; pointer-events: auto; }
@@ -170,6 +180,13 @@
 .ex-ask > div { display: flex; justify-content: center; gap: .12rem; }
 .ex-ask .ex-card { width: 1.36rem; transition: transform .16s; }
 .ex-ask .ex-card.is-on { transform: translateY(-.06rem); box-shadow: 0 0 0 3px #fff, 0 0 0 6px #c9243f; }
+/* 选场上的人：只压暗一点，每人身上套一个框 */
+.ex-ask.is-people { bottom: 0; align-content: start; padding-top: calc(var(--field-top) + .5rem); background: rgb(20 12 16 / .34); }
+.ex-ask.is-people h3 { padding: .04rem .16rem; background: #17181b; }
+.ex-person { position: absolute; padding: 0; border: 3px solid #fff; border-radius: .16rem; background: rgb(255 255 255 / .12); color: #17181b; translate: -50% -50%; animation: ex-breathe-line 1s ease-in-out infinite alternate; }
+.ex-person b { position: absolute; bottom: -.12rem; left: 50%; padding: 0 .08rem; background: #fff; font-size: .13rem; line-height: .22rem; white-space: nowrap; translate: -50% 0; }
+.ex-person.is-on { border-color: #ffd98c; }
+@keyframes ex-breathe-line { to { background: rgb(255 255 255 / .28); } }
 .ex-ask .is-options { flex-wrap: wrap; max-width: 6.6rem; }
 .is-options button { display: grid; gap: 2px; min-width: 1.2rem; max-width: 2.2rem; min-height: .52rem; padding: .08rem .14rem; border: 0; border-radius: .1rem; background: #f3f3ef; color: #17181b; text-align: left; }
 .is-options .is-on { box-shadow: 0 0 0 3px #c9243f; }

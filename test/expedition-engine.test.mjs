@@ -27,8 +27,8 @@ test('伤害顺序：先加攻势，再算虚弱，再算易伤，最后取整�
     },
   });
   const [hit] = hitsIn(events);
-  // (18 + 3) × 0.75 × 1.5 = 23.6
-  assert.deepEqual([hit.n, hit.blocked, hit.lost, hit.hp], [23, 5, 18, 482]);
+  // (12 + 3) × 0.75 × 1.5 = 16.9
+  assert.deepEqual([hit.n, hit.blocked, hit.lost, hit.hp], [16, 5, 11, 489]);
 });
 
 test('装甲每段减伤，隐匿减半，闪避抵掉一段', () => {
@@ -97,7 +97,7 @@ test('不合规矩的出牌会被挡下，局面不变', () => {
   bad({ uid: 1 }, /不在手里/);
   bad({ uid: junk.uid }, /打不出去/);
   bad({ uid: heavy.uid }, /选择一名敌人/);
-  scene.battle.energy = 1;
+  scene.battle.energy = 0;
   bad({ uid: heavy.uid, target: 'e1' }, /费用不够/);
   assert.equal(scene.battle.hand.length, 2);
 });
@@ -239,4 +239,13 @@ test('计分：走得越深分越高，深度加倍率；没打几场就放弃�
   run.depth = 8;
   assert.equal(scoreOf(run, 'win').score, Math.round(win * 1.7));
   assert.equal(coinsOf(run, 9999), REWARD.max);
+});
+
+test('塔露拉：火墙没打破时焚城打两段，打破了只剩一段', () => {
+  const burnt = (block) => {
+    const scene = fight({ enemies: ['talulah'] });
+    Object.assign(scene.foe, { phase: 1, step: 2, block, status: {} });
+    return finish(scene).filter((event) => event.type === 'hit' && event.to === 'me').length;
+  };
+  assert.deepEqual([burnt(5), burnt(0)], [2, 1]);
 });

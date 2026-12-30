@@ -3,7 +3,7 @@
  * 抽牌堆只给张数和按名字排好的牌。每个字段的含义见接口说明。
  */
 import { getCard } from '../../catalog.js';
-import { BIND_CAP } from '../content/balance.js';
+import { BIND_CAP, SIZE_HP } from '../content/balance.js';
 import { SUMMONS } from '../content/roster.js';
 import { ENEMIES } from '../content/enemies.js';
 import { EVENT_BY_ID } from '../content/events.js';
@@ -12,7 +12,7 @@ import { blockedReason, forecast, needsTarget } from './battle.js';
 import { briefOf } from './brief.js';
 import { bandChoices, relicView, runBand } from './describe.js';
 import { chipView } from './items.js';
-import { nextNodes } from './map.js';
+import { nextNodes, walked } from './map.js';
 import { GAUGES, mechsOf } from './mechs.js';
 import { previewCard } from './preview.js';
 import { boonView, restView } from './rest.js';
@@ -219,6 +219,9 @@ function shopView(run) {
   };
 }
 
+/** 每一层走过的节点种类，按先后排；最后一项是正在走的这一层。 */
+const trailOf = (run) => [...(run.trail || []), walked(run.map)];
+
 function mapView(run) {
   const { nodes, at, path, boss } = run.map;
   const { bounty } = run.flags;
@@ -242,6 +245,7 @@ export function publicRun(run) {
     max_hp: run.maxHp,
     supply: run.supply,
     squad: run.squad.map(memberView),
+    foe_hp: SIZE_HP[run.squad.length],
     band: runBand(run),
     bands: screen === 'band' ? bandChoices(run) : null,
     boon: run.flags.boon ? boonView(run.flags.boon) : null,
@@ -249,6 +253,7 @@ export function publicRun(run) {
     relics: run.relics.map((relic) => ({ ...relicView(relic.id), n: relic.n || 0, used: relic.id === 'needle' && Boolean(relic.used) })),
     deck: run.deck.map((card) => deckView(card, run)),
     map: mapView(run),
+    trail: trailOf(run),
     battle: screen === 'battle' ? battleView(run) : null,
     reward: screen === 'reward' ? rewardView(run) : null,
     shop: screen === 'shop' ? shopView(run) : null,

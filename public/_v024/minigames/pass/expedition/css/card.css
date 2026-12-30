@@ -32,7 +32,7 @@ button.ex-card:hover:not(:disabled) { filter: brightness(1.04); }
   background: linear-gradient(200deg, #fff, var(--kind-soft) 46%, var(--kind));
 }
 .ex-card-art { container-type: size; }
-.ex-card-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--focus, 12%); pointer-events: none; }
+.ex-card-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% min(0px, max(100cqh - 133.4cqw, 50cqh - var(--focus, .3) * 133.4cqw)); pointer-events: none; }
 .ex-card-chip { position: absolute; top: .04rem; right: .04rem; z-index: 1; display: inline-flex; align-items: center; gap: 2px; padding: 0 .05rem 0 3px; border-radius: .04rem; background: var(--foil); color: #17181b; font-size: .1rem; font-style: normal; font-weight: 700; line-height: .16rem; }
 .ex-card-chip img { width: .14rem; height: .14rem; object-fit: contain; }
 .ex-card-art > .pl-icon { display: none; }

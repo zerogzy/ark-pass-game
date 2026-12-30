@@ -4,8 +4,8 @@ import { cardHtml } from './card.js?v=20261230-87';
 import { idOf } from './ops.js?v=20261230-87';
 import { game } from './store.js?v=20261230-87';
 
-/** box 放翻出来的牌和选项；send 把选好的发出去；label(文字, 能不能按) 改写结束回合那个按钮。 */
-export function createPicker({ box, hand, send, label }) {
+/** box 放翻出来的牌和选项；where(选项的编号) 是这个人在场上的位置，不是人就返回空；send 把选好的发出去；label(文字, 能不能按) 改写结束回合那个按钮。 */
+export function createPicker({ box, hand, send, label, where }) {
   let ask = null;
   let chosen = [];
 
@@ -18,7 +18,7 @@ export function createPicker({ box, hand, send, label }) {
     if (!ask) return;
     if (ask.zone === 'hand') hand.pick({ uid: null, chosen });
     for (const node of box.querySelectorAll('[data-choice]')) node.classList.toggle('is-on', chosen.includes(node.dataset.choice));
-    label({ text: ask.text.replace(/^选 最多/, '最多选'), note: count() || ask.min ? `确定 ${count()}/${ask.max}` : '不选', ready: ready() });
+    label({ text: ask.zone === 'option' ? '选一个' : ask.text.replace(/^选 最多/, '最多选'), note: count() || ask.min ? `确定 ${count()}/${ask.max}` : '不选', ready: ready() });
   }
 
   function confirm() {
@@ -39,11 +39,21 @@ export function createPicker({ box, hand, send, label }) {
     if (instant() && count() === 1) confirm();
   }
 
+  const nameOf = (id) => game.run.battle.enemies.find(({ uid }) => uid === id)?.name || '';
+
   function boxHtml() {
     if (ask.zone === 'look') return `<h3>${esc(ask.text)}</h3><div>${ask.cards.map((card) => cardHtml(card, { tag: 'button', attrs: `data-choice="${card.uid}"` })).join('')}</div>`;
     if (ask.zone !== 'option') return '';
+    // 要选的全是场上的人：不盖住画面，直接在每个人身上套圈。
+    const spots = ask.options.map(({ id }) => where(id));
+    if (spots.every(Boolean)) {
+      return `<h3>${esc(ask.text)}</h3>${ask.options.map(({ id, name }, index) => {
+        const { x, y, width, height } = spots[index];
+        return `<button type="button" class="ex-person" data-choice="${esc(id)}" style="left:${x}px;top:${y}px;width:${width}px;height:${height}px"><b>${esc(name || nameOf(id))}</b></button>`;
+      }).join('')}`;
+    }
     return `<h3>${esc(ask.text)}</h3><div class="is-options">${ask.options.map(({ id, name = '', text }) => (
-      `<button type="button" data-choice="${esc(id)}"><b>${esc(name || game.run.battle.enemies.find(({ uid }) => uid === id)?.name || '')}</b>${text ? `<small>${esc(text)}</small>` : ''}</button>`)).join('')}</div>`;
+      `<button type="button" data-choice="${esc(id)}"><b>${esc(name || nameOf(id))}</b>${text ? `<small>${esc(text)}</small>` : ''}</button>`)).join('')}</div>`;
   }
 
   function open(next) {
@@ -51,6 +61,7 @@ export function createPicker({ box, hand, send, label }) {
     chosen = [];
     box.innerHTML = boxHtml();
     box.hidden = ask.zone === 'hand';
+    box.classList.toggle('is-people', Boolean(box.querySelector('.ex-person')));
     paint();
   }
 

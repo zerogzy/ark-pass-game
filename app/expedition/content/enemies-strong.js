@@ -96,11 +96,13 @@ export const BOSSES = [
   { id: 'talulah', act: 3, model: '1503_talula', name: '塔露拉', kind: 'boss', hp: [360, 374],
     moves: {
       flame: ['烈焰', hit(14), inflict('burn', 3)], cut: ['斩击', hit(24)], wave: ['火海', hit(8, 3)],
-      judge: ['焚城', hit(30)], dragon: ['龙焰', hit(10), inflict('burn', 5)], guard: ['火墙', block(26), gain('strength', 3)],
+      // 火墙接焚城：把火墙打破，焚城就只剩第一段。
+      dragon: ['龙焰', hit(10), inflict('burn', 4)], guard: ['火墙', block(26), gain('strength', 2)],
+      judge: ['焚城', hit(16), { ...hit(16), when: 'hasBlock' }],
     },
     phases: [
       { loop: ['flame', 'cut', 'wave'] },
-      { below: 0.5, name: '燃尽', line: '这座城市，会记住今天。', enter: [inflict('burn', 4), gain('strength', 2)], loop: ['dragon', 'guard', 'judge'] },
+      { below: 0.5, name: '燃尽', line: '这座城市，会记住今天。', enter: [inflict('burn', 3), gain('strength', 2)], loop: ['dragon', 'guard', 'judge'] },
     ] },
   { id: 'blacksnake', act: 3, model: '1515_bsnake', name: '“不死的黑蛇”', kind: 'boss', hp: [340, 352],
     moves: {

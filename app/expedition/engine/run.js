@@ -15,7 +15,7 @@ import { endTurn, pickCards, playCard, startBattle } from './battle.js';
 import { installChip } from './install.js';
 import { gainChip, rollChips } from './items.js';
 import { gainCard, gainRelic, rollCards, rollRelics } from './loot.js';
-import { createMap, nextNodes } from './map.js';
+import { createMap, nextNodes, walked } from './map.js';
 import { backToRoom, chooseRoom, leaveRoom, openRoom } from './rooms.js';
 import { changeHp, changeSupply } from './run-effects.js';
 import { pickOne, random, randomInt } from './rng.js';
@@ -67,6 +67,8 @@ export function createRun({ runId, seed, depth, squad, bands = BAND_LIST.map(({ 
     deck: [],
     relics: [],
     removed: 0,
+    /** 前面几层各走过哪些节点，结算页要排出来。 */
+    trail: [],
     seen: { events: [], fights: [] },
     stats: { nodes: 0, depthNodes: 0, battles: 0, elites: 0, bosses: 0, kills: 0, turns: 0, cards: 0, damage: 0 },
     battle: null,
@@ -194,6 +196,7 @@ function closeReward(run, events) {
   run.reward = null;
   toMap(run);
   if (!wasBoss) return;
+  run.trail = [...(run.trail || []), walked(run.map)];
   run.act += 1;
   newMap(run);
   events.push({ type: 'act', n: run.act });

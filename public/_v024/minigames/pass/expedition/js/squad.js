@@ -4,7 +4,7 @@ import { bust, figure } from './art.js?v=20261230-87';
 import { cardHtml } from './card.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { currentDepth } from './lobby.js?v=20261230-87';
-import { easeOf, toneOf } from './ops.js?v=20261230-87';
+import { easeOf, shortOf, toneOf } from './ops.js?v=20261230-87';
 import { getRoster, keepSquad, savedSquad, SIZE } from './roster.js?v=20261230-87';
 import { getGuide, startRun } from './store.js?v=20261230-87';
 import { showCards, zoomCard } from './views.js?v=20261230-87';
@@ -56,7 +56,7 @@ function paintHero() {
 
 const faceHtml = (member) => `<button type="button" class="${member === seen ? 'is-seen' : ''}${isIn(member) ? ' is-in' : ''}" data-op="${member.id}"
   style="--tone:${toneOf(member.code)}" aria-pressed="${isIn(member)}"><i><img src="${bust(member.key)}" alt="" draggable="false"></i>
-  <b>${esc(member.name)}</b>${isIn(member) ? `<em>${squad.indexOf(member) + 1}</em>` : ''}${member.owned ? `<small>${icon('star')}</small>` : ''}</button>`;
+  <b>${esc(shortOf(member))}</b>${isIn(member) ? `<em>${squad.indexOf(member) + 1}</em>` : ''}${member.owned ? `<small>${icon('star')}</small>` : ''}</button>`;
 
 function paintFaces() {
   $('.ex-faces').innerHTML = roster.map(faceHtml).join('');
@@ -70,12 +70,15 @@ function paintLinks() {
     : `<li class="is-hint">${squad.length < SIZE ? `一位就能出发，最多带 ${SIZE} 位` : '这三位各打各的'}</li>`;
 }
 
+/** 人多配合多，敌人的生命也跟着加；一个人时不加。 */
+const foeHtml = ({ foe_hp: rate }) => `<span>敌人生命 <b>${rate > 1 ? `+${Math.round(rate * 100 - 100)}%` : '不变'}</b></span>`;
+
 function paintFoot() {
   const full = squad.length >= SIZE;
   const label = isIn(seen) ? '换下' : (full && '人满了') || '上场';
   foot.innerHTML = `<button class="btn" type="button" data-toggle ${full && !isIn(seen) ? 'disabled' : ''}>${label}</button>
     <button class="btn foil" type="button" data-start ${squad.length ? '' : 'disabled'}>出发 · 深度 ${currentDepth()}</button>`;
-  $('.ex-totals').innerHTML = preview ? `<span>${icon('heart')}<b>${preview.hp}</b></span><button type="button" data-deck>${icon('cards')}<b>${preview.cards.length}</b></button>` : '';
+  $('.ex-totals').innerHTML = preview ? `<span>${icon('heart')}<b>${preview.hp}</b></span>${foeHtml(preview)}<button type="button" data-deck>${icon('cards')}<b>${preview.cards.length}</b></button>` : '';
 }
 
 /** 生命、联动和牌组都由服务器算；点得快时只认最后一次的结果。 */

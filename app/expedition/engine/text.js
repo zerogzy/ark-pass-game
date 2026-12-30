@@ -119,7 +119,7 @@ const WRITERS = {
       stage: ['选', ...count, '，保留到下回合，费用 −', number(val(fx.by, env.up))],
       cut: ['选', ...count, '，费用 −', number(val(fx.by, env.up))],
       hone: ['选', ...count, '，本场精修'],
-      copy: ['选', ...count, '，复制一份'],
+      copy: ['选', ...count, '，复制一份（不带芯片）'],
       top: ['把', ...count, '放回抽牌堆顶'],
     };
     return text[fx.mode];
