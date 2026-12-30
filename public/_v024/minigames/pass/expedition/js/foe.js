@@ -8,6 +8,8 @@ import { STATUS_NAMES } from './words.js?v=20261230-87';
 
 const INTENT_ICON = { attack: 'hit', block: 'block', heal: 'heal', noise: 'noise', bound: 'bind' };
 
+const iconOf = (part) => icon(INTENT_ICON[part.type] || part.id);
+
 /** 意图写成图标加数字；攻击放大，其余小一号。 */
 function intentHtml(intent) {
   if (!intent) return '';
@@ -16,8 +18,7 @@ function intentHtml(intent) {
       const n = part.times > 1 ? `${part.n}<small>×${part.times}</small>` : part.n;
       return `<span class="is-attack">${icon('hit')}<b>${n}</b></span>`;
     }
-    const name = INTENT_ICON[part.type] || part.id;
-    return `<span class="is-${part.type}">${icon(name)}${part.n ? `<b>${part.n}</b>` : ''}</span>`;
+    return `<span class="is-${part.type}">${iconOf(part)}${part.n ? `<b>${part.n}</b>` : ''}</span>`;
   }).join('');
 }
 
@@ -155,7 +156,7 @@ export function createFoe(data, height) {
 /** 点敌人时的说明：名字和意图、机制。 */
 export function foeLines({ data, state }) {
   const lines = [];
-  if (state.intent) lines.push({ title: state.intent.name, text: intentText(state.intent), icon: icon('wait') });
+  if (state.intent) lines.push({ title: state.intent.name, text: intentText(state.intent), icon: iconOf(state.intent.parts[0]) });
   if (state.passive) lines.push({ title: state.passive.name, text: state.passive.text, icon: icon('loop') });
   return lines.length ? lines : [{ title: data.name, text: '' }];
 }

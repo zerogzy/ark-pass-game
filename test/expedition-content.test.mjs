@@ -10,7 +10,7 @@ import { EVENTS } from '../app/expedition/content/events.js';
 import { PROFESSIONS, STATUSES, TEAMS } from '../app/expedition/content/keywords.js';
 import { RELICS } from '../app/expedition/content/relics.js';
 import { BORROWED, PROFESSION_BONUS } from '../app/expedition/content/squads.js';
-import { endTurn, playCard } from '../app/expedition/engine/battle.js';
+import { endTurn, playCard, startBattle } from '../app/expedition/engine/battle.js';
 import { drawCards, exhaustCard, healUnit, loseHp } from '../app/expedition/engine/effects.js';
 import { gainRelic, priceOf, rollCards } from '../app/expedition/engine/loot.js';
 import { restAmount } from '../app/expedition/engine/run.js';
@@ -186,6 +186,42 @@ test('收藏品的触发：时机、次数和效果都和说明一样', () => {
   }
 });
 
+test('荆棘手套：每回合第一次受伤让全体敌人各失去 1 点生命，挡住的不算，换一场重新计', () => {
+  const scene = fight({ relics: ['glove'] });
+  const hurt = () => {
+    const events = [];
+    loseHp(context(scene, events), scene.me, 3, 'effect');
+    return events.filter((event) => event.type === 'lose' && event.who !== 'me').map((event) => event.n);
+  };
+  assert.equal(relicView('glove').text, '失去生命时，所有敌人失去 1 点生命（每回合 1 次）。');
+  assert.ok(!scene.me.status.thorns, '不再开场给反击');
+  const safe = fight({ relics: ['glove'] });
+  safe.me.block = 999;
+  const blocked = [];
+  endTurn(safe.run, blocked);
+  assert.ok(blocked.some((event) => event.type === 'hit') && !blocked.some((event) => event.type === 'relic'), '全挡住就不触发');
+  assert.deepEqual([hurt(), hurt()], [[1, 1], []]);
+  scene.battle.turn += 1;
+  assert.deepEqual(hurt(), [1, 1]);
+  // 下一场打到同一个回合数，次数是新的。
+  const { turn } = scene.battle;
+  startBattle(scene.run, 'battle', ['nearl', 'nearl'], []);
+  scene.battle = scene.run.battle;
+  scene.me = scene.battle.me;
+  scene.battle.turn = turn;
+  assert.deepEqual(hurt(), [1, 1]);
+});
+
+test('荆棘手套：改之前开的局接着打不出错，已经拿到的反击留着', () => {
+  const scene = fight({ relics: ['glove'] });
+  scene.me.status.thorns = 1; // 旧规则开场给的
+  scene.run.relics[0] = { id: 'glove', n: 0 };
+  const events = [];
+  endTurn(scene.run, events);
+  assert.ok(events.some((event) => event.type === 'lose' && event.who !== 'me'));
+  assert.equal(scene.me.status.thorns, 1);
+});
+
 test('收藏品的常驻修正逐个生效', () => {
   const has = (...ids) => fight({ relics: ids });
   const checked = {
@@ -308,6 +344,19 @@ test('每位干员固定带三张牌，有攻有防；同职业的带法不止�
     (byJob[item.profession] ||= new Set()).add(list.join());
   }
   for (const [job, sets] of Object.entries(byJob)) assert.ok(sets.size >= 6, job);
+});
+
+test('一次摆出来的牌里，同一位干员最多两张：行商五张、强敌四张都一样，没有客串也摆得满', () => {
+  for (const guests of [[], ['char_103_angel:2']]) {
+    for (let seed = 1; seed <= 300; seed += 1) {
+      const run = newRun({ seed, guests });
+      for (const [kind, count] of [['shop', 5], ['elite', 4]]) {
+        const keys = rollCards(run, kind, count).map((item) => item.key);
+        assert.equal(keys.length, count);
+        assert.ok(keys.every((key) => keys.filter((other) => other === key).length <= 2), `${seed} ${kind} ${keys}`);
+      }
+    }
+  }
 });
 
 test('三选一里会出现没带来的干员的牌', () => {

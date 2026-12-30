@@ -119,6 +119,13 @@ body {
 .ex-rules b { align-self: end; font-size: 15px; }
 .ex-rules span { align-self: start; color: var(--muted); font-size: 13px; }
 
+/* 键盘操作，只给用鼠标的电脑看 */
+.ex-keys { display: none; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 2; }
+.ex-keys kbd { padding: 1px 7px; border: 1px solid var(--btn-border); border-radius: 5px; background: var(--field-bg); color: var(--text); font: 700 12px/1.5 var(--display); }
+@media (hover: hover) and (pointer: fine) {
+  .ex-keys { display: block; }
+}
+
 .ex-zoom { display: grid; justify-content: center; padding: 4px 0 8px; }
 .ex-zoom .ex-card { width: 232px; }
 .ex-zoom.is-pair { grid-template-columns: minmax(0, 200px) auto minmax(0, 200px); align-items: center; gap: 6px; }

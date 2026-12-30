@@ -37,6 +37,8 @@ const contextOf = (run, events, more = {}) => ({
 
 /** 开战：kind 是 battle、elite 或 boss，ids 是敌人代号。 */
 export function startBattle(run, kind, ids, events) {
+  // 每回合限次的收藏品记着上次生效的回合，换一场要重新记，不然上一场的第三回合会挡住这一场的第三回合。
+  for (const relic of run.relics) delete relic.turn;
   run.battle = {
     kind,
     turn: 0,

@@ -43,12 +43,12 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | [`app/expedition/content/keywords.js`](#f-f02e1cb421) | 72 | 6 | 状态、职业、阵营、节点和牌种类的代号与中文名。 |
 | [`app/expedition/content/relics.js`](#f-6473fb1d19) | 55 | 11 | 收藏品数据：普通 32 件，首领三选一的 7 件。 |
 | [`app/expedition/content/squads.js`](#f-3777fedaa6) | 33 | 5 | 同职业、同阵营的队伍加成表，以及补位用的借用干员名单。 |
-| [`app/expedition/engine/battle.js`](#f-5e647e68cc) | 293 | 42 | 一场战斗的流程：开战、玩家回合、出牌、敌人行动、换阶段和胜负判定。 |
+| [`app/expedition/engine/battle.js`](#f-5e647e68cc) | 295 | 42 | 一场战斗的流程：开战、玩家回合、出牌、敌人行动、换阶段和胜负判定。 |
 | [`app/expedition/engine/effects.js`](#f-91219afc6f) | 199 | 39 | 效果结算：牌、敌人动作、收藏品共用的 `{ op, ... }` 在这里逐条执行并记录事件。 |
 | [`app/expedition/engine/event.js`](#f-8f74f87df4) | 40 | 11 | 际遇的规则：选项能不能选、执行选中的一项。 |
 | [`app/expedition/engine/fork.js`](#f-b202a58866) | 20 | 5 | 复制一场战斗，给预计伤害、预演敌人回合和模拟用的电脑玩家试着打。 |
 | [`app/expedition/engine/intent.js`](#f-27a8e20323) | 29 | 8 | 按传进来的局面算敌人下一步的动作和数字，和真正行动用同一套公式；给玩家看的由 `forecast` 预演得出。 |
-| [`app/expedition/engine/loot.js`](#f-b70a5bb962) | 65 | 23 | 途中的收获：随机牌、收藏品、行商进货和价格。 |
+| [`app/expedition/engine/loot.js`](#f-b70a5bb962) | 70 | 26 | 途中的收获：随机牌（同一位干员最多两张）、收藏品、行商进货和价格。 |
 | [`app/expedition/engine/map.js`](#f-1023a5afa1) | 90 | 29 | 生成一层的分叉路线并给节点定类型。 |
 | [`app/expedition/engine/preview.js`](#f-bfe9a9e0b0) | 38 | 12 | 出牌前的预计伤害：复制战斗真打一遍，只取结果。 |
 | [`app/expedition/engine/rng.js`](#f-dc88c14d12) | 33 | 8 | 种子存在局里的随机数工具，同样的局面和动作结果一定相同。 |
@@ -56,10 +56,10 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | [`app/expedition/engine/run.js`](#f-6cbced2037) | 267 | 62 | 整局流程：开局、走节点、战斗奖励、行商、休整、际遇和结束；引擎对外的入口。 |
 | [`app/expedition/engine/score.js`](#f-d5bbcdb302) | 28 | 5 | 一局结束时按进度和深度计分，并把分数换算成缘元。 |
 | [`app/expedition/engine/squad.js`](#f-6050f11ec3) | 50 | 21 | 组队：队员数据、队伍加成、生命、补给和初始牌组。 |
-| [`app/expedition/engine/text.js`](#f-278ebd6f9b) | 129 | 34 | 由效果数据生成说明文字，保证写的和实际一致。 |
+| [`app/expedition/engine/text.js`](#f-278ebd6f9b) | 195 | 60 | 由效果数据生成的文字：整句说明，以及小牌面上带代价、条件、持续和对象的要点。 |
 | [`app/expedition/engine/triggers.js`](#f-e5794311ec) | 64 | 12 | 触发机制：收藏品、队伍加成、持续牌和敌人机制都挂在同一批时机上。 |
 | [`app/expedition/engine/values.js`](#f-962c38c450) | 62 | 25 | 数值公式：精修、强度、修正、条件和伤害，结算、预计和说明共用。 |
-| [`app/expedition/engine/view.js`](#f-f7631add98) | 231 | 64 | 发给前端的公开局面；不含随机种子、抽牌顺序和没翻开的内容。 |
+| [`app/expedition/engine/view.js`](#f-f7631add98) | 233 | 64 | 发给前端的公开局面；不含随机种子、抽牌顺序和没翻开的内容。 |
 | [`app/expedition/guide.js`](#f-b0a4bf4144) | 84 | 33 | 不随局面变化的内容：图鉴、可带的干员、队伍核对和组队预览。 |
 | [`app/expedition/index.js`](#f-dc8fba2760) | 27 | 15 | 注册全部 `POST /api/expedition/*` 路由（含图录），并提供入口上那句话的 `expeditionSummary`。 |
 | [`app/expedition/store.js`](#f-c3196939e1) | 243 | 48 | 远征的存取：开局、执行动作、去重、结算发奖、进度、图录和周榜。 |
@@ -213,7 +213,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-f490bffee4"></a>L117–119 | 函数 | `getCard(key)` | 按卡片 key 从 `cards` 取元数据对象，找不到返回 `null`。返回的是 Map 中的同一对象引用，调用方不应修改；被 `draw.js`（建池）和 `showcase.js`（排序比较、拼展示卡信息）使用。 | ← [`buildPool`](#u-33b528eac4) [`givePass`](#u-1cdbeeb278) [`keeper`](#u-c90fb54f98) [`todayMatch`](#u-438fe6214e) [`sparringPartner`](#u-b9fa904df7) [`nameOf`](#u-6783d92f4f) …+13 |
 | <a id="u-de48fb7bdd"></a>L122–125 | 函数 | `hiddenCardsOf(card)` | 返回一张卡能变成的大隐藏：`core` 干员的精二返回 stage 3（红色）和 stage 4（棱彩）两张，其余返回空数组。被 `draw.js` 的 `rollHidden` 使用。 | ← [`rollHidden`](#u-c456c69b5e) |
 | <a id="u-323ee5e930"></a>L124 | 回调 | ↳ `[3, 4].map(fn) callback(stage)` | （内联小回调） |  |
-| <a id="u-07c75f3369"></a>L127–136 | 函数 | `getCatalogPayload()` | 组装 `GET /api/catalog` 的响应 `{ tiers, finish_odds, serial, hidden_share, issues, cards }`：`tiers` 即 `TIERS`，`finish_odds` 是每抽出特殊款式的概率，`serial` 是钢印号的范围、小号界线和小号概率 `{ range, low, low_odds }`，`hidden_share` 是变成大隐藏的机会，`issues` 是每期 `{ number, tint, cards }` 的浅拷贝（`cards` 不含大隐藏），`cards` 是全部卡片元数据数组（含大隐藏）。该接口不需要登录；前端 `public/_v024/minigames/pass/app.js` 和脚本 `design/card3d-all/build-cards.mjs` 通过它获取卡池目录。 | → [`lowSerialOdds`](#u-1c21c314bd)<br>← [`table`](#u-c76935eb6c) [`app.get('/api/catalog')`](#u-6474390472) [`test('队伍加成：每个职业的两档都触发，效果和说明一样')`](10-deploy-meta.md#u-da9ce5234f) [`test('敌人、专属牌和借用干员都是目录里真有的干员，首领是 6 星精二')`](10-deploy-meta.md#u-7a3b57ac44) [`test('每位干员固定带三张牌，有攻有防；同职业的带法不止一种')`](10-deploy-meta.md#u-19cd556028) [`visible`](10-deploy-meta.md#u-be4ed0498d) …+1 |
+| <a id="u-07c75f3369"></a>L127–136 | 函数 | `getCatalogPayload()` | 组装 `GET /api/catalog` 的响应 `{ tiers, finish_odds, serial, hidden_share, issues, cards }`：`tiers` 即 `TIERS`，`finish_odds` 是每抽出特殊款式的概率，`serial` 是钢印号的范围、小号界线和小号概率 `{ range, low, low_odds }`，`hidden_share` 是变成大隐藏的机会，`issues` 是每期 `{ number, tint, cards }` 的浅拷贝（`cards` 不含大隐藏），`cards` 是全部卡片元数据数组（含大隐藏）。该接口不需要登录；前端 `public/_v024/minigames/pass/app.js` 和脚本 `design/card3d-all/build-cards.mjs` 通过它获取卡池目录。 | → [`lowSerialOdds`](#u-1c21c314bd)<br>← [`table`](#u-c76935eb6c) [`app.get('/api/catalog')`](#u-6474390472) [`test('队伍加成：每个职业的两档都触发，效果和说明一样')`](10-deploy-meta.md#u-91265fc8ab) [`test('敌人、专属牌和借用干员都是目录里真有的干员，首领是 6 星精二')`](10-deploy-meta.md#u-0e575882f8) [`test('每位干员固定带三张牌，有攻有防；同职业的带法不止一种')`](10-deploy-meta.md#u-accb471273) [`visible`](10-deploy-meta.md#u-be4ed0498d) …+1 |
 | <a id="u-ef973d04a4"></a>L133 | 回调 | ↳ `issues.map(fn) callback(issue)` | （内联小回调） |  |
 
 ### `app/config.js` <a id="f-ac5176d362"></a>
@@ -1054,7 +1054,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 > 汇总全部牌，决定每位干员固定带哪三张、途中能掉哪些牌。
 
 - 类型 js · 36 行 · 1,700 字节 · blob `2d599cc9af` · 解析：acorn (module) · 索引单元 20
-- 被引用：[`app/expedition/codex.js`](#f-752f4ee66a)、[`app/expedition/engine/battle.js`](#f-5e647e68cc)、[`app/expedition/engine/loot.js`](#f-b70a5bb962)、[`app/expedition/engine/preview.js`](#f-bfe9a9e0b0)、[`app/expedition/engine/run-effects.js`](#f-71544aec75)、[`app/expedition/engine/squad.js`](#f-6050f11ec3)、[`app/expedition/engine/text.js`](#f-278ebd6f9b)、[`app/expedition/engine/triggers.js`](#f-e5794311ec)、[`app/expedition/engine/view.js`](#f-f7631add98)、[`app/expedition/guide.js`](#f-b0a4bf4144)、[`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e)、[`test/expedition-fair.test.mjs`](10-deploy-meta.md#f-9186dd5698)、[`tools/expedition-bot.mjs`](10-deploy-meta.md#f-3e24959710)、[`tools/expedition-loops.mjs`](10-deploy-meta.md#f-859036633c)、[`tools/expedition-sim.mjs`](10-deploy-meta.md#f-a5cb5674d9)
+- 被引用：[`app/expedition/codex.js`](#f-752f4ee66a)、[`app/expedition/engine/battle.js`](#f-5e647e68cc)、[`app/expedition/engine/loot.js`](#f-b70a5bb962)、[`app/expedition/engine/preview.js`](#f-bfe9a9e0b0)、[`app/expedition/engine/run-effects.js`](#f-71544aec75)、[`app/expedition/engine/squad.js`](#f-6050f11ec3)、[`app/expedition/engine/text.js`](#f-278ebd6f9b)、[`app/expedition/engine/triggers.js`](#f-e5794311ec)、[`app/expedition/engine/view.js`](#f-f7631add98)、[`app/expedition/guide.js`](#f-b0a4bf4144)、[`test/expedition-brief.test.mjs`](10-deploy-meta.md#f-2f29d8e442)、[`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e)、[`test/expedition-fair.test.mjs`](10-deploy-meta.md#f-9186dd5698)、[`test/expedition-front.test.mjs`](10-deploy-meta.md#f-8a652ccc37)、[`tools/expedition-bot.mjs`](10-deploy-meta.md#f-3e24959710)、[`tools/expedition-loops.mjs`](10-deploy-meta.md#f-859036633c)、[`tools/expedition-sim.mjs`](10-deploy-meta.md#f-a5cb5674d9)
 - 引用：[`app/expedition/content/cards-back.js`](#f-5c6e712602)、[`app/expedition/content/cards-front.js`](#f-2c584a0b7d)、[`app/expedition/content/cards-signature.js`](#f-23b525b6d7)
 
 **导入**
@@ -1082,9 +1082,9 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-200be185ff"></a>L13 | 回调 | ↳ `all.filter(fn) callback(card)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-c0bbfaabc0"></a>L13 | 回调 | ↳ `all.filter((card) => card.prof === profession && card.slot …(card)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-41b4c4d8e9"></a>L16–20 | 函数 | `hash(text)` | 把干员 id 换成固定的整数，用来稳定分配牌。 | ← [`startingCards`](#u-3b3afc1ec4) |
-| <a id="u-3b3afc1ec4"></a>L23–30 | 函数 | `startingCards({ id, profession })` | 干员开局带的三张：攻击、防守、特长各一，有专属牌的用它代替特长。 | → [`hash`](#u-41b4c4d8e9) [`slots`](#u-618c04ecdc)<br>← [`squadCards`](#u-4d0df47137) [`brief`](#u-e79cde94c7) [`test('每位干员固定带三张牌，有攻有防；同职业的带法不止一种')`](10-deploy-meta.md#u-19cd556028) |
+| <a id="u-3b3afc1ec4"></a>L23–30 | 函数 | `startingCards({ id, profession })` | 干员开局带的三张：攻击、防守、特长各一，有专属牌的用它代替特长。 | → [`hash`](#u-41b4c4d8e9) [`slots`](#u-618c04ecdc)<br>← [`squadCards`](#u-4d0df47137) [`brief`](#u-e79cde94c7) [`test('每位干员固定带三张牌，有攻有防；同职业的带法不止一种')`](10-deploy-meta.md#u-accb471273) |
 | <a id="u-832be073f7"></a>L25–29 | 回调 | ↳ `['a', 'd', 't'].map(fn) callback(slot, index)` | 按干员 id 的哈希从该职业这一类牌里固定取一张，特长位优先给专属牌。 |  |
-| <a id="u-c1261892c3"></a>L33–36 | 函数 | `lootCards({ id, profession }, rare)` | 途中能拿到的这位干员的牌：普通三类，或稀有牌加专属牌。 | → [`slots`](#u-618c04ecdc)<br>← [`rollCard`](#u-3e2258c2cb) [`openShop`](#u-765d4a6b97) |
+| <a id="u-c1261892c3"></a>L33–36 | 函数 | `lootCards({ id, profession }, rare)` | 途中能拿到的这位干员的牌：普通三类，或稀有牌加专属牌。 | → [`slots`](#u-618c04ecdc)<br>← [`rollCard`](#u-8cff7928bc) [`openShop`](#u-e74572ec28) |
 | <a id="u-da98dc23c6"></a>L34 | 回调 | ↳ `['a', 'd', 't'].flatMap(fn) callback(slot)` | （内联小回调） |  |
 
 ### `app/expedition/content/depths.js` <a id="f-1b49fec616"></a>
@@ -1187,7 +1187,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 > 状态、职业、阵营、节点和牌种类的代号与中文名。
 
 - 类型 js · 72 行 · 2,596 字节 · blob `be6b0a7b76` · 解析：acorn (module) · 索引单元 6
-- 被引用：[`app/expedition/engine/effects.js`](#f-91219afc6f)、[`app/expedition/engine/intent.js`](#f-27a8e20323)、[`app/expedition/engine/squad.js`](#f-6050f11ec3)、[`app/expedition/engine/text.js`](#f-278ebd6f9b)、[`app/expedition/guide.js`](#f-b0a4bf4144)、[`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e)、[`test/expedition-kit.mjs`](10-deploy-meta.md#f-9b5e6780b0)
+- 被引用：[`app/expedition/engine/effects.js`](#f-91219afc6f)、[`app/expedition/engine/intent.js`](#f-27a8e20323)、[`app/expedition/engine/squad.js`](#f-6050f11ec3)、[`app/expedition/engine/text.js`](#f-278ebd6f9b)、[`app/expedition/guide.js`](#f-b0a4bf4144)、[`test/expedition-brief.test.mjs`](10-deploy-meta.md#f-2f29d8e442)、[`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e)、[`test/expedition-kit.mjs`](10-deploy-meta.md#f-9b5e6780b0)
 
 **导出**：[`STATUSES`](#u-05a0988a6b)、[`PROFESSIONS`](#u-0177eae541)、[`TEAMS`](#u-acc5f25da5)、[`NODES`](#u-1a63133065)、[`CARD_KINDS`](#u-2eb5775e88)
 
@@ -1204,7 +1204,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 > 收藏品数据：普通 32 件，首领三选一的 7 件。
 
-- 类型 js · 55 行 · 4,366 字节 · blob `5e947d854a` · 解析：acorn (module) · 索引单元 11
+- 类型 js · 55 行 · 4,404 字节 · blob `68bf723c4a` · 解析：acorn (module) · 索引单元 11
 - 被引用：[`app/expedition/codex.js`](#f-752f4ee66a)、[`app/expedition/engine/loot.js`](#f-b70a5bb962)、[`app/expedition/engine/triggers.js`](#f-e5794311ec)、[`app/expedition/engine/values.js`](#f-962c38c450)、[`app/expedition/engine/view.js`](#f-f7631add98)、[`app/expedition/guide.js`](#f-b0a4bf4144)、[`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e)、[`test/expedition-fair.test.mjs`](10-deploy-meta.md#f-9186dd5698)、[`tools/expedition-loops.mjs`](10-deploy-meta.md#f-859036633c)、[`tools/expedition-sim.mjs`](10-deploy-meta.md#f-a5cb5674d9)
 
 **导出**：[`RELICS`](#u-d35f7f1233)、[`NORMAL_RELICS`](#u-f8b4558671)、[`BOSS_RELICS`](#u-ab092e6103)
@@ -1244,7 +1244,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 > 一场战斗的流程：开战、玩家回合、出牌、敌人行动、换阶段和胜负判定。
 
-- 类型 js · 293 行 · 11,306 字节 · blob `df30bcac57` · 解析：acorn (module) · 索引单元 42
+- 类型 js · 295 行 · 11,512 字节 · blob `9d8356ce65` · 解析：acorn (module) · 索引单元 42
 - 被引用：[`app/expedition/engine/intent.js`](#f-27a8e20323)、[`app/expedition/engine/preview.js`](#f-bfe9a9e0b0)、[`app/expedition/engine/run.js`](#f-6cbced2037)、[`app/expedition/engine/view.js`](#f-f7631add98)、[`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e)、[`test/expedition-engine.test.mjs`](10-deploy-meta.md#f-1a3672fe05)、[`test/expedition-fair.test.mjs`](10-deploy-meta.md#f-9186dd5698)、[`test/expedition-kit.mjs`](10-deploy-meta.md#f-9b5e6780b0)、[`tools/expedition-bot.mjs`](10-deploy-meta.md#f-3e24959710)、[`tools/expedition-loops.mjs`](10-deploy-meta.md#f-859036633c)
 - 引用：[`app/errors.js`](#f-e9332ddcda)、[`app/expedition/content/balance.js`](#f-d1490a89ef)、[`app/expedition/content/cards.js`](#f-605a9c88bc)、[`app/expedition/content/depths.js`](#f-1b49fec616)、[`app/expedition/content/enemies.js`](#f-ed556a16a5)、[`app/expedition/engine/effects.js`](#f-91219afc6f)、[`app/expedition/engine/fork.js`](#f-b202a58866)、[`app/expedition/engine/intent.js`](#f-27a8e20323)、[`app/expedition/engine/rng.js`](#f-dc88c14d12)、[`app/expedition/engine/triggers.js`](#f-e5794311ec)、[`app/expedition/engine/values.js`](#f-962c38c450)
 
@@ -1264,41 +1264,41 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-67c0976473"></a>L11 | `./triggers.js` | `fire` | [`app/expedition/engine/triggers.js`](#f-e5794311ec) |
 | <a id="u-796a86bf5f"></a>L12 | `./values.js` | `alive, modOf, stacks, val` | [`app/expedition/engine/values.js`](#f-962c38c450) |
 
-**导出**：[`startBattle`](#u-e75b1f989b)、[`forecast`](#u-69daea7caf)、[`blockedReason`](#u-0cda3f7a37)、[`needsTarget`](#u-ca9a99a150)、[`pickCount`](#u-f385d1418e)、[`playCard`](#u-8559cff540)、[`endTurn`](#u-f1f4f1fc96)
+**导出**：[`startBattle`](#u-e75b1f989b)、[`forecast`](#u-81862a4bff)、[`blockedReason`](#u-40b054ca40)、[`needsTarget`](#u-5758ab7665)、[`pickCount`](#u-9187843b4f)、[`playCard`](#u-fa76fc1641)、[`endTurn`](#u-512bb486fe)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-992a3dfb1c"></a>L14 | 函数 | `unitOf(uid, hp, maxHp)` | 新建一个战斗单位（玩家或敌人）的公共字段。 | ← [`spawn`](#u-516b02af81) [`startBattle`](#u-e75b1f989b) |
 | <a id="u-516b02af81"></a>L16–32 | 函数 | `spawn(run, id, index)` | 按敌人定义、层数和深度生成一名敌人，生命在范围内随机。 | → [`depthMods`](#u-04aaf0f463) [`randomInt`](#u-89bfce2431) [`unitOf`](#u-992a3dfb1c) [`pickOne`](#u-cb85258a6e)<br>← [`startBattle`](#u-e75b1f989b) |
-| <a id="u-7348dd1685"></a>L34–36 | 函数 | `contextOf(run, events, more = {})` | 组出效果结算用的上下文，默认由玩家出手。 | ← [`startTurn`](#u-3c4e74dec9) [`settle`](#u-bae7ceb9fa) [`playCard`](#u-8559cff540) [`enemyPhase`](#u-9196c40ca9) [`endTurn`](#u-f1f4f1fc96) |
-| <a id="u-e75b1f989b"></a>L39–59 | 函数 | `startBattle(run, kind, ids, events)` | 开战：洗好牌组、生成敌人，然后进入第一回合。 | → [`unitOf`](#u-992a3dfb1c) [`spawn`](#u-516b02af81) [`shuffle`](#u-bb66c87746) [`startTurn`](#u-3c4e74dec9)<br>← [`ENTER.battle`](#u-0b75e66588) [`ENTER.elite`](#u-d00d54b5f0) [`ENTER.boss`](#u-8e064eda0d) [`fight`](10-deploy-meta.md#u-44c1cb3308) [`longestTurn`](10-deploy-meta.md#u-1ed74485ba) |
-| <a id="u-63eb0fec18"></a>L49 | 回调 | ↳ `ids.map(fn) callback(id, index)` | （内联小回调） |  |
-| <a id="u-c148306687"></a>L50 | 回调 | ↳ `run.deck.map(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-13fb6d23ab"></a>L57 | 回调 | ↳ `run.battle.enemies.map(fn) callback(enemy)` | （内联小回调） |  |
-| <a id="u-69daea7caf"></a>L66–72 | 函数 | `forecast(run)` | 每名敌人的意图：在副本里把敌人回合真走一遍，轮到谁就记下谁的动作和数字，所以和直接结束回合的结果一致。副本里玩家倒不下；没轮到行动就倒下的敌人按现在的局面算。 | → [`forkBattle`](#u-d2a85db8a0) [`enemyPhase`](#u-9196c40ca9) [`alive`](#u-b1fc58fd0c) [`intentOf`](#u-1018e40baa)<br>← [`refreshIntents`](#u-013a74bebe) [`battleView`](#u-cab6f2a871) [`test('意图：直接结束回合，每段攻击都等于意图上的数字')`](10-deploy-meta.md#u-56c49610c9) [`test('意图：前排挂的易伤算进后排的数字；打倒前排、束缚叠满后重发')`](10-deploy-meta.md#u-6caf5b5e07) [`test('意图：预演不改动局面，也不受随机种子影响')`](10-deploy-meta.md#u-b170bf37bc) [`rate`](10-deploy-meta.md#u-6b5b0a3047) |
-| <a id="u-f9ff6c18dc"></a>L71 | 回调 | ↳ `alive(run.battle).map(fn) callback(enemy)` | （内联小回调） |  |
-| <a id="u-013a74bebe"></a>L75–86 | 函数 | `refreshIntents(run, events)` | 用 `forecast` 算出意图，和上次不同的敌人补一条 `intent` 事件；副本里不做。 | → [`forecast`](#u-69daea7caf) [`alive`](#u-b1fc58fd0c)<br>← [`startTurn`](#u-3c4e74dec9) [`playCard`](#u-8559cff540) |
-| <a id="u-029b1f3700"></a>L89–95 | 函数 | `burnTick(ctx, unit)` | 行动前结算灼燃：失去等同层数的生命再减 1 层，返回还能否行动。 | → [`stacks`](#u-50384b402e) [`loseHp`](#u-082b8724f3) [`addStatus`](#u-73daeb0bb5)<br>← [`startTurn`](#u-3c4e74dec9) [`enemyAct`](#u-f358d931ed) |
-| <a id="u-4e63efb548"></a>L97–102 | 函数 | `regenTick(ctx, unit)` | 行动后结算再生：回复等同层数的生命再减 1 层。 | → [`stacks`](#u-50384b402e) [`healUnit`](#u-0f5fb0846d) [`addStatus`](#u-73daeb0bb5)<br>← [`enemyAct`](#u-f358d931ed) [`enemyPhase`](#u-9196c40ca9) |
-| <a id="u-3c4e74dec9"></a>L104–136 | 函数 | `startTurn(run, events)` | 玩家回合开始：清护盾、灼燃、发费用、束缚扣费、抽牌，再触发开场和回合开始的效果；出牌计数和停止抽牌的标记一起归零。 | → [`contextOf`](#u-7348dd1685) [`modOf`](#u-f946ff237f) [`burnTick`](#u-029b1f3700) [`changePhases`](#u-249e01e4b7) [`settle`](#u-bae7ceb9fa) [`stacks`](#u-50384b402e) …+4<br>← [`startBattle`](#u-e75b1f989b) [`endTurn`](#u-f1f4f1fc96) |
-| <a id="u-249e01e4b7"></a>L139–152 | 函数 | `changePhases(ctx)` | 敌人生命低于血线时换阶段，重置行动顺序并立刻执行进场效果，可连换。 | → [`runEffects`](#u-f76544d6d5)<br>← [`startTurn`](#u-3c4e74dec9) [`playCard`](#u-8559cff540) [`enemyAct`](#u-f358d931ed) [`enemyPhase`](#u-9196c40ca9) [`endTurn`](#u-f1f4f1fc96) |
-| <a id="u-bae7ceb9fa"></a>L155–165 | 函数 | `settle(run, events)` | 判断胜负并同步生命；获胜时触发战斗结束的效果。 | → [`alive`](#u-b1fc58fd0c) [`fire`](#u-f9e4ca518e) [`contextOf`](#u-7348dd1685)<br>← [`startTurn`](#u-3c4e74dec9) [`playCard`](#u-8559cff540) [`enemyPhase`](#u-9196c40ca9) [`endTurn`](#u-f1f4f1fc96) |
-| <a id="u-0cda3f7a37"></a>L168–172 | 函数 | `blockedReason(run, card)` | 这张牌打不出去的原因（杂音或费用不够），能打返回空串。 | → [`val`](#u-0ab373c010)<br>← [`playCard`](#u-8559cff540) [`previewCard`](#u-b58dcbefc7) [`handView`](#u-767d6fe659) [`rate`](10-deploy-meta.md#u-6b5b0a3047) [`fightAction`](10-deploy-meta.md#u-3bb3961795) [`longestTurn`](10-deploy-meta.md#u-1ed74485ba) |
-| <a id="u-ca9a99a150"></a>L175 | 函数 | `needsTarget(def)` | 牌里是否有打向单个目标的效果。 | ← [`playCard`](#u-8559cff540) [`previewCard`](#u-b58dcbefc7) [`cardView`](#u-932762c90a) [`fightAction`](10-deploy-meta.md#u-3bb3961795) [`longestTurn`](10-deploy-meta.md#u-1ed74485ba) |
-| <a id="u-1f1d2c508a"></a>L175 | 回调 | ↳ `def.fx.some(fn) callback(fx)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-f385d1418e"></a>L178 | 函数 | `pickCount(battle, def)` | 出牌时要选几张手牌，手里不够就少选。 | ← [`pickedCards`](#u-dc1f82cc18) [`hitsOf`](#u-00030a70a7) [`handView`](#u-767d6fe659) [`fightAction`](10-deploy-meta.md#u-3bb3961795) [`longestTurn`](10-deploy-meta.md#u-1ed74485ba) |
-| <a id="u-dc1f82cc18"></a>L180–185 | 函数 | `pickedCards(battle, card, def, picks)` | 核对玩家选的手牌：张数对、都在手里、不含正在打的这张。 | → [`pickCount`](#u-f385d1418e) [`HttpError`](#u-3d8d4af116)<br>← [`playCard`](#u-8559cff540) |
-| <a id="u-9ac47cec9d"></a>L182 | 回调 | ↳ `uids.map(fn) callback(uid)` | （内联小回调） |  |
-| <a id="u-634e09e3dc"></a>L182 | 回调 | 　↳ `battle.hand.find(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-15a151aede"></a>L183 | 回调 | ↳ `chosen.some(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-8559cff540"></a>L187–218 | 函数 | `playCard(run, { uid, target, picks }, events)` | 出一张牌：核对、扣费、结算效果、决定牌的去向，再触发出牌类效果和换阶段。 | → [`HttpError`](#u-3d8d4af116) [`blockedReason`](#u-0cda3f7a37) [`alive`](#u-b1fc58fd0c) [`needsTarget`](#u-ca9a99a150) [`pickedCards`](#u-dc1f82cc18) [`val`](#u-0ab373c010) …+7<br>← [`hitsOf`](#u-00030a70a7) [`ACTIONS.battle.play`](#u-fab6256744) [`test('每张牌打出后发生的，和说明写的一样（原版和精修）')`](10-deploy-meta.md#u-ddd1f8a026) [`total`](10-deploy-meta.md#u-4a9fa102fd) [`run`](10-deploy-meta.md#u-e658be404e) [`play`](10-deploy-meta.md#u-2baf0c9333) …+8 |
-| <a id="u-a2981fcb2d"></a>L189 | 回调 | ↳ `battle.hand.find(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-a76ffe8a6f"></a>L196 | 回调 | ↳ `foes.find(fn) callback(enemy)` | （内联小回调） |  |
-| <a id="u-c02b3e00d7"></a>L202 | 回调 | ↳ `battle.hand.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-f358d931ed"></a>L221–241 | 函数 | `enemyAct(ctx, enemy)` | 一名敌人行动：灼燃、束缚跳过、执行动作、再生；预演时先把这一刻的意图记进 `plan`。 | → [`burnTick`](#u-029b1f3700) [`changePhases`](#u-249e01e4b7) [`intentOf`](#u-1018e40baa) [`stacks`](#u-50384b402e) [`addStatus`](#u-73daeb0bb5) [`runEffects`](#u-f76544d6d5) …+1<br>← [`enemyPhase`](#u-9196c40ca9) |
-| <a id="u-cfe59be59b"></a>L244–251 | 函数 | `fadeStatuses(ctx)` | 一轮结束时易伤和虚弱各减 1 层，敌人刚给玩家挂上的不减。 | → [`alive`](#u-b1fc58fd0c) [`stacks`](#u-50384b402e) [`addStatus`](#u-73daeb0bb5)<br>← [`endTurn`](#u-f1f4f1fc96) |
-| <a id="u-9196c40ca9"></a>L254–279 | 函数 | `enemyPhase(run, events, plan = null)` | 从玩家结束回合到敌人全部行动完：回合末触发、再生、弃手牌、敌人依次行动；分出胜负返回 true。真打和 `forecast` 预演共用。 | → [`contextOf`](#u-7348dd1685) [`fire`](#u-f9e4ca518e) [`regenTick`](#u-4e63efb548) [`changePhases`](#u-249e01e4b7) [`settle`](#u-bae7ceb9fa) [`alive`](#u-b1fc58fd0c) …+1<br>← [`forecast`](#u-69daea7caf) [`endTurn`](#u-f1f4f1fc96) |
-| <a id="u-f1f4f1fc96"></a>L281–293 | 函数 | `endTurn(run, events)` | 结束回合：先走 `enemyPhase`，没分出胜负再触发轮末效果、给拖太久的敌人加攻势、减易伤虚弱，然后进入下一回合。 | → [`enemyPhase`](#u-9196c40ca9) [`contextOf`](#u-7348dd1685) [`fire`](#u-f9e4ca518e) [`alive`](#u-b1fc58fd0c) [`addStatus`](#u-73daeb0bb5) [`fadeStatuses`](#u-cfe59be59b) …+3<br>← [`ACTIONS.battle.end_turn`](#u-55ada0f102) [`CAUSES.turnStart`](10-deploy-meta.md#u-c298f38661) [`CAUSES.turnEnd`](10-deploy-meta.md#u-0c2ab6d539) [`checked.bulwark`](10-deploy-meta.md#u-44b006a3b7) [`test('灼燃：行动前按层数失去生命再减 1 层，不看护盾')`](10-deploy-meta.md#u-27653c8faf) [`test('再生在回合结束时回复；易伤和虚弱每回合减 1 层，敌人刚挂上的留到下一轮')`](10-deploy-meta.md#u-4d8522b2b2) …+6 |
+| <a id="u-7348dd1685"></a>L34–36 | 函数 | `contextOf(run, events, more = {})` | 组出效果结算用的上下文，默认由玩家出手。 | ← [`startTurn`](#u-4ac701f1c1) [`settle`](#u-9e1a5dc7f1) [`playCard`](#u-fa76fc1641) [`enemyPhase`](#u-a048d52e94) [`endTurn`](#u-512bb486fe) |
+| <a id="u-e75b1f989b"></a>L39–61 | 函数 | `startBattle(run, kind, ids, events)` | 开战：清掉收藏品记着的上次生效回合，洗好牌组、生成敌人，然后进入第一回合。 | → [`unitOf`](#u-992a3dfb1c) [`spawn`](#u-516b02af81) [`shuffle`](#u-bb66c87746) [`startTurn`](#u-4ac701f1c1)<br>← [`ENTER.battle`](#u-0b75e66588) [`ENTER.elite`](#u-d00d54b5f0) [`ENTER.boss`](#u-8e064eda0d) [`test('荆棘手套：每回合第一次受伤让全体敌人各失去 1 点生命，挡住的不算，换一场重新计')`](10-deploy-meta.md#u-7332cdbed2) [`fight`](10-deploy-meta.md#u-44c1cb3308) [`longestTurn`](10-deploy-meta.md#u-1ed74485ba) |
+| <a id="u-fca5b49fb8"></a>L51 | 回调 | ↳ `ids.map(fn) callback(id, index)` | （内联小回调） |  |
+| <a id="u-33f7f02f85"></a>L52 | 回调 | ↳ `run.deck.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-92ec568827"></a>L59 | 回调 | ↳ `run.battle.enemies.map(fn) callback(enemy)` | （内联小回调） |  |
+| <a id="u-81862a4bff"></a>L68–74 | 函数 | `forecast(run)` | 每名敌人的意图：在副本里把敌人回合真走一遍，轮到谁就记下谁的动作和数字，所以和直接结束回合的结果一致。副本里玩家倒不下；没轮到行动就倒下的敌人按现在的局面算。 | → [`forkBattle`](#u-d2a85db8a0) [`enemyPhase`](#u-a048d52e94) [`alive`](#u-b1fc58fd0c) [`intentOf`](#u-1018e40baa)<br>← [`refreshIntents`](#u-0de9706387) [`battleView`](#u-21d47808a9) [`test('意图：直接结束回合，每段攻击都等于意图上的数字')`](10-deploy-meta.md#u-56c49610c9) [`test('意图：前排挂的易伤算进后排的数字；打倒前排、束缚叠满后重发')`](10-deploy-meta.md#u-6caf5b5e07) [`test('意图：预演不改动局面，也不受随机种子影响')`](10-deploy-meta.md#u-b170bf37bc) [`rate`](10-deploy-meta.md#u-6b5b0a3047) |
+| <a id="u-a2cbbed1df"></a>L73 | 回调 | ↳ `alive(run.battle).map(fn) callback(enemy)` | （内联小回调） |  |
+| <a id="u-0de9706387"></a>L77–88 | 函数 | `refreshIntents(run, events)` | 用 `forecast` 算出意图，和上次不同的敌人补一条 `intent` 事件；副本里不做。 | → [`forecast`](#u-81862a4bff) [`alive`](#u-b1fc58fd0c)<br>← [`startTurn`](#u-4ac701f1c1) [`playCard`](#u-fa76fc1641) |
+| <a id="u-929f72310d"></a>L91–97 | 函数 | `burnTick(ctx, unit)` | 行动前结算灼燃：失去等同层数的生命再减 1 层，返回还能否行动。 | → [`stacks`](#u-50384b402e) [`loseHp`](#u-082b8724f3) [`addStatus`](#u-73daeb0bb5)<br>← [`startTurn`](#u-4ac701f1c1) [`enemyAct`](#u-e38ed7eb8a) |
+| <a id="u-e1b0e7c0b7"></a>L99–104 | 函数 | `regenTick(ctx, unit)` | 行动后结算再生：回复等同层数的生命再减 1 层。 | → [`stacks`](#u-50384b402e) [`healUnit`](#u-0f5fb0846d) [`addStatus`](#u-73daeb0bb5)<br>← [`enemyAct`](#u-e38ed7eb8a) [`enemyPhase`](#u-a048d52e94) |
+| <a id="u-4ac701f1c1"></a>L106–138 | 函数 | `startTurn(run, events)` | 玩家回合开始：清护盾、灼燃、发费用、束缚扣费、抽牌，再触发开场和回合开始的效果；出牌计数和停止抽牌的标记一起归零。 | → [`contextOf`](#u-7348dd1685) [`modOf`](#u-f946ff237f) [`burnTick`](#u-929f72310d) [`changePhases`](#u-46b377651d) [`settle`](#u-9e1a5dc7f1) [`stacks`](#u-50384b402e) …+4<br>← [`startBattle`](#u-e75b1f989b) [`endTurn`](#u-512bb486fe) |
+| <a id="u-46b377651d"></a>L141–154 | 函数 | `changePhases(ctx)` | 敌人生命低于血线时换阶段，重置行动顺序并立刻执行进场效果，可连换。 | → [`runEffects`](#u-f76544d6d5)<br>← [`startTurn`](#u-4ac701f1c1) [`playCard`](#u-fa76fc1641) [`enemyAct`](#u-e38ed7eb8a) [`enemyPhase`](#u-a048d52e94) [`endTurn`](#u-512bb486fe) |
+| <a id="u-9e1a5dc7f1"></a>L157–167 | 函数 | `settle(run, events)` | 判断胜负并同步生命；获胜时触发战斗结束的效果。 | → [`alive`](#u-b1fc58fd0c) [`fire`](#u-f9e4ca518e) [`contextOf`](#u-7348dd1685)<br>← [`startTurn`](#u-4ac701f1c1) [`playCard`](#u-fa76fc1641) [`enemyPhase`](#u-a048d52e94) [`endTurn`](#u-512bb486fe) |
+| <a id="u-40b054ca40"></a>L170–174 | 函数 | `blockedReason(run, card)` | 这张牌打不出去的原因（杂音或费用不够），能打返回空串。 | → [`val`](#u-0ab373c010)<br>← [`playCard`](#u-fa76fc1641) [`previewCard`](#u-b58dcbefc7) [`handView`](#u-85943045ab) [`rate`](10-deploy-meta.md#u-6b5b0a3047) [`fightAction`](10-deploy-meta.md#u-3bb3961795) [`longestTurn`](10-deploy-meta.md#u-1ed74485ba) |
+| <a id="u-5758ab7665"></a>L177 | 函数 | `needsTarget(def)` | 牌里是否有打向单个目标的效果。 | ← [`playCard`](#u-fa76fc1641) [`previewCard`](#u-b58dcbefc7) [`cardView`](#u-932762c90a) [`fightAction`](10-deploy-meta.md#u-3bb3961795) [`longestTurn`](10-deploy-meta.md#u-1ed74485ba) |
+| <a id="u-1601549fc9"></a>L177 | 回调 | ↳ `def.fx.some(fn) callback(fx)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9187843b4f"></a>L180 | 函数 | `pickCount(battle, def)` | 出牌时要选几张手牌，手里不够就少选。 | ← [`pickedCards`](#u-5ab3da1d74) [`hitsOf`](#u-00030a70a7) [`handView`](#u-85943045ab) [`fightAction`](10-deploy-meta.md#u-3bb3961795) [`longestTurn`](10-deploy-meta.md#u-1ed74485ba) |
+| <a id="u-5ab3da1d74"></a>L182–187 | 函数 | `pickedCards(battle, card, def, picks)` | 核对玩家选的手牌：张数对、都在手里、不含正在打的这张。 | → [`pickCount`](#u-9187843b4f) [`HttpError`](#u-3d8d4af116)<br>← [`playCard`](#u-fa76fc1641) |
+| <a id="u-7a0c641344"></a>L184 | 回调 | ↳ `uids.map(fn) callback(uid)` | （内联小回调） |  |
+| <a id="u-75484d4e19"></a>L184 | 回调 | 　↳ `battle.hand.find(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a8ddce8be3"></a>L185 | 回调 | ↳ `chosen.some(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-fa76fc1641"></a>L189–220 | 函数 | `playCard(run, { uid, target, picks }, events)` | 出一张牌：核对、扣费、结算效果、决定牌的去向，再触发出牌类效果和换阶段。 | → [`HttpError`](#u-3d8d4af116) [`blockedReason`](#u-40b054ca40) [`alive`](#u-b1fc58fd0c) [`needsTarget`](#u-5758ab7665) [`pickedCards`](#u-5ab3da1d74) [`val`](#u-0ab373c010) …+7<br>← [`hitsOf`](#u-00030a70a7) [`ACTIONS.battle.play`](#u-fab6256744) [`test('每张牌打出后发生的，和说明写的一样（原版和精修）')`](10-deploy-meta.md#u-ddd1f8a026) [`total`](10-deploy-meta.md#u-4a9fa102fd) [`run`](10-deploy-meta.md#u-e658be404e) [`play`](10-deploy-meta.md#u-2baf0c9333) …+8 |
+| <a id="u-8ad0d26eb5"></a>L191 | 回调 | ↳ `battle.hand.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-90a50503ea"></a>L198 | 回调 | ↳ `foes.find(fn) callback(enemy)` | （内联小回调） |  |
+| <a id="u-943a462956"></a>L204 | 回调 | ↳ `battle.hand.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-e38ed7eb8a"></a>L223–243 | 函数 | `enemyAct(ctx, enemy)` | 一名敌人行动：灼燃、束缚跳过、执行动作、再生；预演时先把这一刻的意图记进 `plan`。 | → [`burnTick`](#u-929f72310d) [`changePhases`](#u-46b377651d) [`intentOf`](#u-1018e40baa) [`stacks`](#u-50384b402e) [`addStatus`](#u-73daeb0bb5) [`runEffects`](#u-f76544d6d5) …+1<br>← [`enemyPhase`](#u-a048d52e94) |
+| <a id="u-49280a3f03"></a>L246–253 | 函数 | `fadeStatuses(ctx)` | 一轮结束时易伤和虚弱各减 1 层，敌人刚给玩家挂上的不减。 | → [`alive`](#u-b1fc58fd0c) [`stacks`](#u-50384b402e) [`addStatus`](#u-73daeb0bb5)<br>← [`endTurn`](#u-512bb486fe) |
+| <a id="u-a048d52e94"></a>L256–281 | 函数 | `enemyPhase(run, events, plan = null)` | 从玩家结束回合到敌人全部行动完：回合末触发、再生、弃手牌、敌人依次行动；分出胜负返回 true。真打和 `forecast` 预演共用。 | → [`contextOf`](#u-7348dd1685) [`fire`](#u-f9e4ca518e) [`regenTick`](#u-e1b0e7c0b7) [`changePhases`](#u-46b377651d) [`settle`](#u-9e1a5dc7f1) [`alive`](#u-b1fc58fd0c) …+1<br>← [`forecast`](#u-81862a4bff) [`endTurn`](#u-512bb486fe) |
+| <a id="u-512bb486fe"></a>L283–295 | 函数 | `endTurn(run, events)` | 结束回合：先走 `enemyPhase`，没分出胜负再触发轮末效果、给拖太久的敌人加攻势、减易伤虚弱，然后进入下一回合。 | → [`enemyPhase`](#u-a048d52e94) [`contextOf`](#u-7348dd1685) [`fire`](#u-f9e4ca518e) [`alive`](#u-b1fc58fd0c) [`addStatus`](#u-73daeb0bb5) [`fadeStatuses`](#u-49280a3f03) …+3<br>← [`ACTIONS.battle.end_turn`](#u-55ada0f102) [`CAUSES.turnStart`](10-deploy-meta.md#u-c298f38661) [`CAUSES.turnEnd`](10-deploy-meta.md#u-0c2ab6d539) [`test('荆棘手套：每回合第一次受伤让全体敌人各失去 1 点生命，挡住的不算，换一场重新计')`](10-deploy-meta.md#u-7332cdbed2) [`test('荆棘手套：改之前开的局接着打不出错，已经拿到的反击留着')`](10-deploy-meta.md#u-93d143ac0b) [`checked.bulwark`](10-deploy-meta.md#u-16f5aa2cd2) …+8 |
 
 ### `app/expedition/engine/effects.js` <a id="f-91219afc6f"></a>
 
@@ -1325,13 +1325,13 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-bdb654a1cf"></a>L14–23 | 函数 | `targetsOf(ctx, to = 'foe')` | 按 `to` 找出目标单位；敌人出手时对手就是玩家。 | → [`alive`](#u-b1fc58fd0c) [`pickOne`](#u-cb85258a6e)<br>← [`OPS.hit`](#u-f96a5525f0) [`OPS.block`](#u-a05cde7122) [`OPS.heal`](#u-90d2217264) [`OPS.lose`](#u-dbd0d179a6) [`OPS.status`](#u-0643e39487) [`OPS.burst`](#u-4915da690e) |
 | <a id="u-102099d94c"></a>L26–44 | 函数 | `fall(ctx, unit)` | 生命归零的处理：敌人倒下触发 `kill`；玩家先看有没有最后一支针剂，没有就判负。 | → [`fire`](#u-f9e4ca518e) [`modOf`](#u-f946ff237f)<br>← [`loseHp`](#u-082b8724f3) [`strike`](#u-d01b3a8311) |
 | <a id="u-4667d55717"></a>L35 | 回调 | ↳ `run.relics.find(fn) callback(relic)` | （内联小回调） |  |
-| <a id="u-082b8724f3"></a>L47–53 | 函数 | `loseHp(ctx, unit, n, why)` | 直接失去生命，不看护盾，并触发受伤或倒下。 | → [`fall`](#u-102099d94c) [`fire`](#u-f9e4ca518e)<br>← [`burnTick`](#u-029b1f3700) [`strike`](#u-d01b3a8311) [`OPS.lose`](#u-dbd0d179a6) [`OPS.burst`](#u-4915da690e) [`CAUSES.hurt`](10-deploy-meta.md#u-935cb0a5e6) [`CAUSES.kill`](10-deploy-meta.md#u-f9f6a8b401) …+1 |
+| <a id="u-082b8724f3"></a>L47–53 | 函数 | `loseHp(ctx, unit, n, why)` | 直接失去生命，不看护盾，并触发受伤或倒下。 | → [`fall`](#u-102099d94c) [`fire`](#u-f9e4ca518e)<br>← [`burnTick`](#u-929f72310d) [`strike`](#u-d01b3a8311) [`OPS.lose`](#u-dbd0d179a6) [`OPS.burst`](#u-4915da690e) [`CAUSES.hurt`](10-deploy-meta.md#u-935cb0a5e6) [`CAUSES.kill`](10-deploy-meta.md#u-f9f6a8b401) …+2 |
 | <a id="u-d01b3a8311"></a>L56–69 | 函数 | `strike(ctx, unit, fx, index, count)` | 打出一段攻击：算伤害、扣护盾、扣生命、结算反击。 | → [`finalHit`](#u-19aff19d30) [`baseHit`](#u-dab2cb877c) [`fall`](#u-102099d94c) [`fire`](#u-f9e4ca518e) [`stacks`](#u-50384b402e) [`loseHp`](#u-082b8724f3)<br>← [`OPS.hit`](#u-f96a5525f0) |
-| <a id="u-73daeb0bb5"></a>L72–80 | 函数 | `addStatus(ctx, unit, id, n)` | 增减一种状态的层数，归零就删掉，并标记敌人回合里刚挂上的。 | → [`stacks`](#u-50384b402e)<br>← [`burnTick`](#u-029b1f3700) [`regenTick`](#u-4e63efb548) [`startTurn`](#u-3c4e74dec9) [`enemyAct`](#u-f358d931ed) [`fadeStatuses`](#u-cfe59be59b) [`endTurn`](#u-f1f4f1fc96) …+2 |
+| <a id="u-73daeb0bb5"></a>L72–80 | 函数 | `addStatus(ctx, unit, id, n)` | 增减一种状态的层数，归零就删掉，并标记敌人回合里刚挂上的。 | → [`stacks`](#u-50384b402e)<br>← [`burnTick`](#u-929f72310d) [`regenTick`](#u-e1b0e7c0b7) [`startTurn`](#u-4ac701f1c1) [`enemyAct`](#u-e38ed7eb8a) [`fadeStatuses`](#u-49280a3f03) [`endTurn`](#u-512bb486fe) …+2 |
 | <a id="u-0ab13cca7e"></a>L82–86 | 函数 | `gainBlock(ctx, unit, n)` | 给单位加护盾。 | ← [`OPS.block`](#u-a05cde7122) |
-| <a id="u-0f5fb0846d"></a>L88–94 | 函数 | `healUnit(ctx, unit, n)` | 回复生命，不超过上限；玩家回复会触发 `heal`。 | → [`fire`](#u-f9e4ca518e)<br>← [`regenTick`](#u-4e63efb548) [`OPS.heal`](#u-90d2217264) [`CAUSES.heal`](10-deploy-meta.md#u-98bd2d7be0) |
-| <a id="u-6d7f390d28"></a>L97–116 | 函数 | `drawCards(ctx, count)` | 抽若干张牌，抽牌堆空了洗弃牌堆，手牌满了停下；这回合出牌到 `PLAY_CAP` 后不再抽，并提示一次 `draw_stop`。 | → [`shuffle`](#u-bb66c87746) [`fire`](#u-f9e4ca518e)<br>← [`startTurn`](#u-3c4e74dec9) [`OPS.draw`](#u-16df642661) [`CAUSES.shuffle`](10-deploy-meta.md#u-e730cad38b) |
-| <a id="u-9605bc21b8"></a>L118–122 | 函数 | `exhaustCard(ctx, card)` | 消耗一张牌并触发 `exhaust`。 | → [`fire`](#u-f9e4ca518e)<br>← [`playCard`](#u-8559cff540) [`OPS.toss`](#u-026490cf60) [`CAUSES.exhaust`](10-deploy-meta.md#u-f763a8aad9) |
+| <a id="u-0f5fb0846d"></a>L88–94 | 函数 | `healUnit(ctx, unit, n)` | 回复生命，不超过上限；玩家回复会触发 `heal`。 | → [`fire`](#u-f9e4ca518e)<br>← [`regenTick`](#u-e1b0e7c0b7) [`OPS.heal`](#u-90d2217264) [`CAUSES.heal`](10-deploy-meta.md#u-98bd2d7be0) |
+| <a id="u-6d7f390d28"></a>L97–116 | 函数 | `drawCards(ctx, count)` | 抽若干张牌，抽牌堆空了洗弃牌堆，手牌满了停下；这回合出牌到 `PLAY_CAP` 后不再抽，并提示一次 `draw_stop`。 | → [`shuffle`](#u-bb66c87746) [`fire`](#u-f9e4ca518e)<br>← [`startTurn`](#u-4ac701f1c1) [`OPS.draw`](#u-16df642661) [`CAUSES.shuffle`](10-deploy-meta.md#u-e730cad38b) |
+| <a id="u-9605bc21b8"></a>L118–122 | 函数 | `exhaustCard(ctx, card)` | 消耗一张牌并触发 `exhaust`。 | → [`fire`](#u-f9e4ca518e)<br>← [`playCard`](#u-fa76fc1641) [`OPS.toss`](#u-026490cf60) [`CAUSES.exhaust`](10-deploy-meta.md#u-f763a8aad9) |
 | <a id="u-eb9d965671"></a>L124–128 | 函数 | `discardCard(ctx, card)` | 因效果弃掉一张牌并触发 `discard`。 | → [`fire`](#u-f9e4ca518e)<br>← [`OPS.toss`](#u-026490cf60) |
 | <a id="u-aa11af3e2e"></a>L131–135 | 函数 | `statusAmount(ctx, fx)` | 要施加的层数，算上增加灼燃、束缚的收藏品。 | → [`modOf`](#u-f946ff237f) [`val`](#u-0ab373c010)<br>← [`OPS.status`](#u-0643e39487) |
 | <a id="u-c57c2dfac0"></a>L137 | 函数 | `amountOf(ctx, fx)` | 护盾和回复的数值：随干员强度浮动，再加随局面增加的部分。 | → [`scaled`](#u-b2efc63187) [`perBonus`](#u-f78352a71b)<br>← [`OPS.block`](#u-a05cde7122) [`OPS.heal`](#u-90d2217264) |
@@ -1354,7 +1354,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-4dfe97e191"></a>L171 | 回调 | 　↳ `ctx.picked.forEach(fn) callback(card)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-02aeb10211"></a>L174–181 | 函数 | ↳ `OPS.add(ctx, fx)` | 往弃牌堆塞入新牌（杂音），只在这场战斗里存在。 |  |
 | <a id="u-d2855d8057"></a>L183–188 | 函数 | ↳ `OPS.aura(ctx, fx)` | 登记一个持续效果，战斗中一直有效。 |  |
-| <a id="u-f76544d6d5"></a>L192–199 | 函数 | `runEffects(ctx, list)` | 按顺序执行一串效果，条件不满足的跳过，有一方倒下就停。 | ← [`changePhases`](#u-249e01e4b7) [`playCard`](#u-8559cff540) [`enemyAct`](#u-f358d931ed) [`attempt`](#u-7704b47667) |
+| <a id="u-f76544d6d5"></a>L192–199 | 函数 | `runEffects(ctx, list)` | 按顺序执行一串效果，条件不满足的跳过，有一方倒下就停。 | ← [`changePhases`](#u-46b377651d) [`playCard`](#u-fa76fc1641) [`enemyAct`](#u-e38ed7eb8a) [`attempt`](#u-7704b47667) |
 | <a id="u-103d150e23"></a>L193–198 | 回调 | ↳ `list.forEach(fn) callback(fx, index)` | 执行一条效果：先看胜负和 `when` 条件，再调用对应处理函数。 |  |
 
 ### `app/expedition/engine/event.js` <a id="f-8f74f87df4"></a>
@@ -1382,7 +1382,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-d65d4d1c43"></a>L9 | 函数 | ↳ `PICKS.remove.test()` | 移除：任何牌都行。 |  |
 | <a id="u-b2ac3cecb9"></a>L11 | 函数 | ↳ `PICKS.swap.test()` | 换牌：任何牌都行。 |  |
 | <a id="u-868a1e6116"></a>L12 | 函数 | ↳ `PICKS.copy.test(card)` | 复制：杂音以外的牌。 |  |
-| <a id="u-009445278d"></a>L16–20 | 函数 | `optionLocked(run, option)` | 选项不可选的原因：补给不够或没有合适的牌。 | ← [`chooseOption`](#u-015f5151c3) [`optionView`](#u-5a523f99fa) [`eventAction`](10-deploy-meta.md#u-102b408be5) |
+| <a id="u-009445278d"></a>L16–20 | 函数 | `optionLocked(run, option)` | 选项不可选的原因：补给不够或没有合适的牌。 | ← [`chooseOption`](#u-015f5151c3) [`optionView`](#u-7cf66236eb) [`eventAction`](10-deploy-meta.md#u-102b408be5) |
 | <a id="u-015f5151c3"></a>L22–35 | 函数 | `chooseOption(run, { index, uid }, deckCard, events)` | 执行选项：核对、赌运气、逐条生效，并记下结果文字。 | → [`HttpError`](#u-3d8d4af116) [`optionLocked`](#u-009445278d) [`random`](#u-ef65407275) [`runOp`](#u-8b66b3aca3)<br>← [`ACTIONS.event.choose`](#u-c78fe36c49) |
 | <a id="u-b55b8fdc9e"></a>L37–40 | 函数 | `leaveEvent(run)` | 选完之后离开际遇。 | → [`HttpError`](#u-3d8d4af116)<br>← [`ACTIONS.event.leave`](#u-f7253a1960) |
 
@@ -1398,7 +1398,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-ef072dc26d"></a>L2 | 函数 | `copyUnit(unit)` | 复制一个战斗单位。 | ← [`forkBattle`](#u-d2a85db8a0) |
-| <a id="u-d2a85db8a0"></a>L5–20 | 函数 | `forkBattle(run)` | 只复制战斗会改动的部分，并标上 `copied`，副本里不用报意图。 | → [`copyUnit`](#u-ef072dc26d)<br>← [`forecast`](#u-69daea7caf) [`hitsOf`](#u-00030a70a7) [`fightAction`](10-deploy-meta.md#u-3bb3961795) |
+| <a id="u-d2a85db8a0"></a>L5–20 | 函数 | `forkBattle(run)` | 只复制战斗会改动的部分，并标上 `copied`，副本里不用报意图。 | → [`copyUnit`](#u-ef072dc26d)<br>← [`forecast`](#u-81862a4bff) [`hitsOf`](#u-00030a70a7) [`fightAction`](10-deploy-meta.md#u-3bb3961795) |
 | <a id="u-5b8f7a4ff1"></a>L10 | 回调 | ↳ `battle.enemies.map(fn) callback(enemy)` | （内联小回调） |  |
 | <a id="u-8cd227f5b0"></a>L15 | 回调 | ↳ `battle.auras.map(fn) callback(aura)` | （内联小回调） |  |
 | <a id="u-f62124a071"></a>L19 | 回调 | ↳ `run.relics.map(fn) callback(relic)` | （内联小回调） |  |
@@ -1425,15 +1425,15 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 |---|---|---|---|---|
 | <a id="u-d831fc824c"></a>L6–10 | 函数 | `nextMove(enemy)` | 按当前阶段的循环取出下一个动作。 | ← [`intentOf`](#u-1018e40baa) |
 | <a id="u-ecc67b2ca1"></a>L12–20 | 函数 | `partOf(run, ctx, fx)` | 把动作里的一条效果变成意图的一项（攻击、护盾、增益、减益、杂音等）。 | → [`finalHit`](#u-19aff19d30) [`baseHit`](#u-dab2cb877c) [`val`](#u-0ab373c010) [`scaled`](#u-b2efc63187)<br>← [`intentOf`](#u-1018e40baa) |
-| <a id="u-1018e40baa"></a>L23–29 | 函数 | `intentOf(run, enemy)` | 敌人的意图；束缚已叠满时只有 `bound`，表示这次不行动。 | → [`stacks`](#u-50384b402e) [`nextMove`](#u-d831fc824c) [`partOf`](#u-ecc67b2ca1)<br>← [`forecast`](#u-69daea7caf) [`enemyAct`](#u-f358d931ed) [`test('束缚叠满：敌人跳过一次行动，之后更难束缚；我方少 1 点费用')`](10-deploy-meta.md#u-8b7b4abf2b) [`test('每个敌人的意图和实际行动一致，行动顺序有规律')`](10-deploy-meta.md#u-4dcfcfcd89) |
+| <a id="u-1018e40baa"></a>L23–29 | 函数 | `intentOf(run, enemy)` | 敌人的意图；束缚已叠满时只有 `bound`，表示这次不行动。 | → [`stacks`](#u-50384b402e) [`nextMove`](#u-d831fc824c) [`partOf`](#u-ecc67b2ca1)<br>← [`forecast`](#u-81862a4bff) [`enemyAct`](#u-e38ed7eb8a) [`test('束缚叠满：敌人跳过一次行动，之后更难束缚；我方少 1 点费用')`](10-deploy-meta.md#u-8b7b4abf2b) [`test('每个敌人的意图和实际行动一致，行动顺序有规律')`](10-deploy-meta.md#u-4dcfcfcd89) |
 | <a id="u-434f704f6b"></a>L27 | 回调 | ↳ `move.fx.filter(fn) callback(fx)` | （内联小回调） |  |
 | <a id="u-969ad44cba"></a>L27 | 回调 | ↳ `move.fx.filter((fx) => !fx.when \|\| CONDITIONS[fx.when].test…(fx)` | （内联小回调） |  |
 
 ### `app/expedition/engine/loot.js` <a id="f-b70a5bb962"></a>
 
-> 途中的收获：随机牌、收藏品、行商进货和价格。
+> 途中的收获：随机牌（同一位干员最多两张）、收藏品、行商进货和价格。
 
-- 类型 js · 65 行 · 2,879 字节 · blob `34b26410cb` · 解析：acorn (module) · 索引单元 23
+- 类型 js · 70 行 · 3,219 字节 · blob `8ae1759981` · 解析：acorn (module) · 索引单元 26
 - 被引用：[`app/expedition/engine/run-effects.js`](#f-71544aec75)、[`app/expedition/engine/run.js`](#f-6cbced2037)、[`app/expedition/engine/view.js`](#f-f7631add98)、[`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e)、[`tools/expedition-bot.mjs`](10-deploy-meta.md#f-3e24959710)、[`tools/expedition-sim.mjs`](10-deploy-meta.md#f-a5cb5674d9)
 - 引用：[`app/catalog.js`](#f-46d4d69acf)、[`app/expedition/content/balance.js`](#f-d1490a89ef)、[`app/expedition/content/cards.js`](#f-605a9c88bc)、[`app/expedition/content/relics.js`](#f-6473fb1d19)、[`app/expedition/engine/rng.js`](#f-dc88c14d12)、[`app/expedition/engine/run-effects.js`](#f-71544aec75)、[`app/expedition/engine/squad.js`](#f-6050f11ec3)、[`app/expedition/engine/values.js`](#f-962c38c450)
 
@@ -1450,25 +1450,28 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-6cd3a311fa"></a>L8 | `./squad.js` | `memberOf` | [`app/expedition/engine/squad.js`](#f-6050f11ec3) |
 | <a id="u-c88c48f46c"></a>L9 | `./values.js` | `modOf` | [`app/expedition/engine/values.js`](#f-962c38c450) |
 
-**导出**：[`rollCards`](#u-2489b33867)、[`rollRelics`](#u-6631547c87)、[`gainRelic`](#u-59a19d3663)、[`gainCard`](#u-d1c7979535)、[`priceOf`](#u-e6e1750d68)、[`removePrice`](#u-b179136e16)、[`openShop`](#u-765d4a6b97)
+**导出**：[`rollCards`](#u-9226a87d8b)、[`rollRelics`](#u-bc3059de7f)、[`gainRelic`](#u-d545e46a4b)、[`gainCard`](#u-12811fe3b8)、[`priceOf`](#u-7fa21abc59)、[`removePrice`](#u-afdaf4e12c)、[`openShop`](#u-e74572ec28)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-3e2258c2cb"></a>L12–21 | 函数 | `rollCard(run, kind, used)` | 随机一张牌：先定是否稀有、是谁的牌，再从其牌里挑，避开已出现的。 | → [`random`](#u-ef65407275) [`memberOf`](#u-74bc9572d4) [`getCard`](#u-f490bffee4) [`pickOne`](#u-cb85258a6e) [`lootCards`](#u-c1261892c3)<br>← [`rollCards`](#u-2489b33867) |
-| <a id="u-d54b81ca44"></a>L16 | 回调 | ↳ `lootCards(owner, rare).filter(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-2489b33867"></a>L24–32 | 函数 | `rollCards(run, kind, count)` | 取几张互不相同的牌。 | → [`rollCard`](#u-3e2258c2cb)<br>← [`openShop`](#u-765d4a6b97) [`OPS.card`](#u-ac07ba6c3a) [`afterBattle`](#u-9c0a4c4b85) [`test('三选一里会出现没带来的干员的牌')`](10-deploy-meta.md#u-0b9772057e) |
-| <a id="u-6631547c87"></a>L34–37 | 函数 | `rollRelics(run, count, boss = false)` | 随机几件还没拥有、行商也没在卖的收藏品。 | → [`pickSome`](#u-6bf266e18e)<br>← [`openShop`](#u-765d4a6b97) [`OPS.relic`](#u-2cbb138787) [`afterBattle`](#u-9c0a4c4b85) |
-| <a id="u-01378dbefe"></a>L35 | 回调 | ↳ `run.relics.map(fn) callback(relic)` | （内联小回调） |  |
-| <a id="u-86f76cea6f"></a>L35 | 回调 | ↳ `(run.shop?.relics \|\| []).map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-32a7da0e59"></a>L36 | 回调 | ↳ `(boss ? BOSS_RELICS : NORMAL_RELICS).filter(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-59a19d3663"></a>L39–43 | 函数 | `gainRelic(run, id, events)` | 获得收藏品并执行拿到时的效果。 | → [`runOp`](#u-8b66b3aca3)<br>← [`OPS.relic`](#u-2cbb138787) [`afterBattle`](#u-9c0a4c4b85) [`buy`](#u-932492f40b) [`ACTIONS.reward.take_relic`](#u-48f5ac281e) [`test('拿到就生效的收藏品')`](10-deploy-meta.md#u-d693cec4b1) [`playRun`](10-deploy-meta.md#u-c717315a36) |
-| <a id="u-d1c7979535"></a>L45–51 | 函数 | `gainCard(run, card, events)` | 往牌组加一张牌并分配编号。 | ← [`OPS.card`](#u-ac07ba6c3a) [`OPS.noise`](#u-2bae9fd371) [`OPS.copy`](#u-21e9b211fd) [`createRun`](#u-f4a8ecb483) [`buy`](#u-932492f40b) [`ACTIONS.reward.take_card`](#u-ad3f747dee) |
-| <a id="u-e6e1750d68"></a>L53 | 函数 | `priceOf(run, base)` | 按收藏品的折扣算实际价格。 | → [`modOf`](#u-f946ff237f)<br>← [`removePrice`](#u-b179136e16) [`buy`](#u-932492f40b) [`goods`](#u-343dae36b5) [`checked.card`](10-deploy-meta.md#u-3c5025fff5) [`shopAction`](10-deploy-meta.md#u-5bbc429ab7) |
-| <a id="u-b179136e16"></a>L54 | 函数 | `removePrice(run)` | 当前删一张牌的价格，删得越多越贵。 | → [`priceOf`](#u-e6e1750d68)<br>← [`ACTIONS.shop.buy_remove`](#u-b0b4b1be55) [`shopView`](#u-a101f5120d) [`shopAction`](10-deploy-meta.md#u-5bbc429ab7) |
-| <a id="u-765d4a6b97"></a>L57–65 | 函数 | `openShop(run)` | 行商进货：五张牌、三件收藏品。 | → [`rollCards`](#u-2489b33867) [`lootCards`](#u-c1261892c3) [`memberOf`](#u-74bc9572d4) [`getCard`](#u-f490bffee4) [`wobble`](#u-ffa9336d49) [`rollRelics`](#u-6631547c87)<br>← [`ENTER.shop`](#u-8f566af232) |
-| <a id="u-ffa9336d49"></a>L58 | 函数 | ↳ `wobble()` | 价格上下浮动一成的随机倍率。 | → [`random`](#u-ef65407275)<br>← [`openShop`](#u-765d4a6b97) |
-| <a id="u-b6dcedeb34"></a>L59–62 | 回调 | ↳ `rollCards(run, 'shop', 5).map(fn) callback(card)` | 给一张货定价，稀有牌和专属牌用较高的基础价。 |  |
-| <a id="u-d9de377ced"></a>L63 | 回调 | ↳ `rollRelics(run, 3).map(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-5d1e666f21"></a>L12 | const | `SAME_OWNER` | 一次摆出来的牌里同一位干员最多两张。 |  |
+| <a id="u-8cff7928bc"></a>L15–25 | 函数 | `rollCard(run, kind, used, crowded)` | 随机一张牌：先定是否稀有、是谁的牌，这位已满两张就作废重抽，再从其牌里挑没出现过的。 | → [`random`](#u-ef65407275) [`memberOf`](#u-74bc9572d4) [`getCard`](#u-f490bffee4) [`pickOne`](#u-cb85258a6e) [`crowded`](#u-ac1ffbaa7f) [`lootCards`](#u-c1261892c3)<br>← [`rollCards`](#u-9226a87d8b) |
+| <a id="u-e8364d2031"></a>L20 | 回调 | ↳ `lootCards(owner, rare).filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-9226a87d8b"></a>L28–37 | 函数 | `rollCards(run, kind, count)` | 取几张互不相同的牌，同一位干员最多两张。 | → [`rollCard`](#u-8cff7928bc)<br>← [`openShop`](#u-e74572ec28) [`OPS.card`](#u-ac07ba6c3a) [`afterBattle`](#u-9c0a4c4b85) [`test('一次摆出来的牌里，同一位干员最多两张：行商五张、强敌四张都一样，没有客串也摆得满')`](10-deploy-meta.md#u-6a0f1afbce) [`test('三选一里会出现没带来的干员的牌')`](10-deploy-meta.md#u-d6c69be919) |
+| <a id="u-ac1ffbaa7f"></a>L31 | 函数 | ↳ `crowded(key)` | 这位干员是不是已经摆满两张。 | ← [`rollCard`](#u-8cff7928bc) |
+| <a id="u-3464f36bb1"></a>L31 | 回调 | 　↳ `cards.filter(fn) callback(card)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-bc3059de7f"></a>L39–42 | 函数 | `rollRelics(run, count, boss = false)` | 随机几件还没拥有、行商也没在卖的收藏品。 | → [`pickSome`](#u-6bf266e18e)<br>← [`openShop`](#u-e74572ec28) [`OPS.relic`](#u-2cbb138787) [`afterBattle`](#u-9c0a4c4b85) |
+| <a id="u-41f3feb860"></a>L40 | 回调 | ↳ `run.relics.map(fn) callback(relic)` | （内联小回调） |  |
+| <a id="u-5b792e7a49"></a>L40 | 回调 | ↳ `(run.shop?.relics \|\| []).map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-502f3f707b"></a>L41 | 回调 | ↳ `(boss ? BOSS_RELICS : NORMAL_RELICS).filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-d545e46a4b"></a>L44–48 | 函数 | `gainRelic(run, id, events)` | 获得收藏品并执行拿到时的效果。 | → [`runOp`](#u-8b66b3aca3)<br>← [`OPS.relic`](#u-2cbb138787) [`afterBattle`](#u-9c0a4c4b85) [`buy`](#u-932492f40b) [`ACTIONS.reward.take_relic`](#u-48f5ac281e) [`test('拿到就生效的收藏品')`](10-deploy-meta.md#u-5ab80d377f) [`playRun`](10-deploy-meta.md#u-c717315a36) |
+| <a id="u-12811fe3b8"></a>L50–56 | 函数 | `gainCard(run, card, events)` | 往牌组加一张牌并分配编号。 | ← [`OPS.card`](#u-ac07ba6c3a) [`OPS.noise`](#u-2bae9fd371) [`OPS.copy`](#u-21e9b211fd) [`createRun`](#u-f4a8ecb483) [`buy`](#u-932492f40b) [`ACTIONS.reward.take_card`](#u-ad3f747dee) |
+| <a id="u-7fa21abc59"></a>L58 | 函数 | `priceOf(run, base)` | 按收藏品的折扣算实际价格。 | → [`modOf`](#u-f946ff237f)<br>← [`removePrice`](#u-afdaf4e12c) [`buy`](#u-932492f40b) [`goods`](#u-6a4f5bb708) [`checked.card`](10-deploy-meta.md#u-65cbf0c9ec) [`shopAction`](10-deploy-meta.md#u-5bbc429ab7) |
+| <a id="u-afdaf4e12c"></a>L59 | 函数 | `removePrice(run)` | 当前删一张牌的价格，删得越多越贵。 | → [`priceOf`](#u-7fa21abc59)<br>← [`ACTIONS.shop.buy_remove`](#u-b0b4b1be55) [`shopView`](#u-a0f48f7c63) [`shopAction`](10-deploy-meta.md#u-5bbc429ab7) |
+| <a id="u-e74572ec28"></a>L62–70 | 函数 | `openShop(run)` | 行商进货：五张牌、三件收藏品。 | → [`rollCards`](#u-9226a87d8b) [`lootCards`](#u-c1261892c3) [`memberOf`](#u-74bc9572d4) [`getCard`](#u-f490bffee4) [`wobble`](#u-4205574a9d) [`rollRelics`](#u-bc3059de7f)<br>← [`ENTER.shop`](#u-8f566af232) |
+| <a id="u-4205574a9d"></a>L63 | 函数 | ↳ `wobble()` | 价格上下浮动一成的随机倍率。 | → [`random`](#u-ef65407275)<br>← [`openShop`](#u-e74572ec28) |
+| <a id="u-9b0e41cd4f"></a>L64–67 | 回调 | ↳ `rollCards(run, 'shop', 5).map(fn) callback(card)` | 给一张货定价，稀有牌和专属牌用较高的基础价。 |  |
+| <a id="u-6d0ade21c4"></a>L68 | 回调 | ↳ `rollRelics(run, 3).map(fn) callback(id)` | （内联小回调） |  |
 
 ### `app/expedition/engine/map.js` <a id="f-1023a5afa1"></a>
 
@@ -1512,7 +1515,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-4216507394"></a>L73 | 回调 | 　↳ `[...next].sort().map(fn) callback(other)` | （内联小回调） |  |
 | <a id="u-ad07dd0fa9"></a>L76 | 回调 | ↳ `nodes.sort(fn) callback(a, b)` | （内联小回调） |  |
 | <a id="u-4393881025"></a>L79–84 | 函数 | `createMap(run, { eliteEarly = 0 } = {})` | 生成一层路线，不合要求就重来，最后加上首领节点。 | → [`assign`](#u-0e0c316201) [`layout`](#u-f91ec3ab77)<br>← [`createRun`](#u-f4a8ecb483) [`closeReward`](#u-a77bf83ae1) [`test('路线：第一排作战、首领前休整，没有交叉、断头和连着的重复，每层都有行商、强敌和际遇')`](10-deploy-meta.md#u-77162b3255) |
-| <a id="u-c2ff3bb974"></a>L87–90 | 函数 | `nextNodes(map)` | 当前能走的节点：还没出发时是第一排，否则是相邻的下一排。 | ← [`move`](#u-786d0236e3) [`mapView`](#u-a03f4f5e78) [`test('只能走相邻的节点；画面不对的动作会被挡下')`](10-deploy-meta.md#u-2468ddb39a) [`moveAction`](10-deploy-meta.md#u-873697651c) |
+| <a id="u-c2ff3bb974"></a>L87–90 | 函数 | `nextNodes(map)` | 当前能走的节点：还没出发时是第一排，否则是相邻的下一排。 | ← [`move`](#u-786d0236e3) [`mapView`](#u-2684d30e3f) [`test('只能走相邻的节点；画面不对的动作会被挡下')`](10-deploy-meta.md#u-2468ddb39a) [`moveAction`](10-deploy-meta.md#u-873697651c) |
 | <a id="u-9aa8f4569c"></a>L88 | 回调 | ↳ `map.nodes.filter(fn) callback(node)` | （内联小回调） |  |
 | <a id="u-fa200383d5"></a>L88 | 回调 | ↳ `map.nodes.filter((node) => node.row === 0).map(fn) callback(node)` | （内联小回调） |  |
 | <a id="u-f917d9c51d"></a>L89 | 回调 | ↳ `map.nodes.find(fn) callback(node)` | （内联小回调） |  |
@@ -1540,10 +1543,10 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 |---|---|---|---|---|
 | <a id="u-1cc2a51ba1"></a>L8 | 函数 | `isRandom(def)` | 牌里有没有随机目标的攻击。 | ← [`previewCard`](#u-b58dcbefc7) |
 | <a id="u-9f32b60166"></a>L8 | 回调 | ↳ `def.fx.some(fn) callback(fx)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-00030a70a7"></a>L10–26 | 函数 | `hitsOf(run, card, def, target)` | 在副本上打出这张牌，汇总自己对每个目标造成的伤害。 | → [`pickCount`](#u-f385d1418e) [`playCard`](#u-8559cff540) [`forkBattle`](#u-d2a85db8a0)<br>← [`previewCard`](#u-b58dcbefc7) |
+| <a id="u-00030a70a7"></a>L10–26 | 函数 | `hitsOf(run, card, def, target)` | 在副本上打出这张牌，汇总自己对每个目标造成的伤害。 | → [`pickCount`](#u-9187843b4f) [`playCard`](#u-fa76fc1641) [`forkBattle`](#u-d2a85db8a0)<br>← [`previewCard`](#u-b58dcbefc7) |
 | <a id="u-a58646035a"></a>L12 | 回调 | ↳ `battle.hand.filter(fn) callback(item)` | （内联小回调） |  |
 | <a id="u-a795ef68b3"></a>L12 | 回调 | ↳ `battle.hand.filter((item) => item !== card).slice(0, pickCo…(item)` | （内联小回调） |  |
-| <a id="u-b58dcbefc7"></a>L32–38 | 函数 | `previewCard(run, card)` | 这张牌对每个可选目标的预计伤害；随机目标的只标 `random`，不能打或不造成伤害返回 null。 | → [`blockedReason`](#u-0cda3f7a37) [`isRandom`](#u-1cc2a51ba1) [`needsTarget`](#u-ca9a99a150) [`hitsOf`](#u-00030a70a7) [`alive`](#u-b1fc58fd0c)<br>← [`handView`](#u-767d6fe659) [`test('预计伤害和真打出去的一样，算预计不改动局面')`](10-deploy-meta.md#u-030d6dfc1d) |
+| <a id="u-b58dcbefc7"></a>L32–38 | 函数 | `previewCard(run, card)` | 这张牌对每个可选目标的预计伤害；随机目标的只标 `random`，不能打或不造成伤害返回 null。 | → [`blockedReason`](#u-40b054ca40) [`isRandom`](#u-1cc2a51ba1) [`needsTarget`](#u-5758ab7665) [`hitsOf`](#u-00030a70a7) [`alive`](#u-b1fc58fd0c)<br>← [`handView`](#u-85943045ab) [`test('预计伤害和真打出去的一样，算预计不改动局面')`](10-deploy-meta.md#u-030d6dfc1d) |
 | <a id="u-c449a5af16"></a>L34 | 回调 | ↳ `def.fx.some(fn) callback(fx)` | （内联小回调） |  |
 | <a id="u-3de64c300b"></a>L37 | 回调 | ↳ `alive(run.battle).map(fn) callback(enemy)` | （内联小回调） |  |
 
@@ -1559,11 +1562,11 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-bd00f99295"></a>L1 | 注释 | `* 随机数：种子存在这一局里，每取一次就往前走一步，所以同样的局面加同样的动作结果一定相同。` |  |  |
-| <a id="u-ef65407275"></a>L4–9 | 函数 | `random(run)` | 推进局里的种子，返回 0 到 1 之间的数。 | ← [`chooseOption`](#u-015f5151c3) [`rollCard`](#u-3e2258c2cb) [`wobble`](#u-ffa9336d49) [`walk`](#u-f34d96a465) [`randomInt`](#u-89bfce2431) [`pickOne`](#u-cb85258a6e) …+3 |
+| <a id="u-ef65407275"></a>L4–9 | 函数 | `random(run)` | 推进局里的种子，返回 0 到 1 之间的数。 | ← [`chooseOption`](#u-015f5151c3) [`rollCard`](#u-8cff7928bc) [`wobble`](#u-4205574a9d) [`walk`](#u-f34d96a465) [`randomInt`](#u-89bfce2431) [`pickOne`](#u-cb85258a6e) …+3 |
 | <a id="u-89bfce2431"></a>L11 | 函数 | `randomInt(run, min, max)` | 闭区间内的随机整数。 | → [`random`](#u-ef65407275)<br>← [`spawn`](#u-516b02af81) [`walk`](#u-f34d96a465) [`afterBattle`](#u-9c0a4c4b85) |
-| <a id="u-cb85258a6e"></a>L12 | 函数 | `pickOne(run, list)` | 随机取一项。 | → [`random`](#u-ef65407275)<br>← [`spawn`](#u-516b02af81) [`targetsOf`](#u-bdb654a1cf) [`rollCard`](#u-3e2258c2cb) [`unseen`](#u-e6896e5c63) |
+| <a id="u-cb85258a6e"></a>L12 | 函数 | `pickOne(run, list)` | 随机取一项。 | → [`random`](#u-ef65407275)<br>← [`spawn`](#u-516b02af81) [`targetsOf`](#u-bdb654a1cf) [`rollCard`](#u-8cff7928bc) [`unseen`](#u-e6896e5c63) |
 | <a id="u-bb66c87746"></a>L14–21 | 函数 | `shuffle(run, list)` | 洗牌，返回新数组。 | → [`random`](#u-ef65407275)<br>← [`startBattle`](#u-e75b1f989b) [`drawCards`](#u-6d7f390d28) [`walk`](#u-f34d96a465) [`pickSome`](#u-6bf266e18e) |
-| <a id="u-6bf266e18e"></a>L23 | 函数 | `pickSome(run, list, count)` | 随机取几项，不重复。 | → [`shuffle`](#u-bb66c87746)<br>← [`rollRelics`](#u-6631547c87) [`OPS.refineRandom`](#u-dfe553afbc) |
+| <a id="u-6bf266e18e"></a>L23 | 函数 | `pickSome(run, list, count)` | 随机取几项，不重复。 | → [`shuffle`](#u-bb66c87746)<br>← [`rollRelics`](#u-bc3059de7f) [`OPS.refineRandom`](#u-dfe553afbc) |
 | <a id="u-e775505cf1"></a>L26–33 | 函数 | `pickWeighted(run, entries)` | 按权重取一项。 | → [`random`](#u-ef65407275)<br>← [`assign`](#u-0e0c316201) |
 | <a id="u-ae419b3c20"></a>L27 | 回调 | ↳ `entries.reduce(fn) callback(sum, [, weight])` | （内联小回调） |  |
 
@@ -1587,7 +1590,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-7665a1d587"></a>L10 | 函数 | `refinable(card)` | 牌能不能精修：不是杂音且还没精修。 | ← [`deckView`](#u-83c07d37fd) |
+| <a id="u-7665a1d587"></a>L10 | 函数 | `refinable(card)` | 牌能不能精修：不是杂音且还没精修。 | ← [`deckView`](#u-1377d6a39f) |
 | <a id="u-75ef80a654"></a>L12–16 | 函数 | `changeHp(run, n, events)` | 增减生命，限制在 0 到上限之间，变了才记事件。 | ← [`OPS.hp`](#u-368bdec274) [`OPS.hpPct`](#u-45c91b063a) [`closeReward`](#u-a77bf83ae1) [`ACTIONS.rest.rest`](#u-19c040d4c5) |
 | <a id="u-030afb4d57"></a>L18–22 | 函数 | `changeSupply(run, n, events)` | 增减补给，不低于 0。 | ← [`OPS.supply`](#u-643b9f0091) [`afterBattle`](#u-9c0a4c4b85) [`pay`](#u-5395898ba5) |
 | <a id="u-f233f50f66"></a>L24–27 | 函数 | `removeCard(run, card, events)` | 从牌组移除一张牌。 | ← [`OPS.removeNoise`](#u-6c6faccedb) [`OPS.remove`](#u-c72545cbae) [`ACTIONS.shop.buy_remove`](#u-b0b4b1be55) |
@@ -1599,16 +1602,16 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-45c91b063a"></a>L38 | 函数 | ↳ `OPS.hpPct(run, fx, card, events)` | 按生命上限的百分比增减生命。 | → [`changeHp`](#u-75ef80a654) [`percent`](#u-b27634f8cf) |
 | <a id="u-643b9f0091"></a>L39 | 函数 | ↳ `OPS.supply(run, fx, card, events)` | 按固定数增减补给。 | → [`changeSupply`](#u-030afb4d57) |
 | <a id="u-d7725cd7a7"></a>L40–44 | 函数 | ↳ `OPS.maxHp(run, fx, card, events)` | 增减生命上限；增加时当前生命一起加。 |  |
-| <a id="u-2cbb138787"></a>L45–48 | 函数 | ↳ `OPS.relic(run, fx, card, events)` | 得到一件随机收藏品。 | → [`rollRelics`](#u-6631547c87) [`gainRelic`](#u-59a19d3663) |
-| <a id="u-ac07ba6c3a"></a>L49–52 | 函数 | ↳ `OPS.card(run, fx, card, events)` | 得到一张随机牌，`rare` 时只给稀有的。 | → [`rollCards`](#u-2489b33867) [`gainCard`](#u-d1c7979535) |
-| <a id="u-2bae9fd371"></a>L53–55 | 函数 | ↳ `OPS.noise(run, fx, card, events)` | 往牌组混入几张杂音。 | → [`gainCard`](#u-d1c7979535) |
+| <a id="u-2cbb138787"></a>L45–48 | 函数 | ↳ `OPS.relic(run, fx, card, events)` | 得到一件随机收藏品。 | → [`rollRelics`](#u-bc3059de7f) [`gainRelic`](#u-d545e46a4b) |
+| <a id="u-ac07ba6c3a"></a>L49–52 | 函数 | ↳ `OPS.card(run, fx, card, events)` | 得到一张随机牌，`rare` 时只给稀有的。 | → [`rollCards`](#u-9226a87d8b) [`gainCard`](#u-12811fe3b8) |
+| <a id="u-2bae9fd371"></a>L53–55 | 函数 | ↳ `OPS.noise(run, fx, card, events)` | 往牌组混入几张杂音。 | → [`gainCard`](#u-12811fe3b8) |
 | <a id="u-6c6faccedb"></a>L56–58 | 函数 | ↳ `OPS.removeNoise(run, fx, card, events)` | 清除牌组里的全部杂音。 | → [`removeCard`](#u-f233f50f66) |
 | <a id="u-fe3ec96a2c"></a>L57 | 回调 | 　↳ `run.deck.filter(fn) callback(item)` | （内联小回调） |  |
 | <a id="u-dfe553afbc"></a>L59–61 | 函数 | ↳ `OPS.refineRandom(run, fx, card, events)` | 随机精修几张牌。 | → [`pickSome`](#u-6bf266e18e) [`refineCard`](#u-4ded307d1b) |
 | <a id="u-c72545cbae"></a>L62 | 函数 | ↳ `OPS.remove(run, fx, card, events)` | 移除选中的牌。 | → [`removeCard`](#u-f233f50f66) |
 | <a id="u-e646b29245"></a>L63 | 函数 | ↳ `OPS.refine(run, fx, card, events)` | 精修选中的牌。 | → [`refineCard`](#u-4ded307d1b) |
-| <a id="u-21e9b211fd"></a>L64 | 函数 | ↳ `OPS.copy(run, fx, card, events)` | 复制选中的牌。 | → [`gainCard`](#u-d1c7979535) |
-| <a id="u-8b66b3aca3"></a>L67 | 函数 | `runOp(run, fx, card, events)` | 执行一条战斗之外的效果。 | ← [`chooseOption`](#u-015f5151c3) [`gainRelic`](#u-59a19d3663) |
+| <a id="u-21e9b211fd"></a>L64 | 函数 | ↳ `OPS.copy(run, fx, card, events)` | 复制选中的牌。 | → [`gainCard`](#u-12811fe3b8) |
+| <a id="u-8b66b3aca3"></a>L67 | 函数 | `runOp(run, fx, card, events)` | 执行一条战斗之外的效果。 | ← [`chooseOption`](#u-015f5151c3) [`gainRelic`](#u-d545e46a4b) |
 | <a id="u-68b1cbbd97"></a>L69 | 函数 | `signed(label, n)` | 拼出“名称 +n”或“名称 −n”。 | ← [`TEXTS.hp`](#u-a20a588f55) [`TEXTS.hpPct`](#u-d7050b4938) [`TEXTS.supply`](#u-7b9a68d7a1) [`TEXTS.maxHp`](#u-36435078b0) |
 | <a id="u-28e89afd6e"></a>L71–84 | const | `TEXTS` 键：`hp` `hpPct` `supply` `maxHp` `relic` `card` `noise` `removeNoise` `refineRandom` `remove` `refine` `copy` | 每种效果的得失说明。 |  |
 | <a id="u-a20a588f55"></a>L72 | 函数 | ↳ `TEXTS.hp(fx)` | 生命增减的说明。 | → [`signed`](#u-68b1cbbd97) |
@@ -1623,7 +1626,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-11b2159129"></a>L81 | 函数 | ↳ `TEXTS.remove()` | 移除牌的说明。 |  |
 | <a id="u-d9c4dcfa3d"></a>L82 | 函数 | ↳ `TEXTS.refine()` | 精修牌的说明。 |  |
 | <a id="u-be560f7743"></a>L83 | 函数 | ↳ `TEXTS.copy()` | 复制牌的说明。 |  |
-| <a id="u-aba4ec6375"></a>L87 | 函数 | `effectTexts(list, run = null)` | 把一组效果变成得失说明列表。 | ← [`relicView`](#u-1853d08b4f) [`optionView`](#u-5a523f99fa) |
+| <a id="u-aba4ec6375"></a>L87 | 函数 | `effectTexts(list, run = null)` | 把一组效果变成得失说明列表。 | ← [`relicView`](#u-1853d08b4f) [`optionView`](#u-7cf66236eb) |
 | <a id="u-d36e36ac53"></a>L87 | 回调 | ↳ `list.map(fn) callback(fx)` | （与所在语句同范围，说明见其上级） |  |
 
 ### `app/expedition/engine/run.js` <a id="f-6cbced2037"></a>
@@ -1659,7 +1662,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-d6f49c6849"></a>L21 | const | `ACTS` | 一局有几层（3）。 |  |
-| <a id="u-f4a8ecb483"></a>L24–54 | 函数 | `createRun({ runId, seed, depth, squad, guests })` | 按队伍、深度和种子建一局：算生命和补给、发初始牌组、生成第一层路线。 | → [`bonusesOf`](#u-606d30f3c0) [`squadHp`](#u-780631d0e6) [`squadSupply`](#u-bb9b1b1a92) [`depthMods`](#u-04aaf0f463) [`squadCards`](#u-4d0df47137) [`gainCard`](#u-d1c7979535) …+1<br>← [`startRun`](#u-6c4c3dde81) [`play`](10-deploy-meta.md#u-9da5334090) [`newRun`](10-deploy-meta.md#u-0cb7f86f25) [`BLANK`](10-deploy-meta.md#u-4e7a36f64c) [`playRun`](10-deploy-meta.md#u-c717315a36) |
+| <a id="u-f4a8ecb483"></a>L24–54 | 函数 | `createRun({ runId, seed, depth, squad, guests })` | 按队伍、深度和种子建一局：算生命和补给、发初始牌组、生成第一层路线。 | → [`bonusesOf`](#u-606d30f3c0) [`squadHp`](#u-780631d0e6) [`squadSupply`](#u-bb9b1b1a92) [`depthMods`](#u-04aaf0f463) [`squadCards`](#u-4d0df47137) [`gainCard`](#u-12811fe3b8) …+1<br>← [`startRun`](#u-6c4c3dde81) [`play`](10-deploy-meta.md#u-9da5334090) [`newRun`](10-deploy-meta.md#u-0cb7f86f25) [`BLANK`](10-deploy-meta.md#u-4e7a36f64c) [`playRun`](10-deploy-meta.md#u-c717315a36) |
 | <a id="u-14f66c62f6"></a>L35 | 回调 | ↳ `bonusesOf(squad).map(fn) callback(bonus)` | （内联小回调） |  |
 | <a id="u-b594709117"></a>L56–64 | 函数 | `finishRun(run, outcome, events)` | 结束一局：清掉当前画面的数据，算好分数。 | → [`scoreOf`](#u-a4a03b1e5b)<br>← [`afterBattle`](#u-9c0a4c4b85) [`ACTIONS.event.choose`](#u-c78fe36c49) [`perform`](#u-9f6bfb6fa9) |
 | <a id="u-501f0dd7ca"></a>L66–68 | 函数 | `toMap(run)` | 回到选路线的画面。 | ← [`closeReward`](#u-a77bf83ae1) [`ACTIONS.shop.leave`](#u-95b3c9643c) [`ACTIONS.rest.rest`](#u-19c040d4c5) [`ACTIONS.rest.refine`](#u-fa243cb8c1) [`ACTIONS.event.leave`](#u-f7253a1960) |
@@ -1673,36 +1676,36 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-d00d54b5f0"></a>L84 | 函数 | ↳ `ENTER.elite(run, events)` | 强敌：从该层两种里挑没见过的开战。 | → [`startBattle`](#u-e75b1f989b) [`unseen`](#u-e6896e5c63) |
 | <a id="u-641bd2fa0d"></a>L84 | 回调 | 　↳ `unseen(run) callback(id)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-8e064eda0d"></a>L85 | 函数 | ↳ `ENTER.boss(run, events)` | 开始该层的首领战。 | → [`startBattle`](#u-e75b1f989b) |
-| <a id="u-8f566af232"></a>L86 | 函数 | ↳ `ENTER.shop(run)` | 走进行商时生成这一家的货。 | → [`openShop`](#u-765d4a6b97) |
+| <a id="u-8f566af232"></a>L86 | 函数 | ↳ `ENTER.shop(run)` | 走进行商时生成这一家的货。 | → [`openShop`](#u-e74572ec28) |
 | <a id="u-d2a8fd700c"></a>L87 | 函数 | ↳ `ENTER.rest()` | 休整不用准备。 |  |
 | <a id="u-69de8adcd6"></a>L88–90 | 函数 | ↳ `ENTER.event(run)` | 挑一个没见过的际遇。 | → [`unseen`](#u-e6896e5c63) |
 | <a id="u-70838a0f8a"></a>L89 | 回调 | 　↳ `unseen(run) callback(event)` | （内联小回调） |  |
 | <a id="u-786d0236e3"></a>L93–103 | 函数 | `move(run, { node: id }, events)` | 走到相邻节点，记下路径并进入对应画面。 | → [`nextNodes`](#u-c2ff3bb974) [`HttpError`](#u-3d8d4af116) |
 | <a id="u-9a4a29d74b"></a>L94 | 回调 | ↳ `run.map.nodes.find(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-9c0a4c4b85"></a>L106–132 | 函数 | `afterBattle(run, events)` | 战斗分出胜负后：输了或打穿第三层就结束，否则发补给、收藏品并摆出选牌。 | → [`finishRun`](#u-b594709117) [`randomInt`](#u-89bfce2431) [`modOf`](#u-f946ff237f) [`changeSupply`](#u-030afb4d57) [`rollRelics`](#u-6631547c87) [`gainRelic`](#u-59a19d3663) …+1<br>← [`ACTIONS.battle.play`](#u-fab6256744) [`ACTIONS.battle.end_turn`](#u-55ada0f102) |
+| <a id="u-9c0a4c4b85"></a>L106–132 | 函数 | `afterBattle(run, events)` | 战斗分出胜负后：输了或打穿第三层就结束，否则发补给、收藏品并摆出选牌。 | → [`finishRun`](#u-b594709117) [`randomInt`](#u-89bfce2431) [`modOf`](#u-f946ff237f) [`changeSupply`](#u-030afb4d57) [`rollRelics`](#u-bc3059de7f) [`gainRelic`](#u-d545e46a4b) …+1<br>← [`ACTIONS.battle.play`](#u-fab6256744) [`ACTIONS.battle.end_turn`](#u-55ada0f102) |
 | <a id="u-a77bf83ae1"></a>L135–145 | 函数 | `closeReward(run, events)` | 奖励处理完回到地图；击败首领则进入下一层并回复生命。 | → [`toMap`](#u-501f0dd7ca) [`createMap`](#u-4393881025) [`depthMods`](#u-04aaf0f463) [`changeHp`](#u-75ef80a654)<br>← [`ACTIONS.reward.take_card`](#u-ad3f747dee) [`ACTIONS.reward.skip_card`](#u-1f7e6589dc) [`ACTIONS.reward.take_relic`](#u-48f5ac281e) [`ACTIONS.reward.skip_relic`](#u-e34dd648c7) |
 | <a id="u-79c9d71569"></a>L147–151 | 函数 | `choice(list, index, message)` | 按下标取一项，下标不对就报错。 | → [`HttpError`](#u-3d8d4af116)<br>← [`buy`](#u-932492f40b) [`ACTIONS.reward.take_card`](#u-ad3f747dee) [`ACTIONS.reward.take_relic`](#u-48f5ac281e) |
 | <a id="u-1c60fbbc83"></a>L153–157 | 函数 | `deckCard(run, uid, test = () => true)` | 按编号从牌组取一张牌，不存在或不符合条件就报错。 | → [`HttpError`](#u-3d8d4af116)<br>← [`ACTIONS.shop.buy_remove`](#u-b0b4b1be55) [`ACTIONS.rest.refine`](#u-fa243cb8c1) |
 | <a id="u-3261559e06"></a>L153 | 回调 | ↳ `(anonymous fn)()` | （内联小回调） |  |
 | <a id="u-8e892eb479"></a>L154 | 回调 | ↳ `run.deck.find(fn) callback(item)` | （内联小回调） |  |
 | <a id="u-5395898ba5"></a>L159–162 | 函数 | `pay(run, price, events)` | 扣补给，不够就报错。 | → [`HttpError`](#u-3d8d4af116) [`changeSupply`](#u-030afb4d57)<br>← [`buy`](#u-932492f40b) [`ACTIONS.shop.buy_remove`](#u-b0b4b1be55) |
-| <a id="u-932492f40b"></a>L164–171 | 函数 | `buy(run, kind, index, events)` | 在行商买牌或收藏品。 | → [`choice`](#u-79c9d71569) [`HttpError`](#u-3d8d4af116) [`pay`](#u-5395898ba5) [`priceOf`](#u-e6e1750d68) [`gainCard`](#u-d1c7979535) [`gainRelic`](#u-59a19d3663)<br>← [`ACTIONS.shop.buy_card`](#u-195fd73a91) [`ACTIONS.shop.buy_relic`](#u-f4ec7c5d49) |
+| <a id="u-932492f40b"></a>L164–171 | 函数 | `buy(run, kind, index, events)` | 在行商买牌或收藏品。 | → [`choice`](#u-79c9d71569) [`HttpError`](#u-3d8d4af116) [`pay`](#u-5395898ba5) [`priceOf`](#u-7fa21abc59) [`gainCard`](#u-12811fe3b8) [`gainRelic`](#u-d545e46a4b)<br>← [`ACTIONS.shop.buy_card`](#u-195fd73a91) [`ACTIONS.shop.buy_relic`](#u-f4ec7c5d49) |
 | <a id="u-c32f5b7f8e"></a>L174–243 | const | `ACTIONS` 键：`map` `battle` `reward` `shop` `rest` `event` `over` | 每个画面允许的动作和处理函数。 |  |
-| <a id="u-fab6256744"></a>L177–180 | 函数 | ↳ `ACTIONS.battle.play(run, action, events)` | 出牌，然后检查战斗是否结束。 | → [`playCard`](#u-8559cff540) [`afterBattle`](#u-9c0a4c4b85) |
-| <a id="u-55ada0f102"></a>L181–184 | 函数 | ↳ `ACTIONS.battle.end_turn(run, action, events)` | 结束回合，然后检查战斗是否结束。 | → [`endTurn`](#u-f1f4f1fc96) [`afterBattle`](#u-9c0a4c4b85) |
-| <a id="u-ad3f747dee"></a>L187–191 | 函数 | ↳ `ACTIONS.reward.take_card(run, { index }, events)` | 从奖励里拿一张牌。 | → [`gainCard`](#u-d1c7979535) [`choice`](#u-79c9d71569) [`closeReward`](#u-a77bf83ae1) |
+| <a id="u-fab6256744"></a>L177–180 | 函数 | ↳ `ACTIONS.battle.play(run, action, events)` | 出牌，然后检查战斗是否结束。 | → [`playCard`](#u-fa76fc1641) [`afterBattle`](#u-9c0a4c4b85) |
+| <a id="u-55ada0f102"></a>L181–184 | 函数 | ↳ `ACTIONS.battle.end_turn(run, action, events)` | 结束回合，然后检查战斗是否结束。 | → [`endTurn`](#u-512bb486fe) [`afterBattle`](#u-9c0a4c4b85) |
+| <a id="u-ad3f747dee"></a>L187–191 | 函数 | ↳ `ACTIONS.reward.take_card(run, { index }, events)` | 从奖励里拿一张牌。 | → [`gainCard`](#u-12811fe3b8) [`choice`](#u-79c9d71569) [`closeReward`](#u-a77bf83ae1) |
 | <a id="u-1f7e6589dc"></a>L192–195 | 函数 | ↳ `ACTIONS.reward.skip_card(run, action, events)` | 放弃这次的选牌，牌组不变。 | → [`closeReward`](#u-a77bf83ae1) |
-| <a id="u-48f5ac281e"></a>L196–200 | 函数 | ↳ `ACTIONS.reward.take_relic(run, { index }, events)` | 从首领奖励里拿一件收藏品。 | → [`gainRelic`](#u-59a19d3663) [`choice`](#u-79c9d71569) [`closeReward`](#u-a77bf83ae1) |
+| <a id="u-48f5ac281e"></a>L196–200 | 函数 | ↳ `ACTIONS.reward.take_relic(run, { index }, events)` | 从首领奖励里拿一件收藏品。 | → [`gainRelic`](#u-d545e46a4b) [`choice`](#u-79c9d71569) [`closeReward`](#u-a77bf83ae1) |
 | <a id="u-e34dd648c7"></a>L201–204 | 函数 | ↳ `ACTIONS.reward.skip_relic(run, action, events)` | 不拿收藏品。 | → [`closeReward`](#u-a77bf83ae1) |
 | <a id="u-195fd73a91"></a>L207 | 函数 | ↳ `ACTIONS.shop.buy_card(run, { index }, events)` | 花补给买下一张牌加入牌组。 | → [`buy`](#u-932492f40b) |
 | <a id="u-f4ec7c5d49"></a>L208 | 函数 | ↳ `ACTIONS.shop.buy_relic(run, { index }, events)` | 买一件收藏品。 | → [`buy`](#u-932492f40b) |
-| <a id="u-b0b4b1be55"></a>L209–216 | 函数 | ↳ `ACTIONS.shop.buy_remove(run, { uid }, events)` | 花补给删一张牌，每个行商限一次。 | → [`HttpError`](#u-3d8d4af116) [`deckCard`](#u-1c60fbbc83) [`pay`](#u-5395898ba5) [`removePrice`](#u-b179136e16) [`removeCard`](#u-f233f50f66) |
+| <a id="u-b0b4b1be55"></a>L209–216 | 函数 | ↳ `ACTIONS.shop.buy_remove(run, { uid }, events)` | 花补给删一张牌，每个行商限一次。 | → [`HttpError`](#u-3d8d4af116) [`deckCard`](#u-1c60fbbc83) [`pay`](#u-5395898ba5) [`removePrice`](#u-afdaf4e12c) [`removeCard`](#u-f233f50f66) |
 | <a id="u-95b3c9643c"></a>L217–220 | 函数 | ↳ `ACTIONS.shop.leave(run)` | 离开行商，清掉货架并回到地图。 | → [`toMap`](#u-501f0dd7ca) |
 | <a id="u-19c040d4c5"></a>L223–226 | 函数 | ↳ `ACTIONS.rest.rest(run, action, events)` | 休整回复生命。 | → [`changeHp`](#u-75ef80a654) [`restAmount`](#u-dc90518d6a) [`toMap`](#u-501f0dd7ca) |
 | <a id="u-fa243cb8c1"></a>L227–230 | 函数 | ↳ `ACTIONS.rest.refine(run, { uid }, events)` | 休整精修一张牌。 | → [`refineCard`](#u-4ded307d1b) [`deckCard`](#u-1c60fbbc83) [`toMap`](#u-501f0dd7ca) |
 | <a id="u-c78fe36c49"></a>L233–236 | 函数 | ↳ `ACTIONS.event.choose(run, action, events)` | 选择际遇选项，生命归零则这一局结束。 | → [`chooseOption`](#u-015f5151c3) [`finishRun`](#u-b594709117) |
 | <a id="u-f7253a1960"></a>L237–240 | 函数 | ↳ `ACTIONS.event.leave(run)` | 选完之后离开际遇，回到地图。 | → [`leaveEvent`](#u-b55b8fdc9e) [`toMap`](#u-501f0dd7ca) |
-| <a id="u-dc90518d6a"></a>L245 | 函数 | `restAmount(run)` | 休整能回复多少生命，算上深度和收藏品，至少 5%。 | → [`depthMods`](#u-04aaf0f463) [`modOf`](#u-f946ff237f)<br>← [`ACTIONS.rest.rest`](#u-19c040d4c5) [`publicRun`](#u-ec2df03c25) [`checked.backpack`](10-deploy-meta.md#u-714490337f) [`checked.lunchbox`](10-deploy-meta.md#u-81ae542679) |
+| <a id="u-dc90518d6a"></a>L245 | 函数 | `restAmount(run)` | 休整能回复多少生命，算上深度和收藏品，至少 5%。 | → [`depthMods`](#u-04aaf0f463) [`modOf`](#u-f946ff237f)<br>← [`ACTIONS.rest.rest`](#u-19c040d4c5) [`publicRun`](#u-23c76df20d) [`checked.backpack`](10-deploy-meta.md#u-32e35c4e61) [`checked.lunchbox`](10-deploy-meta.md#u-b4f677a5ab) |
 | <a id="u-9f6bfb6fa9"></a>L248–259 | 函数 | `perform(run, action)` | 执行一个动作，直接改局面并返回事件；`abandon` 在任何画面都行。 | → [`HttpError`](#u-3d8d4af116) [`finishRun`](#u-b594709117)<br>← [`step`](#u-e12a502d6f) [`act`](#u-a156ac379c) [`test('休整二选一；行商买牌、买收藏品、删牌，补给不够就买不了')`](10-deploy-meta.md#u-ab2a820843) [`test('战斗奖励：强敌给收藏品，速写本多一张可选，路线图多给补给；首领三选一后进下一层')`](10-deploy-meta.md#u-0036a52844) [`win`](10-deploy-meta.md#u-f8110fc46b) [`test('际遇：每个选项都能选，补给和牌的条件挡得住，选完才能走')`](10-deploy-meta.md#u-174f8fed79) …+2 |
 | <a id="u-e12a502d6f"></a>L262–266 | 函数 | `step(run, action)` | `perform` 的安全版本：先复制再执行，不动原局面。 | → [`perform`](#u-9f6bfb6fa9)<br>← [`test('只能走相邻的节点；画面不对的动作会被挡下')`](10-deploy-meta.md#u-2468ddb39a) |
 
@@ -1751,10 +1754,10 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-0615a674c1"></a>L7 | const | `SQUAD_SIZE` | 一队几位干员（4）。 |  |
-| <a id="u-74bc9572d4"></a>L10–15 | 函数 | `memberOf(card, borrowed = false)` | 把目录里的卡变成队员，大隐藏按精二算强度。 | → [`hpOf`](#u-68c3f760e7) [`powerOf`](#u-d62e98c822)<br>← [`rollCard`](#u-3e2258c2cb) [`openShop`](#u-765d4a6b97) [`brief`](#u-e79cde94c7) [`checkSquad`](#u-552fda97c5) [`newRun`](10-deploy-meta.md#u-0cb7f86f25) [`SQUAD`](10-deploy-meta.md#u-c9cef93984) …+1 |
+| <a id="u-74bc9572d4"></a>L10–15 | 函数 | `memberOf(card, borrowed = false)` | 把目录里的卡变成队员，大隐藏按精二算强度。 | → [`hpOf`](#u-68c3f760e7) [`powerOf`](#u-d62e98c822)<br>← [`rollCard`](#u-8cff7928bc) [`openShop`](#u-e74572ec28) [`brief`](#u-e79cde94c7) [`checkSquad`](#u-552fda97c5) [`newRun`](10-deploy-meta.md#u-0cb7f86f25) [`SQUAD`](10-deploy-meta.md#u-c9cef93984) …+1 |
 | <a id="u-dee5011907"></a>L17–21 | 函数 | `countBy(squad, field)` | 按某个字段数人数，只留 2 位以上的。 | ← [`bonusesOf`](#u-606d30f3c0) |
 | <a id="u-57f0d34a22"></a>L20 | 回调 | ↳ `[...counts].filter(fn) callback([value, count])` | （内联小回调） |  |
-| <a id="u-606d30f3c0"></a>L24–34 | 函数 | `bonusesOf(squad)` | 这支队伍生效的职业和阵营加成。 | → [`countBy`](#u-dee5011907)<br>← [`createRun`](#u-f4a8ecb483) [`squadHp`](#u-780631d0e6) [`squadSupply`](#u-bb9b1b1a92) [`publicRun`](#u-ec2df03c25) [`previewSquad`](#u-d73ac65604) |
+| <a id="u-606d30f3c0"></a>L24–34 | 函数 | `bonusesOf(squad)` | 这支队伍生效的职业和阵营加成。 | → [`countBy`](#u-dee5011907)<br>← [`createRun`](#u-f4a8ecb483) [`squadHp`](#u-780631d0e6) [`squadSupply`](#u-bb9b1b1a92) [`publicRun`](#u-23c76df20d) [`previewSquad`](#u-d73ac65604) |
 | <a id="u-aa895e378c"></a>L25–28 | 回调 | ↳ `countBy(squad, 'profession').map(fn) callback([job, count])` | 生成一条职业加成，3 位以上用第二档。 |  |
 | <a id="u-2300e99b86"></a>L29–32 | 回调 | ↳ `countBy(squad, 'team').map(fn) callback([team, count])` | 生成一条阵营加成，3 位以上用第二档。 |  |
 | <a id="u-5f470503c6"></a>L37–42 | 函数 | `bonusTriggers(run)` | 取出战斗里会触发的职业加成，阵营加成不在战斗里触发。 | ← [`fire`](#u-f9e4ca518e) |
@@ -1770,10 +1773,10 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 ### `app/expedition/engine/text.js` <a id="f-278ebd6f9b"></a>
 
-> 由效果数据生成说明文字，保证写的和实际一致。
+> 由效果数据生成的文字：整句说明，以及小牌面上带代价、条件、持续和对象的要点。
 
-- 类型 js · 129 行 · 5,338 字节 · blob `0b8c13b9a9` · 解析：acorn (module) · 索引单元 34
-- 被引用：[`app/expedition/engine/view.js`](#f-f7631add98)、[`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e)
+- 类型 js · 195 行 · 8,616 字节 · blob `030e48fdbe` · 解析：acorn (module) · 索引单元 60
+- 被引用：[`app/expedition/engine/view.js`](#f-f7631add98)、[`test/expedition-brief.test.mjs`](10-deploy-meta.md#f-2f29d8e442)、[`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e)
 - 引用：[`app/expedition/content/cards.js`](#f-605a9c88bc)、[`app/expedition/content/keywords.js`](#f-f02e1cb421)、[`app/expedition/engine/values.js`](#f-962c38c450)
 
 **导入**
@@ -1784,7 +1787,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-4e67ff6d9e"></a>L6 | `../content/keywords.js` | `STATUSES` | [`app/expedition/content/keywords.js`](#f-f02e1cb421) |
 | <a id="u-d526ccf41a"></a>L7 | `./values.js` | `CONDITIONS, COUNTS, finalHit, scaled, val` | [`app/expedition/engine/values.js`](#f-962c38c450) |
 
-**导出**：[`triggerParts`](#u-26f3adfd47)、[`finish`](#u-4835c1cbc4)、[`plain`](#u-aef6ab1f32)、[`cardParts`](#u-6e66dbc676)、[`triggerText`](#u-dd91040eda)
+**导出**：[`triggerParts`](#u-26f3adfd47)、[`finish`](#u-4835c1cbc4)、[`plain`](#u-aef6ab1f32)、[`cardParts`](#u-6e66dbc676)、[`triggerText`](#u-dd91040eda)、[`briefOf`](#u-e99a5a37b5)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -1817,8 +1820,34 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-4835c1cbc4"></a>L110–117 | 函数 | `finish(parts)` | 合并相邻文字并补上句号。 | ← [`cardParts`](#u-6e66dbc676) [`triggerText`](#u-dd91040eda) |
 | <a id="u-aef6ab1f32"></a>L119 | 函数 | `plain(parts)` | 把片段拼成纯文字。 | ← [`triggerText`](#u-dd91040eda) [`cardView`](#u-932762c90a) [`test('每张牌打出后发生的，和说明写的一样（原版和精修）')`](10-deploy-meta.md#u-ddd1f8a026) |
 | <a id="u-e7b3eda0f1"></a>L119 | 回调 | ↳ `parts.map(fn) callback(part)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-6e66dbc676"></a>L122–127 | 函数 | `cardParts(card, live = null)` | 一张牌的说明片段；传入当前局面时数字按攻势和虚弱算好。 | → [`finish`](#u-4835c1cbc4) [`joined`](#u-e1de26d60b)<br>← [`cardView`](#u-932762c90a) [`handView`](#u-767d6fe659) [`test('每张牌打出后发生的，和说明写的一样（原版和精修）')`](10-deploy-meta.md#u-ddd1f8a026) |
-| <a id="u-dd91040eda"></a>L129 | 函数 | `triggerText(trigger, env = {})` | 触发类效果的纯文字说明。 | → [`plain`](#u-aef6ab1f32) [`finish`](#u-4835c1cbc4) [`triggerParts`](#u-26f3adfd47)<br>← [`relicView`](#u-1853d08b4f) [`bonusView`](#u-9e3761e790) [`enemyView`](#u-0a1574a5ac) [`battleView`](#u-cab6f2a871) [`effectsAfter`](10-deploy-meta.md#u-baa944f65e) [`test('持续牌：到了时机就触发，效果和说明一样')`](10-deploy-meta.md#u-f643d6b737) …+1 |
+| <a id="u-6e66dbc676"></a>L122–127 | 函数 | `cardParts(card, live = null)` | 一张牌的说明片段；传入当前局面时数字按攻势和虚弱算好。 | → [`finish`](#u-4835c1cbc4) [`joined`](#u-e1de26d60b)<br>← [`cardView`](#u-932762c90a) [`handView`](#u-85943045ab) [`test('每张牌打出后发生的，和说明写的一样（原版和精修）')`](10-deploy-meta.md#u-ddd1f8a026) |
+| <a id="u-dd91040eda"></a>L129 | 函数 | `triggerText(trigger, env = {})` | 触发类效果的纯文字说明。 | → [`plain`](#u-aef6ab1f32) [`finish`](#u-4835c1cbc4) [`triggerParts`](#u-26f3adfd47)<br>← [`relicView`](#u-1853d08b4f) [`bonusView`](#u-9e3761e790) [`enemyView`](#u-53505360d5) [`battleView`](#u-21d47808a9) [`effectsAfter`](10-deploy-meta.md#u-baa944f65e) [`test('持续牌：到了时机就触发，效果和说明一样')`](10-deploy-meta.md#u-f643d6b737) …+1 |
+| <a id="u-8d9cc617ee"></a>L131 | 注释 | `---------- 小牌面的要点 ----------` |  |  |
+| <a id="u-427b5f8d6a"></a>L138 | const | `SCOPE` 键：`foes` `random` | 对全体、对随机一名时写在数字旁的两个字。 |  |
+| <a id="u-a63edf7bf2"></a>L139 | 函数 | `scopeOf(fx)` | 一条效果对谁：全体、随机，无视护盾的写穿透，普通单体不写。 | ← [`hitLabel`](#u-7ce8816856) [`BRIEFS.hit`](#u-dad577efce) [`BRIEFS.lose`](#u-c34a73a126) [`BRIEFS.status`](#u-f08b25892c) |
+| <a id="u-7ce8816856"></a>L141 | 函数 | `hitLabel(fx)` | 伤害的名称，已经写了对谁时省掉。 | → [`scopeOf`](#u-a63edf7bf2)<br>← [`BRIEFS.hit`](#u-dad577efce) [`BRIEFS.lose`](#u-c34a73a126) |
+| <a id="u-61f48b3c04"></a>L143–160 | const | `BRIEFS` 键：`hit` `block` `heal` `lose` `status` `draw` `energy` `cleanse` `burst` `toss` | 每种效果怎么变成一条要点：图标、名称、数值、是不是代价。 |  |
+| <a id="u-dad577efce"></a>L144–148 | 函数 | ↳ `BRIEFS.hit(env, fx)` | 伤害要点；传了局面时按攻势和虚弱算好，同时留下牌面原值。 | → [`scaled`](#u-b2efc63187) [`finalHit`](#u-19aff19d30) [`hitLabel`](#u-7ce8816856) [`scopeOf`](#u-a63edf7bf2) [`val`](#u-0ab373c010) |
+| <a id="u-3438d78365"></a>L149 | 函数 | ↳ `BRIEFS.block(env, fx)` | 护盾要点，数值跟着干员练度走。 | → [`scaled`](#u-b2efc63187) |
+| <a id="u-5218336dbd"></a>L150 | 函数 | ↳ `BRIEFS.heal(env, fx)` | 回复要点，数值跟着干员练度走。 | → [`scaled`](#u-b2efc63187) |
+| <a id="u-c34a73a126"></a>L151–153 | 函数 | ↳ `BRIEFS.lose(env, fx)` | 失去生命的要点：自己失去算代价，敌人失去按伤害写。 | → [`val`](#u-0ab373c010) [`hitLabel`](#u-7ce8816856) [`scopeOf`](#u-a63edf7bf2) |
+| <a id="u-f08b25892c"></a>L154 | 函数 | ↳ `BRIEFS.status(env, fx)` | 挂状态的要点，对全体或随机时带上对象。 | → [`scopeOf`](#u-a63edf7bf2) [`val`](#u-0ab373c010) |
+| <a id="u-716a486676"></a>L155 | 函数 | ↳ `BRIEFS.draw(env, fx)` | 抽牌的要点：图标、名称和张数。 | → [`val`](#u-0ab373c010) |
+| <a id="u-1ed428f8cb"></a>L156 | 函数 | ↳ `BRIEFS.energy(env, fx)` | 获得费用的要点：图标、名称和点数。 | → [`val`](#u-0ab373c010) |
+| <a id="u-6a942113f9"></a>L157 | 函数 | ↳ `BRIEFS.cleanse()` | 清除减益的要点，没有数字。 |  |
+| <a id="u-44b7322c29"></a>L158 | 函数 | ↳ `BRIEFS.burst()` | 立刻结算灼燃的要点，没有数字。 |  |
+| <a id="u-242ba97cb3"></a>L159 | 函数 | ↳ `BRIEFS.toss({ pick })` | 弃牌或耗牌的要点，算代价。 |  |
+| <a id="u-6baeda9ec0"></a>L163–169 | const | `LEADS` 键：`turnStart` `turnEnd` `playAttack` `heal` `discard` | 持续效果的时机怎么写在要点前面，如每回合、回复时。 |  |
+| <a id="u-83e6ed6b39"></a>L164 | 函数 | ↳ `LEADS.turnStart()` | 回合开始触发的，写每回合。 |  |
+| <a id="u-48041c21f0"></a>L165 | 函数 | ↳ `LEADS.turnEnd()` | 回合结束触发的，写每回合。 |  |
+| <a id="u-6e90a7a0b6"></a>L166 | 函数 | ↳ `LEADS.playAttack(every)` | 每打出几张攻击牌触发的，写出张数。 |  |
+| <a id="u-943a1586b8"></a>L167 | 函数 | ↳ `LEADS.heal()` | 回复生命时触发的写法。 |  |
+| <a id="u-52eebc3af8"></a>L168 | 函数 | ↳ `LEADS.discard()` | 因效果弃牌时触发的写法。 |  |
+| <a id="u-9d2802fc98"></a>L171–174 | 函数 | `item(env, fx, more = {})` | 把一条效果写成完整的要点，补上默认字段；随局面增加的带加号标记。 | ← [`briefOf`](#u-e99a5a37b5) |
+| <a id="u-e99a5a37b5"></a>L177–195 | 函数 | `briefOf(card, live = null)` | 一张牌的全部要点，代价排最前；持续效果带时机，条件加成并进前面的数字或单独写若。 | → [`val`](#u-0ab373c010) [`item`](#u-9d2802fc98)<br>← [`cardView`](#u-932762c90a) [`handView`](#u-85943045ab) [`test('小牌面：效果数据里的每一条都有着落，代价排在最前，没有条件的不乱加记号')`](10-deploy-meta.md#u-eb27439bf8) |
+| <a id="u-44efca62d4"></a>L185 | 回调 | ↳ `fx.fx.map(fn) callback(inner)` | （内联小回调） |  |
+| <a id="u-929f121ea0"></a>L194 | 回调 | ↳ `out.filter(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-7adb7be166"></a>L194 | 回调 | ↳ `out.filter(fn) callback(one)` | （内联小回调） |  |
 
 ### `app/expedition/engine/triggers.js` <a id="f-e5794311ec"></a>
 
@@ -1845,9 +1874,9 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 |---|---|---|---|---|
 | <a id="u-6c7cbc976c"></a>L16 | const | `MAX_DEPTH` | 触发套触发最多几层，防止停不下来。 |  |
 | <a id="u-e6f998dc75"></a>L19–35 | 函数 | `ready(ctx, holder, trigger)` | 计数并判断这次是否生效：条件、每几次、每回合上限。 | → [`val`](#u-0ab373c010)<br>← [`attempt`](#u-7704b47667) |
-| <a id="u-27246283a3"></a>L37 | 函数 | `passiveOf(enemy)` | 敌人当前阶段的机制，没有返回 null。 | ← [`fire`](#u-f9e4ca518e) [`enemyView`](#u-0a1574a5ac) |
+| <a id="u-27246283a3"></a>L37 | 函数 | `passiveOf(enemy)` | 敌人当前阶段的机制，没有返回 null。 | ← [`fire`](#u-f9e4ca518e) [`enemyView`](#u-53505360d5) |
 | <a id="u-0522a75fa6"></a>L38 | 函数 | `auraDef(aura)` | 持续牌对应的触发数据。 | ← [`fire`](#u-f9e4ca518e) |
-| <a id="u-f9e4ca518e"></a>L40–64 | 函数 | `fire(parent, on)` | 某个时机发生：依次尝试收藏品、队伍加成、持续牌和敌人机制。 | → [`attempt`](#u-7704b47667) [`bonusTriggers`](#u-5f470503c6) [`auraDef`](#u-0522a75fa6) [`alive`](#u-b1fc58fd0c) [`passiveOf`](#u-27246283a3)<br>← [`startTurn`](#u-3c4e74dec9) [`settle`](#u-bae7ceb9fa) [`playCard`](#u-8559cff540) [`enemyPhase`](#u-9196c40ca9) [`endTurn`](#u-f1f4f1fc96) [`fall`](#u-102099d94c) …+6 |
+| <a id="u-f9e4ca518e"></a>L40–64 | 函数 | `fire(parent, on)` | 某个时机发生：依次尝试收藏品、队伍加成、持续牌和敌人机制。 | → [`attempt`](#u-7704b47667) [`bonusTriggers`](#u-5f470503c6) [`auraDef`](#u-0522a75fa6) [`alive`](#u-b1fc58fd0c) [`passiveOf`](#u-27246283a3)<br>← [`startTurn`](#u-4ac701f1c1) [`settle`](#u-9e1a5dc7f1) [`playCard`](#u-fa76fc1641) [`enemyPhase`](#u-a048d52e94) [`endTurn`](#u-512bb486fe) [`fall`](#u-102099d94c) …+6 |
 | <a id="u-7704b47667"></a>L46–50 | 函数 | ↳ `attempt(holder, trigger, ctx, event)` | 时机和次数都符合时记一条事件并执行效果。 | → [`ready`](#u-e6f998dc75) [`runEffects`](#u-f76544d6d5)<br>← [`fire`](#u-f9e4ca518e) |
 
 ### `app/expedition/engine/values.js` <a id="f-962c38c450"></a>
@@ -1868,11 +1897,11 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-0ab373c010"></a>L5 | 函数 | `val(value, up)` | 按是否精修取数值，单个数表示不变。 | ← [`blockedReason`](#u-0cda3f7a37) [`playCard`](#u-8559cff540) [`statusAmount`](#u-aa11af3e2e) [`OPS.hit`](#u-f96a5525f0) [`OPS.lose`](#u-dbd0d179a6) [`OPS.draw`](#u-16df642661) …+17 |
-| <a id="u-b2efc63187"></a>L8 | 函数 | `scaled(value, { up = false, power = 1 })` | 随干员强度浮动后的数值，至少 1。 | → [`val`](#u-0ab373c010)<br>← [`amountOf`](#u-c57c2dfac0) [`partOf`](#u-ecc67b2ca1) [`WRITERS.hit`](#u-835f133e23) [`WRITERS.block`](#u-1a6dbf5bc1) [`WRITERS.heal`](#u-e01a5c1f03) [`baseHit`](#u-dab2cb877c) |
-| <a id="u-f946ff237f"></a>L11–15 | 函数 | `modOf(run, key)` | 所有收藏品某一项常驻修正之和。 | ← [`startTurn`](#u-3c4e74dec9) [`fall`](#u-102099d94c) [`statusAmount`](#u-aa11af3e2e) [`priceOf`](#u-e6e1750d68) [`afterBattle`](#u-9c0a4c4b85) [`restAmount`](#u-dc90518d6a) …+1 |
-| <a id="u-50384b402e"></a>L17 | 函数 | `stacks(unit, id)` | 单位身上某种状态的层数，护盾也算。 | ← [`burnTick`](#u-029b1f3700) [`regenTick`](#u-4e63efb548) [`startTurn`](#u-3c4e74dec9) [`enemyAct`](#u-f358d931ed) [`fadeStatuses`](#u-cfe59be59b) [`strike`](#u-d01b3a8311) …+7 |
-| <a id="u-b1fc58fd0c"></a>L18 | 函数 | `alive(battle)` | 还活着的敌人。 | ← [`forecast`](#u-69daea7caf) [`refreshIntents`](#u-013a74bebe) [`settle`](#u-bae7ceb9fa) [`playCard`](#u-8559cff540) [`fadeStatuses`](#u-cfe59be59b) [`enemyPhase`](#u-9196c40ca9) …+7 |
+| <a id="u-0ab373c010"></a>L5 | 函数 | `val(value, up)` | 按是否精修取数值，单个数表示不变。 | ← [`blockedReason`](#u-40b054ca40) [`playCard`](#u-fa76fc1641) [`statusAmount`](#u-aa11af3e2e) [`OPS.hit`](#u-f96a5525f0) [`OPS.lose`](#u-dbd0d179a6) [`OPS.draw`](#u-16df642661) …+23 |
+| <a id="u-b2efc63187"></a>L8 | 函数 | `scaled(value, { up = false, power = 1 })` | 随干员强度浮动后的数值，至少 1。 | → [`val`](#u-0ab373c010)<br>← [`amountOf`](#u-c57c2dfac0) [`partOf`](#u-ecc67b2ca1) [`WRITERS.hit`](#u-835f133e23) [`WRITERS.block`](#u-1a6dbf5bc1) [`WRITERS.heal`](#u-e01a5c1f03) [`BRIEFS.hit`](#u-dad577efce) …+3 |
+| <a id="u-f946ff237f"></a>L11–15 | 函数 | `modOf(run, key)` | 所有收藏品某一项常驻修正之和。 | ← [`startTurn`](#u-4ac701f1c1) [`fall`](#u-102099d94c) [`statusAmount`](#u-aa11af3e2e) [`priceOf`](#u-7fa21abc59) [`afterBattle`](#u-9c0a4c4b85) [`restAmount`](#u-dc90518d6a) …+1 |
+| <a id="u-50384b402e"></a>L17 | 函数 | `stacks(unit, id)` | 单位身上某种状态的层数，护盾也算。 | ← [`burnTick`](#u-929f72310d) [`regenTick`](#u-e1b0e7c0b7) [`startTurn`](#u-4ac701f1c1) [`enemyAct`](#u-e38ed7eb8a) [`fadeStatuses`](#u-49280a3f03) [`strike`](#u-d01b3a8311) …+7 |
+| <a id="u-b1fc58fd0c"></a>L18 | 函数 | `alive(battle)` | 还活着的敌人。 | ← [`forecast`](#u-81862a4bff) [`refreshIntents`](#u-0de9706387) [`settle`](#u-9e1a5dc7f1) [`playCard`](#u-fa76fc1641) [`fadeStatuses`](#u-49280a3f03) [`enemyPhase`](#u-a048d52e94) …+7 |
 | <a id="u-cff77feea7"></a>L18 | 回调 | ↳ `battle.enemies.filter(fn) callback(enemy)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-2e693aa7ac"></a>L21 | 函数 | `hasBlock(battle, unit)` | 单位有没有护盾；敌人行动中看的是清空之前。 | ← [`CONDITIONS.hasBlock.test`](#u-80c7ec4257) [`CONDITIONS.noBlock.test`](#u-1e3f8d8ce8) |
 | <a id="u-98b3bce1c5"></a>L24–32 | const | `CONDITIONS` 键：`firstCard` `foeVulnerable` `foeHalf` `lowHp` `hasBlock` `noBlock` `strongFight` | 条件代号对应的说明和判断。 |  |
@@ -1891,14 +1920,14 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-1d46107517"></a>L40 | 函数 | ↳ `COUNTS.block.count({ src })` | 自己的护盾，按百分比折算。 |  |
 | <a id="u-f78352a71b"></a>L43–48 | 函数 | `perBonus(ctx, per)` | 随局面增加的那部分数值。 | → [`val`](#u-0ab373c010)<br>← [`amountOf`](#u-c57c2dfac0) [`baseHit`](#u-dab2cb877c) |
 | <a id="u-dab2cb877c"></a>L51–54 | 函数 | `baseHit(ctx, fx)` | 一段攻击的基础伤害；敌人乘层数和深度倍率，玩家乘干员强度。 | → [`val`](#u-0ab373c010) [`scaled`](#u-b2efc63187) [`perBonus`](#u-f78352a71b)<br>← [`strike`](#u-d01b3a8311) [`partOf`](#u-ecc67b2ca1) |
-| <a id="u-19aff19d30"></a>L57–62 | 函数 | `finalHit(run, src, target, base)` | 最终伤害：加攻势、算虚弱、算易伤，再去掉小数。 | → [`stacks`](#u-50384b402e) [`modOf`](#u-f946ff237f)<br>← [`strike`](#u-d01b3a8311) [`partOf`](#u-ecc67b2ca1) [`WRITERS.hit`](#u-835f133e23) |
+| <a id="u-19aff19d30"></a>L57–62 | 函数 | `finalHit(run, src, target, base)` | 最终伤害：加攻势、算虚弱、算易伤，再去掉小数。 | → [`stacks`](#u-50384b402e) [`modOf`](#u-f946ff237f)<br>← [`strike`](#u-d01b3a8311) [`partOf`](#u-ecc67b2ca1) [`WRITERS.hit`](#u-835f133e23) [`BRIEFS.hit`](#u-dad577efce) |
 
 ### `app/expedition/engine/view.js` <a id="f-f7631add98"></a>
 
 > 发给前端的公开局面；不含随机种子、抽牌顺序和没翻开的内容。
 
-- 类型 js · 231 行 · 8,580 字节 · blob `06b320b9bc` · 解析：acorn (module) · 索引单元 64
-- 被引用：[`app/expedition/codex.js`](#f-752f4ee66a)、[`app/expedition/guide.js`](#f-b0a4bf4144)、[`app/expedition/store.js`](#f-c3196939e1)、[`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e)、[`test/expedition-engine.test.mjs`](10-deploy-meta.md#f-1a3672fe05)、[`test/expedition-fair.test.mjs`](10-deploy-meta.md#f-9186dd5698)
+- 类型 js · 233 行 · 8,665 字节 · blob `a95b3a0775` · 解析：acorn (module) · 索引单元 64
+- 被引用：[`app/expedition/codex.js`](#f-752f4ee66a)、[`app/expedition/guide.js`](#f-b0a4bf4144)、[`app/expedition/store.js`](#f-c3196939e1)、[`test/expedition-brief.test.mjs`](10-deploy-meta.md#f-2f29d8e442)、[`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e)、[`test/expedition-engine.test.mjs`](10-deploy-meta.md#f-1a3672fe05)、[`test/expedition-fair.test.mjs`](10-deploy-meta.md#f-9186dd5698)、[`test/expedition-front.test.mjs`](10-deploy-meta.md#f-8a652ccc37)
 - 引用：[`app/catalog.js`](#f-46d4d69acf)、[`app/expedition/content/balance.js`](#f-d1490a89ef)、[`app/expedition/content/cards.js`](#f-605a9c88bc)、[`app/expedition/content/enemies.js`](#f-ed556a16a5)、[`app/expedition/content/events.js`](#f-8a80339ccd)、[`app/expedition/content/relics.js`](#f-6473fb1d19)、[`app/expedition/engine/battle.js`](#f-5e647e68cc)、[`app/expedition/engine/event.js`](#f-8f74f87df4)、[`app/expedition/engine/loot.js`](#f-b70a5bb962)、[`app/expedition/engine/map.js`](#f-1023a5afa1)、[`app/expedition/engine/preview.js`](#f-bfe9a9e0b0)、[`app/expedition/engine/run-effects.js`](#f-71544aec75)、[`app/expedition/engine/run.js`](#f-6cbced2037)、[`app/expedition/engine/squad.js`](#f-6050f11ec3)、[`app/expedition/engine/text.js`](#f-278ebd6f9b)、[`app/expedition/engine/triggers.js`](#f-e5794311ec)、[`app/expedition/engine/values.js`](#f-962c38c450)
 
 **导入**
@@ -1919,11 +1948,11 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-45cb03e9ed"></a>L16 | `./run-effects.js` | `effectTexts, refinable` | [`app/expedition/engine/run-effects.js`](#f-71544aec75) |
 | <a id="u-05df5e8d2b"></a>L17 | `./run.js` | `restAmount` | [`app/expedition/engine/run.js`](#f-6cbced2037) |
 | <a id="u-484584958f"></a>L18 | `./squad.js` | `bonusesOf` | [`app/expedition/engine/squad.js`](#f-6050f11ec3) |
-| <a id="u-e494ab5288"></a>L19 | `./text.js` | `cardParts, plain, triggerText` | [`app/expedition/engine/text.js`](#f-278ebd6f9b) |
+| <a id="u-e494ab5288"></a>L19 | `./text.js` | `briefOf, cardParts, plain, triggerText` | [`app/expedition/engine/text.js`](#f-278ebd6f9b) |
 | <a id="u-71ea202771"></a>L20 | `./triggers.js` | `passiveOf` | [`app/expedition/engine/triggers.js`](#f-e5794311ec) |
 | <a id="u-6ac0784b03"></a>L21 | `./values.js` | `val` | [`app/expedition/engine/values.js`](#f-962c38c450) |
 
-**导出**：[`relicView`](#u-1853d08b4f)、[`bonusView`](#u-9e3761e790)、[`cardView`](#u-932762c90a)、[`memberView`](#u-19efa772c8)、[`publicRun`](#u-ec2df03c25)
+**导出**：[`relicView`](#u-1853d08b4f)、[`bonusView`](#u-9e3761e790)、[`cardView`](#u-932762c90a)、[`memberView`](#u-fb61c2ac54)、[`publicRun`](#u-23c76df20d)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -1941,39 +1970,39 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-71938813d5"></a>L35 | 函数 | ↳ `MOD_TEXT.restHeal(n)` | 休整回复增减。 | → [`percent`](#u-9bb5aedcc4) |
 | <a id="u-3a0fc53a6b"></a>L36 | 函数 | ↳ `MOD_TEXT.revive(n)` | 倒下时回复，只生效一次。 |  |
 | <a id="u-98d8db6a60"></a>L37 | 函数 | ↳ `MOD_TEXT.keepBlock(n)` | 回合开始保留多少护盾。 |  |
-| <a id="u-1853d08b4f"></a>L40–48 | 函数 | `relicView(id)` | 收藏品的公开信息和由数据生成的说明。 | → [`triggerText`](#u-dd91040eda) [`effectTexts`](#u-aba4ec6375)<br>← [`rewardView`](#u-bbca1d93a7) [`shopView`](#u-a101f5120d) [`publicRun`](#u-ec2df03c25) [`test('收藏品的触发：时机、次数和效果都和说明一样')`](10-deploy-meta.md#u-2fdd9e572d) [`checked.map`](10-deploy-meta.md#u-6e1d337347) [`checked.sketchbook`](10-deploy-meta.md#u-7856a47a6b) …+1 |
+| <a id="u-1853d08b4f"></a>L40–48 | 函数 | `relicView(id)` | 收藏品的公开信息和由数据生成的说明。 | → [`triggerText`](#u-dd91040eda) [`effectTexts`](#u-aba4ec6375)<br>← [`rewardView`](#u-54b5388645) [`shopView`](#u-a0f48f7c63) [`publicRun`](#u-23c76df20d) [`test('收藏品的触发：时机、次数和效果都和说明一样')`](10-deploy-meta.md#u-2fdd9e572d) [`test('荆棘手套：每回合第一次受伤让全体敌人各失去 1 点生命，挡住的不算，换一场重新计')`](10-deploy-meta.md#u-7332cdbed2) [`checked.map`](10-deploy-meta.md#u-cc999ac6e0) …+2 |
 | <a id="u-076cfc760b"></a>L43 | 回调 | ↳ `Object.entries(mods).map(fn) callback([key, n])` | （内联小回调） |  |
 | <a id="u-011271a470"></a>L44 | 回调 | ↳ `triggers.map(fn) callback(trigger)` | （内联小回调） |  |
 | <a id="u-9e3761e790"></a>L50–53 | 函数 | `bonusView({ id, name, count, triggers = [], maxHp, supply })` | 队伍加成的公开信息和说明。 | → [`triggerText`](#u-dd91040eda)<br>← [`guide`](#u-3d6623e133) |
 | <a id="u-27f846586a"></a>L52 | 回调 | ↳ `triggers.map(fn) callback(trigger)` | （内联小回调） |  |
 | <a id="u-2bffe80a01"></a>L55–58 | 函数 | `ownerOf(key)` | 牌所属干员的公开信息，杂音没有。 | → [`getCard`](#u-f490bffee4)<br>← [`cardView`](#u-932762c90a) |
-| <a id="u-932762c90a"></a>L60–78 | 函数 | `cardView(card)` | 一张牌的公开信息：费用、说明、是否要选目标或手牌。 | → [`cardParts`](#u-6e66dbc676) [`val`](#u-0ab373c010) [`plain`](#u-aef6ab1f32) [`needsTarget`](#u-ca9a99a150) [`ownerOf`](#u-2bffe80a01)<br>← [`codexView`](#u-e206befa44) [`deckView`](#u-83c07d37fd) [`handView`](#u-767d6fe659) [`battleView`](#u-cab6f2a871) [`rewardView`](#u-bbca1d93a7) [`shopView`](#u-a101f5120d) |
-| <a id="u-83c07d37fd"></a>L81–84 | 函数 | `deckView(card)` | 牌组里的牌，多带精修后的费用和说明。 | → [`refinable`](#u-7665a1d587) [`cardView`](#u-932762c90a) |
-| <a id="u-767d6fe659"></a>L86–97 | 函数 | `handView(run, card)` | 手牌，多带能不能打、按当前状态算好的说明和预计伤害。 | → [`blockedReason`](#u-0cda3f7a37) [`cardView`](#u-932762c90a) [`cardParts`](#u-6e66dbc676) [`pickCount`](#u-f385d1418e) [`previewCard`](#u-b58dcbefc7)<br>← [`battleView`](#u-cab6f2a871) |
-| <a id="u-4e2642489f"></a>L99 | 函数 | `statusList(unit)` | 单位身上的状态列表。 | ← [`enemyView`](#u-0a1574a5ac) [`battleView`](#u-cab6f2a871) |
-| <a id="u-964cc024f3"></a>L99 | 回调 | ↳ `Object.entries(unit.status).map(fn) callback([id, n])` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-0a1574a5ac"></a>L101–127 | 函数 | `enemyView(run, enemy, plan)` | 敌人的公开信息：立绘、生命、状态、阶段、机制，以及预演得出的意图。 | → [`passiveOf`](#u-27246283a3) [`getCard`](#u-f490bffee4) [`statusList`](#u-4e2642489f) [`triggerText`](#u-dd91040eda)<br>← [`battleView`](#u-cab6f2a871) |
-| <a id="u-1e6e173023"></a>L129–132 | 函数 | `pile(cards, sorted = false)` | 一堆牌的张数和内容；抽牌堆按代号排序，不透露顺序。 | ← [`battleView`](#u-cab6f2a871) |
-| <a id="u-69ecca3c97"></a>L130 | 回调 | ↳ `[...cards].sort(fn) callback(a, b)` | （内联小回调） |  |
-| <a id="u-cab6f2a871"></a>L134–155 | 函数 | `battleView(run)` | 战斗的公开局面，意图由 `forecast` 一次算好，`draw_stopped` 表示这回合不再抽牌。 | → [`forecast`](#u-69daea7caf) [`statusList`](#u-4e2642489f) [`enemyView`](#u-0a1574a5ac) [`handView`](#u-767d6fe659) [`pile`](#u-1e6e173023) [`cardView`](#u-932762c90a) …+1<br>← [`publicRun`](#u-ec2df03c25) |
-| <a id="u-fc3e51ab82"></a>L144 | 回调 | ↳ `battle.enemies.map(fn) callback(enemy)` | （内联小回调） |  |
-| <a id="u-31b9577d72"></a>L145 | 回调 | ↳ `battle.hand.map(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-fc90a76c75"></a>L149–153 | 回调 | ↳ `battle.auras.map(fn) callback(aura)` | 一个持续效果的公开信息和说明。 |  |
-| <a id="u-bbca1d93a7"></a>L157–165 | 函数 | `rewardView({ reward })` | 战斗奖励的公开信息。 | → [`relicView`](#u-1853d08b4f) [`cardView`](#u-932762c90a)<br>← [`publicRun`](#u-ec2df03c25) |
-| <a id="u-41fba3af30"></a>L163 | 回调 | ↳ `reward.cards.map(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-a101f5120d"></a>L167–179 | 函数 | `shopView(run)` | 行商的货、价格和删牌价。 | → [`removePrice`](#u-b179136e16) [`cardView`](#u-932762c90a) [`goods`](#u-343dae36b5) [`relicView`](#u-1853d08b4f)<br>← [`publicRun`](#u-ec2df03c25) |
-| <a id="u-343dae36b5"></a>L169–172 | 函数 | ↳ `goods(item)` | 一件货的价格、是否卖出、买不买得起。 | → [`priceOf`](#u-e6e1750d68)<br>← [`shopView`](#u-a101f5120d) |
-| <a id="u-b12f4a411b"></a>L175 | 回调 | ↳ `shop.cards.map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-c879e31dc1"></a>L176 | 回调 | ↳ `shop.relics.map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-5a523f99fa"></a>L181–191 | 函数 | `optionView(run, option, index)` | 际遇的一个选项：得失、概率、能否选和可选的牌。 | → [`effectTexts`](#u-aba4ec6375) [`optionLocked`](#u-009445278d)<br>← [`eventView`](#u-5b1770ef77) |
-| <a id="u-c3a6efb923"></a>L189 | 回调 | ↳ `run.deck.filter(PICKS[pick].test).map(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-5b1770ef77"></a>L193–196 | 函数 | `eventView(run)` | 际遇的公开信息。 | → [`optionView`](#u-5a523f99fa)<br>← [`publicRun`](#u-ec2df03c25) |
-| <a id="u-7c3a24270b"></a>L195 | 回调 | ↳ `options.map(fn) callback(option, index)` | （内联小回调） |  |
-| <a id="u-a03f4f5e78"></a>L198–201 | 函数 | `mapView(run)` | 本层路线、走过的路和现在能走的节点。 | → [`nextNodes`](#u-c2ff3bb974)<br>← [`publicRun`](#u-ec2df03c25) |
-| <a id="u-19efa772c8"></a>L203–205 | 函数 | `memberView({ key, id, name, stars, stage, profession, team, borrowed, hp })` | 队员的公开信息。 | ← [`brief`](#u-e79cde94c7) |
-| <a id="u-ec2df03c25"></a>L208–231 | 函数 | `publicRun(run)` | 整局的公开局面，所有接口都返回它。 | → [`bonusesOf`](#u-606d30f3c0) [`relicView`](#u-1853d08b4f) [`mapView`](#u-a03f4f5e78) [`battleView`](#u-cab6f2a871) [`rewardView`](#u-bbca1d93a7) [`shopView`](#u-a101f5120d) …+2<br>← [`getState`](#u-6d8ec2ec76) [`startRun`](#u-6c4c3dde81) [`act`](#u-a156ac379c) [`checkHidden`](10-deploy-meta.md#u-c9e7118c82) [`test('意图：直接结束回合，每段攻击都等于意图上的数字')`](10-deploy-meta.md#u-56c49610c9) [`test('意图：前排挂的易伤算进后排的数字；打倒前排、束缚叠满后重发')`](10-deploy-meta.md#u-6caf5b5e07) …+1 |
-| <a id="u-7dc5a25f25"></a>L220 | 回调 | ↳ `run.relics.map(fn) callback(relic)` | （内联小回调） |  |
-| <a id="u-c853186ad2"></a>L226 | 回调 | ↳ `run.deck.filter(refinable).map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-932762c90a"></a>L60–79 | 函数 | `cardView(card)` | 一张牌的公开信息：费用、说明、小牌面要点、是否要选目标或手牌。 | → [`cardParts`](#u-6e66dbc676) [`val`](#u-0ab373c010) [`plain`](#u-aef6ab1f32) [`briefOf`](#u-e99a5a37b5) [`needsTarget`](#u-5758ab7665) [`ownerOf`](#u-2bffe80a01)<br>← [`codexView`](#u-e206befa44) [`deckView`](#u-1377d6a39f) [`handView`](#u-85943045ab) [`battleView`](#u-21d47808a9) [`rewardView`](#u-54b5388645) [`shopView`](#u-a0f48f7c63) …+2 |
+| <a id="u-1377d6a39f"></a>L82–85 | 函数 | `deckView(card)` | 牌组里的牌，多带精修后的费用、说明和要点。 | → [`refinable`](#u-7665a1d587) [`cardView`](#u-932762c90a) |
+| <a id="u-85943045ab"></a>L87–99 | 函数 | `handView(run, card)` | 手牌，多带能不能打、按当前状态算好的说明、要点和预计伤害。 | → [`blockedReason`](#u-40b054ca40) [`cardView`](#u-932762c90a) [`cardParts`](#u-6e66dbc676) [`briefOf`](#u-e99a5a37b5) [`pickCount`](#u-9187843b4f) [`previewCard`](#u-b58dcbefc7)<br>← [`battleView`](#u-21d47808a9) |
+| <a id="u-0308e625ec"></a>L101 | 函数 | `statusList(unit)` | 单位身上的状态列表。 | ← [`enemyView`](#u-53505360d5) [`battleView`](#u-21d47808a9) |
+| <a id="u-ae3bf7231c"></a>L101 | 回调 | ↳ `Object.entries(unit.status).map(fn) callback([id, n])` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-53505360d5"></a>L103–129 | 函数 | `enemyView(run, enemy, plan)` | 敌人的公开信息：立绘、生命、状态、阶段、机制，以及预演得出的意图。 | → [`passiveOf`](#u-27246283a3) [`getCard`](#u-f490bffee4) [`statusList`](#u-0308e625ec) [`triggerText`](#u-dd91040eda)<br>← [`battleView`](#u-21d47808a9) |
+| <a id="u-260fdf4bf3"></a>L131–134 | 函数 | `pile(cards, sorted = false)` | 一堆牌的张数和内容；抽牌堆按代号排序，不透露顺序。 | ← [`battleView`](#u-21d47808a9) |
+| <a id="u-6b8974371a"></a>L132 | 回调 | ↳ `[...cards].sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-21d47808a9"></a>L136–157 | 函数 | `battleView(run)` | 战斗的公开局面，意图由 `forecast` 一次算好，`draw_stopped` 表示这回合不再抽牌。 | → [`forecast`](#u-81862a4bff) [`statusList`](#u-0308e625ec) [`enemyView`](#u-53505360d5) [`handView`](#u-85943045ab) [`pile`](#u-260fdf4bf3) [`cardView`](#u-932762c90a) …+1<br>← [`publicRun`](#u-23c76df20d) |
+| <a id="u-f8ea969f08"></a>L146 | 回调 | ↳ `battle.enemies.map(fn) callback(enemy)` | （内联小回调） |  |
+| <a id="u-ac08c1b1aa"></a>L147 | 回调 | ↳ `battle.hand.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-399ceb854f"></a>L151–155 | 回调 | ↳ `battle.auras.map(fn) callback(aura)` | 一个持续效果的公开信息和说明。 |  |
+| <a id="u-54b5388645"></a>L159–167 | 函数 | `rewardView({ reward })` | 战斗奖励的公开信息。 | → [`relicView`](#u-1853d08b4f) [`cardView`](#u-932762c90a)<br>← [`publicRun`](#u-23c76df20d) |
+| <a id="u-13e6caffbd"></a>L165 | 回调 | ↳ `reward.cards.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-a0f48f7c63"></a>L169–181 | 函数 | `shopView(run)` | 行商的货、价格和删牌价。 | → [`removePrice`](#u-afdaf4e12c) [`cardView`](#u-932762c90a) [`goods`](#u-6a4f5bb708) [`relicView`](#u-1853d08b4f)<br>← [`publicRun`](#u-23c76df20d) |
+| <a id="u-6a4f5bb708"></a>L171–174 | 函数 | ↳ `goods(item)` | 一件货的价格、是否卖出、买不买得起。 | → [`priceOf`](#u-7fa21abc59)<br>← [`shopView`](#u-a0f48f7c63) |
+| <a id="u-8d09eb7045"></a>L177 | 回调 | ↳ `shop.cards.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-a7fc197f7e"></a>L178 | 回调 | ↳ `shop.relics.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-7cf66236eb"></a>L183–193 | 函数 | `optionView(run, option, index)` | 际遇的一个选项：得失、概率、能否选和可选的牌。 | → [`effectTexts`](#u-aba4ec6375) [`optionLocked`](#u-009445278d)<br>← [`eventView`](#u-a966dc20a7) |
+| <a id="u-12a699d8ac"></a>L191 | 回调 | ↳ `run.deck.filter(PICKS[pick].test).map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-a966dc20a7"></a>L195–198 | 函数 | `eventView(run)` | 际遇的公开信息。 | → [`optionView`](#u-7cf66236eb)<br>← [`publicRun`](#u-23c76df20d) |
+| <a id="u-261cdbb95e"></a>L197 | 回调 | ↳ `options.map(fn) callback(option, index)` | （内联小回调） |  |
+| <a id="u-2684d30e3f"></a>L200–203 | 函数 | `mapView(run)` | 本层路线、走过的路和现在能走的节点。 | → [`nextNodes`](#u-c2ff3bb974)<br>← [`publicRun`](#u-23c76df20d) |
+| <a id="u-fb61c2ac54"></a>L205–207 | 函数 | `memberView({ key, id, name, stars, stage, profession, team, borrowed, hp })` | 队员的公开信息。 | ← [`brief`](#u-e79cde94c7) |
+| <a id="u-23c76df20d"></a>L210–233 | 函数 | `publicRun(run)` | 整局的公开局面，所有接口都返回它。 | → [`bonusesOf`](#u-606d30f3c0) [`relicView`](#u-1853d08b4f) [`mapView`](#u-2684d30e3f) [`battleView`](#u-21d47808a9) [`rewardView`](#u-54b5388645) [`shopView`](#u-a0f48f7c63) …+2<br>← [`getState`](#u-6d8ec2ec76) [`startRun`](#u-6c4c3dde81) [`act`](#u-a156ac379c) [`test('小牌面：手牌里的数字跟着局面变，和整句里的一样')`](10-deploy-meta.md#u-204095a350) [`checkHidden`](10-deploy-meta.md#u-c9e7118c82) [`test('意图：直接结束回合，每段攻击都等于意图上的数字')`](10-deploy-meta.md#u-56c49610c9) …+2 |
+| <a id="u-bfc6dc8c83"></a>L222 | 回调 | ↳ `run.relics.map(fn) callback(relic)` | （内联小回调） |  |
+| <a id="u-9d64db0218"></a>L228 | 回调 | ↳ `run.deck.filter(refinable).map(fn) callback(card)` | （内联小回调） |  |
 
 ### `app/expedition/guide.js` <a id="f-b0a4bf4144"></a>
 
@@ -2013,7 +2042,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-b5242b16f6"></a>L30 | 回调 | ↳ `DEPTHS.map(fn) callback({ text }, index)` | （内联小回调） |  |
 | <a id="u-e803a019e9"></a>L37 | 函数 | `ownedKeys(state)` | 存档里拥有的卡代号，去重并只留目录里有的。 | ← [`roster`](#u-71311c9c27) [`checkSquad`](#u-552fda97c5) [`pickGuests`](#u-22760b6cc7) |
 | <a id="u-6618741bf4"></a>L37 | 回调 | ↳ `(state.instances \|\| []).map(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-e79cde94c7"></a>L39–46 | 函数 | `brief(card, borrowed)` | 一位干员的简要信息和开局会带的三张牌。 | → [`memberOf`](#u-74bc9572d4) [`startingCards`](#u-3b3afc1ec4) [`val`](#u-0ab373c010) [`memberView`](#u-19efa772c8)<br>← [`roster`](#u-71311c9c27) |
+| <a id="u-e79cde94c7"></a>L39–46 | 函数 | `brief(card, borrowed)` | 一位干员的简要信息和开局会带的三张牌。 | → [`memberOf`](#u-74bc9572d4) [`startingCards`](#u-3b3afc1ec4) [`val`](#u-0ab373c010) [`memberView`](#u-fb61c2ac54)<br>← [`roster`](#u-71311c9c27) |
 | <a id="u-16ba60fc77"></a>L41–44 | 回调 | ↳ `startingCards(member).map(fn) callback(id)` | 一张开局牌的名字、种类、费用和是否专属。 |  |
 | <a id="u-71311c9c27"></a>L49–59 | 函数 | `roster(state)` | 能带的干员：拥有的每位一条（用最高阶段），加上可借用的。 | → [`ownedKeys`](#u-e803a019e9) [`brief`](#u-e79cde94c7)<br>← [`getRoster`](#u-6bf8906d30) |
 | <a id="u-d61865f9b2"></a>L51 | 回调 | ↳ `ownedKeys(state).map(getCard).sort(fn) callback(a, b)` | （内联小回调） |  |
@@ -2111,7 +2140,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-22760b6cc7"></a>L94–103 | 函数 | `pickGuests(state, squad)` | 开局时记下没带来的干员，太多就随机留一部分。 | → [`ownedKeys`](#u-e803a019e9)<br>← [`startRun`](#u-6c4c3dde81) |
 | <a id="u-19c4acb263"></a>L95 | 回调 | ↳ `squad.map(fn) callback(member)` | （内联小回调） |  |
 | <a id="u-fcc8c07f73"></a>L97 | 回调 | ↳ `ownedKeys(state).map(getCard).sort(fn) callback(a, b)` | （内联小回调） |  |
-| <a id="u-6c4c3dde81"></a>L106–134 | 函数 | `async startRun(session, body, now = nowSec())` | 开局接口：同一请求编号返回同一局；核对深度和队伍后建局，记下开局见到的牌、开局次数和这次的队伍。 | → [`nowSec`](#u-7ef54d3d0b) [`HttpError`](#u-3d8d4af116) [`withTransaction`](#u-a1db5820a4) [`loadRow`](#u-dbd2eeaede) [`publicRun`](#u-ec2df03c25) [`loadProgress`](#u-cc630fd437) …+6 |
+| <a id="u-6c4c3dde81"></a>L106–134 | 函数 | `async startRun(session, body, now = nowSec())` | 开局接口：同一请求编号返回同一局；核对深度和队伍后建局，记下开局见到的牌、开局次数和这次的队伍。 | → [`nowSec`](#u-7ef54d3d0b) [`HttpError`](#u-3d8d4af116) [`withTransaction`](#u-a1db5820a4) [`loadRow`](#u-dbd2eeaede) [`publicRun`](#u-23c76df20d) [`loadProgress`](#u-cc630fd437) …+6 |
 | <a id="u-258e8d263d"></a>L109–133 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 在事务里核对请求编号、深度和队伍，建局、记图录并存好，再记一次开局和上次的队伍。 |  |
 | <a id="u-a24cda97d7"></a>L126 | 回调 | 　↳ `squad.map(fn) callback(member)` | （内联小回调） |  |
 | <a id="u-c34af1ade6"></a>L137–173 | 函数 | `async settleRun(conn, session, run, now)` | 结算：发缘元和每周首通、解锁深度、更新统计和本周最高分，并把这一局见过的并进玩家图录。 | → [`weekKey`](#u-28d27eeb57) [`loadProgress`](#u-cc630fd437) [`payReward`](#u-1fc9ed95b5) [`dayStringShanghai`](#u-c34320818e) [`coinsOf`](#u-e14d3bd63b) [`clearMode`](#u-48c0e18437) …+3<br>← [`act`](#u-a156ac379c) |

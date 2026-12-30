@@ -6,6 +6,8 @@ import { centerOf, fly, move } from './fx.js?v=20261230-87';
 /** 往上拖过这么多像素才算要打出去。 */
 const LIFT = 34;
 const TAP = 8;
+/** 选弃牌时拎起来的高度，再高就压住上面的按钮。 */
+const PICKED = 11;
 
 /**
  * root 是手牌区，focusBox 放放大的那张，aim 是指向线的 svg。
@@ -49,7 +51,7 @@ export function createHand({ root, focusBox, aim, on }) {
       const item = items.get(uid);
       item.at = place(index, order.length);
       const chosen = picking?.chosen.includes(uid) || picking?.uid === uid;
-      item.el.style.transform = shape(chosen ? { ...item.at, y: item.at.y - 30 } : item.at);
+      item.el.style.transform = shape(chosen ? { ...item.at, y: item.at.y - PICKED } : item.at);
       item.el.style.zIndex = index + 1;
       item.el.classList.toggle('is-held', picking?.uid === uid);
       item.el.classList.toggle('is-chosen', Boolean(picking?.chosen.includes(uid)));

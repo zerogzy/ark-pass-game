@@ -23,8 +23,7 @@ const frame = (squad) => `
     `<i data-op="${member.id}"><img src="${bust(member.key)}" alt="${esc(member.name)}"></i>`)).join('')}</div>
     <div class="ex-mine"><div class="ex-vital">${barHtml()}</div><div class="ex-statuses"></div></div></div>
   <div class="ex-desk"><span class="ex-energy" aria-label="费用"><b>0</b></span>${pileHtml('draw', '抽牌堆')}${pileHtml('discard', '弃牌堆')}
-    <p class="ex-hint" hidden></p>
-    <button class="btn ex-end" type="button" data-end data-sfx="none"><b>结束回合</b><small></small></button></div>
+    <button class="btn ex-end" type="button" data-end data-sfx="none"><b></b><small></small></button></div>
   <div class="ex-hand"></div>
   <div class="ex-focus"></div>
   <svg class="ex-aim" aria-hidden="true"><path/><path/><path d="M-22 -13 6 0-22 13-14 0z"/></svg>
@@ -206,14 +205,16 @@ function createScene({ onDone, onLost }) {
     hand.focus(null);
     picking = { card, target, uid: card.uid, chosen: [], release: pushBack(() => stopPick()) };
     hand.pick(picking);
-    hint(`选 ${card.picks} 张${card.pick.mode === 'exhaust' ? '消耗' : '弃掉'}`);
+    me.asking = `选 ${card.picks} 张${card.pick.mode === 'exhaust' ? '消耗' : '弃掉'}`;
+    paintEnd();
   }
   function stopPick() {
     if (!picking) return;
     picking.release();
     picking = null;
     hand.pick(null);
-    hint('');
+    me.asking = '';
+    paintEnd();
   }
   function choose(uid) {
     const { card, target, chosen } = picking;
@@ -228,11 +229,6 @@ function createScene({ onDone, onLost }) {
     const picks = picking.chosen;
     stopPick();
     commit(card, target, picks);
-  }
-  function hint(text) {
-    const node = $('.ex-hint');
-    node.hidden = !text;
-    node.textContent = text;
   }
 
   function endTurn() {
@@ -271,8 +267,11 @@ function createScene({ onDone, onLost }) {
       if (target || (!card.target && foe)) tryPlay(card.uid, target);
       else hand.focus(null);
     } else if (status && battle()) explain(status).catch((error) => toast(error.message, 'bad'));
-    else if (foe && foe.state.hp > 0) showTip(foe.el.querySelector('.ex-intent'), foeLines(foe));
-    else if (event.target.closest('[data-end]')) endTurn();
+    else if (foe && foe.state.hp > 0) showTip(foe.el, foeLines(foe), foe.el.querySelector('.ex-under')); // 贴着名字往上，盖腿不盖脸
+    else if (event.target.closest('[data-end]')) {
+      if (picking) stopPick();
+      else endTurn();
+    }
     else if (event.target.closest('[data-pile]') && battle()) {
       const name = event.target.closest('[data-pile]').dataset.pile;
       showCards(name === 'draw' ? '抽牌堆' : '弃牌堆', battle()[name].cards);

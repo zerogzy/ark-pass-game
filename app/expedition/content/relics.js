@@ -13,7 +13,7 @@ const NORMAL = [
   { id: 'flare', name: '信号枪', triggers: atStart(status('vulnerable', 2, 'foes')) },
   { id: 'gasmask', name: '旧防毒面具', triggers: atStart(status('weak', 1, 'foes')) },
   { id: 'stove', name: '酒精炉', triggers: atStart(status('burn', 4, 'foes')) },
-  { id: 'glove', name: '荆棘手套', triggers: atStart(status('thorns', 1)) },
+  { id: 'glove', name: '荆棘手套', triggers: [{ on: 'hurt', limit: 1, fx: [{ op: 'lose', n: 1, to: 'foes' }] }] },
   { id: 'metronome', name: '节拍器', triggers: [{ on: 'playAttack', every: 3, fx: [{ op: 'block', n: 4 }] }] },
   { id: 'whetstone', name: '磨刀石', triggers: [{ on: 'playAttack', every: 9, fx: [status('strength', 1)] }] },
   { id: 'manual', name: '批注手册', triggers: [{ on: 'playSkill', every: 4, fx: [{ op: 'lose', n: 6, to: 'foes' }] }] },

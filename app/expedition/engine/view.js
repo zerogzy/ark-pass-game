@@ -16,7 +16,7 @@ import { previewCard } from './preview.js';
 import { effectTexts, refinable } from './run-effects.js';
 import { restAmount } from './run.js';
 import { bonusesOf } from './squad.js';
-import { cardParts, plain, triggerText } from './text.js';
+import { briefOf, cardParts, plain, triggerText } from './text.js';
 import { passiveOf } from './triggers.js';
 import { val } from './values.js';
 
@@ -69,6 +69,7 @@ export function cardView(card) {
     refined: card.up,
     text: plain(parts),
     parts,
+    brief: briefOf(card),
     exhaust: Boolean(def.exhaust),
     target: needsTarget(def),
     pick: def.pick || null,
@@ -80,7 +81,7 @@ export function cardView(card) {
 /** 牌组里的牌多带一份精修后的样子，给休整和查看牌组用。 */
 function deckView(card) {
   const next = refinable(card) ? cardView({ ...card, up: true }) : null;
-  return { ...cardView(card), next: next && { cost: next.cost, text: next.text, parts: next.parts } };
+  return { ...cardView(card), next: next && { cost: next.cost, text: next.text, parts: next.parts, brief: next.brief } };
 }
 
 function handView(run, card) {
@@ -91,6 +92,7 @@ function handView(run, card) {
     playable: !reason,
     reason,
     live: cardParts(card, run),
+    brief: briefOf(card, run),
     picks: pickCount(run.battle, def),
     preview: previewCard(run, card),
   };

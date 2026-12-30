@@ -31,7 +31,12 @@ button.ex-card:hover:not(:disabled) { filter: brightness(1.04); }
   overflow: hidden;
   background: linear-gradient(200deg, #fff, var(--kind-soft) 46%, var(--kind));
 }
+.ex-card-art { container-type: size; }
 .ex-card-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; pointer-events: none; }
+/* 说明长、画面被压扁时往下挪，露出整张脸而不是额头 */
+@container (min-aspect-ratio: 3 / 2) {
+  .ex-card-art img { object-position: 50% 42%; }
+}
 .ex-card-art > .pl-icon { position: absolute; inset: 0; width: 44%; height: 44%; margin: auto; color: #fff; }
 .ex-card-art > small {
   position: absolute;
@@ -67,7 +72,11 @@ button.ex-card:hover:not(:disabled) { filter: brightness(1.04); }
 .ex-card-brief { display: grid; gap: 0; margin-top: 2cqw; font-size: clamp(11px, 10.5cqw, 16px); line-height: 1.4; }
 .ex-card-brief > span { display: inline-flex; align-items: center; gap: 2cqw; white-space: nowrap; }
 .ex-card-brief .pl-icon { width: 12cqw; height: 12cqw; stroke-width: 2; }
-.ex-card-brief em { font-style: normal; }
+.ex-card-brief :is(em, i) { font-style: normal; }
+.ex-card-brief i:first-child { color: #55585f; }
+/* 代价：深红底白字，和效果分得开 */
+.ex-card-brief .is-cost { justify-self: start; margin: 0 0 1px -2px; padding: 0 5px 0 3px; border-radius: 4px; background: #8f1f38; color: #fff; line-height: 1.25; }
+.ex-card-brief .is-cost i:first-child { color: #fff; }
 .ex-card-brief b { font: 800 max(11px, 14cqw)/1.3 var(--display); }
 .ex-card-brief .is-hit { color: #b4203f; }
 .ex-card-brief .is-block { color: #1f629f; }
@@ -78,6 +87,11 @@ button.ex-card:hover:not(:disabled) { filter: brightness(1.04); }
 /* 数字比牌面写的高或低 */
 .ex-card .is-up { color: #0a6039; }
 .ex-card .is-down { color: #b4203f; }
+
+/* 最窄的牌上「每回合 全体」已经占满，状态名让给图标 */
+@container (max-width: 135px) {
+  .ex-card-brief i ~ i + em { display: none; }
+}
 
 @container (min-width: 136px) {
   .ex-card-brief { display: none; }

@@ -23,7 +23,7 @@ const poster = () => {
     </div>
     <div class="pl-poster-foot">
       <span><small>本周最好</small><b>${progress.week_score || '—'}</b></span>
-      <span><small>今日奖励</small><b>${daily.limit - daily.used} / ${daily.limit}</b></span>
+      <span>${daily.used < daily.limit ? `<small>今日奖励</small><b>已领 ${daily.used} / ${daily.limit}</b>` : '<b>今日已领完</b>'}</span>
       <span><small>通关</small><b>${progress.wins}</b></span>
     </div>
   </section>`;

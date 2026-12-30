@@ -2,12 +2,12 @@
 import { esc } from '../../play/shell.js?v=20261230-87';
 import { bust } from './art.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
-import { amount, briefOf, sentence } from './words.js?v=20261230-87';
+import { amount, sentence, toneFor } from './words.js?v=20261230-87';
 
-const BRIEF_MAX = 3;
-
-const chips = (card) => briefOf(card).slice(0, BRIEF_MAX).map((item) => (
-  `<span class="is-${item.id}">${icon(item.id)}<em>${item.label}</em><b class="${item.tone}">${amount(item)}</b></span>`
+/** 小牌面的要点一行一条：代价在最前、带底色，「若」「每回合」写在图标前面。手牌里只省掉 em，没有数字的名字要留着。 */
+const word = (text) => (text ? `<i>${text}</i>` : '');
+const chips = (card) => (card.brief || []).map((item) => (
+  `<span class="is-${item.id}${item.cost ? ' is-cost' : ''}">${word(item.lead)}${icon(item.id)}${word(item.scope)}${item.n === null ? word(item.label) : `<em>${item.label}</em>`}<b class="${toneFor(item)}">${amount(item)}</b></span>`
 )).join('');
 
 /** 牌面里的内容，换数值时只重写这一段。 */

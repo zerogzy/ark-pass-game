@@ -1,4 +1,4 @@
-// 规则：几幅小图加短句。
+// 规则：几幅小图加短句；键盘操作只在用鼠标的电脑上显示，见 frame.css。
 import { openSheet } from '../../play/shell.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 
@@ -16,6 +16,7 @@ export function showRules() {
     title: '规则',
     body: `<ol class="ex-rules">${STEPS.map(([name, title, text]) => (
       `<li><i>${icon(name)}</i><b>${title}</b><span>${text}</span></li>`
-    )).join('')}</ol>`,
+    )).join('')}</ol>
+    <p class="ex-keys"><kbd>1</kbd>–<kbd>0</kbd> 选牌，再按一次打出<br><kbd>←</kbd> <kbd>→</kbd> 换目标 · <kbd>Enter</kbd> 打出<br><kbd>E</kbd> 结束回合 · <kbd>Esc</kbd> 放下</p>`,
   });
 }

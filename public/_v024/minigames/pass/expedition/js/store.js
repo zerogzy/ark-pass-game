@@ -29,15 +29,25 @@ export async function loadState() {
   return game;
 }
 
-/** 开局。断网重发用同一个编号，不会开出两局。 */
-export async function startRun(depth, squad) {
-  const { run, step } = await api('expedition/start', { request_id: requestId(), depth, squad }, { retry: true });
-  Object.assign(game, { run, step });
-  return run;
-}
-
 /** 服务器上的进度和这边对不上，要按服务器的重画。 */
 export const isStale = (error) => error.status === 409 || error.status === 404;
+
+/**
+ * 开局。断网重发用同一个编号，不会开出两局。
+ * 已经有一局在打（上次的回应丢了，或者在别的设备上开的），就取回那一局接着打，不把人留在大厅。
+ */
+export async function startRun(depth, squad) {
+  try {
+    const { run, step } = await api('expedition/start', { request_id: requestId(), depth, squad }, { retry: true });
+    Object.assign(game, { run, step });
+  } catch (error) {
+    if (!isStale(error)) throw error;
+    await loadState();
+    if (!game.run) throw error;
+    toast('有一局还没打完，接着打');
+  }
+  return game.run;
+}
 
 /** 出错时跟玩家说一声。进度对不上的，画面已经换成最新的了；登录过期由外壳处理。 */
 export function report(error) {

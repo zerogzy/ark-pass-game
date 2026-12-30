@@ -3,7 +3,7 @@
  * 残响远征的平衡模拟：一个会算计的电脑玩家用低、中、高三种队伍各跑几百局，统计通关率和每样东西的胜率贡献。
  * 只在调数值时用：node tools/expedition-sim.mjs [每种队伍的局数，默认 300] [深度，默认 1；可以写 4,5,6，写 all 跑全部] [--items | --signature | --relics] [--tier=low,mid] [--only=代号,代号]
  * --items 列出每样东西的胜率贡献；--signature 让高档队伍固定带一位有专属牌的干员，逐张比较。
- * --relics 让中档队伍开局就带一件收藏品，逐件比较；--tier 只跑写出的几种队伍，--only 只比较写出的干员或收藏品。
+ * --relics 让一种队伍（--tier，默认中档）开局就带一件收藏品，逐件比较；--tier 只跑写出的几种队伍，--only 只比较写出的干员或收藏品。
  * 几个子进程一起跑，一分钟内跑完。
  */
 import { fork } from 'node:child_process';
@@ -149,7 +149,8 @@ async function main() {
   }
   if (args.includes('--relics')) {
     const ids = NORMAL_RELICS.filter((id) => !picked || picked.includes(id));
-    reportRelics(await runAll(['', ...ids].flatMap((id) => seeds.map((seed) => ['mid', depths[0], seed, id]))), ids);
+    const [tier = 'mid'] = args.find((arg) => arg.startsWith('--tier='))?.slice(7).split(',') || [];
+    reportRelics(await runAll(['', ...ids].flatMap((id) => seeds.map((seed) => [tier, depths[0], seed, id]))), ids);
     return;
   }
   const only = args.find((arg) => arg.startsWith('--tier='))?.slice(7).split(',') || Object.keys(TIERS);

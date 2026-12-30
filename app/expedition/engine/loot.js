@@ -8,11 +8,15 @@ import { pickOne, pickSome, random } from './rng.js';
 import { memberOf } from './squad.js';
 import { modOf } from './values.js';
 
+/** 一次摆出来的牌里，同一位干员最多几张。 */
+const SAME_OWNER = 2;
+
 /** 随机一张牌：先定是谁的牌，再从这位干员的牌里挑。guest 表示来自没带来的干员。 */
-function rollCard(run, kind, used) {
+function rollCard(run, kind, used, crowded) {
   const rare = random(run) < LOOT.rare[kind];
   const guest = run.guests.length > 0 && random(run) < LOOT.guest;
   const owner = guest ? memberOf(getCard(pickOne(run, run.guests))) : pickOne(run, run.squad);
+  if (crowded(owner.key)) return null;
   const pool = lootCards(owner, rare).filter((id) => !used.has(id));
   if (!pool.length) return null;
   const id = pickOne(run, pool);
@@ -20,12 +24,13 @@ function rollCard(run, kind, used) {
   return { id, key: owner.key, up: random(run) < LOOT.refined[run.act - 1], power: owner.power, guest };
 }
 
-/** 几张各不相同的牌。 */
+/** 几张各不相同的牌，同一位干员最多两张：队伍只有四人，纯随机时偶尔会摆出三四张同一个人的。 */
 export function rollCards(run, kind, count) {
   const used = new Set();
   const cards = [];
+  const crowded = (key) => cards.filter((card) => card.key === key).length >= SAME_OWNER;
   for (let tries = 0; cards.length < count && tries < 200; tries += 1) {
-    const card = rollCard(run, kind, used);
+    const card = rollCard(run, kind, used, crowded);
     if (card) cards.push(card);
   }
   return cards;

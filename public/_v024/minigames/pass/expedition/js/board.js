@@ -41,7 +41,7 @@ export function createBoard({ root, me, foes, piles, battle, launch }) {
       piles.draw.querySelector('b').textContent = me.draw;
       piles.discard.querySelector('b').textContent = me.discard;
     },
-    /** 还能打的张数写在结束回合底下，都打不了时按钮亮起来。 */
+    /** 还能打的张数写在结束回合底下，都打不了时按钮亮起来；正在选弃哪张时，这个按钮改写要做什么，点它就是不打了。 */
     paintEnd() {
       // 从便宜的数起，数到费用花完，写的是真能打出去的张数。
       let energy = me.energy;
@@ -53,8 +53,10 @@ export function createBoard({ root, me, foes, piles, battle, launch }) {
       }
       const button = $('.ex-end');
       button.disabled = !battle();
-      button.classList.toggle('primary', !left);
-      button.lastElementChild.textContent = left ? `还能打 ${left} 张` : '';
+      button.classList.toggle('primary', !left && !me.asking);
+      button.classList.toggle('is-asking', Boolean(me.asking));
+      button.firstElementChild.textContent = me.asking || '结束回合';
+      button.lastElementChild.textContent = me.asking ? '点这里取消' : left ? `还能打 ${left} 张` : '';
     },
     turn(n) {
       root.classList.remove('is-foe-turn');

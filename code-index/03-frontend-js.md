@@ -37,14 +37,14 @@
 | [`public/_v024/minigames/pass/duel/js/versus.js`](#f-1a8c1da923) | 153 | 42 | 开打前的弹层，以及开局、接着下和下完以后的去处。 |
 | [`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c) | 183 | 52 | 远征页面的入口：管大厅、编队、局内之间的切换、返回键、发动作，以及进来和回来时的刷新。 |
 | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) | 37 | 10 | 干员图片的地址、三层首领名单和图片加载缓存。 |
-| [`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e) | 360 | 65 | 战斗画面：搭起各部分，处理点击、键盘和选牌，发动作并按服务器局面校准。 |
-| [`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5) | 91 | 24 | 战斗里我方血条、费用、牌堆和结束回合按钮的画法和小动画。 |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e) | 359 | 64 | 战斗画面：搭起各部分，处理点击、键盘和选牌，发动作并按服务器局面校准。 |
+| [`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5) | 93 | 24 | 战斗里我方血条、费用、牌堆和结束回合按钮的画法和小动画。 |
 | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) | 47 | 12 | 牌面的 HTML，手牌、奖励、货架和图录共用。 |
 | [`public/_v024/minigames/pass/expedition/js/coach.js`](#f-30b7069384) | 46 | 7 | 第一场战斗的四步引导，每台设备只出现一次。 |
 | [`public/_v024/minigames/pass/expedition/js/echo.js`](#f-616aeb9abb) | 108 | 17 | 把干员立绘画成残响，以及倒下时碎散的效果。 |
-| [`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca) | 163 | 39 | 一名敌人：立绘、血条、意图、状态和它的全部动画。 |
+| [`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca) | 164 | 40 | 一名敌人：立绘、血条、意图、状态和它的全部动画。 |
 | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) | 125 | 24 | 战斗特效的零件：动画封装、位置缓存、跳数字、爆点、晃动、飞牌和横幅。 |
-| [`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9) | 269 | 35 | 手牌区：扇形排列、放大、滑动、拖拽瞄准和选牌的手势。 |
+| [`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9) | 271 | 36 | 手牌区：扇形排列、放大、滑动、拖拽瞄准和选牌的手势。 |
 | [`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7) | 102 | 24 | 局内顶部常驻条（生命、补给、收藏品、牌组）和菜单，菜单里能放弃这一局。 |
 | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) | 58 | 3 | 远征自己的线条图标，没有的名字转用外壳的图标。 |
 | [`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc) | 94 | 34 | 图录和榜单两个分页：画格子、点开详情、列出本周名次。 |
@@ -56,13 +56,13 @@
 | [`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1) | 56 | 14 | 结算页：得分明细、奖励和再来一次。 |
 | [`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1) | 174 | 50 | 行商、休整和际遇三种房间的页面和操作。 |
 | [`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56) | 51 | 20 | 能带的干员名单、上次的队伍和自动编队。 |
-| [`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c) | 21 | 5 | 规则弹层：几条图标加一句话的说明。 |
+| [`public/_v024/minigames/pass/expedition/js/rules.js`](#f-c8b1615f5c) | 22 | 5 | 规则弹层：几条图标加一句话的说明，电脑上另有键盘操作。 |
 | [`public/_v024/minigames/pass/expedition/js/scenes.js`](#f-26a0512c55) | 31 | 8 | 房间顶部的场景图：谁在场、什么颜色、什么姿势。 |
 | [`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1) | 210 | 64 | 编队页：台上四位、可选干员、筛选和开局。 |
-| [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) | 79 | 13 | 页面共用的状态和远征接口：取总览、开局、执行动作、错误提示和快速战斗开关。 |
+| [`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5) | 89 | 13 | 页面共用的状态和远征接口：取总览、开局、执行动作、错误提示和快速战斗开关。 |
 | [`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99) | 35 | 7 | 点状态、加成时弹出的说明气泡，再点或点别处收起。 |
 | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) | 112 | 30 | 看牌、挑牌、确认买牌和收藏品列表这些弹层。 |
-| [`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8) | 61 | 16 | 从牌的说明里读出要点，并给变过的数字上色。 |
+| [`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8) | 25 | 8 | 牌面上的字怎么写：整句说明、要点里的数字，以及变过的数字的颜色。 |
 | [`public/_v024/minigames/pass/farm/js/app.js`](#f-265954f7fd) | 734 | 99 | 农庄页的主程序：登录与接口、换页、弹窗、按钮操作、好友串门、定时同步、全屏和返回键，以及嵌在主页里时的显示与收起。 |
 | [`public/_v024/minigames/pass/farm/js/art-assets.js`](#f-940375dd4f) | 63 | 13 | 食材、菜品、动物、鱼和田里的植株各用哪张图；没有图的半成品画成印着字的小包装。 |
 | [`public/_v024/minigames/pass/farm/js/art-icons.js`](#f-1b5b007c90) | 39 | 3 | 农庄各页用的线条图标，按名字取一段 SVG；导出 `YYZ_ART.icon`，图片另在 `art-assets.js`。 |
@@ -1593,7 +1593,7 @@
 | <a id="u-069c42082a"></a>L27 | const | `setTab` | 分页条的切换函数，点击时调 `openTab`。 | → [`createTabs`](#u-ca95e995af) |
 | <a id="u-eb2bb3c617"></a>L28 | 语句 | `document.querySelector('#rules').innerHTML =` | 给规则按钮放上书本图标。 |  |
 | <a id="u-ef1f24ea62"></a>L29 | 语句 | `document.querySelector('#rules').addEventListener('click')` | 点规则按钮打开规则弹层。 |  |
-| <a id="u-0d3ac1132f"></a>L32–45 | 函数 | `enter(next, onBack)` | 换到另一处：注销旧的返回登记、收起底部按钮、切 `body` 的 class；离开局内时关掉战斗和常驻条。 | → [`closeBattle`](#u-6223d8cb83)<br>← [`openTab`](#u-5d0e7406a2) [`go`](#u-accf76600f) |
+| <a id="u-0d3ac1132f"></a>L32–45 | 函数 | `enter(next, onBack)` | 换到另一处：注销旧的返回登记、收起底部按钮、切 `body` 的 class；离开局内时关掉战斗和常驻条。 | → [`closeBattle`](#u-7eb45fd8aa)<br>← [`openTab`](#u-5d0e7406a2) [`go`](#u-accf76600f) |
 | <a id="u-5d0e7406a2"></a>L47–55 | 函数 | `openTab(name)` | 切到大厅、图录或榜单分页；已经在那里就不动。 | → [`enter`](#u-0d3ac1132f) [`showCodex`](#u-450e731552) [`showRank`](#u-7b9d34c8db) [`showLobby`](#u-e985113852)<br>← [`openLobby`](#u-e657859d2e) |
 | <a id="u-e657859d2e"></a>L57–61 | 函数 | `openLobby()` | 回大厅，并在后台重新取干员名单。 | → [`openTab`](#u-5d0e7406a2) [`getRoster`](#u-f32adf3dc5)<br>← [`showRun`](#u-2e5f3930d1) [`afterResult`](#u-1bff09dcd7) |
 | <a id="u-94a3b80434"></a>L60 | 回调 | ↳ `getRoster({ fresh: true }).catch(fn) callback()` | （内联小回调） |  |
@@ -1601,12 +1601,12 @@
 | <a id="u-85f27eebbb"></a>L69 | 回调 | ↳ `showSquad(fn) callback()` | （内联小回调） |  |
 | <a id="u-37148ed334"></a>L69 | 回调 | ↳ `showSquad(() => go('run')).catch(fn) callback(error)` | （内联小回调） |  |
 | <a id="u-e547781daa"></a>L73 | 注释 | `---------- 局内 ----------` |  |  |
-| <a id="u-2e5f3930d1"></a>L76–105 | 函数 | `showRun(events = [])` | 按这一局的 `screen` 换画面：战斗、路线图、奖励、房间或结算；没有局就回大厅。 | → [`openLobby`](#u-e657859d2e) [`closeBattle`](#u-6223d8cb83) [`useLayer`](#u-16c800041c) [`showResult`](#u-e8c4a9aedc) [`paintHud`](#u-59d785b11a) [`showMap`](#u-77a6c7bf31) …+5<br>← [`go`](#u-accf76600f) [`onDone`](#u-76cd7aff6b) [`onLost`](#u-736f395118) [`arrive`](#u-76989b1969) [`step`](#u-a5e0a53b95) [`onShow(fn)`](#u-8799ce7a26) |
+| <a id="u-2e5f3930d1"></a>L76–105 | 函数 | `showRun(events = [])` | 按这一局的 `screen` 换画面：战斗、路线图、奖励、房间或结算；没有局就回大厅。 | → [`openLobby`](#u-e657859d2e) [`closeBattle`](#u-7eb45fd8aa) [`useLayer`](#u-16c800041c) [`showResult`](#u-e8c4a9aedc) [`paintHud`](#u-59d785b11a) [`showMap`](#u-77a6c7bf31) …+5<br>← [`go`](#u-accf76600f) [`onDone`](#u-76cd7aff6b) [`onLost`](#u-736f395118) [`arrive`](#u-76989b1969) [`step`](#u-a5e0a53b95) [`onShow(fn)`](#u-8799ce7a26) |
 | <a id="u-76cd7aff6b"></a>L98 | 函数 | ↳ `onDone({ events: list })` | 战斗打完，带着最后一步的事件换到下一个画面。 | → [`showRun`](#u-2e5f3930d1) |
 | <a id="u-736f395118"></a>L98 | 函数 | ↳ `onLost()` | 进度对不上时按最新局面重画。 | → [`showRun`](#u-2e5f3930d1) |
 | <a id="u-2f42f58d85"></a>L100 | 回调 | ↳ `events.find(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-76989b1969"></a>L108–116 | 函数 | `arrive(reply, error)` | 地图上走一步之后：成功就换画面，出错就提示，进度不符时重画。 | → [`report`](#u-6fd13b35f2) [`isStale`](#u-8587bb5b4f) [`showRun`](#u-2e5f3930d1) |
-| <a id="u-a5e0a53b95"></a>L119–139 | 函数 | `async step(action, sfx)` | 房间、奖励等画面发动作的统一入口：按钮防连点、放音效、进度不符时重画，成功后换画面。 | → [`run`](#u-2bce4433bc) [`act`](#u-7815e58460) [`isStale`](#u-8587bb5b4f) [`showRun`](#u-2e5f3930d1) [`report`](#u-6fd13b35f2) [`paintHud`](#u-59d785b11a) …+1<br>← [`setAbandon(fn)`](#u-355cb2481c) |
+| <a id="u-76989b1969"></a>L108–116 | 函数 | `arrive(reply, error)` | 地图上走一步之后：成功就换画面，出错就提示，进度不符时重画。 | → [`report`](#u-d7dd91623a) [`isStale`](#u-ec9afa2cf7) [`showRun`](#u-2e5f3930d1) |
+| <a id="u-a5e0a53b95"></a>L119–139 | 函数 | `async step(action, sfx)` | 房间、奖励等画面发动作的统一入口：按钮防连点、放音效、进度不符时重画，成功后换画面。 | → [`run`](#u-2bce4433bc) [`act`](#u-2d9e52aa35) [`isStale`](#u-ec9afa2cf7) [`showRun`](#u-2e5f3930d1) [`report`](#u-d7dd91623a) [`paintHud`](#u-59d785b11a) …+1<br>← [`setAbandon(fn)`](#u-355cb2481c) |
 | <a id="u-df4f580d55"></a>L121–130 | 回调 | ↳ `async guard(null) callback()` | 执行动作；进度不符时重画并提示，其他错误交给外层。 |  |
 | <a id="u-1bff09dcd7"></a>L142–146 | 函数 | `async afterResult()` | 看完结算：清掉这一局、更新总览、回大厅。 | → [`loadState`](#u-8aee2cef0f) [`openLobby`](#u-e657859d2e)<br>← [`again`](#u-cfdd0e5447) |
 | <a id="u-2b604029e2"></a>L144 | 回调 | ↳ `loadState().catch(fn) callback()` | （内联小回调） |  |
@@ -1635,7 +1635,7 @@
 | <a id="u-c98fba9faf"></a>L2 | const | `MEDIA` | 图片目录的相对路径。 |  |
 | <a id="u-1810eab251"></a>L3 | const | `STAMP` | 图片地址后面的版本号。 |  |
 | <a id="u-61057162e8"></a>L5–8 | 函数 | `split(key)` | 把 `干员:阶段` 拆成编号和阶段数字。 | ← [`bust`](#u-a21c4d5bc5) [`figure`](#u-3fe0bf7736) |
-| <a id="u-a21c4d5bc5"></a>L11–13 | 函数 | `bust(key, stage = split(key).stage)` | 半身像的地址，阶段最多到 2。 | → [`split`](#u-61057162e8)<br>← [`showRun`](#u-2e5f3930d1) [`frame`](#u-6688ab9dbc) [`cardFace`](#u-6fc5edcfbf) [`foe.phase`](#u-3732dadfc6) [`DRAW.enemies`](#u-f9293f1163) [`LOOK.enemies`](#u-5b45e03ea3) …+6 |
+| <a id="u-a21c4d5bc5"></a>L11–13 | 函数 | `bust(key, stage = split(key).stage)` | 半身像的地址，阶段最多到 2。 | → [`split`](#u-61057162e8)<br>← [`showRun`](#u-2e5f3930d1) [`frame`](#u-6688ab9dbc) [`cardFace`](#u-6fc5edcfbf) [`foe.phase`](#u-3509129d85) [`DRAW.enemies`](#u-f9293f1163) [`LOOK.enemies`](#u-5b45e03ea3) …+6 |
 | <a id="u-3fe0bf7736"></a>L16 | 函数 | `figure(key)` | 全身立绘的地址，统一用第一阶段那张。 | → [`split`](#u-61057162e8)<br>← [`set`](#u-08b744e10c) [`showMap`](#u-77a6c7bf31) [`slotHtml`](#u-a4fba6c6ea) |
 | <a id="u-c22987c47e"></a>L19–23 | const | `BOSSES` | 三层首领的立绘 key 和名字，按层排列。 |  |
 | <a id="u-2be36059f7"></a>L25 | const | `loading` | 正在加载或已加载的图片，按地址缓存。 |  |
@@ -1647,7 +1647,7 @@
 
 > 战斗画面：搭起各部分，处理点击、键盘和选牌，发动作并按服务器局面校准。
 
-- 类型 js · 360 行 · 13,651 字节 · blob `cba16c755f` · 解析：acorn (module) · 索引单元 65
+- 类型 js · 359 行 · 13,631 字节 · blob `c4f34b4a13` · 解析：acorn (module) · 索引单元 64
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)
 - 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/coach.js`](#f-30b7069384)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1669,68 +1669,67 @@
 | <a id="u-52f98aee6b"></a>L13 | `./tip.js?v=20261230-87` | `closeTip, showTip` | [`public/_v024/minigames/pass/expedition/js/tip.js`](#f-70e8b73f99) |
 | <a id="u-8a63404627"></a>L14 | `./views.js?v=20261230-87` | `showCards` | [`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4) |
 
-**导出**：[`closeBattle`](#u-6223d8cb83)、[`openBattle`](#u-274a50ee47)、[`settleBattle`](#u-ef544ef5fc)
+**导出**：[`closeBattle`](#u-7eb45fd8aa)、[`openBattle`](#u-37a4086825)、[`settleBattle`](#u-72f144134a)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-daff124677"></a>L16 | const | `root` | 战斗画面的容器。 |  |
 | <a id="u-2fca2a78f1"></a>L17 | 函数 | `pileHtml(name, label)` | 抽牌堆、弃牌堆按钮的 HTML。 | → [`icon`](#u-3c1e19bf14)<br>← [`frame`](#u-6688ab9dbc) |
-| <a id="u-6688ab9dbc"></a>L19–32 | 函数 | `frame(squad)` | 战斗画面的骨架：背景、敌人区、我方、费用、牌堆、手牌、指向线和特效层。 | → [`bust`](#u-a21c4d5bc5) [`barHtml`](#u-a8edc80343) [`pileHtml`](#u-2fca2a78f1)<br>← [`createScene`](#u-3ada13f0b4) |
+| <a id="u-6688ab9dbc"></a>L19–31 | 函数 | `frame(squad)` | 战斗画面的骨架：背景、敌人区、我方、费用、牌堆、手牌、指向线和特效层。 | → [`bust`](#u-a21c4d5bc5) [`barHtml`](#u-08de48c9b5) [`pileHtml`](#u-2fca2a78f1)<br>← [`createScene`](#u-53dc86107e) |
 | <a id="u-4b8d4b6ff0"></a>L22–23 | 回调 | ↳ `squad.map(fn) callback(member)` | （内联小回调） |  |
-| <a id="u-31f61760ff"></a>L34 | let | `scene` | 正在进行的战斗画面，没有时为空。 |  |
-| <a id="u-3ada13f0b4"></a>L37–346 | 函数 | `createScene({ onDone, onLost })` | 搭起一场战斗：建敌人、手牌、播放器，接好点击和键盘；返回打开、播完、关闭三个方法。 | → [`frame`](#u-6688ab9dbc) [`useLayer`](#u-16c800041c) [`$`](#u-b1e0573845) [`battle`](#u-19302e7fdd) [`createBoard`](#u-c7222b9b95) [`createHand`](#u-01c90ee650) …+2<br>← [`openBattle`](#u-274a50ee47) |
-| <a id="u-b1e0573845"></a>L41 | 函数 | ↳ `$(selector)` | 在战斗容器里找元素。 | ← [`createScene`](#u-3ada13f0b4) [`foeAt`](#u-3a9300f1aa) [`throwCard`](#u-a767c5b304) [`hint`](#u-65a8b11231) [`open`](#u-428b0d8327) |
-| <a id="u-19302e7fdd"></a>L44 | 函数 | ↳ `battle()` | 这一局当前的战斗数据。 | ← [`createScene`](#u-3ada13f0b4) [`sync`](#u-cf5fc4cbe9) [`tryPlay`](#u-b839541f6b) [`explain`](#u-a04a4a76df) [`click`](#u-de1aadeb11) [`key`](#u-2ce442640d) |
-| <a id="u-64bbebfe40"></a>L58 | 函数 | ↳ `alive()` | 还活着的敌人。 | ← [`createScene`](#u-3ada13f0b4) [`alone`](#u-4be166e51c) [`foeAt`](#u-3a9300f1aa) [`key`](#u-2ce442640d) |
-| <a id="u-a680e54e2c"></a>L58 | 回调 | 　↳ `[...foes.values()].filter(fn) callback(foe)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-4be166e51c"></a>L59 | 函数 | ↳ `alone()` | 只剩一名敌人时返回它的编号，否则为空。 | → [`alive`](#u-64bbebfe40) |
-| <a id="u-3a9300f1aa"></a>L62–68 | 函数 | ↳ `foeAt(x, y)` | 屏幕上的位置对应哪名敌人：在敌人区内取横向最近的一位。 | → [`$`](#u-b1e0573845) [`alive`](#u-64bbebfe40) [`centerOf`](#u-c0b1972a13)<br>← [`click`](#u-de1aadeb11) |
-| <a id="u-88a8c2a5fb"></a>L65 | 回调 | 　↳ `alive().map(fn) callback(foe)` | （内联小回调） |  |
-| <a id="u-723072b19a"></a>L66 | 回调 | 　↳ `near.sort(fn) callback(a, b)` | （内联小回调） |  |
-| <a id="u-cb0bd18d02"></a>L72 | 函数 | ↳ `launch(uid, target)` | 播放出牌事件时，手牌里还有这张就把它扔出去。 | → [`throwCard`](#u-a767c5b304) |
-| <a id="u-dc450fee58"></a>L78–87 | 函数 | ↳ `guess(card)` | 选中一张牌时，在每名敌人身上预告会掉多少血、会不会倒下，并切换瞄准状态。 |  |
-| <a id="u-8fa7309e73"></a>L82 | 回调 | 　↳ `[list].flat().find(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-895fb84c7f"></a>L89–93 | 函数 | ↳ `over(uid)` | 标出当前瞄准的敌人。 | ← [`commit`](#u-d50f8a49d1) [`key`](#u-2ce442640d) |
-| <a id="u-a767c5b304"></a>L102–112 | 函数 | ↳ `throwCard(uid, target)` | 从手里拿走一张牌，让它飞向目标、敌人区或我方头顶。 | → [`cardElement`](#u-5f4b2dfde7) [`spotOf`](#u-7ca6037163) [`$`](#u-b1e0573845) [`fly`](#u-e25c8cca57)<br>← [`launch`](#u-cb0bd18d02) [`before`](#u-1789843fb6) |
-| <a id="u-cf5fc4cbe9"></a>L117–142 | 函数 | ↳ `sync()` | 按服务器局面校准双方数值、状态、意图、牌堆和手牌，并清掉位置缓存。 | → [`battle`](#u-19302e7fdd) [`forgetSpots`](#u-1aaefed9da)<br>← [`send`](#u-120fd431a4) [`open`](#u-428b0d8327) |
-| <a id="u-54bce9037e"></a>L122 | 回调 | 　↳ `now.me.statuses.map(fn) callback({ id, n })` | （内联小回调） |  |
-| <a id="u-6379b4f70a"></a>L128 | 回调 | 　↳ `data.statuses.map(fn) callback({ id, n })` | （内联小回调） |  |
-| <a id="u-120fd431a4"></a>L144–174 | 函数 | ↳ `async send(action, { before } = {})` | 发一个动作并播放返回的事件：出牌后马上能接着出，结束回合要等播完；出错时回到服务器局面并提示。 | → [`before`](#u-1789843fb6) [`act`](#u-7815e58460) [`isStale`](#u-8587bb5b4f) [`sync`](#u-cf5fc4cbe9) [`report`](#u-6fd13b35f2)<br>← [`commit`](#u-d50f8a49d1) [`endTurn`](#u-956be9a401) |
-| <a id="u-b839541f6b"></a>L176–189 | 函数 | ↳ `tryPlay(uid, target)` | 想打一张牌：打不出就说原因，要选牌的先进入选牌，否则直接发出。 | → [`battle`](#u-19302e7fdd) [`startPick`](#u-3eb34b9682) [`commit`](#u-d50f8a49d1)<br>← [`click`](#u-de1aadeb11) [`key`](#u-2ce442640d) |
-| <a id="u-9587574046"></a>L178 | 回调 | 　↳ `battle()?.hand.find(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-d50f8a49d1"></a>L191–201 | 函数 | ↳ `commit(card, target, picks = [])` | 发出牌动作，发之前先把牌扔出去并扣掉显示的费用。 | → [`over`](#u-895fb84c7f) [`send`](#u-120fd431a4)<br>← [`tryPlay`](#u-b839541f6b) [`choose`](#u-26e66acc8a) |
-| <a id="u-1789843fb6"></a>L194–199 | 函数 | 　↳ `before()` | 出牌动作发出前的画面：音效、牌飞走、费用先减。 | → [`throwCard`](#u-a767c5b304)<br>← [`send`](#u-120fd431a4) |
-| <a id="u-3eb34b9682"></a>L205–210 | 函数 | ↳ `startPick(card, target)` | 进入选牌：登记返回键、手牌进入可选状态，并提示要选几张。 | → [`stopPick`](#u-f2412d5550) [`hint`](#u-65a8b11231)<br>← [`tryPlay`](#u-b839541f6b) |
-| <a id="u-65f21c6341"></a>L207 | 回调 | 　↳ `pushBack(fn) callback()` | （内联小回调） |  |
-| <a id="u-f2412d5550"></a>L211–217 | 函数 | ↳ `stopPick()` | 退出选牌，恢复手牌和提示。 | → [`hint`](#u-65a8b11231)<br>← [`startPick`](#u-3eb34b9682) [`choose`](#u-26e66acc8a) [`endTurn`](#u-956be9a401) [`click`](#u-de1aadeb11) [`key`](#u-2ce442640d) [`close`](#u-235de4f00d) |
-| <a id="u-26e66acc8a"></a>L218–231 | 函数 | ↳ `choose(uid)` | 选牌时点一张：选中或取消，点回原牌就放弃，选够了就出牌。 | → [`stopPick`](#u-f2412d5550) [`commit`](#u-d50f8a49d1)<br>← [`key`](#u-2ce442640d) |
-| <a id="u-cad1034f61"></a>L225 | 回调 | 　↳ `chosen.filter(fn) callback(other)` | （内联小回调） |  |
-| <a id="u-65a8b11231"></a>L232–236 | 函数 | ↳ `hint(text)` | 显示或收起手牌上方的提示。 | → [`$`](#u-b1e0573845)<br>← [`startPick`](#u-3eb34b9682) [`stopPick`](#u-f2412d5550) |
-| <a id="u-956be9a401"></a>L238–244 | 函数 | ↳ `endTurn()` | 结束回合：退出选牌、收起放大的牌，再发动作。 | → [`stopPick`](#u-f2412d5550) [`send`](#u-120fd431a4)<br>← [`click`](#u-de1aadeb11) [`key`](#u-2ce442640d) |
-| <a id="u-34066bdfab"></a>L243 | 函数 | 　↳ `before()` | 动作发出前先切成敌人回合的样子。 |  |
-| <a id="u-a04a4a76df"></a>L248–263 | 函数 | ↳ `async explain(node)` | 点状态小牌时弹说明：光环、敌人被动，或状态的层数和规则，束缚带上限。 | → [`showTip`](#u-b3c91fc2e1) [`battle`](#u-19302e7fdd) [`getGuide`](#u-3af260e6ca) [`statusName`](#u-4c057ca526) [`icon`](#u-3c1e19bf14)<br>← [`click`](#u-de1aadeb11) |
-| <a id="u-e12fb4b03b"></a>L252 | 回调 | 　↳ `battle().auras.map(fn) callback(aura)` | （内联小回调） |  |
-| <a id="u-5bbef1627c"></a>L260 | 回调 | 　↳ `statuses.find(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-b5de834306"></a>L261 | 回调 | 　↳ `battle().enemies.find(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-de1aadeb11"></a>L265–283 | 函数 | ↳ `click(event)` | 战斗里的点击：给选中的牌挑目标、看状态和敌人说明、结束回合、翻牌堆，点空白处收起。 | → [`battle`](#u-19302e7fdd) [`foeAt`](#u-3a9300f1aa) [`tryPlay`](#u-b839541f6b) [`explain`](#u-a04a4a76df) [`showTip`](#u-b3c91fc2e1) [`foeLines`](#u-8e58975434) …+3 |
-| <a id="u-c473f0981c"></a>L268 | 回调 | 　↳ `battle()?.hand.find(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-6cf23de1b3"></a>L273 | 回调 | 　↳ `explain(status).catch(fn) callback(error)` | （内联小回调） |  |
-| <a id="u-2ce442640d"></a>L286–304 | 函数 | ↳ `key(event)` | 键盘操作：数字选牌、回车打出、左右换目标、E 结束回合、Esc 取消。 | → [`battle`](#u-19302e7fdd) [`alive`](#u-64bbebfe40) [`choose`](#u-26e66acc8a) [`tryPlay`](#u-b839541f6b) [`over`](#u-895fb84c7f) [`endTurn`](#u-956be9a401) …+1 |
-| <a id="u-1ed8732035"></a>L290 | 回调 | 　↳ `battle().hand.find(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-e95827da0f"></a>L291 | 回调 | 　↳ `alive().map(fn) callback(foe)` | （内联小回调） |  |
-| <a id="u-1e7a803fa5"></a>L305–308 | 回调 | ↳ `setInterval(fn) callback()` | 空闲时每隔几秒让随机一名敌人闪动一下。 |  |
-| <a id="u-428b0d8327"></a>L313–332 | 函数 | ↳ `async open(events)` | 开场：按敌人数定立绘精度，建好敌人，播放事件并校准；头一场打开引导。 | → [`$`](#u-b1e0573845) [`createFoe`](#u-aece688ccb) [`sync`](#u-cf5fc4cbe9) [`coach`](#u-11c9d9e3b0) |
-| <a id="u-f3d271e6a5"></a>L333 | 函数 | ↳ `finish()` | 让剩下的动画立刻播完。 |  |
-| <a id="u-235de4f00d"></a>L334–344 | 函数 | ↳ `close()` | 关掉战斗：停定时器、键盘和播放器，注销选牌和说明，清空画面。 | → [`stopPick`](#u-f2412d5550) [`closeTip`](#u-f6b802fd55) |
-| <a id="u-6223d8cb83"></a>L348–351 | 函数 | `closeBattle()` | 关掉当前战斗画面，没有就什么也不做。 | ← [`enter`](#u-0d3ac1132f) [`showRun`](#u-2e5f3930d1) [`openBattle`](#u-274a50ee47) |
-| <a id="u-274a50ee47"></a>L353–357 | 函数 | `openBattle(events, callbacks)` | 关掉旧的，打开一场新的战斗画面。 | → [`closeBattle`](#u-6223d8cb83) [`createScene`](#u-3ada13f0b4)<br>← [`showRun`](#u-2e5f3930d1) |
-| <a id="u-ef544ef5fc"></a>L360 | 函数 | `settleBattle()` | 让当前战斗的动画直接播完，页面藏起来时用。 |  |
+| <a id="u-573340bacb"></a>L33 | let | `scene` | 正在进行的战斗画面，没有时为空。 |  |
+| <a id="u-53dc86107e"></a>L36–345 | 函数 | `createScene({ onDone, onLost })` | 搭起一场战斗：建敌人、手牌、播放器，接好点击和键盘；返回打开、播完、关闭三个方法。 | → [`frame`](#u-6688ab9dbc) [`useLayer`](#u-16c800041c) [`$`](#u-746a11ac40) [`battle`](#u-eb3914ee7e) [`createBoard`](#u-c7222b9b95) [`createHand`](#u-77269c130b) …+2<br>← [`openBattle`](#u-37a4086825) |
+| <a id="u-746a11ac40"></a>L40 | 函数 | ↳ `$(selector)` | 在战斗容器里找元素。 | ← [`createScene`](#u-53dc86107e) [`foeAt`](#u-2a36c7e017) [`throwCard`](#u-3ad1c6ae02) [`open`](#u-2dad12f056) |
+| <a id="u-eb3914ee7e"></a>L43 | 函数 | ↳ `battle()` | 这一局当前的战斗数据。 | ← [`createScene`](#u-53dc86107e) [`sync`](#u-cc851b1c27) [`tryPlay`](#u-b650289aa1) [`explain`](#u-fa767d269e) [`click`](#u-34c7fcd1f7) [`key`](#u-d56f2d767b) |
+| <a id="u-4b10fc1ca0"></a>L57 | 函数 | ↳ `alive()` | 还活着的敌人。 | ← [`createScene`](#u-53dc86107e) [`alone`](#u-f2d3e523c5) [`foeAt`](#u-2a36c7e017) [`key`](#u-d56f2d767b) |
+| <a id="u-77f9d53bbe"></a>L57 | 回调 | 　↳ `[...foes.values()].filter(fn) callback(foe)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f2d3e523c5"></a>L58 | 函数 | ↳ `alone()` | 只剩一名敌人时返回它的编号，否则为空。 | → [`alive`](#u-4b10fc1ca0) |
+| <a id="u-2a36c7e017"></a>L61–67 | 函数 | ↳ `foeAt(x, y)` | 屏幕上的位置对应哪名敌人：在敌人区内取横向最近的一位。 | → [`$`](#u-746a11ac40) [`alive`](#u-4b10fc1ca0) [`centerOf`](#u-c0b1972a13)<br>← [`click`](#u-34c7fcd1f7) |
+| <a id="u-ad1626583e"></a>L64 | 回调 | 　↳ `alive().map(fn) callback(foe)` | （内联小回调） |  |
+| <a id="u-037bd2fc58"></a>L65 | 回调 | 　↳ `near.sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-072faf3517"></a>L71 | 函数 | ↳ `launch(uid, target)` | 播放出牌事件时，手牌里还有这张就把它扔出去。 | → [`throwCard`](#u-3ad1c6ae02) |
+| <a id="u-d5352196f4"></a>L77–86 | 函数 | ↳ `guess(card)` | 选中一张牌时，在每名敌人身上预告会掉多少血、会不会倒下，并切换瞄准状态。 |  |
+| <a id="u-f38a221688"></a>L81 | 回调 | 　↳ `[list].flat().find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-45b07097b0"></a>L88–92 | 函数 | ↳ `over(uid)` | 标出当前瞄准的敌人。 | ← [`commit`](#u-12d4fb1ace) [`key`](#u-d56f2d767b) |
+| <a id="u-3ad1c6ae02"></a>L101–111 | 函数 | ↳ `throwCard(uid, target)` | 从手里拿走一张牌，让它飞向目标、敌人区或我方头顶。 | → [`cardElement`](#u-5f4b2dfde7) [`spotOf`](#u-7ca6037163) [`$`](#u-746a11ac40) [`fly`](#u-e25c8cca57)<br>← [`launch`](#u-072faf3517) [`before`](#u-b52a57a8f3) |
+| <a id="u-cc851b1c27"></a>L116–141 | 函数 | ↳ `sync()` | 按服务器局面校准双方数值、状态、意图、牌堆和手牌，并清掉位置缓存。 | → [`battle`](#u-eb3914ee7e) [`forgetSpots`](#u-1aaefed9da)<br>← [`send`](#u-1937f651f9) [`open`](#u-2dad12f056) |
+| <a id="u-a1869be68b"></a>L121 | 回调 | 　↳ `now.me.statuses.map(fn) callback({ id, n })` | （内联小回调） |  |
+| <a id="u-f84f1afd91"></a>L127 | 回调 | 　↳ `data.statuses.map(fn) callback({ id, n })` | （内联小回调） |  |
+| <a id="u-1937f651f9"></a>L143–173 | 函数 | ↳ `async send(action, { before } = {})` | 发一个动作并播放返回的事件：出牌后马上能接着出，结束回合要等播完；出错时回到服务器局面并提示。 | → [`before`](#u-b52a57a8f3) [`act`](#u-2d9e52aa35) [`isStale`](#u-ec9afa2cf7) [`sync`](#u-cc851b1c27) [`report`](#u-d7dd91623a)<br>← [`commit`](#u-12d4fb1ace) [`endTurn`](#u-88bbefda89) |
+| <a id="u-b650289aa1"></a>L175–188 | 函数 | ↳ `tryPlay(uid, target)` | 想打一张牌：打不出就说原因，要选牌的先进入选牌，否则直接发出。 | → [`battle`](#u-eb3914ee7e) [`startPick`](#u-168e053360) [`commit`](#u-12d4fb1ace)<br>← [`click`](#u-34c7fcd1f7) [`key`](#u-d56f2d767b) |
+| <a id="u-025b7ed4d5"></a>L177 | 回调 | 　↳ `battle()?.hand.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-12d4fb1ace"></a>L190–200 | 函数 | ↳ `commit(card, target, picks = [])` | 发出牌动作，发之前先把牌扔出去并扣掉显示的费用。 | → [`over`](#u-45b07097b0) [`send`](#u-1937f651f9)<br>← [`tryPlay`](#u-b650289aa1) [`choose`](#u-21f96d3f2e) |
+| <a id="u-b52a57a8f3"></a>L193–198 | 函数 | 　↳ `before()` | 出牌动作发出前的画面：音效、牌飞走、费用先减。 | → [`throwCard`](#u-3ad1c6ae02)<br>← [`send`](#u-1937f651f9) |
+| <a id="u-168e053360"></a>L204–210 | 函数 | ↳ `startPick(card, target)` | 进入选牌：登记返回键、手牌进入可选状态，结束回合按钮改写成要选几张。 | → [`stopPick`](#u-f2412d5550)<br>← [`tryPlay`](#u-b650289aa1) |
+| <a id="u-8a34950147"></a>L206 | 回调 | 　↳ `pushBack(fn) callback()` | （内联小回调） |  |
+| <a id="u-f2412d5550"></a>L211–218 | 函数 | ↳ `stopPick()` | 退出选牌，恢复手牌和结束回合按钮。 | ← [`startPick`](#u-168e053360) [`choose`](#u-21f96d3f2e) [`endTurn`](#u-88bbefda89) [`click`](#u-34c7fcd1f7) [`key`](#u-d56f2d767b) [`close`](#u-ba20b58f2d) |
+| <a id="u-21f96d3f2e"></a>L219–232 | 函数 | ↳ `choose(uid)` | 选牌时点一张：选中或取消，点回原牌就放弃，选够了就出牌。 | → [`stopPick`](#u-f2412d5550) [`commit`](#u-12d4fb1ace)<br>← [`key`](#u-d56f2d767b) |
+| <a id="u-8517544500"></a>L226 | 回调 | 　↳ `chosen.filter(fn) callback(other)` | （内联小回调） |  |
+| <a id="u-88bbefda89"></a>L234–240 | 函数 | ↳ `endTurn()` | 结束回合：退出选牌、收起放大的牌，再发动作。 | → [`stopPick`](#u-f2412d5550) [`send`](#u-1937f651f9)<br>← [`click`](#u-34c7fcd1f7) [`key`](#u-d56f2d767b) |
+| <a id="u-91543aad2e"></a>L239 | 函数 | 　↳ `before()` | 动作发出前先切成敌人回合的样子。 |  |
+| <a id="u-fa767d269e"></a>L244–259 | 函数 | ↳ `async explain(node)` | 点状态小牌时弹说明：光环、敌人被动，或状态的层数和规则，束缚带上限。 | → [`showTip`](#u-b3c91fc2e1) [`battle`](#u-eb3914ee7e) [`getGuide`](#u-3af260e6ca) [`statusName`](#u-72bd841e68) [`icon`](#u-3c1e19bf14)<br>← [`click`](#u-34c7fcd1f7) |
+| <a id="u-22e5a68fda"></a>L248 | 回调 | 　↳ `battle().auras.map(fn) callback(aura)` | （内联小回调） |  |
+| <a id="u-13a235304d"></a>L256 | 回调 | 　↳ `statuses.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-21358ebe54"></a>L257 | 回调 | 　↳ `battle().enemies.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-34c7fcd1f7"></a>L261–282 | 函数 | ↳ `click(event)` | 战斗里的点击：给选中的牌挑目标、看状态和敌人说明、结束回合或取消选牌、翻牌堆，点空白处收起。 | → [`battle`](#u-eb3914ee7e) [`foeAt`](#u-2a36c7e017) [`tryPlay`](#u-b650289aa1) [`explain`](#u-fa767d269e) [`showTip`](#u-b3c91fc2e1) [`foeLines`](#u-424602ebc8) …+3 |
+| <a id="u-f559fe3f45"></a>L264 | 回调 | 　↳ `battle()?.hand.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-db19de0518"></a>L269 | 回调 | 　↳ `explain(status).catch(fn) callback(error)` | （内联小回调） |  |
+| <a id="u-d56f2d767b"></a>L285–303 | 函数 | ↳ `key(event)` | 键盘操作：数字选牌、回车打出、左右换目标、E 结束回合、Esc 取消。 | → [`battle`](#u-eb3914ee7e) [`alive`](#u-4b10fc1ca0) [`choose`](#u-21f96d3f2e) [`tryPlay`](#u-b650289aa1) [`over`](#u-45b07097b0) [`endTurn`](#u-88bbefda89) …+1 |
+| <a id="u-b85b7d87a8"></a>L289 | 回调 | 　↳ `battle().hand.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-7ad8ec6f6b"></a>L290 | 回调 | 　↳ `alive().map(fn) callback(foe)` | （内联小回调） |  |
+| <a id="u-9c48512a67"></a>L304–307 | 回调 | ↳ `setInterval(fn) callback()` | 空闲时每隔几秒让随机一名敌人闪动一下。 |  |
+| <a id="u-2dad12f056"></a>L312–331 | 函数 | ↳ `async open(events)` | 开场：按敌人数定立绘精度，建好敌人，播放事件并校准；头一场打开引导。 | → [`$`](#u-746a11ac40) [`createFoe`](#u-ec4a4432a1) [`sync`](#u-cc851b1c27) [`coach`](#u-11c9d9e3b0) |
+| <a id="u-30154390fa"></a>L332 | 函数 | ↳ `finish()` | 让剩下的动画立刻播完。 |  |
+| <a id="u-ba20b58f2d"></a>L333–343 | 函数 | ↳ `close()` | 关掉战斗：停定时器、键盘和播放器，注销选牌和说明，清空画面。 | → [`stopPick`](#u-f2412d5550) [`closeTip`](#u-f6b802fd55) |
+| <a id="u-7eb45fd8aa"></a>L347–350 | 函数 | `closeBattle()` | 关掉当前战斗画面，没有就什么也不做。 | ← [`enter`](#u-0d3ac1132f) [`showRun`](#u-2e5f3930d1) [`openBattle`](#u-37a4086825) |
+| <a id="u-37a4086825"></a>L352–356 | 函数 | `openBattle(events, callbacks)` | 关掉旧的，打开一场新的战斗画面。 | → [`closeBattle`](#u-7eb45fd8aa) [`createScene`](#u-53dc86107e)<br>← [`showRun`](#u-2e5f3930d1) |
+| <a id="u-72f144134a"></a>L359 | 函数 | `settleBattle()` | 让当前战斗的动画直接播完，页面藏起来时用。 |  |
 
 ### `public/_v024/minigames/pass/expedition/js/board.js` <a id="f-08fe8835d5"></a>
 
 > 战斗里我方血条、费用、牌堆和结束回合按钮的画法和小动画。
 
-- 类型 js · 91 行 · 3,873 字节 · blob `a603b3e591` · 解析：acorn (module) · 索引单元 24
+- 类型 js · 93 行 · 4,138 字节 · blob `c320e25189` · 解析：acorn (module) · 索引单元 24
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)
 - 引用：[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1748,31 +1747,31 @@
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-c7222b9b95"></a>L9–91 | 函数 | `createBoard({ root, me, foes, piles, battle, launch })` | 战斗里我方、费用、牌堆这些固定部分的画法，返回给播放器和战斗画面共用。 | → [`$`](#u-20ec3c4fe4)<br>← [`createScene`](#u-3ada13f0b4) |
-| <a id="u-20ec3c4fe4"></a>L10 | 函数 | ↳ `$(selector)` | 在战斗容器里找元素。 | ← [`createBoard`](#u-c7222b9b95) [`paintMe`](#u-23204d36c2) [`board.meSpot`](#u-32cfaaae48) [`board.paintEnergy`](#u-fb7698fdbc) [`board.paintEnd`](#u-acd495f07d) [`board.hop`](#u-b5fba3d4f2) …+2 |
+| <a id="u-c7222b9b95"></a>L9–93 | 函数 | `createBoard({ root, me, foes, piles, battle, launch })` | 战斗里我方、费用、牌堆这些固定部分的画法，返回给播放器和战斗画面共用。 | → [`$`](#u-20ec3c4fe4)<br>← [`createScene`](#u-53dc86107e) |
+| <a id="u-20ec3c4fe4"></a>L10 | 函数 | ↳ `$(selector)` | 在战斗容器里找元素。 | ← [`createBoard`](#u-c7222b9b95) [`paintMe`](#u-23204d36c2) [`board.meSpot`](#u-32cfaaae48) [`board.paintEnergy`](#u-fb7698fdbc) [`board.paintEnd`](#u-acd495f07d) [`board.hop`](#u-73adbaafd9) …+2 |
 | <a id="u-e2fb4325da"></a>L12–13 | 函数 | ↳ `auraHtml()` | 本场生效的能力牌合成一个小标，写张数。 | → [`icon`](#u-3c1e19bf14)<br>← [`paintMe`](#u-23204d36c2) |
-| <a id="u-23204d36c2"></a>L15–19 | 函数 | ↳ `paintMe()` | 画我方血条、护盾和状态，内容没变就不重写。 | → [`paintBar`](#u-5d6701b27c) [`$`](#u-20ec3c4fe4) [`statusHtml`](#u-6b0fc9903d) [`auraHtml`](#u-e2fb4325da) |
+| <a id="u-23204d36c2"></a>L15–19 | 函数 | ↳ `paintMe()` | 画我方血条、护盾和状态，内容没变就不重写。 | → [`paintBar`](#u-1e5b6f5586) [`$`](#u-20ec3c4fe4) [`statusHtml`](#u-30fd254cba) [`auraHtml`](#u-e2fb4325da) |
 | <a id="u-a1ac5d69bc"></a>L17 | 回调 | 　↳ `[...me.status].filter(fn) callback([, n])` | （内联小回调） |  |
-| <a id="u-baf06f5715"></a>L22–26 | 函数 | ↳ `find(uid)` | 按编号在手牌、各牌堆和整副牌里找一张牌。 | ← [`board.hop`](#u-b5fba3d4f2) |
+| <a id="u-baf06f5715"></a>L22–26 | 函数 | ↳ `find(uid)` | 按编号在手牌、各牌堆和整副牌里找一张牌。 | ← [`board.hop`](#u-73adbaafd9) |
 | <a id="u-9a1d6d0bc3"></a>L25 | 回调 | 　↳ `[...lists, game.run.deck].flat().find(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-32cfaaae48"></a>L31 | 函数 | ↳ `board.meSpot()` | 我方血条的中心位置。 | → [`spotOf`](#u-7ca6037163) [`$`](#u-20ec3c4fe4)<br>← [`board.badge`](#u-0cd071c9b7) |
+| <a id="u-32cfaaae48"></a>L31 | 函数 | ↳ `board.meSpot()` | 我方血条的中心位置。 | → [`spotOf`](#u-7ca6037163) [`$`](#u-20ec3c4fe4)<br>← [`board.badge`](#u-247ca4dc55) |
 | <a id="u-fb7698fdbc"></a>L34–39 | 函数 | ↳ `board.paintEnergy()` | 写费用，变了就弹一下，用完时换样子。 | → [`$`](#u-20ec3c4fe4) [`move`](#u-358a681cae) |
 | <a id="u-f7bc505ff9"></a>L40–43 | 函数 | ↳ `board.paintPiles()` | 写抽牌堆和弃牌堆的张数。 |  |
-| <a id="u-acd495f07d"></a>L45–58 | 函数 | ↳ `board.paintEnd()` | 写结束回合按钮上的“还能打几张”，从便宜的数起，数到费用花完。 | → [`$`](#u-20ec3c4fe4) |
+| <a id="u-acd495f07d"></a>L45–60 | 函数 | ↳ `board.paintEnd()` | 结束回合按钮的字：平时写还能打几张，从便宜的数起；选弃牌时写要做什么、点它取消。 | → [`$`](#u-20ec3c4fe4) |
 | <a id="u-6704ab286e"></a>L49 | 回调 | 　↳ `(battle()?.hand \|\| []).filter(fn) callback(card)` | （内联小回调） |  |
 | <a id="u-668763f61a"></a>L49 | 回调 | 　↳ `(battle()?.hand \|\| []).filter((card) => card.playable).sort…(a, b)` | （内联小回调） |  |
-| <a id="u-805439614b"></a>L59–62 | 函数 | ↳ `board.turn(n)` | 回到我方回合并记下回合数。 |  |
-| <a id="u-3394499d07"></a>L63–65 | 函数 | ↳ `board.foeTurn(on)` | 切换敌人回合的样子。 |  |
-| <a id="u-b5fba3d4f2"></a>L68–72 | 函数 | ↳ `board.hop(uid)` | 出牌时让牌的主人头像跳一下。 | → [`find`](#u-baf06f5715) [`$`](#u-20ec3c4fe4) [`move`](#u-358a681cae) |
-| <a id="u-b8f26f8a3d"></a>L73–76 | 函数 | ↳ `board.hurt(lost)` | 我方挨打：血条晃动，真掉血时屏幕边缘闪红。 | → [`shake`](#u-8d861784de) [`isStill`](#u-80e9b8f3e6) [`$`](#u-20ec3c4fe4) |
-| <a id="u-0cd071c9b7"></a>L78–88 | 函数 | ↳ `board.badge(html)` | 收藏品或队伍加成生效时，在我方头顶弹出它的图标。 | → [`board.meSpot`](#u-32cfaaae48) [`$`](#u-20ec3c4fe4) [`move`](#u-358a681cae) |
-| <a id="u-8032cfd4a4"></a>L87 | 函数 | 　↳ `then()` | 动画放完后移除图标。 |  |
+| <a id="u-c9be4af4c3"></a>L61–64 | 函数 | ↳ `board.turn(n)` | 回到我方回合并记下回合数。 |  |
+| <a id="u-0a40dbe50b"></a>L65–67 | 函数 | ↳ `board.foeTurn(on)` | 切换敌人回合的样子。 |  |
+| <a id="u-73adbaafd9"></a>L70–74 | 函数 | ↳ `board.hop(uid)` | 出牌时让牌的主人头像跳一下。 | → [`find`](#u-baf06f5715) [`$`](#u-20ec3c4fe4) [`move`](#u-358a681cae) |
+| <a id="u-6762ac66a2"></a>L75–78 | 函数 | ↳ `board.hurt(lost)` | 我方挨打：血条晃动，真掉血时屏幕边缘闪红。 | → [`shake`](#u-8d861784de) [`isStill`](#u-80e9b8f3e6) [`$`](#u-20ec3c4fe4) |
+| <a id="u-247ca4dc55"></a>L80–90 | 函数 | ↳ `board.badge(html)` | 收藏品或队伍加成生效时，在我方头顶弹出它的图标。 | → [`board.meSpot`](#u-32cfaaae48) [`$`](#u-20ec3c4fe4) [`move`](#u-358a681cae) |
+| <a id="u-b821e6a3bd"></a>L89 | 函数 | 　↳ `then()` | 动画放完后移除图标。 |  |
 
 ### `public/_v024/minigames/pass/expedition/js/card.js` <a id="f-496620ead1"></a>
 
 > 牌面的 HTML，手牌、奖励、货架和图录共用。
 
-- 类型 js · 47 行 · 2,226 字节 · blob `c8975ed0e5` · 解析：acorn (module) · 索引单元 12
+- 类型 js · 47 行 · 2,530 字节 · blob `edf3f31875` · 解析：acorn (module) · 索引单元 12
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/hand.js`](#f-6d7bdca0c9)、[`public/_v024/minigames/pass/expedition/js/library.js`](#f-881e1c50cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)
 - 引用：[`public/_v024/minigames/pass/expedition/css/card.css`](05-frontend-css.md#f-7e9453b4ae)、[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1783,19 +1782,19 @@
 | <a id="u-d48e84352b"></a>L2 | `../../play/shell.js?v=20261230-87` | `esc` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
 | <a id="u-1ac051fc4d"></a>L3 | `./art.js?v=20261230-87` | `bust` | [`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff) |
 | <a id="u-85f4a75b19"></a>L4 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
-| <a id="u-add738bc95"></a>L5 | `./words.js?v=20261230-87` | `amount, briefOf, sentence` | [`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8) |
+| <a id="u-add738bc95"></a>L5 | `./words.js?v=20261230-87` | `amount, sentence, toneFor` | [`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8) |
 
 **导出**：[`cardFace`](#u-6fc5edcfbf)、[`cardHtml`](#u-e76e511db4)、[`cardElement`](#u-5f4b2dfde7)、[`refinedOf`](#u-8289ca5831)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-a39a111d55"></a>L7 | const | `BRIEF_MAX` | 牌面上最多写几条要点。 |  |
-| <a id="u-d98e10eb2e"></a>L9–11 | 函数 | `chips(card)` | 牌面要点的 HTML：图标、名称和数字。 | → [`briefOf`](#u-af0c176245) [`icon`](#u-3c1e19bf14) [`amount`](#u-bd3a31589c)<br>← [`cardFace`](#u-6fc5edcfbf) |
-| <a id="u-b024f2ce02"></a>L9–11 | 回调 | ↳ `briefOf(card).slice(0, BRIEF_MAX).map(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-6fc5edcfbf"></a>L14–28 | 函数 | `cardFace(card)` | 一张牌里面的内容：干员图、费用、牌名、要点和整句说明。 | → [`bust`](#u-a21c4d5bc5) [`icon`](#u-3c1e19bf14) [`chips`](#u-d98e10eb2e) [`sentence`](#u-f4c97f0202)<br>← [`cardHtml`](#u-e76e511db4) [`fill`](#u-586389e9d6) |
+| <a id="u-14ad1889b6"></a>L8 | 函数 | `word(text)` | 包一段手牌里也不省略的字，空的不写。 | ← [`chips`](#u-d98e10eb2e) |
+| <a id="u-d98e10eb2e"></a>L9–11 | 函数 | `chips(card)` | 小牌面要点的 HTML：时机、图标、对象、名称和数字，代价另加底色。 | → [`word`](#u-14ad1889b6) [`icon`](#u-3c1e19bf14) [`toneFor`](#u-d9c6090ca4) [`amount`](#u-4a06bae027)<br>← [`cardFace`](#u-6fc5edcfbf) |
+| <a id="u-cf683e5617"></a>L9–11 | 回调 | ↳ `(card.brief \|\| []).map(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-6fc5edcfbf"></a>L14–28 | 函数 | `cardFace(card)` | 一张牌里面的内容：干员图、费用、牌名、要点和整句说明。 | → [`bust`](#u-a21c4d5bc5) [`icon`](#u-3c1e19bf14) [`chips`](#u-d98e10eb2e) [`sentence`](#u-a393902a84)<br>← [`cardHtml`](#u-e76e511db4) [`fill`](#u-a3c4179b3b) |
 | <a id="u-428b69dd5f"></a>L30–32 | 函数 | `classOf(card, more)` | 按种类、专属、精修拼出牌的 class。 | ← [`cardHtml`](#u-e76e511db4) |
 | <a id="u-e76e511db4"></a>L35–38 | 函数 | `cardHtml(card, { tag = 'div', cls = '', attrs = '' } = {})` | 整张牌的 HTML，可以指定标签、附加 class 和属性。 | → [`classOf`](#u-428b69dd5f) [`cardFace`](#u-6fc5edcfbf)<br>← [`cardElement`](#u-5f4b2dfde7) [`DRAW.cards`](#u-295bc0ff3f) [`big`](#u-fb9feffaee) [`shopHtml`](#u-22590ea826) [`zoomCard`](#u-0b10bd9732) [`grid`](#u-b3d181dbba) …+2 |
-| <a id="u-5f4b2dfde7"></a>L40–44 | 函数 | `cardElement(card, options)` | 把 `cardHtml` 变成元素。 | → [`cardHtml`](#u-e76e511db4)<br>← [`throwCard`](#u-a767c5b304) [`add`](#u-c32666c8f7) [`paintFocus`](#u-c21b850bd1) |
+| <a id="u-5f4b2dfde7"></a>L40–44 | 函数 | `cardElement(card, options)` | 把 `cardHtml` 变成元素。 | → [`cardHtml`](#u-e76e511db4)<br>← [`throwCard`](#u-3ad1c6ae02) [`add`](#u-6809e96fe8) [`paintFocus`](#u-69bd9ce1db) |
 | <a id="u-8289ca5831"></a>L47 | 函数 | `refinedOf(card)` | 这张牌精修后的样子，用来对比。 | ← [`zoomCard`](#u-0b10bd9732) [`actions.pick`](#u-f322db5642) |
 
 ### `public/_v024/minigames/pass/expedition/js/coach.js` <a id="f-30b7069384"></a>
@@ -1818,7 +1817,7 @@
 |---|---|---|---|---|
 | <a id="u-cd5644da1a"></a>L4 | const | `KEY` | 本机存储里“已经看过引导”的键名。 |  |
 | <a id="u-4e738a1a9f"></a>L5–10 | const | `STEPS` | 引导四步：指向哪个元素、说什么。 |  |
-| <a id="u-11c9d9e3b0"></a>L12–46 | 函数 | `coach(root)` | 第一场战斗的引导，每台设备只出现一次；点一下走一步，可以跳过或按返回关掉。 | → [`show`](#u-0cf9876639)<br>← [`open`](#u-428b0d8327) |
+| <a id="u-11c9d9e3b0"></a>L12–46 | 函数 | `coach(root)` | 第一场战斗的引导，每台设备只出现一次；点一下走一步，可以跳过或按返回关掉。 | → [`show`](#u-0cf9876639)<br>← [`open`](#u-2dad12f056) |
 | <a id="u-9325e58bbe"></a>L20–23 | 函数 | ↳ `done()` | 关掉引导并注销返回登记。 | ← [`show`](#u-0cf9876639) |
 | <a id="u-0cf9876639"></a>L25–39 | 函数 | ↳ `show()` | 把亮框移到当前这一步的元素上，写好说明；没有下一步就结束。 | → [`done`](#u-9325e58bbe)<br>← [`coach`](#u-11c9d9e3b0) |
 | <a id="u-16d3d89bae"></a>L40–43 | 回调 | ↳ `el.addEventListener('click') callback(event)` | 点跳过直接结束，点别处走到下一步。 |  |
@@ -1845,9 +1844,9 @@
 | <a id="u-3674a83041"></a>L5 | const | `FULL` | 立绘原图的高度，画布按它换算缩放。 |  |
 | <a id="u-28d3712370"></a>L11–61 | 函数 | `paint(image, body, flash, height, rage)` | 把立绘染成残响：换色留明暗、两侧化开、背后垫两层错开的重影，另画一张受击用的白影。 | → [`back`](#u-cd8f88e86d)<br>← [`set`](#u-08b744e10c) |
 | <a id="u-cd8f88e86d"></a>L44–54 | 函数 | ↳ `back(color, dx, dy, alpha)` | 在人物背后垫一层指定颜色、错开一点的剪影。 | ← [`paint`](#u-28d3712370) |
-| <a id="u-10a387e781"></a>L64–75 | 函数 | `createEcho(box, key, height)` | 在容器里放好人物和白影两块画布，返回它们和重画函数。 | ← [`createFoe`](#u-aece688ccb) |
+| <a id="u-10a387e781"></a>L64–75 | 函数 | `createEcho(box, key, height)` | 在容器里放好人物和白影两块画布，返回它们和重画函数。 | ← [`createFoe`](#u-ec4a4432a1) |
 | <a id="u-08b744e10c"></a>L69–73 | 函数 | ↳ `async set(rage)` | 加载立绘并画上去，换阶段时传真换成更烫的颜色。 | → [`loadImage`](#u-5986ccb52c) [`figure`](#u-3fe0bf7736) [`paint`](#u-28d3712370) |
-| <a id="u-c7d2c4ee53"></a>L78–108 | 函数 | `shatter(box, body)` | 敌人倒下：把画面切成不规则碎片，各自飞散后移除。 | → [`edge`](#u-ed8b65bdc9) [`move`](#u-358a681cae)<br>← [`foe.die`](#u-a3eeb054ae) |
+| <a id="u-c7d2c4ee53"></a>L78–108 | 函数 | `shatter(box, body)` | 敌人倒下：把画面切成不规则碎片，各自飞散后移除。 | → [`edge`](#u-ed8b65bdc9) [`move`](#u-358a681cae)<br>← [`foe.die`](#u-8cdb815e1a) |
 | <a id="u-ed8b65bdc9"></a>L81 | 函数 | ↳ `edge(n, max)` | 切碎时给内部的点一点随机偏移，边上的点不动。 | ← [`shatter`](#u-c7d2c4ee53) |
 | <a id="u-e52feb993b"></a>L82–84 | 回调 | ↳ `Array.from({ length: rows + 1 }) callback(_, r)` | 生成切碎用的一行顶点。 |  |
 | <a id="u-5e4576244c"></a>L82–84 | 回调 | 　↳ `Array.from({ length: cols + 1 }) callback(__, c)` | （与所在语句同范围，说明见其上级） |  |
@@ -1862,7 +1861,7 @@
 
 > 一名敌人：立绘、血条、意图、状态和它的全部动画。
 
-- 类型 js · 163 行 · 7,231 字节 · blob `665784ed3b` · 解析：acorn (module) · 索引单元 39
+- 类型 js · 164 行 · 7,265 字节 · blob `db28852f32` · 解析：acorn (module) · 索引单元 40
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/player.js`](#f-e1c0bb28c7)
 - 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/echo.js`](#f-616aeb9abb)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1877,43 +1876,44 @@
 | <a id="u-1b93671ed0"></a>L6 | `./icons.js?v=20261230-87` | `icon` | [`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0) |
 | <a id="u-2a8b4f7a4f"></a>L7 | `./words.js?v=20261230-87` | `STATUS_NAMES` | [`public/_v024/minigames/pass/expedition/js/words.js`](#f-18ee88e9f8) |
 
-**导出**：[`intentText`](#u-d3f27f8b84)、[`statusHtml`](#u-6b0fc9903d)、[`barHtml`](#u-a8edc80343)、[`paintBar`](#u-5d6701b27c)、[`createFoe`](#u-aece688ccb)、[`foeLines`](#u-8e58975434)、[`statusName`](#u-4c057ca526)
+**导出**：[`intentText`](#u-17c9fcee3c)、[`statusHtml`](#u-30fd254cba)、[`barHtml`](#u-08de48c9b5)、[`paintBar`](#u-1e5b6f5586)、[`createFoe`](#u-ec4a4432a1)、[`foeLines`](#u-424602ebc8)、[`statusName`](#u-72bd841e68)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-7b34531d0e"></a>L9 | const | `INTENT_ICON` 键：`attack` `block` `heal` `noise` `bound` | 意图种类对应的图标。 |  |
-| <a id="u-67d86fc639"></a>L12–22 | 函数 | `intentHtml(intent)` | 敌人头顶的意图：攻击写数值和次数，其余写图标和数字。 | → [`icon`](#u-3c1e19bf14)<br>← [`foe.intent`](#u-63a60c8924) |
-| <a id="u-82127881c1"></a>L14–21 | 回调 | ↳ `intent.parts.map(fn) callback(part)` | 把意图里的一项变成 HTML。 |  |
-| <a id="u-d3f27f8b84"></a>L25–37 | 函数 | `intentText(intent)` | 意图的完整文字，用在说明气泡里。 | ← [`foeLines`](#u-8e58975434) |
-| <a id="u-d47c9327fa"></a>L27 | 函数 | ↳ `all(part)` | 作用于全体时加上“全体”。 | ← [`block`](#u-7edac4f94e) [`heal`](#u-e41b920e22) [`buff`](#u-e8ecaff6d5) |
-| <a id="u-85a66e4a64"></a>L28–36 | 回调 | ↳ `intent.parts.map(fn) callback(part)` | 把意图里的一项写成文字。 |  |
-| <a id="u-597b6afc29"></a>L29 | 函数 | 　↳ `attack()` | 攻击：数值和次数。 |  |
-| <a id="u-7edac4f94e"></a>L30 | 函数 | 　↳ `block()` | 护盾：加多少。 | → [`all`](#u-d47c9327fa) |
-| <a id="u-e41b920e22"></a>L31 | 函数 | 　↳ `heal()` | 写回复类意图：回复多少生命，作用于全体时写明。 | → [`all`](#u-d47c9327fa) |
-| <a id="u-e8ecaff6d5"></a>L32 | 函数 | 　↳ `buff()` | 给敌方自己加的状态。 | → [`all`](#u-d47c9327fa) |
-| <a id="u-f43db1ada1"></a>L33 | 函数 | 　↳ `debuff()` | 给我方加的状态。 |  |
-| <a id="u-42f2f4f495"></a>L34 | 函数 | 　↳ `noise()` | 塞入几张杂音。 |  |
-| <a id="u-30b83f86d2"></a>L35 | 函数 | 　↳ `bound()` | 被束缚，这次不行动。 |  |
-| <a id="u-6b0fc9903d"></a>L40–42 | 函数 | `statusHtml(statuses, extra = '')` | 一排状态小牌的 HTML，可以在后面接别的。 | → [`icon`](#u-3c1e19bf14)<br>← [`paintMe`](#u-23204d36c2) [`foe.paint`](#u-aa011fb511) |
-| <a id="u-a6a243d672"></a>L40–42 | 回调 | ↳ `statuses.map(fn) callback([id, n])` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-a8edc80343"></a>L45–46 | 函数 | `barHtml()` | 血条和护盾的空壳。 | → [`icon`](#u-3c1e19bf14)<br>← [`frame`](#u-6688ab9dbc) [`createFoe`](#u-aece688ccb) |
-| <a id="u-5d6701b27c"></a>L48–56 | 函数 | `paintBar(root, { hp, max, block })` | 更新血条比例、数字和护盾。 | ← [`paintMe`](#u-23204d36c2) [`foe.paint`](#u-aa011fb511) |
-| <a id="u-aece688ccb"></a>L58–153 | 函数 | `createFoe(data, height)` | 建一名敌人：元素、残响立绘和它的全部动画方法。 | → [`barHtml`](#u-a8edc80343) [`$`](#u-c982552727) [`createEcho`](#u-10a387e781) [`foe.intent`](#u-63a60c8924) [`foe.paint`](#u-aa011fb511)<br>← [`open`](#u-428b0d8327) |
-| <a id="u-c982552727"></a>L68 | 函数 | ↳ `$(selector)` | 在这名敌人里找元素。 | ← [`createFoe`](#u-aece688ccb) [`foe.paint`](#u-aa011fb511) [`foe.intent`](#u-63a60c8924) [`foe.guess`](#u-b491c48ed9) [`foe.windup`](#u-5e2f7a20da) |
-| <a id="u-de093fc11a"></a>L73 | 回调 | ↳ `data.statuses.map(fn) callback({ id, n })` | （内联小回调） |  |
-| <a id="u-f5e67a3ae8"></a>L80–83 | 函数 | ↳ `foe.at()` | 特效落点：身体中间偏上。 | → [`spotOf`](#u-7ca6037163)<br>← [`foe.hurt`](#u-6d4d470f40) [`foe.word`](#u-ed7018d51f) |
-| <a id="u-aa011fb511"></a>L84–91 | 函数 | ↳ `foe.paint()` | 画血条、状态和被动计数。 | → [`paintBar`](#u-5d6701b27c) [`$`](#u-c982552727) [`icon`](#u-3c1e19bf14) [`statusHtml`](#u-6b0fc9903d)<br>← [`createFoe`](#u-aece688ccb) |
-| <a id="u-783a548296"></a>L89 | 回调 | 　↳ `[...state.status].filter(fn) callback([, n])` | （内联小回调） |  |
-| <a id="u-63a60c8924"></a>L92–99 | 函数 | ↳ `foe.intent(intent)` | 换头顶的意图，变了才重画并弹一下。 | → [`intentHtml`](#u-67d86fc639) [`$`](#u-c982552727) [`move`](#u-358a681cae)<br>← [`createFoe`](#u-aece688ccb) [`foe.die`](#u-a3eeb054ae) |
-| <a id="u-b491c48ed9"></a>L101–107 | 函数 | ↳ `foe.guess(hit)` | 预告会掉多少血或被击倒，传空就清掉。 | → [`$`](#u-c982552727)<br>← [`foe.die`](#u-a3eeb054ae) |
-| <a id="u-6d4d470f40"></a>L108–112 | 函数 | ↳ `foe.hurt(kind = 'hit')` | 受击：爆点、晃动、白影一闪。 | → [`burst`](#u-07d98786ed) [`foe.at`](#u-f5e67a3ae8) [`shake`](#u-8d861784de) [`move`](#u-358a681cae) |
-| <a id="u-45b427501c"></a>L114–121 | 函数 | ↳ `foe.flicker()` | 空闲时的一次闪动。 | → [`move`](#u-358a681cae) |
-| <a id="u-5e2f7a20da"></a>L123–131 | 函数 | ↳ `foe.windup()` | 出手前先抬起再压过来。 | → [`move`](#u-358a681cae) [`$`](#u-c982552727) |
-| <a id="u-3732dadfc6"></a>L132–137 | 函数 | ↳ `foe.phase({ phase, name, line })` | 换阶段：换成更烫的颜色并放横幅，返回要停多久。 | → [`move`](#u-358a681cae) [`banner`](#u-7d7c7b590f) [`bust`](#u-a21c4d5bc5) |
-| <a id="u-a3eeb054ae"></a>L138–144 | 函数 | ↳ `foe.die()` | 倒下：清掉意图和预告，碎散消失；只执行一次。 | → [`foe.intent`](#u-63a60c8924) [`foe.guess`](#u-b491c48ed9) [`shatter`](#u-c7d2c4ee53) |
-| <a id="u-ed7018d51f"></a>L145 | 函数 | ↳ `foe.word(text)` | 在敌人身上跳出一个词。 | → [`pop`](#u-141907e4c4) [`foe.at`](#u-f5e67a3ae8) |
-| <a id="u-8e58975434"></a>L156–161 | 函数 | `foeLines({ data, state })` | 点敌人时气泡里的内容：下一步、被动等。 | → [`intentText`](#u-d3f27f8b84) [`icon`](#u-3c1e19bf14)<br>← [`click`](#u-de1aadeb11) |
-| <a id="u-4c057ca526"></a>L163 | 函数 | `statusName(id)` | 状态的中文名，没有就用代号。 | ← [`explain`](#u-a04a4a76df) [`HANDLERS.status`](#u-9ef3f99500) |
+| <a id="u-07e7dd29ad"></a>L11 | 函数 | `iconOf(part)` | 意图里一项对应的图标，头顶和说明气泡共用。 | → [`icon`](#u-3c1e19bf14)<br>← [`intentHtml`](#u-a2ec851f71) [`foeLines`](#u-424602ebc8) |
+| <a id="u-a2ec851f71"></a>L14–23 | 函数 | `intentHtml(intent)` | 敌人头顶的意图：攻击写数值和次数，其余写图标和数字。 | → [`icon`](#u-3c1e19bf14) [`iconOf`](#u-07e7dd29ad)<br>← [`foe.intent`](#u-986bbafb0d) |
+| <a id="u-b5d925b622"></a>L16–22 | 回调 | ↳ `intent.parts.map(fn) callback(part)` | 把意图里的一项变成 HTML。 |  |
+| <a id="u-17c9fcee3c"></a>L26–38 | 函数 | `intentText(intent)` | 意图的完整文字，用在说明气泡里。 | ← [`foeLines`](#u-424602ebc8) |
+| <a id="u-30f9acb1fa"></a>L28 | 函数 | ↳ `all(part)` | 作用于全体时加上“全体”。 | ← [`block`](#u-d4db807c26) [`heal`](#u-3bca33322e) [`buff`](#u-e16923f985) |
+| <a id="u-288bd9ba1c"></a>L29–37 | 回调 | ↳ `intent.parts.map(fn) callback(part)` | 把意图里的一项写成文字。 |  |
+| <a id="u-b536c58c04"></a>L30 | 函数 | 　↳ `attack()` | 攻击：数值和次数。 |  |
+| <a id="u-d4db807c26"></a>L31 | 函数 | 　↳ `block()` | 护盾：加多少。 | → [`all`](#u-30f9acb1fa) |
+| <a id="u-3bca33322e"></a>L32 | 函数 | 　↳ `heal()` | 写回复类意图：回复多少生命，作用于全体时写明。 | → [`all`](#u-30f9acb1fa) |
+| <a id="u-e16923f985"></a>L33 | 函数 | 　↳ `buff()` | 给敌方自己加的状态。 | → [`all`](#u-30f9acb1fa) |
+| <a id="u-1aa21494e5"></a>L34 | 函数 | 　↳ `debuff()` | 给我方加的状态。 |  |
+| <a id="u-2f0bf81a02"></a>L35 | 函数 | 　↳ `noise()` | 塞入几张杂音。 |  |
+| <a id="u-8b5fae5484"></a>L36 | 函数 | 　↳ `bound()` | 被束缚，这次不行动。 |  |
+| <a id="u-30fd254cba"></a>L41–43 | 函数 | `statusHtml(statuses, extra = '')` | 一排状态小牌的 HTML，可以在后面接别的。 | → [`icon`](#u-3c1e19bf14)<br>← [`paintMe`](#u-23204d36c2) [`foe.paint`](#u-408ca1891f) |
+| <a id="u-ecb176c0da"></a>L41–43 | 回调 | ↳ `statuses.map(fn) callback([id, n])` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-08de48c9b5"></a>L46–47 | 函数 | `barHtml()` | 血条和护盾的空壳。 | → [`icon`](#u-3c1e19bf14)<br>← [`frame`](#u-6688ab9dbc) [`createFoe`](#u-ec4a4432a1) |
+| <a id="u-1e5b6f5586"></a>L49–57 | 函数 | `paintBar(root, { hp, max, block })` | 更新血条比例、数字和护盾。 | ← [`paintMe`](#u-23204d36c2) [`foe.paint`](#u-408ca1891f) |
+| <a id="u-ec4a4432a1"></a>L59–154 | 函数 | `createFoe(data, height)` | 建一名敌人：元素、残响立绘和它的全部动画方法。 | → [`barHtml`](#u-08de48c9b5) [`$`](#u-3f8126431f) [`createEcho`](#u-10a387e781) [`foe.intent`](#u-986bbafb0d) [`foe.paint`](#u-408ca1891f)<br>← [`open`](#u-2dad12f056) |
+| <a id="u-3f8126431f"></a>L69 | 函数 | ↳ `$(selector)` | 在这名敌人里找元素。 | ← [`createFoe`](#u-ec4a4432a1) [`foe.paint`](#u-408ca1891f) [`foe.intent`](#u-986bbafb0d) [`foe.guess`](#u-c388570dde) [`foe.windup`](#u-61d372064a) |
+| <a id="u-dd17169419"></a>L74 | 回调 | ↳ `data.statuses.map(fn) callback({ id, n })` | （内联小回调） |  |
+| <a id="u-de06341da2"></a>L81–84 | 函数 | ↳ `foe.at()` | 特效落点：身体中间偏上。 | → [`spotOf`](#u-7ca6037163)<br>← [`foe.hurt`](#u-3d5b1e7922) [`foe.word`](#u-c5e2e8ec5d) |
+| <a id="u-408ca1891f"></a>L85–92 | 函数 | ↳ `foe.paint()` | 画血条、状态和被动计数。 | → [`paintBar`](#u-1e5b6f5586) [`$`](#u-3f8126431f) [`icon`](#u-3c1e19bf14) [`statusHtml`](#u-30fd254cba)<br>← [`createFoe`](#u-ec4a4432a1) |
+| <a id="u-ab91146a44"></a>L90 | 回调 | 　↳ `[...state.status].filter(fn) callback([, n])` | （内联小回调） |  |
+| <a id="u-986bbafb0d"></a>L93–100 | 函数 | ↳ `foe.intent(intent)` | 换头顶的意图，变了才重画并弹一下。 | → [`intentHtml`](#u-a2ec851f71) [`$`](#u-3f8126431f) [`move`](#u-358a681cae)<br>← [`createFoe`](#u-ec4a4432a1) [`foe.die`](#u-8cdb815e1a) |
+| <a id="u-c388570dde"></a>L102–108 | 函数 | ↳ `foe.guess(hit)` | 预告会掉多少血或被击倒，传空就清掉。 | → [`$`](#u-3f8126431f)<br>← [`foe.die`](#u-8cdb815e1a) |
+| <a id="u-3d5b1e7922"></a>L109–113 | 函数 | ↳ `foe.hurt(kind = 'hit')` | 受击：爆点、晃动、白影一闪。 | → [`burst`](#u-07d98786ed) [`foe.at`](#u-de06341da2) [`shake`](#u-8d861784de) [`move`](#u-358a681cae) |
+| <a id="u-ac097356d7"></a>L115–122 | 函数 | ↳ `foe.flicker()` | 空闲时的一次闪动。 | → [`move`](#u-358a681cae) |
+| <a id="u-61d372064a"></a>L124–132 | 函数 | ↳ `foe.windup()` | 出手前先抬起再压过来。 | → [`move`](#u-358a681cae) [`$`](#u-3f8126431f) |
+| <a id="u-3509129d85"></a>L133–138 | 函数 | ↳ `foe.phase({ phase, name, line })` | 换阶段：换成更烫的颜色并放横幅，返回要停多久。 | → [`move`](#u-358a681cae) [`banner`](#u-7d7c7b590f) [`bust`](#u-a21c4d5bc5) |
+| <a id="u-8cdb815e1a"></a>L139–145 | 函数 | ↳ `foe.die()` | 倒下：清掉意图和预告，碎散消失；只执行一次。 | → [`foe.intent`](#u-986bbafb0d) [`foe.guess`](#u-c388570dde) [`shatter`](#u-c7d2c4ee53) |
+| <a id="u-c5e2e8ec5d"></a>L146 | 函数 | ↳ `foe.word(text)` | 在敌人身上跳出一个词。 | → [`pop`](#u-141907e4c4) [`foe.at`](#u-de06341da2) |
+| <a id="u-424602ebc8"></a>L157–162 | 函数 | `foeLines({ data, state })` | 点敌人时气泡里的内容：下一步（图标和头顶的一样）、被动等。 | → [`intentText`](#u-17c9fcee3c) [`iconOf`](#u-07e7dd29ad) [`icon`](#u-3c1e19bf14)<br>← [`click`](#u-34c7fcd1f7) |
+| <a id="u-72bd841e68"></a>L164 | 函数 | `statusName(id)` | 状态的中文名，没有就用代号。 | ← [`explain`](#u-fa767d269e) [`HANDLERS.status`](#u-9ef3f99500) |
 
 ### `public/_v024/minigames/pass/expedition/js/fx.js` <a id="f-4f91244dc7"></a>
 
@@ -1937,31 +1937,31 @@
 |---|---|---|---|---|
 | <a id="u-e83fef7efa"></a>L6 | const | `EASE` | 动画的默认缓动曲线。 |  |
 | <a id="u-e1739f3335"></a>L8 | 函数 | `span(ms)` | 动画时长，快速战斗时减半。 | ← [`move`](#u-358a681cae) [`later`](#u-3c14d75b96) [`wait`](#u-dbf647c014) |
-| <a id="u-358a681cae"></a>L11–19 | 函数 | `move(el, frames, ms, { easing = EASE, then, fill = 'none', delay = 0 } = {})` | 播放一段元素动画；减少动态或元素不在页面上时直接执行收尾。 | → [`isStill`](#u-80e9b8f3e6) [`span`](#u-e1739f3335)<br>← [`board.paintEnergy`](#u-fb7698fdbc) [`board.hop`](#u-b5fba3d4f2) [`board.badge`](#u-0cd071c9b7) [`shatter`](#u-c7d2c4ee53) [`foe.intent`](#u-63a60c8924) [`foe.hurt`](#u-6d4d470f40) …+11 |
-| <a id="u-c0b1972a13"></a>L21–24 | 函数 | `centerOf(el)` | 元素在屏幕上的中心和大小。 | ← [`foeAt`](#u-3a9300f1aa) [`spotOf`](#u-7ca6037163) [`drawAim`](#u-bb4549a75b) [`spot`](#u-9fb835338b) |
+| <a id="u-358a681cae"></a>L11–19 | 函数 | `move(el, frames, ms, { easing = EASE, then, fill = 'none', delay = 0 } = {})` | 播放一段元素动画；减少动态或元素不在页面上时直接执行收尾。 | → [`isStill`](#u-80e9b8f3e6) [`span`](#u-e1739f3335)<br>← [`board.paintEnergy`](#u-fb7698fdbc) [`board.hop`](#u-73adbaafd9) [`board.badge`](#u-247ca4dc55) [`shatter`](#u-c7d2c4ee53) [`foe.intent`](#u-986bbafb0d) [`foe.hurt`](#u-3d5b1e7922) …+11 |
+| <a id="u-c0b1972a13"></a>L21–24 | 函数 | `centerOf(el)` | 元素在屏幕上的中心和大小。 | ← [`foeAt`](#u-2a36c7e017) [`spotOf`](#u-7ca6037163) [`drawAim`](#u-cbc0512d80) [`spot`](#u-0483ea14c6) |
 | <a id="u-8a452eb0d1"></a>L26 | let | `spots` | 元素位置的缓存。 |  |
-| <a id="u-7ca6037163"></a>L28–31 | 函数 | `spotOf(el)` | 取元素位置，量过一次就用缓存，返回副本。 | → [`centerOf`](#u-c0b1972a13)<br>← [`throwCard`](#u-a767c5b304) [`board.meSpot`](#u-32cfaaae48) [`foe.at`](#u-f5e67a3ae8) [`HANDLERS.draw`](#u-e5031affcf) [`HANDLERS.discard`](#u-e45c95de04) [`HANDLERS.add_card`](#u-8a333cfcd3) |
-| <a id="u-1aaefed9da"></a>L33–35 | 函数 | `forgetSpots()` | 清空位置缓存，布局变了以后重新量。 | ← [`sync`](#u-cf5fc4cbe9) |
+| <a id="u-7ca6037163"></a>L28–31 | 函数 | `spotOf(el)` | 取元素位置，量过一次就用缓存，返回副本。 | → [`centerOf`](#u-c0b1972a13)<br>← [`throwCard`](#u-3ad1c6ae02) [`board.meSpot`](#u-32cfaaae48) [`foe.at`](#u-de06341da2) [`HANDLERS.draw`](#u-e5031affcf) [`HANDLERS.discard`](#u-e45c95de04) [`HANDLERS.add_card`](#u-8a333cfcd3) |
+| <a id="u-1aaefed9da"></a>L33–35 | 函数 | `forgetSpots()` | 清空位置缓存，布局变了以后重新量。 | ← [`sync`](#u-cc851b1c27) |
 | <a id="u-1090242879"></a>L36 | 语句 | `window.addEventListener('resize')` | 窗口尺寸变了就清空位置缓存。 |  |
 | <a id="u-44ac071041"></a>L38 | let | `layer` | 当前的特效层。 |  |
-| <a id="u-16c800041c"></a>L40–42 | 函数 | `useLayer(el)` | 指定特效画在哪一层。 | ← [`showRun`](#u-2e5f3930d1) [`createScene`](#u-3ada13f0b4) |
+| <a id="u-16c800041c"></a>L40–42 | 函数 | `useLayer(el)` | 指定特效画在哪一层。 | ← [`showRun`](#u-2e5f3930d1) [`createScene`](#u-53dc86107e) |
 | <a id="u-59439395d0"></a>L44–52 | 函数 | `spawn(cls, html, { x, y })` | 在特效层的指定位置放一个元素。 | ← [`pop`](#u-141907e4c4) [`burst`](#u-07d98786ed) |
 | <a id="u-3c14d75b96"></a>L53 | 函数 | `later(el, ms)` | 过一段时间移除元素。 | → [`span`](#u-e1739f3335)<br>← [`pop`](#u-141907e4c4) [`burst`](#u-07d98786ed) [`banner`](#u-7d7c7b590f) |
 | <a id="u-53e4a5bfaf"></a>L53 | 回调 | ↳ `setTimeout(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-5516559efb"></a>L55 | let | `drift` | 跳数字的错位计数。 |  |
-| <a id="u-141907e4c4"></a>L57–69 | 函数 | `pop(at, text, kind = 'hit')` | 在一处跳出数字或词，连着跳时左右错开。 | → [`spawn`](#u-59439395d0) [`icon`](#u-3c1e19bf14) [`move`](#u-358a681cae) [`later`](#u-3c14d75b96)<br>← [`foe.word`](#u-ed7018d51f) [`HANDLERS.hit`](#u-0b4367fe17) [`HANDLERS.lose`](#u-d4c431f8e3) [`HANDLERS.block`](#u-f1d805bf14) [`HANDLERS.heal`](#u-f86ae40952) [`HANDLERS.status`](#u-9ef3f99500) …+2 |
-| <a id="u-07d98786ed"></a>L72–88 | 函数 | `burst(at, kind = 'hit')` | 击中的爆点：星形加斜条；减少动态时不放。 | → [`isStill`](#u-80e9b8f3e6) [`spawn`](#u-59439395d0) [`move`](#u-358a681cae) [`later`](#u-3c14d75b96)<br>← [`foe.hurt`](#u-6d4d470f40) |
-| <a id="u-8d861784de"></a>L90–92 | 函数 | `shake(el, size = 8)` | 让元素左右晃一下。 | → [`move`](#u-358a681cae)<br>← [`board.hurt`](#u-b8f26f8a3d) [`foe.hurt`](#u-6d4d470f40) [`HANDLERS.lose`](#u-d4c431f8e3) |
+| <a id="u-141907e4c4"></a>L57–69 | 函数 | `pop(at, text, kind = 'hit')` | 在一处跳出数字或词，连着跳时左右错开。 | → [`spawn`](#u-59439395d0) [`icon`](#u-3c1e19bf14) [`move`](#u-358a681cae) [`later`](#u-3c14d75b96)<br>← [`foe.word`](#u-c5e2e8ec5d) [`HANDLERS.hit`](#u-0b4367fe17) [`HANDLERS.lose`](#u-d4c431f8e3) [`HANDLERS.block`](#u-f1d805bf14) [`HANDLERS.heal`](#u-f86ae40952) [`HANDLERS.status`](#u-9ef3f99500) …+2 |
+| <a id="u-07d98786ed"></a>L72–88 | 函数 | `burst(at, kind = 'hit')` | 击中的爆点：星形加斜条；减少动态时不放。 | → [`isStill`](#u-80e9b8f3e6) [`spawn`](#u-59439395d0) [`move`](#u-358a681cae) [`later`](#u-3c14d75b96)<br>← [`foe.hurt`](#u-3d5b1e7922) |
+| <a id="u-8d861784de"></a>L90–92 | 函数 | `shake(el, size = 8)` | 让元素左右晃一下。 | → [`move`](#u-358a681cae)<br>← [`board.hurt`](#u-6762ac66a2) [`foe.hurt`](#u-3d5b1e7922) [`HANDLERS.lose`](#u-d4c431f8e3) |
 | <a id="u-b1b50eac9f"></a>L91 | 回调 | ↳ `[0, -size, size * 0.8, -size * 0.5, size * 0.3, 0].map(fn) …(x)` | （内联小回调） |  |
-| <a id="u-e25c8cca57"></a>L95–107 | 函数 | `fly(el, from, to, { ms = 260, scale = 0.3, spin = 12, then } = {})` | 让一张牌从一处缩小飞到另一处，到了就移除。 | → [`move`](#u-358a681cae)<br>← [`throwCard`](#u-a767c5b304) [`remove`](#u-81c143666d) |
+| <a id="u-e25c8cca57"></a>L95–107 | 函数 | `fly(el, from, to, { ms = 260, scale = 0.3, spin = 12, then } = {})` | 让一张牌从一处缩小飞到另一处，到了就移除。 | → [`move`](#u-358a681cae)<br>← [`throwCard`](#u-3ad1c6ae02) [`remove`](#u-b237cb8283) |
 | <a id="u-b424682b92"></a>L99–102 | 函数 | ↳ `done()` | 飞到后移除元素并执行收尾。 |  |
-| <a id="u-7d7c7b590f"></a>L110–125 | 函数 | `banner({ stamp = '', title, line = '', art = '', cls = '' }, ms = 1100)` | 放一条横幅：印章、大字、台词和半身像，返回停留的毫秒数。 | → [`move`](#u-358a681cae) [`later`](#u-3c14d75b96)<br>← [`showRun`](#u-2e5f3930d1) [`foe.phase`](#u-3732dadfc6) [`HANDLERS.battle_start`](#u-2b0bedcffc) [`HANDLERS.play`](#u-3530f05da1) |
+| <a id="u-7d7c7b590f"></a>L110–125 | 函数 | `banner({ stamp = '', title, line = '', art = '', cls = '' }, ms = 1100)` | 放一条横幅：印章、大字、台词和半身像，返回停留的毫秒数。 | → [`move`](#u-358a681cae) [`later`](#u-3c14d75b96)<br>← [`showRun`](#u-2e5f3930d1) [`foe.phase`](#u-3509129d85) [`HANDLERS.battle_start`](#u-2b0bedcffc) [`HANDLERS.play`](#u-3530f05da1) |
 
 ### `public/_v024/minigames/pass/expedition/js/hand.js` <a id="f-6d7bdca0c9"></a>
 
 > 手牌区：扇形排列、放大、滑动、拖拽瞄准和选牌的手势。
 
-- 类型 js · 269 行 · 9,976 字节 · blob `c52446717e` · 解析：acorn (module) · 索引单元 35
+- 类型 js · 271 行 · 10,073 字节 · blob `c4e5469fd6` · 解析：acorn (module) · 索引单元 36
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)
 - 引用：[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -1973,42 +1973,43 @@
 | <a id="u-74796690fe"></a>L3 | `./card.js?v=20261230-87` | `cardElement, cardFace` | [`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1) |
 | <a id="u-32b11a8f17"></a>L4 | `./fx.js?v=20261230-87` | `centerOf, fly, move` | [`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7) |
 
-**导出**：[`createHand`](#u-01c90ee650)
+**导出**：[`createHand`](#u-77269c130b)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-66b0ad0f15"></a>L7 | const | `LIFT` | 往上滑多远算拖出手牌。 |  |
 | <a id="u-09860135be"></a>L8 | const | `TAP` | 横向移动多少以内仍算点按。 |  |
-| <a id="u-01c90ee650"></a>L14–269 | 函数 | `createHand({ root, focusBox, aim, on })` | 手牌区：扇形排列、点按放大、滑动换牌、上滑或拖到敌人打出，以及选牌；数值由外面对齐。 | → [`layout`](#u-848bcf3ad7)<br>← [`createScene`](#u-3ada13f0b4) |
-| <a id="u-a49a61a570"></a>L23–30 | 函数 | ↳ `measure()` | 量手牌区和一张牌的大小并记住，窗口变了再量。 | ← [`place`](#u-769c1d19ca) [`layout`](#u-848bcf3ad7) [`add`](#u-c32666c8f7) [`remove`](#u-81c143666d) [`focus`](#u-ec89fae221) [`under`](#u-a13f5209ae) |
-| <a id="u-f58293cbc7"></a>L32 | 函数 | ↳ `cardOf(uid)` | 按编号取牌的数据。 | ← [`paintFocus`](#u-c21b850bd1) [`focus`](#u-ec89fae221) [`slide`](#u-ae14bd12fd) [`up`](#u-efac697d2e) |
-| <a id="u-769c1d19ca"></a>L34–40 | 函数 | ↳ `place(index, count)` | 第几张牌该在什么位置、转多少度，牌多时自动挤紧。 | → [`measure`](#u-a49a61a570)<br>← [`layout`](#u-848bcf3ad7) |
-| <a id="u-4a118e8f02"></a>L42 | 函数 | ↳ `shape({ x, y, turn })` | 把位置和角度写成 CSS 变换。 | ← [`layout`](#u-848bcf3ad7) [`add`](#u-c32666c8f7) |
-| <a id="u-848bcf3ad7"></a>L44–58 | 函数 | ↳ `layout()` | 重新排全部手牌，挤到互相盖住时改写要点。 | → [`place`](#u-769c1d19ca) [`measure`](#u-a49a61a570) [`shape`](#u-4a118e8f02)<br>← [`createHand`](#u-01c90ee650) [`add`](#u-c32666c8f7) [`remove`](#u-81c143666d) [`sync`](#u-7fe3904df7) [`focus`](#u-ec89fae221) [`pick`](#u-3ee2e42c19) |
-| <a id="u-fbf8b6ab4c"></a>L48–57 | 回调 | 　↳ `order.forEach(fn) callback(uid, index)` | 给一张牌定位、定层级，被选中的抬高。 |  |
-| <a id="u-a1cc67e02b"></a>L62 | 函数 | ↳ `signature(card)` | 牌面会变的部分的摘要，用来判断要不要重画。 | ← [`fill`](#u-586389e9d6) |
-| <a id="u-586389e9d6"></a>L64–71 | 函数 | ↳ `fill(item, card)` | 更新一张牌的数据，内容变了才重写牌面。 | → [`signature`](#u-a1cc67e02b) [`cardFace`](#u-6fc5edcfbf)<br>← [`add`](#u-c32666c8f7) [`sync`](#u-7fe3904df7) |
-| <a id="u-c32666c8f7"></a>L74–89 | 函数 | ↳ `add(card, from)` | 加一张牌，给了起点就从那里飞进来。 | → [`cardElement`](#u-5f4b2dfde7) [`fill`](#u-586389e9d6) [`layout`](#u-848bcf3ad7) [`measure`](#u-a49a61a570) [`move`](#u-358a681cae) [`shape`](#u-4a118e8f02)<br>← [`sync`](#u-7fe3904df7) |
-| <a id="u-81c143666d"></a>L92–106 | 函数 | ↳ `remove(uid, to, options)` | 拿走一张牌，给了终点就飞过去，返回牌的数据。 | → [`focus`](#u-ec89fae221) [`measure`](#u-a49a61a570) [`fly`](#u-e25c8cca57) [`layout`](#u-848bcf3ad7)<br>← [`sync`](#u-7fe3904df7) |
-| <a id="u-b92df2759d"></a>L99 | 回调 | 　↳ `order.filter(fn) callback(other)` | （内联小回调） |  |
-| <a id="u-7fe3904df7"></a>L109–119 | 函数 | ↳ `sync(cards)` | 按服务器给的手牌对齐：多的拿掉、少的补上、数值重写。 | → [`remove`](#u-81c143666d) [`fill`](#u-586389e9d6) [`add`](#u-c32666c8f7) [`layout`](#u-848bcf3ad7) [`paintFocus`](#u-c21b850bd1) |
-| <a id="u-54ae436a76"></a>L110 | 回调 | 　↳ `cards.map(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-115f85dfc0"></a>L116 | 回调 | 　↳ `cards.map(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-c21b850bd1"></a>L123–128 | 函数 | ↳ `paintFocus()` | 画放大的那张牌，打不出时写上原因。 | → [`cardOf`](#u-f58293cbc7) [`cardElement`](#u-5f4b2dfde7)<br>← [`sync`](#u-7fe3904df7) [`focus`](#u-ec89fae221) |
-| <a id="u-ec89fae221"></a>L130–146 | 函数 | ↳ `focus(uid, { quiet = false } = {})` | 放大一张牌或收起；窄屏固定在正中，宽屏跟着牌的位置但不出边。 | → [`paintFocus`](#u-c21b850bd1) [`measure`](#u-a49a61a570) [`move`](#u-358a681cae) [`layout`](#u-848bcf3ad7) [`cardOf`](#u-f58293cbc7)<br>← [`remove`](#u-81c143666d) [`down`](#u-187102be93) [`slide`](#u-ae14bd12fd) [`up`](#u-efac697d2e) |
-| <a id="u-bb4549a75b"></a>L150–159 | 函数 | ↳ `drawAim(x, y)` | 从放大的牌画一条弯线指到手指处，带箭头。 | → [`centerOf`](#u-c0b1972a13)<br>← [`slide`](#u-ae14bd12fd) |
-| <a id="u-7a42fcda9e"></a>L161–166 | 函数 | ↳ `endDrag()` | 收起指向线和拖动状态。 | ← [`up`](#u-efac697d2e) |
-| <a id="u-a13f5209ae"></a>L171–178 | 函数 | ↳ `under(x)` | 手指底下是第几张牌，叠着时看露出来的那一条。 | → [`measure`](#u-a49a61a570)<br>← [`slide`](#u-ae14bd12fd) |
-| <a id="u-187102be93"></a>L180–194 | 函数 | ↳ `down(event)` | 按下：选牌时交给选牌，否则记下起点并放大这张。 | → [`focus`](#u-ec89fae221) |
-| <a id="u-ae14bd12fd"></a>L196–220 | 函数 | ↳ `slide(event)` | 移动：左右滑换看别的牌，往上拖出去后瞄准或跟手移动。 | → [`cardOf`](#u-f58293cbc7) [`drawAim`](#u-bb4549a75b) [`under`](#u-a13f5209ae) [`focus`](#u-ec89fae221) |
-| <a id="u-efac697d2e"></a>L222–238 | 函数 | ↳ `up(event)` | 松手：拖到位就打出；再点同一张时，不用挑目标的直接打出，其余收起。 | → [`cardOf`](#u-f58293cbc7) [`endDrag`](#u-7a42fcda9e) [`focus`](#u-ec89fae221) |
-| <a id="u-b38cb1ec96"></a>L246–249 | 回调 | ↳ `ResizeObserver(fn) callback()` | 手牌区尺寸变了就重新量和排。 |  |
-| <a id="u-62fa76bacb"></a>L254 | 函数 | ↳ `has(uid)` | 手里有没有这张牌。 |  |
-| <a id="u-6e24728d2f"></a>L255–257 | 函数 | ↳ `focused()` | 正在放大的是哪张。 |  |
-| <a id="u-9e493fe4ef"></a>L258 | 函数 | ↳ `order()` | 手牌的顺序。 |  |
-| <a id="u-3ee2e42c19"></a>L260–264 | 函数 | ↳ `pick(next)` | 进入或退出选牌状态。 | → [`layout`](#u-848bcf3ad7) |
-| <a id="u-9fb835338b"></a>L266 | 函数 | ↳ `spot()` | 放大的那张牌的位置，没有就返回空。 | → [`centerOf`](#u-c0b1972a13) |
-| <a id="u-922f8d6a2b"></a>L267 | 函数 | ↳ `destroy()` | 停止监听尺寸。 |  |
+| <a id="u-f4f19756cf"></a>L10 | const | `PICKED` | 选弃牌时那张牌拎起来的高度，再高会压住按钮。 |  |
+| <a id="u-77269c130b"></a>L16–271 | 函数 | `createHand({ root, focusBox, aim, on })` | 手牌区：扇形排列、点按放大、滑动换牌、上滑或拖到敌人打出，以及选牌；数值由外面对齐。 | → [`layout`](#u-413ecd6029)<br>← [`createScene`](#u-53dc86107e) |
+| <a id="u-6cfff6a87b"></a>L25–32 | 函数 | ↳ `measure()` | 量手牌区和一张牌的大小并记住，窗口变了再量。 | ← [`place`](#u-b14a294b51) [`layout`](#u-413ecd6029) [`add`](#u-6809e96fe8) [`remove`](#u-b237cb8283) [`focus`](#u-426dc551b8) [`under`](#u-4b23abad3b) |
+| <a id="u-8ac23b63f5"></a>L34 | 函数 | ↳ `cardOf(uid)` | 按编号取牌的数据。 | ← [`paintFocus`](#u-69bd9ce1db) [`focus`](#u-426dc551b8) [`slide`](#u-52b5bdc4f6) [`up`](#u-da2d96da6e) |
+| <a id="u-b14a294b51"></a>L36–42 | 函数 | ↳ `place(index, count)` | 第几张牌该在什么位置、转多少度，牌多时自动挤紧。 | → [`measure`](#u-6cfff6a87b)<br>← [`layout`](#u-413ecd6029) |
+| <a id="u-03950cad20"></a>L44 | 函数 | ↳ `shape({ x, y, turn })` | 把位置和角度写成 CSS 变换。 | ← [`layout`](#u-413ecd6029) [`add`](#u-6809e96fe8) |
+| <a id="u-413ecd6029"></a>L46–60 | 函数 | ↳ `layout()` | 重新排全部手牌，挤到互相盖住时改写要点。 | → [`place`](#u-b14a294b51) [`measure`](#u-6cfff6a87b) [`shape`](#u-03950cad20)<br>← [`createHand`](#u-77269c130b) [`add`](#u-6809e96fe8) [`remove`](#u-b237cb8283) [`sync`](#u-7e98023018) [`focus`](#u-426dc551b8) [`pick`](#u-c68cf03e6b) |
+| <a id="u-26d7742800"></a>L50–59 | 回调 | 　↳ `order.forEach(fn) callback(uid, index)` | 给一张牌定位、定层级，被选中的抬高。 |  |
+| <a id="u-3a9e7ddf6c"></a>L64 | 函数 | ↳ `signature(card)` | 牌面会变的部分的摘要，用来判断要不要重画。 | ← [`fill`](#u-a3c4179b3b) |
+| <a id="u-a3c4179b3b"></a>L66–73 | 函数 | ↳ `fill(item, card)` | 更新一张牌的数据，内容变了才重写牌面。 | → [`signature`](#u-3a9e7ddf6c) [`cardFace`](#u-6fc5edcfbf)<br>← [`add`](#u-6809e96fe8) [`sync`](#u-7e98023018) |
+| <a id="u-6809e96fe8"></a>L76–91 | 函数 | ↳ `add(card, from)` | 加一张牌，给了起点就从那里飞进来。 | → [`cardElement`](#u-5f4b2dfde7) [`fill`](#u-a3c4179b3b) [`layout`](#u-413ecd6029) [`measure`](#u-6cfff6a87b) [`move`](#u-358a681cae) [`shape`](#u-03950cad20)<br>← [`sync`](#u-7e98023018) |
+| <a id="u-b237cb8283"></a>L94–108 | 函数 | ↳ `remove(uid, to, options)` | 拿走一张牌，给了终点就飞过去，返回牌的数据。 | → [`focus`](#u-426dc551b8) [`measure`](#u-6cfff6a87b) [`fly`](#u-e25c8cca57) [`layout`](#u-413ecd6029)<br>← [`sync`](#u-7e98023018) |
+| <a id="u-d540fcb599"></a>L101 | 回调 | 　↳ `order.filter(fn) callback(other)` | （内联小回调） |  |
+| <a id="u-7e98023018"></a>L111–121 | 函数 | ↳ `sync(cards)` | 按服务器给的手牌对齐：多的拿掉、少的补上、数值重写。 | → [`remove`](#u-b237cb8283) [`fill`](#u-a3c4179b3b) [`add`](#u-6809e96fe8) [`layout`](#u-413ecd6029) [`paintFocus`](#u-69bd9ce1db) |
+| <a id="u-9794442c68"></a>L112 | 回调 | 　↳ `cards.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-2f6e89509b"></a>L118 | 回调 | 　↳ `cards.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-69bd9ce1db"></a>L125–130 | 函数 | ↳ `paintFocus()` | 画放大的那张牌，打不出时写上原因。 | → [`cardOf`](#u-8ac23b63f5) [`cardElement`](#u-5f4b2dfde7)<br>← [`sync`](#u-7e98023018) [`focus`](#u-426dc551b8) |
+| <a id="u-426dc551b8"></a>L132–148 | 函数 | ↳ `focus(uid, { quiet = false } = {})` | 放大一张牌或收起；窄屏固定在正中，宽屏跟着牌的位置但不出边。 | → [`paintFocus`](#u-69bd9ce1db) [`measure`](#u-6cfff6a87b) [`move`](#u-358a681cae) [`layout`](#u-413ecd6029) [`cardOf`](#u-8ac23b63f5)<br>← [`remove`](#u-b237cb8283) [`down`](#u-3c928df125) [`slide`](#u-52b5bdc4f6) [`up`](#u-da2d96da6e) |
+| <a id="u-cbc0512d80"></a>L152–161 | 函数 | ↳ `drawAim(x, y)` | 从放大的牌画一条弯线指到手指处，带箭头。 | → [`centerOf`](#u-c0b1972a13)<br>← [`slide`](#u-52b5bdc4f6) |
+| <a id="u-74ced11015"></a>L163–168 | 函数 | ↳ `endDrag()` | 收起指向线和拖动状态。 | ← [`up`](#u-da2d96da6e) |
+| <a id="u-4b23abad3b"></a>L173–180 | 函数 | ↳ `under(x)` | 手指底下是第几张牌，叠着时看露出来的那一条。 | → [`measure`](#u-6cfff6a87b)<br>← [`slide`](#u-52b5bdc4f6) |
+| <a id="u-3c928df125"></a>L182–196 | 函数 | ↳ `down(event)` | 按下：选牌时交给选牌，否则记下起点并放大这张。 | → [`focus`](#u-426dc551b8) |
+| <a id="u-52b5bdc4f6"></a>L198–222 | 函数 | ↳ `slide(event)` | 移动：左右滑换看别的牌，往上拖出去后瞄准或跟手移动。 | → [`cardOf`](#u-8ac23b63f5) [`drawAim`](#u-cbc0512d80) [`under`](#u-4b23abad3b) [`focus`](#u-426dc551b8) |
+| <a id="u-da2d96da6e"></a>L224–240 | 函数 | ↳ `up(event)` | 松手：拖到位就打出；再点同一张时，不用挑目标的直接打出，其余收起。 | → [`cardOf`](#u-8ac23b63f5) [`endDrag`](#u-74ced11015) [`focus`](#u-426dc551b8) |
+| <a id="u-d5c5766710"></a>L248–251 | 回调 | ↳ `ResizeObserver(fn) callback()` | 手牌区尺寸变了就重新量和排。 |  |
+| <a id="u-e038bee749"></a>L256 | 函数 | ↳ `has(uid)` | 手里有没有这张牌。 |  |
+| <a id="u-afa483cfa0"></a>L257–259 | 函数 | ↳ `focused()` | 正在放大的是哪张。 |  |
+| <a id="u-6be0bcae40"></a>L260 | 函数 | ↳ `order()` | 手牌的顺序。 |  |
+| <a id="u-c68cf03e6b"></a>L262–266 | 函数 | ↳ `pick(next)` | 进入或退出选牌状态。 | → [`layout`](#u-413ecd6029) |
+| <a id="u-0483ea14c6"></a>L268 | 函数 | ↳ `spot()` | 放大的那张牌的位置，没有就返回空。 | → [`centerOf`](#u-c0b1972a13) |
+| <a id="u-7aaa5d78b9"></a>L269 | 函数 | ↳ `destroy()` | 停止监听尺寸。 |  |
 
 ### `public/_v024/minigames/pass/expedition/js/hud.js` <a id="f-c2e82d87d7"></a>
 
@@ -2071,7 +2072,7 @@
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-48fd1e70fb"></a>L4–54 | const | `PATHS` 键：`hit` `block` `heal` `heart` `energy` `draw` `discard` `exhaust` `cleanse` `wait` `loop` `vulnerable` … | 远征自己的线条图标，按名字存 SVG 路径。 |  |
-| <a id="u-3c1e19bf14"></a>L56–58 | 函数 | `icon(name)` | 取一个图标，远征没有的用外壳的。 | ← [`pileHtml`](#u-2fca2a78f1) [`explain`](#u-a04a4a76df) [`auraHtml`](#u-e2fb4325da) [`chips`](#u-d98e10eb2e) [`cardFace`](#u-6fc5edcfbf) [`intentHtml`](#u-67d86fc639) …+34 |
+| <a id="u-3c1e19bf14"></a>L56–58 | 函数 | `icon(name)` | 取一个图标，远征没有的用外壳的。 | ← [`pileHtml`](#u-2fca2a78f1) [`explain`](#u-fa767d269e) [`auraHtml`](#u-e2fb4325da) [`chips`](#u-d98e10eb2e) [`cardFace`](#u-6fc5edcfbf) [`iconOf`](#u-07e7dd29ad) …+35 |
 
 ### `public/_v024/minigames/pass/expedition/js/library.js` <a id="f-881e1c50cc"></a>
 
@@ -2129,7 +2130,7 @@
 
 > 大厅分页：海报、深度、队伍和出发。
 
-- 类型 js · 120 行 · 5,406 字节 · blob `94d8b75b46` · 解析：acorn (module) · 索引单元 31
+- 类型 js · 120 行 · 5,458 字节 · blob `0ddda4fe18` · 解析：acorn (module) · 索引单元 31
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)
 - 引用：[`public/_v024/minigames/pass/expedition/js/art.js`](#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56)、[`public/_v024/minigames/pass/expedition/js/store.js`](#f-d1251965d5)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2151,7 +2152,7 @@
 | <a id="u-b4c6b7aaa9"></a>L9 | let | `depth` | 选中的深度，0 表示还没定。 |  |
 | <a id="u-9c014eb29e"></a>L10 | let | `squad` | 这次出发的四位干员。 |  |
 | <a id="u-d096a93127"></a>L11 | let | `texts` | 每级深度的说明。 |  |
-| <a id="u-5af4977ef5"></a>L13–30 | 函数 | `poster()` | 大厅海报：标题、出发或继续按钮，以及本周最好、今日奖励和通关次数。 | ← [`paint`](#u-1fdf104c26) |
+| <a id="u-5af4977ef5"></a>L13–30 | 函数 | `poster()` | 大厅海报：标题、出发或继续按钮，以及本周最好、今日奖励已领几次和通关次数。 | ← [`paint`](#u-1fdf104c26) |
 | <a id="u-55fa10c86f"></a>L32–37 | 函数 | `depthButtons()` | 深度按钮，标出选中、未解锁和本周首通已领。 | → [`icon`](#u-3c1e19bf14)<br>← [`depthPanel`](#u-0af49fed4b) |
 | <a id="u-a79aeba1be"></a>L32–37 | 回调 | ↳ `Array.from({ length: game.progress.depth_max }) callback(_, index)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-3029d87e27"></a>L40–43 | 函数 | `depthLine(n)` | 一级深度的说明；没解锁的写怎么解锁。 | ← [`depthPanel`](#u-0af49fed4b) [`pickDepth`](#u-5d28797773) |
@@ -2163,7 +2164,7 @@
 | <a id="u-d9138ad865"></a>L68 | 函数 | `onGo()` | 离开大厅去别处时调用。 | ← [`start`](#u-091cd3ef63) [`stage.addEventListener('click')`](#u-262b4d5916) |
 | <a id="u-1fdf104c26"></a>L70–74 | 函数 | `paint(fresh)` | 画整个大厅。 | → [`poster`](#u-5af4977ef5) [`runPanel`](#u-a399be5c23) [`depthPanel`](#u-0af49fed4b) [`squadPanel`](#u-9e2f6365af)<br>← [`showLobby`](#u-e985113852) |
 | <a id="u-5d28797773"></a>L77–85 | 函数 | `pickDepth(n)` | 选深度；没解锁的只提示。 | → [`depthLine`](#u-3029d87e27) [`depthPanel`](#u-0af49fed4b)<br>← [`stage.addEventListener('click')`](#u-262b4d5916) |
-| <a id="u-091cd3ef63"></a>L87–94 | 函数 | `async start(button)` | 出发：队伍不满先去编队，否则直接开局。 | → [`onGo`](#u-d9138ad865) [`run`](#u-2bce4433bc) [`startRun`](#u-d7159b2de3)<br>← [`stage.addEventListener('click')`](#u-262b4d5916) |
+| <a id="u-091cd3ef63"></a>L87–94 | 函数 | `async start(button)` | 出发：队伍不满先去编队，否则直接开局。 | → [`onGo`](#u-d9138ad865) [`run`](#u-2bce4433bc) [`startRun`](#u-fa1603e021)<br>← [`stage.addEventListener('click')`](#u-262b4d5916) |
 | <a id="u-5aac9a65a5"></a>L92 | 回调 | ↳ `guard(button) callback()` | （内联小回调） |  |
 | <a id="u-2658075c4e"></a>L92 | 回调 | 　↳ `squad.map(fn) callback(member)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-262b4d5916"></a>L96–103 | 语句 | `stage.addEventListener('click')` | 大厅里的点击：选深度、继续、编队或出发。 | → [`pickDepth`](#u-5d28797773) [`start`](#u-091cd3ef63) [`onGo`](#u-d9138ad865) |
@@ -2213,7 +2214,7 @@
 | <a id="u-86d1b84e4f"></a>L34–40 | 回调 | ↳ `nodes.flatMap(fn) callback(node)` | 从一个节点出发的全部连线。 |  |
 | <a id="u-3978ab65df"></a>L34–40 | 回调 | 　↳ `node.next.map(fn) callback(next)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-7d7524bd9c"></a>L43–50 | 函数 | `nodeHtml(node)` | 一个节点的按钮，标出能走、走过和所在位置。 | → [`spot`](#u-2ac07715b0) [`icon`](#u-3c1e19bf14) |
-| <a id="u-2e9091b296"></a>L52–65 | 函数 | `async go(button)` | 走到点中的节点，出错时交给外面处理。 | → [`onMove`](#u-6fd9d2f193) [`act`](#u-7815e58460)<br>← [`stage.addEventListener('click')`](#u-c87cbeb72c) |
+| <a id="u-2e9091b296"></a>L52–65 | 函数 | `async go(button)` | 走到点中的节点，出错时交给外面处理。 | → [`onMove`](#u-6fd9d2f193) [`act`](#u-2d9e52aa35)<br>← [`stage.addEventListener('click')`](#u-c87cbeb72c) |
 | <a id="u-c87cbeb72c"></a>L67–70 | 语句 | `stage.addEventListener('click')` | 点能走的节点或首领就出发。 | → [`go`](#u-2e9091b296) |
 | <a id="u-4bb52900be"></a>L67–70 | 回调 | ↳ `stage.addEventListener('click') callback(event)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-9e717facbf"></a>L73–82 | 函数 | `settle()` | 把能走的节点滚到屏幕偏下，往上能看见后面的路。 | ← [`showMap`](#u-77a6c7bf31) |
@@ -2285,7 +2286,7 @@
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-d3f5f0d7b9"></a>L9 | const | `GOOD` | 对自己有利的状态，跳字用好的颜色。 |  |
-| <a id="u-f5198fb9e7"></a>L15–245 | 函数 | `createPlayer(board)` | 战斗事件播放器：按服务器给的事件一件件改画面，每件返回要停多久；可以快进或停掉。 | ← [`createScene`](#u-3ada13f0b4) |
+| <a id="u-f5198fb9e7"></a>L15–245 | 函数 | `createPlayer(board)` | 战斗事件播放器：按服务器给的事件一件件改画面，每件返回要停多久；可以快进或停掉。 | ← [`createScene`](#u-53dc86107e) |
 | <a id="u-c6b70ea942"></a>L25–29 | 函数 | ↳ `play(name)` | 放音效，连着响的隔开一点，快进时不出声。 | ← [`HANDLERS.draw`](#u-e5031affcf) [`HANDLERS.shuffle`](#u-7f2e6edd62) [`HANDLERS.hit`](#u-0b4367fe17) [`HANDLERS.lose`](#u-d4c431f8e3) [`HANDLERS.block`](#u-f1d805bf14) [`HANDLERS.heal`](#u-f86ae40952) …+1 |
 | <a id="u-dbf647c014"></a>L31–41 | 函数 | ↳ `wait(ms)` | 停一会儿；快进时立刻过去。 | → [`span`](#u-e1739f3335)<br>← [`start`](#u-02da30c5cc) |
 | <a id="u-a17f11d3f2"></a>L31–41 | 回调 | 　↳ `Promise(fn) callback(resolve)` | （与所在语句同范围，说明见其上级） |  |
@@ -2306,7 +2307,7 @@
 | <a id="u-d4c431f8e3"></a>L117–126 | 函数 | ↳ `HANDLERS.lose({ who, n, hp, why })` | 不经护盾直接掉血，灼燃用自己的颜色。 | → [`unit`](#u-731af8b9a8) [`pop`](#u-141907e4c4) [`spot`](#u-8635956a02) [`shake`](#u-8d861784de) [`repaint`](#u-c5d1aae36e) [`play`](#u-c6b70ea942) |
 | <a id="u-f1d805bf14"></a>L127–134 | 函数 | ↳ `HANDLERS.block({ who, n, value })` | 护盾变化，增加时跳数字。 | → [`unit`](#u-731af8b9a8) [`repaint`](#u-c5d1aae36e) [`pop`](#u-141907e4c4) [`spot`](#u-8635956a02) [`play`](#u-c6b70ea942) |
 | <a id="u-f86ae40952"></a>L135–142 | 函数 | ↳ `HANDLERS.heal({ who, n, hp })` | 回复生命：改血量，真有回复时跳数字并出声。 | → [`unit`](#u-731af8b9a8) [`repaint`](#u-c5d1aae36e) [`pop`](#u-141907e4c4) [`spot`](#u-8635956a02) [`play`](#u-c6b70ea942) |
-| <a id="u-9ef3f99500"></a>L143–149 | 函数 | ↳ `HANDLERS.status({ who, id, n, value })` | 状态层数变化，增加时跳出名字。 | → [`setStatus`](#u-087313fdbc) [`repaint`](#u-c5d1aae36e) [`pop`](#u-141907e4c4) [`spot`](#u-8635956a02) [`statusName`](#u-4c057ca526) |
+| <a id="u-9ef3f99500"></a>L143–149 | 函数 | ↳ `HANDLERS.status({ who, id, n, value })` | 状态层数变化，增加时跳出名字。 | → [`setStatus`](#u-087313fdbc) [`repaint`](#u-c5d1aae36e) [`pop`](#u-141907e4c4) [`spot`](#u-8635956a02) [`statusName`](#u-72bd841e68) |
 | <a id="u-e45c95de04"></a>L150–155 | 函数 | ↳ `HANDLERS.discard({ uid, why })` | 一张手牌进弃牌堆，回合结束时弃得更快。 | → [`spotOf`](#u-7ca6037163) |
 | <a id="u-85176de249"></a>L156–161 | 函数 | ↳ `HANDLERS.exhaust({ uid })` | 一张牌被消耗，往上飘走。 |  |
 | <a id="u-8a333cfcd3"></a>L162–167 | 函数 | ↳ `HANDLERS.add_card()` | 弃牌堆里被塞进一张杂音。 | → [`pop`](#u-141907e4c4) [`spotOf`](#u-7ca6037163) |
@@ -2482,9 +2483,9 @@
 
 ### `public/_v024/minigames/pass/expedition/js/rules.js` <a id="f-c8b1615f5c"></a>
 
-> 规则弹层：几条图标加一句话的说明。
+> 规则弹层：几条图标加一句话的说明，电脑上另有键盘操作。
 
-- 类型 js · 21 行 · 896 字节 · blob `1497901ecb` · 解析：acorn (module) · 索引单元 5
+- 类型 js · 22 行 · 1,167 字节 · blob `3214e3c744` · 解析：acorn (module) · 索引单元 5
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7)
 - 引用：[`public/_v024/minigames/pass/expedition/js/icons.js`](#f-49164b62e0)、[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2500,7 +2501,7 @@
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-a4002dff0e"></a>L5–12 | const | `STEPS` | 规则的几条：图标、标题和一句说明。 |  |
-| <a id="u-406b637f14"></a>L14–21 | 函数 | `showRules()` | 打开规则弹层。 | → [`icon`](#u-3c1e19bf14)<br>← [`actions.rules`](#u-f3f8fda205) |
+| <a id="u-406b637f14"></a>L14–22 | 函数 | `showRules()` | 打开规则弹层，电脑上多一段键盘操作。 | → [`icon`](#u-3c1e19bf14)<br>← [`actions.rules`](#u-f3f8fda205) |
 | <a id="u-67b29f85ae"></a>L17–19 | 回调 | ↳ `STEPS.map(fn) callback([name, title, text])` | 规则的一条。 |  |
 
 ### `public/_v024/minigames/pass/expedition/js/scenes.js` <a id="f-26a0512c55"></a>
@@ -2610,7 +2611,7 @@
 
 > 页面共用的状态和远征接口：取总览、开局、执行动作、错误提示和快速战斗开关。
 
-- 类型 js · 79 行 · 2,662 字节 · blob `f20df2f9d3` · 解析：acorn (module) · 索引单元 13
+- 类型 js · 89 行 · 2,990 字节 · blob `50ec4227f3` · 解析：acorn (module) · 索引单元 13
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/app.js`](#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/board.js`](#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/fx.js`](#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/hud.js`](#f-c2e82d87d7)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/map.js`](#f-62595162cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/result.js`](#f-6ab5bb0ea1)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/roster.js`](#f-e6da5e4a56)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)、[`public/_v024/minigames/pass/expedition/js/views.js`](#f-9f98a4fdd4)
 - 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2620,28 +2621,28 @@
 |---|---|---|---|
 | <a id="u-26459ca60f"></a>L2 | `../../play/shell.js?v=20261230-87` | `api, requestId, setBalance, toast` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
 
-**导出**：[`game`](#u-365dee77e6)、[`getGuide`](#u-3af260e6ca)、[`loadState`](#u-8aee2cef0f)、[`startRun`](#u-d7159b2de3)、[`isStale`](#u-8587bb5b4f)、[`report`](#u-6fd13b35f2)、[`act`](#u-7815e58460)、[`pace`](#u-f149811816)
+**导出**：[`game`](#u-365dee77e6)、[`getGuide`](#u-3af260e6ca)、[`loadState`](#u-8aee2cef0f)、[`isStale`](#u-ec9afa2cf7)、[`startRun`](#u-fa1603e021)、[`report`](#u-d7dd91623a)、[`act`](#u-2d9e52aa35)、[`pace`](#u-8ff6f204db)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-365dee77e6"></a>L5–11 | const | `game` 键：`progress` `daily` `weekCleared` `step` `run` | 页面共用的状态：进度、奖励次数、本周首通、步数和这一局。 |  |
 | <a id="u-1856cda120"></a>L13 | let | `guide` | 规则数据的请求，成功后一直留着。 |  |
-| <a id="u-3af260e6ca"></a>L15–21 | 函数 | `getGuide()` | 取状态、深度等说明，只取一次；失败了下次重新取。 | ← [`explain`](#u-a04a4a76df) [`showLobby`](#u-e985113852) [`showSquad`](#u-247d9bce0a) [`keywordRows`](#u-8eff455732) |
+| <a id="u-3af260e6ca"></a>L15–21 | 函数 | `getGuide()` | 取状态、深度等说明，只取一次；失败了下次重新取。 | ← [`explain`](#u-fa767d269e) [`showLobby`](#u-e985113852) [`showSquad`](#u-247d9bce0a) [`keywordRows`](#u-8eff455732) |
 | <a id="u-8fd91b9534"></a>L16–19 | 回调 | ↳ `api('expedition/guide').catch(fn) callback(error)` | 取失败就清掉缓存，再把错误抛出去。 |  |
-| <a id="u-8aee2cef0f"></a>L24–30 | 函数 | `async loadState()` | 取总览并更新共用状态。 | ← [`afterResult`](#u-1bff09dcd7) [`onShow(fn)`](#u-8799ce7a26) [`act`](#u-7815e58460) |
-| <a id="u-d7159b2de3"></a>L33–37 | 函数 | `async startRun(depth, squad)` | 开局，带请求编号，断网重发不会开出两局。 | ← [`start`](#u-091cd3ef63) [`ACTIONS`](#u-8f8eff45fd) |
-| <a id="u-8587bb5b4f"></a>L40 | 函数 | `isStale(error)` | 错误是不是“进度对不上”。 | ← [`arrive`](#u-76989b1969) [`step`](#u-a5e0a53b95) [`send`](#u-120fd431a4) [`report`](#u-6fd13b35f2) [`act`](#u-7815e58460) |
-| <a id="u-6fd13b35f2"></a>L43–47 | 函数 | `report(error)` | 统一的错误提示；登录失效不在这里提示，进度不符时说明已换成最新。 | → [`isStale`](#u-8587bb5b4f)<br>← [`arrive`](#u-76989b1969) [`step`](#u-a5e0a53b95) [`send`](#u-120fd431a4) |
-| <a id="u-7815e58460"></a>L53–69 | 函数 | `async act(action)` | 执行一个动作并更新局面，可以放心重发；进度不符时先取回最新局面再抛错，结算时更新缘元和奖励次数。 | → [`isStale`](#u-8587bb5b4f) [`loadState`](#u-8aee2cef0f) [`setBalance`](#u-ed0fb42357)<br>← [`step`](#u-a5e0a53b95) [`send`](#u-120fd431a4) [`go`](#u-2e9091b296) |
-| <a id="u-97ed0915bc"></a>L71 | const | `FAST_KEY` | 本机存储里“快速战斗”的键名。 |  |
-| <a id="u-f149811816"></a>L73–79 | const | `pace` 键：`fast` `set` | 战斗动画快不快，记在这台设备上。 |  |
-| <a id="u-e04911be68"></a>L75–78 | 函数 | ↳ `pace.set(on)` | 切换快速战斗并记下来。 |  |
+| <a id="u-8aee2cef0f"></a>L24–30 | 函数 | `async loadState()` | 取总览并更新共用状态。 | ← [`afterResult`](#u-1bff09dcd7) [`onShow(fn)`](#u-8799ce7a26) [`startRun`](#u-fa1603e021) [`act`](#u-2d9e52aa35) |
+| <a id="u-ec9afa2cf7"></a>L33 | 函数 | `isStale(error)` | 错误是不是“进度对不上”。 | ← [`arrive`](#u-76989b1969) [`step`](#u-a5e0a53b95) [`send`](#u-1937f651f9) [`startRun`](#u-fa1603e021) [`report`](#u-d7dd91623a) [`act`](#u-2d9e52aa35) |
+| <a id="u-fa1603e021"></a>L39–50 | 函数 | `async startRun(depth, squad)` | 开局，带请求编号；服务器说已有一局时取回那一局接着打。 | → [`isStale`](#u-ec9afa2cf7) [`loadState`](#u-8aee2cef0f)<br>← [`start`](#u-091cd3ef63) [`ACTIONS`](#u-8f8eff45fd) |
+| <a id="u-d7dd91623a"></a>L53–57 | 函数 | `report(error)` | 统一的错误提示；登录失效不在这里提示，进度不符时说明已换成最新。 | → [`isStale`](#u-ec9afa2cf7)<br>← [`arrive`](#u-76989b1969) [`step`](#u-a5e0a53b95) [`send`](#u-1937f651f9) |
+| <a id="u-2d9e52aa35"></a>L63–79 | 函数 | `async act(action)` | 执行一个动作并更新局面，可以放心重发；进度不符时先取回最新局面再抛错，结算时更新缘元和奖励次数。 | → [`isStale`](#u-ec9afa2cf7) [`loadState`](#u-8aee2cef0f) [`setBalance`](#u-ed0fb42357)<br>← [`step`](#u-a5e0a53b95) [`send`](#u-1937f651f9) [`go`](#u-2e9091b296) |
+| <a id="u-4bc80c3588"></a>L81 | const | `FAST_KEY` | 本机存储里“快速战斗”的键名。 |  |
+| <a id="u-8ff6f204db"></a>L83–89 | const | `pace` 键：`fast` `set` | 战斗动画快不快，记在这台设备上。 |  |
+| <a id="u-50a1905439"></a>L85–88 | 函数 | ↳ `pace.set(on)` | 切换快速战斗并记下来。 |  |
 
 ### `public/_v024/minigames/pass/expedition/js/tip.js` <a id="f-70e8b73f99"></a>
 
 > 点状态、加成时弹出的说明气泡，再点或点别处收起。
 
-- 类型 js · 35 行 · 1,439 字节 · blob `46ed170b23` · 解析：acorn (module) · 索引单元 7
+- 类型 js · 35 行 · 1,477 字节 · blob `00774b0145` · 解析：acorn (module) · 索引单元 7
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/battle.js`](#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/squad.js`](#f-346d0afca1)
 - 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2656,8 +2657,8 @@
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-7bee4c3a2e"></a>L4 | let | `shown` | 正在显示的气泡，没有时为空。 |  |
-| <a id="u-f6b802fd55"></a>L6–11 | 函数 | `closeTip()` | 收起气泡并注销返回登记。 | ← [`close`](#u-235de4f00d) [`showTip`](#u-b3c91fc2e1) [`document.addEventListener('pointerdown')`](#u-2739604bc6) |
-| <a id="u-b3c91fc2e1"></a>L14–30 | 函数 | `showTip(anchor, lines)` | 在元素旁边弹出说明，再点同一个就收起，位置不出屏幕。 | → [`closeTip`](#u-f6b802fd55)<br>← [`explain`](#u-a04a4a76df) [`click`](#u-de1aadeb11) [`ACTIONS`](#u-8f8eff45fd) |
+| <a id="u-f6b802fd55"></a>L6–11 | 函数 | `closeTip()` | 收起气泡并注销返回登记。 | ← [`close`](#u-ba20b58f2d) [`showTip`](#u-b3c91fc2e1) [`document.addEventListener('pointerdown')`](#u-2739604bc6) |
+| <a id="u-b3c91fc2e1"></a>L14–30 | 函数 | `showTip(anchor, lines, at = anchor)` | 点一处弹出说明，可以指定贴着另一处显示；再点同一个就收起，位置不出屏幕。 | → [`closeTip`](#u-f6b802fd55)<br>← [`explain`](#u-fa767d269e) [`click`](#u-34c7fcd1f7) [`ACTIONS`](#u-8f8eff45fd) |
 | <a id="u-00f92e743d"></a>L21 | 回调 | ↳ `lines.map(fn) callback({ title, text, icon = '' })` | （内联小回调） |  |
 | <a id="u-2739604bc6"></a>L33–35 | 语句 | `document.addEventListener('pointerdown')` | 按在气泡来源以外的地方就收起。 | → [`closeTip`](#u-f6b802fd55) |
 | <a id="u-fc727b3566"></a>L33–35 | 回调 | ↳ `document.addEventListener('pointerdown') callback(event)` | （与所在语句同范围，说明见其上级） |  |
@@ -2693,7 +2694,7 @@
 | <a id="u-b3d181dbba"></a>L29–31 | 函数 | `grid(cards, able = () => true)` | 一格格的牌，可以让一部分不能点。 | → [`cardHtml`](#u-e76e511db4)<br>← [`showCards`](#u-2751353818) [`pickCard`](#u-298b8f779d) |
 | <a id="u-b705593058"></a>L29–31 | 回调 | ↳ `cards.map(fn) callback(card, index)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-f2ec7e650c"></a>L29 | 回调 | ↳ `(anonymous fn)()` | （内联小回调） |  |
-| <a id="u-2751353818"></a>L34–42 | 函数 | `showCards(title, cards)` | 弹层里看一组牌，点一张放大。 | → [`grid`](#u-b3d181dbba) [`icon`](#u-3c1e19bf14)<br>← [`click`](#u-de1aadeb11) [`ACTIONS.deck`](#u-5bb99d168f) [`ACTIONS`](#u-8f8eff45fd) |
+| <a id="u-2751353818"></a>L34–42 | 函数 | `showCards(title, cards)` | 弹层里看一组牌，点一张放大。 | → [`grid`](#u-b3d181dbba) [`icon`](#u-3c1e19bf14)<br>← [`click`](#u-34c7fcd1f7) [`ACTIONS.deck`](#u-5bb99d168f) [`ACTIONS`](#u-8f8eff45fd) |
 | <a id="u-55cce2254a"></a>L40 | 函数 | ↳ `actions.pick(button)` | 放大点中的牌。 | → [`zoomCard`](#u-0b10bd9732) |
 | <a id="u-298b8f779d"></a>L45–75 | 函数 | `pickCard({ title, cards, ok, refine = false, danger = false })` | 让玩家从一组牌里挑一张，确认后返回这张牌，关掉就返回空。 | → [`grid`](#u-b3d181dbba)<br>← [`SHOP.remove`](#u-510c27b6ff) [`REST.refine`](#u-6efaf48a2c) [`EVENT.choose`](#u-9370526173) |
 | <a id="u-485bc4a2ab"></a>L46–74 | 回调 | ↳ `Promise(fn) callback(resolve)` | 打开挑牌弹层，关掉时交出结果。 |  |
@@ -2712,9 +2713,9 @@
 
 ### `public/_v024/minigames/pass/expedition/js/words.js` <a id="f-18ee88e9f8"></a>
 
-> 从牌的说明里读出要点，并给变过的数字上色。
+> 牌面上的字怎么写：整句说明、要点里的数字，以及变过的数字的颜色。
 
-- 类型 js · 61 行 · 2,829 字节 · blob `4f4ec0a5ea` · 解析：acorn (module) · 索引单元 16
+- 类型 js · 25 行 · 1,277 字节 · blob `74911a6806` · 解析：acorn (module) · 索引单元 8
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/expedition/js/card.js`](#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/foe.js`](#f-170b240aca)
 - 引用：[`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab)
 
@@ -2724,25 +2725,17 @@
 |---|---|---|---|
 | <a id="u-c2746f9a75"></a>L2 | `../../play/shell.js?v=20261230-87` | `esc` | [`public/_v024/minigames/pass/play/shell.js`](#f-7b533710ab) |
 
-**导出**：[`STATUS_NAMES`](#u-ba76c0d963)、[`briefOf`](#u-af0c176245)、[`sentence`](#u-f4c97f0202)、[`amount`](#u-bd3a31589c)
+**导出**：[`STATUS_NAMES`](#u-ba76c0d963)、[`sentence`](#u-a393902a84)、[`amount`](#u-4a06bae027)、[`toneFor`](#u-d9c6090ca4)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-ba76c0d963"></a>L5–7 | const | `STATUS_NAMES` 键：`vulnerable` `weak` `burn` `bind` `strength` `regen` `thorns` | 各种状态的中文名。 |  |
-| <a id="u-ace136036a"></a>L8 | const | `STATUS_IDS` | 中文名反查状态代号。 |  |
-| <a id="u-0b6932a838"></a>L8 | 回调 | ↳ `Object.entries(STATUS_NAMES).map(fn) callback([id, name])` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-e3b971d21d"></a>L10 | const | `NUMBER` | 匹配数字和后面涨跌箭头的正则片段。 |  |
-| <a id="u-1902df849c"></a>L11–19 | const | `RULES` | 从说明里认出主要效果的句式，以及对应的图标和名称。 |  |
-| <a id="u-03025bb7d8"></a>L19 | 回调 | ↳ `` [ [`造成 ${NUMBER} 点伤害`, 'hit', '伤害'], [`所有敌人失去 ${NUMBER} 点生命…([pattern, id, label]) `` | （内联小回调） |  |
-| <a id="u-dadaba3d1a"></a>L20 | const | `TIMES` | 匹配“共几次”。 |  |
-| <a id="u-fe759fe721"></a>L21 | const | `STATUS` | 匹配“几层某状态”。 |  |
-| <a id="u-34fbafef34"></a>L23–27 | 函数 | `mark(part)` | 把说明里的一段变成文字，数值变过的加上箭头。 | ← [`sentence`](#u-f4c97f0202) |
-| <a id="u-37b4fe4618"></a>L28 | 函数 | `toneOf(arrow)` | 箭头对应的颜色 class。 | ← [`briefOf`](#u-af0c176245) [`sentence`](#u-f4c97f0202) |
-| <a id="u-af0c176245"></a>L31–53 | 函数 | `briefOf(card)` | 从说明里读出主要效果给窄牌用，带条件的句子不读。 | → [`toneOf`](#u-37b4fe4618)<br>← [`chips`](#u-d98e10eb2e) |
-| <a id="u-56dbcd1d5b"></a>L42 | 回调 | ↳ `RULES.find(fn) callback([pattern])` | （内联小回调） |  |
-| <a id="u-f4c97f0202"></a>L56–58 | 函数 | `sentence(parts)` | 整句说明的 HTML，变过的数字带颜色。 | → [`toneOf`](#u-37b4fe4618) [`mark`](#u-34fbafef34)<br>← [`cardFace`](#u-6fc5edcfbf) |
-| <a id="u-d86e8500e9"></a>L56–58 | 回调 | ↳ `parts.map(fn) callback(part)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-bd3a31589c"></a>L61 | 函数 | `amount({ n, times = 1 })` | 数字的写法，多段写成“数值×次数”。 | ← [`chips`](#u-d98e10eb2e) |
+| <a id="u-0f9197b5cb"></a>L9–13 | 函数 | `mark(part)` | 把说明里的一段变成文字，数值变过的加上箭头。 | ← [`sentence`](#u-a393902a84) |
+| <a id="u-4c7e04ddcd"></a>L14 | 函数 | `toneOf(arrow)` | 箭头对应的颜色 class。 | ← [`sentence`](#u-a393902a84) [`toneFor`](#u-d9c6090ca4) |
+| <a id="u-a393902a84"></a>L17–19 | 函数 | `sentence(parts)` | 整句说明的 HTML，变过的数字带颜色。 | → [`toneOf`](#u-4c7e04ddcd) [`mark`](#u-0f9197b5cb)<br>← [`cardFace`](#u-6fc5edcfbf) |
+| <a id="u-c1ca45a0ad"></a>L17–19 | 回调 | ↳ `parts.map(fn) callback(part)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4a06bae027"></a>L22 | 函数 | `amount({ n, times = 1, plus = false })` | 数字的写法：多段写成数值×次数，会随局面增加的带加号，没有数字的留空。 | ← [`chips`](#u-d98e10eb2e) |
+| <a id="u-d9c6090ca4"></a>L25 | 函数 | `toneFor({ n, base })` | 数字比牌面高或低时用的颜色类名。 | → [`toneOf`](#u-4c7e04ddcd)<br>← [`chips`](#u-d98e10eb2e) |
 
 ### `public/_v024/minigames/pass/farm/js/app.js` <a id="f-265954f7fd"></a>
 
@@ -4770,7 +4763,7 @@
 | <a id="u-b851db43ad"></a>L27–38 | 函数 | `rollNumber(node, to, { format = String, ms = 700 } = {})` | 让节点里的数字滚到新值，连着调用时从一半接着滚；要求减少动态效果时直接换。 | → [`step`](#u-8b0ce1fdb3)<br>← [`showResult`](#u-3c6349d9ce) [`paintHud`](#u-59d785b11a) [`showResult`](#u-e8c4a9aedc) [`setBalance`](#u-ed0fb42357) |
 | <a id="u-8b0ce1fdb3"></a>L31–36 | 函数 | ↳ `step(time)` | 滚动的一帧：先快后慢算出现在的数，没到头就排下一帧。 | ← [`rollNumber`](#u-b851db43ad) |
 | <a id="u-212f8991f9"></a>L40 | let | `balance` | 最新的缘元，回主站时带回去。 |  |
-| <a id="u-ed0fb42357"></a>L42–49 | 函数 | `setBalance(next, { quiet = false } = {})` | 更新所有显示缘元的地方，`quiet` 时不滚动。 | → [`rollNumber`](#u-b851db43ad)<br>← [`arenaPage.actions.claim`](#u-c440fb3ee4) [`loadHome`](#u-2c94ca1cc0) [`finish`](#u-ffb2515ede) [`begin`](#u-a3903af70b) [`act`](#u-7815e58460) [`onShow(fn)`](#u-8b2687c366) …+1 |
+| <a id="u-ed0fb42357"></a>L42–49 | 函数 | `setBalance(next, { quiet = false } = {})` | 更新所有显示缘元的地方，`quiet` 时不滚动。 | → [`rollNumber`](#u-b851db43ad)<br>← [`arenaPage.actions.claim`](#u-c440fb3ee4) [`loadHome`](#u-2c94ca1cc0) [`finish`](#u-ffb2515ede) [`begin`](#u-a3903af70b) [`act`](#u-2d9e52aa35) [`onShow(fn)`](#u-8b2687c366) …+1 |
 | <a id="u-d2f61b451a"></a>L50 | 函数 | `getBalance()` | 取最新的缘元，还不知道时是 `undefined`。 |  |
 | <a id="u-52ca27307e"></a>L52 | let | `working` | 是不是有操作正在进行。 |  |
 | <a id="u-2bce4433bc"></a>L57–77 | 函数 | `async run(button, task)` | 执行一次操作：整页同时只跑一个，按钮置灰，出错用提示条说明；成功返回结果，出错或被挡下返回 `undefined`。 | → [`toast`](#u-a8055d8350)<br>← [`arenaPage.actions.refresh`](#u-0721dc1668) [`arenaPage.actions.claim`](#u-c440fb3ee4) [`begin`](#u-a3903af70b) [`resume`](#u-db2f489a5d) [`step`](#u-a5e0a53b95) [`showCodex`](#u-450e731552) …+3 |
