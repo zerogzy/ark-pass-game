@@ -19,3 +19,10 @@ export const toneOf = (code) => OPS[code]?.tone || '#6b7078';
 export const easeOf = (code) => OPS[code]?.ease || 1;
 /** 局面里认人用的 key 带阶段，小人和立绘只认编号。 */
 export const idOf = (key) => (key ? key.split(':')[0] : '');
+
+/** 不是主角的人也要有个固定的颜色：按名字挑一个。 */
+const TONES = ['#3f7f8f', '#8a5a9c', '#8c7440', '#5d8f4a', '#a85a34', '#4b5f86', '#96485f', '#5f7a70'];
+export function idTone(who) {
+  const own = Object.values(OPS).find(({ id }) => id === who);
+  return own ? own.tone : TONES[[...who].reduce((sum, letter) => sum + letter.codePointAt(0), 0) % TONES.length];
+}

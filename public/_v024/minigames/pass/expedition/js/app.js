@@ -1,10 +1,11 @@
 // 残响远征的总控：大厅、图录、榜单三个分页，编队，和局内各个画面之间怎么走。
 import { createTabs, icon as shellIcon, onHide, onShow, pushBack, run as guard, sound, toast } from '../../play/shell.js?v=20261230-87';
+import { showBands } from './band.js?v=20261230-87';
 import { closeBattle, openBattle, settleBattle } from './battle.js?v=20261230-87';
 import { setField } from './field.js?v=20261230-87';
 import { banner, useLayer } from './fx.js?v=20261230-87';
 import { bossOf, faceOf } from './art.js?v=20261230-87';
-import { paintHud, setAbandon } from './hud.js?v=20261230-87';
+import { paintHud, setStep } from './hud.js?v=20261230-87';
 import { showCodex, showRank } from './library.js?v=20261230-87';
 import { showLobby } from './lobby.js?v=20261230-87';
 import { ACT_NAMES, showMap } from './map.js?v=20261230-87';
@@ -96,6 +97,7 @@ function showRun(events = []) {
   }
   paintHud();
   if (screen === 'map') showMap(arrive);
+  else if (screen === 'band') showBands(step);
   else if (screen === 'reward') showReward(step);
   else if (screen === 'battle') openBattle(events, { onDone: ({ events: list }) => showRun(list), onLost: () => showRun() });
   else showRoom(step);
@@ -131,9 +133,14 @@ async function step(action, sfx) {
   });
   if (!reply || place !== 'run') return;
   if (sfx) sound.play(sfx);
+  if (action.type === 'install') {
+    toast('装好了');
+    paintHud();
+    return;
+  }
   if (reply.run.screen === screen && !['reward', 'over'].includes(screen)) {
     paintHud();
-    showRoom(step, { fresh: action.type === 'choose', events: reply.events });
+    showRoom(step, { fresh: false, events: reply.events });
     return;
   }
   showRun(reply.events);
@@ -150,7 +157,7 @@ async function again() {
   go('squad');
 }
 
-setAbandon(() => step({ type: 'abandon' }));
+setStep(step);
 
 /* ---------- 进来和回来 ---------- */
 

@@ -41,4 +41,6 @@ const PATHS = {
   banner: '<path d="M6 21V3.500M6 5h12v10l-3-2-3 2-3-2-3 2M10 8h5"/>',
 };
 
-export const relicIcon = (id) => `<svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true">${PATHS[id] || ''}</svg>`;
+/** 还没画图标的收藏品先用一只小匣子。 */
+const PLAIN = '<path d="M12 3.500l7 4v9l-7 4-7-4v-9zM5 7.500l7 4 7-4M12 11.500v9"/>';
+export const relicIcon = (id) => `<svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true">${PATHS[id] || PLAIN}</svg>`;

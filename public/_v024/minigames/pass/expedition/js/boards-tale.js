@@ -58,6 +58,6 @@ const bounty = ({ targets }, options) => `<div class="ex-traders">${targets.map(
 )).join('')}</div>`;
 
 const mimic = ({ clues, offers }) => `<ul class="ex-lines">${clues.map((line) => `<li>${esc(line)}</li>`).join('')}</ul>
-  <h3 class="ex-label">箱子里</h3>${small(offers || [])}`;
+  <section><h3 class="ex-label">箱子里</h3>${small(offers || [])}</section>`;
 
 export const TALES = { bottles, wires, punch, seek, pages, acts, field, bounty, mimic };

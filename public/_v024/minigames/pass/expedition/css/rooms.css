@@ -23,16 +23,10 @@
 .ex-scene::after { content: ""; position: absolute; inset: 0 auto 0 4%; width: 34%; background: repeating-linear-gradient(135deg, #17181b 0 .09rem, transparent .09rem .18rem); clip-path: polygon(74% 0, 98% 0, 32% 100%, 8% 100%); }
 .ex-scene-cast { position: absolute; inset: 0 0 0 calc(var(--field-left) + .3rem); }
 .ex-scene-cast img { position: absolute; top: 12%; left: 50%; z-index: 1; width: auto; height: 190%; translate: -50% 0; pointer-events: none; }
-.ex-scene.is-full .ex-scene-cast img { top: 13%; height: 118%; }
-/* 只见其影：整个人压成一块暗色 */
-.ex-scene.is-shade .ex-scene-cast img { filter: brightness(.16) sepia(1) hue-rotate(-40deg); }
-.ex-scene.is-twin .ex-scene-cast img:first-child { left: 34%; }
-.ex-scene.is-twin .ex-scene-cast img:last-child { left: 78%; z-index: 0; opacity: .55; scale: -1 1; }
 .ex-scene h1 { position: absolute; bottom: calc(var(--field-bottom) + .18rem); left: calc(var(--field-left) + .16rem); z-index: 2; padding: 2px .12rem; background: #17181b; font: 800 .24rem/1.4 var(--title); white-space: nowrap; }
 
 /* ---------- 选项 ---------- */
 
-.ex-story { padding: 0 0 .12rem; font-size: .16rem; line-height: 1.65; text-wrap: pretty; }
 .ex-choices { display: grid; gap: .08rem; }
 .ex-choices button { display: flex; align-items: center; justify-content: space-between; gap: .04rem .14rem; min-height: .54rem; padding: .08rem .16rem; border: 1px solid var(--btn-border); border-radius: .12rem; background: var(--panel); text-align: left; }
 .ex-choices button:not(:disabled):hover { border-color: var(--accent); }
@@ -43,8 +37,6 @@
 .ex-effects > span { white-space: nowrap; }
 :is(.ex-choices, .ex-effects) .is-gain { color: var(--good-ink); }
 .ex-effects .is-loss { color: var(--ex-hit); }
-.ex-effects .is-odds { color: var(--muted); }
-.ex-outcome { justify-content: flex-start; padding: 0 0 .1rem; font-size: .17rem; }
 .ex-choices.is-pair { grid-auto-columns: minmax(0, 1.9rem); grid-auto-flow: column; justify-content: center; gap: .14rem; }
 .is-pair button { flex-direction: column; justify-content: center; gap: .08rem; min-height: 2rem; text-align: center; }
 .ex-running .is-pair button > .pl-icon { width: .48rem; height: .48rem; }

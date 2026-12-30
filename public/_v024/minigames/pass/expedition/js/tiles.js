@@ -5,7 +5,7 @@ import { cardHtml } from './card.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { relicIcon } from './relic-icons.js?v=20261230-87';
 
-const ICONS = { supply: 'supply', heal: 'heart', hp: 'hit', maxHp: 'heart', noise: 'noise', bomb: 'burn', none: 'wait', chip: 'chip' };
+const ICONS = { supply: 'supply', heal: 'heart', hp: 'hit', maxHp: 'heart', noise: 'noise', bomb: 'burn', none: 'wait', chip: 'chip', refine: 'hammer', remove: 'scissors' };
 const BAD = ['hp', 'noise', 'bomb'];
 
 /** 一样东西的图样：牌用干员头像，收藏品用自己的图标。 */
@@ -18,7 +18,7 @@ export const toneOf = (face) => (BAD.includes(face.type) || face.n < 0 ? 'is-bad
 
 /** 翻开的方块：图样加名字，长按或点开看说明。 */
 export const faceTile = (face, { tag = 'span', cls = '', attrs = '' } = {}) => (
-  `<${tag}${tag === 'button' ? ' type="button"' : ''} class="ex-tile ${toneOf(face)} ${cls}" ${attrs} title="${esc(face.text)}"><i>${faceArt(face)}</i><b>${esc(face.name)}</b></${tag}>`
+  `<${tag}${tag === 'button' ? ' type="button"' : ''} class="ex-tile ${toneOf(face)} ${cls}" ${attrs} title="${esc(face.text || '')}"><i>${faceArt(face)}</i><b>${esc(face.name)}</b></${tag}>`
 );
 
 /** 盖着的方块。 */
@@ -33,6 +33,11 @@ export function slotOf(options, id, index) {
   return able ? `data-opt="${id}" data-slot="${index}"` : 'disabled';
 }
 
+/** 带说明的大方块。 */
+export const bigTile = (face, attrs = '', tag = 'button') => (
+  faceTile(face, { tag, attrs, cls: 'is-big' }).replace(/<\/(button|div)>$/, `<small>${esc(face.text || '')}</small></$1>`)
+);
+
 /** 一排东西：牌摆整张，别的摆大方块。能选的直接点。 */
 export function offerRow(offers, options = []) {
   const taker = options.find((option) => option.slots?.length && Math.max(...option.slots) < offers.length);
@@ -41,7 +46,7 @@ export function offerRow(offers, options = []) {
     const tag = taker ? 'button' : 'div';
     return face.card
       ? cardHtml(face.card, { tag, attrs })
-      : faceTile(face, { tag, attrs, cls: 'is-big' }).replace(/<\/(button|div)>$/, `<small>${esc(face.text)}</small></$1>`);
+      : bigTile(face, attrs, tag);
   }).join('')}</div>`;
 }
 
