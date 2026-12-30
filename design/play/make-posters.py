@@ -1,4 +1,8 @@
-"""从放大过的精一立绘上裁玩法用的人物图，存到 media/play/。换人或改构图时改 POSTERS 和 PAIR 再运行。"""
+"""从放大过的精一立绘上裁玩法用的人物图，存到 media/play/。换人或改构图时改 POSTERS 和 PAIR 再运行。
+
+首页的在 media/play/home/，只裁露得出来的部分，按屏幕倍率各出一张，页面用 play-art.js 挑；远征大厅的海报是整张的 expedition.webp。
+"""
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -17,24 +21,43 @@ PAIR_SIZE = (1360, 1200)
 WIPE = [(850, 0), (1400, 0), (1400, 1290), (990, 1290), (930, 860), (850, 660)]
 HEIGHT = 960
 
+# 首页上露出的部分（左上右下，按上面裁完的图）和它在 home-play.css 里的高度
+HOME = {
+    'duel': {'phone': ((0, 0, 765, 866), 140), 'wide': ((0, 0, 1000, 600), 165)},
+    'expedition': {'phone': ((0, 0, 840, 866), 140), 'wide': ((0, 0, 1100, 600), 165)},
+    'modes': {'phone': ((196, 0, 1274, 1200), 196), 'wide': ((0, 0, 1360, 1091), 300)},
+}
+# 屏幕倍率（和 play-art.js 里的一致）: 压缩质量。倍率越高像素越小，压得多一点也看不出
+SCALES = {'phone': {2: 84, 3: 80, 4: 58}, 'wide': {1.5: 84, 2: 80, 3: 58}}
 
-def save(art, name):
-    width = round(art.width * HEIGHT / art.height)
-    art.resize((width, HEIGHT), Image.LANCZOS).save(MEDIA / f'play/{name}.webp', quality=88, method=4)
+
+def save(art, name, height, quality, method):
+    width = round(art.width * height / art.height)
+    art.resize((width, height), Image.LANCZOS).save(MEDIA / f'play/{name}.webp', quality=quality, method=method)
 
 
 def figure(operator):
     return Image.open(MEDIA / f'card-hd/{operator}_1.webp').convert('RGBA')
 
 
-(MEDIA / 'play').mkdir(exist_ok=True)
-for name, (operator, box) in POSTERS.items():
-    save(figure(operator).crop(box), name)
+def pair():
+    both = Image.new('RGBA', PAIR_SIZE)
+    for operator, left in PAIR:
+        art = figure(operator)
+        if operator == 'char_2014_nian':
+            ImageDraw.Draw(art).polygon(WIPE, fill=(0, 0, 0, 0))
+        both.alpha_composite(art.crop((-left, 90, PAIR_SIZE[0] - left, 90 + PAIR_SIZE[1])))
+    return both
 
-pair = Image.new('RGBA', PAIR_SIZE)
-for operator, left in PAIR:
-    art = figure(operator)
-    if operator == 'char_2014_nian':
-        ImageDraw.Draw(art).polygon(WIPE, fill=(0, 0, 0, 0))
-    pair.alpha_composite(art.crop((-left, 90, PAIR_SIZE[0] - left, 90 + PAIR_SIZE[1])))
-save(pair, 'modes')
+
+(MEDIA / 'play/home').mkdir(parents=True, exist_ok=True)
+arts = {name: figure(operator).crop(box) for name, (operator, box) in POSTERS.items()}
+arts['modes'] = pair()
+
+jobs = [(arts['expedition'], 'expedition', HEIGHT, 88, 4)]
+for name, screens in HOME.items():
+    for screen, (box, height) in screens.items():
+        part = arts[name].crop(box)
+        jobs += [(part, f'home/{name}-{screen}-{scale}x', round(height * scale), quality, 6) for scale, quality in SCALES[screen].items()]
+with ThreadPoolExecutor(3) as pool:
+    list(pool.map(lambda job: save(*job), jobs))

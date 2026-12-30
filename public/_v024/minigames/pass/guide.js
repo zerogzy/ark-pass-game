@@ -1,5 +1,6 @@
 // 首页的轮播、系统公告和活动。内容在 guide-content.js，这里负责画出来、自动翻页和拖动。
 import { GUIDE_EVENTS, GUIDE_NOTICES, GUIDE_SLIDES } from './guide-content.js?v=20261230-87';
+import { castPicture } from './play-art.js?v=20261230-87';
 
 const $ = (selector) => document.querySelector(selector);
 const AUTO_MS = 5500;
@@ -58,7 +59,7 @@ export function createGuide({ esc, openModal, closeModal, openView, openWelfare,
 
   /** 有 art 的右边放人物，没有的印四道短杠和斜纹。 */
   const slidePicture = ({ art }) => (art
-    ? `<span class="guide-slide-cast" aria-hidden="true"><img src="${esc(art)}" alt="" draggable="false"></span><i class="guide-slide-stripe" aria-hidden="true"></i>`
+    ? `<span class="guide-slide-cast" aria-hidden="true">${castPicture(art)}</span><i class="guide-slide-stripe" aria-hidden="true"></i>`
     : `<span class="guide-slide-print" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M8 8l24 24M92 8L68 32M8 92l24-24M92 92L68 68" stroke="currentColor" stroke-width="7"/></svg></span>`);
 
   const slideHtml = (slide, index) => `

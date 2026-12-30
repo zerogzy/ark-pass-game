@@ -94,7 +94,7 @@
 | `dish` | pages.css:92 pages.css:94 pages.css:95 pages.css:96 pages.css:97 |  | ui-inn.js:26 ui-inn.js:81 ui-inn.js:96 |
 | `dish-art` | pages.css:93 pages.css:97 |  | ui-inn.js:81 |
 | `dishes` | pages.css:91 pages.css:131 |  | art-assets.js:53 ui-inn.js:96 |
-| `dragging` | style.css:210 style.css:217 |  | guide.js:111 guide.js:144 |
+| `dragging` | style.css:210 style.css:217 |  | guide.js:112 guide.js:145 |
 | `draw-box` | draw.css:53 draw.css:54 draw.css:55 draw.css:63 draw.css:64 draw.css:65 …+1 | index.html:201 |  |
 | `draw-confirm` | draw.css:102 | index.html:443 |  |
 | `draw-confirm-actions` | draw.css:112 draw.css:113 | index.html:454 |  |
@@ -209,8 +209,8 @@
 | `entry-note` | intro.css:179 intro.css:211 |  | intro.js:36 |
 | `entry-theme` | intro.css:58 intro.css:74 intro.css:188 intro.css:217 |  | intro.js:59 intro.js:148 |
 | `error` | style.css:466 |  | app.js:869 app.js:903 app.js:1013 app.js:1283 app.js:1360 app.js:1623 …+21 |
-| `event-badge` | style.css:271 ui.css:229 |  | guide.js:49 guide.js:96 |
-| `event-card` | style.css:258 style.css:270 style.css:281 style.css:282 style.css:389 ui.css:227 |  | guide.js:96 |
+| `event-badge` | style.css:271 ui.css:229 |  | guide.js:50 guide.js:97 |
+| `event-card` | style.css:258 style.css:270 style.css:281 style.css:282 style.css:389 ui.css:227 |  | guide.js:97 |
 | `event-list` | style.css:257 | index.html:188 |  |
 | `event-panel` | ui.css:135 | index.html:183 |  |
 | `ex-aim` | battle-fx.css:28 battle-fx.css:29 battle-fx.css:31 battle-fx.css:32 battle-fx.css:33 |  | battle.js:19 battle.js:96 |
@@ -351,24 +351,24 @@
 | `guest-time` | pages.css:76 pages.css:77 |  | ui-inn.js:49 ui-inn.js:54 |
 | `guests` | pages.css:64 pages.css:125 |  | ui-inn.js:94 |
 | `guide` | sheets.css:30 sheets.css:31 sheets.css:32 sheets.css:33 sheets.css:34 sheets.css:35 …+1 |  | app.js:140 app.js:1030 app.js:1073 app.js:1148 app.js:1803 app.js:1804 …+4 |
-| `guide-carousel` | home-play.css:89 home-play.css:90 home-play.css:91 home-play.css:93 style.css:210 style.css:217 …+2 | index.html:135 | guide.js:13 |
+| `guide-carousel` | home-play.css:89 home-play.css:90 home-play.css:91 home-play.css:93 style.css:210 style.css:217 …+2 | index.html:135 | guide.js:14 |
 | `guide-carousel-footer` | home-play.css:89 ui.css:168 ui.css:245 | index.html:139 |  |
 | `guide-carousel-track` | style.css:211 style.css:217 ui.css:143 | index.html:137 |  |
-| `guide-carousel-viewport` | style.css:203 style.css:210 ui.css:143 | index.html:136 | guide.js:14 |
+| `guide-carousel-viewport` | style.css:203 style.css:210 ui.css:143 | index.html:136 | guide.js:15 |
 | `guide-counter` | home-play.css:93 ui.css:172 | index.html:141 |  |
-| `guide-dot` | home-play.css:90 home-play.css:91 ui.css:170 ui.css:171 |  | guide.js:89 |
+| `guide-dot` | home-play.css:90 home-play.css:91 ui.css:170 ui.css:171 |  | guide.js:90 |
 | `guide-dots` | ui.css:169 | index.html:140 |  |
-| `guide-more-head` | style.css:285 style.css:286 style.css:287 |  | guide.js:39 guide.js:49 |
-| `guide-more-item` | style.css:284 style.css:288 |  | guide.js:39 guide.js:49 |
-| `guide-more-list` | style.css:283 |  | guide.js:35 |
-| `guide-slide` | home-play.css:84 home-play.css:85 home-play.css:86 home-play.css:87 ui.css:145 ui.css:161 …+6 |  | guide.js:64 |
-| `guide-slide-badge` | home-play.css:86 ui.css:160 |  | guide.js:64 |
-| `guide-slide-btn` | home-play.css:87 ui.css:163 ui.css:241 |  | guide.js:64 |
-| `guide-slide-cast` | home-play.css:80 home-play.css:81 home-play.css:82 home-play.css:85 home-play.css:96 home-play.css:97 …+2 |  | guide.js:61 |
-| `guide-slide-copy` | ui.css:159 ui.css:238 |  | guide.js:64 |
-| `guide-slide-print` | ui.css:165 ui.css:166 ui.css:167 ui.css:242 ui.css:243 ui.css:244 |  | guide.js:62 |
-| `guide-slide-stripe` | home-play.css:82 home-play.css:96 home-play.css:100 |  | guide.js:61 |
-| `has-cast` | home-play.css:93 |  | guide.js:81 |
+| `guide-more-head` | style.css:285 style.css:286 style.css:287 |  | guide.js:40 guide.js:50 |
+| `guide-more-item` | style.css:284 style.css:288 |  | guide.js:40 guide.js:50 |
+| `guide-more-list` | style.css:283 |  | guide.js:36 |
+| `guide-slide` | home-play.css:84 home-play.css:85 home-play.css:86 home-play.css:87 ui.css:145 ui.css:161 …+6 |  | guide.js:65 |
+| `guide-slide-badge` | home-play.css:86 ui.css:160 |  | guide.js:65 |
+| `guide-slide-btn` | home-play.css:87 ui.css:163 ui.css:241 |  | guide.js:65 |
+| `guide-slide-cast` | home-play.css:80 home-play.css:81 home-play.css:82 home-play.css:85 home-play.css:96 home-play.css:97 …+2 |  | guide.js:62 |
+| `guide-slide-copy` | ui.css:159 ui.css:238 |  | guide.js:65 |
+| `guide-slide-print` | ui.css:165 ui.css:166 ui.css:167 ui.css:242 ui.css:243 ui.css:244 |  | guide.js:63 |
+| `guide-slide-stripe` | home-play.css:82 home-play.css:96 home-play.css:100 |  | guide.js:62 |
+| `has-cast` | home-play.css:93 |  | guide.js:82 |
 | `has-guess` | battle-fx.css:25 battle-fx.css:26 |  | foe.js:106 |
 | `hb` | reveal.css:134 reveal.css:145 |  | reveal.js:302 reveal.js:379 |
 | `hb-face` | reveal.css:135 reveal.css:147 reveal.css:148 reveal.css:152 |  | reveal.js:302 reveal.js:309 |
@@ -387,7 +387,7 @@
 | `home-market-body` | ui.css:191 ui.css:192 | index.html:164 |  |
 | `home-mine` | ui.css:207 |  | home.js:86 |
 | `home-movers` | ui.css:204 ui.css:205 ui.css:206 |  | home.js:86 |
-| `home-play` | home-play.css:6 home-play.css:59 home-play.css:71 | index.html:145 |  |
+| `home-play` | home-play.css:6 home-play.css:60 home-play.css:71 | index.html:145 |  |
 | `home-recent` | ui.css:133 | index.html:167 |  |
 | `home-recent-list` | ui.css:209 ui.css:210 | index.html:172 |  |
 | `home-spark` | ui.css:201 ui.css:202 ui.css:203 |  | home.js:29 |
@@ -456,20 +456,20 @@
 | `is-coat` | parts.css:73 |  | match.js:209 versus.js:21 squad.js:68 |
 | `is-coins` | lobby.css:64 |  | result.js:21 |
 | `is-curse` | battle-fx.css:43 battle-fx.css:45 |  |  |
-| `is-dark` | home-play.css:84 home-play.css:85 home-play.css:86 home-play.css:87 home-play.css:89 home-play.css:90 …+1 |  | guide.js:64 guide.js:65 guide.js:80 |
+| `is-dark` | home-play.css:84 home-play.css:85 home-play.css:86 home-play.css:87 home-play.css:89 home-play.css:90 …+1 |  | guide.js:65 guide.js:66 guide.js:81 |
 | `is-dead` | battle-fx.css:11 battle-fx.css:12 battle-fx.css:13 |  | foe.js:139 foe.js:140 foe.js:148 |
 | `is-debuff` | battle.css:42 |  |  |
 | `is-detail` | market.css:407 market.css:444 market.css:445 market.css:446 |  | market.js:478 market.js:616 market.js:623 market.js:909 |
 | `is-done` | pages.css:65 lobby.css:39 pages.css:35 |  | home.js:30 lobby.js:35 ui-overview.js:91 |
 | `is-down` | pages.css:4 piece.css:62 card.css:80 |  | arena.js:43 manual.js:58 piece.js:25 piece.js:57 result.js:14 result.js:15 …+1 |
 | `is-dragging` | battle-fx.css:34 |  | hand.js:164 hand.js:203 |
-| `is-duel` | home-play.css:21 home-play.css:53 home-play.css:66 |  |  |
+| `is-duel` | home-play.css:21 home-play.css:54 home-play.css:66 |  |  |
 | `is-eating` | pages.css:78 pages.css:79 |  | ui-inn.js:49 |
 | `is-elite` | map.css:34 |  |  |
 | `is-empty` | battle.css:105 lobby.css:49 lobby.css:50 squad.css:19 pages.css:67 pages.css:129 …+2 |  | board.js:38 lobby.js:64 squad.js:33 ui-inn.js:45 |
 | `is-even` | frame.css:157 frame.css:214 |  | ui-friends.js:69 ui-process.js:57 |
 | `is-event` | map.css:35 |  |  |
-| `is-expedition` | home-play.css:27 home-play.css:51 home-play.css:56 home-play.css:65 home-play.css:67 |  |  |
+| `is-expedition` | home-play.css:27 home-play.css:52 home-play.css:57 home-play.css:67 |  |  |
 | `is-faint` | parts.css:135 |  | ui-ranch.js:15 ui-ranch.js:36 |
 | `is-flying` | battle-fx.css:55 |  | fx.js:96 |
 | `is-foe` | match.css:40 match.css:57 match.css:170 piece.css:32 piece.css:37 piece.css:77 …+7 |  | piece.js:51 table-motion.js:28 table-motion.js:55 table-view.js:44 table-view.js:66 table-view.js:91 …+2 |
@@ -490,7 +490,7 @@
 | `is-here` | sheets.css:28 |  | ui-modals.js:45 |
 | `is-hinted` | match.css:128 |  | match.js:60 match.js:64 match.js:155 |
 | `is-hit` | battle-fx.css:39 card.css:72 |  |  |
-| `is-hot` | battle-fx.css:17 battle-fx.css:18 battle-fx.css:19 frame.css:114 home-play.css:48 home-play.css:68 | index.html:104 | battle.js:92 home-play.js:40 |
+| `is-hot` | battle-fx.css:17 battle-fx.css:18 battle-fx.css:19 frame.css:114 home-play.css:48 home-play.css:68 | index.html:104 | battle.js:92 home-play.js:42 |
 | `is-issue` | pages.css:25 parts.css:76 parts.css:147 parts.css:148 parts.css:149 |  |  |
 | `is-kill` | battle-fx.css:24 |  | foe.js:103 |
 | `is-landing` | match.css:113 |  | table-motion.js:65 table-motion.js:72 table-motion.js:93 table-motion.js:103 |
@@ -669,17 +669,17 @@
 | `mk-wait` | market.css:308 |  | market.js:402 market.js:413 |
 | `mk-zoom` | market.css:175 market.css:462 |  | market.js:749 |
 | `modal` | style.css:401 style.css:660 ui.css:365 update.css:4 update.css:5 update.css:6 | index.html:433 |  |
-| `modal-actions` | style.css:424 style.css:670 style.css:855 warehouse.css:113 warehouse.css:114 |  | app.js:1161 app.js:1286 app.js:1457 app.js:1535 app.js:1553 guide.js:28 …+5 |
+| `modal-actions` | style.css:424 style.css:670 style.css:855 warehouse.css:113 warehouse.css:114 |  | app.js:1161 app.js:1286 app.js:1457 app.js:1535 app.js:1553 guide.js:29 …+5 |
 | `modal-card` | style.css:389 style.css:411 style.css:661 ui.css:358 update.css:3 | index.html:434 |  |
 | `modal-head` | style.css:422 style.css:423 style.css:667 style.css:668 ui.css:6 update.css:4 …+1 | index.html:435 |  |
-| `modal-note` | style.css:425 style.css:669 ui.css:360 ui.css:390 |  | app.js:1161 app.js:1286 app.js:1457 app.js:1535 app.js:1553 guide.js:28 …+5 |
+| `modal-note` | style.css:425 style.css:669 ui.css:360 ui.css:390 |  | app.js:1161 app.js:1286 app.js:1457 app.js:1535 app.js:1553 guide.js:29 …+5 |
 | `muted` | style.css:201 | index.html:164 index.html:223 index.html:369 index.html:386 | app.js:990 home.js:106 home.js:116 market-chart.js:132 |
-| `notice-date` | style.css:256 style.css:287 ui.css:227 |  | guide.js:39 guide.js:90 |
+| `notice-date` | style.css:256 style.css:287 ui.css:227 |  | guide.js:40 guide.js:91 |
 | `notice-list` | style.css:227 | index.html:180 |  |
 | `notice-panel` | ui.css:134 | index.html:175 |  |
-| `notice-row` | style.css:228 style.css:242 style.css:243 style.css:389 ui.css:225 |  | guide.js:90 |
-| `notice-tag` | style.css:244 style.css:252 style.css:253 style.css:254 |  | guide.js:39 guide.js:90 |
-| `notice-title` | style.css:255 ui.css:226 |  | guide.js:90 |
+| `notice-row` | style.css:228 style.css:242 style.css:243 style.css:389 ui.css:225 |  | guide.js:91 |
+| `notice-tag` | style.css:244 style.css:252 style.css:253 style.css:254 |  | guide.js:40 guide.js:91 |
+| `notice-title` | style.css:255 ui.css:226 |  | guide.js:91 |
 | `odds-note` | style.css:448 ui.css:362 |  | app.js:1535 |
 | `odds-table` | style.css:444 style.css:445 style.css:446 style.css:447 |  | app.js:1535 |
 | `on` | market.css:353 market.css:472 reveal.css:62 reveal.css:73 |  | hud.js:12 squad.js:33 squad.js:34 squad.js:92 foley.js:53 foley.js:112 …+7 |
@@ -739,10 +739,10 @@
 | `pl-top` | match.css:22 frame.css:32 shell.css:63 shell.css:227 | index.html:46 index.html:65 |  |
 | `pl-top-btn` | match.css:34 shell.css:96 shell.css:107 | index.html:54 index.html:57 index.html:73 index.html:74 | table-view.js:43 table-view.js:44 shell.js:120 |
 | `pl-top-right` | shell.css:83 shell.css:234 | index.html:52 index.html:71 |  |
-| `play-card` | home-play.css:7 home-play.css:20 home-play.css:21 home-play.css:27 home-play.css:34 home-play.css:48 …+4 |  | home-play.js:19 |
-| `play-card-cast` | home-play.css:49 home-play.css:50 home-play.css:51 home-play.css:63 home-play.css:64 home-play.css:65 …+2 |  | home-play.js:19 |
-| `play-card-line` | home-play.css:35 home-play.css:62 |  | home-play.js:19 home-play.js:39 |
-| `play-card-print` | home-play.css:52 home-play.css:53 home-play.css:54 home-play.css:56 home-play.css:66 home-play.css:67 …+1 |  | home-play.js:19 |
+| `play-card` | home-play.css:7 home-play.css:20 home-play.css:21 home-play.css:27 home-play.css:34 home-play.css:48 …+4 |  | home-play.js:21 |
+| `play-card-cast` | home-play.css:49 home-play.css:51 home-play.css:52 home-play.css:64 home-play.css:65 home-play.css:74 …+1 |  | home-play.js:21 |
+| `play-card-line` | home-play.css:35 home-play.css:63 |  | home-play.js:21 home-play.js:41 |
+| `play-card-print` | home-play.css:53 home-play.css:54 home-play.css:55 home-play.css:57 home-play.css:66 home-play.css:67 …+1 |  | home-play.js:21 |
 | `play-cover` | home-play.css:110 home-play.css:111 home-play.css:112 home-play.css:113 home-play.css:114 home-play.css:115 …+13 |  | play-frame.js:29 |
 | `play-frame` | home-play.css:105 home-play.css:106 |  |  |
 | `play-open` | home-play.css:106 home-play.css:107 home-play.css:112 |  |  |
@@ -898,7 +898,7 @@
 | `up-text` | update.css:12 update.css:35 |  | update.js:71 |
 | `up-version` | update.css:14 update.css:15 update.css:36 |  | update.js:71 |
 | `upgrade-need` | parts.css:190 parts.css:191 parts.css:192 |  | ui-shared.js:120 ui-shared.js:121 ui-shared.js:126 |
-| `view` | intro.css:226 style.css:184 ui.css:117 | index.html:134 index.html:192 index.html:231 index.html:361 index.html:378 index.html:397 | app.js:828 app.js:1701 lesson.js:85 table-view.js:44 ui-shared.js:50 home-play.js:19 …+4 |
+| `view` | intro.css:226 style.css:184 ui.css:117 | index.html:134 index.html:192 index.html:231 index.html:361 index.html:378 index.html:397 | app.js:828 app.js:1701 lesson.js:85 table-view.js:44 ui-shared.js:50 home-play.js:21 …+4 |
 | `view-draw` | draw.css:4 draw.css:131 draw.css:153 |  | app.js:1074 app.js:1111 |
 | `warn` | frame.css:186 frame.css:188 |  | ui-farm.js:47 ui-overview.js:21 ui-overview.js:38 ui-overview.js:63 ui-ranch.js:21 |
 | `wh-bar` | warehouse.css:2 | index.html:373 |  |
@@ -913,7 +913,7 @@
 | `wh-stack` | warehouse.css:42 warehouse.css:43 |  | warehouse.js:55 |
 | `wh-tidy` | warehouse.css:113 warehouse.css:114 |  | warehouse.js:118 warehouse.js:156 |
 | `wh-tools` | warehouse.css:27 warehouse.css:112 |  | warehouse.js:55 |
-| `wide` | frame.css:184 market.css:438 shell.css:167 style.css:75 |  | ui-farm.js:41 ui-farm.js:46 ui-farm.js:47 ui-farm.js:48 ui-friends.js:41 ui-modals.js:13 …+14 |
+| `wide` | frame.css:184 market.css:438 shell.css:167 style.css:75 |  | ui-farm.js:41 ui-farm.js:46 ui-farm.js:47 ui-farm.js:48 ui-friends.js:41 ui-modals.js:13 …+16 |
 | `will-flip` | match.css:120 match.css:121 match.css:122 |  | match.js:32 match.js:48 |
 | `word` | update.css:15 |  | deck.js:18 deck.js:19 piece.js:30 foe.js:145 pass-letters.js:29 update.js:71 …+1 |
 | `working` | update.css:27 update.css:28 update.css:40 |  | update.js:105 update.js:146 |
@@ -1385,7 +1385,7 @@
 | `pages.css` | `@media (max-width: 760px)` | 1 | 108 |
 | `parts.css` | `@media (max-width: 760px)` | 1 | 194 |
 | `sheets.css` | `@media (max-width: 760px)` | 1 | 38 |
-| `home-play.css` | `@media (max-width: 760px)` | 3 | 58 95 122 |
+| `home-play.css` | `@media (max-width: 760px)` | 3 | 59 95 122 |
 | `home-play.css` | `@media (min-width: 761px) and (max-width: 1000px)` | 1 | 70 |
 | `intro.css` | `@media (min-aspect-ratio: 95/100)` | 1 | 181 |
 | `intro.css` | `@media (max-aspect-ratio: 95/100)` | 1 | 185 |

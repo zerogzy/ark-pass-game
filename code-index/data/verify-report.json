@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-29T23:27:52.651Z",
- "commit": "4b28bd64e5367e28719c2344efd584a69d2244f4",
+ "generatedAt": "2026-12-30T00:38:56.408Z",
+ "commit": "4f15c14b1ee187ca855255342b09e62e4c11d889",
  "pass": true,
  "mutationsDetected": true,
  "results": [
@@ -10,8 +10,8 @@
    "method": "git ls-files --cached --others --exclude-standard 去掉已从磁盘删除的，得到的路径集合与 index.files 逐一比对（没有 git add 的新文件也算）",
    "pass": true,
    "numbers": {
-    "git可见": 6761,
-    "索引": 6761,
+    "git可见": 6779,
+    "索引": 6779,
     "仅git": 0,
     "仅索引": 0
    },
@@ -24,8 +24,8 @@
    "method": "用 fs.readdirSync 递归遍历仓库目录（排除 .git、node_modules、code-index/ 与 .gitignore 忽略的文件），与 index.files 比对",
    "pass": true,
    "numbers": {
-    "磁盘": 6761,
-    "索引": 6761,
+    "磁盘": 6779,
+    "索引": 6779,
     "仅磁盘": 0,
     "仅索引": 0
    },
@@ -39,10 +39,10 @@
    "pass": true,
    "numbers": {
     "HEAD文件": 6761,
-    "索引": 6761,
-    "与HEAD一致": 6663,
-    "未提交改动": 98,
-    "commit": "4b28bd64"
+    "索引": 6779,
+    "与HEAD一致": 6745,
+    "未提交改动": 36,
+    "commit": "4f15c14b"
    },
    "problems": [],
    "problemCount": 0
@@ -53,8 +53,8 @@
    "method": "逐个读取磁盘文件，按 git blob 的定义（sha1(\"blob <长度>\\0\" + 内容)）自行计算哈希：先按原始字节算，不一致时再把 CRLF 归一成 LF 算；任一与 index.files[].oid 相同即视为内容一致",
    "pass": true,
    "numbers": {
-    "已哈希": 6761,
-    "原始字节一致": 6427,
+    "已哈希": 6779,
+    "原始字节一致": 6445,
     "仅换行符不同": 334,
     "不一致": 0
    },
@@ -67,9 +67,9 @@
    "method": "独立读取每个文本文件，标记所有顶层单元的 [docStart|start, end] 行区间，统计未被覆盖的非空行",
    "pass": true,
    "numbers": {
-    "文本文件": 370,
-    "总行数": 140043,
-    "非空行": 136054,
+    "文本文件": 372,
+    "总行数": 140270,
+    "非空行": 136260,
     "未覆盖": 0
    },
    "problems": [],
@@ -81,10 +81,10 @@
    "method": "用 meriyah（与提取器所用的 acorn 无关的另一个解析器）解析每个 JS 文件与内联脚本，取每个函数体、类体的 行:列 位置，与索引中 fn/method/cb/class 单元逐个比对；并比对顶层语句数、import 数、导出名",
    "pass": true,
    "numbers": {
-    "JS文件(含内联脚本所在HTML)": 254,
-    "函数": 4973,
+    "JS文件(含内联脚本所在HTML)": 256,
+    "函数": 5014,
     "类": 5,
-    "顶层语句": 3653
+    "顶层语句": 3687
    },
    "problems": [],
    "problemCount": 0
@@ -95,10 +95,10 @@
    "method": "不经过任何解析器，直接用正则逐行匹配 function 声明、函数赋值、class、顶格变量声明、addEventListener、process.env，再到索引里按「文件+行号+名字」查找",
    "pass": true,
    "numbers": {
-    "function声明": 1328,
-    "函数赋值": 656,
+    "function声明": 1331,
+    "函数赋值": 663,
     "class": 5,
-    "顶格变量": 1210,
+    "顶格变量": 1221,
     "addEventListener": 194,
     "process.env": 48
    },
@@ -125,7 +125,7 @@
    "pass": true,
    "numbers": {
     "模块": 74,
-    "导出名": 394
+    "导出名": 395
    },
    "problems": [],
    "problemCount": 0
@@ -137,7 +137,7 @@
    "pass": true,
    "numbers": {
     "样式表": 37,
-    "规则": 3328,
+    "规则": 3327,
     "at规则": 155
    },
    "problems": [],
@@ -149,7 +149,7 @@
    "method": "不解析，去掉注释和字符串后直接数 \"{\" 的个数，应等于索引中 规则数 + 带块的 at 规则数",
    "pass": true,
    "numbers": {
-    "花括号": 3483
+    "花括号": 3482
    },
    "problems": [],
    "problemCount": 0
@@ -212,10 +212,10 @@
    "method": "磁盘上按扩展名数出的图片文件，与索引中 type=image 的条目、各目录分组的 count 之和三方比对；并检查每张图都读到了宽高",
    "pass": true,
    "numbers": {
-    "磁盘图片": 6389,
-    "索引图片": 6389,
-    "分组": 21,
-    "分组合计": 6389
+    "磁盘图片": 6405,
+    "索引图片": 6405,
+    "分组": 22,
+    "分组合计": 6405
    },
    "problems": [],
    "problemCount": 0
@@ -241,11 +241,11 @@
    "method": "读取合并后的 data/semantic.json，逐个核对 describe=true 的单元、全部非图片文件、全部素材分组",
    "pass": true,
    "numbers": {
-    "应描述单元": 5804,
-    "建索引时经第二方复核": 676,
-    "随改动更新": 5128,
-    "文件小结": 372,
-    "素材目录": 21
+    "应描述单元": 5839,
+    "建索引时经第二方复核": 674,
+    "随改动更新": 5165,
+    "文件小结": 374,
+    "素材目录": 22
    },
    "problems": [],
    "problemCount": 0
@@ -256,7 +256,7 @@
    "method": "每条说明都存着写下或核对它时那段源码的指纹；这里从磁盘重新读源码算指纹逐条比对，源码变了而说明没有重新核对的都会报出来。同时检查说明里没有写死行号",
    "pass": true,
    "numbers": {
-    "对得上": 6197,
+    "对得上": 6235,
     "待核对": 0
    },
    "problems": [],
@@ -268,7 +268,7 @@
    "method": "取 app/ 与前端目录下的每个 .js / .css / .html，按文件名在 data/overview.md 里查找",
    "pass": true,
    "numbers": {
-    "应提到": 238
+    "应提到": 239
    },
    "problems": [],
    "problemCount": 0
@@ -280,10 +280,10 @@
    "pass": true,
    "numbers": {
     "文档": 15,
-    "应有锚点": 20663,
-    "实有锚点": 20663,
-    "文件": 6761,
-    "单元": 13881
+    "应有锚点": 20756,
+    "实有锚点": 20756,
+    "文件": 6779,
+    "单元": 13955
    },
    "problems": [],
    "problemCount": 0
@@ -291,22 +291,22 @@
  ],
  "mutations": [
   {
-   "title": "从索引里删掉一个文件条目：.env.example",
+   "title": "从索引里删掉一个文件条目：.gitignore",
    "checks": [
     {
      "id": "A1",
      "detected": true,
-     "sample": "git 有而索引没有：.env.example"
+     "sample": "git 有而索引没有：.gitignore"
     },
     {
      "id": "A2",
      "detected": true,
-     "sample": "磁盘有而索引没有：.env.example"
+     "sample": "磁盘有而索引没有：.gitignore"
     },
     {
      "id": "A3",
      "detected": true,
-     "sample": "索引与 HEAD 不同，但 git 没报告它有改动：.env.example"
+     "sample": "索引与 HEAD 不同，但 git 没报告它有改动：.gitignore"
     }
    ],
    "detected": true
@@ -333,17 +333,17 @@
    "detected": true
   },
   {
-   "title": "把一个文件的 blob 记录改掉：.env.example",
+   "title": "把一个文件的 blob 记录改掉：.gitignore",
    "checks": [
     {
      "id": "A3",
      "detected": true,
-     "sample": "索引与 HEAD 不同，但 git 没报告它有改动：.env.example"
+     "sample": "索引与 HEAD 不同，但 git 没报告它有改动：.gitignore"
     },
     {
      "id": "A4",
      "detected": true,
-     "sample": "磁盘内容与索引记录的 blob 不同：.env.example"
+     "sample": "磁盘内容与索引记录的 blob 不同：.gitignore"
     }
    ],
    "detected": true

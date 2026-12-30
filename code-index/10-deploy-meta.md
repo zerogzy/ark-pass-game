@@ -8,11 +8,11 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 | 文件 | 行数 | 单元 | 小结 |
 |---|---|---|---|
-| [`.env.example`](#f-d4dae00d11) | 14 | 10 | 环境变量样例文件，对应服务器上的 `/etc/ark-game.env`（root 属主、权限 600，由 systemd 的 `EnvironmentFile` 加载）；共 1… |
+| [`.env.example`](#f-d4dae00d11) | 18 | 11 | 环境变量样例文件，对应服务器上的 `/etc/ark-game.env`（root 属主、权限 600，由 systemd 的 `EnvironmentFile` 加载）；共 1… |
 | [`.gitignore`](#f-a5cc2925ca) | 19 | 19 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.e… |
 | [`CLAUDE.md`](#f-2d5d10cfc5) | 34 | 3 | 给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-ind… |
 | [`NOTICE.md`](#f-392074a183) | 7 | 1 | 权利声明文件，共五条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；农… |
-| [`README.md`](#f-8ec9a00bfd) | 349 | 22 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿… |
+| [`README.md`](#f-8ec9a00bfd) | 350 | 22 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿… |
 | [`android/AndroidManifest.xml`](#f-b6e80bbb65) | 30 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
 | [`android/assets/offline.html`](#f-80750b0a06) | 21 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
 | [`android/build.mjs`](#f-d790f97635) | 81 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本… |
@@ -24,14 +24,14 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`android/src/app/arkpass/MainActivity.java`](#f-ce7a1418fa) | 268 | 1 | 安卓外壳的唯一界面：用 WebView 打开打包时写入的游戏网址，处理系统栏留空与明暗、返回键、外部链接、断网页、登录 Cookie 保存、网页选图、图片分享与存相册，并把在线更… |
 | [`android/src/app/arkpass/ShareProvider.java`](#f-ab6fbcb9a8) | 98 | 1 | 把网页传来的分享图交给系统分享面板，或存进相册。 |
 | [`android/src/app/arkpass/Updater.java`](#f-bf98112844) | 152 | 1 | APP 的在线更新：引导授权、下载安装包、调起系统安装并回报结果。 |
-| [`deploy/ark-game.nginx.conf`](#f-7899303cbe) | 100 | 14 | 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `serv… |
+| [`deploy/ark-game.nginx.conf`](#f-7899303cbe) | 108 | 15 | 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `serv… |
 | [`deploy/ark-game.service`](#f-d0262d13f3) | 20 | 3 | API 进程的 systemd 单元文件，由 `deploy/bootstrap.sh` 安装为 `/etc/systemd/system/ark-game.service` 并… |
-| [`deploy/bootstrap.sh`](#f-f6fa93b13c) | 58 | 11 | 一键部署脚本（可重复执行），在目标 Linux 服务器上以 root 运行 `sudo bash deploy/bootstrap.sh`，前提是完整仓库已放在 `/opt/ar… |
+| [`deploy/bootstrap.sh`](#f-f6fa93b13c) | 59 | 11 | 一键部署脚本（可重复执行），在目标 Linux 服务器上以 root 运行 `sudo bash deploy/bootstrap.sh`，前提是完整仓库已放在 `/opt/ar… |
 | [`package-lock.json`](#f-fa288d1472) | 1,080 | 120 | npm 自动生成的依赖锁文件（`lockfileVersion` 3，1080 行），把 `package.json` 的两个直接依赖连同全部传递依赖锁定到确定版本和完整性哈希，… |
 | [`package.json`](#f-7030d0b2f7) | 19 | 16 | 服务端的 npm 清单：包名 `ark-game-server`、版本 `0.1.0`、`private`、ES Module（`type` 为 `module`）、要求 Nod… |
 | [`test/account.test.mjs`](#f-1c8d3be68c) | 277 | 101 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、卡池的分档与概率、大隐藏怎么来、款式概率、磨损分布、特殊款式不自动售卖，以及… |
 | [`test/code-style.test.mjs`](#f-3020246dc4) | 72 | 23 | 代码行数规范的测试：检查整个仓库，并验证检查器能拦住超行数、删空行、并行、超长行和放宽旧账。 |
-| [`test/dev.test.mjs`](#f-74e3acff70) | 105 | 33 | 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面（含两个新玩法页引用的文件）、图片、接口转发、登录状态和越界路径；`npm test` 运… |
+| [`test/dev.test.mjs`](#f-74e3acff70) | 124 | 39 | 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面（含两个新玩法页引用的文件）、图片、图标、接口转发、登录状态和越界路径；`npm test… |
 | [`test/duel-arena.test.mjs`](#f-979e29991e) | 182 | 49 | 九宫对弈擂台的测试：挑对手、陪练、积分、守阵胜负、次数、赛季更替、榜单。 |
 | [`test/duel-lab.mjs`](#f-a28a634870) | 66 | 24 | 对弈接口测试共用的临时数据库、建玩家和摆残局的工具。 |
 | [`test/duel-play.test.mjs`](#f-5e1b83127f) | 240 | 54 | 九宫对弈接口的测试：开局、走棋、事件、重发、暗手不泄漏、守擂和今日对局的奖励。 |
@@ -48,7 +48,8 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`test/fixtures/farm-v1-saves.json`](#f-0b96e445b8) | 9 | 222 | 旧版农庄的存档样本，由升级前的引擎生成，供 `test/farm.test.mjs` 检查升级；不含真实玩家数据。 |
 | [`test/market-engine.test.mjs`](#f-ee7c61ab26) | 156 | 35 | 行情引擎的性质测试，不用数据库：单跳上限、涨跌对称、不穿仓、强平价一致、盯盘等级单调、汇率系数有界、散户一边倒时仍无正期望、囤股估值和财报夜日程。 |
 | [`test/market.test.mjs`](#f-0e40c5d9ad) | 320 | 59 | 股市流程测试：在系统临时目录建库，跑初始化与当日走势、下单、撤单、容量限制、随机交易守恒、囤股买卖、自动卖出、匿名、注销、拆股、每周结算、签到与低保，结束后删除临时目录。 |
-| [`test/play.test.mjs`](#f-8b8f642c89) | 105 | 39 | 两个新玩法公共部分的测试：首页摘要、发奖次数上限、旧记录清理，以及 nginx 对新页面的缓存规则。 |
+| [`test/play.test.mjs`](#f-8b8f642c89) | 122 | 43 | 两个新玩法公共部分的测试：首页摘要、发奖次数上限、旧记录清理、首页人物图的文件和大小，以及 nginx 对新页面的缓存规则。 |
+| [`test/proxy.test.mjs`](#f-a79de7d136) | 124 | 49 | 认玩家地址的测试：启动真的服务端，前面放一层像 nginx 那样追加地址的代理，伪造 `X-Forwarded-For` 也绕不过登录和游客的限流；`npm test` 运行。 |
 | [`test/recycle.test.mjs`](#f-b949e3efa4) | 95 | 40 | 仓库测试：筛选、归组、哪些重复卡能回收，以及回收接口记账；`npm test` 运行。 |
 | [`test/release.test.mjs`](#f-bf40e70210) | 59 | 30 | `app/release.js` 的测试：未发布、缺文件、正常发布、下载、越界路径和损坏的发布信息。 |
 | [`test/seeded.mjs`](#f-c3eaed9d23) | 10 | 2 | 测试共用的可复现随机源，不用于线上行情。 |
@@ -70,9 +71,9 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `.env.example` <a id="f-d4dae00d11"></a>
 
-> 环境变量样例文件，对应服务器上的 `/etc/ark-game.env`（root 属主、权限 600，由 systemd 的 `EnvironmentFile` 加载）；共 10 个变量，前 7 个与 `deploy/bootstrap.sh` 首次生成的那份相同，另外 3 个控制模拟股市与每日汇率。这 10 个变量都由 `app/config.js` 读取，其中 9 个的样例值就是代码默认值，`ARK_DB_PATH` 的代码默认值则是 `<仓库根>/data/ark-game.sqlite`（设了 `ARK_DATA_DIR` 时在该目录下），只有仓库放在 `/opt/ark-game` 时才与样例相同，所以全都不设也能启动；代码本身不会自动加载 `.env` 文件（没有 dotenv），本地开发要在命令行内联或自行 `set -a; . 文件`。`app/config.js` 还支持没有列在这里的 `ARK_FX_BASE_URL`、`ARK_DATA_DIR`、`ARK_COOKIE_NAME`、`ARK_TRUST_PROXY`、`ARK_BODY_LIMIT`、`ARK_LOGIN_RATE_LIMIT`、`ARK_LOGIN_RATE_WINDOW_SEC`、`ARK_RECOVERY_TTL_HOURS`。
+> 环境变量样例文件，对应服务器上的 `/etc/ark-game.env`（root 属主、权限 600，由 systemd 的 `EnvironmentFile` 加载）；共 11 个变量，股市和汇率以外的 8 个与 `deploy/bootstrap.sh` 首次生成的那份相同，另外 3 个控制模拟股市与每日汇率。这 11 个变量都由 `app/config.js` 读取，其中 10 个的样例值就是代码默认值，`ARK_DB_PATH` 的代码默认值则是 `<仓库根>/data/ark-game.sqlite`（设了 `ARK_DATA_DIR` 时在该目录下），只有仓库放在 `/opt/ark-game` 时才与样例相同，所以全都不设也能启动；代码本身不会自动加载 `.env` 文件（没有 dotenv），本地开发要在命令行内联或自行 `set -a; . 文件`。`app/config.js` 还支持没有列在这里的 `ARK_FX_BASE_URL`、`ARK_DATA_DIR`、`ARK_COOKIE_NAME`、`ARK_BODY_LIMIT`、`ARK_LOGIN_RATE_LIMIT`、`ARK_LOGIN_RATE_WINDOW_SEC`、`ARK_GUEST_RATE_LIMIT`、`ARK_RELEASE_DIR`、`ARK_RECOVERY_TTL_HOURS`。
 
-- 类型 env · 14 行 · 555 字节 · blob `2f97a55cd2` · 解析：KEY=VALUE · 索引单元 10
+- 类型 env · 18 行 · 910 字节 · blob `d6f8a3c8f6` · 解析：KEY=VALUE · 索引单元 11
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
@@ -82,10 +83,11 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-f7c3fff753"></a>L6 | 环境变量 | `ARK_SESSION_DAYS` = `30` | 登录会话的有效天数，`app/config.js` 读成 `config.sessionDays`，并换算出 `config.sessionTtlSec`（天数 × 86400）。`app/auth.js` 用 `sessionTtlSec` 作为会话 Cookie 的 `Max-Age`，以及正式账号和游客会话写入 `sessions.expires_at` 的过期时间；不是整数时回退到 30。 |
 | <a id="u-cc73575f63"></a>L7 | 环境变量 | `ARK_DAILY_RESET_HOUR` = `4` | 每日卡池轮换倒计时的整点小时（按北京时间，取值 0–23，默认 4 即 04:00），读成 `config.dailyResetHour`。只被 `app/state.js` 的 `applyDynamicState` 用来通过 `nextDailyResetShanghai` 计算下发给前端的 `state.reset_at`，该函数会把值夹到 0–23、无效时回退 4；同一处的 `state.day` 仍按北京时间 0 点切日，不随这个变量变化。 |
 | <a id="u-0ba4ada51e"></a>L8 | 环境变量 | `ARK_LOG_LEVEL` = `info` | 日志级别，读成 `config.logLevel`（默认 `info`），在 `app/server.js` 里传给 Fastify 的 `logger: { level }`（底层是 pino）。服务端同时设置了 `disableRequestLogging: true`，所以不会逐请求打日志；systemd 部署下日志进 journald。 |
-| <a id="u-a950970995"></a>L10 | 环境变量 | `ARK_MARKET_ENABLED` = `true` | 模拟股市开关，读成 `config.marketEnabled`；设为 `false` 时不启动行情循环，股市接口返回 503。 |
-| <a id="u-4434e4510d"></a>L11 | 环境变量 | `ARK_MARKET_POOL` = `50000` | 资金池初始缘元，读成 `config.marketPool`，默认 50000、最低 1000；只在首次建 `market_pool` 行时生效，也是股市净发出缘元的上限。 |
-| <a id="u-1ef7d566c2"></a>L13 | 环境变量 | `ARK_FX_ENABLED` = `true` | 是否每天取公开汇率调节波动，读成 `config.fxEnabled`；设为 `false` 时沿用已有系数，默认为 1。 |
-| <a id="u-0dc589b273"></a>L14 | 环境变量 | `NODE_ENV` = `production` | Node 运行环境标识，`app/config.js` 读成 `config.nodeEnv`（未设置时默认也是 `production`）。目前 `app/` 下没有任何代码引用 `config.nodeEnv`，这个变量只对自行读取 `NODE_ENV` 的 npm 与第三方库有意义。 |
+| <a id="u-139ddff1b9"></a>L12 | 环境变量 | `ARK_TRUST_PROXY` = `1` | 服务前面有几层自己的代理，默认 1（只有 nginx）；前面还有 CDN 就加上去，不经过代理填 `false`。填大了玩家能伪造地址，填小了会把很多玩家当成同一个人限流。 |
+| <a id="u-1447cbb03f"></a>L14 | 环境变量 | `ARK_MARKET_ENABLED` = `true` | 模拟股市开关，读成 `config.marketEnabled`；设为 `false` 时不启动行情循环，股市接口返回 503。 |
+| <a id="u-5a9d57e80d"></a>L15 | 环境变量 | `ARK_MARKET_POOL` = `50000` | 资金池初始缘元，读成 `config.marketPool`，默认 50000、最低 1000；只在首次建 `market_pool` 行时生效，也是股市净发出缘元的上限。 |
+| <a id="u-8d2639973d"></a>L17 | 环境变量 | `ARK_FX_ENABLED` = `true` | 是否每天取公开汇率调节波动，读成 `config.fxEnabled`；设为 `false` 时沿用已有系数，默认为 1。 |
+| <a id="u-dd55b43260"></a>L18 | 环境变量 | `NODE_ENV` = `production` | Node 运行环境标识，`app/config.js` 读成 `config.nodeEnv`（未设置时默认也是 `production`）。目前 `app/` 下没有任何代码引用 `config.nodeEnv`，这个变量只对自行读取 `NODE_ENV` 的 npm 与第三方库有意义。 |
 
 ### `.gitignore` <a id="f-a5cc2925ca"></a>
 
@@ -135,33 +137,33 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `README.md` <a id="f-8ec9a00bfd"></a>
 
-> 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来、仓库、图鉴、3D 卡面检视、默认款式（素面，红色大隐藏叫猩红、棱彩大隐藏叫殿堂）与小概率特殊款式（6 星精二三种，其余三类各四种，大隐藏另有自己的，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥、加工与客栈、每天 04:00 换庄务天气、加好友要对方同意、旧存档自动升级，以及改数值、引擎或样式后要运行 `tools/sync-farm.mjs`，「九宫对弈」「残响远征」两节说明怎么玩、代码在哪、怎么用 Node 20 跑模拟和重裁标题字体，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途（含画农庄图的 `design/farm/`、裁半身像的 `design/bust/`、裁海报和字体的 `design/play/`）、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明；「AI 超分用的立绘」一节说明放大的立绘在 `media/card-hd/`、随仓库一起下载，换立绘或加卡后用 `make-hd.py` 补做；做卡一节说明小图由 `tools/make-thumbs.mjs` 画（要 Node 22 和 Edge 或 Chrome）；仓库目录结构里也列出改着色器时对比耗时和画面的 `tools/shader-bench.mjs`。
+> 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来、仓库、图鉴、3D 卡面检视、默认款式（素面，红色大隐藏叫猩红、棱彩大隐藏叫殿堂）与小概率特殊款式（6 星精二三种，其余三类各四种，大隐藏另有自己的，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为（含有 CDN 时怎么设 `ARK_TRUST_PROXY`）、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥、加工与客栈、每天 04:00 换庄务天气、加好友要对方同意、旧存档自动升级，以及改数值、引擎或样式后要运行 `tools/sync-farm.mjs`，「九宫对弈」「残响远征」两节说明怎么玩、代码在哪、怎么用 Node 20 跑模拟和重裁标题字体，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途（含画农庄图的 `design/farm/`、裁半身像的 `design/bust/`、裁海报和字体的 `design/play/`）、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明；「AI 超分用的立绘」一节说明放大的立绘在 `media/card-hd/`、随仓库一起下载，换立绘或加卡后用 `make-hd.py` 补做；做卡一节说明小图由 `tools/make-thumbs.mjs` 画（要 Node 22 和 Edge 或 Chrome）；仓库目录结构里也列出改着色器时对比耗时和画面的 `tools/shader-bench.mjs`。
 
-- 类型 markdown · 349 行 · 23,667 字节 · blob `8e2b7e1bf1` · 解析：Markdown 标题 · 索引单元 22
+- 类型 markdown · 350 行 · 24,001 字节 · blob `9c8c4ea88f` · 解析：Markdown 标题 · 索引单元 22
 - 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/duel/ai.js`](02-backend.md#f-f4f068864b)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/bust/make-bust.py`](06-design-code.md#f-a962737481)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/build-cards.mjs`](06-design-code.md#f-9302ab176e)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-figure.py`](06-design-code.md#f-c82105049c)、[`design/card3d-all/make-hd.py`](06-design-code.md#f-1390dad634)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`design/play/make-font.py`](06-design-code.md#f-48e7ccd540)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)、[`tools/code-style.mjs`](#f-3cfa920ff2)、[`tools/duel-sim.mjs`](#f-8daede52f2)、[`tools/expedition-loops.mjs`](#f-859036633c)、[`tools/expedition-sim.mjs`](#f-a5cb5674d9)、[`tools/make-thumbs.mjs`](#f-b48060cc43)、[`tools/shader-bench.mjs`](#f-98f9a24828)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
 
-- <a id="u-175d58d8fa"></a>L1–349 `# 缘缘庄通行证 · Ark Pass Game`
+- <a id="u-175d58d8fa"></a>L1–350 `# 缘缘庄通行证 · Ark Pass Game`
   - <a id="u-046c57aca3"></a>L7–38 `## 功能`
   - <a id="u-627112a69d"></a>L39–46 `## 技术栈`
   - <a id="u-52b395e640"></a>L47–81 `## 仓库结构`
-  - <a id="u-a350b9b78d"></a>L82–122 `## 快速搭建`
-    - <a id="u-dfca7e5819"></a>L109–122 `### 首次运行行为`
-  - <a id="u-b9debca625"></a>L123–138 `## 本地运行（开发）`
-  - <a id="u-32098b73a9"></a>L139–158 `## 模拟股市`
-  - <a id="u-9fa2f19653"></a>L159–174 `## 农庄`
-  - <a id="u-4af49e4fb4"></a>L175–189 `## 九宫对弈`
-  - <a id="u-5a8b5e6ac8"></a>L190–207 `## 残响远征`
-  - <a id="u-28c1880e66"></a>L208–214 `## 签到与低保`
-  - <a id="u-ee590f8e34"></a>L215–248 `## 安卓 APP`
-    - <a id="u-a675de8ebf"></a>L227–241 `### 发布与在线更新`
-    - <a id="u-ad29160160"></a>L242–248 `### 注意`
-  - <a id="u-ca562f857a"></a>L249–263 `## 管理命令`
-  - <a id="u-38b4ccfd76"></a>L264–339 `## 设计/卡面脚本`
-    - <a id="u-e5fc41faf7"></a>L294–314 `### 做卡`
-    - <a id="u-b0bbb65edc"></a>L315–324 `### AI 超分用的立绘`
-    - <a id="u-887a44d31a"></a>L325–339 `### 加新干员`
-  - <a id="u-20b95551f3"></a>L340–346 `## 数据与隐私`
-  - <a id="u-e01abe8036"></a>L347–349 `## 权利声明`
+  - <a id="u-a350b9b78d"></a>L82–123 `## 快速搭建`
+    - <a id="u-dfca7e5819"></a>L109–123 `### 首次运行行为`
+  - <a id="u-1529ef876c"></a>L124–139 `## 本地运行（开发）`
+  - <a id="u-15d85e1e23"></a>L140–159 `## 模拟股市`
+  - <a id="u-c405046a69"></a>L160–175 `## 农庄`
+  - <a id="u-c9e9481086"></a>L176–190 `## 九宫对弈`
+  - <a id="u-6a05cbea40"></a>L191–208 `## 残响远征`
+  - <a id="u-1d1ff01d86"></a>L209–215 `## 签到与低保`
+  - <a id="u-4d0b49c7a6"></a>L216–249 `## 安卓 APP`
+    - <a id="u-a919cce164"></a>L228–242 `### 发布与在线更新`
+    - <a id="u-afd2c31958"></a>L243–249 `### 注意`
+  - <a id="u-a1848d70ac"></a>L250–264 `## 管理命令`
+  - <a id="u-21ce9e2ba6"></a>L265–340 `## 设计/卡面脚本`
+    - <a id="u-07b0f9f312"></a>L295–315 `### 做卡`
+    - <a id="u-89fce5178b"></a>L316–325 `### AI 超分用的立绘`
+    - <a id="u-14b72d6c53"></a>L326–340 `### 加新干员`
+  - <a id="u-8b2091382a"></a>L341–347 `## 数据与隐私`
+  - <a id="u-8341fd3dee"></a>L348–350 `## 权利声明`
 
 ### `android/AndroidManifest.xml` <a id="f-b6e80bbb65"></a>
 
@@ -362,25 +364,26 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `server` 块：监听 80 端口，以 `/opt/ark-game/public` 为根提供前端静态文件，把 `/_v024/minigames/pass/api/` 反向代理到 `127.0.0.1:3010/api/`、把 `/healthz` 反向代理到后端健康检查，并按文件类别设置缓存策略（HTML `no-store`，脚本、样式、字体等带 `?v=` 版本戳的缓存一年、不带的不缓存，`vendor/` 缓存 30 天，`media/` 与 `farm/assets/` 素材缓存 7 天）。不含 HTTPS 配置，`server_name _` 是占位符（README 让用 `sed` 换成自己的域名），后端端口 `3010` 写死，改 `ARK_PORT` 时要同步改这里。
 
-- 类型 nginx · 100 行 · 3,187 字节 · blob `9428b49d21` · 解析：nginx 花括号/分号 · 索引单元 14
+- 类型 nginx · 108 行 · 3,579 字节 · blob `18341e6581` · 解析：nginx 花括号/分号 · 索引单元 15
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/dev.js`](02-backend.md#f-533c6ec596)、[`test/play.test.mjs`](#f-8b8f642c89)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
 | <a id="u-92484a2b34"></a>L4–7 | 区块 | `map $arg_v $ark_game_cache` <br>`"" "no-store"` `default "public, max-age=31536000, immutable"` | 按网址里的 `v` 参数决定缓存：没带版本戳的 `no-store`，带了的缓存一年（版本戳每次发版都会换），结果放在 `$ark_game_cache`。 |
-| <a id="u-eaa6b54344"></a>L9–100 | 区块 | `server` <br>`listen 80` `server_name _` `root /opt/ark-game/public` `index index.html` `charset utf-8` `client_max_body_size 2m` `access_log /var/log/nginx/ark-game.access.log` `error_log /var/log/nginx/ark-game.error.log` `gzip on` `gzip_min_length 512` `gzip_comp_level 5` `gzip_vary on` `gzip_proxied any` `gzip_types text/css application/javascript application/json application/manifest+json ima…` | 整个站点唯一的 `server` 块：`listen 80`（没有 TLS）、`server_name _`（占位，README 让替换成自己的域名）、`root /opt/ark-game/public`、`charset utf-8`、`client_max_body_size 2m`（与后端 `config.bodyLimit` 默认的 2 MiB 一致）、访问/错误日志写到 `/var/log/nginx/ark-game.access.log` 和 `ark-game.error.log`。开启 gzip（响应不小于 512 字节、压缩级别 5，覆盖 CSS、JS、JSON、manifest、SVG），内含 12 个 `location`：API 反代、健康检查、主页、农庄页和两个新玩法页的 HTML 禁缓存、脚本样式按版本戳缓存、`vendor/` 缓存 30 天、`media/` 与 `farm/assets/` 长缓存、其余静态文件、根路径跳转、兜底 404 和隐藏文件拒绝访问。 |
-| <a id="u-815db72548"></a>L32–42 | 区块 | ↳ `location /_v024/minigames/pass/api/` <br>`proxy_pass http://127.0.0.1:3010/api/` `proxy_http_version 1.1` `proxy_set_header Host $host` `proxy_set_header X-Real-IP $remote_addr` `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for` `proxy_set_header X-Forwarded-Proto $scheme` `proxy_connect_timeout 5s` `proxy_read_timeout 60s` `proxy_send_timeout 60s` | 把公开路径 `/_v024/minigames/pass/api/*` 去掉页面前缀后反向代理到 `http://127.0.0.1:3010/api/*`；之所以带前缀，是因为前端 `app.js`、`showcase.js` 用相对路径 `./api/...` 发请求。使用 HTTP/1.1，转发 `Host`、`X-Real-IP`、`X-Forwarded-For`、`X-Forwarded-Proto`：后端开启了 `trustProxy`，靠这些头得到真实 `req.ip`（限流、会话记录用），`app/auth.js` 的 `isSecureRequest` 靠 `X-Forwarded-Proto` 决定 Cookie 是否加 `Secure`。连接超时 5 秒，读、写超时各 60 秒；端口 `3010` 写死，需与 `ARK_PORT` 一致。 |
-| <a id="u-7a3feb2c52"></a>L44–48 | 区块 | ↳ `location = /healthz` <br>`proxy_pass http://127.0.0.1:3010/healthz` `proxy_set_header Host $host` `proxy_set_header X-Forwarded-Proto $scheme` | 精确匹配 `/healthz`，反向代理到后端的 `GET /healthz`（`app/server.js` 返回 `{ ok: true }`），只转发 `Host` 和 `X-Forwarded-Proto`。供外部探活或监控确认 API 进程在线。 |
-| <a id="u-d77445e0a6"></a>L52–55 | 区块 | ↳ `location = /_v024/minigames/pass/` <br>`add_header Cache-Control "no-store"` `try_files /_v024/minigames/pass/index.html =404` | 精确匹配游戏入口目录 URL `/_v024/minigames/pass/`，用 `try_files` 直接返回同目录的 `index.html`（文件不存在则 404），并加 `Cache-Control: no-store`。UI 壳文件名不带内容哈希，禁止缓存是为了重新部署后浏览器下一次请求就能拿到新版。 |
-| <a id="u-a749ed5bcb"></a>L60–63 | 区块 | ↳ `location ~ ^/_v024/minigames/pass/((farm\|play\|duel\|expedition)/)?[\w-]+\.html$` <br>`add_header Cache-Control "no-store"` `try_files $uri =404` | 主页、农庄、两个新玩法和共用外壳目录下的 HTML 都用 `no-store`，发新版后马上生效。 |
-| <a id="u-b903b69347"></a>L65–68 | 区块 | ↳ `location ~ ^/_v024/minigames/pass/((farm\|play\|duel\|expedition)/((css\|js)/)?\|fon…` <br>`add_header Cache-Control $ark_game_cache` `try_files $uri =404` | 这些目录（含各自的 `css/`、`js/` 和主站的 `fonts/`）里的脚本、样式、字体、manifest 和 SVG：网址带版本戳的长期缓存，不带的不缓存。 |
-| <a id="u-32ebad3657"></a>L71–74 | 区块 | ↳ `location ^~ /_v024/minigames/pass/vendor/` <br>`add_header Cache-Control "public, max-age=2592000"` `try_files $uri =404` | `vendor/`（three.js）同名文件不会变，缓存 30 天。 |
-| <a id="u-47ff4afdb5"></a>L76–79 | 区块 | ↳ `location ~* ^/_v024/minigames/pass/(media\|farm/assets)/` <br>`add_header Cache-Control "public, max-age=604800"` `try_files $uri =404` | 卡面等素材 `media/` 和农庄图片 `farm/assets/`，浏览器缓存 7 天。 |
-| <a id="u-4f5f12f71f"></a>L81–83 | 区块 | ↳ `location /_v024/` <br>`try_files $uri $uri/ =404` | `/_v024/` 前缀下其余静态文件的通用规则：`try_files $uri $uri/ =404`，从 `/opt/ark-game/public` 直接读文件，不加任何缓存头。`card-viewer.js`、`card-viewer.css`、`showcase.html`、`showcase.js`、`showcase.css` 这些没被前面正则覆盖的前端文件都走这里。 |
-| <a id="u-df80c224f7"></a>L85–87 | 区块 | ↳ `location /assets/` <br>`try_files $uri =404` | 把 `/assets/*` 作为 `public/assets/` 下的静态文件提供，找不到返回 404。当前仓库的 `public/` 下并没有 `assets/` 目录，`app/` 和 `public/` 的代码里也没有引用 `/assets/` 的地方，这条规则目前不会命中任何文件。 |
-| <a id="u-325d9767c7"></a>L89–91 | 区块 | ↳ `location = /` <br>`return 302 /_v024/minigames/pass/` | 精确匹配站点根路径 `/`，返回 302 跳转到游戏入口 `/_v024/minigames/pass/`。 |
-| <a id="u-66fef4c70f"></a>L93–95 | 区块 | ↳ `location /` <br>`return 404` | 兜底规则：没有被其它 `location` 匹配的路径一律返回 404，避免 `root` 目录下预期之外的内容被访问到。 |
-| <a id="u-dbe70b099d"></a>L97–99 | 区块 | ↳ `location ~ /\.` <br>`deny all` | 正则 `/\.` 匹配路径里任何以点开头的文件或目录（如 `.git`、`.env`），`deny all` 返回 403。它在声明顺序上排在最后，nginx 按顺序取第一个命中的正则 `location`，所以已被前面 UI 壳文件正则或 `media/` 正则命中的路径不会走到这条规则。 |
+| <a id="u-eaa6b54344"></a>L9–108 | 区块 | `server` <br>`listen 80` `server_name _` `root /opt/ark-game/public` `index index.html` `charset utf-8` `client_max_body_size 2m` `access_log /var/log/nginx/ark-game.access.log` `error_log /var/log/nginx/ark-game.error.log` `gzip on` `gzip_min_length 512` `gzip_comp_level 5` `gzip_vary on` `gzip_proxied any` `gzip_types text/css application/javascript application/json application/manifest+json ima…` | 整个站点唯一的 `server` 块：`listen 80`（没有 TLS）、`server_name _`（占位，README 让替换成自己的域名）、`root /opt/ark-game/public`、`charset utf-8`、`client_max_body_size 2m`（与后端 `config.bodyLimit` 默认的 2 MiB 一致）、访问/错误日志写到 `/var/log/nginx/ark-game.access.log` 和 `ark-game.error.log`。开启 gzip（响应不小于 512 字节、压缩级别 5，覆盖 CSS、JS、JSON、manifest、SVG），内含 13 个 `location`：API 反代、健康检查、主页、农庄页和两个新玩法页的 HTML 禁缓存、脚本样式按版本戳缓存、`vendor/` 缓存 30 天、`media/` 与 `farm/assets/` 长缓存、其余静态文件、根路径和 `/favicon.ico` 跳转、兜底 404 和隐藏文件拒绝访问。 |
+| <a id="u-815db72548"></a>L32–45 | 区块 | ↳ `location /_v024/minigames/pass/api/` <br>`proxy_pass http://127.0.0.1:3010/api/` `proxy_http_version 1.1` `proxy_set_header Host $host` `proxy_set_header X-Real-IP $remote_addr` `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for` `proxy_set_header X-Forwarded-Proto $scheme` `proxy_connect_timeout 5s` `proxy_read_timeout 60s` `proxy_send_timeout 60s` | 把公开路径 `/_v024/minigames/pass/api/*` 去掉页面前缀后反向代理到 `http://127.0.0.1:3010/api/*`；之所以带前缀，是因为前端 `app.js`、`showcase.js` 用相对路径 `./api/...` 发请求。使用 HTTP/1.1，转发 `Host`、`X-Real-IP`、`X-Forwarded-For`、`X-Forwarded-Proto`：`X-Forwarded-For` 是把对方地址接在客户端带来的内容后面，后端按 `ARK_TRUST_PROXY` 的层数从右边数，得到真实 `req.ip`（限流、会话记录用），`app/auth.js` 的 `isSecureRequest` 靠 `X-Forwarded-Proto` 决定 Cookie 是否加 `Secure`。连接超时 5 秒，读、写超时各 60 秒；端口 `3010` 写死，需与 `ARK_PORT` 一致。 |
+| <a id="u-48e78d8566"></a>L47–51 | 区块 | ↳ `location = /healthz` <br>`proxy_pass http://127.0.0.1:3010/healthz` `proxy_set_header Host $host` `proxy_set_header X-Forwarded-Proto $scheme` | 精确匹配 `/healthz`，反向代理到后端的 `GET /healthz`（`app/server.js` 返回 `{ ok: true }`），只转发 `Host` 和 `X-Forwarded-Proto`。供外部探活或监控确认 API 进程在线。 |
+| <a id="u-99b4fcdbc5"></a>L55–58 | 区块 | ↳ `location = /_v024/minigames/pass/` <br>`add_header Cache-Control "no-store"` `try_files /_v024/minigames/pass/index.html =404` | 精确匹配游戏入口目录 URL `/_v024/minigames/pass/`，用 `try_files` 直接返回同目录的 `index.html`（文件不存在则 404），并加 `Cache-Control: no-store`。UI 壳文件名不带内容哈希，禁止缓存是为了重新部署后浏览器下一次请求就能拿到新版。 |
+| <a id="u-cbe041d69b"></a>L63–66 | 区块 | ↳ `location ~ ^/_v024/minigames/pass/((farm\|play\|duel\|expedition)/)?[\w-]+\.html$` <br>`add_header Cache-Control "no-store"` `try_files $uri =404` | 主页、农庄、两个新玩法和共用外壳目录下的 HTML 都用 `no-store`，发新版后马上生效。 |
+| <a id="u-f54cfc1c7e"></a>L68–71 | 区块 | ↳ `location ~ ^/_v024/minigames/pass/((farm\|play\|duel\|expedition)/((css\|js)/)?\|fon…` <br>`add_header Cache-Control $ark_game_cache` `try_files $uri =404` | 这些目录（含各自的 `css/`、`js/` 和主站的 `fonts/`）里的脚本、样式、字体、manifest 和 SVG：网址带版本戳的长期缓存，不带的不缓存。 |
+| <a id="u-a5e4291d34"></a>L74–77 | 区块 | ↳ `location ^~ /_v024/minigames/pass/vendor/` <br>`add_header Cache-Control "public, max-age=2592000"` `try_files $uri =404` | `vendor/`（three.js）同名文件不会变，缓存 30 天。 |
+| <a id="u-4d7745023f"></a>L79–82 | 区块 | ↳ `location ~* ^/_v024/minigames/pass/(media\|farm/assets)/` <br>`add_header Cache-Control "public, max-age=604800"` `try_files $uri =404` | 卡面等素材 `media/` 和农庄图片 `farm/assets/`，浏览器缓存 7 天。 |
+| <a id="u-1f0b93fa76"></a>L84–86 | 区块 | ↳ `location /_v024/` <br>`try_files $uri $uri/ =404` | `/_v024/` 前缀下其余静态文件的通用规则：`try_files $uri $uri/ =404`，从 `/opt/ark-game/public` 直接读文件，不加任何缓存头。`card-viewer.js`、`card-viewer.css`、`showcase.html`、`showcase.js`、`showcase.css` 这些没被前面正则覆盖的前端文件都走这里。 |
+| <a id="u-644eadb570"></a>L88–90 | 区块 | ↳ `location /assets/` <br>`try_files $uri =404` | 把 `/assets/*` 作为 `public/assets/` 下的静态文件提供，找不到返回 404。当前仓库的 `public/` 下并没有 `assets/` 目录，`app/` 和 `public/` 的代码里也没有引用 `/assets/` 的地方，这条规则目前不会命中任何文件。 |
+| <a id="u-4fdd5d497e"></a>L92–94 | 区块 | ↳ `location = /` <br>`return 302 /_v024/minigames/pass/` | 精确匹配站点根路径 `/`，返回 302 跳转到游戏入口 `/_v024/minigames/pass/`。 |
+| <a id="u-7fcf598ce9"></a>L97–99 | 区块 | ↳ `location = /favicon.ico` <br>`return 302 /_v024/minigames/pass/favicon.png` | 浏览器打开没写图标的页面时会自己要 `/favicon.ico`，跳到现有的 `favicon.png`，免得 404。 |
+| <a id="u-73644c443f"></a>L101–103 | 区块 | ↳ `location /` <br>`return 404` | 兜底规则：没有被其它 `location` 匹配的路径一律返回 404，避免 `root` 目录下预期之外的内容被访问到。 |
+| <a id="u-d2b18e0036"></a>L105–107 | 区块 | ↳ `location ~ /\.` <br>`deny all` | 正则 `/\.` 匹配路径里任何以点开头的文件或目录（如 `.git`、`.env`），`deny all` 返回 403。它在声明顺序上排在最后，nginx 按顺序取第一个命中的正则 `location`，所以已被前面 UI 壳文件正则或 `media/` 正则命中的路径不会走到这条规则。 |
 
 ### `deploy/ark-game.service` <a id="f-d0262d13f3"></a>
 
@@ -399,7 +402,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 一键部署脚本（可重复执行），在目标 Linux 服务器上以 root 运行 `sudo bash deploy/bootstrap.sh`，前提是完整仓库已放在 `/opt/ark-game`，且 Node.js、npm、nginx、systemd 已装好（脚本不安装它们，也不检查 Node 版本）。依次完成：创建 `arkgame` 系统用户和 `data/` 目录、首次生成权限 600 的 `/etc/ark-game.env`、检查前端入口文件、按需 `npm ci --omit=dev`、修正目录属主与权限、安装 systemd 单元和 nginx 配置、`nginx -t` 后启用并重启 `ark-game.service`、重载 nginx、打印服务状态。它不创建数据库，SQLite 库由 `app/db.js` 在服务首次启动时按 `sql/sqlite-schema.sql` 建表。
 
-- 类型 shell · 58 行 · 1,621 字节 · blob `ac0d6d365a` · 解析：shell 分段 · 索引单元 11
+- 类型 shell · 59 行 · 1,639 字节 · blob `381def2c13` · 解析：shell 分段 · 索引单元 11
 - 被引用：[`README.md`](#f-8ec9a00bfd)
 - 引用：[`deploy/ark-game.service`](#f-d0262d13f3)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)
 
@@ -409,13 +412,13 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-76c8b41e6d"></a>L6–9 | 步骤 | `APP_DIR=/opt/ark-game` | 定义脚本用到的四个常量：`APP_DIR=/opt/ark-game`、`ENV_FILE=/etc/ark-game.env`、`APP_USER=arkgame`、`DB_FILE=$APP_DIR/data/ark-game.sqlite`。这些路径和用户名与 `deploy/ark-game.service`、`deploy/ark-game.nginx.conf` 里写死的值一致，换安装目录要三个文件一起改。 |
 | <a id="u-0f227aebdc"></a>L11–13 | 步骤 | `if ! id -u "$APP_USER" >/dev/null 2>&1; then` | 系统里没有 `arkgame` 用户时，用 `useradd --system` 创建它，家目录设为 `/opt/ark-game`，登录 shell 设为 `/usr/sbin/nologin`（不可登录）。用户已存在则跳过。 |
 | <a id="u-8c05728c8e"></a>L15 | 步骤 | `install -d -m 0755 -o "$APP_USER" -g "$APP_USER" "$APP_DIR" "$APP_DIR…` | 用 `install -d -m 0755 -o arkgame -g arkgame` 创建 `/opt/ark-game` 和 `/opt/ark-game/data`，已存在时把属主和权限修正为该值。`data/` 是 SQLite 数据库文件所在目录，服务用户必须可写。 |
-| <a id="u-9cf363da3b"></a>L17–32 | 步骤 | `if [ ! -f "$ENV_FILE" ]; then` | 仅当 `/etc/ark-game.env` 不存在时生成它：在 `umask 077` 的子 shell 里用 heredoc 写入 `ARK_HOST=127.0.0.1`、`ARK_PORT=3010`、`ARK_DB_PATH=/opt/ark-game/data/ark-game.sqlite`、`ARK_SESSION_DAYS=30`、`ARK_DAILY_RESET_HOUR=4`、`ARK_LOG_LEVEL=info`、`NODE_ENV=production`（与 `.env.example` 相同），再 `chown root:root` 并 `chmod 600`。已有文件不会被覆盖，重复运行不会冲掉手工改过的配置。 |
-| <a id="u-bd62f2aa8a"></a>L34–38 | 步骤 | `if [ ! -f "$APP_DIR/public/_v024/minigames/pass/index.html" ]; then` | 前置检查：`/opt/ark-game/public/_v024/minigames/pass/index.html` 不存在时，向标准错误输出 `Missing public/_v024/minigames/pass/index.html; copy the full repository first.` 并以退出码 1 结束，防止只拷了部分仓库就继续部署。 |
-| <a id="u-1372f1e4a6"></a>L40–43 | 步骤 | `cd "$APP_DIR"` | 切到 `/opt/ark-game`，当 `node_modules/fastify` 或 `node_modules/better-sqlite3` 任一目录缺失时执行 `npm ci --omit=dev --no-audit --no-fund`，按 `package-lock.json` 安装生产依赖。两个目录都在就跳过，所以更新了依赖版本后要先删掉 `node_modules` 才会重装。 |
-| <a id="u-557122ca2b"></a>L45–46 | 步骤 | `chown -R "$APP_USER:$APP_USER" "$APP_DIR"` | 把 `/opt/ark-game` 整棵目录树递归 `chown` 给 `arkgame:arkgame`，再 `chmod -R u=rwX,go=rX`：属主可读写，其他人只读，目录和原本可执行的文件保留执行位。这样服务用户能写 `data/`，nginx 的工作进程也能读 `public/`。 |
-| <a id="u-dc5b63e59f"></a>L48–49 | 步骤 | `install -m 0644 "$APP_DIR/deploy/ark-game.service" /etc/systemd/syste…` | 用 `install -m 0644` 把 `deploy/ark-game.service` 复制为 `/etc/systemd/system/ark-game.service`，把 `deploy/ark-game.nginx.conf` 复制为 `/etc/nginx/conf.d/ark-game.conf`。每次运行都会覆盖目标文件，直接在服务器上改过的这两个文件会被仓库版本替换。 |
-| <a id="u-7810446827"></a>L51–55 | 步骤 | `nginx -t` | 先 `nginx -t` 校验 nginx 配置，失败时因 `set -e` 中止，后面的命令都不执行。通过后依次 `systemctl daemon-reload`、`systemctl enable ark-game.service`、`systemctl restart ark-game.service`、`systemctl reload nginx`，让新的单元文件和站点配置生效并（重新）启动 API 进程。 |
-| <a id="u-8b9beeeba8"></a>L57–58 | 步骤 | `sleep 2` | 等待 2 秒后打印 `systemctl --no-pager --full status ark-game.service` 输出的前 12 行，供人工确认服务是否正常运行。由于开了 `pipefail`，服务不在运行状态时 `systemctl status` 返回非零，整个脚本会以失败退出。 |
+| <a id="u-9cf363da3b"></a>L17–33 | 步骤 | `if [ ! -f "$ENV_FILE" ]; then` | 仅当 `/etc/ark-game.env` 不存在时生成它：在 `umask 077` 的子 shell 里用 heredoc 写入 `ARK_HOST=127.0.0.1`、`ARK_PORT=3010`、`ARK_DB_PATH=/opt/ark-game/data/ark-game.sqlite`、`ARK_SESSION_DAYS=30`、`ARK_DAILY_RESET_HOUR=4`、`ARK_LOG_LEVEL=info`、`ARK_TRUST_PROXY=1`、`NODE_ENV=production`（与 `.env.example` 相同），再 `chown root:root` 并 `chmod 600`。已有文件不会被覆盖，重复运行不会冲掉手工改过的配置。 |
+| <a id="u-9f7b375d13"></a>L35–39 | 步骤 | `if [ ! -f "$APP_DIR/public/_v024/minigames/pass/index.html" ]; then` | 前置检查：`/opt/ark-game/public/_v024/minigames/pass/index.html` 不存在时，向标准错误输出 `Missing public/_v024/minigames/pass/index.html; copy the full repository first.` 并以退出码 1 结束，防止只拷了部分仓库就继续部署。 |
+| <a id="u-e3313923e9"></a>L41–44 | 步骤 | `cd "$APP_DIR"` | 切到 `/opt/ark-game`，当 `node_modules/fastify` 或 `node_modules/better-sqlite3` 任一目录缺失时执行 `npm ci --omit=dev --no-audit --no-fund`，按 `package-lock.json` 安装生产依赖。两个目录都在就跳过，所以更新了依赖版本后要先删掉 `node_modules` 才会重装。 |
+| <a id="u-2fca8f466d"></a>L46–47 | 步骤 | `chown -R "$APP_USER:$APP_USER" "$APP_DIR"` | 把 `/opt/ark-game` 整棵目录树递归 `chown` 给 `arkgame:arkgame`，再 `chmod -R u=rwX,go=rX`：属主可读写，其他人只读，目录和原本可执行的文件保留执行位。这样服务用户能写 `data/`，nginx 的工作进程也能读 `public/`。 |
+| <a id="u-8b1df8b58b"></a>L49–50 | 步骤 | `install -m 0644 "$APP_DIR/deploy/ark-game.service" /etc/systemd/syste…` | 用 `install -m 0644` 把 `deploy/ark-game.service` 复制为 `/etc/systemd/system/ark-game.service`，把 `deploy/ark-game.nginx.conf` 复制为 `/etc/nginx/conf.d/ark-game.conf`。每次运行都会覆盖目标文件，直接在服务器上改过的这两个文件会被仓库版本替换。 |
+| <a id="u-a84804d2f9"></a>L52–56 | 步骤 | `nginx -t` | 先 `nginx -t` 校验 nginx 配置，失败时因 `set -e` 中止，后面的命令都不执行。通过后依次 `systemctl daemon-reload`、`systemctl enable ark-game.service`、`systemctl restart ark-game.service`、`systemctl reload nginx`，让新的单元文件和站点配置生效并（重新）启动 API 进程。 |
+| <a id="u-82147ff6e7"></a>L58–59 | 步骤 | `sleep 2` | 等待 2 秒后打印 `systemctl --no-pager --full status ark-game.service` 输出的前 12 行，供人工确认服务是否正常运行。由于开了 `pipefail`，服务不在运行状态时 `systemctl status` 返回非零，整个脚本会以失败退出。 |
 
 ### `package-lock.json` <a id="f-fa288d1472"></a>
 
@@ -736,11 +739,11 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `test/dev.test.mjs` <a id="f-74e3acff70"></a>
 
-> 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面（含两个新玩法页引用的文件）、图片、接口转发、登录状态和越界路径；`npm test` 运行。
+> 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面（含两个新玩法页引用的文件）、图片、图标、接口转发、登录状态和越界路径；`npm test` 运行。
 
-- 类型 js · 105 行 · 4,861 字节 · blob `dd4207536e` · 解析：acorn (module) · 索引单元 33
+- 类型 js · 124 行 · 5,838 字节 · blob `09d499e6d4` · 解析：acorn (module) · 索引单元 39
 - 被引用：[`tools/code-style-baseline.json`](#f-e52031e5cc)
-- 引用：[`app/dev.js`](02-backend.md#f-533c6ec596)
+- 引用：[`app/dev.js`](02-backend.md#f-533c6ec596)、[`public/_v024/minigames/pass/manifest.webmanifest`](04-frontend-html.md#f-496277817a)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
 
 **导入**
 
@@ -768,20 +771,26 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-0aa824b36b"></a>L34 | 回调 | ↳ `Promise(fn) callback(resolve)` | （内联小回调） |  |
 | <a id="u-e612e54225"></a>L34 | 回调 | 　↳ `child.stdout.on('data') callback(text)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-bfeaad09b5"></a>L35 | 回调 | ↳ `once(child, 'exit').then(fn) callback()` | （内联小回调） |  |
-| <a id="u-bbc9878bde"></a>L39–45 | 函数 | `async get(url, options = {})` | 发一个请求并收完响应，返回状态码、响应头和内容。不用 `fetch`，因为它会先化简路径里的 `..`。 | ← [`test('打开根路径跳到游戏，页面和图片都能取到')`](#u-5d7dda488f) [`test('农庄页有没有斜杠都能打开，图片能取到')`](#u-9a856c2b2f) [`test('两个新玩法的页面能打开，引用的脚本和样式都在')`](#u-e4be12dec0) [`test('接口转发到服务端，登录状态能带上')`](#u-9e74487ffe) [`post`](#u-66310e7d68) [`test('走不出 public 目录，奇怪的路径也不会让它停掉')`](#u-a5fa6bb940) |
+| <a id="u-bbc9878bde"></a>L39–45 | 函数 | `async get(url, options = {})` | 发一个请求并收完响应，返回状态码、响应头和内容。不用 `fetch`，因为它会先化简路径里的 `..`。 | ← [`test('打开根路径跳到游戏，页面和图片都能取到')`](#u-5d7dda488f) [`test('页面引用的图标都在，浏览器自己要的 favicon.ico 也有')`](#u-28a74a8a83) [`test('农庄页有没有斜杠都能打开，图片能取到')`](#u-a938767078) [`test('两个新玩法的页面能打开，引用的脚本和样式都在')`](#u-33da206210) [`test('接口转发到服务端，登录状态能带上')`](#u-ff05011404) [`post`](#u-808d885bb7) …+1 |
 | <a id="u-723b80d374"></a>L46 | const | `HOME` | 游戏页面的路径。 |  |
 | <a id="u-5d7dda488f"></a>L48–59 | 语句 | `test('打开根路径跳到游戏，页面和图片都能取到')` | 核对根路径跳转到游戏页面，页面和图片都是 200，`Content-Type` 正确。 | → [`get`](#u-bbc9878bde) |
 | <a id="u-f395e7a854"></a>L48–59 | 回调 | ↳ `async test('打开根路径跳到游戏，页面和图片都能取到') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-9a856c2b2f"></a>L61–70 | 语句 | `test('农庄页有没有斜杠都能打开，图片能取到')` | 不带末尾斜杠的 `farm` 会 301 到 `farm/`，带斜杠的返回农庄页，页里的图片也能取到。 | → [`get`](#u-bbc9878bde) |
-| <a id="u-3744c6706b"></a>L61–70 | 回调 | ↳ `async test('农庄页有没有斜杠都能打开，图片能取到') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-e4be12dec0"></a>L72–80 | 语句 | `test('两个新玩法的页面能打开，引用的脚本和样式都在')` | 打开九宫对弈和残响远征的网页，核对它们引用的每个脚本和样式都能取到。 | → [`get`](#u-bbc9878bde) |
-| <a id="u-009620f89d"></a>L72–80 | 回调 | ↳ `async test('两个新玩法的页面能打开，引用的脚本和样式都在') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-35d538fe97"></a>L76 | 回调 | 　↳ `[...String(page.body).matchAll(/(?:src\|href)="([^"]+\.(?:cs…([, url])` | （内联小回调） |  |
-| <a id="u-9e74487ffe"></a>L82–97 | 语句 | `test('接口转发到服务端，登录状态能带上')` | 核对目录接口能取到，游客登录后带着 Cookie 能读存档；玩法摘要没登录时是 401，登录后返回两个玩法。 | → [`get`](#u-bbc9878bde) [`post`](#u-66310e7d68) |
-| <a id="u-96f44ed9a8"></a>L82–97 | 回调 | ↳ `async test('接口转发到服务端，登录状态能带上') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-66310e7d68"></a>L86 | 函数 | 　↳ `post(name, headers = {})` | 带设备号向接口发一个空的 POST 请求。 | → [`get`](#u-bbc9878bde)<br>← [`test('接口转发到服务端，登录状态能带上')`](#u-9e74487ffe) |
-| <a id="u-a5fa6bb940"></a>L99–105 | 语句 | `test('走不出 public 目录，奇怪的路径也不会让它停掉')` | 核对各种越界路径、点开头的文件和目录都是 404，解码失败是 400，之后服务仍然正常。 | → [`get`](#u-bbc9878bde) |
-| <a id="u-3dad5d6c85"></a>L99–105 | 回调 | ↳ `async test('走不出 public 目录，奇怪的路径也不会让它停掉') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-28a74a8a83"></a>L61–78 | 语句 | `test('页面引用的图标都在，浏览器自己要的 favicon.ico 也有')` | 核对五个页面和安装清单引用的图标都能取到、类型是 PNG，`/favicon.ico` 能跳到现有图标。 | → [`get`](#u-bbc9878bde) [`add`](#u-ecba69b0ba) |
+| <a id="u-1860dde7c4"></a>L61–78 | 回调 | ↳ `async test('页面引用的图标都在，浏览器自己要的 favicon.ico 也有') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ecba69b0ba"></a>L66 | 函数 | 　↳ `add(from, list)` | 把一组图标地址按所在页面换成完整路径，放进待查的集合。 | ← [`test('页面引用的图标都在，浏览器自己要的 favicon.ico 也有')`](#u-28a74a8a83) |
+| <a id="u-316220f1ab"></a>L66 | 回调 | 　　↳ `list.forEach(fn) callback(url)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-5cd2c8a540"></a>L68 | 回调 | 　↳ `` [...String((await get(`${HOME}${page}`)).body).matchAll(/<l…([, url]) `` | （内联小回调） |  |
+| <a id="u-86eed1b7d5"></a>L72 | 回调 | 　↳ `` JSON.parse((await get(`${HOME}manifest.webmanifest`)).body)…(icon) `` | （内联小回调） |  |
+| <a id="u-a938767078"></a>L80–89 | 语句 | `test('农庄页有没有斜杠都能打开，图片能取到')` | 不带末尾斜杠的 `farm` 会 301 到 `farm/`，带斜杠的返回农庄页，页里的图片也能取到。 | → [`get`](#u-bbc9878bde) |
+| <a id="u-608f4d2311"></a>L80–89 | 回调 | ↳ `async test('农庄页有没有斜杠都能打开，图片能取到') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-33da206210"></a>L91–99 | 语句 | `test('两个新玩法的页面能打开，引用的脚本和样式都在')` | 打开九宫对弈和残响远征的网页，核对它们引用的每个脚本和样式都能取到。 | → [`get`](#u-bbc9878bde) |
+| <a id="u-5fa03bebaf"></a>L91–99 | 回调 | ↳ `async test('两个新玩法的页面能打开，引用的脚本和样式都在') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-81fd82eb34"></a>L95 | 回调 | 　↳ `[...String(page.body).matchAll(/(?:src\|href)="([^"]+\.(?:cs…([, url])` | （内联小回调） |  |
+| <a id="u-ff05011404"></a>L101–116 | 语句 | `test('接口转发到服务端，登录状态能带上')` | 核对目录接口能取到，游客登录后带着 Cookie 能读存档；玩法摘要没登录时是 401，登录后返回两个玩法。 | → [`get`](#u-bbc9878bde) [`post`](#u-808d885bb7) |
+| <a id="u-5f9632c9fd"></a>L101–116 | 回调 | ↳ `async test('接口转发到服务端，登录状态能带上') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-808d885bb7"></a>L105 | 函数 | 　↳ `post(name, headers = {})` | 带设备号向接口发一个空的 POST 请求。 | → [`get`](#u-bbc9878bde)<br>← [`test('接口转发到服务端，登录状态能带上')`](#u-ff05011404) |
+| <a id="u-d2a1492378"></a>L118–124 | 语句 | `test('走不出 public 目录，奇怪的路径也不会让它停掉')` | 核对各种越界路径、点开头的文件和目录都是 404，解码失败是 400，之后服务仍然正常。 | → [`get`](#u-bbc9878bde) |
+| <a id="u-bc63156600"></a>L118–124 | 回调 | ↳ `async test('走不出 public 目录，奇怪的路径也不会让它停掉') callback()` | （与所在语句同范围，说明见其上级） |  |
 
 ### `test/duel-arena.test.mjs` <a id="f-979e29991e"></a>
 
@@ -2163,10 +2172,10 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `test/play.test.mjs` <a id="f-8b8f642c89"></a>
 
-> 两个新玩法公共部分的测试：首页摘要、发奖次数上限、旧记录清理，以及 nginx 对新页面的缓存规则。
+> 两个新玩法公共部分的测试：首页摘要、发奖次数上限、旧记录清理、首页人物图的文件和大小，以及 nginx 对新页面的缓存规则。
 
-- 类型 js · 105 行 · 4,689 字节 · blob `0a42c94392` · 解析：acorn (module) · 索引单元 39
-- 引用：[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/play/rewards.js`](02-backend.md#f-64c2f9da22)、[`app/play/routes.js`](02-backend.md#f-d25a189084)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](03-frontend-js.md#f-f2d5e29409)、[`public/_v024/minigames/pass/expedition/css/map.css`](05-frontend-css.md#f-037b72ff20)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd)、[`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513)、[`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
+- 类型 js · 122 行 · 5,694 字节 · blob `7f4841ebc3` · 解析：acorn (module) · 索引单元 43
+- 引用：[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/play/rewards.js`](02-backend.md#f-64c2f9da22)、[`app/play/routes.js`](02-backend.md#f-d25a189084)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/duel/js/app.js`](03-frontend-js.md#f-f2d5e29409)、[`public/_v024/minigames/pass/expedition/css/map.css`](05-frontend-css.md#f-037b72ff20)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd)、[`public/_v024/minigames/pass/guide-content.js`](03-frontend-js.md#f-68361be4dd)、[`public/_v024/minigames/pass/play-art.js`](03-frontend-js.md#f-ff979e0fa5)、[`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513)、[`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
 
 **导入**
 
@@ -2214,6 +2223,74 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-3986d09c2f"></a>L95 | 回调 | 　↳ `[...conf.matchAll(/location ~ (\^\/_v024\S+) \{\s+add_heade…([, pattern, cache])` | （内联小回调） |  |
 | <a id="u-e359a2120e"></a>L96 | 函数 | 　↳ `cacheOf(file)` | 某个文件会用到哪条缓存规则。 | ← [`test('nginx：新页面不缓存，脚本和样式按版本戳缓存')`](#u-a8a819a8ff) |
 | <a id="u-4006b7fee5"></a>L96 | 回调 | 　　↳ `rules.find(fn) callback({ pattern })` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-80ac8f2496"></a>L107–122 | 语句 | `test('首页人物图：每种屏幕倍率的文件都在，首屏三张加起来不超过 200 KB（电脑 3 倍屏 240）')` | 核对首页三张人物图每种倍率的文件都在，同一种屏幕加起来不超过 200 KB，电脑 3 倍屏不超过 240 KB。 |  |
+| <a id="u-5d2b142404"></a>L107–122 | 回调 | ↳ `async test('首页人物图：每种屏幕倍率的文件都在，首屏三张加起来不超过 200 KB（电脑 3 倍屏 240）') ca…()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ab51a41803"></a>L111 | 回调 | 　↳ `GUIDE_SLIDES.map(fn) callback(slide)` | （内联小回调） |  |
+| <a id="u-a02810b958"></a>L114 | 回调 | 　↳ `[...castPicture(name).matchAll(/\.\/(media\/[^?"]+)\?/g)].m…([, file])` | （内联小回调） |  |
+
+### `test/proxy.test.mjs` <a id="f-a79de7d136"></a>
+
+> 认玩家地址的测试：启动真的服务端，前面放一层像 nginx 那样追加地址的代理，伪造 `X-Forwarded-For` 也绕不过登录和游客的限流；`npm test` 运行。
+
+- 类型 js · 124 行 · 5,670 字节 · blob `87ca0659f3` · 解析：acorn (module) · 索引单元 49
+- 引用：[`app/config.js`](02-backend.md#f-ac5176d362)、[`app/dev.js`](02-backend.md#f-533c6ec596)、[`app/server.js`](02-backend.md#f-75230ab44c)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-8db0a86674"></a>L4 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-98f98114c9"></a>L5 | `node:child_process` | `spawn` | 外部模块 |
+| <a id="u-ee8d4115c9"></a>L6 | `node:events` | `once` | 外部模块 |
+| <a id="u-4e4cdf62ff"></a>L7 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-f727a39b91"></a>L8 | `node:http` | `http` | 外部模块 |
+| <a id="u-d74002c6bc"></a>L9 | `node:net` | `net` | 外部模块 |
+| <a id="u-f53be5e0e3"></a>L10 | `node:os` | `os` | 外部模块 |
+| <a id="u-5f37f82563"></a>L11 | `node:path` | `path` | 外部模块 |
+| <a id="u-497c07fb80"></a>L12 | `node:test` | `after, test` | 外部模块 |
+| <a id="u-e088e767aa"></a>L13 | `../app/config.js` | `config, proxyHops` | [`app/config.js`](02-backend.md#f-ac5176d362) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-6747978eee"></a>L15 | const | `dir` | 临时目录，放各个服务端进程的数据库。 |  |
+| <a id="u-ad02428b44"></a>L16 | const | `LIMIT` | 测试用的限流次数，登录和游客都设成它。 |  |
+| <a id="u-10ce68ab0c"></a>L17 | const | `closing` | 测试结束时要逐个关掉的服务端和代理。 |  |
+| <a id="u-4eea0c21e8"></a>L18–21 | 语句 | `after(fn)` | 关掉所有服务端和代理，再删临时目录。 |  |
+| <a id="u-5dde4da7c3"></a>L18–21 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-69f4ee0653"></a>L23–30 | 函数 | `async freePort()` | 向系统要一个空闲端口：临时监听一下，记下端口号再关掉。 | ← [`startServer`](#u-07e7e7a902) |
+| <a id="u-07e7e7a902"></a>L32–50 | 函数 | `async startServer(name, extra)` | 按给定的环境变量真正启动一个服务端进程，等健康检查通过后返回端口；股市和汇率关掉，限流调低。 | → [`freePort`](#u-69f4ee0653)<br>← [`test('默认只信 nginx 一层：换着伪造头照样按真实来源拦，别的玩家不受牵连')`](#u-a5867548b4) [`test('两层代理：填 2 按 CDN 报来的玩家地址分开算，再往左伪造的不算')`](#u-cc07ee1bfc) [`test('不信代理时完全不看请求头')`](#u-d43781ae3c) |
+| <a id="u-bd7438602b"></a>L40–43 | 回调 | ↳ `async closing.push(fn) callback()` | 停掉服务端进程，等它退出。 |  |
+| <a id="u-14c4f26577"></a>L45 | 回调 | ↳ `` fetch(`http://127.0.0.1:${port}/healthz`).then(fn) callback…(res) `` | （内联小回调） |  |
+| <a id="u-1f8444cb8d"></a>L45 | 回调 | ↳ `` fetch(`http://127.0.0.1:${port}/healthz`).then(fn) callback…() `` | （内联小回调） |  |
+| <a id="u-826fbed754"></a>L47 | 回调 | ↳ `Promise(fn) callback(resolve)` | （内联小回调） |  |
+| <a id="u-98e6f59fbb"></a>L53–69 | 函数 | `async startProxy(target)` | 起一层照 nginx 的 `$proxy_add_x_forwarded_for` 写的代理：客户端带来的 `X-Forwarded-For` 原样留着，把 `peer` 头指定的对方地址接在后面。 | ← [`test('默认只信 nginx 一层：换着伪造头照样按真实来源拦，别的玩家不受牵连')`](#u-a5867548b4) [`test('两层代理：填 2 按 CDN 报来的玩家地址分开算，再往左伪造的不算')`](#u-cc07ee1bfc) |
+| <a id="u-d1c0937899"></a>L54–62 | 回调 | ↳ `http.createServer(fn) callback(req, res)` | 改好请求头，把请求转给服务端。 |  |
+| <a id="u-970e056706"></a>L58–61 | 回调 | 　↳ `http.request({ host: '127.0.0.1', port: target, meth…) call…(reply)` | 把服务端的回应原样交回去。 |  |
+| <a id="u-7c8f60ccc6"></a>L64–67 | 回调 | ↳ `closing.push(fn) callback()` | 关掉代理和它剩下的连接。 |  |
+| <a id="u-31d09b2dd1"></a>L64–67 | 回调 | 　↳ `Promise(fn) callback(resolve)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3198e41d09"></a>L71 | let | `device` | 设备编号，每发一次加一，免得碰到按设备的限制。 |  |
+| <a id="u-fdb6f470b1"></a>L72–79 | 函数 | `async post(port, url, headers)` | 换一个新设备发一次空请求，返回状态码。 | ← [`spam`](#u-21a50d277e) [`test('默认只信 nginx 一层：换着伪造头照样按真实来源拦，别的玩家不受牵连')`](#u-a5867548b4) |
+| <a id="u-21a50d277e"></a>L81–85 | 函数 | `async spam(port, url, peer, forge)` | 每次换一个伪造的头，连发到超过限流次数，返回被拦下几次。 | → [`post`](#u-fdb6f470b1)<br>← [`test('默认只信 nginx 一层：换着伪造头照样按真实来源拦，别的玩家不受牵连')`](#u-a5867548b4) [`test('两层代理：填 2 按 CDN 报来的玩家地址分开算，再往左伪造的不算')`](#u-cc07ee1bfc) [`test('不信代理时完全不看请求头')`](#u-d43781ae3c) |
+| <a id="u-0cfdebf504"></a>L86–90 | const | `FORGED` | 三种伪造方法：只写一个假地址、写一串假地址、改用 `X-Real-IP` 和 `Forwarded`。 |  |
+| <a id="u-df6d73e21f"></a>L87 | 回调 | ↳ `(anonymous fn)(i)` | （内联小回调） |  |
+| <a id="u-f6cf0ceef4"></a>L88 | 回调 | ↳ `(anonymous fn)(i)` | （内联小回调） |  |
+| <a id="u-569fa2ed66"></a>L89 | 回调 | ↳ `(anonymous fn)(i)` | （内联小回调） |  |
+| <a id="u-a5867548b4"></a>L92–100 | 语句 | `test('默认只信 nginx 一层：换着伪造头照样按真实来源拦，别的玩家不受牵连')` | 默认设置下，登录和游客两个接口换着三种伪造头连发，都按真实来源拦下，另一个来源不受影响。 | → [`startProxy`](#u-98e6f59fbb) [`startServer`](#u-07e7e7a902) [`spam`](#u-21a50d277e) [`post`](#u-fdb6f470b1) |
+| <a id="u-028839aa76"></a>L92–100 | 回调 | ↳ `async test('默认只信 nginx 一层：换着伪造头照样按真实来源拦，别的玩家不受牵连') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-cc07ee1bfc"></a>L102–108 | 语句 | `test('两层代理：填 2 按 CDN 报来的玩家地址分开算，再往左伪造的不算')` | 设为 2 层时，按 CDN 报来的玩家地址分开限流，玩家自己再往前加的假地址不算。 | → [`startProxy`](#u-98e6f59fbb) [`startServer`](#u-07e7e7a902) [`spam`](#u-21a50d277e) [`viaCdn`](#u-586c73abaa) |
+| <a id="u-b1c854b973"></a>L102–108 | 回调 | ↳ `async test('两层代理：填 2 按 CDN 报来的玩家地址分开算，再往左伪造的不算') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-586c73abaa"></a>L104 | 函数 | 　↳ `viaCdn(player, forge = '')` | 拼出经过 CDN 的请求头，玩家地址前面可以再加伪造的内容。 | ← [`test('两层代理：填 2 按 CDN 报来的玩家地址分开算，再往左伪造的不算')`](#u-cc07ee1bfc) |
+| <a id="u-3efd0bab50"></a>L106 | 回调 | 　↳ `spam(nginx) callback(i)` | （内联小回调） |  |
+| <a id="u-8fd98360db"></a>L107 | 回调 | 　↳ `spam(nginx) callback(i)` | （内联小回调） |  |
+| <a id="u-d43781ae3c"></a>L110–113 | 语句 | `test('不信代理时完全不看请求头')` | 设为 `false` 时直接连服务端，伪造头完全不起作用。 | → [`startServer`](#u-07e7e7a902) [`spam`](#u-21a50d277e) |
+| <a id="u-b276d6511f"></a>L110–113 | 回调 | ↳ `async test('不信代理时完全不看请求头') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ef76697aa9"></a>L115–119 | 语句 | `test('ARK_TRUST_PROXY 的写法：层数、true、false，其他写法直接报错')` | 核对 `proxyHops` 认得的写法和会报错的写法，并防止 `trustProxy` 又被写成数字。 | → [`proxyHops`](02-backend.md#u-7c07976af6) |
+| <a id="u-fa1f78a269"></a>L115–119 | 回调 | ↳ `test('ARK_TRUST_PROXY 的写法：层数、true、false，其他写法直接报错') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1f89c593b8"></a>L116 | 回调 | 　↳ `[undefined, '', 'true', ' 1 ', '2', 'false', 'FALSE', '0'].…(value)` | （内联小回调） |  |
+| <a id="u-d96521b71f"></a>L117 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-52bba1f4db"></a>L121–124 | 语句 | `test('只有一处认玩家地址：别的代码不自己读代理头')` | 扫一遍 `app/`，除本地预览外不许别的代码自己读代理头或连接地址。 |  |
+| <a id="u-c1c81911dd"></a>L121–124 | 回调 | ↳ `test('只有一处认玩家地址：别的代码不自己读代理头') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c31aabad3b"></a>L122 | 回调 | 　↳ `fs.readdirSync('app', { recursive: true }).filter(fn) callb…(name)` | （内联小回调） |  |
 
 ### `test/recycle.test.mjs` <a id="f-b949e3efa4"></a>
 

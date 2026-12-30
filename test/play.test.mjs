@@ -103,3 +103,20 @@ test('nginx：新页面不缓存，脚本和样式按版本戳缓存', () => {
   }
   assert.equal(cacheOf('other/app.js'), undefined);
 });
+
+test('首页人物图：每种屏幕倍率的文件都在，首屏三张加起来不超过 200 KB（电脑 3 倍屏 240）', async () => {
+  const pass = new URL('../public/_v024/minigames/pass/', import.meta.url);
+  const { castPicture } = await import(new URL('play-art.js', pass));
+  const { GUIDE_SLIDES } = await import(new URL('guide-content.js', pass));
+  const names = ['duel', 'expedition', ...GUIDE_SLIDES.map((slide) => slide.art).filter(Boolean)];
+  const total = {};
+  for (const name of names) {
+    const files = new Set([...castPicture(name).matchAll(/\.\/(media\/[^?"]+)\?/g)].map(([, file]) => file));
+    assert.equal(files.size, 6, name);
+    for (const file of files) {
+      const kind = file.slice(file.indexOf(`${name}-`) + name.length);
+      total[kind] = (total[kind] || 0) + fs.statSync(new URL(file, pass)).size;
+    }
+  }
+  for (const [kind, size] of Object.entries(total)) assert.ok(size <= (kind === '-wide-3x.webp' ? 240 : 200) * 1024, `${kind} 共 ${size} 字节`);
+});

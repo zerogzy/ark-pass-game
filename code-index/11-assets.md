@@ -1,6 +1,6 @@
 # 图片素材（按目录）
 
-共 6,389 张图片，分布在 21 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
+共 6,405 张图片，分布在 22 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
 
 [← 返回索引首页](README.md)
 
@@ -24,7 +24,8 @@
 | [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 1062 | 283,891,927 | jpg×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/card-hd`](#g-6e2bb24659) | 1062 | 513,769,296 | webp×1062 | 0 | 1062 |
 | [`public/_v024/minigames/pass/media/cards`](#g-ed7c37d9c0) | 407 | 15,797,832 | jpg×407 | 407 | 0 |
-| [`public/_v024/minigames/pass/media/play`](#g-c4f7722a4b) | 3 | 509,172 | webp×3 | 2 | 1 |
+| [`public/_v024/minigames/pass/media/play`](#g-c4f7722a4b) | 1 | 161,842 | webp×1 | 1 | 0 |
+| [`public/_v024/minigames/pass/media/play/home`](#g-74df87fe0b) | 18 | 950,432 | webp×18 | 0 | 18 |
 | [`public/_v024/minigames/pass/media/showcase`](#g-a7128e5d40) | 36 | 7,074,380 | webp×36 | 0 | 36 |
 | [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 61,779,886 | webp×1062 | 1062 | 0 |
 
@@ -223,14 +224,24 @@
 
 ## `public/_v024/minigames/pass/media/play` <a id="g-c4f7722a4b"></a>
 
-> 两个新玩法的人物图，透明底、高 960：和玩法同名的两张用在首页入口，`modes.webp` 是年和斯卡蒂同框，用在首页轮播。由 `design/play/make-posters.py` 生成。
+> 远征大厅的海报 `expedition.webp`，透明底、高 960；首页用的小图在 `home/`。由 `design/play/make-posters.py` 生成。
 
-- 数量 3 · 总字节 509,172 · 格式 webp×3
-- 尺寸分布：800x960×1、880x960×1、1088x960×1
-- 命名形态（数字记作 #）：`duel.webp`×1、`expedition.webp`×1、`modes.webp`×1
-- 首尾文件名：`duel.webp` `expedition.webp` `modes.webp` … `expedition.webp` `modes.webp`
-- 引用来源：`public/_v024/minigames/pass/expedition/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/guide-content.js :: js:string`（1 张）
-- 未被引用的文件（1）：`duel.webp`
+- 数量 1 · 总字节 161,842 · 格式 webp×1
+- 尺寸分布：880x960×1
+- 命名形态（数字记作 #）：`expedition.webp`×1
+- 首尾文件名：`expedition.webp` … `expedition.webp`
+- 引用来源：`public/_v024/minigames/pass/expedition/index.html :: html:link[href]`（1 张）
+
+## `public/_v024/minigames/pass/media/play/home` <a id="g-74df87fe0b"></a>
+
+> 首页海报和轮播的人物图，只裁露得出来的部分；手机 2、3、4 倍，电脑 1.5、2、3 倍各一张。由 `design/play/make-posters.py` 生成，`play-art.js` 引用。
+
+- 数量 18 · 总字节 950,432 · 格式 webp×18
+- 尺寸分布：247x280×1、371x420×1、495x560×1、413x248×1、550x330×1、825x495×1、272x280×1、407x420×1、543x560×1、455x248×1、605x330×1、908x495×1、352x392×1、528x588×1、704x784×1、561x450×1、748x600×1、1122x900×1
+- 命名形态（数字记作 #）：`duel-phone-#x.webp`×3、`expedition-phone-#x.webp`×3、`modes-phone-#x.webp`×3、`duel-wide-#x.webp`×2、`expedition-wide-#x.webp`×2、`modes-wide-#x.webp`×2
+- 首尾文件名：`duel-phone-2x.webp` `duel-phone-3x.webp` `duel-phone-4x.webp` … `modes-wide-2x.webp` `modes-wide-3x.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（18）：`duel-phone-2x.webp` `duel-phone-3x.webp` `duel-phone-4x.webp` `duel-wide-1.5x.webp` `duel-wide-2x.webp` `duel-wide-3x.webp` `expedition-phone-2x.webp` `expedition-phone-3x.webp` `expedition-phone-4x.webp` `expedition-wide-1.5x.webp` `expedition-wide-2x.webp` `expedition-wide-3x.webp` `modes-phone-2x.webp` `modes-phone-3x.webp` `modes-phone-4x.webp` `modes-wide-1.5x.webp` `modes-wide-2x.webp` `modes-wide-3x.webp`
 
 ## `public/_v024/minigames/pass/media/showcase` <a id="g-a7128e5d40"></a>
 

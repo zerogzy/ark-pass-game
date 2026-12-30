@@ -14,7 +14,7 @@ const MODES_NOTICE = {
 };
 
 /**
- * 首页轮播。coat 是底色，art 是右边的人物，dark 为真表示底色深、用白字；
+ * 首页轮播。coat 是底色，art 是右边的人物（play-art.js 里的名字），dark 为真表示底色深、用白字；
  * 点了以后：action 是去哪个页面，notice 是弹出哪条公告，都没有就弹出 detail。
  */
 export const GUIDE_SLIDES = [
@@ -25,7 +25,7 @@ export const GUIDE_SLIDES = [
     cta: '看看怎么玩',
     coat: '#3f4391',
     dark: true,
-    art: './media/play/modes.webp?v=20261230-87',
+    art: 'modes',
     notice: MODES_NOTICE,
   },
   {

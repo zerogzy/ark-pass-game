@@ -1,4 +1,6 @@
 // 首页「玩法」区：九宫对弈和残响远征两张海报，底下一行状态从服务器取。点击由 home.js 按 data-home-view 打开。
+import { castPicture } from './play-art.js?v=20261230-87';
+
 const CARDS = [
   {
     view: 'duel',
@@ -19,7 +21,7 @@ export function createPlayCards({ root, api, esc }) {
   root.innerHTML = CARDS.map(({ view, title, line, print }) => `
     <button class="play-card is-${view}" type="button" data-home-view="${view}">
       <span class="play-card-print" aria-hidden="true">${print}</span>
-      <span class="play-card-cast"><img src="./media/play/${view}.webp?v=20261230-87" alt="" decoding="async" draggable="false"></span>
+      <span class="play-card-cast">${castPicture(view)}</span>
       <strong>${title}</strong>
       <span class="play-card-line">${esc(line)}</span>
     </button>`).join('');

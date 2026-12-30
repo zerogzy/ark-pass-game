@@ -11,9 +11,9 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | [`app/admin.js`](#f-fefad14ecf) | 100 | 10 | 运维用的命令行脚本（`node app/admin.js <子命令> [参数]`，也可用 `npm run admin --`），直接读写与服务端同一个 SQLite 库。七个子… |
 | [`app/auth.js`](#f-e8a50a699f) | 414 | 30 | 服务端的账号与会话层：负责会话 Cookie 的写入/清除、按 Cookie 令牌查会话、游客存档与设备（`X-RI-Device` 头）的绑定校验，以及游客入场、登录、绑定邮箱… |
 | [`app/catalog.js`](#f-46d4d69acf) | 136 | 33 | 卡池目录模块：模块加载时把 `data/catalog.json`（期 → 干员）展开成以 `<干员id>:<stage>` 为 key 的卡片元数据并推算分档，同时合并可选的 … |
-| [`app/config.js`](#f-ac5176d362) | 36 | 6 | 集中读取环境变量并导出唯一的 `config` 对象（监听地址、Cookie 名、会话时长、数据目录与各数据文件路径、请求体上限、日志级别、限流参数、恢复码有效期、每日刷新小时、… |
+| [`app/config.js`](#f-ac5176d362) | 52 | 9 | 集中读取环境变量并导出唯一的 `config` 对象（监听地址、Cookie 名、会话时长、数据目录与各数据文件路径、请求体上限、日志级别、限流参数、恢复码有效期、每日刷新小时、… |
 | [`app/db.js`](#f-c18ecdc614) | 91 | 28 | SQLite 数据访问层：模块加载时用 `better-sqlite3` 打开 `config.sqlitePath`，设置 WAL、外键、`busy_timeout`，并执行 … |
-| [`app/dev.js`](#f-533c6ec596) | 94 | 28 | 本地预览：`npm run dev` 运行，在一个进程里启动服务端，再起一个网页服务器提供 `public/` 并转发接口，路径规则和 `deploy/ark-game.ngin… |
+| [`app/dev.js`](#f-533c6ec596) | 95 | 28 | 本地预览：`npm run dev` 运行，在一个进程里启动服务端，再起一个网页服务器提供 `public/` 并转发接口，路径规则和 `deploy/ark-game.ngin… |
 | [`app/draw.js`](#f-4d730287a9) | 363 | 37 | 抽卡与自动回收的服务端逻辑。导出 `draw`（`POST /api/draw`）和 `setAutoSell`（`POST /api/set_auto_sell`），以及管理命… |
 | [`app/duel/ai.js`](#f-f4f068864b) | 135 | 24 | 九宫对弈的电脑：四档水平的搜索和打分，每次思考有步数和时间上限；看不见的牌只当成一张中等牌。 |
 | [`app/duel/arena.js`](#f-1c919fc4be) | 167 | 30 | 九宫对弈的擂台：挑对手和陪练、算双方积分、记守阵胜负、榜单、上赛季奖励。 |
@@ -70,7 +70,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | [`app/farm-engine/engine-state.js`](#f-8630b70415) | 818 | 82 | 农庄引擎的基础：初始存档、每日庄务与天气季节、品质与变异、客人点单、营业批次和时间推进 `E.tick`。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件… |
 | [`app/farm.js`](#f-91f4013c4d) | 524 | 135 | 农庄的存取、好友和串门：在事务里读写 `players.state_json` 的 `farm` 字段以及 `friends`、`friend_requests` 表，载入 `f… |
 | [`app/idempotent.js`](#f-3d5222ed76) | 51 | 6 | 改存档的请求共用的幂等流程：同一个请求编号只执行一次。导出 `runIdempotent`，由 `draw.js` 和 `recycle.js` 使用。 |
-| [`app/limits.js`](#f-5a5c51a8c6) | 30 | 3 | 进程内的固定窗口限流器，导出 `checkRate`，按「桶名 + 客户端 IP」在内存 `Map` 里计数，超限抛 `HttpError(429)`。只被 `server.js… |
+| [`app/limits.js`](#f-5a5c51a8c6) | 32 | 3 | 进程内的固定窗口限流器，导出 `checkRate`，按「桶名 + 客户端 IP」在内存 `Map` 里计数，超限抛 `HttpError(429)`。`server.js`、`… |
 | [`app/maintenance.js`](#f-c4bfdd8fc2) | 31 | 10 | 定期清理：过期的会话、用过或过期的找回码、七天前的抽卡去重记录、45 天前的玩法发奖次数。由 `app/server.js` 启动和停止。 |
 | [`app/market-engine.js`](#f-f47d7fe5fa) | 250 | 33 | 模拟股市的纯计算模块，不碰数据库和网络：标的与剧本定义、每跳行情生成、K 线聚合、拆股换算、杠杆与囤股估值、强平价和量化盯盘等级。文件开头列出三条防印钞前提（涨跌期望为 0、单跳… |
 | [`app/market-macro.js`](#f-eb4b31f808) | 49 | 11 | 每天从 Frankfurter 取美元兑日元、人民币、欧元的公开汇率，换算成全市场波动系数和一句宏观文案。汇率只影响波动大小，不影响方向。由 `app/market.js` 的 … |
@@ -218,10 +218,10 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 ### `app/config.js` <a id="f-ac5176d362"></a>
 
-> 集中读取环境变量并导出唯一的 `config` 对象（监听地址、Cookie 名、会话时长、数据目录与各数据文件路径、请求体上限、日志级别、限流参数、恢复码有效期、每日刷新小时、安装包发布目录、模拟股市与汇率开关）。模块加载时一次性求值，之后不会再读环境变量；`server.js`、`auth.js`、`db.js`、`catalog.js`、`state.js`、`market.js`、`market-macro.js`、`release.js` 都从这里取配置。所有 `ARK_*` 变量都有默认值，不设任何环境变量也能在 `127.0.0.1:3010` 启动。
+> 集中读取环境变量并导出唯一的 `config` 对象（监听地址、Cookie 名、会话时长、数据目录与各数据文件路径、请求体上限、日志级别、限流参数、恢复码有效期、每日刷新小时、安装包发布目录、模拟股市与汇率开关）。模块加载时一次性求值，之后不会再读环境变量；`server.js`、`auth.js`、`db.js`、`catalog.js`、`state.js`、`market.js`、`market-macro.js`、`release.js` 都从这里取配置。`ARK_TRUST_PROXY` 由 `proxyHops` 检查，写错会直接报错。所有 `ARK_*` 变量都有默认值，不设任何环境变量也能在 `127.0.0.1:3010` 启动。
 
-- 类型 js · 36 行 · 1,685 字节 · blob `ec0db8b9ee` · 解析：acorn (module) · 索引单元 6
-- 被引用：[`app/auth.js`](#f-e8a50a699f)、[`app/catalog.js`](#f-46d4d69acf)、[`app/db.js`](#f-c18ecdc614)、[`app/dev.js`](#f-533c6ec596)、[`app/market-macro.js`](#f-eb4b31f808)、[`app/market.js`](#f-e2b32bc91f)、[`app/release.js`](#f-39429b437c)、[`app/server.js`](#f-75230ab44c)、[`app/state.js`](#f-607e749407)、[`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1)
+- 类型 js · 52 行 · 2,518 字节 · blob `5b6c3d55bd` · 解析：acorn (module) · 索引单元 9
+- 被引用：[`app/auth.js`](#f-e8a50a699f)、[`app/catalog.js`](#f-46d4d69acf)、[`app/db.js`](#f-c18ecdc614)、[`app/dev.js`](#f-533c6ec596)、[`app/market-macro.js`](#f-eb4b31f808)、[`app/market.js`](#f-e2b32bc91f)、[`app/release.js`](#f-39429b437c)、[`app/server.js`](#f-75230ab44c)、[`app/state.js`](#f-607e749407)、[`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1)、[`test/proxy.test.mjs`](10-deploy-meta.md#f-a79de7d136)
 - 引用：[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)
 
 **导入**
@@ -231,14 +231,17 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-76933b9b10"></a>L1 | `node:path` | `path` | 外部模块 |
 | <a id="u-d39562e01c"></a>L2 | `node:url` | `fileURLToPath` | 外部模块 |
 
-**导出**：[`config`](#u-73e0953f4d)
+**导出**：[`proxyHops`](#u-7c07976af6)、[`config`](#u-7a3611c5eb)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-0a6b080463"></a>L4 | const | `rootDir` | 仓库根目录的绝对路径（`app/` 的上一级），由 `import.meta.url` 推算。未导出，只用来拼出默认的 `dataDir`。 |  |
 | <a id="u-c778997391"></a>L5 | const | `dataDir` | 数据目录：优先取环境变量 `ARK_DATA_DIR`，否则为 `<rootDir>/data`。`config.seedPath`、`config.catalogPath` 和默认的 `config.sqlitePath` 都由它拼出，并以 `config.dataDir` 导出（`catalog.js` 用它查找可选的 `card-assets.json`）。 |  |
-| <a id="u-5be7e22f94"></a>L7–10 | 函数 | `intEnv(name, fallback)` | 读取名为 `name` 的环境变量并用 `Number.parseInt(…, 10)` 转成整数；未设置、为空或解析不出数字时返回 `fallback`。不做范围校验：`0` 和负数会被原样采用，`12abc` 这类值会被解析成 `12`。 | ← [`config`](#u-73e0953f4d) |
-| <a id="u-73e0953f4d"></a>L12–36 | const | `config` 键：`nodeEnv` `host` `port` `cookieName` `sessionDays` `sessionTtlSec` `dataDir` `seedPath` `catalogPath` `sqlitePath` `releaseDir` `trustProxy` … | 全局配置对象，模块加载时由环境变量一次性求值，括号内为默认值：`host`←`ARK_HOST`（`127.0.0.1`）、`port`←`ARK_PORT`（3010）、`cookieName`←`ARK_COOKIE_NAME`（`ark_sid`）、`sessionDays`←`ARK_SESSION_DAYS`（30）及其换算的 `sessionTtlSec`（天数×86400）、`dataDir`←`ARK_DATA_DIR`（`<仓库根>/data`）、`sqlitePath`←`ARK_DB_PATH`（`<dataDir>/ark-game.sqlite`）、`releaseDir`←`ARK_RELEASE_DIR`（`<dataDir>/app`）、`trustProxy`←`ARK_TRUST_PROXY`（仅当值为字符串 `false` 时关闭）、`bodyLimit`←`ARK_BODY_LIMIT`（2 MiB）、`logLevel`←`ARK_LOG_LEVEL`（`info`）、`loginRateLimit`/`loginRateWindowSec`←`ARK_LOGIN_RATE_LIMIT`/`ARK_LOGIN_RATE_WINDOW_SEC`（300 秒内 60 次）、`guestRateLimit`←`ARK_GUEST_RATE_LIMIT`（30，每 10 分钟）、`recoveryCodeTtlSec`←`ARK_RECOVERY_TTL_HOURS`（2 小时，换算成秒）、`dailyResetHour`←`ARK_DAILY_RESET_HOUR`（4）、`marketEnabled`←`ARK_MARKET_ENABLED`（仅 `false` 关闭）、`marketPool`←`ARK_MARKET_POOL`（50000，最低 1000）、`fxEnabled`←`ARK_FX_ENABLED`（仅 `false` 关闭）、`fxBaseUrl`←`ARK_FX_BASE_URL`（`https://api.frankfurter.dev`）、`nodeEnv`←`NODE_ENV`（`production`）。`seedPath` 和 `catalogPath` 没有独立的环境变量，固定为 `<dataDir>/seed-state.json` 和 `<dataDir>/catalog.json`，因此只随 `ARK_DATA_DIR` 变动。`nodeEnv` 和 `sessionDays` 目前在 `app/` 内没有任何读取方；其余字段分别被 `server.js`、`auth.js`、`db.js`、`catalog.js`、`state.js`、`release.js`、`market.js`、`market-macro.js` 使用。 | → [`intEnv`](#u-5be7e22f94) |
+| <a id="u-5be7e22f94"></a>L7–10 | 函数 | `intEnv(name, fallback)` | 读取名为 `name` 的环境变量并用 `Number.parseInt(…, 10)` 转成整数；未设置、为空或解析不出数字时返回 `fallback`。不做范围校验：`0` 和负数会被原样采用，`12abc` 这类值会被解析成 `12`。 | ← [`config`](#u-7a3611c5eb) |
+| <a id="u-7c07976af6"></a>L17–23 | 函数 | `proxyHops(value = '')` | 把 `ARK_TRUST_PROXY` 的文字换成信任的代理层数：不写或 `true` 是 1，`false` 是 0，一位数字按原样，其他写法直接抛错，服务起不来。 | ← [`hops`](#u-2f08d68ca8) [`test('ARK_TRUST_PROXY 的写法：层数、true、false，其他写法直接报错')`](10-deploy-meta.md#u-ef76697aa9) |
+| <a id="u-2f08d68ca8"></a>L25 | const | `hops` | 信任的代理层数，模块加载时算一次，供 `config.trustProxy` 用。 | → [`proxyHops`](#u-7c07976af6) |
+| <a id="u-7a3611c5eb"></a>L27–52 | const | `config` 键：`nodeEnv` `host` `port` `cookieName` `sessionDays` `sessionTtlSec` `dataDir` `seedPath` `catalogPath` `sqlitePath` `releaseDir` `trustProxy` … | 全局配置对象，模块加载时由环境变量一次性求值，括号内为默认值：`host`←`ARK_HOST`（`127.0.0.1`）、`port`←`ARK_PORT`（3010）、`cookieName`←`ARK_COOKIE_NAME`（`ark_sid`）、`sessionDays`←`ARK_SESSION_DAYS`（30）及其换算的 `sessionTtlSec`（天数×86400）、`dataDir`←`ARK_DATA_DIR`（`<仓库根>/data`）、`sqlitePath`←`ARK_DB_PATH`（`<dataDir>/ark-game.sqlite`）、`releaseDir`←`ARK_RELEASE_DIR`（`<dataDir>/app`）、`trustProxy`←`ARK_TRUST_PROXY`（默认信一层，由 `proxyHops` 换算；是按层数判断的函数，不能直接给 Fastify 数字，否则它谁都不信；0 层时为 `false`）、`bodyLimit`←`ARK_BODY_LIMIT`（2 MiB）、`logLevel`←`ARK_LOG_LEVEL`（`info`）、`loginRateLimit`/`loginRateWindowSec`←`ARK_LOGIN_RATE_LIMIT`/`ARK_LOGIN_RATE_WINDOW_SEC`（300 秒内 60 次）、`guestRateLimit`←`ARK_GUEST_RATE_LIMIT`（30，每 10 分钟）、`recoveryCodeTtlSec`←`ARK_RECOVERY_TTL_HOURS`（2 小时，换算成秒）、`dailyResetHour`←`ARK_DAILY_RESET_HOUR`（4）、`marketEnabled`←`ARK_MARKET_ENABLED`（仅 `false` 关闭）、`marketPool`←`ARK_MARKET_POOL`（50000，最低 1000）、`fxEnabled`←`ARK_FX_ENABLED`（仅 `false` 关闭）、`fxBaseUrl`←`ARK_FX_BASE_URL`（`https://api.frankfurter.dev`）、`nodeEnv`←`NODE_ENV`（`production`）。`seedPath` 和 `catalogPath` 没有独立的环境变量，固定为 `<dataDir>/seed-state.json` 和 `<dataDir>/catalog.json`，因此只随 `ARK_DATA_DIR` 变动。`nodeEnv` 和 `sessionDays` 目前在 `app/` 内没有任何读取方；其余字段分别被 `server.js`、`auth.js`、`db.js`、`catalog.js`、`state.js`、`release.js`、`market.js`、`market-macro.js` 使用。 | → [`intEnv`](#u-5be7e22f94) |
+| <a id="u-dd9eb8961f"></a>L40 | 回调 | ↳ `(anonymous fn)(address, hop)` | （内联小回调） |  |
 
 ### `app/db.js` <a id="f-c18ecdc614"></a>
 
@@ -290,8 +293,8 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 > 本地预览：`npm run dev` 运行，在一个进程里启动服务端，再起一个网页服务器提供 `public/` 并转发接口，路径规则和 `deploy/ark-game.nginx.conf` 一致，不用装 nginx。只用于开发，默认只限本机访问，数据库用 `data/dev.sqlite`。
 
-- 类型 js · 94 行 · 3,893 字节 · blob `f6fbfd1225` · 解析：acorn (module) · 索引单元 28
-- 被引用：[`package.json`](10-deploy-meta.md#f-7030d0b2f7)、[`test/dev.test.mjs`](10-deploy-meta.md#f-74e3acff70)
+- 类型 js · 95 行 · 3,995 字节 · blob `be5188cb07` · 解析：acorn (module) · 索引单元 28
+- 被引用：[`package.json`](10-deploy-meta.md#f-7030d0b2f7)、[`test/dev.test.mjs`](10-deploy-meta.md#f-74e3acff70)、[`test/proxy.test.mjs`](10-deploy-meta.md#f-a79de7d136)
 - 引用：[`app/config.js`](#f-ac5176d362)、[`app/server.js`](#f-75230ab44c)、[`deploy/ark-game.nginx.conf`](10-deploy-meta.md#f-7899303cbe)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)
 
 **导入**
@@ -323,12 +326,12 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-df56fbf699"></a>L72 | 语句 | `console.log(fs.existsSync(process.env.ARK_DB_PATH) …)` | 提示正在启动；数据库还不存在时说明第一次要先生成一周的行情。 |  |
 | <a id="u-af331ef1ef"></a>L73 | const | `{ config }` | 环境变量设好以后再加载配置，用其中的 `port` 转发接口。 |  |
 | <a id="u-773019e32b"></a>L74–80 | 语句 | `try` | 在同一个进程里启动服务端。`fastify` 或 `better-sqlite3` 没装好、或装的时候用的 Node 版本不同，就提示该用的 Node 版本并退出；其他错误照常抛出。 |  |
-| <a id="u-02e1f83430"></a>L82–87 | const | `web` | 网页服务器：`api/` 开头的转给服务端，根路径跳到游戏页面，其余按文件处理。 | → [`forward`](#u-f3cca31b82) [`sendFile`](#u-7418935bca) |
-| <a id="u-8bc52cb17d"></a>L82–87 | 回调 | ↳ `http.createServer(fn) callback(req, res)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-14028c1f2f"></a>L88–91 | 语句 | `web.on('error')` | 端口被占用时提示用 `ARK_DEV_PORT` 换一个；出错都退出。 |  |
-| <a id="u-85fd28e404"></a>L88–91 | 回调 | ↳ `web.on('error') callback(error)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-4bac03b420"></a>L92–94 | 语句 | `web.listen(Number(process.env.ARK_DEV_PORT \|\| 8080))` | 按 `ARK_DEV_PORT`（默认 8080）和 `ARK_DEV_HOST`（默认只限本机）监听，就绪后打印网址。 |  |
-| <a id="u-97e3fa670d"></a>L92–94 | 回调 | ↳ `web.listen(Number(process.env.ARK_DEV_PORT \|\| 8080)) callba…()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-02e1f83430"></a>L82–88 | const | `web` | 网页服务器：`api/` 开头的转给服务端，根路径跳到游戏页面，`/favicon.ico` 跳到 `favicon.png`，其余按文件处理。 | → [`forward`](#u-f3cca31b82) [`sendFile`](#u-7418935bca) |
+| <a id="u-8bc52cb17d"></a>L82–88 | 回调 | ↳ `http.createServer(fn) callback(req, res)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-944460e00a"></a>L89–92 | 语句 | `web.on('error')` | 端口被占用时提示用 `ARK_DEV_PORT` 换一个；出错都退出。 |  |
+| <a id="u-dcb03ff2ae"></a>L89–92 | 回调 | ↳ `web.on('error') callback(error)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2e251bae1f"></a>L93–95 | 语句 | `web.listen(Number(process.env.ARK_DEV_PORT \|\| 8080))` | 按 `ARK_DEV_PORT`（默认 8080）和 `ARK_DEV_HOST`（默认只限本机）监听，就绪后打印网址。 |  |
+| <a id="u-c0980ec927"></a>L93–95 | 回调 | ↳ `web.listen(Number(process.env.ARK_DEV_PORT \|\| 8080)) callba…()` | （与所在语句同范围，说明见其上级） |  |
 
 ### `app/draw.js` <a id="f-4d730287a9"></a>
 
@@ -568,7 +571,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-3f2eff0036"></a>L13 | 函数 | `duelSummary(session)` | 玩法列表上的一行状态，只收 session，交给 `play.js` 的同名函数按当前时间算。 | → [`duelSummary`](#u-ef8eff253d) |
 | <a id="u-aee4b65433"></a>L16–26 | const | `cardsPayload` 键：`budget` `hand_size` `deck_slots` `loans` `rules` `tie` `rewards` `arena` `cards` | `GET /api/duel/cards` 的固定内容：费用上限、借用牌、规约和比分相等时的说明、奖励数值、每张牌的点数与费用。 | → [`allDuelCards`](#u-56af3282e0) |
 | <a id="u-e780c022d4"></a>L25 | 回调 | ↳ `allDuelCards().map(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-97ef956395"></a>L28–32 | 函数 | `async duelCall(req, handler)` | 每条对弈路由共用的处理：检查登录、按 `duel` 限流（每分钟 240 次），再交给对应的处理函数。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-53478323f0)<br>← [`registerDuel`](#u-f1b02bfcb7) |
+| <a id="u-97ef956395"></a>L28–32 | 函数 | `async duelCall(req, handler)` | 每条对弈路由共用的处理：检查登录、按 `duel` 限流（每分钟 240 次），再交给对应的处理函数。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-db0b8d9eb8)<br>← [`registerDuel`](#u-f1b02bfcb7) |
 | <a id="u-a2d4eb83fd"></a>L35–38 | 函数 | `warmUp()` | 开服时先空搜几局，让搜索代码提前编译好，头几局不会想得格外久。 | → [`chooseMove`](#u-5c10ba3a98) [`createTable`](#u-c2cc4c3d91)<br>← [`registerDuel`](#u-f1b02bfcb7) |
 | <a id="u-0f32ca7f60"></a>L36 | 回调 | ↳ `[0, 1].map(fn) callback()` | （内联小回调） |  |
 | <a id="u-f1b02bfcb7"></a>L40–53 | 函数 | `registerDuel(app)` | 对弈的注册入口：先跑 `warmUp`，再挂上不用登录的牌表接口和十条 POST 路由。 | → [`warmUp`](#u-a2d4eb83fd) [`duelCall`](#u-97ef956395)<br>← [`registerDuel(app)`](#u-5c91ede45e) |
@@ -2047,7 +2050,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-601ee18652"></a>L7–11 | 函数 | `async call(req, handler)` | 所有路由共用：要求登录、限流（每分钟 300 次），再调用处理函数。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-53478323f0)<br>← [`registerExpedition`](#u-ae8352fb51) |
+| <a id="u-601ee18652"></a>L7–11 | 函数 | `async call(req, handler)` | 所有路由共用：要求登录、限流（每分钟 300 次），再调用处理函数。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-db0b8d9eb8)<br>← [`registerExpedition`](#u-ae8352fb51) |
 | <a id="u-57009b118e"></a>L14–16 | 函数 | `expeditionSummary(session)` | 玩法入口上的一句话和是否高亮，内容来自 `getSummary`。 | → [`getSummary`](#u-38369d80ed) |
 | <a id="u-ae8352fb51"></a>L18–27 | 函数 | `registerExpedition(app)` | 在 Fastify 实例上注册远征的全部路由，包括图录 `codex`。 | → [`call`](#u-601ee18652)<br>← [`registerExpedition(app)`](#u-bd72e5e9c3) |
 | <a id="u-6ce5e9bcc9"></a>L19 | 回调 | ↳ `app.post('/api/expedition/state') callback(req)` | （内联小回调） |  |
@@ -2512,9 +2515,9 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 ### `app/limits.js` <a id="f-5a5c51a8c6"></a>
 
-> 进程内的固定窗口限流器，导出 `checkRate`，按「桶名 + 客户端 IP」在内存 `Map` 里计数，超限抛 `HttpError(429)`。只被 `server.js` 的 `/api/login`、`/api/register`、`/api/reset_password` 三个路由调用；计数不落库、重启即清零，且假定只有一个 API 进程（源码注释说明扩容时应改用 Redis）。
+> 进程内的固定窗口限流器，导出 `checkRate`，按「桶名 + 客户端 IP」在内存 `Map` 里计数，超限抛 `HttpError(429)`。`server.js`、`play/routes.js`、`duel/index.js` 和 `expedition/index.js` 的接口都用它，玩家地址只认 `req.ip`；计数不落库、重启即清零，且假定只有一个 API 进程（源码注释说明扩容时应改用 Redis）。
 
-- 类型 js · 30 行 · 992 字节 · blob `302924776c` · 解析：acorn (module) · 索引单元 3
+- 类型 js · 32 行 · 1,093 字节 · blob `d6a6ae3964` · 解析：acorn (module) · 索引单元 3
 - 被引用：[`app/duel/index.js`](#f-12e541d2b8)、[`app/expedition/index.js`](#f-dc8fba2760)、[`app/play/routes.js`](#f-d25a189084)、[`app/server.js`](#f-75230ab44c)
 - 引用：[`app/errors.js`](#f-e9332ddcda)
 
@@ -2524,12 +2527,12 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 |---|---|---|---|
 | <a id="u-874461ab15"></a>L1 | `./errors.js` | `HttpError` | [`app/errors.js`](#f-e9332ddcda) |
 
-**导出**：[`checkRate`](#u-53478323f0)
+**导出**：[`checkRate`](#u-db0b8d9eb8)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-80e9a3265e"></a>L3 | const | `buckets` | 限流计数表：键为 `<桶名>:<客户端 IP>`，值为 `{ count, resetAt }`（`resetAt` 是窗口结束的 Unix 秒）。纯内存、模块私有，进程重启即清空，只被 `checkRate` 读写。 |  |
-| <a id="u-53478323f0"></a>L10–30 | 函数 | `checkRate(req, bucketName, limit, windowSec)` | 固定窗口限流：客户端标识取 `req.ip`（开启 `trustProxy` 时来自代理头），其次 `x-real-ip` 头，否则为 `unknown`；每次调用给桶 `<bucketName>:<客户端>` 的计数加 1，窗口过期（`resetAt <= now`）则重开一个 `windowSec` 秒的新窗口。计数超过 `limit` 时抛 `HttpError(429, '操作太频繁，请稍后重试。')` 并附带 `retryAfter`（距窗口结束的秒数，由错误处理器写成 `Retry-After` 响应头）；超限后的请求仍会累加计数但不会延长窗口。当 `buckets` 超过 5000 项时顺带清理所有已过期的桶。被 `/api/login`、`/api/register`、`/api/reset_password` 分别以桶名 `login`、`register`、`reset` 调用。 | → [`HttpError`](#u-3d8d4af116)<br>← [`duelCall`](#u-97ef956395) [`call`](#u-601ee18652) [`registerPlay`](#u-f42aee4679) [`app.post('/api/guest')`](#u-73d668277f) [`app.post('/api/profile')`](#u-1767cdfe59) [`app.post('/api/market_open')`](#u-cc06996184) …+6 |
+| <a id="u-db0b8d9eb8"></a>L12–32 | 函数 | `checkRate(req, bucketName, limit, windowSec)` | 固定窗口限流：客户端标识只取 `req.ip`（信几层代理由 `config.trustProxy` 定，不自己读请求头），取不到时为 `unknown`；每次调用给桶 `<bucketName>:<客户端>` 的计数加 1，窗口过期（`resetAt <= now`）则重开一个 `windowSec` 秒的新窗口。计数超过 `limit` 时抛 `HttpError(429, '操作太频繁，请稍后重试。')` 并附带 `retryAfter`（距窗口结束的秒数，由错误处理器写成 `Retry-After` 响应头）；超限后的请求仍会累加计数但不会延长窗口。当 `buckets` 超过 5000 项时顺带清理所有已过期的桶。登录、注册、找回密码、游客、改资料、股市、农庄、首页摘要和两个新玩法的接口都用它，各有自己的桶名。 | → [`HttpError`](#u-3d8d4af116)<br>← [`duelCall`](#u-97ef956395) [`call`](#u-601ee18652) [`registerPlay`](#u-f42aee4679) [`app.post('/api/guest')`](#u-73d668277f) [`app.post('/api/profile')`](#u-1767cdfe59) [`app.post('/api/market_open')`](#u-cc06996184) …+6 |
 
 ### `app/maintenance.js` <a id="f-c4bfdd8fc2"></a>
 
@@ -2904,7 +2907,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-941bf07097"></a>L18–21 | const | `SOURCES` 键：`duel` `expedition` | 每个玩法的摘要函数，收 `session`，返回 `{ line, hot }`：对弈是 `duelSummary`，远征是 `expeditionSummary`。 |  |
 | <a id="u-33c4db22be"></a>L24–36 | 函数 | `async playSummary(session, { sources = SOURCES, log } = {})` | 同时取两个玩法的摘要，只留 `line` 和 `hot` 两个字段；一个出错只影响它自己，记一条警告并换成默认的话。 | → [`read`](#u-7f51a1b739)<br>← [`registerPlay`](#u-f42aee4679) |
 | <a id="u-7f51a1b739"></a>L25–33 | 函数 | ↳ `async read(mode)` | 取一个玩法的摘要，没有文字时补默认的话，抛错时记日志并返回默认值。 | ← [`playSummary`](#u-33c4db22be) |
-| <a id="u-f42aee4679"></a>L38–44 | 函数 | `registerPlay(app)` | 在 Fastify 实例上注册 `POST /api/play_summary`，由 `app/server.js` 调用。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-53478323f0) [`playSummary`](#u-33c4db22be)<br>← [`registerPlay(app)`](#u-9b3d2a0b4c) |
+| <a id="u-f42aee4679"></a>L38–44 | 函数 | `registerPlay(app)` | 在 Fastify 实例上注册 `POST /api/play_summary`，由 `app/server.js` 调用。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-db0b8d9eb8) [`playSummary`](#u-33c4db22be)<br>← [`registerPlay(app)`](#u-9b3d2a0b4c) |
 | <a id="u-72472f6dc9"></a>L39–43 | 回调 | ↳ `async app.post('/api/play_summary') callback(req)` | 要求已登录，每分钟限 240 次，返回两个玩法的摘要。 |  |
 
 ### `app/profile.js` <a id="f-cac0d9f37d"></a>
@@ -3002,7 +3005,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 > 后端进程入口（`npm start`、systemd 的 `ark-game.service` 都执行 `node app/server.js`）：创建 Fastify 实例，装上自定义 JSON 解析器和统一响应头，声明全部 HTTP 路由（`GET /healthz`、`GET /api/catalog`、`GET /api/app_release`、`GET /api/app_download`、`GET /api/public_showcase/:player`、`GET /api/avatar/:token` 以及一组 `POST /api/*`），再注册 404/错误处理、`SIGINT`/`SIGTERM` 优雅退出，并用顶层 `await` 探测数据库后开始监听。路由处理器本身很薄：鉴权与账号委托 `auth.js`，抽卡委托 `draw.js`，回收重复卡委托 `recycle.js`，两个新玩法的首页摘要委托 `play/routes.js`，九宫对弈由 `duel/index.js` 的 `registerDuel` 注册，残响远征由 `expedition/index.js` 的 `registerExpedition` 注册，展示委托 `showcase.js`，模拟股市委托 `market.js`，农庄委托 `farm.js`，签到与低保委托 `welfare.js`，昵称与头像委托 `profile.js`，安装包委托 `release.js`，卡池目录委托 `catalog.js`，尚未实现的功能由 `stubs.js` 返回空数据或落到兜底的 501。线上由 nginx 把 `/_v024/minigames/pass/api/` 反向代理到本进程的 `/api/`，前端 `public/_v024/minigames/pass/app.js` 的 `api()` 是主要调用方。
 
 - 类型 js · 387 行 · 12,710 字节 · blob `e0b70f0dd6` · 解析：acorn (module) · 索引单元 134
-- 被引用：[`app/dev.js`](#f-533c6ec596)、[`package.json`](10-deploy-meta.md#f-7030d0b2f7)、[`test/upgrade.test.mjs`](10-deploy-meta.md#f-6c48c7e7e7)
+- 被引用：[`app/dev.js`](#f-533c6ec596)、[`package.json`](10-deploy-meta.md#f-7030d0b2f7)、[`test/proxy.test.mjs`](10-deploy-meta.md#f-a79de7d136)、[`test/upgrade.test.mjs`](10-deploy-meta.md#f-6c48c7e7e7)
 - 引用：[`app/auth.js`](#f-e8a50a699f)、[`app/catalog.js`](#f-46d4d69acf)、[`app/config.js`](#f-ac5176d362)、[`app/db.js`](#f-c18ecdc614)、[`app/draw.js`](#f-4d730287a9)、[`app/duel/index.js`](#f-12e541d2b8)、[`app/errors.js`](#f-e9332ddcda)、[`app/expedition/index.js`](#f-dc8fba2760)、[`app/farm.js`](#f-91f4013c4d)、[`app/limits.js`](#f-5a5c51a8c6)、[`app/maintenance.js`](#f-c4bfdd8fc2)、[`app/market.js`](#f-e2b32bc91f)、[`app/play/routes.js`](#f-d25a189084)、[`app/profile.js`](#f-cac0d9f37d)、[`app/recycle.js`](#f-1979374fe1)、[`app/release.js`](#f-39429b437c)、[`app/showcase.js`](#f-0bc54b6e4c)、[`app/state.js`](#f-607e749407)、[`app/stubs.js`](#f-1b08db705e)、[`app/util.js`](#f-232b5e880d)、[`app/welfare.js`](#f-3d3e3342a2)
 
 **导入**
@@ -3045,9 +3048,9 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-475c0234c5"></a>L96 | 回调 | ↳ `async app.get('/healthz') callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-4560554372"></a>L101–104 | 语句 | `app.post('/api/state')` | `POST /api/state`：要求有效会话（否则 `requireSession` 抛 401；`X-RI-Player` 头与会话玩家不一致时抛 412），返回 `stateForSession` 加工后的完整存档 JSON。它不会再为匿名访客自动创建游客存档。前端 `loadSession()`、`refreshState()` 以及绑定账号后的刷新都调用它。 | → [`requireSession`](#u-c8483a0a2f) [`stateForSession`](#u-22b89fac6a) |
 | <a id="u-fc002d9e58"></a>L101–104 | 回调 | ↳ `async app.post('/api/state') callback(req)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-73d668277f"></a>L106–116 | 语句 | `app.post('/api/guest')` | `POST /api/guest`：显式的游客入口，按 IP 限流后调用 `createGuest(req)`——缺少合法的 `X-RI-Device` 头时抛 400；同一设备已有未绑定账号的游客存档则复用，否则新建 `players`、`guest_devices` 记录——并总是新建一条 `sessions` 记录。随后用 `setSessionCookie` 写入会话 Cookie，返回经 `applyDynamicState` 加工、`publicState` 去掉农庄的存档（`email` 为 `null`），另带 `resumed` 和 `starter` 供前端提示。前端「游客进入」和入口页注册流程（先建游客再调 `/api/register`）都会调用。 | → [`checkRate`](#u-53478323f0) [`createGuest`](#u-ac08392931) [`setSessionCookie`](#u-2212628467) [`parseState`](#u-dd31a95096) [`publicState`](#u-081bed2479) [`applyDynamicState`](#u-7b55c6c3a8) …+1 |
+| <a id="u-73d668277f"></a>L106–116 | 语句 | `app.post('/api/guest')` | `POST /api/guest`：显式的游客入口，按 IP 限流后调用 `createGuest(req)`——缺少合法的 `X-RI-Device` 头时抛 400；同一设备已有未绑定账号的游客存档则复用，否则新建 `players`、`guest_devices` 记录——并总是新建一条 `sessions` 记录。随后用 `setSessionCookie` 写入会话 Cookie，返回经 `applyDynamicState` 加工、`publicState` 去掉农庄的存档（`email` 为 `null`），另带 `resumed` 和 `starter` 供前端提示。前端「游客进入」和入口页注册流程（先建游客再调 `/api/register`）都会调用。 | → [`checkRate`](#u-db0b8d9eb8) [`createGuest`](#u-ac08392931) [`setSessionCookie`](#u-2212628467) [`parseState`](#u-dd31a95096) [`publicState`](#u-081bed2479) [`applyDynamicState`](#u-7b55c6c3a8) …+1 |
 | <a id="u-b5ff70583e"></a>L106–116 | 回调 | ↳ `async app.post('/api/guest') callback(req, reply)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-1767cdfe59"></a>L119–123 | 语句 | `app.post('/api/profile')` | `POST /api/profile`：登录后修改昵称和头像，10 分钟最多 30 次，交给 `saveProfile`。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-53478323f0) [`saveProfile`](#u-065404bd39) |
+| <a id="u-1767cdfe59"></a>L119–123 | 语句 | `app.post('/api/profile')` | `POST /api/profile`：登录后修改昵称和头像，10 分钟最多 30 次，交给 `saveProfile`。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-db0b8d9eb8) [`saveProfile`](#u-065404bd39) |
 | <a id="u-588e4b0067"></a>L119–123 | 回调 | ↳ `async app.post('/api/profile') callback(req)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-05cbc01c7a"></a>L124 | 语句 | `app.get('/api/avatar/:token')` | `GET /api/avatar/:token`：按随机编号返回头像图片，不需要登录。 | → [`sendAvatar`](#u-9b393dffc5) |
 | <a id="u-df10bc8bcb"></a>L124 | 回调 | ↳ `app.get('/api/avatar/:token') callback(req, reply)` | （与所在语句同范围，说明见其上级） |  |
@@ -3071,17 +3074,17 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-33c6564ce2"></a>L168 | 回调 | ↳ `async app.get('/api/public_showcase/:player') callback(req)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-9e5acbd4af"></a>L171–174 | 语句 | `app.post('/api/market_snapshot')` | `POST /api/market_snapshot`：要求有效会话，返回 `marketSnapshot` 的行情页数据，供前端每 2 秒轮询。 | → [`requireSession`](#u-c8483a0a2f) [`marketSnapshot`](#u-ec307bbbea) |
 | <a id="u-98bc8e441e"></a>L171–174 | 回调 | ↳ `async app.post('/api/market_snapshot') callback(req)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-cc06996184"></a>L176–180 | 语句 | `app.post('/api/market_open')` | `POST /api/market_open`：下单，要求有效会话，与止盈止损共用每分钟 120 次的限流，交给 `openPosition`。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-53478323f0) [`openPosition`](#u-d351da34b9) |
+| <a id="u-cc06996184"></a>L176–180 | 语句 | `app.post('/api/market_open')` | `POST /api/market_open`：下单，要求有效会话，与止盈止损共用每分钟 120 次的限流，交给 `openPosition`。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-db0b8d9eb8) [`openPosition`](#u-d351da34b9) |
 | <a id="u-8e1bb668c1"></a>L176–180 | 回调 | ↳ `async app.post('/api/market_open') callback(req)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-ce76eb53ab"></a>L183–187 | 语句 | `app.post('/api/market_spot')` | `POST /api/market_spot`：校验会话和频率后交给 `tradeSpot`，买入和卖出由 `body.action` 区分。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-53478323f0) [`tradeSpot`](#u-fcb62c32c2) |
+| <a id="u-ce76eb53ab"></a>L183–187 | 语句 | `app.post('/api/market_spot')` | `POST /api/market_spot`：校验会话和频率后交给 `tradeSpot`，买入和卖出由 `body.action` 区分。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-db0b8d9eb8) [`tradeSpot`](#u-fcb62c32c2) |
 | <a id="u-eae276f55b"></a>L183–187 | 回调 | ↳ `async app.post('/api/market_spot') callback(req)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-cd740497f9"></a>L189–192 | 语句 | `app.post('/api/market_close')` | `POST /api/market_close`：申请平仓或撤单，交给 `closePosition`；不限流，保证玩家随时能离场。 | → [`requireSession`](#u-c8483a0a2f) [`closePosition`](#u-f2f544da16) |
 | <a id="u-d978829d77"></a>L189–192 | 回调 | ↳ `async app.post('/api/market_close') callback(req)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-396926f80c"></a>L194–198 | 语句 | `app.post('/api/market_protect')` | `POST /api/market_protect`：修改止盈止损，要求有效会话并限流，交给 `protectPosition`。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-53478323f0) [`protectPosition`](#u-96cafb58a8) |
+| <a id="u-396926f80c"></a>L194–198 | 语句 | `app.post('/api/market_protect')` | `POST /api/market_protect`：修改止盈止损，要求有效会话并限流，交给 `protectPosition`。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-db0b8d9eb8) [`protectPosition`](#u-96cafb58a8) |
 | <a id="u-2ab266bb2b"></a>L194–198 | 回调 | ↳ `async app.post('/api/market_protect') callback(req)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-e679f35aad"></a>L200–203 | 语句 | `app.post('/api/market_rank')` | `POST /api/market_rank`：要求有效会话，返回 `marketRank` 的本周盈亏榜。 | → [`requireSession`](#u-c8483a0a2f) [`marketRank`](#u-68c256220a) |
 | <a id="u-37696e1dd3"></a>L200–203 | 回调 | ↳ `async app.post('/api/market_rank') callback(req)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-b96db7125f"></a>L206–210 | 函数 | `async farmCall(req, handler)` | 农庄接口的统一入口：要求登录、每分钟限 240 次，再把会话和请求体交给对应处理函数。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-53478323f0)<br>← [`app.post('/api/farm/state')`](#u-8c5e6343eb) [`app.post('/api/farm/action')`](#u-b4ed40f12c) [`app.post('/api/farm/social')`](#u-f6f1daf4fe) [`app.post('/api/farm/friend/request')`](#u-ef8ad1ed29) [`app.post('/api/farm/friend/respond')`](#u-de152210dd) [`app.post('/api/farm/friend/remove')`](#u-e2788ccf4b) …+3 |
+| <a id="u-b96db7125f"></a>L206–210 | 函数 | `async farmCall(req, handler)` | 农庄接口的统一入口：要求登录、每分钟限 240 次，再把会话和请求体交给对应处理函数。 | → [`requireSession`](#u-c8483a0a2f) [`checkRate`](#u-db0b8d9eb8)<br>← [`app.post('/api/farm/state')`](#u-8c5e6343eb) [`app.post('/api/farm/action')`](#u-b4ed40f12c) [`app.post('/api/farm/social')`](#u-f6f1daf4fe) [`app.post('/api/farm/friend/request')`](#u-ef8ad1ed29) [`app.post('/api/farm/friend/respond')`](#u-de152210dd) [`app.post('/api/farm/friend/remove')`](#u-e2788ccf4b) …+3 |
 | <a id="u-8c5e6343eb"></a>L211 | 语句 | `app.post('/api/farm/state')` | `POST /api/farm/state`：读取农庄并推进到当前时间，由 `getFarmState` 处理。 | → [`farmCall`](#u-b96db7125f) |
 | <a id="u-e3d1b044b6"></a>L211 | 回调 | ↳ `app.post('/api/farm/state') callback(req)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-b4ed40f12c"></a>L212 | 语句 | `app.post('/api/farm/action')` | `POST /api/farm/action`：执行一个农庄动作（`body.action` 指定），由 `farmAction` 处理。 | → [`farmCall`](#u-b96db7125f) |
@@ -3111,15 +3114,15 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-39e717b3f2"></a>L237–240 | 回调 | ↳ `async app.post('/api/welfare_relief') callback(req)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-54d64d5001"></a>L245–261 | 语句 | `app.post('/api/session')` | `POST /api/session`：前端 `boot()` 启动时用的轻量会话探针，匿名访客也返回 200 而不是 401。无有效会话时返回 `{ authenticated: false, reason }`，`reason` 取 `none`、`expired`、`device_missing`、`guest_device` 之一，其中 `guest_device`（游客 Cookie 被拿到别的设备）和 `expired` 两种情况会顺手清掉会话 Cookie。有会话时先 `checkPlayerHeader`（`X-RI-Player` 不一致抛 412），再返回 `{ authenticated: true, player, registered }`，`registered` 表示存档是否已绑定账号。 | → [`getSessionDetailed`](#u-3f4e269678) [`clearSessionCookie`](#u-74a0ec9646) [`checkPlayerHeader`](#u-16cbbbcbb3) |
 | <a id="u-7e57009644"></a>L245–261 | 回调 | ↳ `async app.post('/api/session') callback(req, reply)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-e68931452e"></a>L263–269 | 语句 | `app.post('/api/login')` | `POST /api/login`：先按 IP 走 `login` 桶限流（默认 300 秒 60 次，超限 429），再用请求体的 `email`、`password` 调 `login()`，成功后把新会话令牌写入 Cookie 并返回 `{ ok: true }`。`login()` 会删除旧 Cookie 对应的 `sessions` 行并新建会话；缺邮箱或密码返回 400，邮箱或密码错误返回 401，账号没有绑定存档返回 500。响应里不带存档，前端随后再调 `/api/state`。 | → [`checkRate`](#u-53478323f0) [`login`](#u-f53ca726ec) [`setSessionCookie`](#u-2212628467) |
+| <a id="u-e68931452e"></a>L263–269 | 语句 | `app.post('/api/login')` | `POST /api/login`：先按 IP 走 `login` 桶限流（默认 300 秒 60 次，超限 429），再用请求体的 `email`、`password` 调 `login()`，成功后把新会话令牌写入 Cookie 并返回 `{ ok: true }`。`login()` 会删除旧 Cookie 对应的 `sessions` 行并新建会话；缺邮箱或密码返回 400，邮箱或密码错误返回 401，账号没有绑定存档返回 500。响应里不带存档，前端随后再调 `/api/state`。 | → [`checkRate`](#u-db0b8d9eb8) [`login`](#u-f53ca726ec) [`setSessionCookie`](#u-2212628467) |
 | <a id="u-d0843ec565"></a>L263–269 | 回调 | ↳ `async app.post('/api/login') callback(req, reply)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-b910a6727c"></a>L271–276 | 语句 | `app.post('/api/register')` | `POST /api/register`：先走 `register` 桶限流，再要求已有会话（必须先以游客身份进入），调用 `registerAccount()` 把请求体的 `email`、`password` 绑定到当前游客存档，返回 `{ ok: true }`。成功时新建 `accounts` 行、给 `players` 和该玩家所有 `sessions` 行填上 `account_id`，并删除 `guest_devices` 映射；Cookie 不变。邮箱或密码不合规返回 400，请求体的 `player` 与会话不一致返回 412，存档已绑定或邮箱已注册返回 409。 | → [`checkRate`](#u-53478323f0) [`requireSession`](#u-c8483a0a2f) [`registerAccount`](#u-effdcde5fb) |
+| <a id="u-b910a6727c"></a>L271–276 | 语句 | `app.post('/api/register')` | `POST /api/register`：先走 `register` 桶限流，再要求已有会话（必须先以游客身份进入），调用 `registerAccount()` 把请求体的 `email`、`password` 绑定到当前游客存档，返回 `{ ok: true }`。成功时新建 `accounts` 行、给 `players` 和该玩家所有 `sessions` 行填上 `account_id`，并删除 `guest_devices` 映射；Cookie 不变。邮箱或密码不合规返回 400，请求体的 `player` 与会话不一致返回 412，存档已绑定或邮箱已注册返回 409。 | → [`checkRate`](#u-db0b8d9eb8) [`requireSession`](#u-c8483a0a2f) [`registerAccount`](#u-effdcde5fb) |
 | <a id="u-cb34d92153"></a>L271–276 | 回调 | ↳ `async app.post('/api/register') callback(req, reply)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-2e9d0c2e1d"></a>L278–283 | 语句 | `app.post('/api/delete_guest')` | `POST /api/delete_guest`：游客自助注销。要求有效会话，调用 `deleteGuestAccount()` 在事务里删除该玩家在 `idempotency`、`guest_devices`、`sessions`、`players` 四张表的记录，然后清除会话 Cookie 并返回 `{ ok: true }`。已绑定正式账号的存档返回 409「正式账号不支持自助注销。」，存档不存在返回 404。 | → [`requireSession`](#u-c8483a0a2f) [`deleteGuestAccount`](#u-e75bc83637) [`clearSessionCookie`](#u-74a0ec9646) |
 | <a id="u-e206907113"></a>L278–283 | 回调 | ↳ `async app.post('/api/delete_guest') callback(req, reply)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-24327ee434"></a>L285–289 | 语句 | `app.post('/api/logout')` | `POST /api/logout`：不要求有效会话。调用 `logout(req)` 按 Cookie 里的令牌删除对应的 `sessions` 行（没有 Cookie 就什么都不做），然后清除会话 Cookie，返回 `{ ok: true }`。 | → [`logout`](#u-431889965b) [`clearSessionCookie`](#u-74a0ec9646) |
 | <a id="u-98fe5fec9b"></a>L285–289 | 回调 | ↳ `async app.post('/api/logout') callback(req, reply)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-daa3b564f9"></a>L291–295 | 语句 | `app.post('/api/reset_password')` | `POST /api/reset_password`：无需登录，先走 `reset` 桶限流，再把请求体 `{ email, code, password }` 交给 `resetPassword()`，成功返回 `{ ok: true }`。恢复码须匹配 `RIPR` 加 28 位字母数字且未使用、未过期；成功后更新 `accounts.password_hash`、把该码标记为已用，并删除该账号的全部会话。任一项校验失败都返回 400；成功后不会自动登录。 | → [`checkRate`](#u-53478323f0) [`resetPassword`](#u-a4d1f9b498) |
+| <a id="u-daa3b564f9"></a>L291–295 | 语句 | `app.post('/api/reset_password')` | `POST /api/reset_password`：无需登录，先走 `reset` 桶限流，再把请求体 `{ email, code, password }` 交给 `resetPassword()`，成功返回 `{ ok: true }`。恢复码须匹配 `RIPR` 加 28 位字母数字且未使用、未过期；成功后更新 `accounts.password_hash`、把该码标记为已用，并删除该账号的全部会话。任一项校验失败都返回 400；成功后不会自动登录。 | → [`checkRate`](#u-db0b8d9eb8) [`resetPassword`](#u-a4d1f9b498) |
 | <a id="u-6ee005bfda"></a>L291–295 | 回调 | ↳ `async app.post('/api/reset_password') callback(req, reply)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-a2f1e049b1"></a>L299–302 | 语句 | `app.post('/api/broadcasts')` | `POST /api/broadcasts`：占位的只读接口，要求有效会话，固定返回 `broadcastsResponse()` 的 `{ broadcasts: [], profiles: {} }`。 | → [`requireSession`](#u-c8483a0a2f) [`broadcastsResponse`](#u-b79418cefd) |
 | <a id="u-a6793d6534"></a>L299–302 | 回调 | ↳ `async app.post('/api/broadcasts') callback(req, reply)` | （与所在语句同范围，说明见其上级） |  |

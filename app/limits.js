@@ -3,13 +3,15 @@ import { HttpError } from './errors.js';
 const buckets = new Map();
 
 /**
+ * 按玩家地址限流。地址只用 req.ip：信几层代理由 config.trustProxy 定，别处不要自己读请求头。
+ *
  * Small in-process limiter for login/register/recovery attempts.
  * One API process is expected for this deployment; if we scale out this should
  * move to Redis so every process sees the same counters.
  */
 export function checkRate(req, bucketName, limit, windowSec) {
   const now = Math.floor(Date.now() / 1000);
-  const client = req.ip || req.headers['x-real-ip'] || 'unknown';
+  const client = req.ip || 'unknown';
   const key = `${bucketName}:${client}`;
   let bucket = buckets.get(key);
   if (!bucket || bucket.resetAt <= now) {

@@ -9,6 +9,21 @@ function intEnv(name, fallback) {
   return Number.isFinite(value) ? value : fallback;
 }
 
+/**
+ * 前面有几层自己的代理。玩家地址从 X-Forwarded-For 的右边往左数这么多个：
+ * 右边是自己的代理追加的，再往左是客户端自己带来的，能随便写。
+ * 不写或 true 是 1（只有 nginx），false 或 0 是一层都不信，前面还有 CDN 就把层数加上去。
+ */
+export function proxyHops(value = '') {
+  const text = value.trim().toLowerCase();
+  if (text === '' || text === 'true') return 1;
+  if (text === 'false') return 0;
+  if (/^\d$/.test(text)) return Number(text);
+  throw new Error(`ARK_TRUST_PROXY 只能填 0 到 9 的层数、true 或 false，现在是「${value}」`);
+}
+
+const hops = proxyHops(process.env.ARK_TRUST_PROXY);
+
 export const config = {
   nodeEnv: process.env.NODE_ENV || 'production',
   host: process.env.ARK_HOST || '127.0.0.1',
@@ -21,7 +36,8 @@ export const config = {
   catalogPath: path.join(dataDir, 'catalog.json'),
   sqlitePath: process.env.ARK_DB_PATH || path.join(dataDir, 'ark-game.sqlite'),
   releaseDir: process.env.ARK_RELEASE_DIR || path.join(dataDir, 'app'),
-  trustProxy: process.env.ARK_TRUST_PROXY !== 'false',
+  // 不能直接给 Fastify 数字：它会当成谁都不信，所有玩家就都成了 nginx 的地址，共用一份限流。
+  trustProxy: hops > 0 && ((address, hop) => hop < hops),
   bodyLimit: intEnv('ARK_BODY_LIMIT', 2 * 1024 * 1024),
   logLevel: process.env.ARK_LOG_LEVEL || 'info',
   loginRateLimit: intEnv('ARK_LOGIN_RATE_LIMIT', 60),

@@ -118,6 +118,7 @@ http://your-domain.example/_v024/minigames/pass/
 - SQLite 数据库位于 `/opt/ark-game/data/ark-game.sqlite`，首次启动时按 `sql/sqlite-schema.sql` 自动初始化，不预置任何正式账号。
 - 种子存档来自 `data/seed-state.json`；卡池和卡面资源映射来自 `data/catalog.json`、`data/card-assets.json`。
 - 每日卡池轮换倒计时默认按北京时间每天 04:00 刷新；如需改时间，在 `/etc/ark-game.env` 设置 `ARK_DAILY_RESET_HOUR`（0–23）。
+- 登录、游客和各玩法按玩家地址限流。服务默认只信一层代理，也就是本仓库的 nginx；nginx 前面还有 CDN 时，在 `/etc/ark-game.env` 把 `ARK_TRUST_PROXY` 设成代理的总层数（一层 CDN 加 nginx 是 2），不经过代理直接对外时设为 `false`。填别的内容服务不会启动。
 - 线上 SQLite 数据库、真实账号、会话、设备映射、备份、服务器密钥、GitHub 凭据均**不在仓库中**。
 
 ## 本地运行（开发）

@@ -552,7 +552,7 @@
 > Web App Manifest（PWA 清单），由 `index.html` 的 `<link rel="manifest" href="./manifest.webmanifest?v=<版本>">` 引用，让浏览器把主应用添加到主屏幕后以 `standalone` 方式运行。内容只有应用名称、`start_url`、显示模式、两个颜色和三个 PNG 图标（其中一个给系统裁形状），是纯静态文件，仓库内没有任何代码读取它。项目没有配套的 service worker，`app.js` 的 `cleanupLegacyWorkers()` 反而会在启动时注销本路径下遗留的 SW。
 
 - 类型 json · 13 行 · 482 字节 · blob `5f4ee6a1b4` · 解析：JSON.parse + 结构推断 · 索引单元 14
-- 被引用：[`public/_v024/minigames/pass/index.html`](#f-25dac52eed)
+- 被引用：[`public/_v024/minigames/pass/index.html`](#f-25dac52eed)、[`test/dev.test.mjs`](10-deploy-meta.md#f-74e3acff70)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
@@ -579,7 +579,7 @@
 > 公开展示页骨架：打开 `showcase.html?u=<玩家号>` 查看某玩家的展示通行证，链接由 `app.js` 的 `copyShowcaseLink` 生成。引入 `showcase.css`、`card-viewer.css` 和模块脚本 `showcase.js`。
 
 - 类型 html · 25 行 · 1,109 字节 · blob `cf71746219` · 解析：parse5 · 带 BOM · 索引单元 19
-- 被引用：[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
+- 被引用：[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`test/dev.test.mjs`](10-deploy-meta.md#f-74e3acff70)、[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
 - 引用：[`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`public/_v024/minigames/pass/showcase.js`](03-frontend-js.md#f-eebb43dc84)
 
 | 位置 | 类型 | 元素 | 说明 |

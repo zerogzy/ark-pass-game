@@ -47,7 +47,8 @@
 }
 .play-card.is-hot::after { content: ""; position: absolute; top: 14px; right: 14px; width: 12px; height: 12px; border: 2px solid #14171c; border-radius: 50%; background: #ff5546; }
 .play-card-cast { position: absolute; inset: 0 24px 42px auto; width: 340px; overflow: hidden; }
-.play-card-cast img { position: absolute; top: 8px; right: 0; height: 330px; }
+/* 图只裁了露得出来的部分：电脑上是上半截，手机上再去掉右边伸出去的一条。改这里的尺寸要同步 make-posters.py */
+.play-card-cast img { position: absolute; top: 8px; right: 0; height: 165px; }
 .is-expedition .play-card-cast { right: 0; }
 .play-card-print { position: absolute; }
 .is-duel .play-card-print { top: 82px; left: 33px; width: 62px; }
@@ -61,8 +62,7 @@
   .play-card strong { top: 12px; left: 14px; font-size: 21px; }
   .play-card-line { height: 36px; padding: 0 12px; font-size: 12px; line-height: 36px; }
   .play-card-cast { inset: 0 0 36px; width: auto; }
-  .play-card-cast img { top: 26px; right: -38px; height: 194px; }
-  .is-expedition .play-card-cast img { right: -42px; }
+  .play-card-cast img { top: 26px; height: 140px; }
   .is-duel .play-card-print { top: 50px; left: 15px; width: 40px; }
   .is-expedition .play-card-print { top: 54px; left: 15px; width: 60px; height: 30px; background: repeating-linear-gradient(135deg, #fff 0 5px, transparent 5px 10px); }
   .play-card.is-hot::after { top: 10px; right: 10px; }
@@ -72,13 +72,13 @@
   .play-card strong { left: 24px; font-size: 28px; }
   .play-card-print { margin-left: -8px; }
   .play-card-cast { right: 0; width: 230px; }
-  .play-card-cast img { top: 14px; right: -46px; height: 290px; }
+  .play-card-cast img { top: 14px; right: -46px; height: 145px; }
 }
 
 /* ---------- 轮播里带人物的 ---------- */
 
 .guide-slide-cast { --lean: 64px; position: absolute; inset: 0 0 0 auto; width: 386px; background: linear-gradient(200deg, rgb(255 255 255 / .7), rgb(255 255 255 / .16)); clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%); }
-.guide-slide-cast img { position: absolute; top: 12px; right: 0; height: 330px; -webkit-user-drag: none; }
+.guide-slide-cast img { position: absolute; top: 12px; right: 0; height: 300px; -webkit-user-drag: none; }
 .guide-slide-cast + .guide-slide-stripe { --lean: 64px; position: absolute; inset: 0 328px 0 auto; width: 118px; background: repeating-linear-gradient(135deg, #17181b 0 11px, transparent 11px 22px); clip-path: polygon(var(--lean) 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%); }
 /* 深底的一张用白字，页码和圆点跟着换 */
 .guide-slide.is-dark { color: #fff; }
@@ -95,7 +95,7 @@
 @media (max-width: 760px) {
   .guide-slide-cast, .guide-slide-cast + .guide-slide-stripe { --lean: 36px; }
   .guide-slide-cast { width: 176px; }
-  .guide-slide-cast img { top: auto; right: -14px; bottom: 0; height: 196px; }
+  .guide-slide-cast img { top: auto; bottom: 0; height: 196px; }
   /* 放不下斜纹，会压到标题 */
   .guide-slide-cast + .guide-slide-stripe { display: none; }
 }

@@ -83,6 +83,7 @@ const web = http.createServer((req, res) => {
   const pathname = req.url.split('?')[0];
   if (pathname.startsWith(`${HOME}api/`)) forward(req, res, config.port);
   else if (pathname === '/') res.writeHead(302, { Location: HOME }).end();
+  else if (pathname === '/favicon.ico') res.writeHead(302, { Location: `${HOME}favicon.png` }).end();
   else sendFile(res, pathname);
 });
 web.on('error', (error) => {

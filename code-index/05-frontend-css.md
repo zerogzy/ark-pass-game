@@ -2441,9 +2441,9 @@
 
 > 首页「玩法」区两张海报的样式、轮播里带人物那几页的样式，以及打开新玩法时先显示的外框和 iframe 的样式。
 
-- 类型 css · 131 行 · 7,378 字节 · blob `869a53098c` · 解析：postcss · 索引单元 80
-- 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)
-- 引用：[`public/_v024/minigames/pass/play-frame.js`](03-frontend-js.md#f-cb834bdf79)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)
+- 类型 css · 131 行 · 7,450 字节 · blob `0db3f95c79` · 解析：postcss · 索引单元 80
+- 被引用：[`design/play/make-posters.py`](06-design-code.md#f-bdd6eae0b6)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/play-art.js`](03-frontend-js.md#f-ff979e0fa5)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)
+- 引用：[`design/play/make-posters.py`](06-design-code.md#f-bdd6eae0b6)、[`public/_v024/minigames/pass/play-frame.js`](03-frontend-js.md#f-cb834bdf79)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)
 
 #### <a id="u-06a10e14a9"></a>L1 · 首页「玩法」区的两张海报、轮播里带人物的几张，以及点开新玩法时先放的外框（play-frame.js）。
 
@@ -2453,7 +2453,7 @@
 
 海报部分的分段注释。
 
-#### <a id="u-1b49fcc812"></a>L5–54 · 和首页用同一组列宽，两张正好对齐上下的两列
+#### <a id="u-1b49fcc812"></a>L5–49 · 和首页用同一组列宽，两张正好对齐上下的两列
 
 「玩法」区的网格、两张海报各自的镭射底色、标题、底部状态行 `.play-card-line`、有奖励时的红点 `.is-hot`、人物和九宫格印花。
 
@@ -2468,27 +2468,33 @@
 | <a id="u-0cd687e07c"></a>L35–47 | `.play-card-line` |  | 11 |
 | <a id="u-f287543c04"></a>L48 | `.play-card.is-hot::after` |  | 9 |
 | <a id="u-5c4f5e1986"></a>L49 | `.play-card-cast` |  | 4 |
-| <a id="u-0a0881057a"></a>L50 | `.play-card-cast img` |  | 4 |
-| <a id="u-cead3ad926"></a>L51 | `.is-expedition .play-card-cast` |  | 1 |
-| <a id="u-d4ddeaf962"></a>L52 | `.play-card-print` |  | 1 |
-| <a id="u-310eb40286"></a>L53 | `.is-duel .play-card-print` |  | 3 |
-| <a id="u-5cb154b2c2"></a>L54 | `.play-card-print svg` |  | 3 |
 
-#### <a id="u-6bc3de1f3f"></a>L55–76 · 远征是几级往上走的斜纹
+#### <a id="u-c74ead6033"></a>L50–55 · 图只裁了露得出来的部分：电脑上是上半截，手机上再去掉右边伸出去的一条。改这里的尺寸要同步 make-posters.py
+
+电脑上海报里人物的位置和高度，以及九宫格印花的位置。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-b145fe1146"></a>L51 | `.play-card-cast img` |  | 4 |
+| <a id="u-e0b18e95bf"></a>L52 | `.is-expedition .play-card-cast` |  | 1 |
+| <a id="u-804737dab1"></a>L53 | `.play-card-print` |  | 1 |
+| <a id="u-cdda6e80ea"></a>L54 | `.is-duel .play-card-print` |  | 3 |
+| <a id="u-d56e45e0ad"></a>L55 | `.play-card-print svg` |  | 3 |
+
+#### <a id="u-51f1932d13"></a>L56–76 · 远征是几级往上走的斜纹
 
 残响远征海报上的阶梯斜纹，以及手机和平板宽度下海报的尺寸。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-4fc1df0e97"></a>L56 | `.is-expedition .play-card-print` |  | 6 |
-| <a id="u-93ff6ea692"></a>L58–69 | `@media (max-width: 760px)` |  | 10 条子规则 |
-| <a id="u-5e9c55c018"></a>L59 | `.home-play` | `@media (max-width: 760px)` | 2 |
-| <a id="u-555c594822"></a>L60 | `.play-card` | `@media (max-width: 760px)` | 1 |
-| <a id="u-eda62018e0"></a>L61 | `.play-card strong` | `@media (max-width: 760px)` | 3 |
-| <a id="u-7a29689b7b"></a>L62 | `.play-card-line` | `@media (max-width: 760px)` | 4 |
-| <a id="u-ce86cb4478"></a>L63 | `.play-card-cast` | `@media (max-width: 760px)` | 2 |
-| <a id="u-6eb19b5d0d"></a>L64 | `.play-card-cast img` | `@media (max-width: 760px)` | 3 |
-| <a id="u-8bf7d4a038"></a>L65 | `.is-expedition .play-card-cast img` | `@media (max-width: 760px)` | 1 |
+| <a id="u-2229292d30"></a>L57 | `.is-expedition .play-card-print` |  | 6 |
+| <a id="u-230519c3b2"></a>L59–69 | `@media (max-width: 760px)` |  | 9 条子规则 |
+| <a id="u-e49511cc56"></a>L60 | `.home-play` | `@media (max-width: 760px)` | 2 |
+| <a id="u-c0c131b6cd"></a>L61 | `.play-card` | `@media (max-width: 760px)` | 1 |
+| <a id="u-88efc103d0"></a>L62 | `.play-card strong` | `@media (max-width: 760px)` | 3 |
+| <a id="u-40fecd1bd4"></a>L63 | `.play-card-line` | `@media (max-width: 760px)` | 4 |
+| <a id="u-2a8add0816"></a>L64 | `.play-card-cast` | `@media (max-width: 760px)` | 2 |
+| <a id="u-43ac027e32"></a>L65 | `.play-card-cast img` | `@media (max-width: 760px)` | 2 |
 | <a id="u-99c2efda07"></a>L66 | `.is-duel .play-card-print` | `@media (max-width: 760px)` | 3 |
 | <a id="u-efb69bcda4"></a>L67 | `.is-expedition .play-card-print` | `@media (max-width: 760px)` | 5 |
 | <a id="u-4c5c552f2c"></a>L68 | `.play-card.is-hot::after` | `@media (max-width: 760px)` | 2 |
@@ -2533,7 +2539,7 @@
 | <a id="u-94feed1a50"></a>L95–101 | `@media (max-width: 760px)` |  | 5 条子规则 |
 | <a id="u-b01da890ee"></a>L96 | `.guide-slide-cast, .guide-slide-cast + .guide-slide-stripe` | `@media (max-width: 760px)` | 1 |
 | <a id="u-1c5932082f"></a>L97 | `.guide-slide-cast` | `@media (max-width: 760px)` | 1 |
-| <a id="u-46999556b6"></a>L98 | `.guide-slide-cast img` | `@media (max-width: 760px)` | 4 |
+| <a id="u-46999556b6"></a>L98 | `.guide-slide-cast img` | `@media (max-width: 760px)` | 3 |
 | <a id="u-9c88e7237b"></a>L100 | `.guide-slide-cast + .guide-slide-stripe` | `@media (max-width: 760px)` | 1 |
 
 #### <a id="u-d9be85b4c0"></a>L103–107 · 盖在主页上的新玩法，农庄的在 ui.css

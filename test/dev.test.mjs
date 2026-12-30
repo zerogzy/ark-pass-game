@@ -58,6 +58,25 @@ test('打开根路径跳到游戏，页面和图片都能取到', async () => {
   assert.equal(image.headers['content-type'], 'image/webp');
 });
 
+test('页面引用的图标都在，浏览器自己要的 favicon.ico 也有', async () => {
+  const jump = await get('/favicon.ico');
+  assert.equal(jump.status, 302);
+  assert.equal(jump.headers.location, `${HOME}favicon.png`);
+  const urls = new Set([jump.headers.location]);
+  const add = (from, list) => list.forEach((url) => urls.add(new URL(url, `http://dev${from}`).pathname));
+  for (const page of ['', 'showcase.html', 'farm/', 'duel/', 'expedition/']) {
+    const icons = [...String((await get(`${HOME}${page}`)).body).matchAll(/<link rel="(?:apple-touch-)?icon" href="([^"]+)"/g)].map(([, url]) => url);
+    assert.ok(icons.length > 0, page);
+    add(`${HOME}${page}`, icons);
+  }
+  add(HOME, JSON.parse((await get(`${HOME}manifest.webmanifest`)).body).icons.map((icon) => icon.src));
+  for (const url of urls) {
+    const image = await get(url);
+    assert.equal(image.status, 200, url);
+    assert.equal(image.headers['content-type'], 'image/png', url);
+  }
+});
+
 test('农庄页有没有斜杠都能打开，图片能取到', async () => {
   const jump = await get(`${HOME}farm`);
   assert.equal(jump.status, 301);
