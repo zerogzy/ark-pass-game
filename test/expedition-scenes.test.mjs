@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
+import { ENEMIES } from '../app/expedition/content/enemies.js';
 import { EVENTS } from '../app/expedition/content/events.js';
 import { PLACE_SCENES, ROOM_SCENES, sceneOf } from '../public/_v024/minigames/pass/expedition/js/scene-art.js';
 
@@ -21,4 +22,10 @@ test('刚看过的场景不会连着出现，剧情房间除外', () => {
     if (list.length > 1) assert.notEqual(sceneOf(id, list[0]), list[0], id);
   }
   assert.ok(sceneOf('没有这个房间'));
+});
+
+test('每位首领都有大图，不超过 150 KB', () => {
+  const bosses = [...ENEMIES.values()].filter((one) => one.kind === 'boss').map((one) => one.id);
+  assert.deepEqual(bosses.sort(), inside('bosses').sort());
+  for (const name of bosses) assert.ok(weight('bosses', name) <= 150, `${name} 太大`);
 });
