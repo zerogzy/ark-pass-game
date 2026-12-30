@@ -1,6 +1,6 @@
 """
 收藏品、分队、芯片图标：裁到内容、统一大小、转成透明底 webp。
-用法：python design/icons/bake.py 藏品图目录 分队图目录 立绘目录 小人定格目录 模型图目录 输出目录
+用法：python design/icons/bake.py 藏品图目录 分队图目录 立绘目录 小人定格目录 模型图目录 输出目录 [只做这几件收藏品，逗号隔开]
 输出目录是 media/expedition。对照表在 icons.json，mask.json 是要抠图的几件；芯片是 chips.py 画的。
 model/ 开头的官方没有，是 design/props 渲染的；touch 是在官方图上改色、加划痕。
 """
@@ -81,6 +81,9 @@ def main():
     items, bands, arts, poses, models, out = map(Path, sys.argv[1:7])
     folders = {'art': arts, 'pose': poses}
     table = json.loads(Path(__file__).with_name('icons.json').read_text(encoding='utf8'))
+    if len(sys.argv) > 7:
+        # 只补几件时不动别的图
+        table = {'relics': {name: table['relics'][name] for name in sys.argv[7].split(',')}, 'bands': {}, 'touch': table['touch']}
     jobs = {'relics': {}, 'bands': {}, 'chips': {}}
     for name, source in table['relics'].items():
         rule = MASKS.get(source)
@@ -91,13 +94,13 @@ def main():
         jobs['relics'][name] = touch(icon, table['touch'][name]) if name in table['touch'] else icon
     for name, source in table['bands'].items():
         jobs['bands'][name] = band(next(bands.glob(f'*{source}.png')))
-    for name in GLYPHS:
+    for name in GLYPHS if len(sys.argv) <= 7 else []:
         jobs['chips'][name] = chip(name).resize((SIDE, SIDE), Image.LANCZOS)
     for kind, icons in jobs.items():
         folder = out / kind
         folder.mkdir(parents=True, exist_ok=True)
         for stale in folder.glob('*.webp'):
-            if stale.stem not in icons:
+            if len(sys.argv) <= 7 and stale.stem not in icons:
                 stale.unlink()
         for name, icon in icons.items():
             icon.save(folder / f'{name}.webp', quality=86, method=6)
