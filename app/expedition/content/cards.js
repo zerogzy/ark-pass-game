@@ -1,4 +1,6 @@
 /** 全部牌，以及「某位干员的牌」「这支队伍能拿到的牌」怎么取。 */
+import { ROOM_CARDS } from './cards-room.js';
+import { CardBook } from './fuse.js';
 import { LINK_CARDS } from './links.js';
 import { NEUTRAL_CARDS } from './neutral.js';
 import { OPERATOR_LIST } from './ops/index.js';
@@ -7,10 +9,10 @@ const own = OPERATOR_LIST.flatMap((op) => op.cards.map((card) => ({ ...card, op:
 const tokens = OPERATOR_LIST.flatMap((op) => (op.tokens || []).map((card) => ({ ...card, op: op.code, token: true })));
 const JUNK = [{ id: 'noise', name: '杂音', kind: 'junk', cost: 0, tier: 0, fx: [], unplayable: true }];
 
-const every = [...own, ...LINK_CARDS, ...NEUTRAL_CARDS, ...tokens, ...JUNK];
+const every = [...own, ...LINK_CARDS, ...NEUTRAL_CARDS, ...tokens, ...ROOM_CARDS, ...JUNK];
 
-/** 取牌面一律走 CARDS.get(id)，这里可能换成会现拼的表。 */
-export const CARDS = new Map(every.map((card) => [card.id, card]));
+/** 取牌面一律走 CARDS.get(id)：双生炉焊出来的牌是现拼的，见 fuse.js。 */
+export const CARDS = new CardBook(every.map((card) => [card.id, card]));
 
 /** 图录里列的牌：小牌和杂音不算。 */
 export const CARD_IDS = [...own, ...LINK_CARDS, ...NEUTRAL_CARDS].map((card) => card.id);

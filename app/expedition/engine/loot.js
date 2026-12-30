@@ -65,8 +65,8 @@ export function gainRelic(run, id, events) {
 }
 
 export function gainCard(run, card, events) {
-  const { id, key, up, power, chip, grown } = card;
-  const own = { uid: run.nextUid, id, key, up, power, ...(chip ? { chip } : {}), ...(grown ? { grown } : {}) };
+  const { id, key, up, power, chip, grown, notch } = card;
+  const own = { uid: run.nextUid, id, key, up, power, ...(chip ? { chip } : {}), ...(grown ? { grown } : {}), ...(notch ? { notch } : {}) };
   run.nextUid += 1;
   run.deck.push(own);
   events.push({ type: 'card_gain', uid: own.uid, id });

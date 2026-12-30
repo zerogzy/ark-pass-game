@@ -148,7 +148,7 @@ const amountOf = (ctx, fx) => scaled(fx.n, ctx) + perBonus(ctx, fx.per) + growth
 function noteAura(ctx, fx) {
   const { battle, card, up, power } = ctx;
   battle.auraCount += 1;
-  const aura = { uid: `a${battle.auraCount}`, card: card?.id || null, key: card?.key || ctx.key || '', up, power, fx, n: 0, turn: 0, used: 0 };
+  const aura = { uid: `a${battle.auraCount}`, card: card?.id || null, key: card?.key || ctx.key || '', up, power, fx, from: card?.uid ?? null, n: 0, turn: 0, used: 0 };
   battle.auras = [...battle.auras, aura];
   ctx.events.push({ type: 'aura', uid: aura.uid, id: aura.card });
 }
