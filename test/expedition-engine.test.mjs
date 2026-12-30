@@ -240,3 +240,12 @@ test('计分：走得越深分越高，深度加倍率；没打几场就放弃�
   assert.equal(scoreOf(run, 'win').score, Math.round(win * 1.7));
   assert.equal(coinsOf(run, 9999), REWARD.max);
 });
+
+test('塔露拉：火墙没打破时焚城打两段，打破了只剩一段', () => {
+  const burnt = (block) => {
+    const scene = fight({ enemies: ['talulah'] });
+    Object.assign(scene.foe, { phase: 1, step: 2, block, status: {} });
+    return finish(scene).filter((event) => event.type === 'hit' && event.to === 'me').length;
+  };
+  assert.deepEqual([burnt(5), burnt(0)], [2, 1]);
+});

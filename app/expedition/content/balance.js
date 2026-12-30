@@ -18,11 +18,14 @@ export const TEAM_HP = 72;
 export const hpOf = ({ owned, stage }) => (owned ? 3 : 0) + (owned && stage >= 2 ? 3 : 0);
 
 /** 三层敌人的生命和攻击倍率。 */
-export const ACT_HP = [1.05, 1.15, 1.2];
-export const ACT_ATTACK = [1.05, 1.1, 1.15];
+export const ACT_HP = [0.98, 0.96, 0.92];
+export const ACT_ATTACK = [0.95, 0.85, 0.78];
+
+/** 首领的生命再乘这个数。 */
+export const BOSS_HP = 0.85;
 
 /** 按队伍人数给敌人加减生命：人多联动多，人少牌少，不补就差出二十个百分点。编队页会写出来。 */
-export const SIZE_HP = { 1: 1, 2: 1.1, 3: 1.15 };
+export const SIZE_HP = { 1: 1, 2: 1.04, 3: 1.05 };
 
 /** 拖到这一回合之后，敌人每回合攻势增加，免得无限拖下去。 */
 export const RAGE = { from: 13, strength: 2 };
@@ -35,7 +38,7 @@ export const REST_HEAL = 0.3;
 export const ACT_HEAL = 0.4;
 
 export const SUPPLY = { start: 60, battle: [14, 20], elite: [30, 38], boss: [70, 85] };
-export const PRICES = { card: 45, rareCard: 65, aceCard: 105, relic: 140, remove: 60, removeStep: 20, chip: 70, sell: [10, 18, 32, 55], sellChip: 20 };
+export const PRICES = { card: 45, rareCard: 65, aceCard: 105, relic: 230, remove: 60, removeStep: 20, chip: 70, sell: [10, 18, 32, 55], sellChip: 20 };
 
 /**
  * 拿牌时的机会：每一档（常见、少见、王牌）的权重，联动牌和中立牌占多少，已精修的机会按层数。
@@ -46,6 +49,10 @@ export const LOOT = {
   neutral: 0.12,
   refined: [0, 0.15, 0.3],
 };
+
+/** 行商一次摆几件收藏品；整局的房间最多给几件，再多就换成难得的牌。 */
+export const SHOP_RELICS = 2;
+export const ROOM_RELICS = 1;
 
 /** 收藏品有多大机会从和本队流派有关的里面挑，其余全池随机。 */
 export const RELIC_FIT = 0.5;

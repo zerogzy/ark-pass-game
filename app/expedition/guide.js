@@ -2,7 +2,7 @@
 import { getCard } from '../catalog.js';
 import { HttpError } from '../errors.js';
 import { BAND_LIST } from './content/bands.js';
-import { BIND_CAP, ENERGY, HAND_MAX, HAND_SIZE, PLAY_CAP, REWARD, SHUFFLE_CAP, SUPPLY } from './content/balance.js';
+import { BIND_CAP, ENERGY, HAND_MAX, HAND_SIZE, PLAY_CAP, REWARD, SHUFFLE_CAP, SIZE_HP, SUPPLY } from './content/balance.js';
 import { ACE, CARDS, cardsOf, linksOf, startingCards } from './content/cards.js';
 import { DEPTHS } from './content/depths.js';
 import { CARD_KINDS, NODES, PROFESSIONS, TEAMS } from './content/keywords.js';
@@ -107,6 +107,7 @@ export function previewSquad(state, keys) {
     squad: squad.map(memberView),
     hp: squadHp(squad),
     supply: SUPPLY.start,
+    foe_hp: SIZE_HP[squad.length] || 1,
     links: linkViews(squad.map((member) => member.code)),
     cards: squadCards(squad).map((card) => cardView(card)),
   };
