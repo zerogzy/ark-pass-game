@@ -1,17 +1,19 @@
 // 房间小游戏共用的部件：一样东西的方块、能点的格子、人头、进度格。各个房间的棋盘在 boards.js 和 boards-tale.js 里拼。
 import { esc } from '../../play/shell.js?v=20261230-87';
-import { bust } from './art.js?v=20261230-87';
+import { artImage, bust, cardArt } from './art.js?v=20261230-87';
 import { cardHtml } from './card.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
-import { relicIcon } from './relic-icons.js?v=20261230-87';
 
-const ICONS = { supply: 'supply', heal: 'heart', hp: 'hit', maxHp: 'heart', noise: 'noise', bomb: 'burn', none: 'wait', chip: 'chip', refine: 'hammer', remove: 'scissors' };
+const ICONS = { supply: 'supply', heal: 'heart', hp: 'hit', maxHp: 'heart', noise: 'noise', bomb: 'burn', none: 'wait', chip: 'chip', relic: 'chest', refine: 'hammer', remove: 'scissors' };
+/** 有自己图的几类。 */
+const FOLDERS = { relic: 'relics', chip: 'chips' };
 const BAD = ['hp', 'noise', 'bomb'];
 
-/** 一样东西的图样：牌用干员头像，收藏品用自己的图标。 */
+/** 一样东西的图样：牌、收藏品、芯片用自己的图，别的用线条图标。 */
 export function faceArt(face) {
-  if (face.type === 'card' && face.card?.owner) return `<img src="${bust(face.card.owner.key)}" alt="" draggable="false">`;
-  return face.type === 'relic' ? relicIcon(face.id) : icon(ICONS[face.type] || 'cards');
+  const line = icon(ICONS[face.type] || 'cards');
+  if (face.type === 'card' && face.card) return cardArt(face.card) + line;
+  return FOLDERS[face.type] && face.id ? artImage(FOLDERS[face.type], face.id) + line : line;
 }
 
 export const toneOf = (face) => (BAD.includes(face.type) || face.n < 0 ? 'is-bad' : `is-${face.type}`);

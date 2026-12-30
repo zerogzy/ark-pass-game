@@ -1,10 +1,10 @@
 // 局内顶上的常驻条：第几层、生命、补给、一排收藏品、牌组和菜单。作战时生命在四人脚下，这里只留层数和补给。
 import { ask, back, icon as shellIcon, openSheet, rollNumber, sound } from '../../play/shell.js?v=20261230-87';
+import { artImage } from './art.js?v=20261230-87';
 import { bandChip, showBand, taskCount } from './band.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { showRules } from './rules.js?v=20261230-87';
 import { game, pace } from './store.js?v=20261230-87';
-import { relicIcon } from './relic-icons.js?v=20261230-87';
 import { pickInstall, showCards, showRelics } from './views.js?v=20261230-87';
 
 const hud = document.querySelector('#hud');
@@ -79,7 +79,7 @@ export const setStep = (run) => {
 function paintStrip(relics) {
   const strip = hud.querySelector('.ex-strip');
   const html = [...relics].reverse().map((relic) => (
-    `<i class="ex-relic${relic.boss ? ' is-boss' : ''}${relic.used ? ' is-used' : ''}" data-relic="${relic.id}">${relicIcon(relic.id)}${relic.n ? `<b>${relic.n}</b>` : ''}</i>`
+    `<i class="ex-relic${relic.boss ? ' is-boss' : ''}${relic.used ? ' is-used' : ''}" data-relic="${relic.id}">${artImage('relics', relic.id)}${relic.n ? `<b>${relic.n}</b>` : ''}</i>`
   )).join('');
   if (strip.dataset.html === html) return;
   strip.dataset.html = html;

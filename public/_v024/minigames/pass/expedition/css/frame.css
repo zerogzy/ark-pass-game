@@ -102,10 +102,11 @@ body {
 .ex-word span { color: var(--muted); }
 .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(1.04rem, 1fr)); gap: .12rem; }
 
-.ex-relic { display: grid; flex: 0 0 auto; place-items: center; width: .48rem; height: .48rem; border-radius: .12rem; background: var(--ex-ink); color: #fff; }
+.ex-relic { display: grid; flex: 0 0 auto; place-items: center; width: .48rem; height: .48rem; border-radius: .12rem; background: radial-gradient(circle at 50% 38%, #4a505c, #1b1e24); color: #fff; }
+.ex-relic img { width: 90%; height: 90%; object-fit: contain; }
+.ex-running .ex-relic img ~ .pl-icon, .ex-relic img ~ .pl-icon, .ex-tile > i img ~ .pl-icon { display: none; }
 .ex-relic .pl-icon { width: .28rem; height: .28rem; }
-.ex-relic.is-boss { background: var(--coat); color: var(--coat-ink); }
-[data-theme="dark"] .ex-relic:not(.is-boss) { background: #f4f3ef; color: var(--ex-ink); }
+.ex-relic.is-boss { background: radial-gradient(circle at 50% 38%, #b0476a, #4a1428); color: #fff; }
 .ex-row-copy { display: grid; flex: 1 1 auto; gap: 2px; min-width: 0; }
 .ex-row-copy b { font-size: .15rem; }
 .ex-row-copy small { color: var(--muted); font-size: .13rem; line-height: 1.45; text-wrap: pretty; }

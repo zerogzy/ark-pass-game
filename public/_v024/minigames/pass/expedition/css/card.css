@@ -32,18 +32,11 @@ button.ex-card:hover:not(:disabled) { filter: brightness(1.04); }
   background: linear-gradient(200deg, #fff, var(--kind-soft) 46%, var(--kind));
 }
 .ex-card-art { container-type: size; }
-.ex-card-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; pointer-events: none; }
-/* 联动牌两个人各占一半，中间斜着切开 */
-.ex-card-art.is-link img { width: 58%; }
-.ex-card-art.is-link img:first-of-type { clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%); }
-.ex-card-art.is-link img:last-of-type { left: 42%; clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%); }
+.ex-card-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--focus, 12%); pointer-events: none; }
 .ex-card-chip { position: absolute; top: .04rem; right: .04rem; z-index: 1; display: inline-flex; align-items: center; gap: 2px; padding: 0 .05rem 0 3px; border-radius: .04rem; background: var(--foil); color: #17181b; font-size: .1rem; font-style: normal; font-weight: 700; line-height: .16rem; }
-.ex-running .ex-card-chip .pl-icon { width: .12rem; height: .12rem; }
-/* 说明长、画面被压扁时往下挪，露出整张脸而不是额头 */
-@container (min-aspect-ratio: 3 / 2) {
-  .ex-card-art img { object-position: 50% 42%; }
-}
-.ex-card-art > .pl-icon { position: absolute; inset: 0; width: 44%; height: 44%; margin: auto; color: #fff; }
+.ex-card-chip img { width: .14rem; height: .14rem; object-fit: contain; }
+.ex-card-art > .pl-icon { display: none; }
+.ex-card-art.is-bare > .pl-icon { display: block; position: absolute; inset: 0; width: 44%; height: 44%; margin: auto; color: #fff; }
 .ex-card-art > small {
   position: absolute;
   right: 0;

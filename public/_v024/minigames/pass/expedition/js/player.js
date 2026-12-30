@@ -1,11 +1,10 @@
 // 按先后播放服务器给的事件。数值以事件里写的为准，播完由 battle.js 用最新局面校准。
 import { sound, toast } from '../../play/shell.js?v=20261230-87';
-import { bust, faceOf } from './art.js?v=20261230-87';
+import { artImage, bust, faceOf } from './art.js?v=20261230-87';
 import { bandReward, bandStep } from './band.js?v=20261230-87';
 import { banner, move, pop, span, spotOf } from './fx.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { idOf } from './ops.js?v=20261230-87';
-import { relicIcon } from './relic-icons.js?v=20261230-87';
 import { statusName } from './foe.js?v=20261230-87';
 
 const GOOD = ['strength', 'regen', 'thorns'];
@@ -263,7 +262,7 @@ export function createPlayer(board) {
     },
     aura_fire: () => 60,
     relic({ id }) {
-      board.badge(relicIcon(id), id);
+      board.badge(artImage('relics', id), id);
       return 90;
     },
 

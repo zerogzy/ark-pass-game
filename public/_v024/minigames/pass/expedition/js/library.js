@@ -46,7 +46,7 @@ function paintBook() {
   const list = book[tab];
   const seen = list.filter((item) => item.seen).length;
   stage.querySelector('.ex-seg').innerHTML = TABS.map(([id, name]) => (
-    `<button class="ex-chip${id === tab ? ' is-on' : ''}" type="button" data-book="${id}">${name}</button>`)).join('') + `<b>${seen} / ${list.length}</b>`;
+    `<button class="${id === tab ? 'is-on' : ''}" type="button" data-book="${id}">${name}</button>`)).join('') + `<b>${seen} / ${list.length}</b>`;
   const shelf = stage.querySelector('.ex-shelf');
   shelf.className = `ex-shelf is-${tab}`;
   const groups = Map.groupBy(list.map((item, index) => ({ item, index })), ({ item }) => GROUP[tab](item));

@@ -7,7 +7,7 @@ import { icon } from './icons.js?v=20261230-87';
 import { restScene, shopScene } from './scenes.js?v=20261230-87';
 import { game } from './store.js?v=20261230-87';
 import { bigTile } from './tiles.js?v=20261230-87';
-import { confirmCard, pickCard, relicMark } from './views.js?v=20261230-87';
+import { chipMark, confirmCard, pickCard, relicMark } from './views.js?v=20261230-87';
 
 const stage = document.querySelector('#stage');
 let send = () => undefined;
@@ -28,7 +28,7 @@ const tag = (item) => (item.sale && !item.sold ? '<em class="ex-sale">半价</em
 
 /** 一件能买的小东西：收藏品、芯片。 */
 const ware = (kind, item, index) => `<button class="ex-buy${item.sold ? ' is-sold' : ''}" type="button" data-room="${kind}" data-index="${index}" ${item.sold ? 'disabled' : ''}>
-  ${kind === 'chip' ? `<i class="ex-relic is-chip">${icon('chip')}</i>` : relicMark(item)}<b>${esc(item.name)}</b>${price(item)}${tag(item)}</button>`;
+  ${kind === 'chip' ? chipMark(item) : relicMark(item)}<b>${esc(item.name)}</b>${price(item)}${tag(item)}</button>`;
 
 const service = (kind, name, label, item) => `<button class="ex-buy is-service${item.sold ? ' is-sold' : ''}" type="button" data-room="${kind}" ${item.sold ? 'disabled' : ''}>
   <i class="ex-relic">${icon(name)}</i><b>${label}</b>${item.price === undefined ? `<span class="ex-price">${item.note}</span>` : price(item)}</button>`;

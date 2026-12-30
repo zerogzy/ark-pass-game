@@ -1,8 +1,8 @@
 // 弹层里反复用到的几样：放大看一张牌、看牌组、看收藏品、从牌组里挑一张。
 import { esc, openSheet } from '../../play/shell.js?v=20261230-87';
+import { artImage } from './art.js?v=20261230-87';
 import { cardHtml, refinedOf } from './card.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
-import { relicIcon } from './relic-icons.js?v=20261230-87';
 import { getGuide } from './store.js?v=20261230-87';
 import { bigTile } from './tiles.js?v=20261230-87';
 
@@ -154,7 +154,8 @@ export function confirmCard(card, ok) {
 }
 
 /** 一件收藏品的图样。 */
-export const relicMark = (relic) => `<i class="ex-relic${relic.boss ? ' is-boss' : ''}">${relicIcon(relic.id)}</i>`;
+export const relicMark = (relic) => `<i class="ex-relic${relic.boss ? ' is-boss' : ''}">${artImage('relics', relic.id)}${icon('chest')}</i>`;
+export const chipMark = (chip) => `<i class="ex-relic is-chip">${artImage('chips', chip.id)}${icon('chip')}</i>`;
 
 export const relicRow = (relic, end = '') => `<div class="pl-row ex-relic-row">${relicMark(relic)}
   <span class="ex-row-copy"><b>${esc(relic.name)}</b><small>${esc(relic.text)}</small></span>${end}</div>`;

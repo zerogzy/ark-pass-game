@@ -3,7 +3,7 @@ import { esc, openSheet, sound } from '../../play/shell.js?v=20261230-87';
 import { cardHtml } from './card.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { game } from './store.js?v=20261230-87';
-import { relicMark } from './views.js?v=20261230-87';
+import { chipMark, relicMark } from './views.js?v=20261230-87';
 
 const stage = document.querySelector('#stage');
 const foot = document.querySelector('#go');
@@ -15,7 +15,7 @@ const TITLES = { battle: '作战胜利', elite: '强敌退散', boss: '首领倒
 function headHtml({ kind, supply, relic, chip }) {
   return `<header class="ex-loot"><h1>${TITLES[kind]}</h1><div>
     <span>${icon('supply')}<b>+${supply}</b></span>
-    ${chip ? `<button type="button" data-chip><i class="ex-relic is-chip">${icon('chip')}</i><b>${esc(chip.name)}</b></button>` : ''}
+    ${chip ? `<button type="button" data-chip>${chipMark(chip)}<b>${esc(chip.name)}</b></button>` : ''}
     ${relic ? `<button type="button" data-relic>${relicMark(relic)}<b>${esc(relic.name)}</b></button>` : ''}
   </div></header>`;
 }
@@ -58,7 +58,7 @@ stage.addEventListener('click', (event) => {
   if (pick) choose(Number(pick.dataset.pick));
   else if (event.target.closest('[data-chip]')) {
     const { chip } = game.run.reward;
-    openSheet({ title: `${chip.name}芯片`, body: `<p>${esc(chip.text)}</p>` });
+    openSheet({ title: `${chip.name}芯片`, body: `<div class="ex-relic-big">${chipMark(chip)}<p>${esc(chip.text)}</p></div>` });
   } else if (event.target.closest('[data-relic]')) {
     const { relic } = game.run.reward;
     openSheet({ title: relic.name, body: `<div class="ex-relic-big">${relicMark(relic)}<p>${esc(relic.text)}</p></div>` });
