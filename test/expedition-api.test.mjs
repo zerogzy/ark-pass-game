@@ -22,10 +22,11 @@ after(async () => {
 
 const DAY = 86400;
 const NOW = Date.UTC(2027, 0, 6, 4) / 1000; // 周三中午
-const SQUAD = ['char_010_chen:2', 'char_172_svrash:1', 'char_103_angel:2', 'char_120_hibisc:1'];
+/** 陈和能天使是抽到的，星熊没抽到也能带。 */
+const SQUAD = ['char_010_chen:2', 'char_103_angel:2', 'char_136_hsguma:1'];
 
 let seq = 0;
-async function addPlayer(keys = SQUAD.slice(0, 3), device = '') {
+async function addPlayer(keys = SQUAD.slice(0, 2), device = '') {
   seq += 1;
   const id = `RI-EXP${String(seq).padStart(4, '0')}`;
   const instances = keys.map((key, index) => ({ instance_id: seq * 100 + index, key }));
@@ -46,9 +47,17 @@ async function patchRun(me, change) {
   await query('UPDATE expedition_runs SET state_json = ? WHERE player_id = ?', [JSON.stringify(run), me.player_id]);
 }
 
+/** 开一局并跳过选分队，直接站在地图上；选分队在 expedition-bands.test.mjs 里测。 */
+async function depart(me, more = {}, now = NOW) {
+  const { step } = await begin(me, more, now);
+  await patchRun(me, (save) => Object.assign(save, { screen: 'map', bands: [] }));
+  const { run } = await store.getState(me, {}, now);
+  return { run, step };
+}
+
 /** 开一局，直接摆成最后一战只差一击，然后打赢或放弃。 */
 async function finish(me, { win = true, depth = 1, battles = 9, now = NOW } = {}) {
-  const { run, step } = await begin(me, { depth }, now);
+  const { run, step } = await depart(me, { depth }, now);
   await patchRun(me, (save) => {
     Object.assign(save.stats, { nodes: 24, depthNodes: 48, battles, elites: win ? 3 : 0, bosses: win ? 2 : 0 });
     save.act = 3;
@@ -62,22 +71,25 @@ async function finish(me, { win = true, depth = 1, battles = 9, now = NOW } = {}
   return store.act(me, { run_id: run.run_id, step: moved.step, action: { type: 'end_turn' } }, now);
 }
 
-test('开局：只能带自己有的和借用的，不能重复，不能跳级', async () => {
+test('开局：一到三位，谁都能带；抽到的才有加成，不能重复，不能跳级', async () => {
   const me = await addPlayer();
   const bad = (more, message) => assert.rejects(begin(me, more), message);
-  await bad({ squad: SQUAD.slice(0, 3) }, /要选 4 位/);
-  await bad({ squad: [...SQUAD.slice(0, 3), 'char_350_surtr:2'] }, /不在你的仓库/);
-  await bad({ squad: [...SQUAD.slice(0, 3), 'char_120_hibisc:2'] }, /不在你的仓库/);
-  await bad({ squad: [...SQUAD.slice(0, 3), SQUAD[0]] }, /只能带一次/);
-  await bad({ squad: 'x' }, /要选 4 位/);
+  await bad({ squad: [] }, /请选 1 到 3 位/);
+  await bad({ squad: [...SQUAD, 'char_350_surtr:2'] }, /请选 1 到 3 位/);
+  await bad({ squad: ['char_120_hibisc:1'] }, /还不能参加/);
+  await bad({ squad: ['__proto__'] }, /还不能参加/);
+  await bad({ squad: [SQUAD[0], 'chen'] }, /只能带一次/);
+  await bad({ squad: 'x' }, /请选 1 到 3 位/);
   await bad({ depth: 2 }, /先打通/);
   await bad({ depth: 9 }, /没有这个深度/);
   await bad({ depth: '1' }, /没有这个深度/);
   await bad({ request_id: '' }, /缺少请求编号/);
-  const { run, step } = await begin(me);
+  // 谎报没有的阶段没用，以仓库为准。
+  const { run, step } = await begin(me, { squad: ['char_010_chen:1', 'exusiai', 'char_136_hsguma:2'] });
   assert.equal(step, 0);
   assert.equal(run.deck.length, 12);
-  assert.equal(run.squad.filter((member) => member.borrowed).length, 1);
+  assert.deepEqual(run.squad.map((member) => [member.code, member.owned, member.stage]), [['chen', true, 2], ['exusiai', true, 2], ['hoshiguma', false, 1]]);
+  assert.equal(run.deck.filter((card) => card.refined).length, 2);
   await assert.rejects(begin(me), /还有一局/);
 });
 
@@ -86,7 +98,8 @@ test('同一个开局请求重发，拿到的是同一局；卡被回收了也�
   const first = await begin(me, { request_id: 'same' });
   assert.deepEqual(await begin(me, { request_id: 'same' }), first);
   await query('UPDATE players SET state_json = ? WHERE player_id = ?', [JSON.stringify({ balance: 100, instances: [] }), me.player_id]);
-  const moved = await store.act(me, { run_id: first.run.run_id, step: 0, action: { type: 'move', node: first.run.map.options[0] } }, NOW);
+  const moved = await store.act(me, { run_id: first.run.run_id, step: 0, action: { type: 'choose_band', id: first.run.bands.find((band) => !band.locked).id } }, NOW);
+  assert.equal(moved.run.screen, 'map');
   const state = await store.getState(me, {}, NOW + 5 * DAY);
   assert.deepEqual(state.run, moved.run);
   assert.equal(state.step, 1);
@@ -94,7 +107,7 @@ test('同一个开局请求重发，拿到的是同一局；卡被回收了也�
 
 test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新', async () => {
   const me = await addPlayer();
-  const { run } = await begin(me);
+  const { run } = await depart(me);
   const act = (step, action) => store.act(me, { run_id: run.run_id, step, action }, NOW);
   await act(0, { type: 'move', node: run.map.options[0] });
   const [one1, one2] = await Promise.all([act(1, { type: 'end_turn' }), act(1, { type: 'end_turn' })]);
@@ -175,19 +188,21 @@ test('周榜：按本周最高分排，带自己的名次，换周清空', async
   assert.ok(!JSON.stringify(top).includes(a.player_id));
 });
 
-test('选人：拥有的每位一条，预览带生命、加成和牌；图鉴齐全', async () => {
+test('选人：每位干员一条，用拥有的最高阶段；预览带生命、联动和牌；图鉴齐全', async () => {
   const me = await addPlayer(['char_010_chen:1', 'char_010_chen:2', 'char_010_chen:1', 'char_123_fang:1']);
-  const { owned, borrowed } = await store.getRoster(me);
-  assert.deepEqual(owned.map((item) => [item.key, item.keys.length]), [['char_010_chen:2', 2], ['char_123_fang:1', 1]]);
-  assert.equal(borrowed.length, 7);
-  assert.equal(owned[0].cards.length, 3);
-  assert.ok(owned[0].cards.some((item) => item.signature));
-  const preview = await store.getPreview(me, { squad: ['char_010_chen:2', 'char_208_melan:1'] });
-  assert.equal(preview.cards.length, 6);
-  assert.deepEqual(preview.bonuses.map((item) => item.id), ['warrior:2']);
+  const { operators } = await store.getRoster(me);
+  assert.equal(operators.length, 12);
+  const chen = operators.find((item) => item.code === 'chen');
+  assert.deepEqual([chen.key, chen.owned, chen.starting.length, chen.aces.length], ['char_010_chen:2', true, 4, 3]);
+  for (const item of operators) assert.ok(item.mech.text && item.talent.text && item.paths.length === 3, item.name);
+  const preview = await store.getPreview(me, { squad: ['chen', 'char_136_hsguma:1'] });
+  assert.equal(preview.cards.length, 10);
+  assert.deepEqual(preview.links[0].cards, [{ id: 'link_chen_hoshiguma', name: '近卫局联手' }]);
+  assert.ok(preview.links[0].text);
+  assert.deepEqual((await store.getPreview(me, { squad: [] })).cards, []);
   const { statuses, relics, depths } = guide();
-  assert.deepEqual([statuses.length, depths.length], [8, 8]);
-  assert.ok(relics.every((relic) => relic.text));
+  assert.equal(depths.length, 8);
+  assert.ok([...statuses, ...relics].every((item) => item.name && item.text));
   assert.ok(!/普通|稀有|史诗|传说|究极/.test(JSON.stringify(guide())));
 });
 
@@ -198,23 +213,23 @@ test('图录：见过的才给内容，打完一局还在，没见过的只有�
   assert.deepEqual([empty.cards, empty.relics, empty.enemies].map(count), [0, 0, 0]);
   assert.ok(empty.enemies.every((item) => !item.name && !item.key) && empty.cards.every((item) => !item.name));
 
-  const { run } = await begin(me);
+  const { run } = await depart(me);
   await store.act(me, { run_id: run.run_id, step: 0, action: { type: 'move', node: run.map.options[0] } }, NOW);
   const during = await store.getCodex(me, {}, NOW);
   assert.equal(count(during.cards), new Set(run.deck.map((card) => card.id)).size);
   assert.ok(count(during.enemies) >= 1);
-  assert.ok(during.cards.filter((item) => item.seen).every((item) => item.text && item.owner));
+  assert.ok(during.cards.filter((item) => item.seen).every((item) => item.text));
 
   await store.act(me, { run_id: run.run_id, step: 1, action: { type: 'abandon' } }, NOW);
   assert.deepEqual(await store.getCodex(me, {}, NOW), during);
   assert.equal((await store.getState(me, {}, NOW)).progress.stats.seen, undefined);
-  await begin(me, { squad: ['char_010_chen:2', 'char_208_melan:1', 'char_209_ardign:1', 'char_124_kroos:1'] });
+  await begin(me, { squad: ['w'] });
   assert.ok(count((await store.getCodex(me, {}, NOW)).cards) > count(during.cards));
 });
 
 test('入口上的一句话不超过 11 个字', async () => {
   const me = await addPlayer();
-  assert.deepEqual(await store.getSummary(me), { line: '选四位干员出发', hot: false });
+  assert.deepEqual(await store.getSummary(me), { line: '选一到三位干员出发', hot: false });
   const { run } = await begin(me);
   assert.deepEqual(await store.getSummary(me), { line: '第 1 层进行中', hot: true });
   await store.act(me, { run_id: run.run_id, step: 0, action: { type: 'abandon' } }, NOW);
@@ -238,7 +253,7 @@ test('路由都要登录，登录后能用', async () => {
   for (const name of ['state', 'guide', 'roster', 'rank', 'codex']) assert.equal((await post(name, {}, headers)).statusCode, 200, name);
   assert.equal((await post('preview', { squad: SQUAD }, headers)).json().hp > 60, true);
   const { run } = (await post('start', { request_id: 'web', depth: 1, squad: SQUAD }, headers)).json();
-  const reply = await post('action', { run_id: run.run_id, step: 0, action: { type: 'move', node: run.map.options[0] } }, headers);
-  assert.equal(reply.json().run.screen, 'battle');
+  const reply = await post('action', { run_id: run.run_id, step: 0, action: { type: 'choose_band', id: run.bands.find((band) => !band.locked).id } }, headers);
+  assert.equal(reply.json().run.screen, 'map');
   await app.close();
 });

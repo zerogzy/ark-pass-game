@@ -94,19 +94,20 @@ test('联动牌两位都在队里才出现，任意两位都有一句话', () =>
   for (const a of codes) for (const b of codes) if (a < b) assert.ok(pairNote(a, b), `${a} ${b}`);
 });
 
-test('蓝毒：一段一层，回合结束发作再减半，不看护盾；毒死最后一名就赢', () => {
+test('蓝毒：一段一层，回合结束发作再退三分之一，不看护盾；毒死最后一名就赢', () => {
   const run = fight(['bluep'], ['bluep_double', 'bluep_coat', 'bluep_catalyze']);
   play(run, 'bluep_double');
   assert.equal(foeOf(run).status.venom, 2);
   play(run, 'bluep_coat');
-  assert.equal(foeOf(run).status.venom, 5);
+  const once = foeOf(run).status.venom;
+  assert.ok(once > 2);
   play(run, 'bluep_catalyze');
-  assert.equal(foeOf(run).status.venom, 10);
+  assert.equal(foeOf(run).status.venom, once * 2);
   foeOf(run).block = 50;
   const { hp } = foeOf(run);
   endTurn(run, []);
-  assert.equal(foeOf(run).hp, hp - 10);
-  assert.equal(foeOf(run).status.venom, 5);
+  assert.equal(foeOf(run).hp, hp - once * 2);
+  assert.equal(foeOf(run).status.venom, once * 2 - Math.ceil((once * 2) / 3));
 
   const last = fight(['bluep'], ['bluep_coat'], { hp: 6 });
   play(last, 'bluep_coat');
@@ -126,7 +127,7 @@ test('羽毛笔：打中几名回几点；击倒记笔，到数了每段更疼�
   run.battle.hand = [{ uid: 50, id: 'crow_cut', key: run.squad[0].key, up: false, power: 1 }];
   const { hp } = foeOf(run);
   play(run, 'crow_cut');
-  assert.equal(hp - foeOf(run).hp, 2 * (4 + 2));
+  assert.equal(hp - foeOf(run).hp, 2 * (CARDS.get('crow_cut').fx[0].n + 2));
 });
 
 test('死芒：开场一名，烧牌再来，满三名改为升级；悼词不能拿悼词', () => {

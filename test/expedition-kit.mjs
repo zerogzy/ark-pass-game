@@ -15,7 +15,11 @@ export const CODES = [...OPERATORS.keys()];
 
 export const squadOf = (codes, owned = false, stage = 1) => codes.map((code) => memberOf(getCard(`${OPERATORS.get(code).id}:${stage}`), owned));
 
-export const newRun = ({ squad = PLAIN, ...more } = {}) => createRun({ runId: 'test', seed: 7, depth: 1, ...more, squad: squadOf(squad) });
+/** 开一局，直接站在地图上；分队在 expedition-bands.test.mjs 里测，这里不带。 */
+export const newRun = ({ squad = PLAIN, ...more } = {}) => {
+  const run = createRun({ runId: 'test', seed: 7, depth: 1, ...more, squad: squadOf(squad) });
+  return Object.assign(run, { screen: 'map', bands: [] });
+};
 
 let uid = 1000;
 const ownerKey = (id) => {

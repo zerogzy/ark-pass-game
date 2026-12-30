@@ -8,7 +8,7 @@ import { emit, runEffects } from './effects.js';
 import { hook } from './mechs.js';
 import { pickOne } from './rng.js';
 import { fire } from './triggers.js';
-import { alive, perBonus, val } from './values.js';
+import { alive, endAim, perBonus, val } from './values.js';
 
 export const alliesOf = (battle, id) => battle.allies.filter((ally) => ally.id === id);
 
@@ -55,14 +55,15 @@ export function removeAlly(ctx, ally) {
   fire({ ...ctx, ally }, 'allyDown');
 }
 
-/** 让一个随从行动一次。指定单个目标的动作打 focus，没有就随机一名敌人。 */
+/** 让一个随从行动一次。指定单个目标的动作打 focus，没有就随机一名敌人，回合结束时打生命最低的。 */
 export function allyAct(ctx, ally, list = SUMMONS.get(ally.id).act) {
   const { run, battle, events } = ctx;
   const foes = alive(battle);
   if (!foes.length || battle.over || !list) return;
-  if (!(ctx.focus?.hp > 0) && foes.length > 1) battle.random = true;
+  const sure = ctx.focus?.hp > 0 ? ctx.focus : endAim(battle);
+  if (!sure && foes.length > 1) battle.random = true;
   events.push({ type: 'summon_act', who: ally.uid, id: ally.id });
-  const target = ctx.focus?.hp > 0 ? ctx.focus : pickOne(run, foes);
+  const target = sure || pickOne(run, foes);
   const mine = { ...ctx, src: ally, target, by: ally.uid, act: 'attack', key: ally.key, power: ally.power, up: false, card: null };
   runEffects(mine, list);
   fire(mine, 'summonAct');

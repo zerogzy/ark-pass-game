@@ -4,7 +4,7 @@
  * node tools/expedition-sim.mjs [每队局数，默认 60] [--team=texas,chen/w …] [--size=1,2,3] [--depth=1,8] [--tier=mid] [--cards] [--relics] [--bands] [--band=mind] [--procs=6]
  * --team 指定队伍（队伍之间用 / 隔开），--size 跑这几种人数的全部组合。--tier：new 都没抽到，mid 精一，high 精二。
  * --band 指定分队，all 是每支都跑这么多局，不写就随机选；--bands 列出每支分队的通关率和做成了几档任务。
- * --cards 列出每张牌对通关率的影响，--relics 列出收藏品的。几个子进程一起跑，尽量在一分钟内跑完。
+ * --cards 列出每张牌的影响、选取率（奖励里出现几次、拿了几次）、出手率（到手几次、打出几次），--relics 列出收藏品的。几个子进程一起跑，尽量在一分钟内跑完。
  */
 import { fork } from 'node:child_process';
 import os from 'node:os';
@@ -38,8 +38,34 @@ export function squadOf(codes, tier = 'mid') {
   return codes.map((code) => memberOf(getCard(`${OPERATORS.get(code).id}:${stage}`), owned));
 }
 
-/** 记第三层每回合看到、打出多少张，回合结束时剩下几张打不出去。 */
+function count(table, id, field) {
+  if (!id) return;
+  table[id] ||= { offered: 0, taken: 0, drawn: 0, played: 0 };
+  table[id][field] += 1;
+}
+
+/** 牌在开打时就编了号，打完一场后从整局牌组里也找得到。 */
+function idOf(run, uid) {
+  const { battle } = run;
+  const piles = battle ? [battle.hand, battle.draw, battle.discard, battle.exhaust || []] : [];
+  return [...piles, run.deck].flat().find((card) => card.uid === uid)?.id;
+}
+
+/** 奖励里给了哪几张、拿了哪一张。 */
+function offers(run, action, tally) {
+  if (run.screen !== 'reward' || !['take_card', 'skip_card'].includes(action.type)) return;
+  run.reward.cards.forEach((card, index) => {
+    count(tally.cards, card.id, 'offered');
+    if (action.type === 'take_card' && action.index === index) count(tally.cards, card.id, 'taken');
+  });
+}
+
+/** 记每张牌到手、打出的次数，再记第三层每回合看到、打出多少张，回合结束时剩下几张打不出去。 */
 function track(run, action, events, tally) {
+  for (const event of events) {
+    if (event.type === 'draw') count(tally.cards, idOf(run, event.uid), 'drawn');
+    if (event.type === 'play' && !event.again) count(tally.cards, idOf(run, event.uid), 'played');
+  }
   if (run.act !== 3 || !run.battle) return;
   for (const event of events) {
     if (event.type === 'draw') tally.seen += 1;
@@ -52,7 +78,7 @@ export function playRun(codes, tier, depth, seed, band = '') {
   const random = sampler(seed * 7919 + depth);
   const run = createRun({ runId: `sim-${seed}`, seed: Math.floor(random() * 2 ** 32), depth, squad: squadOf(codes, tier) });
   if (band) run.bands = [band];
-  const tally = { seen: 0, played: 0, turns: 0, stuck: 0, held: 0, longest: 0 };
+  const tally = { seen: 0, played: 0, turns: 0, stuck: 0, held: 0, longest: 0, cards: {} };
   const fights = [];
   const cards = new Set();
   let steps = 0;
@@ -68,6 +94,7 @@ export function playRun(codes, tier, depth, seed, band = '') {
         tally.held += battle.hand.length + battle.played;
       }
     }
+    offers(run, action, tally);
     const events = perform(run, action);
     track(run, action, events, tally);
     if (battle?.over) fights.push([battle.kind, act, battle.turn]);
@@ -110,6 +137,23 @@ function reportItems(results, field, names) {
   }
   const rows = [...stats].map(([id, { n, lift }]) => ({ id, n, lift: (100 * lift) / n })).filter((row) => row.n >= 20).sort((a, b) => b.lift - a.lift);
   console.log(rows.map(({ id, n, lift }) => `${names.get(id).name}(${id}) ${lift.toFixed(0)}[${n}]`).join('，'));
+}
+
+/** 选取率和出手率，按干员分组，出手率低的在前。 */
+function reportUse(results) {
+  const total = {};
+  for (const { tally } of results) {
+    for (const [id, entry] of Object.entries(tally.cards)) {
+      total[id] ||= { offered: 0, taken: 0, drawn: 0, played: 0 };
+      for (const field of Object.keys(entry)) total[id][field] += entry[field];
+    }
+  }
+  const rows = Object.entries(total).filter(([id]) => CARDS.has(id));
+  for (const [op, list] of Map.groupBy(rows, ([id]) => id.split('_')[0])) {
+    const lines = list.sort((a, b) => a[1].played / (a[1].drawn || 1) - b[1].played / (b[1].drawn || 1));
+    const text = lines.map(([id, use]) => `${CARDS.get(id).name} 出${percent(use.played, use.drawn)}[${use.drawn}] 选${percent(use.taken, use.offered)}[${use.offered}]`);
+    console.log(`${op}：${text.join('，')}`);
+  }
 }
 
 /** 几个子进程分着跑，留一半以上的核给机器上别的活。 */
@@ -157,7 +201,10 @@ async function main() {
     }
   }
   if (args.includes('--chips')) reportItems(results, 'chips', CHIPS);
-  if (args.includes('--cards')) reportItems(results, 'cards', CARDS);
+  if (args.includes('--cards')) {
+    reportItems(results, 'cards', CARDS);
+    reportUse(results);
+  }
   if (args.includes('--relics')) reportItems(results, 'relics', RELICS);
 }
 

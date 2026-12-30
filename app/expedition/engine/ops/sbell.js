@@ -5,7 +5,7 @@ import { addGauge, gaugeOf } from '../gauges.js';
 import { alive, has, isOurs, stacks, val } from '../values.js';
 import { canHold, markHeld } from './hold.js';
 
-const CAP = 8;
+const CAP = 10;
 /** 雪到这么厚，踩上去才挨冻。 */
 const DEEP = 3;
 const NEED = { normal: 3, elite: 4, boss: 5 };
@@ -16,7 +16,8 @@ const THAW = { rate: 0.12, boss: 25 };
 const stateOf = (battle) => battle.ops.sbell;
 export const snowOf = (battle) => gaugeOf(battle, 'snow');
 export const isFrozen = (foe) => Boolean(foe) && stacks(foe, 'frozen') > 0;
-export const isQuiet = (battle) => battle.attacks === 0;
+/** 静默：这回合至多打 1 张攻击牌。 */
+export const isQuiet = (battle) => battle.attacks <= 1;
 const needOf = (foe) => NEED[ENEMIES.get(foe.id).kind] + (foe.thaws || 0);
 
 /** 积雪加几层；有无垠的雪景时每多一层全场掉血。 */
@@ -134,7 +135,7 @@ export const SBELL_MECH = {
       return keep ? ['花掉积雪，留下 ', env.number(keep), ' 层'] : ['花光积雪'];
     },
     refreeze: () => ['花掉的积雪还回来'],
-    trample: (env, fx) => ['所有敌人立刻踩一次雪，静默时踩两次', ...(val(fx.n, env.up) > 1 ? ['，寒冷翻倍'] : [])],
+    trample: (env, fx) => ['所有敌人立刻踩一次雪，这回合至多打过 1 张攻击牌就踩两次', ...(val(fx.n, env.up) > 1 ? ['，寒冷翻倍'] : [])],
     slippery: () => ['这回合敌人踩雪算两次'],
     hush: () => ['这回合再打攻击牌，每张失去 2 层积雪'],
     gift: (env, fx) => ['给目标埋 1 颗伤害 ', env.number(fx.n), ` 的炸弹，${fx.left} 回合后爆炸；它解冻时立刻爆炸，伤害翻倍`],
@@ -161,7 +162,7 @@ export const SBELL_MECH = {
     snow: { text: '每有一层积雪', count: ({ battle }) => snowOf(battle) },
   },
   conditions: {
-    quiet: { text: '若这回合没打过攻击牌', test: ({ battle }) => isQuiet(battle) },
+    quiet: { text: '若这回合至多打过 1 张攻击牌', test: ({ battle }) => isQuiet(battle) },
     foeFrozen: { text: '若目标冻结', test: ({ target }) => isFrozen(target) },
     foeWarm: { text: '若目标没有冻结', test: ({ target }) => Boolean(target) && !isFrozen(target) },
     snowDeep: { text: '若积雪超过 8 层', test: ({ battle }) => snowOf(battle) > CAP },
@@ -225,6 +226,6 @@ export const SBELL_MECH = {
   }],
   rate({ battle }) {
     const chill = alive(battle).reduce((sum, foe) => sum + stacks(foe, 'cold') * 3 + (isFrozen(foe) ? 6 : 0), 0);
-    return snowOf(battle) * (2.2 + alive(battle).length * 1.6) + chill + (isQuiet(battle) ? 4 : 0) + stateOf(battle).daily * 14 + (stateOf(battle).saved ? 0 : 8);
+    return snowOf(battle) * (2.2 + alive(battle).length * 1.6) + chill + (isQuiet(battle) ? 10 : 0) + stateOf(battle).daily * 14 + (stateOf(battle).saved ? 0 : 8);
   },
 };
