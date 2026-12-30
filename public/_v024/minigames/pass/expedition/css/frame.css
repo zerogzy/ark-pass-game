@@ -3,7 +3,7 @@
 /* 标题字，只含远征里会出现的字，由 design/play/make-font.py 裁出 */
 @font-face {
   font-family: "Echo Print SC";
-  src: url("../../fonts/expedition-sc.woff2?v=20261230-87") format("woff2");
+  src: url("../../fonts/expedition-sc.woff2?v=20261230-88") format("woff2");
   font-weight: 800;
   font-display: swap;
 }
@@ -118,13 +118,6 @@ body {
 .ex-rules i .pl-icon { width: 25px; height: 25px; }
 .ex-rules b { align-self: end; font-size: 15px; }
 .ex-rules span { align-self: start; color: var(--muted); font-size: 13px; }
-
-/* 键盘操作，只给用鼠标的电脑看 */
-.ex-keys { display: none; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 2; }
-.ex-keys kbd { padding: 1px 7px; border: 1px solid var(--btn-border); border-radius: 5px; background: var(--field-bg); color: var(--text); font: 700 12px/1.5 var(--display); }
-@media (hover: hover) and (pointer: fine) {
-  .ex-keys { display: block; }
-}
 
 .ex-zoom { display: grid; justify-content: center; padding: 4px 0 8px; }
 .ex-zoom .ex-card { width: 232px; }

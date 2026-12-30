@@ -1,5 +1,5 @@
 // 牌面上的字：整句说明、变过的数字怎么上色。小牌面的要点由服务器给（card.brief），这里只管写法。
-import { esc } from '../../play/shell.js?v=20261230-87';
+import { esc } from '../../play/shell.js?v=20261230-88';
 
 /** 状态的中文名和颜色归类，图标用同一个代号。 */
 export const STATUS_NAMES = {

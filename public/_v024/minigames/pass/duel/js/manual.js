@@ -1,8 +1,8 @@
 // 规则：每条配一块小棋盘，循环演一遍。
-import { jobIcon } from '../../play/icons.js?v=20261230-87';
-import { esc, isStill, openSheet } from '../../play/shell.js?v=20261230-87';
-import { store } from './data.js?v=20261230-87';
-import { backHtml, dressPiece, pieceHtml } from './piece.js?v=20261230-87';
+import { jobIcon } from '../../play/icons.js?v=20261230-88';
+import { esc, isStill, openSheet } from '../../play/shell.js?v=20261230-88';
+import { store } from './data.js?v=20261230-88';
+import { backHtml, dressPiece, pieceHtml } from './piece.js?v=20261230-88';
 
 const AMIYA = 'char_002_amiya:1';
 const CHEN = 'char_010_chen:1';
@@ -109,9 +109,8 @@ async function playDemo(box, wait) {
 
 const rowHtml = (code, name, text) => `<section class="du-lesson">${demoHtml(code)}<div><h3>${name}</h3><p>${esc(text)}</p></div></section>`;
 
-/** 只在有键盘的电脑上显示，见 pages.css。 */
-const KEYS = `<section class="du-lesson is-plain du-keys"><div><h3>键盘</h3>
-  <p><kbd>1</kbd>–<kbd>5</kbd> 选牌，<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 选格，<kbd>回车</kbd> 落子</p></div></section>`;
+const KEYS = `<div class="pl-keys"><h3>键盘</h3>
+  <p><kbd>1</kbd>–<kbd>5</kbd> 选牌，<kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 选格，<kbd>回车</kbd> 落子</p></div>`;
 
 /** onLesson 点了「练一局」时执行。 */
 export function openManual(onLesson) {
@@ -122,7 +121,7 @@ export function openManual(onLesson) {
     wide: true,
     body: `${rowHtml('base', '翻面', '挨着的两条边比点数，大的把小的翻成自己的。A 是 10。')}
       <section class="du-lesson is-plain"><div><h3>胜负</h3><p>下满九格，棋子多的赢。${esc(tie)}</p></div></section>
-      ${KEYS}${Object.entries(rules).map(([code, { name, text }]) => rowHtml(code, name, text)).join('')}`,
+      ${Object.entries(rules).map(([code, { name, text }]) => rowHtml(code, name, text)).join('')}${KEYS}`,
     foot: '<button class="btn" type="button" data-act="lesson">练一局</button>',
     actions: {
       lesson(button, self) {

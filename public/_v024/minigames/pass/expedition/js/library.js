@@ -1,10 +1,10 @@
 // 图录和榜单两个分页。
-import { api, esc, openSheet, run as guard } from '../../play/shell.js?v=20261230-87';
-import { avatarHtml } from '../../avatar.js?v=20261230-87';
-import { bust } from './art.js?v=20261230-87';
-import { cardHtml } from './card.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { relicMark, zoomCard } from './views.js?v=20261230-87';
+import { api, esc, openSheet, run as guard } from '../../play/shell.js?v=20261230-88';
+import { avatarHtml } from '../../avatar.js?v=20261230-88';
+import { bust } from './art.js?v=20261230-88';
+import { cardHtml } from './card.js?v=20261230-88';
+import { icon } from './icons.js?v=20261230-88';
+import { relicMark, zoomCard } from './views.js?v=20261230-88';
 
 const stage = document.querySelector('#stage');
 const FOE_KIND = { normal: '残响', elite: '强敌', boss: '首领' };

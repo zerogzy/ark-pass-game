@@ -42,7 +42,7 @@
 
 > 九宫对弈的网页：顶栏、骨架和底部导航的外壳，加载四份样式、预取全部脚本，入口是 `js/app.js`。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开。
 
-- 类型 html · 71 行 · 3,947 字节 · blob `22863942a5` · 解析：parse5 · 索引单元 52
+- 类型 html · 71 行 · 3,947 字节 · blob `1bde945122` · 解析：parse5 · 索引单元 52
 - 被引用：[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
 - 引用：[`public/_v024/minigames/pass/duel/css/deck.css`](05-frontend-css.md#f-adc9df6746)、[`public/_v024/minigames/pass/duel/css/match.css`](05-frontend-css.md#f-2d5e01e200)、[`public/_v024/minigames/pass/duel/css/pages.css`](05-frontend-css.md#f-b78b3eb230)、[`public/_v024/minigames/pass/duel/css/piece.css`](05-frontend-css.md#f-f89de94bc9)、[`public/_v024/minigames/pass/duel/js/app.js`](03-frontend-js.md#f-f2d5e29409)、[`public/_v024/minigames/pass/duel/js/arena.js`](03-frontend-js.md#f-a80c8cd6ea)、[`public/_v024/minigames/pass/duel/js/auto-deck.js`](03-frontend-js.md#f-713ad0bbfb)、[`public/_v024/minigames/pass/duel/js/data.js`](03-frontend-js.md#f-5e1f724e57)、[`public/_v024/minigames/pass/duel/js/deck.js`](03-frontend-js.md#f-ce791b6bd6)、[`public/_v024/minigames/pass/duel/js/home.js`](03-frontend-js.md#f-c0bf814b64)、[`public/_v024/minigames/pass/duel/js/lesson.js`](03-frontend-js.md#f-98c0c5aa30)、[`public/_v024/minigames/pass/duel/js/manual.js`](03-frontend-js.md#f-bcf8614c43)、[`public/_v024/minigames/pass/duel/js/match.js`](03-frontend-js.md#f-28c1d46c8f)、[`public/_v024/minigames/pass/duel/js/piece.js`](03-frontend-js.md#f-aeaf407ffa)、[`public/_v024/minigames/pass/duel/js/pointer.js`](03-frontend-js.md#f-56e8f587ec)、[`public/_v024/minigames/pass/duel/js/rank.js`](03-frontend-js.md#f-4c0cbca9ca)、[`public/_v024/minigames/pass/duel/js/result.js`](03-frontend-js.md#f-9e889e49ae)、[`public/_v024/minigames/pass/duel/js/rules.js`](03-frontend-js.md#f-19d99fa81a)、[`public/_v024/minigames/pass/duel/js/table-motion.js`](03-frontend-js.md#f-9bea383265)、[`public/_v024/minigames/pass/duel/js/table-view.js`](03-frontend-js.md#f-2f0310f98f)、[`public/_v024/minigames/pass/duel/js/versus.js`](03-frontend-js.md#f-1a8c1da923)、[`public/_v024/minigames/pass/foley-synth.js`](03-frontend-js.md#f-1dfce29d65)、[`public/_v024/minigames/pass/play/host.js`](03-frontend-js.md#f-d538705158)、[`public/_v024/minigames/pass/play/icons.js`](03-frontend-js.md#f-aaf546d4c2)、[`public/_v024/minigames/pass/play/net.js`](03-frontend-js.md#f-b4d7c39c26)、[`public/_v024/minigames/pass/play/parts.css`](05-frontend-css.md#f-9778f930b7)、[`public/_v024/minigames/pass/play/sheet.js`](03-frontend-js.md#f-f0ff7ba4a0)、[`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513)、[`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab)、[`public/_v024/minigames/pass/play/sound.js`](03-frontend-js.md#f-a0cf01c595)、[`public/_v024/minigames/pass/play/theme.js`](03-frontend-js.md#f-b3cab07ddb)、[`public/_v024/minigames/pass/theme.css`](05-frontend-css.md#f-d9d5bc57e5)、[`public/_v024/minigames/pass/tile-window.js`](03-frontend-js.md#f-ec87152afd)
 
@@ -56,48 +56,48 @@
 | <a id="u-e76f177778"></a>L6 | head | `meta color-scheme=light dark` |  |
 | <a id="u-1de9a74e3e"></a>L7 | head | `meta theme-color=#16191e` |  |
 | <a id="u-fc3b569b4d"></a>L8 | head | `meta description=九宫对弈：三乘三的棋盘，用自己的通行证对决。` |  |
-| <a id="u-91ca678966"></a>L9 | head | `link[rel=icon] ../favicon.png?v=20261230-87` |  |
+| <a id="u-977ec0baa0"></a>L9 | head | `link[rel=icon] ../favicon.png?v=20261230-88` |  |
 | <a id="u-ba61726ed1"></a>L10 | head | `title: 九宫对弈` |  |
-| <a id="u-56326d5cea"></a>L11 | script | `script ../play/theme.js?v=20261230-87` |  |
-| <a id="u-f9195206d3"></a>L12 | head | `link[rel=stylesheet] ../theme.css?v=20261230-87` |  |
-| <a id="u-fd9d383cef"></a>L13 | head | `link[rel=stylesheet] ../play/shell.css?v=20261230-87` |  |
-| <a id="u-9b77e22105"></a>L14 | head | `link[rel=stylesheet] ../play/parts.css?v=20261230-87` |  |
-| <a id="u-537974462d"></a>L15 | head | `link[rel=stylesheet] css/piece.css?v=20261230-87` |  |
-| <a id="u-e5250c43f0"></a>L16 | head | `link[rel=stylesheet] css/pages.css?v=20261230-87` |  |
-| <a id="u-4f9a78b983"></a>L17 | head | `link[rel=stylesheet] css/match.css?v=20261230-87` |  |
-| <a id="u-f640de95c6"></a>L18 | head | `link[rel=stylesheet] css/deck.css?v=20261230-87` |  |
-| <a id="u-3319692081"></a>L19 | head | `link[rel=modulepreload] ../play/shell.js?v=20261230-87` |  |
-| <a id="u-dee8b058e7"></a>L20 | head | `link[rel=modulepreload] ../play/host.js?v=20261230-87` |  |
-| <a id="u-cb384ef058"></a>L21 | head | `link[rel=modulepreload] ../play/net.js?v=20261230-87` |  |
-| <a id="u-63acfe4d53"></a>L22 | head | `link[rel=modulepreload] ../play/sheet.js?v=20261230-87` |  |
-| <a id="u-df0a9fa197"></a>L23 | head | `link[rel=modulepreload] ../play/icons.js?v=20261230-87` |  |
-| <a id="u-89414e5ad5"></a>L24 | head | `link[rel=modulepreload] ../play/sound.js?v=20261230-87` |  |
-| <a id="u-982fdaca36"></a>L25 | head | `link[rel=modulepreload] ../foley-synth.js?v=20261230-87` |  |
-| <a id="u-b681a8eafc"></a>L26 | head | `link[rel=modulepreload] ../tile-window.js?v=20261230-87` |  |
-| <a id="u-3d31218d1e"></a>L27 | head | `link[rel=modulepreload] js/app.js?v=20261230-87` |  |
-| <a id="u-505d4b3d46"></a>L28 | head | `link[rel=modulepreload] js/arena.js?v=20261230-87` |  |
-| <a id="u-5b6696a1f1"></a>L29 | head | `link[rel=modulepreload] js/auto-deck.js?v=20261230-87` |  |
-| <a id="u-482036811f"></a>L30 | head | `link[rel=modulepreload] js/data.js?v=20261230-87` |  |
-| <a id="u-773bae7beb"></a>L31 | head | `link[rel=modulepreload] js/deck.js?v=20261230-87` |  |
-| <a id="u-92a2c98661"></a>L32 | head | `link[rel=modulepreload] js/home.js?v=20261230-87` |  |
-| <a id="u-668a6c0fc3"></a>L33 | head | `link[rel=modulepreload] js/lesson.js?v=20261230-87` |  |
-| <a id="u-d7df8354a9"></a>L34 | head | `link[rel=modulepreload] js/manual.js?v=20261230-87` |  |
-| <a id="u-41aaaa9745"></a>L35 | head | `link[rel=modulepreload] js/match.js?v=20261230-87` |  |
-| <a id="u-ea96bc3a08"></a>L36 | head | `link[rel=modulepreload] js/piece.js?v=20261230-87` |  |
-| <a id="u-2762dd1cdd"></a>L37 | head | `link[rel=modulepreload] js/pointer.js?v=20261230-87` |  |
-| <a id="u-ac1dbdaf3b"></a>L38 | head | `link[rel=modulepreload] js/rank.js?v=20261230-87` |  |
-| <a id="u-7badafb1f0"></a>L39 | head | `link[rel=modulepreload] js/result.js?v=20261230-87` |  |
-| <a id="u-5dd161e761"></a>L40 | head | `link[rel=modulepreload] js/rules.js?v=20261230-87` |  |
-| <a id="u-e5a7200bc3"></a>L41 | head | `link[rel=modulepreload] js/table-motion.js?v=20261230-87` |  |
-| <a id="u-955032beee"></a>L42 | head | `link[rel=modulepreload] js/table-view.js?v=20261230-87` |  |
-| <a id="u-0d13d7cc04"></a>L43 | head | `link[rel=modulepreload] js/versus.js?v=20261230-87` |  |
+| <a id="u-3656a13115"></a>L11 | script | `script ../play/theme.js?v=20261230-88` |  |
+| <a id="u-54ca59f1dd"></a>L12 | head | `link[rel=stylesheet] ../theme.css?v=20261230-88` |  |
+| <a id="u-ac8253da5d"></a>L13 | head | `link[rel=stylesheet] ../play/shell.css?v=20261230-88` |  |
+| <a id="u-8b0ab35b8b"></a>L14 | head | `link[rel=stylesheet] ../play/parts.css?v=20261230-88` |  |
+| <a id="u-21810df987"></a>L15 | head | `link[rel=stylesheet] css/piece.css?v=20261230-88` |  |
+| <a id="u-7c023a3514"></a>L16 | head | `link[rel=stylesheet] css/pages.css?v=20261230-88` |  |
+| <a id="u-28fdc0b8da"></a>L17 | head | `link[rel=stylesheet] css/match.css?v=20261230-88` |  |
+| <a id="u-bf86e809b9"></a>L18 | head | `link[rel=stylesheet] css/deck.css?v=20261230-88` |  |
+| <a id="u-fb7287a024"></a>L19 | head | `link[rel=modulepreload] ../play/shell.js?v=20261230-88` |  |
+| <a id="u-5314a1d7cf"></a>L20 | head | `link[rel=modulepreload] ../play/host.js?v=20261230-88` |  |
+| <a id="u-7e28ac283d"></a>L21 | head | `link[rel=modulepreload] ../play/net.js?v=20261230-88` |  |
+| <a id="u-4a5c49ec0c"></a>L22 | head | `link[rel=modulepreload] ../play/sheet.js?v=20261230-88` |  |
+| <a id="u-6d06e7d2f5"></a>L23 | head | `link[rel=modulepreload] ../play/icons.js?v=20261230-88` |  |
+| <a id="u-71ab101d22"></a>L24 | head | `link[rel=modulepreload] ../play/sound.js?v=20261230-88` |  |
+| <a id="u-6220fee44a"></a>L25 | head | `link[rel=modulepreload] ../foley-synth.js?v=20261230-88` |  |
+| <a id="u-387989dd8a"></a>L26 | head | `link[rel=modulepreload] ../tile-window.js?v=20261230-88` |  |
+| <a id="u-995ff2ddf8"></a>L27 | head | `link[rel=modulepreload] js/app.js?v=20261230-88` |  |
+| <a id="u-129d252405"></a>L28 | head | `link[rel=modulepreload] js/arena.js?v=20261230-88` |  |
+| <a id="u-38a5170cfc"></a>L29 | head | `link[rel=modulepreload] js/auto-deck.js?v=20261230-88` |  |
+| <a id="u-9b741818e1"></a>L30 | head | `link[rel=modulepreload] js/data.js?v=20261230-88` |  |
+| <a id="u-c882b36fae"></a>L31 | head | `link[rel=modulepreload] js/deck.js?v=20261230-88` |  |
+| <a id="u-4bc06e0dfa"></a>L32 | head | `link[rel=modulepreload] js/home.js?v=20261230-88` |  |
+| <a id="u-ee52a9250a"></a>L33 | head | `link[rel=modulepreload] js/lesson.js?v=20261230-88` |  |
+| <a id="u-9aea3dbecc"></a>L34 | head | `link[rel=modulepreload] js/manual.js?v=20261230-88` |  |
+| <a id="u-23e6b8d63e"></a>L35 | head | `link[rel=modulepreload] js/match.js?v=20261230-88` |  |
+| <a id="u-b0ad5bb377"></a>L36 | head | `link[rel=modulepreload] js/piece.js?v=20261230-88` |  |
+| <a id="u-e81534d5b7"></a>L37 | head | `link[rel=modulepreload] js/pointer.js?v=20261230-88` |  |
+| <a id="u-5e9ed3f337"></a>L38 | head | `link[rel=modulepreload] js/rank.js?v=20261230-88` |  |
+| <a id="u-d29c90cc4d"></a>L39 | head | `link[rel=modulepreload] js/result.js?v=20261230-88` |  |
+| <a id="u-b60996db0e"></a>L40 | head | `link[rel=modulepreload] js/rules.js?v=20261230-88` |  |
+| <a id="u-6873762836"></a>L41 | head | `link[rel=modulepreload] js/table-motion.js?v=20261230-88` |  |
+| <a id="u-c0195608cb"></a>L42 | head | `link[rel=modulepreload] js/table-view.js?v=20261230-88` |  |
+| <a id="u-7168fb39f2"></a>L43 | head | `link[rel=modulepreload] js/versus.js?v=20261230-88` |  |
 | <a id="u-963d60e699"></a>L44 | 结构 | `</head>` |  |
 | <a id="u-4a8a9b1e52"></a>L45 | 结构 | `<body>` |  |
 | <a id="u-56d0167a64"></a>L46–59 | 区块 | `header.pl-top` | 顶栏：点头像和名字回主站，右边是缘元、规则和声音按钮，回主站和声音由 `shell.js` 接好。 |
 | <a id="u-70bbe6bbfa"></a>L61–65 | 区块 | `main#stage.pl-stage` | 内容区，现在只有三块骨架占位。 |
 | <a id="u-d474133f6a"></a>L66 | 区块 | `nav.pl-tabs` | 底部导航的空壳，四个页签由 `app.js` 填。 |
 | <a id="u-f81fdf5cb2"></a>L68 | 区块 | `noscript` | 浏览器关掉脚本时的提示。 |
-| <a id="u-efb9c16fc9"></a>L69 | script | `script js/app.js?v=20261230-87 [type=module]` |  |
+| <a id="u-d5a8c65232"></a>L69 | script | `script js/app.js?v=20261230-88 [type=module]` |  |
 | <a id="u-f7780684ad"></a>L70 | 结构 | `</body>` |  |
 | <a id="u-7301e159d9"></a>L71 | 结构 | `</html>` |  |
 
@@ -105,7 +105,7 @@
 
 > 残响远征的网页骨架：顶栏、局内常驻条、主区域、战斗区、底部操作条、特效层和分页条，内容由 `js/app.js` 起头画。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开。
 
-- 类型 html · 99 行 · 5,932 字节 · blob `b70555b3a8` · 解析：parse5 · 索引单元 76
+- 类型 html · 99 行 · 5,932 字节 · blob `39fe6a6efb` · 解析：parse5 · 索引单元 76
 - 被引用：[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
 - 引用：[`public/_v024/minigames/pass/avatar.js`](03-frontend-js.md#f-b0f5c85047)、[`public/_v024/minigames/pass/expedition/css/battle-fx.css`](05-frontend-css.md#f-303b6b645f)、[`public/_v024/minigames/pass/expedition/css/battle.css`](05-frontend-css.md#f-afced17b5e)、[`public/_v024/minigames/pass/expedition/css/card.css`](05-frontend-css.md#f-7e9453b4ae)、[`public/_v024/minigames/pass/expedition/css/frame.css`](05-frontend-css.md#f-a513db9ffa)、[`public/_v024/minigames/pass/expedition/css/library.css`](05-frontend-css.md#f-79f8dc3251)、[`public/_v024/minigames/pass/expedition/css/lobby.css`](05-frontend-css.md#f-bece14dc21)、[`public/_v024/minigames/pass/expedition/css/map.css`](05-frontend-css.md#f-037b72ff20)、[`public/_v024/minigames/pass/expedition/css/rooms.css`](05-frontend-css.md#f-d9aa573b69)、[`public/_v024/minigames/pass/expedition/css/squad.css`](05-frontend-css.md#f-375f492232)、[`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c)、[`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff)、[`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e)、[`public/_v024/minigames/pass/expedition/js/board.js`](03-frontend-js.md#f-08fe8835d5)、[`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1)、[`public/_v024/minigames/pass/expedition/js/coach.js`](03-frontend-js.md#f-30b7069384)、[`public/_v024/minigames/pass/expedition/js/echo.js`](03-frontend-js.md#f-616aeb9abb)、[`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca)、[`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7)、[`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9)、[`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7)、[`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0)、[`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc)、[`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c)、[`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc)、[`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2)、[`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7)、[`public/_v024/minigames/pass/expedition/js/relic-icons.js`](03-frontend-js.md#f-bb61704912)、[`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1)、[`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1)、[`public/_v024/minigames/pass/expedition/js/roster.js`](03-frontend-js.md#f-e6da5e4a56)、[`public/_v024/minigames/pass/expedition/js/rules.js`](03-frontend-js.md#f-c8b1615f5c)、[`public/_v024/minigames/pass/expedition/js/scenes.js`](03-frontend-js.md#f-26a0512c55)、[`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1)、[`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5)、[`public/_v024/minigames/pass/expedition/js/tip.js`](03-frontend-js.md#f-70e8b73f99)、[`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4)、[`public/_v024/minigames/pass/expedition/js/words.js`](03-frontend-js.md#f-18ee88e9f8)、[`public/_v024/minigames/pass/foley-synth.js`](03-frontend-js.md#f-1dfce29d65)、[`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](#f-67bffa9f37)、[`public/_v024/minigames/pass/play/host.js`](03-frontend-js.md#f-d538705158)、[`public/_v024/minigames/pass/play/icons.js`](03-frontend-js.md#f-aaf546d4c2)、[`public/_v024/minigames/pass/play/net.js`](03-frontend-js.md#f-b4d7c39c26)、[`public/_v024/minigames/pass/play/parts.css`](05-frontend-css.md#f-9778f930b7)、[`public/_v024/minigames/pass/play/sheet.js`](03-frontend-js.md#f-f0ff7ba4a0)、[`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513)、[`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab)、[`public/_v024/minigames/pass/play/sound.js`](03-frontend-js.md#f-a0cf01c595)、[`public/_v024/minigames/pass/play/theme.js`](03-frontend-js.md#f-b3cab07ddb)、[`public/_v024/minigames/pass/theme.css`](05-frontend-css.md#f-d9d5bc57e5)、[`public/_v024/minigames/pass/tile-window.js`](03-frontend-js.md#f-ec87152afd)
 
@@ -119,60 +119,60 @@
 | <a id="u-74d76bbb4f"></a>L6 | head | `meta color-scheme=light dark` |  |
 | <a id="u-de083cb837"></a>L7 | head | `meta theme-color=#16191e` |  |
 | <a id="u-293a8e35bf"></a>L8 | head | `meta description=残响远征：选几位干员，一层层往下走。` |  |
-| <a id="u-40ab083ddf"></a>L9 | head | `link[rel=icon] ../favicon.png?v=20261230-87` |  |
+| <a id="u-de166e4d45"></a>L9 | head | `link[rel=icon] ../favicon.png?v=20261230-88` |  |
 | <a id="u-b7ee975c60"></a>L10 | head | `title: 残响远征` |  |
-| <a id="u-9028c1fa81"></a>L11 | script | `script ../play/theme.js?v=20261230-87` |  |
-| <a id="u-aea3cd380d"></a>L12 | head | `link[rel=stylesheet] ../theme.css?v=20261230-87` |  |
-| <a id="u-52067d650b"></a>L13 | head | `link[rel=stylesheet] ../play/shell.css?v=20261230-87` |  |
-| <a id="u-ca90ced0b1"></a>L14 | head | `link[rel=stylesheet] ../play/parts.css?v=20261230-87` |  |
-| <a id="u-6dc2d9508c"></a>L15 | head | `link[rel=stylesheet] css/frame.css?v=20261230-87` |  |
-| <a id="u-497e9fbe7a"></a>L16 | head | `link[rel=stylesheet] css/card.css?v=20261230-87` |  |
-| <a id="u-b4e170caaa"></a>L17 | head | `link[rel=stylesheet] css/lobby.css?v=20261230-87` |  |
-| <a id="u-9e2e24d3bc"></a>L18 | head | `link[rel=stylesheet] css/squad.css?v=20261230-87` |  |
-| <a id="u-1330efb89b"></a>L19 | head | `link[rel=stylesheet] css/map.css?v=20261230-87` |  |
-| <a id="u-9b5e6cfc95"></a>L20 | head | `link[rel=stylesheet] css/battle.css?v=20261230-87` |  |
-| <a id="u-e54dff6121"></a>L21 | head | `link[rel=stylesheet] css/battle-fx.css?v=20261230-87` |  |
-| <a id="u-d4f7805638"></a>L22 | head | `link[rel=stylesheet] css/rooms.css?v=20261230-87` |  |
-| <a id="u-4565c4fc8e"></a>L23 | head | `link[rel=stylesheet] css/library.css?v=20261230-87` |  |
-| <a id="u-fb6306c56d"></a>L24 | head | `link[rel=preload] ../fonts/expedition-sc.woff2?v=20261230-87` |  |
-| <a id="u-55119e5e91"></a>L25 | head | `link[rel=preload] ../media/play/expedition.webp?v=20261230-87` |  |
-| <a id="u-b059028d17"></a>L26 | head | `link[rel=modulepreload] ../play/shell.js?v=20261230-87` |  |
-| <a id="u-ff717519cd"></a>L27 | head | `link[rel=modulepreload] ../play/host.js?v=20261230-87` |  |
-| <a id="u-543c4190b6"></a>L28 | head | `link[rel=modulepreload] ../play/net.js?v=20261230-87` |  |
-| <a id="u-c34b8e4a1b"></a>L29 | head | `link[rel=modulepreload] ../play/sheet.js?v=20261230-87` |  |
-| <a id="u-5e0a7cad21"></a>L30 | head | `link[rel=modulepreload] ../play/icons.js?v=20261230-87` |  |
-| <a id="u-84f46f5647"></a>L31 | head | `link[rel=modulepreload] ../play/sound.js?v=20261230-87` |  |
-| <a id="u-7d724946ea"></a>L32 | head | `link[rel=modulepreload] ../foley-synth.js?v=20261230-87` |  |
-| <a id="u-97ded812ea"></a>L33 | head | `link[rel=modulepreload] ../avatar.js?v=20261230-87` |  |
-| <a id="u-f57cd2a5ab"></a>L34 | head | `link[rel=modulepreload] ../tile-window.js?v=20261230-87` |  |
-| <a id="u-384d0993dd"></a>L35 | head | `link[rel=modulepreload] js/app.js?v=20261230-87` |  |
-| <a id="u-df0d60ed04"></a>L36 | head | `link[rel=modulepreload] js/art.js?v=20261230-87` |  |
-| <a id="u-22d33b157e"></a>L37 | head | `link[rel=modulepreload] js/battle.js?v=20261230-87` |  |
-| <a id="u-6ab407ae06"></a>L38 | head | `link[rel=modulepreload] js/board.js?v=20261230-87` |  |
-| <a id="u-518a92af39"></a>L39 | head | `link[rel=modulepreload] js/card.js?v=20261230-87` |  |
-| <a id="u-76cf5f6dc2"></a>L40 | head | `link[rel=modulepreload] js/coach.js?v=20261230-87` |  |
-| <a id="u-1f3271f0ef"></a>L41 | head | `link[rel=modulepreload] js/echo.js?v=20261230-87` |  |
-| <a id="u-de959f98fa"></a>L42 | head | `link[rel=modulepreload] js/foe.js?v=20261230-87` |  |
-| <a id="u-c6efeca57f"></a>L43 | head | `link[rel=modulepreload] js/fx.js?v=20261230-87` |  |
-| <a id="u-89336c8e9c"></a>L44 | head | `link[rel=modulepreload] js/hand.js?v=20261230-87` |  |
-| <a id="u-6e21a88a55"></a>L45 | head | `link[rel=modulepreload] js/hud.js?v=20261230-87` |  |
-| <a id="u-e0a9bd80da"></a>L46 | head | `link[rel=modulepreload] js/icons.js?v=20261230-87` |  |
-| <a id="u-637fafd88c"></a>L47 | head | `link[rel=modulepreload] js/library.js?v=20261230-87` |  |
-| <a id="u-5c9687b852"></a>L48 | head | `link[rel=modulepreload] js/lobby.js?v=20261230-87` |  |
-| <a id="u-422eaebd11"></a>L49 | head | `link[rel=modulepreload] js/map.js?v=20261230-87` |  |
-| <a id="u-917d39b5be"></a>L50 | head | `link[rel=modulepreload] js/offer.js?v=20261230-87` |  |
-| <a id="u-f960845f5d"></a>L51 | head | `link[rel=modulepreload] js/player.js?v=20261230-87` |  |
-| <a id="u-800027d4cf"></a>L52 | head | `link[rel=modulepreload] js/relic-icons.js?v=20261230-87` |  |
-| <a id="u-284c17292f"></a>L53 | head | `link[rel=modulepreload] js/result.js?v=20261230-87` |  |
-| <a id="u-458f6e6e6e"></a>L54 | head | `link[rel=modulepreload] js/rooms.js?v=20261230-87` |  |
-| <a id="u-9449e84942"></a>L55 | head | `link[rel=modulepreload] js/roster.js?v=20261230-87` |  |
-| <a id="u-569d5fdae8"></a>L56 | head | `link[rel=modulepreload] js/rules.js?v=20261230-87` |  |
-| <a id="u-455a132bf5"></a>L57 | head | `link[rel=modulepreload] js/scenes.js?v=20261230-87` |  |
-| <a id="u-c30331bf65"></a>L58 | head | `link[rel=modulepreload] js/squad.js?v=20261230-87` |  |
-| <a id="u-a8dfae9174"></a>L59 | head | `link[rel=modulepreload] js/store.js?v=20261230-87` |  |
-| <a id="u-82a3a6d525"></a>L60 | head | `link[rel=modulepreload] js/tip.js?v=20261230-87` |  |
-| <a id="u-b8d2f1066a"></a>L61 | head | `link[rel=modulepreload] js/views.js?v=20261230-87` |  |
-| <a id="u-11728fac57"></a>L62 | head | `link[rel=modulepreload] js/words.js?v=20261230-87` |  |
+| <a id="u-fc8e46b40c"></a>L11 | script | `script ../play/theme.js?v=20261230-88` |  |
+| <a id="u-0a8b1f2fb3"></a>L12 | head | `link[rel=stylesheet] ../theme.css?v=20261230-88` |  |
+| <a id="u-9fc672c971"></a>L13 | head | `link[rel=stylesheet] ../play/shell.css?v=20261230-88` |  |
+| <a id="u-5159ff68a8"></a>L14 | head | `link[rel=stylesheet] ../play/parts.css?v=20261230-88` |  |
+| <a id="u-bd930f21b7"></a>L15 | head | `link[rel=stylesheet] css/frame.css?v=20261230-88` |  |
+| <a id="u-a4b5d1cf0c"></a>L16 | head | `link[rel=stylesheet] css/card.css?v=20261230-88` |  |
+| <a id="u-9c2cec9a49"></a>L17 | head | `link[rel=stylesheet] css/lobby.css?v=20261230-88` |  |
+| <a id="u-f615559124"></a>L18 | head | `link[rel=stylesheet] css/squad.css?v=20261230-88` |  |
+| <a id="u-291b8696f5"></a>L19 | head | `link[rel=stylesheet] css/map.css?v=20261230-88` |  |
+| <a id="u-17c314191b"></a>L20 | head | `link[rel=stylesheet] css/battle.css?v=20261230-88` |  |
+| <a id="u-325b931be9"></a>L21 | head | `link[rel=stylesheet] css/battle-fx.css?v=20261230-88` |  |
+| <a id="u-4c50513813"></a>L22 | head | `link[rel=stylesheet] css/rooms.css?v=20261230-88` |  |
+| <a id="u-cf96a63012"></a>L23 | head | `link[rel=stylesheet] css/library.css?v=20261230-88` |  |
+| <a id="u-07bccc8c78"></a>L24 | head | `link[rel=preload] ../fonts/expedition-sc.woff2?v=20261230-88` |  |
+| <a id="u-e21d88b378"></a>L25 | head | `link[rel=preload] ../media/play/expedition.webp?v=20261230-88` |  |
+| <a id="u-337370d8a6"></a>L26 | head | `link[rel=modulepreload] ../play/shell.js?v=20261230-88` |  |
+| <a id="u-590db73df0"></a>L27 | head | `link[rel=modulepreload] ../play/host.js?v=20261230-88` |  |
+| <a id="u-4c7b1b1f4f"></a>L28 | head | `link[rel=modulepreload] ../play/net.js?v=20261230-88` |  |
+| <a id="u-5f3939016c"></a>L29 | head | `link[rel=modulepreload] ../play/sheet.js?v=20261230-88` |  |
+| <a id="u-549a2157ab"></a>L30 | head | `link[rel=modulepreload] ../play/icons.js?v=20261230-88` |  |
+| <a id="u-3aa8905866"></a>L31 | head | `link[rel=modulepreload] ../play/sound.js?v=20261230-88` |  |
+| <a id="u-c4aa201069"></a>L32 | head | `link[rel=modulepreload] ../foley-synth.js?v=20261230-88` |  |
+| <a id="u-a6288adbe9"></a>L33 | head | `link[rel=modulepreload] ../avatar.js?v=20261230-88` |  |
+| <a id="u-0c39ae93ba"></a>L34 | head | `link[rel=modulepreload] ../tile-window.js?v=20261230-88` |  |
+| <a id="u-14525c9a07"></a>L35 | head | `link[rel=modulepreload] js/app.js?v=20261230-88` |  |
+| <a id="u-657ef261bc"></a>L36 | head | `link[rel=modulepreload] js/art.js?v=20261230-88` |  |
+| <a id="u-51c70f1666"></a>L37 | head | `link[rel=modulepreload] js/battle.js?v=20261230-88` |  |
+| <a id="u-01f6755386"></a>L38 | head | `link[rel=modulepreload] js/board.js?v=20261230-88` |  |
+| <a id="u-30cb0df8cb"></a>L39 | head | `link[rel=modulepreload] js/card.js?v=20261230-88` |  |
+| <a id="u-82e8b65372"></a>L40 | head | `link[rel=modulepreload] js/coach.js?v=20261230-88` |  |
+| <a id="u-0d766b2ae5"></a>L41 | head | `link[rel=modulepreload] js/echo.js?v=20261230-88` |  |
+| <a id="u-89fe8c49f0"></a>L42 | head | `link[rel=modulepreload] js/foe.js?v=20261230-88` |  |
+| <a id="u-8b79c7034e"></a>L43 | head | `link[rel=modulepreload] js/fx.js?v=20261230-88` |  |
+| <a id="u-6d98337706"></a>L44 | head | `link[rel=modulepreload] js/hand.js?v=20261230-88` |  |
+| <a id="u-9102dab7c7"></a>L45 | head | `link[rel=modulepreload] js/hud.js?v=20261230-88` |  |
+| <a id="u-8b054f4994"></a>L46 | head | `link[rel=modulepreload] js/icons.js?v=20261230-88` |  |
+| <a id="u-fb177427ec"></a>L47 | head | `link[rel=modulepreload] js/library.js?v=20261230-88` |  |
+| <a id="u-947cc9e961"></a>L48 | head | `link[rel=modulepreload] js/lobby.js?v=20261230-88` |  |
+| <a id="u-2b1b854325"></a>L49 | head | `link[rel=modulepreload] js/map.js?v=20261230-88` |  |
+| <a id="u-225701a9fb"></a>L50 | head | `link[rel=modulepreload] js/offer.js?v=20261230-88` |  |
+| <a id="u-b4d378abfe"></a>L51 | head | `link[rel=modulepreload] js/player.js?v=20261230-88` |  |
+| <a id="u-6809c430a7"></a>L52 | head | `link[rel=modulepreload] js/relic-icons.js?v=20261230-88` |  |
+| <a id="u-b134748647"></a>L53 | head | `link[rel=modulepreload] js/result.js?v=20261230-88` |  |
+| <a id="u-3f0f4dc3c0"></a>L54 | head | `link[rel=modulepreload] js/rooms.js?v=20261230-88` |  |
+| <a id="u-a84df5b9f6"></a>L55 | head | `link[rel=modulepreload] js/roster.js?v=20261230-88` |  |
+| <a id="u-8bec8bf42f"></a>L56 | head | `link[rel=modulepreload] js/rules.js?v=20261230-88` |  |
+| <a id="u-927a966ffd"></a>L57 | head | `link[rel=modulepreload] js/scenes.js?v=20261230-88` |  |
+| <a id="u-33565b8e94"></a>L58 | head | `link[rel=modulepreload] js/squad.js?v=20261230-88` |  |
+| <a id="u-6e536ee27e"></a>L59 | head | `link[rel=modulepreload] js/store.js?v=20261230-88` |  |
+| <a id="u-32d134a073"></a>L60 | head | `link[rel=modulepreload] js/tip.js?v=20261230-88` |  |
+| <a id="u-5f5ce235f1"></a>L61 | head | `link[rel=modulepreload] js/views.js?v=20261230-88` |  |
+| <a id="u-2da66d1dcf"></a>L62 | head | `link[rel=modulepreload] js/words.js?v=20261230-88` |  |
 | <a id="u-3ab0f8e5dd"></a>L63 | 结构 | `</head>` |  |
 | <a id="u-a1018571a5"></a>L64 | 结构 | `<body>` |  |
 | <a id="u-8da88ef5ab"></a>L65–76 | 区块 | `header.pl-top` | 顶栏：点头像和名字回主站，右边是缘元、规则和声音按钮，回主站和声音由 `shell.js` 接好。 |
@@ -184,7 +184,7 @@
 | <a id="u-d0adbc1365"></a>L87 | 区块 | `div#layer.ex-layer` | 战斗以外的画面用的特效层。 |
 | <a id="u-835fdb1e5d"></a>L89–94 | 区块 | `nav#tabs.pl-tabs` | 远征、图录、榜单三个分页的切换条。 |
 | <a id="u-e064cf1a63"></a>L96 | 区块 | `noscript` | 浏览器关掉脚本时的提示。 |
-| <a id="u-cf4ab567b6"></a>L97 | script | `script js/app.js?v=20261230-87 [type=module]` |  |
+| <a id="u-f7b13f1847"></a>L97 | script | `script js/app.js?v=20261230-88 [type=module]` |  |
 | <a id="u-1a51184ad5"></a>L98 | 结构 | `</body>` |  |
 | <a id="u-20b73ff31f"></a>L99 | 结构 | `</html>` |  |
 
@@ -192,7 +192,7 @@
 
 > 农庄页的骨架：先定明暗主题，再放顶栏、正文、导航和弹层容器，按顺序加载样式、数值、规则引擎和各页脚本。
 
-- 类型 html · 149 行 · 8,204 字节 · blob `e4b7f68cc9` · 解析：parse5 · 索引单元 66
+- 类型 html · 149 行 · 8,204 字节 · blob `cb31b37cda` · 解析：parse5 · 索引单元 66
 - 被引用：[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
 - 引用：[`public/_v024/minigames/pass/farm/css/frame.css`](05-frontend-css.md#f-8d7306e5d2)、[`public/_v024/minigames/pass/farm/css/pages.css`](05-frontend-css.md#f-ab212943ff)、[`public/_v024/minigames/pass/farm/css/parts.css`](05-frontend-css.md#f-31f1da38ff)、[`public/_v024/minigames/pass/farm/css/sheets.css`](05-frontend-css.md#f-4d800814a5)、[`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd)、[`public/_v024/minigames/pass/farm/js/art-assets.js`](03-frontend-js.md#f-940375dd4f)、[`public/_v024/minigames/pass/farm/js/art-icons.js`](03-frontend-js.md#f-1b5b007c90)、[`public/_v024/minigames/pass/farm/js/data.js`](03-frontend-js.md#f-3e5e698b92)、[`public/_v024/minigames/pass/farm/js/engine-farm.js`](03-frontend-js.md#f-1f5f7807f9)、[`public/_v024/minigames/pass/farm/js/engine-inn.js`](03-frontend-js.md#f-81ee7900c4)、[`public/_v024/minigames/pass/farm/js/engine-pond.js`](03-frontend-js.md#f-8c94478873)、[`public/_v024/minigames/pass/farm/js/engine-ranch.js`](03-frontend-js.md#f-ebb9d9d8fd)、[`public/_v024/minigames/pass/farm/js/engine-state.js`](03-frontend-js.md#f-ecb0ed234b)、[`public/_v024/minigames/pass/farm/js/ui-farm.js`](03-frontend-js.md#f-bdf962131f)、[`public/_v024/minigames/pass/farm/js/ui-friends.js`](03-frontend-js.md#f-3c971efc14)、[`public/_v024/minigames/pass/farm/js/ui-inn.js`](03-frontend-js.md#f-a36b20c172)、[`public/_v024/minigames/pass/farm/js/ui-live.js`](03-frontend-js.md#f-763b79dd68)、[`public/_v024/minigames/pass/farm/js/ui-modals.js`](03-frontend-js.md#f-e86196e316)、[`public/_v024/minigames/pass/farm/js/ui-overview.js`](03-frontend-js.md#f-f1fca7abfe)、[`public/_v024/minigames/pass/farm/js/ui-process.js`](03-frontend-js.md#f-e39a12c103)、[`public/_v024/minigames/pass/farm/js/ui-ranch.js`](03-frontend-js.md#f-c6698cbf1d)、[`public/_v024/minigames/pass/farm/js/ui-shared.js`](03-frontend-js.md#f-3de28b8e31)、[`public/_v024/minigames/pass/theme.css`](05-frontend-css.md#f-d9d5bc57e5)
 
@@ -206,14 +206,14 @@
 | <a id="u-e93f10b851"></a>L6 | head | `meta color-scheme=light dark` |  |
 | <a id="u-997cfe22d0"></a>L7 | head | `meta theme-color=#16191e` |  |
 | <a id="u-3e623b4fbf"></a>L8 | head | `meta description=缘缘农庄：种田、养殖、加工，再开一家客栈。` |  |
-| <a id="u-af3f9d6100"></a>L9 | head | `link[rel=icon] ../favicon.png?v=20261230-87` |  |
+| <a id="u-59fcdd1123"></a>L9 | head | `link[rel=icon] ../favicon.png?v=20261230-88` |  |
 | <a id="u-40b518a408"></a>L10 | head | `title: 缘缘农庄` |  |
 | <a id="u-222cff2771"></a>L11–28 | script | `script (inline)` | 页面显示前先定好明暗主题，并给根节点加上 `in-app`（安卓 APP 里）或 `in-host`（嵌在主页里）。 |
-| <a id="u-45a5c646fb"></a>L29 | head | `link[rel=stylesheet] ../theme.css?v=20261230-87` |  |
-| <a id="u-424c66cf68"></a>L30 | head | `link[rel=stylesheet] css/frame.css?v=20261230-87` |  |
-| <a id="u-0e69682426"></a>L31 | head | `link[rel=stylesheet] css/parts.css?v=20261230-87` |  |
-| <a id="u-867388b828"></a>L32 | head | `link[rel=stylesheet] css/pages.css?v=20261230-87` |  |
-| <a id="u-761a55798d"></a>L33 | head | `link[rel=stylesheet] css/sheets.css?v=20261230-87` |  |
+| <a id="u-0c6037e26d"></a>L29 | head | `link[rel=stylesheet] ../theme.css?v=20261230-88` |  |
+| <a id="u-89488634d8"></a>L30 | head | `link[rel=stylesheet] css/frame.css?v=20261230-88` |  |
+| <a id="u-bad3b2dec1"></a>L31 | head | `link[rel=stylesheet] css/parts.css?v=20261230-88` |  |
+| <a id="u-258aa49f5b"></a>L32 | head | `link[rel=stylesheet] css/pages.css?v=20261230-88` |  |
+| <a id="u-418be72147"></a>L33 | head | `link[rel=stylesheet] css/sheets.css?v=20261230-88` |  |
 | <a id="u-09affb2a16"></a>L34 | 结构 | `</head>` |  |
 | <a id="u-f12e2e050a"></a>L35 | 结构 | `<body>` |  |
 | <a id="u-18d9e42567"></a>L36 | 注释 | `顶栏和导航的图标直接写在页面里，脚本还没到就看得见；其余图标在 js/art-icons.js` |  |
@@ -239,24 +239,24 @@
 | <a id="u-8fa9e588c6"></a>L125 | 区块 | `div#modalRoot` | 仓库、收件箱和庄园手册弹窗的容器。 |
 | <a id="u-bbfb4d3081"></a>L126 | 区块 | `div#toastRoot.toast-root` | 操作提示条的容器，读屏软件会读出新提示。 |
 | <a id="u-a26ca64d01"></a>L128 | 区块 | `noscript` | 没开 JavaScript 时的提示文字。 |
-| <a id="u-979b2bfa1d"></a>L130 | script | `script js/data.js?v=20261230-87` |  |
-| <a id="u-88a114752f"></a>L131 | script | `script js/engine-state.js?v=20261230-87` |  |
-| <a id="u-172d9f7192"></a>L132 | script | `script js/engine-farm.js?v=20261230-87` |  |
-| <a id="u-a1e071b123"></a>L133 | script | `script js/engine-ranch.js?v=20261230-87` |  |
-| <a id="u-26cacef8fd"></a>L134 | script | `script js/engine-pond.js?v=20261230-87` |  |
-| <a id="u-21fbb3987b"></a>L135 | script | `script js/engine-inn.js?v=20261230-87` |  |
-| <a id="u-a15cfeba2f"></a>L136 | script | `script js/art-icons.js?v=20261230-87` |  |
-| <a id="u-5f65265133"></a>L137 | script | `script js/art-assets.js?v=20261230-87` |  |
-| <a id="u-28e3d0343c"></a>L138 | script | `script js/ui-shared.js?v=20261230-87` |  |
-| <a id="u-0ebac02a01"></a>L139 | script | `script js/ui-overview.js?v=20261230-87` |  |
-| <a id="u-e89d8e6f46"></a>L140 | script | `script js/ui-farm.js?v=20261230-87` |  |
-| <a id="u-7655ffe915"></a>L141 | script | `script js/ui-ranch.js?v=20261230-87` |  |
-| <a id="u-58f4ca88a9"></a>L142 | script | `script js/ui-process.js?v=20261230-87` |  |
-| <a id="u-ebb31e81fc"></a>L143 | script | `script js/ui-inn.js?v=20261230-87` |  |
-| <a id="u-d08b64d798"></a>L144 | script | `script js/ui-modals.js?v=20261230-87` |  |
-| <a id="u-a79c7b5b71"></a>L145 | script | `script js/ui-friends.js?v=20261230-87` |  |
-| <a id="u-92a15a0db2"></a>L146 | script | `script js/ui-live.js?v=20261230-87` |  |
-| <a id="u-0df48d829e"></a>L147 | script | `script js/app.js?v=20261230-87` |  |
+| <a id="u-9691cc5355"></a>L130 | script | `script js/data.js?v=20261230-88` |  |
+| <a id="u-8ab9afe16f"></a>L131 | script | `script js/engine-state.js?v=20261230-88` |  |
+| <a id="u-683d010c38"></a>L132 | script | `script js/engine-farm.js?v=20261230-88` |  |
+| <a id="u-56ffe99d91"></a>L133 | script | `script js/engine-ranch.js?v=20261230-88` |  |
+| <a id="u-0cdbc0c5ac"></a>L134 | script | `script js/engine-pond.js?v=20261230-88` |  |
+| <a id="u-cea8779e7d"></a>L135 | script | `script js/engine-inn.js?v=20261230-88` |  |
+| <a id="u-ec963733a5"></a>L136 | script | `script js/art-icons.js?v=20261230-88` |  |
+| <a id="u-608d45f62e"></a>L137 | script | `script js/art-assets.js?v=20261230-88` |  |
+| <a id="u-c4a561ba9a"></a>L138 | script | `script js/ui-shared.js?v=20261230-88` |  |
+| <a id="u-1a28edfbd9"></a>L139 | script | `script js/ui-overview.js?v=20261230-88` |  |
+| <a id="u-4500b79018"></a>L140 | script | `script js/ui-farm.js?v=20261230-88` |  |
+| <a id="u-9efa545a4a"></a>L141 | script | `script js/ui-ranch.js?v=20261230-88` |  |
+| <a id="u-100b495d0e"></a>L142 | script | `script js/ui-process.js?v=20261230-88` |  |
+| <a id="u-19eb973cf4"></a>L143 | script | `script js/ui-inn.js?v=20261230-88` |  |
+| <a id="u-52fd9f8cf0"></a>L144 | script | `script js/ui-modals.js?v=20261230-88` |  |
+| <a id="u-56705d2827"></a>L145 | script | `script js/ui-friends.js?v=20261230-88` |  |
+| <a id="u-8e4889df51"></a>L146 | script | `script js/ui-live.js?v=20261230-88` |  |
+| <a id="u-592ab07505"></a>L147 | script | `script js/app.js?v=20261230-88` |  |
 | <a id="u-084997a059"></a>L148 | 结构 | `</body>` |  |
 | <a id="u-3f23895ef2"></a>L149 | 结构 | `</html>` |  |
 
@@ -340,7 +340,7 @@
 
 > 主应用的单页骨架，线上由 nginx 在 `/_v024/minigames/pass/` 以 `Cache-Control: no-store` 提供。它静态声明了全部顶层区域：入场画面 `#entry`（载入的第一帧写在页面里，其余由 `./intro.js` 补上）、游戏主壳 `#game`（顶栏、导航栏、六个视图）、通用弹窗 `#modal`、抽卡确认框 `#drawConfirm`、`#toast` 和 `#themeWash`，不含内联样式；`body` 开头有一段内联脚本（先定明暗，并在主脚本下载失败时自动重载），随后内联了一份 SVG 图标库。所有动态内容由文件末尾的模块脚本 `./app.js` 通过 `refs` 表按 id 抓取节点后填充，股市视图由 `./market.js` 填充，首页卡片由 `./home.js` 和 `./home-play.js` 填充，轮播、公告和活动由 `./guide.js` 填充，下载与更新入口由 `./update.js` 控制，样式依次来自 `./theme.css`、`./style.css`、`./market.css`、`./ui.css`、`./home-play.css`、`./draw.css`、`./warehouse.css`、`./reveal.css`、`./card-viewer.css`、`./intro.css` 和 `./update.css`；manifest、样式、脚本的 URL 都带版本戳 `?v=<版本>`，改前端时要更新，`./update.js` 靠 `app.js` 的版本戳判断页面是否有新版。
 
-- 类型 html · 467 行 · 27,536 字节 · blob `c53943169a` · 解析：parse5 · 带 BOM · 索引单元 195
+- 类型 html · 467 行 · 27,536 字节 · blob `b040b68488` · 解析：parse5 · 带 BOM · 索引单元 195
 - 被引用：[`app/dev.js`](02-backend.md#f-533c6ec596)、[`deploy/bootstrap.sh`](10-deploy-meta.md#f-f6fa93b13c)、[`public/_v024/minigames/pass/intro.js`](03-frontend-js.md#f-6cf7f00658)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd)、[`public/_v024/minigames/pass/draw.css`](05-frontend-css.md#f-900fc6774e)、[`public/_v024/minigames/pass/fonts/print-narrow.woff2`](#f-4dd4c61e8b)、[`public/_v024/minigames/pass/home-play.css`](05-frontend-css.md#f-ac2ecb6ca3)、[`public/_v024/minigames/pass/intro.css`](05-frontend-css.md#f-5b7147c47b)、[`public/_v024/minigames/pass/intro.js`](03-frontend-js.md#f-6cf7f00658)、[`public/_v024/minigames/pass/manifest.webmanifest`](#f-496277817a)、[`public/_v024/minigames/pass/market.css`](05-frontend-css.md#f-dfdbc2d1e1)、[`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea)、[`public/_v024/minigames/pass/style.css`](05-frontend-css.md#f-a56c69a095)、[`public/_v024/minigames/pass/theme.css`](05-frontend-css.md#f-d9d5bc57e5)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)、[`public/_v024/minigames/pass/update.css`](05-frontend-css.md#f-05ce4d0741)、[`public/_v024/minigames/pass/warehouse.css`](05-frontend-css.md#f-d4eac4d787)
 
@@ -354,21 +354,21 @@
 | <a id="u-1a3ad7942b"></a>L6 | head | `meta color-scheme=light dark` |  |
 | <a id="u-c68c381dea"></a>L7 | head | `meta theme-color=#16191e` |  |
 | <a id="u-599aa668ec"></a>L8 | head | `title: 缘缘庄通行证` |  |
-| <a id="u-0d4c7a5920"></a>L9 | head | `link[rel=icon] ./favicon.png?v=20261230-87` |  |
-| <a id="u-e6b0210faf"></a>L10 | head | `link[rel=apple-touch-icon] ./icon-180.png?v=20261230-87` |  |
-| <a id="u-02f58b6f59"></a>L11 | head | `link[rel=manifest] ./manifest.webmanifest?v=20261230-87` |  |
-| <a id="u-99d829bfd8"></a>L12 | head | `link[rel=stylesheet] ./theme.css?v=20261230-87` |  |
-| <a id="u-54e8d32c54"></a>L13 | head | `link[rel=stylesheet] ./style.css?v=20261230-87` |  |
-| <a id="u-f963063fdf"></a>L14 | head | `link[rel=stylesheet] ./market.css?v=20261230-87` |  |
-| <a id="u-dab75321f2"></a>L15 | head | `link[rel=stylesheet] ./ui.css?v=20261230-87` |  |
-| <a id="u-9a99d6ae72"></a>L16 | head | `link[rel=stylesheet] ./home-play.css?v=20261230-87` |  |
-| <a id="u-8fe312a6eb"></a>L17 | head | `link[rel=stylesheet] ./draw.css?v=20261230-87` |  |
-| <a id="u-70f8d1aea8"></a>L18 | head | `link[rel=stylesheet] ./warehouse.css?v=20261230-87` |  |
-| <a id="u-3ac3961ee8"></a>L19 | head | `link[rel=stylesheet] ./reveal.css?v=20261230-87` |  |
-| <a id="u-4ce6518753"></a>L20 | head | `link[rel=stylesheet] ./card-viewer.css?v=20261230-87` |  |
-| <a id="u-c4da592a89"></a>L21 | head | `link[rel=stylesheet] ./intro.css?v=20261230-87` |  |
-| <a id="u-0638f89fdf"></a>L22 | head | `link[rel=stylesheet] ./update.css?v=20261230-87` |  |
-| <a id="u-8bc780dd75"></a>L23 | head | `link[rel=preload] ./fonts/print-narrow.woff2?v=20261230-87` |  |
+| <a id="u-88c5acf536"></a>L9 | head | `link[rel=icon] ./favicon.png?v=20261230-88` |  |
+| <a id="u-6bf6058cab"></a>L10 | head | `link[rel=apple-touch-icon] ./icon-180.png?v=20261230-88` |  |
+| <a id="u-4876a08310"></a>L11 | head | `link[rel=manifest] ./manifest.webmanifest?v=20261230-88` |  |
+| <a id="u-8a91ec6608"></a>L12 | head | `link[rel=stylesheet] ./theme.css?v=20261230-88` |  |
+| <a id="u-464f1655c8"></a>L13 | head | `link[rel=stylesheet] ./style.css?v=20261230-88` |  |
+| <a id="u-afdc5ef0d4"></a>L14 | head | `link[rel=stylesheet] ./market.css?v=20261230-88` |  |
+| <a id="u-ed0928b6ba"></a>L15 | head | `link[rel=stylesheet] ./ui.css?v=20261230-88` |  |
+| <a id="u-8f1382bc2d"></a>L16 | head | `link[rel=stylesheet] ./home-play.css?v=20261230-88` |  |
+| <a id="u-f06351a517"></a>L17 | head | `link[rel=stylesheet] ./draw.css?v=20261230-88` |  |
+| <a id="u-d6fee0d702"></a>L18 | head | `link[rel=stylesheet] ./warehouse.css?v=20261230-88` |  |
+| <a id="u-638c6ccd27"></a>L19 | head | `link[rel=stylesheet] ./reveal.css?v=20261230-88` |  |
+| <a id="u-81f3576907"></a>L20 | head | `link[rel=stylesheet] ./card-viewer.css?v=20261230-88` |  |
+| <a id="u-1e6347a7b6"></a>L21 | head | `link[rel=stylesheet] ./intro.css?v=20261230-88` |  |
+| <a id="u-421518665c"></a>L22 | head | `link[rel=stylesheet] ./update.css?v=20261230-88` |  |
+| <a id="u-3429bce8c0"></a>L23 | head | `link[rel=preload] ./fonts/print-narrow.woff2?v=20261230-88` |  |
 | <a id="u-0e7f7e2622"></a>L24 | 结构 | `</head>` |  |
 | <a id="u-ce03cb5ed0"></a>L25 | 结构 | `<body>` |  |
 | <a id="u-8d97836a1b"></a>L26–58 | script | `script (inline)` | 放在 `body` 最前面的内联脚本：样式出来之前按 `ark-theme` 或系统明暗给 `body` 加上主题类，免得闪一下；并提供 `window.arkLoaded` 与 `window.arkLoadFailed`，处理主脚本没下载完整的情况。 |
@@ -533,7 +533,7 @@
 | <a id="u-941fd96a3d"></a>L456 | 区块 | ↳ `button#drawConfirmOk.btn.primary` | 文本「确认抽卡」 |
 | <a id="u-bd8cb9f997"></a>L461 | 区块 | `div#toast.toast.hidden` | 全局轻提示条，初始 `hidden`，固定在屏幕底部居中（`z-index: 80`，`role="status"`）。`showToast(message, tone)` 写入文案并把 `className` 重设为 `toast` 加可选的 `error` 或 `success`，3800ms 后由 `toastTimer` 重新加上 `hidden`；连续调用会重置计时。 |
 | <a id="u-c830296605"></a>L463 | 区块 | `div#themeWash.theme-wash` | 切换明暗主题时的全屏过渡蒙层（`position: fixed`，`z-index: 70`，`pointer-events: none`，平时 `opacity: 0`）。`animateThemeWash(targetTheme)` 按目标主题给它设置一条渐变背景并加上 `active` 类，触发 `theme-wash` 和 `theme-pan` 两个 0.92s 的关键帧动画，980ms 后由 `themeWashTimer` 移除 `active`。 |
-| <a id="u-8fdfdfea93"></a>L465 | script | `script ./app.js?v=20261230-87 [type=module]` |  |
+| <a id="u-bfa2f731de"></a>L465 | script | `script ./app.js?v=20261230-88 [type=module]` |  |
 | <a id="u-f9c0a803ba"></a>L466 | 结构 | `</body>` |  |
 | <a id="u-5786e38a1e"></a>L467 | 结构 | `</html>` |  |
 
@@ -551,7 +551,7 @@
 
 > Web App Manifest（PWA 清单），由 `index.html` 的 `<link rel="manifest" href="./manifest.webmanifest?v=<版本>">` 引用，让浏览器把主应用添加到主屏幕后以 `standalone` 方式运行。内容只有应用名称、`start_url`、显示模式、两个颜色和三个 PNG 图标（其中一个给系统裁形状），是纯静态文件，仓库内没有任何代码读取它。项目没有配套的 service worker，`app.js` 的 `cleanupLegacyWorkers()` 反而会在启动时注销本路径下遗留的 SW。
 
-- 类型 json · 13 行 · 482 字节 · blob `5f4ee6a1b4` · 解析：JSON.parse + 结构推断 · 索引单元 14
+- 类型 json · 13 行 · 482 字节 · blob `b80572aa1e` · 解析：JSON.parse + 结构推断 · 索引单元 14
 - 被引用：[`public/_v024/minigames/pass/index.html`](#f-25dac52eed)、[`test/dev.test.mjs`](10-deploy-meta.md#f-74e3acff70)
 
 | 位置 | 类型 | 名称 | 说明 |
@@ -569,7 +569,7 @@
 | <a id="u-a076a77a51"></a>`$.theme_color` | string | 1 | `#0e1013`×1 | 系统界面（状态栏、标题栏）的主题色，取值 `#0e1013`，即页面深色底。它只是清单里的初始值；页面内的状态栏颜色由 `index.html` 的 `<meta name="theme-color">` 决定，运行时 `setSystemBars()` 会按主题改成 `#16191e` 或 `#ffffff`。 |
 | <a id="u-57b3860721"></a>`$.icons` | array | 1 | 长度 3 | 应用图标列表，共 3 项，都是 PNG：180 和 512 两个尺寸，以及给系统裁形状用的 `icon-mask-512.png`。 |
 | <a id="u-5d6441fc9a"></a>`$.icons[]` | object | 3 | 3–4 个键 | 单个图标条目，含 `src`、`sizes`、`type` 三个字段，第三个另有 `purpose`，表示可以裁成系统要的形状。 |
-| <a id="u-f4e735b66f"></a>`$.icons[].src` | string | 3 | `./icon-180.png?v=20261230-87`×1 `./icon-512.png?v=20261230-87`×1 `./icon-mask-512.png?v=20261230-87`×1 | 图标文件地址，相对清单 URL，带版本号，分别是 `./icon-180.png`、`./icon-512.png` 和 `./icon-mask-512.png`。 |
+| <a id="u-f4e735b66f"></a>`$.icons[].src` | string | 3 | `./icon-180.png?v=20261230-88`×1 `./icon-512.png?v=20261230-88`×1 `./icon-mask-512.png?v=20261230-88`×1 | 图标文件地址，相对清单 URL，带版本号，分别是 `./icon-180.png`、`./icon-512.png` 和 `./icon-mask-512.png`。 |
 | <a id="u-eb058a77e0"></a>`$.icons[].sizes` | string | 3 | `180x180`×1 `512x512`×2 | 图标尺寸声明，`180x180` 或 `512x512`。 |
 | <a id="u-c1a1264921"></a>`$.icons[].type` | string | 3 | `image/png`×3 | 图标的 MIME 类型，都是 `image/png`。 |
 | <a id="u-10dfc0c5df"></a>`$.icons[].purpose` | string | 1 | `maskable`×1 | 图标用途，只有 `icon-mask-512.png` 写了 `maskable`，它的底色铺满、图案缩在安全区里，系统可以按自己的形状裁切。 |
@@ -578,7 +578,7 @@
 
 > 公开展示页骨架：打开 `showcase.html?u=<玩家号>` 查看某玩家的展示通行证，链接由 `app.js` 的 `copyShowcaseLink` 生成。引入 `showcase.css`、`card-viewer.css` 和模块脚本 `showcase.js`。
 
-- 类型 html · 25 行 · 1,109 字节 · blob `cf71746219` · 解析：parse5 · 带 BOM · 索引单元 19
+- 类型 html · 25 行 · 1,109 字节 · blob `9d7a62f255` · 解析：parse5 · 带 BOM · 索引单元 19
 - 被引用：[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`test/dev.test.mjs`](10-deploy-meta.md#f-74e3acff70)、[`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89)
 - 引用：[`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`public/_v024/minigames/pass/showcase.js`](03-frontend-js.md#f-eebb43dc84)
 
@@ -592,15 +592,15 @@
 | <a id="u-c34f33599c"></a>L6 | head | `meta theme-color=#eef0f3` |  |
 | <a id="u-5b30ebf997"></a>L7 | head | `meta theme-color=#0e1013` |  |
 | <a id="u-5af846fab7"></a>L8 | head | `title: 缘缘庄通行证 · 展示` |  |
-| <a id="u-f14b26edff"></a>L9 | head | `link[rel=icon] ./favicon.png?v=20261230-87` |  |
-| <a id="u-3c8e485c51"></a>L10 | head | `link[rel=stylesheet] ./showcase.css?v=20261230-87` |  |
-| <a id="u-e7319eb7da"></a>L11 | head | `link[rel=stylesheet] ./card-viewer.css?v=20261230-87` |  |
+| <a id="u-d933dac8a2"></a>L9 | head | `link[rel=icon] ./favicon.png?v=20261230-88` |  |
+| <a id="u-c0b3bc6140"></a>L10 | head | `link[rel=stylesheet] ./showcase.css?v=20261230-88` |  |
+| <a id="u-95fd1dcac8"></a>L11 | head | `link[rel=stylesheet] ./card-viewer.css?v=20261230-88` |  |
 | <a id="u-f351fa134f"></a>L12 | 结构 | `</head>` |  |
 | <a id="u-aaaa4afbf4"></a>L13 | 结构 | `<body>` |  |
 | <a id="u-6c7e40d560"></a>L14–22 | 区块 | `main.showcase-shell` | 公开展示页的整页容器，撑满一屏，含品牌页眉和内容区 `#showcaseContent`。 |
 | <a id="u-fa153b6da2"></a>L15–18 | 区块 | ↳ `header.showcase-brand` | 展示页页眉：左侧头像加站名、右侧「我也要抽」，都链接回 `./`。 |
 | <a id="u-daa5a87c29"></a>L19–21 | 区块 | ↳ `section#showcaseContent.showcase-content` | 展示页的内容容器（`aria-live="polite"`），初始只有一行「正在读取展示…」。`showcase.js` 的 `load()` 读取查询参数 `u`，请求 `./api/public_showcase/{玩家号}` 后把它的 `innerHTML` 整体替换为 `.showcase-card`（卡名、期数、钢印号、磨损、展示号，以及 `#showcaseOpen3d` 和 `#showcaseCopyLink` 两个按钮），并在 120ms 后自动打开 3D 检视器。缺少 `u`、网络失败、接口报错或展示为空时，由 `renderError()` 换成 `.showcase-error` 提示。 |
-| <a id="u-443a3b2c01"></a>L23 | script | `script ./showcase.js?v=20261230-87 [type=module]` |  |
+| <a id="u-bcfb40e9ec"></a>L23 | script | `script ./showcase.js?v=20261230-88 [type=module]` |  |
 | <a id="u-024faaccd6"></a>L24 | 结构 | `</body>` |  |
 | <a id="u-21ed2828ab"></a>L25 | 结构 | `</html>` |  |
 

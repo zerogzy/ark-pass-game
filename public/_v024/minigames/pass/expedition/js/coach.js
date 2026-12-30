@@ -1,5 +1,5 @@
 // 第一场战斗的几句引导：指着东西说一句，点一下看下一句，随时能跳过；看过就不再出现。
-import { pushBack } from '../../play/shell.js?v=20261230-87';
+import { pushBack } from '../../play/shell.js?v=20261230-88';
 
 const KEY = 'ark-expedition-coached';
 const STEPS = [

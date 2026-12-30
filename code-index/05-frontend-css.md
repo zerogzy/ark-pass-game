@@ -12,12 +12,12 @@
 | [`public/_v024/minigames/pass/draw.css`](#f-900fc6774e) | 172 | 119 | 抽卡页的样式，由 `index.html` 在 `ui.css` 之后、`reveal.css` 之前加载：卡池按钮、待机盒子与说明、本池卡面、次要入口、抽卡按钮、结果面板和抽卡… |
 | [`public/_v024/minigames/pass/duel/css/deck.css`](#f-adc9df6746) | 86 | 48 | 九宫对弈牌组页的样式：牌组面板、五个位置、费用条、筛选按钮和牌的网格。 |
 | [`public/_v024/minigames/pass/duel/css/match.css`](#f-2d5e01e200) | 222 | 126 | 全屏对局和结算的样式：手机竖排、电脑和横屏左右排，棋盘、手牌、比分条、大字和结算卡。 |
-| [`public/_v024/minigames/pass/duel/css/pages.css`](#f-b78b3eb230) | 160 | 112 | 九宫对弈首页、擂台、榜单、规则和开打前弹层的样式。 |
+| [`public/_v024/minigames/pass/duel/css/pages.css`](#f-b78b3eb230) | 155 | 108 | 九宫对弈首页、擂台、榜单、规则和开打前弹层的样式。 |
 | [`public/_v024/minigames/pass/duel/css/piece.css`](#f-f89de94bc9) | 126 | 43 | 一张牌的样式，手牌、棋子、牌组和小牌共用；还有双方颜色和切换小按钮。 |
 | [`public/_v024/minigames/pass/expedition/css/battle-fx.css`](#f-303b6b645f) | 82 | 68 | 战斗里会动的东西：瞄准、伤害预告、指向线、跳数字、爆点、横幅、碎片和引导。 |
 | [`public/_v024/minigames/pass/expedition/css/battle.css`](#f-afced17b5e) | 157 | 139 | 战斗画面的布局：背景、敌人、血条和状态、我方、手牌，以及矮屏的调整。 |
 | [`public/_v024/minigames/pass/expedition/css/card.css`](#f-7e9453b4ae) | 110 | 51 | 牌面样式：干员图、文字区、要点和整句的切换、专属和精修的样子。 |
-| [`public/_v024/minigames/pass/expedition/css/frame.css`](#f-a513db9ffa) | 169 | 82 | 远征自己的外框：标题字体、颜色、局内常驻条、底部操作条、说明气泡和弹层零件。 |
+| [`public/_v024/minigames/pass/expedition/css/frame.css`](#f-a513db9ffa) | 162 | 77 | 远征自己的外框：标题字体、颜色、局内常驻条、底部操作条、说明气泡和弹层零件。 |
 | [`public/_v024/minigames/pass/expedition/css/library.css`](#f-79f8dc3251) | 35 | 29 | 图录的分类切换和格子，以及榜单行的样式。 |
 | [`public/_v024/minigames/pass/expedition/css/lobby.css`](#f-bece14dc21) | 88 | 62 | 大厅的海报、深度和队伍，以及结算页的样式。 |
 | [`public/_v024/minigames/pass/expedition/css/map.css`](#f-037b72ff20) | 57 | 40 | 路线图的样式：首领海报、连线和节点。 |
@@ -30,7 +30,7 @@
 | [`public/_v024/minigames/pass/home-play.css`](#f-ac2ecb6ca3) | 131 | 80 | 首页「玩法」区两张海报的样式、轮播里带人物那几页的样式，以及打开新玩法时先显示的外框和 iframe 的样式。 |
 | [`public/_v024/minigames/pass/intro.css`](#f-5b7147c47b) | 233 | 133 | 入场画面的样式：角标、大标题、载入条、点击提示、账号面板和化开进主页的过场，含横屏、竖屏、矮屏、没有 WebGL 和减少动态效果的适配。 |
 | [`public/_v024/minigames/pass/market.css`](#f-dfdbc2d1e1) | 475 | 274 | 模拟股市页面的样式，由 `index.html` 在 `style.css` 之后加载，桌面、中屏和手机三种布局都在这里。类名以 `mk-` 开头，沿用 `style.css` … |
-| [`public/_v024/minigames/pass/play/parts.css`](#f-9778f930b7) | 152 | 90 | 两个新玩法共用的零件样式，类名都以 `pl-` 开头：海报、面板、标签、列表行、进度条、骨架和空状态。 |
+| [`public/_v024/minigames/pass/play/parts.css`](#f-9778f930b7) | 161 | 96 | 两个新玩法共用的零件样式，类名都以 `pl-` 开头：海报、面板、标签、列表行、进度条、骨架、空状态和规则弹层里的键盘说明。 |
 | [`public/_v024/minigames/pass/play/shell.css`](#f-2198290513) | 272 | 122 | 两个新玩法共用的外框样式：各自的底色变量、顶栏、滚动区、导航、按钮、弹层和提示条，含窄屏和减少动态效果的适配。配色变量来自 `theme.css`。 |
 | [`public/_v024/minigames/pass/reveal.css`](#f-b22b48b1ea) | 182 | 130 | 开盒动画的样式，由 `index.html` 在 `draw.css` 之后加载：全屏外壳、连抽进度、3D 画布的光晕与撕条提示、摊开全部结果的卡墙、放大亮相和关键帧，并为横屏手… |
 | [`public/_v024/minigames/pass/showcase.css`](#f-3ebf5c792a) | 36 | 33 | 公开展示页 `showcase.html` 的样式表，含字体声明、跟随系统的明暗配色和居中的展示布局。检视器样式另在 `card-viewer.css`。 |
@@ -656,7 +656,7 @@
 
 > 九宫对弈首页、擂台、榜单、规则和开打前弹层的样式。
 
-- 类型 css · 160 行 · 8,484 字节 · blob `cbca25b4a4` · 解析：postcss · 索引单元 112
+- 类型 css · 155 行 · 8,130 字节 · blob `275abcae57` · 解析：postcss · 索引单元 108
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)
 - 引用：[`public/_v024/minigames/pass/duel/css/deck.css`](#f-adc9df6746)、[`public/_v024/minigames/pass/duel/css/match.css`](#f-2d5e01e200)
 
@@ -793,9 +793,9 @@
 | <a id="u-5a7ebaf59c"></a>L123 | `.du-mine .pl-row-no, .du-mine small` |  | 2 |
 | <a id="u-c554584efd"></a>L124 | `.du-ranks > .pl-skel + .pl-skel` |  | 1 |
 
-#### <a id="u-e1af56eab9"></a>L126–160 · 规则
+#### <a id="u-e1af56eab9"></a>L126–155 · 规则
 
-规则弹层里小棋盘加文字的两列布局、只在有鼠标的设备上显示的键盘说明，以及各页在平板和手机上的调整。
+规则弹层里小棋盘加文字的两列布局，以及各页在平板和手机上的调整。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
@@ -804,30 +804,26 @@
 | <a id="u-9117fe382c"></a>L130 | `.du-lesson.is-plain` |  | 1 |
 | <a id="u-cc21414298"></a>L131 | `.du-lesson h3` |  | 2 |
 | <a id="u-f5615f2ccf"></a>L132 | `.du-lesson p` |  | 4 |
-| <a id="u-fb79463b67"></a>L133 | `.du-keys kbd` |  | 10 |
-| <a id="u-5645fabff0"></a>L134 | `.du-keys` |  | 1 |
-| <a id="u-3e37f844c9"></a>L135–137 | `@media (hover: hover) and (pointer: fine)` |  | 1 条子规则 |
-| <a id="u-2a47b4995b"></a>L136 | `.du-keys` | `@media (hover: hover) and (pointer: fine)` | 1 |
-| <a id="u-27eb212024"></a>L138 | `.du-demo` |  | 3 |
-| <a id="u-72e5c74df1"></a>L139 | `.du-tile-demo` |  | 4 |
-| <a id="u-3cba95230d"></a>L140 | `.du-tile-demo .du-piece` |  | 2 |
-| <a id="u-9190747563"></a>L141 | `.du-demo:not(.is-tinted) .du-edge` |  | 1 |
-| <a id="u-975f7277a0"></a>L143–145 | `@media (max-width: 1000px)` |  | 1 条子规则 |
-| <a id="u-63f26ba17d"></a>L144 | `.du-rivals` | `@media (max-width: 1000px)` | 2 |
-| <a id="u-989e825a46"></a>L146–160 | `@media (max-width: 760px)` |  | 13 条子规则 |
-| <a id="u-d0a71b3726"></a>L147 | `.du-today` | `@media (max-width: 760px)` | 1 |
-| <a id="u-c87ae0097a"></a>L148 | `.du-today p` | `@media (max-width: 760px)` | 1 |
-| <a id="u-c5c4ae8edc"></a>L149 | `.du-today h1` | `@media (max-width: 760px)` | 2 |
-| <a id="u-d22b8fb815"></a>L150 | `.du-today h1[data-long="5"]` | `@media (max-width: 760px)` | 1 |
-| <a id="u-a664529906"></a>L151 | `.du-today h1[data-long="7"]` | `@media (max-width: 760px)` | 1 |
-| <a id="u-2a30f03f3d"></a>L152 | `.du-today .pl-poster-cast` | `@media (max-width: 760px)` | 1 |
-| <a id="u-15a59a3b9e"></a>L153 | `.du-ink` | `@media (max-width: 760px)` | 2 |
-| <a id="u-ebbc4a1044"></a>L154 | `.du-points` | `@media (max-width: 760px)` | 1 |
-| <a id="u-ca19d62c14"></a>L155 | `.du-chapters` | `@media (max-width: 760px)` | 2 |
-| <a id="u-9a0c93f5dc"></a>L156 | `.du-keepers` | `@media (max-width: 760px)` | 1 |
-| <a id="u-f2794b0f36"></a>L157 | `.du-mine` | `@media (max-width: 760px)` | 1 |
-| <a id="u-f3ee00269b"></a>L158 | `.du-lesson` | `@media (max-width: 760px)` | 2 |
-| <a id="u-6a6d547cf2"></a>L159 | `.du-lesson p` | `@media (max-width: 760px)` | 1 |
+| <a id="u-fd76d613b7"></a>L133 | `.du-demo` |  | 3 |
+| <a id="u-987ba90acf"></a>L134 | `.du-tile-demo` |  | 4 |
+| <a id="u-8b207b6a3a"></a>L135 | `.du-tile-demo .du-piece` |  | 2 |
+| <a id="u-d66462c70b"></a>L136 | `.du-demo:not(.is-tinted) .du-edge` |  | 1 |
+| <a id="u-e74388b80a"></a>L138–140 | `@media (max-width: 1000px)` |  | 1 条子规则 |
+| <a id="u-4bb2de73a0"></a>L139 | `.du-rivals` | `@media (max-width: 1000px)` | 2 |
+| <a id="u-c49c357d22"></a>L141–155 | `@media (max-width: 760px)` |  | 13 条子规则 |
+| <a id="u-8f4fcb3acf"></a>L142 | `.du-today` | `@media (max-width: 760px)` | 1 |
+| <a id="u-ef273c0298"></a>L143 | `.du-today p` | `@media (max-width: 760px)` | 1 |
+| <a id="u-ec8fd51805"></a>L144 | `.du-today h1` | `@media (max-width: 760px)` | 2 |
+| <a id="u-e4ff16cd6f"></a>L145 | `.du-today h1[data-long="5"]` | `@media (max-width: 760px)` | 1 |
+| <a id="u-89af674ac5"></a>L146 | `.du-today h1[data-long="7"]` | `@media (max-width: 760px)` | 1 |
+| <a id="u-0e58315f4b"></a>L147 | `.du-today .pl-poster-cast` | `@media (max-width: 760px)` | 1 |
+| <a id="u-1e0fc20048"></a>L148 | `.du-ink` | `@media (max-width: 760px)` | 2 |
+| <a id="u-c21e3be1dd"></a>L149 | `.du-points` | `@media (max-width: 760px)` | 1 |
+| <a id="u-b51bb4b936"></a>L150 | `.du-chapters` | `@media (max-width: 760px)` | 2 |
+| <a id="u-222d06698a"></a>L151 | `.du-keepers` | `@media (max-width: 760px)` | 1 |
+| <a id="u-fa2f730d55"></a>L152 | `.du-mine` | `@media (max-width: 760px)` | 1 |
+| <a id="u-2817f2ab34"></a>L153 | `.du-lesson` | `@media (max-width: 760px)` | 2 |
+| <a id="u-9248aacd84"></a>L154 | `.du-lesson p` | `@media (max-width: 760px)` | 1 |
 
 ### `public/_v024/minigames/pass/duel/css/piece.css` <a id="f-f89de94bc9"></a>
 
@@ -1361,7 +1357,7 @@
 
 > 远征自己的外框：标题字体、颜色、局内常驻条、底部操作条、说明气泡和弹层零件。
 
-- 类型 css · 169 行 · 7,158 字节 · blob `4627245d61` · 解析：postcss · 索引单元 82
+- 类型 css · 162 行 · 6,701 字节 · blob `c61cb99d8a` · 解析：postcss · 索引单元 77
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)
 - 引用：[`design/play/make-font.py`](06-design-code.md#f-48e7ccd540)、[`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](04-frontend-html.md#f-67bffa9f37)
 
@@ -1421,7 +1417,7 @@
 | <a id="u-122b6178ae"></a>L105 | `.ex-tip b` |  | 1 |
 | <a id="u-02554cccdb"></a>L106 | `.ex-tip span` |  | 3 |
 
-#### <a id="u-6c888eb11f"></a>L108–120 · 菜单、规则、弹层里的零件
+#### <a id="u-6c888eb11f"></a>L108–162 · 菜单、规则、弹层里的零件
 
 菜单里的开关、规则列表等弹层零件。
 
@@ -1437,60 +1433,49 @@
 | <a id="u-e5228ceb82"></a>L118 | `.ex-rules i .pl-icon` |  | 2 |
 | <a id="u-28556a3219"></a>L119 | `.ex-rules b` |  | 2 |
 | <a id="u-3260dcd4bc"></a>L120 | `.ex-rules span` |  | 3 |
-
-#### <a id="u-b8be84e510"></a>L122–169 · 键盘操作，只给用鼠标的电脑看
-
-规则弹层里的键盘说明，只在用鼠标的设备上显示；后面是放大牌面等弹层零件。
-
-| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
-|---|---|---|---|
-| <a id="u-c36bc3c0dc"></a>L123 | `.ex-keys` |  | 7 |
-| <a id="u-9f27a87cf4"></a>L124 | `.ex-keys kbd` |  | 6 |
-| <a id="u-eb03189df7"></a>L125–127 | `@media (hover: hover) and (pointer: fine)` |  | 1 条子规则 |
-| <a id="u-f79fa598bf"></a>L126 | `.ex-keys` | `@media (hover: hover) and (pointer: fine)` | 1 |
-| <a id="u-2993b401ee"></a>L129 | `.ex-zoom` |  | 3 |
-| <a id="u-b60865ed74"></a>L130 | `.ex-zoom .ex-card` |  | 1 |
-| <a id="u-414d906e07"></a>L131 | `.ex-zoom.is-pair` |  | 3 |
-| <a id="u-2e645a2160"></a>L132 | `.ex-zoom.is-pair .ex-card` |  | 1 |
-| <a id="u-fe93ff8a65"></a>L133 | `.ex-zoom > .pl-icon` |  | 1 |
-| <a id="u-527447ef79"></a>L134 | `.ex-words` |  | 3 |
-| <a id="u-a8a6c302e3"></a>L135 | `.ex-words:empty` |  | 1 |
-| <a id="u-8c41f53b8a"></a>L136 | `.ex-word` |  | 5 |
-| <a id="u-494ff5cea6"></a>L137 | `.ex-word span` |  | 1 |
-| <a id="u-c00a406295"></a>L138 | `.ex-grid` |  | 3 |
-| <a id="u-8ee2e061b9"></a>L140 | `.ex-relic` |  | 8 |
-| <a id="u-38aa53f576"></a>L141 | `.ex-relic .pl-icon` |  | 2 |
-| <a id="u-2641fa8139"></a>L142 | `.ex-relic.is-boss` |  | 2 |
-| <a id="u-5b17b88fe2"></a>L143 | `[data-theme="dark"] .ex-relic:not(.is-boss)` |  | 2 |
-| <a id="u-014719a4b5"></a>L144 | `.ex-row-copy` |  | 4 |
-| <a id="u-43345f5b91"></a>L145 | `.ex-row-copy b` |  | 1 |
-| <a id="u-06a5fc8851"></a>L146 | `.ex-row-copy small` |  | 4 |
-| <a id="u-c62087b30d"></a>L147 | `.ex-count` |  | 3 |
-| <a id="u-85d79b1f1b"></a>L148 | `.ex-relic-big` |  | 5 |
-| <a id="u-032e031c32"></a>L149 | `.ex-relic-big .ex-relic` |  | 3 |
-| <a id="u-aca2c65a3d"></a>L150 | `.ex-relic-big .pl-icon` |  | 2 |
-| <a id="u-8051751102"></a>L152–162 | `@media (max-width: 760px)` |  | 9 条子规则 |
-| <a id="u-7033449483"></a>L153 | `.ex-hud` | `@media (max-width: 760px)` | 3 |
-| <a id="u-e12a8aed25"></a>L154 | `.ex-hud .ex-hud-back` | `@media (max-width: 760px)` | 1 |
-| <a id="u-1e99a3255d"></a>L155 | `.ex-hud-main` | `@media (max-width: 760px)` | 2 |
-| <a id="u-23b9d2d634"></a>L156 | `.ex-hud-main b` | `@media (max-width: 760px)` | 1 |
-| <a id="u-d59a2dc080"></a>L157 | `.ex-hud button` | `@media (max-width: 760px)` | 2 |
-| <a id="u-638017cc82"></a>L158 | `.ex-go` | `@media (max-width: 760px)` | 2 |
-| <a id="u-d13bb9accc"></a>L159 | `.ex-go .btn` | `@media (max-width: 760px)` | 1 |
-| <a id="u-df45f91088"></a>L160 | `.ex-go .btn:first-child:not(:last-child)` | `@media (max-width: 760px)` | 1 |
-| <a id="u-ac107c878d"></a>L161 | `.ex-grid` | `@media (max-width: 760px)` | 2 |
-| <a id="u-96078a73d7"></a>L163–169 | `@media (max-width: 380px)` |  | 5 条子规则 |
-| <a id="u-5996a787b3"></a>L164 | `.ex-hud` | `@media (max-width: 380px)` | 1 |
-| <a id="u-a3b67fb937"></a>L165 | `.ex-hud-main` | `@media (max-width: 380px)` | 1 |
-| <a id="u-f7220afbee"></a>L166 | `.ex-hud-main b` | `@media (max-width: 380px)` | 1 |
-| <a id="u-18cfee74cb"></a>L167 | `.ex-hud-main > span:not(.pl-stamp)` | `@media (max-width: 380px)` | 1 |
-| <a id="u-1df0fdf99c"></a>L168 | `.ex-hud button` | `@media (max-width: 380px)` | 2 |
+| <a id="u-f16256854b"></a>L122 | `.ex-zoom` |  | 3 |
+| <a id="u-52d91214d1"></a>L123 | `.ex-zoom .ex-card` |  | 1 |
+| <a id="u-36c98227d9"></a>L124 | `.ex-zoom.is-pair` |  | 3 |
+| <a id="u-39baee8e5d"></a>L125 | `.ex-zoom.is-pair .ex-card` |  | 1 |
+| <a id="u-164f113d39"></a>L126 | `.ex-zoom > .pl-icon` |  | 1 |
+| <a id="u-33237a4154"></a>L127 | `.ex-words` |  | 3 |
+| <a id="u-b6bb4f91a5"></a>L128 | `.ex-words:empty` |  | 1 |
+| <a id="u-d329e2eb8e"></a>L129 | `.ex-word` |  | 5 |
+| <a id="u-2f4e93df9b"></a>L130 | `.ex-word span` |  | 1 |
+| <a id="u-5ee3e65de1"></a>L131 | `.ex-grid` |  | 3 |
+| <a id="u-057be31abf"></a>L133 | `.ex-relic` |  | 8 |
+| <a id="u-015512733e"></a>L134 | `.ex-relic .pl-icon` |  | 2 |
+| <a id="u-2e64e65a98"></a>L135 | `.ex-relic.is-boss` |  | 2 |
+| <a id="u-ba8b17b70e"></a>L136 | `[data-theme="dark"] .ex-relic:not(.is-boss)` |  | 2 |
+| <a id="u-c4aacb2964"></a>L137 | `.ex-row-copy` |  | 4 |
+| <a id="u-1063b22110"></a>L138 | `.ex-row-copy b` |  | 1 |
+| <a id="u-455314f168"></a>L139 | `.ex-row-copy small` |  | 4 |
+| <a id="u-5b222df55d"></a>L140 | `.ex-count` |  | 3 |
+| <a id="u-c6e496cde4"></a>L141 | `.ex-relic-big` |  | 5 |
+| <a id="u-e188faadc1"></a>L142 | `.ex-relic-big .ex-relic` |  | 3 |
+| <a id="u-6005b9aabb"></a>L143 | `.ex-relic-big .pl-icon` |  | 2 |
+| <a id="u-33a41447da"></a>L145–155 | `@media (max-width: 760px)` |  | 9 条子规则 |
+| <a id="u-89d7bc674f"></a>L146 | `.ex-hud` | `@media (max-width: 760px)` | 3 |
+| <a id="u-3a80acacac"></a>L147 | `.ex-hud .ex-hud-back` | `@media (max-width: 760px)` | 1 |
+| <a id="u-1c1996d908"></a>L148 | `.ex-hud-main` | `@media (max-width: 760px)` | 2 |
+| <a id="u-adf7c0345f"></a>L149 | `.ex-hud-main b` | `@media (max-width: 760px)` | 1 |
+| <a id="u-5a14da3e4c"></a>L150 | `.ex-hud button` | `@media (max-width: 760px)` | 2 |
+| <a id="u-c83a2be6e0"></a>L151 | `.ex-go` | `@media (max-width: 760px)` | 2 |
+| <a id="u-903d2deebb"></a>L152 | `.ex-go .btn` | `@media (max-width: 760px)` | 1 |
+| <a id="u-e0ccabef8a"></a>L153 | `.ex-go .btn:first-child:not(:last-child)` | `@media (max-width: 760px)` | 1 |
+| <a id="u-7693c9784a"></a>L154 | `.ex-grid` | `@media (max-width: 760px)` | 2 |
+| <a id="u-e26d463dfe"></a>L156–162 | `@media (max-width: 380px)` |  | 5 条子规则 |
+| <a id="u-19323ecd3e"></a>L157 | `.ex-hud` | `@media (max-width: 380px)` | 1 |
+| <a id="u-e80dc3465a"></a>L158 | `.ex-hud-main` | `@media (max-width: 380px)` | 1 |
+| <a id="u-edebeab06d"></a>L159 | `.ex-hud-main b` | `@media (max-width: 380px)` | 1 |
+| <a id="u-47e2b35e6c"></a>L160 | `.ex-hud-main > span:not(.pl-stamp)` | `@media (max-width: 380px)` | 1 |
+| <a id="u-90af9a7d64"></a>L161 | `.ex-hud button` | `@media (max-width: 380px)` | 2 |
 
 ### `public/_v024/minigames/pass/expedition/css/library.css` <a id="f-79f8dc3251"></a>
 
 > 图录的分类切换和格子，以及榜单行的样式。
 
-- 类型 css · 35 行 · 2,548 字节 · blob `54708fa0b1` · 解析：postcss · 索引单元 29
+- 类型 css · 35 行 · 2,548 字节 · blob `601869151c` · 解析：postcss · 索引单元 29
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)
 
 #### <a id="u-85a6236267"></a>L1–35 · 图录和榜单。
@@ -1816,7 +1801,7 @@
 
 > 编队页的样式：台上四位、带来的牌、合计、筛选条和干员网格。
 
-- 类型 css · 77 行 · 5,990 字节 · blob `0726d8757f` · 解析：postcss · 索引单元 63
+- 类型 css · 77 行 · 6,024 字节 · blob `5972d48c09` · 解析：postcss · 索引单元 63
 - 被引用：[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)
 
 #### <a id="u-2b395494c0"></a>L1–77 · 编队：台上四位并排的全身立绘，底下可选的干员网格。
@@ -1854,7 +1839,7 @@
 | <a id="u-c08c3103ac"></a>L36 | `.ex-totals .pl-tag` |  | 3 |
 | <a id="u-498f281f8d"></a>L38 | `.ex-chips` |  | 5 |
 | <a id="u-45d03ae04b"></a>L39 | `.ex-chip` |  | 15 |
-| <a id="u-4d49848589"></a>L40 | `.ex-chip .pl-icon` |  | 2 |
+| <a id="u-4d49848589"></a>L40 | `.ex-chip .pl-icon` |  | 3 |
 | <a id="u-9a5534c709"></a>L41 | `.ex-chip.is-on` |  | 3 |
 | <a id="u-442113ba9e"></a>L42 | `[data-stars] .pl-icon, .ex-tile > i .pl-icon:last-child` |  | 3 |
 | <a id="u-d92236910c"></a>L44 | `.ex-tiles` |  | 3 |
@@ -1864,7 +1849,7 @@
 | <a id="u-a27c5dcce7"></a>L48 | `.ex-tile small` |  | 8 |
 | <a id="u-1fab8b20d8"></a>L49 | `.ex-tile b` |  | 5 |
 | <a id="u-bb943ab614"></a>L50 | `.ex-tile > i` |  | 6 |
-| <a id="u-862f933729"></a>L51 | `.ex-tile > i .pl-icon` |  | 2 |
+| <a id="u-862f933729"></a>L51 | `.ex-tile > i .pl-icon` |  | 3 |
 | <a id="u-d79b636977"></a>L52 | `.ex-tile em` |  | 2 |
 | <a id="u-9053e7b57f"></a>L53 | `.ex-tile.is-on` |  | 2 |
 | <a id="u-cee76b39ce"></a>L55–57 | `@media (max-width: 1000px)` |  | 1 条子规则 |
@@ -3202,9 +3187,9 @@
 
 ### `public/_v024/minigames/pass/play/parts.css` <a id="f-9778f930b7"></a>
 
-> 两个新玩法共用的零件样式，类名都以 `pl-` 开头：海报、面板、标签、列表行、进度条、骨架和空状态。
+> 两个新玩法共用的零件样式，类名都以 `pl-` 开头：海报、面板、标签、列表行、进度条、骨架、空状态和规则弹层里的键盘说明。
 
-- 类型 css · 152 行 · 8,055 字节 · blob `7395b82e5c` · 解析：postcss · 索引单元 90
+- 类型 css · 161 行 · 8,703 字节 · blob `9fe69eec8e` · 解析：postcss · 索引单元 96
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/play/shell.css`](#f-2198290513)
 
 #### <a id="u-2b662cc4c8"></a>L1 · 两个玩法共用的零件：海报、面板、标签、列表行、进度条、骨架、空状态。
@@ -3349,9 +3334,9 @@
 | <a id="u-0f37d9e7b2"></a>L124 | `@keyframes pl-breathe` |  | 1 条子规则 |
 | <a id="u-99a864774d"></a>L124 | `to` | `@keyframes pl-breathe` | 1 |
 
-#### <a id="u-de2b1fb9e2"></a>L126–152 · 空状态
+#### <a id="u-de2b1fb9e2"></a>L126–131 · 空状态
 
-空状态 `.pl-empty`，以及全部零件在 1000px 和 760px 以下的适配。
+空状态 `.pl-empty` 的图标、标题和按钮间距。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
@@ -3359,24 +3344,36 @@
 | <a id="u-bb61791625"></a>L129 | `.pl-empty .pl-icon` |  | 4 |
 | <a id="u-bc7b54df5c"></a>L130 | `.pl-empty b` |  | 2 |
 | <a id="u-602545cdf7"></a>L131 | `.pl-empty .btn` |  | 1 |
-| <a id="u-bae7454ccd"></a>L133–135 | `@media (max-width: 1000px)` |  | 1 条子规则 |
-| <a id="u-88086e4d57"></a>L134 | `.pl-cols` | `@media (max-width: 1000px)` | 1 |
-| <a id="u-be51e9fd3e"></a>L136–152 | `@media (max-width: 760px)` |  | 15 条子规则 |
-| <a id="u-0d6e575ae2"></a>L137 | `.pl-poster` | `@media (max-width: 760px)` | 2 |
-| <a id="u-aed038676b"></a>L138 | `.pl-poster-copy` | `@media (max-width: 760px)` | 1 |
-| <a id="u-480b911623"></a>L139 | `.pl-poster h1` | `@media (max-width: 760px)` | 2 |
-| <a id="u-affab9468c"></a>L140 | `.pl-poster p` | `@media (max-width: 760px)` | 1 |
-| <a id="u-f880c91d3f"></a>L141 | `.pl-poster-cast` | `@media (max-width: 760px)` | 4 |
-| <a id="u-9ffb1a4f9f"></a>L142 | `.pl-poster-foot` | `@media (max-width: 760px)` | 1 |
-| <a id="u-f29bd027f2"></a>L143 | `.pl-poster-foot > span` | `@media (max-width: 760px)` | 4 |
-| <a id="u-d1e5654f1d"></a>L144 | `.pl-poster-foot b` | `@media (max-width: 760px)` | 1 |
-| <a id="u-8ad2697c77"></a>L145 | `.pl-poster:has(.pl-poster-foot) .pl-poster-cast` | `@media (max-width: 760px)` | 1 |
-| <a id="u-4973467043"></a>L146 | `.pl-panel` | `@media (max-width: 760px)` | 2 |
-| <a id="u-38708c0035"></a>L147 | `.pl-panel-head` | `@media (max-width: 760px)` | 1 |
-| <a id="u-1f8146020a"></a>L148 | `.pl-panel-head h2` | `@media (max-width: 760px)` | 1 |
-| <a id="u-d9e07e3b17"></a>L149 | `.pl-cols, .pl-stack` | `@media (max-width: 760px)` | 1 |
-| <a id="u-1f317b94fe"></a>L150 | `.pl-skel` | `@media (max-width: 760px)` | 1 |
-| <a id="u-7a2dac3a63"></a>L151 | `.pl-skel.is-poster` | `@media (max-width: 760px)` | 1 |
+
+#### <a id="u-1641e8adc0"></a>L133–161 · 规则弹层末尾的键盘操作，只给用鼠标的电脑看
+
+两个玩法规则弹层末尾的键盘说明 `.pl-keys`，只在有鼠标的设备上显示；后面是全部零件在 1000px 和 760px 以下的适配。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-a3a468a9fd"></a>L135 | `.pl-keys` |  | 7 |
+| <a id="u-f1b341d10d"></a>L136 | `.pl-keys h3` |  | 3 |
+| <a id="u-a8afdab52b"></a>L137 | `.pl-keys kbd` |  | 10 |
+| <a id="u-8e3cd00bb0"></a>L138–140 | `@media (hover: hover) and (pointer: fine)` |  | 1 条子规则 |
+| <a id="u-94230b525c"></a>L139 | `.pl-keys` | `@media (hover: hover) and (pointer: fine)` | 1 |
+| <a id="u-0e05242e5a"></a>L142–144 | `@media (max-width: 1000px)` |  | 1 条子规则 |
+| <a id="u-1fbfd744b3"></a>L143 | `.pl-cols` | `@media (max-width: 1000px)` | 1 |
+| <a id="u-96dc1e13f8"></a>L145–161 | `@media (max-width: 760px)` |  | 15 条子规则 |
+| <a id="u-60d5dd5a95"></a>L146 | `.pl-poster` | `@media (max-width: 760px)` | 2 |
+| <a id="u-09811bd1e1"></a>L147 | `.pl-poster-copy` | `@media (max-width: 760px)` | 1 |
+| <a id="u-51ac18412a"></a>L148 | `.pl-poster h1` | `@media (max-width: 760px)` | 2 |
+| <a id="u-bb4360f9fe"></a>L149 | `.pl-poster p` | `@media (max-width: 760px)` | 1 |
+| <a id="u-54d35e5ab2"></a>L150 | `.pl-poster-cast` | `@media (max-width: 760px)` | 4 |
+| <a id="u-65a3e3c719"></a>L151 | `.pl-poster-foot` | `@media (max-width: 760px)` | 1 |
+| <a id="u-5829af6090"></a>L152 | `.pl-poster-foot > span` | `@media (max-width: 760px)` | 4 |
+| <a id="u-16c258f97e"></a>L153 | `.pl-poster-foot b` | `@media (max-width: 760px)` | 1 |
+| <a id="u-3df067f549"></a>L154 | `.pl-poster:has(.pl-poster-foot) .pl-poster-cast` | `@media (max-width: 760px)` | 1 |
+| <a id="u-e64e39e760"></a>L155 | `.pl-panel` | `@media (max-width: 760px)` | 2 |
+| <a id="u-8b43b3df36"></a>L156 | `.pl-panel-head` | `@media (max-width: 760px)` | 1 |
+| <a id="u-12f1b0c4b6"></a>L157 | `.pl-panel-head h2` | `@media (max-width: 760px)` | 1 |
+| <a id="u-3d037af520"></a>L158 | `.pl-cols, .pl-stack` | `@media (max-width: 760px)` | 1 |
+| <a id="u-8b1e364f9d"></a>L159 | `.pl-skel` | `@media (max-width: 760px)` | 1 |
+| <a id="u-1582f6e6c6"></a>L160 | `.pl-skel.is-poster` | `@media (max-width: 760px)` | 1 |
 
 ### `public/_v024/minigames/pass/play/shell.css` <a id="f-2198290513"></a>
 
@@ -3770,7 +3767,7 @@
 
 > 公开展示页 `showcase.html` 的样式表，含字体声明、跟随系统的明暗配色和居中的展示布局。检视器样式另在 `card-viewer.css`。
 
-- 类型 css · 36 行 · 3,868 字节 · blob `a0756304ae` · 解析：postcss · 索引单元 33
+- 类型 css · 36 行 · 3,868 字节 · blob `865384b6e2` · 解析：postcss · 索引单元 33
 - 被引用：[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/fonts/print-latin.woff2`](04-frontend-html.md#f-2b6f18994a)、[`public/_v024/minigames/pass/fonts/print-narrow.woff2`](04-frontend-html.md#f-4dd4c61e8b)、[`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067)、[`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
 
@@ -4274,7 +4271,7 @@ v6.1 样式（下半）：自定义展示弹窗的选项行 `.showcase-option`�
 
 > 主站和农庄共用的配色与字体：四个本地字体、镭射渐变 `--foil`、深浅两套颜色变量和缘元图标，在其他样式之前加载。
 
-- 类型 css · 101 行 · 3,045 字节 · blob `1fd81902c2` · 解析：postcss · 索引单元 12
+- 类型 css · 101 行 · 3,045 字节 · blob `1eae37afd4` · 解析：postcss · 索引单元 12
 - 被引用：[`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992)、[`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/pass-worker.js`](03-frontend-js.md#f-0ad0eed93a)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)、[`tools/make-thumbs.html`](10-deploy-meta.md#f-a48917567a)
 - 引用：[`public/_v024/minigames/pass/coin.svg`](04-frontend-html.md#f-837682bcdb)、[`public/_v024/minigames/pass/fonts/print-latin.woff2`](04-frontend-html.md#f-2b6f18994a)、[`public/_v024/minigames/pass/fonts/print-narrow.woff2`](04-frontend-html.md#f-4dd4c61e8b)、[`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067)、[`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a)
 
@@ -4318,7 +4315,7 @@ v6.1 样式（下半）：自定义展示弹窗的选项行 `.showcase-option`�
 
 > 界面层样式，在 `style.css` 和 `market.css` 之后加载并覆盖它们。包含品牌头像、嵌在主页上的农庄、画质选项、导航栏与滑块、页面切换过渡、盒面风格的首页轮播与首页各卡片、「我的」页、头像与编辑资料弹窗、小卡片的星级颜色与光效。配色变量和字体在 `theme.css`，抽卡页在 `draw.css`，开盒动画在 `reveal.css`。
 
-- 类型 css · 391 行 · 22,880 字节 · blob `97f50e4ad5` · 解析：postcss · 索引单元 285
+- 类型 css · 391 行 · 22,880 字节 · blob `dc11909b16` · 解析：postcss · 索引单元 285
 - 被引用：[`public/_v024/minigames/pass/home-play.css`](#f-ac2ecb6ca3)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/warehouse.css`](#f-d4eac4d787)、[`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc)
 - 引用：[`public/_v024/minigames/pass/draw.css`](#f-900fc6774e)、[`public/_v024/minigames/pass/home-play.css`](#f-ac2ecb6ca3)、[`public/_v024/minigames/pass/market.css`](#f-dfdbc2d1e1)、[`public/_v024/minigames/pass/motion.js`](03-frontend-js.md#f-eb085def8e)、[`public/_v024/minigames/pass/play-frame.js`](03-frontend-js.md#f-cb834bdf79)、[`public/_v024/minigames/pass/style.css`](#f-a56c69a095)、[`public/_v024/minigames/pass/theme.css`](#f-d9d5bc57e5)
 

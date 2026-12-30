@@ -130,6 +130,15 @@
 .pl-empty b { color: var(--text); font-size: 15px; }
 .pl-empty .btn { margin-top: 12px; }
 
+/* ---------- 规则弹层末尾的键盘操作，只给用鼠标的电脑看 ---------- */
+
+.pl-keys { display: none; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 2.1; }
+.pl-keys h3 { color: var(--text); font-size: 15px; line-height: 1.6; }
+.pl-keys kbd { display: inline-block; min-width: 24px; margin: 0 2px; padding: 0 6px; border: 1px solid var(--btn-border); border-radius: 6px; background: var(--field-bg); color: var(--text); font: 700 12px/21px var(--display); text-align: center; }
+@media (hover: hover) and (pointer: fine) {
+  .pl-keys { display: block; }
+}
+
 @media (max-width: 1000px) {
   .pl-cols { grid-template-columns: minmax(0, 1fr); }
 }

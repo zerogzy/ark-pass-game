@@ -367,7 +367,7 @@ button.me-row:hover { color: var(--accent); }
 
 /* ---------- 头像与资料 ---------- */
 .avatar { position: relative; display: grid; flex: none; place-items: center; overflow: hidden; width: 36px; height: 36px; border-radius: 50%; background: var(--seal); color: var(--seal-ink); font: 600 16px/1 var(--serif); }
-.avatar-emblem { background: url("./face.webp?v=20261230-87") center / cover no-repeat; }
+.avatar-emblem { background: url("./face.webp?v=20261230-88") center / cover no-repeat; }
 .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .me-face { display: grid; grid-column: 1 / 3; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .me-face .avatar { width: 60px; height: 60px; font-size: 28px; }

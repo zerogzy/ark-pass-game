@@ -1,5 +1,5 @@
 // 首页「玩法」区：九宫对弈和残响远征两张海报，底下一行状态从服务器取。点击由 home.js 按 data-home-view 打开。
-import { castPicture } from './play-art.js?v=20261230-87';
+import { castPicture } from './play-art.js?v=20261230-88';
 
 const CARDS = [
   {

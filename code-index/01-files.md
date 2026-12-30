@@ -1,6 +1,6 @@
 # 文件清单
 
-全部 6,779 个文件（提交 `4f15c14b1e`（zerogzy/modes-base），加上 36 个文件的未提交改动）。
+全部 6,781 个文件（提交 `cb44f20e26`（zerogzy/modes-base），加上 99 个文件的未提交改动）。
 
 [← 返回索引首页](README.md)
 
@@ -8,16 +8,16 @@
 
 | 类别 | 文件数 | 字节 | 文本行数 |
 |---|---|---|---|
-| 后端 app/ | 80 | 457,868 | 10,487 |
-| 前端（不含素材） | 244 | 4,580,636 | 28,654 |
+| 后端 app/ | 80 | 467,076 | 10,645 |
+| 前端（不含素材） | 244 | 4,586,596 | 28,743 |
 | 前端图片素材 | 6284 | 1,161,498,785 | 0 |
 | 运行时数据 data/ | 4 | 390,555 | 7,647 |
 | 数据库 sql/ | 5 | 19,166 | 480 |
 | 部署 deploy/ | 3 | 5,600 | 187 |
 | 设计脚本与数据 design/ | 57 | 178,832,085 | 85,080 |
 | 设计用图片 | 45 | 69,866,522 | 0 |
-| 仓库根元文件 | 57 | 492,190 | 7,735 |
-| **合计** | **6779** | **1,416,143,407** | **140,270** |
+| 仓库根元文件 | 59 | 515,148 | 8,149 |
+| **合计** | **6781** | **1,416,181,533** | **140,931** |
 
 ## 非图片文件（逐个）
 
@@ -27,7 +27,7 @@
 | [`.gitignore`](10-deploy-meta.md#f-a5cc2925ca) | gitignore | 19 | 234 | 19 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.env`、`*.pw`、所有 SQLite… |
 | [`CLAUDE.md`](10-deploy-meta.md#f-2d5d10cfc5) | markdown | 34 | 2,522 | 3 | 给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-index/` 以外的任何文件，都要在同一次任… |
 | [`NOTICE.md`](10-deploy-meta.md#f-392074a183) | markdown | 7 | 732 | 1 | 权利声明文件，共五条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；农庄的作物、食材、动物和鱼用 Z-Imag… |
-| [`README.md`](10-deploy-meta.md#f-8ec9a00bfd) | markdown | 350 | 24,001 | 22 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来… |
+| [`README.md`](10-deploy-meta.md#f-8ec9a00bfd) | markdown | 350 | 24,179 | 22 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来… |
 | [`android/AndroidManifest.xml`](10-deploy-meta.md#f-b6e80bbb65) | other | 30 | 1,336 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
 | [`android/assets/offline.html`](10-deploy-meta.md#f-80750b0a06) | html | 21 | 1,162 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
 | [`android/build.mjs`](10-deploy-meta.md#f-d790f97635) | js | 81 | 5,554 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `relea… |
@@ -47,18 +47,18 @@
 | [`app/dev.js`](02-backend.md#f-533c6ec596) | js | 95 | 3,995 | 28 | 本地预览：`npm run dev` 运行，在一个进程里启动服务端，再起一个网页服务器提供 `public/` 并转发接口，路径规则和 `deploy/ark-game.nginx.conf` 一致，不用装 nginx… |
 | [`app/draw.js`](02-backend.md#f-4d730287a9) | js | 363 | 15,726 | 37 | 抽卡与自动回收的服务端逻辑。导出 `draw`（`POST /api/draw`）和 `setAutoSell`（`POST /api/set_auto_sell`），以及管理命令用的 `givePass`（手动发卡）… |
 | [`app/duel/ai.js`](02-backend.md#f-f4f068864b) | js | 135 | 5,167 | 24 | 九宫对弈的电脑：四档水平的搜索和打分，每次思考有步数和时间上限；看不见的牌只当成一张中等牌。 |
-| [`app/duel/arena.js`](02-backend.md#f-1c919fc4be) | js | 167 | 7,531 | 30 | 九宫对弈的擂台：挑对手和陪练、算双方积分、记守阵胜负、榜单、上赛季奖励。 |
+| [`app/duel/arena.js`](02-backend.md#f-1c919fc4be) | js | 181 | 8,115 | 32 | 九宫对弈的擂台：挑对手和陪练、算双方积分、记守阵胜负、榜单、上赛季奖励。 |
 | [`app/duel/builder.js`](02-backend.md#f-0b847ac357) | js | 31 | 1,442 | 13 | 按费用上限随机凑牌组，给今日对局的对手和擂台陪练用。 |
-| [`app/duel/decks.js`](02-backend.md#f-f0cabccdfd) | js | 56 | 2,516 | 17 | 九宫对弈的组牌：检查五张牌能不能用，改三套牌组和守阵。 |
+| [`app/duel/decks.js`](02-backend.md#f-f0cabccdfd) | js | 54 | 2,841 | 18 | 九宫对弈的组牌：检查五张牌能不能用，改三套牌组和守阵。 |
 | [`app/duel/index.js`](02-backend.md#f-12e541d2b8) | js | 53 | 2,481 | 25 | 九宫对弈的对外入口：`registerDuel` 注册全部路由，`duelSummary` 给玩法列表提供一行状态。 |
-| [`app/duel/keepers.js`](02-backend.md#f-76e8e363b9) | js | 143 | 7,501 | 29 | 九宫对弈的对手数据：12 位守擂人、按日期生成的今日对局、按赛季生成的擂台规约和陪练。 |
-| [`app/duel/match.js`](02-backend.md#f-722e6539c4) | js | 154 | 5,917 | 34 | 一局对弈的开局、走步和给前端看的局面；对手盖着的牌只在这里过滤。 |
-| [`app/duel/play.js`](02-backend.md#f-104ee3933e) | js | 251 | 12,255 | 54 | 九宫对弈各接口的实现：大厅、组牌、开局、走棋、认输、结算发奖、重发处理和玩法列表的一行字。 |
+| [`app/duel/keepers.js`](02-backend.md#f-76e8e363b9) | js | 146 | 7,933 | 30 | 九宫对弈的对手数据：12 位守擂人、按日期生成的今日对局、按赛季生成的擂台规约和陪练；后两种的水平和牌组按进度、积分分档。 |
+| [`app/duel/match.js`](02-backend.md#f-722e6539c4) | js | 156 | 5,957 | 34 | 一局对弈的开局、走步和给前端看的局面；对手盖着的牌只在这里过滤。 |
+| [`app/duel/play.js`](02-backend.md#f-104ee3933e) | js | 254 | 12,756 | 55 | 九宫对弈各接口的实现：大厅、组牌、开局、走棋、认输、结算发奖、重发处理和玩法列表的一行字。 |
 | [`app/duel/points.js`](02-backend.md#f-5132f7d3b1) | js | 81 | 2,954 | 28 | 九宫对弈的点数表和费用：由干员编号、星级、阶段、职业推出，启动时算好。 |
 | [`app/duel/rules.js`](02-backend.md#f-85c4c7e626) | js | 163 | 6,675 | 35 | 九宫对弈的棋盘规则，纯函数：落子、七条规约的翻面先后、撤回、计分和判胜负（张数一样看最后翻子）。 |
 | [`app/duel/seed.js`](02-backend.md#f-8755817912) | js | 31 | 907 | 6 | 由字符串推出的固定随机数，以及随机取一个和打乱数组。 |
-| [`app/duel/store.js`](02-backend.md#f-0b95c1e1bc) | js | 80 | 3,705 | 9 | 九宫对弈的存取：每人一行的存档、最近一局、每周一换赛季。 |
-| [`app/duel/values.js`](02-backend.md#f-04ba689abb) | js | 73 | 2,112 | 13 | 九宫对弈的全部数值：费用、点数、借用牌、奖励、擂台积分。 |
+| [`app/duel/store.js`](02-backend.md#f-0b95c1e1bc) | js | 86 | 4,065 | 11 | 九宫对弈的存取：每人一行的存档、最近一局（没下完的 30 天作废）、每周一换赛季。 |
+| [`app/duel/values.js`](02-backend.md#f-04ba689abb) | js | 93 | 3,061 | 17 | 九宫对弈的全部数值：费用、点数、借用牌、奖励、擂台积分、对手难度分档。 |
 | [`app/errors.js`](02-backend.md#f-e9332ddcda) | js | 7 | 153 | 2 | 只定义并导出 `HttpError`：一个带 HTTP 状态码 `status` 的 `Error` 子类，是后端表达「可预期的业务错误」的唯一方式。`auth.js`、`draw.js`、`showcase.js`、… |
 | [`app/expedition/codex.js`](02-backend.md#f-752f4ee66a) | js | 49 | 2,366 | 27 | 图录：记下一局里见过的牌、收藏品和敌人，拼出整本图录，没见过的不给内容。 |
 | [`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef) | js | 45 | 2,006 | 19 | 远征的数值表：手牌和费用、每回合抽牌保底、干员强度倍率与生命、三层敌人倍率、束缚上限、休整回复、补给与价格、拿牌概率、计分和缘元。调平衡主要改这里。 |
@@ -72,14 +72,14 @@
 | [`app/expedition/content/enemies.js`](02-backend.md#f-ed556a16a5) | js | 12 | 651 | 6 | 把一般残响、强敌和首领整理成同一种结构并按代号索引。 |
 | [`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd) | js | 73 | 6,666 | 3 | 14 个际遇的情境、选项、得失和选后的一句话。 |
 | [`app/expedition/content/keywords.js`](02-backend.md#f-f02e1cb421) | js | 72 | 2,596 | 6 | 状态、职业、阵营、节点和牌种类的代号与中文名。 |
-| [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) | js | 55 | 4,366 | 11 | 收藏品数据：普通 32 件，首领三选一的 7 件。 |
+| [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) | js | 55 | 4,404 | 11 | 收藏品数据：普通 32 件，首领三选一的 7 件。 |
 | [`app/expedition/content/squads.js`](02-backend.md#f-3777fedaa6) | js | 33 | 1,481 | 5 | 同职业、同阵营的队伍加成表，以及补位用的借用干员名单。 |
-| [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) | js | 293 | 11,306 | 42 | 一场战斗的流程：开战、玩家回合、出牌、敌人行动、换阶段和胜负判定。 |
+| [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) | js | 295 | 11,512 | 42 | 一场战斗的流程：开战、玩家回合、出牌、敌人行动、换阶段和胜负判定。 |
 | [`app/expedition/engine/effects.js`](02-backend.md#f-91219afc6f) | js | 199 | 8,146 | 39 | 效果结算：牌、敌人动作、收藏品共用的 `{ op, ... }` 在这里逐条执行并记录事件。 |
 | [`app/expedition/engine/event.js`](02-backend.md#f-8f74f87df4) | js | 40 | 1,815 | 11 | 际遇的规则：选项能不能选、执行选中的一项。 |
 | [`app/expedition/engine/fork.js`](02-backend.md#f-b202a58866) | js | 20 | 916 | 5 | 复制一场战斗，给预计伤害、预演敌人回合和模拟用的电脑玩家试着打。 |
 | [`app/expedition/engine/intent.js`](02-backend.md#f-27a8e20323) | js | 29 | 1,728 | 8 | 按传进来的局面算敌人下一步的动作和数字，和真正行动用同一套公式；给玩家看的由 `forecast` 预演得出。 |
-| [`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962) | js | 65 | 2,879 | 23 | 途中的收获：随机牌、收藏品、行商进货和价格。 |
+| [`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962) | js | 70 | 3,219 | 26 | 途中的收获：随机牌（同一位干员最多两张）、收藏品、行商进货和价格。 |
 | [`app/expedition/engine/map.js`](02-backend.md#f-1023a5afa1) | js | 90 | 3,959 | 29 | 生成一层的分叉路线并给节点定类型。 |
 | [`app/expedition/engine/preview.js`](02-backend.md#f-bfe9a9e0b0) | js | 38 | 1,801 | 12 | 出牌前的预计伤害：复制战斗真打一遍，只取结果。 |
 | [`app/expedition/engine/rng.js`](02-backend.md#f-dc88c14d12) | js | 33 | 1,221 | 8 | 种子存在局里的随机数工具，同样的局面和动作结果一定相同。 |
@@ -87,13 +87,13 @@
 | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) | js | 267 | 9,144 | 62 | 整局流程：开局、走节点、战斗奖励、行商、休整、际遇和结束；引擎对外的入口。 |
 | [`app/expedition/engine/score.js`](02-backend.md#f-d5bbcdb302) | js | 28 | 1,564 | 5 | 一局结束时按进度和深度计分，并把分数换算成缘元。 |
 | [`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3) | js | 50 | 2,310 | 21 | 组队：队员数据、队伍加成、生命、补给和初始牌组。 |
-| [`app/expedition/engine/text.js`](02-backend.md#f-278ebd6f9b) | js | 129 | 5,338 | 34 | 由效果数据生成说明文字，保证写的和实际一致。 |
+| [`app/expedition/engine/text.js`](02-backend.md#f-278ebd6f9b) | js | 195 | 8,616 | 60 | 由效果数据生成的文字：整句说明，以及小牌面上带代价、条件、持续和对象的要点。 |
 | [`app/expedition/engine/triggers.js`](02-backend.md#f-e5794311ec) | js | 64 | 2,866 | 12 | 触发机制：收藏品、队伍加成、持续牌和敌人机制都挂在同一批时机上。 |
 | [`app/expedition/engine/values.js`](02-backend.md#f-962c38c450) | js | 62 | 3,497 | 25 | 数值公式：精修、强度、修正、条件和伤害，结算、预计和说明共用。 |
-| [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) | js | 231 | 8,580 | 64 | 发给前端的公开局面；不含随机种子、抽牌顺序和没翻开的内容。 |
+| [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) | js | 233 | 8,665 | 64 | 发给前端的公开局面；不含随机种子、抽牌顺序和没翻开的内容。 |
 | [`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144) | js | 84 | 4,458 | 33 | 不随局面变化的内容：图鉴、可带的干员、队伍核对和组队预览。 |
 | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760) | js | 27 | 1,191 | 15 | 注册全部 `POST /api/expedition/*` 路由（含图录），并提供入口上那句话的 `expeditionSummary`。 |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1) | js | 243 | 12,068 | 48 | 远征的存取：开局、执行动作、去重、结算发奖、进度、图录和周榜。 |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1) | js | 236 | 12,029 | 50 | 远征的存取：开局、执行动作、去重、结算发奖、进度、图录和周榜。 |
 | [`app/farm-engine/engine-farm.js`](02-backend.md#f-47338bda5b) | js | 379 | 16,673 | 30 | 农场与加工台规则：播种、照料、施肥、收获、加工队列、清空、扩建和升级。由 `app/farm.js` 在服务端执行，网页端 `pass/farm/js/` 有一份由 `tools/sync-farm.mjs` 同步的相… |
 | [`app/farm-engine/engine-inn.js`](02-backend.md#f-84177ca8d6) | js | 245 | 11,159 | 12 | 客栈与仓库规则：上菜和小费、庄务奖励、出售、游商报价与收购。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件。 |
 | [`app/farm-engine/engine-pond.js`](02-backend.md#f-08cf591515) | js | 156 | 6,720 | 18 | 鱼塘规则：投苗、撒食、增氧、起网，以及畜栏鱼塘合并的一键照料和一键收取。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件。 |
@@ -102,15 +102,15 @@
 | [`app/farm.js`](02-backend.md#f-91f4013c4d) | js | 524 | 25,334 | 135 | 农庄的存取、好友和串门：在事务里读写 `players.state_json` 的 `farm` 字段以及 `friends`、`friend_requests` 表，载入 `farm-engine/` 的规则并把旧版… |
 | [`app/idempotent.js`](02-backend.md#f-3d5222ed76) | js | 51 | 2,273 | 6 | 改存档的请求共用的幂等流程：同一个请求编号只执行一次。导出 `runIdempotent`，由 `draw.js` 和 `recycle.js` 使用。 |
 | [`app/limits.js`](02-backend.md#f-5a5c51a8c6) | js | 32 | 1,093 | 3 | 进程内的固定窗口限流器，导出 `checkRate`，按「桶名 + 客户端 IP」在内存 `Map` 里计数，超限抛 `HttpError(429)`。`server.js`、`play/routes.js`、`due… |
-| [`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2) | js | 31 | 1,390 | 10 | 定期清理：过期的会话、用过或过期的找回码、七天前的抽卡去重记录、45 天前的玩法发奖次数。由 `app/server.js` 启动和停止。 |
+| [`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2) | js | 31 | 1,405 | 10 | 定期清理：过期的会话、用过或过期的找回码、七天前的抽卡去重记录、45 天前的玩法发奖次数。由 `app/server.js` 启动和停止。 |
 | [`app/market-engine.js`](02-backend.md#f-f47d7fe5fa) | js | 250 | 10,731 | 33 | 模拟股市的纯计算模块，不碰数据库和网络：标的与剧本定义、每跳行情生成、K 线聚合、拆股换算、杠杆与囤股估值、强平价和量化盯盘等级。文件开头列出三条防印钞前提（涨跌期望为 0、单跳上限小于维持保证金率、盈利封顶并锁定赔付… |
 | [`app/market-macro.js`](02-backend.md#f-eb4b31f808) | js | 49 | 2,401 | 11 | 每天从 Frankfurter 取美元兑日元、人民币、欧元的公开汇率，换算成全市场波动系数和一句宏观文案。汇率只影响波动大小，不影响方向。由 `app/market.js` 的 `refreshMacro` 调用。 |
 | [`app/market-story.js`](02-backend.md#f-d7244098bc) | js | 159 | 7,016 | 32 | 模拟股市的氛围层：NPC 大户、快讯文案、剧本复盘、散户多空比和财报夜日程。只能依据已经发生的价格，不能读取未收场的剧本，否则会泄露方向。由 `app/market.js` 在行情循环和快照接口里调用。 |
 | [`app/market.js`](02-backend.md#f-e2b32bc91f) | js | 983 | 42,778 | 122 | 模拟股市的运行时：首次启动补历史 K 线，每 2 秒推进行情并在一个事务里完成成交、强平、结算和落库，提供杠杆下单、平仓、止盈止损、囤股买卖、快照、周榜和账目查询。资金池先锁定最高赔付再接单，每周结算收割款，账目恒等式… |
 | [`app/password.js`](02-backend.md#f-f02d9e2d0f) | js | 69 | 1,986 | 14 | 密码与恢复码的密码学工具，只依赖 Node 内置模块 `node:crypto` 和 `node:util`（仅用其 `promisify` 包装 `crypto.scrypt`），不碰数据库。导出 `hashPass… |
-| [`app/play/rewards.js`](02-backend.md#f-64c2f9da22) | js | 58 | 2,361 | 8 | 两个新玩法共用的发奖记账：每个玩法每个周期最多发几次，次数按玩家和设备各记一份，注销游客重开也不能重复领。读写 `play_rewards` 表，由各玩法在自己的事务里调用。 |
+| [`app/play/rewards.js`](02-backend.md#f-64c2f9da22) | js | 65 | 2,674 | 10 | 两个新玩法共用的发奖记账：每个玩法每个周期最多发几次，次数按玩家和设备各记一份，注销游客重开也不能重复领；也写着记账和待领奖励的两个期限。读写 `play_rewards` 表，由各玩法在自己的事务里调用。 |
 | [`app/play/routes.js`](02-backend.md#f-d25a189084) | js | 44 | 1,510 | 10 | 两个新玩法共用的接口，目前只有首页「玩法」区的一行状态 `POST /api/play_summary`；各玩法的摘要函数接在 `SOURCES`，对弈和远征都已接上。 |
-| [`app/profile.js`](02-backend.md#f-cac0d9f37d) | js | 87 | 4,710 | 16 | 玩家资料：昵称和头像。昵称、头像编号存在存档的 `profile` 字段，图片存在 `avatars` 表。导出 `saveProfile`、`sendAvatar`、`clearProfile`，以及全站统一的显示名… |
+| [`app/profile.js`](02-backend.md#f-cac0d9f37d) | js | 124 | 6,491 | 24 | 玩家资料：昵称和头像。昵称、头像编号存在存档的 `profile` 字段，图片存在 `avatars` 表。导出 `saveProfile`、`sendAvatar`、`clearProfile`、带内存缓存的批量取资… |
 | [`app/recycle.js`](02-backend.md#f-1979374fe1) | js | 43 | 2,133 | 13 | 手动回收仓库里的重复卡：检查能不能收、按抽到时定下的单价入账。导出 `recycle`（`POST /api/recycle`）和纯计算的 `recycleFrom`；由 `server.js` 挂到路由上。 |
 | [`app/release.js`](02-backend.md#f-39429b437c) | js | 38 | 1,547 | 7 | 安卓安装包的发布信息与下载。读取 `releaseDir` 里的 `release.json` 和安装包，每次请求现读，换文件就算发布，不用重启。由 `server.js` 的两条 GET 路由使用。 |
 | [`app/server.js`](02-backend.md#f-75230ab44c) | js | 387 | 12,710 | 134 | 后端进程入口（`npm start`、systemd 的 `ark-game.service` 都执行 `node app/server.js`）：创建 Fastify 实例，装上自定义 JSON 解析器和统一响应头，… |
@@ -198,52 +198,52 @@
 | [`public/_v024/minigames/pass/copy.js`](03-frontend-js.md#f-38d015bce4) | js | 28 | 912 | 1 | 复制文字的公用函数 `copyText`，http 网页和安卓外壳里没有剪贴板接口时用老办法。`app.js`、`farm.js`、`share-card.js`、`showcase.js` 都用它。 |
 | [`public/_v024/minigames/pass/draw-stage.js`](03-frontend-js.md#f-ee77c81558) | js | 57 | 1,864 | 6 | 抽卡页待机盒子的脚本（ES module），导出 `createDrawStage`，由 `app.js` 在 `boot()` 中用 `#drawBox` 创建。先垫一张 `box-art.js` 画的平面盒面，再按… |
 | [`public/_v024/minigames/pass/draw.css`](05-frontend-css.md#f-900fc6774e) | css | 172 | 10,188 | 119 | 抽卡页的样式，由 `index.html` 在 `ui.css` 之后、`reveal.css` 之前加载：卡池按钮、待机盒子与说明、本池卡面、次要入口、抽卡按钮、结果面板和抽卡确认框，以及平板、手机、矮屏和横屏的布局… |
-| [`public/_v024/minigames/pass/duel/css/deck.css`](05-frontend-css.md#f-adc9df6746) | css | 83 | 4,679 | 46 | 九宫对弈牌组页的样式：牌组面板、五个位置、费用条、筛选按钮和牌的网格。 |
-| [`public/_v024/minigames/pass/duel/css/match.css`](05-frontend-css.md#f-2d5e01e200) | css | 214 | 11,537 | 120 | 全屏对局和结算的样式：手机竖排、电脑和横屏左右排，棋盘、手牌、比分条、大字和结算卡。 |
-| [`public/_v024/minigames/pass/duel/css/pages.css`](05-frontend-css.md#f-b78b3eb230) | css | 152 | 7,955 | 105 | 九宫对弈首页、擂台、榜单、规则和开打前弹层的样式。 |
-| [`public/_v024/minigames/pass/duel/css/piece.css`](05-frontend-css.md#f-f89de94bc9) | css | 131 | 5,005 | 50 | 一张牌的样式，手牌、棋子、牌组和小牌共用；还有双方颜色和切换小按钮。 |
+| [`public/_v024/minigames/pass/duel/css/deck.css`](05-frontend-css.md#f-adc9df6746) | css | 86 | 4,821 | 48 | 九宫对弈牌组页的样式：牌组面板、五个位置、费用条、筛选按钮和牌的网格。 |
+| [`public/_v024/minigames/pass/duel/css/match.css`](05-frontend-css.md#f-2d5e01e200) | css | 222 | 11,984 | 126 | 全屏对局和结算的样式：手机竖排、电脑和横屏左右排，棋盘、手牌、比分条、大字和结算卡。 |
+| [`public/_v024/minigames/pass/duel/css/pages.css`](05-frontend-css.md#f-b78b3eb230) | css | 155 | 8,130 | 108 | 九宫对弈首页、擂台、榜单、规则和开打前弹层的样式。 |
+| [`public/_v024/minigames/pass/duel/css/piece.css`](05-frontend-css.md#f-f89de94bc9) | css | 126 | 4,644 | 43 | 一张牌的样式，手牌、棋子、牌组和小牌共用；还有双方颜色和切换小按钮。 |
 | [`public/_v024/minigames/pass/duel/index.html`](04-frontend-html.md#f-30b325e992) | html | 71 | 3,947 | 52 | 九宫对弈的网页：顶栏、骨架和底部导航的外壳，加载四份样式、预取全部脚本，入口是 `js/app.js`。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开。 |
 | [`public/_v024/minigames/pass/duel/js/app.js`](03-frontend-js.md#f-f2d5e29409) | js | 90 | 3,536 | 33 | 九宫对弈的入口：四个页面的切换和点击分发，取大厅数据，第一次来先走引导。 |
-| [`public/_v024/minigames/pass/duel/js/arena.js`](03-frontend-js.md#f-a80c8cd6ea) | js | 115 | 5,355 | 29 | 擂台页：积分海报、上赛季奖励、三位对手和自己的守阵。 |
+| [`public/_v024/minigames/pass/duel/js/arena.js`](03-frontend-js.md#f-a80c8cd6ea) | js | 115 | 5,379 | 29 | 擂台页：积分海报、上赛季奖励、三位对手和自己的守阵。 |
 | [`public/_v024/minigames/pass/duel/js/auto-deck.js`](03-frontend-js.md#f-713ad0bbfb) | js | 59 | 2,973 | 22 | 自动组牌：在费用内挑五位不同干员，总点数高且四个方向都有大数。纯计算，测试直接引用。 |
-| [`public/_v024/minigames/pass/duel/js/data.js`](03-frontend-js.md#f-5e1f724e57) | js | 80 | 3,326 | 22 | 对弈前端的数据：牌表、干员资料、大厅内容、拥有的卡，以及记在本机的小事。 |
-| [`public/_v024/minigames/pass/duel/js/deck.js`](03-frontend-js.md#f-ce791b6bd6) | js | 253 | 9,921 | 67 | 牌组页：三套牌切换、五个位置、费用条、筛选排序、自动组牌、守阵；凑满五张自动保存。 |
-| [`public/_v024/minigames/pass/duel/js/home.js`](03-frontend-js.md#f-c0bf814b64) | js | 69 | 3,713 | 24 | 对局首页：没下完的一局、今日对局的海报和四章守擂人。 |
-| [`public/_v024/minigames/pass/duel/js/lesson.js`](03-frontend-js.md#f-98c0c5aa30) | js | 95 | 3,523 | 20 | 第一次进来的引导：一盘摆好的残局，三步下完，不连服务器。 |
-| [`public/_v024/minigames/pass/duel/js/manual.js`](03-frontend-js.md#f-bcf8614c43) | js | 151 | 5,928 | 27 | 规则弹层：每条规约配一块小棋盘，循环演示。 |
-| [`public/_v024/minigames/pass/duel/js/match.js`](03-frontend-js.md#f-28c1d46c8f) | js | 334 | 12,057 | 64 | 一局对弈的流程：选牌预览、本地先演、发请求、演对手、校准、重试、认输和收尾。 |
-| [`public/_v024/minigames/pass/duel/js/piece.js`](03-frontend-js.md#f-aeaf407ffa) | js | 65 | 3,495 | 15 | 一张牌的 HTML 和就地更新，手牌、棋子、牌组、头像和地形小棋盘共用。 |
+| [`public/_v024/minigames/pass/duel/js/data.js`](03-frontend-js.md#f-5e1f724e57) | js | 80 | 3,396 | 23 | 对弈前端的数据：牌表、干员资料、大厅内容、拥有的卡，以及记在本机的小事。 |
+| [`public/_v024/minigames/pass/duel/js/deck.js`](03-frontend-js.md#f-ce791b6bd6) | js | 270 | 10,427 | 70 | 牌组页：三套牌切换、五个位置、费用条、筛选排序、自动组牌、守阵；凑满五张自动保存。 |
+| [`public/_v024/minigames/pass/duel/js/home.js`](03-frontend-js.md#f-c0bf814b64) | js | 89 | 4,731 | 27 | 对局首页：没下完的一局、主位海报（新玩家是下一位守擂人，之后是今日对局）和四章守擂人。 |
+| [`public/_v024/minigames/pass/duel/js/lesson.js`](03-frontend-js.md#f-98c0c5aa30) | js | 95 | 3,517 | 20 | 第一次进来的引导：一盘摆好的残局，三步下完，不连服务器。 |
+| [`public/_v024/minigames/pass/duel/js/manual.js`](03-frontend-js.md#f-bcf8614c43) | js | 155 | 6,184 | 29 | 规则弹层：每条规约配一块小棋盘，循环演示；电脑上多一段键盘说明。 |
+| [`public/_v024/minigames/pass/duel/js/match.js`](03-frontend-js.md#f-28c1d46c8f) | js | 335 | 12,109 | 65 | 一局对弈的流程：选牌预览、本地先演、发请求、演对手、校准、重试、认输和收尾。 |
+| [`public/_v024/minigames/pass/duel/js/piece.js`](03-frontend-js.md#f-aeaf407ffa) | js | 52 | 2,692 | 14 | 一张牌的 HTML 和就地更新，手牌、棋子、牌组、头像和地形小棋盘共用。 |
 | [`public/_v024/minigames/pass/duel/js/pointer.js`](03-frontend-js.md#f-56e8f587ec) | js | 154 | 6,244 | 19 | 对局的操作：点选、拖动、悬停预览和键盘，只判断意图，由 `match.js` 决定能不能做。 |
 | [`public/_v024/minigames/pass/duel/js/rank.js`](03-frontend-js.md#f-4c0cbca9ca) | js | 61 | 2,446 | 12 | 榜单页：本周前 50 名，自己那一行贴在底部。 |
-| [`public/_v024/minigames/pass/duel/js/result.js`](03-frontend-js.md#f-9e889e49ae) | js | 79 | 3,764 | 14 | 结算画面：胜负大字、比分、怎么赢的、台词、到账和去向按钮。 |
+| [`public/_v024/minigames/pass/duel/js/result.js`](03-frontend-js.md#f-9e889e49ae) | js | 81 | 4,022 | 14 | 结算画面：胜负大字、比分、怎么赢的、台词、到账和去向按钮。 |
 | [`public/_v024/minigames/pass/duel/js/rules.js`](03-frontend-js.md#f-19d99fa81a) | js | 97 | 4,588 | 28 | 棋盘规则的前端版：预览和先演自己那一步用，结果和 `app/duel/rules.js` 一致。 |
 | [`public/_v024/minigames/pass/duel/js/table-motion.js`](03-frontend-js.md#f-9bea383265) | js | 141 | 6,545 | 23 | 对局里的动画：发牌、落子、翻面、大字、比分拉锯和点数跳动，只动 transform、scale 和 opacity。 |
-| [`public/_v024/minigames/pass/duel/js/table-view.js`](03-frontend-js.md#f-2f0310f98f) | js | 103 | 5,735 | 22 | 对局画面的静态部分：骨架、手牌、棋盘、比分、提示条和按局面校准。 |
-| [`public/_v024/minigames/pass/duel/js/versus.js`](03-frontend-js.md#f-1a8c1da923) | js | 153 | 6,892 | 42 | 开打前的弹层，以及开局、接着下和下完以后的去处。 |
+| [`public/_v024/minigames/pass/duel/js/table-view.js`](03-frontend-js.md#f-2f0310f98f) | js | 104 | 5,787 | 23 | 对局画面的静态部分：骨架、手牌、棋盘、比分、提示条和按局面校准。 |
+| [`public/_v024/minigames/pass/duel/js/versus.js`](03-frontend-js.md#f-1a8c1da923) | js | 174 | 7,928 | 46 | 开打前的弹层，以及开局、接着下、下完以后的去处和给新玩家的指引。 |
 | [`public/_v024/minigames/pass/expedition/css/battle-fx.css`](05-frontend-css.md#f-303b6b645f) | css | 82 | 5,271 | 68 | 战斗里会动的东西：瞄准、伤害预告、指向线、跳数字、爆点、横幅、碎片和引导。 |
-| [`public/_v024/minigames/pass/expedition/css/battle.css`](05-frontend-css.md#f-afced17b5e) | css | 153 | 11,753 | 135 | 战斗画面的布局：背景、敌人、血条和状态、我方、手牌，以及矮屏的调整。 |
-| [`public/_v024/minigames/pass/expedition/css/card.css`](05-frontend-css.md#f-7e9453b4ae) | css | 96 | 3,974 | 40 | 牌面样式：干员图、文字区、要点和整句的切换、专属和精修的样子。 |
+| [`public/_v024/minigames/pass/expedition/css/battle.css`](05-frontend-css.md#f-afced17b5e) | css | 157 | 11,977 | 139 | 战斗画面的布局：背景、敌人、血条和状态、我方、手牌，以及矮屏的调整。 |
+| [`public/_v024/minigames/pass/expedition/css/card.css`](05-frontend-css.md#f-7e9453b4ae) | css | 110 | 4,674 | 51 | 牌面样式：干员图、文字区、要点和整句的切换、专属和精修的样子。 |
 | [`public/_v024/minigames/pass/expedition/css/frame.css`](05-frontend-css.md#f-a513db9ffa) | css | 162 | 6,701 | 77 | 远征自己的外框：标题字体、颜色、局内常驻条、底部操作条、说明气泡和弹层零件。 |
-| [`public/_v024/minigames/pass/expedition/css/library.css`](05-frontend-css.md#f-79f8dc3251) | css | 35 | 2,547 | 29 | 图录的分类切换和格子，以及榜单行的样式。 |
-| [`public/_v024/minigames/pass/expedition/css/lobby.css`](05-frontend-css.md#f-bece14dc21) | css | 84 | 5,586 | 59 | 大厅的海报、深度和队伍，以及结算页的样式。 |
+| [`public/_v024/minigames/pass/expedition/css/library.css`](05-frontend-css.md#f-79f8dc3251) | css | 35 | 2,548 | 29 | 图录的分类切换和格子，以及榜单行的样式。 |
+| [`public/_v024/minigames/pass/expedition/css/lobby.css`](05-frontend-css.md#f-bece14dc21) | css | 88 | 5,987 | 62 | 大厅的海报、深度和队伍，以及结算页的样式。 |
 | [`public/_v024/minigames/pass/expedition/css/map.css`](05-frontend-css.md#f-037b72ff20) | css | 57 | 3,858 | 40 | 路线图的样式：首领海报、连线和节点。 |
 | [`public/_v024/minigames/pass/expedition/css/rooms.css`](05-frontend-css.md#f-d9aa573b69) | css | 112 | 7,936 | 89 | 行商、休整、际遇和战斗奖励页的样式。 |
-| [`public/_v024/minigames/pass/expedition/css/squad.css`](05-frontend-css.md#f-375f492232) | css | 77 | 5,990 | 63 | 编队页的样式：台上四位、带来的牌、合计、筛选条和干员网格。 |
+| [`public/_v024/minigames/pass/expedition/css/squad.css`](05-frontend-css.md#f-375f492232) | css | 77 | 6,024 | 63 | 编队页的样式：台上四位、带来的牌、合计、筛选条和干员网格。 |
 | [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f) | html | 99 | 5,932 | 76 | 残响远征的网页骨架：顶栏、局内常驻条、主区域、战斗区、底部操作条、特效层和分页条，内容由 `js/app.js` 起头画。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开。 |
 | [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c) | js | 183 | 5,894 | 52 | 远征页面的入口：管大厅、编队、局内之间的切换、返回键、发动作，以及进来和回来时的刷新。 |
 | [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) | js | 37 | 1,265 | 10 | 干员图片的地址、三层首领名单和图片加载缓存。 |
-| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e) | js | 360 | 13,651 | 65 | 战斗画面：搭起各部分，处理点击、键盘和选牌，发动作并按服务器局面校准。 |
-| [`public/_v024/minigames/pass/expedition/js/board.js`](03-frontend-js.md#f-08fe8835d5) | js | 91 | 3,873 | 24 | 战斗里我方血条、费用、牌堆和结束回合按钮的画法和小动画。 |
-| [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1) | js | 47 | 2,226 | 12 | 牌面的 HTML，手牌、奖励、货架和图录共用。 |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e) | js | 359 | 13,631 | 64 | 战斗画面：搭起各部分，处理点击、键盘和选牌，发动作并按服务器局面校准。 |
+| [`public/_v024/minigames/pass/expedition/js/board.js`](03-frontend-js.md#f-08fe8835d5) | js | 93 | 4,138 | 24 | 战斗里我方血条、费用、牌堆和结束回合按钮的画法和小动画。 |
+| [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1) | js | 47 | 2,530 | 12 | 牌面的 HTML，手牌、奖励、货架和图录共用。 |
 | [`public/_v024/minigames/pass/expedition/js/coach.js`](03-frontend-js.md#f-30b7069384) | js | 46 | 1,772 | 7 | 第一场战斗的四步引导，每台设备只出现一次。 |
 | [`public/_v024/minigames/pass/expedition/js/echo.js`](03-frontend-js.md#f-616aeb9abb) | js | 108 | 4,902 | 17 | 把干员立绘画成残响，以及倒下时碎散的效果。 |
-| [`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca) | js | 163 | 7,231 | 39 | 一名敌人：立绘、血条、意图、状态和它的全部动画。 |
+| [`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca) | js | 164 | 7,265 | 40 | 一名敌人：立绘、血条、意图、状态和它的全部动画。 |
 | [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7) | js | 125 | 5,158 | 24 | 战斗特效的零件：动画封装、位置缓存、跳数字、爆点、晃动、飞牌和横幅。 |
-| [`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9) | js | 269 | 9,976 | 35 | 手牌区：扇形排列、放大、滑动、拖拽瞄准和选牌的手势。 |
+| [`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9) | js | 271 | 10,073 | 36 | 手牌区：扇形排列、放大、滑动、拖拽瞄准和选牌的手势。 |
 | [`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7) | js | 102 | 4,198 | 24 | 局内顶部常驻条（生命、补给、收藏品、牌组）和菜单，菜单里能放弃这一局。 |
-| [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) | js | 58 | 5,099 | 3 | 远征自己的线条图标，没有的名字转用外壳的图标。 |
+| [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) | js | 48 | 4,275 | 3 | 远征自己的线条图标，没有的名字转用外壳的图标。 |
 | [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc) | js | 94 | 4,565 | 34 | 图录和榜单两个分页：画格子、点开详情、列出本周名次。 |
-| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c) | js | 120 | 5,406 | 31 | 大厅分页：海报、深度、队伍和出发。 |
+| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c) | js | 120 | 5,458 | 31 | 大厅分页：海报、深度、队伍和出发。 |
 | [`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc) | js | 102 | 4,430 | 28 | 路线图：节点位置、连线和走一步。 |
 | [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2) | js | 69 | 3,171 | 23 | 战斗后的奖励页：拿牌或拿收藏品。 |
 | [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7) | js | 245 | 7,252 | 49 | 战斗事件播放器：把服务器返回的事件一件件演出来。 |
@@ -251,13 +251,13 @@
 | [`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1) | js | 56 | 2,882 | 14 | 结算页：得分明细、奖励和再来一次。 |
 | [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1) | js | 174 | 7,861 | 50 | 行商、休整和际遇三种房间的页面和操作。 |
 | [`public/_v024/minigames/pass/expedition/js/roster.js`](03-frontend-js.md#f-e6da5e4a56) | js | 51 | 2,161 | 20 | 能带的干员名单、上次的队伍和自动编队。 |
-| [`public/_v024/minigames/pass/expedition/js/rules.js`](03-frontend-js.md#f-c8b1615f5c) | js | 21 | 896 | 5 | 规则弹层：几条图标加一句话的说明。 |
+| [`public/_v024/minigames/pass/expedition/js/rules.js`](03-frontend-js.md#f-c8b1615f5c) | js | 24 | 1,209 | 5 | 规则弹层：几条图标加一句话的说明，电脑上另有键盘操作。 |
 | [`public/_v024/minigames/pass/expedition/js/scenes.js`](03-frontend-js.md#f-26a0512c55) | js | 31 | 1,837 | 8 | 房间顶部的场景图：谁在场、什么颜色、什么姿势。 |
-| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1) | js | 210 | 8,615 | 64 | 编队页：台上四位、可选干员、筛选和开局。 |
-| [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) | js | 79 | 2,662 | 13 | 页面共用的状态和远征接口：取总览、开局、执行动作、错误提示和快速战斗开关。 |
-| [`public/_v024/minigames/pass/expedition/js/tip.js`](03-frontend-js.md#f-70e8b73f99) | js | 35 | 1,439 | 7 | 点状态、加成时弹出的说明气泡，再点或点别处收起。 |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1) | js | 207 | 8,502 | 64 | 编队页：台上四位、可选干员、筛选和开局。 |
+| [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) | js | 89 | 2,990 | 13 | 页面共用的状态和远征接口：取总览、开局、执行动作、错误提示和快速战斗开关。 |
+| [`public/_v024/minigames/pass/expedition/js/tip.js`](03-frontend-js.md#f-70e8b73f99) | js | 35 | 1,477 | 7 | 点状态、加成时弹出的说明气泡，再点或点别处收起。 |
 | [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4) | js | 112 | 4,554 | 30 | 看牌、挑牌、确认买牌和收藏品列表这些弹层。 |
-| [`public/_v024/minigames/pass/expedition/js/words.js`](03-frontend-js.md#f-18ee88e9f8) | js | 61 | 2,829 | 16 | 从牌的说明里读出要点，并给变过的数字上色。 |
+| [`public/_v024/minigames/pass/expedition/js/words.js`](03-frontend-js.md#f-18ee88e9f8) | js | 25 | 1,277 | 8 | 牌面上的字怎么写：整句说明、要点里的数字，以及变过的数字的颜色。 |
 | [`public/_v024/minigames/pass/farm/css/frame.css`](05-frontend-css.md#f-8d7306e5d2) | css | 266 | 9,696 | 116 | 农庄外框：顶栏、导航、滚动区、按钮、提示和响应式布局，配色和字体来自主站的 `theme.css`。 |
 | [`public/_v024/minigames/pass/farm/css/pages.css`](05-frontend-css.md#f-ab212943ff) | css | 132 | 9,517 | 121 | 农庄各页自己的样式：总览的产业卡和庄务、加工台的流水线、客栈的客人和菜单、好友。 |
 | [`public/_v024/minigames/pass/farm/css/parts.css`](05-frontend-css.md#f-31f1da38ff) | css | 217 | 13,153 | 166 | 农庄各页共用的零件：海报、面板、标签、进度条、选择条、格子卡、列表行和升级面板。 |
@@ -290,7 +290,7 @@
 | [`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067) | other | 125 | 28,044 | 1 | 盒面汉字用的黑体：Noto Sans SC 的可变字重子集，在 `ui.css` 里叫 `Pass Print SC`。 |
 | [`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a) | other | 5 | 2,552 | 1 | 品牌名、登录标题和印章用的宋体：思源宋体粗体的子集，在 `ui.css` 里叫 `YYZ Serif`。 |
 | [`public/_v024/minigames/pass/fullscreen.js`](03-frontend-js.md#f-6ad2326b61) | js | 75 | 2,611 | 11 | 全屏按钮：浏览器自带全屏，不行就用沉浸模式。从 `app.js` 拆出来。 |
-| [`public/_v024/minigames/pass/guide-content.js`](03-frontend-js.md#f-68361be4dd) | js | 192 | 12,146 | 4 | 首页的固定内容：轮播 `GUIDE_SLIDES`、系统公告 `GUIDE_NOTICES` 和活动 `GUIDE_EVENTS`，只有文字和点开后的动作；由 `guide.js` 渲染。发新版时在这里加公告。 |
+| [`public/_v024/minigames/pass/guide-content.js`](03-frontend-js.md#f-68361be4dd) | js | 203 | 13,109 | 4 | 首页的固定内容：轮播 `GUIDE_SLIDES`、系统公告 `GUIDE_NOTICES` 和活动 `GUIDE_EVENTS`，只有文字和点开后的动作；由 `guide.js` 渲染。发新版时在这里加公告。 |
 | [`public/_v024/minigames/pass/guide.js`](03-frontend-js.md#f-13bbf6bcfa) | js | 191 | 8,247 | 32 | 首页的轮播、系统公告和活动（ES module），导出 `createGuide`。内容取自 `guide-content.js`，这里负责画出来、自动翻页、拖动翻页和点开详情。 |
 | [`public/_v024/minigames/pass/home-play.css`](05-frontend-css.md#f-ac2ecb6ca3) | css | 131 | 7,450 | 80 | 首页「玩法」区两张海报的样式、轮播里带人物那几页的样式，以及打开新玩法时先显示的外框和 iframe 的样式。 |
 | [`public/_v024/minigames/pass/home-play.js`](03-frontend-js.md#f-e0c1e64a67) | js | 46 | 1,775 | 5 | 首页「玩法」区（ES module）：画出九宫对弈和残响远征两张海报，并从 `play_summary` 接口取一行状态和红点。由 `home.js` 创建。 |
@@ -325,9 +325,9 @@
 | [`public/_v024/minigames/pass/play-art.js`](03-frontend-js.md#f-ff979e0fa5) | js | 8 | 738 | 3 | 首页海报和轮播共用的人物图（ES module），导出 `castPicture`；图在 `media/play/home/`，由 `design/play/make-posters.py` 裁好。 |
 | [`public/_v024/minigames/pass/play-frame.js`](03-frontend-js.md#f-cb834bdf79) | js | 192 | 6,677 | 32 | 把农庄和两个新玩法的网页用 iframe 嵌在主页里（ES module），导出 `createFrames`。农庄提前整个载好；新玩法只预取文件，点开时先放外框，两个共用一个位置，同时只留一个。和里面网页的对接口是 … |
 | [`public/_v024/minigames/pass/play/host.js`](03-frontend-js.md#f-d538705158) | js | 109 | 3,192 | 24 | 两个新玩法和主站的对接（ES module）：显示和隐藏、按级返回、刘海边距。平时嵌在主站里，由 `play-frame.js` 挂的 `arkPlayHost` 对接；单独打开网址时改用浏览器自己的返回。 |
-| [`public/_v024/minigames/pass/play/icons.js`](03-frontend-js.md#f-aaf546d4c2) | js | 23 | 1,783 | 2 | 两个新玩法共用的线条图标（ES module），导出 `icon(名字)`，返回内联 SVG。 |
+| [`public/_v024/minigames/pass/play/icons.js`](03-frontend-js.md#f-aaf546d4c2) | js | 40 | 2,984 | 4 | 两个新玩法共用的线条图标（ES module）：`icon(名字)` 返回内联 SVG；八个职业的图标也在这里，另导出职业名 `JOBS` 和单独出现时带读屏名字的 `jobIcon`。 |
 | [`public/_v024/minigames/pass/play/net.js`](03-frontend-js.md#f-b4d7c39c26) | js | 88 | 3,478 | 19 | 两个新玩法请求接口用的模块（ES module），导出 `api`、`requestId`、`setPlayer`。带上设备号和玩家编号，把断网、超时和服务器错误换成能看懂的话，登录过期交给主站。 |
-| [`public/_v024/minigames/pass/play/parts.css`](05-frontend-css.md#f-9778f930b7) | css | 152 | 8,055 | 90 | 两个新玩法共用的零件样式，类名都以 `pl-` 开头：海报、面板、标签、列表行、进度条、骨架和空状态。 |
+| [`public/_v024/minigames/pass/play/parts.css`](05-frontend-css.md#f-9778f930b7) | css | 161 | 8,703 | 96 | 两个新玩法共用的零件样式，类名都以 `pl-` 开头：海报、面板、标签、列表行、进度条、骨架、空状态和规则弹层里的键盘说明。 |
 | [`public/_v024/minigames/pass/play/sheet.js`](03-frontend-js.md#f-f0ff7ba4a0) | js | 141 | 5,223 | 24 | 两个新玩法共用的弹层、确认框和提示条（ES module），导出 `openSheet`、`closeSheets`、`ask`、`toast`、`esc`。手机上从底下升起，电脑上居中。 |
 | [`public/_v024/minigames/pass/play/shell.css`](05-frontend-css.md#f-2198290513) | css | 272 | 11,068 | 122 | 两个新玩法共用的外框样式：各自的底色变量、顶栏、滚动区、导航、按钮、弹层和提示条，含窄屏和减少动态效果的适配。配色变量来自 `theme.css`。 |
 | [`public/_v024/minigames/pass/play/shell.js`](03-frontend-js.md#f-7b533710ab) | js | 138 | 5,231 | 34 | 两个新玩法共用外壳的入口（ES module），玩法页面只引用它。汇总导出接口、弹层、返回、音效等功能，另有余额、防连点和导航；加载后自动接好顶栏按钮、声音、明暗和主站。 |
@@ -363,23 +363,25 @@
 | [`test/account.test.mjs`](10-deploy-meta.md#f-1c8d3be68c) | js | 277 | 17,100 | 101 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、卡池的分档与概率、大隐藏怎么来、款式概率、磨损分布、特殊款式不自动售卖，以及钢印号的分布、不重复、特殊号、旧号迁移和… |
 | [`test/code-style.test.mjs`](10-deploy-meta.md#f-3020246dc4) | js | 72 | 2,973 | 23 | 代码行数规范的测试：检查整个仓库，并验证检查器能拦住超行数、删空行、并行、超长行和放宽旧账。 |
 | [`test/dev.test.mjs`](10-deploy-meta.md#f-74e3acff70) | js | 124 | 5,838 | 39 | 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面（含两个新玩法页引用的文件）、图片、图标、接口转发、登录状态和越界路径；`npm test` 运行。 |
-| [`test/duel-arena.test.mjs`](10-deploy-meta.md#f-979e29991e) | js | 182 | 9,206 | 49 | 九宫对弈擂台的测试：挑对手、陪练、积分、守阵胜负、次数、赛季更替、榜单。 |
+| [`test/duel-arena.test.mjs`](10-deploy-meta.md#f-979e29991e) | js | 273 | 14,108 | 70 | 九宫对弈擂台的测试：挑对手、陪练、积分、守阵胜负、次数、赛季更替和奖励期限、榜单、资料缓存。 |
 | [`test/duel-lab.mjs`](10-deploy-meta.md#f-a28a634870) | js | 66 | 3,003 | 24 | 对弈接口测试共用的临时数据库、建玩家和摆残局的工具。 |
-| [`test/duel-play.test.mjs`](10-deploy-meta.md#f-5e1b83127f) | js | 240 | 13,256 | 54 | 九宫对弈接口的测试：开局、走棋、事件、重发、暗手不泄漏、守擂和今日对局的奖励。 |
-| [`test/duel-points.test.mjs`](10-deploy-meta.md#f-7d5a80c6da) | js | 142 | 7,571 | 72 | 九宫对弈点数表、守擂人、今日对局、陪练和组牌校验的测试。 |
+| [`test/duel-play.test.mjs`](10-deploy-meta.md#f-5e1b83127f) | js | 271 | 15,039 | 59 | 九宫对弈接口的测试：开局、走棋、事件、重发、暗手不泄漏、守擂和今日对局的奖励、残局过期。 |
+| [`test/duel-points.test.mjs`](10-deploy-meta.md#f-7d5a80c6da) | js | 164 | 8,720 | 75 | 九宫对弈点数表、守擂人、今日对局、陪练、难度分档和组牌校验的测试。 |
 | [`test/duel-rules.test.mjs`](10-deploy-meta.md#f-a14eb4aa97) | js | 194 | 9,571 | 55 | 九宫对弈规则和电脑的测试：每条规约、组合、连锁先后、张数一样时的胜负。 |
 | [`test/duel-ui.test.mjs`](10-deploy-meta.md#f-38cb8475f2) | js | 68 | 3,630 | 24 | 九宫对弈前端的测试：前端推演和服务端一致，自动组牌合规。 |
-| [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1) | js | 244 | 13,431 | 65 | 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、图录、周榜和路由，用临时数据库。 |
-| [`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e) | js | 318 | 15,798 | 143 | 远征内容的测试：每张牌、每件收藏品和加成真打一遍，与说明逐项比对，并检查内容数量。 |
+| [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1) | js | 252 | 13,984 | 66 | 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、图录、周榜和路由，用临时数据库。 |
+| [`test/expedition-brief.test.mjs`](10-deploy-meta.md#f-2f29d8e442) | js | 73 | 5,001 | 55 | 逐张核对小牌面的要点和整句说明，以后加牌漏写会失败。 |
+| [`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e) | js | 367 | 18,074 | 158 | 远征内容的测试：每张牌、每件收藏品和加成真打一遍，与说明逐项比对，并检查内容数量。 |
 | [`test/expedition-engine.test.mjs`](10-deploy-meta.md#f-1a3672fe05) | js | 380 | 18,018 | 118 | 远征规则的测试：结算顺序、状态、意图、阶段、路线、整局流程、计分和信息不泄漏。 |
 | [`test/expedition-fair.test.mjs`](10-deploy-meta.md#f-9186dd5698) | js | 144 | 7,105 | 44 | 远征的公平性测试：意图数字等于实际伤害，同一回合不能无限打下去。 |
+| [`test/expedition-front.test.mjs`](10-deploy-meta.md#f-8a652ccc37) | js | 78 | 3,828 | 30 | 不开浏览器测远征网页：开局接回进行中的一局、小牌面画全要点。 |
 | [`test/expedition-kit.mjs`](10-deploy-meta.md#f-9b5e6780b0) | js | 97 | 4,934 | 18 | 远征测试共用：摆指定的战斗局面，把说明和事件整理成可比对的样子。 |
 | [`test/farm-engine.test.mjs`](10-deploy-meta.md#f-03ffc72a11) | js | 403 | 22,533 | 71 | 农庄规则引擎的测试：不经过接口，直接用 `app/farm.js` 载入的引擎检查各项规则，并确认网页端的文件已同步。`npm test` 运行。 |
 | [`test/farm.test.mjs`](10-deploy-meta.md#f-2992658507) | js | 300 | 17,910 | 76 | 农庄接口的测试：存取、好友、串门、旧存档升级、防刷钱和怪参数，用临时数据库。`npm test` 运行。 |
 | [`test/fixtures/farm-v1-saves.json`](10-deploy-meta.md#f-0b96e445b8) | json | 9 | 52,277 | 222 | 旧版农庄的存档样本，由升级前的引擎生成，供 `test/farm.test.mjs` 检查升级；不含真实玩家数据。 |
 | [`test/market-engine.test.mjs`](10-deploy-meta.md#f-ee7c61ab26) | js | 156 | 6,852 | 35 | 行情引擎的性质测试，不用数据库：单跳上限、涨跌对称、不穿仓、强平价一致、盯盘等级单调、汇率系数有界、散户一边倒时仍无正期望、囤股估值和财报夜日程。 |
 | [`test/market.test.mjs`](10-deploy-meta.md#f-0e40c5d9ad) | js | 320 | 16,761 | 59 | 股市流程测试：在系统临时目录建库，跑初始化与当日走势、下单、撤单、容量限制、随机交易守恒、囤股买卖、自动卖出、匿名、注销、拆股、每周结算、签到与低保，结束后删除临时目录。 |
-| [`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89) | js | 122 | 5,694 | 43 | 两个新玩法公共部分的测试：首页摘要、发奖次数上限、旧记录清理、首页人物图的文件和大小，以及 nginx 对新页面的缓存规则。 |
+| [`test/play.test.mjs`](10-deploy-meta.md#f-8b8f642c89) | js | 145 | 6,926 | 53 | 两个新玩法公共部分的测试：首页摘要、发奖次数上限、旧记录清理和期限、改昵称后两个榜单同步、首页人物图的文件和大小，以及 nginx 对新页面的缓存规则。 |
 | [`test/proxy.test.mjs`](10-deploy-meta.md#f-a79de7d136) | js | 124 | 5,670 | 49 | 认玩家地址的测试：启动真的服务端，前面放一层像 nginx 那样追加地址的代理，伪造 `X-Forwarded-For` 也绕不过登录和游客的限流；`npm test` 运行。 |
 | [`test/recycle.test.mjs`](10-deploy-meta.md#f-b949e3efa4) | js | 95 | 5,809 | 40 | 仓库测试：筛选、归组、哪些重复卡能回收，以及回收接口记账；`npm test` 运行。 |
 | [`test/release.test.mjs`](10-deploy-meta.md#f-bf40e70210) | js | 59 | 2,389 | 30 | `app/release.js` 的测试：未发布、缺文件、正常发布、下载、越界路径和损坏的发布信息。 |
@@ -388,10 +390,10 @@
 | [`tools/browser.mjs`](10-deploy-meta.md#f-82ba74ceb9) | js | 79 | 3,387 | 19 | 开发工具共用：无头启动本机的 Edge 或 Chrome 打开网页并在里面执行脚本。导出 `TYPES`、`openPage`、`untilReady`，由 `shader-bench.mjs`、`make-thumb… |
 | [`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc) | json | 80 | 4,743 | 7 | 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。 |
 | [`tools/code-style.mjs`](10-deploy-meta.md#f-3cfa920ff2) | js | 225 | 10,161 | 46 | 代码行数规范的检查器：单文件不超过 400 行，并拦截靠删空行、并行、超长行凑行数的做法；旧文件按 `tools/code-style-baseline.json` 只减不增。由 `test/code-style.te… |
-| [`tools/duel-sim.mjs`](10-deploy-meta.md#f-8daede52f2) | js | 98 | 4,903 | 39 | 九宫对弈的平衡模拟脚本：水平互打、先手胜率、费用分配、守擂人难度，可按项并行跑。 |
+| [`tools/duel-sim.mjs`](10-deploy-meta.md#f-8daede52f2) | js | 136 | 6,832 | 54 | 九宫对弈的平衡模拟脚本：水平互打、先手胜率、费用分配、守擂人难度、今日对局和陪练各档的胜率，可按项并行跑。 |
 | [`tools/expedition-bot.mjs`](10-deploy-meta.md#f-3e24959710) | js | 145 | 7,234 | 47 | 模拟和测试用的电脑玩家，正式服务端不引用。 |
 | [`tools/expedition-loops.mjs`](10-deploy-meta.md#f-859036633c) | js | 140 | 7,067 | 61 | 找同一回合能无限打下去的牌组：薄牌组配上全部能抽牌、回费的收藏品，两种牌以内全查，更多种的随机抽查。 |
-| [`tools/expedition-sim.mjs`](10-deploy-meta.md#f-a5cb5674d9) | js | 168 | 8,913 | 88 | 平衡模拟脚本：低中高三种队伍各跑几百局，统计通关率、每样东西的贡献，也能逐张比较专属牌、逐件比较收藏品。 |
+| [`tools/expedition-sim.mjs`](10-deploy-meta.md#f-a5cb5674d9) | js | 169 | 9,040 | 89 | 平衡模拟脚本：低中高三种队伍各跑几百局，统计通关率、每样东西的贡献，也能逐张比较专属牌、逐件比较收藏品。 |
 | [`tools/make-thumbs.html`](10-deploy-meta.md#f-a48917567a) | html | 23 | 873 | 20 | 画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-still.js`，字体声明取自 `theme.css`。 |
 | [`tools/make-thumbs.mjs`](10-deploy-meta.md#f-b48060cc43) | js | 78 | 3,592 | 30 | 重画仓库、图鉴和抽卡结果里的小图，和点开的 3D 卡同一套画法。改了卡面画法或加了新卡后运行，再把 `ART_VERSION` 加 1；`--only-new` 只补缺的，`--cards` 只画点名的。 |
 | [`tools/shader-bench.html`](10-deploy-meta.md#f-d116798ec8) | html | 116 | 4,824 | 29 | 着色器新旧对比的测速页，由 `tools/shader-bench.mjs` 打开，只用于开发。 |

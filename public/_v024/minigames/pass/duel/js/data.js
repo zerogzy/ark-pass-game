@@ -1,7 +1,7 @@
 // 对弈的数据：牌表、干员资料、大厅内容。各页都从 store 里取，取数据和刷新也在这里。
-import { api, setBalance } from '../../play/shell.js?v=20261230-87';
+import { api, setBalance } from '../../play/shell.js?v=20261230-88';
 
-const V = 'v=20261230-87';
+const V = 'v=20261230-88';
 export const STAGES = ['', '精一', '精二', '大隐藏', '大隐藏'];
 
 /** table 是牌表（费用上限、规约说明、奖励），home 是大厅，owned 是拥有的卡。 */

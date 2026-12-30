@@ -1,10 +1,10 @@
 // 牌组页：三套牌组，五个位置，费用条，下面是能带的牌。凑满五张自动保存，没凑满的记在本机。
-import { JOBS, jobIcon } from '../../play/icons.js?v=20261230-87';
-import { api, esc, icon, openSheet, sound, toast } from '../../play/shell.js?v=20261230-87';
-import { createTileWindow } from '../../tile-window.js?v=20261230-87';
-import { autoDeck } from './auto-deck.js?v=20261230-87';
-import { canBring, costOf, info, isLoan, keepDecks, recall, remember, store, usable } from './data.js?v=20261230-87';
-import { pieceHtml } from './piece.js?v=20261230-87';
+import { JOBS, jobIcon } from '../../play/icons.js?v=20261230-88';
+import { api, esc, icon, openSheet, sound, toast } from '../../play/shell.js?v=20261230-88';
+import { createTileWindow } from '../../tile-window.js?v=20261230-88';
+import { autoDeck } from './auto-deck.js?v=20261230-88';
+import { canBring, costOf, info, isLoan, keepDecks, recall, remember, store, usable } from './data.js?v=20261230-88';
+import { pieceHtml } from './piece.js?v=20261230-88';
 
 const SIZE = 5;
 /** 按方向筛选时，那条边至少要这么大。 */

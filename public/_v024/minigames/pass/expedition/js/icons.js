@@ -1,5 +1,5 @@
 // 远征自己的线条图标：意图、状态、节点。职业的在 play/icons.js。画法和外壳的一样，24×24、线宽 1.5。
-import { icon as shellIcon } from '../../play/shell.js?v=20261230-87';
+import { icon as shellIcon } from '../../play/shell.js?v=20261230-88';
 
 const PATHS = {
   // 战斗

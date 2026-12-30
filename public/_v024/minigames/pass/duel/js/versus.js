@@ -1,10 +1,10 @@
 // 开打之前的弹层：对手、本局规约、带哪套牌、赢了有什么。也负责开局、接着下和下完以后去哪。
-import { api, ask, closeSheets, esc, openSheet, run, setBalance, toast } from '../../play/shell.js?v=20261230-87';
-import { autoDeck } from './auto-deck.js?v=20261230-87';
-import { bust, canBring, info, loadHome, nameOf, recall, remember, starterKeeper, store, usable } from './data.js?v=20261230-87';
-import { openMatch, serverDriver } from './match.js?v=20261230-87';
-import { pieceHtml, terrainHtml } from './piece.js?v=20261230-87';
-import { showResult } from './result.js?v=20261230-87';
+import { api, ask, closeSheets, esc, openSheet, run, setBalance, toast } from '../../play/shell.js?v=20261230-88';
+import { autoDeck } from './auto-deck.js?v=20261230-88';
+import { bust, canBring, info, loadHome, nameOf, recall, remember, starterKeeper, store, usable } from './data.js?v=20261230-88';
+import { openMatch, serverDriver } from './match.js?v=20261230-88';
+import { pieceHtml, terrainHtml } from './piece.js?v=20261230-88';
+import { showResult } from './result.js?v=20261230-88';
 
 /** 由 app.js 填：go(页名) 换页，refresh() 重取大厅并重画。 */
 export const nav = { go() {}, refresh() {} };

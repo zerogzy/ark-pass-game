@@ -12,9 +12,13 @@ process.env.ARK_DB_PATH = path.join(dir, 'test.sqlite');
 
 const { createGuest, deleteGuestAccount, requestDeviceHash } = await import('../app/auth.js');
 const { closeDb, query, withTransaction } = await import('../app/db.js');
+const { duelRank } = await import('../app/duel/play.js');
+const { getRank } = await import('../app/expedition/store.js');
 const { runMaintenance } = await import('../app/maintenance.js');
+const { weekKey } = await import('../app/market.js');
 const { CLAIM_KEEP, LEDGER_KEEP, balanceOf, payReward, rewardUsed } = await import('../app/play/rewards.js');
 const { playSummary } = await import('../app/play/routes.js');
+const { saveProfile } = await import('../app/profile.js');
 
 after(async () => {
   await closeDb();
@@ -87,6 +91,21 @@ test('清理：45 天前按天按周的次数删掉，只发一次的和近期�
   assert.equal(await count('2026-W01'), 0);
   assert.equal(await count('once'), 1);
   assert.equal(await count('2026-W02'), 1);
+});
+
+test('同一个人在两个榜上，改了昵称两边都立刻是新名字', async () => {
+  const me = await enter('e');
+  const week = weekKey(now);
+  await query('INSERT INTO duel_players (player_id, points, season, season_games) VALUES (?, 1200, ?, 1)', [me.player_id, week]);
+  await query('INSERT INTO expedition_progress (player_id, week, week_score, week_depth, week_at) VALUES (?, ?, 90, 1, ?)', [me.player_id, week, now]);
+  const boards = async () => [await duelRank(me, {}, now), await getRank(me, {}, now)].map((board) => JSON.stringify(board));
+  for (const nickname of ['旧名字', '新名字']) {
+    await saveProfile(me, { nickname });
+    for (const board of await boards()) {
+      assert.ok(board.includes(nickname), board);
+      if (nickname === '新名字') assert.ok(!board.includes('旧名字'), board);
+    }
+  }
 });
 
 test('待领的奖励比记账先过期，至少差一周', () => {

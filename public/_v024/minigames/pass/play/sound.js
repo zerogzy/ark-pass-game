@@ -1,5 +1,5 @@
 // 两个玩法共用的界面音效：落子、翻面、抽牌、命中这些短音，和开盒音效用同一个合成器。默认开着，开关两个玩法共用。
-import { createFoley } from '../foley-synth.js?v=20261230-87';
+import { createFoley } from '../foley-synth.js?v=20261230-88';
 
 const LENGTHS = { tap: 90, place: 260, flip: 230, draw: 190, hit: 240, guard: 260, coin: 420, win: 1500, lose: 1300 };
 

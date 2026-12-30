@@ -1,8 +1,8 @@
 // 一张卡正对着的静止画面，和点开的 3D 卡同一套画法。列表里的小图由 tools/make-thumbs.mjs 用它画好；
 // 要放大显示的地方（开盒的放大亮相、公开展示页）小图不够清楚，当场再按屏幕的分辨率画一张。
 import * as THREE from './vendor/three.module.min.js';
-import { passArt } from './pass-press.js?v=20261230-87';
-import { makePass, release } from './pass-model.js?v=20261230-87';
+import { passArt } from './pass-press.js?v=20261230-88';
+import { makePass, release } from './pass-model.js?v=20261230-88';
 
 /** 列表小图有多宽（像素），高是两倍。 */
 export const THUMB_WIDTH = 420;

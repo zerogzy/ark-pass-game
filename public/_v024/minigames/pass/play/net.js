@@ -1,5 +1,5 @@
 // 请求接口：带上设备号和玩家编号，断网、超时、服务器出错都换成能看懂的话，登录过期交给主站。
-import { host } from './host.js?v=20261230-87';
+import { host } from './host.js?v=20261230-88';
 
 const DEVICE_KEY = 'ark-device-id';
 const DEVICE_COOKIE = 'ark_device_id';

@@ -130,11 +130,6 @@
 .du-lesson.is-plain { grid-template-columns: minmax(0, 1fr); }
 .du-lesson h3 { margin-bottom: 4px; font-size: 16px; }
 .du-lesson p { color: var(--muted); font-size: 14px; line-height: 1.6; text-wrap: pretty; }
-.du-keys kbd { display: inline-block; min-width: 24px; margin: 0 2px; padding: 0 6px; border: 1px solid var(--btn-border); border-radius: 6px; background: var(--field-bg); color: var(--text); font: 700 13px/22px var(--display); text-align: center; }
-.du-keys { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .du-keys { display: grid; }
-}
 .du-demo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
 .du-tile-demo { position: relative; aspect-ratio: 5 / 6; border-radius: 8px; background: var(--field-bg); }
 .du-tile-demo .du-piece { position: absolute; inset: 0; }

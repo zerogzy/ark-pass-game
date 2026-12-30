@@ -1,6 +1,6 @@
 // 图片地址。半身像用在牌面和头像，全身立绘用在战斗和编队；全身一律用精一的，透明底。
 const MEDIA = '../media';
-const STAMP = '?v=20261230-87';
+const STAMP = '?v=20261230-88';
 
 const split = (key) => {
   const [id, stage] = key.split(':');

@@ -1,7 +1,7 @@
 // 包装盒的印刷面，全部用 canvas 现画，不带任何图片素材。卡背、挂带和布标在 pass-back.js。
 // 版式照《明日方舟》通行认证盲盒的实物量出来：镭射纸盒身、黑色印刷、盒顶一条齿刀易撕条。
 // 画布里透明的地方就是没有油墨的镭射纸，颜色和虹彩由 unbox.js 的着色器或 foilFlat() 补上。
-import { sheet } from './sheet.js?v=20261230-87';
+import { sheet } from './sheet.js?v=20261230-88';
 
 export const INK = '#17181b';
 export const PAPER = '#f3f3ef';

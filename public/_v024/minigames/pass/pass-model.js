@@ -1,9 +1,9 @@
 // 通行证模型：外形、挂带，以及画布舞台 Stage。正反两面的印刷在 pass-print.js。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { labelArt, strapArt } from './pass-back.js?v=20261230-87';
-import { detailOf } from './quality.js?v=20261230-87';
-import { compilePictures, makeTarget, print } from './pass-print.js?v=20261230-87';
+import { labelArt, strapArt } from './pass-back.js?v=20261230-88';
+import { detailOf } from './quality.js?v=20261230-88';
+import { compilePictures, makeTarget, print } from './pass-print.js?v=20261230-88';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {

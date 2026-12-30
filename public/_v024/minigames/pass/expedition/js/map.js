@@ -1,8 +1,8 @@
 // 路线图：从下往上走，走过的连成实线，能走的在呼吸，首领在最上面。
-import { sound } from '../../play/shell.js?v=20261230-87';
-import { BOSSES, figure } from './art.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { act, game } from './store.js?v=20261230-87';
+import { sound } from '../../play/shell.js?v=20261230-88';
+import { BOSSES, figure } from './art.js?v=20261230-88';
+import { icon } from './icons.js?v=20261230-88';
+import { act, game } from './store.js?v=20261230-88';
 
 const stage = document.querySelector('#stage');
 export const NODE_NAMES = { battle: '作战', elite: '强敌', event: '际遇', shop: '行商', rest: '休整', boss: '首领' };

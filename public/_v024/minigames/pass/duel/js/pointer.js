@@ -1,5 +1,5 @@
 // 对局的操作：点牌再点格子、直接拖、鼠标悬停和手指按住时预览、键盘。只判断玩家想做什么，能不能做、做了什么由 match.js 决定。
-import { pieceHtml } from './piece.js?v=20261230-87';
+import { pieceHtml } from './piece.js?v=20261230-88';
 
 /** 手指移动超过这么多像素才算拖，不然算点。 */
 const DRAG_FROM = 8;

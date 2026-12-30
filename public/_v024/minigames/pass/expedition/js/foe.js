@@ -1,10 +1,10 @@
 // 场上的一名敌人：头顶意图、中间残响立绘、脚下生命和状态。数值由外面给，这里只管画。
-import { esc } from '../../play/shell.js?v=20261230-87';
-import { bust } from './art.js?v=20261230-87';
-import { createEcho, shatter } from './echo.js?v=20261230-87';
-import { banner, burst, move, pop, shake, spotOf } from './fx.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { STATUS_NAMES } from './words.js?v=20261230-87';
+import { esc } from '../../play/shell.js?v=20261230-88';
+import { bust } from './art.js?v=20261230-88';
+import { createEcho, shatter } from './echo.js?v=20261230-88';
+import { banner, burst, move, pop, shake, spotOf } from './fx.js?v=20261230-88';
+import { icon } from './icons.js?v=20261230-88';
+import { STATUS_NAMES } from './words.js?v=20261230-88';
 
 const INTENT_ICON = { attack: 'hit', block: 'block', heal: 'heal', noise: 'noise', bound: 'bind' };
 

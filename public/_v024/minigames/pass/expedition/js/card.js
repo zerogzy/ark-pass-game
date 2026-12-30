@@ -1,8 +1,8 @@
 // 牌面：干员半身像、费用、牌名和效果。牌窄时只写要点，宽了写整句，由 card.css 按牌的宽度切换。
-import { esc } from '../../play/shell.js?v=20261230-87';
-import { bust } from './art.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { amount, sentence, toneFor } from './words.js?v=20261230-87';
+import { esc } from '../../play/shell.js?v=20261230-88';
+import { bust } from './art.js?v=20261230-88';
+import { icon } from './icons.js?v=20261230-88';
+import { amount, sentence, toneFor } from './words.js?v=20261230-88';
 
 /** 小牌面的要点一行一条：代价在最前、带底色，「若」「每回合」写在图标前面。手牌里只省掉 em，没有数字的名字要留着。 */
 const word = (text) => (text ? `<i>${text}</i>` : '');

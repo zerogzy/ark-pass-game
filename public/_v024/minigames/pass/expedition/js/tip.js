@@ -1,5 +1,5 @@
 // 小说明：点一下状态、收藏品、敌人时贴着它冒出来的气泡，再点别处就收起。
-import { esc, pushBack } from '../../play/shell.js?v=20261230-87';
+import { esc, pushBack } from '../../play/shell.js?v=20261230-88';
 
 let shown = null;
 

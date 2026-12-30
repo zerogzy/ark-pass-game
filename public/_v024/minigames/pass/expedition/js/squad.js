@@ -1,14 +1,14 @@
 // 编队：四位干员并排站着，底下是可选的干员。点一位就上场，再点就下场；点台上的看他带来的牌。
-import { JOBS, jobIcon } from '../../play/icons.js?v=20261230-87';
-import { api, esc, run as guard, sound, toast } from '../../play/shell.js?v=20261230-87';
-import { createTileWindow } from '../../tile-window.js?v=20261230-87';
-import { bust, figure } from './art.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { currentDepth } from './lobby.js?v=20261230-87';
-import { autoSquad, getRoster, keepSquad, savedSquad, SIZE } from './roster.js?v=20261230-87';
-import { getGuide, startRun } from './store.js?v=20261230-87';
-import { showTip } from './tip.js?v=20261230-87';
-import { showCards, zoomCard } from './views.js?v=20261230-87';
+import { JOBS, jobIcon } from '../../play/icons.js?v=20261230-88';
+import { api, esc, run as guard, sound, toast } from '../../play/shell.js?v=20261230-88';
+import { createTileWindow } from '../../tile-window.js?v=20261230-88';
+import { bust, figure } from './art.js?v=20261230-88';
+import { icon } from './icons.js?v=20261230-88';
+import { currentDepth } from './lobby.js?v=20261230-88';
+import { autoSquad, getRoster, keepSquad, savedSquad, SIZE } from './roster.js?v=20261230-88';
+import { getGuide, startRun } from './store.js?v=20261230-88';
+import { showTip } from './tip.js?v=20261230-88';
+import { showCards, zoomCard } from './views.js?v=20261230-88';
 
 const stage = document.querySelector('#stage');
 const $ = (selector) => stage.querySelector(selector);
