@@ -63,7 +63,7 @@ function handWorth(run, card) {
 }
 
 /** 不细想时怎么选：弃牌先弃灵动的，消耗先挑最没用的，其余挑最好的。 */
-function quickPick(run) {
+export function quickPick(run) {
   const { battle } = run;
   const [ask] = battle.asks;
   const mech = mechsOf(run).find((item) => item.picks?.[ask.mode]);

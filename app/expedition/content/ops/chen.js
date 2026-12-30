@@ -28,7 +28,7 @@ export const CHEN = {
     attack('chen_reverse', '反手', 1, 1, [hit([4, 5], { times: 2 }), energy(1, { when: 'lastSkill' })]),
     skill('chen_return', '归鞘', 1, 1, [UNSHEATHE, block(3, { per: per('drawn', [2, 3]) })]),
     skill('chen_borrow', '借势', 0, 1, [UNSHEATHE, draw(0, { per: per('drawn3', 1) })], {
-      up: { fx: [UNSHEATHE, draw(0, { per: per('drawn3', 1) }), energy(1)] },
+      up: { fx: [UNSHEATHE, draw(0, { per: per('drawn2', 1) })] },
     }),
     skill('chen_wrist', '转腕', 1, 1, [draw([2, 3]), rule('halfDraw', '下一次拔刀只花一半剑势', { until: 'turn' })]),
     skill('chen_focus', '凝神', 1, 1, [sword(2, { each: 'attack' })], { up: { cost: 0 } }),

@@ -7,8 +7,9 @@ import { answerAsk, clearAsks } from './ask.js';
 import { addStatus, drawCards, healUnit, loseHp, runEffects } from './effects.js';
 import { forkBattle } from './fork.js';
 import { settled } from './hand.js';
-import { intentOf, nextMove } from './intent.js';
+import { intentOf, nextMove, willSkip } from './intent.js';
 import { hook } from './mechs.js';
+import { markHeld } from './ops/hold.js';
 import { needsTarget, payAndPlay } from './play.js';
 import { shuffle } from './rng.js';
 import { spawn, unitOf } from './spawn.js';
@@ -34,6 +35,7 @@ export function startBattle(run, kind, ids, events, extra = {}) {
     turn: 0,
     energy: 0,
     played: 0,
+    shuffles: 0,
     attacks: 0,
     discards: 0,
     wounds: 0,
@@ -126,7 +128,7 @@ function startTurn(run, events) {
   const { battle } = run;
   const { me } = battle;
   const ctx = contextOf(run, events);
-  Object.assign(battle, { turn: battle.turn + 1, played: 0, attacks: 0, discards: 0, wounds: 0, last: '', drawStopped: false });
+  Object.assign(battle, { turn: battle.turn + 1, played: 0, shuffles: 0, attacks: 0, discards: 0, wounds: 0, last: '', drawStopped: false });
   battle.auras = battle.auras.filter((aura) => aura.fx?.until !== 'next');
   run.stats.turns += 1;
   events.push({ type: 'turn', n: battle.turn });
@@ -235,12 +237,14 @@ function enemyAct(ctx, enemy) {
   const [skipped] = hook({ ...ctx, target: enemy }, 'skipAct', enemy);
   if (enemy.hp <= 0 || battle.over) return;
   if (skipped) {
+    markHeld(battle, enemy);
     ctx.plan?.set(enemy.uid, { move: 'bound', name: skipped, parts: [{ type: 'bound' }] });
     events.push({ type: 'bound', who: enemy.uid, name: skipped });
     return;
   }
   ctx.plan?.set(enemy.uid, intentOf(run, enemy));
-  if (enemy.stunned || stacks(enemy, 'bind') >= enemy.cap) {
+  if (willSkip(battle, enemy)) {
+    markHeld(battle, enemy);
     if (!enemy.stunned) {
       addStatus(ctx, enemy, 'bind', -stacks(enemy, 'bind'));
       enemy.cap += 1;

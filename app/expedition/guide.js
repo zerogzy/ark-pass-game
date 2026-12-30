@@ -2,7 +2,7 @@
 import { getCard } from '../catalog.js';
 import { HttpError } from '../errors.js';
 import { BAND_LIST } from './content/bands.js';
-import { BIND_CAP, ENERGY, HAND_MAX, HAND_SIZE, PLAY_CAP, REWARD, SUPPLY } from './content/balance.js';
+import { BIND_CAP, ENERGY, HAND_MAX, HAND_SIZE, PLAY_CAP, REWARD, SHUFFLE_CAP, SUPPLY } from './content/balance.js';
 import { ACE, CARDS, cardsOf, linksOf, startingCards } from './content/cards.js';
 import { DEPTHS } from './content/depths.js';
 import { CARD_KINDS, NODES, PROFESSIONS, TEAMS } from './content/keywords.js';
@@ -48,7 +48,7 @@ export function guide() {
     bands: BAND_LIST.map(({ id }) => bandView(id)),
     operators: [...OPERATORS.values()].map(operatorView),
     depths: DEPTHS.map(({ text }, index) => ({ depth: index + 1, text })),
-    rules: { squad_min: SQUAD_MIN, squad_max: SQUAD_MAX, energy: ENERGY, hand: HAND_SIZE, hand_max: HAND_MAX, play_cap: PLAY_CAP, bind_cap: BIND_CAP.me },
+    rules: { squad_min: SQUAD_MIN, squad_max: SQUAD_MAX, energy: ENERGY, hand: HAND_SIZE, hand_max: HAND_MAX, play_cap: PLAY_CAP, shuffle_cap: SHUFFLE_CAP, bind_cap: BIND_CAP.me },
     rewards: { max: REWARD.max, daily: REWARD.daily, min_wins: REWARD.minWins, weekly_clear: REWARD.weeklyClear },
   };
 }

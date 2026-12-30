@@ -15,7 +15,7 @@ export const NEUTRAL_CARDS = [
 
   skill('any_smoke', '烟幕', 1, 2, [gain('dodge', [1, 2])], { exhaust: true }),
   skill('any_net', '捕网', 1, 2, [inflict('bind', [2, 3])], { exhaust: true }),
-  skill('any_backup', '备份', 1, 2, [pick('copy', 1)], { exhaust: true, up: { cost: 0 } }),
+  skill('any_backup', '备份', 1, 2, [pick('copy', 1)], { exhaust: true, up: { fx: [pick('copy', 1), draw(1)] } }),
   skill('any_drill', '磨合', 1, 2, [pick('hone', 1), draw(1)], { up: { fx: [{ op: 'hone', how: 'all' }, draw(1)] } }),
   skill('any_cleanse', '净化装置', 0, 2, [{ op: 'cleanse' }, draw(1)], { up: { keep: true } }),
   skill('any_gamble', '孤注一掷', 0, 2, [{ op: 'discard', how: 'all' }, draw(5)], { exhaust: true, up: { fx: [{ op: 'discard', how: 'all' }, draw(6)] } }),

@@ -1,29 +1,40 @@
 /** 远征测试共用：摆一个指定的战斗局面，以及把说明文字里的数字读出来。 */
 import { getCard } from '../app/catalog.js';
-import { STATUSES } from '../app/expedition/content/keywords.js';
-import { startBattle } from '../app/expedition/engine/battle.js';
+import { CARDS } from '../app/expedition/content/cards.js';
+import { OPERATORS } from '../app/expedition/content/roster.js';
+import { pickCards, playCard, startBattle } from '../app/expedition/engine/battle.js';
 import { createRun } from '../app/expedition/engine/run.js';
 import { memberOf } from '../app/expedition/engine/squad.js';
+import { STATUSES } from '../app/expedition/engine/statuses.js';
+import { needsTarget } from '../app/expedition/engine/play.js';
+import { face } from '../app/expedition/engine/traits.js';
 
-/** 四个职业、四个阵营都不同，没有队伍加成。 */
-export const PLAIN = ['char_122_beagle:1', 'char_283_midn:1', 'char_237_gravel:1', 'char_290_vigna:1'];
+/** 只有 W：她的天赋只在炸弹爆炸时生效，不会干扰别的结果。 */
+export const PLAIN = ['w'];
+export const CODES = [...OPERATORS.keys()];
 
-export const newRun = (more = {}) => createRun({
-  runId: 'test', seed: 7, depth: 1, guests: [], ...more, squad: (more.squad || PLAIN).map((key) => memberOf(getCard(key))),
-});
+export const squadOf = (codes, owned = false, stage = 1) => codes.map((code) => memberOf(getCard(`${OPERATORS.get(code).id}:${stage}`), owned));
+
+export const newRun = ({ squad = PLAIN, ...more } = {}) => createRun({ runId: 'test', seed: 7, depth: 1, ...more, squad: squadOf(squad) });
 
 let uid = 1000;
-export const card = (id, up = false) => {
+const ownerKey = (id) => {
+  const def = CARDS.get(id);
+  const code = def.link ? def.link[0] : def.op;
+  return code ? `${OPERATORS.get(code).id}:1` : '';
+};
+
+export const card = (id, up = false, more = {}) => {
   uid += 1;
-  return { uid, id, key: 'char_283_midn:1', up, power: 1 };
+  return { uid, id, key: ownerKey(id), up, power: 1, ...(CARDS.get(id).token ? { token: true } : {}), ...more };
 };
 
 /**
- * 一场战斗：hand 是手牌，敌人默认两名，血很厚。抽牌堆里垫满没有效果的杂音，免得影响结果。
+ * 一场战斗：hand 是手牌，敌人默认两名士兵，血很厚。抽牌堆里垫满没有效果的杂音，免得影响结果。
  * relics 只写代号；开场的触发已经执行，事件在 opening 里。
  */
-export function fight({ hand = [], enemies = ['nearl', 'nearl'], relics = [], kind = 'battle', hp = 500, squad } = {}) {
-  const run = newRun({ squad });
+export function fight({ hand = [], enemies = ['soldier', 'soldier'], relics = [], kind = 'battle', hp = 500, squad, seed } = {}) {
+  const run = newRun({ squad, seed: seed ?? 7 });
   run.relics = relics.map((id) => ({ id, n: 0 }));
   run.maxHp = 100;
   run.hp = 100;
@@ -39,6 +50,27 @@ export function fight({ hand = [], enemies = ['nearl', 'nearl'], relics = [], ki
   run.battle.energy = 10;
   return { run, battle: run.battle, me: run.battle.me, foe: run.battle.enemies[0], opening };
 }
+
+/** 打出手里的一张，要选牌就从左边拿；返回全部事件。uids 指定选哪几张。 */
+export function use({ run, battle }, item, { target = 'e1', uids = null } = {}) {
+  const events = [];
+  playCard(run, { uid: item.uid, target: needsTarget(face(item)) ? target : null }, events);
+  while (battle.asks.length) {
+    const [ask] = battle.asks;
+    pickCards(run, { uids: uids || battle.hand.slice(0, Math.min(ask.max, battle.hand.length)).map((one) => one.uid) }, events);
+  }
+  return events;
+}
+
+/** 摆好一张牌直接打出去。prepare 用来改局面。 */
+export function cast(id, { up = false, prepare = () => {}, extra = [], ...more } = {}) {
+  const it = card(id, up);
+  const scene = fight({ hand: [it, ...extra], ...more });
+  prepare(scene);
+  return { ...scene, it, events: use(scene, it) };
+}
+
+export const numbers = (events, type = 'hit') => events.filter((event) => event.type === type).map((event) => event.n);
 
 const STATUS_ID = Object.fromEntries(Object.entries(STATUSES).map(([id, { name }]) => [name, id]));
 
@@ -59,7 +91,7 @@ export function promised(text) {
     else if ((match = part.match(/抽 (\d+) 张牌/))) out.push(['draw', Number(match[1]), 'me']);
     else if ((match = part.match(/获得 (\d+) 层(..)/))) out.push([STATUS_ID[match[2]], Number(match[1]), 'me']);
     else if ((match = part.match(/施加 (\d+) 层(..)/))) out.push([STATUS_ID[match[2]], Number(match[1]), who]);
-    else if ((match = part.match(/(弃掉|消耗) (\d+) 张手牌/))) out.push([match[1] === '弃掉' ? 'discard' : 'exhaust', Number(match[2]), 'me']);
+    else if ((match = part.match(/^(弃掉|消耗) (\d+) 张手牌/))) out.push([match[1] === '弃掉' ? 'discard' : 'exhaust', Number(match[2]), 'me']);
   }
   return out;
 }
