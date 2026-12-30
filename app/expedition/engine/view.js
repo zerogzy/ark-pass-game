@@ -4,63 +4,29 @@
  */
 import { getCard } from '../../catalog.js';
 import { BIND_CAP } from '../content/balance.js';
-import { CHIPS } from '../content/chips.js';
 import { SUMMONS } from '../content/roster.js';
 import { ENEMIES } from '../content/enemies.js';
 import { EVENT_BY_ID } from '../content/events.js';
-import { RELICS } from '../content/relics.js';
 import { askRange } from './ask.js';
 import { blockedReason, forecast, needsTarget } from './battle.js';
 import { briefOf } from './brief.js';
-import { priceOf, removePrice } from './loot.js';
+import { bandChoices, relicView, runBand } from './describe.js';
+import { chipView } from './items.js';
 import { nextNodes } from './map.js';
 import { GAUGES, mechsOf } from './mechs.js';
 import { previewCard } from './preview.js';
+import { boonView, restView } from './rest.js';
 import { roomView } from './rooms.js';
-import { effectTexts } from './run-effects.js';
-import { restAmount } from './run.js';
+import { priceOf, refreshes, removePrice, sellable, sellPrice } from './shop.js';
 import { cardParts, plain, triggerText, envOf } from './text.js';
 import { actOf } from './play.js';
 import { costOf, face, isKept, isNimble, powerOf, refinable } from './traits.js';
 import { passiveOf } from './triggers.js';
-import { val } from './values.js';
-
-/** 数值修正的收藏品没有触发效果，说明在这里按数值写。 */
-const signed = (n) => (n > 0 ? `+${n}` : `−${-n}`);
-const percent = (n) => `${signed(Math.round(n * 100))}%`;
-const MOD_TEXT = {
-  energy: (n) => `每回合费用 ${signed(n)}`,
-  draw: (n) => `每回合抽牌 ${signed(n)}`,
-  burnPlus: (n) => `施加灼燃时多 ${n} 层`,
-  bindPlus: (n) => `施加束缚时多 ${n} 层`,
-  vulnerable: (n) => `有易伤的敌人多受 ${Math.round(n * 100)}% 伤害`,
-  supply: (n) => `作战得到的补给 ${percent(n)}`,
-  price: (n) => `行商价格 ${percent(n)}`,
-  choices: (n) => `战斗后多 ${n} 张牌可选`,
-  restHeal: (n) => `休整回复 ${percent(n)} 生命上限`,
-  revive: (n) => `倒下时回复 ${Math.round(n * 100)}% 生命，只生效一次`,
-  keepBlock: (n) => `回合开始时保留 ${Math.round(n * 100)}% 护盾`,
-};
-
-export function relicView(id) {
-  const { name, boss = false, mods = {}, triggers = [], pickup = [] } = RELICS.get(id);
-  const lines = [
-    ...Object.entries(mods).map(([key, n]) => `${MOD_TEXT[key](n)}。`),
-    ...triggers.map((trigger) => triggerText(trigger)),
-    ...(pickup.length ? [`${effectTexts(pickup).join('，')}。`] : []),
-  ];
-  return { id, name, boss, text: lines.join('') };
-}
+import { modOf, val } from './values.js';
 
 function ownerOf(key) {
   const card = key ? getCard(key) : null;
   return card && { key, id: card.id, name: card.name, stars: card.stars, stage: card.stage };
-}
-
-export function chipView(id) {
-  if (!id) return null;
-  const { name, text } = CHIPS.get(id);
-  return { id, name, text };
 }
 
 /** 牌面。费用 x 写成 -1；link 是联动的两位代号。 */
@@ -237,13 +203,17 @@ function rewardView({ reward }) {
 function shopView(run) {
   const { shop } = run;
   const goods = (item) => {
-    const price = priceOf(run, item.price);
-    return { price, sold: item.sold, affordable: price <= run.supply };
+    const price = priceOf(run, item);
+    return { price, sale: Boolean(item.sale), sold: item.sold, affordable: price <= run.supply };
   };
   const price = removePrice(run);
   return {
     cards: shop.cards.map((item) => ({ ...cardView(item), ...goods(item) })),
     relics: shop.relics.map((item) => ({ ...relicView(item.id), ...goods(item) })),
+    chips: shop.chips.map((item) => ({ ...chipView(item.id), ...goods(item) })),
+    sell: run.deck.filter((card) => sellable(run, card)).map((card) => ({ uid: card.uid, price: sellPrice(card) })),
+    sell_left: Math.max(0, modOf(run, 'sell') - shop.sold),
+    refresh: refreshes(run),
     remove: { price, sold: shop.removed, affordable: price <= run.supply },
   };
 }
@@ -271,7 +241,9 @@ export function publicRun(run) {
     max_hp: run.maxHp,
     supply: run.supply,
     squad: run.squad.map(memberView),
-    band: run.band || null,
+    band: runBand(run),
+    bands: screen === 'band' ? bandChoices(run) : null,
+    boon: run.flags.boon ? boonView(run.flags.boon) : null,
     chips: run.chips.map(({ id }) => chipView(id)),
     relics: run.relics.map((relic) => ({ ...relicView(relic.id), n: relic.n || 0, used: relic.id === 'needle' && Boolean(relic.used) })),
     deck: run.deck.map((card) => deckView(card, run)),
@@ -279,7 +251,7 @@ export function publicRun(run) {
     battle: screen === 'battle' ? battleView(run) : null,
     reward: screen === 'reward' ? rewardView(run) : null,
     shop: screen === 'shop' ? shopView(run) : null,
-    rest: screen === 'rest' ? { heal: restAmount(run), refine: run.deck.filter(refinable).map((card) => card.uid), trim: run.deck.map((card) => card.uid) } : null,
+    rest: screen === 'rest' ? restView(run) : null,
     event: screen === 'event' ? roomView(run) : null,
     result: run.result,
     stats: { ...run.stats },

@@ -6,11 +6,11 @@ import { ACE, CARDS } from '../app/expedition/content/cards.js';
 import { askRange } from '../app/expedition/engine/ask.js';
 import { blockedReason, forecast, needsTarget, pickCards, playCard } from '../app/expedition/engine/battle.js';
 import { chipFits } from '../app/expedition/engine/install.js';
-import { priceOf, removePrice } from '../app/expedition/engine/loot.js';
 import { nextNodes } from '../app/expedition/engine/map.js';
 import { mechsOf } from '../app/expedition/engine/mechs.js';
 import { forkBattle } from '../app/expedition/engine/fork.js';
 import { roomOptions } from '../app/expedition/engine/rooms.js';
+import { priceOf, refreshes, removePrice, sellable } from '../app/expedition/engine/shop.js';
 import { face, isNimble, refinable } from '../app/expedition/engine/traits.js';
 import { alive, stacks } from '../app/expedition/engine/values.js';
 
@@ -154,12 +154,18 @@ function rewardAction(run, random) {
 }
 
 function shopAction(run) {
-  const { relics, cards, removed } = run.shop;
-  const relic = relics.findIndex((item) => !item.sold && priceOf(run, item.price) <= run.supply);
+  const { relics, cards, chips, removed } = run.shop;
+  // 能卖牌的先把起始牌和杂音之外最不值钱的卖掉，换钱买别的。
+  const spare = run.deck.length > 9 && run.deck.find((item) => sellable(run, item) && tierOf(item.id) === 0 && !item.up && !item.chip);
+  if (spare) return { type: 'sell', uid: spare.uid };
+  const relic = relics.findIndex((item) => !item.sold && priceOf(run, item) <= run.supply);
   if (relic >= 0) return { type: 'buy_relic', index: relic };
-  const card = cards.findIndex((item) => !item.sold && rare(item.id) && priceOf(run, item.price) <= run.supply);
+  const card = cards.findIndex((item) => !item.sold && rare(item.id) && priceOf(run, item) <= run.supply);
   if (card >= 0) return { type: 'buy_card', index: card };
-  const worst = run.deck.find((item) => item.id === 'noise');
+  const chip = chips.findIndex((item) => !item.sold && priceOf(run, item) <= run.supply);
+  if (chip >= 0) return { type: 'buy_chip', index: chip };
+  if (refreshes(run) && run.supply >= 60) return { type: 'refresh' };
+  const worst = run.deck.find((item) => item.id === 'noise' || (run.band === 'people' && tierOf(item.id) === 0));
   if (worst && !removed && removePrice(run) <= run.supply) return { type: 'buy_remove', uid: worst.uid };
   return { type: 'leave' };
 }
@@ -193,7 +199,18 @@ function installAction(run) {
   return card ? { type: 'install', index: 0, uid: card.uid } : null;
 }
 
+/** 休整：伤重就回复，其余时候多半精修，偶尔拿芯片或者聊两句。 */
+function restAction(run, random) {
+  const card = bestToRefine(run);
+  if (run.hp < run.maxHp * 0.65 || !card) return { type: 'rest' };
+  const roll = random();
+  if (roll < 0.25) return { type: 'chip', index: 0 };
+  if (roll < 0.35) return { type: 'talk', code: run.squad[0].code };
+  return { type: 'refine', uid: card.uid };
+}
+
 export function nextAction(run, random) {
+  if (run.screen === 'band') return { type: 'choose_band', id: run.bands[Math.floor(random() * run.bands.length)] };
   const install = run.screen === 'map' ? installAction(run) : null;
   if (install) return install;
   if (run.screen === 'map') return moveAction(run, random);
@@ -201,6 +218,5 @@ export function nextAction(run, random) {
   if (run.screen === 'reward') return rewardAction(run, random);
   if (run.screen === 'shop') return shopAction(run);
   if (run.screen === 'event') return roomAction(run, random);
-  const card = bestToRefine(run);
-  return run.hp < run.maxHp * 0.65 || !card ? { type: 'rest' } : { type: 'refine', uid: card.uid };
+  return restAction(run, random);
 }

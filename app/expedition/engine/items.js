@@ -7,7 +7,8 @@ import { CHIP_IDS, CHIPS } from '../content/chips.js';
 import { gainCard, gainRelic, rollCards, rollRelics } from './loot.js';
 import { pickSome, randomInt } from './rng.js';
 import { changeHp, changeMaxHp, changeSupply } from './run-effects.js';
-import { cardView, relicView } from './view.js';
+import { relicView } from './describe.js';
+import { cardView } from './view.js';
 
 /** 拿东西的数字随层数涨一点。 */
 export const scaleBy = (run, n) => Math.round(n * (1 + 0.25 * (run.act - 1)));
@@ -15,6 +16,12 @@ export const scaleBy = (run, n) => Math.round(n * (1 + 0.25 * (run.act - 1)));
 export function gainChip(run, id, events) {
   run.chips.push({ id });
   events.push({ type: 'chip_gain', id });
+}
+
+export function chipView(id) {
+  if (!id) return null;
+  const { name, text } = CHIPS.get(id);
+  return { id, name, text };
 }
 
 /** 不重样的几枚芯片。 */

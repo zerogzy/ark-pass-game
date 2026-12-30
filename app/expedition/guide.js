@@ -1,6 +1,7 @@
 /** 不随这一局变化的内容：图鉴说明、可用干员和组队预览。 */
 import { getCard } from '../catalog.js';
 import { HttpError } from '../errors.js';
+import { BAND_LIST } from './content/bands.js';
 import { BIND_CAP, ENERGY, HAND_MAX, HAND_SIZE, PLAY_CAP, REWARD, SUPPLY } from './content/balance.js';
 import { ACE, CARDS, cardsOf, linksOf, startingCards } from './content/cards.js';
 import { DEPTHS } from './content/depths.js';
@@ -12,7 +13,8 @@ import { mechsOf } from './engine/mechs.js';
 import { memberOf, SQUAD_MAX, SQUAD_MIN, squadCards, squadHp } from './engine/squad.js';
 import { STATUSES } from './engine/statuses.js';
 import { triggerText } from './engine/text.js';
-import { cardView, memberView, relicView } from './engine/view.js';
+import { bandView, relicView } from './engine/describe.js';
+import { cardView, memberView } from './engine/view.js';
 
 const named = (table) => Object.entries(table).map(([id, entry]) => ({ id, ...(typeof entry === 'string' ? { name: entry } : entry) }));
 
@@ -43,6 +45,7 @@ export function guide() {
     nodes: named(NODES),
     kinds: named(CARD_KINDS),
     relics: [...RELICS.keys()].map(relicView),
+    bands: BAND_LIST.map(({ id }) => bandView(id)),
     operators: [...OPERATORS.values()].map(operatorView),
     depths: DEPTHS.map(({ text }, index) => ({ depth: index + 1, text })),
     rules: { squad_min: SQUAD_MIN, squad_max: SQUAD_MAX, energy: ENERGY, hand: HAND_SIZE, hand_max: HAND_MAX, play_cap: PLAY_CAP, bind_cap: BIND_CAP.me },
