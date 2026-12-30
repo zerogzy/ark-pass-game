@@ -292,7 +292,13 @@ export const HEYAK_MECH = {
       return (def.tier || 0) * 2 + (ask.mode === 'page' ? cost * 2 : 1.5 - Math.abs(cost - 1)) + (isNimble(card) && ask.mode === 'seek' ? -9 : 0);
     };
     const ranked = [...ask.cards].sort((a, b) => worth(b) - worth(a));
-    if (ask.mode === 'seek') return { uids: ranked.filter((card) => worth(card) < 1).map((card) => card.uid) };
+    if (ask.mode === 'seek') {
+      // 比整副牌平均差的就弃掉；有风之所向时弃牌本身就值，放宽一点。
+      const { draw, discard, hand, rules } = run.battle;
+      const deck = [...draw, ...discard, ...hand, ...ask.cards];
+      const line = deck.reduce((sum, card) => sum + worth(card), 0) / deck.length + (rules.heading ? 1 : -0.3);
+      return { uids: ranked.filter((card) => worth(card) < line).map((card) => card.uid) };
+    }
     if (ask.mode === 'bury') return { uids: ranked.slice(-2).map((card) => card.uid) };
     if (ask.mode === 'note') return { uids: ranked.slice(-1).map((card) => card.uid) };
     return { uids: ranked.slice(0, ask.mode === 'keepOne' ? 1 : ask.max).map((card) => card.uid) };
