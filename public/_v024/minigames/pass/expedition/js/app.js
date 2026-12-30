@@ -9,6 +9,7 @@ import { paintHud, setStep } from './hud.js?v=20261230-87';
 import { showCodex, showRank } from './library.js?v=20261230-87';
 import { showLobby } from './lobby.js?v=20261230-87';
 import { ACT_NAMES, showMap } from './map.js?v=20261230-87';
+import { clearMinis } from './minis.js?v=20261230-87';
 import { showReward } from './offer.js?v=20261230-87';
 import { showResult } from './result.js?v=20261230-87';
 import { showRoom } from './rooms.js?v=20261230-87';
@@ -84,6 +85,7 @@ function showRun(events = []) {
   }
   foot.hidden = true;
   foot.onclick = null;
+  clearMinis();
   const { screen } = run;
   body.classList.toggle('ex-fighting', screen === 'battle');
   if (screen !== 'battle') {

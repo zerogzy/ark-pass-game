@@ -49,20 +49,6 @@
 .ex-team-row .is-empty i { border: 1px dashed var(--btn-border); background: var(--field-bg); color: var(--faint); }
 .ex-team-row .is-empty b { color: var(--faint); font-weight: 400; }
 
-/* ---------- 结算 ---------- */
-
-.ex-poster.is-result { min-height: 340px; }
-.is-result .ex-poster-cast { bottom: 0; }
-.is-result .ex-poster-cast img { top: 2%; right: 4%; height: 150%; }
-.ex-poster.is-result strong { margin-top: 12px; font: 800 72px/1 var(--display); font-variant-numeric: tabular-nums; }
-.ex-tally li { display: flex; align-items: baseline; gap: 8px; min-height: 42px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); animation: pl-rise .36s calc(.25s + var(--i) * .13s) backwards; }
-.ex-tally li span { font-size: 15px; }
-.ex-tally li small { color: var(--muted); font: 600 13px/1 var(--display); }
-.ex-tally li b { margin-left: auto; font: 700 19px/1 var(--display); font-variant-numeric: tabular-nums; }
-.ex-prizes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-.ex-prizes span { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 12px; background: var(--field-bg); white-space: nowrap; }
-.ex-prizes .is-coins b { font: 800 22px/1 var(--display); }
-
 @media (max-width: 760px) {
   .ex-poster { min-height: min(356px, 43vh); border-radius: 14px; }
   .ex-poster-cast { bottom: 44px; width: 60%; }

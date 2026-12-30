@@ -37,7 +37,7 @@ function shopHtml() {
   const { cards, relics, chips, remove, sell, sell_left: left, refresh } = game.run.shop;
   const goods = cards.map((card, index) => `<div class="ex-good${card.sold ? ' is-sold' : ''}">
     ${cardHtml(card, { tag: 'button', attrs: `data-room="card" data-index="${index}"${card.sold ? ' disabled' : ''}` })}${price(card)}${tag(card)}</div>`).join('');
-  return `${shopScene('')}
+  return `${shopScene()}
     <div class="ex-goods">${goods}</div>
     <div class="ex-wares">${relics.map((relic, index) => ware('relic', relic, index)).join('')}${chips.map((chip, index) => ware('chip', chip, index)).join('')}
       ${service('remove', 'scissors', '删一张牌', remove)}

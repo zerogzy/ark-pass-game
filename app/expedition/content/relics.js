@@ -50,7 +50,7 @@ const FIGHT = [
   { id: 'watch', name: '走快的怀表', tag: 'discard', triggers: [{ on: 'turnEnd', when: 'emptyHand', fx: [later(draw(2))] }] },
 
   // 小牌组：牌少，洗得勤
-  { id: 'magazine', name: '空弹匣', tag: 'lean', triggers: [{ on: 'shuffle', fx: [block(7)] }] },
+  { id: 'magazine', name: '空弹匣', tag: 'lean', triggers: [{ on: 'shuffle', fx: [block(10)] }] },
   { id: 'sandglass', name: '倒放的沙漏', tag: 'lean', triggers: [{ on: 'shuffle', limit: 1, fx: [energy(1), draw(1)] }] },
   { id: 'record', name: '跳针的唱片', tag: 'lean', triggers: [{ on: 'shuffle', fx: [status('strength', 1)] }] },
   { id: 'feather', name: '一根羽毛', tag: 'lean', triggers: [{ on: 'turnStart', when: 'leanDeck', fx: [draw(1)] }] },
@@ -78,7 +78,7 @@ const FIGHT = [
   // 回复
   { id: 'medkit', name: '野外药箱', tag: 'heal', triggers: [{ on: 'battleEnd', fx: [{ op: 'heal', n: 3 }] }] },
   { id: 'syrup', name: '枇杷膏', tag: 'heal', triggers: [{ on: 'heal', limit: 1, fx: [lose(6)] }] },
-  { id: 'soda', name: '摇过的汽水', tag: 'heal', triggers: [{ on: 'heal', every: 3, fx: [status('strength', 1)] }] },
+  { id: 'soda', name: '摇过的汽水', tag: 'heal', triggers: [{ on: 'heal', limit: 1, fx: [status('strength', 1)] }] },
 
   // 减益和控制
   { id: 'flare', name: '信号枪', tag: 'debuff', triggers: [{ on: 'turnStart', every: 3, fx: [status('vulnerable', 1, 'foes')] }] },

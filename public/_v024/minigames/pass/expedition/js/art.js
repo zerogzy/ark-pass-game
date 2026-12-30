@@ -1,4 +1,6 @@
 // 图片地址。半身像用在牌面和头像，全身立绘用在战斗和编队；全身一律用精一的，透明底。
+import { FOCUS, USUAL } from './card-focus.js?v=20261230-87';
+
 const MEDIA = '../media';
 const STAMP = '?v=20261230-87';
 
@@ -20,12 +22,17 @@ export const modelOf = ({ model }) => (/^\d/.test(model) ? `enemy_${model}` : mo
 /** 敌人、首领、召唤物的半身图，384×384 透明底，敌人朝左。 */
 export const faceOf = (data) => `${MEDIA}/units/face/${modelOf(data)}.webp${STAMP}`;
 
+/** 首领的大立绘，高 1400，海报和登场用。 */
+export const bossArt = ({ id }) => `${MEDIA}/expedition/bosses/${id}.webp${STAMP}`;
+
 export const bossOf = (run) => run.map.boss;
 
 /** 牌面、收藏品、分队、芯片的图：没有这张图时把自己拿掉，给外面加上 is-bare，露出后备的线条图标。 */
 export const artImage = (folder, id) => (
   `<img src="${MEDIA}/expedition/${folder}/${id}.webp${STAMP}" alt="" draggable="false" decoding="async" data-art>`);
 
-/** 窄条里露牌面图的哪一段，按牌的编号写，数字是离顶上百分之几；没写的用 12。 */
-const FOCUS = {};
-export const cardArt = ({ id }) => artImage('cards', id).replace('<img ', `<img style="--focus:${FOCUS[id] ?? 12}%" `);
+/** 扁框里露牌面图的哪一段：焦点落在框的中线上，具体位置由 card.css 按框的大小算。 */
+export function cardArt({ id }) {
+  const [middle, zoom = 1] = [FOCUS[id] ?? USUAL].flat();
+  return artImage('cards', id).replace('<img ', `<img style="--focus:${middle / 100};scale:${zoom}" `);
+}

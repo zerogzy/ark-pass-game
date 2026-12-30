@@ -19,7 +19,7 @@ export const FRONT_RELICS = [
   ]),
   ...own('exusiai', 'many', [
     { id: 'halo', name: '备用光环', triggers: [{ on: 'shots', every: 5, limit: 2, fx: [energy(1)] }] },
-    { id: 'pie_box', name: '苹果派纸盒', triggers: [{ on: 'turnStart', fx: [{ op: 'load', n: 1 }] }] },
+    { id: 'pie_box', name: '苹果派纸盒', triggers: [{ on: 'turnStart', fx: [{ op: 'load', n: 2 }] }] },
     { id: 'tracer_belt', name: '曳光弹带', triggers: [{ on: 'shots', every: 4, fx: [lose(5)] }] },
     { id: 'shell_bag', name: '捡弹壳的布袋', tag: 'discard', triggers: [{ on: 'shuffle', fx: [{ op: 'load', n: 3 }] }] },
   ]),

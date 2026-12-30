@@ -55,12 +55,12 @@ bandTest('mind', '毫发无伤赢了才算，一档比一档难，最后一档�
   assert.equal(run.relics.length, 3);
 });
 
-bandTest('spearhead', '生命上限少两成，开场攻势 3，带一件收藏品', (id) => {
+bandTest('spearhead', '生命上限少两成，开场攻势 2，带一件收藏品', (id) => {
   const base = newRun().maxHp;
   const { run } = join(id);
   assert.equal(run.maxHp, base - Math.round(base * 0.2));
   assert.ok(run.hp <= run.maxHp && run.relics.length === 1);
-  assert.equal(inBattle(id).me.status.strength, 3);
+  assert.equal(inBattle(id).me.status.strength, 2);
 });
 
 bandTest('assault', '近卫先锋的牌精修，每打 5 张攻击牌得 1 点费用', (id) => {
@@ -123,7 +123,7 @@ bandTest('summit', '限回合打掉强敌或首领，每进新一层精修 1 张
 
 bandTest('salvage', '能卖牌、能换一轮货', (id) => {
   const { run } = join(id);
-  assert.deepEqual([modOf(run, 'sell'), modOf(run, 'refresh'), run.supply], [3, 1, newRun().supply + 80]);
+  assert.deepEqual([modOf(run, 'sell'), modOf(run, 'refresh'), run.supply], [3, 1, newRun().supply + 110]);
   assert.equal(run.relics.length, 1);
 });
 

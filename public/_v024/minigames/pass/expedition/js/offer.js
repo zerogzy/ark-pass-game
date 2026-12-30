@@ -2,6 +2,8 @@
 import { esc, openSheet, sound } from '../../play/shell.js?v=20261230-87';
 import { cardHtml } from './card.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
+import { clearMinis, showMinis } from './minis.js?v=20261230-87';
+import { setHtml } from './scenes.js?v=20261230-87';
 import { game } from './store.js?v=20261230-87';
 import { chipMark, relicMark } from './views.js?v=20261230-87';
 
@@ -13,7 +15,7 @@ let chosen = 0;
 const TITLES = { battle: '作战胜利', elite: '强敌退散', boss: '首领倒下' };
 
 function headHtml({ kind, supply, relic, chip }) {
-  return `<header class="ex-loot"><h1>${TITLES[kind]}</h1><div>
+  return `${setHtml({ id: 'pick', tone: '#86304f', title: TITLES[kind] })}<header class="ex-loot"><div>
     <span>${icon('supply')}<b>+${supply}</b></span>
     ${chip ? `<button type="button" data-chip>${chipMark(chip)}<b>${esc(chip.name)}</b></button>` : ''}
     ${relic ? `<button type="button" data-relic>${relicMark(relic)}<b>${esc(relic.name)}</b></button>` : ''}
@@ -77,7 +79,12 @@ export function showReward(act) {
   const { reward } = game.run;
   stage.className = 'pl-stage ex-reward is-fresh';
   stage.scrollTop = 0;
+  clearMinis();
   stage.innerHTML = headHtml(reward) + (reward.cards ? cardsHtml(reward.cards) : relicsHtml(reward.relics));
+  const crowd = document.createElement('div');
+  crowd.className = 'ex-crowd';
+  stage.querySelector('.ex-set').append(crowd);
+  showMinis(crowd, game.run.squad, { cheer: true });
   foot.hidden = false;
   foot.innerHTML = `<button class="btn" type="button" data-take="skip">不要</button>
     <button class="btn primary" type="button" data-take="take">${reward.cards ? '拿这张' : '拿这件'}</button>`;

@@ -76,7 +76,7 @@ export function createFoe(data, cast) {
     /** 特效落在身上的位置：胸口。 */
     at: () => cast.chest(data.uid),
     /** 站好位置：脚下在 x、y，body 是身子的高度，tag 是血条宽度。 */
-    place({ x, y }, body, tag) {
+    place({ x, y, tag }, body) {
       el.style.cssText = `left:${x}px;top:${y}px;--tag:${tag}px;--body:${Math.round(body)}px`;
     },
     paint() {

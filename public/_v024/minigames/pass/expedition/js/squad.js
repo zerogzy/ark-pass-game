@@ -4,7 +4,7 @@ import { bust, figure } from './art.js?v=20261230-87';
 import { cardHtml } from './card.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { currentDepth } from './lobby.js?v=20261230-87';
-import { easeOf, toneOf } from './ops.js?v=20261230-87';
+import { easeOf, shortOf, toneOf } from './ops.js?v=20261230-87';
 import { getRoster, keepSquad, savedSquad, SIZE } from './roster.js?v=20261230-87';
 import { getGuide, startRun } from './store.js?v=20261230-87';
 import { showCards, zoomCard } from './views.js?v=20261230-87';
@@ -56,7 +56,7 @@ function paintHero() {
 
 const faceHtml = (member) => `<button type="button" class="${member === seen ? 'is-seen' : ''}${isIn(member) ? ' is-in' : ''}" data-op="${member.id}"
   style="--tone:${toneOf(member.code)}" aria-pressed="${isIn(member)}"><i><img src="${bust(member.key)}" alt="" draggable="false"></i>
-  <b>${esc(member.name)}</b>${isIn(member) ? `<em>${squad.indexOf(member) + 1}</em>` : ''}${member.owned ? `<small>${icon('star')}</small>` : ''}</button>`;
+  <b>${esc(shortOf(member))}</b>${isIn(member) ? `<em>${squad.indexOf(member) + 1}</em>` : ''}${member.owned ? `<small>${icon('star')}</small>` : ''}</button>`;
 
 function paintFaces() {
   $('.ex-faces').innerHTML = roster.map(faceHtml).join('');
