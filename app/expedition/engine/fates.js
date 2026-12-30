@@ -79,8 +79,8 @@ export const PUP = { bite: 9, snack: 8 };
 const FATE_HOOKS = {
   start({ run, battle }) {
     const { bounty, advance } = run.flags;
-    if (bounty && !battle.label && bounty.act === run.act && bounty.node === run.map.at) for (const enemy of battle.enemies) tougher(enemy, 1.25, 1);
-    if (advance && battle.kind === 'boss') for (const enemy of battle.enemies) tougher(enemy, 1.15, 2);
+    if (bounty && bounty.at === undefined && !battle.label && bounty.act === run.act && bounty.node === run.map.at) for (const enemy of battle.enemies) tougher(enemy, 1.25, 1);
+    if (advance && advance.at === undefined && battle.kind === 'boss') for (const enemy of battle.enemies) tougher(enemy, 1.15, 2);
   },
 
   battleStart(ctx) {
@@ -107,6 +107,6 @@ export const FATE_MECH = { code: 'fates', hooks: FATE_HOOKS };
 listen((run, what, data) => {
   const { bounty, advance } = run.flags;
   if (what === 'battle_won' && bounty && bounty.act === run.act && bounty.node === run.map.at) bounty.at = run.stats.nodes;
-  if (what === 'battle_won' && data.kind === 'boss' && advance) advance.at = run.stats.nodes;
+  if (what === 'battle_won' && data.kind === 'boss' && advance && advance.at === undefined) advance.at = run.stats.nodes;
   if (what === 'act' && bounty && bounty.at === undefined) delete run.flags.bounty;
 });

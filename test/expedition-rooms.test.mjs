@@ -11,7 +11,8 @@ import { perform } from '../app/expedition/engine/run.js';
 import { publicRun } from '../app/expedition/engine/view.js';
 import { pickRoom, revealUnknown } from '../app/expedition/engine/visits.js';
 import { nextAction, roomAction } from '../tools/expedition-bot.mjs';
-import { newRun, PLAIN } from './expedition-kit.mjs';
+import { newRun } from './expedition-kit.mjs';
+import { choose, has, inside, winFight } from './expedition-rooms-kit.mjs';
 
 function sampler(seed) {
   let state = seed >>> 0;
@@ -19,24 +20,6 @@ function sampler(seed) {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
     return state / 4294967296;
   };
-}
-
-/** 直接进某个房间；有主的房间把本人放进队里。 */
-function inside(id, { seed = 1, act = 1, supply = 200, relics = [] } = {}) {
-  const { op } = EVENT_BY_ID.get(id);
-  const run = newRun({ seed: seed * 7919, ...(op ? { squad: [`${op}:1`, ...PLAIN.slice(0, 3)] } : {}) });
-  Object.assign(run, { act, supply, relics: relics.map((key) => ({ id: key, n: 0 })) });
-  openRoom(run, id, []);
-  return run;
-}
-
-const choose = (run, id, more = {}) => perform(run, { type: 'choose', id, ...more });
-const has = (run, id) => roomOptions(run).some((option) => option.id === id && !option.locked);
-
-/** 把战斗直接打赢，房间会接着往下走。 */
-function winFight(run) {
-  for (const enemy of run.battle.enemies) enemy.hp = 0;
-  return perform(run, { type: 'end_turn' });
 }
 
 test('每个房间随机走 40 遍：都能走完离开，中途存取不影响，没翻开的不下发', () => {

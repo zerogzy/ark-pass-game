@@ -22,10 +22,13 @@ import { interrupt, pickRoom, dueVisit, revealUnknown } from './visits.js';
 
 export const ACTS = 3;
 
+/** 引擎或内容改得旧局接不上时加 1，存着的旧局作废。 */
+export const RUN_VERSION = 2;
+
 /** squad 是 memberOf 的结果，guests 是玩家拥有但没带来的卡。seed 是 32 位整数。 */
 export function createRun({ runId, seed, depth, squad, guests }) {
   const run = {
-    v: 1,
+    v: RUN_VERSION,
     id: runId,
     rng: seed | 0,
     nextUid: 1,

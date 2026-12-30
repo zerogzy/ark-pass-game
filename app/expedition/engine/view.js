@@ -199,7 +199,7 @@ function shopView(run) {
 
 function mapView(run) {
   const { nodes, at, path } = run.map;
-  return { nodes, at, path, bounty: run.flags.bounty?.act === run.act ? run.flags.bounty.node : null, options: run.screen === 'map' ? nextNodes(run.map) : [] };
+  return { nodes, at, path, bounty: run.flags.bounty?.act === run.act && run.flags.bounty.at === undefined ? run.flags.bounty.node : null, options: run.screen === 'map' ? nextNodes(run.map) : [] };
 }
 
 export const memberView = ({ key, id, name, stars, stage, profession, team, borrowed, hp }) => (
