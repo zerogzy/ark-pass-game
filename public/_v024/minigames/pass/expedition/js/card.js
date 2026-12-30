@@ -9,7 +9,7 @@ import { amount, sentence, toneFor } from './words.js?v=20261230-87';
 const word = (text) => (text ? `<i>${text}</i>` : '');
 /** 只说了「改规则」的，换成说明开头那几个字；和牌名重复的不写。 */
 const plainName = (card, item) => (item.id === 'rule' && item.label === '改规则' ? card.text.split(/[，。：；]/)[0].slice(0, 10) : item.label);
-const chips = (card) => (card.brief || []).filter((item) => item.n !== null || item.label !== card.name).map((item) => (
+const chips = (card) => (card.brief || []).filter((item) => item.n !== null || item.cost || item.label !== card.name).map((item) => (
   `<span class="is-${item.id}${item.cost ? ' is-cost' : ''}">${word(item.lead)}${icon(item.id)}${word(item.scope)}${item.n === null ? word(plainName(card, item)) : `<em>${item.label}</em>`}<b class="${toneFor(item)}">${amount(item)}</b></span>`
 )).join('');
 

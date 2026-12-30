@@ -66,8 +66,10 @@ test('小牌面：服务器给的每条要点都画出来，时机、对象、�
     const view = cardView(card(id));
     const brief = cardFace(view).split('<span class="ex-card-brief">')[1].split('<span class="ex-card-text">')[0];
     const rows = brief.match(/<span class="is-.*?<\/span>/g) || [];
-    assert.equal(rows.length, view.brief.length, view.name);
-    view.brief.forEach((item, index) => {
+    // 只是把牌名又说一遍的那条不画；代价就算和牌名一样也要画。
+    const said = view.brief.filter((item) => item.n !== null || item.cost || item.label !== view.name);
+    assert.equal(rows.length, said.length, view.name);
+    said.forEach((item, index) => {
       const row = rows[index];
       for (const word of [item.lead, item.scope].filter(Boolean)) assert.ok(row.includes(`<i>${word}</i>`), `${view.name} ${word}`);
       const number = item.n === null ? '' : `${item.n}${item.percent ? '%' : ''}${item.times > 1 ? `×${item.times}` : ''}${item.plus ? '+' : ''}`;

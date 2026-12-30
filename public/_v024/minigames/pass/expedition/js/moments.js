@@ -1,6 +1,7 @@
 // 房间里见分晓的那一下：得手、炸了、赌输了，铺满全屏演一拍，再回到棋盘。
 import { isStill, sound } from '../../play/shell.js?v=20261230-87';
 import { move, shake, span } from './fx.js?v=20261230-87';
+import { pace } from './store.js?v=20261230-87';
 import { faceTile } from './tiles.js?v=20261230-87';
 
 const HANDS = { win: ['赢了', 'good'], lose: ['输了', 'bad'], tie: ['平手', 'even'] };
@@ -27,6 +28,8 @@ function verdict(events, haul, board) {
   return null;
 }
 
+/** 快放也得看得清结果，只收短三成。 */
+const hold = (ms) => (pace.fast ? ms * 0.7 : ms);
 const RAYS = Array.from({ length: 12 }, (_, index) => `<i style="rotate:${index * 30}deg"></i>`).join('');
 
 export function playMoment(stage, events, haul, board) {
@@ -46,7 +49,8 @@ export function playMoment(stage, events, haul, board) {
     stage.append(el);
     if (tone === 'bad') shake(stage.querySelector('.ex-set'), 14);
     move(el.querySelector('strong'), [{ transform: 'scale(2.4) rotate(-8deg)', opacity: 0 }, { transform: 'scale(1) rotate(-4deg)', opacity: 1 }], 260, { fill: 'both' });
-    move(el, [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.82 }, { opacity: 0 }], haul.length ? 1500 : 950);
-    setTimeout(() => el.remove(), span(haul.length ? 1500 : 950));
+    const ms = hold(haul.length ? 1700 : 1150);
+    el.animate({ opacity: [0, 1, 1, 0], offset: [0, 0.1, 0.84, 1] }, { duration: ms, fill: 'forwards' });
+    setTimeout(() => el.remove(), ms);
   }, isStill() ? 0 : span(wait));
 }

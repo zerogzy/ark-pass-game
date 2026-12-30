@@ -23,7 +23,7 @@ function crates({ boxes, table, pocket, bombs, left }, options) {
     : '<em>还没开出东西</em>';
   return `<div class="ex-cells" style="--cols:3">${boxes.map(box).join('')}</div>
     <div class="ex-shelves">
-      <section><h3>桌上 <small>一炸全没，点一件塞进口袋</small></h3><div class="ex-minis">${loot}</div></section>
+      <section><h3>桌上 <small>点一件塞进口袋</small></h3><div class="ex-minis">${loot}</div></section>
       <section class="is-safe"><h3>口袋 <small>保住了</small></h3>${pocket ? small([pocket]) : '<em>空着</em>'}</section>
       <p>${icon('burn')}<b>${left ? Math.round((bombs / left) * 100) : 0}%</b><small>下一箱会炸</small></p>
     </div>`;

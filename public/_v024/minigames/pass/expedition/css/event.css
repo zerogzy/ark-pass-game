@@ -22,7 +22,7 @@
 .ex-board:empty { display: none; }
 .ex-board { position: relative; }
 .ex-board button:disabled { cursor: default; }
-.ex-board em { color: var(--muted); font-size: .13rem; font-style: normal; }
+.ex-board em:not(.ex-card em) { color: var(--muted); font-size: .13rem; font-style: normal; }
 .ex-board h3 { margin-bottom: .05rem; font-size: .13rem; }
 .ex-board h3 small { margin-left: .04rem; color: var(--muted); font-weight: 400; }
 .ex-aside { margin-top: .06rem; color: var(--muted); font-size: .13rem; }
@@ -152,7 +152,7 @@ button.ex-tile.is-big { box-shadow: inset 0 0 0 1.5px var(--btn-border); }
 .ex-cups .is-mine small { color: var(--accent); font-weight: 700; }
 .ex-seven { display: flex; align-items: center; gap: .16rem; }
 .ex-seven > p { display: grid; justify-items: center; }
-.ex-seven > p b { font: 800 .6rem/1 var(--display); }
+.ex-seven > p b { font: 800 1.1rem/1 var(--display); }
 .ex-seven .is-hit { color: var(--good-ink); }
 .ex-seven .is-over { color: var(--ex-hit); }
 .ex-seven .ex-row-offer { flex: 1 1 0; min-width: 0; gap: .06rem; }
