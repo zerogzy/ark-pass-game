@@ -19,18 +19,18 @@ export const BLUEP = {
   ],
 
   cards: [
-    attack('bluep_double', '二重射击', 1, 0, [hit([3, 4], { times: 2 })], { skill: true, up: { fx: [hit(3, { times: 2 }), hit(3, { to: 'random' })] } }),
-    skill('bluep_touch', '别碰我', 1, 0, [block([6, 7]), { op: 'prick', n: [1, 2] }]),
-    skill('bluep_coat', '涂毒', 1, 0, [venom(3, { fresh: 6 })], { up: { cost: 0 } }),
+    attack('bluep_double', '二重射击', 1, 0, [hit(4, { times: 2 })], { skill: true, up: { fx: [hit(4, { times: 2 }), hit(4, { to: 'random' })] } }),
+    skill('bluep_touch', '别碰我', 1, 0, [block([8, 9]), { op: 'prick', n: [2, 3] }]),
+    skill('bluep_coat', '涂毒', 1, 0, [venom(4, { fresh: 7 })], { up: { cost: 0 } }),
 
-    attack('bluep_quick', '速射', 0, 1, [hit(2, { times: [1, 2] }), draw(1)]),
+    attack('bluep_quick', '速射', 0, 1, [hit(3, { times: [1, 2] }), draw(1)]),
     skill('bluep_sweets', '手作甜点', 1, 1, [draw([1, 2], { per: per('poisoned', 1) })]),
-    attack('bluep_spray', '散射', 1, 1, [all(2, { times: [2, 3] })]),
+    attack('bluep_spray', '散射', 1, 1, [all(3, { times: [2, 3] })]),
     skill('bluep_hop', '蛙步', 0, 1, [{ op: 'hop', n: 2 }], { up: { keep: true } }),
     skill('bluep_numb', '麻痹', 1, 1, [inflict('weak', 1), { op: 'numb', per6: [6, 4] }]),
     skill('bluep_extract', '提取', 0, 1, [{ op: 'extract', n: 2 }], { up: { fx: [{ op: 'extract', n: 2 }, draw(1)] } }),
     skill('bluep_onset', '发作', 1, 1, [{ op: 'onset' }], { up: { cost: 0 } }),
-    attack('bluep_pierce', '穿心', 2, 1, [hit(5, { times: [3, 4] })], { cheaper: per('deepVenom', 2) }),
+    attack('bluep_pierce', '穿心', 2, 1, [hit(6, { times: [3, 4] })], { cheaper: per('deepVenom', 2) }),
     skill('bluep_antidote', '以毒攻毒', 1, 1, [{ op: 'antidote', n: 4 }]),
 
     skill('bluep_catalyze', '催化', 1, 2, [{ op: 'amplify', id: 'venom', n: [2, 3] }], { exhaust: true }),

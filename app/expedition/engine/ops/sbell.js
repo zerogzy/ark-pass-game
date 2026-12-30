@@ -5,7 +5,7 @@ import { addGauge, gaugeOf } from '../gauges.js';
 import { alive, has, isOurs, stacks, val } from '../values.js';
 import { canHold, markHeld } from './hold.js';
 
-const CAP = 8;
+const CAP = 10;
 /** 雪到这么厚，踩上去才挨冻。 */
 const DEEP = 3;
 const NEED = { normal: 3, elite: 4, boss: 5 };
@@ -225,6 +225,6 @@ export const SBELL_MECH = {
   }],
   rate({ battle }) {
     const chill = alive(battle).reduce((sum, foe) => sum + stacks(foe, 'cold') * 3 + (isFrozen(foe) ? 6 : 0), 0);
-    return snowOf(battle) * (2.2 + alive(battle).length * 1.6) + chill + (isQuiet(battle) ? 4 : 0) + stateOf(battle).daily * 14 + (stateOf(battle).saved ? 0 : 8);
+    return snowOf(battle) * (2.2 + alive(battle).length * 1.6) + chill + (isQuiet(battle) ? 10 : 0) + stateOf(battle).daily * 14 + (stateOf(battle).saved ? 0 : 8);
   },
 };

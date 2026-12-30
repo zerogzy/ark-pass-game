@@ -24,7 +24,7 @@ export const NECRAS = {
       up: { fx: [hit(6), pick('exhaust', 1, { upTo: true }), hit(6, { when: 'burnt' }), draw(1, { when: 'burnt' })] },
     }),
     skill('necras_shroud', '裹尸布', 1, 0, [block(5, { per: per('servants', 2) })], { up: { fx: [block(5, { per: per('levels', 2) })] } }),
-    skill('necras_call', '唤起', 0, 0, [pick('exhaust', 1), draw([1, 2])]),
+    skill('necras_call', '唤起', 0, 0, [pick('exhaust', 1), draw([1, 2], { when: 'burnt' })]),
 
     skill('necras_send', '差遣', 1, 1, [{ op: 'send' }], { up: { cost: 0 } }),
     skill('necras_offer', '献祭', 0, 1, [{ op: 'offer' }, lose(0, 'foes', { per: per('tribute', 6) })], {
