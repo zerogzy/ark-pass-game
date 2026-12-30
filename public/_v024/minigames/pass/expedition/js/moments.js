@@ -17,8 +17,8 @@ const TITLES = {
   pup: { keep: ['跟定你了', 'good'], feed: ['吃饱了', 'good'] },
   pup_grown: { free: ['再见', 'good'], stay: ['还要背', 'good'] },
   planter: { card: ['种下了', 'even'], supply: ['种下了', 'even'] },
-  bounty: { mark: ['圈上了', 'even'] },
-  letter: { carry: ['收好了', 'even'], peek: ['拆开了', 'bad'] },
+  bounty: { mark: ['盯上了', 'even'] },
+  letter: { carry: ['收好了', 'even'], peek: ['拆开了', 'even'] },
   reply: { deny: ['他看出来了', 'bad'] },
   advance: { take: ['记在账上', 'even'] },
   dues: { give: ['还了', 'good'] },
@@ -33,7 +33,7 @@ function verdict(events, haul, { id, board, did }) {
   if (has('boom') || has('cut')?.right === false) return ['炸了', 'bad'];
   if (has('hand')) return HANDS[has('hand').result];
   if (has('draw') && board?.sum >= board?.target) return board.sum === board.target ? ['正好', 'good'] : ['超了', 'bad'];
-  if (has('lost')) return ['没了', 'bad'];
+  if (has('lost')) return [has('draw') ? '超了' : '没了', 'bad'];
   if (has('match')) return ['配上了', 'good'];
   if (has('sold')) return ['成交', 'good'];
   if (haul.some(({ type }) => BIG.includes(type))) return ['到手', 'good'];

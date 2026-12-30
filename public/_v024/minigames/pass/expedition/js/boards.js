@@ -38,5 +38,5 @@ export const isShow = ({ id, kind }) => Boolean(FATES[id] || GAMES[kind]);
 export function boardOf(event, dial) {
   const { id, kind, board, options } = event;
   if (FATES[id]) return FATES[id](board, options, event);
-  return board && KINDS[kind] ? KINDS[kind](board, options, dial) : '';
+  return board && KINDS[kind] ? KINDS[kind](board, options, dial, event) : '';
 }
