@@ -20,8 +20,8 @@ export const BLUEP = {
 
   cards: [
     attack('bluep_double', '二重射击', 1, 0, [hit(4, { times: 2 })], { skill: true, up: { fx: [hit(4, { times: 2 }), hit(4, { to: 'random' })] } }),
-    skill('bluep_touch', '别碰我', 1, 0, [block([9, 11]), { op: 'prick', n: [2, 3] }]),
-    skill('bluep_coat', '涂毒', 1, 0, [venom(5, { fresh: 8 })], { up: { cost: 0 } }),
+    skill('bluep_touch', '别碰我', 1, 0, [block([10, 12]), { op: 'prick', n: [2, 3] }]),
+    skill('bluep_coat', '涂毒', 1, 0, [venom(6, { fresh: 9 })], { up: { cost: 0 } }),
 
     attack('bluep_quick', '速射', 0, 1, [hit(3, { times: [1, 2] }), draw(1)]),
     skill('bluep_sweets', '手作甜点', 0, 1, [draw([1, 2], { per: per('poisoned', 1) })]),

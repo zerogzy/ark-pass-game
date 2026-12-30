@@ -5,10 +5,10 @@ import { pickOne } from '../rng.js';
 import { alive, has, isOurs, stacks, val } from '../values.js';
 
 /** 记到这么多笔时，每段伤害各加 1。差距越来越大，最多 +5。 */
-export const STEPS = [3, 7, 12, 18, 25];
+export const STEPS = [4, 9, 15, 22, 30];
 /** 每张牌最多靠收割回这么多。 */
 const REAP_MAX = 3;
-const REAPING = 1.5;
+const REAPING = 1.3;
 /** 汲取一次最多回这么多。不封顶的话，回血快过所有敌人的伤害。 */
 const DRINK_MAX = 4;
 /** 每回合最多靠收割回这么多，以血为墨那次除外；快意、余温都按它算，不会越滚越大。 */
@@ -69,7 +69,7 @@ const weakest = (battle) => alive(battle).reduce((best, foe) => (!best || foe.hp
 
 export const CROW_MECH = {
   code: 'crow',
-  gauges: { flow: { name: '佳境', text: '她击倒的人数，整局保留。3、7、12、18、25 笔时，攻击每段各 +1。' } },
+  gauges: { flow: { name: '佳境', text: '她击倒的人数，整局保留。4、9、15、22、30 笔时，攻击每段各 +1。' } },
   aimed: ['circle'],
 
   ops: {

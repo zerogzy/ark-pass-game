@@ -11,7 +11,7 @@ export const SBELL = {
   id: 'char_1046_sbell2',
   name: '圣聆初雪',
   mech: { name: '积雪', text: '每回合积 1 层雪，敌人每次行动前踩雪掉血，踩多了会冻住。' },
-  talent: { name: '圣山的祝福', text: '至多打 1 张攻击牌的回合结束时，护盾 +3、积雪 +1。每场一次，致命伤后留 1 点生命，冻住所有敌人。' },
+  talent: { name: '圣山的祝福', text: '至多打 1 张攻击牌的回合结束时，护盾 +2、积雪 +1。每场一次，致命伤后留 1 点生命，冻住所有敌人。' },
   paths: [
     { name: '静候落雪', text: '每回合至多出手一次，让雪越积越厚。' },
     { name: '一场雪崩', text: '攒满积雪，一次全推下去。' },
@@ -20,8 +20,8 @@ export const SBELL = {
   deck: ['sbell_ring', 'sbell_curtain', 'sbell_fall', 'sbell_curtain', 'sbell_ring', 'sbell_curtain', 'sbell_shove', 'sbell_fall', 'sbell_curtain', 'sbell_ring'],
 
   cards: [
-    attack('sbell_ring', '摇铃', 1, 0, [{ op: 'ring', n: 7, need: [4, 2] }], { up: { cost: 0 } }),
-    skill('sbell_curtain', '雪帘', 1, 0, [block([7, 8]), { ...later(draw(1)), ...QUIET }], { up: { fx: [block(8), { ...later(draw(1), energy(1)), ...QUIET }] } }),
+    attack('sbell_ring', '摇铃', 1, 0, [{ op: 'ring', n: 6, need: [4, 2] }], { up: { cost: 0 } }),
+    skill('sbell_curtain', '雪帘', 1, 0, [block([6, 7]), { ...later(draw(1)), ...QUIET }], { up: { fx: [block(7), { ...later(draw(1), energy(1)), ...QUIET }] } }),
     skill('sbell_fall', '落雪', 1, 0, [snow(2)], { up: { fx: [snow(2), draw(1)] } }),
 
     attack('sbell_chime', '铃音吹雪', 1, 1, [all(4), cold(1, 'foes'), { op: 'echoBell' }], { skill: true, up: { cost: 0 } }),
@@ -55,6 +55,6 @@ export const SBELL = {
 
     skill('sbell_bow', '群山俯首', 1, 3, [{ op: 'trample', n: [1, 2] }], { skill: true }),
     attack('sbell_avalanche', '雪崩', 1, 3, [melt(), all(0, { per: per('melted', 6) })], { up: { cost: 0 } }),
-    power('sbell_winter', '永冬', 1, 3, [rule('winter', '冻结的敌人也会踩雪；冻住时寒冷不清零', { short: '冻住也会踩雪' })], { up: { cost: 0 } }),
+    power('sbell_winter', '永冬', 2, 3, [rule('winter', '冻结的敌人也会踩雪；冻住时寒冷不清零', { short: '冻住也会踩雪' })], { up: { cost: 1 } }),
   ],
 };

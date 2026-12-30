@@ -8,7 +8,7 @@ export const CROW = {
   id: 'char_421_crow',
   name: '羽毛笔',
   mech: { name: '收割', text: '她的攻击每打中一名敌人回 1 点生命，每回合最多 4 点；击倒的敌人越多，她整局越打越疼。' },
-  talent: { name: '残血', text: '她打生命不足一半的敌人，伤害 +50%。' },
+  talent: { name: '残血', text: '她打生命不足一半的敌人，伤害 +30%。' },
   paths: [
     { name: '横扫收人头', text: '一扫一片，击倒就回手再扫。' },
     { name: '首领快刀', text: '专注加高速切割，盯着一个打。' },
@@ -17,11 +17,11 @@ export const CROW = {
   deck: ['crow_sweep', 'crow_skim', 'crow_cut', 'crow_skim', 'crow_sweep', 'crow_cut', 'crow_skim', 'crow_flick', 'crow_skim', 'crow_cut'],
 
   cards: [
-    attack('crow_sweep', '横扫', 1, 0, [all([6, 7]), draw(1, { when: 'felled' })], {
-      up: { fx: [all(7), draw(1, { when: 'felled' }), back({ when: 'felled', once: true })] },
+    attack('crow_sweep', '横扫', 1, 0, [all([5, 6]), draw(1, { when: 'felled' })], {
+      up: { fx: [all(6), draw(1, { when: 'felled' }), back({ when: 'felled', once: true })] },
     }),
-    skill('crow_skim', '掠身', 1, 0, [block([8, 9]), draw(1, { when: 'anyLow' })], { up: { fx: [block(9), draw(1, { when: 'anyLow' }), energy(1, { when: 'anyLow' })] } }),
-    attack('crow_cut', '高速切割', 1, 0, [hit(5, { times: 2 })], { skill: true, up: { fx: [hit(5, { times: 2 }), hit(5, { when: 'alone' })] } }),
+    skill('crow_skim', '掠身', 1, 0, [block([6, 7]), draw(1, { when: 'anyLow' })], { up: { fx: [block(7), draw(1, { when: 'anyLow' }), energy(1, { when: 'anyLow' })] } }),
+    attack('crow_cut', '高速切割', 1, 0, [hit(4, { times: 2 })], { skill: true, up: { fx: [hit(4, { times: 2 }), hit(4, { when: 'alone' })] } }),
 
     attack('crow_flick', '顺手', 0, 1, [hit([3, 5]), energy(1, { when: 'foeDown' }), draw(1, { when: 'foeDown' })]),
     attack('crow_hunt', '追猎', 1, 1, [hit(8), back({ when: 'foeNearly', cut: [0, 1] })]),
@@ -43,8 +43,8 @@ export const CROW = {
       up: { fx: [rule('season', '打得敌人第一次生命不足一半时，抽 1 张牌，下一张攻击牌免费', { n: 2, short: '首次残血抽1免费' })] },
     }),
 
-    attack('crow_reap', '收割', 2, 3, [all([7, 9]), { op: 'mow', n: [7, 9] }], { skill: true }),
-    attack('crow_pen', '永不落笔', 1, 3, [hit(9), { op: 'engrave', n: [3, 5], when: 'foeDown' }], { exhaust: true }),
+    attack('crow_reap', '收割', 2, 3, [all([6, 8]), { op: 'mow', n: [6, 8] }], { skill: true }),
+    attack('crow_pen', '永不落笔', 1, 3, [hit(8), { op: 'engrave', n: [3, 5], when: 'foeDown' }], { exhaust: true }),
     power('crow_coda', '尾声', 1, 3, [aura('kill', [all(4, { per: per('flowLevel', 1) })])], { up: { cost: 0 } }),
   ],
 };

@@ -15,11 +15,11 @@ export const MLYSS = {
     { name: '原样奉还', text: '照着敌人，把它的重击打回它自己身上。' },
   ],
   deck: ['mlyss_bolt', 'mlyss_veil', 'mlyss_shape', 'mlyss_bolt', 'mlyss_veil', 'mlyss_bolt', 'mlyss_veil', 'mlyss_press', 'mlyss_veil', 'mlyss_bolt'],
-  summons: [{ id: 'flow', name: '流形', model: 'token_10030_mlyss_wtrman', hp: 18, max: 1, act: [] }],
+  summons: [{ id: 'flow', name: '流形', model: 'token_10030_mlyss_wtrman', hp: 14, max: 1, act: [] }],
 
   cards: [
-    attack('mlyss_bolt', '水箭', 1, 0, [hit(7), hit(3, { when: 'fresh' })], { up: { fx: [hit(7), hit(7, { when: 'fresh' })] } }),
-    skill('mlyss_veil', '水幕', 1, 0, [block([7, 9]), mend(4, { wake: [0, 1] })]),
+    attack('mlyss_bolt', '水箭', 1, 0, [hit(6), hit(3, { when: 'fresh' })], { up: { fx: [hit(6), hit(6, { when: 'fresh' })] } }),
+    skill('mlyss_veil', '水幕', 1, 0, [block([6, 8]), mend(3, { wake: [0, 1] })]),
     skill('mlyss_shape', '塑形', 0, 0, [{ op: 'shape', again: [0, 1] }, draw(1)]),
 
     skill('mlyss_moist', '渐进性润化', 1, 1, [energy(1), { op: 'moist', n: [2, 3] }], { skill: true }),
