@@ -36,6 +36,12 @@ async function loadRow(conn, playerId) {
   return run.v === RUN_VERSION ? { ...row, run } : null;
 }
 
+/** 有一局没打完，但规则换过、接不上了：这一局作废，大厅里说一声。 */
+async function hasOldRun(conn, playerId) {
+  const [[row]] = await conn.execute("SELECT over, json_extract(state_json, '$.v') AS v FROM expedition_runs WHERE player_id = ?", [playerId]);
+  return Boolean(row && !row.over && row.v !== RUN_VERSION);
+}
+
 async function loadProgress(conn, playerId, now) {
   const [[row]] = await conn.execute('SELECT * FROM expedition_progress WHERE player_id = ?', [playerId]);
   const base = row || { depth: 1, runs: 0, wins: 0, best_score: 0, stats_json: '{}', week: '', week_score: 0, week_depth: 0 };
@@ -68,6 +74,7 @@ export async function getState(session, body, now = nowSec()) {
       step: row && !row.over ? row.step : 0,
       run: row && !row.over ? publicRun(row.run) : null,
       last_result: row?.over ? row.run.result : null,
+      outdated: !row && await hasOldRun(conn, session.player_id),
     };
   });
 }

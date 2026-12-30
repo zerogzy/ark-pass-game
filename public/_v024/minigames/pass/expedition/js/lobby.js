@@ -11,8 +11,8 @@ let squad = [];
 let texts = [];
 
 const poster = () => {
-  const { run, progress, daily } = game;
-  const line = run ? `第 ${run.act} 层 · 生命 ${run.hp} / ${run.max_hp}` : '走到最深处';
+  const { run, progress, daily, outdated } = game;
+  const line = run ? `第 ${run.act} 层 · 生命 ${run.hp} / ${run.max_hp}` : (outdated && '规则换新，上一局作废，深度和成绩都在') || '走到最深处';
   return `<section class="ex-poster">
     <div class="ex-poster-cast"><img src="../media/play/expedition.webp?v=20261230-87" alt="" fetchpriority="high"></div>
     <div class="ex-poster-copy">

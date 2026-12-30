@@ -8,6 +8,8 @@ export const game = {
   weekCleared: [],
   step: 0,
   run: null,
+  /** 旧版没打完的一局作废了。 */
+  outdated: false,
 };
 
 let guide;
@@ -24,7 +26,7 @@ export function getGuide() {
 export async function loadState() {
   const state = await api('expedition/state');
   Object.assign(game, {
-    progress: state.progress, daily: state.daily, weekCleared: state.week_cleared, step: state.step, run: state.run,
+    progress: state.progress, daily: state.daily, weekCleared: state.week_cleared, step: state.step, run: state.run, outdated: state.outdated,
   });
   return game;
 }
