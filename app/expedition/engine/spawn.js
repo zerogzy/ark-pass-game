@@ -1,5 +1,5 @@
 /** 敌人登场：开战时摆好的，和战斗中途被叫来的。 */
-import { ACT_ATTACK, ACT_HP, BIND_CAP } from '../content/balance.js';
+import { ACT_ATTACK, ACT_HP, BIND_CAP, SIZE_HP } from '../content/balance.js';
 import { depthMods } from '../content/depths.js';
 import { ENEMIES } from '../content/enemies.js';
 import { pickOne, randomInt } from './rng.js';
@@ -12,7 +12,8 @@ export const unitOf = (uid, hp, maxHp) => ({ uid, hp, maxHp, block: 0, status: {
 export function spawn(run, id, index) {
   const def = ENEMIES.get(id);
   const mods = depthMods(run.depth);
-  const hp = Math.round(randomInt(run, def.hp[0], def.hp[1]) * ACT_HP[run.act - 1] * (1 + mods.hp + (def.kind === 'elite' ? mods.eliteHp : 0)));
+  const scale = ACT_HP[run.act - 1] * SIZE_HP[run.squad.length];
+  const hp = Math.round(randomInt(run, def.hp[0], def.hp[1]) * scale * (1 + mods.hp + (def.kind === 'elite' ? mods.eliteHp : 0)));
   const enemy = {
     ...unitOf(`e${index + 1}`, hp, hp),
     id,

@@ -44,11 +44,11 @@ export const TEXAS = {
     power('texas_drizzle', '细雨无声', 1, 2, [aura('discard', [lose([4, 6], 'random')])], { skill: true }),
     power('texas_express', '急件', 1, 2, [aura('turnStart', [draw([1, 2]), pick('discard', 1)])]),
     power('texas_drift', '车技', 1, 2, [aura('discard', [energy(1), draw(1)], { every: 3 })], { up: { cost: 0 } }),
-    power('texas_tradition', '德克萨斯传统', 2, 2, [rule('tradition', '回合结束时，手里的灵动牌也会自动打向生命最低的敌人')], { up: { cost: 1 } }),
+    power('texas_tradition', '德克萨斯传统', 2, 2, [rule('tradition', '回合结束时，手里的灵动牌也会自动打向生命最低的敌人', { short: '回合末灵动全放' })], { up: { cost: 1 } }),
 
     attack('texas_downpour', '剑雨滂沱', 2, 3, [{ op: 'discard', how: 'all' }, all([5, 7], { times: 0, timesPer: per('tossed', 1) })], { skill: true }),
     skill('texas_syracusa', '叙拉古的雨', 1, 3, [{ op: 'unleash' }, draw(0, { per: per('tossed', 1) })], { keep: true, up: { cost: 0 } }),
-    power('texas_solo', '独行', 2, 3, [rule('solo', '自动打出的灵动牌会打两次')], { up: { cost: 1 } }),
+    power('texas_solo', '独行', 2, 3, [rule('solo', '自动打出的灵动牌会打两次', { short: '自动牌打两次' })], { up: { cost: 1 } }),
     skill('texas_last', '最后一趟', 0, 3, [{ op: 'recover', n: [3, 5], only: 'nimble' }], { exhaust: true }),
   ],
 };
