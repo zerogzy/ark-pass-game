@@ -1,7 +1,7 @@
 /** 状态、职业、阵营、节点的代号和中文名，引擎、说明文字和接口都从这里取。 */
 
-/** 状态不超过 8 种。debuff 是减益，净化时会清掉。 */
-export const STATUSES = {
+/** 通用状态，干员机制自己的写在 engine/ops/ 里。debuff 是减益，净化时会清掉。 */
+export const BASE_STATUSES = {
   block: { name: '护盾', text: '抵挡攻击伤害，轮到自己行动时清空。' },
   vulnerable: { name: '易伤', debuff: true, text: '受到的攻击伤害增加 50%，每回合减 1 层。' },
   weak: { name: '虚弱', debuff: true, text: '造成的攻击伤害减少 25%，每回合减 1 层。' },
@@ -10,6 +10,10 @@ export const STATUSES = {
   strength: { name: '攻势', text: '每段攻击伤害增加等同层数的点数。' },
   regen: { name: '再生', text: '行动后回复等同层数的生命，然后减 1 层。' },
   thorns: { name: '反击', text: '每受到一段攻击，攻击者失去等同层数的生命。' },
+  surge: { name: '势头', text: '本回合每段攻击伤害增加等同层数的点数。' },
+  plate: { name: '装甲', text: '每受到一段攻击，伤害减少等同层数的点数。' },
+  veil: { name: '隐匿', text: '受到的攻击伤害减半，自己行动后减 1 层。' },
+  dodge: { name: '闪避', text: '抵消受到的下一段攻击，每次用掉 1 层。' },
 };
 
 export const PROFESSIONS = {
@@ -66,6 +70,7 @@ export const NODES = {
   event: '际遇',
   shop: '行商',
   rest: '休整',
+  chest: '宝箱',
   boss: '首领',
 };
 

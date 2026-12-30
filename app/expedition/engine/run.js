@@ -6,36 +6,51 @@ import { HttpError } from '../../errors.js';
 import { ACT_HEAL, REST_HEAL, SUPPLY } from '../content/balance.js';
 import { depthMods } from '../content/depths.js';
 import { ENCOUNTERS } from '../content/enemies-normal.js';
-import { BOSS_BY_ACT, ELITES_BY_ACT } from '../content/enemies-strong.js';
+import { BANDS } from '../content/bands.js';
+import { ENEMIES } from '../content/enemies.js';
+import { BOSSES_BY_ACT, ELITES_BY_ACT } from '../content/enemies-strong.js';
 import { EVENTS } from '../content/events.js';
-import { endTurn, playCard, startBattle } from './battle.js';
+import { endTurn, pickCards, playCard, startBattle } from './battle.js';
 import { chooseOption, leaveEvent } from './event.js';
 import { gainCard, gainRelic, openShop, priceOf, removePrice, rollCards, rollRelics } from './loot.js';
 import { createMap, nextNodes } from './map.js';
 import { changeHp, changeSupply, refinable, refineCard, removeCard } from './run-effects.js';
 import { pickOne, randomInt } from './rng.js';
 import { scoreOf } from './score.js';
-import { bonusesOf, squadCards, squadHp, squadSupply } from './squad.js';
+import { note } from './notes.js';
+import { squadCards, squadHp } from './squad.js';
 import { modOf } from './values.js';
 
 export const ACTS = 3;
 
-/** squad 是 memberOf 的结果，guests 是玩家拥有但没带来的卡。seed 是 32 位整数。 */
-export function createRun({ runId, seed, depth, squad, guests }) {
+/** 局面的版本，旧的接不上就加 1。 */
+export const RUN_VERSION = 2;
+
+function newMap(run) {
+  const id = pickOne(run, BOSSES_BY_ACT[run.act - 1]);
+  const { name, model } = ENEMIES.get(id);
+  run.map = createMap(run, depthMods(run.depth), { id, name, model });
+}
+
+/** squad 是 memberOf 的结果。seed 是 32 位整数。 */
+export function createRun({ runId, seed, depth, squad }) {
   const run = {
-    v: 1,
+    v: RUN_VERSION,
     id: runId,
     rng: seed | 0,
     nextUid: 1,
     depth,
     act: 1,
-    screen: 'map',
+    screen: BANDS.size ? 'band' : 'map',
     squad,
-    guests,
-    bonuses: bonusesOf(squad).map((bonus) => bonus.id),
+    band: '',
+    chips: [],
+    flags: {},
+    marks: {},
+    ops: {},
     hp: 0,
     maxHp: squadHp(squad),
-    supply: SUPPLY.start + squadSupply(squad),
+    supply: SUPPLY.start,
     deck: [],
     relics: [],
     removed: 0,
@@ -45,11 +60,12 @@ export function createRun({ runId, seed, depth, squad, guests }) {
     reward: null,
     shop: null,
     event: null,
+    chest: null,
     result: null,
   };
   run.hp = Math.round(run.maxHp * (1 + depthMods(depth).startHp));
   for (const card of squadCards(squad)) gainCard(run, card, []);
-  run.map = createMap(run, depthMods(depth));
+  newMap(run);
   return run;
 }
 
@@ -59,6 +75,7 @@ export function finishRun(run, outcome, events) {
   run.reward = null;
   run.shop = null;
   run.event = null;
+  run.chest = null;
   run.result = { outcome, act: run.act, ...scoreOf(run, outcome) };
   events.push({ type: 'run_end', outcome, score: run.result.score });
 }
@@ -82,9 +99,13 @@ const ENTER = {
     startBattle(run, 'battle', unseen(run, 'fights', first ? easy : hard, (ids) => ids.join('+')), events);
   },
   elite: (run, events) => startBattle(run, 'elite', [unseen(run, 'fights', ELITES_BY_ACT[run.act - 1], (id) => id)], events),
-  boss: (run, events) => startBattle(run, 'boss', [BOSS_BY_ACT[run.act - 1]], events),
+  boss: (run, events) => startBattle(run, 'boss', [run.map.boss.id], events),
   shop: (run) => openShop(run),
   rest: () => {},
+  chest(run, events) {
+    run.chest = { relics: rollRelics(run, 1) };
+    note(run, 'chest', {}, events);
+  },
   event(run) {
     run.event = { id: unseen(run, 'events', EVENTS, (event) => event.id).id, done: null };
   },
@@ -99,12 +120,13 @@ function move(run, { node: id }, events) {
   run.stats.depthNodes += run.act;
   events.push({ type: 'node', id, kind: node.kind });
   run.screen = ['elite', 'boss'].includes(node.kind) ? 'battle' : node.kind;
+  note(run, 'node', { kind: node.kind }, events);
   ENTER[node.kind](run, events);
 }
 
 /** 战斗分出胜负后：输了结束，赢了发补给、收藏品，摆出三选一。 */
 function afterBattle(run, events) {
-  const { kind, over } = run.battle;
+  const { kind, over, turn, harmed = false } = run.battle;
   if (!over) return;
   if (over === 'lose') {
     finishRun(run, 'lose', events);
@@ -112,6 +134,7 @@ function afterBattle(run, events) {
   }
   run.battle = null;
   run.stats[{ battle: 'battles', elite: 'elites', boss: 'bosses' }[kind]] += 1;
+  if (over === 'win') note(run, 'battle_won', { kind, turns: turn, harmed }, events);
   if (kind === 'boss' && run.act === ACTS) {
     finishRun(run, 'win', events);
     return;
@@ -139,8 +162,9 @@ function closeReward(run, events) {
   toMap(run);
   if (!wasBoss) return;
   run.act += 1;
-  run.map = createMap(run, depthMods(run.depth));
+  newMap(run);
   events.push({ type: 'act', n: run.act });
+  note(run, 'act', { act: run.act }, events);
   changeHp(run, Math.round(run.maxHp * ACT_HEAL), events);
 }
 
@@ -178,8 +202,14 @@ const ACTIONS = {
       playCard(run, action, events);
       afterBattle(run, events);
     },
+    pick(run, action, events) {
+      pickCards(run, action, events);
+      afterBattle(run, events);
+    },
     end_turn(run, action, events) {
+      const { played, discards } = run.battle;
       endTurn(run, events);
+      note(run, 'turn_done', { played, discards }, events);
       afterBattle(run, events);
     },
   },
@@ -228,6 +258,10 @@ const ACTIONS = {
       refineCard(deckCard(run, uid, refinable), events);
       toMap(run);
     },
+    trim(run, { uid }, events) {
+      removeCard(run, deckCard(run, uid), events);
+      toMap(run);
+    },
   },
   event: {
     choose(run, action, events) {
@@ -236,6 +270,22 @@ const ACTIONS = {
     },
     leave(run) {
       leaveEvent(run);
+      toMap(run);
+    },
+  },
+  chest: {
+    open(run, { index = 0 }, events) {
+      const relic = run.chest.relics[index];
+      if (relic) gainRelic(run, relic, events);
+      run.chest = null;
+      toMap(run);
+    },
+  },
+  band: {
+    choose_band(run, { id }, events) {
+      if (!BANDS.has(id)) throw new HttpError(400, '没有这支分队。');
+      run.band = id;
+      events.push({ type: 'band_chosen', id });
       toMap(run);
     },
   },

@@ -1,36 +1,33 @@
-/** 全部牌，以及每位干员固定带哪三张。 */
-import { BACK_CARDS } from './cards-back.js';
-import { FRONT_CARDS } from './cards-front.js';
-import { SIGNATURE_CARDS } from './cards-signature.js';
+/** 全部牌，以及「某位干员的牌」「这支队伍能拿到的牌」怎么取。 */
+import { LINK_CARDS } from './links.js';
+import { NEUTRAL_CARDS } from './neutral.js';
+import { OPERATOR_LIST } from './ops/index.js';
 
-const all = [...FRONT_CARDS, ...BACK_CARDS, ...SIGNATURE_CARDS];
-export const CARDS = new Map(all.map((card) => [card.id, card]));
-export const CARD_IDS = all.filter((card) => card.kind !== 'junk').map((card) => card.id);
+const own = OPERATOR_LIST.flatMap((op) => op.cards.map((card) => ({ ...card, op: op.code })));
+const tokens = OPERATOR_LIST.flatMap((op) => (op.tokens || []).map((card) => ({ ...card, op: op.code, token: true })));
+const JUNK = [{ id: 'noise', name: '杂音', kind: 'junk', cost: 0, tier: 0, fx: [], unplayable: true }];
 
-const signatures = new Map(SIGNATURE_CARDS.map((card) => [card.op, card.id]));
-export const signatureOf = (operatorId) => signatures.get(operatorId) || null;
+const every = [...own, ...LINK_CARDS, ...NEUTRAL_CARDS, ...tokens, ...JUNK];
 
-const slots = (profession, slot) => all.filter((card) => card.prof === profession && card.slot === slot).map((card) => card.id);
+/** 取牌面一律走 CARDS.get(id)，这里可能换成会现拼的表。 */
+export const CARDS = new Map(every.map((card) => [card.id, card]));
 
-/** 干员 id 换成固定的数，同一位干员永远分到同样的牌。 */
-function hash(text) {
-  let value = 2166136261;
-  for (const char of text) value = Math.imul(value ^ char.charCodeAt(0), 16777619) >>> 0;
-  return (value ^ (value >>> 15)) >>> 0;
-}
+/** 图录里列的牌：小牌和杂音不算。 */
+export const CARD_IDS = [...own, ...LINK_CARDS, ...NEUTRAL_CARDS].map((card) => card.id);
 
-/** 开局带的三张：攻击、防守、特长各一；有专属牌的用它代替特长。 */
-export function startingCards({ id, profession }) {
-  const value = hash(id);
-  return ['a', 'd', 't'].map((slot, index) => {
-    if (slot === 't' && signatures.has(id)) return signatures.get(id);
-    const list = slots(profession, slot);
-    return list[(value >>> (index * 3)) % list.length];
-  });
-}
+/** 王牌、少见、常见各一档。 */
+export const ACE = 3;
 
-/** 途中能拿到的牌：普通的三类，或稀有的（专属牌也算）。 */
-export function lootCards({ id, profession }, rare) {
-  if (!rare) return ['a', 'd', 't'].flatMap((slot) => slots(profession, slot));
-  return [...slots(profession, 'r'), ...(signatures.has(id) ? [signatures.get(id)] : [])];
-}
+/** 一位干员的牌。tier 不写就是能在途中拿到的全部（不含起始的三种），写 0–3 只要那一档。 */
+export const cardsOf = (code, tier = null) => (
+  own.filter((card) => card.op === code && (tier === null ? card.tier > 0 : card.tier === tier)).map((card) => card.id)
+);
+
+/** 这几位凑在一起才有的联动牌。 */
+export const linksOf = (codes) => LINK_CARDS.filter((card) => card.link.every((code) => codes.includes(code))).map((card) => card.id);
+export const neutralsOf = (tier) => NEUTRAL_CARDS.filter((card) => card.tier === tier).map((card) => card.id);
+
+/** 几位上场时，每位带几张起始牌。 */
+const SHARE = { 1: 10, 2: 5, 3: 4, 4: 3 };
+
+export const startingCards = (code, size) => OPERATOR_LIST.find((op) => op.code === code).deck.slice(0, SHARE[size]);
