@@ -1,6 +1,7 @@
 /**
  * 房间物件和官方没有的收藏品：用 three.js 搭模型，渲染成透明底 PNG。
- * node design/props/render.mjs three目录 输出目录 [只画这几件，逗号隔开] [浏览器程序]
+ * node design/props/render.mjs three目录 relics或props 输出目录 [只画这几件，逗号隔开] [浏览器程序]
+ * relics 是收藏品，交给 design/icons；props 是房间物件，交给同目录的 bake.py。
  * three 放在仓库外（npm pack three@0.170.0），不提交。
  */
 import { spawn } from 'node:child_process';
@@ -9,7 +10,7 @@ import http from 'node:http';
 import path from 'node:path';
 
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
-const [three, out, only = '', browser = EDGE] = process.argv.slice(2);
+const [three, set, out, only = '', browser = EDGE] = process.argv.slice(2);
 const TYPES = { '.js': 'text/javascript', '.html': 'text/html;charset=utf-8' };
 fs.mkdirSync(out, { recursive: true });
 let count = 0;
@@ -51,5 +52,5 @@ const server = http.createServer(async (request, response) => {
 await new Promise((ready) => { server.listen(0, '127.0.0.1', ready); });
 const child = spawn(browser, [
   '--headless=new', '--no-first-run', '--ignore-gpu-blocklist', `--user-data-dir=${path.resolve(out, '.profile')}`,
-  `http://127.0.0.1:${server.address().port}/?only=${encodeURIComponent(only)}`,
+  `http://127.0.0.1:${server.address().port}/?set=${set}&only=${encodeURIComponent(only)}`,
 ], { stdio: 'ignore' });

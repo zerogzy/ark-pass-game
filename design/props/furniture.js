@@ -1,6 +1,8 @@
 /** 房间里能玩的物件：箱子、拍卖锤、转盘、骰子、保险柜、杯子、牌背。 */
 import * as THREE from 'three';
-import { ball, box, cut, dice, glow, group, lathe, metal, paint, place, printed, put, ring, sheet, tube, wood } from './kit.js';
+import {
+  ball, box, cut, dice, glow, group, lathe, metal, paint, place, printed, put, ring, sheet, tube, wood,
+} from './kit.js';
 
 const IRON = metal(0x6d7480, 0.42);
 const BRASS = metal(0xd9a545, 0.3);
@@ -88,6 +90,27 @@ function chest(stage) {
   if (stage === 'closed') return { model: group(chestBody(), lid), frame: CHEST };
   const hinge = place(group(place(lid, [0, 0, 0.76])), [0, 1.2, -0.76], [-68, 0, 0]);
   return { model: group(chestBody(), hinge, gold()), frame: CHEST };
+}
+
+/** 会咬人的箱子：箱身、箱盖、牙各一张，镜头和宝箱一样，叠起来就是张开嘴的样子。 */
+export function bitingChest() {
+  const teeth = new THREE.Group();
+  const ivory = paint(0xf2e8d0, 0.3);
+  for (let i = 0; i < 9; i += 1) {
+    const x = (i - 4) * 0.26;
+    const long = i % 2 ? 0.34 : 0.46;
+    teeth.add(put(lathe([[0.12, 0], [0.09, long * 0.5], [0, long]], 10), ivory, [x, 1.16, 0.72], [8, 0, 0]));
+    if (i < 8) teeth.add(put(lathe([[0.11, 0], [0.08, 0.2], [0, 0.4]], 10), ivory, [x + 0.13, 1.94, 0.42], [172, 0, 0]));
+  }
+  const mouth = put(box(2.1, 0.1, 1.25), glow(0x7a1016, 0.8), [0, 1.02, 0]);
+  const tongue = put(cut([[-0.4, 0], [0.4, 0], [0.42, 1.1], [0.2, 1.4], [-0.2, 1.4], [-0.42, 1.1]], 0.1, 0.06), paint(0xc23a4a, 0.25),
+    [0, 1.14, 0], [98, 0, 0]);
+  const hinge = place(group(place(chestLid(), [0, 0, 0.76])), [0, 1.2, -0.76], [-38, 0, 0]);
+  return {
+    mimic_body: () => ({ model: group(chestBody(), mouth), frame: CHEST }),
+    mimic_lid: () => ({ model: hinge, frame: CHEST }),
+    mimic_teeth: () => ({ model: group(teeth, tongue), frame: CHEST }),
+  };
 }
 
 function gavel() {
@@ -259,7 +282,8 @@ const BACK = sheet(768, 1024, (pen, wide, high) => {
 });
 
 function cardBack() {
-  const model = put(box(1.5, 2, 0.02, 0.01), [paint(0xd9d2c0), paint(0xd9d2c0), paint(0xd9d2c0), paint(0xd9d2c0), printed(BACK, 0.5), printed(BACK, 0.5)]);
+  const model = put(box(1.5, 2, 0.02, 0.01),
+    [paint(0xd9d2c0), paint(0xd9d2c0), paint(0xd9d2c0), paint(0xd9d2c0), printed(BACK, 0.5), printed(BACK, 0.5)]);
   return { model, from: [0, 0, 1], flat: true, frame: { center: [0, 0, 0], radius: 1.02 } };
 }
 

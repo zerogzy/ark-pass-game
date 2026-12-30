@@ -4,10 +4,12 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { FURNITURE } from './furniture.js';
 import { GEAR } from './gear.js';
 import { KEEPSAKES } from './keepsakes.js';
+import { ROOMS_A } from './rooms-a.js';
+import { ROOMS_B } from './rooms-b.js';
 import { TRINKETS } from './trinkets.js';
 
 const SIDE = 1024;
-const ITEMS = { ...FURNITURE, ...GEAR, ...KEEPSAKES, ...TRINKETS };
+const SETS = { relics: { ...GEAR, ...KEEPSAKES, ...TRINKETS }, props: { ...FURNITURE, ...ROOMS_A, ...ROOMS_B } };
 const canvas = document.createElement('canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(SIDE, SIDE, false);
@@ -42,7 +44,7 @@ function shoot({ model, from = [0.75, 0.62, 1], frame, flat = false }) {
   });
   const ball = new THREE.Box3().setFromObject(model).getBoundingSphere(new THREE.Sphere());
   const center = frame ? new THREE.Vector3(...frame.center) : ball.center;
-  const radius = frame ? frame.radius : ball.radius;
+  const radius = frame ? frame.radius : ball.radius * 1.05;
   lights(scene, radius);
   const way = new THREE.Vector3(...from).normalize();
   const camera = flat
@@ -54,9 +56,10 @@ function shoot({ model, from = [0.75, 0.62, 1], frame, flat = false }) {
   renderer.render(scene, camera);
 }
 
-const only = new URLSearchParams(location.search).get('only').split(',').filter(Boolean);
+const asked = new URLSearchParams(location.search);
+const only = asked.get('only').split(',').filter(Boolean);
 const troubles = [];
-for (const [name, build] of Object.entries(ITEMS)) {
+for (const [name, build] of Object.entries(SETS[asked.get('set')])) {
   if (only.length && !only.includes(name)) continue;
   try {
     shoot(build());

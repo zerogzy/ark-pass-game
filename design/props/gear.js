@@ -41,8 +41,8 @@ function arrowhead() {
   const half = [[0, 1.6], [0.62, -0.5], [0.2, -0.24], [0.16, -0.7], [-0.16, -0.7], [-0.2, -0.24], [-0.62, -0.5]];
   const poison = new THREE.MeshPhysicalMaterial({ color: 0x9a3bff, roughness: 0.08, clearcoat: 1, emissive: 0x5a10b0, emissiveIntensity: 0.8 });
   const point = group(
-    put(cut(half, 0.12, 0.12), IRON), put(tube(0.13, 0.13, 1.2), wood(0x8a5c38), [0, -1.2, 0]),
-    put(cut([[0, 1.62], [0.28, 0.66], [0.1, 0.4], [0, 0.62], [-0.12, 0.3], [-0.28, 0.66]], 0.16, 0.13), poison),
+    put(cut(half, 0.12, 0.12), metal(0xd6dee8, 0.62)), put(tube(0.13, 0.13, 1.2), wood(0x8a5c38), [0, -1.2, 0]),
+    put(cut([[0, 1.64], [0.4, 0.42], [0.2, 0.54], [0, 0.34], [-0.2, 0.54], [-0.4, 0.42]], 0.17, 0.13), poison),
   );
   for (let i = 0; i < 4; i += 1) point.add(put(ring(0.15, 0.035), CORD, [0, -0.72 - i * 0.07, 0], [90, 0, 0]));
   // 箭头朝下，毒液往下滴
@@ -125,7 +125,8 @@ function lantern() {
     const high = i / 48;
     points.push([0.42 + Math.sin(high * Math.PI) * 0.62 + Math.abs(Math.sin(high * Math.PI * 9)) * 0.045, high * 2.3 - 1.15]);
   }
-  const paper = new THREE.MeshStandardMaterial({ color: 0xe9f1ff, roughness: 0.9, emissive: 0x6fa8ff, emissiveIntensity: 0.75, side: THREE.DoubleSide });
+  const paper = new THREE.MeshStandardMaterial({ color: 0xe9f1ff, roughness: 0.9, emissive: 0x6fa8ff, emissiveIntensity: 0.75,
+    side: THREE.DoubleSide });
   const black = paint(0x14161d, 0.4);
   const model = group(
     put(lathe(points), paper), put(tube(0.48, 0.48, 0.16), black, [0, 1.2, 0]), put(tube(0.48, 0.48, 0.16), black, [0, -1.2, 0]),
@@ -134,7 +135,8 @@ function lantern() {
   );
   for (let i = 0; i < 9; i += 1) {
     const turn = i * 0.7;
-    model.add(put(rope([[0, -1.75, 0], [Math.cos(turn) * 0.08, -2, Math.sin(turn) * 0.08], [Math.cos(turn) * 0.12, -2.4, Math.sin(turn) * 0.12]], 0.022), paint(0xe6ebf5)));
+    model.add(put(rope([[0, -1.75, 0], [Math.cos(turn) * 0.08, -2, Math.sin(turn) * 0.08],
+      [Math.cos(turn) * 0.12, -2.4, Math.sin(turn) * 0.12]], 0.022), paint(0xe6ebf5)));
   }
   return { model, from: [0.3, 0.12, 1] };
 }
@@ -174,7 +176,8 @@ function geta() {
     put(rope([[-0.52, 0.78, 0.45], [-0.42, 1.1, -0.1], [0, 0.84, -0.75], [0.42, 1.1, -0.1], [0.52, 0.78, 0.45]], 0.09), strap),
   );
   // 前齿断了：只剩一截斜茬，掉下来的那块在旁边
-  model.add(put(cut([[-0.57, 0], [0.57, 0], [0.57, -0.42], [0.3, -0.2], [0.1, -0.3], [-0.2, -0.08], [-0.57, -0.14]], 0.22, 0.01), board, [0, 0.62, -0.6]));
+  model.add(put(cut([[-0.57, 0], [0.57, 0], [0.57, -0.42], [0.3, -0.2], [0.1, -0.3], [-0.2, -0.08], [-0.57, -0.14]], 0.22, 0.01), board,
+    [0, 0.62, -0.6]));
   model.add(put(cut([[-0.5, 0], [0.4, 0], [0.4, 0.2], [0.1, 0.12], [-0.1, 0.32], [-0.5, 0.26]], 0.22, 0.01), board, [1.15, 0.12, 0.5], [90, 0, 30]));
   return { model: place(model, [0, 0, 0], [0, 62, 0]), from: [0.35, 0.42, 1] };
 }
@@ -197,7 +200,8 @@ function shredder() {
   const roll = dice(41);
   for (let i = 0; i < 26; i += 1) {
     const x = -0.75 + i * 0.06;
-    model.add(put(rope([[x, 0.25, 0.68], [x + roll() * 0.06, -0.3, 0.76 + roll() * 0.1], [x + roll() * 0.2 - 0.1, -0.9 - roll() * 0.4, 0.8 + roll() * 0.2]], 0.024), paint(0xf0f2f5, 0.8)));
+    model.add(put(rope([[x, 0.25, 0.68], [x + roll() * 0.06, -0.3, 0.76 + roll() * 0.1],
+      [x + roll() * 0.2 - 0.1, -0.9 - roll() * 0.4, 0.8 + roll() * 0.2]], 0.024), paint(0xf0f2f5, 0.8)));
   }
   return { model, from: [0.5, 0.45, 1] };
 }
@@ -233,7 +237,8 @@ export const GEAR = {
     const blue = new THREE.MeshPhysicalMaterial({ color: 0x38b8ff, roughness: 0.05, emissive: 0x1478d8, emissiveIntensity: 0.7, clearcoat: 1 });
     const label = put(tube(0.41, 0.41, 0.7, 64, true), paint(0xf2f4f7, 0.8), [0, -0.35, 0]);
     const stripe = put(tube(0.415, 0.415, 0.1, 64, true), paint(0x1f8a8a, 0.8), [0, -0.12, 0]);
-    const model = group(put(water, blue), label, stripe, put(lathe([[0, 1.2], [0.36, 1.2], [0.42, 1.75], [0, 1.78]]), paint(0x20303c, 0.7)), put(wall, glass()));
+    const model = group(put(water, blue), label, stripe, put(lathe([[0, 1.2], [0.36, 1.2], [0.42, 1.75], [0, 1.78]]), paint(0x20303c, 0.7)),
+      put(wall, glass()));
     return { model: place(model, [0, 0, 0], [0, 0, -28]), from: [0.2, 0.25, 1] };
   },
 };
