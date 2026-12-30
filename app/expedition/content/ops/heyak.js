@@ -33,8 +33,8 @@ export const HEYAK = {
     attack('heyak_dust', '星屑', 1, 1, [all([4, 5], { times: 2, timesPer: per('airborne', 1) })]),
     skill('heyak_night', '长夜读书', 1, 1, [draw([2, 3]), { op: 'cutTop', n: 2 }]),
 
-    attack('heyak_stars', '群星逶迤', 2, 2, [hit(5, { ...RANDOM, times: 5, timesPer: per('sifted', 1) })], {
-      skill: true, up: { fx: [hit(5, { ...RANDOM, times: 5, timesPer: per('sifted', 1) }), { op: 'plume', n: 3 }] },
+    attack('heyak_stars', '群星逶迤', 1, 2, [hit(4, { ...RANDOM, times: 4, timesPer: per('sifted', 1) })], {
+      skill: true, up: { fx: [hit(4, { ...RANDOM, times: 4, timesPer: per('sifted', 1) }), { op: 'plume', n: 3 }] },
     }),
     power('heyak_heading', '风之所向', 1, 2, [rule('heading', '求索每弃掉一张，随机敌人失去 5 点生命', { n: 1 })], {
       up: { fx: [rule('heading', '求索每弃掉一张，随机敌人失去 5 点生命；弃的是攻击牌就改为所有敌人', { n: 2 })] },
@@ -43,10 +43,10 @@ export const HEYAK = {
     power('heyak_recall', '过目不忘', 1, 2, [rule('recall', '每回合前 {n} 次求索，可以把看到的一张拿到手里', { n: [1, 2] })]),
     power('heyak_reread', '重读', 1, 2, [rule('reread', '每次洗牌，羽翼 +4，下一张牌免费')], { up: { cost: 0 } }),
 
-    attack('heyak_raving', '博览者的狂语', 3, 3, [{ op: 'rave', n: 15 }], {
-      skill: true, up: { fx: [{ op: 'rave', n: 15 }, { op: 'liftTop' }] },
+    attack('heyak_raving', '博览者的狂语', 2, 3, [{ op: 'rave', n: 12 }], {
+      skill: true, up: { fx: [{ op: 'rave', n: 12 }, { op: 'liftTop' }] },
     }),
     skill('heyak_finale', '终焉之书', 2, 3, [{ op: 'finale', n: [3, 4] }], { exhaust: true }),
-    skill('heyak_ascend', '飞升', 1, 3, [{ op: 'ascend' }], { exhaust: true }),
+    skill('heyak_ascend', '飞升', 0, 3, [{ op: 'ascend' }], { exhaust: true }),
   ],
 };

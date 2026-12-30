@@ -1,164 +1,134 @@
-// 编队：四位干员并排站着，底下是可选的干员。点一位就上场，再点就下场；点台上的看他带来的牌。
+// 选角色：上面是正在看的这一位，中间是能选的干员，点一位就看他、再点上场。选好的一到三位在最底下，两两之间写着怎么配合。
 import { api, esc, run as guard, sound, toast } from '../../play/shell.js?v=20261230-87';
-import { createTileWindow } from '../../tile-window.js?v=20261230-87';
 import { bust, figure } from './art.js?v=20261230-87';
+import { cardHtml } from './card.js?v=20261230-87';
 import { icon } from './icons.js?v=20261230-87';
 import { currentDepth } from './lobby.js?v=20261230-87';
-import { autoSquad, getRoster, keepSquad, savedSquad, SIZE } from './roster.js?v=20261230-87';
+import { easeOf, toneOf } from './ops.js?v=20261230-87';
+import { getRoster, keepSquad, savedSquad, SIZE } from './roster.js?v=20261230-87';
 import { getGuide, startRun } from './store.js?v=20261230-87';
-import { showTip } from './tip.js?v=20261230-87';
 import { showCards, zoomCard } from './views.js?v=20261230-87';
 
-const JOBS = [
-  ['pioneer', '先锋'], ['warrior', '近卫'], ['tank', '重装'], ['sniper', '狙击'],
-  ['caster', '术师'], ['medic', '医疗'], ['support', '辅助'], ['special', '特种'],
-];
 const stage = document.querySelector('#stage');
+const foot = document.querySelector('#go');
 const $ = (selector) => stage.querySelector(selector);
+const EASE = ['', '好上手', '要动脑', '有难度'];
 let roster = [];
-/** 四个位置，空着的是 null。 */
-let slots = [null, null, null, null];
-let active = 0;
-let filter = { stars: 0, job: '' };
-let shown = [];
-let tiles = null;
+let squad = [];
+let seen = null;
 let preview = null;
 let asked = 0;
 let onStart = () => undefined;
 
-const members = () => slots.filter(Boolean);
+const isIn = (member) => squad.includes(member);
+const nameOf = (code) => roster.find((member) => member.code === code)?.name || '';
 
-function slotHtml(member, index) {
-  const on = index === active ? ' is-on' : '';
-  if (!member) return `<button class="ex-slot is-empty${on}" type="button" data-slot="${index}" aria-label="第 ${index + 1} 位，空着">${icon('plus')}</button>`;
-  return `<button class="ex-slot${on}" type="button" data-slot="${index}" data-id="${member.id}">
-    <img src="${figure(member.key)}" alt="" draggable="false"><b>${esc(member.name)}</b></button>`;
+/* ---------- 正在看的这一位 ---------- */
+
+/** 先看王牌，再看开局带的。 */
+const cardsOf = ({ aces, starting }) => [...aces, ...starting];
+
+function heroHtml(member) {
+  const { mech } = member;
+  const ease = easeOf(member.code);
+  return `<div class="ex-hero-art"><img src="${figure(member.key)}" alt="" draggable="false"></div>
+    <div class="ex-hero-name"><span class="pl-stamp">${esc(mech.name)}</span><h1>${esc(member.name)}</h1>
+      <p>${icon(member.profession)}<span>${EASE[ease]}</span>${member.owned ? '<b>已持有 · 有加成</b>' : ''}</p></div>`;
 }
 
-/** 台上的人只换变了的那一位，别的不重新入场。 */
-function paintSlots() {
-  const line = $('.ex-line');
-  slots.forEach((member, index) => {
-    const old = line.children[index];
-    if (old && (old.dataset.id || '') === (member?.id || '')) {
-      old.classList.toggle('is-on', index === active);
-      return;
-    }
-    const box = document.createElement('div');
-    box.innerHTML = slotHtml(member, index);
-    if (old) old.replaceWith(box.firstElementChild);
-    else line.append(box.firstElementChild);
-  });
+function moreHtml(member) {
+  const { mech, talent, paths } = member;
+  return `
+      <p class="ex-hero-line">${esc(mech.text)}</p>
+      <p class="ex-hero-talent"><b>${esc(talent.name)}</b>${esc(talent.text)}</p>
+      <ul>${paths.map(({ name, text }) => `<li><b>${esc(name)}</b><span>${esc(text)}</span></li>`).join('')}</ul>
+      <div class="ex-hero-cards">${cardsOf(member).map((card, index) => cardHtml(card, { tag: 'button', attrs: `data-card="${index}"` })).join('')}</div>`;
 }
 
-/** 台上选中的这位带来的三张牌。 */
-function paintCards() {
-  const member = slots[active];
-  $('.ex-brings').innerHTML = member
-    ? member.cards.map((card) => `<button class="is-${card.kind}${card.signature ? ' is-signature' : ''}" type="button" data-card="${card.id}">
-        <i>${card.cost}</i><b>${esc(card.name)}</b></button>`).join('')
-    : `<span>点下面的干员补上</span>`;
+function paintHero() {
+  const hero = $('.ex-hero');
+  stage.style.setProperty('--tone', toneOf(seen.code));
+  hero.innerHTML = heroHtml(seen);
+  $('.ex-more').innerHTML = moreHtml(seen);
 }
 
-function paintTotals() {
-  const full = members().length === SIZE;
-  const { hp = 0, cards = [], bonuses = [] } = preview || {};
-  $('.ex-totals').innerHTML = `<span>${icon('heart')}<b>${hp}</b></span>
-    <button type="button" data-deck>${icon('cards')}<b>${cards.length}</b></button>
-    <div>${bonuses.map((bonus, index) => `<button class="pl-tag is-coat" type="button" data-bonus="${index}">${esc(bonus.name)} ×${bonus.count}</button>`).join('')}</div>`;
-  const go = document.querySelector('.ex-go');
-  go.querySelector('[data-start]').disabled = !full;
+/* ---------- 能选的和选好的 ---------- */
+
+const faceHtml = (member) => `<button type="button" class="${member === seen ? 'is-seen' : ''}${isIn(member) ? ' is-in' : ''}" data-op="${member.id}"
+  style="--tone:${toneOf(member.code)}" aria-pressed="${isIn(member)}"><i><img src="${bust(member.key)}" alt="" draggable="false"></i>
+  <b>${esc(member.name)}</b>${isIn(member) ? `<em>${squad.indexOf(member) + 1}</em>` : ''}${member.owned ? `<small>${icon('star')}</small>` : ''}</button>`;
+
+function paintFaces() {
+  $('.ex-faces').innerHTML = roster.map(faceHtml).join('');
 }
 
-/** 生命、加成和牌都由服务器算；点得快时只认最后一次的结果。 */
+/** 两两之间怎么配合，由服务器写好；只带一位时写还能再带几位。 */
+function paintLinks() {
+  const links = preview?.links || [];
+  $('.ex-pairs').innerHTML = links.length
+    ? links.map(({ ops, text, cards }) => `<li><b>${ops.map(nameOf).map(esc).join(' × ')}</b><span>${esc(text)}</span>${cards.map(({ name }) => `<em>${esc(name)}</em>`).join('')}</li>`).join('')
+    : `<li class="is-hint">${squad.length < SIZE ? `一位就能出发，最多带 ${SIZE} 位` : '这三位各打各的'}</li>`;
+}
+
+function paintFoot() {
+  const full = squad.length >= SIZE;
+  const label = isIn(seen) ? '换下' : (full && '人满了') || '上场';
+  foot.innerHTML = `<button class="btn" type="button" data-toggle ${full && !isIn(seen) ? 'disabled' : ''}>${label}</button>
+    <button class="btn foil" type="button" data-start ${squad.length ? '' : 'disabled'}>出发 · 深度 ${currentDepth()}</button>`;
+  $('.ex-totals').innerHTML = preview ? `<span>${icon('heart')}<b>${preview.hp}</b></span><button type="button" data-deck>${icon('cards')}<b>${preview.cards.length}</b></button>` : '';
+}
+
+/** 生命、联动和牌组都由服务器算；点得快时只认最后一次的结果。 */
 async function refresh() {
   asked += 1;
   const ticket = asked;
-  keepSquad(members());
-  paintSlots();
-  paintCards();
+  keepSquad(squad);
+  if (!squad.length) preview = null;
+  paintLinks();
+  paintFoot();
+  if (!squad.length) return;
   try {
-    const next = await api('expedition/preview', { squad: members().map((member) => member.key) });
-    if (ticket !== asked || !$('.ex-totals')) return;
+    const next = await api('expedition/preview', { squad: squad.map((member) => member.key) });
+    if (ticket !== asked || !$('.ex-pairs')) return;
     preview = next;
-    paintTotals();
+    paintLinks();
+    paintFoot();
   } catch (error) {
     if (ticket === asked) toast(error.message, 'bad');
   }
 }
 
-function tileHtml(member) {
-  const on = slots.some((slot) => slot?.id === member.id);
-  return `<button class="ex-tile${on ? ' is-on' : ''}" type="button" data-id="${member.id}">
-    <span><img src="${bust(member.key)}" alt="" loading="lazy" decoding="async" draggable="false">${member.borrowed ? '<small>借用</small>' : ''}</span>
-    <b>${esc(member.name)}</b><i>${icon(member.profession)}<em>${member.stars}</em>${icon('star')}</i></button>`;
-}
-
-function applyFilter() {
-  shown = roster.filter((member) => (!filter.stars || member.stars === filter.stars) && (!filter.job || member.profession === filter.job));
-  $('.ex-empty').hidden = shown.length > 0;
-  tiles.reset(shown.length);
-  for (const chip of stage.querySelectorAll('[data-stars]')) chip.classList.toggle('is-on', Number(chip.dataset.stars) === filter.stars);
-  for (const chip of stage.querySelectorAll('[data-job]')) chip.classList.toggle('is-on', chip.dataset.job === filter.job);
-}
-
-const markTiles = () => {
-  for (const tile of stage.querySelectorAll('.ex-tile')) tile.classList.toggle('is-on', slots.some((slot) => slot?.id === tile.dataset.id));
-};
-
-/** 点一位干员：在台上就下来，不在就站到选中的位置；那里有人时直接换。 */
-function toggle(id) {
-  const at = slots.findIndex((slot) => slot?.id === id);
-  if (at >= 0) {
-    slots[at] = null;
-    active = at;
-    sound.play('tap');
-  } else {
-    slots[active] = roster.find((member) => member.id === id);
-    const empty = slots.indexOf(null);
-    if (empty >= 0) active = empty;
-    sound.play('place');
+function look(member) {
+  if (member === seen) {
+    toggle();
+    return;
   }
-  markTiles();
+  seen = member;
+  sound.play('tap');
+  paintHero();
+  paintFaces();
+  paintFoot();
+}
+
+function toggle() {
+  if (isIn(seen)) squad = squad.filter((member) => member !== seen);
+  else if (squad.length < SIZE) squad = [...squad, seen];
+  else {
+    toast(`最多带 ${SIZE} 位，先换下一位`);
+    return;
+  }
+  sound.play('place');
+  paintFaces();
   refresh();
 }
 
-async function openCard(id) {
-  const card = preview?.cards.find((item) => item.id === id && item.owner?.id === slots[active]?.id);
-  if (card) zoomCard(card);
-}
-
 const ACTIONS = [
-  ['[data-slot]', (node) => {
-    active = Number(node.dataset.slot);
-    sound.play('tap');
-    paintSlots();
-    paintCards();
-  }],
-  ['.ex-tile', (node) => toggle(node.dataset.id)],
-  ['[data-card]', (node) => openCard(node.dataset.card)],
-  ['[data-deck]', () => preview && showCards('开局牌组', preview.cards)],
-  ['[data-bonus]', (node) => {
-    const bonus = preview.bonuses[node.dataset.bonus];
-    showTip(node, [{ title: `${bonus.name} ${bonus.count} 位`, text: bonus.text }]);
-  }],
-  ['[data-stars]', (node) => {
-    filter.stars = Number(node.dataset.stars);
-    applyFilter();
-  }],
-  ['[data-job]', (node) => {
-    filter.job = filter.job === node.dataset.job ? '' : node.dataset.job;
-    applyFilter();
-  }],
-  ['[data-auto]', () => {
-    slots = [...autoSquad(roster), null, null, null, null].slice(0, SIZE);
-    active = 0;
-    sound.play('place');
-    markTiles();
-    refresh();
-  }],
+  ['[data-op]', (node) => look(roster.find((member) => member.id === node.dataset.op))],
+  ['[data-card]', (node) => zoomCard(cardsOf(seen)[node.dataset.card])],
+  ['[data-deck]', () => showCards('开局牌组', preview.cards)],
+  ['[data-toggle]', toggle],
   ['[data-start]', async (node) => {
-    const done = await guard(node, () => startRun(currentDepth(), members().map((member) => member.key)));
+    const done = await guard(node, () => startRun(currentDepth(), squad.map((member) => member.key)));
     if (done) onStart();
   }],
 ];
@@ -167,44 +137,32 @@ function handle(event) {
   if (!stage.classList.contains('ex-squad')) return;
   for (const [selector, run] of ACTIONS) {
     const node = event.target.closest(selector);
-    if (node) {
+    if (node && !node.disabled) {
       run(node);
       return;
     }
   }
 }
 stage.addEventListener('click', handle);
-document.querySelector('#go').addEventListener('click', handle);
-
-const starChips = () => [0, 6, 5, 4, 3, 2, 1].map((n) => (
-  `<button class="ex-chip" type="button" data-stars="${n}">${n ? `${n}${icon('star')}` : '全部'}</button>`
-)).join('');
-const jobChips = () => JOBS.map(([id, name]) => `<button class="ex-chip" type="button" data-job="${id}">${icon(id)}${name}</button>`).join('');
+foot.addEventListener('click', handle);
 
 export async function showSquad(start) {
   onStart = start;
   stage.className = 'pl-stage ex-squad is-fresh';
   stage.scrollTop = 0;
-  stage.innerHTML = `<section class="ex-stand"><div class="ex-line"></div></section>
-    <section class="ex-bench"><div class="ex-brings"></div><div class="ex-totals"></div></section>
-    <section class="ex-pool">
-      <div class="ex-chips">${starChips()}</div><div class="ex-chips">${jobChips()}</div>
-      <div class="ex-tiles"></div>
-      <div class="pl-empty ex-empty" hidden>${icon('users')}<b>没有这样的干员</b></div>
-    </section>`;
-  const go = document.querySelector('#go');
-  go.hidden = false;
-  go.innerHTML = `<button class="btn" type="button" data-auto>自动编队</button>
-    <button class="btn foil" type="button" data-start disabled>出发 · 深度 ${currentDepth()}</button>`;
+  stage.innerHTML = `<section class="ex-hero"></section>
+    <section class="ex-faces"></section>
+    <section class="ex-more"></section>
+    <section><div class="ex-pairs-head"><h2>配合</h2><div class="ex-totals"></div></div><ul class="ex-pairs"></ul></section>`;
+  foot.hidden = false;
+  foot.innerHTML = '';
   preview = null;
-  filter = { stars: 0, job: '' };
   getGuide().catch(() => undefined);
   roster = await getRoster();
   if (!stage.classList.contains('ex-squad')) return;
-  slots = [...savedSquad(roster), null, null, null, null].slice(0, SIZE);
-  active = Math.max(0, slots.indexOf(null));
-  tiles = createTileWindow({ list: $('.ex-tiles'), scroller: stage, draw: (index) => tileHtml(shown[index]) });
-  applyFilter();
-  paintTotals();
+  squad = savedSquad(roster);
+  [seen] = squad;
+  paintHero();
+  paintFaces();
   refresh();
 }

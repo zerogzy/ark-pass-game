@@ -1,0 +1,93 @@
+/* 局内的横屏外框：场地、顶上的常驻条、角上的按钮、弹层和提示。
+   场地的大小和转向由 js/field.js 写在 body 上，1rem 是设计稿（844×390）的 100 像素。
+   --field-* 是刘海和手势条留的边。这里不按窗口宽度分档：竖着拿的手机窗口很窄，场地却是宽的。 */
+
+.ex-running { font-size: .14rem; overflow: hidden; }
+.ex-running .pl-icon { width: .2rem; height: .2rem; }
+
+/* ---------- 顶上的常驻条：浮在画面上，不占一整条底色 ---------- */
+
+.ex-hud {
+  position: absolute;
+  top: var(--field-top);
+  right: var(--field-right);
+  left: var(--field-left);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: .1rem;
+  height: .5rem;
+  padding: 0 .12rem;
+  pointer-events: none;
+}
+.ex-hud > button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: .05rem;
+  min-width: .42rem;
+  height: .36rem;
+  padding: 0 .1rem;
+  border: 0;
+  border-radius: .1rem;
+  background: #17181b;
+  color: #fff;
+  pointer-events: auto;
+}
+.ex-hud > button:not(.ex-strip) { position: relative; }
+/* 看着 36 高，按得到 48 */
+.ex-hud > button:not(.ex-strip)::after { content: ""; position: absolute; inset: -.07rem 0 -.05rem; }
+.ex-hud > button:hover { background: #2b2d32; }
+.ex-hud b { font: 800 .17rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.ex-hud small { font: 600 .12rem/1 var(--display); opacity: .7; }
+.ex-hud small i { font-style: normal; }
+.ex-hud > span:not(.pl-stamp) { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .04rem; height: .3rem; padding: 0 .08rem 0 .06rem; border-radius: .08rem; background: #17181b; color: #fff; white-space: nowrap; }
+.ex-hud .pl-stamp { flex: 0 0 auto; padding: 1px .09rem; font-size: .12rem; line-height: .2rem; }
+.ex-hud-hp .pl-icon { color: #ff6b83; }
+.ex-hud-supply .pl-icon { color: #f0bd57; }
+.ex-hud .ex-hud-back { display: none; min-width: .36rem; padding: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .ex-hud .ex-hud-back { display: inline-flex; }
+}
+
+.ex-hud > .ex-strip { flex: 1 1 0; justify-content: flex-end; gap: .05rem; min-width: 0; height: .44rem; padding: 0; overflow: hidden; border-radius: 0; background: none; }
+.ex-hud > .ex-strip:hover { background: none; }
+.ex-strip .ex-relic { position: relative; order: 1; width: .32rem; height: .32rem; border-radius: .08rem; }
+.ex-strip .ex-relic .pl-icon { width: .2rem; height: .2rem; }
+.ex-strip .ex-relic b { position: absolute; right: -2px; bottom: -3px; min-width: .14rem; padding: 0 2px; border-radius: .04rem; background: var(--ex-hit); color: #fff; font-size: .1rem; line-height: .14rem; text-align: center; }
+.ex-strip .is-used { opacity: .35; }
+
+/* ---------- 页面和角上的按钮 ---------- */
+
+.ex-running .pl-stage { position: absolute; inset: 0; padding: calc(var(--field-top) + .54rem) calc(var(--field-right) + .16rem) calc(var(--field-bottom) + .14rem) calc(var(--field-left) + .16rem); }
+.ex-running .pl-stage > * { max-width: none; margin: 0; }
+.ex-running .btn { gap: .06rem; min-height: .42rem; padding: 0 .18rem; border-radius: .1rem; font-size: .14rem; }
+.ex-running .btn.small { min-height: .4rem; padding: 0 .14rem; font-size: .13rem; }
+.ex-running .ex-go { position: absolute; right: calc(var(--field-right) + .16rem); bottom: calc(var(--field-bottom) + .14rem); gap: .1rem; padding: 0; border: 0; background: none; }
+.ex-running .ex-go .btn { flex: 0 0 auto; min-width: 1.1rem; min-height: .44rem; }
+
+.ex-running .pl-panel { padding: .12rem .16rem .14rem; border-radius: .14rem; }
+.ex-running .pl-stamp { border-width: 2px; }
+.ex-running .pl-row { gap: .12rem; min-height: .52rem; padding: .07rem 0; }
+.ex-running .pl-row-copy b { font-size: .15rem; }
+.ex-running .pl-tag { padding: 2px .1rem 2px .07rem; font-size: .12rem; line-height: .18rem; }
+.ex-running .pl-empty { gap: .04rem; padding: .3rem .12rem; font-size: .13rem; }
+.ex-running .pl-empty b { font-size: .15rem; }
+.ex-running .pl-empty .pl-icon { width: .34rem; height: .34rem; }
+.ex-running .pl-text { font-size: .14rem; }
+
+/* ---------- 弹层：场地是横的，一律居中 ---------- */
+
+.ex-running .pl-scrim { place-items: center; padding: .12rem calc(var(--field-right) + .16rem) .12rem calc(var(--field-left) + .16rem); }
+.ex-running .pl-sheet { width: min(4.4rem, 100%); max-height: 100%; border-width: 1px; border-radius: .16rem; animation-name: pl-pop; }
+.ex-running .pl-sheet.is-wide { width: min(7.6rem, 100%); }
+.ex-running .is-closing .pl-sheet { animation-name: pl-drop; }
+.ex-running .pl-sheet-head { gap: .1rem; min-height: .5rem; padding: .13rem .6rem .07rem .18rem; }
+.ex-running .pl-sheet-head h2 { font-size: .18rem; }
+.ex-running .pl-sheet-head span { font-size: .13rem; }
+.ex-running .pl-sheet-close { top: .06rem; right: .08rem; width: .4rem; height: .4rem; }
+.ex-running .pl-sheet-body, .ex-running .pl-sheet-body:last-child, .ex-running .pl-sheet-body:has(+ :empty) { padding: .04rem .18rem .16rem; }
+.ex-running .pl-sheet-foot { gap: .1rem; padding: .1rem .18rem .12rem; }
+.ex-running .pl-toasts { top: calc(var(--field-top) + .56rem); bottom: auto; max-width: calc(100% - .32rem); }
+.ex-running .pl-toast { padding: .08rem .16rem; border-radius: .1rem; }

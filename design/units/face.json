@@ -1,0 +1,19 @@
+{
+  "whole": [
+    "enemy_1000_gopro", "enemy_1007_slime", "enemy_1016_diaman", "enemy_1021_bslime", "enemy_1041_lazerd",
+    "enemy_1067_snslime", "token_10002_kalts_mon3tr", "token_10030_mlyss_wtrman"
+  ],
+  "fix": {
+    "enemy_1012_dcross": { "shift": 0.06 },
+    "enemy_1015_litamr": { "shift": -0.1 },
+    "enemy_1044_zomstr_2": { "shift": -0.1 },
+    "enemy_1072_dlancer": { "share": 0.8, "drop": -0.16, "shift": -0.04 },
+    "enemy_1074_dbskar_2": { "share": 0.72, "drop": -0.08 },
+    "enemy_1080_sotidp": { "share": 0.7, "shift": 0.06 },
+    "enemy_1081_sotisd_2": { "share": 0.95 },
+    "enemy_1092_mdgint": { "share": 0.8 },
+    "enemy_1505_frstar": { "shift": 0.05 },
+    "enemy_1506_patrt": { "share": 0.7, "drop": -0.08 },
+    "token_10043_necras_skeltn": { "share": 0.75, "drop": -0.05 }
+  }
+}

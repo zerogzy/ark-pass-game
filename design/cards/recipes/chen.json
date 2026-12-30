@@ -1,0 +1,23 @@
+{
+  "chen_sheath": {"kind": "attack", "layers": [["skills/chen_1", 50, 72, 104, {"glyph": 0.75}], ["pose/chen_skill1", 48, 8, 106, {"halo": 0.7}], ["fx:streaks", {"angle": -20, "count": 24, "color": "orange", "near": 30}]]},
+  "chen_stance": {"kind": "skill", "layers": [["backgrounds/bg_lmstreet_1", 50, 50, 40, {"blur": 4, "gain": 1.4}], ["art/chen_1", 50, 26, 40, {"halo": 0.7}]]},
+  "chen_draw": {"kind": "attack", "layers": [["art/chen_2", 62, 54, 30], ["fx:slash", {"angle": -2, "y": 40, "long": 140, "bend": 0, "thick": 7, "color": "red"}]]},
+  "chen_combo": {"kind": "attack", "layers": [["pose/chen_attack", 50, 8, 104, {"halo": 0.7}], ["fx:slash", {"angle": -40, "x": 56, "y": 28, "bend": 16, "thick": 6, "color": "red"}], ["fx:slash", {"angle": -8, "x": 54, "y": 40, "bend": 16, "thick": 6, "color": "orange"}], ["fx:slash", {"angle": 26, "x": 52, "y": 54, "bend": 16, "thick": 6, "color": "red"}], ["fx:slash", {"angle": 62, "x": 46, "y": 46, "bend": 12, "thick": 5, "color": "white"}]]},
+  "chen_test": {"kind": "attack", "layers": [["art/chen_1", 22, 60, 26, {"halo": 0.9}], ["fx:streaks", {"angle": -28, "count": 24, "color": "red"}]]},
+  "chen_edge": {"kind": "attack", "layers": [["backgrounds/bg_lungmen_n", 50, 50, 40, {"blur": 2, "gain": 1.3}], ["fx:slash", {"angle": -62, "x": 66, "y": 34, "long": 130, "bend": 44, "thick": 20, "color": "red"}], ["pose/chen_skill2_3", 26, 10, 96, {"halo": 0.7}]]},
+  "chen_reverse": {"kind": "attack", "layers": [["images/avg_8_37", 50, 50, 38]]},
+  "chen_return": {"kind": "skill", "layers": [["art/chen_1", 36, 40, 24, {"halo": 0.8}], ["fx:glow", {"x": 46, "y": 30, "size": 18, "color": "red", "power": 0.6}]]},
+  "chen_borrow": {"kind": "skill", "layers": [["images/avg_6_5", 52, 48, 36]]},
+  "chen_wrist": {"kind": "skill", "layers": [["art/chen_2", 35, 55, 18], ["fx:rings", {"x": 50, "y": 34, "sizes": [24, 32], "color": "cyan", "thick": 4}]]},
+  "chen_focus": {"kind": "skill", "layers": [["images/avg_6_6", 56, 54, 26]]},
+  "chen_step": {"kind": "attack", "layers": [["fx:streaks", {"angle": 0, "count": 80, "color": "red", "thick": 4}], ["pose/chen_skill1_7", 30, 12, 90, {"alpha": 0.5, "streak": 120}], ["pose/chen_skill1_7", 58, 9, 100, {"halo": 0.7}]]},
+  "chen_judge": {"kind": "attack", "layers": [["images/avg_5_7_chen", 52, 46, 32]]},
+  "chen_unsheathe": {"kind": "attack", "layers": [["images/avg_5_7_chen_2", 50, 50, 36], ["skills/chen_2", 50, -2, 170, {"glyph": 0.8}]]},
+  "chen_naked": {"kind": "power", "layers": [["images/avg_8_34", 50, 46, 30, {"gain": 1.7}], ["fx:glow", {"x": 50, "y": 32, "size": 26, "color": "gold", "power": 0.4}]]},
+  "chen_hum": {"kind": "power", "layers": [["fx:rings", {"y": 30, "sizes": [14, 26, 40, 56], "color": "gold", "thick": 3}], ["art/chen_1", 24, 64, 18, {"turn": 34, "halo": 1.2}]]},
+  "chen_cloud": {"kind": "power", "layers": [["art/chen_2", 66, 22, 36], ["fx:slash", {"angle": -74, "x": 50, "y": 34, "long": 130, "bend": 4, "thick": 5, "color": "gold"}]]},
+  "chen_longmen": {"kind": "power", "layers": [["art/chen_nian", 58, 28, 40, {"halo": 0.5}]]},
+  "chen_shadow": {"kind": "attack", "layers": [["skills/chen_3", 50, 76, 100, {"glyph": 0.8}], ["pose/chen_attack", 18, 9, 84, {"tone": "red", "alpha": 0.4}], ["pose/chen_skill2_7", 40, 9, 84, {"tone": "red", "alpha": 0.6}], ["pose/chen_skill1", 68, 8, 92, {"halo": 0.8}], ["fx:slash", {"angle": -30, "y": 40, "long": 140, "bend": 10, "thick": 5, "color": "white"}], ["fx:slash", {"angle": 24, "y": 44, "long": 140, "bend": 10, "thick": 5, "color": "red"}]]},
+  "chen_clear": {"kind": "skill", "layers": [["images/avg_31_4", 50, 46, 32]]},
+  "chen_sever": {"kind": "attack", "layers": [["art/chen_2", 50, 46, 58], ["fx:slash", {"angle": -56, "y": 46, "long": 170, "bend": 0, "thick": 12, "color": "red"}]]}
+}

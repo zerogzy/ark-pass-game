@@ -1,6 +1,7 @@
 /**
  * 小牌面的要点。代价、条件、持续都要写出来，免得只看小牌选错。每条 { id 图标, label, scope, n, base, times, lead, plus, cost }：
  * lead 是写在前面的「若」「每回合」，scope 是「全体」「随机」「穿透」，plus 表示还会随局面增加，percent 表示 n 是百分比，cost 表示这是代价。
+ * short 表示 label 是整句短说明（效果上写的 short，8 字以内），手牌再小也不能省。
  * 手牌小，label 会省掉，其余的任何时候都写。n 和 base 不同说明被攻势、虚弱改过；没有数字的（净化、引爆）n 是 null。
  */
 import { CARDS } from '../content/cards.js';
@@ -75,7 +76,9 @@ const leadOf = (env, fx) => {
 function item(env, fx, more = {}) {
   const percent = Boolean(fx.per && countOf(fx.per.what).percent && !val(fx.n, env.up));
   const found = (BRIEFS[fx.op] || MECH_BRIEFS[fx.op])(env, fx);
-  return { times: 1, lead: '', scope: '', plus: Boolean(fx.per), percent, cost: false, base: found.n, ...found, ...more };
+  const words = val(fx.short, env.up);
+  const said = words ? { label: words, n: null, base: null, times: 1, plus: false, short: true } : {};
+  return { times: 1, lead: '', scope: '', plus: Boolean(fx.per), percent, cost: false, base: found.n, ...found, ...said, ...more };
 }
 
 /** 一条效果写成几条要点：持续和延后的把里面的拆开，前面加上时机。 */

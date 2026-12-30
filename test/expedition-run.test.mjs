@@ -1,13 +1,11 @@
-/** 残响远征的整局流程：路线、节点、奖励，房间在 expedition-rooms 几份里测；电脑玩家打完整局时不出错、不泄露。 */
+/** 残响远征的整局流程：路线、节点、奖励，房间在 expedition-rooms 几份里测；电脑玩家打完整局在 expedition-whole 几份里测。 */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { BOSSES_BY_ACT } from '../app/expedition/content/enemies-strong.js';
 import { CHEST_ROW, createMap, nextNodes, ROWS } from '../app/expedition/engine/map.js';
-import { createRun, perform, step } from '../app/expedition/engine/run.js';
+import { perform, step } from '../app/expedition/engine/run.js';
 import { publicRun } from '../app/expedition/engine/view.js';
-import { nextAction } from '../tools/expedition-bot.mjs';
-import { card, CODES, fight, newRun, squadOf } from './expedition-kit.mjs';
-import { seeded } from './seeded.mjs';
+import { card, fight, newRun } from './expedition-kit.mjs';
 
 test('路线：11 排加首领，第一排作战、正中宝箱、首领前休整，没有交叉、断头和连着的重复', () => {
   for (let seed = 1; seed <= 300; seed += 1) {
@@ -129,45 +127,4 @@ test('战斗奖励：强敌给收藏品，速写本多一张可选，路线图�
   perform(boss, { type: 'skip_card' });
   assert.deepEqual([boss.act, boss.screen, boss.map.at], [2, 'map', null]);
   assert.ok(boss.hp > 25);
-});
-
-/** 公开局面里不能出现的东西：种子、内部的牌堆、没翻开的遭遇。 */
-function checkHidden(run) {
-  const text = JSON.stringify(publicRun(run));
-  for (const key of ['"rng"', '"seed"', '"seen"', '"nextUid"', '"marks"', '"flags"']) assert.ok(!text.includes(key), key);
-  if (!run.battle) return;
-  // 敌人的行动顺序不能提前看到。
-  assert.ok(!JSON.stringify(publicRun(run).battle).includes('"loop"'));
-  const shown = publicRun(run).battle.draw.cards.map((item) => item.uid);
-  assert.deepEqual([...shown].sort((a, b) => a - b), run.battle.draw.map((item) => item.uid).sort((a, b) => a - b));
-  // 换一个抽牌顺序，发出去的内容必须一模一样。
-  const shuffled = structuredClone(run);
-  shuffled.battle.draw.reverse();
-  shuffled.rng = 99;
-  assert.equal(JSON.stringify(publicRun(shuffled)), text);
-}
-
-test('电脑玩家打完整局：不出错、不卡住、能存取，同样的种子结果相同，看不到不该看的', () => {
-  for (let seed = 1; seed <= 9; seed += 1) {
-    const squad = Array.from({ length: 1 + (seed % 3) }, (_, index) => CODES[(seed + index * 2) % CODES.length]);
-    const play = (reload) => {
-      const random = seeded(seed);
-      let run = createRun({ runId: 'x', seed, depth: 1 + (seed % 8), squad: squadOf(squad, true) });
-      let steps = 0;
-      const log = [];
-      while (run.screen !== 'over') {
-        steps += 1;
-        assert.ok(steps < 4000);
-        if (reload) {
-          checkHidden(run);
-          run = JSON.parse(JSON.stringify(run));
-        }
-        log.push(...perform(run, nextAction(run, random)));
-        assert.ok(run.hp >= 0 && run.hp <= run.maxHp && run.supply >= 0);
-        assert.equal(new Set(run.deck.map((item) => item.uid)).size, run.deck.length);
-      }
-      return JSON.stringify([run, log]);
-    };
-    assert.equal(play(true), play(false), `第 ${seed} 局`);
-  }
 });

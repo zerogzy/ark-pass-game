@@ -1,0 +1,23 @@
+{
+  "sbell_ring": {"kind": "attack", "layers": [["fx:rings", {"x": 50, "y": 36, "sizes": [26, 40, 56], "color": "orange"}], ["art/sbell_1", 73, 13, 20, {"halo": 1}], ["fx:motes", {"count": 50}]]},
+  "sbell_curtain": {"kind": "skill", "layers": [["backgrounds/24_g11_snowylane", 50, 50, 40, {"blur": 4}], ["art/sbell_1", 56, 21, 36, {"halo": 0.5}], ["fx:motes", {"count": 200, "large": 7}], ["fx:streaks", {"angle": 80, "count": 50, "color": "white", "thick": 3, "near": 26, "power": 0.6}]]},
+  "sbell_fall": {"kind": "skill", "layers": [["images/24_i05", 52, 50, 34], ["fx:motes", {"count": 90}]]},
+  "sbell_chime": {"kind": "attack", "layers": [["art/sbell_s1", 50, 72, 104, {"glyph": 0.7}], ["fx:rings", {"y": 32, "sizes": [30, 44, 58], "color": "white", "thick": 4}], ["pose/sbell_attack", 50, 9, 104, {"halo": 0.8}], ["fx:motes", {"count": 70}]]},
+  "sbell_shove": {"kind": "attack", "layers": [["art/sbell_2", 38, 49, 36], ["fx:streaks", {"angle": 42, "count": 40, "color": "white", "thick": 4}]]},
+  "sbell_wait": {"kind": "skill", "layers": [["backgrounds/24_g2_temple_indoor", 50, 50, 42, {"blur": 2.5}], ["pose/sbell_skill2_3", 50, 12, 104, {"halo": 0.9}], ["fx:motes", {"count": 30}]]},
+  "sbell_blind": {"kind": "skill", "layers": [["images/pic_rogue_3_13", 50, 50, 40, {"gain": 1.4}], ["art/sbell_1", 55, 34, 60, {"tone": "ice", "alpha": 0.5, "blur": 3}], ["fx:glow", {"y": 40, "size": 60, "color": "white", "power": 0.35}], ["fx:motes", {"count": 260, "large": 9}]]},
+  "sbell_prayer": {"kind": "skill", "layers": [["art/sbell_skin1", 48, 32, 22], ["pages", {"count": 4, "size": 15, "spots": [[10, 70], [88, 74], [30, 90], [72, 92]]}]]},
+  "sbell_tread": {"kind": "skill", "layers": [["images/pic_rogue_3_6", 40, 50, 38], ["pose/snsbr", 50, 12, 92, {"halo": 0.5}], ["fx:rings", {"x": 50, "y": 62, "sizes": [14, 26, 40], "flat": 0.3, "color": "cyan", "thick": 5}], ["fx:motes", {"count": 80}]]},
+  "sbell_icicle": {"kind": "attack", "layers": [["art/sbell_2", 31, 49, 22], ["fx:slash", {"angle": 48, "x": 62, "y": 40, "bend": 4, "thick": 5, "color": "cyan"}]]},
+  "sbell_hearth": {"kind": "skill", "layers": [["images/pic_rogue_1_1", 50, 52, 34, {"gain": 1.2}], ["fx:glow", {"y": 40, "size": 36, "color": "orange", "power": 0.4}], ["fx:motes", {"count": 90, "bottom": 40}]]},
+  "sbell_bough": {"kind": "skill", "layers": [["backgrounds/bg_iceforest_2", 62, 42, 24, {"gain": 1.25}], ["items/rogue_3_relic_fight_14", 46, 32, 66, {"halo": 1}], ["fx:motes", {"count": 120}]]},
+  "sbell_offering": {"kind": "skill", "layers": [["backgrounds/24_g2_temple_indoor", 50, 60, 38, {"blur": 3}], ["fx:glow", {"y": 32, "size": 36, "color": "gold", "power": 0.8}], ["items/rogue_4_relic_explore_6", 50, 30, 80, {"halo": 1}], ["fx:motes", {"count": 60}]]},
+  "sbell_frost": {"kind": "power", "layers": [["images/pic_rogue_3_28", 50, 46, 38, {"tone": "ice", "dye": 0.6}], ["art/sbell_s2", 50, 72, 104, {"glyph": 0.95}], ["fx:motes", {"count": 80}]]},
+  "sbell_endless": {"kind": "power", "layers": [["images/pic_rogue_3_14", 46, 62, 30], ["pose/sbell_idle", 50, 24, 24, {"halo": 0.7}], ["fx:motes", {"count": 130}]]},
+  "sbell_mount": {"kind": "power", "layers": [["backgrounds/24_g1_snowyforest", 50, 40, 34, {"blur": 1.2}], ["art/sbell_1", 54, 38, 64, {"halo": 0.6}], ["fx:motes", {"count": 40}]]},
+  "sbell_thaw": {"kind": "power", "layers": [["backgrounds/45_g10_iceonlake", 50, 64, 30, {"tone": "ice", "dye": 0.6}], ["fx:cracks", {"x": 50, "y": 34, "arms": 12, "size": 90, "color": "cyan", "thick": 5}], ["fx:glow", {"y": 34, "size": 24, "color": "gold", "power": 0.9}]]},
+  "sbell_gaze": {"kind": "skill", "layers": [["art/sbell_1", 55.5, 16.5, 15], ["fx:motes", {"count": 60}]]},
+  "sbell_bow": {"kind": "skill", "layers": [["backgrounds/24_g13_mountpath_s", 50, 50, 40], ["art/sbell_s3", 50, 74, 100, {"glyph": 0.75}], ["art/sbell_2", 50, 50, 36, {"keep": "middle"}], ["fx:motes", {"count": 80}]]},
+  "sbell_avalanche": {"kind": "attack", "layers": [["images/pic_rogue_3_1", 30, 50, 40], ["fx:streaks", {"angle": 60, "count": 90, "color": "white", "thick": 5}], ["art/sbell_1", 28, 26, 19, {"turn": -18, "halo": 1}], ["fx:motes", {"count": 200, "large": 10}]]},
+  "sbell_winter": {"kind": "power", "layers": [["art/sbell_skin1", 48, 44, 58, {"tone": "ice", "dye": 0.62}], ["fx:rings", {"y": 24, "sizes": [30, 44], "color": "cyan"}], ["fx:motes", {"count": 70}]]}
+}

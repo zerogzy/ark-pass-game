@@ -37,7 +37,7 @@ export const HOSHIGUMA = {
 
     attack('hoshiguma_saw', '力之锯', 1, 2, [all([3, 4], { per: per('thorns', [2, 3]) })], { skill: true }),
     skill('hoshiguma_swell', '加固', 1, 2, [{ op: 'swell', n: 2 }], { up: { cost: 0 } }),
-    power('hoshiguma_face', '般若之面', 1, 2, [rule('mask', '回合开始时护盾不再减少')], { up: { cost: 0 } }),
+    power('hoshiguma_face', '般若之面', 1, 2, [rule('mask', '回合开始时护盾不再减少', { short: '护盾不再减少' })], { up: { cost: 0 } }),
     power('hoshiguma_riposte', '以牙还牙', 1, 2, [
       aura('blocked', [lose(0, 'foe', { per: per('blockedNow', [50, 100]) })], { when: 'wholeBlock' }),
     ]),

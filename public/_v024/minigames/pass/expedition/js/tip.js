@@ -1,5 +1,6 @@
 // 小说明：点一下状态、收藏品、敌人时贴着它冒出来的气泡，再点别处就收起。
 import { esc, pushBack } from '../../play/shell.js?v=20261230-87';
+import { boxOf, field } from './field.js?v=20261230-87';
 
 let shown = null;
 
@@ -20,12 +21,13 @@ export function showTip(anchor, lines, at = anchor) {
   el.setAttribute('role', 'tooltip');
   el.innerHTML = lines.map(({ title, text, icon = '' }) => `<p>${icon}<b>${esc(title)}</b><span>${esc(text)}</span></p>`).join('');
   document.body.append(el);
-  const spot = at.getBoundingClientRect();
+  const spot = boxOf(at);
   const { offsetWidth: width, offsetHeight: height } = el;
-  const left = Math.min(innerWidth - width - 10, Math.max(10, spot.left + spot.width / 2 - width / 2));
-  const above = spot.top - height - 10;
+  const gap = 10;
+  const left = Math.min(field.width - width - gap, Math.max(gap, spot.x - width / 2));
+  const above = spot.top - height - gap;
   el.style.left = `${left}px`;
-  el.style.top = `${above > 8 ? above : Math.min(innerHeight - height - 10, spot.bottom + 10)}px`;
+  el.style.top = `${above > 8 ? above : Math.min(field.height - height - gap, spot.bottom + gap)}px`;
   shown = { el, anchor, release: pushBack(closeTip) };
 }
 
