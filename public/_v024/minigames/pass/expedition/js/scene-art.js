@@ -6,20 +6,20 @@ const SCENES = '/_v024/minigames/pass/media/expedition/scenes/';
 
 /** 问号房间，键是房间 id。 */
 export const ROOM_SCENES = {
-  pairs: ['archive', 'office'], crates: ['engineer', 'archive'], wheel: ['bar', 'market'],
-  auction: ['mansion', 'bar'], cups: ['bar', 'pawnshop'], rps: ['kitchen', 'lounge'],
-  seven: ['teahouse', 'mansion'], vault: ['treasury', 'archive'], barter: ['market', 'ruins'],
+  pairs: ['office', 'archive'], crates: ['archive', 'engineer'], wheel: ['market', 'bar'],
+  auction: ['castle', 'mansion'], cups: ['bar', 'pawnshop'], rps: ['bar', 'kitchen'],
+  seven: ['mansion', 'teahouse'], vault: ['treasury', 'archive'], barter: ['market', 'ruins'],
   furnace: ['forge', 'office'], bench: ['engineer', 'lounge'], lake: ['icelake', 'kjerag'],
-  draft: ['teahouse', 'farm'], scrap: ['archive', 'corridor'], freefire: ['training', 'ruins'],
-  doubling: ['castle', 'laterano'], hush: ['concert', 'castle'], swap: ['training', 'corridor'],
-  mimic: ['corridor', 'castle'], wreck: ['warship', 'deck'], lift: ['corridor', 'treasury'],
-  snow: ['snowpath', 'kjerag'], chest: ['ruins', 'archive'], loan: ['mansion', 'pawnshop'],
-  collector: ['alley', 'mansion'], pup: ['corridor', 'alley'], pup_grown: ['tent', 'farm'],
-  planter: ['farm', 'lounge'], harvest: ['farm', 'tent'], bounty: ['alley', 'bar'],
-  bounty_done: ['alley', 'archive'], letter: ['snowpath', 'kjerag'], reply: ['kjerag', 'mansion'],
-  advance: ['pawnshop', 'cloister'], dues: ['pawnshop', 'cloister'], st_texas: ['syracusa'],
+  draft: ['rhinelab', 'teahouse'], scrap: ['engineer', 'ruins'], freefire: ['ruins', 'training'],
+  doubling: ['castle', 'laterano'], hush: ['training', 'concert'], swap: ['lounge', 'corridor'],
+  mimic: ['castle', 'corridor'], wreck: ['warship', 'deck'], lift: ['corridor', 'treasury'],
+  snow: ['snowpath', 'kjerag'], chest: ['ruins', 'archive'], loan: ['alley', 'pawnshop'],
+  collector: ['alley', 'syracusa'], pup: ['kjerag', 'ruins'], pup_grown: ['tent', 'farm'],
+  planter: ['lounge', 'farm'], harvest: ['farm', 'tent'], bounty: ['alley', 'bar'],
+  bounty_done: ['bar', 'pawnshop'], letter: ['syracusa', 'kjerag'], reply: ['mansion', 'kjerag'],
+  advance: ['treasury', 'cloister'], dues: ['treasury', 'cloister'], st_texas: ['syracusa'],
   st_exusiai: ['laterano'], st_w: ['safehouse'], st_chen: ['lungmen'], st_hoshiguma: ['lungmen_street'],
-  st_surtr: ['beach'], st_muelsyse: ['ecolab'], st_holhaiya: ['rhinelab'], st_sbell2: ['snowpath'],
+  st_surtr: ['beach'], st_muelsyse: ['ecolab'], st_holhaiya: ['archive'], st_sbell2: ['snowpath'],
   st_crow: ['farm'], st_necras: ['cloister'], st_bluep: ['lounge'],
 };
 
