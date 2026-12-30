@@ -21,12 +21,12 @@ export const HOSHIGUMA = {
   ],
 
   cards: [
-    attack('hoshiguma_bash', '盾击', 1, 0, [hit([6, 7], { per: per('block', [30, 50]) })]),
-    skill('hoshiguma_guard', '举盾', 1, 0, [block([8, 11])]),
+    attack('hoshiguma_bash', '盾击', 1, 0, [hit([7, 9], { per: per('block', [40, 60]) })]),
+    skill('hoshiguma_guard', '举盾', 1, 0, [block([9, 12])]),
     skill('hoshiguma_thorns', '荆棘', 1, 0, [gain('thorns', 2), draw(1)], { skill: true, up: { fx: [gain('thorns', 3), draw(1)] } }),
 
     skill('hoshiguma_hannya', '般若', 1, 1, [taunt('foe'), block(6)], { up: { fx: [taunt('foes'), block(8)] } }),
-    attack('hoshiguma_clash', '硬碰硬', 1, 1, [hit([6, 8]), hit([6, 8], { when: 'foeAttacks' }), draw(1, { when: 'block8' })]),
+    attack('hoshiguma_clash', '硬碰硬', 1, 1, [hit([7, 9]), hit([7, 9], { when: 'foeAttacks' }), draw(1, { when: 'block8' })]),
     skill('hoshiguma_will', '战意', 0, 1, [{ op: 'spendBlock', n: 8, when: 'block8' }, draw([2, 3], { when: 'spentBlock' })], { skill: true }),
     attack('hoshiguma_throw', '投盾', 1, 1, [hit(0, { per: per('block', [100, 140]) }), { op: 'spendBlock' }, draw(1)]),
     attack('hoshiguma_shove', '反手推击', 0, 1, [hit(2, { per: per('thorns', [1, 2]) })]),
@@ -35,7 +35,7 @@ export const HOSHIGUMA = {
     skill('hoshiguma_mask', '鬼面', 1, 1, [block([6, 8]), aura('taken', [later(draw(1))], { ...NEXT, limit: 3 })]),
     skill('hoshiguma_order', '近卫局办案', 1, 1, [inflict('weak', 2), draw(1)], { up: { fx: [inflict('weak', 2, { to: 'foes' }), draw(1)] } }),
 
-    attack('hoshiguma_saw', '力之锯', 1, 2, [all([3, 4], { per: per('thorns', [2, 3]) })], { skill: true }),
+    attack('hoshiguma_saw', '力之锯', 1, 2, [all([4, 6], { per: per('thorns', [2, 3]) })], { skill: true }),
     skill('hoshiguma_swell', '加固', 1, 2, [{ op: 'swell', n: 2 }], { up: { cost: 0 } }),
     power('hoshiguma_face', '般若之面', 1, 2, [rule('mask', '回合开始时护盾不再减少', { short: '护盾不再减少' })], { up: { cost: 0 } }),
     power('hoshiguma_riposte', '以牙还牙', 1, 2, [

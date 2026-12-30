@@ -54,7 +54,7 @@ function actsIn(events) {
       who = event.who;
       acts.set(who, { move: event.move, hits: [] });
     } else if (event.type === 'bound' && event.who !== 'me') acts.set(event.who, { move: 'bound', hits: [] });
-    // 被反击打倒后的遗招不算这次行动。
+    // 被反击打倒后的遗招不是这次行动，倒下以后的攻击不算。
     else if (event.type === 'death' && event.who === who) who = '';
     else if (event.type === 'hit' && event.from === who) acts.get(who).hits.push(event.n);
   }

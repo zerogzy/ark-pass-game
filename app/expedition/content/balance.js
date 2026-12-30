@@ -22,7 +22,7 @@ export const ACT_HP = [1, 1, 1];
 export const ACT_ATTACK = [1, 1, 1];
 
 /** 按队伍人数给敌人加减生命：人多联动多，人少牌少，不补就差出二十个百分点。编队页会写出来。 */
-export const SIZE_HP = { 1: 1, 2: 1, 3: 1.15 };
+export const SIZE_HP = { 1: 1, 2: 1.05, 3: 1.15 };
 
 /** 拖到这一回合之后，敌人每回合攻势增加，免得无限拖下去。 */
 export const RAGE = { from: 13, strength: 2 };
@@ -46,6 +46,9 @@ export const LOOT = {
   neutral: 0.12,
   refined: [0, 0.15, 0.3],
 };
+
+/** 收藏品有多大机会从和本队流派有关的里面挑，其余全池随机。 */
+export const RELIC_FIT = 0.5;
 
 /** 计分：走过的节点按层数加权，深度每级多 10%。 */
 export const SCORE = { node: 1.3, battle: 3, elite: 10, boss: 40, clear: 40, hp: 30, depth: 0.1 };

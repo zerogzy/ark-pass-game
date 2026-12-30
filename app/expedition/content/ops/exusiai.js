@@ -20,11 +20,11 @@ export const EXUSIAI = {
   ],
 
   cards: [
-    attack('exusiai_shot', '点射', 1, 0, [hit([4, 5]), load([1, 2])]),
-    skill('exusiai_cover', '掩体', 1, 0, [block([7, 9], { per: per('shots', [1, 2]) })]),
+    attack('exusiai_shot', '点射', 1, 0, [hit([5, 6]), load([1, 2])]),
+    skill('exusiai_cover', '掩体', 1, 0, [block([8, 10], { per: per('shots', [1, 2]) })]),
     skill('exusiai_reload', '装填', 1, 0, [load([3, 4])]),
 
-    attack('exusiai_burst', '冲锋模式', 1, 1, [hit(3, { times: [3, 4] })], { skill: true }),
+    attack('exusiai_burst', '冲锋模式', 1, 1, [hit(4, { times: [3, 4] })], { skill: true }),
     attack('exusiai_spray', '扫射模式', 1, 1, [{ op: 'emptyMag', n: [2, 3] }], { skill: true, up: { cost: 0 } }),
     skill('exusiai_mag', '换弹', 0, 1, [pick('discard', 10, { upTo: true }), load(0, { per: per('tossed', 1) })], {
       up: { fx: [pick('discard', 10, { upTo: true }), load(0, { per: per('tossed', 1) }), draw(1)] },
