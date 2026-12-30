@@ -1,9 +1,9 @@
 // 场上的一名敌人：头顶意图、脚下血条、名字和状态。身子由 cast.js 的小人演，数值由外面给。
-import { esc } from '../../play/shell.js?v=20261230-87';
-import { faceOf } from './art.js?v=20261230-87';
-import { banner, burst, move, pop } from './fx.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { STATUS_NAMES } from './words.js?v=20261230-87';
+import { esc } from '../../play/shell.js?v=20261230-89';
+import { faceOf } from './art.js?v=20261230-89';
+import { banner, burst, move, pop } from './fx.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { STATUS_NAMES } from './words.js?v=20261230-89';
 
 const INTENT_ICON = { attack: 'hit', block: 'block', heal: 'heal', noise: 'noise', bound: 'bind' };
 

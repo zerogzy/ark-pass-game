@@ -1,6 +1,6 @@
 # 文件清单
 
-全部 6,781 个文件（提交 `cb44f20e26`（zerogzy/modes-base），加上 99 个文件的未提交改动）。
+全部 7,691 个文件（提交 `9cb644cec2`（zerogzy/modes-base），加上 130 个文件的未提交改动）。
 
 [← 返回索引首页](README.md)
 
@@ -8,16 +8,16 @@
 
 | 类别 | 文件数 | 字节 | 文本行数 |
 |---|---|---|---|
-| 后端 app/ | 80 | 467,076 | 10,645 |
-| 前端（不含素材） | 244 | 4,586,596 | 28,743 |
-| 前端图片素材 | 6284 | 1,161,498,785 | 0 |
+| 后端 app/ | 157 | 839,855 | 18,426 |
+| 前端（不含素材） | 288 | 4,955,489 | 34,309 |
+| 前端图片素材 | 6979 | 1,188,080,285 | 29,995 |
 | 运行时数据 data/ | 4 | 390,555 | 7,647 |
 | 数据库 sql/ | 5 | 19,166 | 480 |
-| 部署 deploy/ | 3 | 5,600 | 187 |
-| 设计脚本与数据 design/ | 57 | 178,832,085 | 85,080 |
+| 部署 deploy/ | 3 | 5,609 | 187 |
+| 设计脚本与数据 design/ | 126 | 179,149,031 | 90,780 |
 | 设计用图片 | 45 | 69,866,522 | 0 |
-| 仓库根元文件 | 59 | 515,148 | 8,149 |
-| **合计** | **6781** | **1,416,181,533** | **140,931** |
+| 仓库根元文件 | 84 | 702,623 | 11,126 |
+| **合计** | **7691** | **1,444,009,135** | **192,950** |
 
 ## 非图片文件（逐个）
 
@@ -26,8 +26,9 @@
 | [`.env.example`](10-deploy-meta.md#f-d4dae00d11) | env | 18 | 910 | 11 | 环境变量样例文件，对应服务器上的 `/etc/ark-game.env`（root 属主、权限 600，由 systemd 的 `EnvironmentFile` 加载）；共 11 个变量，股市和汇率以外的 8 个与 … |
 | [`.gitignore`](10-deploy-meta.md#f-a5cc2925ca) | gitignore | 19 | 234 | 19 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.env`、`*.pw`、所有 SQLite… |
 | [`CLAUDE.md`](10-deploy-meta.md#f-2d5d10cfc5) | markdown | 34 | 2,522 | 3 | 给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-index/` 以外的任何文件，都要在同一次任… |
-| [`NOTICE.md`](10-deploy-meta.md#f-392074a183) | markdown | 7 | 732 | 1 | 权利声明文件，共五条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；农庄的作物、食材、动物和鱼用 Z-Imag… |
-| [`README.md`](10-deploy-meta.md#f-8ec9a00bfd) | markdown | 350 | 24,179 | 22 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来… |
+| [`NOTICE.md`](10-deploy-meta.md#f-392074a183) | markdown | 9 | 1,871 | 1 | 权利声明文件，共五条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；农庄的作物、食材、动物和鱼用 Z-Imag… |
+| [`README.md`](10-deploy-meta.md#f-8ec9a00bfd) | markdown | 353 | 24,888 | 22 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来… |
+| [`TODO.md`](10-deploy-meta.md#f-b5b096f958) | markdown | 29 | 2,127 | 4 |  |
 | [`android/AndroidManifest.xml`](10-deploy-meta.md#f-b6e80bbb65) | other | 30 | 1,336 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
 | [`android/assets/offline.html`](10-deploy-meta.md#f-80750b0a06) | html | 21 | 1,162 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
 | [`android/build.mjs`](10-deploy-meta.md#f-d790f97635) | js | 81 | 5,554 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `relea… |
@@ -60,40 +61,117 @@
 | [`app/duel/store.js`](02-backend.md#f-0b95c1e1bc) | js | 86 | 4,065 | 11 | 九宫对弈的存取：每人一行的存档、最近一局（没下完的 30 天作废）、每周一换赛季。 |
 | [`app/duel/values.js`](02-backend.md#f-04ba689abb) | js | 93 | 3,061 | 17 | 九宫对弈的全部数值：费用、点数、借用牌、奖励、擂台积分、对手难度分档。 |
 | [`app/errors.js`](02-backend.md#f-e9332ddcda) | js | 7 | 153 | 2 | 只定义并导出 `HttpError`：一个带 HTTP 状态码 `status` 的 `Error` 子类，是后端表达「可预期的业务错误」的唯一方式。`auth.js`、`draw.js`、`showcase.js`、… |
-| [`app/expedition/codex.js`](02-backend.md#f-752f4ee66a) | js | 49 | 2,366 | 27 | 图录：记下一局里见过的牌、收藏品和敌人，拼出整本图录，没见过的不给内容。 |
-| [`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef) | js | 45 | 2,006 | 19 | 远征的数值表：手牌和费用、每回合抽牌保底、干员强度倍率与生命、三层敌人倍率、束缚上限、休整回复、补给与价格、拿牌概率、计分和缘元。调平衡主要改这里。 |
-| [`app/expedition/content/cards-back.js`](02-backend.md#f-5c6e712602) | js | 70 | 6,079 | 1 | 术师、医疗、辅助、特种的牌，外加敌人和际遇塞进来的杂音。 |
-| [`app/expedition/content/cards-front.js`](02-backend.md#f-2c584a0b7d) | js | 68 | 5,660 | 1 | 先锋、近卫、重装、狙击的牌，并在开头说明牌数据的写法。 |
-| [`app/expedition/content/cards-signature.js`](02-backend.md#f-23b525b6d7) | js | 48 | 4,653 | 1 | 24 位 6 星干员的专属牌。 |
-| [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) | js | 36 | 1,700 | 20 | 汇总全部牌，决定每位干员固定带哪三张、途中能掉哪些牌。 |
+| [`app/expedition/codex.js`](02-backend.md#f-752f4ee66a) | js | 49 | 2,386 | 26 | 图录：记下一局里见过的牌、收藏品和敌人，拼出整本图录，没见过的不给内容。 |
+| [`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef) | js | 64 | 2,893 | 25 | 远征的数值表：手牌和费用、每回合抽牌保底、干员强度倍率与生命、三层敌人倍率、束缚上限、休整回复、补给与价格、拿牌概率、计分和缘元。调平衡主要改这里。 |
+| [`app/expedition/content/bands.js`](02-backend.md#f-ecf71c9102) | js | 104 | 5,182 | 10 |  |
+| [`app/expedition/content/cards-room.js`](02-backend.md#f-4578f40d38) | js | 18 | 1,208 | 6 |  |
+| [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) | js | 35 | 1,926 | 31 | 汇总全部牌，决定每位干员固定带哪三张、途中能掉哪些牌。 |
+| [`app/expedition/content/chips.js`](02-backend.md#f-075f8e9b21) | js | 22 | 1,620 | 5 |  |
 | [`app/expedition/content/depths.js`](02-backend.md#f-1b49fec616) | js | 22 | 1,122 | 3 | 深度 1–8 的限制，逐级叠加。 |
-| [`app/expedition/content/enemies-normal.js`](02-backend.md#f-28cb458892) | js | 65 | 4,809 | 7 | 三层共 16 种一般残响的动作与行动顺序，以及每层的遭遇组合。 |
-| [`app/expedition/content/enemies-strong.js`](02-backend.md#f-299e3d7e64) | js | 121 | 5,728 | 9 | 6 种强敌和 3 位首领，带阶段变化和独特机制。 |
-| [`app/expedition/content/enemies.js`](02-backend.md#f-ed556a16a5) | js | 12 | 651 | 6 | 把一般残响、强敌和首领整理成同一种结构并按代号索引。 |
-| [`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd) | js | 73 | 6,666 | 3 | 14 个际遇的情境、选项、得失和选后的一句话。 |
-| [`app/expedition/content/keywords.js`](02-backend.md#f-f02e1cb421) | js | 72 | 2,596 | 6 | 状态、职业、阵营、节点和牌种类的代号与中文名。 |
-| [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) | js | 55 | 4,404 | 11 | 收藏品数据：普通 32 件，首领三选一的 7 件。 |
-| [`app/expedition/content/squads.js`](02-backend.md#f-3777fedaa6) | js | 33 | 1,481 | 5 | 同职业、同阵营的队伍加成表，以及补位用的借用干员名单。 |
-| [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) | js | 295 | 11,512 | 42 | 一场战斗的流程：开战、玩家回合、出牌、敌人行动、换阶段和胜负判定。 |
-| [`app/expedition/engine/effects.js`](02-backend.md#f-91219afc6f) | js | 199 | 8,146 | 39 | 效果结算：牌、敌人动作、收藏品共用的 `{ op, ... }` 在这里逐条执行并记录事件。 |
-| [`app/expedition/engine/event.js`](02-backend.md#f-8f74f87df4) | js | 40 | 1,815 | 11 | 际遇的规则：选项能不能选、执行选中的一项。 |
-| [`app/expedition/engine/fork.js`](02-backend.md#f-b202a58866) | js | 20 | 916 | 5 | 复制一场战斗，给预计伤害、预演敌人回合和模拟用的电脑玩家试着打。 |
-| [`app/expedition/engine/intent.js`](02-backend.md#f-27a8e20323) | js | 29 | 1,728 | 8 | 按传进来的局面算敌人下一步的动作和数字，和真正行动用同一套公式；给玩家看的由 `forecast` 预演得出。 |
-| [`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962) | js | 70 | 3,219 | 26 | 途中的收获：随机牌（同一位干员最多两张）、收藏品、行商进货和价格。 |
-| [`app/expedition/engine/map.js`](02-backend.md#f-1023a5afa1) | js | 90 | 3,959 | 29 | 生成一层的分叉路线并给节点定类型。 |
-| [`app/expedition/engine/preview.js`](02-backend.md#f-bfe9a9e0b0) | js | 38 | 1,801 | 12 | 出牌前的预计伤害：复制战斗真打一遍，只取结果。 |
+| [`app/expedition/content/enemies-normal.js`](02-backend.md#f-28cb458892) | js | 103 | 9,134 | 7 | 三层共 16 种一般残响的动作与行动顺序，以及每层的遭遇组合。 |
+| [`app/expedition/content/enemies-room.js`](02-backend.md#f-bed2bbb693) | js | 6 | 448 | 1 |  |
+| [`app/expedition/content/enemies-strong.js`](02-backend.md#f-299e3d7e64) | js | 121 | 7,589 | 15 | 6 种强敌和 3 位首领，带阶段变化和独特机制。 |
+| [`app/expedition/content/enemies.js`](02-backend.md#f-ed556a16a5) | js | 13 | 718 | 7 | 把一般残响、强敌和首领整理成同一种结构并按代号索引。 |
+| [`app/expedition/content/events-craft.js`](02-backend.md#f-e203d3e07f) | js | 215 | 8,755 | 67 |  |
+| [`app/expedition/content/events-fates.js`](02-backend.md#f-f1b64068bd) | js | 343 | 12,004 | 80 |  |
+| [`app/expedition/content/events-fights.js`](02-backend.md#f-6aec735c97) | js | 162 | 6,557 | 32 |  |
+| [`app/expedition/content/events-games.js`](02-backend.md#f-df07cb0bb6) | js | 279 | 11,316 | 61 |  |
+| [`app/expedition/content/events-paths.js`](02-backend.md#f-432c110bc6) | js | 267 | 9,127 | 47 |  |
+| [`app/expedition/content/events-puzzles.js`](02-backend.md#f-71fa55cc76) | js | 311 | 13,438 | 86 |  |
+| [`app/expedition/content/events-story.js`](02-backend.md#f-30cf45ad75) | js | 241 | 10,514 | 80 |  |
+| [`app/expedition/content/events-story2.js`](02-backend.md#f-981f9fbdf8) | js | 281 | 11,448 | 75 |  |
+| [`app/expedition/content/events-visits.js`](02-backend.md#f-4064dfa6b7) | js | 93 | 3,430 | 25 |  |
+| [`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd) | js | 31 | 1,605 | 14 | 14 个际遇的情境、选项、得失和选后的一句话。 |
+| [`app/expedition/content/fuse.js`](02-backend.md#f-939f649dd3) | js | 78 | 2,963 | 18 |  |
+| [`app/expedition/content/keywords.js`](02-backend.md#f-f02e1cb421) | js | 77 | 3,040 | 6 | 状态、职业、阵营、节点和牌种类的代号与中文名。 |
+| [`app/expedition/content/links-b.js`](02-backend.md#f-6775119e70) | js | 43 | 3,381 | 5 |  |
+| [`app/expedition/content/links.js`](02-backend.md#f-1973fdc5f1) | js | 34 | 1,756 | 5 |  |
+| [`app/expedition/content/neutral.js`](02-backend.md#f-b58af194a4) | js | 27 | 2,165 | 2 |  |
+| [`app/expedition/content/ops/bluep.js`](02-backend.md#f-70c45d6051) | js | 53 | 3,837 | 3 |  |
+| [`app/expedition/content/ops/chen.js`](02-backend.md#f-50e34130cd) | js | 48 | 3,454 | 4 |  |
+| [`app/expedition/content/ops/crow.js`](02-backend.md#f-a2c6aeae63) | js | 50 | 4,033 | 3 |  |
+| [`app/expedition/content/ops/exusiai.js`](02-backend.md#f-bfd0b95178) | js | 54 | 3,693 | 3 |  |
+| [`app/expedition/content/ops/heyak.js`](02-backend.md#f-404775b808) | js | 52 | 3,877 | 5 |  |
+| [`app/expedition/content/ops/hoshiguma.js`](02-backend.md#f-5568a738ed) | js | 51 | 3,478 | 4 |  |
+| [`app/expedition/content/ops/index.js`](02-backend.md#f-b5ae77f525) | js | 18 | 656 | 13 |  |
+| [`app/expedition/content/ops/kit.js`](02-backend.md#f-14a7e67d04) | js | 26 | 1,885 | 19 |  |
+| [`app/expedition/content/ops/mlyss.js`](02-backend.md#f-cb470add3a) | js | 49 | 4,227 | 3 |  |
+| [`app/expedition/content/ops/necras.js`](02-backend.md#f-882cd56e19) | js | 59 | 4,276 | 3 |  |
+| [`app/expedition/content/ops/sbell.js`](02-backend.md#f-ab29231c29) | js | 60 | 4,604 | 6 |  |
+| [`app/expedition/content/ops/surtr.js`](02-backend.md#f-f3b8c398f1) | js | 54 | 3,625 | 4 |  |
+| [`app/expedition/content/ops/texas.js`](02-backend.md#f-70a40a5bee) | js | 54 | 3,984 | 2 |  |
+| [`app/expedition/content/ops/w.js`](02-backend.md#f-a9b4bd9f23) | js | 45 | 3,338 | 3 |  |
+| [`app/expedition/content/pairs.js`](02-backend.md#f-2a7d2f0ac2) | js | 74 | 5,081 | 5 |  |
+| [`app/expedition/content/relics-boss.js`](02-backend.md#f-44375be1d2) | js | 17 | 1,745 | 3 |  |
+| [`app/expedition/content/relics-front.js`](02-backend.md#f-073cf45ee5) | js | 54 | 4,075 | 12 |  |
+| [`app/expedition/content/relics-middle.js`](02-backend.md#f-5f326a0239) | js | 51 | 3,848 | 12 |  |
+| [`app/expedition/content/relics-room.js`](02-backend.md#f-37711bc8dc) | js | 5 | 402 | 1 |  |
+| [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) | js | 122 | 8,230 | 24 | 收藏品数据：普通 32 件，首领三选一的 7 件。 |
+| [`app/expedition/content/roster.js`](02-backend.md#f-24afa6116d) | js | 6 | 400 | 8 |  |
+| [`app/expedition/content/talks.js`](02-backend.md#f-2b40f2bd24) | js | 20 | 2,125 | 5 |  |
+| [`app/expedition/engine/actions.js`](02-backend.md#f-71f13f1b27) | js | 20 | 725 | 7 |  |
+| [`app/expedition/engine/ask.js`](02-backend.md#f-13fc36b209) | js | 89 | 4,326 | 20 |  |
+| [`app/expedition/engine/bands.js`](02-backend.md#f-b581b5a5c7) | js | 80 | 3,701 | 20 |  |
+| [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) | js | 345 | 13,233 | 53 | 一场战斗的流程：开战、玩家回合、出牌、敌人行动、换阶段和胜负判定。 |
+| [`app/expedition/engine/brief.js`](02-backend.md#f-1e2c74173c) | js | 107 | 6,651 | 50 | 小牌面的要点：由效果数据生成，写出代价、条件、持续、对象和次数。 |
+| [`app/expedition/engine/chips.js`](02-backend.md#f-a527527fd6) | js | 15 | 652 | 4 |  |
+| [`app/expedition/engine/describe.js`](02-backend.md#f-8d90f04bfd) | js | 80 | 3,841 | 35 |  |
+| [`app/expedition/engine/effects.js`](02-backend.md#f-91219afc6f) | js | 285 | 12,289 | 51 | 效果结算：牌、敌人动作、收藏品共用的 `{ op, ... }` 在这里逐条执行并记录事件。 |
+| [`app/expedition/engine/fates.js`](02-backend.md#f-e763bfcfa0) | js | 112 | 4,950 | 35 |  |
+| [`app/expedition/engine/fork.js`](02-backend.md#f-b202a58866) | js | 27 | 1,215 | 6 | 复制一场战斗，给预计伤害、预演敌人回合和模拟用的电脑玩家试着打。 |
+| [`app/expedition/engine/gauges.js`](02-backend.md#f-b954dc61e7) | js | 21 | 927 | 5 |  |
+| [`app/expedition/engine/hand.js`](02-backend.md#f-e4799de054) | js | 180 | 7,615 | 47 |  |
+| [`app/expedition/engine/install.js`](02-backend.md#f-be435228e3) | js | 17 | 878 | 5 |  |
+| [`app/expedition/engine/intent.js`](02-backend.md#f-27a8e20323) | js | 36 | 2,240 | 10 | 按传进来的局面算敌人下一步的动作和数字，和真正行动用同一套公式；给玩家看的由 `forecast` 预演得出。 |
+| [`app/expedition/engine/items.js`](02-backend.md#f-96d660690c) | js | 82 | 3,819 | 44 |  |
+| [`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962) | js | 101 | 4,638 | 34 | 途中的收获：随机牌（同一位干员最多两张）、收藏品、行商进货和价格。 |
+| [`app/expedition/engine/map.js`](02-backend.md#f-1023a5afa1) | js | 97 | 4,408 | 33 | 生成一层的分叉路线并给节点定类型。 |
+| [`app/expedition/engine/mechs.js`](02-backend.md#f-efc6f52102) | js | 61 | 3,775 | 17 |  |
+| [`app/expedition/engine/notes.js`](02-backend.md#f-45a9e4c2f1) | js | 9 | 483 | 3 |  |
+| [`app/expedition/engine/ops/bluep.js`](02-backend.md#f-a7ff367ee9) | js | 196 | 9,485 | 71 |  |
+| [`app/expedition/engine/ops/chen.js`](02-backend.md#f-ae88ee7e1c) | js | 74 | 2,937 | 23 |  |
+| [`app/expedition/engine/ops/chips.js`](02-backend.md#f-316842a1cd) | js | 107 | 3,586 | 27 |  |
+| [`app/expedition/engine/ops/common.js`](02-backend.md#f-1e8a4ee25d) | js | 6 | 379 | 4 |  |
+| [`app/expedition/engine/ops/crow.js`](02-backend.md#f-60994a9973) | js | 250 | 12,104 | 80 |  |
+| [`app/expedition/engine/ops/exusiai.js`](02-backend.md#f-ccbeaccf87) | js | 116 | 5,421 | 39 |  |
+| [`app/expedition/engine/ops/heyak.js`](02-backend.md#f-00870cfb1f) | js | 301 | 15,502 | 115 |  |
+| [`app/expedition/engine/ops/hold.js`](02-backend.md#f-7f6046c022) | js | 7 | 492 | 3 |  |
+| [`app/expedition/engine/ops/hoshiguma.js`](02-backend.md#f-b888c18c5e) | js | 82 | 3,767 | 34 |  |
+| [`app/expedition/engine/ops/index.js`](02-backend.md#f-0683f40bca) | js | 18 | 733 | 13 |  |
+| [`app/expedition/engine/ops/load.js`](02-backend.md#f-9e4cd1bb9e) | js | 6 | 307 | 4 |  |
+| [`app/expedition/engine/ops/mlyss.js`](02-backend.md#f-aeba1ff343) | js | 341 | 16,248 | 119 |  |
+| [`app/expedition/engine/ops/necras.js`](02-backend.md#f-a0cc2eeb8e) | js | 270 | 12,919 | 98 |  |
+| [`app/expedition/engine/ops/relics.js`](02-backend.md#f-5dcd3d5728) | js | 120 | 4,021 | 36 |  |
+| [`app/expedition/engine/ops/sbell.js`](02-backend.md#f-c0f95b6fbf) | js | 232 | 11,980 | 85 |  |
+| [`app/expedition/engine/ops/surtr.js`](02-backend.md#f-267d9e1b51) | js | 111 | 4,344 | 30 |  |
+| [`app/expedition/engine/ops/texas.js`](02-backend.md#f-bdb1e8a092) | js | 33 | 1,317 | 13 |  |
+| [`app/expedition/engine/ops/w.js`](02-backend.md#f-c8995d998d) | js | 153 | 7,366 | 49 |  |
+| [`app/expedition/engine/outside.js`](02-backend.md#f-408fb75f19) | js | 38 | 1,478 | 11 |  |
+| [`app/expedition/engine/play.js`](02-backend.md#f-f48eeb588d) | js | 95 | 4,569 | 22 |  |
+| [`app/expedition/engine/pool.js`](02-backend.md#f-0f7eba784e) | js | 58 | 3,086 | 31 |  |
+| [`app/expedition/engine/preview.js`](02-backend.md#f-bfe9a9e0b0) | js | 61 | 2,812 | 17 | 出牌前的预计伤害：复制战斗真打一遍，只取结果。 |
+| [`app/expedition/engine/rest.js`](02-backend.md#f-95aa163578) | js | 44 | 2,196 | 24 |  |
 | [`app/expedition/engine/rng.js`](02-backend.md#f-dc88c14d12) | js | 33 | 1,221 | 8 | 种子存在局里的随机数工具，同样的局面和动作结果一定相同。 |
-| [`app/expedition/engine/run-effects.js`](02-backend.md#f-71544aec75) | js | 87 | 3,707 | 41 | 战斗之外的效果（际遇选项、收藏品拿到时）及其得失说明。 |
-| [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) | js | 267 | 9,144 | 62 | 整局流程：开局、走节点、战斗奖励、行商、休整、际遇和结束；引擎对外的入口。 |
-| [`app/expedition/engine/score.js`](02-backend.md#f-d5bbcdb302) | js | 28 | 1,564 | 5 | 一局结束时按进度和深度计分，并把分数换算成缘元。 |
-| [`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3) | js | 50 | 2,310 | 21 | 组队：队员数据、队伍加成、生命、补给和初始牌组。 |
-| [`app/expedition/engine/text.js`](02-backend.md#f-278ebd6f9b) | js | 195 | 8,616 | 60 | 由效果数据生成的文字：整句说明，以及小牌面上带代价、条件、持续和对象的要点。 |
-| [`app/expedition/engine/triggers.js`](02-backend.md#f-e5794311ec) | js | 64 | 2,866 | 12 | 触发机制：收藏品、队伍加成、持续牌和敌人机制都挂在同一批时机上。 |
-| [`app/expedition/engine/values.js`](02-backend.md#f-962c38c450) | js | 62 | 3,497 | 25 | 数值公式：精修、强度、修正、条件和伤害，结算、预计和说明共用。 |
-| [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) | js | 233 | 8,665 | 64 | 发给前端的公开局面；不含随机种子、抽牌顺序和没翻开的内容。 |
-| [`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144) | js | 84 | 4,458 | 33 | 不随局面变化的内容：图鉴、可带的干员、队伍核对和组队预览。 |
+| [`app/expedition/engine/room-kit.js`](02-backend.md#f-3d750d1e86) | js | 85 | 3,366 | 41 |  |
+| [`app/expedition/engine/rooms.js`](02-backend.md#f-b9c4fc908d) | js | 108 | 4,781 | 23 |  |
+| [`app/expedition/engine/rules.js`](02-backend.md#f-cda8f7bd00) | js | 2 | 250 | 1 |  |
+| [`app/expedition/engine/run-effects.js`](02-backend.md#f-71544aec75) | js | 109 | 4,825 | 54 | 战斗之外的效果（际遇选项、收藏品拿到时）及其得失说明。 |
+| [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) | js | 299 | 10,194 | 67 | 整局流程：开局、走节点、战斗奖励、行商、休整、际遇和结束；引擎对外的入口。 |
+| [`app/expedition/engine/score.js`](02-backend.md#f-d5bbcdb302) | js | 28 | 1,576 | 5 | 一局结束时按进度和深度计分，并把分数换算成缘元。 |
+| [`app/expedition/engine/shop.js`](02-backend.md#f-5c8921e2cc) | js | 93 | 4,176 | 37 |  |
+| [`app/expedition/engine/spawn.js`](02-backend.md#f-7c9fb50894) | js | 40 | 1,581 | 9 |  |
+| [`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3) | js | 24 | 1,167 | 11 | 组队：队员数据、队伍加成、生命、补给和初始牌组。 |
+| [`app/expedition/engine/statuses.js`](02-backend.md#f-ef1327e837) | js | 4 | 202 | 2 |  |
+| [`app/expedition/engine/summons.js`](02-backend.md#f-6f9b209d98) | js | 93 | 3,977 | 19 |  |
+| [`app/expedition/engine/text.js`](02-backend.md#f-278ebd6f9b) | js | 282 | 13,302 | 69 | 由效果数据生成的文字：整句说明，以及小牌面上带代价、条件、持续和对象的要点。 |
+| [`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600) | js | 49 | 2,354 | 20 |  |
+| [`app/expedition/engine/triggers.js`](02-backend.md#f-e5794311ec) | js | 84 | 4,634 | 15 | 触发机制：收藏品、队伍加成、持续牌和敌人机制都挂在同一批时机上。 |
+| [`app/expedition/engine/values.js`](02-backend.md#f-962c38c450) | js | 117 | 7,857 | 65 | 数值公式：精修、强度、修正、条件和伤害，结算、预计和说明共用。 |
+| [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) | js | 265 | 9,997 | 64 | 发给前端的公开局面；不含随机种子、抽牌顺序和没翻开的内容。 |
+| [`app/expedition/engine/visits.js`](02-backend.md#f-d52b9b8c57) | js | 69 | 3,147 | 22 |  |
+| [`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144) | js | 114 | 5,344 | 46 | 不随局面变化的内容：图鉴、可带的干员、队伍核对和组队预览。 |
 | [`app/expedition/index.js`](02-backend.md#f-dc8fba2760) | js | 27 | 1,191 | 15 | 注册全部 `POST /api/expedition/*` 路由（含图录），并提供入口上那句话的 `expeditionSummary`。 |
-| [`app/expedition/store.js`](02-backend.md#f-c3196939e1) | js | 236 | 12,029 | 50 | 远征的存取：开局、执行动作、去重、结算发奖、进度、图录和周榜。 |
+| [`app/expedition/store.js`](02-backend.md#f-c3196939e1) | js | 228 | 11,909 | 46 | 远征的存取：开局、执行动作、去重、结算发奖、进度、图录和周榜。 |
 | [`app/farm-engine/engine-farm.js`](02-backend.md#f-47338bda5b) | js | 379 | 16,673 | 30 | 农场与加工台规则：播种、照料、施肥、收获、加工队列、清空、扩建和升级。由 `app/farm.js` 在服务端执行，网页端 `pass/farm/js/` 有一份由 `tools/sync-farm.mjs` 同步的相… |
 | [`app/farm-engine/engine-inn.js`](02-backend.md#f-84177ca8d6) | js | 245 | 11,159 | 12 | 客栈与仓库规则：上菜和小费、庄务奖励、出售、游商报价与收购。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件。 |
 | [`app/farm-engine/engine-pond.js`](02-backend.md#f-08cf591515) | js | 156 | 6,720 | 18 | 鱼塘规则：投苗、撒食、增氧、起网，以及畜栏鱼塘合并的一键照料和一键收取。由 `app/farm.js` 在服务端执行，网页端有一份同步的相同文件。 |
@@ -123,7 +201,7 @@
 | [`data/catalog.json`](08-data.md#f-1ae6b22425) | json | 1 | 71,311 | 17 | 卡池目录的静态数据源：一个单行 JSON 数组，共 56 期、每期 7~9 名干员（合计 407 名，`id` 全局唯一），每名干员按 `editions` 展开成 1~2 张通行证，共 784 张；另有 278 张大… |
 | [`data/farm-catalog.json`](08-data.md#f-06002241b1) | json | 1,271 | 23,782 | 257 | 农庄数值表：货品、品质、加工、作物、动物、鱼种、菜品、顾客、评级、等级门槛、庄务、季节天气、升级扩建、客栈、游商、通用配置和好友规则；由 `app/farm.js` 读取，`tools/sync-farm.mjs` 同… |
 | [`data/seed-state.json`](08-data.md#f-8b7f2f70cc) | json | 1 | 82,816 | 730 | 新游客存档的模板（单行 JSON，约 83 KB，57 个顶层字段）：`app/state.js` 启动时读入为 `seedState`，`newGuestState()` 用 `structuredClone` 深拷… |
-| [`deploy/ark-game.nginx.conf`](10-deploy-meta.md#f-7899303cbe) | nginx | 108 | 3,579 | 15 | 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `server` 块：监听 80 端口，以 `/o… |
+| [`deploy/ark-game.nginx.conf`](10-deploy-meta.md#f-7899303cbe) | nginx | 108 | 3,588 | 15 | 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `server` 块：监听 80 端口，以 `/o… |
 | [`deploy/ark-game.service`](10-deploy-meta.md#f-d0262d13f3) | ini | 20 | 382 | 3 | API 进程的 systemd 单元文件，由 `deploy/bootstrap.sh` 安装为 `/etc/systemd/system/ark-game.service` 并 `enable`。以 `arkgame… |
 | [`deploy/bootstrap.sh`](10-deploy-meta.md#f-f6fa93b13c) | shell | 59 | 1,639 | 11 | 一键部署脚本（可重复执行），在目标 Linux 服务器上以 root 运行 `sudo bash deploy/bootstrap.sh`，前提是完整仓库已放在 `/opt/ark-game`，且 Node.js、np… |
 | [`design/bust/align.py`](06-design-code.md#f-4353120e3e) | python | 100 | 4,659 | 25 | 对位工具：把官方小队卡的半身像对到我们的立绘上，再在半身像里找脸，给 `make-bust.py` 定裁切框用，一般不单独运行。 |
@@ -176,13 +254,82 @@
 | [`design/card3d/README.md`](07-design-data.md#f-dad68a20dc) | markdown | 54 | 3,897 | 6 | 3D 检视视觉提案的说明文档，开头声明状态为「仅设计稿 / mockup，未修改线上前端、未部署」。内容包括 v6 修订要点（主名改官方英文 `AMIYA`、卡面删除 `.front-wear`、纯黑 `#03070c… |
 | [`design/card3d/index.html`](06-design-code.md#f-2820f42f84) | html | 169 | 7,900 | 29 | 「通行证 3D 检视」v6 视觉提案的静态原型页，只引用同目录 `./viewer.css` 和 `./assets/` 下的样例图（`backdrop-desktop.png`、`backdrop-mobile.pn… |
 | [`design/card3d/viewer.css`](06-design-code.md#f-2e05c654fb) | css | 1,021 | 33,463 | 268 | （与 `design/card3d-all/viewer.css` 内容完全相同的副本。）3D 检视原型的全部样式（与 `design/card3d/viewer.css` 内容完全相同，是从那里复制来的 v6 卡面 … |
+| [`design/cards/README.md`](07-design-data.md#f-5a4ae27607) | markdown | 45 | 2,548 | 5 |  |
+| [`design/cards/arts.json`](07-design-data.md#f-b9de90548b) | json | 47 | 2,532 | 3 |  |
+| [`design/cards/bake.py`](06-design-code.md#f-1c90ae9fe1) | python | 170 | 7,705 | 26 |  |
+| [`design/cards/check.mjs`](06-design-code.md#f-fb8923e108) | js | 38 | 1,745 | 23 |  |
+| [`design/cards/effects.py`](06-design-code.md#f-d7d8ab7da6) | python | 260 | 12,733 | 32 |  |
+| [`design/cards/fetch.mjs`](06-design-code.md#f-60314b0d9b) | js | 73 | 3,288 | 24 |  |
+| [`design/cards/pieces.py`](06-design-code.md#f-827593ec4f) | python | 176 | 8,645 | 21 |  |
+| [`design/cards/poses.json`](07-design-data.md#f-0262de9d78) | json | 135 | 11,000 | 9 |  |
+| [`design/cards/recipes/any.json`](07-design-data.md#f-addf0c71c9) | json | 23 | 4,625 | 31 |  |
+| [`design/cards/recipes/bluep.json`](07-design-data.md#f-f55d65c841) | json | 23 | 5,091 | 33 |  |
+| [`design/cards/recipes/chen.json`](07-design-data.md#f-bc65b9a43d) | json | 23 | 3,777 | 28 |  |
+| [`design/cards/recipes/crow.json`](07-design-data.md#f-3962838e10) | json | 22 | 4,575 | 37 |  |
+| [`design/cards/recipes/exusiai.json`](07-design-data.md#f-1430b4e775) | json | 24 | 5,190 | 28 |  |
+| [`design/cards/recipes/foe.json`](07-design-data.md#f-74b28932f1) | json | 10 | 2,024 | 102 |  |
+| [`design/cards/recipes/heyak.json`](07-design-data.md#f-7f82978037) | json | 22 | 5,281 | 41 |  |
+| [`design/cards/recipes/hoshiguma.json`](07-design-data.md#f-10468ee444) | json | 23 | 4,182 | 31 |  |
+| [`design/cards/recipes/link.json`](07-design-data.md#f-50199ad041) | json | 26 | 7,103 | 34 |  |
+| [`design/cards/recipes/mlyss.json`](07-design-data.md#f-d742f6f4f0) | json | 22 | 5,119 | 38 |  |
+| [`design/cards/recipes/necras.json`](07-design-data.md#f-9e9748c3f2) | json | 22 | 4,507 | 31 |  |
+| [`design/cards/recipes/sbell.json`](07-design-data.md#f-4ff740dc68) | json | 23 | 4,369 | 35 |  |
+| [`design/cards/recipes/surtr.json`](07-design-data.md#f-6ac6622cd8) | json | 23 | 3,835 | 27 |  |
+| [`design/cards/recipes/texas.json`](07-design-data.md#f-acf08d2834) | json | 26 | 4,382 | 30 |  |
+| [`design/cards/recipes/w.json`](07-design-data.md#f-55e9c99ebb) | json | 23 | 3,521 | 26 |  |
 | [`design/farm/cut-art.py`](06-design-code.md#f-123440f382) | python | 75 | 3,368 | 16 | 给 `draw-art.py` 画的农庄图抠底、裁切、统一大小，存成 WebP。 |
 | [`design/farm/draw-art.py`](06-design-code.md#f-fcc787861c) | python | 143 | 8,576 | 18 | 用 Z-Image-Turbo 画农庄的作物、植株、产物、动物和鱼，所有描述都在这里。 |
 | [`design/icon/make-face.py`](06-design-code.md#f-cf0edae3f3) | python | 65 | 2,292 | 17 | 做图标用的人像：从德克萨斯的精二立绘裁出头和肩膀，放大 4 倍再抠掉背景，写成 `texas.webp`。只在换人像时手动运行，需要另下两个 ONNX 模型。 |
 | [`design/icon/make-icon.mjs`](06-design-code.md#f-2cafe55db3) | js | 107 | 6,229 | 28 | 图标的唯一定义：德克萨斯的面部特写，浅底加琥珀色斜带，带黑边的大字直接压在人物身上。运行一次就重新生成网页的 `favicon.png`、`face.webp`、三张 PNG 图标和安卓的底层、前景、单色三个文件；位图… |
 | [`design/icon/make-title.py`](06-design-code.md#f-228b098c1a) | python | 45 | 2,041 | 13 | 把入场画面的大标题转成矢量轮廓，写进 `intro-title.js`；需要 fonttools 和思源黑体的可变字体。 |
+| [`design/icons/README.md`](07-design-data.md#f-c9ec7623fb) | markdown | 13 | 894 | 1 |  |
+| [`design/icons/bake.py`](06-design-code.md#f-941d577f67) | python | 111 | 5,168 | 17 |  |
+| [`design/icons/chips.py`](06-design-code.md#f-d392585357) | python | 137 | 4,593 | 25 |  |
+| [`design/icons/icons.json`](07-design-data.md#f-63c356f954) | json | 143 | 4,710 | 27 |  |
+| [`design/icons/mask.json`](07-design-data.md#f-ebb5c3db44) | json | 21 | 875 | 13 |  |
+| [`design/icons/touch.py`](06-design-code.md#f-8ffb0a09e5) | python | 32 | 1,490 | 7 |  |
 | [`design/play/make-font.py`](06-design-code.md#f-48e7ccd540) | python | 46 | 1,912 | 15 | 裁出残响远征标题字体的脚本：收集会用到的字，从思源黑体里裁出粗体子集。 |
 | [`design/play/make-posters.py`](06-design-code.md#f-bdd6eae0b6) | python | 63 | 2,937 | 21 | 从 `media/card-hd` 的精一立绘裁出首页两张海报的人物和轮播用的两人同框图，按首页露出的范围和屏幕倍率各存一张到 `media/play/home/`，另存远征大厅用的整张海报。换人或改构图时改 `POS… |
+| [`design/props/README.md`](07-design-data.md#f-5a6c6b68f2) | markdown | 22 | 1,318 | 2 |  |
+| [`design/props/bake.py`](06-design-code.md#f-4b0f279e09) | python | 65 | 2,893 | 13 |  |
+| [`design/props/furniture.js`](06-design-code.md#f-5f802f1cd2) | js | 310 | 12,936 | 47 |  |
+| [`design/props/gear.js`](06-design-code.md#f-6fa7152dff) | js | 244 | 12,561 | 28 |  |
+| [`design/props/keepsakes.js`](06-design-code.md#f-689a888eaa) | js | 259 | 13,107 | 38 |  |
+| [`design/props/kit.js`](06-design-code.md#f-2687ab19b3) | js | 136 | 5,610 | 32 |  |
+| [`design/props/official.json`](07-design-data.md#f-7b9e1f3a8a) | json | 9 | 238 | 9 |  |
+| [`design/props/page.html`](06-design-code.md#f-130ff5724a) | html | 11 | 303 | 11 |  |
+| [`design/props/page.js`](06-design-code.md#f-eba893d339) | js | 73 | 3,374 | 28 |  |
+| [`design/props/render.mjs`](06-design-code.md#f-54f8fbfdf4) | js | 56 | 2,315 | 17 |  |
+| [`design/props/rooms-a.js`](06-design-code.md#f-c56615c310) | js | 225 | 10,176 | 38 |  |
+| [`design/props/rooms-b.js`](06-design-code.md#f-a2f8e5b5f8) | js | 345 | 14,969 | 69 |  |
+| [`design/props/rooms-c.js`](06-design-code.md#f-1d591464a8) | js | 96 | 4,958 | 15 |  |
+| [`design/props/shadow.py`](06-design-code.md#f-52a2cccf63) | python | 54 | 2,498 | 11 |  |
+| [`design/props/sheet.py`](06-design-code.md#f-9c23037375) | python | 17 | 709 | 11 |  |
+| [`design/props/trinkets.js`](06-design-code.md#f-f34c8c6b53) | js | 295 | 14,585 | 39 |  |
+| [`design/scenes/bake.py`](06-design-code.md#f-d67dc63686) | python | 86 | 3,294 | 17 |  |
+| [`design/scenes/boss.py`](06-design-code.md#f-e5188f1d80) | python | 66 | 2,760 | 13 |  |
+| [`design/scenes/bosses.json`](07-design-data.md#f-da2966d367) | json | 8 | 263 | 8 |  |
+| [`design/scenes/field.py`](06-design-code.md#f-191dedd559) | python | 65 | 2,890 | 13 |  |
+| [`design/scenes/fields.json`](07-design-data.md#f-6bc40b46e2) | json | 14 | 938 | 50 |  |
+| [`design/scenes/scenes.json`](07-design-data.md#f-be198ba106) | json | 95 | 3,122 | 20 |  |
+| [`design/units/README.md`](07-design-data.md#f-68e9500b30) | markdown | 54 | 3,359 | 7 |  |
+| [`design/units/bake.mjs`](06-design-code.md#f-56f39c379c) | js | 97 | 4,958 | 29 |  |
+| [`design/units/bytes.mjs`](06-design-code.md#f-59b02179b5) | js | 53 | 1,708 | 10 |  |
+| [`design/units/encode.mjs`](06-design-code.md#f-aa39d868f6) | js | 272 | 11,358 | 56 |  |
+| [`design/units/face.json`](07-design-data.md#f-0e6bb6dab3) | json | 19 | 809 | 33 |  |
+| [`design/units/face.py`](06-design-code.md#f-8fbac5b4bc) | python | 48 | 1,972 | 12 |  |
+| [`design/units/faces.json`](07-design-data.md#f-178ca0c435) | json | 52 | 5,098 | 9 |  |
+| [`design/units/fetch.mjs`](06-design-code.md#f-e0a7b5257b) | js | 77 | 3,335 | 25 |  |
+| [`design/units/moves.json`](07-design-data.md#f-9909ef3fb0) | json | 93 | 5,118 | 56 |  |
+| [`design/units/moves.mjs`](06-design-code.md#f-3645087bd9) | js | 30 | 1,628 | 11 |  |
+| [`design/units/roster.json`](07-design-data.md#f-cce9ea1f3f) | json | 83 | 2,891 | 33 |  |
+| [`design/units/roster.mjs`](06-design-code.md#f-e81525df9f) | js | 12 | 630 | 5 |  |
+| [`design/units/sample.mjs`](06-design-code.md#f-5f89cc4c25) | js | 116 | 5,531 | 17 |  |
+| [`design/units/seen.mjs`](06-design-code.md#f-862ab9fcaa) | js | 86 | 3,542 | 20 |  |
+| [`design/units/spine.mjs`](06-design-code.md#f-0666531aca) | js | 31 | 1,504 | 10 |  |
+| [`design/units/still.html`](06-design-code.md#f-baf09d3b49) | html | 83 | 3,060 | 28 |  |
+| [`design/units/still.mjs`](06-design-code.md#f-778af1707a) | js | 56 | 2,367 | 17 |  |
+| [`design/units/texture.py`](06-design-code.md#f-6128f99536) | python | 151 | 6,754 | 22 |  |
 | [`package-lock.json`](10-deploy-meta.md#f-fa288d1472) | json | 1,080 | 38,891 | 120 | npm 自动生成的依赖锁文件（`lockfileVersion` 3，1080 行），把 `package.json` 的两个直接依赖连同全部传递依赖锁定到确定版本和完整性哈希，共 85 个包条目，全部来自 `regi… |
 | [`package.json`](10-deploy-meta.md#f-7030d0b2f7) | json | 19 | 380 | 16 | 服务端的 npm 清单：包名 `ark-game-server`、版本 `0.1.0`、`private`、ES Module（`type` 为 `module`）、要求 Node `>=20 <24`。有四个脚本 `… |
 | [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608) | js | 1,927 | 77,635 | 262 | 「缘缘庄通行证」抽卡小游戏的前端主脚本（ES module），由 `public/_v024/minigames/pass/index.html` 末尾的 `<script type="module" src="./a… |
@@ -220,44 +367,88 @@
 | [`public/_v024/minigames/pass/duel/js/table-motion.js`](03-frontend-js.md#f-9bea383265) | js | 141 | 6,545 | 23 | 对局里的动画：发牌、落子、翻面、大字、比分拉锯和点数跳动，只动 transform、scale 和 opacity。 |
 | [`public/_v024/minigames/pass/duel/js/table-view.js`](03-frontend-js.md#f-2f0310f98f) | js | 104 | 5,787 | 23 | 对局画面的静态部分：骨架、手牌、棋盘、比分、提示条和按局面校准。 |
 | [`public/_v024/minigames/pass/duel/js/versus.js`](03-frontend-js.md#f-1a8c1da923) | js | 174 | 7,928 | 46 | 开打前的弹层，以及开局、接着下、下完以后的去处和给新玩家的指引。 |
-| [`public/_v024/minigames/pass/expedition/css/battle-fx.css`](05-frontend-css.md#f-303b6b645f) | css | 82 | 5,271 | 68 | 战斗里会动的东西：瞄准、伤害预告、指向线、跳数字、爆点、横幅、碎片和引导。 |
-| [`public/_v024/minigames/pass/expedition/css/battle.css`](05-frontend-css.md#f-afced17b5e) | css | 157 | 11,977 | 139 | 战斗画面的布局：背景、敌人、血条和状态、我方、手牌，以及矮屏的调整。 |
-| [`public/_v024/minigames/pass/expedition/css/card.css`](05-frontend-css.md#f-7e9453b4ae) | css | 110 | 4,674 | 51 | 牌面样式：干员图、文字区、要点和整句的切换、专属和精修的样子。 |
-| [`public/_v024/minigames/pass/expedition/css/frame.css`](05-frontend-css.md#f-a513db9ffa) | css | 162 | 6,701 | 77 | 远征自己的外框：标题字体、颜色、局内常驻条、底部操作条、说明气泡和弹层零件。 |
-| [`public/_v024/minigames/pass/expedition/css/library.css`](05-frontend-css.md#f-79f8dc3251) | css | 35 | 2,548 | 29 | 图录的分类切换和格子，以及榜单行的样式。 |
-| [`public/_v024/minigames/pass/expedition/css/lobby.css`](05-frontend-css.md#f-bece14dc21) | css | 88 | 5,987 | 62 | 大厅的海报、深度和队伍，以及结算页的样式。 |
-| [`public/_v024/minigames/pass/expedition/css/map.css`](05-frontend-css.md#f-037b72ff20) | css | 57 | 3,858 | 40 | 路线图的样式：首领海报、连线和节点。 |
-| [`public/_v024/minigames/pass/expedition/css/rooms.css`](05-frontend-css.md#f-d9aa573b69) | css | 112 | 7,936 | 89 | 行商、休整、际遇和战斗奖励页的样式。 |
-| [`public/_v024/minigames/pass/expedition/css/squad.css`](05-frontend-css.md#f-375f492232) | css | 77 | 6,024 | 63 | 编队页的样式：台上四位、带来的牌、合计、筛选条和干员网格。 |
-| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f) | html | 99 | 5,932 | 76 | 残响远征的网页骨架：顶栏、局内常驻条、主区域、战斗区、底部操作条、特效层和分页条，内容由 `js/app.js` 起头画。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开。 |
-| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c) | js | 183 | 5,894 | 52 | 远征页面的入口：管大厅、编队、局内之间的切换、返回键、发动作，以及进来和回来时的刷新。 |
-| [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) | js | 37 | 1,265 | 10 | 干员图片的地址、三层首领名单和图片加载缓存。 |
-| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e) | js | 359 | 13,631 | 64 | 战斗画面：搭起各部分，处理点击、键盘和选牌，发动作并按服务器局面校准。 |
-| [`public/_v024/minigames/pass/expedition/js/board.js`](03-frontend-js.md#f-08fe8835d5) | js | 93 | 4,138 | 24 | 战斗里我方血条、费用、牌堆和结束回合按钮的画法和小动画。 |
-| [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1) | js | 47 | 2,530 | 12 | 牌面的 HTML，手牌、奖励、货架和图录共用。 |
-| [`public/_v024/minigames/pass/expedition/js/coach.js`](03-frontend-js.md#f-30b7069384) | js | 46 | 1,772 | 7 | 第一场战斗的四步引导，每台设备只出现一次。 |
-| [`public/_v024/minigames/pass/expedition/js/echo.js`](03-frontend-js.md#f-616aeb9abb) | js | 108 | 4,902 | 17 | 把干员立绘画成残响，以及倒下时碎散的效果。 |
-| [`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca) | js | 164 | 7,265 | 40 | 一名敌人：立绘、血条、意图、状态和它的全部动画。 |
-| [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7) | js | 125 | 5,158 | 24 | 战斗特效的零件：动画封装、位置缓存、跳数字、爆点、晃动、飞牌和横幅。 |
-| [`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9) | js | 271 | 10,073 | 36 | 手牌区：扇形排列、放大、滑动、拖拽瞄准和选牌的手势。 |
-| [`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7) | js | 102 | 4,198 | 24 | 局内顶部常驻条（生命、补给、收藏品、牌组）和菜单，菜单里能放弃这一局。 |
-| [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) | js | 48 | 4,275 | 3 | 远征自己的线条图标，没有的名字转用外壳的图标。 |
-| [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc) | js | 94 | 4,565 | 34 | 图录和榜单两个分页：画格子、点开详情、列出本周名次。 |
-| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c) | js | 120 | 5,458 | 31 | 大厅分页：海报、深度、队伍和出发。 |
-| [`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc) | js | 102 | 4,430 | 28 | 路线图：节点位置、连线和走一步。 |
-| [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2) | js | 69 | 3,171 | 23 | 战斗后的奖励页：拿牌或拿收藏品。 |
-| [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7) | js | 245 | 7,252 | 49 | 战斗事件播放器：把服务器返回的事件一件件演出来。 |
-| [`public/_v024/minigames/pass/expedition/js/relic-icons.js`](03-frontend-js.md#f-bb61704912) | js | 44 | 4,736 | 2 | 每件收藏品的线条图标，按代号取用。 |
-| [`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1) | js | 56 | 2,882 | 14 | 结算页：得分明细、奖励和再来一次。 |
-| [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1) | js | 174 | 7,861 | 50 | 行商、休整和际遇三种房间的页面和操作。 |
-| [`public/_v024/minigames/pass/expedition/js/roster.js`](03-frontend-js.md#f-e6da5e4a56) | js | 51 | 2,161 | 20 | 能带的干员名单、上次的队伍和自动编队。 |
-| [`public/_v024/minigames/pass/expedition/js/rules.js`](03-frontend-js.md#f-c8b1615f5c) | js | 24 | 1,209 | 5 | 规则弹层：几条图标加一句话的说明，电脑上另有键盘操作。 |
-| [`public/_v024/minigames/pass/expedition/js/scenes.js`](03-frontend-js.md#f-26a0512c55) | js | 31 | 1,837 | 8 | 房间顶部的场景图：谁在场、什么颜色、什么姿势。 |
-| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1) | js | 207 | 8,502 | 64 | 编队页：台上四位、可选干员、筛选和开局。 |
-| [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) | js | 89 | 2,990 | 13 | 页面共用的状态和远征接口：取总览、开局、执行动作、错误提示和快速战斗开关。 |
-| [`public/_v024/minigames/pass/expedition/js/tip.js`](03-frontend-js.md#f-70e8b73f99) | js | 35 | 1,477 | 7 | 点状态、加成时弹出的说明气泡，再点或点别处收起。 |
-| [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4) | js | 112 | 4,554 | 30 | 看牌、挑牌、确认买牌和收藏品列表这些弹层。 |
-| [`public/_v024/minigames/pass/expedition/js/words.js`](03-frontend-js.md#f-18ee88e9f8) | js | 25 | 1,277 | 8 | 牌面上的字怎么写：整句说明、要点里的数字，以及变过的数字的颜色。 |
+| [`public/_v024/minigames/pass/expedition/css/band.css`](05-frontend-css.md#f-f14b00ad3a) | css | 37 | 4,699 | 37 |  |
+| [`public/_v024/minigames/pass/expedition/css/battle-fx.css`](05-frontend-css.md#f-303b6b645f) | css | 84 | 6,678 | 71 | 战斗里会动的东西：瞄准、伤害预告、指向线、跳数字、爆点、横幅、碎片和引导。 |
+| [`public/_v024/minigames/pass/expedition/css/battle.css`](05-frontend-css.md#f-afced17b5e) | css | 207 | 17,743 | 182 | 战斗画面的布局：背景、敌人、血条和状态、我方、手牌，以及矮屏的调整。 |
+| [`public/_v024/minigames/pass/expedition/css/card.css`](05-frontend-css.md#f-7e9453b4ae) | css | 117 | 5,655 | 59 | 牌面样式：干员图、文字区、要点和整句的切换、专属和精修的样子。 |
+| [`public/_v024/minigames/pass/expedition/css/event.css`](05-frontend-css.md#f-d5f60668eb) | css | 155 | 11,448 | 145 |  |
+| [`public/_v024/minigames/pass/expedition/css/fates.css`](05-frontend-css.md#f-8077d082c0) | css | 121 | 9,297 | 117 |  |
+| [`public/_v024/minigames/pass/expedition/css/frame.css`](05-frontend-css.md#f-a513db9ffa) | css | 123 | 5,876 | 60 | 远征自己的外框：标题字体、颜色、局内常驻条、底部操作条、说明气泡和弹层零件。 |
+| [`public/_v024/minigames/pass/expedition/css/games-two.css`](05-frontend-css.md#f-676cfeee93) | css | 117 | 11,270 | 118 |  |
+| [`public/_v024/minigames/pass/expedition/css/games.css`](05-frontend-css.md#f-3e11bfb1f7) | css | 159 | 13,665 | 149 |  |
+| [`public/_v024/minigames/pass/expedition/css/library.css`](05-frontend-css.md#f-79f8dc3251) | css | 40 | 3,099 | 34 | 图录的分类切换和格子，以及榜单行的样式。 |
+| [`public/_v024/minigames/pass/expedition/css/lobby.css`](05-frontend-css.md#f-bece14dc21) | css | 66 | 4,418 | 44 | 大厅的海报、深度和队伍，以及结算页的样式。 |
+| [`public/_v024/minigames/pass/expedition/css/loot.css`](05-frontend-css.md#f-5a8f29141c) | css | 78 | 7,147 | 80 |  |
+| [`public/_v024/minigames/pass/expedition/css/map.css`](05-frontend-css.md#f-037b72ff20) | css | 101 | 6,122 | 49 | 路线图的样式：首领海报、连线和节点。 |
+| [`public/_v024/minigames/pass/expedition/css/more.css`](05-frontend-css.md#f-22f47137bc) | css | 208 | 19,095 | 212 |  |
+| [`public/_v024/minigames/pass/expedition/css/rooms.css`](05-frontend-css.md#f-d9aa573b69) | css | 62 | 5,174 | 57 | 行商、休整、际遇和战斗奖励页的样式。 |
+| [`public/_v024/minigames/pass/expedition/css/run.css`](05-frontend-css.md#f-107ea84fa7) | css | 93 | 5,261 | 55 |  |
+| [`public/_v024/minigames/pass/expedition/css/set.css`](05-frontend-css.md#f-d9128202e5) | css | 72 | 5,941 | 51 |  |
+| [`public/_v024/minigames/pass/expedition/css/squad.css`](05-frontend-css.md#f-375f492232) | css | 68 | 5,297 | 53 | 编队页的样式：台上四位、带来的牌、合计、筛选条和干员网格。 |
+| [`public/_v024/minigames/pass/expedition/css/tales-two.css`](05-frontend-css.md#f-9b754c1775) | css | 142 | 14,760 | 142 |  |
+| [`public/_v024/minigames/pass/expedition/css/tales.css`](05-frontend-css.md#f-aa11468bc9) | css | 177 | 19,488 | 175 |  |
+| [`public/_v024/minigames/pass/expedition/index.html`](04-frontend-html.md#f-91ca19ca5f) | html | 144 | 8,819 | 121 | 残响远征的网页骨架：顶栏、局内常驻条、主区域、战斗区、底部操作条、特效层和分页条，内容由 `js/app.js` 起头画。平时由主站的 `play-frame.js` 嵌着显示，也能单独打开。 |
+| [`public/_v024/minigames/pass/expedition/js/app.js`](03-frontend-js.md#f-4bfb0ae68c) | js | 201 | 6,536 | 56 | 远征页面的入口：管大厅、编队、局内之间的切换、返回键、发动作，以及进来和回来时的刷新。 |
+| [`public/_v024/minigames/pass/expedition/js/art.js`](03-frontend-js.md#f-5b24bbd4ff) | js | 38 | 1,864 | 12 | 干员图片的地址、三层首领名单和图片加载缓存。 |
+| [`public/_v024/minigames/pass/expedition/js/band.js`](03-frontend-js.md#f-184690c653) | js | 102 | 4,769 | 30 |  |
+| [`public/_v024/minigames/pass/expedition/js/battle.js`](03-frontend-js.md#f-79cca4592e) | js | 389 | 15,473 | 76 | 战斗画面：搭起各部分，处理点击、键盘和选牌，发动作并按服务器局面校准。 |
+| [`public/_v024/minigames/pass/expedition/js/board.js`](03-frontend-js.md#f-08fe8835d5) | js | 130 | 5,935 | 35 | 战斗里我方血条、费用、牌堆和结束回合按钮的画法和小动画。 |
+| [`public/_v024/minigames/pass/expedition/js/boards-fates.js`](03-frontend-js.md#f-5af2ad9379) | js | 90 | 6,745 | 37 |  |
+| [`public/_v024/minigames/pass/expedition/js/boards-games.js`](03-frontend-js.md#f-1f5619acd1) | js | 130 | 10,925 | 50 |  |
+| [`public/_v024/minigames/pass/expedition/js/boards-more.js`](03-frontend-js.md#f-e989c9214f) | js | 119 | 8,960 | 47 |  |
+| [`public/_v024/minigames/pass/expedition/js/boards-tale.js`](03-frontend-js.md#f-88f7668cdd) | js | 63 | 4,441 | 30 |  |
+| [`public/_v024/minigames/pass/expedition/js/boards.js`](03-frontend-js.md#f-2e66c2f77f) | js | 23 | 1,272 | 11 |  |
+| [`public/_v024/minigames/pass/expedition/js/card-focus.js`](03-frontend-js.md#f-8a59327135) | js | 70 | 5,475 | 4 |  |
+| [`public/_v024/minigames/pass/expedition/js/card.js`](03-frontend-js.md#f-496620ead1) | js | 51 | 3,378 | 15 | 牌面的 HTML，手牌、奖励、货架和图录共用。 |
+| [`public/_v024/minigames/pass/expedition/js/cast.js`](03-frontend-js.md#f-a7fa089868) | js | 255 | 11,180 | 60 |  |
+| [`public/_v024/minigames/pass/expedition/js/chest.js`](03-frontend-js.md#f-24c8738661) | js | 10 | 655 | 4 |  |
+| [`public/_v024/minigames/pass/expedition/js/coach.js`](03-frontend-js.md#f-30b7069384) | js | 47 | 1,814 | 8 | 第一场战斗的四步引导，每台设备只出现一次。 |
+| [`public/_v024/minigames/pass/expedition/js/event-fx.js`](03-frontend-js.md#f-6a49c63a5e) | js | 221 | 10,887 | 76 |  |
+| [`public/_v024/minigames/pass/expedition/js/event.js`](03-frontend-js.md#f-9ccd48085e) | js | 187 | 8,890 | 54 |  |
+| [`public/_v024/minigames/pass/expedition/js/explain.js`](03-frontend-js.md#f-06758d865a) | js | 43 | 2,179 | 13 |  |
+| [`public/_v024/minigames/pass/expedition/js/field-art.js`](03-frontend-js.md#f-bcac4ff385) | js | 16 | 853 | 5 |  |
+| [`public/_v024/minigames/pass/expedition/js/field.js`](03-frontend-js.md#f-c46de08d39) | js | 115 | 4,867 | 32 |  |
+| [`public/_v024/minigames/pass/expedition/js/foe.js`](03-frontend-js.md#f-170b240aca) | js | 148 | 7,349 | 39 | 一名敌人：立绘、血条、意图、状态和它的全部动画。 |
+| [`public/_v024/minigames/pass/expedition/js/fx.js`](03-frontend-js.md#f-4f91244dc7) | js | 147 | 6,504 | 27 | 战斗特效的零件：动画封装、位置缓存、跳数字、爆点、晃动、飞牌和横幅。 |
+| [`public/_v024/minigames/pass/expedition/js/gauges.js`](03-frontend-js.md#f-9456bd96ab) | js | 99 | 5,039 | 39 |  |
+| [`public/_v024/minigames/pass/expedition/js/hand.js`](03-frontend-js.md#f-6d7bdca0c9) | js | 306 | 11,949 | 41 | 手牌区：扇形排列、放大、滑动、拖拽瞄准和选牌的手势。 |
+| [`public/_v024/minigames/pass/expedition/js/hud.js`](03-frontend-js.md#f-c2e82d87d7) | js | 128 | 5,637 | 31 | 局内顶部常驻条（生命、补给、收藏品、牌组）和菜单，菜单里能放弃这一局。 |
+| [`public/_v024/minigames/pass/expedition/js/icons.js`](03-frontend-js.md#f-49164b62e0) | js | 83 | 7,816 | 3 | 远征自己的线条图标，没有的名字转用外壳的图标。 |
+| [`public/_v024/minigames/pass/expedition/js/library.js`](03-frontend-js.md#f-881e1c50cc) | js | 114 | 5,777 | 47 | 图录和榜单两个分页：画格子、点开详情、列出本周名次。 |
+| [`public/_v024/minigames/pass/expedition/js/lobby.js`](03-frontend-js.md#f-184579c33c) | js | 120 | 5,548 | 31 | 大厅分页：海报、深度、队伍和出发。 |
+| [`public/_v024/minigames/pass/expedition/js/map.js`](03-frontend-js.md#f-62595162cc) | js | 124 | 6,175 | 45 | 路线图：节点位置、连线和走一步。 |
+| [`public/_v024/minigames/pass/expedition/js/minis.js`](03-frontend-js.md#f-a67e6a86f4) | js | 63 | 2,448 | 14 |  |
+| [`public/_v024/minigames/pass/expedition/js/moments.js`](03-frontend-js.md#f-6a69296bef) | js | 87 | 5,087 | 33 |  |
+| [`public/_v024/minigames/pass/expedition/js/offer.js`](03-frontend-js.md#f-fc6058f9d2) | js | 91 | 4,448 | 32 | 战斗后的奖励页：拿牌或拿收藏品。 |
+| [`public/_v024/minigames/pass/expedition/js/ops.js`](03-frontend-js.md#f-362f8e7d56) | js | 30 | 1,783 | 10 |  |
+| [`public/_v024/minigames/pass/expedition/js/pick.js`](03-frontend-js.md#f-2ad9c8565d) | js | 100 | 4,111 | 27 |  |
+| [`public/_v024/minigames/pass/expedition/js/player.js`](03-frontend-js.md#f-e1c0bb28c7) | js | 360 | 11,207 | 67 | 战斗事件播放器：把服务器返回的事件一件件演出来。 |
+| [`public/_v024/minigames/pass/expedition/js/result.js`](03-frontend-js.md#f-6ab5bb0ea1) | js | 73 | 4,063 | 24 | 结算页：得分明细、奖励和再来一次。 |
+| [`public/_v024/minigames/pass/expedition/js/rooms.js`](03-frontend-js.md#f-d838384eb1) | js | 155 | 7,795 | 54 | 行商、休整和际遇三种房间的页面和操作。 |
+| [`public/_v024/minigames/pass/expedition/js/roster.js`](03-frontend-js.md#f-e6da5e4a56) | js | 30 | 1,169 | 12 | 能带的干员名单、上次的队伍和自动编队。 |
+| [`public/_v024/minigames/pass/expedition/js/rules.js`](03-frontend-js.md#f-c8b1615f5c) | js | 22 | 1,167 | 5 | 规则弹层：几条图标加一句话的说明，电脑上另有键盘操作。 |
+| [`public/_v024/minigames/pass/expedition/js/scene-art.js`](03-frontend-js.md#f-7b322578e9) | js | 38 | 2,411 | 6 |  |
+| [`public/_v024/minigames/pass/expedition/js/scenes.js`](03-frontend-js.md#f-26a0512c55) | js | 22 | 1,222 | 8 | 房间顶部的场景图：谁在场、什么颜色、什么姿势。 |
+| [`public/_v024/minigames/pass/expedition/js/squad.js`](03-frontend-js.md#f-346d0afca1) | js | 171 | 6,888 | 55 | 编队页：台上四位、可选干员、筛选和开局。 |
+| [`public/_v024/minigames/pass/expedition/js/stage-plan.js`](03-frontend-js.md#f-54e9e65e7e) | js | 81 | 4,566 | 21 |  |
+| [`public/_v024/minigames/pass/expedition/js/store.js`](03-frontend-js.md#f-d1251965d5) | js | 91 | 3,081 | 13 | 页面共用的状态和远征接口：取总览、开局、执行动作、错误提示和快速战斗开关。 |
+| [`public/_v024/minigames/pass/expedition/js/tales-b.js`](03-frontend-js.md#f-dc93f3fbf8) | js | 253 | 14,210 | 76 |  |
+| [`public/_v024/minigames/pass/expedition/js/tales-kit.js`](03-frontend-js.md#f-0ae4a9167f) | js | 97 | 4,968 | 22 |  |
+| [`public/_v024/minigames/pass/expedition/js/tales.js`](03-frontend-js.md#f-23c6b08f53) | js | 195 | 10,773 | 58 |  |
+| [`public/_v024/minigames/pass/expedition/js/things.js`](03-frontend-js.md#f-3644d2a7ff) | js | 18 | 1,070 | 7 |  |
+| [`public/_v024/minigames/pass/expedition/js/tiles.js`](03-frontend-js.md#f-06425e23ef) | js | 61 | 3,413 | 22 |  |
+| [`public/_v024/minigames/pass/expedition/js/tip.js`](03-frontend-js.md#f-70e8b73f99) | js | 37 | 1,522 | 8 | 点状态、加成时弹出的说明气泡，再点或点别处收起。 |
+| [`public/_v024/minigames/pass/expedition/js/units/actor.js`](03-frontend-js.md#f-7378c32a25) | js | 145 | 4,657 | 26 |  |
+| [`public/_v024/minigames/pass/expedition/js/units/cut.js`](03-frontend-js.md#f-d773941a3d) | js | 54 | 2,218 | 11 |  |
+| [`public/_v024/minigames/pass/expedition/js/units/ghost.js`](03-frontend-js.md#f-0757b42886) | js | 60 | 2,479 | 9 |  |
+| [`public/_v024/minigames/pass/expedition/js/units/index.js`](03-frontend-js.md#f-70a8be768f) | js | 311 | 10,662 | 59 |  |
+| [`public/_v024/minigames/pass/expedition/js/units/inflate.js`](03-frontend-js.md#f-d05409bde8) | js | 121 | 4,031 | 14 |  |
+| [`public/_v024/minigames/pass/expedition/js/units/model.js`](03-frontend-js.md#f-32eef15d5f) | js | 184 | 6,755 | 29 |  |
+| [`public/_v024/minigames/pass/expedition/js/units/paint.js`](03-frontend-js.md#f-8201409994) | js | 201 | 8,235 | 25 |  |
+| [`public/_v024/minigames/pass/expedition/js/units/plain.js`](03-frontend-js.md#f-07990e1ada) | js | 27 | 1,049 | 4 |  |
+| [`public/_v024/minigames/pass/expedition/js/units/pose.js`](03-frontend-js.md#f-75aaed32ce) | js | 158 | 5,948 | 17 |  |
+| [`public/_v024/minigames/pass/expedition/js/views.js`](03-frontend-js.md#f-9f98a4fdd4) | js | 172 | 7,203 | 47 | 看牌、挑牌、确认买牌和收藏品列表这些弹层。 |
+| [`public/_v024/minigames/pass/expedition/js/words.js`](03-frontend-js.md#f-18ee88e9f8) | js | 26 | 1,469 | 8 | 牌面上的字怎么写：整句说明、要点里的数字，以及变过的数字的颜色。 |
 | [`public/_v024/minigames/pass/farm/css/frame.css`](05-frontend-css.md#f-8d7306e5d2) | css | 266 | 9,696 | 116 | 农庄外框：顶栏、导航、滚动区、按钮、提示和响应式布局，配色和字体来自主站的 `theme.css`。 |
 | [`public/_v024/minigames/pass/farm/css/pages.css`](05-frontend-css.md#f-ab212943ff) | css | 132 | 9,517 | 121 | 农庄各页自己的样式：总览的产业卡和庄务、加工台的流水线、客栈的客人和菜单、好友。 |
 | [`public/_v024/minigames/pass/farm/css/parts.css`](05-frontend-css.md#f-31f1da38ff) | css | 217 | 13,153 | 166 | 农庄各页共用的零件：海报、面板、标签、进度条、选择条、格子卡、列表行和升级面板。 |
@@ -284,13 +475,13 @@
 | [`public/_v024/minigames/pass/foley-synth.js`](03-frontend-js.md#f-1dfce29d65) | js | 158 | 6,313 | 23 | 音效合成器（ES module）：用 WebAudio 现场合成短音，没有音频文件。导出 `createFoley` 和 `jitter`，开盒音效 `foley.js` 和两个玩法的 `play/sound.js` … |
 | [`public/_v024/minigames/pass/foley.js`](03-frontend-js.md#f-dd3658b1c8) | js | 132 | 4,623 | 9 | 开盒音效（ES module）：每个音怎么写在这里，合成和播放用 `foley-synth.js`，导出 `foley`。包括拿起、撕条、弹开、滑出、翻面等动作音和五档星级的揭晓音。静音设置存在 `localStora… |
 | [`public/_v024/minigames/pass/fonts/OFL.txt`](04-frontend-html.md#f-15f4e6ff82) | text | 101 | 4,909 | 1 | 本目录各字体（Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC）的版权声明与 SIL Open Font License 1.1 授权文本，含远征标题字体的来源。 |
-| [`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](04-frontend-html.md#f-67bffa9f37) | other | 261 | 67,316 | 1 | 残响远征标题用的字体，思源黑体粗体的子集，由 `design/play/make-font.py` 生成。 |
+| [`public/_v024/minigames/pass/fonts/expedition-sc.woff2`](04-frontend-html.md#f-67bffa9f37) | other | 377 | 103,331 | 1 | 残响远征标题用的字体，思源黑体粗体的子集，由 `design/play/make-font.py` 生成。 |
 | [`public/_v024/minigames/pass/fonts/print-latin.woff2`](04-frontend-html.md#f-2b6f18994a) | other | 51 | 14,456 | 1 | 盒面与界面数字用的拉丁印刷体：Outfit 的可变字重子集，在 `ui.css` 里叫 `Pass Print`。 |
 | [`public/_v024/minigames/pass/fonts/print-narrow.woff2`](04-frontend-html.md#f-4dd4c61e8b) | other | 22 | 4,100 | 1 | 盒面与挂绳用的窄体英文：Bebas Neue 的子集，在 `ui.css` 里叫 `Pass Narrow`。 |
 | [`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067) | other | 125 | 28,044 | 1 | 盒面汉字用的黑体：Noto Sans SC 的可变字重子集，在 `ui.css` 里叫 `Pass Print SC`。 |
 | [`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a) | other | 5 | 2,552 | 1 | 品牌名、登录标题和印章用的宋体：思源宋体粗体的子集，在 `ui.css` 里叫 `YYZ Serif`。 |
 | [`public/_v024/minigames/pass/fullscreen.js`](03-frontend-js.md#f-6ad2326b61) | js | 75 | 2,611 | 11 | 全屏按钮：浏览器自带全屏，不行就用沉浸模式。从 `app.js` 拆出来。 |
-| [`public/_v024/minigames/pass/guide-content.js`](03-frontend-js.md#f-68361be4dd) | js | 203 | 13,109 | 4 | 首页的固定内容：轮播 `GUIDE_SLIDES`、系统公告 `GUIDE_NOTICES` 和活动 `GUIDE_EVENTS`，只有文字和点开后的动作；由 `guide.js` 渲染。发新版时在这里加公告。 |
+| [`public/_v024/minigames/pass/guide-content.js`](03-frontend-js.md#f-68361be4dd) | js | 219 | 14,406 | 5 | 首页的固定内容：轮播 `GUIDE_SLIDES`、系统公告 `GUIDE_NOTICES` 和活动 `GUIDE_EVENTS`，只有文字和点开后的动作；由 `guide.js` 渲染。发新版时在这里加公告。 |
 | [`public/_v024/minigames/pass/guide.js`](03-frontend-js.md#f-13bbf6bcfa) | js | 191 | 8,247 | 32 | 首页的轮播、系统公告和活动（ES module），导出 `createGuide`。内容取自 `guide-content.js`，这里负责画出来、自动翻页、拖动翻页和点开详情。 |
 | [`public/_v024/minigames/pass/home-play.css`](05-frontend-css.md#f-ac2ecb6ca3) | css | 131 | 7,450 | 80 | 首页「玩法」区两张海报的样式、轮播里带人物那几页的样式，以及打开新玩法时先显示的外框和 iframe 的样式。 |
 | [`public/_v024/minigames/pass/home-play.js`](03-frontend-js.md#f-e0c1e64a67) | js | 46 | 1,775 | 5 | 首页「玩法」区（ES module）：画出九宫对弈和残响远征两张海报，并从 `play_summary` 接口取一行状态和红点。由 `home.js` 创建。 |
@@ -306,6 +497,73 @@
 | [`public/_v024/minigames/pass/market-chart.js`](03-frontend-js.md#f-c4e3dc4c2d) | js | 700 | 26,448 | 84 | 看盘图表模块（ES module），由 `market.js` 导入 `createChart` 和几个格式化函数。用一张 canvas 画分时或 K 线主图、均线或布林带、成交量，以及 MACD、RSI、KDJ 之一… |
 | [`public/_v024/minigames/pass/market.css`](05-frontend-css.md#f-dfdbc2d1e1) | css | 475 | 23,270 | 274 | 模拟股市页面的样式，由 `index.html` 在 `style.css` 之后加载，桌面、中屏和手机三种布局都在这里。类名以 `mk-` 开头，沿用 `style.css` 的主题变量，另在 `.market-vi… |
 | [`public/_v024/minigames/pass/market.js`](03-frontend-js.md#f-010ff28e7d) | js | 914 | 41,906 | 162 | 模拟股市页面脚本（ES module），由 `app.js` 导入 `createMarketView` 并注入 `api`、提示和弹窗等能力。负责每 2 秒轮询行情、行情列表（筛选、排序、自选、当日走势）、个股报价与… |
+| [`public/_v024/minigames/pass/media/units/char_002_amiya.bin`](10-deploy-meta.md#f-1a3699f1f8) | other | 526 | 147,833 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_003_kalts.bin`](10-deploy-meta.md#f-2a3acaea4b) | other | 500 | 124,128 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_010_chen.bin`](10-deploy-meta.md#f-4a0199bd4e) | other | 1,032 | 275,331 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_1028_texas2.bin`](10-deploy-meta.md#f-e3ba3bf268) | other | 629 | 155,444 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_103_angel.bin`](10-deploy-meta.md#f-3adbc4aa91) | other | 306 | 83,430 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_1046_sbell2.bin`](10-deploy-meta.md#f-a3f4141df6) | other | 1,644 | 421,730 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_113_cqbw.bin`](10-deploy-meta.md#f-3a7ab4a4b8) | other | 501 | 128,933 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_129_bluep.bin`](10-deploy-meta.md#f-8059336b7a) | other | 305 | 75,379 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_136_hsguma.bin`](10-deploy-meta.md#f-d20e65959f) | other | 394 | 94,408 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_180_amgoat.bin`](10-deploy-meta.md#f-6bddd2cc0e) | other | 476 | 124,309 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_222_bpipe.bin`](10-deploy-meta.md#f-24afda19ce) | other | 540 | 137,777 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_249_mlyss.bin`](10-deploy-meta.md#f-4b6ca75ca2) | other | 775 | 213,330 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_250_phatom.bin`](10-deploy-meta.md#f-0f3990349e) | other | 729 | 189,983 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_350_surtr.bin`](10-deploy-meta.md#f-b91691f815) | other | 1,038 | 262,898 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_358_lisa.bin`](10-deploy-meta.md#f-6e74149bd2) | other | 629 | 148,693 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_4027_heyak.bin`](10-deploy-meta.md#f-d484e17d90) | other | 1,339 | 328,638 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_421_crow.bin`](10-deploy-meta.md#f-cbc4670ef3) | other | 569 | 135,585 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_450_necras.bin`](10-deploy-meta.md#f-5cd5891c85) | other | 1,201 | 276,750 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1000_gopro.bin`](10-deploy-meta.md#f-2f111e5523) | other | 190 | 44,690 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1001_bigbo.bin`](10-deploy-meta.md#f-080813f201) | other | 346 | 88,887 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1002_nsabr.bin`](10-deploy-meta.md#f-4c53062eea) | other | 227 | 55,727 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1003_ncbow.bin`](10-deploy-meta.md#f-8d0cd8797e) | other | 228 | 65,863 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1006_shield.bin`](10-deploy-meta.md#f-1e8e39273d) | other | 223 | 52,049 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1007_slime.bin`](10-deploy-meta.md#f-b61ae87d99) | other | 72 | 17,442 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1010_demon.bin`](10-deploy-meta.md#f-d7af3cf6cf) | other | 805 | 204,652 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1011_wizard.bin`](10-deploy-meta.md#f-de41e676ec) | other | 195 | 47,686 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1012_dcross.bin`](10-deploy-meta.md#f-214f4a1d3c) | other | 334 | 79,864 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1015_litamr.bin`](10-deploy-meta.md#f-9d284b3712) | other | 205 | 52,404 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1016_diaman.bin`](10-deploy-meta.md#f-59f2d2c8eb) | other | 115 | 28,543 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1019_jshoot.bin`](10-deploy-meta.md#f-dad487177a) | other | 247 | 60,784 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1021_bslime.bin`](10-deploy-meta.md#f-3dcc2d7b3b) | other | 110 | 26,152 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1022_dmage.bin`](10-deploy-meta.md#f-d637c79b68) | other | 295 | 70,481 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1025_reveng.bin`](10-deploy-meta.md#f-5fa5a5aa26) | other | 252 | 68,959 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1027_mob.bin`](10-deploy-meta.md#f-4405330f78) | other | 214 | 51,744 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1041_lazerd.bin`](10-deploy-meta.md#f-23edf3ade8) | other | 193 | 52,035 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1043_zomsbr.bin`](10-deploy-meta.md#f-cb91be958b) | other | 230 | 60,506 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1044_zomstr_2.bin`](10-deploy-meta.md#f-1f97014a1d) | other | 282 | 71,314 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1062_rager_2.bin`](10-deploy-meta.md#f-2b01cbecdc) | other | 267 | 61,868 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1063_rageth.bin`](10-deploy-meta.md#f-7c8c7072cb) | other | 314 | 72,564 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1064_snsbr.bin`](10-deploy-meta.md#f-3f782f9591) | other | 274 | 69,411 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1066_snbow.bin`](10-deploy-meta.md#f-bfcd91d319) | other | 277 | 75,956 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1067_snslime.bin`](10-deploy-meta.md#f-8ceaf8906c) | other | 143 | 40,335 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1068_snmage.bin`](10-deploy-meta.md#f-7d640f5a90) | other | 259 | 61,427 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1069_icebrk.bin`](10-deploy-meta.md#f-55929f1f7a) | other | 192 | 52,277 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1072_dlancer.bin`](10-deploy-meta.md#f-fb069cab2c) | other | 339 | 85,710 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1074_dbskar_2.bin`](10-deploy-meta.md#f-db6ae51a18) | other | 303 | 84,704 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1075_dmgswd.bin`](10-deploy-meta.md#f-9f731ce215) | other | 355 | 91,012 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1078_sotisc.bin`](10-deploy-meta.md#f-7c6ac3815d) | other | 220 | 55,816 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1080_sotidp.bin`](10-deploy-meta.md#f-86ec62759f) | other | 281 | 70,529 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1081_sotisd_2.bin`](10-deploy-meta.md#f-e9068984e0) | other | 258 | 63,022 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1090_mdsnpr.bin`](10-deploy-meta.md#f-d1f0848e8c) | other | 326 | 80,189 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1091_mdhmmr.bin`](10-deploy-meta.md#f-e54cedafc0) | other | 347 | 78,581 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1092_mdgint.bin`](10-deploy-meta.md#f-18646b8769) | other | 253 | 64,449 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1111_ucommd.bin`](10-deploy-meta.md#f-ed6ae77f11) | other | 248 | 64,289 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1500_skulsr.bin`](10-deploy-meta.md#f-28da115b5f) | other | 379 | 90,013 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1501_demonk.bin`](10-deploy-meta.md#f-96b998ba72) | other | 473 | 124,564 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1502_crowns.bin`](10-deploy-meta.md#f-02c635ceee) | other | 912 | 250,526 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1503_talula.bin`](10-deploy-meta.md#f-a53eb0b4e9) | other | 622 | 174,461 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1505_frstar.bin`](10-deploy-meta.md#f-859de075bb) | other | 404 | 101,201 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1506_patrt.bin`](10-deploy-meta.md#f-071be0c984) | other | 612 | 143,320 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1507_mephi.bin`](10-deploy-meta.md#f-2b8d99fb47) | other | 381 | 107,740 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1508_faust.bin`](10-deploy-meta.md#f-d1c57f4f6c) | other | 417 | 111,409 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1515_bsnake.bin`](10-deploy-meta.md#f-98fb3bc3e2) | other | 1,197 | 282,727 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/index.json`](10-deploy-meta.md#f-746751d881) | json | 269 | 4,747 | 6 |  |
+| [`public/_v024/minigames/pass/media/units/token_10002_kalts_mon3tr.bin`](10-deploy-meta.md#f-1f92a8f73f) | other | 297 | 85,733 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/token_10030_mlyss_wtrman.bin`](10-deploy-meta.md#f-0194e37bbb) | other | 666 | 172,144 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/token_10043_necras_skeltn.bin`](10-deploy-meta.md#f-637785a63a) | other | 814 | 191,085 | 1 |  |
 | [`public/_v024/minigames/pass/motion.js`](03-frontend-js.md#f-eb085def8e) | js | 82 | 2,764 | 16 | 页面切换过渡 `glide`、导航滑块 `createTabGlide`，以及系统栏颜色 `setSystemBars`、`coverSystemBars`。 |
 | [`public/_v024/minigames/pass/pass-art.js`](03-frontend-js.md#f-fa313c4d41) | js | 86 | 4,476 | 13 | 做一张通行证两面的贴图：`composeArt` 决定画面要不要前后错开、字怎么排，卡面交给 `card-face.js`、`card-layers.js`，星星交给 `card-badge.js`，卡背交给 `pas… |
 | [`public/_v024/minigames/pass/pass-back.js`](03-frontend-js.md#f-0591177489) | js | 96 | 3,682 | 14 | 通行证的背面、挂带和布标，全部用 canvas 现画，印着字的都画成两倍大。卡背分成底 `rearGround` 和字 `rearInk` 两张，字单独盖上去才一直清楚；`rearFlat` 合成一张给没有 3D 时用… |
@@ -369,15 +627,39 @@
 | [`test/duel-points.test.mjs`](10-deploy-meta.md#f-7d5a80c6da) | js | 164 | 8,720 | 75 | 九宫对弈点数表、守擂人、今日对局、陪练、难度分档和组牌校验的测试。 |
 | [`test/duel-rules.test.mjs`](10-deploy-meta.md#f-a14eb4aa97) | js | 194 | 9,571 | 55 | 九宫对弈规则和电脑的测试：每条规约、组合、连锁先后、张数一样时的胜负。 |
 | [`test/duel-ui.test.mjs`](10-deploy-meta.md#f-38cb8475f2) | js | 68 | 3,630 | 24 | 九宫对弈前端的测试：前端推演和服务端一致，自动组牌合规。 |
-| [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1) | js | 252 | 13,984 | 66 | 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、图录、周榜和路由，用临时数据库。 |
-| [`test/expedition-brief.test.mjs`](10-deploy-meta.md#f-2f29d8e442) | js | 73 | 5,001 | 55 | 逐张核对小牌面的要点和整句说明，以后加牌漏写会失败。 |
-| [`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e) | js | 367 | 18,074 | 158 | 远征内容的测试：每张牌、每件收藏品和加成真打一遍，与说明逐项比对，并检查内容数量。 |
-| [`test/expedition-engine.test.mjs`](10-deploy-meta.md#f-1a3672fe05) | js | 380 | 18,018 | 118 | 远征规则的测试：结算顺序、状态、意图、阶段、路线、整局流程、计分和信息不泄漏。 |
-| [`test/expedition-fair.test.mjs`](10-deploy-meta.md#f-9186dd5698) | js | 144 | 7,105 | 44 | 远征的公平性测试：意图数字等于实际伤害，同一回合不能无限打下去。 |
-| [`test/expedition-front.test.mjs`](10-deploy-meta.md#f-8a652ccc37) | js | 78 | 3,828 | 30 | 不开浏览器测远征网页：开局接回进行中的一局、小牌面画全要点。 |
-| [`test/expedition-kit.mjs`](10-deploy-meta.md#f-9b5e6780b0) | js | 97 | 4,934 | 18 | 远征测试共用：摆指定的战斗局面，把说明和事件整理成可比对的样子。 |
+| [`test/expedition-api.test.mjs`](10-deploy-meta.md#f-01c3c02bc1) | js | 262 | 14,531 | 69 | 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、图录、周榜和路由，用临时数据库。 |
+| [`test/expedition-art.test.mjs`](10-deploy-meta.md#f-4f6ce0d59a) | js | 41 | 2,166 | 18 |  |
+| [`test/expedition-bands.test.mjs`](10-deploy-meta.md#f-2fceee4973) | js | 206 | 10,048 | 74 |  |
+| [`test/expedition-brief.test.mjs`](10-deploy-meta.md#f-2f29d8e442) | js | 80 | 5,105 | 52 | 逐张核对小牌面的要点和整句说明，以后加牌漏写会失败。 |
+| [`test/expedition-chips.test.mjs`](10-deploy-meta.md#f-889b7935dd) | js | 150 | 6,677 | 54 |  |
+| [`test/expedition-content.test.mjs`](10-deploy-meta.md#f-158212eb1e) | js | 179 | 10,114 | 80 | 远征内容的测试：每张牌、每件收藏品和加成真打一遍，与说明逐项比对，并检查内容数量。 |
+| [`test/expedition-engine.test.mjs`](10-deploy-meta.md#f-1a3672fe05) | js | 251 | 12,540 | 98 | 远征规则的测试：结算顺序、状态、意图、阶段、路线、整局流程、计分和信息不泄漏。 |
+| [`test/expedition-fair.test.mjs`](10-deploy-meta.md#f-9186dd5698) | js | 168 | 8,892 | 54 | 远征的公平性测试：意图数字等于实际伤害，同一回合不能无限打下去。 |
+| [`test/expedition-field.test.mjs`](10-deploy-meta.md#f-a294dda721) | js | 61 | 3,327 | 17 |  |
+| [`test/expedition-front.test.mjs`](10-deploy-meta.md#f-8a652ccc37) | js | 80 | 4,038 | 31 | 不开浏览器测远征网页：开局接回进行中的一局、小牌面画全要点。 |
+| [`test/expedition-kit.mjs`](10-deploy-meta.md#f-9b5e6780b0) | js | 133 | 6,690 | 32 | 远征测试共用：摆指定的战斗局面，把说明和事件整理成可比对的样子。 |
+| [`test/expedition-ops.test.mjs`](10-deploy-meta.md#f-b4a50bdc71) | js | 219 | 10,915 | 83 |  |
+| [`test/expedition-ops2.test.mjs`](10-deploy-meta.md#f-777a1df580) | js | 256 | 13,045 | 91 |  |
+| [`test/expedition-relics.test.mjs`](10-deploy-meta.md#f-fca3152f69) | js | 357 | 15,852 | 143 |  |
+| [`test/expedition-rooms-kit.mjs`](10-deploy-meta.md#f-5b8281dbdb) | js | 68 | 3,401 | 24 |  |
+| [`test/expedition-rooms.test.mjs`](10-deploy-meta.md#f-441b978ea8) | js | 304 | 14,462 | 91 |  |
+| [`test/expedition-rooms2.test.mjs`](10-deploy-meta.md#f-1f873f3209) | js | 281 | 12,560 | 76 |  |
+| [`test/expedition-rooms3.test.mjs`](10-deploy-meta.md#f-b59767a71b) | js | 272 | 11,963 | 85 |  |
+| [`test/expedition-run.test.mjs`](10-deploy-meta.md#f-161a20d8f6) | js | 142 | 6,867 | 46 |  |
+| [`test/expedition-save.test.mjs`](10-deploy-meta.md#f-e319e47870) | js | 66 | 2,975 | 26 |  |
+| [`test/expedition-scenes.test.mjs`](10-deploy-meta.md#f-904f6bb4f1) | js | 53 | 3,534 | 30 |  |
+| [`test/expedition-shop.test.mjs`](10-deploy-meta.md#f-e09471292c) | js | 114 | 5,148 | 51 |  |
+| [`test/expedition-stage-plan.test.mjs`](10-deploy-meta.md#f-86242ecf7d) | js | 60 | 3,066 | 30 |  |
+| [`test/expedition-triggers.test.mjs`](10-deploy-meta.md#f-4c4f43a98b) | js | 107 | 4,638 | 43 |  |
+| [`test/expedition-units.test.mjs`](10-deploy-meta.md#f-cf64b8f742) | js | 73 | 3,502 | 25 |  |
+| [`test/expedition-upgrade.test.mjs`](10-deploy-meta.md#f-0a2c98c07d) | js | 53 | 2,738 | 18 |  |
+| [`test/expedition-whole-kit.mjs`](10-deploy-meta.md#f-55f1633ac3) | js | 53 | 2,609 | 16 |  |
+| [`test/expedition-whole1.test.mjs`](10-deploy-meta.md#f-f97ad486ef) | js | 5 | 308 | 4 |  |
+| [`test/expedition-whole2.test.mjs`](10-deploy-meta.md#f-4b6269fb0c) | js | 5 | 308 | 4 |  |
+| [`test/expedition-whole3.test.mjs`](10-deploy-meta.md#f-d8a9d0a401) | js | 5 | 308 | 4 |  |
 | [`test/farm-engine.test.mjs`](10-deploy-meta.md#f-03ffc72a11) | js | 403 | 22,533 | 71 | 农庄规则引擎的测试：不经过接口，直接用 `app/farm.js` 载入的引擎检查各项规则，并确认网页端的文件已同步。`npm test` 运行。 |
 | [`test/farm.test.mjs`](10-deploy-meta.md#f-2992658507) | js | 300 | 17,910 | 76 | 农庄接口的测试：存取、好友、串门、旧存档升级、防刷钱和怪参数，用临时数据库。`npm test` 运行。 |
+| [`test/fixtures/expedition-1.33.1.json`](10-deploy-meta.md#f-42faae4fd2) | json | 1 | 39,452 | 31 |  |
 | [`test/fixtures/farm-v1-saves.json`](10-deploy-meta.md#f-0b96e445b8) | json | 9 | 52,277 | 222 | 旧版农庄的存档样本，由升级前的引擎生成，供 `test/farm.test.mjs` 检查升级；不含真实玩家数据。 |
 | [`test/market-engine.test.mjs`](10-deploy-meta.md#f-ee7c61ab26) | js | 156 | 6,852 | 35 | 行情引擎的性质测试，不用数据库：单跳上限、涨跌对称、不穿仓、强平价一致、盯盘等级单调、汇率系数有界、散户一边倒时仍无正期望、囤股估值和财报夜日程。 |
 | [`test/market.test.mjs`](10-deploy-meta.md#f-0e40c5d9ad) | js | 320 | 16,761 | 59 | 股市流程测试：在系统临时目录建库，跑初始化与当日走势、下单、撤单、容量限制、随机交易守恒、囤股买卖、自动卖出、匿名、注销、拆股、每周结算、签到与低保，结束后删除临时目录。 |
@@ -391,9 +673,9 @@
 | [`tools/code-style-baseline.json`](10-deploy-meta.md#f-e52031e5cc) | json | 80 | 4,743 | 7 | 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。 |
 | [`tools/code-style.mjs`](10-deploy-meta.md#f-3cfa920ff2) | js | 225 | 10,161 | 46 | 代码行数规范的检查器：单文件不超过 400 行，并拦截靠删空行、并行、超长行凑行数的做法；旧文件按 `tools/code-style-baseline.json` 只减不增。由 `test/code-style.te… |
 | [`tools/duel-sim.mjs`](10-deploy-meta.md#f-8daede52f2) | js | 136 | 6,832 | 54 | 九宫对弈的平衡模拟脚本：水平互打、先手胜率、费用分配、守擂人难度、今日对局和陪练各档的胜率，可按项并行跑。 |
-| [`tools/expedition-bot.mjs`](10-deploy-meta.md#f-3e24959710) | js | 145 | 7,234 | 47 | 模拟和测试用的电脑玩家，正式服务端不引用。 |
-| [`tools/expedition-loops.mjs`](10-deploy-meta.md#f-859036633c) | js | 140 | 7,067 | 61 | 找同一回合能无限打下去的牌组：薄牌组配上全部能抽牌、回费的收藏品，两种牌以内全查，更多种的随机抽查。 |
-| [`tools/expedition-sim.mjs`](10-deploy-meta.md#f-a5cb5674d9) | js | 169 | 9,040 | 89 | 平衡模拟脚本：低中高三种队伍各跑几百局，统计通关率、每样东西的贡献，也能逐张比较专属牌、逐件比较收藏品。 |
+| [`tools/expedition-bot.mjs`](10-deploy-meta.md#f-3e24959710) | js | 233 | 11,567 | 74 | 模拟和测试用的电脑玩家，正式服务端不引用。 |
+| [`tools/expedition-loops.mjs`](10-deploy-meta.md#f-859036633c) | js | 172 | 9,520 | 72 | 找同一回合能无限打下去的牌组：薄牌组配上全部能抽牌、回费的收藏品，两种牌以内全查，更多种的随机抽查。 |
+| [`tools/expedition-sim.mjs`](10-deploy-meta.md#f-a5cb5674d9) | js | 278 | 14,919 | 107 | 平衡模拟脚本：低中高三种队伍各跑几百局，统计通关率、每样东西的贡献，也能逐张比较专属牌、逐件比较收藏品。 |
 | [`tools/make-thumbs.html`](10-deploy-meta.md#f-a48917567a) | html | 23 | 873 | 20 | 画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-still.js`，字体声明取自 `theme.css`。 |
 | [`tools/make-thumbs.mjs`](10-deploy-meta.md#f-b48060cc43) | js | 78 | 3,592 | 30 | 重画仓库、图鉴和抽卡结果里的小图，和点开的 3D 卡同一套画法。改了卡面画法或加了新卡后运行，再把 `ART_VERSION` 加 1；`--only-new` 只补缺的，`--cards` 只画点名的。 |
 | [`tools/shader-bench.html`](10-deploy-meta.md#f-d116798ec8) | html | 116 | 4,824 | 29 | 着色器新旧对比的测速页，由 `tools/shader-bench.mjs` 打开，只用于开发。 |
@@ -422,10 +704,19 @@
 | [`public/_v024/minigames/pass/media/card-faces`](11-assets.md#g-3e819efeb5) | 1062 | 283,891,927 | 成品卡面目录：1062 张 700×1400 JPEG（约 273 MB），每个卡牌 key 一张（56 期 × 14 张，加 278 张大隐藏）。画面是立绘加 `RHODES ISLAND` 与 `PASS ARCH… |
 | [`public/_v024/minigames/pass/media/card-hd`](11-assets.md#g-6e2bb24659) | 1062 | 513,769,296 | 「AI 超分」画质用的放大立绘，和 `card-art/` 里的文件同名，每张 1400×2800，由 `design/card3d-all/make-hd.py` 生成。只有选了这一档，点开卡片时才由 `card-l… |
 | [`public/_v024/minigames/pass/media/cards`](11-assets.md#g-ed7c37d9c0) | 407 | 15,797,832 | 按干员（不分阶段）存放的原始低清卡面，407 张 JPEG、命名 `{干员id}.jpg`，与 `data/catalog.json` 的 407 个干员一一对应：400 张是 187×375 的源站通行证小图（带 `… |
+| [`public/_v024/minigames/pass/media/expedition/bands`](11-assets.md#g-a71430cff9) | 15 | 216,636 |  |
+| [`public/_v024/minigames/pass/media/expedition/bosses`](11-assets.md#g-d0d34422b9) | 6 | 725,658 |  |
+| [`public/_v024/minigames/pass/media/expedition/cards`](11-assets.md#g-c380c344f3) | 305 | 11,609,460 |  |
+| [`public/_v024/minigames/pass/media/expedition/chips`](11-assets.md#g-1baf5c75bf) | 13 | 92,382 |  |
+| [`public/_v024/minigames/pass/media/expedition/fields`](11-assets.md#g-76744f1bd3) | 12 | 292,080 |  |
+| [`public/_v024/minigames/pass/media/expedition/props`](11-assets.md#g-9005a9519e) | 79 | 1,587,232 |  |
+| [`public/_v024/minigames/pass/media/expedition/relics`](11-assets.md#g-bb3a82f406) | 114 | 1,156,210 |  |
+| [`public/_v024/minigames/pass/media/expedition/scenes`](11-assets.md#g-0a98f86128) | 34 | 2,564,874 |  |
 | [`public/_v024/minigames/pass/media/play`](11-assets.md#g-c4f7722a4b) | 1 | 161,842 | 远征大厅的海报 `expedition.webp`，透明底、高 960；首页用的小图在 `home/`。由 `design/play/make-posters.py` 生成。 |
 | [`public/_v024/minigames/pass/media/play/home`](11-assets.md#g-74df87fe0b) | 18 | 950,432 | 首页海报和轮播的人物图，只裁露得出来的部分；手机 2、3、4 倍，电脑 1.5、2、3 倍各一张。由 `design/play/make-posters.py` 生成，`play-art.js` 引用。 |
 | [`public/_v024/minigames/pass/media/showcase`](11-assets.md#g-a7128e5d40) | 36 | 7,074,380 | 旧版抽卡页横幅用的高清立绘：36 张 WebP，全部是精二（`{干员id}_2.webp`），透明底全身立绘、长边 900px。抽卡页重做后改用 `media/card-faces` 的成品卡面，当前代码里已经没有任何… |
 | [`public/_v024/minigames/pass/media/thumbs`](11-assets.md#g-3b47fcdf48) | 1062 | 61,779,886 | 每个卡牌 key 一张的小图，1062 张 420×840 的 WebP，圆角外和挂绳孔透明，不印钢印号，命名 `{干员id}_{stage}.webp`，由 `tools/make-thumbs.mjs` 用 3D … |
+| [`public/_v024/minigames/pass/media/units/face`](11-assets.md#g-920120f31c) | 50 | 800,798 |  |
 
 逐张图片见 [素材清单](12-assets-list.md)。
 

@@ -1,5 +1,5 @@
 // 远征自己的线条图标：意图、状态、节点、职业。画法和外壳的一样，24×24、线宽 1.5。
-import { icon as shellIcon } from '../../play/shell.js?v=20261230-87';
+import { icon as shellIcon } from '../../play/shell.js?v=20261230-89';
 
 const PATHS = {
   surge: '<path d="M4 17l5-6 4 3 7-9M15 5h5v5"/>',

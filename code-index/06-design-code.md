@@ -39,13 +39,51 @@
 | [`design/card3d-all/viewer.css`](#f-5f1175c25a) | 1,021 | 268 | 3D 检视原型的全部样式（与 `design/card3d/viewer.css` 内容完全相同，是从那里复制来的 v6 卡面 CSS 源）：定义配色变量、虚化背景、顶栏、3D … |
 | [`design/card3d/index.html`](#f-2820f42f84) | 169 | 29 | 「通行证 3D 检视」v6 视觉提案的静态原型页，只引用同目录 `./viewer.css` 和 `./assets/` 下的样例图（`backdrop-desktop.png`… |
 | [`design/card3d/viewer.css`](#f-2e05c654fb) | 1,021 | 268 | （与 `design/card3d-all/viewer.css` 内容完全相同的副本。）3D 检视原型的全部样式（与 `design/card3d/viewer.css` 内容… |
+| [`design/cards/bake.py`](#f-1c90ae9fe1) | 170 | 26 |  |
+| [`design/cards/check.mjs`](#f-fb8923e108) | 38 | 23 |  |
+| [`design/cards/effects.py`](#f-d7d8ab7da6) | 260 | 32 |  |
+| [`design/cards/fetch.mjs`](#f-60314b0d9b) | 73 | 24 |  |
+| [`design/cards/pieces.py`](#f-827593ec4f) | 176 | 21 |  |
 | [`design/farm/cut-art.py`](#f-123440f382) | 75 | 16 | 给 `draw-art.py` 画的农庄图抠底、裁切、统一大小，存成 WebP。 |
 | [`design/farm/draw-art.py`](#f-fcc787861c) | 143 | 18 | 用 Z-Image-Turbo 画农庄的作物、植株、产物、动物和鱼，所有描述都在这里。 |
 | [`design/icon/make-face.py`](#f-cf0edae3f3) | 65 | 17 | 做图标用的人像：从德克萨斯的精二立绘裁出头和肩膀，放大 4 倍再抠掉背景，写成 `texas.webp`。只在换人像时手动运行，需要另下两个 ONNX 模型。 |
 | [`design/icon/make-icon.mjs`](#f-2cafe55db3) | 107 | 28 | 图标的唯一定义：德克萨斯的面部特写，浅底加琥珀色斜带，带黑边的大字直接压在人物身上。运行一次就重新生成网页的 `favicon.png`、`face.webp`、三张 PNG 图… |
 | [`design/icon/make-title.py`](#f-228b098c1a) | 45 | 13 | 把入场画面的大标题转成矢量轮廓，写进 `intro-title.js`；需要 fonttools 和思源黑体的可变字体。 |
+| [`design/icons/bake.py`](#f-941d577f67) | 111 | 17 |  |
+| [`design/icons/chips.py`](#f-d392585357) | 137 | 25 |  |
+| [`design/icons/touch.py`](#f-8ffb0a09e5) | 32 | 7 |  |
 | [`design/play/make-font.py`](#f-48e7ccd540) | 46 | 15 | 裁出残响远征标题字体的脚本：收集会用到的字，从思源黑体里裁出粗体子集。 |
 | [`design/play/make-posters.py`](#f-bdd6eae0b6) | 63 | 21 | 从 `media/card-hd` 的精一立绘裁出首页两张海报的人物和轮播用的两人同框图，按首页露出的范围和屏幕倍率各存一张到 `media/play/home/`，另存远征大厅… |
+| [`design/props/bake.py`](#f-4b0f279e09) | 65 | 13 |  |
+| [`design/props/furniture.js`](#f-5f802f1cd2) | 310 | 47 |  |
+| [`design/props/gear.js`](#f-6fa7152dff) | 244 | 28 |  |
+| [`design/props/keepsakes.js`](#f-689a888eaa) | 259 | 38 |  |
+| [`design/props/kit.js`](#f-2687ab19b3) | 136 | 32 |  |
+| [`design/props/page.html`](#f-130ff5724a) | 11 | 11 |  |
+| [`design/props/page.js`](#f-eba893d339) | 73 | 28 |  |
+| [`design/props/render.mjs`](#f-54f8fbfdf4) | 56 | 17 |  |
+| [`design/props/rooms-a.js`](#f-c56615c310) | 225 | 38 |  |
+| [`design/props/rooms-b.js`](#f-a2f8e5b5f8) | 345 | 69 |  |
+| [`design/props/rooms-c.js`](#f-1d591464a8) | 96 | 15 |  |
+| [`design/props/shadow.py`](#f-52a2cccf63) | 54 | 11 |  |
+| [`design/props/sheet.py`](#f-9c23037375) | 17 | 11 |  |
+| [`design/props/trinkets.js`](#f-f34c8c6b53) | 295 | 39 |  |
+| [`design/scenes/bake.py`](#f-d67dc63686) | 86 | 17 |  |
+| [`design/scenes/boss.py`](#f-e5188f1d80) | 66 | 13 |  |
+| [`design/scenes/field.py`](#f-191dedd559) | 65 | 13 |  |
+| [`design/units/bake.mjs`](#f-56f39c379c) | 97 | 29 |  |
+| [`design/units/bytes.mjs`](#f-59b02179b5) | 53 | 10 |  |
+| [`design/units/encode.mjs`](#f-aa39d868f6) | 272 | 56 |  |
+| [`design/units/face.py`](#f-8fbac5b4bc) | 48 | 12 |  |
+| [`design/units/fetch.mjs`](#f-e0a7b5257b) | 77 | 25 |  |
+| [`design/units/moves.mjs`](#f-3645087bd9) | 30 | 11 |  |
+| [`design/units/roster.mjs`](#f-e81525df9f) | 12 | 5 |  |
+| [`design/units/sample.mjs`](#f-5f89cc4c25) | 116 | 17 |  |
+| [`design/units/seen.mjs`](#f-862ab9fcaa) | 86 | 20 |  |
+| [`design/units/spine.mjs`](#f-0666531aca) | 31 | 10 |  |
+| [`design/units/still.html`](#f-baf09d3b49) | 83 | 28 |  |
+| [`design/units/still.mjs`](#f-778af1707a) | 56 | 17 |  |
+| [`design/units/texture.py`](#f-6128f99536) | 151 | 22 |  |
 
 ## 逐文件索引
 
@@ -318,7 +356,7 @@
 | <a id="u-2f31a24384"></a>L28 | 回调 | ↳ `[...new Set(cards.map((card) => card.issue))].sort(fn) call…(a, b)` | （内联小回调） |  |
 | <a id="u-8a95ef11e0"></a>L35–58 | 函数 | `render()` | 画廊的重绘函数：读取搜索词和三个下拉的当前值过滤 `cards`，更新 `#countLabel` 计数文字，并整体重写 `#grid.innerHTML`；没有命中时输出 `<div class="empty">没有匹配的卡面。</div>`。无入参无返回值，绑定在搜索框 `input` 和三个下拉的 `change` 上，并在脚本末尾立即执行一次。 | → [`fileName`](#u-4bfb64bcf0) [`esc`](#u-a94d6a14cd) [`pad`](#u-1943207457) [`rarityLabel`](#u-030b4d5fc9)<br>← [`render()`](#u-035a105539) |
 | <a id="u-59fcd48a25"></a>L40–46 | 回调 | ↳ `cards.filter(fn) callback(card)` | 筛选谓词：依次按期数（`String(card.issue)`）、阶段（`String(card.stage)`）、品质（`card.rarity`）与下拉值做全等比较，下拉值为空表示不限。搜索词则在 `card.title` 与 `card.key` 用空格拼接后的小写串里做子串包含匹配，四项都通过才返回 `true`。 |  |
-| <a id="u-592b7ea44f"></a>L49–56 | 回调 | ↳ `filtered.map(fn) callback(card)` | 生成单张卡的缩略图 HTML：`a.card-tile` 链接到 `./cards/{fileName(card)}` 并在新标签页打开原图，内含 `loading="lazy"` 的 `<img>` 和 `.meta`（标题加一行 `ISSUE NN · E1/E2 · 品质中文`）。标题经 `esc` 转义；`card.stage === 1` 显示 `E1`，其余一律显示 `E2`。 |  |
+| <a id="u-592b7ea44f"></a>L49–56 | 回调 | ↳ `filtered.map(fn) callback(card)` | ⚠️（代码已改，这段说明待核对）生成单张卡的缩略图 HTML：`a.card-tile` 链接到 `./cards/{fileName(card)}` 并在新标签页打开原图，内含 `loading="lazy"` 的 `<img>` 和 `.meta`（标题加一行 `ISSUE NN · E1/E2 · 品质中文`）。标题经 `esc` 转义；`card.stage === 1` 显示 `E1`，其余一律显示 `E2`。 |  |
 | <a id="u-265ee783c2"></a>L60 | 语句 | `search.addEventListener('input')` | 给搜索框 `#search` 绑定 `input` 事件，每次输入都调用 `render()` 即时筛选（无防抖）。 |  |
 | <a id="u-dc0281ba01"></a>L61 | 语句 | `issueSelect.addEventListener('change')` | 给期数下拉 `#issue` 绑定 `change` 事件，切换期数后调用 `render()` 重绘。 |  |
 | <a id="u-8110d1d148"></a>L62 | 语句 | `stageSelect.addEventListener('change')` | 给阶段下拉 `#stage` 绑定 `change` 事件，切换阶段后调用 `render()` 重绘。 |  |
@@ -624,7 +662,7 @@
 | <a id="u-e71efe9bf0"></a>L40 | let | `written` | 本次运行已截图写出的卡面张数（所有 worker 共同累加），每完成一期在日志 `issue N done, total new …` 中打印，结尾作为汇总里的 `newWritten`。 |  |
 | <a id="u-4a605a96d6"></a>L42–69 | 函数 | `async worker()` | 并发工作循环：只要 `nextIssue` 未越界就领取一期，新开页面访问 `file://${root}/${RENDER_HTML}?issue=N`（`waitUntil: "load"`，超时 60000 ms），`await window.__cardsReady`（`render.js` 在字体、图片就绪并完成自动缩字后 resolve 为卡数），数量与 `cards-resolved.json` 该期张数不一致时只打日志；再等 100 ms 后按下标对 `.render-card` 逐个 `screenshot`（`type: "jpeg"`、`quality: 90`、超时 60000 ms）写到 `cards/<fileName(card)>`，最后关闭页面。不检查名称溢出、不产出 manifest；任何一步抛错都会使顶层 `Promise.all` 拒绝、脚本异常退出。 | → [`fileName`](#u-e2d55a08f4)<br>← [`Promise.all(Array.from({ length: WORKERS }, () => w…)`](#u-1c0a70f309) |
 | <a id="u-7ba1aefaa3"></a>L45 | 回调 | ↳ `cards.filter(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-3ca6da7258"></a>L47–49 | 回调 | ↳ `page.on('requestfailed') callback(request)` | 页面 `requestfailed` 事件回调：仅当失败请求的 `resourceType()` 为 `image` 时把 `{ issue, url: request.url() }` 追加到 `failures`，其他资源类型的失败被忽略。 |  |
+| <a id="u-3ca6da7258"></a>L47–49 | 回调 | ↳ `page.on('requestfailed') callback(request)` | ⚠️（代码已改，这段说明待核对）页面 `requestfailed` 事件回调：仅当失败请求的 `resourceType()` 为 `image` 时把 `{ issue, url: request.url() }` 追加到 `failures`，其他资源类型的失败被忽略。 |  |
 | <a id="u-1ef720afea"></a>L50 | 回调 | ↳ `page.on('pageerror') callback(error)` | （内联小回调） |  |
 | <a id="u-e9bab188d4"></a>L52 | 回调 | ↳ `page.evaluate(fn) callback()` | （内联小回调） |  |
 | <a id="u-1c0a70f309"></a>L71 | 语句 | `Promise.all(Array.from({ length: WORKERS }, () => w…)` | 顶层 `await`：同时启动 `WORKERS` 个 `worker()` 并等待它们全部把 `issues` 消费完；实际并发度即同时打开的页面数。 | → [`worker`](#u-4a605a96d6) |
@@ -669,7 +707,7 @@
 | <a id="u-141e8adb7e"></a>L21 | const | `context` | 所有 worker 共用的浏览器上下文：视口 1200×900、`deviceScaleFactor: 2`（350×700 CSS 的卡面截出来是 700×1400 像素）、`ignoreHTTPSErrors: true`（远程素材站证书异常时仍能加载图片）。每一期在它上面 `newPage()`。 |  |
 | <a id="u-b76ca13196"></a>L22 | let | `next` | worker 之间共享的任务游标，指向 `issues` 中下一个待领取的下标。各 worker 以 `issues[next++]` 同步取号，JS 单线程保证不会重复领取同一期。 |  |
 | <a id="u-ad66e0ade5"></a>L22 | let | `written` | 本次运行已写出的截图张数计数器，每截一张加 1。用于每期完成时的进度日志和结尾汇总 JSON 的 `newWritten`。 |  |
-| <a id="u-cfdfaaa146"></a>L23 | const | `failures` | 图片请求失败记录数组，元素为 `{ issue, url }`，由每个页面的 `requestfailed` 监听在 `resourceType()` 为 `image` 时追加。失败不会中断截图（对应卡面会缺图照样导出），只在结尾汇总里输出总数和前 5 条样本。 |  |
+| <a id="u-cfdfaaa146"></a>L23 | const | `failures` | ⚠️（代码已改，这段说明待核对）图片请求失败记录数组，元素为 `{ issue, url }`，由每个页面的 `requestfailed` 监听在 `resourceType()` 为 `image` 时追加。失败不会中断截图（对应卡面会缺图照样导出），只在结尾汇总里输出总数和前 5 条样本。 |  |
 | <a id="u-9b44f012f0"></a>L24–43 | 函数 | `async worker()` | 单个并发工人：循环领取一期，新开页面并挂上 `requestfailed` 监听，`goto` `file://${root}/${RENDER_HTML}?issue=N`（`waitUntil: "load"`，超时 60 秒，地址为字符串直接拼接），等待页面的 `window.__cardsReady`（`render.js` 在字体和图片就绪并完成名字缩字后 resolve 为卡片数），数量与该期卡片数不符时只打印 `issue N: count x/y` 并继续。再等 80ms 后按顺序对第 `i` 个 `.render-card` 做元素截图（JPEG、质量 90、超时 60 秒）写入 `cards-print/`，累加 `written`、打印进度并关闭页面。没有 try/catch，任何一步抛错都会让整个脚本以未处理拒绝退出。 | → [`fileName`](#u-e283f4ad49)<br>← [`Promise.all(Array.from({ length: WORKERS }, () => w…)`](#u-d07c8019d2) |
 | <a id="u-a4a0fd504d"></a>L27 | 回调 | ↳ `cards.filter(fn) callback(card)` | （内联小回调） |  |
 | <a id="u-5c6a5189ac"></a>L29 | 回调 | ↳ `page.on('requestfailed') callback(request)` | （内联小回调） |  |
@@ -719,7 +757,7 @@
 | <a id="u-e708b9ce5a"></a>L26 | const | `context` | 所有 worker 共用的浏览器上下文：视口 1200×900、`deviceScaleFactor: 2`（卡面元素 350×700 CSS 像素，截图为 700×1400）、`ignoreHTTPSErrors: true`。参数与 `render-cards.mjs` 相同，保证补渲的图与已有图尺寸一致。 |  |
 | <a id="u-ee958e1110"></a>L27 | let | `next` | worker 之间共享的任务游标，指向 `jobs` 中下一个待领取的下标；各 worker 以 `jobs[next++]` 同步取任务，不会重复处理同一期。 |  |
 | <a id="u-1879037f91"></a>L27 | let | `written` | 本次运行新补写的截图张数，每截一张加 1。用于每期完成日志 `total new N` 和结尾汇总的 `newWritten`。 |  |
-| <a id="u-93dae7f9f5"></a>L28 | const | `failures` | 图片请求失败记录 `{ issue, url }` 的数组，由页面 `requestfailed` 监听在资源类型为 `image` 时追加。不影响截图继续（缺图的卡面仍会被写出并从此被判为「已有」），仅在结尾输出总数和前 5 条样本供人工排查。 |  |
+| <a id="u-93dae7f9f5"></a>L28 | const | `failures` | ⚠️（代码已改，这段说明待核对）图片请求失败记录 `{ issue, url }` 的数组，由页面 `requestfailed` 监听在资源类型为 `image` 时追加。不影响截图继续（缺图的卡面仍会被写出并从此被判为「已有」），仅在结尾输出总数和前 5 条样本供人工排查。 |  |
 | <a id="u-d195b5afcb"></a>L29–46 | 函数 | `async worker()` | 单个并发工人：循环从 `jobs` 领取一期，新开页面并监听图片 `requestfailed`，`goto` `file://${root}/${RENDER_HTML}?issue=N`（`load`，超时 60 秒），等待 `window.__cardsReady` 后再等 80ms。然后只对 `missing` 里的卡片，用 `serial` 在 `issueCards` 中找到下标，对第 `index` 个 `.render-card` 做元素截图（JPEG 质量 90，超时 60 秒）写入 `cards/`，累加 `written`，打印 `issue N missing M done; total new X` 后关闭页面。不校验 `__cardsReady` 返回的张数，也没有 try/catch，出错即整个脚本中止。 | → [`fileName`](#u-e94bf3c739)<br>← [`Promise.all(Array.from({ length: WORKERS }, () => w…)`](#u-41b27b07b6) |
 | <a id="u-397eff5b84"></a>L33 | 回调 | ↳ `page.on('requestfailed') callback(request)` | （内联小回调） |  |
 | <a id="u-d68cfa49ea"></a>L35 | 回调 | ↳ `page.evaluate(fn) callback()` | （内联小回调） |  |
@@ -769,7 +807,7 @@
 | <a id="u-ef112b437e"></a>L43 | const | `manifest` | 导出清单行的累积数组，每截一张卡追加一行：`serial`（4 位字符串）、`issue`（2 位字符串）、`key`、`id`、`title`、`display_title`（`title` 大写，即卡面上显示的名字）、`stage`、`rarity`、`rarity_label`（`普通`/`稀有`/`史诗`/`传说`）、`filename`、`art`（素材 URL）、`art_kind`（取自 `card.artKind`）。最终写成 `manifest.csv` 和 `manifest.json`。 |  |
 | <a id="u-5631b24f55"></a>L45–86 | 语句 | `for (… of issues)` | 主循环，按期串行：新开页面访问 `file://${root}/${RENDER_HTML}?issue=N`（`waitUntil: "load"`，超时 60000 ms），挂上 `requestfailed`/`pageerror` 监听，`await window.__cardsReady`（`render.js` 在字体、图片就绪并缩字后 resolve 为卡数；与该期张数不符只打日志），再等 120 ms。随后按下标遍历该期的卡：先在页面内读 `[data-name]` 的 `clientWidth`/`scrollWidth`/`fontSize`，若 `scrollWidth > width + 0.5` 打印 `name overflow <文件名>` 警告；再把对应 `.render-card` 截成 JPEG（`quality: 90`，超时 60000 ms）写入 `cards/`，向 `manifest` 追加一行并累加 `written`；该期结束后关闭页面。 | → [`fileName`](#u-9432d63cea) [`pad`](#u-7dbebd208e) |
 | <a id="u-f5a746d6ae"></a>L47 | 回调 | ↳ `cards.filter(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-841dc52aa4"></a>L48–50 | 回调 | ↳ `page.on('requestfailed') callback(request)` | 页面 `requestfailed` 事件回调：仅当失败请求的 `resourceType()` 为 `image` 时把 `{ issue, url: request.url() }` 追加到 `failures`，其他资源类型的失败被忽略。 |  |
+| <a id="u-841dc52aa4"></a>L48–50 | 回调 | ↳ `page.on('requestfailed') callback(request)` | ⚠️（代码已改，这段说明待核对）页面 `requestfailed` 事件回调：仅当失败请求的 `resourceType()` 为 `image` 时把 `{ issue, url: request.url() }` 追加到 `failures`，其他资源类型的失败被忽略。 |  |
 | <a id="u-c8703d0d49"></a>L51 | 回调 | ↳ `page.on('pageerror') callback(error)` | （内联小回调） |  |
 | <a id="u-bcce40e4fd"></a>L53 | 回调 | ↳ `page.evaluate(fn) callback()` | （内联小回调） |  |
 | <a id="u-a493cab3c1"></a>L60 | 回调 | ↳ `nodes.nth(index).locator("[data-name]").evaluate(fn) callba…(el)` | （内联小回调） |  |
@@ -1846,6 +1884,195 @@
 | <a id="u-22f3961a73"></a>L1019 | `.info-foot` | `@media (max-width: 700px)` | 1 |
 | <a id="u-f9c4f504ae"></a>L1020 | `.info-note` | `@media (max-width: 700px)` | 1 |
 
+### `design/cards/bake.py` <a id="f-1c90ae9fe1"></a>
+
+> （小结待补）
+
+- 类型 python · 170 行 · 7,705 字节 · blob `84a317a665` · 解析：python ast · 索引单元 26
+- 被引用：[`design/cards/README.md`](07-design-data.md#f-5a4ae27607)
+- 引用：[`design/cards/effects.py`](#f-d7d8ab7da6)、[`design/cards/pieces.py`](#f-827593ec4f)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-89f6e02d27"></a>L1–6 | 语句 | `"""牌面图：python design/cards/bake.py 缓存目录 工作目录 放大程序 输出目录 [只做哪些，写牌名开头] 配方` | （待补） |  |
+| <a id="u-c68b58a8f0"></a>L7 | import | `import hashlib` | （仅为副作用导入） |  |
+| <a id="u-4fe63d95cf"></a>L8 | import | `import io` | （仅为副作用导入） |  |
+| <a id="u-66d116571f"></a>L9 | import | `import json` | （仅为副作用导入） |  |
+| <a id="u-41b179c651"></a>L10 | import | `import random` | （仅为副作用导入） |  |
+| <a id="u-d5184cb51c"></a>L11 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-dd5c2dde66"></a>L12 | import | `from concurrent.futures import ProcessPoolExecutor` | （仅为副作用导入） |  |
+| <a id="u-516fe56337"></a>L13 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-f0dbee72f6"></a>L15 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-ba9d3d9c8a"></a>L16 | import | `from PIL import Image, ImageFilter` | （仅为副作用导入） |  |
+| <a id="u-5c4388b5d5"></a>L18 | import | `from effects import EFFECTS, PAINTINGS` | （仅为副作用导入） |  |
+| <a id="u-58fba3dd21"></a>L19 | import | `from pieces import HIGH, WIDE, Store, emblem, enlarge, halo, place` | （仅为副作用导入） |  |
+| <a id="u-ce08b322f2"></a>L21 | 赋值 | `HERE` | ⚠️（代码已改，这段说明待核对）脚本所在目录，对位结果和修正文件都放这里。 |  |
+| <a id="u-3850d056e8"></a>L22 | 赋值 | `LIMIT` | （待补） |  |
+| <a id="u-706a84f8e2"></a>L24–28 | 赋值 | `KINDS` | （待补） |  |
+| <a id="u-75e1c1bde9"></a>L31–33 | 函数 | `ramp` | （待补） | ← [`backdrop`](#u-dfb2bad723) [`grade`](#u-b14791af29) |
+| <a id="u-dfb2bad723"></a>L36–48 | 函数 | `backdrop` | （待补） | → [`ramp`](#u-75e1c1bde9)<br>← [`compose`](#u-fec3caf0dc) |
+| <a id="u-4374f0a9e4"></a>L51–53 | 函数 | `blend` | （待补） | ← [`grade`](#u-b14791af29) |
+| <a id="u-b14791af29"></a>L56–67 | 函数 | `grade` | （待补） | → [`blend`](#u-4374f0a9e4) [`ramp`](#u-75e1c1bde9)<br>← [`compose`](#u-fec3caf0dc) |
+| <a id="u-fec3caf0dc"></a>L70–96 | 函数 | `compose` | （待补） | → [`backdrop`](#u-dfb2bad723) [`grade`](#u-b14791af29)<br>← [`work`](#u-f7b16869cd) |
+| <a id="u-6dc5553a77"></a>L99–111 | 函数 | `save` | （待补） | ← [`work`](#u-f7b16869cd) |
+| <a id="u-f7b16869cd"></a>L114–121 | 函数 | `work` | （待补） | → [`compose`](#u-fec3caf0dc) [`save`](#u-6dc5553a77) |
+| <a id="u-3d6e3c4cd7"></a>L124–130 | 函数 | `recipes` | （待补） | ← [`main`](#u-9ae1b90742) |
+| <a id="u-dc09c90716"></a>L133–139 | 函数 | `marks_of` | （待补） | ← [`main`](#u-9ae1b90742) |
+| <a id="u-9ae1b90742"></a>L142–166 | 函数 | `main` | （待补） | → [`marks_of`](#u-dc09c90716) [`recipes`](#u-3d6e3c4cd7)<br>← [`if __name__ == '__main__': main()`](#u-84c605ff2d) |
+| <a id="u-84c605ff2d"></a>L169–170 | 语句 | `if __name__ == '__main__': main()` | ⚠️（代码已改，这段说明待核对）直接运行脚本时执行 `main`。 | → [`main`](#u-9ae1b90742) |
+
+### `design/cards/check.mjs` <a id="f-fb8923e108"></a>
+
+> （小结待补）
+
+- 类型 js · 38 行 · 1,745 字节 · blob `04f6eb2093` · 解析：acorn (module) · 索引单元 23
+- 被引用：[`design/cards/README.md`](07-design-data.md#f-5a4ae27607)
+- 引用：[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-9ccf7ecab4"></a>L6 | `node:fs` | `readdirSync, readFileSync, statSync` | 外部模块 |
+| <a id="u-dda99de118"></a>L7 | `node:url` | `fileURLToPath, pathToFileURL` | 外部模块 |
+| <a id="u-f4ca7f515c"></a>L8 | `node:path` | `join, resolve` | 外部模块 |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-1b3ecefa11"></a>L10 | const | `root` | （待补） |  |
+| <a id="u-adb09e4f45"></a>L11 | const | `out` | （待补） |  |
+| <a id="u-6dc1355819"></a>L12 | const | `recipes` | （待补） |  |
+| <a id="u-3fa45c775d"></a>L13 | const | `content` | （待补） |  |
+| <a id="u-d1fa11c6e5"></a>L14 | const | `LIMIT` | （待补） |  |
+| <a id="u-fcb855c343"></a>L16 | const | `{ CARDS }` | （待补） |  |
+| <a id="u-f92332c4cc"></a>L17 | const | `ids` | （待补） |  |
+| <a id="u-c2481acb26"></a>L18 | const | `drawn` | （待补） |  |
+| <a id="u-dfc8970b89"></a>L18 | 回调 | ↳ `readdirSync(out).map(fn) callback(file)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-918d376520"></a>L19–20 | const | `planned` | （待补） |  |
+| <a id="u-f849e96dfc"></a>L20 | 回调 | ↳ `readdirSync(recipes) .flatMap(fn) callback(file)` | （内联小回调） |  |
+| <a id="u-c8a68f6197"></a>L22–28 | const | `faults` 键：`缺图` `没有对应的牌` `有图没配方` `有配方没图` `超过四十千字节` | （待补） |  |
+| <a id="u-304df9a122"></a>L23 | 回调 | ↳ `ids.filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-5c75f3bd1a"></a>L24 | 回调 | ↳ `drawn.filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-a2e344723f"></a>L25 | 回调 | ↳ `drawn.filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-76188543bc"></a>L26 | 回调 | ↳ `planned.filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-141adaae09"></a>L27 | 回调 | ↳ `drawn.filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-4b90390be7"></a>L29 | 语句 | `console.log('牌 ${ids.length} 张，图 ${drawn.length} 张')` | （待补） |  |
+| <a id="u-a52cb43d03"></a>L30–35 | 语句 | `for (… of Object.entries(faults))` | （待补） |  |
+| <a id="u-9af01cdf9f"></a>L36–38 | 语句 | `if (!process.exitCode)` | （待补） |  |
+
+### `design/cards/effects.py` <a id="f-d7d8ab7da6"></a>
+
+> （小结待补）
+
+- 类型 python · 260 行 · 12,733 字节 · blob `279d062a7c` · 解析：python ast · 索引单元 32
+- 被引用：[`design/cards/README.md`](07-design-data.md#f-5a4ae27607)、[`design/cards/bake.py`](#f-1c90ae9fe1)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-f94978fbc7"></a>L1 | 语句 | `"""画出来的光效：刀光、水珠、雪、书页。都是发光层，叠加到画面上；位置和大小按牌面宽高的百分比写。"""` | （待补） |  |
+| <a id="u-0829ec1e4e"></a>L2 | import | `import math` | （仅为副作用导入） |  |
+| <a id="u-f02c455d0a"></a>L4 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-4258238436"></a>L5 | import | `from PIL import Image, ImageDraw, ImageFilter` | （仅为副作用导入） |  |
+| <a id="u-57cd7ed60d"></a>L7 | import | `from pieces import HIGH, WIDE` | （仅为副作用导入） |  |
+| <a id="u-880d7c5aca"></a>L9 | 赋值 | `TWICE` | （待补） |  |
+| <a id="u-28717c7bb7"></a>L10–14 | 赋值 | `COLORS` | （待补） |  |
+| <a id="u-df0345085f"></a>L17–35 | 类 | `Sheet` | （待补） | ← [`slash`](#u-5daae1a357) [`streaks`](#u-820229b6b8) [`burst`](#u-9a6e97445d) [`rings`](#u-d6a9fbef46) [`motes`](#u-f4c5c1e94b) [`drops`](#u-8bd9b234fd) …+3 |
+| <a id="u-60cae55670"></a>L20–22 | 函数 | ↳ `__init__` | （待补） |  |
+| <a id="u-cb0f276c44"></a>L24–26 | 函数 | ↳ `at` | （待补） |  |
+| <a id="u-347e2c0ea9"></a>L28–35 | 函数 | ↳ `finish` | （待补） |  |
+| <a id="u-a8cd4ced0d"></a>L38–39 | 函数 | `shade` | （待补） | ← [`blade`](#u-0b44cf0849) [`burst`](#u-9a6e97445d) [`rings`](#u-d6a9fbef46) [`motes`](#u-f4c5c1e94b) [`drops`](#u-8bd9b234fd) [`cracks`](#u-e2a7afd011) …+1 |
+| <a id="u-0b44cf0849"></a>L42–53 | 函数 | `blade` | （待补） | → [`shade`](#u-a8cd4ced0d)<br>← [`slash`](#u-5daae1a357) [`streaks`](#u-820229b6b8) [`bolts`](#u-e2284e771a) [`vortex`](#u-e67e988532) |
+| <a id="u-5daae1a357"></a>L56–65 | 函数 | `slash` | （待补） | → [`Sheet`](#u-df0345085f) [`blade`](#u-0b44cf0849) |
+| <a id="u-820229b6b8"></a>L68–80 | 函数 | `streaks` | （待补） | → [`Sheet`](#u-df0345085f) [`blade`](#u-0b44cf0849)<br>← [`rain`](#u-2b3951e84a) |
+| <a id="u-9a6e97445d"></a>L83–93 | 函数 | `burst` | （待补） | → [`Sheet`](#u-df0345085f) [`shade`](#u-a8cd4ced0d) |
+| <a id="u-d6a9fbef46"></a>L96–102 | 函数 | `rings` | （待补） | → [`Sheet`](#u-df0345085f) [`shade`](#u-a8cd4ced0d) |
+| <a id="u-f4c5c1e94b"></a>L105–113 | 函数 | `motes` | （待补） | → [`Sheet`](#u-df0345085f) [`shade`](#u-a8cd4ced0d) |
+| <a id="u-8bd9b234fd"></a>L116–127 | 函数 | `drops` | （待补） | → [`Sheet`](#u-df0345085f) [`shade`](#u-a8cd4ced0d) |
+| <a id="u-e2284e771a"></a>L130–147 | 函数 | `bolts` | （待补） | → [`Sheet`](#u-df0345085f) [`blade`](#u-0b44cf0849) |
+| <a id="u-e67e988532"></a>L150–161 | 函数 | `vortex` | （待补） | → [`Sheet`](#u-df0345085f) [`blade`](#u-0b44cf0849) |
+| <a id="u-2b3951e84a"></a>L164–165 | 函数 | `rain` | （待补） | → [`streaks`](#u-820229b6b8) |
+| <a id="u-e2a7afd011"></a>L168–186 | 函数 | `cracks` | （待补） | → [`Sheet`](#u-df0345085f) [`shade`](#u-a8cd4ced0d) [`walk`](#u-c49f4e0e74) |
+| <a id="u-c49f4e0e74"></a>L172–181 | 函数 | ↳ `walk` | （待补） | → [`shade`](#u-a8cd4ced0d)<br>← [`cracks`](#u-e2a7afd011) |
+| <a id="u-bb8cf084d6"></a>L189–192 | 函数 | `glow` | （待补） |  |
+| <a id="u-813bdc3374"></a>L195 | 赋值 | `EFFECTS` | （待补） |  |
+| <a id="u-8636791a00"></a>L198–221 | 函数 | `sheets` | （待补） | → [`spot`](#u-e7b0144dc9)<br>← [`pages`](#u-dc9ebaf938) |
+| <a id="u-47d856bf0f"></a>L224 | 赋值 | `PAPERS` | （待补） |  |
+| <a id="u-dc9ebaf938"></a>L227–228 | 函数 | `pages` | （待补） | → [`sheets`](#u-8636791a00) |
+| <a id="u-9f3326cb5f"></a>L231–257 | 函数 | `quill` | （待补） | → [`spot`](#u-e7b0144dc9) |
+| <a id="u-e7b0144dc9"></a>L239–241 | 函数 | ↳ `spot` | （待补） | ← [`sheets`](#u-8636791a00) [`quill`](#u-9f3326cb5f) |
+| <a id="u-d14970d2a7"></a>L260 | 赋值 | `PAINTINGS` | （待补） |  |
+
+### `design/cards/fetch.mjs` <a id="f-60314b0d9b"></a>
+
+> （小结待补）
+
+- 类型 js · 73 行 · 3,288 字节 · blob `7eb6ab4f2c` · 解析：acorn (module) · 索引单元 24
+- 被引用：[`design/cards/README.md`](07-design-data.md#f-5a4ae27607)、[`design/icons/README.md`](07-design-data.md#f-c9ec7623fb)
+- 引用：[`design/cards/arts.json`](07-design-data.md#f-b9de90548b)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-1f7b3a8af9"></a>L8 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-fb3e8617b8"></a>L9 | `node:path` | `path` | 外部模块 |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-78c5977930"></a>L11 | const | `[cache]` | （待补） |  |
+| <a id="u-fc59fcdc2b"></a>L12 | const | `here` | （待补） |  |
+| <a id="u-ea510fee7c"></a>L13 | const | `STORE` | （待补） |  |
+| <a id="u-18a1a8b639"></a>L14 | const | `WIKI` | （待补） |  |
+| <a id="u-65c4d1b7f5"></a>L15–19 | const | `FOLDERS` 键：`images` `backgrounds` `props` `skills` `items` `bands` | （待补） |  |
+| <a id="u-587409d354"></a>L20 | const | `options` 键：`headers` | （待补） |  |
+| <a id="u-cfd7236e07"></a>L21 | const | `arts` | （待补） |  |
+| <a id="u-e5a6f6802c"></a>L22 | 函数 | `wait(ms)` | （待补） | ← [`take`](#u-8d7854f560) |
+| <a id="u-ddae875b69"></a>L22 | 回调 | ↳ `Promise(fn) callback(done)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d14cfa86c8"></a>L24–29 | 函数 | `namesIn(value, found)` | （待补） | ← [`for (… of fs.readdirSync(path.join(here, 'recipes…)`](#u-cf64e10cb4) |
+| <a id="u-0613eafa68"></a>L25 | 回调 | ↳ `value.forEach(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-f07fa08e0a"></a>L26 | 回调 | ↳ `Object.values(value).forEach(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-ec89059149"></a>L31–38 | 函数 | `async addressOf(name)` | （待补） | ← [`take`](#u-8d7854f560) |
+| <a id="u-8d7854f560"></a>L40–58 | 函数 | `async take(name)` | ⚠️（代码已改，这段说明待核对）从列表里随机取若干位不同的干员。 | → [`addressOf`](#u-ec89059149) [`wait`](#u-e5a6f6802c)<br>← [`Promise.all(Array.from({ length: 4 }, async () => {…)`](#u-e116c1b792) |
+| <a id="u-c34a7fe070"></a>L60 | const | `wanted` | （待补） |  |
+| <a id="u-cf64e10cb4"></a>L61–63 | 语句 | `for (… of fs.readdirSync(path.join(here, 'recipes…)` | （待补） | → [`namesIn`](#u-d14cfa86c8) |
+| <a id="u-c31dcfafdc"></a>L64 | const | `queue` | （待补） |  |
+| <a id="u-6d44f293cd"></a>L65 | const | `missing` | （待补） |  |
+| <a id="u-e116c1b792"></a>L66–71 | 语句 | `Promise.all(Array.from({ length: 4 }, async () => {…)` | （待补） | → [`take`](#u-8d7854f560) |
+| <a id="u-e2b31dc0e7"></a>L66–71 | 回调 | ↳ `async Array.from({ length: 4 }) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f896998c9e"></a>L72 | 语句 | `console.log('要 ${wanted.size} 份，缺 ${missing.length} 份')` | （待补） |  |
+| <a id="u-6183a6725f"></a>L73 | 语句 | `if (missing.length)` | （待补） |  |
+
+### `design/cards/pieces.py` <a id="f-827593ec4f"></a>
+
+> （小结待补）
+
+- 类型 python · 176 行 · 8,645 字节 · blob `82a7947396` · 解析：python ast · 索引单元 21
+- 被引用：[`design/cards/bake.py`](#f-1c90ae9fe1)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-1327a2240f"></a>L1 | 语句 | `"""取料：从原图里切出一块，放大到牌面要的清晰度，按需要翻转、转角、变色、留一部分。"""` | （待补） |  |
+| <a id="u-0e52eb291c"></a>L2 | import | `import hashlib` | （仅为副作用导入） |  |
+| <a id="u-aa285b026f"></a>L3 | import | `import subprocess` | （仅为副作用导入） |  |
+| <a id="u-88795492a8"></a>L4 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-d91dadea96"></a>L6 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-782ea1e600"></a>L7 | import | `from PIL import Image, ImageFilter` | （仅为副作用导入） |  |
+| <a id="u-cf1f6a838d"></a>L8 | import | `from scipy import ndimage` | （仅为副作用导入） |  |
+| <a id="u-43fd24f98f"></a>L10 | 赋值 | `WIDE, HIGH` | （待补） |  |
+| <a id="u-96d3e316a4"></a>L11 | 赋值 | `ENLARGE_FROM` | （待补） |  |
+| <a id="u-36f0fc6d9f"></a>L14–26 | 赋值 | `TONES` | （待补） |  |
+| <a id="u-a491c035ae"></a>L29–88 | 类 | `Store` | （待补） |  |
+| <a id="u-8abc03712b"></a>L32–37 | 函数 | ↳ `__init__` | （待补） |  |
+| <a id="u-9936cfe1f9"></a>L39–42 | 函数 | ↳ `path` | （待补） |  |
+| <a id="u-57edb1d807"></a>L44–72 | 函数 | ↳ `cut` | （待补） |  |
+| <a id="u-016a0d26d9"></a>L74–88 | 函数 | ↳ `enlarged` | （待补） |  |
+| <a id="u-2edfffcc35"></a>L91–99 | 函数 | `enlarge` | （待补） |  |
+| <a id="u-7c7eed7041"></a>L102–108 | 函数 | `recolor` | （待补） | ← [`place`](#u-59e9a18453) |
+| <a id="u-ec73cb9796"></a>L111–116 | 函数 | `emblem` | （待补） |  |
+| <a id="u-d61e28007b"></a>L119–128 | 函数 | `mask_of` | （待补） | ← [`place`](#u-59e9a18453) |
+| <a id="u-59e9a18453"></a>L131–169 | 函数 | `place` | （待补） | → [`mask_of`](#u-d61e28007b) [`recolor`](#u-7c7eed7041) |
+| <a id="u-c685dde29c"></a>L172–176 | 函数 | `halo` | （待补） |  |
+
 ### `design/farm/cut-art.py` <a id="f-123440f382"></a>
 
 > 给 `draw-art.py` 画的农庄图抠底、裁切、统一大小，存成 WebP。
@@ -1997,6 +2224,85 @@
 | <a id="u-2443b16c3d"></a>L33–41 | 函数 | `main` | 入口：取字体最粗的一档，生成 `BIG`（缘缘庄）和 `SMALL`（通行证）两组轮廓写进输出文件。 | → [`outline`](#u-b15558aaa5)<br>← [`if __name__ == '__main__': main()`](#u-245709e84b) |
 | <a id="u-245709e84b"></a>L44–45 | 语句 | `if __name__ == '__main__': main()` | 直接运行脚本时执行 `main`。 | → [`main`](#u-2443b16c3d) |
 
+### `design/icons/bake.py` <a id="f-941d577f67"></a>
+
+> （小结待补）
+
+- 类型 python · 111 行 · 5,168 字节 · blob `aa5eb36189` · 解析：python ast · 索引单元 17
+- 被引用：[`design/icons/README.md`](07-design-data.md#f-c9ec7623fb)、[`design/props/README.md`](07-design-data.md#f-5a6c6b68f2)
+- 引用：[`design/icons/chips.py`](#f-d392585357)、[`design/icons/icons.json`](07-design-data.md#f-63c356f954)、[`design/icons/mask.json`](07-design-data.md#f-ebb5c3db44)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-7d77ec9840"></a>L1–6 | 语句 | `""" 收藏品、分队、芯片图标：裁到内容、统一大小、转成透明底 webp。 用法：python design/icons/bake.py 藏` | （待补） |  |
+| <a id="u-fdbfd5db3c"></a>L7 | import | `import json` | （仅为副作用导入） |  |
+| <a id="u-7bf2af28e4"></a>L8 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-d923693ff2"></a>L9 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-e8470111f3"></a>L11 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-838ade3ad9"></a>L12 | import | `from PIL import Image, ImageChops, ImageDraw, ImageFilter` | （仅为副作用导入） |  |
+| <a id="u-7eebf85c9f"></a>L14 | import | `from chips import GLYPHS, chip` | （仅为副作用导入） |  |
+| <a id="u-38f6a858da"></a>L15 | import | `from touch import touch` | （仅为副作用导入） |  |
+| <a id="u-3bc142478a"></a>L17 | 赋值 | `SIDE` | （待补） |  |
+| <a id="u-720e41a748"></a>L18 | 赋值 | `MASKS` | （待补） |  |
+| <a id="u-a6cb5c0ed7"></a>L21–30 | 函数 | `fit` | ⚠️（代码已改，这段说明待核对）在当前队伍里加上这一位的得分。 | ← [`relic`](#u-43202ada82) [`model`](#u-e4223954b3) [`cutout`](#u-c1d93d64d2) [`band`](#u-e931b3010b) |
+| <a id="u-43202ada82"></a>L33–38 | 函数 | `relic` | （待补） | → [`fit`](#u-a6cb5c0ed7)<br>← [`main`](#u-2782963ac5) |
+| <a id="u-e4223954b3"></a>L41–49 | 函数 | `model` | （待补） | → [`fit`](#u-a6cb5c0ed7)<br>← [`main`](#u-2782963ac5) |
+| <a id="u-c1d93d64d2"></a>L52–63 | 函数 | `cutout` | （待补） | → [`fit`](#u-a6cb5c0ed7)<br>← [`main`](#u-2782963ac5) |
+| <a id="u-e931b3010b"></a>L66–77 | 函数 | `band` | （待补） | → [`fit`](#u-a6cb5c0ed7)<br>← [`main`](#u-2782963ac5) |
+| <a id="u-2782963ac5"></a>L80–107 | 函数 | `main` | （待补） | → [`band`](#u-e931b3010b) [`cutout`](#u-c1d93d64d2) [`model`](#u-e4223954b3) [`relic`](#u-43202ada82)<br>← [`if __name__ == '__main__': main()`](#u-0f8dffb3db) |
+| <a id="u-0f8dffb3db"></a>L110–111 | 语句 | `if __name__ == '__main__': main()` | ⚠️（代码已改，这段说明待核对）直接运行脚本时执行 `main`。 | → [`main`](#u-2782963ac5) |
+
+### `design/icons/chips.py` <a id="f-d392585357"></a>
+
+> （小结待补）
+
+- 类型 python · 137 行 · 4,593 字节 · blob `afa2fac936` · 解析：python ast · 索引单元 25
+- 被引用：[`design/icons/README.md`](07-design-data.md#f-c9ec7623fb)、[`design/icons/bake.py`](#f-941d577f67)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-fcec36c94c"></a>L1 | 语句 | `"""芯片图标：自己画的，不用官方素材。同一块芯片外壳，中间的符号和颜色各不相同。"""` | （待补） |  |
+| <a id="u-867be26eac"></a>L2 | import | `import math` | （仅为副作用导入） |  |
+| <a id="u-283596674f"></a>L4 | import | `from PIL import Image, ImageChops, ImageDraw, ImageFilter` | （仅为副作用导入） |  |
+| <a id="u-64528d6065"></a>L6 | 赋值 | `SIZE` | （待补） |  |
+| <a id="u-09a3ae7f44"></a>L7 | 赋值 | `MID` | （待补） |  |
+| <a id="u-ad159481d1"></a>L8 | 赋值 | `THICK` | （待补） |  |
+| <a id="u-ddc023db12"></a>L11–14 | 函数 | `line` | （待补） | ← [`arc`](#u-2d45ba096e) [`nimble`](#u-631d7793d3) [`circuit`](#u-97b89dfca3) [`light`](#u-d4f26577cb) [`prime`](#u-2b42084071) [`relay`](#u-f81e5b22bc) …+4 |
+| <a id="u-2d45ba096e"></a>L17–19 | 函数 | `arc` | （待补） | → [`line`](#u-ddc023db12)<br>← [`hold`](#u-19f679d907) [`echo`](#u-7f1cb3ec46) [`recall`](#u-e8a02fdc0e) |
+| <a id="u-9244908664"></a>L22–23 | 函数 | `dot` | （待补） | ← [`circuit`](#u-97b89dfca3) [`echo`](#u-7f1cb3ec46) [`reap`](#u-841b8c246f) |
+| <a id="u-631d7793d3"></a>L26–28 | 函数 | `nimble` | （待补） | → [`line`](#u-ddc023db12) |
+| <a id="u-19f679d907"></a>L31–35 | 函数 | `hold` | （待补） | → [`arc`](#u-2d45ba096e) |
+| <a id="u-97b89dfca3"></a>L38–42 | 函数 | `circuit` | （待补） | → [`dot`](#u-9244908664) [`line`](#u-ddc023db12) |
+| <a id="u-7f1cb3ec46"></a>L45–48 | 函数 | `echo` | （待补） | → [`arc`](#u-2d45ba096e) [`dot`](#u-9244908664) |
+| <a id="u-e8a02fdc0e"></a>L51–53 | 函数 | `recall` | （待补） | → [`arc`](#u-2d45ba096e) |
+| <a id="u-d4f26577cb"></a>L56–59 | 函数 | `light` | （待补） | → [`line`](#u-ddc023db12) |
+| <a id="u-a97e882289"></a>L62–63 | 函数 | `over` | （待补） |  |
+| <a id="u-2b42084071"></a>L66–68 | 函数 | `prime` | （待补） | → [`line`](#u-ddc023db12) |
+| <a id="u-f81e5b22bc"></a>L71–74 | 函数 | `relay` | （待补） | → [`line`](#u-ddc023db12) |
+| <a id="u-841b8c246f"></a>L77–80 | 函数 | `reap` | （待补） | → [`dot`](#u-9244908664) [`line`](#u-ddc023db12) |
+| <a id="u-148db63feb"></a>L83–86 | 函数 | `notch` | （待补） | → [`line`](#u-ddc023db12) |
+| <a id="u-2d3f0bf3bc"></a>L89–93 | 函数 | `charge` | （待补） | → [`line`](#u-ddc023db12) |
+| <a id="u-200e9c817c"></a>L96–99 | 函数 | `resonate` | （待补） | → [`line`](#u-ddc023db12) |
+| <a id="u-9962934f38"></a>L102–110 | 赋值 | `GLYPHS` | （待补） |  |
+| <a id="u-f99634c9dc"></a>L113–116 | 函数 | `shade` | （待补） | ← [`chip`](#u-50038f8ba2) |
+| <a id="u-50038f8ba2"></a>L119–137 | 函数 | `chip` | （待补） | → [`shade`](#u-f99634c9dc) |
+
+### `design/icons/touch.py` <a id="f-8ffb0a09e5"></a>
+
+> （小结待补）
+
+- 类型 python · 32 行 · 1,490 字节 · blob `5938560a12` · 解析：python ast · 索引单元 7
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-fb9f031bab"></a>L1 | 语句 | `"""在官方藏品图上的小改动：换颜色，或添几笔划痕、红圈。坐标按 192 见方的成图写。"""` | （待补） |  |
+| <a id="u-a0e19ffcdd"></a>L2 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-f0e6b8c4f6"></a>L3 | import | `from PIL import Image, ImageDraw, ImageFilter` | （仅为副作用导入） |  |
+| <a id="u-5d1f88c96e"></a>L5 | 赋值 | `TINTS` | （待补） |  |
+| <a id="u-b5b2f4e591"></a>L6–9 | 赋值 | `STROKES` | （待补） |  |
+| <a id="u-b3ef926840"></a>L12–16 | 函数 | `tint` | （待补） | ← [`touch`](#u-58b17e1a34) |
+| <a id="u-58b17e1a34"></a>L19–32 | 函数 | `touch` | （待补） | → [`tint`](#u-b3ef926840) |
+
 ### `design/play/make-font.py` <a id="f-48e7ccd540"></a>
 
 > 裁出残响远征标题字体的脚本：收集会用到的字，从思源黑体里裁出粗体子集。
@@ -2054,4 +2360,1149 @@
 | <a id="u-dc84e4c45e"></a>L57 | 赋值 | `jobs` | 要存的图的清单，先放远征大厅用的整张海报。 |  |
 | <a id="u-8580bb4523"></a>L58–61 | 语句 | `for name, screens in HOME.items(): for screen, (box, height) in screen` | 把首页每张图的每种屏幕、每种倍率加进清单。 |  |
 | <a id="u-9e173af762"></a>L62–63 | 语句 | `with ThreadPoolExecutor(3) as pool: list(pool.map(lambda job: save(*jo` | 开三个线程把清单里的图都存好。 | → [`save`](#u-b514959aa0) |
+
+### `design/props/bake.py` <a id="f-4b0f279e09"></a>
+
+> （小结待补）
+
+- 类型 python · 65 行 · 2,893 字节 · blob `a53c0bfc5a` · 解析：python ast · 索引单元 13
+- 被引用：[`design/props/README.md`](07-design-data.md#f-5a6c6b68f2)、[`design/props/render.mjs`](#f-54f8fbfdf4)
+- 引用：[`design/props/official.json`](07-design-data.md#f-7b9e1f3a8a)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-823aa6d5ca"></a>L1–5 | 语句 | `""" 房间物件：渲染好的 PNG → 512 见方的透明底 webp；official.json 里的几件用官方藏品图放大。 用法：pyt` | （待补） |  |
+| <a id="u-4c4aeeecf8"></a>L6 | import | `import json` | （仅为副作用导入） |  |
+| <a id="u-bebc03b0ba"></a>L7 | import | `import shutil` | （仅为副作用导入） |  |
+| <a id="u-421d759975"></a>L8 | import | `import subprocess` | （仅为副作用导入） |  |
+| <a id="u-bc9683959c"></a>L9 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-394bb26664"></a>L10 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-c1dbda7683"></a>L12 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-a8c0b3bde4"></a>L13 | import | `from PIL import Image` | （仅为副作用导入） |  |
+| <a id="u-09550263a2"></a>L15 | 赋值 | `SIDE` | （待补） |  |
+| <a id="u-4fd0ea57e4"></a>L18–40 | 函数 | `official` | （待补） | ← [`main`](#u-c7f9e8db7a) |
+| <a id="u-a83013bd3a"></a>L43–50 | 函数 | `rendered` | （待补） | ← [`main`](#u-c7f9e8db7a) |
+| <a id="u-c7f9e8db7a"></a>L53–61 | 函数 | `main` | （待补） | → [`official`](#u-4fd0ea57e4) [`rendered`](#u-a83013bd3a)<br>← [`if __name__ == '__main__': main()`](#u-d2dd233472) |
+| <a id="u-d2dd233472"></a>L64–65 | 语句 | `if __name__ == '__main__': main()` | ⚠️（代码已改，这段说明待核对）直接运行脚本时执行 `main`。 | → [`main`](#u-c7f9e8db7a) |
+
+### `design/props/furniture.js` <a id="f-5f802f1cd2"></a>
+
+> （小结待补）
+
+- 类型 js · 310 行 · 12,936 字节 · blob `2ea1be4c1c` · 解析：acorn (module) · 索引单元 47
+- 被引用：[`design/props/README.md`](07-design-data.md#f-5a6c6b68f2)、[`design/props/keepsakes.js`](#f-689a888eaa)、[`design/props/page.js`](#f-eba893d339)、[`design/props/rooms-a.js`](#f-c56615c310)
+- 引用：[`design/props/kit.js`](#f-2687ab19b3)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-b1937f32db"></a>L2 | `three` | `THREE` | 外部模块 |
+| <a id="u-afd6d2a251"></a>L3–5 | `./kit.js` | `ball, box, cut, dice, glow, group, lathe, metal, paint, place, printed, put, ring, sheet, tube, wood` | [`design/props/kit.js`](#f-2687ab19b3) |
+
+**导出**：[`bitingChest`](#u-a0d878fc7d)、[`cube`](#u-73882cbb65)、[`FURNITURE`](#u-d6976987ba)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-7ed8270c6c"></a>L7 | const | `IRON` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-1546fa6d08"></a>L8 | const | `BRASS` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-ad6e3137b3"></a>L9 | const | `DARK` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-357191fa48"></a>L10 | const | `BOARD` | （待补） | → [`wood`](#u-334d7ae455) |
+| <a id="u-925ba69c91"></a>L13 | const | `CHEST` 键：`center` `radius` | （待补） |  |
+| <a id="u-f850d5c2d7"></a>L15–34 | 函数 | `chestBody()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`ball`](#u-983d586c36) [`ring`](#u-d39c4aab73)<br>← [`chest`](#u-bb20ac389f) [`mimic_body`](#u-0a307e9ff8) |
+| <a id="u-b02b44543e"></a>L36–49 | 函数 | `chestLid()` | （待补） | → [`place`](#u-b2a4c2c4e9) [`wood`](#u-334d7ae455) [`put`](#u-19e134baaf) [`metal`](#u-0783aa2f7e) [`box`](#u-9830f9d23a) [`tube`](#u-cc2720687a)<br>← [`chest`](#u-bb20ac389f) [`bitingChest`](#u-a0d878fc7d) |
+| <a id="u-9d186dd20b"></a>L44 | 回调 | ↳ `lid.children.forEach(fn) callback(part)` | （内联小回调） |  |
+| <a id="u-ac2b41ebf3"></a>L51–61 | 函数 | `gold()` | （待补） | → [`dice`](#u-deea8b0966) [`roll`](#u-9ce310786f) [`put`](#u-19e134baaf) [`tube`](#u-cc2720687a)<br>← [`chest`](#u-bb20ac389f) |
+| <a id="u-7a84fcb09c"></a>L63–85 | 函数 | `wreck()` | （待补） | → [`dice`](#u-deea8b0966) [`wood`](#u-334d7ae455) [`roll`](#u-9ce310786f) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`ball`](#u-983d586c36) …+1<br>← [`chest`](#u-bb20ac389f) |
+| <a id="u-bb20ac389f"></a>L87–93 | 函数 | `chest(stage)` | （待补） | → [`wreck`](#u-7a84fcb09c) [`place`](#u-b2a4c2c4e9) [`chestLid`](#u-b02b44543e) [`group`](#u-cc4222436e) [`chestBody`](#u-f850d5c2d7) [`gold`](#u-ac2b41ebf3)<br>← [`FURNITURE.chest_closed`](#u-ffc8cf1d0c) [`FURNITURE.chest_open`](#u-aec3a39f0e) [`FURNITURE.chest_burst`](#u-e1dd4f1602) |
+| <a id="u-a0d878fc7d"></a>L96–114 | 函数 | `bitingChest()` | （待补） | → [`paint`](#u-e658b54114) [`put`](#u-19e134baaf) [`lathe`](#u-a3d25a3900) [`box`](#u-9830f9d23a) [`glow`](#u-69d086ba37) [`cut`](#u-56c7fa4027) …+3<br>← [`ROOMS_A`](#u-1cef690524) |
+| <a id="u-0a307e9ff8"></a>L110 | 函数 | ↳ `mimic_body()` | （待补） | → [`group`](#u-cc4222436e) [`chestBody`](#u-f850d5c2d7) |
+| <a id="u-a1c8f8e302"></a>L111 | 函数 | ↳ `mimic_lid()` | （待补） |  |
+| <a id="u-f205118e71"></a>L112 | 函数 | ↳ `mimic_teeth()` | （待补） | → [`group`](#u-cc4222436e) |
+| <a id="u-0db5798dbe"></a>L116–124 | 函数 | `gavel()` | （待补） | → [`lathe`](#u-a3d25a3900) [`wood`](#u-334d7ae455) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`tube`](#u-cc2720687a) [`place`](#u-b2a4c2c4e9) |
+| <a id="u-16e14f9fbc"></a>L126–129 | 函数 | `block()` | （待补） | → [`lathe`](#u-a3d25a3900) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`wood`](#u-334d7ae455) [`tube`](#u-cc2720687a) |
+| <a id="u-a630bfa03b"></a>L132–157 | 函数 | `wheel()` | （待补） | → [`sheet`](#u-1f1dda8a51) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`printed`](#u-9e31d7a9c5) [`ring`](#u-d39c4aab73) [`tube`](#u-cc2720687a) …+3 |
+| <a id="u-a44e728ef4"></a>L134–143 | 回调 | ↳ `sheet(1024) callback(pen)` | （待补） |  |
+| <a id="u-bfc19b9dc6"></a>L136–142 | 回调 | 　↳ `colors.forEach(fn) callback(color, i)` | （待补） |  |
+| <a id="u-9c43800cf9"></a>L159–163 | 函数 | `pointer()` | （待补） | → [`cut`](#u-56c7fa4027) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`metal`](#u-0783aa2f7e) [`ball`](#u-983d586c36) |
+| <a id="u-52873e7a9e"></a>L165–168 | const | `PIPS` 键：`1` `2` `3` `4` `5` `6` | （待补） |  |
+| <a id="u-73882cbb65"></a>L171–189 | 函数 | `cube(top, front, side, body, pip)` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`face`](#u-109aa04d52) [`flatten`](#u-74fef070cf)<br>← [`roll`](#u-9ce310786f) [`KEEPSAKES.bone_dice`](#u-fe7ac4a298) |
+| <a id="u-109aa04d52"></a>L173–176 | 函数 | ↳ `face(number, at)` | （待补） | → [`place`](#u-b2a4c2c4e9) [`put`](#u-19e134baaf) [`ball`](#u-983d586c36)<br>← [`cube`](#u-73882cbb65) |
+| <a id="u-692d8912e4"></a>L173–176 | 回调 | 　↳ `PIPS[number].forEach(fn) callback([u, v])` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-74fef070cf"></a>L177–181 | 函数 | ↳ `flatten(axis)` | （待补） | ← [`cube`](#u-73882cbb65) |
+| <a id="u-7c0b404e0e"></a>L177–181 | 回调 | 　↳ `solid.children.slice(1).forEach(fn) callback(dot)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3b79eac6f6"></a>L182 | 回调 | ↳ `face(top) callback(u, v)` | （内联小回调） |  |
+| <a id="u-0a0a8e6c8b"></a>L184 | 回调 | ↳ `face(front) callback(u, v)` | （内联小回调） |  |
+| <a id="u-47770f6fbd"></a>L186 | 回调 | ↳ `face(side) callback(u, v)` | （内联小回调） |  |
+| <a id="u-5bbd183c58"></a>L191 | const | `SIDES` 键：`1` `2` `3` `4` `5` `6` | （待补） |  |
+| <a id="u-9ce310786f"></a>L192–195 | 函数 | `roll(top)` | （待补） | → [`cube`](#u-73882cbb65) [`paint`](#u-e658b54114)<br>← [`gold`](#u-ac2b41ebf3) [`wreck`](#u-7a84fcb09c) [`FURNITURE`](#u-d6976987ba) |
+| <a id="u-7c9d72b5c3"></a>L192–195 | 回调 | ↳ `(anonymous fn)()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0f4a8061a5"></a>L197–230 | 函数 | `vault(open)` | （待补） | → [`metal`](#u-0783aa2f7e) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`tube`](#u-cc2720687a) [`ball`](#u-983d586c36) …+1<br>← [`FURNITURE.safe_closed`](#u-3050b37edc) [`FURNITURE.safe_open`](#u-ff4c5c53f1) |
+| <a id="u-7b370667d0"></a>L233–240 | 函数 | `cup()` | （待补） | → [`lathe`](#u-a3d25a3900) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`metal`](#u-0783aa2f7e) [`tube`](#u-cc2720687a) [`ring`](#u-d39c4aab73) |
+| <a id="u-9198899b3e"></a>L242–282 | const | `BACK` | （待补） | → [`sheet`](#u-1f1dda8a51) |
+| <a id="u-8c327f8b3e"></a>L242–282 | 回调 | ↳ `sheet(768) callback(pen, wide, high)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-02bcbcfd0d"></a>L284–288 | 函数 | `cardBack()` | （待补） | → [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`paint`](#u-e658b54114) [`printed`](#u-9e31d7a9c5) |
+| <a id="u-d6976987ba"></a>L290–309 | const | `FURNITURE` 键：`chest_closed` `chest_open` `chest_burst` `gavel` `gavel_block` `wheel` `wheel_pointer` `dice_1` `dice_2` `dice_3` `dice_4` `dice_5` … | （待补） | → [`roll`](#u-9ce310786f) |
+| <a id="u-ffc8cf1d0c"></a>L291 | 函数 | ↳ `FURNITURE.chest_closed()` | （待补） | → [`chest`](#u-bb20ac389f) |
+| <a id="u-aec3a39f0e"></a>L292 | 函数 | ↳ `FURNITURE.chest_open()` | （待补） | → [`chest`](#u-bb20ac389f) |
+| <a id="u-e1dd4f1602"></a>L293 | 函数 | ↳ `FURNITURE.chest_burst()` | （待补） | → [`chest`](#u-bb20ac389f) |
+| <a id="u-3050b37edc"></a>L304 | 函数 | ↳ `FURNITURE.safe_closed()` | （待补） | → [`vault`](#u-0f4a8061a5) |
+| <a id="u-ff4c5c53f1"></a>L305 | 函数 | ↳ `FURNITURE.safe_open()` | （待补） | → [`vault`](#u-0f4a8061a5) |
+| <a id="u-f30d5b426c"></a>L307 | 函数 | ↳ `FURNITURE.cup_ball()` | （待补） | → [`put`](#u-19e134baaf) [`ball`](#u-983d586c36) [`paint`](#u-e658b54114) |
+
+### `design/props/gear.js` <a id="f-6fa7152dff"></a>
+
+> （小结待补）
+
+- 类型 js · 244 行 · 12,561 字节 · blob `0545f71b6d` · 解析：acorn (module) · 索引单元 28
+- 被引用：[`design/props/README.md`](07-design-data.md#f-5a6c6b68f2)、[`design/props/page.js`](#f-eba893d339)
+- 引用：[`design/props/kit.js`](#f-2687ab19b3)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-65402c346f"></a>L2 | `three` | `THREE` | 外部模块 |
+| <a id="u-970cb7e665"></a>L3 | `./kit.js` | `ball, box, cut, dice, glass, glow, group, lathe, metal, paint, place, printed, put, ring, rope, sheet, tube, wood` | [`design/props/kit.js`](#f-2687ab19b3) |
+
+**导出**：[`GEAR`](#u-6873dca1e2)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-a1cd46820e"></a>L5 | const | `IRON` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-5f9a5b4e1d"></a>L6 | const | `DARK` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-e2545e78b2"></a>L7 | const | `BRASS` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-76144cc808"></a>L8 | const | `CORD` | （待补） | → [`paint`](#u-e658b54114) |
+| <a id="u-4ef906a817"></a>L10–15 | 函数 | `round(tip)` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`lathe`](#u-a3d25a3900)<br>← [`tracerBelt`](#u-e0701e61a5) |
+| <a id="u-e0701e61a5"></a>L17–26 | 函数 | `tracerBelt()` | （待补） | → [`place`](#u-b2a4c2c4e9) [`round`](#u-4ef906a817) [`glow`](#u-69d086ba37) [`metal`](#u-0783aa2f7e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) |
+| <a id="u-778811f5c2"></a>L28–38 | 函数 | `rainShard()` | （待补） | → [`metal`](#u-0783aa2f7e) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`blade`](#u-c1146632fb) |
+| <a id="u-c1146632fb"></a>L29 | 函数 | ↳ `blade(long, wide)` | （待补） | → [`cut`](#u-56c7fa4027)<br>← [`rainShard`](#u-778811f5c2) |
+| <a id="u-5137b48051"></a>L40–52 | 函数 | `arrowhead()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`cut`](#u-56c7fa4027) [`metal`](#u-0783aa2f7e) [`tube`](#u-cc2720687a) [`wood`](#u-334d7ae455) …+3 |
+| <a id="u-bc740648da"></a>L54–63 | 函数 | `icepick()` | （待补） | → [`cut`](#u-56c7fa4027) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`metal`](#u-0783aa2f7e) [`paint`](#u-e658b54114) …+2 |
+| <a id="u-829900f83e"></a>L65–75 | 函数 | `nails()` | （待补） | → [`dice`](#u-deea8b0966) [`lathe`](#u-a3d25a3900) [`put`](#u-19e134baaf) [`metal`](#u-0783aa2f7e) |
+| <a id="u-13c644ca6f"></a>L77–91 | 函数 | `pin()` | （待补） | → [`dice`](#u-deea8b0966) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`paint`](#u-e658b54114) [`lathe`](#u-a3d25a3900) …+2 |
+| <a id="u-adbf1016d5"></a>L93–106 | 函数 | `redWire()` | （待补） | → [`paint`](#u-e658b54114) [`metal`](#u-0783aa2f7e) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`rope`](#u-4aa70a7dd6) |
+| <a id="u-d29b6fa2ee"></a>L108–120 | 函数 | `cap()` | （待补） | → [`lathe`](#u-a3d25a3900) [`put`](#u-19e134baaf) [`paint`](#u-e658b54114) [`rope`](#u-4aa70a7dd6) [`box`](#u-9830f9d23a) [`tube`](#u-cc2720687a) …+1 |
+| <a id="u-535fcec0c4"></a>L111–114 | 回调 | ↳ `[-0.74, 0, 0.74].forEach(fn) callback(x, i)` | （待补） |  |
+| <a id="u-25529749ba"></a>L122–142 | 函数 | `lantern()` | （待补） | → [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`lathe`](#u-a3d25a3900) [`tube`](#u-cc2720687a) [`ring`](#u-d39c4aab73) …+1 |
+| <a id="u-a1455c8bdd"></a>L144–157 | 函数 | `sled()` | （待补） | → [`wood`](#u-334d7ae455) [`paint`](#u-e658b54114) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`rope`](#u-4aa70a7dd6) [`tube`](#u-cc2720687a) |
+| <a id="u-903cf13a57"></a>L159–168 | 函数 | `anchor()` | （待补） | → [`metal`](#u-0783aa2f7e) [`put`](#u-19e134baaf) [`ring`](#u-d39c4aab73) [`place`](#u-b2a4c2c4e9) [`group`](#u-cc4222436e) |
+| <a id="u-58e63e2a00"></a>L170–183 | 函数 | `geta()` | （待补） | → [`wood`](#u-334d7ae455) [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`sole`](#u-8c1460df16) [`box`](#u-9830f9d23a) …+3 |
+| <a id="u-8c1460df16"></a>L172 | 函数 | ↳ `sole()` | （待补） | → [`cut`](#u-56c7fa4027)<br>← [`geta`](#u-58e63e2a00) |
+| <a id="u-7ed4a608a2"></a>L185–191 | const | `PAGE` | （待补） | → [`sheet`](#u-1f1dda8a51) |
+| <a id="u-769af3359f"></a>L185–191 | 回调 | ↳ `sheet(512) callback(pen)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-95142dcea8"></a>L193–207 | 函数 | `shredder()` | （待补） | → [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`glow`](#u-69d086ba37) [`printed`](#u-9e31d7a9c5) …+2 |
+| <a id="u-c00415eda0"></a>L209–217 | 函数 | `doorbell()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`ring`](#u-d39c4aab73) [`tube`](#u-cc2720687a) [`paint`](#u-e658b54114) …+3 |
+| <a id="u-6873dca1e2"></a>L219–244 | const | `GEAR` 键：`tracer_belt` `rain_shard` `arrowhead` `icepick` `nails` `pin` `red_wire` `cap` `lantern` `sled` `anchor` `geta` … | （待补） |  |
+| <a id="u-f6ce0bf225"></a>L234–243 | 函数 | ↳ `GEAR.vial()` | （待补） | → [`lathe`](#u-a3d25a3900) [`put`](#u-19e134baaf) [`tube`](#u-cc2720687a) [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`glass`](#u-4d4212a1d0) …+1 |
+
+### `design/props/keepsakes.js` <a id="f-689a888eaa"></a>
+
+> （小结待补）
+
+- 类型 js · 259 行 · 13,107 字节 · blob `5b7f357dbc` · 解析：acorn (module) · 索引单元 38
+- 被引用：[`design/props/README.md`](07-design-data.md#f-5a6c6b68f2)、[`design/props/page.js`](#f-eba893d339)
+- 引用：[`design/props/furniture.js`](#f-5f802f1cd2)、[`design/props/kit.js`](#f-2687ab19b3)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-18920a9f32"></a>L2 | `three` | `THREE` | 外部模块 |
+| <a id="u-6e80f3ff8b"></a>L3 | `./furniture.js` | `cube` | [`design/props/furniture.js`](#f-5f802f1cd2) |
+| <a id="u-37eebc34fe"></a>L4 | `./kit.js` | `around, ball, box, cut, dice, glass, glow, group, lathe, metal, paint, place, printed, put, ring, rope, sheet, tube, warp` | [`design/props/kit.js`](#f-2687ab19b3) |
+
+**导出**：[`KEEPSAKES`](#u-36592fe022)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-3a877d1795"></a>L6 | const | `GOLD` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-ec17d2983c"></a>L7 | const | `SILVER` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-f2c0565f62"></a>L8 | const | `DARK` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-e727912825"></a>L10–25 | 函数 | `domino()` | （待补） | → [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`ball`](#u-983d586c36) [`place`](#u-b2a4c2c4e9) |
+| <a id="u-d1568ef34e"></a>L15–23 | 回调 | ↳ `lean.forEach(fn) callback(turn, i)` | （待补） |  |
+| <a id="u-1a38a08c92"></a>L27–28 | const | `WOLF` | （待补） |  |
+| <a id="u-f6f78d8f50"></a>L30–42 | 函数 | `wolfTag()` | （待补） | → [`cut`](#u-56c7fa4027) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`metal`](#u-0783aa2f7e) [`dice`](#u-deea8b0966) [`box`](#u-9830f9d23a) …+3 |
+| <a id="u-ad19bb8fc0"></a>L44–52 | 函数 | `monocle()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`ring`](#u-d39c4aab73) [`tube`](#u-cc2720687a) [`glass`](#u-4d4212a1d0) [`cut`](#u-56c7fa4027) …+1 |
+| <a id="u-2327e2cdfa"></a>L49 | 回调 | ↳ `links.forEach(fn) callback(at, i)` | （内联小回调） |  |
+| <a id="u-1c5b02dfc5"></a>L54–67 | 函数 | `sandglass()` | （待补） | → [`lathe`](#u-a3d25a3900) [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`tube`](#u-cc2720687a) [`glass`](#u-4d4212a1d0) …+4 |
+| <a id="u-22de86d544"></a>L63 | 回调 | ↳ `around(3) callback()` | （内联小回调） |  |
+| <a id="u-2d5316fa2a"></a>L69–87 | 函数 | `face(back, ink, hands)` | （待补） | → [`sheet`](#u-1f1dda8a51)<br>← [`KEEPSAKES.watch`](#u-d08cb9a8d0) [`KEEPSAKES.stopped_watch`](#u-f9097f2a40) |
+| <a id="u-0ea85c4bb9"></a>L70–86 | 回调 | ↳ `sheet(1024) callback(pen)` | （待补） |  |
+| <a id="u-5e92e30e68"></a>L89–104 | 函数 | `pocketWatch(texture, cracked)` | （待补） | → [`put`](#u-19e134baaf) [`printed`](#u-9e31d7a9c5) [`group`](#u-cc4222436e) [`lathe`](#u-a3d25a3900) [`ring`](#u-d39c4aab73) [`tube`](#u-cc2720687a) …+3<br>← [`KEEPSAKES.watch`](#u-d08cb9a8d0) [`KEEPSAKES.stopped_watch`](#u-f9097f2a40) |
+| <a id="u-60efe0016e"></a>L100 | 回调 | ↳ `spots.map(fn) callback([x, y])` | （内联小回调） |  |
+| <a id="u-f1c53a448f"></a>L106 | const | `fast` | （待补） |  |
+| <a id="u-e39ef20966"></a>L107 | const | `still` | （待补） |  |
+| <a id="u-6ae61ca6eb"></a>L109–126 | 函数 | `tassel()` | （待补） | → [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`rope`](#u-4aa70a7dd6) [`ring`](#u-d39c4aab73) [`lathe`](#u-a3d25a3900) …+2 |
+| <a id="u-2e156decd8"></a>L128–144 | 函数 | `spring()` | （待补） | → [`cut`](#u-56c7fa4027) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`tube`](#u-cc2720687a) [`ring`](#u-d39c4aab73) [`rope`](#u-4aa70a7dd6) |
+| <a id="u-3d912b3754"></a>L146–159 | 函数 | `crown()` | （待补） | → [`paint`](#u-e658b54114) [`cut`](#u-56c7fa4027) [`put`](#u-19e134baaf) |
+| <a id="u-94f45dc5fb"></a>L157 | 回调 | ↳ `model.children.forEach(fn) callback(part)` | （内联小回调） |  |
+| <a id="u-be20a6c410"></a>L161–174 | 函数 | `vane()` | （待补） | → [`metal`](#u-0783aa2f7e) [`cut`](#u-56c7fa4027) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`tube`](#u-cc2720687a) [`box`](#u-9830f9d23a) …+1 |
+| <a id="u-a0ef1869f7"></a>L176–191 | 函数 | `clapper()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`lathe`](#u-a3d25a3900) [`ring`](#u-d39c4aab73) [`dice`](#u-deea8b0966) [`warp`](#u-5bda16b15b) …+2 |
+| <a id="u-5ff498fb23"></a>L189 | 回调 | ↳ `warp(ball(0.58, 18, 12)) callback(x, y, z)` | （内联小回调） |  |
+| <a id="u-dcdde8d5ba"></a>L194–210 | 函数 | `plume(color, tip)` | （待补） | → [`put`](#u-19e134baaf) [`rope`](#u-4aa70a7dd6) [`spine`](#u-b820adf68d) [`paint`](#u-e658b54114) [`dice`](#u-deea8b0966)<br>← [`KEEPSAKES.feather`](#u-788de42d15) [`KEEPSAKES.bookmark`](#u-6e8d70b6c4) |
+| <a id="u-b820adf68d"></a>L196 | 函数 | ↳ `spine(t)` | （待补） | ← [`plume`](#u-dcdde8d5ba) |
+| <a id="u-5e3d5559c6"></a>L197 | 回调 | ↳ `[0, 0.25, 0.5, 0.75, 1].map(fn) callback(t)` | （内联小回调） |  |
+| <a id="u-36592fe022"></a>L212–259 | const | `KEEPSAKES` 键：`domino` `wolf_tag` `monocle` `sandglass` `watch` `stopped_watch` `tassel` `spring` `crown` `vane` `clapper` `bone_dice` … | （待补） |  |
+| <a id="u-d08cb9a8d0"></a>L217 | 函数 | ↳ `KEEPSAKES.watch()` | （待补） | → [`pocketWatch`](#u-5e92e30e68) [`face`](#u-2d5316fa2a) |
+| <a id="u-f9097f2a40"></a>L218 | 函数 | ↳ `KEEPSAKES.stopped_watch()` | （待补） | → [`pocketWatch`](#u-5e92e30e68) [`face`](#u-2d5316fa2a) |
+| <a id="u-fe7ac4a298"></a>L224–229 | 函数 | ↳ `KEEPSAKES.bone_dice()` | （待补） | → [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`place`](#u-b2a4c2c4e9) [`cube`](#u-73882cbb65) |
+| <a id="u-788de42d15"></a>L230 | 函数 | ↳ `KEEPSAKES.feather()` | （待补） | → [`place`](#u-b2a4c2c4e9) [`plume`](#u-dcdde8d5ba) |
+| <a id="u-6e8d70b6c4"></a>L231–237 | 函数 | ↳ `KEEPSAKES.bookmark()` | （待补） | → [`place`](#u-b2a4c2c4e9) [`plume`](#u-dcdde8d5ba) [`put`](#u-19e134baaf) [`ring`](#u-d39c4aab73) [`ball`](#u-983d586c36) [`rope`](#u-4aa70a7dd6) …+1 |
+| <a id="u-5cf9588afe"></a>L238–258 | 函数 | ↳ `KEEPSAKES.shimenawa()` | （待补） | → [`paint`](#u-e658b54114) [`put`](#u-19e134baaf) [`rope`](#u-4aa70a7dd6) [`cut`](#u-56c7fa4027) |
+| <a id="u-9fcd22cf83"></a>L255 | 回调 | 　↳ `strip.map(fn) callback([u, v])` | （内联小回调） |  |
+
+### `design/props/kit.js` <a id="f-2687ab19b3"></a>
+
+> （小结待补）
+
+- 类型 js · 136 行 · 5,610 字节 · blob `e0a1db66e1` · 解析：acorn (module) · 索引单元 32
+- 被引用：[`design/props/README.md`](07-design-data.md#f-5a6c6b68f2)、[`design/props/furniture.js`](#f-5f802f1cd2)、[`design/props/gear.js`](#f-6fa7152dff)、[`design/props/keepsakes.js`](#f-689a888eaa)、[`design/props/rooms-a.js`](#f-c56615c310)、[`design/props/rooms-b.js`](#f-a2f8e5b5f8)、[`design/props/rooms-c.js`](#f-1d591464a8)、[`design/props/trinkets.js`](#f-f34c8c6b53)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-81da1ec8a8"></a>L2 | `three` | `THREE` | 外部模块 |
+| <a id="u-759de4318c"></a>L3 | `three/addons/geometries/RoundedBoxGeometry.js` | `RoundedBoxGeometry` | 外部模块 |
+
+**导出**：[`dice`](#u-deea8b0966)、[`sheet`](#u-1f1dda8a51)、[`metal`](#u-0783aa2f7e)、[`paint`](#u-e658b54114)、[`wood`](#u-334d7ae455)、[`glow`](#u-69d086ba37)、[`glass`](#u-4d4212a1d0)、[`printed`](#u-9e31d7a9c5)、[`put`](#u-19e134baaf)、[`place`](#u-b2a4c2c4e9)、[`group`](#u-cc4222436e)、[`box`](#u-9830f9d23a)、[`tube`](#u-cc2720687a)、[`ball`](#u-983d586c36)、[`ring`](#u-d39c4aab73)、[`lathe`](#u-a3d25a3900)、[`cut`](#u-56c7fa4027)、[`rope`](#u-4aa70a7dd6)、[`around`](#u-13e18cc635)、[`warp`](#u-5bda16b15b)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-deea8b0966"></a>L6–12 | 函数 | `dice(seed = 7)` | （待补） | ← [`gold`](#u-ac2b41ebf3) [`wreck`](#u-7a84fcb09c) [`nails`](#u-829900f83e) [`pin`](#u-13c644ca6f) [`shredder`](#u-95142dcea8) [`wolfTag`](#u-f6f78d8f50) …+17 |
+| <a id="u-5f28471dc4"></a>L8–11 | 回调 | ↳ `(returned fn)()` | （待补） |  |
+| <a id="u-1f1dda8a51"></a>L14–23 | 函数 | `sheet(width, height, draw, color = true)` | （待补） | ← [`wheel`](#u-a630bfa03b) [`BACK`](#u-9198899b3e) [`PAGE`](#u-7ed4a608a2) [`face`](#u-2d5316fa2a) [`grain`](#u-e066b7cd9d) [`planks`](#u-76f236e3e9) …+7 |
+| <a id="u-e066b7cd9d"></a>L25–35 | const | `grain` | （待补） | → [`sheet`](#u-1f1dda8a51) [`dice`](#u-deea8b0966) |
+| <a id="u-939a057bbb"></a>L25–35 | 回调 | ↳ `sheet(512) callback(pen)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-76f236e3e9"></a>L37–52 | const | `planks` | （待补） | → [`sheet`](#u-1f1dda8a51) [`dice`](#u-deea8b0966) |
+| <a id="u-7ae530b42b"></a>L37–52 | 回调 | ↳ `sheet(512) callback(pen)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0783aa2f7e"></a>L54–56 | 函数 | `metal(color = 0x9aa4b0, rough = 0.38, more = {})` | （待补） | ← [`IRON`](#u-7ed8270c6c) [`BRASS`](#u-1546fa6d08) [`DARK`](#u-ad6e3137b3) [`chestLid`](#u-b02b44543e) [`wheel`](#u-a630bfa03b) [`pointer`](#u-9c43800cf9) …+31 |
+| <a id="u-e658b54114"></a>L57–59 | 函数 | `paint(color, rough = 0.55, more = {})` | ⚠️（代码已改，这段说明待核对）把立绘染成残响：换色留明暗、两侧化开、背后垫两层错开的重影，另画一张受击用的白影。 | ← [`bitingChest`](#u-a0d878fc7d) [`roll`](#u-9ce310786f) [`cardBack`](#u-02bcbcfd0d) [`FURNITURE.cup_ball`](#u-f30d5b426c) [`CORD`](#u-76144cc808) [`icepick`](#u-bc740648da) …+61 |
+| <a id="u-334d7ae455"></a>L60–62 | 函数 | `wood(color = 0xffffff, more = {})` | （待补） | ← [`BOARD`](#u-357191fa48) [`chestLid`](#u-b02b44543e) [`wreck`](#u-7a84fcb09c) [`gavel`](#u-0db5798dbe) [`block`](#u-16e14f9fbc) [`arrowhead`](#u-5137b48051) …+11 |
+| <a id="u-69d086ba37"></a>L63–65 | 函数 | `glow(color, power = 2.5)` | （待补） | ← [`wreck`](#u-7a84fcb09c) [`bitingChest`](#u-a0d878fc7d) [`tracerBelt`](#u-e0701e61a5) [`shredder`](#u-95142dcea8) [`doorbell`](#u-c00415eda0) [`monocle`](#u-ad19bb8fc0) …+7 |
+| <a id="u-4d4212a1d0"></a>L66–68 | 函数 | `glass(color = 0xcfe8ff, opacity = 0.28)` | （待补） | ← [`GEAR.vial`](#u-f6ce0bf225) [`monocle`](#u-ad19bb8fc0) [`sandglass`](#u-1c5b02dfc5) [`terrarium`](#u-9dea4520c1) |
+| <a id="u-9e31d7a9c5"></a>L69–71 | 函数 | `printed(texture, rough = 0.7)` | （待补） | ← [`wheel`](#u-a630bfa03b) [`cardBack`](#u-02bcbcfd0d) [`shredder`](#u-95142dcea8) [`pocketWatch`](#u-5e92e30e68) [`pouch`](#u-9258fa0d76) [`openBook`](#u-d8fc0a684c) …+7 |
+| <a id="u-19e134baaf"></a>L74–77 | 函数 | `put(shape, material, at = [0, 0, 0], turn = [0, 0, 0])` | （待补） | → [`place`](#u-b2a4c2c4e9)<br>← [`chestBody`](#u-f850d5c2d7) [`chestLid`](#u-b02b44543e) [`gold`](#u-ac2b41ebf3) [`wreck`](#u-7a84fcb09c) [`bitingChest`](#u-a0d878fc7d) [`gavel`](#u-0db5798dbe) …+93 |
+| <a id="u-b2a4c2c4e9"></a>L79–84 | 函数 | `place(thing, at = [0, 0, 0], turn = [0, 0, 0], size = 1)` | （待补） | ← [`chestLid`](#u-b02b44543e) [`chest`](#u-bb20ac389f) [`bitingChest`](#u-a0d878fc7d) [`gavel`](#u-0db5798dbe) [`face`](#u-109aa04d52) [`vault`](#u-0f4a8061a5) …+34 |
+| <a id="u-cc4222436e"></a>L86 | 函数 | `group(...parts)` | （待补） | ← [`chestBody`](#u-f850d5c2d7) [`chest`](#u-bb20ac389f) [`bitingChest`](#u-a0d878fc7d) [`mimic_body`](#u-0a307e9ff8) [`mimic_teeth`](#u-f205118e71) [`gavel`](#u-0db5798dbe) …+77 |
+| <a id="u-9830f9d23a"></a>L87 | 函数 | `box(x, y, z, round = 0.04)` | （待补） | ← [`chestBody`](#u-f850d5c2d7) [`chestLid`](#u-b02b44543e) [`wreck`](#u-7a84fcb09c) [`bitingChest`](#u-a0d878fc7d) [`wheel`](#u-a630bfa03b) [`cube`](#u-73882cbb65) …+40 |
+| <a id="u-cc2720687a"></a>L88–89 | 函数 | `tube(top, bottom, high, sides = 64, open = false)` | （待补） | ← [`chestLid`](#u-b02b44543e) [`gold`](#u-ac2b41ebf3) [`gavel`](#u-0db5798dbe) [`block`](#u-16e14f9fbc) [`wheel`](#u-a630bfa03b) [`vault`](#u-0f4a8061a5) …+35 |
+| <a id="u-983d586c36"></a>L90 | 函数 | `ball(radius, wide = 48, high = 32)` | （待补） | ← [`chestBody`](#u-f850d5c2d7) [`wreck`](#u-7a84fcb09c) [`wheel`](#u-a630bfa03b) [`pointer`](#u-9c43800cf9) [`face`](#u-109aa04d52) [`vault`](#u-0f4a8061a5) …+20 |
+| <a id="u-d39c4aab73"></a>L91 | 函数 | `ring(radius, thick, arc = Math.PI * 2)` | （待补） | ← [`chestBody`](#u-f850d5c2d7) [`wheel`](#u-a630bfa03b) [`cup`](#u-7b370667d0) [`arrowhead`](#u-5137b48051) [`lantern`](#u-25529749ba) [`anchor`](#u-903cf13a57) …+25 |
+| <a id="u-a3d25a3900"></a>L94–95 | 函数 | `lathe(points, sides = 72)` | （待补） | ← [`bitingChest`](#u-a0d878fc7d) [`gavel`](#u-0db5798dbe) [`block`](#u-16e14f9fbc) [`cup`](#u-7b370667d0) [`round`](#u-4ef906a817) [`arrowhead`](#u-5137b48051) …+22 |
+| <a id="u-accb5384bd"></a>L95 | 回调 | ↳ `points.map(fn) callback([x, y])` | （内联小回调） |  |
+| <a id="u-56c7fa4027"></a>L98–108 | 函数 | `cut(points, deep = 0.1, bevel = 0.02, smooth = false)` | （待补） | ← [`bitingChest`](#u-a0d878fc7d) [`pointer`](#u-9c43800cf9) [`blade`](#u-c1146632fb) [`arrowhead`](#u-5137b48051) [`icepick`](#u-bc740648da) [`geta`](#u-58e63e2a00) …+24 |
+| <a id="u-0d5156136a"></a>L101 | 回调 | ↳ `points.map(fn) callback([x, y])` | （内联小回调） |  |
+| <a id="u-cb78a238ba"></a>L101 | 回调 | ↳ `new THREE.CatmullRomCurve3( points.map(([x, y]) => new THRE…(p)` | （内联小回调） |  |
+| <a id="u-3e7680888f"></a>L102 | 回调 | ↳ `points.map(fn) callback([x, y])` | （内联小回调） |  |
+| <a id="u-4aa70a7dd6"></a>L111–114 | 函数 | `rope(points, thick = 0.05, closed = false)` | （待补） | ← [`icepick`](#u-bc740648da) [`redWire`](#u-adbf1016d5) [`cap`](#u-d29b6fa2ee) [`lantern`](#u-25529749ba) [`sled`](#u-a1455c8bdd) [`geta`](#u-58e63e2a00) …+19 |
+| <a id="u-1cbb7e5c82"></a>L112 | 回调 | ↳ `points.map(fn) callback(point)` | （内联小回调） |  |
+| <a id="u-13e18cc635"></a>L117–125 | 函数 | `around(count, make)` | （待补） | ← [`sandglass`](#u-1c5b02dfc5) [`claw`](#u-c8b7c4db50) [`herbalTea`](#u-27e095a436) |
+| <a id="u-5bda16b15b"></a>L128–136 | 函数 | `warp(shape, bend)` | （待补） | ← [`clapper`](#u-a0ef1869f7) [`hand`](#u-bf95804033) [`husk`](#u-ef0644aee9) [`leafOf`](#u-f1d266fe76) [`page`](#u-45ca6b3551) [`wheat`](#u-ab1eb5c73c) …+8 |
+
+### `design/props/page.html` <a id="f-130ff5724a"></a>
+
+> （小结待补）
+
+- 类型 html · 11 行 · 303 字节 · blob `3212871403` · 解析：parse5 · 索引单元 11
+- 被引用：[`design/props/render.mjs`](#f-54f8fbfdf4)
+
+| 位置 | 类型 | 元素 | 说明 |
+|---|---|---|---|
+| <a id="u-0b6647ad65"></a>L1 | 结构 | `<!DOCTYPE>` |  |
+| <a id="u-748faba2f2"></a>L2 | 结构 | `<html>` |  |
+| <a id="u-71d3885b29"></a>L3 | 结构 | `<head>` |  |
+| <a id="u-c8d5512b46"></a>L4 | head | `meta charset=utf-8` |  |
+| <a id="u-2efb23c019"></a>L5 | head | `title: 物件渲染` |  |
+| <a id="u-87e97c3918"></a>L6 | script | `script (inline) [type=importmap]` | （待补） |
+| <a id="u-90339d2b05"></a>L7 | 结构 | `</head>` |  |
+| <a id="u-37ae045664"></a>L8 | 结构 | `<body>` |  |
+| <a id="u-e9974499ab"></a>L9 | script | `script /page.js [type=module]` |  |
+| <a id="u-deab547540"></a>L10 | 结构 | `</body>` |  |
+| <a id="u-eaf967a51c"></a>L11 | 结构 | `</html>` |  |
+
+### `design/props/page.js` <a id="f-eba893d339"></a>
+
+> （小结待补）
+
+- 类型 js · 73 行 · 3,374 字节 · blob `ca6b27d7a3` · 解析：acorn (module) · 索引单元 28
+- 引用：[`design/props/furniture.js`](#f-5f802f1cd2)、[`design/props/gear.js`](#f-6fa7152dff)、[`design/props/keepsakes.js`](#f-689a888eaa)、[`design/props/render.mjs`](#f-54f8fbfdf4)、[`design/props/rooms-a.js`](#f-c56615c310)、[`design/props/rooms-b.js`](#f-a2f8e5b5f8)、[`design/props/rooms-c.js`](#f-1d591464a8)、[`design/props/trinkets.js`](#f-f34c8c6b53)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-d3913e8d48"></a>L2 | `three` | `THREE` | 外部模块 |
+| <a id="u-6beada0ad5"></a>L3 | `three/addons/environments/RoomEnvironment.js` | `RoomEnvironment` | 外部模块 |
+| <a id="u-54815f6307"></a>L4 | `./furniture.js` | `FURNITURE` | [`design/props/furniture.js`](#f-5f802f1cd2) |
+| <a id="u-318391ab5b"></a>L5 | `./gear.js` | `GEAR` | [`design/props/gear.js`](#f-6fa7152dff) |
+| <a id="u-cc45109278"></a>L6 | `./keepsakes.js` | `KEEPSAKES` | [`design/props/keepsakes.js`](#f-689a888eaa) |
+| <a id="u-615b8f2f4f"></a>L7 | `./rooms-a.js` | `ROOMS_A` | [`design/props/rooms-a.js`](#f-c56615c310) |
+| <a id="u-bf8b5e5ebf"></a>L8 | `./rooms-b.js` | `ROOMS_B` | [`design/props/rooms-b.js`](#f-a2f8e5b5f8) |
+| <a id="u-6e613309cd"></a>L9 | `./rooms-c.js` | `ROOMS_C` | [`design/props/rooms-c.js`](#f-1d591464a8) |
+| <a id="u-793f98667d"></a>L10 | `./trinkets.js` | `TRINKETS` | [`design/props/trinkets.js`](#f-f34c8c6b53) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-baa091f5db"></a>L12 | const | `SIDE` | （待补） |  |
+| <a id="u-efcac973fb"></a>L13 | const | `SETS` 键：`relics` `props` | （待补） |  |
+| <a id="u-8574a92d24"></a>L14 | const | `canvas` | （待补） |  |
+| <a id="u-321104993d"></a>L15 | const | `renderer` | （待补） |  |
+| <a id="u-87059b18a2"></a>L16 | 语句 | `renderer.setSize(SIDE)` | （待补） |  |
+| <a id="u-5348a4515e"></a>L17 | 语句 | `renderer.toneMapping =` | （待补） |  |
+| <a id="u-23a9e905e5"></a>L18 | 语句 | `renderer.toneMappingExposure =` | （待补） |  |
+| <a id="u-f1d4b9bf57"></a>L19 | 语句 | `renderer.shadowMap.enabled =` | （待补） |  |
+| <a id="u-8aaf652cb3"></a>L20 | 语句 | `renderer.shadowMap.type =` | （待补） |  |
+| <a id="u-77bdae78db"></a>L21 | const | `around` | （待补） |  |
+| <a id="u-99e638bb04"></a>L23–34 | 函数 | `lights(scene, span)` | （待补） | ← [`shoot`](#u-12c7497345) |
+| <a id="u-12c7497345"></a>L37–58 | 函数 | `shoot({ model, from = [0.75, 0.62, 1], frame, flat = false })` | （待补） | → [`lights`](#u-99e638bb04)<br>← [`for (… of Object.entries(SETS[asked.get('set')]))`](#u-b84c2bbd6e) |
+| <a id="u-15e5c2d41f"></a>L42–45 | 回调 | ↳ `model.traverse(fn) callback(part)` | （待补） |  |
+| <a id="u-ac157ffa2f"></a>L60 | const | `asked` | （待补） |  |
+| <a id="u-8e7c3d5d14"></a>L61 | const | `only` | （待补） |  |
+| <a id="u-e8fc7660f6"></a>L62 | const | `troubles` | （待补） |  |
+| <a id="u-b84c2bbd6e"></a>L63–72 | 语句 | `for (… of Object.entries(SETS[asked.get('set')]))` | （待补） | → [`shoot`](#u-12c7497345) |
+| <a id="u-15abcd4552"></a>L67 | 回调 | ↳ `Promise(fn) callback(ready)` | （内联小回调） |  |
+| <a id="u-2d08a79f1d"></a>L73 | 语句 | `fetch('/done')` | （待补） |  |
+
+### `design/props/render.mjs` <a id="f-54f8fbfdf4"></a>
+
+> （小结待补）
+
+- 类型 js · 56 行 · 2,315 字节 · blob `352b22e7fd` · 解析：acorn (module) · 索引单元 17
+- 被引用：[`design/props/README.md`](07-design-data.md#f-5a6c6b68f2)、[`design/props/page.js`](#f-eba893d339)
+- 引用：[`design/props/bake.py`](#f-4b0f279e09)、[`design/props/page.html`](#f-130ff5724a)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-1cbfd591fc"></a>L7 | `node:child_process` | `spawn` | 外部模块 |
+| <a id="u-9a03e30f72"></a>L8 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-fe9a4bc2d0"></a>L9 | `node:http` | `http` | 外部模块 |
+| <a id="u-f17d066173"></a>L10 | `node:path` | `path` | 外部模块 |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-a997da99a1"></a>L12 | const | `EDGE` | （待补） |  |
+| <a id="u-cf3a9243d9"></a>L13 | const | `[three, set, out, only = '', browser = EDGE]` | （待补） |  |
+| <a id="u-b88bdb1e05"></a>L14 | const | `TYPES` 键：`.js` `.html` | （待补） |  |
+| <a id="u-35899aaeda"></a>L15 | 语句 | `fs.mkdirSync(out)` | （待补） |  |
+| <a id="u-b8eae1a121"></a>L16 | let | `count` | ⚠️（代码已改，这段说明待核对）给每张交出去的卡编号，用来对上回来的结果。 |  |
+| <a id="u-0c1e536ece"></a>L18–22 | 函数 | `async bodyOf(request)` | （待补） | ← [`server`](#u-7b0496b1b6) |
+| <a id="u-92b22e5797"></a>L24–28 | 函数 | `fileOf(pathname)` | （待补） | ← [`server`](#u-7b0496b1b6) |
+| <a id="u-7b0496b1b6"></a>L30–50 | const | `server` | （待补） | → [`bodyOf`](#u-0c1e536ece) [`fileOf`](#u-92b22e5797) |
+| <a id="u-1c827c4ee2"></a>L30–50 | 回调 | ↳ `async http.createServer(fn) callback(request, response)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-eef9e28f33"></a>L46–49 | 回调 | 　↳ `fs.readFile(fileOf(url.pathname)) callback(error, data)` | （待补） |  |
+| <a id="u-274393086b"></a>L52 | 语句 | `Promise(fn)` | （待补） |  |
+| <a id="u-546d6f57e5"></a>L52 | 回调 | ↳ `Promise(fn) callback(ready)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-401f1ce3a1"></a>L53–56 | const | `child` | （待补） |  |
+
+### `design/props/rooms-a.js` <a id="f-c56615c310"></a>
+
+> （小结待补）
+
+- 类型 js · 225 行 · 10,176 字节 · blob `69814c38bc` · 解析：acorn (module) · 索引单元 38
+- 被引用：[`design/props/README.md`](07-design-data.md#f-5a6c6b68f2)、[`design/props/page.js`](#f-eba893d339)
+- 引用：[`design/props/furniture.js`](#f-5f802f1cd2)、[`design/props/kit.js`](#f-2687ab19b3)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-080380923b"></a>L2 | `three` | `THREE` | 外部模块 |
+| <a id="u-a07d8e9ea2"></a>L3 | `./furniture.js` | `bitingChest` | [`design/props/furniture.js`](#f-5f802f1cd2) |
+| <a id="u-a5768bdc0b"></a>L4 | `./kit.js` | `ball, box, cut, dice, glow, group, lathe, metal, paint, place, printed, put, ring, rope, sheet, tube, warp` | [`design/props/kit.js`](#f-2687ab19b3) |
+
+**导出**：[`ROOMS_A`](#u-1cef690524)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-d640b792b7"></a>L6 | const | `IRON` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-b27d510bf7"></a>L7 | const | `DARK` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-b486bca1f6"></a>L8 | const | `BRASS` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-749abfe83c"></a>L9 | const | `FRONT` | （待补） |  |
+| <a id="u-9b3937abc8"></a>L11–32 | const | `KRAFT` | （待补） | → [`sheet`](#u-1f1dda8a51) [`dice`](#u-deea8b0966) |
+| <a id="u-c67ecf113f"></a>L11–32 | 回调 | ↳ `sheet(900) callback(pen)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-fe52c205d1"></a>L34 | const | `FILE` 键：`center` `radius` | （待补） |  |
+| <a id="u-9258fa0d76"></a>L37–45 | 函数 | `pouch()` | （待补） | → [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`printed`](#u-9e31d7a9c5) [`tube`](#u-cc2720687a) |
+| <a id="u-3c23c70a0d"></a>L47–54 | 函数 | `flap()` | （待补） | → [`cut`](#u-56c7fa4027) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`paint`](#u-e658b54114) [`tube`](#u-cc2720687a) [`rope`](#u-4aa70a7dd6) |
+| <a id="u-3f00b90691"></a>L56 | const | `GLOVE` 键：`sleeve` `hand` | （待补） | → [`paint`](#u-e658b54114) |
+| <a id="u-3f340c8e7f"></a>L58–59 | 函数 | `bone(points, thick)` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`rope`](#u-4aa70a7dd6) [`ball`](#u-983d586c36)<br>← [`hand`](#u-bf95804033) [`rock`](#u-cce392f2ba) [`paper`](#u-71deb4cfeb) [`scissors`](#u-023c81696b) |
+| <a id="u-bf95804033"></a>L62–76 | 函数 | `hand(fingers, spread)` | （待补） | → [`warp`](#u-5bda16b15b) [`ball`](#u-983d586c36) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`tube`](#u-cc2720687a) [`ring`](#u-d39c4aab73) …+2<br>← [`rock`](#u-cce392f2ba) [`paper`](#u-71deb4cfeb) [`scissors`](#u-023c81696b) |
+| <a id="u-df9127a8fd"></a>L63 | 回调 | ↳ `warp(ball(1)) callback(x, y, z)` | （内联小回调） |  |
+| <a id="u-d580e6eb47"></a>L68–74 | 回调 | ↳ `fingers.forEach(fn) callback(straight, i)` | （待补） |  |
+| <a id="u-cce392f2ba"></a>L78–82 | 函数 | `rock()` | （待补） | → [`hand`](#u-bf95804033) [`bone`](#u-3f340c8e7f) |
+| <a id="u-71deb4cfeb"></a>L84–88 | 函数 | `paper()` | （待补） | → [`hand`](#u-bf95804033) [`bone`](#u-3f340c8e7f) |
+| <a id="u-023c81696b"></a>L90–94 | 函数 | `scissors()` | （待补） | → [`hand`](#u-bf95804033) [`bone`](#u-3f340c8e7f) |
+| <a id="u-a1f83325f6"></a>L96 | const | `BOTTLE` 键：`center` `radius` | （待补） |  |
+| <a id="u-fa033f5f03"></a>L99–113 | 函数 | `bottle(thick, color)` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`lathe`](#u-a3d25a3900) [`clear`](#u-908cbe404e) [`ring`](#u-d39c4aab73) [`box`](#u-9830f9d23a) …+1<br>← [`ROOMS_A.bottle_thin`](#u-bccc71b53a) [`ROOMS_A.bottle_middle`](#u-9c09e07393) [`ROOMS_A.bottle_thick`](#u-7088ffeb26) |
+| <a id="u-407e201cbf"></a>L102 | 回调 | ↳ `outer.slice(1, 7).map(fn) callback([x, y], i)` | （内联小回调） |  |
+| <a id="u-908cbe404e"></a>L103–105 | 函数 | ↳ `clear(opacity)` | （待补） | ← [`bottle`](#u-fa033f5f03) |
+| <a id="u-14259b1172"></a>L115–128 | 函数 | `shards()` | （待补） | → [`dice`](#u-deea8b0966) [`cut`](#u-56c7fa4027) [`put`](#u-19e134baaf) |
+| <a id="u-34e0931da1"></a>L130 | const | `BOMB` 键：`center` `radius` | （待补） |  |
+| <a id="u-77c7e08045"></a>L133–144 | 函数 | `bombCase()` | （待补） | → [`metal`](#u-0783aa2f7e) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`paint`](#u-e658b54114) [`tube`](#u-cc2720687a) |
+| <a id="u-a5a013b9a4"></a>L146–150 | 函数 | `bombPanel()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`paint`](#u-e658b54114) [`ball`](#u-983d586c36) [`glow`](#u-69d086ba37) |
+| <a id="u-04f7d74880"></a>L152 | const | `STOVE` 键：`center` `radius` | （待补） |  |
+| <a id="u-206114ab17"></a>L154–165 | 函数 | `furnace()` | （待补） | → [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`tube`](#u-cc2720687a) [`ring`](#u-d39c4aab73) |
+| <a id="u-0d4835effb"></a>L167–179 | 函数 | `furnaceFire()` | （待补） | → [`dice`](#u-deea8b0966) [`put`](#u-19e134baaf) [`tube`](#u-cc2720687a) [`glow`](#u-69d086ba37) [`cut`](#u-56c7fa4027) |
+| <a id="u-805852a6ce"></a>L181–187 | 函数 | `mold()` | （待补） | → [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`glow`](#u-69d086ba37) [`tube`](#u-cc2720687a) |
+| <a id="u-ef0644aee9"></a>L190–206 | 函数 | `husk()` | （待补） | → [`warp`](#u-5bda16b15b) [`put`](#u-19e134baaf) [`lathe`](#u-a3d25a3900) [`glow`](#u-69d086ba37) |
+| <a id="u-fc2434dea5"></a>L197 | 回调 | ↳ `warp(new THREE.SphereGeometry(size, 40, 24, …) callback(x, y, z)` | （内联小回调） |  |
+| <a id="u-1cef690524"></a>L208–225 | const | `ROOMS_A` 键：`file_pouch` `file_flap` `...bitingChest()` `hand_rock` `hand_paper` `hand_scissors` `bottle_thin` `bottle_middle` `bottle_thick` `bottle_shards` `bomb_case` `bomb_panel` … | （待补） | → [`bitingChest`](#u-a0d878fc7d) |
+| <a id="u-bccc71b53a"></a>L215 | 函数 | ↳ `ROOMS_A.bottle_thin()` | （待补） | → [`bottle`](#u-fa033f5f03) |
+| <a id="u-9c09e07393"></a>L216 | 函数 | ↳ `ROOMS_A.bottle_middle()` | （待补） | → [`bottle`](#u-fa033f5f03) |
+| <a id="u-7088ffeb26"></a>L217 | 函数 | ↳ `ROOMS_A.bottle_thick()` | （待补） | → [`bottle`](#u-fa033f5f03) |
+
+### `design/props/rooms-b.js` <a id="f-a2f8e5b5f8"></a>
+
+> （小结待补）
+
+- 类型 js · 345 行 · 14,969 字节 · blob `ce0c453310` · 解析：acorn (module) · 索引单元 69
+- 被引用：[`design/props/README.md`](07-design-data.md#f-5a6c6b68f2)、[`design/props/page.js`](#f-eba893d339)
+- 引用：[`design/props/kit.js`](#f-2687ab19b3)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-a86f29de87"></a>L2 | `three` | `THREE` | 外部模块 |
+| <a id="u-8ca8b4770a"></a>L3 | `./kit.js` | `around, ball, box, cut, dice, group, lathe, metal, paint, place, printed, put, ring, rope, sheet, tube, warp, wood` | [`design/props/kit.js`](#f-2687ab19b3) |
+
+**导出**：[`ROOMS_B`](#u-6a3d80ec15)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-0c1b586efd"></a>L5 | const | `IRON` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-7e233509a9"></a>L6 | const | `DARK` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-533c7010d5"></a>L7 | const | `BRASS` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-036b6e6dd1"></a>L8 | const | `PAPER` | （待补） | → [`paint`](#u-e658b54114) |
+| <a id="u-e5c6640e31"></a>L9 | const | `LEAF` | （待补） | → [`paint`](#u-e658b54114) |
+| <a id="u-4ecdc7e766"></a>L10 | const | `FRONT` | （待补） |  |
+| <a id="u-68df294a9f"></a>L11 | 函数 | `flatly(radius, center = [0, 0, 0])` | （待补） | ← [`dialRing`](#u-1e88837893) [`MAIL`](#u-f783c1ee7c) [`DIAL`](#u-1aca877d32) [`SWORD`](#u-42e7322d6c) [`gate`](#u-b87f22019f) |
+| <a id="u-057c871d3c"></a>L13–18 | const | `SIGNS` | （待补） |  |
+| <a id="u-1e88837893"></a>L21–33 | 函数 | `dialRing(index)` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`metal`](#u-0783aa2f7e) [`ring`](#u-d39c4aab73) [`cut`](#u-56c7fa4027) [`flatly`](#u-68df294a9f)<br>← [`ROOMS_B.lock_ring_1`](#u-13d8500acc) [`ROOMS_B.lock_ring_2`](#u-ed01c5f776) [`ROOMS_B.lock_ring_3`](#u-fb8d073c5e) |
+| <a id="u-3d1b443b0a"></a>L35–39 | 函数 | `paddle()` | （待补） | → [`put`](#u-19e134baaf) [`tube`](#u-cc2720687a) [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`ring`](#u-d39c4aab73) [`box`](#u-9830f9d23a) …+1 |
+| <a id="u-345be55660"></a>L41–54 | const | `TEXT` | （待补） | → [`sheet`](#u-1f1dda8a51) [`dice`](#u-deea8b0966) |
+| <a id="u-33709414e1"></a>L41–54 | 回调 | ↳ `sheet(800) callback(pen)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f1d266fe76"></a>L56–62 | 函数 | `leafOf(side)` | （待补） | → [`warp`](#u-5bda16b15b)<br>← [`openBook`](#u-d8fc0a684c) |
+| <a id="u-0b0794ab25"></a>L58–61 | 回调 | ↳ `warp(shape) callback(x, y)` | （待补） |  |
+| <a id="u-0be30f2be2"></a>L64 | const | `BOOK` 键：`from` `frame` | （待补） |  |
+| <a id="u-d8fc0a684c"></a>L66–75 | 函数 | `openBook()` | （待补） | → [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`leafOf`](#u-f1d266fe76) [`printed`](#u-9e31d7a9c5) …+2 |
+| <a id="u-45ca6b3551"></a>L77–80 | 函数 | `page()` | （待补） | → [`warp`](#u-5bda16b15b) [`put`](#u-19e134baaf) [`printed`](#u-9e31d7a9c5) |
+| <a id="u-fb108707bb"></a>L78 | 回调 | ↳ `warp(new THREE.PlaneGeometry(1.6, 2.2, 40, 4…) callback(x, y)` | （内联小回调） |  |
+| <a id="u-b6e2caf556"></a>L82 | const | `BELL` 键：`from` `frame` | （待补） |  |
+| <a id="u-61a9ee3ec0"></a>L84–90 | 函数 | `bell()` | （待补） | → [`lathe`](#u-a3d25a3900) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`metal`](#u-0783aa2f7e) [`ring`](#u-d39c4aab73) |
+| <a id="u-6c4f4f8126"></a>L92–95 | 函数 | `bellTongue()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`lathe`](#u-a3d25a3900) |
+| <a id="u-a634c0c6b5"></a>L97–111 | 函数 | `sickle()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`cut`](#u-56c7fa4027) [`tube`](#u-cc2720687a) [`wood`](#u-334d7ae455) |
+| <a id="u-ab1eb5c73c"></a>L114–129 | 函数 | `wheat(lean)` | （待补） | → [`dice`](#u-deea8b0966) [`paint`](#u-e658b54114) [`warp`](#u-5bda16b15b) [`ball`](#u-983d586c36) [`put`](#u-19e134baaf) [`tube`](#u-cc2720687a) …+1<br>← [`ROOMS_B.wheat_up`](#u-4dd2504d13) [`ROOMS_B.wheat_down`](#u-7cd38ce38b) |
+| <a id="u-2397902c99"></a>L118 | 回调 | ↳ `warp(ball(0.075, 10, 8)) callback(x, y, z)` | （内联小回调） |  |
+| <a id="u-3172e78425"></a>L131 | const | `POT` 键：`from` `frame` | （待补） |  |
+| <a id="u-0ed535ce32"></a>L133–140 | 函数 | `pot()` | （待补） | → [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`lathe`](#u-a3d25a3900) |
+| <a id="u-7450047a1c"></a>L142 | const | `blade` | （待补） | → [`cut`](#u-56c7fa4027) |
+| <a id="u-e47e866eac"></a>L144–148 | 函数 | `sprout()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`rope`](#u-4aa70a7dd6) |
+| <a id="u-8ba752b08c"></a>L151–162 | 函数 | `cardBranch()` | （待补） | → [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`rope`](#u-4aa70a7dd6) [`box`](#u-9830f9d23a) [`place`](#u-b2a4c2c4e9) |
+| <a id="u-c8b7c4db50"></a>L164–170 | 函数 | `claw()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`tube`](#u-cc2720687a) [`paint`](#u-e658b54114) [`cut`](#u-56c7fa4027) [`around`](#u-13e18cc635) |
+| <a id="u-efcc65e453"></a>L168 | 回调 | ↳ `around(3) callback()` | （内联小回调） |  |
+| <a id="u-f783c1ee7c"></a>L172 | const | `MAIL` | （待补） | → [`flatly`](#u-68df294a9f) |
+| <a id="u-e23b513a2f"></a>L174–180 | 函数 | `envelope()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`paint`](#u-e658b54114) [`cut`](#u-56c7fa4027) |
+| <a id="u-36733aee4a"></a>L182–195 | 函数 | `waxSeal(broken)` | （待补） | → [`dice`](#u-deea8b0966) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`cut`](#u-56c7fa4027) [`ring`](#u-d39c4aab73) [`half`](#u-91e0d570f7) …+1<br>← [`ROOMS_B.seal`](#u-a5ac297bc3) [`ROOMS_B.seal_broken`](#u-ddbe987475) |
+| <a id="u-91e0d570f7"></a>L187–190 | 函数 | ↳ `half(side)` | （待补） | → [`cut`](#u-56c7fa4027)<br>← [`waxSeal`](#u-36733aee4a) |
+| <a id="u-50989b56ca"></a>L189 | 回调 | 　↳ `rim.filter(fn) callback([x])` | （内联小回调） |  |
+| <a id="u-5133ebd0af"></a>L189 | 回调 | 　↳ `rim.filter(([x]) => x * side > 0.12).sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-43a0a0eda4"></a>L197–217 | const | `CLOCK` | （待补） | → [`sheet`](#u-1f1dda8a51) |
+| <a id="u-4d9af825c4"></a>L197–217 | 回调 | ↳ `sheet(1024) callback(pen)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-92af8af13e"></a>L205–210 | 回调 | 　↳ `['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', '…(name, i)` | （待补） |  |
+| <a id="u-1aca877d32"></a>L219 | const | `DIAL` | （待补） | → [`flatly`](#u-68df294a9f) |
+| <a id="u-288d7920ef"></a>L221–225 | 函数 | `clockFace()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`printed`](#u-9e31d7a9c5) [`ring`](#u-d39c4aab73) |
+| <a id="u-d02e55f5c1"></a>L227–231 | 函数 | `clockHand(long, wide, material)` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`cut`](#u-56c7fa4027) [`ball`](#u-983d586c36)<br>← [`ROOMS_B.clock_hour`](#u-0ff3516d17) [`ROOMS_B.clock_second`](#u-fa00d47f96) |
+| <a id="u-ccb3e6b925"></a>L233–240 | 函数 | `tuningFork()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`rope`](#u-4aa70a7dd6) [`tube`](#u-cc2720687a) [`ball`](#u-983d586c36) |
+| <a id="u-e6804d3df4"></a>L242–264 | const | `WANTED` | （待补） | → [`sheet`](#u-1f1dda8a51) |
+| <a id="u-77e1f69ed9"></a>L242–264 | 回调 | ↳ `sheet(800) callback(pen)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d2a0ab932b"></a>L266–269 | 函数 | `poster()` | （待补） | → [`warp`](#u-5bda16b15b) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`printed`](#u-9e31d7a9c5) [`tube`](#u-cc2720687a) |
+| <a id="u-5d48c7b08c"></a>L267 | 回调 | ↳ `warp(new THREE.PlaneGeometry(2, 2.6, 40, 40)) callback(x, y)` | （内联小回调） |  |
+| <a id="u-6723af87cd"></a>L271–279 | 函数 | `cash()` | （待补） | → [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`paint`](#u-e658b54114) |
+| <a id="u-af889f54da"></a>L281–286 | 函数 | `bill()` | （待补） | → [`warp`](#u-5bda16b15b) [`put`](#u-19e134baaf) [`ring`](#u-d39c4aab73) [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`printed`](#u-9e31d7a9c5) …+1 |
+| <a id="u-c89a355497"></a>L282 | 回调 | ↳ `warp(new THREE.PlaneGeometry(1.7, 2.6, 30, 4…) callback(x, y)` | （内联小回调） |  |
+| <a id="u-42e7322d6c"></a>L288 | const | `SWORD` | （待补） | → [`flatly`](#u-68df294a9f) |
+| <a id="u-9f021b7343"></a>L290–297 | 函数 | `sword()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`cut`](#u-56c7fa4027) [`metal`](#u-0783aa2f7e) [`box`](#u-9830f9d23a) [`tube`](#u-cc2720687a) …+4 |
+| <a id="u-e395799ca6"></a>L299–303 | 函数 | `sheath()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`paint`](#u-e658b54114) [`place`](#u-b2a4c2c4e9) |
+| <a id="u-b87f22019f"></a>L305–313 | 函数 | `gate(side)` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`tube`](#u-cc2720687a) [`flatly`](#u-68df294a9f)<br>← [`ROOMS_B.gate_left`](#u-7b600e3fbb) [`ROOMS_B.gate_right`](#u-1e20778c62) |
+| <a id="u-6a3d80ec15"></a>L315–345 | const | `ROOMS_B` 键：`lock_ring_1` `lock_ring_2` `lock_ring_3` `paddle` `book_open` `book_page` `bell_body` `bell_tongue` `sickle` `wheat_up` `wheat_down` `pot` … | （待补） |  |
+| <a id="u-13d8500acc"></a>L316 | 函数 | ↳ `ROOMS_B.lock_ring_1()` | （待补） | → [`dialRing`](#u-1e88837893) |
+| <a id="u-ed01c5f776"></a>L317 | 函数 | ↳ `ROOMS_B.lock_ring_2()` | （待补） | → [`dialRing`](#u-1e88837893) |
+| <a id="u-fb8d073c5e"></a>L318 | 函数 | ↳ `ROOMS_B.lock_ring_3()` | （待补） | → [`dialRing`](#u-1e88837893) |
+| <a id="u-4dd2504d13"></a>L325 | 函数 | ↳ `ROOMS_B.wheat_up()` | （待补） | → [`wheat`](#u-ab1eb5c73c) |
+| <a id="u-7cd38ce38b"></a>L326 | 函数 | ↳ `ROOMS_B.wheat_down()` | （待补） | → [`wheat`](#u-ab1eb5c73c) |
+| <a id="u-a5ac297bc3"></a>L332 | 函数 | ↳ `ROOMS_B.seal()` | （待补） | → [`waxSeal`](#u-36733aee4a) |
+| <a id="u-ddbe987475"></a>L333 | 函数 | ↳ `ROOMS_B.seal_broken()` | （待补） | → [`waxSeal`](#u-36733aee4a) |
+| <a id="u-0ff3516d17"></a>L335 | 函数 | ↳ `ROOMS_B.clock_hour()` | （待补） | → [`clockHand`](#u-d02e55f5c1) |
+| <a id="u-fa00d47f96"></a>L336 | 函数 | ↳ `ROOMS_B.clock_second()` | （待补） | → [`clockHand`](#u-d02e55f5c1) [`paint`](#u-e658b54114) |
+| <a id="u-7b600e3fbb"></a>L343 | 函数 | ↳ `ROOMS_B.gate_left()` | （待补） | → [`gate`](#u-b87f22019f) |
+| <a id="u-1e20778c62"></a>L344 | 函数 | ↳ `ROOMS_B.gate_right()` | （待补） | → [`gate`](#u-b87f22019f) |
+
+### `design/props/rooms-c.js` <a id="f-1d591464a8"></a>
+
+> （小结待补）
+
+- 类型 js · 96 行 · 4,958 字节 · blob `9e1c0cafe7` · 解析：acorn (module) · 索引单元 15
+- 被引用：[`design/props/README.md`](07-design-data.md#f-5a6c6b68f2)、[`design/props/page.js`](#f-eba893d339)
+- 引用：[`design/props/kit.js`](#f-2687ab19b3)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-33f3f6890c"></a>L2 | `three` | `THREE` | 外部模块 |
+| <a id="u-e605b60e08"></a>L3 | `./kit.js` | `ball, box, dice, group, lathe, metal, paint, place, put, ring, rope, tube, warp, wood` | [`design/props/kit.js`](#f-2687ab19b3) |
+
+**导出**：[`ROOMS_C`](#u-94db2be540)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-2e9367e1ad"></a>L5 | const | `BRASS` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-572f786e8d"></a>L6 | const | `CORD` | （待补） | → [`paint`](#u-e658b54114) |
+| <a id="u-a330802632"></a>L9–32 | 函数 | `bountyBag()` | （待补） | → [`paint`](#u-e658b54114) [`warp`](#u-5bda16b15b) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`ring`](#u-d39c4aab73) [`rope`](#u-4aa70a7dd6) …+2 |
+| <a id="u-872ca1c69e"></a>L11–17 | 函数 | ↳ `wrinkle(x, y, z)` | （待补） |  |
+| <a id="u-bde862c813"></a>L19 | 回调 | ↳ `[[0, -1.1], [0.7, -1.08], [1.15, -0.75], [1.28, -0.2], [1.0…([x, y])` | （内联小回调） |  |
+| <a id="u-37dce53011"></a>L35–58 | 函数 | `feedBowl()` | （待补） | → [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`lathe`](#u-a3d25a3900) [`ring`](#u-d39c4aab73) [`dice`](#u-deea8b0966) …+3 |
+| <a id="u-eed349edcb"></a>L46 | 回调 | ↳ `warp(ball(0.075, 10, 8)) callback(x, y, z)` | （内联小回调） |  |
+| <a id="u-7cfc747c15"></a>L60 | const | `CELL` 键：`from` `frame` | （待补） |  |
+| <a id="u-05b4e117fc"></a>L61 | const | `OAK` | （待补） | → [`wood`](#u-334d7ae455) |
+| <a id="u-0dcd30b57a"></a>L64–69 | 函数 | `panel()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`wood`](#u-334d7ae455) [`paint`](#u-e658b54114) [`rope`](#u-4aa70a7dd6)<br>← [`drawerDoor`](#u-e47ab2afc1) [`drawerOpen`](#u-fb5bb90b98) |
+| <a id="u-e47ab2afc1"></a>L72–80 | 函数 | `drawerDoor()` | （待补） | → [`wood`](#u-334d7ae455) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`paint`](#u-e658b54114) [`place`](#u-b2a4c2c4e9) …+1 |
+| <a id="u-fb5bb90b98"></a>L82–89 | 函数 | `drawerOpen()` | （待补） | → [`wood`](#u-334d7ae455) [`group`](#u-cc4222436e) [`place`](#u-b2a4c2c4e9) [`panel`](#u-0dcd30b57a) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) …+1 |
+| <a id="u-94db2be540"></a>L91–96 | const | `ROOMS_C` 键：`bounty_bag` `feed_bowl` `drawer_door` `drawer_open` | （待补） |  |
+
+### `design/props/shadow.py` <a id="f-52a2cccf63"></a>
+
+> （小结待补）
+
+- 类型 python · 54 行 · 2,498 字节 · blob `f862814ea8` · 解析：python ast · 索引单元 11
+- 被引用：[`design/props/README.md`](07-design-data.md#f-5a6c6b68f2)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-a93dc2dc0f"></a>L1–5 | 语句 | `""" 讨债人的黑影：官方剧情立绘取上半身，压成近乎全黑，右上方勾一道暖光。 用法：python design/props/shadow.p` | （待补） |  |
+| <a id="u-14993fb13e"></a>L6 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-8afd3e967b"></a>L7 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-2e01459cfe"></a>L9 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-81644930f7"></a>L10 | import | `from PIL import Image, ImageFilter` | （仅为副作用导入） |  |
+| <a id="u-15284e5897"></a>L12 | 赋值 | `SIDE` | （待补） |  |
+| <a id="u-56bc8c4c06"></a>L14–18 | 赋值 | `PEOPLE` | （待补） |  |
+| <a id="u-047efe6268"></a>L19 | 赋值 | `WARM` | （待补） |  |
+| <a id="u-9772688b2c"></a>L22–42 | 函数 | `shade` | （待补） | ← [`main`](#u-ac619fe1c2) |
+| <a id="u-ac619fe1c2"></a>L45–50 | 函数 | `main` | （待补） | → [`shade`](#u-9772688b2c)<br>← [`if __name__ == '__main__': main()`](#u-88b33835c5) |
+| <a id="u-88b33835c5"></a>L53–54 | 语句 | `if __name__ == '__main__': main()` | ⚠️（代码已改，这段说明待核对）直接运行脚本时执行 `main`。 | → [`main`](#u-ac619fe1c2) |
+
+### `design/props/sheet.py` <a id="f-9c23037375"></a>
+
+> （小结待补）
+
+- 类型 python · 17 行 · 709 字节 · blob `472e0fdebb` · 解析：python ast · 索引单元 11
+- 被引用：[`design/props/README.md`](07-design-data.md#f-5a6c6b68f2)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-1181aa9028"></a>L1 | 语句 | `"""把渲染好的 PNG 拼成一张检查图。用法：python design/props/sheet.py PNG目录 输出.jpg"""` | （待补） |  |
+| <a id="u-621ceb0185"></a>L2 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-85122083f0"></a>L3 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-c50903c3da"></a>L5 | import | `from PIL import Image, ImageDraw` | （仅为副作用导入） |  |
+| <a id="u-db9dec0c36"></a>L7 | 赋值 | `SIDE` | （待补） |  |
+| <a id="u-5ffa30fcf4"></a>L8 | 赋值 | `WIDE` | （待补） |  |
+| <a id="u-9c46affa7d"></a>L9 | 赋值 | `files` | （待补） |  |
+| <a id="u-a4ac80c5ee"></a>L10 | 赋值 | `board` | （待补） |  |
+| <a id="u-f48140e17c"></a>L11 | 赋值 | `pen` | （待补） |  |
+| <a id="u-07e932af11"></a>L12–16 | 语句 | `for index, path in enumerate(files): left, top = index % WIDE * SIDE,` | （待补） |  |
+| <a id="u-b60463b144"></a>L17 | 语句 | `board.save(sys.argv[2], quality=90)` | （待补） |  |
+
+### `design/props/trinkets.js` <a id="f-f34c8c6b53"></a>
+
+> （小结待补）
+
+- 类型 js · 295 行 · 14,585 字节 · blob `afa2eef7fa` · 解析：acorn (module) · 索引单元 39
+- 被引用：[`design/props/README.md`](07-design-data.md#f-5a6c6b68f2)、[`design/props/page.js`](#f-eba893d339)
+- 引用：[`design/props/kit.js`](#f-2687ab19b3)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-76b89d8e07"></a>L2 | `three` | `THREE` | 外部模块 |
+| <a id="u-a117a4f314"></a>L3–4 | `./kit.js` | `around, ball, box, cut, dice, glass, glow, group, lathe, metal, paint, place, printed, put, ring, rope, sheet, tube, warp, wood` | [`design/props/kit.js`](#f-2687ab19b3) |
+
+**导出**：[`TRINKETS`](#u-5ce8d839bf)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-56114c6f9d"></a>L6 | const | `IRON` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-67d1553c14"></a>L7 | const | `BRASS` | （待补） | → [`metal`](#u-0783aa2f7e) |
+| <a id="u-21464691a1"></a>L8 | const | `SOIL` | （待补） | → [`paint`](#u-e658b54114) |
+| <a id="u-1992d9d5a0"></a>L9 | const | `LEAF` | （待补） | → [`paint`](#u-e658b54114) |
+| <a id="u-e8eac017ac"></a>L11–13 | 函数 | `leaf(long = 0.7, wide = 0.24)` | （待补） | → [`cut`](#u-56c7fa4027)<br>← [`compost`](#u-327a61ab28) [`terrarium`](#u-9dea4520c1) [`herbalTea`](#u-27e095a436) |
+| <a id="u-66afb6e321"></a>L15–26 | 函数 | `daypack()` | （待补） | → [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`rope`](#u-4aa70a7dd6) |
+| <a id="u-327a61ab28"></a>L28–43 | 函数 | `compost()` | （待补） | → [`dice`](#u-deea8b0966) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`lathe`](#u-a3d25a3900) [`metal`](#u-0783aa2f7e) [`ring`](#u-d39c4aab73) …+4 |
+| <a id="u-5c5acee701"></a>L45–59 | 函数 | `ash()` | （待补） | → [`dice`](#u-deea8b0966) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`lathe`](#u-a3d25a3900) [`paint`](#u-e658b54114) [`tube`](#u-cc2720687a) …+3 |
+| <a id="u-b5680a749f"></a>L61–74 | 函数 | `sandbag()` | （待补） | → [`warp`](#u-5bda16b15b) [`square`](#u-64007140df) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`paint`](#u-e658b54114) [`rope`](#u-4aa70a7dd6) …+1 |
+| <a id="u-8daeef096c"></a>L64–72 | 回调 | ↳ `sacks.forEach(fn) callback([x, y, z], i)` | （待补） |  |
+| <a id="u-345391e5d1"></a>L65–68 | 回调 | 　↳ `warp(new THREE.SphereGeometry(1, 48, 32)) callback(u, v, w)` | （待补） |  |
+| <a id="u-64007140df"></a>L66 | 函数 | 　　↳ `square(value, power)` | （待补） | ← [`sandbag`](#u-b5680a749f) |
+| <a id="u-922ddcc9c4"></a>L76–88 | 函数 | `helmet()` | （待补） | → [`warp`](#u-5bda16b15b) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`ring`](#u-d39c4aab73) [`paint`](#u-e658b54114) [`box`](#u-9830f9d23a) …+1 |
+| <a id="u-3d611cc78d"></a>L79 | 回调 | ↳ `warp(new THREE.SphereGeometry(1.2, 64, 48, 0…) callback(x, y, z)` | （内联小回调） |  |
+| <a id="u-a0128a1020"></a>L80 | 回调 | ↳ `warp(new THREE.SphereGeometry(1.24, 48, 24, …) callback(x, y, z)` | （内联小回调） |  |
+| <a id="u-b06425da1d"></a>L81 | 回调 | ↳ `warp(new THREE.SphereGeometry(1.25, 48, 24, …) callback(x, y, z)` | （内联小回调） |  |
+| <a id="u-8eed239f61"></a>L90–98 | 函数 | `popsicle()` | （待补） | → [`cut`](#u-56c7fa4027) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`wood`](#u-334d7ae455) [`lathe`](#u-a3d25a3900) [`place`](#u-b2a4c2c4e9) |
+| <a id="u-a377abce66"></a>L100–111 | const | `SIGN` | （待补） | → [`sheet`](#u-1f1dda8a51) |
+| <a id="u-8f4153ee34"></a>L100–111 | 回调 | ↳ `sheet(1024) callback(pen)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-63e2d4c6b6"></a>L113–119 | 函数 | `keepOff()` | （待补） | → [`printed`](#u-9e31d7a9c5) [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`tube`](#u-cc2720687a) …+2 |
+| <a id="u-9dea4520c1"></a>L121–142 | 函数 | `terrarium()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`lathe`](#u-a3d25a3900) [`tube`](#u-cc2720687a) [`paint`](#u-e658b54114) [`wood`](#u-334d7ae455) …+5 |
+| <a id="u-546ddc4dd2"></a>L144–154 | 函数 | `ripple()` | （待补） | → [`warp`](#u-5bda16b15b) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`lathe`](#u-a3d25a3900) |
+| <a id="u-7320cc4ab5"></a>L145–148 | 回调 | ↳ `warp(new THREE.RingGeometry(0.001, 2, 160, 1…) callback(x, y)` | （待补） |  |
+| <a id="u-27e095a436"></a>L156–167 | 函数 | `herbalTea()` | （待补） | → [`lathe`](#u-a3d25a3900) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`paint`](#u-e658b54114) [`ring`](#u-d39c4aab73) [`around`](#u-13e18cc635) …+2 |
+| <a id="u-0f21bac076"></a>L162 | 回调 | ↳ `around(10) callback()` | （内联小回调） |  |
+| <a id="u-f38900f0a0"></a>L169–193 | 函数 | `suitcase()` | （待补） | → [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`place`](#u-b2a4c2c4e9) [`warp`](#u-5bda16b15b) |
+| <a id="u-dbcb98b237"></a>L181–191 | 回调 | ↳ `cloths.forEach(fn) callback(color, i)` | （待补） |  |
+| <a id="u-1d6d9fd972"></a>L182 | 回调 | 　↳ `warp(new THREE.PlaneGeometry(0.62, 1.5, 24, …) callback(x, y)` | （内联小回调） |  |
+| <a id="u-dc5966f785"></a>L195–224 | const | `CARD` | （待补） | → [`sheet`](#u-1f1dda8a51) |
+| <a id="u-5b31c832dc"></a>L195–224 | 回调 | ↳ `sheet(1024) callback(pen)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-fe3b352fc2"></a>L226–233 | 函数 | `stamp()` | （待补） | → [`paint`](#u-e658b54114) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`printed`](#u-9e31d7a9c5) [`lathe`](#u-a3d25a3900) [`group`](#u-cc4222436e) …+2 |
+| <a id="u-2a2513b77f"></a>L235–249 | const | `LUCK` | （待补） | → [`sheet`](#u-1f1dda8a51) |
+| <a id="u-ab4e6b50b7"></a>L235–249 | 回调 | ↳ `sheet(640) callback(pen)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d121c2a19e"></a>L251–260 | 函数 | `coin()` | （待补） | → [`paint`](#u-e658b54114) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`box`](#u-9830f9d23a) [`printed`](#u-9e31d7a9c5) [`cut`](#u-56c7fa4027) …+2 |
+| <a id="u-554ab9998c"></a>L262–272 | 函数 | `spareKey()` | （待补） | → [`paint`](#u-e658b54114) [`cut`](#u-56c7fa4027) [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`ring`](#u-d39c4aab73) [`tube`](#u-cc2720687a) …+2 |
+| <a id="u-5ce8d839bf"></a>L274–295 | const | `TRINKETS` 键：`daypack` `compost` `ash` `sandbag` `helmet` `popsicle` `keep_off` `terrarium` `ripple` `clown_nose` `herbal_tea` `suitcase` … | （待补） |  |
+| <a id="u-3823163efd"></a>L284–289 | 函数 | ↳ `TRINKETS.clown_nose()` | （待补） | → [`group`](#u-cc4222436e) [`put`](#u-19e134baaf) [`ball`](#u-983d586c36) [`rope`](#u-4aa70a7dd6) [`paint`](#u-e658b54114) |
+
+### `design/scenes/bake.py` <a id="f-d67dc63686"></a>
+
+> （小结待补）
+
+- 类型 python · 86 行 · 3,294 字节 · blob `d8ed43c9a4` · 解析：python ast · 索引单元 17
+- 引用：[`design/scenes/scenes.json`](07-design-data.md#f-be198ba106)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-79c45e8b51"></a>L1–6 | 语句 | `""" 场景底图：官方剧情背景 → 1920×1080 的 webp。 用法：python design/scenes/bake.py 背景` | （待补） |  |
+| <a id="u-0e640b520d"></a>L7 | import | `import json` | （仅为副作用导入） |  |
+| <a id="u-bd3391ab24"></a>L8 | import | `import shutil` | （仅为副作用导入） |  |
+| <a id="u-16e5bfdb2e"></a>L9 | import | `import subprocess` | （仅为副作用导入） |  |
+| <a id="u-dd41399ed5"></a>L10 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-97babb93a1"></a>L11 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-62014898cb"></a>L13 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-5b14f052ae"></a>L14 | import | `from PIL import Image, ImageFilter` | （仅为副作用导入） |  |
+| <a id="u-96ada05ffa"></a>L16 | 赋值 | `SIZE` | （待补） |  |
+| <a id="u-24a306cbea"></a>L17 | 赋值 | `LIMIT` | （待补） |  |
+| <a id="u-28b033da97"></a>L19 | 赋值 | `CEILING` | （待补） |  |
+| <a id="u-218f83a709"></a>L22–35 | 函数 | `enlarge` | （待补） | ← [`main`](#u-48151ac8f8) |
+| <a id="u-d1a217204b"></a>L38–41 | 函数 | `light` | （待补） | ← [`shade`](#u-67f5a22fb1) |
+| <a id="u-67f5a22fb1"></a>L44–60 | 函数 | `shade` | （待补） | → [`light`](#u-d1a217204b)<br>← [`main`](#u-48151ac8f8) |
+| <a id="u-2a846a4057"></a>L63–70 | 函数 | `save` | （待补） | ← [`main`](#u-48151ac8f8) |
+| <a id="u-48151ac8f8"></a>L73–82 | 函数 | `main` | （待补） | → [`enlarge`](#u-218f83a709) [`save`](#u-2a846a4057) [`shade`](#u-67f5a22fb1)<br>← [`if __name__ == '__main__': main()`](#u-707ab946f8) |
+| <a id="u-707ab946f8"></a>L85–86 | 语句 | `if __name__ == '__main__': main()` | ⚠️（代码已改，这段说明待核对）直接运行脚本时执行 `main`。 | → [`main`](#u-48151ac8f8) |
+
+### `design/scenes/boss.py` <a id="f-e5188f1d80"></a>
+
+> （小结待补）
+
+- 类型 python · 66 行 · 2,760 字节 · blob `f9cb56d69c` · 解析：python ast · 索引单元 13
+- 引用：[`design/scenes/bosses.json`](07-design-data.md#f-da2966d367)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-c5d238e585"></a>L1–4 | 语句 | `""" 首领大图：PRTS 维基上的官方剧情立绘，裁掉空边、放大到 1400 高、透明底 webp。 用法：python design/sc` | （待补） |  |
+| <a id="u-945e6b28dd"></a>L5 | import | `import json` | （仅为副作用导入） |  |
+| <a id="u-3ff3fc72a5"></a>L6 | import | `import shutil` | （仅为副作用导入） |  |
+| <a id="u-21d89f8401"></a>L7 | import | `import subprocess` | （仅为副作用导入） |  |
+| <a id="u-b3733cf17f"></a>L8 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-99009eb0d4"></a>L9 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-0298b17cad"></a>L11 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-b10a3f5cc5"></a>L12 | import | `from PIL import Image` | （仅为副作用导入） |  |
+| <a id="u-cb16d46c16"></a>L14 | 赋值 | `HIGH` | （待补） |  |
+| <a id="u-3b8aa9b935"></a>L15 | 赋值 | `LIMIT` | （待补） |  |
+| <a id="u-c1a4d86df7"></a>L18–32 | 函数 | `bleed` | （待补） | ← [`main`](#u-c0554734cb) |
+| <a id="u-c0554734cb"></a>L35–62 | 函数 | `main` | （待补） | → [`bleed`](#u-c1a4d86df7)<br>← [`if __name__ == '__main__': main()`](#u-b4f96be906) |
+| <a id="u-b4f96be906"></a>L65–66 | 语句 | `if __name__ == '__main__': main()` | ⚠️（代码已改，这段说明待核对）直接运行脚本时执行 `main`。 | → [`main`](#u-c0554734cb) |
+
+### `design/scenes/field.py` <a id="f-191dedd559"></a>
+
+> （小结待补）
+
+- 类型 python · 65 行 · 2,890 字节 · blob `49f8695a9e` · 解析：python ast · 索引单元 13
+- 引用：[`design/scenes/fields.json`](07-design-data.md#f-6bc40b46e2)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-13dbfcf521"></a>L1–6 | 语句 | `""" 作战背景：官方剧情背景压暗、降对比、染成这一层的主色，地平线放在 55% 高处。 用法：python design/scenes/f` | （待补） |  |
+| <a id="u-b1ad7f5a11"></a>L7 | import | `import json` | （仅为副作用导入） |  |
+| <a id="u-fabdc0d98a"></a>L8 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-ada01bf7c9"></a>L9 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-bdf5afc9a3"></a>L11 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-3aad46f842"></a>L12 | import | `from PIL import Image, ImageFilter` | （仅为副作用导入） |  |
+| <a id="u-9efe81d3b9"></a>L14 | import | `from bake import SIZE, enlarge, save` | （仅为副作用导入） |  |
+| <a id="u-99f18e1e91"></a>L16 | 赋值 | `HORIZON` | （待补） |  |
+| <a id="u-850b9c6fe7"></a>L18 | 赋值 | `DEEP, BRIGHT` | （待补） |  |
+| <a id="u-67994e8278"></a>L21–29 | 函数 | `frame` | ⚠️（代码已改，这段说明待核对）战斗画面的骨架：背景、敌人区、我方、费用、牌堆、手牌、指向线和特效层。 | ← [`main`](#u-e38aae5658) |
+| <a id="u-26d51b3607"></a>L32–47 | 函数 | `grade` | （待补） | ← [`main`](#u-e38aae5658) |
+| <a id="u-e38aae5658"></a>L50–61 | 函数 | `main` | （待补） | → [`frame`](#u-67994e8278) [`grade`](#u-26d51b3607)<br>← [`if __name__ == '__main__': main()`](#u-521b1dc782) |
+| <a id="u-521b1dc782"></a>L64–65 | 语句 | `if __name__ == '__main__': main()` | ⚠️（代码已改，这段说明待核对）直接运行脚本时执行 `main`。 | → [`main`](#u-e38aae5658) |
+
+### `design/units/bake.mjs` <a id="f-56f39c379c"></a>
+
+> （小结待补）
+
+- 类型 js · 97 行 · 4,958 字节 · blob `9c194f3a9e` · 解析：acorn (module) · 索引单元 29
+- 被引用：[`design/units/README.md`](07-design-data.md#f-68e9500b30)
+- 引用：[`design/units/encode.mjs`](#f-aa39d868f6)、[`design/units/moves.mjs`](#f-3645087bd9)、[`design/units/roster.mjs`](#f-e81525df9f)、[`design/units/sample.mjs`](#f-5f89cc4c25)、[`design/units/spine.mjs`](#f-0666531aca)、[`design/units/texture.py`](#f-6128f99536)、[`public/_v024/minigames/pass/media/units/index.json`](10-deploy-meta.md#f-746751d881)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-f542dac761"></a>L5 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-54c1d0b840"></a>L6 | `node:path` | `path` | 外部模块 |
+| <a id="u-e19a59975f"></a>L7 | `node:zlib` | `zlib` | 外部模块 |
+| <a id="u-4942c4a0c2"></a>L8 | `./encode.mjs` | `collectParts, encode` | [`design/units/encode.mjs`](#f-aa39d868f6) |
+| <a id="u-c020a0cd81"></a>L9 | `./moves.mjs` | `handHits, movesOf` | [`design/units/moves.mjs`](#f-3645087bd9) |
+| <a id="u-fd05c1ed47"></a>L10 | `./roster.mjs` | `roster` | [`design/units/roster.mjs`](#f-e81525df9f) |
+| <a id="u-68c00cc989"></a>L11 | `./sample.mjs` | `createSampler` | [`design/units/sample.mjs`](#f-5f89cc4c25) |
+| <a id="u-b4f95d1147"></a>L12 | `./spine.mjs` | `loadRuntime, readModel` | [`design/units/spine.mjs`](#f-0666531aca) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-641a2a0890"></a>L14 | const | `[step, cache, work, runtime, ...only]` | （待补） |  |
+| <a id="u-0da7ff845a"></a>L15 | const | `OUT` | （待补） |  |
+| <a id="u-580e97b72c"></a>L16 | const | `spine` | （待补） | → [`loadRuntime`](#u-ca1c52c56a) |
+| <a id="u-1f7340f9ae"></a>L17 | 语句 | `fs.mkdirSync(work)` | （待补） |  |
+| <a id="u-b3f85f5662"></a>L18 | 语句 | `fs.mkdirSync(OUT)` | （待补） |  |
+| <a id="u-20ef8cc2e2"></a>L21–36 | 函数 | `prepare(unit)` | （待补） | → [`readModel`](#u-be77cfa8f4) [`createSampler`](#u-777c21beeb) [`movesOf`](#u-407b86588d) [`handHits`](#u-595b571b15) [`collectParts`](#u-5a6dcc2e1b)<br>← [`writeRegions`](#u-e620ce748a) [`pack`](#u-b03b3d24f1) |
+| <a id="u-7deee5d3da"></a>L29 | 回调 | ↳ `clips[move].hits.map(fn) callback(at)` | （内联小回调） |  |
+| <a id="u-7451206316"></a>L33 | 回调 | ↳ `collectParts(sampler.skeleton, clips).map(fn) callback(part)` | （内联小回调） |  |
+| <a id="u-253d1bdcab"></a>L34 | 回调 | ↳ `regions.forEach(fn) callback(region, i)` | （内联小回调） |  |
+| <a id="u-e620ce748a"></a>L38–46 | 函数 | `writeRegions(unit)` | （待补） | → [`prepare`](#u-20ef8cc2e2)<br>← [`for (… of everyone.filter((one) => !only.length \|…)`](#u-df0267bfd9) |
+| <a id="u-35ed6880c3"></a>L40 | 回调 | ↳ `regions.map(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-e778cca8af"></a>L49–66 | 函数 | `bodyBox(sampler, frame)` | （待补） | ← [`pack`](#u-b03b3d24f1) |
+| <a id="u-c1d2189f74"></a>L51–64 | 回调 | ↳ `sampler.skeleton.slots.forEach(fn) callback(slot, i)` | （待补） |  |
+| <a id="u-b03b3d24f1"></a>L68–87 | 函数 | `pack(unit)` | （待补） | → [`prepare`](#u-20ef8cc2e2) [`movesOf`](#u-407b86588d) [`bodyBox`](#u-e778cca8af) [`encode`](#u-d572646456)<br>← [`for (… of everyone.filter((one) => !only.length \|…)`](#u-df0267bfd9) |
+| <a id="u-cc627fa76b"></a>L72–76 | 回调 | ↳ `['idle', 'idle2', 'idle3'].map(fn) callback(name)` | （待补） |  |
+| <a id="u-9980e0582a"></a>L85 | 回调 | ↳ `Object.entries(clips).map(fn) callback([move, { frames }])` | （内联小回调） |  |
+| <a id="u-897eaa17d9"></a>L89 | const | `everyone` | （待补） | → [`roster`](#u-ba3474f3f2) |
+| <a id="u-df0267bfd9"></a>L90–93 | 语句 | `for (… of everyone.filter((one) => !only.length \|…)` | （待补） | → [`writeRegions`](#u-e620ce748a) [`pack`](#u-b03b3d24f1) |
+| <a id="u-1dc05547d9"></a>L90 | 回调 | ↳ `everyone.filter(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-f14f88f99f"></a>L94–97 | 语句 | `if (step === 'pack')` | （待补） |  |
+| <a id="u-4ade98ef84"></a>L95 | 回调 | ↳ `everyone.map(fn) callback({ id, ...rest })` | （内联小回调） |  |
+
+### `design/units/bytes.mjs` <a id="f-59b02179b5"></a>
+
+> （小结待补）
+
+- 类型 js · 53 行 · 1,708 字节 · blob `df20069a6d` · 解析：acorn (module) · 索引单元 10
+- 被引用：[`design/units/encode.mjs`](#f-aa39d868f6)
+
+**导出**：[`Bytes`](#u-5da7a4f333)、[`join`](#u-3dcb8596bb)、[`thin`](#u-4b5a5f7581)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-5da7a4f333"></a>L2–23 | 类 | `class Bytes` | （待补） | ← [`encode`](#u-d572646456) |
+| <a id="u-bd4576b573"></a>L3–5 | 方法 | ↳ `Bytes.constructor()` | （待补） |  |
+| <a id="u-51fae37698"></a>L8–16 | 方法 | ↳ `Bytes.u(value)` | （待补） |  |
+| <a id="u-6568ed904b"></a>L19–22 | 方法 | ↳ `Bytes.s(value)` | （待补） |  |
+| <a id="u-3dcb8596bb"></a>L26–30 | 函数 | `join(streams)` | （待补） | ← [`encode`](#u-d572646456) |
+| <a id="u-4cb40cd213"></a>L28 | 回调 | ↳ `streams.forEach(fn) callback(stream, i)` | （内联小回调） |  |
+| <a id="u-4b5fcc13aa"></a>L29 | 回调 | ↳ `streams.map(fn) callback(stream)` | （内联小回调） |  |
+| <a id="u-4b5a5f7581"></a>L33–53 | 函数 | `thin(values, slack)` | （待补） | ← [`writeCurve`](#u-fafcdc4ba4) |
+| <a id="u-9e10cf5886"></a>L52 | 回调 | ↳ `[...keep].sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-6b10834afb"></a>L52 | 回调 | ↳ `[...keep].sort((a, b) => a - b).map(fn) callback(i)` | （内联小回调） |  |
+
+### `design/units/encode.mjs` <a id="f-aa39d868f6"></a>
+
+> （小结待补）
+
+- 类型 js · 272 行 · 11,358 字节 · blob `2d4bcffad1` · 解析：acorn (module) · 索引单元 56
+- 被引用：[`design/units/README.md`](07-design-data.md#f-68e9500b30)、[`design/units/bake.mjs`](#f-56f39c379c)、[`public/_v024/minigames/pass/expedition/js/units/model.js`](03-frontend-js.md#f-32eef15d5f)
+- 引用：[`design/units/bytes.mjs`](#f-59b02179b5)、[`design/units/sample.mjs`](#f-5f89cc4c25)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-d0aa687346"></a>L2 | `./bytes.mjs` | `Bytes, join, thin` | [`design/units/bytes.mjs`](#f-59b02179b5) |
+| <a id="u-1df74814cb"></a>L3 | `./sample.mjs` | `CHANNELS` | [`design/units/sample.mjs`](#f-5f89cc4c25) |
+
+**导出**：[`VERSION`](#u-9f9f4e2362)、[`MOVES`](#u-898cf3f291)、[`GRAIN`](#u-868bca6dbf)、[`collectParts`](#u-5a6dcc2e1b)、[`encode`](#u-d572646456)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-9f9f4e2362"></a>L5 | const | `VERSION` | （待补） |  |
+| <a id="u-898cf3f291"></a>L7–10 | const | `MOVES` | （待补） |  |
+| <a id="u-868bca6dbf"></a>L11 | const | `GRAIN` 键：`xy` `turn` `weight` `uv` `color` | （待补） |  |
+| <a id="u-4e37c2eebc"></a>L13 | const | `SLACK` | （待补） |  |
+| <a id="u-1674cd998d"></a>L14 | const | `COLOR_SLACK` | （待补） |  |
+| <a id="u-051a2d8ae7"></a>L15 | const | `[STATIC, GAPS, TURNS, PLACES, WARPS]` | （待补） |  |
+| <a id="u-023f6d9b39"></a>L18–37 | 函数 | `meshOf(slot, attachment)` | （待补） | ← [`collectParts`](#u-5a6dcc2e1b) |
+| <a id="u-8544debeed"></a>L20 | 回调 | ↳ `[0, 1, 2, 3].map(fn) callback(i)` | （内联小回调） |  |
+| <a id="u-5a6dcc2e1b"></a>L40–55 | 函数 | `collectParts(skeleton, clips)` | （待补） | → [`meshOf`](#u-023f6d9b39)<br>← [`prepare`](#u-20ef8cc2e2) [`encode`](#u-d572646456) |
+| <a id="u-024ab98502"></a>L44–51 | 回调 | ↳ `slots.forEach(fn) callback(state, slot)` | ⚠️（代码已改，这段说明待核对）没换人就只改选中标记，换了人才重画这一格。 |  |
+| <a id="u-3ecfd56405"></a>L54 | 回调 | ↳ `[...parts.values()].sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-5d650a2f22"></a>L58–74 | 函数 | `reaches(skeleton, parts)` | （待补） | ← [`encode`](#u-d572646456) |
+| <a id="u-c3d3a1d9d4"></a>L77–85 | 函数 | `usedBones(skeleton, parts)` | （待补） | ← [`encode`](#u-d572646456) |
+| <a id="u-8f3a8522d3"></a>L84 | 回调 | ↳ `[...used].sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-d572646456"></a>L87–125 | 函数 | `encode({ skeleton, clips, hits, atlas, boxes })` | （待补） | → [`collectParts`](#u-5a6dcc2e1b) [`usedBones`](#u-c3d3a1d9d4) [`reaches`](#u-5d650a2f22) [`Bytes`](#u-5da7a4f333) [`writePart`](#u-31600b102c) [`writeBones`](#u-b825a9a15f) …+4<br>← [`pack`](#u-b03b3d24f1) |
+| <a id="u-01b14cedf7"></a>L90 | 回调 | ↳ `parts.map(fn) callback(part)` | （内联小回调） |  |
+| <a id="u-5a49b8991f"></a>L90 | 回调 | ↳ `parts.map((part) => part.attachment.endSlot?.index).filter(…(slot)` | （内联小回调） |  |
+| <a id="u-683ade11be"></a>L91 | 回调 | ↳ `parts.map(fn) callback(part)` | （内联小回调） |  |
+| <a id="u-89feae9c2a"></a>L91 | 回调 | ↳ `[...new Set([...parts.map((part) => part.slot), ...ends])].…(a, b)` | （内联小回调） |  |
+| <a id="u-d94aea7d85"></a>L93 | 回调 | ↳ `Array.from({ length: 5 }) callback()` | （内联小回调） |  |
+| <a id="u-4032f263b3"></a>L99 | 回调 | ↳ `boxes.flat().forEach(fn) callback(value)` | （内联小回调） |  |
+| <a id="u-7ea6b72c8e"></a>L103 | 回调 | ↳ `bones.flatMap(fn) callback(index)` | （内联小回调） |  |
+| <a id="u-68ebc9a7e8"></a>L103 | 回调 | 　↳ `grains.map(fn) callback(grain, c)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-05a949b2c8"></a>L104 | 回调 | ↳ `rest.forEach(fn) callback(value)` | （内联小回调） |  |
+| <a id="u-8f9334b36b"></a>L111 | 回调 | ↳ `MOVES.filter(fn) callback(name)` | （内联小回调） |  |
+| <a id="u-31600b102c"></a>L127–163 | 函数 | `writePart(base, { slot, region, mesh, attachment }, slots, bones, atlas)` | （待补） | ← [`encode`](#u-d572646456) |
+| <a id="u-3af2e42cc6"></a>L133 | 回调 | ↳ `mesh.points.every(fn) callback(list)` | （内联小回调） |  |
+| <a id="u-fafcdc4ba4"></a>L166–175 | 函数 | `writeCurve(out, stream, values, slack, start)` | （待补） | → [`thin`](#u-4b5a5f7581)<br>← [`writeBones`](#u-b825a9a15f) [`writeSlots`](#u-d25218a3cc) [`writeWarps`](#u-070c67ceb7) |
+| <a id="u-a7f642493a"></a>L170–174 | 回调 | ↳ `keys.forEach(fn) callback([at, value], i)` | （待补） |  |
+| <a id="u-b825a9a15f"></a>L177–198 | 函数 | `writeBones(out, frames, bones, grains, rest, reach)` | （待补） | → [`writeCurve`](#u-fafcdc4ba4)<br>← [`encode`](#u-d572646456) |
+| <a id="u-2c5d58d056"></a>L178–197 | 回调 | ↳ `bones.forEach(fn) callback(index, b)` | （待补） |  |
+| <a id="u-f181d0cdb0"></a>L184 | 回调 | 　↳ `frames.map(fn) callback(frame)` | （内联小回调） |  |
+| <a id="u-2ca5aedb51"></a>L189 | 回调 | 　↳ `values.forEach(fn) callback(value, i)` | （内联小回调） |  |
+| <a id="u-fea2d36a76"></a>L191 | 回调 | 　↳ `values.every(fn) callback(value)` | （内联小回调） |  |
+| <a id="u-d25218a3cc"></a>L201–226 | 函数 | `writeSlots(out, frames, slots, parts)` | （待补） | → [`writeCurve`](#u-fafcdc4ba4)<br>← [`encode`](#u-d572646456) |
+| <a id="u-1328b9b9e1"></a>L203 | 回调 | ↳ `frames.map(fn) callback(frame)` | （内联小回调） |  |
+| <a id="u-ccdb6be32e"></a>L204 | 回调 | ↳ `shown.flatMap(fn) callback(part, i)` | （内联小回调） |  |
+| <a id="u-0ba3fb3025"></a>L206–209 | 回调 | ↳ `changes.forEach(fn) callback([at, part], i)` | （待补） |  |
+| <a id="u-cb0276ae20"></a>L212 | 回调 | ↳ `frames.find(fn) callback(frame)` | （内联小回调） |  |
+| <a id="u-370d103fa8"></a>L213–216 | 回调 | ↳ `frames.map(fn) callback(frame)` | （待补） |  |
+| <a id="u-7967bf20ff"></a>L218 | 回调 | ↳ `colors.map(fn) callback(color)` | （内联小回调） |  |
+| <a id="u-11bcee3f02"></a>L219 | 回调 | ↳ `values.every(fn) callback(value)` | （内联小回调） |  |
+| <a id="u-9131852806"></a>L228–241 | 函数 | `writeOrder(out, frames, slots)` | （待补） | ← [`encode`](#u-d572646456) |
+| <a id="u-f7e0fd26db"></a>L229 | 回调 | ↳ `frames.map(fn) callback(frame)` | （内联小回调） |  |
+| <a id="u-1a458a25e7"></a>L229 | 回调 | 　↳ `frame.order.filter(fn) callback(slot)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-13a444c0b2"></a>L229 | 回调 | 　↳ `frame.order.filter((slot) => slots.includes(slot)).map(fn) …(slot)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-8d65a8529e"></a>L230 | 回调 | ↳ `orders.flatMap(fn) callback(order, i)` | （内联小回调） |  |
+| <a id="u-6a800f3a48"></a>L232–240 | 回调 | ↳ `changes.forEach(fn) callback([at, order], i)` | （待补） |  |
+| <a id="u-070c67ceb7"></a>L244–272 | 函数 | `writeWarps(out, frames, parts)` | （待补） | → [`writeCurve`](#u-fafcdc4ba4)<br>← [`encode`](#u-d572646456) |
+| <a id="u-99a592b38c"></a>L245 | 回调 | ↳ `parts.filter(fn) callback(part)` | （内联小回调） |  |
+| <a id="u-53a11261b9"></a>L245 | 回调 | 　↳ `frames.some(fn) callback(frame)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c6a1c2f864"></a>L248 | 回调 | ↳ `part.mesh.points.reduce(fn) callback(sum, list)` | （内联小回调） |  |
+| <a id="u-4c5e7966e5"></a>L252–256 | 回调 | ↳ `frames.map(fn) callback(frame)` | （待补） |  |
+| <a id="u-a160533069"></a>L257 | 回调 | ↳ `values.some(fn) callback(value)` | （内联小回调） |  |
+
+### `design/units/face.py` <a id="f-8fbac5b4bc"></a>
+
+> （小结待补）
+
+- 类型 python · 48 行 · 1,972 字节 · blob `5a97fd1a96` · 解析：python ast · 索引单元 12
+- 被引用：[`design/units/README.md`](07-design-data.md#f-68e9500b30)
+- 引用：[`design/units/face.json`](07-design-data.md#f-0e6bb6dab3)、[`design/units/still.mjs`](#f-778af1707a)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-85338dea26"></a>L1–5 | 语句 | `"""敌人、召唤物的静态半身图：python design/units/face.py 定格目录 输出目录 定格由 still.mjs 画好` | （待补） |  |
+| <a id="u-b183aeb3b1"></a>L6 | import | `import json` | （仅为副作用导入） |  |
+| <a id="u-0312f0efd8"></a>L7 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-69bc5fcc57"></a>L8 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-89d9fd342c"></a>L10 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-430129292d"></a>L11 | import | `from PIL import Image` | （仅为副作用导入） |  |
+| <a id="u-637ac79b2c"></a>L13 | 赋值 | `SIZE` | （待补） |  |
+| <a id="u-cf8c09d46c"></a>L15 | 赋值 | `FIX` | （待补） |  |
+| <a id="u-9eabbcef5a"></a>L18–21 | 函数 | `head_top` | （待补） | ← [`crop`](#u-815d2e64b6) |
+| <a id="u-815d2e64b6"></a>L24–34 | 函数 | `crop` | （待补） | → [`head_top`](#u-9eabbcef5a)<br>← [`main`](#u-38a2f45ef3) |
+| <a id="u-38a2f45ef3"></a>L37–45 | 函数 | `main` | （待补） | → [`crop`](#u-815d2e64b6)<br>← [`main()`](#u-a6b9cdb84a) |
+| <a id="u-a6b9cdb84a"></a>L48 | 语句 | `main()` | ⚠️（代码已改，这段说明待核对）直接运行时执行 `main`。 | → [`main`](#u-38a2f45ef3) |
+
+### `design/units/fetch.mjs` <a id="f-e0a7b5257b"></a>
+
+> （小结待补）
+
+- 类型 js · 77 行 · 3,335 字节 · blob `a6c2c3d82f` · 解析：acorn (module) · 索引单元 25
+- 被引用：[`design/units/README.md`](07-design-data.md#f-68e9500b30)
+- 引用：[`design/units/roster.mjs`](#f-e81525df9f)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-0916ef4247"></a>L3 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-2a248bd5b1"></a>L4 | `node:path` | `path` | 外部模块 |
+| <a id="u-f312908d3f"></a>L5 | `./roster.mjs` | `roster` | [`design/units/roster.mjs`](#f-e81525df9f) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-261c1339cd"></a>L7 | const | `[cache, listFile, ...only]` | （待补） |  |
+| <a id="u-2b0cee391f"></a>L8 | const | `SITE` | （待补） |  |
+| <a id="u-26cd995f43"></a>L9 | const | `REPO` | （待补） |  |
+| <a id="u-0fc4e96610"></a>L10 | const | `LANES` | （待补） |  |
+| <a id="u-9f03f32c3f"></a>L11 | const | `REST` | ⚠️（代码已改，这段说明待核对）休整的场景。 |  |
+| <a id="u-e92c1afbb3"></a>L12 | 函数 | `sleep(ms)` | （待补） | ← [`get`](#u-7fdd115897) [`save`](#u-1bf5e6b5b9) |
+| <a id="u-b12cd8518a"></a>L12 | 回调 | ↳ `Promise(fn) callback(done)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7fdd115897"></a>L15–25 | 函数 | `async get(url)` | （待补） | → [`sleep`](#u-e92c1afbb3)<br>← [`save`](#u-1bf5e6b5b9) |
+| <a id="u-1bf5e6b5b9"></a>L28–36 | 函数 | `async save(url, file)` | （待补） | → [`get`](#u-7fdd115897) [`sleep`](#u-e92c1afbb3)<br>← [`fromSite`](#u-3a746d48a3) [`fetchOne`](#u-3f04e4e0f3) |
+| <a id="u-3a746d48a3"></a>L39–46 | 函数 | `async fromSite(kind, id, dir)` | （待补） | → [`save`](#u-1bf5e6b5b9)<br>← [`fetchOne`](#u-3f04e4e0f3) |
+| <a id="u-3f04e4e0f3"></a>L48–60 | 函数 | `async fetchOne(unit, models)` | （待补） | → [`fromSite`](#u-3a746d48a3) [`save`](#u-1bf5e6b5b9)<br>← [`Promise.all(Array.from({ length: LANES }, async () …)`](#u-fc46ab354f) |
+| <a id="u-378c374032"></a>L62 | const | `models` | （待补） |  |
+| <a id="u-85cae72c28"></a>L63 | const | `jobs` | （待补） | → [`roster`](#u-ba3474f3f2) |
+| <a id="u-08854a2fd7"></a>L63 | 回调 | ↳ `roster().filter(fn) callback(unit)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3414d69896"></a>L64 | const | `total` | （待补） |  |
+| <a id="u-55ffc90301"></a>L65 | const | `failed` | （待补） |  |
+| <a id="u-8b6df8305e"></a>L66 | let | `done` | ⚠️（代码已改，这段说明待核对）已经画好几张。 |  |
+| <a id="u-fc46ab354f"></a>L67–75 | 语句 | `Promise.all(Array.from({ length: LANES }, async () …)` | （待补） | → [`fetchOne`](#u-3f04e4e0f3) |
+| <a id="u-9693c33f17"></a>L67–75 | 回调 | ↳ `async Array.from({ length: LANES }) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-56d564434e"></a>L70 | 回调 | 　↳ `fetchOne(unit, models).catch(fn) callback(error)` | （内联小回调） |  |
+| <a id="u-09806fb5dd"></a>L76 | 语句 | `console.log('完成 ${done - failed.length}，失败 ${failed.length}')` | （待补） |  |
+| <a id="u-c92538482b"></a>L77 | 语句 | `if (failed.length)` | （待补） |  |
+
+### `design/units/moves.mjs` <a id="f-3645087bd9"></a>
+
+> （小结待补）
+
+- 类型 js · 30 行 · 1,628 字节 · blob `50c60f08d4` · 解析：acorn (module) · 索引单元 11
+- 被引用：[`design/units/bake.mjs`](#f-56f39c379c)
+- 引用：[`design/units/moves.json`](07-design-data.md#f-9909ef3fb0)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-209ef12a39"></a>L3 | `node:fs` | `fs` | 外部模块 |
+
+**导出**：[`movesOf`](#u-407b86588d)、[`handHits`](#u-595b571b15)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-6c838e03be"></a>L5 | const | `table` | （待补） |  |
+| <a id="u-b16e581572"></a>L6 | const | `FORM` | （待补） |  |
+| <a id="u-80b254655a"></a>L8–15 | 函数 | `parse(text, data, where)` | （待补） | ← [`movesOf`](#u-407b86588d) |
+| <a id="u-97855719b4"></a>L9–14 | 回调 | ↳ `text.split(' ').map(fn) callback(word)` | （待补） |  |
+| <a id="u-233dcec61d"></a>L11 | 回调 | 　↳ `names.split('\|').find(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-b60fff6179"></a>L12 | 回调 | 　↳ `data.animations.map(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-407b86588d"></a>L18–28 | 函数 | `movesOf(unit, data)` | （待补） | → [`parse`](#u-80b254655a)<br>← [`prepare`](#u-20ef8cc2e2) [`pack`](#u-b03b3d24f1) |
+| <a id="u-5af67ca190"></a>L23 | 回调 | ↳ `segments.reduce(fn) callback(sum, one)` | （内联小回调） |  |
+| <a id="u-c3403cff79"></a>L25 | 回调 | ↳ `segments.map(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-595b571b15"></a>L30 | 函数 | `handHits(id, move)` | （待补） | ← [`prepare`](#u-20ef8cc2e2) |
+
+### `design/units/roster.mjs` <a id="f-e81525df9f"></a>
+
+> （小结待补）
+
+- 类型 js · 12 行 · 630 字节 · blob `3a468074ab` · 解析：acorn (module) · 索引单元 5
+- 被引用：[`design/units/bake.mjs`](#f-56f39c379c)、[`design/units/fetch.mjs`](#f-e0a7b5257b)、[`design/units/seen.mjs`](#f-862ab9fcaa)、[`test/expedition-units.test.mjs`](10-deploy-meta.md#f-cf64b8f742)
+- 引用：[`design/units/roster.json`](07-design-data.md#f-cce9ea1f3f)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-cdf82c53b2"></a>L2 | `node:fs` | `fs` | 外部模块 |
+
+**导出**：[`roster`](#u-ba3474f3f2)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-ba3474f3f2"></a>L5–12 | 函数 | `roster()` | （待补） | ← [`everyone`](#u-897eaa17d9) [`jobs`](#u-85cae72c28) [`if (import.meta.url === pathToFileURL(process.argv[1]…)`](#u-78077f8131) [`test('名单里每个小人都有素材，动作齐全，单个不超过 420 KB')`](10-deploy-meta.md#u-c1d0b902e5) [`test('对照表和素材一一对应，没有多余的文件')`](10-deploy-meta.md#u-7b0dddf00f) [`test('敌人和召唤物都有静态半身图')`](10-deploy-meta.md#u-e9459b182e) …+1 |
+| <a id="u-2a2b161492"></a>L8 | 回调 | ↳ `Object.entries(operators).map(fn) callback([id, name])` | （内联小回调） |  |
+| <a id="u-b089a9f25a"></a>L9 | 回调 | ↳ `Object.entries(tokens).map(fn) callback([id, token])` | （内联小回调） |  |
+| <a id="u-f514248679"></a>L10 | 回调 | ↳ `Object.entries(enemies).map(fn) callback([id, name])` | （内联小回调） |  |
+
+### `design/units/sample.mjs` <a id="f-5f89cc4c25"></a>
+
+> （小结待补）
+
+- 类型 js · 116 行 · 5,531 字节 · blob `e47f339f5b` · 解析：acorn (module) · 索引单元 17
+- 被引用：[`design/units/bake.mjs`](#f-56f39c379c)、[`design/units/encode.mjs`](#f-aa39d868f6)
+
+**导出**：[`FPS`](#u-f3a73b8fa3)、[`CHANNELS`](#u-d674b7539d)、[`createSampler`](#u-777c21beeb)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-f3a73b8fa3"></a>L3 | const | `FPS` | （待补） |  |
+| <a id="u-d674b7539d"></a>L4 | const | `CHANNELS` | （待补） |  |
+| <a id="u-0b68b426cd"></a>L6 | const | `TURN` | （待补） |  |
+| <a id="u-9d972ccd4a"></a>L7 | 函数 | `nearest(angle, ref)` | （待补） | ← [`split`](#u-37df47693f) |
+| <a id="u-a41b64bc4d"></a>L10–29 | 函数 | `localMatrix(bone)` | （待补） | ← [`frame`](#u-ed57c4fcd4) |
+| <a id="u-37df47693f"></a>L32–39 | 函数 | `split([a, b, c, d, x, y], last)` | （待补） | → [`nearest`](#u-9d972ccd4a)<br>← [`frame`](#u-ed57c4fcd4) |
+| <a id="u-b015a7758c"></a>L42–46 | 函数 | `deformOf(slot, attachment)` | （待补） | ← [`clipOf`](#u-038a91e016) [`frame`](#u-ed57c4fcd4) |
+| <a id="u-bd008602b6"></a>L45 | 回调 | ↳ `Float32Array.from(slot.deform) callback(value, i)` | （内联小回调） |  |
+| <a id="u-777c21beeb"></a>L48–116 | 函数 | `createSampler(spine, data)` | （待补） | ← [`prepare`](#u-20ef8cc2e2) |
+| <a id="u-80b7cd5d65"></a>L53 | 函数 | ↳ `drawable(attachment)` | （待补） | ← [`frame`](#u-ed57c4fcd4) |
+| <a id="u-038a91e016"></a>L56–63 | 函数 | ↳ `clipOf(slot, attachment)` | （待补） | → [`deformOf`](#u-b015a7758c)<br>← [`frame`](#u-ed57c4fcd4) |
+| <a id="u-60bfa5e3be"></a>L65–69 | 函数 | ↳ `pose(animation, time)` | （待补） | ← [`clip`](#u-5567d9b903) |
+| <a id="u-ed57c4fcd4"></a>L71–87 | 函数 | ↳ `frame(last)` | （待补） | → [`split`](#u-37df47693f) [`localMatrix`](#u-a41b64bc4d) [`clipOf`](#u-038a91e016) [`drawable`](#u-80b7cd5d65) [`deformOf`](#u-b015a7758c)<br>← [`clip`](#u-5567d9b903) |
+| <a id="u-289cad125c"></a>L73–76 | 回调 | 　↳ `skeleton.bones.forEach(fn) callback(bone, i)` | （待补） |  |
+| <a id="u-b27e1c9f39"></a>L77–85 | 回调 | 　↳ `skeleton.slots.map(fn) callback(slot)` | （待补） |  |
+| <a id="u-0170d3b113"></a>L86 | 回调 | 　↳ `skeleton.drawOrder.map(fn) callback(slot)` | （内联小回调） |  |
+| <a id="u-5567d9b903"></a>L90–113 | 函数 | ↳ `clip(segments)` | （待补） | → [`pose`](#u-60bfa5e3be) [`frame`](#u-ed57c4fcd4) |
+
+### `design/units/seen.mjs` <a id="f-862ab9fcaa"></a>
+
+> （小结待补）
+
+- 类型 js · 86 行 · 3,542 字节 · blob `307158aae6` · 解析：acorn (module) · 索引单元 20
+- 被引用：[`test/expedition-units.test.mjs`](10-deploy-meta.md#f-cf64b8f742)
+- 引用：[`design/units/roster.mjs`](#f-e81525df9f)、[`public/_v024/minigames/pass/expedition/js/units/model.js`](03-frontend-js.md#f-32eef15d5f)、[`public/_v024/minigames/pass/expedition/js/units/paint.js`](03-frontend-js.md#f-8201409994)、[`public/_v024/minigames/pass/expedition/js/units/pose.js`](03-frontend-js.md#f-75aaed32ce)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-5d91df4509"></a>L6 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-04fe6dee8b"></a>L7 | `node:url` | `pathToFileURL` | 外部模块 |
+| <a id="u-a5c3c280e5"></a>L8 | `node:zlib` | `zlib` | 外部模块 |
+| <a id="u-d5f855b578"></a>L9 | `../../public/_v024/minigames/pass/expedition/js/units/model.js` | `decode` | [`public/_v024/minigames/pass/expedition/js/units/model.js`](03-frontend-js.md#f-32eef15d5f) |
+| <a id="u-88631193b6"></a>L10 | `../../public/_v024/minigames/pass/expedition/js/units/pose.js` | `createPose` | [`public/_v024/minigames/pass/expedition/js/units/pose.js`](03-frontend-js.md#f-75aaed32ce) |
+| <a id="u-b47a031e91"></a>L11 | `./roster.mjs` | `roster` | [`design/units/roster.mjs`](#f-e81525df9f) |
+
+**导出**：[`GONE`](#u-538ddee863)、[`open`](#u-c6d53a038e)、[`seen`](#u-d85ec560b2)、[`gaps`](#u-3b67148cc6)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-fb1bf96275"></a>L13 | const | `MEDIA` | （待补） |  |
+| <a id="u-a09b4f3ac8"></a>L14 | const | `STEP` | （待补） |  |
+| <a id="u-538ddee863"></a>L16 | const | `GONE` | （待补） |  |
+| <a id="u-c6d53a038e"></a>L18–21 | 函数 | `open(id)` | （待补） | → [`decode`](03-frontend-js.md#u-68a5abcb48)<br>← [`if (import.meta.url === pathToFileURL(process.argv[1]…)`](#u-78077f8131) [`test('干员打人、放技能时人一直在画面里')`](10-deploy-meta.md#u-0571ce64fb) |
+| <a id="u-328a902d30"></a>L24–30 | 函数 | `sheet()` | （待补） | ← [`seen`](#u-d85ec560b2) |
+| <a id="u-2564272d59"></a>L28 | 函数 | ↳ `mesh.reserve()` | （待补） |  |
+| <a id="u-94796f20fe"></a>L32–42 | 函数 | `areaOf(mesh, stride)` | （待补） | ← [`at`](#u-d0669e71fc) |
+| <a id="u-d85ec560b2"></a>L45–59 | 函数 | `seen(model, move)` | （待补） | → [`createPose`](03-frontend-js.md#u-5758eaf373) [`sheet`](#u-328a902d30) [`at`](#u-d0669e71fc)<br>← [`gaps`](#u-3b67148cc6) [`if (import.meta.url === pathToFileURL(process.argv[1]…)`](#u-78077f8131) |
+| <a id="u-d0669e71fc"></a>L48–54 | 函数 | ↳ `at(clip, seconds)` | （待补） | → [`areaOf`](#u-94796f20fe)<br>← [`seen`](#u-d85ec560b2) |
+| <a id="u-87520584aa"></a>L58 | 回调 | ↳ `Array.from({ length: frames + 1 }) callback(_, i)` | （内联小回调） |  |
+| <a id="u-3b67148cc6"></a>L62–71 | 函数 | `gaps(model, move)` | （待补） | → [`seen`](#u-d85ec560b2)<br>← [`if (import.meta.url === pathToFileURL(process.argv[1]…)`](#u-78077f8131) [`test('干员打人、放技能时人一直在画面里')`](10-deploy-meta.md#u-0571ce64fb) |
+| <a id="u-b33afa7402"></a>L64–69 | 回调 | ↳ `seen(model, move).forEach(fn) callback(share, i)` | （待补） |  |
+| <a id="u-78077f8131"></a>L73–86 | 语句 | `if (import.meta.url === pathToFileURL(process.argv[1]…)` | （待补） | → [`roster`](#u-ba3474f3f2) [`open`](#u-c6d53a038e) [`seen`](#u-d85ec560b2) [`gaps`](#u-3b67148cc6) |
+| <a id="u-6fc624c229"></a>L80 | 回调 | ↳ `gaps(model, move).map(fn) callback({ from, to })` | （内联小回调） |  |
+
+### `design/units/spine.mjs` <a id="f-0666531aca"></a>
+
+> （小结待补）
+
+- 类型 js · 31 行 · 1,504 字节 · blob `e806d85d28` · 解析：acorn (module) · 索引单元 10
+- 被引用：[`design/units/bake.mjs`](#f-56f39c379c)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-d284aca873"></a>L2 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-a635d0da23"></a>L3 | `node:vm` | `vm` | 外部模块 |
+
+**导出**：[`loadRuntime`](#u-ca1c52c56a)、[`readModel`](#u-be77cfa8f4)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-dfde5fc848"></a>L5 | let | `core` | （待补） |  |
+| <a id="u-ca1c52c56a"></a>L8–15 | 函数 | `loadRuntime(file)` | （待补） | ← [`spine`](#u-580e97b72c) |
+| <a id="u-be77cfa8f4"></a>L18–31 | 函数 | `readModel(spine, base)` | （待补） | ← [`prepare`](#u-20ef8cc2e2) |
+| <a id="u-0e33873868"></a>L22–24 | 回调 | ↳ `` spine.TextureAtlas(fs.readFileSync(`${base}.atlas`, 'utf8')…() `` | （待补） |  |
+| <a id="u-8b0448abd9"></a>L23 | 函数 | 　↳ `setFilters()` | （待补） |  |
+| <a id="u-cb539b2f17"></a>L23 | 函数 | 　↳ `setWraps()` | （待补） |  |
+| <a id="u-aa5da92d6c"></a>L23 | 函数 | 　↳ `dispose()` | （待补） |  |
+| <a id="u-8a42bd40e4"></a>L23 | 函数 | 　↳ `getImage()` | （待补） |  |
+
+### `design/units/still.html` <a id="f-baf09d3b49"></a>
+
+> （小结待补）
+
+- 类型 html · 83 行 · 3,060 字节 · blob `97eef20b6d` · 解析：parse5 · 索引单元 28
+- 被引用：[`design/units/still.mjs`](#f-778af1707a)
+- 引用：[`design/units/still.mjs`](#f-778af1707a)、[`public/_v024/minigames/pass/expedition/js/units/model.js`](03-frontend-js.md#f-32eef15d5f)、[`public/_v024/minigames/pass/expedition/js/units/paint.js`](03-frontend-js.md#f-8201409994)、[`public/_v024/minigames/pass/expedition/js/units/pose.js`](03-frontend-js.md#f-75aaed32ce)
+
+| 位置 | 类型 | 元素 | 说明 |
+|---|---|---|---|
+| <a id="u-2da7c4278d"></a>L1 | 结构 | `<!DOCTYPE>` |  |
+| <a id="u-1288a9b296"></a>L2 | 结构 | `<html>` |  |
+| <a id="u-bb1bf89ecb"></a>L3 | 结构 | `<head>` |  |
+| <a id="u-38ce0a8ab0"></a>L4 | head | `meta charset=utf-8` |  |
+| <a id="u-8a446a5d4e"></a>L5 | head | `title: 小人定格` |  |
+| <a id="u-70c54e12a7"></a>L6 | 结构 | `</head>` |  |
+| <a id="u-adf3d006e5"></a>L7 | 结构 | `<body>` |  |
+| <a id="u-fac7bb88e7"></a>L8–81 | script | `script (inline) [type=module]` | （待补） |
+| <a id="u-bff5e2dfe3"></a>L82 | 结构 | `</body>` |  |
+| <a id="u-eb280e9dc8"></a>L83 | 结构 | `</html>` |  |
+
+**内联脚本**
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-785a1c16b6"></a>L10 | const | ↳ `base` | （待补） |  |
+| <a id="u-ffacb21d48"></a>L11–13 | const | ↳ `[{ loadModel }, { createPose }, { createMesh, createPainter }]` | （待补） |  |
+| <a id="u-6022bacd2f"></a>L12 | 回调 | 　↳ `['model.js', 'pose.js', 'paint.js'].map(fn) callback(name)` | （内联小回调） |  |
+| <a id="u-9345b075c8"></a>L14 | const | ↳ `canvas` | （待补） |  |
+| <a id="u-a12b283fd5"></a>L15 | 语句 | ↳ `canvas.width =` | （待补） |  |
+| <a id="u-ef19a1b415"></a>L16 | 语句 | ↳ `canvas.height =` | （待补） |  |
+| <a id="u-6bea8b004f"></a>L17 | const | ↳ `painter` | （待补） |  |
+| <a id="u-b97278177f"></a>L18 | const | ↳ `mesh` | （待补） |  |
+| <a id="u-397e56a0b1"></a>L19 | const | ↳ `models` | （待补） |  |
+| <a id="u-987183971d"></a>L21–27 | 函数 | ↳ `async modelOf(id)` | （待补） | ← [`draw`](#u-6956cf5ba7) |
+| <a id="u-cbdec41fba"></a>L30–43 | 函数 | ↳ `boundsOf(pen)` | （待补） | ← [`draw`](#u-6956cf5ba7) |
+| <a id="u-6956cf5ba7"></a>L45–72 | 函数 | ↳ `async draw(job)` | （待补） | → [`modelOf`](#u-987183971d) [`boundsOf`](#u-cbdec41fba)<br>← [`for (… of jobs)`](#u-682fdd046b) |
+| <a id="u-4b54da835c"></a>L69 | 回调 | 　↳ `Promise(fn) callback(done)` | （内联小回调） |  |
+| <a id="u-af56b66ee0"></a>L74 | const | ↳ `jobs` | （待补） |  |
+| <a id="u-e87c0ba141"></a>L75 | const | ↳ `troubles` | （待补） |  |
+| <a id="u-682fdd046b"></a>L76–79 | 语句 | ↳ `for (… of jobs)` | （待补） | → [`draw`](#u-6956cf5ba7) |
+| <a id="u-bd25ac14bd"></a>L77 | 回调 | 　↳ `draw(job).catch(fn) callback(error)` | （内联小回调） |  |
+| <a id="u-e088780ff2"></a>L80 | 语句 | ↳ `fetch('/done')` | （待补） |  |
+
+### `design/units/still.mjs` <a id="f-778af1707a"></a>
+
+> （小结待补）
+
+- 类型 js · 56 行 · 2,367 字节 · blob `cf04351e3b` · 解析：acorn (module) · 索引单元 17
+- 被引用：[`design/cards/README.md`](07-design-data.md#f-5a4ae27607)、[`design/icons/README.md`](07-design-data.md#f-c9ec7623fb)、[`design/units/README.md`](07-design-data.md#f-68e9500b30)、[`design/units/face.py`](#f-8fbac5b4bc)、[`design/units/still.html`](#f-baf09d3b49)
+- 引用：[`design/units/still.html`](#f-baf09d3b49)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-5e85b25398"></a>L7 | `node:child_process` | `spawn` | 外部模块 |
+| <a id="u-41f684dddc"></a>L8 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-de1757890d"></a>L9 | `node:http` | `http` | 外部模块 |
+| <a id="u-1aef0e7364"></a>L10 | `node:path` | `path` | 外部模块 |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-a8770b5415"></a>L12 | const | `EDGE` | （待补） |  |
+| <a id="u-259282a1db"></a>L13 | const | `[list, out, browser = EDGE]` | （待补） |  |
+| <a id="u-74e1dc3984"></a>L14 | const | `root` | （待补） |  |
+| <a id="u-487668928d"></a>L15 | const | `TYPES` 键：`.js` `.html` | （待补） |  |
+| <a id="u-c00c5004c6"></a>L16 | const | `roots` 键： | （待补） |  |
+| <a id="u-6461945820"></a>L17 | 语句 | `fs.mkdirSync(out)` | （待补） |  |
+| <a id="u-8705d2b5c0"></a>L19–23 | 函数 | `async bodyOf(request)` | （待补） | ← [`server`](#u-ef92aef538) |
+| <a id="u-ef92aef538"></a>L25–50 | const | `server` | （待补） | → [`bodyOf`](#u-8705d2b5c0) |
+| <a id="u-480b773167"></a>L25–50 | 回调 | ↳ `async http.createServer(fn) callback(request, response)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c32c1fe990"></a>L46–49 | 回调 | 　↳ `fs.readFile(file) callback(error, data)` | （待补） |  |
+| <a id="u-88fc37d038"></a>L52 | 语句 | `Promise(fn)` | （待补） |  |
+| <a id="u-4d8f1083f4"></a>L52 | 回调 | ↳ `Promise(fn) callback(ready)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-eec86016c8"></a>L53–56 | const | `child` | （待补） |  |
+
+### `design/units/texture.py` <a id="f-6128f99536"></a>
+
+> （小结待补）
+
+- 类型 python · 151 行 · 6,754 字节 · blob `80005f14a9` · 解析：python ast · 索引单元 22
+- 被引用：[`design/units/README.md`](07-design-data.md#f-68e9500b30)、[`design/units/bake.mjs`](#f-56f39c379c)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-95abc63f4e"></a>L1–6 | 语句 | `"""贴图：只留用到的部件，离线放大到够高分屏用，重新排紧，存成 webp。 官方贴图里一位干员只有两百来像素高，直接放到手机上是糊的，所以` | （待补） |  |
+| <a id="u-955e7b58a4"></a>L7 | import | `import json` | （仅为副作用导入） |  |
+| <a id="u-76df77770a"></a>L8 | import | `import subprocess` | （仅为副作用导入） |  |
+| <a id="u-97f3a9b247"></a>L9 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-d33d84a4e6"></a>L10 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-45ff8053b8"></a>L12 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-1c86a3ba46"></a>L13 | import | `from PIL import Image` | （仅为副作用导入） |  |
+| <a id="u-2eb366fb14"></a>L14 | import | `from scipy import ndimage` | （仅为副作用导入） |  |
+| <a id="u-6c32be382f"></a>L16 | 赋值 | `SCALE` | （待补） |  |
+| <a id="u-3409b8360c"></a>L17 | 赋值 | `PAD` | （待补） |  |
+| <a id="u-f0c4da36b0"></a>L18 | 赋值 | `QUALITY` | （待补） |  |
+| <a id="u-dba4e2e962"></a>L19 | 赋值 | `ALPHA` | （待补） |  |
+| <a id="u-9c5e27e0ea"></a>L20 | 赋值 | `SOFT_ALPHA` | （待补） |  |
+| <a id="u-0257193508"></a>L23–34 | 函数 | `straight` | （待补） | ← [`enlarge`](#u-a0116286b4) [`pack`](#u-12f06c5265) |
+| <a id="u-a0116286b4"></a>L37–55 | 函数 | `enlarge` | （待补） | → [`straight`](#u-0257193508)<br>← [`main`](#u-30b4033196) |
+| <a id="u-dc5707c086"></a>L58–82 | 函数 | `arrange` | （待补） | ← [`pack`](#u-12f06c5265) |
+| <a id="u-5a9857316c"></a>L85–89 | 函数 | `soft` | （待补） |  |
+| <a id="u-12f06c5265"></a>L92–129 | 函数 | `pack` | （待补） | → [`arrange`](#u-dc5707c086) [`straight`](#u-0257193508) |
+| <a id="u-c4adc37091"></a>L132–135 | 函数 | `stale` | （待补） | ← [`main`](#u-30b4033196) |
+| <a id="u-30b4033196"></a>L138–147 | 函数 | `main` | （待补） | → [`enlarge`](#u-a0116286b4) [`stale`](#u-c4adc37091)<br>← [`if __name__ == "__main__": main()`](#u-5b535a03ed) |
+| <a id="u-37a7c63245"></a>L139 | import | ↳ `from concurrent.futures import ProcessPoolExecutor` | （仅为副作用导入） |  |
+| <a id="u-5b535a03ed"></a>L150–151 | 语句 | `if __name__ == "__main__": main()` | （待补） | → [`main`](#u-30b4033196) |
 

@@ -1,9 +1,9 @@
 // 大厅：海报上一个大按钮（出发或继续），底下选深度、看队伍、看本周成绩。
-import { esc, run as guard, toast } from '../../play/shell.js?v=20261230-87';
-import { bust } from './art.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { game, getGuide, startRun } from './store.js?v=20261230-87';
-import { getRoster, savedSquad, SIZE } from './roster.js?v=20261230-87';
+import { esc, run as guard, toast } from '../../play/shell.js?v=20261230-89';
+import { bust } from './art.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { game, getGuide, startRun } from './store.js?v=20261230-89';
+import { getRoster, savedSquad, SIZE } from './roster.js?v=20261230-89';
 
 const stage = document.querySelector('#stage');
 let depth = 0;
@@ -14,7 +14,7 @@ const poster = () => {
   const { run, progress, daily, outdated } = game;
   const line = run ? `第 ${run.act} 层 · 生命 ${run.hp} / ${run.max_hp}` : (outdated && '规则换新，上一局作废，深度和成绩都在') || '走到最深处';
   return `<section class="ex-poster">
-    <div class="ex-poster-cast"><img src="../media/play/expedition.webp?v=20261230-87" alt="" fetchpriority="high"></div>
+    <div class="ex-poster-cast"><img src="../media/play/expedition.webp?v=20261230-89" alt="" fetchpriority="high"></div>
     <div class="ex-poster-copy">
       <span class="pl-stamp">${run ? `深度 ${run.depth} · 进行中` : `深度 ${depth}`}</span>
       <h1>残响远征</h1>

@@ -1,6 +1,6 @@
 // 能上场的干员和上次的队伍。十二位人人能用，抽到的有加成；带一到三位。
-import { api } from '../../play/shell.js?v=20261230-87';
-import { game } from './store.js?v=20261230-87';
+import { api } from '../../play/shell.js?v=20261230-89';
+import { game } from './store.js?v=20261230-89';
 
 const KEY = 'ark-expedition-squad';
 export const SIZE = 3;

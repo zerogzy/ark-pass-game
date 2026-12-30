@@ -1,13 +1,13 @@
 // 干员剧情（下）：九个缪缪、撕书页、三声铃、割麦子、点名册、点心。写法同 tales.js。
-import { esc, isStill, sound } from '../../play/shell.js?v=20261230-87';
-import { cardHtml } from './card.js?v=20261230-87';
-import { boxOf } from './field.js?v=20261230-87';
-import { move, shake } from './fx.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { UNIT } from './stage-plan.js?v=20261230-87';
-import { acts, burnTo, flash, flood, markCard, prop, react, scatter, spotIn, tagOf, weather } from './tales-kit.js?v=20261230-87';
-import { bigTile, slotOf } from './tiles.js?v=20261230-87';
-import { createUnits } from './units/index.js?v=20261230-87';
+import { esc, isStill, sound } from '../../play/shell.js?v=20261230-89';
+import { cardHtml } from './card.js?v=20261230-89';
+import { boxOf } from './field.js?v=20261230-89';
+import { move, shake } from './fx.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { UNIT } from './stage-plan.js?v=20261230-89';
+import { acts, burnTo, flash, flood, markCard, prop, react, scatter, spotIn, tagOf, weather } from './tales-kit.js?v=20261230-89';
+import { bigTile, slotOf } from './tiles.js?v=20261230-89';
+import { createUnits } from './units/index.js?v=20261230-89';
 
 const told = (events, what) => events.filter((event) => event.type === 'room' && event.what === what);
 

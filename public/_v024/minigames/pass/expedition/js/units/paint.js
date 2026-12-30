@@ -1,5 +1,5 @@
 // 小人的 WebGL 部分：一个着色器、一块顶点缓冲，每个小人一次绘制。上下文丢了会重建。
-import { STRIDE } from './cut.js?v=20261230-87';
+import { STRIDE } from './cut.js?v=20261230-89';
 
 const VERTEX = `
 attribute vec2 spot; attribute vec2 uv; attribute vec4 color;

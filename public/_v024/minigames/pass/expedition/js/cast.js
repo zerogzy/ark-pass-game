@@ -1,10 +1,10 @@
 // 台上的小人：谁站在哪、谁出手、谁挨打。小人怎么画在 units/，站位在 stage-plan.js，这里只做调度。
-import { isStill } from '../../play/shell.js?v=20261230-87';
-import { modelOf } from './art.js?v=20261230-87';
-import { boxOf, field, onField } from './field.js?v=20261230-87';
-import { byFront, planStage } from './stage-plan.js?v=20261230-87';
-import { pace } from './store.js?v=20261230-87';
-import { createUnits } from './units/index.js?v=20261230-87';
+import { isStill } from '../../play/shell.js?v=20261230-89';
+import { modelOf } from './art.js?v=20261230-89';
+import { boxOf, field, onField } from './field.js?v=20261230-89';
+import { byFront, planStage } from './stage-plan.js?v=20261230-89';
+import { pace } from './store.js?v=20261230-89';
+import { createUnits } from './units/index.js?v=20261230-89';
 
 /** 从出手到命中最多等这么久，起手长的动作加快播。 */
 const CONTACT = 230;

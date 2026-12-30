@@ -1,9 +1,9 @@
 // 有后果的房间和找上门的后续：合同、花盆、信、抽屉……每样东西就是一个选项。键是房间 id，没写的走 kind 的画法。
-import { esc } from '../../play/shell.js?v=20261230-87';
-import { cardHtml } from './card.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { letter, prop, shades, stack } from './things.js?v=20261230-87';
-import { faceTile, slotOf, small } from './tiles.js?v=20261230-87';
+import { esc } from '../../play/shell.js?v=20261230-89';
+import { cardHtml } from './card.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { letter, prop, shades, stack } from './things.js?v=20261230-89';
+import { faceTile, slotOf, small } from './tiles.js?v=20261230-89';
 
 const isLoss = (text) => !text.startsWith('得到') && /−|失去|偷吃|杂音/.test(text);
 

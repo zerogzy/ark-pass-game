@@ -1,5 +1,5 @@
 // 备一张通行证的贴图。活在后台线程里做（pass-worker.js），浏览器不支持或线程出错就在页面里做，结果一样，只是会占住界面。
-import { composeArt, composeFine } from './pass-art.js?v=20261230-88';
+import { composeArt, composeFine } from './pass-art.js?v=20261230-89';
 
 const waiting = new Map();
 let worker;
@@ -19,7 +19,7 @@ export function openPress() {
   worker = null;
   if (typeof OffscreenCanvas === 'undefined' || typeof Worker === 'undefined') return worker;
   try {
-    worker = new Worker(new URL('./pass-worker.js?v=20261230-88', import.meta.url), { type: 'module' });
+    worker = new Worker(new URL('./pass-worker.js?v=20261230-89', import.meta.url), { type: 'module' });
   } catch {
     return worker;
   }

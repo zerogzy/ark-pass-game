@@ -1,11 +1,11 @@
 // 按先后播放服务器给的事件。数值以事件里写的为准，播完由 battle.js 用最新局面校准。
-import { sound, toast } from '../../play/shell.js?v=20261230-87';
-import { artImage, bossArt, bust, cardArt, faceOf, figure } from './art.js?v=20261230-87';
-import { bandReward, bandStep } from './band.js?v=20261230-87';
-import { banner, move, pop, powerBeat, span, spotOf } from './fx.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { idOf, idTone } from './ops.js?v=20261230-87';
-import { statusName } from './foe.js?v=20261230-87';
+import { sound, toast } from '../../play/shell.js?v=20261230-89';
+import { artImage, bossArt, bust, cardArt, faceOf, figure } from './art.js?v=20261230-89';
+import { bandReward, bandStep } from './band.js?v=20261230-89';
+import { banner, move, pop, powerBeat, span, spotOf } from './fx.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { idOf, idTone } from './ops.js?v=20261230-89';
+import { statusName } from './foe.js?v=20261230-89';
 
 const GOOD = ['strength', 'regen', 'thorns'];
 

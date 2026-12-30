@@ -1,8 +1,8 @@
 // 贴着我方的机制计数、生效中的能力牌和召唤物的血条。计数顶在各人头上，召唤物的生命写在自己脚下，都跟着站位走。
-import { esc } from '../../play/shell.js?v=20261230-87';
-import { cardArt } from './art.js?v=20261230-87';
-import { move } from './fx.js?v=20261230-87';
-import { idOf, toneOf } from './ops.js?v=20261230-87';
+import { esc } from '../../play/shell.js?v=20261230-89';
+import { cardArt } from './art.js?v=20261230-89';
+import { move } from './fx.js?v=20261230-89';
+import { idOf, toneOf } from './ops.js?v=20261230-89';
 
 /** 数字越接近上限底色越满；没有上限的只写数字。 */
 const gaugeHtml = ({ id, name, n, max }) => `<button type="button" data-gauge="${id}" class="${max && n >= max ? 'is-full' : ''}${n ? '' : ' is-zero'}"

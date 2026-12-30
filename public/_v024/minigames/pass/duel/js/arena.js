@@ -1,9 +1,9 @@
 // 擂台页：积分和名次、上赛季奖励、守阵的情况、三位对手。
-import { api, esc, icon, run, setBalance, toast } from '../../play/shell.js?v=20261230-88';
-import { bust, info, store } from './data.js?v=20261230-88';
-import { backHtml, pieceHtml } from './piece.js?v=20261230-88';
-import { foeFace } from './table-view.js?v=20261230-88';
-import { openVersus } from './versus.js?v=20261230-88';
+import { api, esc, icon, run, setBalance, toast } from '../../play/shell.js?v=20261230-89';
+import { bust, info, store } from './data.js?v=20261230-89';
+import { backHtml, pieceHtml } from './piece.js?v=20261230-89';
+import { foeFace } from './table-view.js?v=20261230-89';
+import { openVersus } from './versus.js?v=20261230-89';
 
 let offers = null;
 let stage = null;

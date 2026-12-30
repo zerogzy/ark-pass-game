@@ -1,8 +1,8 @@
 // 手牌：扇形排在底下，平时只露出上半截。按住左右滑可以挨张看，鼠标悬停也放大；往上拖打出，要选目标的牵一条线到敌人身上。
-import { sound } from '../../play/shell.js?v=20261230-87';
-import { cardElement, cardFace } from './card.js?v=20261230-87';
-import { boxOf, field, onField, pointOf } from './field.js?v=20261230-87';
-import { centerOf, fly, move } from './fx.js?v=20261230-87';
+import { sound } from '../../play/shell.js?v=20261230-89';
+import { cardElement, cardFace } from './card.js?v=20261230-89';
+import { boxOf, field, onField, pointOf } from './field.js?v=20261230-89';
+import { centerOf, fly, move } from './fx.js?v=20261230-89';
 
 /** 都是设计稿上的像素。往上拖过 LIFT 才算要打出去，动得比 TAP 少算点。 */
 const LIFT = 30;

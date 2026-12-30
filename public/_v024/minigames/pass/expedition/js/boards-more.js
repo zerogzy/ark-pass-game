@@ -1,10 +1,10 @@
 // 其余的房间：改造牌、特殊作战、一路往里走。键是房间 id，写法和 boards-fates.js 一样，只画不绑事件。
-import { esc } from '../../play/shell.js?v=20261230-87';
-import { after, plate, table, thing } from './boards-fates.js?v=20261230-87';
-import { cardHtml } from './card.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { prop, stack } from './things.js?v=20261230-87';
-import { faceTile, slotOf, small } from './tiles.js?v=20261230-87';
+import { esc } from '../../play/shell.js?v=20261230-89';
+import { after, plate, table, thing } from './boards-fates.js?v=20261230-89';
+import { cardHtml } from './card.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { prop, stack } from './things.js?v=20261230-89';
+import { faceTile, slotOf, small } from './tiles.js?v=20261230-89';
 
 const optionOf = (options, id) => options.find((option) => option.id === id);
 const press = (option) => (option && !option.locked ? `data-choose="${option.id}"` : 'disabled');

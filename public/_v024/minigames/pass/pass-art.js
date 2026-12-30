@@ -1,11 +1,11 @@
 // 做一张通行证两面的贴图，立体的（pass-model.js）和平面的画面都用它。不依赖 three.js，也不碰页面，平时在后台线程里跑（pass-press.js）。
-import { badgeArt } from './card-badge.js?v=20261230-88';
-import { fetchEarly, passFront } from './card-face.js?v=20261230-88';
-import { depthUrl, passLayers, passPair, readFine, wholeFace } from './card-layers.js?v=20261230-88';
-import { stampBadge, stampWords } from './card-words.js?v=20261230-88';
-import { surface } from './box-art.js?v=20261230-88';
-import { rearFlat, rearGround, rearInk } from './pass-back.js?v=20261230-88';
-import { colorOf, marksOf, rankOf, starCount } from './pass-traits.js?v=20261230-88';
+import { badgeArt } from './card-badge.js?v=20261230-89';
+import { fetchEarly, passFront } from './card-face.js?v=20261230-89';
+import { depthUrl, passLayers, passPair, readFine, wholeFace } from './card-layers.js?v=20261230-89';
+import { stampBadge, stampWords } from './card-words.js?v=20261230-89';
+import { surface } from './box-art.js?v=20261230-89';
+import { rearFlat, rearGround, rearInk } from './pass-back.js?v=20261230-89';
+import { colorOf, marksOf, rankOf, starCount } from './pass-traits.js?v=20261230-89';
 
 /** 稀有的光栅卡是两张图叠印在一起，不再分前后层。 */
 export const isLens = (tier, finish) => tier === 1 && finish === 3;

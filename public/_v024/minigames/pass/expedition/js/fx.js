@@ -1,8 +1,8 @@
 // 战斗里的动画零件：跳数字、击中、飞牌、横幅。只动位移、缩放和透明度；玩家要求减少动态时都直接略过。
-import { esc, isStill } from '../../play/shell.js?v=20261230-87';
-import { boxOf, field, onField } from './field.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { pace } from './store.js?v=20261230-87';
+import { esc, isStill } from '../../play/shell.js?v=20261230-89';
+import { boxOf, field, onField } from './field.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { pace } from './store.js?v=20261230-89';
 
 const EASE = 'cubic-bezier(.2, .8, .3, 1)';
 /** 快放时时间减半。 */

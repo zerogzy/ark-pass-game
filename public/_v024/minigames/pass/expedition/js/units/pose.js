@@ -1,6 +1,6 @@
 // 一个小人此刻的姿势：按时间取骨骼、换部件、算顶点，写进整场共用的顶点缓冲。
-import { cutPart, shapesOf, STRIDE } from './cut.js?v=20261230-87';
-import { CHANNELS, FPS } from './model.js?v=20261230-87';
+import { cutPart, shapesOf, STRIDE } from './cut.js?v=20261230-89';
+import { CHANNELS, FPS } from './model.js?v=20261230-89';
 
 const LAP = Math.PI * 2;
 

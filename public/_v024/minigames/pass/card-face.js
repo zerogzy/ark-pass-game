@@ -1,6 +1,6 @@
 // 卡面图：读进来铺成贴图。拆层在 card-layers.js，重新排字在 card-words.js，星星在 card-badge.js。
-import { surface } from './box-art.js?v=20261230-88';
-import { artFonts } from './sheet.js?v=20261230-88';
+import { surface } from './box-art.js?v=20261230-89';
+import { artFonts } from './sheet.js?v=20261230-89';
 
 /**
  * 成品卡面上画面渐渐换成文字栏的那一段，从哪一行到哪一行（卡面高 1400）：深色文字栏是 76%–80%，棱彩版的白色文字栏更长。

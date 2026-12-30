@@ -1,7 +1,7 @@
 // 结算画面：海报块上一个大字，对手的一句话、比分、到账，下面是接下来去哪。
-import { esc, isStill, pushBack, rollNumber, sound } from '../../play/shell.js?v=20261230-88';
-import { bust, nameOf, store } from './data.js?v=20261230-88';
-import { faceHtml } from './piece.js?v=20261230-88';
+import { esc, isStill, pushBack, rollNumber, sound } from '../../play/shell.js?v=20261230-89';
+import { bust, nameOf, store } from './data.js?v=20261230-89';
+import { faceHtml } from './piece.js?v=20261230-89';
 
 /** 不是靠棋子多少分出胜负时，写明是怎么赢的。 */
 const reasonOf = (reason, won) => ({ flips: `${won ? '你' : '对方'}最后翻子`, forfeit: '认输' })[reason];

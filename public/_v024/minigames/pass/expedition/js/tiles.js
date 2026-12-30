@@ -1,8 +1,8 @@
 // 房间小游戏共用的部件：一样东西的方块、能点的格子、人头、进度格。各个房间的棋盘在 boards.js 和 boards-tale.js 里拼。
-import { esc } from '../../play/shell.js?v=20261230-87';
-import { artImage, bust, cardArt } from './art.js?v=20261230-87';
-import { cardHtml } from './card.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
+import { esc } from '../../play/shell.js?v=20261230-89';
+import { artImage, bust, cardArt } from './art.js?v=20261230-89';
+import { cardHtml } from './card.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
 
 const ICONS = { supply: 'supply', heal: 'heart', hp: 'hit', maxHp: 'heart', noise: 'noise', bomb: 'burn', none: 'wait', chip: 'chip', relic: 'chest', refine: 'hammer', remove: 'scissors' };
 /** 有自己图的几类。 */

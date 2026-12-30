@@ -27,6 +27,37 @@
 | [`design/card3d-all/manifest.json`](#f-561339371f) | 10,978 | 15 | 784 张导出卡面的映射清单（2 空格缩进的 JSON 数组，每条 12 个字段：编号、期数、卡片 key、英文名、阶段、品质、图片文件名、素材 URL 与类型）。写出它的是 `… |
 | [`design/card3d-all/requirements.txt`](#f-47abd9913c) | 4 | 1 | 做卡脚本的 Python 依赖清单，用 `pip install -r` 安装；网站运行时用不到。 |
 | [`design/card3d/README.md`](#f-dad68a20dc) | 54 | 6 | 3D 检视视觉提案的说明文档，开头声明状态为「仅设计稿 / mockup，未修改线上前端、未部署」。内容包括 v6 修订要点（主名改官方英文 `AMIYA`、卡面删除 `.fro… |
+| [`design/cards/README.md`](#f-5a4ae27607) | 45 | 5 |  |
+| [`design/cards/arts.json`](#f-b9de90548b) | 47 | 3 |  |
+| [`design/cards/poses.json`](#f-0262de9d78) | 135 | 9 |  |
+| [`design/cards/recipes/any.json`](#f-addf0c71c9) | 23 | 31 |  |
+| [`design/cards/recipes/bluep.json`](#f-f55d65c841) | 23 | 33 |  |
+| [`design/cards/recipes/chen.json`](#f-bc65b9a43d) | 23 | 28 |  |
+| [`design/cards/recipes/crow.json`](#f-3962838e10) | 22 | 37 |  |
+| [`design/cards/recipes/exusiai.json`](#f-1430b4e775) | 24 | 28 |  |
+| [`design/cards/recipes/foe.json`](#f-74b28932f1) | 10 | 102 |  |
+| [`design/cards/recipes/heyak.json`](#f-7f82978037) | 22 | 41 |  |
+| [`design/cards/recipes/hoshiguma.json`](#f-10468ee444) | 23 | 31 |  |
+| [`design/cards/recipes/link.json`](#f-50199ad041) | 26 | 34 |  |
+| [`design/cards/recipes/mlyss.json`](#f-d742f6f4f0) | 22 | 38 |  |
+| [`design/cards/recipes/necras.json`](#f-9e9748c3f2) | 22 | 31 |  |
+| [`design/cards/recipes/sbell.json`](#f-4ff740dc68) | 23 | 35 |  |
+| [`design/cards/recipes/surtr.json`](#f-6ac6622cd8) | 23 | 27 |  |
+| [`design/cards/recipes/texas.json`](#f-acf08d2834) | 26 | 30 |  |
+| [`design/cards/recipes/w.json`](#f-55e9c99ebb) | 23 | 26 |  |
+| [`design/icons/README.md`](#f-c9ec7623fb) | 13 | 1 |  |
+| [`design/icons/icons.json`](#f-63c356f954) | 143 | 27 |  |
+| [`design/icons/mask.json`](#f-ebb5c3db44) | 21 | 13 |  |
+| [`design/props/README.md`](#f-5a6c6b68f2) | 22 | 2 |  |
+| [`design/props/official.json`](#f-7b9e1f3a8a) | 9 | 9 |  |
+| [`design/scenes/bosses.json`](#f-da2966d367) | 8 | 8 |  |
+| [`design/scenes/fields.json`](#f-6bc40b46e2) | 14 | 50 |  |
+| [`design/scenes/scenes.json`](#f-be198ba106) | 95 | 20 |  |
+| [`design/units/README.md`](#f-68e9500b30) | 54 | 7 |  |
+| [`design/units/face.json`](#f-0e6bb6dab3) | 19 | 33 |  |
+| [`design/units/faces.json`](#f-178ca0c435) | 52 | 9 |  |
+| [`design/units/moves.json`](#f-9909ef3fb0) | 93 | 56 |  |
+| [`design/units/roster.json`](#f-cce9ea1f3f) | 83 | 33 |  |
 
 ## 逐文件索引
 
@@ -79,7 +110,7 @@
 | 路径 | 类型 | 出现次数 | 取值 | 说明 |
 |---|---|---|---|---|
 | <a id="u-eab446b359"></a>`$` | object | 1 | 映射表，键例：`char_002_amiya_1` `char_002_amiya_2` `char_003_kalts_1` | 对位记录的根对象，每张半身像一项，含 `place` 和 `face`。 |
-| <a id="u-53bf2efa0c"></a>`$.*` | object | 784 | 2 个键 | 一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-53bf2efa0c"></a>`$.*` | object | 784 | 2 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
 | <a id="u-0dfe587942"></a>`$.*.place` | array×783 null×1 | 784 | 长度 3（共 2349 项） | 官方半身像在立绘上的缩放和平移，对不上时是空。 |
 | <a id="u-606148b15d"></a>`$.*.place[]` | number | 2349 | 例：`1.3` `201.843` `180.207`（不同值 >40）；范围 -237.034–634.532 | 依次是缩放、横向平移、纵向平移。 |
 | <a id="u-bd1e3b8284"></a>`$.*.face` | array×541 null×243 | 784 | 长度 3（共 1623 项） | 半身像里脸的位置和宽度，没找到时是空。 |
@@ -447,4 +478,1210 @@
   - <a id="u-83149c9184"></a>L26–33 `## 参考源代码的对应点`
   - <a id="u-3b27c95c93"></a>L34–47 `## 预览文件`
   - <a id="u-ca12175329"></a>L48–54 `## 与现有界面的边界`
+
+### `design/cards/README.md` <a id="f-5a4ae27607"></a>
+
+> （小结待补）
+
+- 类型 markdown · 45 行 · 2,548 字节 · blob `6ceab96dbb` · 解析：Markdown 标题 · 索引单元 5
+- 被引用：[`public/_v024/minigames/pass/expedition/js/card-focus.js`](03-frontend-js.md#f-8a59327135)
+- 引用：[`design/cards/arts.json`](#f-b9de90548b)、[`design/cards/bake.py`](06-design-code.md#f-1c90ae9fe1)、[`design/cards/check.mjs`](06-design-code.md#f-fb8923e108)、[`design/cards/effects.py`](06-design-code.md#f-d7d8ab7da6)、[`design/cards/fetch.mjs`](06-design-code.md#f-60314b0d9b)、[`design/cards/poses.json`](#f-0262de9d78)、[`design/units/still.mjs`](06-design-code.md#f-778af1707a)
+
+- <a id="u-4ee3d3bab8"></a>L1–45 `# 远征牌面图`
+  - <a id="u-bd1d615f66"></a>L7–21 `## 怎么做一张`
+  - <a id="u-e46bd61682"></a>L22–34 `## 重做`
+  - <a id="u-e6c74910d3"></a>L35–40 `## 约束`
+  - <a id="u-69262d6289"></a>L41–45 `## 窄条焦点`
+
+### `design/cards/arts.json` <a id="f-b9de90548b"></a>
+
+> （小结待补）
+
+- 类型 json · 47 行 · 2,532 字节 · blob `d3a39a6158` · 解析：JSON.parse + 结构推断 · 索引单元 3
+- 被引用：[`design/cards/README.md`](#f-5a4ae27607)、[`design/cards/fetch.mjs`](06-design-code.md#f-60314b0d9b)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-cdb921b851"></a>L1–47 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-a78c50ce67"></a>`$` | object | 1 | 映射表，键例：`chen_1` `chen_2` `chen_nian` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-26176ca673"></a>`$.*` | string | 45 | 例：`char_010_chen/char_010_chen_1.png` `char_010_chen/char_010_chen_2.png` `char_010_chen/char_010_chen_nian#2.png`（不同值 >40） | （待补） |
+
+### `design/cards/poses.json` <a id="f-0262de9d78"></a>
+
+> （小结待补）
+
+- 类型 json · 135 行 · 11,000 字节 · blob `08a8c5c670` · 解析：JSON.parse + 结构推断 · 索引单元 9
+- 被引用：[`design/cards/README.md`](#f-5a4ae27607)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-af99c916ff"></a>L1–135 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-aa6ef421eb"></a>`$` | array | 1 | 长度 133 | ⚠️（代码已改，这段说明待核对）旧引擎（v1）生成的七份农庄存档样本，供升级测试使用。 |
+| <a id="u-a6b6335f48"></a>`$[]` | object | 133 | 4–6 个键 | ⚠️（代码已改，这段说明待核对）一期的记录 `{number, tint, operators}`，对应前端一个「第 N 期」精选卡池以及图鉴里的一个分组。`app/catalog.js` 把它转成 `{ number, tint, cards }` 放进 `getCatalogPayload()` 的 `issues[]`，并以期号为键登记该期全部卡片 key，供 `getPoolKeys(series)` 和 `quoteKeysForSeries(series)` 查询。 |
+| <a id="u-7159eb2129"></a>`$[].out` | string | 133 | 例：`mlyss_idle` `mlyss_attack` `mlyss_skill1`（不同值 >40） | （待补） |
+| <a id="u-b3da7dbe05"></a>`$[].id` | string | 133 | 例：`char_249_mlyss` `char_4027_heyak` `char_1046_sbell2`（不同值 28） | ⚠️（代码已改，这段说明待核对）干员 ID，形如 `char_<数字>_<代号>`，共 407 个不同值；每个 id 对应 2 条记录，只有 30 名 1~3 星干员仅有 `stage` 1 的 1 条。`art`、`printArt` 的文件名都由它加阶段号拼成。 |
+| <a id="u-4ce8ba32b9"></a>`$[].clip` | string | 133 | `idle`×22 `attack`×21 `skill1`×21 `skill2`×33 `skill3`×24 `idle2`×1 `attack2`×1 `idle3`×1 `attack3`×1 `die2`×1 `die`×7 | （待补） |
+| <a id="u-a617d4f0c6"></a>`$[].at` | number | 83 | `0`×23 `0.3`×26 `0.7`×26 `0.5`×1 `0.6`×7 | （待补） |
+| <a id="u-097050b572"></a>`$[].scale` | number | 133 | `3.4`×133 | （待补） |
+| <a id="u-eb397b5ded"></a>`$[].flip` | boolean | 14 | `true`×14 | （待补） |
+
+### `design/cards/recipes/any.json` <a id="f-addf0c71c9"></a>
+
+> （小结待补）
+
+- 类型 json · 23 行 · 4,625 字节 · blob `cd9a2ad67f` · 解析：JSON.parse + 结构推断 · 索引单元 31
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-f604f0e9f2"></a>L1–23 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-bd61d2933b"></a>`$` | object | 1 | 映射表，键例：`any_regroup` `any_bandage` `any_flash` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-99fe3634db"></a>`$.*` | object | 21 | 2 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-ce15c5a000"></a>`$.*.kind` | string | 21 | `skill`×15 `attack`×4 `power`×2 | （待补） |
+| <a id="u-c5ed55d71a"></a>`$.*.layers` | array | 21 | 长度 2–5（共 56 项） | （待补） |
+| <a id="u-d91f1c46f5"></a>`$.*.layers[]` | array | 56 | 长度 2–5（共 213 项） | （待补） |
+| <a id="u-bde0805c68"></a>`$.*.layers[][]` | string×56 number×102 object×55 | 213 | 例：`images/27_i22` `50` `48`（不同值 >40）；范围 8–120；1–8 个键 | （待补） |
+| <a id="u-fdf6994d71"></a>`$.*.layers[][].gain` | number | 3 | `1.5`×1 `1.6`×1 `0.9`×1 | （待补） |
+| <a id="u-eee0ba2006"></a>`$.*.layers[][].y` | number | 17 | `32`×9 `30`×2 `62`×1 `40`×1 `46`×1 `34`×1 `26`×1 `70`×1 | （待补） |
+| <a id="u-095e4e6e07"></a>`$.*.layers[][].sizes` | array | 4 | 长度 2–4（共 10 项） | （待补） |
+| <a id="u-3e0ec59e01"></a>`$.*.layers[][].sizes[]` | number | 10 | `18`×1 `30`×2 `12`×1 `26`×1 `42`×1 `16`×1 `28`×1 `40`×1 `54`×1 | （待补） |
+| <a id="u-2ec18fa6c0"></a>`$.*.layers[][].color` | string | 20 | `cyan`×2 `white`×6 `red`×5 `orange`×2 `gold`×4 `teal`×1 | （待补） |
+| <a id="u-7dc483db3f"></a>`$.*.layers[][].thick` | number | 12 | `5`×3 `9`×1 `2`×2 `4`×4 `6`×1 `1.6`×1 | （待补） |
+| <a id="u-430c9ee1ce"></a>`$.*.layers[][].halo` | number | 24 | `1.1`×4 `1`×6 `0.8`×5 `0.9`×4 `0.7`×1 `0.6`×3 `1.3`×1 | （待补） |
+| <a id="u-0f9850b85f"></a>`$.*.layers[][].blur` | number | 3 | `2.5`×2 `3`×1 | （待补） |
+| <a id="u-b03b32d338"></a>`$.*.layers[][].tone` | string | 5 | `black`×3 `blue`×1 `mono`×1 | （待补） |
+| <a id="u-f8cf5e5d4a"></a>`$.*.layers[][].dye` | number | 3 | `0.8`×2 `0.7`×1 | （待补） |
+| <a id="u-2d31ebd87a"></a>`$.*.layers[][].count` | number | 10 | `60`×1 `40`×2 `70`×1 `20`×1 `24`×1 `30`×1 `6`×1 `12`×1 `120`×1 | （待补） |
+| <a id="u-97ac60b79e"></a>`$.*.layers[][].inner` | number | 3 | `8`×1 `26`×1 `2`×1 | （待补） |
+| <a id="u-ae7ffe139a"></a>`$.*.layers[][].size` | number | 6 | `40`×1 `44`×1 `46`×1 `26`×2 `80`×1 | （待补） |
+| <a id="u-f34c7a560d"></a>`$.*.layers[][].power` | number | 5 | `0.95`×1 `0.55`×1 `0.4`×2 `0.9`×1 | （待补） |
+| <a id="u-63a29f9af4"></a>`$.*.layers[][].angle` | number | 9 | `-20`×1 `0`×2 `90`×2 `-16`×1 `-30`×1 `70`×1 `-90`×1 | （待补） |
+| <a id="u-880a0f398f"></a>`$.*.layers[][].arms` | number | 2 | `2`×1 `10`×1 | （待补） |
+| <a id="u-ba0ff50c5d"></a>`$.*.layers[][].turns` | number | 1 | `0.6`×1 | （待补） |
+| <a id="u-f82c52fd7c"></a>`$.*.layers[][].flat` | number | 1 | `0.9`×1 | （待补） |
+| <a id="u-8bd1be8cac"></a>`$.*.layers[][].long` | number | 4 | `80`×2 `60`×1 `56`×1 | （待补） |
+| <a id="u-d6adaa32dd"></a>`$.*.layers[][].bend` | number | 2 | `0`×2 | （待补） |
+| <a id="u-38ac5de4db"></a>`$.*.layers[][].alpha` | number | 2 | `0.72`×1 `0.7`×1 | （待补） |
+| <a id="u-315f06d27b"></a>`$.*.layers[][].x` | number | 5 | `46`×1 `74`×1 `20`×1 `51`×1 `50`×1 | （待补） |
+| <a id="u-d7d3271e13"></a>`$.*.layers[][].flip` | number | 1 | `1`×1 | （待补） |
+| <a id="u-7f7d0fd5b2"></a>`$.*.layers[][].spread` | number | 1 | `120`×1 | （待补） |
+
+### `design/cards/recipes/bluep.json` <a id="f-f55d65c841"></a>
+
+> （小结待补）
+
+- 类型 json · 23 行 · 5,091 字节 · blob `0776b3d747` · 解析：JSON.parse + 结构推断 · 索引单元 33
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-a865a31a32"></a>L1–23 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-c204ce4344"></a>`$` | object | 1 | 映射表，键例：`bluep_double` `bluep_touch` `bluep_coat` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-b9f305f542"></a>`$.*` | object | 21 | 2 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-e8adbf20da"></a>`$.*.kind` | string | 21 | `attack`×5 `skill`×12 `power`×4 | （待补） |
+| <a id="u-9e64148795"></a>`$.*.layers` | array | 21 | 长度 2–4（共 57 项） | （待补） |
+| <a id="u-43b18f1662"></a>`$.*.layers[]` | array | 57 | 长度 2–5（共 191 项） | （待补） |
+| <a id="u-c43d824a5d"></a>`$.*.layers[][]` | string×57 number×81 object×53 | 191 | 例：`skills/bluep_1` `34` `68`（不同值 >40）；范围 -4–180；1–8 个键 | （待补） |
+| <a id="u-043b3c0dff"></a>`$.*.layers[][].glyph` | number | 2 | `0.7`×1 `0.75`×1 | （待补） |
+| <a id="u-d14c21a6c2"></a>`$.*.layers[][].halo` | number | 16 | `0.7`×2 `0.9`×2 `0.6`×2 `0.8`×2 `1`×3 `1.2`×2 `1.1`×2 `1.3`×1 | （待补） |
+| <a id="u-7c5c410e76"></a>`$.*.layers[][].angle` | number | 15 | `-4`×3 `90`×3 `0`×1 `-90`×3 `-28`×1 `-82`×1 `-8`×1 `64`×1 `-70`×1 | （待补） |
+| <a id="u-eebc0933a0"></a>`$.*.layers[][].x` | number | 15 | `84`×1 `86`×1 `18`×1 `50`×7 `36`×1 `54`×1 `31`×1 `52`×1 `82`×1 | （待补） |
+| <a id="u-948e190b05"></a>`$.*.layers[][].y` | number | 22 | `36`×1 `41`×1 `34`×6 `50`×2 `28`×2 `38`×1 `62`×1 `30`×3 `20`×1 `32`×1 `40`×1 `24`×2 | （待补） |
+| <a id="u-d766aadf95"></a>`$.*.layers[][].long` | number | 8 | `60`×4 `46`×1 `150`×1 `40`×1 `44`×1 | （待补） |
+| <a id="u-e78da9996a"></a>`$.*.layers[][].bend` | number | 4 | `0`×4 | （待补） |
+| <a id="u-ace67dc71f"></a>`$.*.layers[][].thick` | number | 18 | `4`×8 `8`×3 `3`×4 `9`×1 `5`×2 | （待补） |
+| <a id="u-ecc89dcdbf"></a>`$.*.layers[][].color` | string | 29 | `cyan`×11 `blue`×13 `orange`×1 `white`×2 `green`×1 `gold`×1 | （待补） |
+| <a id="u-4596c1013f"></a>`$.*.layers[][].size` | number | 8 | `26`×2 `60`×2 `80`×1 `20`×1 `40`×1 `100`×1 | （待补） |
+| <a id="u-a6f0df072a"></a>`$.*.layers[][].power` | number | 3 | `0.7`×1 `0.6`×1 `0.9`×1 | （待补） |
+| <a id="u-e703ff4e66"></a>`$.*.layers[][].tone` | string | 11 | `blue`×9 `black`×2 | （待补） |
+| <a id="u-0ff1370d1a"></a>`$.*.layers[][].sizes` | array | 4 | 长度 3（共 12 项） | （待补） |
+| <a id="u-75a5095b78"></a>`$.*.layers[][].sizes[]` | number | 12 | `12`×1 `24`×1 `40`×2 `16`×1 `30`×2 `46`×1 `13`×1 `20`×1 `28`×1 `50`×1 | （待补） |
+| <a id="u-535c098c6d"></a>`$.*.layers[][].flat` | number | 3 | `0.36`×1 `0.3`×1 `0.7`×1 | （待补） |
+| <a id="u-44a605809c"></a>`$.*.layers[][].count` | number | 14 | `1`×2 `20`×3 `70`×1 `9`×2 `50`×2 `24`×1 `80`×1 `5`×1 `100`×1 | （待补） |
+| <a id="u-8052b84d1b"></a>`$.*.layers[][].turn` | number | 5 | `56`×1 `18`×1 `12`×1 `-12`×1 `-40`×1 | （待补） |
+| <a id="u-c13786fdf3"></a>`$.*.layers[][].spread` | number | 1 | `76`×1 | （待补） |
+| <a id="u-d769906880"></a>`$.*.layers[][].blur` | number | 1 | `3`×1 | （待补） |
+| <a id="u-1a9568b2ca"></a>`$.*.layers[][].large` | number | 3 | `12`×1 `8`×2 | （待补） |
+| <a id="u-ed2f40eb4d"></a>`$.*.layers[][].dye` | number | 9 | `0.75`×1 `0.6`×2 `0.5`×1 `0.8`×2 `0.7`×2 `0.45`×1 | （待补） |
+| <a id="u-613057db7f"></a>`$.*.layers[][].arms` | number | 4 | `8`×1 `14`×1 `5`×1 `16`×1 | （待补） |
+| <a id="u-3ad8678a2e"></a>`$.*.layers[][].inner` | number | 1 | `12`×1 | （待补） |
+| <a id="u-2f33dd83ae"></a>`$.*.layers[][].gain` | number | 1 | `1.5`×1 | （待补） |
+| <a id="u-7a7940ebc6"></a>`$.*.layers[][].bottom` | number | 1 | `60`×1 | （待补） |
+| <a id="u-bc6dfc62b9"></a>`$.*.layers[][].flip` | number | 2 | `1`×2 | （待补） |
+
+### `design/cards/recipes/chen.json` <a id="f-bc65b9a43d"></a>
+
+> （小结待补）
+
+- 类型 json · 23 行 · 3,777 字节 · blob `968f546739` · 解析：JSON.parse + 结构推断 · 索引单元 28
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-1a4093e9ca"></a>L1–23 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-09888e24e2"></a>`$` | object | 1 | 映射表，键例：`chen_sheath` `chen_stance` `chen_draw` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-0ad3132bee"></a>`$.*` | object | 21 | 2 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-745872b1b7"></a>`$.*.kind` | string | 21 | `attack`×11 `skill`×6 `power`×4 | （待补） |
+| <a id="u-4290770898"></a>`$.*.layers` | array | 21 | 长度 1–6（共 46 项） | （待补） |
+| <a id="u-0f85732f48"></a>`$.*.layers[]` | array | 46 | 长度 2–5（共 169 项） | （待补） |
+| <a id="u-29e17a7035"></a>`$.*.layers[][]` | string×46 number×87 object×36 | 169 | 例：`skills/chen_1` `50` `72`（不同值 >40）；范围 -2–170；1–7 个键 | （待补） |
+| <a id="u-3fe1396954"></a>`$.*.layers[][].glyph` | number | 3 | `0.75`×1 `0.8`×2 | （待补） |
+| <a id="u-c6413ae851"></a>`$.*.layers[][].halo` | number | 10 | `0.7`×5 `0.9`×1 `0.8`×2 `1.2`×1 `0.5`×1 | （待补） |
+| <a id="u-e2f10f11ed"></a>`$.*.layers[][].angle` | number | 13 | 例：`-20` `-2` `-40`（不同值 13）；范围 -74–62 | （待补） |
+| <a id="u-baf30670be"></a>`$.*.layers[][].count` | number | 3 | `24`×2 `80`×1 | （待补） |
+| <a id="u-1d623c5ff1"></a>`$.*.layers[][].color` | string | 17 | `orange`×2 `red`×9 `white`×2 `cyan`×1 `gold`×3 | （待补） |
+| <a id="u-266a477a34"></a>`$.*.layers[][].near` | number | 1 | `30`×1 | （待补） |
+| <a id="u-b1f200173a"></a>`$.*.layers[][].blur` | number | 2 | `4`×1 `2`×1 | （待补） |
+| <a id="u-cae72ef7ee"></a>`$.*.layers[][].gain` | number | 3 | `1.4`×1 `1.3`×1 `1.7`×1 | （待补） |
+| <a id="u-e76e4a0ffd"></a>`$.*.layers[][].y` | number | 14 | `40`×3 `28`×1 `54`×1 `46`×2 `34`×3 `30`×2 `32`×1 `44`×1 | （待补） |
+| <a id="u-46e30a489d"></a>`$.*.layers[][].long` | number | 6 | `140`×3 `130`×2 `170`×1 | （待补） |
+| <a id="u-3aeae9d5d1"></a>`$.*.layers[][].bend` | number | 10 | `0`×2 `16`×3 `12`×1 `44`×1 `4`×1 `10`×2 | （待补） |
+| <a id="u-9b6b2864c5"></a>`$.*.layers[][].thick` | number | 13 | `7`×1 `6`×3 `5`×4 `20`×1 `4`×2 `3`×1 `12`×1 | （待补） |
+| <a id="u-b64d87618b"></a>`$.*.layers[][].x` | number | 9 | `56`×1 `54`×1 `52`×1 `46`×2 `66`×1 `50`×3 | （待补） |
+| <a id="u-b9e81de7a5"></a>`$.*.layers[][].size` | number | 2 | `18`×1 `26`×1 | （待补） |
+| <a id="u-2d49b47927"></a>`$.*.layers[][].power` | number | 2 | `0.6`×1 `0.4`×1 | （待补） |
+| <a id="u-3073770128"></a>`$.*.layers[][].sizes` | array | 2 | 长度 2–4（共 6 项） | （待补） |
+| <a id="u-acf364dec1"></a>`$.*.layers[][].sizes[]` | number | 6 | `24`×1 `32`×1 `14`×1 `26`×1 `40`×1 `56`×1 | （待补） |
+| <a id="u-e939ad77ad"></a>`$.*.layers[][].alpha` | number | 3 | `0.5`×1 `0.4`×1 `0.6`×1 | （待补） |
+| <a id="u-bfbdedb45f"></a>`$.*.layers[][].streak` | number | 1 | `120`×1 | （待补） |
+| <a id="u-c38677c05e"></a>`$.*.layers[][].turn` | number | 1 | `34`×1 | （待补） |
+| <a id="u-5173b6e1be"></a>`$.*.layers[][].tone` | string | 2 | `red`×2 | （待补） |
+
+### `design/cards/recipes/crow.json` <a id="f-3962838e10"></a>
+
+> （小结待补）
+
+- 类型 json · 22 行 · 4,575 字节 · blob `3c6d1afe32` · 解析：JSON.parse + 结构推断 · 索引单元 37
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-5ede76301d"></a>L1–22 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-83a54b4b89"></a>`$` | object | 1 | 映射表，键例：`crow_sweep` `crow_skim` `crow_cut` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-8221980921"></a>`$.*` | object | 20 | 2 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-39fb64e932"></a>`$.*.kind` | string | 20 | `attack`×9 `skill`×6 `power`×5 | （待补） |
+| <a id="u-8dbe3395cf"></a>`$.*.layers` | array | 20 | 长度 1–5（共 60 项） | （待补） |
+| <a id="u-ed18e7bb2d"></a>`$.*.layers[]` | array | 60 | 长度 2–5（共 219 项） | （待补） |
+| <a id="u-a9635e19c7"></a>`$.*.layers[][]` | string×60 number×105 object×54 | 219 | 例：`art/crow_1` `47` `38`（不同值 >40）；范围 8–130；0–6 个键 | （待补） |
+| <a id="u-a16026669e"></a>`$.*.layers[][].halo` | number | 14 | `0.7`×2 `0.8`×6 `0.6`×1 `0.9`×2 `1`×3 | （待补） |
+| <a id="u-a24c0f0643"></a>`$.*.layers[][].angle` | number | 11 | `14`×1 `-6`×1 `-48`×2 `38`×1 `70`×1 `-118`×1 `0`×1 `-18`×1 `-140`×1 `-20`×1 | （待补） |
+| <a id="u-89d03ec548"></a>`$.*.layers[][].y` | number | 19 | 例：`56` `50` `30`（不同值 13）；范围 10–80 | （待补） |
+| <a id="u-437e4a87a6"></a>`$.*.layers[][].long` | number | 5 | `130`×1 `88`×1 `92`×1 `140`×1 `104`×1 | （待补） |
+| <a id="u-a8291a28fd"></a>`$.*.layers[][].bend` | number | 6 | `34`×1 `8`×2 `0`×1 `40`×1 `18`×1 | （待补） |
+| <a id="u-089d330b84"></a>`$.*.layers[][].thick` | number | 11 | `12`×1 `3`×1 `8`×2 `4`×3 `6`×1 `2`×1 `13`×1 `5`×1 | （待补） |
+| <a id="u-6c0b4a493d"></a>`$.*.layers[][].color` | string×20 array×1 | 21 | `red`×8 `cyan`×1 `white`×2 `orange`×5 `blue`×1 `gold`×2 `violet`×1；长度 3（共 3 项） | （待补） |
+| <a id="u-2aa35ad539"></a>`$.*.layers[][].count` | number | 8 | `80`×1 `1`×1 `12`×1 `40`×3 `50`×1 `8`×1 | （待补） |
+| <a id="u-2e72303ba7"></a>`$.*.layers[][].alpha` | number | 3 | `0.5`×1 `0.45`×1 `0.7`×1 | （待补） |
+| <a id="u-686ff2d03e"></a>`$.*.layers[][].streak` | number | 1 | `90`×1 | （待补） |
+| <a id="u-fe756d3eaa"></a>`$.*.layers[][].glyph` | number | 2 | `0.75`×1 `0.65`×1 | （待补） |
+| <a id="u-d1d84f3377"></a>`$.*.layers[][].x` | number | 11 | `56`×1 `50`×4 `54`×1 `20`×2 `44`×1 `78`×1 `70`×1 | （待补） |
+| <a id="u-cce59a9462"></a>`$.*.layers[][].sizes` | array | 3 | 长度 2–3（共 7 项） | （待补） |
+| <a id="u-04ab01bea0"></a>`$.*.layers[][].sizes[]` | number | 7 | `24`×1 `30`×1 `36`×1 `39`×1 `12`×1 `26`×1 `42`×1 | （待补） |
+| <a id="u-67598b658e"></a>`$.*.layers[][].blur` | number | 4 | `4`×1 `2.5`×1 `5`×2 | （待补） |
+| <a id="u-780880993f"></a>`$.*.layers[][].tone` | string | 6 | `red`×3 `black`×1 `gold`×2 | （待补） |
+| <a id="u-8fe1be7c44"></a>`$.*.layers[][].dye` | number | 3 | `0.7`×1 `0.8`×1 `0.6`×1 | （待补） |
+| <a id="u-f544c08423"></a>`$.*.layers[][].turn` | number | 2 | `24`×1 `-30`×1 | （待补） |
+| <a id="u-59a161aebd"></a>`$.*.layers[][].flip` | number | 2 | `1`×2 | （待补） |
+| <a id="u-a583a5ec09"></a>`$.*.layers[][].flat` | number | 2 | `0.9`×1 `0.35`×1 | （待补） |
+| <a id="u-11b990843d"></a>`$.*.layers[][].size` | number | 7 | `90`×1 `60`×1 `14`×1 `70`×1 `50`×1 `44`×1 `24`×1 | （待补） |
+| <a id="u-92e0304064"></a>`$.*.layers[][].spots` | array | 2 | 长度 1–5（共 6 项） | （待补） |
+| <a id="u-265df83906"></a>`$.*.layers[][].spots[]` | array | 6 | 长度 2（共 12 项） | （待补） |
+| <a id="u-0f6b8f0bd9"></a>`$.*.layers[][].spots[][]` | number | 12 | `46`×1 `80`×1 `20`×1 `14`×1 `74`×1 `22`×1 `40`×1 `56`×1 `84`×1 `62`×1 `18`×1 `76`×1 | （待补） |
+| <a id="u-a714fad8f9"></a>`$.*.layers[][].lines` | number | 1 | `9`×1 | （待补） |
+| <a id="u-1b31b58604"></a>`$.*.layers[][].power` | number | 5 | `0.6`×3 `0.9`×1 `0.35`×1 | （待补） |
+| <a id="u-b27b5cfabe"></a>`$.*.layers[][].top` | number | 1 | `40`×1 | （待补） |
+| <a id="u-67d7f01919"></a>`$.*.layers[][].color[]` | number | 3 | `70`×1 `72`×1 `92`×1 | （待补） |
+| <a id="u-7d5ca62317"></a>`$.*.layers[][].arms` | number | 1 | `8`×1 | （待补） |
+| <a id="u-4c91958201"></a>`$.*.layers[][].keep` | string | 1 | `middle`×1 | （待补） |
+
+### `design/cards/recipes/exusiai.json` <a id="f-1430b4e775"></a>
+
+> （小结待补）
+
+- 类型 json · 24 行 · 5,190 字节 · blob `d0ae0cfea8` · 解析：JSON.parse + 结构推断 · 索引单元 28
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-d80f5627c9"></a>L1–24 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-57230cb640"></a>`$` | object | 1 | 映射表，键例：`exusiai_shot` `exusiai_cover` `exusiai_reload` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-63e16fb1e8"></a>`$.*` | object | 22 | 2 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-98e01890cc"></a>`$.*.kind` | string | 22 | `attack`×8 `skill`×9 `power`×5 | （待补） |
+| <a id="u-96434a36dc"></a>`$.*.layers` | array | 22 | 长度 1–9（共 64 项） | （待补） |
+| <a id="u-64421dcf95"></a>`$.*.layers[]` | array | 64 | 长度 2–5（共 244 项） | （待补） |
+| <a id="u-032ffd847b"></a>`$.*.layers[][]` | string×64 number×120 object×60 | 244 | 例：`art/exusiai_sale` `46` `35`（不同值 >40）；范围 -6–176；1–9 个键 | （待补） |
+| <a id="u-5b91bd3a18"></a>`$.*.layers[][].angle` | number | 12 | `-34`×2 `0`×2 `90`×2 `80`×1 `-32`×1 `34`×1 `-40`×1 `70`×1 `-12`×1 | （待补） |
+| <a id="u-118a357733"></a>`$.*.layers[][].x` | number | 10 | `80`×2 `90`×1 `44`×2 `20`×1 `60`×2 `51`×1 `50`×1 | （待补） |
+| <a id="u-72e3d63a9a"></a>`$.*.layers[][].y` | number | 15 | `14`×1 `34`×1 `45`×1 `42`×1 `36`×2 `26`×3 `18`×3 `66`×1 `35`×1 `32`×1 | （待补） |
+| <a id="u-edcb05668f"></a>`$.*.layers[][].long` | number | 8 | `70`×2 `40`×2 `90`×2 `80`×1 `44`×1 | （待补） |
+| <a id="u-3fc657fa98"></a>`$.*.layers[][].bend` | number | 4 | `0`×4 | （待补） |
+| <a id="u-2d54c7110b"></a>`$.*.layers[][].thick` | number | 12 | `5`×2 `3`×4 `4`×2 `6`×2 `7`×2 | （待补） |
+| <a id="u-3a66640cd6"></a>`$.*.layers[][].color` | string | 23 | `orange`×9 `cyan`×2 `gold`×8 `pink`×1 `red`×2 `white`×1 | （待补） |
+| <a id="u-e0e94ca919"></a>`$.*.layers[][].turn` | number | 17 | 例：`-34` `50` `-70`（不同值 17）；范围 -86–130 | （待补） |
+| <a id="u-62c681d031"></a>`$.*.layers[][].halo` | number | 22 | `0.9`×3 `0.6`×3 `0.5`×3 `1`×7 `0.8`×2 `0.7`×1 `0.4`×1 `1.2`×2 | （待补） |
+| <a id="u-1ca9bbdf33"></a>`$.*.layers[][].sizes` | array | 2 | 长度 2–3（共 5 项） | （待补） |
+| <a id="u-1552b43086"></a>`$.*.layers[][].sizes[]` | number | 5 | `36`×1 `44`×1 `16`×1 `28`×1 `40`×1 | （待补） |
+| <a id="u-52fa613391"></a>`$.*.layers[][].glyph` | number | 3 | `0.7`×1 `0.6`×2 | （待补） |
+| <a id="u-44171def6b"></a>`$.*.layers[][].count` | number | 15 | `3`×1 `11`×1 `24`×1 `20`×1 `7`×1 `40`×4 `60`×2 `50`×3 `9`×1 | （待补） |
+| <a id="u-fcc3286104"></a>`$.*.layers[][].spread` | number | 2 | `0`×1 `80`×1 | （待补） |
+| <a id="u-3433886207"></a>`$.*.layers[][].power` | number | 5 | `0.8`×1 `0.6`×1 `1`×1 `0.9`×1 `0.5`×1 | （待补） |
+| <a id="u-eadc48a6be"></a>`$.*.layers[][].near` | number | 2 | `22`×1 `26`×1 | （待补） |
+| <a id="u-5a3d552854"></a>`$.*.layers[][].gain` | number | 1 | `1.3`×1 | （待补） |
+| <a id="u-747df80060"></a>`$.*.layers[][].size` | number | 3 | `40`×1 `14`×1 `30`×1 | （待补） |
+| <a id="u-2cc2cd1f86"></a>`$.*.layers[][].tone` | string | 1 | `black`×1 | （待补） |
+| <a id="u-c649678727"></a>`$.*.layers[][].dye` | number | 1 | `0.5`×1 | （待补） |
+| <a id="u-87d1225eb9"></a>`$.*.layers[][].inner` | number | 2 | `24`×1 `30`×1 | （待补） |
+
+### `design/cards/recipes/foe.json` <a id="f-74b28932f1"></a>
+
+> （小结待补）
+
+- 类型 json · 10 行 · 2,024 字节 · blob `943e0324bb` · 解析：JSON.parse + 结构推断 · 索引单元 102
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-7d8bf387ae"></a>L1–10 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-64739cb1e0"></a>`$` | object | 1 | 8 个键 | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-46e45554c5"></a>`$.foe_bite` | object | 1 | 2 个键 | （待补） |
+| <a id="u-ac827fcb13"></a>`$.foe_bite.kind` | string | 1 | `attack`×1 |  |
+| <a id="u-2011bfdfd4"></a>`$.foe_bite.layers` | array | 1 | 长度 4 |  |
+| <a id="u-355452c9ae"></a>`$.foe_bite.layers[]` | array | 4 | 长度 2–5（共 11 项） |  |
+| <a id="u-bb38a1f8c5"></a>`$.foe_bite.layers[][]` | string×4 object×4 number×3 | 11 | `fx:streaks`×1 `pose/dog`×1 `50`×1 `14`×1 `112`×1 `fx:slash`×2；1–7 个键 |  |
+| <a id="u-764d7ac236"></a>`$.foe_bite.layers[][].angle` | number | 3 | `0`×1 `60`×2 |  |
+| <a id="u-64b41d1842"></a>`$.foe_bite.layers[][].count` | number | 1 | `50`×1 |  |
+| <a id="u-20c9ee28b0"></a>`$.foe_bite.layers[][].color` | string | 3 | `orange`×1 `red`×2 |  |
+| <a id="u-900811736d"></a>`$.foe_bite.layers[][].halo` | number | 1 | `0.8`×1 |  |
+| <a id="u-77715961cf"></a>`$.foe_bite.layers[][].x` | number | 2 | `74`×1 `84`×1 |  |
+| <a id="u-076b6976db"></a>`$.foe_bite.layers[][].y` | number | 2 | `36`×1 `38`×1 |  |
+| <a id="u-5a66bd717e"></a>`$.foe_bite.layers[][].long` | number | 2 | `46`×2 |  |
+| <a id="u-907e753d11"></a>`$.foe_bite.layers[][].bend` | number | 2 | `10`×2 |  |
+| <a id="u-eb08c05508"></a>`$.foe_bite.layers[][].thick` | number | 2 | `6`×2 |  |
+| <a id="u-e6b4dcbf2e"></a>`$.foe_volley` | object | 1 | 2 个键 | （待补） |
+| <a id="u-e8f882fac9"></a>`$.foe_volley.kind` | string | 1 | `attack`×1 |  |
+| <a id="u-ef2a7df810"></a>`$.foe_volley.layers` | array | 1 | 长度 3 |  |
+| <a id="u-23e14fd6e3"></a>`$.foe_volley.layers[]` | array | 3 | 长度 2–5（共 12 项） |  |
+| <a id="u-cd9b09acea"></a>`$.foe_volley.layers[][]` | string×3 number×6 object×3 | 12 | `pose/bow`×2 `30`×1 `6`×1 `100`×1 `42`×1 `14`×1 `110`×1 `fx:bolts`×1；1–7 个键 |  |
+| <a id="u-b0bcbb624d"></a>`$.foe_volley.layers[][].alpha` | number | 1 | `0.75`×1 |  |
+| <a id="u-45df8dcd31"></a>`$.foe_volley.layers[][].tone` | string | 1 | `red`×1 |  |
+| <a id="u-9b28dd7833"></a>`$.foe_volley.layers[][].dye` | number | 1 | `0.5`×1 |  |
+| <a id="u-37572ed777"></a>`$.foe_volley.layers[][].halo` | number | 1 | `0.8`×1 |  |
+| <a id="u-bf9b93da14"></a>`$.foe_volley.layers[][].count` | number | 1 | `5`×1 |  |
+| <a id="u-b160662ef0"></a>`$.foe_volley.layers[][].angle` | number | 1 | `-4`×1 |  |
+| <a id="u-be8e585b2e"></a>`$.foe_volley.layers[][].x` | number | 1 | `74`×1 |  |
+| <a id="u-3e7e0ceba6"></a>`$.foe_volley.layers[][].y` | number | 1 | `30`×1 |  |
+| <a id="u-2cfd2466bf"></a>`$.foe_volley.layers[][].color` | string | 1 | `orange`×1 |  |
+| <a id="u-468379e187"></a>`$.foe_volley.layers[][].long` | number | 1 | `46`×1 |  |
+| <a id="u-d9e4defb29"></a>`$.foe_volley.layers[][].thick` | number | 1 | `5`×1 |  |
+| <a id="u-cff4e89002"></a>`$.foe_shield` | object | 1 | 2 个键 | （待补） |
+| <a id="u-c1c3eee0b3"></a>`$.foe_shield.kind` | string | 1 | `skill`×1 |  |
+| <a id="u-9f0563ac76"></a>`$.foe_shield.layers` | array | 1 | 长度 3 |  |
+| <a id="u-b9de7e4393"></a>`$.foe_shield.layers[]` | array | 3 | 长度 5（共 15 项） |  |
+| <a id="u-4bcc0b2dbf"></a>`$.foe_shield.layers[][]` | string×3 number×9 object×3 | 15 | `pose/shield`×3 `16`×1 `12`×2 `74`×2 `86`×2 `50`×1 `9`×1；1–2 个键 |  |
+| <a id="u-7f9811a1f7"></a>`$.foe_shield.layers[][].tone` | string | 2 | `blue`×2 |  |
+| <a id="u-3c6eca53f7"></a>`$.foe_shield.layers[][].dye` | number | 2 | `0.4`×2 |  |
+| <a id="u-3b6bd800a6"></a>`$.foe_shield.layers[][].halo` | number | 1 | `0.9`×1 |  |
+| <a id="u-40611f13a7"></a>`$.foe_roar` | object | 1 | 2 个键 | （待补） |
+| <a id="u-11a5e91fcd"></a>`$.foe_roar.kind` | string | 1 | `skill`×1 |  |
+| <a id="u-ede7b5f7ae"></a>`$.foe_roar.layers` | array | 1 | 长度 2 |  |
+| <a id="u-6d1fb2dab0"></a>`$.foe_roar.layers[]` | array | 2 | 长度 2–5（共 7 项） |  |
+| <a id="u-a7214508ca"></a>`$.foe_roar.layers[][]` | string×2 object×2 number×3 | 7 | `fx:rings`×1 `pose/mob`×1 `50`×1 `8`×1 `90`×1；1–5 个键 |  |
+| <a id="u-94885af7e5"></a>`$.foe_roar.layers[][].x` | number | 1 | `50`×1 |  |
+| <a id="u-2f1b39c302"></a>`$.foe_roar.layers[][].y` | number | 1 | `24`×1 |  |
+| <a id="u-9a3239090a"></a>`$.foe_roar.layers[][].sizes` | array | 1 | 长度 4 |  |
+| <a id="u-5a58e64027"></a>`$.foe_roar.layers[][].sizes[]` | number | 4 | `20`×1 `34`×1 `48`×1 `62`×1 |  |
+| <a id="u-1a10b95091"></a>`$.foe_roar.layers[][].color` | string | 1 | `red`×1 |  |
+| <a id="u-16ef96ac9f"></a>`$.foe_roar.layers[][].thick` | number | 1 | `5`×1 |  |
+| <a id="u-3ef72d258f"></a>`$.foe_roar.layers[][].halo` | number | 1 | `0.8`×1 |  |
+| <a id="u-6206223a63"></a>`$.foe_spell` | object | 1 | 2 个键 | （待补） |
+| <a id="u-638969fd63"></a>`$.foe_spell.kind` | string | 1 | `attack`×1 |  |
+| <a id="u-b376057b7f"></a>`$.foe_spell.layers` | array | 1 | 长度 4 |  |
+| <a id="u-ab1b0b06a5"></a>`$.foe_spell.layers[]` | array | 4 | 长度 2–5（共 11 项） |  |
+| <a id="u-9f29f4fd98"></a>`$.foe_spell.layers[][]` | string×4 object×4 number×3 | 11 | `fx:vortex`×1 `pose/caster`×1 `38`×1 `9`×1 `86`×1 `fx:glow`×1 `fx:motes`×1；1–7 个键 |  |
+| <a id="u-8dcf26ba2f"></a>`$.foe_spell.layers[][].x` | number | 2 | `76`×2 |  |
+| <a id="u-fdd27cb0fe"></a>`$.foe_spell.layers[][].y` | number | 2 | `36`×2 |  |
+| <a id="u-af48c4c3d2"></a>`$.foe_spell.layers[][].size` | number | 2 | `32`×1 `18`×1 |  |
+| <a id="u-0c1f70eee3"></a>`$.foe_spell.layers[][].arms` | number | 1 | `5`×1 |  |
+| <a id="u-1c29f83549"></a>`$.foe_spell.layers[][].flat` | number | 1 | `0.9`×1 |  |
+| <a id="u-887db9b1e9"></a>`$.foe_spell.layers[][].color` | string | 3 | `violet`×3 |  |
+| <a id="u-5d2da6db79"></a>`$.foe_spell.layers[][].thick` | number | 1 | `6`×1 |  |
+| <a id="u-104948ed76"></a>`$.foe_spell.layers[][].halo` | number | 1 | `0.8`×1 |  |
+| <a id="u-9db32589d9"></a>`$.foe_spell.layers[][].power` | number | 1 | `0.9`×1 |  |
+| <a id="u-beaa15115e"></a>`$.foe_spell.layers[][].count` | number | 1 | `40`×1 |  |
+| <a id="u-d56324b515"></a>`$.foe_crush` | object | 1 | 2 个键 | （待补） |
+| <a id="u-601207bcd6"></a>`$.foe_crush.kind` | string | 1 | `attack`×1 |  |
+| <a id="u-5af6d698f4"></a>`$.foe_crush.layers` | array | 1 | 长度 3 |  |
+| <a id="u-3d5427039a"></a>`$.foe_crush.layers[]` | array | 3 | 长度 2–5（共 9 项） |  |
+| <a id="u-60c7ebcbd9"></a>`$.foe_crush.layers[][]` | string×3 object×3 number×3 | 9 | `fx:burst`×1 `pose/heavy`×1 `50`×1 `6`×1 `128`×1 `fx:cracks`×1；1–6 个键 |  |
+| <a id="u-f8c2425f9c"></a>`$.foe_crush.layers[][].x` | number | 2 | `50`×2 |  |
+| <a id="u-502886e746"></a>`$.foe_crush.layers[][].y` | number | 2 | `70`×1 `82`×1 |  |
+| <a id="u-5128e69765"></a>`$.foe_crush.layers[][].color` | string | 2 | `orange`×2 |  |
+| <a id="u-9fc13eee99"></a>`$.foe_crush.layers[][].count` | number | 1 | `40`×1 |  |
+| <a id="u-d2bc8c4a69"></a>`$.foe_crush.layers[][].inner` | number | 1 | `14`×1 |  |
+| <a id="u-d91926ae51"></a>`$.foe_crush.layers[][].halo` | number | 1 | `0.8`×1 |  |
+| <a id="u-f30aa0c3ad"></a>`$.foe_crush.layers[][].arms` | number | 1 | `9`×1 |  |
+| <a id="u-7099f1cd88"></a>`$.foe_crush.layers[][].size` | number | 1 | `60`×1 |  |
+| <a id="u-8afe458f27"></a>`$.foe_crush.layers[][].thick` | number | 1 | `6`×1 |  |
+| <a id="u-b6dd5008e6"></a>`$.foe_burst` | object | 1 | 2 个键 | （待补） |
+| <a id="u-f3ef9b79fb"></a>`$.foe_burst.kind` | string | 1 | `attack`×1 |  |
+| <a id="u-b833e6a78c"></a>`$.foe_burst.layers` | array | 1 | 长度 3 |  |
+| <a id="u-81524c58e9"></a>`$.foe_burst.layers[]` | array | 3 | 长度 2–5（共 9 项） |  |
+| <a id="u-b722532b51"></a>`$.foe_burst.layers[][]` | string×3 object×3 number×3 | 9 | `fx:burst`×1 `pose/slime`×1 `50`×1 `18`×1 `92`×1 `fx:motes`×1；3–4 个键 |  |
+| <a id="u-f2479064eb"></a>`$.foe_burst.layers[][].y` | number | 1 | `34`×1 |  |
+| <a id="u-8c94111f6f"></a>`$.foe_burst.layers[][].color` | string | 2 | `orange`×2 |  |
+| <a id="u-baa5f9771b"></a>`$.foe_burst.layers[][].count` | number | 2 | `60`×1 `80`×1 |  |
+| <a id="u-4db5c7b771"></a>`$.foe_burst.layers[][].inner` | number | 1 | `26`×1 |  |
+| <a id="u-154867f440"></a>`$.foe_burst.layers[][].tone` | string | 1 | `fire`×1 |  |
+| <a id="u-5a539f4d33"></a>`$.foe_burst.layers[][].dye` | number | 1 | `0.55`×1 |  |
+| <a id="u-49c1526cc1"></a>`$.foe_burst.layers[][].halo` | number | 1 | `1.5`×1 |  |
+| <a id="u-f84c6459eb"></a>`$.foe_burst.layers[][].large` | number | 1 | `8`×1 |  |
+| <a id="u-5adc38d1f3"></a>`$.foe_order` | object | 1 | 2 个键 | （待补） |
+| <a id="u-88bbc937b2"></a>`$.foe_order.kind` | string | 1 | `skill`×1 |  |
+| <a id="u-272fa95390"></a>`$.foe_order.layers` | array | 1 | 长度 3 |  |
+| <a id="u-ddbd212642"></a>`$.foe_order.layers[]` | array | 3 | 长度 5（共 15 项） |  |
+| <a id="u-77f41afb4b"></a>`$.foe_order.layers[][]` | string×3 number×9 object×3 | 15 | `pose/soldier`×1 `16`×1 `20`×2 `62`×2 `pose/bow`×1 `88`×1 `pose/chief`×1 `50`×1 `8`×1 `72`×1；1–2 个键 |  |
+| <a id="u-6b4b1462ec"></a>`$.foe_order.layers[][].tone` | string | 2 | `blue`×2 |  |
+| <a id="u-175b3fe809"></a>`$.foe_order.layers[][].dye` | number | 2 | `0.6`×2 |  |
+| <a id="u-8abf490b67"></a>`$.foe_order.layers[][].halo` | number | 1 | `0.9`×1 |  |
+
+### `design/cards/recipes/heyak.json` <a id="f-7f82978037"></a>
+
+> （小结待补）
+
+- 类型 json · 22 行 · 5,281 字节 · blob `e41ac2d0be` · 解析：JSON.parse + 结构推断 · 索引单元 41
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-67858bbef8"></a>L1–22 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-43158b1700"></a>`$` | object | 1 | 映射表，键例：`heyak_dart` `heyak_shut` `heyak_gust` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-4d0caff72f"></a>`$.*` | object | 20 | 2 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-294d7c87fd"></a>`$.*.kind` | string | 20 | `attack`×6 `skill`×10 `power`×4 | （待补） |
+| <a id="u-5e10fae2c2"></a>`$.*.layers` | array | 20 | 长度 1–5（共 63 项） | （待补） |
+| <a id="u-d078a63829"></a>`$.*.layers[]` | array | 63 | 长度 2–5（共 217 项） | （待补） |
+| <a id="u-0608cc44cf"></a>`$.*.layers[][]` | string×63 number×96 object×58 | 217 | 例：`backgrounds/30_g5_library_indoor` `50` `40`（不同值 >40）；范围 -6–170；1–7 个键 | （待补） |
+| <a id="u-90a60738c3"></a>`$.*.layers[][].blur` | number | 6 | `5`×1 `4`×1 `1`×1 `3`×1 `2`×1 `2.5`×1 | （待补） |
+| <a id="u-27efe6d13c"></a>`$.*.layers[][].halo` | number | 12 | `0.5`×1 `1.2`×1 `1`×2 `0.9`×3 `1.4`×2 `0.8`×1 `0.4`×1 `0.7`×1 | （待补） |
+| <a id="u-c84d211fb8"></a>`$.*.layers[][].count` | number | 20 | 例：`7` `3` `30`（不同值 16）；范围 2–120 | （待补） |
+| <a id="u-670c072dc9"></a>`$.*.layers[][].size` | number | 14 | 例：`11` `14` `52`（不同值 13）；范围 9–86 | （待补） |
+| <a id="u-515bcce79b"></a>`$.*.layers[][].spots` | array | 7 | 长度 2–7（共 33 项） | （待补） |
+| <a id="u-46fa4494b0"></a>`$.*.layers[][].spots[]` | array | 33 | 长度 2（共 66 项） | （待补） |
+| <a id="u-4de99b0753"></a>`$.*.layers[][].spots[][]` | number | 66 | 例：`14` `58` `86`（不同值 32）；范围 8–96 | （待补） |
+| <a id="u-3e3e715dfb"></a>`$.*.layers[][].angle` | number | 9 | `-16`×1 `90`×5 `-14`×1 `62`×1 `-20`×1 | （待补） |
+| <a id="u-edb4513164"></a>`$.*.layers[][].color` | string | 24 | `teal`×11 `white`×3 `blue`×1 `cyan`×1 `orange`×2 `gold`×6 | （待补） |
+| <a id="u-753ea46238"></a>`$.*.layers[][].long` | number | 3 | `90`×1 `30`×1 `40`×1 | （待补） |
+| <a id="u-a5e7072e50"></a>`$.*.layers[][].y` | number | 15 | `68`×1 `32`×3 `60`×1 `78`×1 `34`×4 `22`×1 `27`×1 `36`×1 `66`×1 `30`×1 | （待补） |
+| <a id="u-5a4870649a"></a>`$.*.layers[][].thick` | number | 12 | `6`×1 `5`×2 `4`×1 `2`×3 `3`×4 `8`×1 | （待补） |
+| <a id="u-61073be3b0"></a>`$.*.layers[][].sizes` | array | 4 | 长度 2–4（共 10 项） | （待补） |
+| <a id="u-87ecb7cadc"></a>`$.*.layers[][].sizes[]` | number | 10 | `30`×2 `42`×1 `16`×1 `45`×1 `60`×1 `18`×1 `26`×1 `7`×1 `11`×1 | （待补） |
+| <a id="u-5abc55c391"></a>`$.*.layers[][].arms` | number | 6 | `8`×1 `6`×1 `5`×1 `4`×1 `3`×1 `7`×1 | （待补） |
+| <a id="u-13c261be8f"></a>`$.*.layers[][].turns` | number | 2 | `1.6`×1 `1.1`×1 | （待补） |
+| <a id="u-8c0bd3754a"></a>`$.*.layers[][].flat` | number | 4 | `0.3`×2 `0.7`×1 `0.5`×1 | （待补） |
+| <a id="u-a9facba8b3"></a>`$.*.layers[][].near` | number | 4 | `26`×1 `24`×2 `28`×1 | （待补） |
+| <a id="u-1bbb66b8f5"></a>`$.*.layers[][].glyph` | number | 3 | `0.8`×1 `0.65`×1 `0.55`×1 | （待补） |
+| <a id="u-a99de4eb33"></a>`$.*.layers[][].gain` | number | 4 | `1.5`×1 `1.25`×1 `1.3`×1 `1.2`×1 | （待补） |
+| <a id="u-7ce9c2fe8f"></a>`$.*.layers[][].inner` | number | 1 | `30`×1 | （待补） |
+| <a id="u-4c1741699e"></a>`$.*.layers[][].tone` | string | 4 | `blue`×1 `green`×2 `black`×1 | （待补） |
+| <a id="u-3cb5103ccb"></a>`$.*.layers[][].dye` | number | 2 | `0.65`×1 `0.85`×1 | （待补） |
+| <a id="u-b5409037f2"></a>`$.*.layers[][].large` | number | 2 | `7`×1 `8`×1 | （待补） |
+| <a id="u-e79b2cdff6"></a>`$.*.layers[][].lines` | number | 1 | `10`×1 | （待补） |
+| <a id="u-77c902d75f"></a>`$.*.layers[][].x` | number | 4 | `46`×2 `72`×1 `40`×1 | （待补） |
+| <a id="u-f98a0591e1"></a>`$.*.layers[][].power` | number | 2 | `0.7`×1 `0.5`×1 | （待补） |
+| <a id="u-fa499bda86"></a>`$.*.layers[][].upend` | number | 1 | `1`×1 | （待补） |
+| <a id="u-c6d4df8c68"></a>`$.*.layers[][].soft` | number | 1 | `8`×1 | （待补） |
+| <a id="u-c32e570d46"></a>`$.*.layers[][].spread` | number | 1 | `300`×1 | （待补） |
+| <a id="u-1fa78fd4ce"></a>`$.*.layers[][].flip` | number | 3 | `1`×2 `0`×1 | （待补） |
+| <a id="u-4bf9fa825a"></a>`$.*.layers[][].paper` | string | 1 | `blue`×1 | （待补） |
+| <a id="u-e2c5095dc3"></a>`$.*.layers[][].keep` | string | 3 | `upper`×1 `right`×1 `left`×1 | （待补） |
+| <a id="u-0dce55fd85"></a>`$.*.layers[][].alpha` | number | 1 | `0.8`×1 | （待补） |
+
+### `design/cards/recipes/hoshiguma.json` <a id="f-10468ee444"></a>
+
+> （小结待补）
+
+- 类型 json · 23 行 · 4,182 字节 · blob `b5f6b2c1bb` · 解析：JSON.parse + 结构推断 · 索引单元 31
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-254c419e0c"></a>L1–23 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-7ead73631c"></a>`$` | object | 1 | 映射表，键例：`hoshiguma_bash` `hoshiguma_guard` `hoshiguma_thorns` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-08af3f33b0"></a>`$.*` | object | 21 | 2 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-d8655f3c3c"></a>`$.*.kind` | string | 21 | `attack`×6 `skill`×11 `power`×4 | （待补） |
+| <a id="u-4c9d3ba385"></a>`$.*.layers` | array | 21 | 长度 1–6（共 51 项） | （待补） |
+| <a id="u-e914800214"></a>`$.*.layers[]` | array | 51 | 长度 2–5（共 208 项） | （待补） |
+| <a id="u-e692460b91"></a>`$.*.layers[][]` | string×51 object×46 number×111 | 208 | 例：`fx:burst` `pose/hoshiguma_attack` `48`（不同值 >40）；范围 -6–176；1–8 个键 | （待补） |
+| <a id="u-0835650eb1"></a>`$.*.layers[][].x` | number | 9 | `66`×3 `38`×1 `46`×1 `80`×1 `56`×1 `28`×1 `44`×1 | （待补） |
+| <a id="u-1ba68ad722"></a>`$.*.layers[][].y` | number | 11 | `32`×3 `34`×4 `26`×1 `14`×2 `38`×1 | （待补） |
+| <a id="u-d5438f6a5e"></a>`$.*.layers[][].color` | string | 14 | `orange`×7 `green`×2 `white`×3 `cyan`×1 `red`×1 | （待补） |
+| <a id="u-0b7b276183"></a>`$.*.layers[][].count` | number | 7 | `50`×1 `40`×1 `70`×1 `36`×1 `60`×1 `4`×1 `80`×1 | （待补） |
+| <a id="u-6525978531"></a>`$.*.layers[][].inner` | number | 3 | `12`×1 `14`×1 `16`×1 | （待补） |
+| <a id="u-87c3ee74ed"></a>`$.*.layers[][].halo` | number | 22 | `0.7`×4 `0.8`×8 `0.6`×3 `1`×6 `0.5`×1 | （待补） |
+| <a id="u-cc558ffad7"></a>`$.*.layers[][].glyph` | number | 3 | `0.85`×1 `0.8`×2 | （待补） |
+| <a id="u-294d16cc0f"></a>`$.*.layers[][].arms` | number | 3 | `12`×1 `3`×1 `9`×1 | （待补） |
+| <a id="u-e918656159"></a>`$.*.layers[][].size` | number | 5 | `44`×1 `50`×1 `14`×1 `56`×1 `26`×1 | （待补） |
+| <a id="u-924a764c95"></a>`$.*.layers[][].thick` | number | 6 | `4`×2 `3`×1 `6`×3 | （待补） |
+| <a id="u-0dbe2efefb"></a>`$.*.layers[][].angle` | number | 2 | `-30`×1 `200`×1 | （待补） |
+| <a id="u-b4ab69dcde"></a>`$.*.layers[][].flat` | number | 2 | `1`×1 `0.9`×1 | （待补） |
+| <a id="u-9c035a8935"></a>`$.*.layers[][].turns` | number | 2 | `0.5`×1 `0.4`×1 | （待补） |
+| <a id="u-a94cec9a74"></a>`$.*.layers[][].turn` | number | 2 | `60`×1 `-24`×1 | （待补） |
+| <a id="u-0546b2c469"></a>`$.*.layers[][].tone` | string | 4 | `red`×1 `fire`×1 `green`×2 | （待补） |
+| <a id="u-de81a5d01f"></a>`$.*.layers[][].dye` | number | 4 | `0.5`×2 `0.75`×1 `0.7`×1 | （待补） |
+| <a id="u-22622c1307"></a>`$.*.layers[][].gain` | number | 4 | `1.5`×3 `1.2`×1 | （待补） |
+| <a id="u-4305887657"></a>`$.*.layers[][].power` | number | 2 | `0.7`×1 `0.45`×1 | （待补） |
+| <a id="u-014853492a"></a>`$.*.layers[][].sizes` | array | 2 | 长度 2（共 4 项） | （待补） |
+| <a id="u-0b514f2688"></a>`$.*.layers[][].sizes[]` | number | 4 | `24`×1 `34`×1 `36`×1 `44`×1 | （待补） |
+| <a id="u-5028fd2224"></a>`$.*.layers[][].flip` | number | 1 | `1`×1 | （待补） |
+| <a id="u-d805177ae0"></a>`$.*.layers[][].long` | number | 1 | `50`×1 | （待补） |
+| <a id="u-876e517ae4"></a>`$.*.layers[][].blur` | number | 1 | `2`×1 | （待补） |
+| <a id="u-40c8fb0695"></a>`$.*.layers[][].keep` | string | 1 | `middle`×1 | （待补） |
+
+### `design/cards/recipes/link.json` <a id="f-50199ad041"></a>
+
+> （小结待补）
+
+- 类型 json · 26 行 · 7,103 字节 · blob `ff56a682c1` · 解析：JSON.parse + 结构推断 · 索引单元 34
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-bbf22f9c9b"></a>L1–26 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-52c2f3efab"></a>`$` | object | 1 | 映射表，键例：`link_exusiai_texas` `link_chen_hoshiguma` `link_w_exusiai` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-ebec80142a"></a>`$.*` | object | 24 | 2 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-b30b6e69c3"></a>`$.*.kind` | string | 24 | `skill`×14 `power`×2 `attack`×8 | （待补） |
+| <a id="u-7802a8d6e8"></a>`$.*.layers` | array | 24 | 长度 1–5（共 94 项） | （待补） |
+| <a id="u-6625d04f19"></a>`$.*.layers[]` | array | 94 | 长度 2–5（共 397 项） | （待补） |
+| <a id="u-bff786f7fc"></a>`$.*.layers[][]` | string×94 number×213 object×90 | 397 | 例：`backgrounds/bg_lungmen_n` `50` `38`（不同值 >40）；范围 7–110；1–7 个键 | （待补） |
+| <a id="u-232b0b1caf"></a>`$.*.layers[][].gain` | number | 7 | `1.3`×3 `1.5`×2 `1.6`×1 `1.4`×1 | （待补） |
+| <a id="u-f7358a34ca"></a>`$.*.layers[][].blur` | number | 9 | `2`×3 `3`×5 `2.5`×1 | （待补） |
+| <a id="u-d5129f71e5"></a>`$.*.layers[][].halo` | number | 51 | `0.6`×14 `0.8`×7 `0.9`×4 `0.7`×17 `0.5`×4 `1.2`×2 `1`×3 | （待补） |
+| <a id="u-2a24a90792"></a>`$.*.layers[][].keep` | string | 16 | `right`×8 `left`×8 | （待补） |
+| <a id="u-7d543cc0d3"></a>`$.*.layers[][].flip` | number | 14 | `1`×14 | （待补） |
+| <a id="u-685daacf6e"></a>`$.*.layers[][].y` | number | 9 | `30`×1 `40`×2 `38`×2 `46`×1 `44`×1 `56`×1 `62`×1 | （待补） |
+| <a id="u-78b2ce123d"></a>`$.*.layers[][].color` | string | 15 | `red`×4 `orange`×5 `cyan`×1 `teal`×1 `violet`×1 `blue`×3 | （待补） |
+| <a id="u-849907f9be"></a>`$.*.layers[][].count` | number | 14 | `40`×3 `90`×3 `20`×1 `70`×2 `9`×1 `10`×1 `110`×1 `130`×1 `7`×1 | （待补） |
+| <a id="u-31ca7adeba"></a>`$.*.layers[][].inner` | number | 1 | `20`×1 | （待补） |
+| <a id="u-22d921bce1"></a>`$.*.layers[][].angle` | number | 11 | `-76`×1 `103`×2 `-46`×1 `46`×1 `-24`×1 `90`×2 `-66`×1 `-14`×1 `82`×1 | （待补） |
+| <a id="u-f7877534b2"></a>`$.*.layers[][].x` | number | 2 | `52`×1 `64`×1 | （待补） |
+| <a id="u-737ab19608"></a>`$.*.layers[][].long` | number | 9 | `130`×4 `140`×4 `36`×1 | （待补） |
+| <a id="u-5b1373bed1"></a>`$.*.layers[][].bend` | number | 8 | `0`×3 `8`×2 `10`×1 `20`×1 `40`×1 | （待补） |
+| <a id="u-10dae226ee"></a>`$.*.layers[][].thick` | number | 10 | `5`×1 `4`×3 `9`×3 `6`×2 `13`×1 | （待补） |
+| <a id="u-8044b63f33"></a>`$.*.layers[][].large` | number | 3 | `7`×2 `11`×1 | （待补） |
+| <a id="u-ba0e723320"></a>`$.*.layers[][].streak` | number | 1 | `50`×1 | （待补） |
+| <a id="u-6168676830"></a>`$.*.layers[][].tone` | string | 12 | `water`×3 `ice`×2 `black`×2 `fire`×1 `blue`×4 | （待补） |
+| <a id="u-52f9cc73fa"></a>`$.*.layers[][].alpha` | number | 1 | `0.85`×1 | （待补） |
+| <a id="u-e934bd0900"></a>`$.*.layers[][].dye` | number | 7 | `0.6`×1 `0.75`×1 `0.7`×1 `0.8`×3 `0.4`×1 | （待补） |
+| <a id="u-dfed46f37e"></a>`$.*.layers[][].size` | number | 3 | `70`×1 `11`×1 `15`×1 | （待补） |
+| <a id="u-e7a41cd34e"></a>`$.*.layers[][].arms` | number | 1 | `5`×1 | （待补） |
+| <a id="u-686a0d73c3"></a>`$.*.layers[][].flat` | number | 1 | `0.5`×1 | （待补） |
+| <a id="u-41482afe21"></a>`$.*.layers[][].turn` | number | 1 | `-10`×1 | （待补） |
+| <a id="u-2b860bc57b"></a>`$.*.layers[][].paper` | string | 1 | `dark`×1 | （待补） |
+| <a id="u-d97af3d059"></a>`$.*.layers[][].spots` | array | 1 | 长度 6 | （待补） |
+| <a id="u-3527d537be"></a>`$.*.layers[][].spots[]` | array | 6 | 长度 2（共 12 项） | （待补） |
+| <a id="u-7d590c7f21"></a>`$.*.layers[][].spots[][]` | number | 12 | `10`×2 `60`×1 `34`×1 `78`×1 `62`×1 `66`×1 `88`×1 `80`×1 `50`×1 `94`×1 `92`×1 | （待补） |
+
+### `design/cards/recipes/mlyss.json` <a id="f-d742f6f4f0"></a>
+
+> （小结待补）
+
+- 类型 json · 22 行 · 5,119 字节 · blob `19b77f4b8b` · 解析：JSON.parse + 结构推断 · 索引单元 38
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-17b9a9eb68"></a>L1–22 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-927e0f7fca"></a>`$` | object | 1 | 映射表，键例：`mlyss_bolt` `mlyss_veil` `mlyss_shape` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-8ee3b09228"></a>`$.*` | object | 20 | 2 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-656f06ea10"></a>`$.*.kind` | string | 20 | `attack`×4 `skill`×11 `power`×5 | （待补） |
+| <a id="u-2a11050fca"></a>`$.*.layers` | array | 20 | 长度 2–5（共 70 项） | （待补） |
+| <a id="u-d6653c98a0"></a>`$.*.layers[]` | array | 70 | 长度 2–5（共 258 项） | （待补） |
+| <a id="u-356099df4d"></a>`$.*.layers[][]` | string×70 number×123 object×65 | 258 | 例：`backgrounds/38_g11_ecolab_waterlogging` `50` `40`（不同值 >40）；范围 6–128；1–8 个键 | （待补） |
+| <a id="u-184524f360"></a>`$.*.layers[][].blur` | number | 7 | `4`×3 `5`×1 `7`×1 `2`×1 `2.5`×1 | （待补） |
+| <a id="u-4864979178"></a>`$.*.layers[][].halo` | number | 10 | `0.6`×3 `0.8`×1 `0.9`×2 `0.5`×1 `1`×2 `1.2`×1 | （待补） |
+| <a id="u-b837f4ff2b"></a>`$.*.layers[][].count` | number | 14 | `3`×1 `26`×2 `22`×1 `30`×1 `14`×1 `60`×2 `50`×1 `1`×1 `16`×1 `40`×1 `5`×1 `24`×1 | （待补） |
+| <a id="u-bc5dc7eb7a"></a>`$.*.layers[][].angle` | number | 14 | `-24`×2 `90`×6 `103`×2 `-90`×2 `180`×1 `0`×1 | （待补） |
+| <a id="u-d00c00309b"></a>`$.*.layers[][].x` | number | 5 | `52`×2 `44`×1 `50`×2 | （待补） |
+| <a id="u-0805a74806"></a>`$.*.layers[][].y` | number | 14 | `66`×1 `62`×1 `26`×1 `10`×1 `72`×1 `56`×1 `30`×2 `32`×2 `40`×2 `36`×1 `48`×1 | （待补） |
+| <a id="u-de8ea0e93f"></a>`$.*.layers[][].long` | number | 4 | `80`×1 `120`×2 `130`×1 | （待补） |
+| <a id="u-307bfdf948"></a>`$.*.layers[][].thick` | number | 11 | `7`×1 `2`×3 `40`×1 `6`×1 `4`×1 `3`×1 `5`×3 | （待补） |
+| <a id="u-fa4e097767"></a>`$.*.layers[][].keep` | string | 12 | `lower`×4 `left`×3 `right`×3 `upper`×1 `middle`×1 | （待补） |
+| <a id="u-805a9c0b9d"></a>`$.*.layers[][].tone` | string | 8 | `water`×6 `green`×1 `red`×1 | （待补） |
+| <a id="u-81e82bca44"></a>`$.*.layers[][].dye` | number | 3 | `0.5`×1 `0.8`×1 `0.7`×1 | （待补） |
+| <a id="u-2e1fe50d40"></a>`$.*.layers[][].alpha` | number | 2 | `0.92`×1 `0.85`×1 | （待补） |
+| <a id="u-5286bba241"></a>`$.*.layers[][].turn` | number | 2 | `70`×1 `80`×1 | （待补） |
+| <a id="u-1362e00e6c"></a>`$.*.layers[][].flip` | number | 5 | `1`×5 | （待补） |
+| <a id="u-55a25972fd"></a>`$.*.layers[][].bend` | number | 3 | `0`×3 | （待补） |
+| <a id="u-58d3936c1d"></a>`$.*.layers[][].color` | string | 11 | `cyan`×4 `blue`×1 `white`×2 `teal`×2 `gold`×1 `red`×1 | （待补） |
+| <a id="u-dad8f399fa"></a>`$.*.layers[][].glyph` | number | 3 | `0.75`×1 `0.7`×1 `0.5`×1 | （待补） |
+| <a id="u-a7fe6800b5"></a>`$.*.layers[][].sizes` | array | 6 | 长度 1–4（共 12 项） | （待补） |
+| <a id="u-58cf4cfb81"></a>`$.*.layers[][].sizes[]` | number | 12 | `12`×1 `24`×2 `38`×2 `54`×1 `30`×1 `44`×3 `42`×1 `20`×1 | （待补） |
+| <a id="u-87b84e796e"></a>`$.*.layers[][].flat` | number | 5 | `0.36`×1 `0.3`×1 `0.14`×1 `1.1`×1 `1.2`×1 | （待补） |
+| <a id="u-80d11dbfb7"></a>`$.*.layers[][].large` | number | 4 | `6`×1 `12`×2 `13`×1 | （待补） |
+| <a id="u-ecb242dda0"></a>`$.*.layers[][].size` | number | 7 | `30`×2 `32`×1 `50`×1 `17`×1 `60`×1 `90`×1 | （待补） |
+| <a id="u-498de1d7c5"></a>`$.*.layers[][].power` | number | 4 | `0.4`×1 `0.75`×1 `0.35`×1 `0.6`×1 | （待补） |
+| <a id="u-96fbb0be4e"></a>`$.*.layers[][].upend` | number | 1 | `1`×1 | （待补） |
+| <a id="u-dc2063c52f"></a>`$.*.layers[][].paper` | string | 1 | `blue`×1 | （待补） |
+| <a id="u-5174d972e1"></a>`$.*.layers[][].spots` | array | 2 | 长度 1–5（共 6 项） | （待补） |
+| <a id="u-05cef9dec9"></a>`$.*.layers[][].spots[]` | array | 6 | 长度 2（共 12 项） | （待补） |
+| <a id="u-7cdf6685d7"></a>`$.*.layers[][].spots[][]` | number | 12 | `50`×1 `30`×1 `78`×2 `58`×1 `88`×1 `70`×2 `14`×1 `74`×1 `90`×1 `40`×1 | （待补） |
+| <a id="u-1959718264"></a>`$.*.layers[][].lines` | number | 1 | `5`×1 | （待补） |
+| <a id="u-3d6c18288b"></a>`$.*.layers[][].arms` | number | 3 | `9`×1 `3`×1 `6`×1 | （待补） |
+| <a id="u-37d2e5846f"></a>`$.*.layers[][].near` | number | 1 | `30`×1 | （待补） |
+
+### `design/cards/recipes/necras.json` <a id="f-9e9748c3f2"></a>
+
+> （小结待补）
+
+- 类型 json · 22 行 · 4,507 字节 · blob `9e1833684e` · 解析：JSON.parse + 结构推断 · 索引单元 31
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-14495e19f6"></a>L1–22 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-56733b5a5d"></a>`$` | object | 1 | 映射表，键例：`necras_wither` `necras_shroud` `necras_call` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-6ace325868"></a>`$.*` | object | 20 | 2 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-a7ea5a4fc4"></a>`$.*.kind` | string | 20 | `attack`×4 `skill`×12 `power`×4 | （待补） |
+| <a id="u-4651f066f4"></a>`$.*.layers` | array | 20 | 长度 2–6（共 60 项） | （待补） |
+| <a id="u-1bdd61a21d"></a>`$.*.layers[]` | array | 60 | 长度 2–5（共 239 项） | （待补） |
+| <a id="u-61771d8046"></a>`$.*.layers[][]` | string×60 number×123 object×56 | 239 | 例：`art/necras_1` `43` `37`（不同值 >40）；范围 -8–190；1–6 个键 | （待补） |
+| <a id="u-678eced5b7"></a>`$.*.layers[][].halo` | number | 21 | `0.6`×2 `0.8`×6 `0.5`×1 `1.2`×5 `0.7`×2 `1.4`×1 `1`×3 `0.9`×1 | （待补） |
+| <a id="u-f05693986d"></a>`$.*.layers[][].tone` | string | 9 | `ghost`×2 `black`×7 | （待补） |
+| <a id="u-f12f93e8dd"></a>`$.*.layers[][].dye` | number | 5 | `0.6`×4 `0.7`×1 | （待补） |
+| <a id="u-f3f156a7c2"></a>`$.*.layers[][].count` | number | 11 | `60`×4 `50`×2 `40`×2 `30`×2 `110`×1 | （待补） |
+| <a id="u-6ce36139c8"></a>`$.*.layers[][].color` | string | 19 | `violet`×14 `red`×1 `orange`×2 `gold`×1 `white`×1 | （待补） |
+| <a id="u-f4bf41c686"></a>`$.*.layers[][].alpha` | number | 5 | `0.85`×1 `0.8`×3 `0.9`×1 | （待补） |
+| <a id="u-bd0bb65065"></a>`$.*.layers[][].x` | number | 6 | `72`×1 `46`×1 `50`×3 `60`×1 | （待补） |
+| <a id="u-771d9b5f6d"></a>`$.*.layers[][].y` | number | 11 | `58`×1 `30`×1 `32`×3 `34`×3 `60`×1 `28`×1 `14`×1 | （待补） |
+| <a id="u-6fe293f133"></a>`$.*.layers[][].sizes` | array | 2 | 长度 2–4（共 6 项） | （待补） |
+| <a id="u-c0745f8dba"></a>`$.*.layers[][].sizes[]` | number | 6 | `16`×1 `26`×1 `22`×1 `36`×1 `50`×1 `64`×1 | （待补） |
+| <a id="u-e326819464"></a>`$.*.layers[][].flat` | number | 1 | `0.3`×1 | （待补） |
+| <a id="u-08822325a3"></a>`$.*.layers[][].angle` | number | 4 | `20`×1 `12`×1 `90`×2 | （待补） |
+| <a id="u-7844517941"></a>`$.*.layers[][].thick` | number | 4 | `3`×1 `4`×1 `5`×2 | （待补） |
+| <a id="u-8eee918217"></a>`$.*.layers[][].flip` | number | 4 | `1`×4 | （待补） |
+| <a id="u-7c3758435a"></a>`$.*.layers[][].arms` | number | 1 | `10`×1 | （待补） |
+| <a id="u-5b725767bb"></a>`$.*.layers[][].size` | number | 5 | `70`×1 `24`×2 `36`×1 `20`×1 | （待补） |
+| <a id="u-77e1f938e8"></a>`$.*.layers[][].gain` | number | 4 | `1.3`×1 `1.2`×1 `1.6`×1 `1.35`×1 | （待补） |
+| <a id="u-d4807ca424"></a>`$.*.layers[][].power` | number | 4 | `0.4`×1 `0.6`×1 `0.5`×1 `0.7`×1 | （待补） |
+| <a id="u-6ae827623a"></a>`$.*.layers[][].bend` | number | 1 | `16`×1 | （待补） |
+| <a id="u-380ddc348b"></a>`$.*.layers[][].turn` | number | 1 | `-24`×1 | （待补） |
+| <a id="u-1935d787da"></a>`$.*.layers[][].near` | number | 1 | `24`×1 | （待补） |
+| <a id="u-d2f50322cf"></a>`$.*.layers[][].glyph` | number | 3 | `0.85`×1 `0.7`×1 `0.8`×1 | （待补） |
+| <a id="u-5d2567bd31"></a>`$.*.layers[][].large` | number | 1 | `6`×1 | （待补） |
+| <a id="u-f27ad50aa9"></a>`$.*.layers[][].inner` | number | 1 | `8`×1 | （待补） |
+
+### `design/cards/recipes/sbell.json` <a id="f-4ff740dc68"></a>
+
+> （小结待补）
+
+- 类型 json · 23 行 · 4,369 字节 · blob `c6661793a7` · 解析：JSON.parse + 结构推断 · 索引单元 35
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-a46940fedd"></a>L1–23 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-bc47246323"></a>`$` | object | 1 | 映射表，键例：`sbell_ring` `sbell_curtain` `sbell_fall` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-77c980a50d"></a>`$.*` | object | 21 | 2 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-7b1c4b563d"></a>`$.*.kind` | string | 21 | `attack`×5 `skill`×11 `power`×5 | （待补） |
+| <a id="u-4659756716"></a>`$.*.layers` | array | 21 | 长度 2–4（共 65 项） | （待补） |
+| <a id="u-d6e7204094"></a>`$.*.layers[]` | array | 65 | 长度 2–5（共 223 项） | （待补） |
+| <a id="u-f9e23f3a2a"></a>`$.*.layers[][]` | string×65 object×56 number×102 | 223 | 例：`fx:rings` `art/sbell_1` `73`（不同值 >40）；范围 9–104；1–6 个键 | （待补） |
+| <a id="u-57a1c7cf18"></a>`$.*.layers[][].x` | number | 4 | `50`×3 `62`×1 | （待补） |
+| <a id="u-e854b90913"></a>`$.*.layers[][].y` | number | 10 | `36`×1 `32`×2 `40`×3 `62`×1 `34`×2 `24`×1 | （待补） |
+| <a id="u-1d1a0c8990"></a>`$.*.layers[][].sizes` | array | 4 | 长度 2–3（共 11 项） | （待补） |
+| <a id="u-aa53a3c477"></a>`$.*.layers[][].sizes[]` | number | 11 | `26`×2 `40`×2 `56`×1 `30`×2 `44`×2 `58`×1 `14`×1 | （待补） |
+| <a id="u-2c7dc94163"></a>`$.*.layers[][].color` | string | 13 | `orange`×2 `white`×5 `cyan`×4 `gold`×2 | （待补） |
+| <a id="u-9de45b9e84"></a>`$.*.layers[][].halo` | number | 10 | `1`×4 `0.5`×2 `0.8`×1 `0.9`×1 `0.7`×1 `0.6`×1 | （待补） |
+| <a id="u-60c4cd512d"></a>`$.*.layers[][].count` | number | 21 | `50`×2 `200`×2 `90`×3 `70`×2 `40`×2 `30`×1 `260`×1 `4`×1 `80`×3 `120`×1 `60`×2 `130`×1 | （待补） |
+| <a id="u-1e8fd43cb6"></a>`$.*.layers[][].blur` | number | 5 | `4`×1 `2.5`×1 `3`×2 `1.2`×1 | （待补） |
+| <a id="u-cb142f2617"></a>`$.*.layers[][].large` | number | 3 | `7`×1 `9`×1 `10`×1 | （待补） |
+| <a id="u-cdd7c8fa50"></a>`$.*.layers[][].angle` | number | 4 | `80`×1 `42`×1 `48`×1 `60`×1 | （待补） |
+| <a id="u-2888d3b246"></a>`$.*.layers[][].thick` | number | 7 | `3`×1 `4`×2 `5`×4 | （待补） |
+| <a id="u-ce6d88227b"></a>`$.*.layers[][].near` | number | 1 | `26`×1 | （待补） |
+| <a id="u-96ee92e33b"></a>`$.*.layers[][].power` | number | 5 | `0.6`×1 `0.35`×1 `0.4`×1 `0.8`×1 `0.9`×1 | （待补） |
+| <a id="u-002723d6ca"></a>`$.*.layers[][].glyph` | number | 3 | `0.7`×1 `0.95`×1 `0.75`×1 | （待补） |
+| <a id="u-39f0b00098"></a>`$.*.layers[][].gain` | number | 3 | `1.4`×1 `1.2`×1 `1.25`×1 | （待补） |
+| <a id="u-afb92b074b"></a>`$.*.layers[][].tone` | string | 4 | `ice`×4 | （待补） |
+| <a id="u-650ca9e645"></a>`$.*.layers[][].alpha` | number | 1 | `0.5`×1 | （待补） |
+| <a id="u-52389aebe7"></a>`$.*.layers[][].size` | number | 6 | `60`×1 `15`×1 `36`×2 `90`×1 `24`×1 | （待补） |
+| <a id="u-22b8cb2eaf"></a>`$.*.layers[][].spots` | array | 1 | 长度 4 | （待补） |
+| <a id="u-cafb57900b"></a>`$.*.layers[][].spots[]` | array | 4 | 长度 2（共 8 项） | （待补） |
+| <a id="u-36a01eba47"></a>`$.*.layers[][].spots[][]` | number | 8 | `10`×1 `70`×1 `88`×1 `74`×1 `30`×1 `90`×1 `72`×1 `92`×1 | （待补） |
+| <a id="u-5d5d8e9052"></a>`$.*.layers[][].flat` | number | 1 | `0.3`×1 | （待补） |
+| <a id="u-c19b7339ed"></a>`$.*.layers[][].bend` | number | 1 | `4`×1 | （待补） |
+| <a id="u-cd63cf9bbd"></a>`$.*.layers[][].bottom` | number | 1 | `40`×1 | （待补） |
+| <a id="u-c5fb449744"></a>`$.*.layers[][].dye` | number | 3 | `0.6`×2 `0.62`×1 | （待补） |
+| <a id="u-77b3edf7be"></a>`$.*.layers[][].arms` | number | 1 | `12`×1 | （待补） |
+| <a id="u-4ccdc0e6f8"></a>`$.*.layers[][].keep` | string | 1 | `middle`×1 | （待补） |
+| <a id="u-4f3a5c02e6"></a>`$.*.layers[][].turn` | number | 1 | `-18`×1 | （待补） |
+
+### `design/cards/recipes/surtr.json` <a id="f-6ac6622cd8"></a>
+
+> （小结待补）
+
+- 类型 json · 23 行 · 3,835 字节 · blob `2078a7e266` · 解析：JSON.parse + 结构推断 · 索引单元 27
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-9330a06563"></a>L1–23 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-0fdbcf781d"></a>`$` | object | 1 | 映射表，键例：`surtr_slash` `surtr_guard` `surtr_ember` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-b1dba8fb4d"></a>`$.*` | object | 21 | 2 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-2a50fc0b58"></a>`$.*.kind` | string | 21 | `attack`×7 `skill`×10 `power`×4 | （待补） |
+| <a id="u-f1b3d13d02"></a>`$.*.layers` | array | 21 | 长度 1–4（共 50 项） | （待补） |
+| <a id="u-a1fc15994e"></a>`$.*.layers[]` | array | 50 | 长度 2–5（共 177 项） | （待补） |
+| <a id="u-7a381de428"></a>`$.*.layers[][]` | string×50 number×87 object×40 | 177 | 例：`pose/surtr_attack` `44` `8`（不同值 >40）；范围 -6–176；1–7 个键 | （待补） |
+| <a id="u-af417ce5d7"></a>`$.*.layers[][].halo` | number | 12 | `0.7`×4 `0.8`×2 `0.9`×2 `1.3`×1 `1.2`×1 `1`×1 `0.6`×1 | （待补） |
+| <a id="u-9d52310a9c"></a>`$.*.layers[][].angle` | number | 5 | `-24`×1 `32`×1 `4`×1 `-46`×1 `40`×1 | （待补） |
+| <a id="u-dcaa53cab8"></a>`$.*.layers[][].x` | number | 5 | `54`×1 `50`×2 `56`×1 `72`×1 | （待补） |
+| <a id="u-addb85364c"></a>`$.*.layers[][].y` | number | 10 | `44`×2 `32`×3 `36`×2 `92`×1 `34`×2 | （待补） |
+| <a id="u-a4846b954b"></a>`$.*.layers[][].long` | number | 5 | `130`×1 `140`×1 `90`×1 `110`×2 | （待补） |
+| <a id="u-ad68e2c732"></a>`$.*.layers[][].bend` | number | 5 | `36`×1 `6`×3 `4`×1 | （待补） |
+| <a id="u-2802d52ef5"></a>`$.*.layers[][].thick` | number | 6 | `15`×1 `7`×1 `5`×1 `12`×1 `10`×2 | （待补） |
+| <a id="u-8dc24d75b9"></a>`$.*.layers[][].color` | string | 19 | `orange`×18 `white`×1 | （待补） |
+| <a id="u-de38e59ec1"></a>`$.*.layers[][].count` | number | 12 | `60`×3 `130`×1 `50`×1 `40`×3 `100`×2 `30`×1 `70`×1 | （待补） |
+| <a id="u-fb20ce3ba8"></a>`$.*.layers[][].blur` | number | 2 | `5`×1 `2`×1 | （待补） |
+| <a id="u-49abdeecb4"></a>`$.*.layers[][].large` | number | 3 | `7`×3 | （待补） |
+| <a id="u-30f072e151"></a>`$.*.layers[][].tone` | string | 6 | `black`×2 `fire`×2 `mono`×1 `red`×1 | （待补） |
+| <a id="u-9748c02ef5"></a>`$.*.layers[][].dye` | number | 4 | `0.7`×1 `0.8`×1 `0.6`×1 `0.75`×1 | （待补） |
+| <a id="u-35abc43b14"></a>`$.*.layers[][].arms` | number | 1 | `10`×1 | （待补） |
+| <a id="u-3b321effd2"></a>`$.*.layers[][].size` | number | 4 | `56`×1 `22`×1 `60`×1 `44`×1 | （待补） |
+| <a id="u-6344fee794"></a>`$.*.layers[][].power` | number | 3 | `0.5`×1 `0.8`×2 | （待补） |
+| <a id="u-ca63785d0b"></a>`$.*.layers[][].top` | number | 1 | `40`×1 | （待补） |
+| <a id="u-2da210cae8"></a>`$.*.layers[][].alpha` | number | 2 | `0.6`×1 `0.75`×1 | （待补） |
+| <a id="u-c67c354148"></a>`$.*.layers[][].turn` | number | 2 | `8`×1 `-20`×1 | （待补） |
+| <a id="u-b583fd5325"></a>`$.*.layers[][].glyph` | number | 3 | `0.75`×1 `0.8`×2 | （待补） |
+
+### `design/cards/recipes/texas.json` <a id="f-acf08d2834"></a>
+
+> （小结待补）
+
+- 类型 json · 26 行 · 4,382 字节 · blob `8fb1b7a53a` · 解析：JSON.parse + 结构推断 · 索引单元 30
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-5dd3952cef"></a>L1–26 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-0d96c6af70"></a>`$` | object | 1 | 映射表，键例：`texas_cut` `texas_step` `texas_swap` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-061a9d5f25"></a>`$.*` | object | 24 | 2 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-62ab3a96f0"></a>`$.*.kind` | string | 24 | `attack`×7 `skill`×12 `power`×5 | （待补） |
+| <a id="u-6725dcf2c0"></a>`$.*.layers` | array | 24 | 长度 1–4（共 57 项） | （待补） |
+| <a id="u-09a9dc7325"></a>`$.*.layers[]` | array | 57 | 长度 2–5（共 223 项） | （待补） |
+| <a id="u-9f10581e82"></a>`$.*.layers[][]` | string×57 number×117 object×49 | 223 | 例：`images/33_i02` `50` `46`（不同值 >40）；范围 -4–176；1–7 个键 | （待补） |
+| <a id="u-4792c93658"></a>`$.*.layers[][].angle` | number | 11 | `0`×3 `82`×1 `36`×1 `-16`×1 `90`×1 `-10`×1 `-12`×2 `84`×1 | （待补） |
+| <a id="u-9fa6dd529b"></a>`$.*.layers[][].count` | number | 11 | `60`×3 `110`×2 `10`×1 `40`×1 `50`×1 `30`×1 `8`×1 `150`×1 | （待补） |
+| <a id="u-a59cc0f963"></a>`$.*.layers[][].color` | string | 13 | `cyan`×2 `blue`×4 `orange`×2 `red`×4 `gold`×1 | （待补） |
+| <a id="u-cd3731e56f"></a>`$.*.layers[][].thick` | number | 10 | `3`×1 `6`×2 `7`×4 `4`×3 | （待补） |
+| <a id="u-16a6ae7961"></a>`$.*.layers[][].alpha` | number | 2 | `0.5`×1 `0.75`×1 | （待补） |
+| <a id="u-93501b4c0b"></a>`$.*.layers[][].streak` | number | 2 | `120`×1 `40`×1 | （待补） |
+| <a id="u-0ddd4fdf21"></a>`$.*.layers[][].halo` | number | 16 | `0.8`×9 `0.9`×1 `1.2`×1 `0.5`×1 `0.4`×2 `0.7`×1 `0.6`×1 | （待补） |
+| <a id="u-977965920a"></a>`$.*.layers[][].blur` | number | 3 | `3`×2 `1.5`×1 | （待补） |
+| <a id="u-dc7e094368"></a>`$.*.layers[][].gain` | number | 9 | `1.4`×2 `1.5`×4 `1.8`×1 `1.6`×1 `1.3`×1 | （待补） |
+| <a id="u-19c89931b2"></a>`$.*.layers[][].glyph` | number | 3 | `0.8`×1 `0.7`×1 `0.75`×1 | （待补） |
+| <a id="u-61a4de667d"></a>`$.*.layers[][].long` | number | 6 | `56`×1 `60`×1 `80`×1 `150`×2 `36`×1 | （待补） |
+| <a id="u-d19e025373"></a>`$.*.layers[][].y` | number | 9 | `34`×1 `40`×1 `60`×2 `58`×1 `36`×1 `20`×1 `68`×1 `26`×1 | （待补） |
+| <a id="u-5a4871d40a"></a>`$.*.layers[][].tone` | string | 2 | `red`×1 `shadow`×1 | （待补） |
+| <a id="u-8e7c83f3a4"></a>`$.*.layers[][].dye` | number | 1 | `0.6`×1 | （待补） |
+| <a id="u-a11d578aad"></a>`$.*.layers[][].x` | number | 2 | `66`×1 `78`×1 | （待补） |
+| <a id="u-8c92acc145"></a>`$.*.layers[][].bend` | number | 5 | `0`×2 `60`×1 `50`×2 | （待补） |
+| <a id="u-f195b51795"></a>`$.*.layers[][].sizes` | array | 1 | 长度 3 | （待补） |
+| <a id="u-076e02ba7b"></a>`$.*.layers[][].sizes[]` | number | 3 | `18`×1 `30`×1 `44`×1 | （待补） |
+| <a id="u-24de6af3e1"></a>`$.*.layers[][].flat` | number | 1 | `0.3`×1 | （待补） |
+| <a id="u-4f4cc29ed9"></a>`$.*.layers[][].flip` | number | 2 | `1`×2 | （待补） |
+| <a id="u-92a346979d"></a>`$.*.layers[][].size` | number | 1 | `16`×1 | （待补） |
+| <a id="u-0106cb3e0f"></a>`$.*.layers[][].power` | number | 1 | `1`×1 | （待补） |
+| <a id="u-68e016cce2"></a>`$.*.layers[][].near` | number | 1 | `26`×1 | （待补） |
+
+### `design/cards/recipes/w.json` <a id="f-55e9c99ebb"></a>
+
+> （小结待补）
+
+- 类型 json · 23 行 · 3,521 字节 · blob `5dc698ebf4` · 解析：JSON.parse + 结构推断 · 索引单元 26
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-7ee9384c36"></a>L1–23 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-4737c90e6f"></a>`$` | object | 1 | 映射表，键例：`w_grenade` `w_ambush` `w_jack` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-5c3519eee1"></a>`$.*` | object | 21 | 2 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-4f5cb550e1"></a>`$.*.kind` | string | 21 | `attack`×4 `skill`×13 `power`×4 | （待补） |
+| <a id="u-1270a6a4ef"></a>`$.*.layers` | array | 21 | 长度 1–5（共 48 项） | （待补） |
+| <a id="u-acfb5e21ec"></a>`$.*.layers[]` | array | 48 | 长度 2–5（共 185 项） | （待补） |
+| <a id="u-6b0311a92c"></a>`$.*.layers[][]` | string×48 number×99 object×38 | 185 | 例：`art/w_2` `87` `64`（不同值 >40）；范围 8–104；1–7 个键 | （待补） |
+| <a id="u-0024141a04"></a>`$.*.layers[][].halo` | number | 19 | `0.8`×3 `0.7`×4 `1`×7 `0.5`×1 `0.9`×2 `1.1`×2 | （待补） |
+| <a id="u-966abbff6f"></a>`$.*.layers[][].angle` | number | 5 | `-40`×1 `18`×1 `16`×1 `-10`×1 `0`×1 | （待补） |
+| <a id="u-eaf326499c"></a>`$.*.layers[][].count` | number | 7 | `30`×2 `40`×3 `50`×2 | （待补） |
+| <a id="u-725d5292e2"></a>`$.*.layers[][].color` | string | 15 | `orange`×4 `red`×9 `blue`×1 `white`×1 | （待补） |
+| <a id="u-f35cc1e13b"></a>`$.*.layers[][].near` | number | 2 | `26`×1 `20`×1 | （待补） |
+| <a id="u-1bd6708c41"></a>`$.*.layers[][].glyph` | number | 3 | `0.85`×2 `0.9`×1 | （待补） |
+| <a id="u-988278424a"></a>`$.*.layers[][].y` | number | 11 | `30`×2 `36`×2 `32`×3 `46`×1 `34`×1 `42`×1 `80`×1 | （待补） |
+| <a id="u-dce81baaf8"></a>`$.*.layers[][].bend` | number | 3 | `20`×1 `6`×1 `-6`×1 | （待补） |
+| <a id="u-133bfee135"></a>`$.*.layers[][].thick` | number | 7 | `3`×3 `4`×4 | （待补） |
+| <a id="u-ecd33d4d65"></a>`$.*.layers[][].x` | number | 4 | `54`×1 `60`×1 `28`×1 `84`×1 | （待补） |
+| <a id="u-37f35ee01c"></a>`$.*.layers[][].sizes` | array | 4 | 长度 1–4（共 10 项） | （待补） |
+| <a id="u-5194921616"></a>`$.*.layers[][].sizes[]` | number | 10 | `12`×1 `36`×1 `42`×1 `20`×1 `34`×1 `48`×1 `18`×1 `32`×1 `46`×1 `60`×1 | （待补） |
+| <a id="u-1f0931249c"></a>`$.*.layers[][].size` | number | 1 | `18`×1 | （待补） |
+| <a id="u-8ea935ff1a"></a>`$.*.layers[][].power` | number | 3 | `0.9`×1 `0.5`×1 `0.7`×1 | （待补） |
+| <a id="u-1fccf8d984"></a>`$.*.layers[][].long` | number | 2 | `70`×1 `50`×1 | （待补） |
+| <a id="u-fce17b68c9"></a>`$.*.layers[][].blur` | number | 1 | `2`×1 | （待补） |
+| <a id="u-8a846c3305"></a>`$.*.layers[][].flip` | number | 1 | `1`×1 | （待补） |
+| <a id="u-4e1089e885"></a>`$.*.layers[][].turn` | number | 4 | `20`×1 `-30`×1 `50`×1 `80`×1 | （待补） |
+| <a id="u-719a1f3a9a"></a>`$.*.layers[][].inner` | number | 2 | `30`×1 `36`×1 | （待补） |
+
+### `design/icons/README.md` <a id="f-c9ec7623fb"></a>
+
+> （小结待补）
+
+- 类型 markdown · 13 行 · 894 字节 · blob `f6916fb15a` · 解析：Markdown 标题 · 索引单元 1
+- 引用：[`design/cards/fetch.mjs`](06-design-code.md#f-60314b0d9b)、[`design/icons/bake.py`](06-design-code.md#f-941d577f67)、[`design/icons/chips.py`](06-design-code.md#f-d392585357)、[`design/icons/icons.json`](#f-63c356f954)、[`design/icons/mask.json`](#f-ebb5c3db44)、[`design/units/still.mjs`](06-design-code.md#f-778af1707a)
+
+- <a id="u-5aa6dc6bde"></a>L1–13 `# 收藏品、分队、芯片图标`
+
+### `design/icons/icons.json` <a id="f-63c356f954"></a>
+
+> （小结待补）
+
+- 类型 json · 143 行 · 4,710 字节 · blob `4b8473301a` · 解析：JSON.parse + 结构推断 · 索引单元 27
+- 被引用：[`design/icons/README.md`](#f-c9ec7623fb)、[`design/icons/bake.py`](06-design-code.md#f-941d577f67)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-978f3d7e9c"></a>L1–143 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-14508ceef4"></a>`$` | object | 1 | 3 个键 | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-3b54927a1e"></a>`$.relics` | object | 1 | 映射表，键例：`whetstone` `windbell` `domino` | （待补） |
+| <a id="u-fa5e21cfef"></a>`$.relics.*` | string | 114 | 例：`rogue_3_relic_fight_8` `rogue_3_relic_res_9` `model/domino`（不同值 >40） | （待补） |
+| <a id="u-ceecb18c5f"></a>`$.bands` | object | 1 | 15 个键 | （待补） |
+| <a id="u-3a779096b4"></a>`$.bands.command` | string | 1 | `rogue_1_band_1`×1 | （待补） |
+| <a id="u-b9efd18a8c"></a>`$.bands.logistics` | string | 1 | `rogue_1_band_3`×1 | （待补） |
+| <a id="u-33c2f4665f"></a>`$.bands.mind` | string | 1 | `rogue_2_band_11`×1 | （待补） |
+| <a id="u-2efdeca0ca"></a>`$.bands.spearhead` | string | 1 | `rogue_1_band_4`×1 | （待补） |
+| <a id="u-f49a5fd7da"></a>`$.bands.assault` | string | 1 | `rogue_1_band_5`×1 | （待补） |
+| <a id="u-a957bae721"></a>`$.bands.fortress` | string | 1 | `rogue_1_band_6`×1 | （待补） |
+| <a id="u-0aaa406f57"></a>`$.bands.ranged` | string | 1 | `rogue_1_band_7`×1 | （待补） |
+| <a id="u-e22320a402"></a>`$.bands.ruin` | string | 1 | `rogue_1_band_8`×1 | （待补） |
+| <a id="u-cad8d9d760"></a>`$.bands.research` | string | 1 | `rogue_1_band_9`×1 | （待补） |
+| <a id="u-6de1129123"></a>`$.bands.swarm` | string | 1 | `rogue_1_band_2`×1 | （待补） |
+| <a id="u-c40b9d0741"></a>`$.bands.summit` | string | 1 | `rogue_1_band_10`×1 | （待补） |
+| <a id="u-872c4c84e7"></a>`$.bands.salvage` | string | 1 | `rogue_2_band_15`×1 | （待补） |
+| <a id="u-693d5a06d8"></a>`$.bands.people` | string | 1 | `rogue_2_band_19`×1 | （待补） |
+| <a id="u-1b56dee7da"></a>`$.bands.whim` | string | 1 | `rogue_4_band_22`×1 | （待补） |
+| <a id="u-60d1599395"></a>`$.bands.hunt` | string | 1 | `rogue_3_band_11`×1 | （待补） |
+| <a id="u-46175ea096"></a>`$.touch` | object | 1 | 6 个键 | （待补） |
+| <a id="u-c02204c3d9"></a>`$.touch.umbrella` | string | 1 | `red`×1 | （待补） |
+| <a id="u-d59e81be10"></a>`$.touch.ribbon` | string | 1 | `black`×1 | （待补） |
+| <a id="u-ba8645e69f"></a>`$.touch.rubber_glove` | string | 1 | `yellow`×1 | （待补） |
+| <a id="u-f2e71ee118"></a>`$.touch.joker` | string | 1 | `slash`×1 | （待补） |
+| <a id="u-ce533c6112"></a>`$.touch.record` | string | 1 | `scratch`×1 | （待补） |
+| <a id="u-1f75248760"></a>`$.touch.fifth` | string | 1 | `circle`×1 | （待补） |
+
+### `design/icons/mask.json` <a id="f-ebb5c3db44"></a>
+
+> （小结待补）
+
+- 类型 json · 21 行 · 875 字节 · blob `bb3d3907e9` · 解析：JSON.parse + 结构推断 · 索引单元 13
+- 被引用：[`design/icons/README.md`](#f-c9ec7623fb)、[`design/icons/bake.py`](06-design-code.md#f-941d577f67)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-291643edd4"></a>L1–21 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-12afc224c0"></a>`$` | object | 1 | 2 个键 | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-ccea7e0c15"></a>`$.mask_oni` | object | 1 | 2 个键 | （待补） |
+| <a id="u-1e6ee0d2de"></a>`$.mask_oni.from` | string | 1 | `art/hoshiguma_nian.png`×1 | （待补） |
+| <a id="u-1e891004c0"></a>`$.mask_oni.outline` | array | 1 | 长度 24 | （待补） |
+| <a id="u-73b813354b"></a>`$.mask_oni.outline[]` | array | 24 | 长度 2（共 48 项） | （待补） |
+| <a id="u-a7e918625b"></a>`$.mask_oni.outline[][]` | number | 48 | 例：`47.9` `40.2` `48.3`（不同值 >40）；范围 40.2–54.6 | （待补） |
+| <a id="u-98a5bfbb44"></a>`$.mask_gas` | object | 1 | 3 个键 | （待补） |
+| <a id="u-36f47316e6"></a>`$.mask_gas.from` | string | 1 | `pose/chief.png`×1 | （待补） |
+| <a id="u-3b8eb12d02"></a>`$.mask_gas.trim` | boolean | 1 | `true`×1 | （待补） |
+| <a id="u-c2a9d65029"></a>`$.mask_gas.outline` | array | 1 | 长度 28 | （待补） |
+| <a id="u-8eaf0eb5c5"></a>`$.mask_gas.outline[]` | array | 28 | 长度 2（共 56 项） | （待补） |
+| <a id="u-4913c65659"></a>`$.mask_gas.outline[][]` | number | 56 | 例：`58` `23` `61`（不同值 >40）；范围 23–85.3 | （待补） |
+
+### `design/props/README.md` <a id="f-5a6c6b68f2"></a>
+
+> （小结待补）
+
+- 类型 markdown · 22 行 · 1,318 字节 · blob `0c84a771a8` · 解析：Markdown 标题 · 索引单元 2
+- 引用：[`design/icons/bake.py`](06-design-code.md#f-941d577f67)、[`design/props/bake.py`](06-design-code.md#f-4b0f279e09)、[`design/props/furniture.js`](06-design-code.md#f-5f802f1cd2)、[`design/props/gear.js`](06-design-code.md#f-6fa7152dff)、[`design/props/keepsakes.js`](06-design-code.md#f-689a888eaa)、[`design/props/kit.js`](06-design-code.md#f-2687ab19b3)、[`design/props/official.json`](#f-7b9e1f3a8a)、[`design/props/render.mjs`](06-design-code.md#f-54f8fbfdf4)、[`design/props/rooms-a.js`](06-design-code.md#f-c56615c310)、[`design/props/rooms-b.js`](06-design-code.md#f-a2f8e5b5f8)、[`design/props/rooms-c.js`](06-design-code.md#f-1d591464a8)、[`design/props/shadow.py`](06-design-code.md#f-52a2cccf63)、[`design/props/sheet.py`](06-design-code.md#f-9c23037375)、[`design/props/trinkets.js`](06-design-code.md#f-f34c8c6b53)
+
+- <a id="u-9cc706c2e1"></a>L1–22 `# 物件和自建的收藏品`
+  - <a id="u-96becc8e1c"></a>L10–22 `## 重做`
+
+### `design/props/official.json` <a id="f-7b9e1f3a8a"></a>
+
+> （小结待补）
+
+- 类型 json · 9 行 · 238 字节 · blob `226b951bdf` · 解析：JSON.parse + 结构推断 · 索引单元 9
+- 被引用：[`NOTICE.md`](10-deploy-meta.md#f-392074a183)、[`design/props/README.md`](#f-5a6c6b68f2)、[`design/props/bake.py`](06-design-code.md#f-4b0f279e09)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-93dd7eaaa2"></a>L1–9 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-6b7486f438"></a>`$` | object | 1 | 7 个键 | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-1fbcdbca1b"></a>`$.dagger` | string | 1 | `rogue_1_relic_m10`×1 | （待补） |
+| <a id="u-7dd2145f65"></a>`$.lamp` | string | 1 | `rogue_1_relic_a42`×1 | （待补） |
+| <a id="u-9e065dc77c"></a>`$.backpack` | string | 1 | `rogue_3_relic_fight_34`×1 | （待补） |
+| <a id="u-4127cb05c3"></a>`$.umbrella` | string | 1 | `rogue_1_relic_q34`×1 | （待补） |
+| <a id="u-db7f81f816"></a>`$.badge` | string | 1 | `rogue_1_relic_c06`×1 | （待补） |
+| <a id="u-5d5f3f55ca"></a>`$.dessert` | string | 1 | `rogue_1_relic_a39`×1 | （待补） |
+| <a id="u-fd254cc019"></a>`$.pen` | string | 1 | `rogue_1_relic_n05`×1 | （待补） |
+
+### `design/scenes/bosses.json` <a id="f-da2966d367"></a>
+
+> （小结待补）
+
+- 类型 json · 8 行 · 263 字节 · blob `9ff5746735` · 解析：JSON.parse + 结构推断 · 索引单元 8
+- 被引用：[`design/scenes/boss.py`](06-design-code.md#f-e5188f1d80)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-1b4f405880"></a>L1–8 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-4b360080e6"></a>`$` | object | 1 | 6 个键 | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-d8983ceb97"></a>`$.skullshatterer` | string | 1 | `Avg_char_1500_skulsr.png`×1 | （待补） |
+| <a id="u-c007a75b16"></a>`$.crownslayer` | string | 1 | `Avg_char_1502_crowns.png`×1 | （待补） |
+| <a id="u-90b4d3b0b6"></a>`$.frostnova` | string | 1 | `Avg_char_1505_frstar_1.png`×1 | （待补） |
+| <a id="u-cc7f9093ae"></a>`$.patriot` | string | 1 | `Avg_avg_npc_025_1.png`×1 | （待补） |
+| <a id="u-670db52ad4"></a>`$.talulah` | string | 1 | `立绘_塔露拉_1.png`×1 | （待补） |
+| <a id="u-1f9209e665"></a>`$.blacksnake` | string | 1 | `Avg_avg_npc_415_1-1$1.png`×1 | （待补） |
+
+### `design/scenes/fields.json` <a id="f-6bc40b46e2"></a>
+
+> （小结待补）
+
+- 类型 json · 14 行 · 938 字节 · blob `17391b35b8` · 解析：JSON.parse + 结构推断 · 索引单元 50
+- 被引用：[`design/scenes/field.py`](06-design-code.md#f-191dedd559)、[`public/_v024/minigames/pass/expedition/js/field-art.js`](03-frontend-js.md#f-bcac4ff385)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-f75c01d70c"></a>L1–14 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-2965701181"></a>`$` | object | 1 | 12 个键 | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-b53b6412a6"></a>`$."1-1"` | object | 1 | 3 个键 | （待补） |
+| <a id="u-e6acc7aa6e"></a>`$."1-1".from` | string | 1 | `bg_cher_1`×1 | （待补） |
+| <a id="u-12a95fca92"></a>`$."1-1".horizon` | number | 1 | `0.7`×1 | （待补） |
+| <a id="u-c3503dc82e"></a>`$."1-1".tone` | string | 1 | `#6b2426`×1 | （待补） |
+| <a id="u-c4c1e02ae7"></a>`$."1-2"` | object | 1 | 3 个键 | （待补） |
+| <a id="u-b6fbc39454"></a>`$."1-2".from` | string | 1 | `bg_ruins_2`×1 | （待补） |
+| <a id="u-a98ede893b"></a>`$."1-2".horizon` | number | 1 | `0.66`×1 | （待补） |
+| <a id="u-387e5c2bb2"></a>`$."1-2".tone` | string | 1 | `#6b2426`×1 | （待补） |
+| <a id="u-4968dd157d"></a>`$."2-1"` | object | 1 | 3 个键 | （待补） |
+| <a id="u-a6f8573858"></a>`$."2-1".from` | string | 1 | `40_g2_glacier`×1 | （待补） |
+| <a id="u-dcf06458f7"></a>`$."2-1".horizon` | number | 1 | `0.53`×1 | （待补） |
+| <a id="u-524298416b"></a>`$."2-1".tone` | string | 1 | `#2f6690`×1 | （待补） |
+| <a id="u-bc14d7d6df"></a>`$."2-2"` | object | 1 | 3 个键 | （待补） |
+| <a id="u-d477410aff"></a>`$."2-2".from` | string | 1 | `bg_snowconutry_2`×1 | （待补） |
+| <a id="u-a85e659c60"></a>`$."2-2".horizon` | number | 1 | `0.5`×1 | （待补） |
+| <a id="u-40b4a646c8"></a>`$."2-2".tone` | string | 1 | `#2f6690`×1 | （待补） |
+| <a id="u-abb2c08a21"></a>`$."3-1"` | object | 1 | 3 个键 | （待补） |
+| <a id="u-0b00d9616f"></a>`$."3-1".from` | string | 1 | `bg_topout`×1 | （待补） |
+| <a id="u-32eea544a9"></a>`$."3-1".horizon` | number | 1 | `0.62`×1 | （待补） |
+| <a id="u-930bc39137"></a>`$."3-1".tone` | string | 1 | `#80512e`×1 | （待补） |
+| <a id="u-83c2a63c8a"></a>`$."3-2"` | object | 1 | 3 个键 | （待补） |
+| <a id="u-f99ad92cbd"></a>`$."3-2".from` | string | 1 | `bg_top`×1 | （待补） |
+| <a id="u-b9aab4ba63"></a>`$."3-2".horizon` | number | 1 | `0.55`×1 | （待补） |
+| <a id="u-378a46b375"></a>`$."3-2".tone` | string | 1 | `#80512e`×1 | （待补） |
+| <a id="u-ff6826bba3"></a>`$."boss-skullshatterer"` | object | 1 | 3 个键 | （待补） |
+| <a id="u-e867857bd0"></a>`$."boss-skullshatterer".from` | string | 1 | `bg_cher_10`×1 | （待补） |
+| <a id="u-20dec63fa6"></a>`$."boss-skullshatterer".horizon` | number | 1 | `0.7`×1 | （待补） |
+| <a id="u-829fa3bb04"></a>`$."boss-skullshatterer".tone` | string | 1 | `#a03a1c`×1 | （待补） |
+| <a id="u-d9aeb73005"></a>`$."boss-crownslayer"` | object | 1 | 3 个键 | （待补） |
+| <a id="u-0c1b26a0a3"></a>`$."boss-crownslayer".from` | string | 1 | `bg_cher_5`×1 | （待补） |
+| <a id="u-e74ca90fe9"></a>`$."boss-crownslayer".horizon` | number | 1 | `0.62`×1 | （待补） |
+| <a id="u-8646731a7a"></a>`$."boss-crownslayer".tone` | string | 1 | `#5f2b30`×1 | （待补） |
+| <a id="u-4330d7e9a8"></a>`$."boss-frostnova"` | object | 1 | 3 个键 | （待补） |
+| <a id="u-a019b71525"></a>`$."boss-frostnova".from` | string | 1 | `42_g12_snowfield`×1 | （待补） |
+| <a id="u-f2ad0d9aed"></a>`$."boss-frostnova".horizon` | number | 1 | `0.42`×1 | （待补） |
+| <a id="u-899f9c65f7"></a>`$."boss-frostnova".tone` | string | 1 | `#3a7fb8`×1 | （待补） |
+| <a id="u-04c9715422"></a>`$."boss-patriot"` | object | 1 | 3 个键 | （待补） |
+| <a id="u-b2dc33f82e"></a>`$."boss-patriot".from` | string | 1 | `bg_battlefield`×1 | （待补） |
+| <a id="u-ef34721046"></a>`$."boss-patriot".horizon` | number | 1 | `0.52`×1 | （待补） |
+| <a id="u-9df2dd4fb5"></a>`$."boss-patriot".tone` | string | 1 | `#41597a`×1 | （待补） |
+| <a id="u-32cb59e112"></a>`$."boss-talulah"` | object | 1 | 3 个键 | （待补） |
+| <a id="u-77dd381d6f"></a>`$."boss-talulah".from` | string | 1 | `bg_topburning`×1 | （待补） |
+| <a id="u-c0d84b0d03"></a>`$."boss-talulah".horizon` | number | 1 | `0.55`×1 | （待补） |
+| <a id="u-5757d227d8"></a>`$."boss-talulah".tone` | string | 1 | `#b8431a`×1 | （待补） |
+| <a id="u-a328a46314"></a>`$."boss-blacksnake"` | object | 1 | 3 个键 | （待补） |
+| <a id="u-33dec578d8"></a>`$."boss-blacksnake".from` | string | 1 | `bg_topruins`×1 | （待补） |
+| <a id="u-ad05713163"></a>`$."boss-blacksnake".horizon` | number | 1 | `0.55`×1 | （待补） |
+| <a id="u-22645893cc"></a>`$."boss-blacksnake".tone` | string | 1 | `#5e2440`×1 | （待补） |
+
+### `design/scenes/scenes.json` <a id="f-be198ba106"></a>
+
+> （小结待补）
+
+- 类型 json · 95 行 · 3,122 字节 · blob `b3792e8588` · 解析：JSON.parse + 结构推断 · 索引单元 20
+- 被引用：[`design/scenes/bake.py`](06-design-code.md#f-d67dc63686)、[`public/_v024/minigames/pass/expedition/js/scene-art.js`](03-frontend-js.md#f-7b322578e9)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-df2381d1d1"></a>L1–95 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-73813045bb"></a>`$` | object | 1 | 3 个键 | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-c9f5708b31"></a>`$.scenes` | object | 1 | 映射表，键例：`archive` `engineer` `bar` | （待补） |
+| <a id="u-72c95dcd14"></a>`$.scenes.*` | string | 34 | 例：`bg_warehouse` `36_ulkroom` `bg_bar_1`（不同值 34） | （待补） |
+| <a id="u-ee122e73d1"></a>`$.rooms` | object | 1 | 映射表，键例：`pairs` `crates` `wheel` | （待补） |
+| <a id="u-aafa3c1df1"></a>`$.rooms.*` | array | 47 | 长度 1–2（共 82 项） | （待补） |
+| <a id="u-bd9aefae0d"></a>`$.rooms.*[]` | string | 82 | 例：`office` `archive` `engineer`（不同值 34） | （待补） |
+| <a id="u-e7cf944179"></a>`$.places` | object | 1 | 6 个键 | （待补） |
+| <a id="u-4d6be3eccd"></a>`$.places.shop` | array | 1 | 长度 2 | （待补） |
+| <a id="u-674e146e35"></a>`$.places.shop[]` | string | 2 | `market`×1 `pawnshop`×1 | （待补） |
+| <a id="u-3f4ecadd09"></a>`$.places.rest` | array | 1 | 长度 2 | （待补） |
+| <a id="u-78851afa4b"></a>`$.places.rest[]` | string | 2 | `tent`×1 `lounge`×1 | （待补） |
+| <a id="u-85d7aa267b"></a>`$.places.chest` | array | 1 | 长度 2 | （待补） |
+| <a id="u-ee142b31dd"></a>`$.places.chest[]` | string | 2 | `ruins`×1 `archive`×1 | （待补） |
+| <a id="u-54638aa845"></a>`$.places.pick` | array | 1 | 长度 2 | （待补） |
+| <a id="u-e75b52596e"></a>`$.places.pick[]` | string | 2 | `office`×1 `training`×1 | （待补） |
+| <a id="u-fc439f8ffa"></a>`$.places.win` | array | 1 | 长度 2 | （待补） |
+| <a id="u-cf8007f07a"></a>`$.places.win[]` | string | 2 | `deck`×1 `lungmen`×1 | （待补） |
+| <a id="u-b65cfd65b2"></a>`$.places.lose` | array | 1 | 长度 2 | （待补） |
+| <a id="u-b59a1960f3"></a>`$.places.lose[]` | string | 2 | `ruins`×1 `cloister`×1 | （待补） |
+
+### `design/units/README.md` <a id="f-68e9500b30"></a>
+
+> （小结待补）
+
+- 类型 markdown · 54 行 · 3,359 字节 · blob `2c633ddfd2` · 解析：Markdown 标题 · 索引单元 7
+- 引用：[`design/units/bake.mjs`](06-design-code.md#f-56f39c379c)、[`design/units/encode.mjs`](06-design-code.md#f-aa39d868f6)、[`design/units/face.json`](#f-0e6bb6dab3)、[`design/units/face.py`](06-design-code.md#f-8fbac5b4bc)、[`design/units/faces.json`](#f-178ca0c435)、[`design/units/fetch.mjs`](06-design-code.md#f-e0a7b5257b)、[`design/units/moves.json`](#f-9909ef3fb0)、[`design/units/roster.json`](#f-cce9ea1f3f)、[`design/units/still.mjs`](06-design-code.md#f-778af1707a)、[`design/units/texture.py`](06-design-code.md#f-6128f99536)
+
+- <a id="u-4673f4b939"></a>L1–54 `# 远征小人`
+  - <a id="u-c61ab3611c"></a>L5–10 `## 来源`
+  - <a id="u-02b35c29fc"></a>L11–30 `## 加一个小人`
+  - <a id="u-7881abb83b"></a>L31–39 `## 静态半身图`
+  - <a id="u-0b966e221b"></a>L40–45 `## 动作对照怎么写`
+  - <a id="u-c9a742767e"></a>L46–51 `## 为什么存骨骼，不存每帧的顶点`
+  - <a id="u-699a250ab6"></a>L52–54 `## 文件格式`
+
+### `design/units/face.json` <a id="f-0e6bb6dab3"></a>
+
+> （小结待补）
+
+- 类型 json · 19 行 · 809 字节 · blob `1b48ca429a` · 解析：JSON.parse + 结构推断 · 索引单元 33
+- 被引用：[`design/units/README.md`](#f-68e9500b30)、[`design/units/face.py`](06-design-code.md#f-8fbac5b4bc)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-68ad43d39c"></a>L1–19 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-ad10d76a74"></a>`$` | object | 1 | 2 个键 | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-4288d6f340"></a>`$.whole` | array | 1 | 长度 8 | （待补） |
+| <a id="u-29a40a8457"></a>`$.whole[]` | string | 8 | `enemy_1000_gopro`×1 `enemy_1007_slime`×1 `enemy_1016_diaman`×1 `enemy_1021_bslime`×1 `enemy_1041_lazerd`×1 `enemy_1067_snslime`×1 `token_10002_kalts_mon3tr`×1 `token_10030_mlyss_wtrman`×1 | （待补） |
+| <a id="u-1faf06ced2"></a>`$.fix` | object | 1 | 11 个键 | （待补） |
+| <a id="u-3ed094a6e4"></a>`$.fix.enemy_1012_dcross` | object | 1 | 1 个键 | （待补） |
+| <a id="u-899a33605e"></a>`$.fix.enemy_1012_dcross.shift` | number | 1 | `0.06`×1 | （待补） |
+| <a id="u-66727d31af"></a>`$.fix.enemy_1015_litamr` | object | 1 | 1 个键 | （待补） |
+| <a id="u-3d1f31e51d"></a>`$.fix.enemy_1015_litamr.shift` | number | 1 | `-0.1`×1 | （待补） |
+| <a id="u-1bb32a99fb"></a>`$.fix.enemy_1044_zomstr_2` | object | 1 | 1 个键 | （待补） |
+| <a id="u-52105f1d0a"></a>`$.fix.enemy_1044_zomstr_2.shift` | number | 1 | `-0.1`×1 | （待补） |
+| <a id="u-c8778732b5"></a>`$.fix.enemy_1072_dlancer` | object | 1 | 3 个键 | （待补） |
+| <a id="u-98e78b95f0"></a>`$.fix.enemy_1072_dlancer.share` | number | 1 | `0.8`×1 | （待补） |
+| <a id="u-2cf90b5bac"></a>`$.fix.enemy_1072_dlancer.drop` | number | 1 | `-0.16`×1 | （待补） |
+| <a id="u-017e91449f"></a>`$.fix.enemy_1072_dlancer.shift` | number | 1 | `-0.04`×1 | （待补） |
+| <a id="u-3645d4ff4c"></a>`$.fix.enemy_1074_dbskar_2` | object | 1 | 2 个键 | （待补） |
+| <a id="u-2ca77cd560"></a>`$.fix.enemy_1074_dbskar_2.share` | number | 1 | `0.72`×1 | （待补） |
+| <a id="u-cfcb2b1e3f"></a>`$.fix.enemy_1074_dbskar_2.drop` | number | 1 | `-0.08`×1 | （待补） |
+| <a id="u-c02b889aaf"></a>`$.fix.enemy_1080_sotidp` | object | 1 | 2 个键 | （待补） |
+| <a id="u-5a1e4466be"></a>`$.fix.enemy_1080_sotidp.share` | number | 1 | `0.7`×1 | （待补） |
+| <a id="u-446a6d4c68"></a>`$.fix.enemy_1080_sotidp.shift` | number | 1 | `0.06`×1 | （待补） |
+| <a id="u-8064ef7a28"></a>`$.fix.enemy_1081_sotisd_2` | object | 1 | 1 个键 | （待补） |
+| <a id="u-b77c34021d"></a>`$.fix.enemy_1081_sotisd_2.share` | number | 1 | `0.95`×1 | （待补） |
+| <a id="u-f9792f70a2"></a>`$.fix.enemy_1092_mdgint` | object | 1 | 1 个键 | （待补） |
+| <a id="u-f0f2bac31d"></a>`$.fix.enemy_1092_mdgint.share` | number | 1 | `0.8`×1 | （待补） |
+| <a id="u-b0292781fe"></a>`$.fix.enemy_1505_frstar` | object | 1 | 1 个键 | （待补） |
+| <a id="u-0cc09fb2ad"></a>`$.fix.enemy_1505_frstar.shift` | number | 1 | `0.05`×1 | （待补） |
+| <a id="u-715f0bcdc6"></a>`$.fix.enemy_1506_patrt` | object | 1 | 2 个键 | （待补） |
+| <a id="u-0d8e124088"></a>`$.fix.enemy_1506_patrt.share` | number | 1 | `0.7`×1 | （待补） |
+| <a id="u-454351348f"></a>`$.fix.enemy_1506_patrt.drop` | number | 1 | `-0.08`×1 | （待补） |
+| <a id="u-5c3998e016"></a>`$.fix.token_10043_necras_skeltn` | object | 1 | 2 个键 | （待补） |
+| <a id="u-84e066876e"></a>`$.fix.token_10043_necras_skeltn.share` | number | 1 | `0.75`×1 | （待补） |
+| <a id="u-d6323bd285"></a>`$.fix.token_10043_necras_skeltn.drop` | number | 1 | `-0.05`×1 | （待补） |
+
+### `design/units/faces.json` <a id="f-178ca0c435"></a>
+
+> （小结待补）
+
+- 类型 json · 52 行 · 5,098 字节 · blob `a4f8035253` · 解析：JSON.parse + 结构推断 · 索引单元 9
+- 被引用：[`design/units/README.md`](#f-68e9500b30)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-e4fe2e2a78"></a>L1–52 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-923ae11e8b"></a>`$` | array | 1 | 长度 50 | ⚠️（代码已改，这段说明待核对）旧引擎（v1）生成的七份农庄存档样本，供升级测试使用。 |
+| <a id="u-e168c1b42c"></a>`$[]` | object | 50 | 5–6 个键 | ⚠️（代码已改，这段说明待核对）一期的记录 `{number, tint, operators}`，对应前端一个「第 N 期」精选卡池以及图鉴里的一个分组。`app/catalog.js` 把它转成 `{ number, tint, cards }` 放进 `getCatalogPayload()` 的 `issues[]`，并以期号为键登记该期全部卡片 key，供 `getPoolKeys(series)` 和 `quoteKeysForSeries(series)` 查询。 |
+| <a id="u-7f9ba8ea38"></a>`$[].out` | string | 50 | 例：`token_10002_kalts_mon3tr` `token_10030_mlyss_wtrman` `token_10043_necras_skeltn`（不同值 >40） | （待补） |
+| <a id="u-ecd640fbfd"></a>`$[].id` | string | 50 | 例：`token_10002_kalts_mon3tr` `token_10030_mlyss_wtrman` `token_10043_necras_skeltn`（不同值 >40） | ⚠️（代码已改，这段说明待核对）干员 ID，形如 `char_<数字>_<代号>`，共 407 个不同值；每个 id 对应 2 条记录，只有 30 名 1~3 星干员仅有 `stage` 1 的 1 条。`art`、`printArt` 的文件名都由它加阶段号拼成。 |
+| <a id="u-6b4e02e6b4"></a>`$[].clip` | string | 50 | `idle`×48 `idle2`×1 `idle3`×1 | （待补） |
+| <a id="u-724d8599c2"></a>`$[].at` | number | 50 | `0`×50 | （待补） |
+| <a id="u-2da636c35a"></a>`$[].scale` | number | 50 | `2.6`×50 | （待补） |
+| <a id="u-9d100c8107"></a>`$[].flip` | boolean | 48 | `false`×3 `true`×45 | （待补） |
+
+### `design/units/moves.json` <a id="f-9909ef3fb0"></a>
+
+> （小结待补）
+
+- 类型 json · 93 行 · 5,118 字节 · blob `3104c37937` · 解析：JSON.parse + 结构推断 · 索引单元 56
+- 被引用：[`design/units/README.md`](#f-68e9500b30)、[`design/units/moves.mjs`](06-design-code.md#f-3645087bd9)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-93287786c3"></a>L1–93 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-47e62fb123"></a>`$` | object | 1 | 4 个键 | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-c1715752cf"></a>`$.rule` | object | 1 | 3 个键 | （待补） |
+| <a id="u-7af2fef63b"></a>`$.rule.op` | object | 1 | 4 个键 | （待补） |
+| <a id="u-0e0cd9ae4c"></a>`$.rule.op.idle` | string | 1 | `Idle`×1 | （待补） |
+| <a id="u-a390f74e4a"></a>`$.rule.op.attack` | string | 1 | `Attack`×1 | （待补） |
+| <a id="u-81cb3620e2"></a>`$.rule.op.die` | string | 1 | `Die`×1 | （待补） |
+| <a id="u-e980bd1898"></a>`$.rule.op.enter` | string | 1 | `Start`×1 | （待补） |
+| <a id="u-9eb6675706"></a>`$.rule.token` | object | 1 | 4 个键 | （待补） |
+| <a id="u-c9d4b694f9"></a>`$.rule.token.idle` | string | 1 | `Idle`×1 | （待补） |
+| <a id="u-83bed73b79"></a>`$.rule.token.attack` | string | 1 | `Attack`×1 | （待补） |
+| <a id="u-48f17600af"></a>`$.rule.token.die` | string | 1 | `Die`×1 | （待补） |
+| <a id="u-aac5dbaaff"></a>`$.rule.token.enter` | string | 1 | `Start`×1 | （待补） |
+| <a id="u-affd1c07a3"></a>`$.rule.enemy` | object | 1 | 4 个键 | （待补） |
+| <a id="u-0e1bb50eff"></a>`$.rule.enemy.idle` | string | 1 | `Idle`×1 | （待补） |
+| <a id="u-81a22812ef"></a>`$.rule.enemy.attack` | string | 1 | `Attack`×1 | （待补） |
+| <a id="u-bd1f84fe96"></a>`$.rule.enemy.die` | string | 1 | `Die`×1 | （待补） |
+| <a id="u-5c2144575f"></a>`$.rule.enemy.move` | string | 1 | `Move\|Move_Loop\|Run_Loop`×1 | （待补） |
+| <a id="u-25684a6056"></a>`$.longest` | object | 1 | 10 个键 | （待补） |
+| <a id="u-415bc203f3"></a>`$.longest.attack` | number | 1 | `1.7`×1 | （待补） |
+| <a id="u-f7cb0e58fe"></a>`$.longest.attack2` | number | 1 | `1.7`×1 | （待补） |
+| <a id="u-0493b259eb"></a>`$.longest.skill1` | number | 1 | `2.6`×1 | （待补） |
+| <a id="u-4f6fbddbbb"></a>`$.longest.skill2` | number | 1 | `2.6`×1 | （待补） |
+| <a id="u-fdf0262c26"></a>`$.longest.skill3` | number | 1 | `3`×1 | （待补） |
+| <a id="u-05c1e72ec3"></a>`$.longest.die` | number | 1 | `2.2`×1 | （待补） |
+| <a id="u-9fe0f3eedb"></a>`$.longest.enter` | number | 1 | `1.2`×1 | （待补） |
+| <a id="u-73ed97e2be"></a>`$.longest.turn` | number | 1 | `2.6`×1 | （待补） |
+| <a id="u-edd06163e6"></a>`$.longest.attack3` | number | 1 | `1.7`×1 | （待补） |
+| <a id="u-705991531d"></a>`$.longest.turn3` | number | 1 | `1.2`×1 | （待补） |
+| <a id="u-792d6a9649"></a>`$.units` | object | 1 | 映射表，键例：`char_222_bpipe` `char_010_chen` `char_350_surtr` | （待补） |
+| <a id="u-1fb4e27089"></a>`$.units.*` | object | 33 | 1–11 个键 | （待补） |
+| <a id="u-5777fab673"></a>`$.units.*.attack` | string | 8 | `Attack_Begin Attack_Loop Attack_End`×1 `Attack_Pre*2 Attack Attack_End*2`×1 `Attack_1`×2 `Skill_Begin*2 Skill_Attack`×1 `Attack_A`×1 `Skill`×1 `Attack_2`×1 | （待补） |
+| <a id="u-0a0d1b3a3c"></a>`$.units.*.skill1` | string | 20 | `Attack_Begin Skill Attack_End`×1 `Skill Skill_End`×1 `Skill_1`×7 `Skill_Begin Skill Skill_End`×1 `Start_2`×1 `Attack_2`×2 `Skill`×2 `Attack2`×1 `Combat Combat_End`×1 `Disappear Appear Attack`×1 `Skill_Begin Skill_Loop Skill_Loop Skill_Loop Skill_End`×1 `Skill_1_A`×1 | （待补） |
+| <a id="u-45579d74b3"></a>`$.units.*.skill2` | string | 20 | 例：`Skill_2_Begin Skill_2_Loop Skill_2_End` `Skill_2 Skill_End_2` `Skill_2`（不同值 13） | （待补） |
+| <a id="u-7d8d6d83e8"></a>`$.units.*.skill3` | string | 13 | `Skill_3@0-0.57 Skill_2@0.36-0.62*1.2 Skill@0.36-0.62*1.2 At…`×1 `Skill_3_Begin Skill_3_Loop`×1 `Attack@0-0.42 Attack@0.2-0.42 Attack@0.2-0.42 Attack@0.2-0.…`×1 `Skill_3`×2 `Skill_Start Skill_Loop Skill_End*1.5`×1 `Skill3_Begin Skill3_Loop Skill3_End`×1 `Skill_3_Loop Skill_3_End`×1 `Skill_1`×1 `Skill_3_Begin Skill_3_loop Skill_3_End`×1 `Skill_3_Begin Skill_3_Loop Skill_3_End`×2 `Skill_3_Begin Skill_3_Attack_A Skill_3_End`×1 | （待补） |
+| <a id="u-c1144dd7a8"></a>`$.units.*.turn` | string | 7 | `Skill_3_Begin`×1 `Start_3`×1 `revive_1 revive_2 revive_3`×1 `Skill_Begin`×1 `Reborn_1_Start Reborn_1_End`×1 `Change_A`×1 `Start`×1 | （待补） |
+| <a id="u-63aa8e3404"></a>`$.units.*.idle2` | string | 7 | `Skill_3_Idle`×2 `Idle_2`×1 `Skill_Idle`×1 `Idle_B`×1 `A_Idle`×1 `Idle`×1 | （待补） |
+| <a id="u-2b466b939c"></a>`$.units.*.attack2` | string | 7 | `Skill_3_Loop`×2 `Attack_2`×1 `Skill_Attack`×1 `Attack_B`×1 `A_Attack`×1 `Attack`×1 | （待补） |
+| <a id="u-c23d6e7795"></a>`$.units.*.move` | string | 5 | `Run_Loop`×2 `Move_01`×1 `Move_1`×1 `Move_A`×1 | （待补） |
+| <a id="u-ee10a06ea9"></a>`$.units.*.enter` | string | 2 | `Appear`×1 `Start_2`×1 | （待补） |
+| <a id="u-c97ac7c0c0"></a>`$.units.*.idle` | string | 5 | `Idle_1`×2 `Idile`×1 `Idle_A`×1 `Idle_2`×1 | （待补） |
+| <a id="u-fe43b01296"></a>`$.units.*.move2` | string | 3 | `Move_2`×1 `Skill_Move`×1 `Move_B`×1 | （待补） |
+| <a id="u-bc774e60d8"></a>`$.units.*.die2` | string | 2 | `A_Die`×1 `Die`×1 | （待补） |
+| <a id="u-603914a810"></a>`$.units.*.enter2` | string | 1 | `A_Start`×1 | （待补） |
+| <a id="u-38bc4e689a"></a>`$.units.*.turn3` | string | 2 | `Change_B`×1 `Skill_Begin`×1 | （待补） |
+| <a id="u-df62bcba42"></a>`$.units.*.idle3` | string | 2 | `B_Idle`×1 `Skill_Loop@0-0.03`×1 | （待补） |
+| <a id="u-fb54258cca"></a>`$.units.*.attack3` | string | 2 | `B_Attack_2`×1 `Skill_Loop Skill_Loop`×1 | （待补） |
+| <a id="u-3d18331e95"></a>`$.units.*.die3` | string | 1 | `B_Die`×1 | （待补） |
+| <a id="u-3128d61dfb"></a>`$.units.*.die` | string | 1 | `Die_2`×1 | （待补） |
+| <a id="u-429a8e9eb4"></a>`$.hits` | object | 1 | 2 个键 | （待补） |
+| <a id="u-d3a49d428c"></a>`$.hits.char_180_amgoat` | object | 1 | 1 个键 | （待补） |
+| <a id="u-d9e09bac6b"></a>`$.hits.char_180_amgoat.skill3` | array | 1 | 长度 6 | （待补） |
+| <a id="u-4b26d01c28"></a>`$.hits.char_180_amgoat.skill3[]` | number | 6 | `1.1`×1 `1.3`×1 `1.5`×1 `1.7`×1 `1.9`×1 `2.1`×1 | （待补） |
+| <a id="u-9410f153fe"></a>`$.hits.char_136_hsguma` | object | 1 | 1 个键 | （待补） |
+| <a id="u-964bb7f97b"></a>`$.hits.char_136_hsguma.skill2` | array | 1 | 长度 4 | （待补） |
+| <a id="u-4ac230fbe1"></a>`$.hits.char_136_hsguma.skill2[]` | number | 4 | `0.33`×1 `0.9`×1 `1.2`×1 `1.5`×1 | （待补） |
+
+### `design/units/roster.json` <a id="f-cce9ea1f3f"></a>
+
+> （小结待补）
+
+- 类型 json · 83 行 · 2,891 字节 · blob `72a34c6e5d` · 解析：JSON.parse + 结构推断 · 索引单元 33
+- 被引用：[`design/units/README.md`](#f-68e9500b30)、[`design/units/roster.mjs`](06-design-code.md#f-e81525df9f)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-07c3af3756"></a>L1–83 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-41ce9e1071"></a>`$` | object | 1 | 3 个键 | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-21df7517c9"></a>`$.operators` | object | 1 | 18 个键 | （待补） |
+| <a id="u-fe6cec8a17"></a>`$.operators.char_222_bpipe` | string | 1 | `风笛`×1 | （待补） |
+| <a id="u-58dfaef4b2"></a>`$.operators.char_010_chen` | string | 1 | `陈`×1 | （待补） |
+| <a id="u-5fa6b3d98e"></a>`$.operators.char_350_surtr` | string | 1 | `史尔特尔`×1 | （待补） |
+| <a id="u-1ff8dbbea7"></a>`$.operators.char_136_hsguma` | string | 1 | `星熊`×1 | （待补） |
+| <a id="u-d7be3a4acf"></a>`$.operators.char_103_angel` | string | 1 | `能天使`×1 | （待补） |
+| <a id="u-74a30a1de9"></a>`$.operators.char_113_cqbw` | string | 1 | `W`×1 | （待补） |
+| <a id="u-dc2ab4f2e4"></a>`$.operators.char_002_amiya` | string | 1 | `阿米娅`×1 | （待补） |
+| <a id="u-3cbbd307bb"></a>`$.operators.char_180_amgoat` | string | 1 | `艾雅法拉`×1 | （待补） |
+| <a id="u-9354d9bc7b"></a>`$.operators.char_003_kalts` | string | 1 | `凯尔希`×1 | （待补） |
+| <a id="u-9a6f368e2a"></a>`$.operators.char_358_lisa` | string | 1 | `铃兰`×1 | （待补） |
+| <a id="u-868cba2dca"></a>`$.operators.char_1028_texas2` | string | 1 | `缄默德克萨斯`×1 | （待补） |
+| <a id="u-d5c8a2177f"></a>`$.operators.char_250_phatom` | string | 1 | `傀影`×1 | （待补） |
+| <a id="u-9b97f7d222"></a>`$.operators.char_249_mlyss` | string | 1 | `缪尔赛思`×1 | （待补） |
+| <a id="u-56ed14a96f"></a>`$.operators.char_4027_heyak` | string | 1 | `霍尔海雅`×1 | （待补） |
+| <a id="u-a17df189af"></a>`$.operators.char_1046_sbell2` | string | 1 | `圣聆初雪`×1 | （待补） |
+| <a id="u-1dc2fa7a36"></a>`$.operators.char_421_crow` | string | 1 | `羽毛笔`×1 | （待补） |
+| <a id="u-d692d8e455"></a>`$.operators.char_450_necras` | string | 1 | `死芒`×1 | （待补） |
+| <a id="u-eab34a5a17"></a>`$.operators.char_129_bluep` | string | 1 | `蓝毒`×1 | （待补） |
+| <a id="u-b694fd477f"></a>`$.tokens` | object | 1 | 3 个键 | （待补） |
+| <a id="u-57a434a23a"></a>`$.tokens.token_10002_kalts_mon3tr` | object | 1 | 2 个键 | （待补） |
+| <a id="u-f8b7276674"></a>`$.tokens.token_10002_kalts_mon3tr.name` | string | 1 | `Mon3tr`×1 | （待补） |
+| <a id="u-af80026512"></a>`$.tokens.token_10002_kalts_mon3tr.owner` | string | 1 | `char_003_kalts`×1 | （待补） |
+| <a id="u-921bd8a78e"></a>`$.tokens.token_10030_mlyss_wtrman` | object | 1 | 2 个键 | （待补） |
+| <a id="u-92aa821dda"></a>`$.tokens.token_10030_mlyss_wtrman.name` | string | 1 | `流形`×1 | （待补） |
+| <a id="u-06d3a774cb"></a>`$.tokens.token_10030_mlyss_wtrman.owner` | string | 1 | `char_249_mlyss`×1 | （待补） |
+| <a id="u-4d9cf1af28"></a>`$.tokens.token_10043_necras_skeltn` | object | 1 | 2 个键 | （待补） |
+| <a id="u-ab917151d2"></a>`$.tokens.token_10043_necras_skeltn.name` | string | 1 | `悲叹的仆役`×1 | （待补） |
+| <a id="u-c5adc3b639"></a>`$.tokens.token_10043_necras_skeltn.owner` | string | 1 | `char_450_necras`×1 | （待补） |
+| <a id="u-a339cadbe5"></a>`$.enemies` | object | 1 | 映射表，键例：`enemy_1007_slime` `enemy_1021_bslime` `enemy_1000_gopro` | （待补） |
+| <a id="u-860c535194"></a>`$.enemies.*` | string | 45 | 例：`源石虫` `高能源石虫` `猎狗`（不同值 >40） | （待补） |
 

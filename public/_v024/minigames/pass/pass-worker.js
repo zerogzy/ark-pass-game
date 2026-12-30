@@ -1,9 +1,9 @@
 // 后台线程：在这里拆卡面、排字、画划痕（pass-art.js），做好的像素直接交回页面，点开卡时界面不会卡住。由 pass-press.js 启动。
-import { composeArt, composeFine } from './pass-art.js?v=20261230-88';
+import { composeArt, composeFine } from './pass-art.js?v=20261230-89';
 
 // 页面里声明的字体在后台线程里用不了，要另外装一遍，和 theme.css 开头的几款一致。
 for (const [name, file, weight] of [['Pass Print', 'print-latin', '500 900'], ['Pass Print SC', 'print-sc', '400 800'], ['Pass Narrow', 'print-narrow', '400']]) {
-  self.fonts.add(new FontFace(name, `url(./fonts/${file}.woff2?v=20261230-88) format("woff2")`, { weight }));
+  self.fonts.add(new FontFace(name, `url(./fonts/${file}.woff2?v=20261230-89) format("woff2")`, { weight }));
 }
 
 /** 透明底的几张，颜色要先乘上浓淡，缩小时边上才不会发黑。 */

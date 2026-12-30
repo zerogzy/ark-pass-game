@@ -1,6 +1,6 @@
 // 宝箱：关着时一口大箱子等人来点；开了以后箱子留在下面发着光，东西从里面飞出来排在上面。
-import { artImage } from './art.js?v=20261230-87';
-import { offerRow } from './tiles.js?v=20261230-87';
+import { artImage } from './art.js?v=20261230-89';
+import { offerRow } from './tiles.js?v=20261230-89';
 
 const picture = (name) => artImage('props', `chest_${name}`);
 

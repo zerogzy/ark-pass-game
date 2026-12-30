@@ -1,12 +1,12 @@
 // 结算：大字海报说走到了哪里，得分一条条滚出来，最后是缘元和解锁。
-import { isStill, rollNumber, sound } from '../../play/shell.js?v=20261230-87';
-import { cardHtml } from './card.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { ACT_NAMES } from './map.js?v=20261230-87';
-import { clearMinis, showMinis } from './minis.js?v=20261230-87';
-import { setHtml } from './scenes.js?v=20261230-87';
-import { game } from './store.js?v=20261230-87';
-import { relicMark } from './views.js?v=20261230-87';
+import { isStill, rollNumber, sound } from '../../play/shell.js?v=20261230-89';
+import { cardHtml } from './card.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { ACT_NAMES } from './map.js?v=20261230-89';
+import { clearMinis, showMinis } from './minis.js?v=20261230-89';
+import { setHtml } from './scenes.js?v=20261230-89';
+import { game } from './store.js?v=20261230-89';
+import { relicMark } from './views.js?v=20261230-89';
 
 const stage = document.querySelector('#stage');
 const foot = document.querySelector('#go');

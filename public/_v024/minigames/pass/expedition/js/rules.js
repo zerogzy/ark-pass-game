@@ -1,6 +1,6 @@
 // 规则：几幅小图加短句；键盘操作只在用鼠标的电脑上显示，见 frame.css。
-import { openSheet } from '../../play/shell.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
+import { openSheet } from '../../play/shell.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
 
 const STEPS = [
   ['route', '走完三层', '每层选一条路，尽头是首领。'],

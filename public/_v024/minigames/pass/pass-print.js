@@ -4,11 +4,11 @@
  * 2. 再把它铺到卡面上，盖上边框线、字、星级和磨损。这一遍始终按屏幕的原生分辨率画，所以字不管什么情况都是清楚的。
  */
 import * as THREE from './vendor/three.module.min.js';
-import { isLens } from './pass-art.js?v=20261230-88';
-import { BASICS } from './pass-effects.js?v=20261230-88';
-import { CARVE, WORDS } from './pass-letters.js?v=20261230-88';
-import { PICTURE_FRAGMENT, PRINT_VERTEX } from './pass-shader.js?v=20261230-88';
-import { bakeWear } from './pass-wear.js?v=20261230-88';
+import { isLens } from './pass-art.js?v=20261230-89';
+import { BASICS } from './pass-effects.js?v=20261230-89';
+import { CARVE, WORDS } from './pass-letters.js?v=20261230-89';
+import { PICTURE_FRAGMENT, PRINT_VERTEX } from './pass-shader.js?v=20261230-89';
+import { bakeWear } from './pass-wear.js?v=20261230-89';
 
 /** 盖在画面上的印刷：边框线、字和星级（卡背是平印的字）、磨损。磨掉的地方露出塑料底，字也跟着没了。 */
 const PRINT_FRAGMENT = `

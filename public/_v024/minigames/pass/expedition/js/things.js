@@ -1,6 +1,6 @@
 // 房间里的大件：小人那边出好的物件图，单张、叠放和拼起来的几样。只管长什么样。
 const PROPS = '../media/expedition/props';
-const STAMP = '?v=20261230-87';
+const STAMP = '?v=20261230-89';
 
 export const prop = (name, cls = '') => `<img class="ex-prop ${cls}" src="${PROPS}/${name}.webp${STAMP}" alt="" draggable="false">`;
 

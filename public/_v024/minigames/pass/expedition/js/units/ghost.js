@@ -5,7 +5,7 @@ const MEDIA = new URL('../../../media/', import.meta.url).href;
 
 async function bust(id) {
   const image = new Image();
-  image.src = `${MEDIA}bust/${id}_1.webp?v=20261230-87`;
+  image.src = `${MEDIA}bust/${id}_1.webp?v=20261230-89`;
   await image.decode();
   return image;
 }

@@ -1,8 +1,8 @@
 // 牌打出去以后还要选的那一步：从手牌里选、从翻出来的几张里选、选一个选项。规则在等着，选完才接着结算。
-import { esc, sound } from '../../play/shell.js?v=20261230-87';
-import { cardHtml } from './card.js?v=20261230-87';
-import { idOf } from './ops.js?v=20261230-87';
-import { game } from './store.js?v=20261230-87';
+import { esc, sound } from '../../play/shell.js?v=20261230-89';
+import { cardHtml } from './card.js?v=20261230-89';
+import { idOf } from './ops.js?v=20261230-89';
+import { game } from './store.js?v=20261230-89';
 
 /** box 放翻出来的牌和选项；where(选项的编号) 是这个人在场上的位置，不是人就返回空；send 把选好的发出去；label(文字, 能不能按) 改写结束回合那个按钮。 */
 export function createPicker({ box, hand, send, label, where }) {

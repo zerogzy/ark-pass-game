@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-30T01:05:38.926Z",
- "commit": "cb44f20e262ca11b6234f5323b1c5432cea0cfe8",
- "pass": true,
+ "generatedAt": "2026-12-30T03:50:21.695Z",
+ "commit": "9cb644cec214d4aba7e0af856267fc091f1162fe",
+ "pass": false,
  "mutationsDetected": true,
  "results": [
   {
@@ -10,8 +10,8 @@
    "method": "git ls-files --cached --others --exclude-standard 去掉已从磁盘删除的，得到的路径集合与 index.files 逐一比对（没有 git add 的新文件也算）",
    "pass": true,
    "numbers": {
-    "git可见": 6781,
-    "索引": 6781,
+    "git可见": 7691,
+    "索引": 7691,
     "仅git": 0,
     "仅索引": 0
    },
@@ -24,8 +24,8 @@
    "method": "用 fs.readdirSync 递归遍历仓库目录（排除 .git、node_modules、code-index/ 与 .gitignore 忽略的文件），与 index.files 比对",
    "pass": true,
    "numbers": {
-    "磁盘": 6781,
-    "索引": 6781,
+    "磁盘": 7691,
+    "索引": 7691,
     "仅磁盘": 0,
     "仅索引": 0
    },
@@ -38,11 +38,11 @@
    "method": "git ls-tree -r HEAD 的每个 blob 与 index.files[].oid 比对得出差异清单，再与 git diff HEAD + 未跟踪文件清单逐一比对；没有未提交改动时，等于要求与 HEAD 完全一致",
    "pass": true,
    "numbers": {
-    "HEAD文件": 6781,
-    "索引": 6781,
-    "与HEAD一致": 6682,
-    "未提交改动": 99,
-    "commit": "cb44f20e"
+    "HEAD文件": 7690,
+    "索引": 7691,
+    "与HEAD一致": 7561,
+    "未提交改动": 130,
+    "commit": "9cb644ce"
    },
    "problems": [],
    "problemCount": 0
@@ -53,9 +53,9 @@
    "method": "逐个读取磁盘文件，按 git blob 的定义（sha1(\"blob <长度>\\0\" + 内容)）自行计算哈希：先按原始字节算，不一致时再把 CRLF 归一成 LF 算；任一与 index.files[].oid 相同即视为内容一致",
    "pass": true,
    "numbers": {
-    "已哈希": 6781,
-    "原始字节一致": 6444,
-    "仅换行符不同": 337,
+    "已哈希": 7691,
+    "原始字节一致": 7257,
+    "仅换行符不同": 434,
     "不一致": 0
    },
    "problems": [],
@@ -67,9 +67,9 @@
    "method": "独立读取每个文本文件，标记所有顶层单元的 [docStart|start, end] 行区间，统计未被覆盖的非空行",
    "pass": true,
    "numbers": {
-    "文本文件": 374,
-    "总行数": 140931,
-    "非空行": 136857,
+    "文本文件": 656,
+    "总行数": 192950,
+    "非空行": 186868,
     "未覆盖": 0
    },
    "problems": [],
@@ -81,10 +81,10 @@
    "method": "用 meriyah（与提取器所用的 acorn 无关的另一个解析器）解析每个 JS 文件与内联脚本，取每个函数体、类体的 行:列 位置，与索引中 fn/method/cb/class 单元逐个比对；并比对顶层语句数、import 数、导出名",
    "pass": true,
    "numbers": {
-    "JS文件(含内联脚本所在HTML)": 258,
-    "函数": 5159,
-    "类": 5,
-    "顶层语句": 3787
+    "JS文件(含内联脚本所在HTML)": 414,
+    "函数": 8602,
+    "类": 7,
+    "顶层语句": 6128
    },
    "problems": [],
    "problemCount": 0
@@ -95,12 +95,12 @@
    "method": "不经过任何解析器，直接用正则逐行匹配 function 声明、函数赋值、class、顶格变量声明、addEventListener、process.env，再到索引里按「文件+行号+名字」查找",
    "pass": true,
    "numbers": {
-    "function声明": 1338,
-    "函数赋值": 690,
-    "class": 5,
-    "顶格变量": 1254,
-    "addEventListener": 194,
-    "process.env": 48
+    "function声明": 1840,
+    "函数赋值": 1134,
+    "class": 7,
+    "顶格变量": 2179,
+    "addEventListener": 208,
+    "process.env": 50
    },
    "problems": [],
    "problemCount": 0
@@ -122,13 +122,19 @@
    "id": "C4",
    "title": "后端导出：运行时模块导出名 ⇄ 索引",
    "method": "对 app/ 下每个模块执行动态 import()，取 Object.keys(模块命名空间)，与索引中标记为导出的单元比对（admin.js 是命令行入口，不加载）",
-   "pass": true,
+   "pass": false,
    "numbers": {
-    "模块": 74,
-    "导出名": 406
+    "模块": 151,
+    "导出名": 639
    },
-   "problems": [],
-   "problemCount": 0
+   "problems": [
+    "app/expedition/engine/battle.js：运行时导出 blockedReason，索引未标记",
+    "app/expedition/engine/battle.js：运行时导出 needsTarget，索引未标记",
+    "app/expedition/engine/effects.js：运行时导出 drawCards，索引未标记",
+    "app/expedition/engine/effects.js：运行时导出 exhaustCard，索引未标记",
+    "app/expedition/engine/room-kit.js：运行时导出 faceOf，索引未标记"
+   ],
+   "problemCount": 5
   },
   {
    "id": "D1",
@@ -136,9 +142,9 @@
    "method": "用 css-tree（与提取器所用的 postcss 无关）解析每个样式表与内联 <style>，取每条规则、每个 at 规则的起始行，与索引中 rule/atrule 单元比对",
    "pass": true,
    "numbers": {
-    "样式表": 37,
-    "规则": 3342,
-    "at规则": 159
+    "样式表": 48,
+    "规则": 4459,
+    "at规则": 209
    },
    "problems": [],
    "problemCount": 0
@@ -149,7 +155,7 @@
    "method": "不解析，去掉注释和字符串后直接数 \"{\" 的个数，应等于索引中 规则数 + 带块的 at 规则数",
    "pass": true,
    "numbers": {
-    "花括号": 3501
+    "花括号": 4668
    },
    "problems": [],
    "problemCount": 0
@@ -160,8 +166,8 @@
    "method": "用 htmlparser2（与提取器所用的 parse5 无关）流式解析每个 HTML，收集所有 id、class、data-* 及其行号，与索引交叉表比对",
    "pass": true,
    "numbers": {
-    "HTML文件": 14,
-    "元素": 1026,
+    "HTML文件": 16,
+    "元素": 1084,
     "id": 187,
     "class": 477,
     "data-*": 77
@@ -212,10 +218,10 @@
    "method": "磁盘上按扩展名数出的图片文件，与索引中 type=image 的条目、各目录分组的 count 之和三方比对；并检查每张图都读到了宽高",
    "pass": true,
    "numbers": {
-    "磁盘图片": 6405,
-    "索引图片": 6405,
-    "分组": 22,
-    "分组合计": 6405
+    "磁盘图片": 7033,
+    "索引图片": 7033,
+    "分组": 31,
+    "分组合计": 7033
    },
    "problems": [],
    "problemCount": 0
@@ -239,28 +245,110 @@
    "id": "I1",
    "title": "说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明",
    "method": "读取合并后的 data/semantic.json，逐个核对 describe=true 的单元、全部非图片文件、全部素材分组",
-   "pass": true,
+   "pass": false,
    "numbers": {
-    "应描述单元": 5956,
-    "建索引时经第二方复核": 674,
-    "随改动更新": 5282,
-    "文件小结": 376,
-    "素材目录": 22
+    "应描述单元": 10058,
+    "建索引时经第二方复核": 678,
+    "随改动更新": 5110,
+    "文件小结": 658,
+    "素材目录": 31
    },
-   "problems": [],
-   "problemCount": 0
+   "problems": [
+    "缺少描述：app/expedition/content/balance.js#const:SHUFFLE_CAP@11",
+    "缺少描述：app/expedition/content/balance.js#const:TEAM_HP@17",
+    "缺少描述：app/expedition/content/balance.js#const:BOSS_HP@25",
+    "缺少描述：app/expedition/content/balance.js#const:SIZE_HP@28",
+    "缺少描述：app/expedition/content/balance.js#const:SHOP_RELICS@54",
+    "缺少描述：app/expedition/content/balance.js#const:ROOM_RELICS@55",
+    "缺少描述：app/expedition/content/balance.js#const:RELIC_FIT@58",
+    "缺少描述：app/expedition/content/bands.js#const:BAND_LIST@9",
+    "缺少描述：app/expedition/content/bands.js#fn:task.count@21",
+    "缺少描述：app/expedition/content/bands.js#fn:task.count@55",
+    "缺少描述：app/expedition/content/bands.js#fn:task.count@61",
+    "缺少描述：app/expedition/content/bands.js#fn:task.count@69",
+    "缺少描述：app/expedition/content/bands.js#fn:task.count@84",
+    "缺少描述：app/expedition/content/bands.js#fn:task.count@97",
+    "缺少描述：app/expedition/content/bands.js#const:BANDS@104",
+    "缺少描述：app/expedition/content/cards-room.js#fn:card@2",
+    "缺少描述：app/expedition/content/cards-room.js#fn:hit@3",
+    "缺少描述：app/expedition/content/cards-room.js#fn:inflict@4",
+    "缺少描述：app/expedition/content/cards-room.js#const:ROOM_CARDS@6",
+    "缺少描述：app/expedition/content/cards-room.js#const:SWAP_DECK@18",
+    "缺少描述：app/expedition/content/cards.js#const:own@8",
+    "缺少描述：app/expedition/content/cards.js#const:tokens@9",
+    "缺少描述：app/expedition/content/cards.js#const:JUNK@10",
+    "缺少描述：app/expedition/content/cards.js#const:every@12",
+    "缺少描述：app/expedition/content/cards.js#const:ACE@21",
+    "缺少描述：app/expedition/content/cards.js#fn:cardsOf@24",
+    "缺少描述：app/expedition/content/cards.js#fn:linksOf@29",
+    "缺少描述：app/expedition/content/cards.js#fn:neutralsOf@30",
+    "缺少描述：app/expedition/content/cards.js#const:SHARE@33",
+    "缺少描述：app/expedition/content/chips.js#const:CHIP_LIST@5",
+    "缺少描述：app/expedition/content/chips.js#const:CHIPS@21",
+    "缺少描述：app/expedition/content/chips.js#const:CHIP_IDS@22",
+    "缺少描述：app/expedition/content/enemies-room.js#const:ROOM_ENEMIES@2",
+    "缺少描述：app/expedition/content/enemies-strong.js#fn:call@10",
+    "缺少描述：app/expedition/content/enemies-strong.js#fn:idsOf@119",
+    "缺少描述：app/expedition/content/enemies-strong.js#const:BOSSES_BY_ACT@121",
+    "缺少描述：app/expedition/content/events-craft.js#fn:cardFace@8",
+    "缺少描述：app/expedition/content/events-craft.js#fn:kindOf@9",
+    "缺少描述：app/expedition/content/events-craft.js#const:FURNACE@12",
+    "缺少描述：app/expedition/content/events-craft.js#fn:FURNACE.open@18"
+   ],
+   "problemCount": 4567
   },
   {
    "id": "I2",
    "title": "说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码",
    "method": "每条说明都存着写下或核对它时那段源码的指纹；这里从磁盘重新读源码算指纹逐条比对，源码变了而说明没有重新核对的都会报出来。同时检查说明里没有写死行号",
-   "pass": true,
+   "pass": false,
    "numbers": {
-    "对得上": 6354,
-    "待核对": 0
+    "对得上": 5473,
+    "待核对": 707
    },
-   "problems": [],
-   "problemCount": 0
+   "problems": [
+    "android/build.mjs#const:VERSION_NAME@13：源码已改，说明没有重新核对",
+    "android/build.mjs#const:VERSION_CODE@14：源码已改，说明没有重新核对",
+    "app/expedition/codex.js#fn:noteSeen@17：源码已改，说明没有重新核对",
+    "app/expedition/codex.js#fn:faceOf@28：源码已改，说明没有重新核对",
+    "app/expedition/codex.js#fn:enemyBrief@33：源码已改，说明没有重新核对",
+    "app/expedition/codex.js#fn:codexView@39：源码已改，说明没有重新核对",
+    "app/expedition/content/balance.js#fn:powerOf@14：源码已改，说明没有重新核对",
+    "app/expedition/content/balance.js#fn:hpOf@18：源码已改，说明没有重新核对",
+    "app/expedition/content/balance.js#const:ACT_HP@21：源码已改，说明没有重新核对",
+    "app/expedition/content/balance.js#const:ACT_ATTACK@22：源码已改，说明没有重新核对",
+    "app/expedition/content/balance.js#const:SUPPLY@40：源码已改，说明没有重新核对",
+    "app/expedition/content/balance.js#const:PRICES@41：源码已改，说明没有重新核对",
+    "app/expedition/content/balance.js#const:LOOT@46：源码已改，说明没有重新核对",
+    "app/expedition/content/balance.js#const:SCORE@61：源码已改，说明没有重新核对",
+    "app/expedition/content/bands.js#fn:status@7：从 app/expedition/content/squads.js 搬来，内容有变",
+    "app/expedition/content/cards.js#const:CARDS@15：源码已改，说明没有重新核对",
+    "app/expedition/content/cards.js#const:CARD_IDS@18：源码已改，说明没有重新核对",
+    "app/expedition/content/cards.js#fn:startingCards@35：源码已改，说明没有重新核对",
+    "app/expedition/content/enemies-normal.js#fn:hit@6：源码已改，说明没有重新核对",
+    "app/expedition/content/enemies-normal.js#const:NORMAL_ENEMIES@12：源码已改，说明没有重新核对",
+    "app/expedition/content/enemies-normal.js#const:ENCOUNTERS@81：源码已改，说明没有重新核对",
+    "app/expedition/content/enemies-strong.js#const:STRONG_ENEMIES@12：源码已改，说明没有重新核对",
+    "app/expedition/content/enemies-strong.js#const:BOSSES@60：源码已改，说明没有重新核对",
+    "app/expedition/content/enemies-strong.js#const:ELITES_BY_ACT@120：源码已改，说明没有重新核对",
+    "app/expedition/content/enemies.js#const:ENEMIES@13：源码已改，说明没有重新核对",
+    "app/expedition/content/events-puzzles.js#fn:deckCard@11：从 app/expedition/engine/run.js 搬来，内容有变",
+    "app/expedition/content/events.js#const:EVENTS@20：源码已改，说明没有重新核对",
+    "app/expedition/content/fuse.js#fn:at@18：从 test/expedition-engine.test.mjs 搬来，内容有变",
+    "app/expedition/content/keywords.js#const:NODES@67：源码已改，说明没有重新核对",
+    "app/expedition/content/ops/crow.js#fn:back@4：从 public/_v024/minigames/pass/expedition/js/echo.js 搬来，内容有变",
+    "app/expedition/content/ops/heyak.js#const:RANDOM@5：从 test/expedition-content.test.mjs 搬来，内容有变",
+    "app/expedition/content/ops/kit.js#fn:draw@12：从 public/_v024/minigames/pass/expedition/js/squad.js 搬来，内容有变",
+    "app/expedition/content/relics-boss.js#const:BOSS@4：从 app/expedition/content/relics.js 搬来，内容有变",
+    "app/expedition/content/relics.js#fn:status@34：源码已改，说明没有重新核对",
+    "app/expedition/content/relics.js#const:NORMAL@118：源码已改，说明没有重新核对",
+    "app/expedition/content/relics.js#const:RELICS@120：源码已改，说明没有重新核对",
+    "app/expedition/engine/actions.js#fn:choice@5：从 app/expedition/engine/run.js 搬来，内容有变",
+    "app/expedition/engine/actions.js#fn:pay@17：从 app/expedition/engine/run.js 搬来，内容有变",
+    "app/expedition/engine/battle.js#fn:contextOf@23：源码已改，说明没有重新核对",
+    "app/expedition/engine/battle.js#fn:startBattle@28：源码已改，说明没有重新核对"
+   ],
+   "problemCount": 707
   },
   {
    "id": "K",
@@ -268,7 +356,7 @@
    "method": "取 app/ 与前端目录下的每个 .js / .css / .html，按文件名在 data/overview.md 里查找",
    "pass": true,
    "numbers": {
-    "应提到": 239
+    "应提到": 360
    },
    "problems": [],
    "problemCount": 0
@@ -280,10 +368,10 @@
    "pass": true,
    "numbers": {
     "文档": 15,
-    "应有锚点": 21003,
-    "实有锚点": 21003,
-    "文件": 6781,
-    "单元": 14200
+    "应有锚点": 29442,
+    "实有锚点": 29442,
+    "文件": 7691,
+    "单元": 21720
    },
    "problems": [],
    "problemCount": 0
@@ -494,7 +582,7 @@
     {
      "id": "I2",
      "detected": true,
-     "sample": "app/auth.js#fn:setSessionCookie@29：源码已改，说明没有重新核对"
+     "sample": "android/build.mjs#const:VERSION_NAME@13：源码已改，说明没有重新核对"
     }
    ],
    "detected": true

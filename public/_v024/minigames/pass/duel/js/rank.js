@@ -1,5 +1,5 @@
 // 榜单页：前 50 名，自己固定在最下面。
-import { api, esc, icon } from '../../play/shell.js?v=20261230-88';
+import { api, esc, icon } from '../../play/shell.js?v=20261230-89';
 
 let board = null;
 let stage = null;

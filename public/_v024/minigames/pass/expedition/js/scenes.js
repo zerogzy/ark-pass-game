@@ -1,7 +1,7 @@
 // 铺满整屏的场景：底图、斜切的色块、站在里面的人和标题。房间、行商、休整、宝箱、拿牌、结算都用它。
-import { esc } from '../../play/shell.js?v=20261230-87';
-import { artImage, figure } from './art.js?v=20261230-87';
-import { sceneOf } from './scene-art.js?v=20261230-87';
+import { esc } from '../../play/shell.js?v=20261230-89';
+import { artImage, figure } from './art.js?v=20261230-89';
+import { sceneOf } from './scene-art.js?v=20261230-89';
 
 /** 刚看过的那张，下一处撞了就换替补；同一处重画时不换。 */
 let seen = { id: '', name: '' };

@@ -1,5 +1,5 @@
 // 小人的素材文件：读二进制，还原骨架、网格和每个动作的曲线。写法在 design/units/encode.mjs，两边要一起改。
-import { inflate } from './inflate.js?v=20261230-87';
+import { inflate } from './inflate.js?v=20261230-89';
 
 export const FPS = 30;
 export const CHANNELS = 6; // x、y、转角、横向缩放、纵向缩放、错切

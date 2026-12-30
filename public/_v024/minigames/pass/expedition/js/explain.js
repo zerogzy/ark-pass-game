@@ -1,8 +1,8 @@
 // 战斗里点小图标出来的说明：状态、敌人的机制、炸弹、机制计数、召唤物。
-import { icon } from './icons.js?v=20261230-87';
-import { statusName } from './foe.js?v=20261230-87';
-import { getGuide } from './store.js?v=20261230-87';
-import { showTip } from './tip.js?v=20261230-87';
+import { icon } from './icons.js?v=20261230-89';
+import { statusName } from './foe.js?v=20261230-89';
+import { getGuide } from './store.js?v=20261230-89';
+import { showTip } from './tip.js?v=20261230-89';
 
 export function createExplain({ battle, foes, gauges }) {
   /** 不是通用状态的几个，各有各的写法；是通用状态返回 null。 */

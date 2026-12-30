@@ -1,13 +1,13 @@
 // 不打架的节点：行商、休整、际遇。都是一张场景图，加几个能做的选择。
-import { ask, esc, sound, toast } from '../../play/shell.js?v=20261230-87';
-import { bust } from './art.js?v=20261230-87';
-import { cardHtml } from './card.js?v=20261230-87';
-import { showEvent } from './event.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { restScene, shopScene } from './scenes.js?v=20261230-87';
-import { game } from './store.js?v=20261230-87';
-import { bigTile } from './tiles.js?v=20261230-87';
-import { chipMark, confirmCard, pickCard, relicMark } from './views.js?v=20261230-87';
+import { ask, esc, sound, toast } from '../../play/shell.js?v=20261230-89';
+import { bust } from './art.js?v=20261230-89';
+import { cardHtml } from './card.js?v=20261230-89';
+import { showEvent } from './event.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { restScene, shopScene } from './scenes.js?v=20261230-89';
+import { game } from './store.js?v=20261230-89';
+import { bigTile } from './tiles.js?v=20261230-89';
+import { chipMark, confirmCard, pickCard, relicMark } from './views.js?v=20261230-89';
 
 const stage = document.querySelector('#stage');
 let send = () => undefined;

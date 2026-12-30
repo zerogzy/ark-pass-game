@@ -1,10 +1,10 @@
 // 小游戏的棋盘：档案袋、箱子、转盘、杯子、猜拳、拍卖、凑七点、保险柜、摊子。能做的事都长在物件上，只画不绑事件。
-import { esc } from '../../play/shell.js?v=20261230-87';
-import { bust } from './art.js?v=20261230-87';
-import { cardHtml } from './card.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { prop, stack } from './things.js?v=20261230-87';
-import { faceArt, faceTile, offerRow, slotOf, small } from './tiles.js?v=20261230-87';
+import { esc } from '../../play/shell.js?v=20261230-89';
+import { bust } from './art.js?v=20261230-89';
+import { cardHtml } from './card.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { prop, stack } from './things.js?v=20261230-89';
+import { faceArt, faceTile, offerRow, slotOf, small } from './tiles.js?v=20261230-89';
 
 /** 转盘每格的角度，第一格的中线朝上。 */
 export const SLICE = 45;

@@ -11,8 +11,9 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`.env.example`](#f-d4dae00d11) | 18 | 11 | 环境变量样例文件，对应服务器上的 `/etc/ark-game.env`（root 属主、权限 600，由 systemd 的 `EnvironmentFile` 加载）；共 1… |
 | [`.gitignore`](#f-a5cc2925ca) | 19 | 19 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.e… |
 | [`CLAUDE.md`](#f-2d5d10cfc5) | 34 | 3 | 给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-ind… |
-| [`NOTICE.md`](#f-392074a183) | 7 | 1 | 权利声明文件，共五条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；农… |
-| [`README.md`](#f-8ec9a00bfd) | 350 | 22 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿… |
+| [`NOTICE.md`](#f-392074a183) | 9 | 1 | 权利声明文件，共五条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；农… |
+| [`README.md`](#f-8ec9a00bfd) | 353 | 22 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿… |
+| [`TODO.md`](#f-b5b096f958) | 29 | 4 |  |
 | [`android/AndroidManifest.xml`](#f-b6e80bbb65) | 30 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
 | [`android/assets/offline.html`](#f-80750b0a06) | 21 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
 | [`android/build.mjs`](#f-d790f97635) | 81 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本… |
@@ -29,6 +30,73 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`deploy/bootstrap.sh`](#f-f6fa93b13c) | 59 | 11 | 一键部署脚本（可重复执行），在目标 Linux 服务器上以 root 运行 `sudo bash deploy/bootstrap.sh`，前提是完整仓库已放在 `/opt/ar… |
 | [`package-lock.json`](#f-fa288d1472) | 1,080 | 120 | npm 自动生成的依赖锁文件（`lockfileVersion` 3，1080 行），把 `package.json` 的两个直接依赖连同全部传递依赖锁定到确定版本和完整性哈希，… |
 | [`package.json`](#f-7030d0b2f7) | 19 | 16 | 服务端的 npm 清单：包名 `ark-game-server`、版本 `0.1.0`、`private`、ES Module（`type` 为 `module`）、要求 Nod… |
+| [`public/_v024/minigames/pass/media/units/char_002_amiya.bin`](#f-1a3699f1f8) | 526 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_003_kalts.bin`](#f-2a3acaea4b) | 500 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_010_chen.bin`](#f-4a0199bd4e) | 1,032 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_1028_texas2.bin`](#f-e3ba3bf268) | 629 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_103_angel.bin`](#f-3adbc4aa91) | 306 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_1046_sbell2.bin`](#f-a3f4141df6) | 1,644 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_113_cqbw.bin`](#f-3a7ab4a4b8) | 501 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_129_bluep.bin`](#f-8059336b7a) | 305 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_136_hsguma.bin`](#f-d20e65959f) | 394 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_180_amgoat.bin`](#f-6bddd2cc0e) | 476 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_222_bpipe.bin`](#f-24afda19ce) | 540 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_249_mlyss.bin`](#f-4b6ca75ca2) | 775 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_250_phatom.bin`](#f-0f3990349e) | 729 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_350_surtr.bin`](#f-b91691f815) | 1,038 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_358_lisa.bin`](#f-6e74149bd2) | 629 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_4027_heyak.bin`](#f-d484e17d90) | 1,339 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_421_crow.bin`](#f-cbc4670ef3) | 569 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/char_450_necras.bin`](#f-5cd5891c85) | 1,201 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1000_gopro.bin`](#f-2f111e5523) | 190 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1001_bigbo.bin`](#f-080813f201) | 346 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1002_nsabr.bin`](#f-4c53062eea) | 227 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1003_ncbow.bin`](#f-8d0cd8797e) | 228 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1006_shield.bin`](#f-1e8e39273d) | 223 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1007_slime.bin`](#f-b61ae87d99) | 72 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1010_demon.bin`](#f-d7af3cf6cf) | 805 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1011_wizard.bin`](#f-de41e676ec) | 195 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1012_dcross.bin`](#f-214f4a1d3c) | 334 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1015_litamr.bin`](#f-9d284b3712) | 205 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1016_diaman.bin`](#f-59f2d2c8eb) | 115 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1019_jshoot.bin`](#f-dad487177a) | 247 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1021_bslime.bin`](#f-3dcc2d7b3b) | 110 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1022_dmage.bin`](#f-d637c79b68) | 295 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1025_reveng.bin`](#f-5fa5a5aa26) | 252 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1027_mob.bin`](#f-4405330f78) | 214 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1041_lazerd.bin`](#f-23edf3ade8) | 193 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1043_zomsbr.bin`](#f-cb91be958b) | 230 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1044_zomstr_2.bin`](#f-1f97014a1d) | 282 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1062_rager_2.bin`](#f-2b01cbecdc) | 267 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1063_rageth.bin`](#f-7c8c7072cb) | 314 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1064_snsbr.bin`](#f-3f782f9591) | 274 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1066_snbow.bin`](#f-bfcd91d319) | 277 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1067_snslime.bin`](#f-8ceaf8906c) | 143 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1068_snmage.bin`](#f-7d640f5a90) | 259 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1069_icebrk.bin`](#f-55929f1f7a) | 192 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1072_dlancer.bin`](#f-fb069cab2c) | 339 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1074_dbskar_2.bin`](#f-db6ae51a18) | 303 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1075_dmgswd.bin`](#f-9f731ce215) | 355 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1078_sotisc.bin`](#f-7c6ac3815d) | 220 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1080_sotidp.bin`](#f-86ec62759f) | 281 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1081_sotisd_2.bin`](#f-e9068984e0) | 258 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1090_mdsnpr.bin`](#f-d1f0848e8c) | 326 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1091_mdhmmr.bin`](#f-e54cedafc0) | 347 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1092_mdgint.bin`](#f-18646b8769) | 253 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1111_ucommd.bin`](#f-ed6ae77f11) | 248 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1500_skulsr.bin`](#f-28da115b5f) | 379 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1501_demonk.bin`](#f-96b998ba72) | 473 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1502_crowns.bin`](#f-02c635ceee) | 912 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1503_talula.bin`](#f-a53eb0b4e9) | 622 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1505_frstar.bin`](#f-859de075bb) | 404 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1506_patrt.bin`](#f-071be0c984) | 612 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1507_mephi.bin`](#f-2b8d99fb47) | 381 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1508_faust.bin`](#f-d1c57f4f6c) | 417 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/enemy_1515_bsnake.bin`](#f-98fb3bc3e2) | 1,197 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/index.json`](#f-746751d881) | 269 | 6 |  |
+| [`public/_v024/minigames/pass/media/units/token_10002_kalts_mon3tr.bin`](#f-1f92a8f73f) | 297 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/token_10030_mlyss_wtrman.bin`](#f-0194e37bbb) | 666 | 1 |  |
+| [`public/_v024/minigames/pass/media/units/token_10043_necras_skeltn.bin`](#f-637785a63a) | 814 | 1 |  |
 | [`test/account.test.mjs`](#f-1c8d3be68c) | 277 | 101 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、卡池的分档与概率、大隐藏怎么来、款式概率、磨损分布、特殊款式不自动售卖，以及… |
 | [`test/code-style.test.mjs`](#f-3020246dc4) | 72 | 23 | 代码行数规范的测试：检查整个仓库，并验证检查器能拦住超行数、删空行、并行、超长行和放宽旧账。 |
 | [`test/dev.test.mjs`](#f-74e3acff70) | 124 | 39 | 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面（含两个新玩法页引用的文件）、图片、图标、接口转发、登录状态和越界路径；`npm test… |
@@ -38,15 +106,39 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`test/duel-points.test.mjs`](#f-7d5a80c6da) | 164 | 75 | 九宫对弈点数表、守擂人、今日对局、陪练、难度分档和组牌校验的测试。 |
 | [`test/duel-rules.test.mjs`](#f-a14eb4aa97) | 194 | 55 | 九宫对弈规则和电脑的测试：每条规约、组合、连锁先后、张数一样时的胜负。 |
 | [`test/duel-ui.test.mjs`](#f-38cb8475f2) | 68 | 24 | 九宫对弈前端的测试：前端推演和服务端一致，自动组牌合规。 |
-| [`test/expedition-api.test.mjs`](#f-01c3c02bc1) | 252 | 66 | 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、图录、周榜和路由，用临时数据库。 |
-| [`test/expedition-brief.test.mjs`](#f-2f29d8e442) | 73 | 55 | 逐张核对小牌面的要点和整句说明，以后加牌漏写会失败。 |
-| [`test/expedition-content.test.mjs`](#f-158212eb1e) | 367 | 158 | 远征内容的测试：每张牌、每件收藏品和加成真打一遍，与说明逐项比对，并检查内容数量。 |
-| [`test/expedition-engine.test.mjs`](#f-1a3672fe05) | 380 | 118 | 远征规则的测试：结算顺序、状态、意图、阶段、路线、整局流程、计分和信息不泄漏。 |
-| [`test/expedition-fair.test.mjs`](#f-9186dd5698) | 144 | 44 | 远征的公平性测试：意图数字等于实际伤害，同一回合不能无限打下去。 |
-| [`test/expedition-front.test.mjs`](#f-8a652ccc37) | 78 | 30 | 不开浏览器测远征网页：开局接回进行中的一局、小牌面画全要点。 |
-| [`test/expedition-kit.mjs`](#f-9b5e6780b0) | 97 | 18 | 远征测试共用：摆指定的战斗局面，把说明和事件整理成可比对的样子。 |
+| [`test/expedition-api.test.mjs`](#f-01c3c02bc1) | 262 | 69 | 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、图录、周榜和路由，用临时数据库。 |
+| [`test/expedition-art.test.mjs`](#f-4f6ce0d59a) | 41 | 18 |  |
+| [`test/expedition-bands.test.mjs`](#f-2fceee4973) | 206 | 74 |  |
+| [`test/expedition-brief.test.mjs`](#f-2f29d8e442) | 80 | 52 | 逐张核对小牌面的要点和整句说明，以后加牌漏写会失败。 |
+| [`test/expedition-chips.test.mjs`](#f-889b7935dd) | 150 | 54 |  |
+| [`test/expedition-content.test.mjs`](#f-158212eb1e) | 179 | 80 | 远征内容的测试：每张牌、每件收藏品和加成真打一遍，与说明逐项比对，并检查内容数量。 |
+| [`test/expedition-engine.test.mjs`](#f-1a3672fe05) | 251 | 98 | 远征规则的测试：结算顺序、状态、意图、阶段、路线、整局流程、计分和信息不泄漏。 |
+| [`test/expedition-fair.test.mjs`](#f-9186dd5698) | 168 | 54 | 远征的公平性测试：意图数字等于实际伤害，同一回合不能无限打下去。 |
+| [`test/expedition-field.test.mjs`](#f-a294dda721) | 61 | 17 |  |
+| [`test/expedition-front.test.mjs`](#f-8a652ccc37) | 80 | 31 | 不开浏览器测远征网页：开局接回进行中的一局、小牌面画全要点。 |
+| [`test/expedition-kit.mjs`](#f-9b5e6780b0) | 133 | 32 | 远征测试共用：摆指定的战斗局面，把说明和事件整理成可比对的样子。 |
+| [`test/expedition-ops.test.mjs`](#f-b4a50bdc71) | 219 | 83 |  |
+| [`test/expedition-ops2.test.mjs`](#f-777a1df580) | 256 | 91 |  |
+| [`test/expedition-relics.test.mjs`](#f-fca3152f69) | 357 | 143 |  |
+| [`test/expedition-rooms-kit.mjs`](#f-5b8281dbdb) | 68 | 24 |  |
+| [`test/expedition-rooms.test.mjs`](#f-441b978ea8) | 304 | 91 |  |
+| [`test/expedition-rooms2.test.mjs`](#f-1f873f3209) | 281 | 76 |  |
+| [`test/expedition-rooms3.test.mjs`](#f-b59767a71b) | 272 | 85 |  |
+| [`test/expedition-run.test.mjs`](#f-161a20d8f6) | 142 | 46 |  |
+| [`test/expedition-save.test.mjs`](#f-e319e47870) | 66 | 26 |  |
+| [`test/expedition-scenes.test.mjs`](#f-904f6bb4f1) | 53 | 30 |  |
+| [`test/expedition-shop.test.mjs`](#f-e09471292c) | 114 | 51 |  |
+| [`test/expedition-stage-plan.test.mjs`](#f-86242ecf7d) | 60 | 30 |  |
+| [`test/expedition-triggers.test.mjs`](#f-4c4f43a98b) | 107 | 43 |  |
+| [`test/expedition-units.test.mjs`](#f-cf64b8f742) | 73 | 25 |  |
+| [`test/expedition-upgrade.test.mjs`](#f-0a2c98c07d) | 53 | 18 |  |
+| [`test/expedition-whole-kit.mjs`](#f-55f1633ac3) | 53 | 16 |  |
+| [`test/expedition-whole1.test.mjs`](#f-f97ad486ef) | 5 | 4 |  |
+| [`test/expedition-whole2.test.mjs`](#f-4b6269fb0c) | 5 | 4 |  |
+| [`test/expedition-whole3.test.mjs`](#f-d8a9d0a401) | 5 | 4 |  |
 | [`test/farm-engine.test.mjs`](#f-03ffc72a11) | 403 | 71 | 农庄规则引擎的测试：不经过接口，直接用 `app/farm.js` 载入的引擎检查各项规则，并确认网页端的文件已同步。`npm test` 运行。 |
 | [`test/farm.test.mjs`](#f-2992658507) | 300 | 76 | 农庄接口的测试：存取、好友、串门、旧存档升级、防刷钱和怪参数，用临时数据库。`npm test` 运行。 |
+| [`test/fixtures/expedition-1.33.1.json`](#f-42faae4fd2) | 1 | 31 |  |
 | [`test/fixtures/farm-v1-saves.json`](#f-0b96e445b8) | 9 | 222 | 旧版农庄的存档样本，由升级前的引擎生成，供 `test/farm.test.mjs` 检查升级；不含真实玩家数据。 |
 | [`test/market-engine.test.mjs`](#f-ee7c61ab26) | 156 | 35 | 行情引擎的性质测试，不用数据库：单跳上限、涨跌对称、不穿仓、强平价一致、盯盘等级单调、汇率系数有界、散户一边倒时仍无正期望、囤股估值和财报夜日程。 |
 | [`test/market.test.mjs`](#f-0e40c5d9ad) | 320 | 59 | 股市流程测试：在系统临时目录建库，跑初始化与当日走势、下单、撤单、容量限制、随机交易守恒、囤股买卖、自动卖出、匿名、注销、拆股、每周结算、签到与低保，结束后删除临时目录。 |
@@ -60,9 +152,9 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`tools/code-style-baseline.json`](#f-e52031e5cc) | 80 | 7 | 代码行数规范建立之前就超标的文件记录，每个文件只许变好、不许变差；由 `tools/code-style.mjs --tighten` 收紧。 |
 | [`tools/code-style.mjs`](#f-3cfa920ff2) | 225 | 46 | 代码行数规范的检查器：单文件不超过 400 行，并拦截靠删空行、并行、超长行凑行数的做法；旧文件按 `tools/code-style-baseline.json` 只减不增。由… |
 | [`tools/duel-sim.mjs`](#f-8daede52f2) | 136 | 54 | 九宫对弈的平衡模拟脚本：水平互打、先手胜率、费用分配、守擂人难度、今日对局和陪练各档的胜率，可按项并行跑。 |
-| [`tools/expedition-bot.mjs`](#f-3e24959710) | 145 | 47 | 模拟和测试用的电脑玩家，正式服务端不引用。 |
-| [`tools/expedition-loops.mjs`](#f-859036633c) | 140 | 61 | 找同一回合能无限打下去的牌组：薄牌组配上全部能抽牌、回费的收藏品，两种牌以内全查，更多种的随机抽查。 |
-| [`tools/expedition-sim.mjs`](#f-a5cb5674d9) | 169 | 89 | 平衡模拟脚本：低中高三种队伍各跑几百局，统计通关率、每样东西的贡献，也能逐张比较专属牌、逐件比较收藏品。 |
+| [`tools/expedition-bot.mjs`](#f-3e24959710) | 233 | 74 | 模拟和测试用的电脑玩家，正式服务端不引用。 |
+| [`tools/expedition-loops.mjs`](#f-859036633c) | 172 | 72 | 找同一回合能无限打下去的牌组：薄牌组配上全部能抽牌、回费的收藏品，两种牌以内全查，更多种的随机抽查。 |
+| [`tools/expedition-sim.mjs`](#f-a5cb5674d9) | 278 | 107 | 平衡模拟脚本：低中高三种队伍各跑几百局，统计通关率、每样东西的贡献，也能逐张比较专属牌、逐件比较收藏品。 |
 | [`tools/make-thumbs.html`](#f-a48917567a) | 23 | 20 | 画小图的页面，由 `make-thumbs.mjs` 打开，直接用网页里的 `pass-still.js`，字体声明取自 `theme.css`。 |
 | [`tools/make-thumbs.mjs`](#f-b48060cc43) | 78 | 30 | 重画仓库、图鉴和抽卡结果里的小图，和点开的 3D 卡同一套画法。改了卡面画法或加了新卡后运行，再把 `ART_VERSION` 加 1；`--only-new` 只补缺的，`--… |
 | [`tools/shader-bench.html`](#f-d116798ec8) | 116 | 29 | 着色器新旧对比的测速页，由 `tools/shader-bench.mjs` 打开，只用于开发。 |
@@ -131,20 +223,21 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `NOTICE.md` <a id="f-392074a183"></a>
 
-> 权利声明文件，共五条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；农庄的作物、食材、动物和鱼用 Z-Image-Turbo 画成，画法在 `design/farm/`；代码不附带商业使用授权，二次分发或部署需遵守原素材与平台条款；仓库不包含真实账号、线上数据库、会话、服务器 IP、域名、备份或任何密钥。纯文档，不被任何代码读取。
+> ⚠️（代码已改，这段说明待核对）权利声明文件，共五条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；农庄的作物、食材、动物和鱼用 Z-Image-Turbo 画成，画法在 `design/farm/`；代码不附带商业使用授权，二次分发或部署需遵守原素材与平台条款；仓库不包含真实账号、线上数据库、会话、服务器 IP、域名、备份或任何密钥。纯文档，不被任何代码读取。
 
-- 类型 markdown · 7 行 · 732 字节 · blob `c809de3c13` · 解析：Markdown 标题 · 索引单元 1
+- 类型 markdown · 9 行 · 1,871 字节 · blob `f3335dc465` · 解析：Markdown 标题 · 索引单元 1
+- 引用：[`design/props/official.json`](07-design-data.md#f-7b9e1f3a8a)
 
-- <a id="u-bd5eb025db"></a>L1–7 `# NOTICE / 权利声明`
+- <a id="u-bd5eb025db"></a>L1–9 `# NOTICE / 权利声明`
 
 ### `README.md` <a id="f-8ec9a00bfd"></a>
 
-> 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来、仓库、图鉴、3D 卡面检视、默认款式（素面，红色大隐藏叫猩红、棱彩大隐藏叫殿堂）与小概率特殊款式（6 星精二三种，其余三类各四种，大隐藏另有自己的，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为（含有 CDN 时怎么设 `ARK_TRUST_PROXY`）、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥、加工与客栈、每天 04:00 换庄务天气、加好友要对方同意、旧存档自动升级，以及改数值、引擎或样式后要运行 `tools/sync-farm.mjs`，「九宫对弈」「残响远征」两节说明怎么玩、残局和赛季奖励留 30 天、代码在哪、怎么用 Node 20 跑模拟和重裁标题字体，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途（含画农庄图的 `design/farm/`、裁半身像的 `design/bust/`、裁海报和字体的 `design/play/`）、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明；「AI 超分用的立绘」一节说明放大的立绘在 `media/card-hd/`、随仓库一起下载，换立绘或加卡后用 `make-hd.py` 补做；做卡一节说明小图由 `tools/make-thumbs.mjs` 画（要 Node 22 和 Edge 或 Chrome）；仓库目录结构里也列出改着色器时对比耗时和画面的 `tools/shader-bench.mjs`。
+> ⚠️（代码已改，这段说明待核对）项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 款通行证、卡面和界面用官方星级、四类卡在两个卡池的固定概率、大隐藏（6 星干员和阿米娅的精二，红色和白色棱彩各一张）怎么来、仓库、图鉴、3D 卡面检视、默认款式（素面，红色大隐藏叫猩红、棱彩大隐藏叫殿堂）与小概率特殊款式（6 星精二三种，其余三类各四种，大隐藏另有自己的，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为（含有 CDN 时怎么设 `ARK_TRUST_PROXY`）、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥、加工与客栈、每天 04:00 换庄务天气、加好友要对方同意、旧存档自动升级，以及改数值、引擎或样式后要运行 `tools/sync-farm.mjs`，「九宫对弈」「残响远征」两节说明怎么玩、残局和赛季奖励留 30 天、代码在哪、怎么用 Node 20 跑模拟和重裁标题字体，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途（含画农庄图的 `design/farm/`、裁半身像的 `design/bust/`、裁海报和字体的 `design/play/`）、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明；「AI 超分用的立绘」一节说明放大的立绘在 `media/card-hd/`、随仓库一起下载，换立绘或加卡后用 `make-hd.py` 补做；做卡一节说明小图由 `tools/make-thumbs.mjs` 画（要 Node 22 和 Edge 或 Chrome）；仓库目录结构里也列出改着色器时对比耗时和画面的 `tools/shader-bench.mjs`。
 
-- 类型 markdown · 350 行 · 24,179 字节 · blob `fc92bc28b4` · 解析：Markdown 标题 · 索引单元 22
+- 类型 markdown · 353 行 · 24,888 字节 · blob `6ef0fbf7d5` · 解析：Markdown 标题 · 索引单元 22
 - 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/duel/ai.js`](02-backend.md#f-f4f068864b)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/maintenance.js`](02-backend.md#f-c4bfdd8fc2)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/bust/make-bust.py`](06-design-code.md#f-a962737481)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/build-cards.mjs`](06-design-code.md#f-9302ab176e)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-figure.py`](06-design-code.md#f-c82105049c)、[`design/card3d-all/make-hd.py`](06-design-code.md#f-1390dad634)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`design/play/make-font.py`](06-design-code.md#f-48e7ccd540)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/account.test.mjs`](#f-1c8d3be68c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)、[`tools/code-style.mjs`](#f-3cfa920ff2)、[`tools/duel-sim.mjs`](#f-8daede52f2)、[`tools/expedition-loops.mjs`](#f-859036633c)、[`tools/expedition-sim.mjs`](#f-a5cb5674d9)、[`tools/make-thumbs.mjs`](#f-b48060cc43)、[`tools/shader-bench.mjs`](#f-98f9a24828)、[`tools/sync-farm.mjs`](#f-d3c24d9802)
 
-- <a id="u-175d58d8fa"></a>L1–350 `# 缘缘庄通行证 · Ark Pass Game`
+- <a id="u-175d58d8fa"></a>L1–353 `# 缘缘庄通行证 · Ark Pass Game`
   - <a id="u-046c57aca3"></a>L7–38 `## 功能`
   - <a id="u-627112a69d"></a>L39–46 `## 技术栈`
   - <a id="u-52b395e640"></a>L47–81 `## 仓库结构`
@@ -154,18 +247,29 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
   - <a id="u-15d85e1e23"></a>L140–159 `## 模拟股市`
   - <a id="u-c405046a69"></a>L160–175 `## 农庄`
   - <a id="u-c9e9481086"></a>L176–190 `## 九宫对弈`
-  - <a id="u-6a05cbea40"></a>L191–208 `## 残响远征`
-  - <a id="u-1d1ff01d86"></a>L209–215 `## 签到与低保`
-  - <a id="u-4d0b49c7a6"></a>L216–249 `## 安卓 APP`
-    - <a id="u-a919cce164"></a>L228–242 `### 发布与在线更新`
-    - <a id="u-afd2c31958"></a>L243–249 `### 注意`
-  - <a id="u-a1848d70ac"></a>L250–264 `## 管理命令`
-  - <a id="u-21ce9e2ba6"></a>L265–340 `## 设计/卡面脚本`
-    - <a id="u-07b0f9f312"></a>L295–315 `### 做卡`
-    - <a id="u-89fce5178b"></a>L316–325 `### AI 超分用的立绘`
-    - <a id="u-14b72d6c53"></a>L326–340 `### 加新干员`
-  - <a id="u-8b2091382a"></a>L341–347 `## 数据与隐私`
-  - <a id="u-8341fd3dee"></a>L348–350 `## 权利声明`
+  - <a id="u-6a05cbea40"></a>L191–211 `## 残响远征`
+  - <a id="u-d32df7e106"></a>L212–218 `## 签到与低保`
+  - <a id="u-8e7d9bfdc0"></a>L219–252 `## 安卓 APP`
+    - <a id="u-d363eba827"></a>L231–245 `### 发布与在线更新`
+    - <a id="u-0f34fc83ff"></a>L246–252 `### 注意`
+  - <a id="u-884a33708c"></a>L253–267 `## 管理命令`
+  - <a id="u-639fe7e777"></a>L268–343 `## 设计/卡面脚本`
+    - <a id="u-e070e93044"></a>L298–318 `### 做卡`
+    - <a id="u-bdf88b33d7"></a>L319–328 `### AI 超分用的立绘`
+    - <a id="u-6d186b28f9"></a>L329–343 `### 加新干员`
+  - <a id="u-8199147e26"></a>L344–350 `## 数据与隐私`
+  - <a id="u-fb6f73fbe4"></a>L351–353 `## 权利声明`
+
+### `TODO.md` <a id="f-b5b096f958"></a>
+
+> （小结待补）
+
+- 类型 markdown · 29 行 · 2,127 字节 · blob `c048e48458` · 解析：Markdown 标题 · 索引单元 4
+
+- <a id="u-fcabab9333"></a>L1–29 `# 待办`
+  - <a id="u-e22e062e35"></a>L5–21 `## 残响远征`
+  - <a id="u-216bd4f380"></a>L22–25 `## 代码索引`
+  - <a id="u-90265ff003"></a>L26–29 `## 更早留下的`
 
 ### `android/AndroidManifest.xml` <a id="f-b6e80bbb65"></a>
 
@@ -220,9 +324,9 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `android/build.mjs` <a id="f-d790f97635"></a>
 
-> 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `release.json`。需要 JDK 17 以上和安卓 SDK 35；签名密码从 `ARK_KEYSTORE_PASSWORD` 读取，签名文件不存在时会新建。在系统临时目录里打包，因为 `aapt2` 不认中文路径。
+> ⚠️（代码已改，这段说明待核对）安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `release.json`。需要 JDK 17 以上和安卓 SDK 35；签名密码从 `ARK_KEYSTORE_PASSWORD` 读取，签名文件不存在时会新建。在系统临时目录里打包，因为 `aapt2` 不认中文路径。
 
-- 类型 js · 81 行 · 5,554 字节 · blob `a0f73d1344` · 解析：acorn (module) · 索引单元 47
+- 类型 js · 81 行 · 5,554 字节 · blob `7ff8137dff` · 解析：acorn (module) · 索引单元 47
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/release.js`](02-backend.md#f-39429b437c)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
 - 引用：[`android/AndroidManifest.xml`](#f-b6e80bbb65)
 
@@ -238,8 +342,8 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-8fdad72fc9"></a>L13 | const | `VERSION_NAME` | APP 的版本名，写进 APK、浏览器标识（`ArkPassApp/` 后面的部分）、输出文件名和 `release.json`；发新版时手动修改。 |  |
-| <a id="u-e6c976da25"></a>L14 | const | `VERSION_CODE` | APP 的版本号，发新版时要加 1，否则 APP 和系统都不认为是更新。 |  |
+| <a id="u-8fdad72fc9"></a>L13 | const | `VERSION_NAME` | ⚠️（代码已改，这段说明待核对）APP 的版本名，写进 APK、浏览器标识（`ArkPassApp/` 后面的部分）、输出文件名和 `release.json`；发新版时手动修改。 |  |
+| <a id="u-e6c976da25"></a>L14 | const | `VERSION_CODE` | ⚠️（代码已改，这段说明待核对）APP 的版本号，发新版时要加 1，否则 APP 和系统都不认为是更新。 |  |
 | <a id="u-2ec69e72a4"></a>L15 | const | `MIN_SDK` | 支持的最低安卓版本 API 26（安卓 8.0），传给 `aapt2 link` 和 D8。 |  |
 | <a id="u-fd0e9d7142"></a>L16 | const | `TARGET_SDK` | 目标安卓版本 API 35（安卓 15），传给 `aapt2 link`。 |  |
 | <a id="u-a521ad97e2"></a>L18 | const | `here` | 脚本所在的 `android/` 目录，用来找资源和存放成品。 |  |
@@ -364,20 +468,20 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `deploy/ark-game.nginx.conf` <a id="f-7899303cbe"></a>
 
-> 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `server` 块：监听 80 端口，以 `/opt/ark-game/public` 为根提供前端静态文件，把 `/_v024/minigames/pass/api/` 反向代理到 `127.0.0.1:3010/api/`、把 `/healthz` 反向代理到后端健康检查，并按文件类别设置缓存策略（HTML `no-store`，脚本、样式、字体等带 `?v=` 版本戳的缓存一年、不带的不缓存，`vendor/` 缓存 30 天，`media/` 与 `farm/assets/` 素材缓存 7 天）。不含 HTTPS 配置，`server_name _` 是占位符（README 让用 `sed` 换成自己的域名），后端端口 `3010` 写死，改 `ARK_PORT` 时要同步改这里。
+> ⚠️（代码已改，这段说明待核对）生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `server` 块：监听 80 端口，以 `/opt/ark-game/public` 为根提供前端静态文件，把 `/_v024/minigames/pass/api/` 反向代理到 `127.0.0.1:3010/api/`、把 `/healthz` 反向代理到后端健康检查，并按文件类别设置缓存策略（HTML `no-store`，脚本、样式、字体等带 `?v=` 版本戳的缓存一年、不带的不缓存，`vendor/` 缓存 30 天，`media/` 与 `farm/assets/` 素材缓存 7 天）。不含 HTTPS 配置，`server_name _` 是占位符（README 让用 `sed` 换成自己的域名），后端端口 `3010` 写死，改 `ARK_PORT` 时要同步改这里。
 
-- 类型 nginx · 108 行 · 3,579 字节 · blob `18341e6581` · 解析：nginx 花括号/分号 · 索引单元 15
+- 类型 nginx · 108 行 · 3,588 字节 · blob `3224698821` · 解析：nginx 花括号/分号 · 索引单元 15
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/dev.js`](02-backend.md#f-533c6ec596)、[`test/play.test.mjs`](#f-8b8f642c89)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
 | <a id="u-92484a2b34"></a>L4–7 | 区块 | `map $arg_v $ark_game_cache` <br>`"" "no-store"` `default "public, max-age=31536000, immutable"` | 按网址里的 `v` 参数决定缓存：没带版本戳的 `no-store`，带了的缓存一年（版本戳每次发版都会换），结果放在 `$ark_game_cache`。 |
-| <a id="u-eaa6b54344"></a>L9–108 | 区块 | `server` <br>`listen 80` `server_name _` `root /opt/ark-game/public` `index index.html` `charset utf-8` `client_max_body_size 2m` `access_log /var/log/nginx/ark-game.access.log` `error_log /var/log/nginx/ark-game.error.log` `gzip on` `gzip_min_length 512` `gzip_comp_level 5` `gzip_vary on` `gzip_proxied any` `gzip_types text/css application/javascript application/json application/manifest+json ima…` | 整个站点唯一的 `server` 块：`listen 80`（没有 TLS）、`server_name _`（占位，README 让替换成自己的域名）、`root /opt/ark-game/public`、`charset utf-8`、`client_max_body_size 2m`（与后端 `config.bodyLimit` 默认的 2 MiB 一致）、访问/错误日志写到 `/var/log/nginx/ark-game.access.log` 和 `ark-game.error.log`。开启 gzip（响应不小于 512 字节、压缩级别 5，覆盖 CSS、JS、JSON、manifest、SVG），内含 13 个 `location`：API 反代、健康检查、主页、农庄页和两个新玩法页的 HTML 禁缓存、脚本样式按版本戳缓存、`vendor/` 缓存 30 天、`media/` 与 `farm/assets/` 长缓存、其余静态文件、根路径和 `/favicon.ico` 跳转、兜底 404 和隐藏文件拒绝访问。 |
+| <a id="u-eaa6b54344"></a>L9–108 | 区块 | `server` <br>`listen 80` `server_name _` `root /opt/ark-game/public` `index index.html` `charset utf-8` `client_max_body_size 2m` `access_log /var/log/nginx/ark-game.access.log` `error_log /var/log/nginx/ark-game.error.log` `gzip on` `gzip_min_length 512` `gzip_comp_level 5` `gzip_vary on` `gzip_proxied any` `gzip_types text/css application/javascript application/json application/manifest+json ima…` | ⚠️（代码已改，这段说明待核对）整个站点唯一的 `server` 块：`listen 80`（没有 TLS）、`server_name _`（占位，README 让替换成自己的域名）、`root /opt/ark-game/public`、`charset utf-8`、`client_max_body_size 2m`（与后端 `config.bodyLimit` 默认的 2 MiB 一致）、访问/错误日志写到 `/var/log/nginx/ark-game.access.log` 和 `ark-game.error.log`。开启 gzip（响应不小于 512 字节、压缩级别 5，覆盖 CSS、JS、JSON、manifest、SVG），内含 13 个 `location`：API 反代、健康检查、主页、农庄页和两个新玩法页的 HTML 禁缓存、脚本样式按版本戳缓存、`vendor/` 缓存 30 天、`media/` 与 `farm/assets/` 长缓存、其余静态文件、根路径和 `/favicon.ico` 跳转、兜底 404 和隐藏文件拒绝访问。 |
 | <a id="u-815db72548"></a>L32–45 | 区块 | ↳ `location /_v024/minigames/pass/api/` <br>`proxy_pass http://127.0.0.1:3010/api/` `proxy_http_version 1.1` `proxy_set_header Host $host` `proxy_set_header X-Real-IP $remote_addr` `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for` `proxy_set_header X-Forwarded-Proto $scheme` `proxy_connect_timeout 5s` `proxy_read_timeout 60s` `proxy_send_timeout 60s` | 把公开路径 `/_v024/minigames/pass/api/*` 去掉页面前缀后反向代理到 `http://127.0.0.1:3010/api/*`；之所以带前缀，是因为前端 `app.js`、`showcase.js` 用相对路径 `./api/...` 发请求。使用 HTTP/1.1，转发 `Host`、`X-Real-IP`、`X-Forwarded-For`、`X-Forwarded-Proto`：`X-Forwarded-For` 是把对方地址接在客户端带来的内容后面，后端按 `ARK_TRUST_PROXY` 的层数从右边数，得到真实 `req.ip`（限流、会话记录用），`app/auth.js` 的 `isSecureRequest` 靠 `X-Forwarded-Proto` 决定 Cookie 是否加 `Secure`。连接超时 5 秒，读、写超时各 60 秒；端口 `3010` 写死，需与 `ARK_PORT` 一致。 |
 | <a id="u-48e78d8566"></a>L47–51 | 区块 | ↳ `location = /healthz` <br>`proxy_pass http://127.0.0.1:3010/healthz` `proxy_set_header Host $host` `proxy_set_header X-Forwarded-Proto $scheme` | 精确匹配 `/healthz`，反向代理到后端的 `GET /healthz`（`app/server.js` 返回 `{ ok: true }`），只转发 `Host` 和 `X-Forwarded-Proto`。供外部探活或监控确认 API 进程在线。 |
 | <a id="u-99b4fcdbc5"></a>L55–58 | 区块 | ↳ `location = /_v024/minigames/pass/` <br>`add_header Cache-Control "no-store"` `try_files /_v024/minigames/pass/index.html =404` | 精确匹配游戏入口目录 URL `/_v024/minigames/pass/`，用 `try_files` 直接返回同目录的 `index.html`（文件不存在则 404），并加 `Cache-Control: no-store`。UI 壳文件名不带内容哈希，禁止缓存是为了重新部署后浏览器下一次请求就能拿到新版。 |
 | <a id="u-cbe041d69b"></a>L63–66 | 区块 | ↳ `location ~ ^/_v024/minigames/pass/((farm\|play\|duel\|expedition)/)?[\w-]+\.html$` <br>`add_header Cache-Control "no-store"` `try_files $uri =404` | 主页、农庄、两个新玩法和共用外壳目录下的 HTML 都用 `no-store`，发新版后马上生效。 |
-| <a id="u-f54cfc1c7e"></a>L68–71 | 区块 | ↳ `location ~ ^/_v024/minigames/pass/((farm\|play\|duel\|expedition)/((css\|js)/)?\|fon…` <br>`add_header Cache-Control $ark_game_cache` `try_files $uri =404` | 这些目录（含各自的 `css/`、`js/` 和主站的 `fonts/`）里的脚本、样式、字体、manifest 和 SVG：网址带版本戳的长期缓存，不带的不缓存。 |
+| <a id="u-d43a5e5fdb"></a>L68–71 | 区块 | ↳ `location ~ ^/_v024/minigames/pass/((farm\|play\|duel\|expedition)/((css\|js)/(units…` <br>`add_header Cache-Control $ark_game_cache` `try_files $uri =404` | （待补） |
 | <a id="u-a5e4291d34"></a>L74–77 | 区块 | ↳ `location ^~ /_v024/minigames/pass/vendor/` <br>`add_header Cache-Control "public, max-age=2592000"` `try_files $uri =404` | `vendor/`（three.js）同名文件不会变，缓存 30 天。 |
 | <a id="u-4d7745023f"></a>L79–82 | 区块 | ↳ `location ~* ^/_v024/minigames/pass/(media\|farm/assets)/` <br>`add_header Cache-Control "public, max-age=604800"` `try_files $uri =404` | 卡面等素材 `media/` 和农庄图片 `farm/assets/`，浏览器缓存 7 天。 |
 | <a id="u-1f0b93fa76"></a>L84–86 | 区块 | ↳ `location /_v024/` <br>`try_files $uri $uri/ =404` | `/_v024/` 前缀下其余静态文件的通用规则：`try_files $uri $uri/ =404`，从 `/opt/ark-game/public` 直接读文件，不加任何缓存头。`card-viewer.js`、`card-viewer.css`、`showcase.html`、`showcase.js`、`showcase.css` 这些没被前面正则覆盖的前端文件都走这里。 |
@@ -582,6 +686,685 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-54f497ed0a"></a>`$.dependencies` | object | 1 | 2 个键 | 运行时依赖表，只有 `better-sqlite3` 和 `fastify` 两个包。`deploy/bootstrap.sh` 正是用 `node_modules/` 下这两个目录是否存在来判断要不要执行 `npm ci`。 |
 | <a id="u-071111b150"></a>`$.dependencies."better-sqlite3"` | string | 1 | `^11.10.0`×1 | 同步式 SQLite 驱动（原生模块），版本范围 `^11.10.0`，锁文件解析为 11.10.0。只有 `app/db.js` 导入它（`import Database from 'better-sqlite3'`），用来打开 `config.sqlitePath`，设置 WAL、外键和 `busy_timeout`，并执行 `sql/sqlite-schema.sql`。安装时要能拿到对应平台的预编译二进制，否则需要本机编译工具链。 |
 | <a id="u-7e42732c53"></a>`$.dependencies.fastify` | string | 1 | `^5.0.0`×1 | HTTP 框架 Fastify，版本范围 `^5.0.0`，锁文件解析为 5.12.10。只有 `app/server.js` 导入它，用来创建应用实例、注册 `/healthz` 和全部 `/api/*` 路由、自定义 JSON 解析器、`onSend` 钩子以及 404/错误处理器。 |
+
+### `public/_v024/minigames/pass/media/units/char_002_amiya.bin` <a id="f-1a3699f1f8"></a>
+
+> （小结待补）
+
+- 类型 other · 526 行 · 147,833 字节 · blob `85bb4f6431` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-da6db034db"></a>L1–526 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_003_kalts.bin` <a id="f-2a3acaea4b"></a>
+
+> （小结待补）
+
+- 类型 other · 500 行 · 124,128 字节 · blob `7334b2c1b4` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-b4c6077631"></a>L1–500 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_010_chen.bin` <a id="f-4a0199bd4e"></a>
+
+> （小结待补）
+
+- 类型 other · 1,032 行 · 275,331 字节 · blob `d2322ae796` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-343b6fc5e1"></a>L1–1032 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_1028_texas2.bin` <a id="f-e3ba3bf268"></a>
+
+> （小结待补）
+
+- 类型 other · 629 行 · 155,444 字节 · blob `124afc5f74` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-fd1f9da606"></a>L1–629 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_103_angel.bin` <a id="f-3adbc4aa91"></a>
+
+> （小结待补）
+
+- 类型 other · 306 行 · 83,430 字节 · blob `992abaeef3` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-cdd05c017d"></a>L1–306 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_1046_sbell2.bin` <a id="f-a3f4141df6"></a>
+
+> （小结待补）
+
+- 类型 other · 1,644 行 · 421,730 字节 · blob `4f40ab6c57` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-6874c8a8eb"></a>L1–1644 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_113_cqbw.bin` <a id="f-3a7ab4a4b8"></a>
+
+> （小结待补）
+
+- 类型 other · 501 行 · 128,933 字节 · blob `0e69f21d19` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-ed263adc81"></a>L1–501 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_129_bluep.bin` <a id="f-8059336b7a"></a>
+
+> （小结待补）
+
+- 类型 other · 305 行 · 75,379 字节 · blob `9c443e5ecf` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-0ff3b2dfa7"></a>L1–305 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_136_hsguma.bin` <a id="f-d20e65959f"></a>
+
+> （小结待补）
+
+- 类型 other · 394 行 · 94,408 字节 · blob `4df0f5c438` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-49f2e9b61e"></a>L1–394 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_180_amgoat.bin` <a id="f-6bddd2cc0e"></a>
+
+> （小结待补）
+
+- 类型 other · 476 行 · 124,309 字节 · blob `a1b1619fab` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-f909b1db6a"></a>L1–476 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_222_bpipe.bin` <a id="f-24afda19ce"></a>
+
+> （小结待补）
+
+- 类型 other · 540 行 · 137,777 字节 · blob `816974dd63` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-90bfe49070"></a>L1–540 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_249_mlyss.bin` <a id="f-4b6ca75ca2"></a>
+
+> （小结待补）
+
+- 类型 other · 775 行 · 213,330 字节 · blob `dbace9c157` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-7a67fc34a9"></a>L1–775 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_250_phatom.bin` <a id="f-0f3990349e"></a>
+
+> （小结待补）
+
+- 类型 other · 729 行 · 189,983 字节 · blob `a0ed92e669` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-3fb5fc0d29"></a>L1–729 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_350_surtr.bin` <a id="f-b91691f815"></a>
+
+> （小结待补）
+
+- 类型 other · 1,038 行 · 262,898 字节 · blob `095518eaea` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-d6b71a2568"></a>L1–1038 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_358_lisa.bin` <a id="f-6e74149bd2"></a>
+
+> （小结待补）
+
+- 类型 other · 629 行 · 148,693 字节 · blob `c1d4cdc0fe` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-8c31686eb9"></a>L1–629 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_4027_heyak.bin` <a id="f-d484e17d90"></a>
+
+> （小结待补）
+
+- 类型 other · 1,339 行 · 328,638 字节 · blob `0ec47b289d` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-ccd5d51d35"></a>L1–1339 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_421_crow.bin` <a id="f-cbc4670ef3"></a>
+
+> （小结待补）
+
+- 类型 other · 569 行 · 135,585 字节 · blob `279ba8347e` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-9851991f03"></a>L1–569 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/char_450_necras.bin` <a id="f-5cd5891c85"></a>
+
+> （小结待补）
+
+- 类型 other · 1,201 行 · 276,750 字节 · blob `bca050ed5d` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-d06af4ed9e"></a>L1–1201 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1000_gopro.bin` <a id="f-2f111e5523"></a>
+
+> （小结待补）
+
+- 类型 other · 190 行 · 44,690 字节 · blob `480825f08d` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-e0a774f871"></a>L1–190 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1001_bigbo.bin` <a id="f-080813f201"></a>
+
+> （小结待补）
+
+- 类型 other · 346 行 · 88,887 字节 · blob `3d9f468bbb` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-f0035f6ada"></a>L1–346 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1002_nsabr.bin` <a id="f-4c53062eea"></a>
+
+> （小结待补）
+
+- 类型 other · 227 行 · 55,727 字节 · blob `25071dcfb1` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-07b69ebbb2"></a>L1–227 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1003_ncbow.bin` <a id="f-8d0cd8797e"></a>
+
+> （小结待补）
+
+- 类型 other · 228 行 · 65,863 字节 · blob `32f1163d29` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-d195e388eb"></a>L1–228 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1006_shield.bin` <a id="f-1e8e39273d"></a>
+
+> （小结待补）
+
+- 类型 other · 223 行 · 52,049 字节 · blob `4611afac67` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-2fb52f024c"></a>L1–223 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1007_slime.bin` <a id="f-b61ae87d99"></a>
+
+> （小结待补）
+
+- 类型 other · 72 行 · 17,442 字节 · blob `682cdcd629` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-083dc48141"></a>L1–72 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1010_demon.bin` <a id="f-d7af3cf6cf"></a>
+
+> （小结待补）
+
+- 类型 other · 805 行 · 204,652 字节 · blob `23df6d0a51` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-ee7ef4fdf7"></a>L1–805 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1011_wizard.bin` <a id="f-de41e676ec"></a>
+
+> （小结待补）
+
+- 类型 other · 195 行 · 47,686 字节 · blob `329dffe82d` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-a642f8c0a4"></a>L1–195 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1012_dcross.bin` <a id="f-214f4a1d3c"></a>
+
+> （小结待补）
+
+- 类型 other · 334 行 · 79,864 字节 · blob `e321a120ff` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-c8b9770077"></a>L1–334 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1015_litamr.bin` <a id="f-9d284b3712"></a>
+
+> （小结待补）
+
+- 类型 other · 205 行 · 52,404 字节 · blob `7fef416e12` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-4ade71ce7e"></a>L1–205 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1016_diaman.bin` <a id="f-59f2d2c8eb"></a>
+
+> （小结待补）
+
+- 类型 other · 115 行 · 28,543 字节 · blob `8cefc42f6e` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-7931e184a4"></a>L1–115 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1019_jshoot.bin` <a id="f-dad487177a"></a>
+
+> （小结待补）
+
+- 类型 other · 247 行 · 60,784 字节 · blob `8f6c078cdb` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-d03667969c"></a>L1–247 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1021_bslime.bin` <a id="f-3dcc2d7b3b"></a>
+
+> （小结待补）
+
+- 类型 other · 110 行 · 26,152 字节 · blob `f2ca181300` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-0283c42b70"></a>L1–110 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1022_dmage.bin` <a id="f-d637c79b68"></a>
+
+> （小结待补）
+
+- 类型 other · 295 行 · 70,481 字节 · blob `7bea9da34c` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-ed714e474d"></a>L1–295 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1025_reveng.bin` <a id="f-5fa5a5aa26"></a>
+
+> （小结待补）
+
+- 类型 other · 252 行 · 68,959 字节 · blob `57c955404d` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-9e5a0734e8"></a>L1–252 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1027_mob.bin` <a id="f-4405330f78"></a>
+
+> （小结待补）
+
+- 类型 other · 214 行 · 51,744 字节 · blob `93aa27a18e` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-04264b80cc"></a>L1–214 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1041_lazerd.bin` <a id="f-23edf3ade8"></a>
+
+> （小结待补）
+
+- 类型 other · 193 行 · 52,035 字节 · blob `9884eb2637` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-aa7e621bcf"></a>L1–193 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1043_zomsbr.bin` <a id="f-cb91be958b"></a>
+
+> （小结待补）
+
+- 类型 other · 230 行 · 60,506 字节 · blob `8229add2fd` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-953c9a579a"></a>L1–230 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1044_zomstr_2.bin` <a id="f-1f97014a1d"></a>
+
+> （小结待补）
+
+- 类型 other · 282 行 · 71,314 字节 · blob `11157f5469` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-bbd0469ee4"></a>L1–282 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1062_rager_2.bin` <a id="f-2b01cbecdc"></a>
+
+> （小结待补）
+
+- 类型 other · 267 行 · 61,868 字节 · blob `0bbfbd260b` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-5cfcd55134"></a>L1–267 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1063_rageth.bin` <a id="f-7c8c7072cb"></a>
+
+> （小结待补）
+
+- 类型 other · 314 行 · 72,564 字节 · blob `e4e5933239` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-a70beb8752"></a>L1–314 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1064_snsbr.bin` <a id="f-3f782f9591"></a>
+
+> （小结待补）
+
+- 类型 other · 274 行 · 69,411 字节 · blob `769db3f1c8` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-604a85625f"></a>L1–274 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1066_snbow.bin` <a id="f-bfcd91d319"></a>
+
+> （小结待补）
+
+- 类型 other · 277 行 · 75,956 字节 · blob `ef6c89c8c0` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-acece252f0"></a>L1–277 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1067_snslime.bin` <a id="f-8ceaf8906c"></a>
+
+> （小结待补）
+
+- 类型 other · 143 行 · 40,335 字节 · blob `5c048a36d3` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-7e88fd1423"></a>L1–143 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1068_snmage.bin` <a id="f-7d640f5a90"></a>
+
+> （小结待补）
+
+- 类型 other · 259 行 · 61,427 字节 · blob `479b27f6b3` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-9365438591"></a>L1–259 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1069_icebrk.bin` <a id="f-55929f1f7a"></a>
+
+> （小结待补）
+
+- 类型 other · 192 行 · 52,277 字节 · blob `a0c0384d46` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-c1e1e9aea3"></a>L1–192 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1072_dlancer.bin` <a id="f-fb069cab2c"></a>
+
+> （小结待补）
+
+- 类型 other · 339 行 · 85,710 字节 · blob `cfcd5e0057` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-a2f5e7121a"></a>L1–339 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1074_dbskar_2.bin` <a id="f-db6ae51a18"></a>
+
+> （小结待补）
+
+- 类型 other · 303 行 · 84,704 字节 · blob `ec3362a01d` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-2c25a1edf3"></a>L1–303 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1075_dmgswd.bin` <a id="f-9f731ce215"></a>
+
+> （小结待补）
+
+- 类型 other · 355 行 · 91,012 字节 · blob `8826b94219` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-4d4c83a4d5"></a>L1–355 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1078_sotisc.bin` <a id="f-7c6ac3815d"></a>
+
+> （小结待补）
+
+- 类型 other · 220 行 · 55,816 字节 · blob `e60d093c4a` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-82c083b63b"></a>L1–220 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1080_sotidp.bin` <a id="f-86ec62759f"></a>
+
+> （小结待补）
+
+- 类型 other · 281 行 · 70,529 字节 · blob `f2d1364643` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-acbd319984"></a>L1–281 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1081_sotisd_2.bin` <a id="f-e9068984e0"></a>
+
+> （小结待补）
+
+- 类型 other · 258 行 · 63,022 字节 · blob `d6153f2c46` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-d3bb5c8a52"></a>L1–258 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1090_mdsnpr.bin` <a id="f-d1f0848e8c"></a>
+
+> （小结待补）
+
+- 类型 other · 326 行 · 80,189 字节 · blob `faa3f9e8b4` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-7c11e62edc"></a>L1–326 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1091_mdhmmr.bin` <a id="f-e54cedafc0"></a>
+
+> （小结待补）
+
+- 类型 other · 347 行 · 78,581 字节 · blob `e24e1eeaed` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-14723e1700"></a>L1–347 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1092_mdgint.bin` <a id="f-18646b8769"></a>
+
+> （小结待补）
+
+- 类型 other · 253 行 · 64,449 字节 · blob `3597735c14` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-3719912f5e"></a>L1–253 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1111_ucommd.bin` <a id="f-ed6ae77f11"></a>
+
+> （小结待补）
+
+- 类型 other · 248 行 · 64,289 字节 · blob `85e55ce97a` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-eb48802cf2"></a>L1–248 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1500_skulsr.bin` <a id="f-28da115b5f"></a>
+
+> （小结待补）
+
+- 类型 other · 379 行 · 90,013 字节 · blob `cd8452f107` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-428673a976"></a>L1–379 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1501_demonk.bin` <a id="f-96b998ba72"></a>
+
+> （小结待补）
+
+- 类型 other · 473 行 · 124,564 字节 · blob `d7132bf348` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-ef820e65f2"></a>L1–473 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1502_crowns.bin` <a id="f-02c635ceee"></a>
+
+> （小结待补）
+
+- 类型 other · 912 行 · 250,526 字节 · blob `3102c559c9` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-b85edfb396"></a>L1–912 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1503_talula.bin` <a id="f-a53eb0b4e9"></a>
+
+> （小结待补）
+
+- 类型 other · 622 行 · 174,461 字节 · blob `92d2186b79` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-94b5f115a8"></a>L1–622 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1505_frstar.bin` <a id="f-859de075bb"></a>
+
+> （小结待补）
+
+- 类型 other · 404 行 · 101,201 字节 · blob `a7cc10dfff` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-8c19bb2a26"></a>L1–404 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1506_patrt.bin` <a id="f-071be0c984"></a>
+
+> （小结待补）
+
+- 类型 other · 612 行 · 143,320 字节 · blob `554b0b4418` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-656a30d540"></a>L1–612 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1507_mephi.bin` <a id="f-2b8d99fb47"></a>
+
+> （小结待补）
+
+- 类型 other · 381 行 · 107,740 字节 · blob `1a2249b652` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-d0f7b147d8"></a>L1–381 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1508_faust.bin` <a id="f-d1c57f4f6c"></a>
+
+> （小结待补）
+
+- 类型 other · 417 行 · 111,409 字节 · blob `b08000f69e` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-73c535536d"></a>L1–417 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/enemy_1515_bsnake.bin` <a id="f-98fb3bc3e2"></a>
+
+> （小结待补）
+
+- 类型 other · 1,197 行 · 282,727 字节 · blob `ddc46f2ef8` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-fa4306a685"></a>L1–1197 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/index.json` <a id="f-746751d881"></a>
+
+> （小结待补）
+
+- 类型 json · 269 行 · 4,747 字节 · blob `78e305b0b0` · 解析：JSON.parse + 结构推断 · 索引单元 6
+- 被引用：[`design/units/bake.mjs`](06-design-code.md#f-56f39c379c)、[`test/expedition-units.test.mjs`](#f-cf64b8f742)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-c5ec31f9f8"></a>L1–269 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-d3fbf26c8f"></a>`$` | object | 1 | 映射表，键例：`char_222_bpipe` `char_010_chen` `char_350_surtr` | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-c8cfe7ee1e"></a>`$.*` | object | 66 | 2–3 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-34672aa7bc"></a>`$.*.name` | string | 66 | 例：`风笛` `陈` `史尔特尔`（不同值 >40） | （待补） |
+| <a id="u-93541d8baf"></a>`$.*.kind` | string | 66 | `op`×18 `token`×3 `enemy`×45 | （待补） |
+| <a id="u-311f34a9b8"></a>`$.*.owner` | string | 3 | `char_003_kalts`×1 `char_249_mlyss`×1 `char_450_necras`×1 | （待补） |
+
+### `public/_v024/minigames/pass/media/units/token_10002_kalts_mon3tr.bin` <a id="f-1f92a8f73f"></a>
+
+> （小结待补）
+
+- 类型 other · 297 行 · 85,733 字节 · blob `6dd5c568d6` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-750abf2237"></a>L1–297 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/token_10030_mlyss_wtrman.bin` <a id="f-0194e37bbb"></a>
+
+> （小结待补）
+
+- 类型 other · 666 行 · 172,144 字节 · blob `8a1b6f95a2` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-a9c9d16236"></a>L1–666 | 文件 | `(整个文件)` | （待补） |
+
+### `public/_v024/minigames/pass/media/units/token_10043_necras_skeltn.bin` <a id="f-637785a63a"></a>
+
+> （小结待补）
+
+- 类型 other · 814 行 · 191,085 字节 · blob `faf57dbe25` · 解析：整文件 · 索引单元 1
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-f43332200e"></a>L1–814 | 文件 | `(整个文件)` | （待补） |
 
 ### `test/account.test.mjs` <a id="f-1c8d3be68c"></a>
 
@@ -1197,10 +1980,10 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `test/expedition-api.test.mjs` <a id="f-01c3c02bc1"></a>
 
-> 远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、图录、周榜和路由，用临时数据库。
+> ⚠️（代码已改，这段说明待核对）远征接口的测试：开局核对、续局、重发、奖励次数、深度解锁、图录、周榜和路由，用临时数据库。
 
-- 类型 js · 252 行 · 13,984 字节 · blob `106cce2472` · 解析：acorn (module) · 索引单元 66
-- 引用：[`app/config.js`](02-backend.md#f-ac5176d362)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144)、[`app/expedition/index.js`](02-backend.md#f-dc8fba2760)、[`app/expedition/store.js`](02-backend.md#f-c3196939e1)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/util.js`](02-backend.md#f-232b5e880d)
+- 类型 js · 262 行 · 14,531 字节 · blob `b88f4ce35f` · 解析：acorn (module) · 索引单元 69
+- 引用：[`app/config.js`](02-backend.md#f-ac5176d362)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef)、[`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144)、[`app/expedition/index.js`](02-backend.md#f-dc8fba2760)、[`app/expedition/store.js`](02-backend.md#f-c3196939e1)、[`app/util.js`](02-backend.md#f-232b5e880d)、[`test/expedition-bands.test.mjs`](#f-2fceee4973)
 
 **导入**
 
@@ -1218,70 +2001,196 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-221bba3274"></a>L9 | 语句 | `process.env.ARK_DB_PATH =` | 在导入后端模块前把数据库指向临时目录，避免碰到真实存档。 |  |
 | <a id="u-520de53b77"></a>L11 | const | `store` | 动态导入远征的存取模块。 |  |
 | <a id="u-9edcc836ef"></a>L12 | const | `{ registerExpedition }` | 动态导入路由注册函数。 |  |
-| <a id="u-76dfc51385"></a>L13 | const | `{ guide }` | 动态导入图鉴函数。 |  |
-| <a id="u-2a88d70baa"></a>L14 | const | `{ closeDb, one, query }` | 动态导入数据库的 `closeDb`、`one`、`query`。 |  |
-| <a id="u-7044f109c1"></a>L15 | const | `{ saveProfile }` | 导入改资料函数，用于验证周榜马上显示新昵称。 |  |
+| <a id="u-94fd28ad46"></a>L13 | const | `{ SIZE_HP }` | （待补） |  |
+| <a id="u-faa9a3c558"></a>L14 | const | `{ guide }` | 动态导入图鉴函数。 |  |
+| <a id="u-6ab8109baa"></a>L15 | const | `{ closeDb, one, query }` | 动态导入数据库的 `closeDb`、`one`、`query`。 |  |
 | <a id="u-d80d5245f7"></a>L16 | const | `{ sha256Hex }` | 动态导入哈希函数，用来造会话。 |  |
 | <a id="u-2ba66123b9"></a>L17 | const | `{ default: Fastify }` | 动态导入 Fastify，用来测路由。 |  |
 | <a id="u-b29d8f1476"></a>L19–22 | 语句 | `after(fn)` | 全部测试结束后关闭数据库并删除临时目录。 |  |
 | <a id="u-aedc0e4916"></a>L19–22 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-48927fc5d9"></a>L24 | const | `DAY` | 一天的秒数。 |  |
 | <a id="u-5f89a5c1ce"></a>L25 | const | `NOW` | 测试用的固定时间，一个周三。 |  |
-| <a id="u-d68d6846ad"></a>L26 | const | `SQUAD` | 测试队伍：三张自己的，一张借用的芙蓉。 |  |
-| <a id="u-be9b567da5"></a>L28 | let | `seq` | 测试玩家的序号。 |  |
-| <a id="u-513714f555"></a>L29–35 | 函数 | `async addPlayer(keys = SQUAD.slice(0, 3), device = '')` | 新建一位拥有指定卡的玩家，可带设备号。 | ← [`test('开局：只能带自己有的和借用的，不能重复，不能跳级')`](#u-337f1bc31d) [`test('同一个开局请求重发，拿到的是同一局；卡被回收了也能接着打')`](#u-596df1ac78) [`test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新')`](#u-e69a384cf0) [`test('通关：发缘元、每周首通、解锁下一级；每天只有前两次，换天和换周再给')`](#u-56082c4133) [`test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')`](#u-d808e0c606) [`test('同一台设备换个新存档，也领不了第三次')`](#u-89a3736bb6) …+5 |
-| <a id="u-5f7c890312"></a>L32 | 回调 | ↳ `keys.map(fn) callback(key, index)` | （内联小回调） |  |
-| <a id="u-37d6b63262"></a>L36 | 函数 | `async balance(me)` | 读玩家的缘元。 | ← [`test('通关：发缘元、每周首通、解锁下一级；每天只有前两次，换天和换周再给')`](#u-56082c4133) [`test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')`](#u-d808e0c606) |
-| <a id="u-cf58493acc"></a>L37–40 | 函数 | `begin(me, more = {}, now = NOW)` | 用新的请求编号开一局。 | ← [`finish`](#u-32830f0a83) [`test('开局：只能带自己有的和借用的，不能重复，不能跳级')`](#u-337f1bc31d) [`bad`](#u-825f6f0f37) [`test('同一个开局请求重发，拿到的是同一局；卡被回收了也能接着打')`](#u-596df1ac78) [`test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新')`](#u-e69a384cf0) [`test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')`](#u-d808e0c606) …+2 |
-| <a id="u-cb22558b6f"></a>L43–48 | 函数 | `async patchRun(me, change)` | 直接改数据库里存着的局面。 | ← [`finish`](#u-32830f0a83) |
-| <a id="u-32830f0a83"></a>L51–64 | 函数 | `async finish(me, { win = true, depth = 1, battles = 9, now = NOW } = {})` | 开一局并摆到收尾处，然后打赢或放弃。 | → [`begin`](#u-cf58493acc) [`patchRun`](#u-cb22558b6f)<br>← [`test('通关：发缘元、每周首通、解锁下一级；每天只有前两次，换天和换周再给')`](#u-56082c4133) [`test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')`](#u-d808e0c606) [`test('同一台设备换个新存档，也领不了第三次')`](#u-89a3736bb6) [`test('周榜：按本周最高分排，带自己的名次，换周清空')`](#u-7f17d24e80) |
-| <a id="u-69eb88aa37"></a>L53–56 | 回调 | ↳ `patchRun(me) callback(save)` | 改存着的局面：先补统计并跳到第三层，再把当前战斗改成只差一击的首领战。 |  |
-| <a id="u-ddfd23f97d"></a>L59–62 | 回调 | ↳ `patchRun(me) callback(save)` | 改存着的局面：先补统计并跳到第三层，再把当前战斗改成只差一击的首领战。 |  |
-| <a id="u-89a1c4ba62"></a>L61 | 回调 | 　↳ `save.battle.enemies.forEach(fn) callback(enemy)` | （内联小回调） |  |
-| <a id="u-337f1bc31d"></a>L66–83 | 语句 | `test('开局：只能带自己有的和借用的，不能重复，不能跳级')` | 队伍不合规、深度不对、缺编号和已有一局时都开不了。 | → [`addPlayer`](#u-513714f555) [`bad`](#u-825f6f0f37) [`begin`](#u-cf58493acc) |
-| <a id="u-e1ebba7333"></a>L66–83 | 回调 | ↳ `async test('开局：只能带自己有的和借用的，不能重复，不能跳级') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-825f6f0f37"></a>L68 | 函数 | 　↳ `bad(more, message)` | 断言某种开局会被拒绝。 | → [`begin`](#u-cf58493acc)<br>← [`test('开局：只能带自己有的和借用的，不能重复，不能跳级')`](#u-337f1bc31d) |
-| <a id="u-9b1f6cb435"></a>L81 | 回调 | 　↳ `run.squad.filter(fn) callback(member)` | （内联小回调） |  |
-| <a id="u-596df1ac78"></a>L85–94 | 语句 | `test('同一个开局请求重发，拿到的是同一局；卡被回收了也能接着打')` | 重发开局得到同一局；卡没了照样能继续。 | → [`addPlayer`](#u-513714f555) [`begin`](#u-cf58493acc) |
-| <a id="u-8bd42a853c"></a>L85–94 | 回调 | ↳ `async test('同一个开局请求重发，拿到的是同一局；卡被回收了也能接着打') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-e69a384cf0"></a>L96–114 | 语句 | `test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新')` | 重发不执行两次，步数、局号、参数不对会报错，不合法动作不算一步。 | → [`addPlayer`](#u-513714f555) [`begin`](#u-cf58493acc) [`act`](#u-c660f8408a) |
-| <a id="u-0299a7b00b"></a>L96–114 | 回调 | ↳ `async test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-c660f8408a"></a>L99 | 函数 | 　↳ `act(step, action)` | 对这一局执行一步。 | ← [`test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新')`](#u-e69a384cf0) |
-| <a id="u-56082c4133"></a>L116–138 | 语句 | `test('通关：发缘元、每周首通、解锁下一级；每天只有前两次，换天和换周再给')` | 检查缘元、每周首通、深度解锁，以及每天两次、换天换周的规则。 | → [`addPlayer`](#u-513714f555) [`finish`](#u-32830f0a83) [`balance`](#u-37d6b63262) |
-| <a id="u-151d617820"></a>L116–138 | 回调 | ↳ `async test('通关：发缘元、每周首通、解锁下一级；每天只有前两次，换天和换周再给') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-d808e0c606"></a>L140–154 | 语句 | `test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')` | 开局就放弃不给奖励也不占次数，重发结算不多发。 | → [`addPlayer`](#u-513714f555) [`begin`](#u-cf58493acc) [`balance`](#u-37d6b63262) [`finish`](#u-32830f0a83) |
-| <a id="u-4b246a90ce"></a>L140–154 | 回调 | ↳ `async test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-89a3736bb6"></a>L156–162 | 语句 | `test('同一台设备换个新存档，也领不了第三次')` | 同一设备的两个存档共用奖励次数。 | → [`addPlayer`](#u-513714f555) [`finish`](#u-32830f0a83) |
-| <a id="u-af6be21cb4"></a>L156–162 | 回调 | ↳ `async test('同一台设备换个新存档，也领不了第三次') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-7f17d24e80"></a>L164–184 | 语句 | `test('周榜：按本周最高分排，带自己的名次，换周清空')` | 检查排序、自己的名次、换周清空、不泄漏玩家编号，取过一次后不再解析别人的存档，改名马上生效。 | → [`addPlayer`](#u-513714f555) [`finish`](#u-32830f0a83) |
-| <a id="u-5d9c56b923"></a>L164–184 | 回调 | ↳ `async test('周榜：按本周最高分排，带自己的名次，换周清空') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-bde0c7e49d"></a>L186–200 | 语句 | `test('选人：拥有的每位一条，预览带生命、加成和牌；图鉴齐全')` | 检查干员列表、预览和图鉴，图鉴里没有禁用的档位词。 | → [`addPlayer`](#u-513714f555) |
-| <a id="u-aa8bdaa479"></a>L186–200 | 回调 | ↳ `async test('选人：拥有的每位一条，预览带生命、加成和牌；图鉴齐全') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-82189957f5"></a>L189 | 回调 | 　↳ `owned.map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-e3fa1ed087"></a>L192 | 回调 | 　↳ `owned[0].cards.some(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-14086e68dc"></a>L195 | 回调 | 　↳ `preview.bonuses.map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-fd95de0e3a"></a>L198 | 回调 | 　↳ `relics.every(fn) callback(relic)` | （内联小回调） |  |
-| <a id="u-fcad19279b"></a>L202–221 | 语句 | `test('图录：见过的才给内容，打完一局还在，没见过的只有代号')` | 见过的牌、收藏品和敌人才下发内容，一局结束后仍然记得；没见过的只有代号。 | → [`addPlayer`](#u-513714f555) [`begin`](#u-cf58493acc) [`count`](#u-611def92f1) |
-| <a id="u-745e5af31f"></a>L202–221 | 回调 | ↳ `async test('图录：见过的才给内容，打完一局还在，没见过的只有代号') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-611def92f1"></a>L204 | 函数 | 　↳ `count(list)` | 数出见过的有几个。 | ← [`test('图录：见过的才给内容，打完一局还在，没见过的只有代号')`](#u-fcad19279b) |
-| <a id="u-e551f90642"></a>L204 | 回调 | 　　↳ `list.filter(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-a8bc1cf7e9"></a>L207 | 回调 | 　↳ `empty.enemies.every(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-fde8bce7e9"></a>L207 | 回调 | 　↳ `empty.cards.every(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-2452a7efc2"></a>L212 | 回调 | 　↳ `run.deck.map(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-c991a75613"></a>L214 | 回调 | 　↳ `during.cards.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-1696f2af07"></a>L214 | 回调 | 　↳ `during.cards.filter((item) => item.seen).every(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-b9744a03aa"></a>L223–230 | 语句 | `test('入口上的一句话不超过 11 个字')` | 检查没玩过、进行中和结束后的三种文案。 | → [`addPlayer`](#u-513714f555) [`begin`](#u-cf58493acc) |
-| <a id="u-afcd85e3b1"></a>L223–230 | 回调 | ↳ `async test('入口上的一句话不超过 11 个字') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-22ad285b46"></a>L232–252 | 语句 | `test('路由都要登录，登录后能用')` | 未登录全部 401，登录后各接口可用，包括图录。 | → [`post`](#u-ac28528b12) [`addPlayer`](#u-513714f555) |
-| <a id="u-61552f999f"></a>L232–252 | 回调 | ↳ `async test('路由都要登录，登录后能用') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-ac28528b12"></a>L235 | 函数 | 　↳ `post(name, payload, headers)` | 向测试实例发一个远征请求。 | ← [`test('路由都要登录，登录后能用')`](#u-22ad285b46) |
+| <a id="u-50bd1e99f9"></a>L27 | const | `SQUAD` | ⚠️（代码已改，这段说明待核对）测试队伍：三张自己的，一张借用的芙蓉。 |  |
+| <a id="u-fabf2b6ca4"></a>L29 | let | `seq` | 测试玩家的序号。 |  |
+| <a id="u-78f0294d89"></a>L30–36 | 函数 | `async addPlayer(keys = SQUAD.slice(0, 2), device = '')` | ⚠️（代码已改，这段说明待核对）新建一位拥有指定卡的玩家，可带设备号。 | ← [`test('开局：一到三位，谁都能带；抽到的才有加成，不能重复，不能跳级')`](#u-696e01b722) [`test('同一个开局请求重发，拿到的是同一局；卡被回收了也能接着打')`](#u-e901b1a806) [`test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新')`](#u-579c4f21f9) [`test('通关：发缘元、每周首通、解锁下一级；每天只有前两次，换天和换周再给')`](#u-12092b9298) [`test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')`](#u-d6e6a64165) [`test('同一台设备换个新存档，也领不了第三次')`](#u-507319aff0) …+5 |
+| <a id="u-c687164b9f"></a>L33 | 回调 | ↳ `keys.map(fn) callback(key, index)` | （内联小回调） |  |
+| <a id="u-283f8ca9ab"></a>L37 | 函数 | `async balance(me)` | 读玩家的缘元。 | ← [`test('通关：发缘元、每周首通、解锁下一级；每天只有前两次，换天和换周再给')`](#u-12092b9298) [`test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')`](#u-d6e6a64165) |
+| <a id="u-44552ba711"></a>L38–41 | 函数 | `begin(me, more = {}, now = NOW)` | 用新的请求编号开一局。 | ← [`depart`](#u-f903c7b589) [`test('开局：一到三位，谁都能带；抽到的才有加成，不能重复，不能跳级')`](#u-696e01b722) [`bad`](#u-cdf86a5e7b) [`test('同一个开局请求重发，拿到的是同一局；卡被回收了也能接着打')`](#u-e901b1a806) [`test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')`](#u-d6e6a64165) [`test('图录：见过的才给内容，打完一局还在，没见过的只有代号')`](#u-d14740cad6) …+1 |
+| <a id="u-d7e5b9b48b"></a>L44–49 | 函数 | `async patchRun(me, change)` | 直接改数据库里存着的局面。 | ← [`depart`](#u-f903c7b589) [`finish`](#u-0df897a48d) |
+| <a id="u-f903c7b589"></a>L52–57 | 函数 | `async depart(me, more = {}, now = NOW)` | （待补） | → [`begin`](#u-44552ba711) [`patchRun`](#u-d7e5b9b48b)<br>← [`finish`](#u-0df897a48d) [`test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新')`](#u-579c4f21f9) [`test('图录：见过的才给内容，打完一局还在，没见过的只有代号')`](#u-d14740cad6) |
+| <a id="u-18138b6737"></a>L54 | 回调 | ↳ `patchRun(me) callback(save)` | （内联小回调） |  |
+| <a id="u-0df897a48d"></a>L60–73 | 函数 | `async finish(me, { win = true, depth = 1, battles = 9, now = NOW } = {})` | ⚠️（代码已改，这段说明待核对）开一局并摆到收尾处，然后打赢或放弃。 | → [`depart`](#u-f903c7b589) [`patchRun`](#u-d7e5b9b48b)<br>← [`test('通关：发缘元、每周首通、解锁下一级；每天只有前两次，换天和换周再给')`](#u-12092b9298) [`test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')`](#u-d6e6a64165) [`test('同一台设备换个新存档，也领不了第三次')`](#u-507319aff0) [`test('周榜：按本周最高分排，带自己的名次，换周清空')`](#u-f08993f589) |
+| <a id="u-45496c653d"></a>L62–65 | 回调 | ↳ `patchRun(me) callback(save)` | 改存着的局面：先补统计并跳到第三层，再把当前战斗改成只差一击的首领战。 |  |
+| <a id="u-a55e0f589e"></a>L68–71 | 回调 | ↳ `patchRun(me) callback(save)` | 改存着的局面：先补统计并跳到第三层，再把当前战斗改成只差一击的首领战。 |  |
+| <a id="u-6fa3d4f1fa"></a>L70 | 回调 | 　↳ `save.battle.enemies.forEach(fn) callback(enemy)` | （内联小回调） |  |
+| <a id="u-696e01b722"></a>L75–95 | 语句 | `test('开局：一到三位，谁都能带；抽到的才有加成，不能重复，不能跳级')` | （待补） | → [`addPlayer`](#u-78f0294d89) [`bad`](#u-cdf86a5e7b) [`begin`](#u-44552ba711) |
+| <a id="u-2676545f53"></a>L75–95 | 回调 | ↳ `async test('开局：一到三位，谁都能带；抽到的才有加成，不能重复，不能跳级') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-cdf86a5e7b"></a>L77 | 函数 | 　↳ `bad(more, message)` | 断言某种开局会被拒绝。 | → [`begin`](#u-44552ba711)<br>← [`test('开局：一到三位，谁都能带；抽到的才有加成，不能重复，不能跳级')`](#u-696e01b722) |
+| <a id="u-0f4e39f92f"></a>L92 | 回调 | 　↳ `run.squad.map(fn) callback(member)` | （内联小回调） |  |
+| <a id="u-b0d3efdd9d"></a>L93 | 回调 | 　↳ `run.deck.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-e901b1a806"></a>L97–107 | 语句 | `test('同一个开局请求重发，拿到的是同一局；卡被回收了也能接着打')` | ⚠️（代码已改，这段说明待核对）重发开局得到同一局；卡没了照样能继续。 | → [`addPlayer`](#u-78f0294d89) [`begin`](#u-44552ba711) |
+| <a id="u-6d546af6f9"></a>L97–107 | 回调 | ↳ `async test('同一个开局请求重发，拿到的是同一局；卡被回收了也能接着打') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-606727ed20"></a>L102 | 回调 | 　↳ `first.run.bands.find(fn) callback(band)` | （内联小回调） |  |
+| <a id="u-579c4f21f9"></a>L109–127 | 语句 | `test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新')` | ⚠️（代码已改，这段说明待核对）重发不执行两次，步数、局号、参数不对会报错，不合法动作不算一步。 | → [`addPlayer`](#u-78f0294d89) [`depart`](#u-f903c7b589) [`act`](#u-7dfce70dfa) |
+| <a id="u-3ab87cdd30"></a>L109–127 | 回调 | ↳ `async test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7dfce70dfa"></a>L112 | 函数 | 　↳ `act(step, action)` | 对这一局执行一步。 | ← [`test('重发同一步返回同样的结果，不会执行两次；步数或局号不对就要刷新')`](#u-579c4f21f9) |
+| <a id="u-12092b9298"></a>L129–151 | 语句 | `test('通关：发缘元、每周首通、解锁下一级；每天只有前两次，换天和换周再给')` | 检查缘元、每周首通、深度解锁，以及每天两次、换天换周的规则。 | → [`addPlayer`](#u-78f0294d89) [`finish`](#u-0df897a48d) [`balance`](#u-283f8ca9ab) |
+| <a id="u-41da03a9b2"></a>L129–151 | 回调 | ↳ `async test('通关：发缘元、每周首通、解锁下一级；每天只有前两次，换天和换周再给') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d6e6a64165"></a>L153–167 | 语句 | `test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发')` | 开局就放弃不给奖励也不占次数，重发结算不多发。 | → [`addPlayer`](#u-78f0294d89) [`begin`](#u-44552ba711) [`balance`](#u-283f8ca9ab) [`finish`](#u-0df897a48d) |
+| <a id="u-59af09615e"></a>L153–167 | 回调 | ↳ `async test('放弃刚开始的一局没有缘元，也不占当天的次数；重发结算不会多发') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-507319aff0"></a>L169–175 | 语句 | `test('同一台设备换个新存档，也领不了第三次')` | 同一设备的两个存档共用奖励次数。 | → [`addPlayer`](#u-78f0294d89) [`finish`](#u-0df897a48d) |
+| <a id="u-59a2e7a00d"></a>L169–175 | 回调 | ↳ `async test('同一台设备换个新存档，也领不了第三次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f08993f589"></a>L177–190 | 语句 | `test('周榜：按本周最高分排，带自己的名次，换周清空')` | 检查排序、自己的名次、换周清空，且不泄漏玩家编号。 | → [`addPlayer`](#u-78f0294d89) [`finish`](#u-0df897a48d) |
+| <a id="u-d7d8ee46f8"></a>L177–190 | 回调 | ↳ `async test('周榜：按本周最高分排，带自己的名次，换周清空') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c1ebc2ac8f"></a>L192–208 | 语句 | `test('选人：每位干员一条，用拥有的最高阶段；预览带生命、联动和牌；图鉴齐全')` | （待补） | → [`addPlayer`](#u-78f0294d89) |
+| <a id="u-b57d71e52f"></a>L192–208 | 回调 | ↳ `async test('选人：每位干员一条，用拥有的最高阶段；预览带生命、联动和牌；图鉴齐全') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-79cef0b8db"></a>L196 | 回调 | 　↳ `operators.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-fab0649b5b"></a>L206 | 回调 | 　↳ `[...statuses, ...relics].every(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-d14740cad6"></a>L210–229 | 语句 | `test('图录：见过的才给内容，打完一局还在，没见过的只有代号')` | ⚠️（代码已改，这段说明待核对）见过的牌、收藏品和敌人才下发内容，一局结束后仍然记得；没见过的只有代号。 | → [`addPlayer`](#u-78f0294d89) [`depart`](#u-f903c7b589) [`count`](#u-7cade8f8e9) [`begin`](#u-44552ba711) |
+| <a id="u-be5b6f1a9d"></a>L210–229 | 回调 | ↳ `async test('图录：见过的才给内容，打完一局还在，没见过的只有代号') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7cade8f8e9"></a>L212 | 函数 | 　↳ `count(list)` | 数出见过的有几个。 | ← [`test('图录：见过的才给内容，打完一局还在，没见过的只有代号')`](#u-d14740cad6) |
+| <a id="u-454e94e141"></a>L212 | 回调 | 　　↳ `list.filter(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-fbdfc10916"></a>L215 | 回调 | 　↳ `empty.enemies.every(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-c766ada9ec"></a>L215 | 回调 | 　↳ `empty.cards.every(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-35b679f726"></a>L220 | 回调 | 　↳ `run.deck.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-51b9ffb208"></a>L222 | 回调 | 　↳ `during.cards.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-491b292394"></a>L222 | 回调 | 　↳ `during.cards.filter((item) => item.seen).every(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-f6091aaf3b"></a>L231–238 | 语句 | `test('入口上的一句话不超过 11 个字')` | ⚠️（代码已改，这段说明待核对）检查没玩过、进行中和结束后的三种文案。 | → [`addPlayer`](#u-78f0294d89) [`begin`](#u-44552ba711) |
+| <a id="u-62b7c43f77"></a>L231–238 | 回调 | ↳ `async test('入口上的一句话不超过 11 个字') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-bffa0acb8a"></a>L240–262 | 语句 | `test('路由都要登录，登录后能用')` | ⚠️（代码已改，这段说明待核对）未登录全部 401，登录后各接口可用，包括图录。 | → [`post`](#u-9bd303d78b) [`addPlayer`](#u-78f0294d89) |
+| <a id="u-feae22dc6e"></a>L240–262 | 回调 | ↳ `async test('路由都要登录，登录后能用') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9bd303d78b"></a>L243 | 函数 | 　↳ `post(name, payload, headers)` | 向测试实例发一个远征请求。 | ← [`test('路由都要登录，登录后能用')`](#u-bffa0acb8a) |
+| <a id="u-30dd5ff08c"></a>L259 | 回调 | 　↳ `run.bands.find(fn) callback(band)` | （内联小回调） |  |
+
+### `test/expedition-art.test.mjs` <a id="f-4f6ce0d59a"></a>
+
+> （小结待补）
+
+- 类型 js · 41 行 · 2,166 字节 · blob `9d73c62f91` · 解析：acorn (module) · 索引单元 18
+- 引用：[`app/expedition/content/bands.js`](02-backend.md#f-ecf71c9102)、[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/chips.js`](02-backend.md#f-075f8e9b21)、[`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19)、[`public/_v024/minigames/pass/expedition/js/card-focus.js`](03-frontend-js.md#f-8a59327135)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-f349c16d56"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-677182559c"></a>L3 | `node:crypto` | `crypto` | 外部模块 |
+| <a id="u-ec3576e20b"></a>L4 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-77a8b9f8a9"></a>L5 | `node:test` | `test` | 外部模块 |
+| <a id="u-4e8c1fec2a"></a>L6 | `../app/expedition/content/bands.js` | `BANDS` | [`app/expedition/content/bands.js`](02-backend.md#f-ecf71c9102) |
+| <a id="u-c5d7defbb9"></a>L7 | `../app/expedition/content/cards.js` | `CARDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
+| <a id="u-79d79d8868"></a>L8 | `../app/expedition/content/chips.js` | `CHIPS` | [`app/expedition/content/chips.js`](02-backend.md#f-075f8e9b21) |
+| <a id="u-5b29230b14"></a>L9 | `../app/expedition/content/relics.js` | `RELICS` | [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) |
+| <a id="u-de979099b7"></a>L10 | `../public/_v024/minigames/pass/expedition/js/card-focus.js` | `FOCUS, focusStyle` | [`public/_v024/minigames/pass/expedition/js/card-focus.js`](03-frontend-js.md#f-8a59327135) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-72fc72afbe"></a>L12 | const | `MEDIA` | （待补） |  |
+| <a id="u-c5edf75870"></a>L13 | const | `KINDS` 键：`cards` `relics` `bands` `chips` | （待补） |  |
+| <a id="u-927dc21588"></a>L15–31 | 语句 | `for (… of Object.entries(KINDS))` | （待补） |  |
+| <a id="u-644063133b"></a>L16–30 | 回调 | ↳ `test('${kind}：一张不缺、没有多余、不超重、没有两张一样') callback()` | （待补） |  |
+| <a id="u-b50c94237e"></a>L18 | 回调 | 　↳ `fs.readdirSync(folder).map(fn) callback(file)` | （内联小回调） |  |
+| <a id="u-4d5699d6e1"></a>L20 | 回调 | 　↳ `ids.filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-a5acbb28fc"></a>L21 | 回调 | 　↳ `files.filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-dc69992042"></a>L33–41 | 语句 | `test('牌面焦点：写的都是真牌，横条落在牌面里')` | （待补） | → [`focusStyle`](03-frontend-js.md#u-65f28b7417) |
+| <a id="u-240127d811"></a>L33–41 | 回调 | ↳ `test('牌面焦点：写的都是真牌，横条落在牌面里') callback()` | （与所在语句同范围，说明见其上级） |  |
+
+### `test/expedition-bands.test.mjs` <a id="f-2fceee4973"></a>
+
+> （小结待补）
+
+- 类型 js · 206 行 · 10,048 字节 · blob `0607936e33` · 解析：acorn (module) · 索引单元 74
+- 被引用：[`test/expedition-api.test.mjs`](#f-01c3c02bc1)、[`test/expedition-kit.mjs`](#f-9b5e6780b0)
+- 引用：[`app/expedition/content/bands.js`](02-backend.md#f-ecf71c9102)、[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19)、[`app/expedition/engine/bands.js`](02-backend.md#f-b581b5a5c7)、[`app/expedition/engine/notes.js`](02-backend.md#f-45a9e4c2f1)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/values.js`](02-backend.md#f-962c38c450)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144)、[`test/expedition-rooms-kit.mjs`](#f-5b8281dbdb)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-bb47fe7a78"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-693e104f93"></a>L3 | `node:test` | `test` | 外部模块 |
+| <a id="u-364aca01c1"></a>L4 | `../app/expedition/content/bands.js` | `BAND_LIST, BANDS` | [`app/expedition/content/bands.js`](02-backend.md#f-ecf71c9102) |
+| <a id="u-3d188b6605"></a>L5 | `../app/expedition/content/cards.js` | `CARDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
+| <a id="u-a411c4f108"></a>L6 | `../app/expedition/content/relics.js` | `RELICS` | [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) |
+| <a id="u-430f1ae7dd"></a>L7 | `../app/expedition/engine/bands.js` | `careerOf, lockedBands, openBands` | [`app/expedition/engine/bands.js`](02-backend.md#f-b581b5a5c7) |
+| <a id="u-99aadc7e2d"></a>L8 | `../app/expedition/engine/notes.js` | `note` | [`app/expedition/engine/notes.js`](02-backend.md#f-45a9e4c2f1) |
+| <a id="u-68ae80b2b1"></a>L9 | `../app/expedition/engine/run.js` | `perform` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
+| <a id="u-d7b791ddda"></a>L10 | `../app/expedition/engine/values.js` | `modOf` | [`app/expedition/engine/values.js`](02-backend.md#f-962c38c450) |
+| <a id="u-27b47b7133"></a>L11 | `../app/expedition/engine/view.js` | `publicRun` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
+| <a id="u-2d23b56aca"></a>L12 | `../app/expedition/guide.js` | `guide` | [`app/expedition/guide.js`](02-backend.md#f-b0a4bf4144) |
+| <a id="u-f30cdc392a"></a>L13 | `./expedition-rooms-kit.mjs` | `choose, fight, inside, newRun, winFight` | [`test/expedition-rooms-kit.mjs`](#f-5b8281dbdb) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-c02dd7b254"></a>L15 | const | `tested` | （待补） |  |
+| <a id="u-3430f0ee39"></a>L16–19 | 函数 | `bandTest(id, name, run)` | （待补） | ← [`bandTest('command')`](#u-0569f02468) [`bandTest('logistics')`](#u-3df99a4d94) [`bandTest('mind')`](#u-a191cc72fb) [`bandTest('spearhead')`](#u-0f0f9dd694) [`bandTest('assault')`](#u-00de5b2083) [`bandTest('fortress')`](#u-b3c1f3bf78) …+9 |
+| <a id="u-9f61e0542a"></a>L18 | 回调 | ↳ `test('${BANDS.get(id).name}：${name}') callback()` | （内联小回调） |  |
+| <a id="u-43b009facd"></a>L21–26 | 函数 | `join(id, more)` | （待补） | → [`newRun`](#u-56c0f53052) [`perform`](02-backend.md#u-c7699946a5)<br>← [`bandTest('command')`](#u-0569f02468) [`bandTest('logistics')`](#u-3df99a4d94) [`bandTest('mind')`](#u-a191cc72fb) [`bandTest('spearhead')`](#u-0f0f9dd694) [`bandTest('assault')`](#u-00de5b2083) [`bandTest('fortress')`](#u-b3c1f3bf78) …+9 |
+| <a id="u-78015ebb22"></a>L27 | 函数 | `inBattle(id)` | （待补） | → [`fight`](#u-27983c2af8)<br>← [`bandTest('spearhead')`](#u-0f0f9dd694) [`bandTest('fortress')`](#u-b3c1f3bf78) [`bandTest('ranged')`](#u-ae5facbb49) |
+| <a id="u-a7748c1f8a"></a>L27 | 函数 | ↳ `setup(run)` | （待补） |  |
+| <a id="u-f7ecfe5198"></a>L28–32 | 函数 | `tell(run, what, data = {})` | （待补） | → [`note`](02-backend.md#u-713ab86e51)<br>← [`bandTest('mind')`](#u-a191cc72fb) [`win`](#u-ef090bf31d) [`bandTest('research')`](#u-80eb3dfc27) [`bandTest('swarm')`](#u-058299e17e) [`bandTest('summit')`](#u-4adc0ab793) [`bandTest('people')`](#u-e6fa5ba387) …+1 |
+| <a id="u-28dadbb155"></a>L33 | 函数 | `refinedOf(run, code)` | （待补） | ← [`bandTest('assault')`](#u-00de5b2083) [`bandTest('fortress')`](#u-b3c1f3bf78) [`bandTest('ranged')`](#u-ae5facbb49) [`bandTest('ruin')`](#u-658db27401) |
+| <a id="u-c2b48ed413"></a>L33 | 回调 | ↳ `run.deck.filter(fn) callback(card)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0569f02468"></a>L35–39 | 语句 | `bandTest('command')` | （待补） | → [`bandTest`](#u-3430f0ee39) [`newRun`](#u-56c0f53052) [`join`](#u-43b009facd) [`modOf`](02-backend.md#u-6e16886813) |
+| <a id="u-a1513d583e"></a>L35–39 | 回调 | ↳ `bandTest('command') callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3df99a4d94"></a>L41–44 | 语句 | `bandTest('logistics')` | （待补） | → [`bandTest`](#u-3430f0ee39) [`join`](#u-43b009facd) [`newRun`](#u-56c0f53052) |
+| <a id="u-62a0bd7b46"></a>L41–44 | 回调 | ↳ `bandTest('logistics') callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a191cc72fb"></a>L46–56 | 语句 | `bandTest('mind')` | （待补） | → [`bandTest`](#u-3430f0ee39) [`join`](#u-43b009facd) [`tell`](#u-f7ecfe5198) [`win`](#u-ef090bf31d) |
+| <a id="u-94fb7ddb3d"></a>L46–56 | 回调 | ↳ `bandTest('mind') callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a6eebfb1a0"></a>L50 | 回调 | 　↳ `events.map(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-ef090bf31d"></a>L51 | 函数 | 　↳ `win()` | ⚠️（代码已改，这段说明待核对）造一场一击就赢的战斗并打赢。 | → [`tell`](#u-f7ecfe5198)<br>← [`bandTest('mind')`](#u-a191cc72fb) |
+| <a id="u-fc09e7c469"></a>L52 | 回调 | 　↳ `win().map(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-0f0f9dd694"></a>L58–64 | 语句 | `bandTest('spearhead')` | （待补） | → [`bandTest`](#u-3430f0ee39) [`newRun`](#u-56c0f53052) [`join`](#u-43b009facd) [`inBattle`](#u-78015ebb22) |
+| <a id="u-cc04e90904"></a>L58–64 | 回调 | ↳ `bandTest('spearhead') callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-00de5b2083"></a>L66–71 | 语句 | `bandTest('assault')` | （待补） | → [`bandTest`](#u-3430f0ee39) [`join`](#u-43b009facd) [`refinedOf`](#u-28dadbb155) [`publicRun`](02-backend.md#u-918c3673f7) |
+| <a id="u-90d97d3eb1"></a>L66–71 | 回调 | ↳ `bandTest('assault') callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-b3c1f3bf78"></a>L73–78 | 语句 | `bandTest('fortress')` | （待补） | → [`bandTest`](#u-3430f0ee39) [`refinedOf`](#u-28dadbb155) [`join`](#u-43b009facd) [`inBattle`](#u-78015ebb22) [`modOf`](02-backend.md#u-6e16886813) |
+| <a id="u-16a955deca"></a>L73–78 | 回调 | ↳ `bandTest('fortress') callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ae5facbb49"></a>L80–84 | 语句 | `bandTest('ranged')` | （待补） | → [`bandTest`](#u-3430f0ee39) [`refinedOf`](#u-28dadbb155) [`join`](#u-43b009facd) [`inBattle`](#u-78015ebb22) |
+| <a id="u-5c7d0c197c"></a>L80–84 | 回调 | ↳ `bandTest('ranged') callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-658db27401"></a>L86–89 | 语句 | `bandTest('ruin')` | （待补） | → [`bandTest`](#u-3430f0ee39) [`refinedOf`](#u-28dadbb155) [`join`](#u-43b009facd) |
+| <a id="u-712c9a18d8"></a>L86–89 | 回调 | ↳ `bandTest('ruin') callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-5cfa451e7d"></a>L88 | 回调 | 　↳ `BANDS.get(id).triggers.map(fn) callback({ on, limit, fx })` | （内联小回调） |  |
+| <a id="u-80eb3dfc27"></a>L91–99 | 语句 | `bandTest('research')` | （待补） | → [`bandTest`](#u-3430f0ee39) [`join`](#u-43b009facd) [`tell`](#u-f7ecfe5198) |
+| <a id="u-ed4993c30c"></a>L91–99 | 回调 | ↳ `bandTest('research') callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-058299e17e"></a>L101–112 | 语句 | `bandTest('swarm')` | （待补） | → [`bandTest`](#u-3430f0ee39) [`join`](#u-43b009facd) [`tell`](#u-f7ecfe5198) [`publicRun`](02-backend.md#u-918c3673f7) |
+| <a id="u-671c57ff17"></a>L101–112 | 回调 | ↳ `bandTest('swarm') callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4adc0ab793"></a>L114–122 | 语句 | `bandTest('summit')` | （待补） | → [`bandTest`](#u-3430f0ee39) [`join`](#u-43b009facd) [`tell`](#u-f7ecfe5198) |
+| <a id="u-76e28bce72"></a>L114–122 | 回调 | ↳ `bandTest('summit') callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0a6b6643ca"></a>L121 | 回调 | 　↳ `run.deck.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-1479b9dc7b"></a>L124–128 | 语句 | `bandTest('salvage')` | （待补） | → [`bandTest`](#u-3430f0ee39) [`join`](#u-43b009facd) [`modOf`](02-backend.md#u-6e16886813) [`newRun`](#u-56c0f53052) |
+| <a id="u-2c64c43845"></a>L124–128 | 回调 | ↳ `bandTest('salvage') callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e6fa5ba387"></a>L130–138 | 语句 | `bandTest('people')` | （待补） | → [`bandTest`](#u-3430f0ee39) [`join`](#u-43b009facd) [`tell`](#u-f7ecfe5198) |
+| <a id="u-92cb6daf6b"></a>L130–138 | 回调 | ↳ `bandTest('people') callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-89dab37592"></a>L140–156 | 语句 | `bandTest('whim')` | （待补） | → [`bandTest`](#u-3430f0ee39) [`join`](#u-43b009facd) [`inside`](#u-8b1b5bfe62) [`publicRun`](02-backend.md#u-918c3673f7) [`perform`](02-backend.md#u-c7699946a5) [`choose`](#u-d814b4e072) |
+| <a id="u-37c200acfe"></a>L140–156 | 回调 | ↳ `bandTest('whim') callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d558da053b"></a>L148 | 回调 | 　↳ `lucky.map.nodes.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-332eae0a65"></a>L153 | 回调 | 　↳ `board.offers.map(fn) callback(face)` | （内联小回调） |  |
+| <a id="u-8445ce2dbd"></a>L155 | 回调 | 　↳ `lucky.relics.map(fn) callback(relic)` | （内联小回调） |  |
+| <a id="u-ce66dc0c47"></a>L158–168 | 语句 | `bandTest('hunt')` | （待补） | → [`bandTest`](#u-3430f0ee39) [`join`](#u-43b009facd) [`perform`](02-backend.md#u-c7699946a5) [`winFight`](#u-3bcae52591) [`tell`](#u-f7ecfe5198) |
+| <a id="u-e5d58fb4a6"></a>L158–168 | 回调 | ↳ `bandTest('hunt') callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-5c65382a04"></a>L160 | 回调 | 　↳ `run.map.nodes.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-0f48d76764"></a>L170–174 | 语句 | `test('每一支都测到了，一共 15 支，开局能选 8 支')` | （待补） | → [`openBands`](02-backend.md#u-ebe9bd9367) |
+| <a id="u-bf5d495e4d"></a>L170–174 | 回调 | ↳ `test('每一支都测到了，一共 15 支，开局能选 8 支') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7f12866af6"></a>L171 | 回调 | 　↳ `BAND_LIST.map(fn) callback({ id })` | （内联小回调） |  |
+| <a id="u-bb41dd9668"></a>L176–188 | 语句 | `test('开局先选分队：没解锁的看得见条件，选不了；选完不能换')` | （待补） | → [`newRun`](#u-56c0f53052) [`openBands`](02-backend.md#u-ebe9bd9367) [`publicRun`](02-backend.md#u-918c3673f7) [`perform`](02-backend.md#u-c7699946a5) [`guide`](02-backend.md#u-def0ebbdc8) |
+| <a id="u-0ae8a4ec48"></a>L176–188 | 回调 | ↳ `test('开局先选分队：没解锁的看得见条件，选不了；选完不能换') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-cd5a7a1eba"></a>L181 | 回调 | 　↳ `bands.every(fn) callback(band)` | （内联小回调） |  |
+| <a id="u-4bd95b7fee"></a>L182 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-69bccd6105"></a>L183 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-a4ce3e5fd5"></a>L186 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-bbfea4de2a"></a>L190–197 | 语句 | `test('没解锁的写明条件和做到哪了：累计击败强敌 3/5')` | （待补） | → [`newRun`](#u-56c0f53052) [`openBands`](02-backend.md#u-ebe9bd9367) [`lockedBands`](02-backend.md#u-91e040ea49) [`publicRun`](02-backend.md#u-918c3673f7) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-ee49226779"></a>L190–197 | 回调 | ↳ `test('没解锁的写明条件和做到哪了：累计击败强敌 3/5') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3adafd54b8"></a>L193 | 回调 | 　↳ `publicRun(run).bands.find(fn) callback(band)` | （内联小回调） |  |
+| <a id="u-4bc2d50638"></a>L199–206 | 语句 | `test('老玩家：记过的累计数照用，没记过的按出发和通关次数折算，不从零开始')` | （待补） | → [`careerOf`](02-backend.md#u-dc0da1cfc5) [`openBands`](02-backend.md#u-ebe9bd9367) |
+| <a id="u-40170a17c9"></a>L199–206 | 回调 | ↳ `test('老玩家：记过的累计数照用，没记过的按出发和通关次数折算，不从零开始') callback()` | （与所在语句同范围，说明见其上级） |  |
 
 ### `test/expedition-brief.test.mjs` <a id="f-2f29d8e442"></a>
 
-> 逐张核对小牌面的要点和整句说明，以后加牌漏写会失败。
+> ⚠️（代码已改，这段说明待核对）逐张核对小牌面的要点和整句说明，以后加牌漏写会失败。
 
-- 类型 js · 73 行 · 5,001 字节 · blob `d6366fc622` · 解析：acorn (module) · 索引单元 55
-- 引用：[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/keywords.js`](02-backend.md#f-f02e1cb421)、[`app/expedition/engine/text.js`](02-backend.md#f-278ebd6f9b)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`test/expedition-kit.mjs`](#f-9b5e6780b0)
+- 类型 js · 80 行 · 5,105 字节 · blob `5083a6485a` · 解析：acorn (module) · 索引单元 52
+- 引用：[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/engine/statuses.js`](02-backend.md#f-ef1327e837)、[`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`test/expedition-kit.mjs`](#f-9b5e6780b0)
 
 **导入**
 
@@ -1289,23 +2198,22 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 |---|---|---|---|
 | <a id="u-2d7a73da39"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
 | <a id="u-80e59b1083"></a>L3 | `node:test` | `test` | 外部模块 |
-| <a id="u-31a07554db"></a>L4 | `../app/expedition/content/cards.js` | `CARD_IDS, CARDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
-| <a id="u-c3ff9e8a69"></a>L5 | `../app/expedition/content/keywords.js` | `STATUSES` | [`app/expedition/content/keywords.js`](02-backend.md#f-f02e1cb421) |
-| <a id="u-b9b8d4ec92"></a>L6 | `../app/expedition/engine/text.js` | `briefOf` | [`app/expedition/engine/text.js`](02-backend.md#f-278ebd6f9b) |
+| <a id="u-31a07554db"></a>L4 | `../app/expedition/content/cards.js` | `CARD_IDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
+| <a id="u-91a2348015"></a>L5 | `../app/expedition/engine/statuses.js` | `STATUSES` | [`app/expedition/engine/statuses.js`](02-backend.md#f-ef1327e837) |
+| <a id="u-ffa56e4602"></a>L6 | `../app/expedition/engine/traits.js` | `face` | [`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600) |
 | <a id="u-8e2d51924f"></a>L7 | `../app/expedition/engine/view.js` | `cardView, publicRun` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
 | <a id="u-d7932470b4"></a>L8 | `./expedition-kit.mjs` | `card, fight` | [`test/expedition-kit.mjs`](#f-9b5e6780b0) |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-1c911ac0fc"></a>L10 | const | `EVERY` | 参加核对的全部牌，原版和精修各一份，不含杂音。 |  |
-| <a id="u-e1af3e9109"></a>L10 | 回调 | ↳ `CARD_IDS.flatMap(fn) callback(id)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-3b865d2ee3"></a>L10 | 回调 | ↳ `CARD_IDS.flatMap((id) => [[id, false], [id, true]]).filter(…([id])` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1c911ac0fc"></a>L10 | const | `EVERY` | ⚠️（代码已改，这段说明待核对）参加核对的全部牌，原版和精修各一份，不含杂音。 |  |
+| <a id="u-6aee8cba12"></a>L10 | 回调 | ↳ `[...CARD_IDS, 'bullet'].flatMap(fn) callback(id)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-18eeb80446"></a>L11 | const | `STATUS_ID` | 状态中文名到代号的表。 |  |
 | <a id="u-eea72d0eee"></a>L11 | 回调 | ↳ `Object.entries(STATUSES).map(fn) callback([id, { name }])` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-c32420e55a"></a>L14–34 | const | `RULES` | 说明里的写法和要点里必须有的内容，一一对应。 | → [`has`](#u-0aae393c89) |
-| <a id="u-f535319ba4"></a>L15 | 回调 | ↳ `(anonymous fn)(has, m)` | （内联小回调） |  |
+| <a id="u-ed398844c0"></a>L12 | const | `NAMES` | （待补） |  |
+| <a id="u-31bb51923d"></a>L15–29 | const | `RULES` | ⚠️（代码已改，这段说明待核对）说明里的写法和要点里必须有的内容，一一对应。 | → [`has`](#u-66e0c30c09) |
 | <a id="u-b14bde3bef"></a>L16 | 回调 | ↳ `(anonymous fn)(has, m)` | （内联小回调） |  |
-| <a id="u-1f113383c4"></a>L17 | 回调 | ↳ `(anonymous fn)(has, m)` | （内联小回调） |  |
+| <a id="u-1f113383c4"></a>L17 | 回调 | ↳ `(anonymous fn)(has)` | （内联小回调） |  |
 | <a id="u-f363894048"></a>L18 | 回调 | ↳ `(anonymous fn)(has, m)` | （内联小回调） |  |
 | <a id="u-24672b85ff"></a>L19 | 回调 | ↳ `(anonymous fn)(has, m)` | （内联小回调） |  |
 | <a id="u-3ef261562b"></a>L20 | 回调 | ↳ `(anonymous fn)(has, m)` | （内联小回调） |  |
@@ -1317,214 +2225,203 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-f7d6c3395b"></a>L26 | 回调 | ↳ `(anonymous fn)(has)` | （内联小回调） |  |
 | <a id="u-d76267bd30"></a>L27 | 回调 | ↳ `(anonymous fn)(has)` | （内联小回调） |  |
 | <a id="u-bce57a88bf"></a>L28 | 回调 | ↳ `(anonymous fn)(has)` | （内联小回调） |  |
-| <a id="u-7a71683572"></a>L29 | 回调 | ↳ `(anonymous fn)(has, m)` | （内联小回调） |  |
-| <a id="u-9cdaa04b34"></a>L30 | 回调 | ↳ `(anonymous fn)(has)` | （内联小回调） |  |
-| <a id="u-ac3f01643b"></a>L31 | 回调 | ↳ `(anonymous fn)(has)` | （内联小回调） |  |
-| <a id="u-0db7d8aaa0"></a>L32 | 回调 | ↳ `(anonymous fn)(has)` | （内联小回调） |  |
-| <a id="u-c96cc2653c"></a>L33 | 回调 | ↳ `(anonymous fn)(has)` | （内联小回调） |  |
-| <a id="u-f8ef03b13f"></a>L36 | 函数 | `matches(item, want)` | 一条要点是否符合给出的各个字段。 | ← [`has`](#u-0aae393c89) |
-| <a id="u-3fbef83640"></a>L36 | 回调 | ↳ `Object.entries(want).every(fn) callback([key, value])` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-3a608c84bd"></a>L38–48 | 语句 | `test('小牌面：说明里的代价、条件、持续、对象和次数，要点里都有')` | 逐张核对：说明里写的代价、条件、持续、对象、次数在要点里都有。 | → [`cardView`](02-backend.md#u-932762c90a) [`card`](#u-f3e91cc6d7) |
-| <a id="u-3e4c78c513"></a>L38–48 | 回调 | ↳ `test('小牌面：说明里的代价、条件、持续、对象和次数，要点里都有') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-0aae393c89"></a>L41 | 函数 | 　↳ `has(want)` | 这张牌有没有一条符合要求的要点。 | → [`matches`](#u-f8ef03b13f)<br>← [`RULES`](#u-c32420e55a) |
-| <a id="u-d1df171492"></a>L41 | 回调 | 　　↳ `brief.some(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-04f3b3faee"></a>L46 | 回调 | 　↳ `brief.some(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-eb27439bf8"></a>L50–64 | 语句 | `test('小牌面：效果数据里的每一条都有着落，代价排在最前，没有条件的不乱加记号')` | 逐张核对：每条效果都有要点，代价在最前，没有条件的不带记号，最多四条。 | → [`briefOf`](02-backend.md#u-e99a5a37b5) [`card`](#u-f3e91cc6d7) |
-| <a id="u-7b8552539a"></a>L50–64 | 回调 | ↳ `test('小牌面：效果数据里的每一条都有着落，代价排在最前，没有条件的不乱加记号') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-720c1831a3"></a>L54 | 回调 | 　↳ `def.fx.flatMap(fn) callback(fx)` | （内联小回调） |  |
-| <a id="u-89f784a8db"></a>L54 | 回调 | 　　↳ `fx.fx.map(fn) callback(inner)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-71aed28cd1"></a>L55 | 回调 | 　↳ `brief.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-535f4a66e9"></a>L57 | 回调 | 　↳ `brief.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-3f4727894d"></a>L57 | 回调 | 　↳ `flat.filter(fn) callback(fx)` | （内联小回调） |  |
-| <a id="u-5c348cd254"></a>L58 | 回调 | 　↳ `flat.some(fn) callback(fx)` | （内联小回调） |  |
-| <a id="u-ea21e6fcd2"></a>L59 | 回调 | 　↳ `brief.some(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-b15d0bbf54"></a>L60 | 回调 | 　↳ `brief.map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-a56fbb32df"></a>L60 | 回调 | 　↳ `brief.map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-8ce9e9f59f"></a>L60 | 回调 | 　↳ `brief.map((item) => item.cost).sort(fn) callback(a, b)` | （内联小回调） |  |
-| <a id="u-b0f7bfd0a6"></a>L62 | 回调 | 　↳ `brief.every(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-204095a350"></a>L66–73 | 语句 | `test('小牌面：手牌里的数字跟着局面变，和整句里的一样')` | 手牌要点里的伤害跟着攻势变，和整句说明一致。 | → [`card`](#u-f3e91cc6d7) [`fight`](#u-44c1cb3308) [`publicRun`](02-backend.md#u-23c76df20d) |
-| <a id="u-d632de03eb"></a>L66–73 | 回调 | ↳ `test('小牌面：手牌里的数字跟着局面变，和整句里的一样') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-0914dbd44a"></a>L72 | 回调 | 　↳ `live.some(fn) callback(part)` | （内联小回调） |  |
+| <a id="u-0c8af5db0c"></a>L31 | 函数 | `matches(item, want)` | 一条要点是否符合给出的各个字段。 | ← [`has`](#u-66e0c30c09) |
+| <a id="u-4d1ebcf691"></a>L31 | 回调 | ↳ `Object.entries(want).every(fn) callback([key, value])` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e1240bafbe"></a>L33–41 | 语句 | `test('小牌面：说明里的代价、对象、次数和时机，要点里都有')` | （待补） | → [`cardView`](02-backend.md#u-6b11e8bf46) [`card`](#u-dd3f0889ff) |
+| <a id="u-950d27f700"></a>L33–41 | 回调 | ↳ `test('小牌面：说明里的代价、对象、次数和时机，要点里都有') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-66e0c30c09"></a>L36 | 函数 | 　↳ `has(want)` | 这张牌有没有一条符合要求的要点。 | → [`matches`](#u-0c8af5db0c)<br>← [`RULES`](#u-31bb51923d) |
+| <a id="u-d40b4f6dc0"></a>L36 | 回调 | 　　↳ `brief.some(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d26d7f9d51"></a>L43–55 | 语句 | `test('小牌面：每条都有名字或对象，代价在最前，条件和持续都有记号，放得下')` | （待补） | → [`card`](#u-dd3f0889ff) [`face`](02-backend.md#u-5485952239) [`cardView`](02-backend.md#u-6b11e8bf46) |
+| <a id="u-d349ed9bfa"></a>L43–55 | 回调 | ↳ `test('小牌面：每条都有名字或对象，代价在最前，条件和持续都有记号，放得下') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1e3b2d85f9"></a>L49 | 回调 | 　↳ `brief.every(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-77b11db0e0"></a>L50 | 回调 | 　↳ `brief.every(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-eef6fc6ed2"></a>L51 | 回调 | 　↳ `brief.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-c0a4723918"></a>L51 | 回调 | 　↳ `brief.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-7dc7a61269"></a>L51 | 回调 | 　↳ `brief.map((item) => item.cost).sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-9dff055ed7"></a>L52 | 回调 | 　↳ `def.fx.some(fn) callback(fx)` | （内联小回调） |  |
+| <a id="u-d1517c3c80"></a>L52 | 回调 | 　↳ `brief.some(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-004f608467"></a>L53 | 回调 | 　↳ `def.fx.some(fn) callback(fx)` | （内联小回调） |  |
+| <a id="u-88d5823f4d"></a>L53 | 回调 | 　↳ `brief.some(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-2d84de3d74"></a>L57–60 | 语句 | `test('小牌面：数值靠护盾、失血比例的，写明是百分比')` | （待补） | → [`percent`](#u-e933ec2f47) |
+| <a id="u-95436da656"></a>L57–60 | 回调 | ↳ `test('小牌面：数值靠护盾、失血比例的，写明是百分比') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e933ec2f47"></a>L58 | 函数 | 　↳ `percent(id)` | （待补） | → [`cardView`](02-backend.md#u-6b11e8bf46) [`card`](#u-dd3f0889ff)<br>← [`test('小牌面：数值靠护盾、失血比例的，写明是百分比')`](#u-2d84de3d74) |
+| <a id="u-a9d5145cb5"></a>L58 | 回调 | 　　↳ `cardView(card(id)).brief.find(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c03fb60043"></a>L62–68 | 语句 | `test('小牌面：手牌里的数字跟着局面变，和整句里的一样')` | ⚠️（代码已改，这段说明待核对）手牌要点里的伤害跟着攻势变，和整句说明一致。 | → [`fight`](#u-a2167f228c) [`card`](#u-dd3f0889ff) [`publicRun`](02-backend.md#u-918c3673f7) |
+| <a id="u-31770f26fd"></a>L62–68 | 回调 | ↳ `test('小牌面：手牌里的数字跟着局面变，和整句里的一样') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-018c022372"></a>L67 | 回调 | 　↳ `live.some(fn) callback(part)` | （内联小回调） |  |
+| <a id="u-eb6955e5d5"></a>L70–80 | 语句 | `test('小牌面：不说「改规则」，不重复牌名；整句的短说明不超过 8 个字')` | （待补） | → [`cardView`](02-backend.md#u-6b11e8bf46) [`card`](#u-dd3f0889ff) |
+| <a id="u-f73f86fd29"></a>L70–80 | 回调 | ↳ `test('小牌面：不说「改规则」，不重复牌名；整句的短说明不超过 8 个字') callback()` | （与所在语句同范围，说明见其上级） |  |
 
-### `test/expedition-content.test.mjs` <a id="f-158212eb1e"></a>
+### `test/expedition-chips.test.mjs` <a id="f-889b7935dd"></a>
 
-> 远征内容的测试：每张牌、每件收藏品和加成真打一遍，与说明逐项比对，并检查内容数量。
+> （小结待补）
 
-- 类型 js · 367 行 · 18,074 字节 · blob `5ce5bfd6ca` · 解析：acorn (module) · 索引单元 158
-- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/enemies.js`](02-backend.md#f-ed556a16a5)、[`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd)、[`app/expedition/content/keywords.js`](02-backend.md#f-f02e1cb421)、[`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19)、[`app/expedition/content/squads.js`](02-backend.md#f-3777fedaa6)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/effects.js`](02-backend.md#f-91219afc6f)、[`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/text.js`](02-backend.md#f-278ebd6f9b)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`test/expedition-kit.mjs`](#f-9b5e6780b0)
+- 类型 js · 150 行 · 6,677 字节 · blob `20453cef05` · 解析：acorn (module) · 索引单元 54
+- 引用：[`app/expedition/content/chips.js`](02-backend.md#f-075f8e9b21)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/fork.js`](02-backend.md#f-b202a58866)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`test/expedition-rooms-kit.mjs`](#f-5b8281dbdb)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-836d774db0"></a>L4 | `node:assert/strict` | `assert` | 外部模块 |
-| <a id="u-828f14c488"></a>L5 | `node:test` | `test` | 外部模块 |
-| <a id="u-bc83dc8d7a"></a>L6 | `../app/catalog.js` | `getCard, getCatalogPayload` | [`app/catalog.js`](02-backend.md#f-46d4d69acf) |
-| <a id="u-11b7612e8a"></a>L7 | `../app/expedition/content/cards.js` | `CARD_IDS, CARDS, startingCards` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
-| <a id="u-bc07387029"></a>L8 | `../app/expedition/content/enemies.js` | `ENEMIES` | [`app/expedition/content/enemies.js`](02-backend.md#f-ed556a16a5) |
-| <a id="u-b30ede7f64"></a>L9 | `../app/expedition/content/events.js` | `EVENTS` | [`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd) |
-| <a id="u-07693d8228"></a>L10 | `../app/expedition/content/keywords.js` | `PROFESSIONS, STATUSES, TEAMS` | [`app/expedition/content/keywords.js`](02-backend.md#f-f02e1cb421) |
-| <a id="u-554683cbd0"></a>L11 | `../app/expedition/content/relics.js` | `RELICS` | [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) |
-| <a id="u-3fb86fa725"></a>L12 | `../app/expedition/content/squads.js` | `BORROWED, PROFESSION_BONUS` | [`app/expedition/content/squads.js`](02-backend.md#f-3777fedaa6) |
-| <a id="u-5134982907"></a>L13 | `../app/expedition/engine/battle.js` | `endTurn, playCard, startBattle` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
-| <a id="u-c38e8c010d"></a>L14 | `../app/expedition/engine/effects.js` | `drawCards, exhaustCard, healUnit, loseHp` | [`app/expedition/engine/effects.js`](02-backend.md#f-91219afc6f) |
-| <a id="u-a551478aef"></a>L15 | `../app/expedition/engine/loot.js` | `gainRelic, priceOf, rollCards` | [`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962) |
-| <a id="u-8d85728b0e"></a>L16 | `../app/expedition/engine/run.js` | `restAmount` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
-| <a id="u-18bcc1d167"></a>L17 | `../app/expedition/engine/text.js` | `cardParts, plain, triggerText` | [`app/expedition/engine/text.js`](02-backend.md#f-278ebd6f9b) |
-| <a id="u-6b709b5516"></a>L18 | `../app/expedition/engine/view.js` | `relicView` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
-| <a id="u-f01d0133c1"></a>L19 | `./expedition-kit.mjs` | `card, fight, happened, newRun, promised` | [`test/expedition-kit.mjs`](#f-9b5e6780b0) |
+| <a id="u-7a5ae19a8f"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-33a82714ef"></a>L3 | `node:test` | `test` | 外部模块 |
+| <a id="u-5d3e6e85f7"></a>L4 | `../app/expedition/content/chips.js` | `CHIP_IDS` | [`app/expedition/content/chips.js`](02-backend.md#f-075f8e9b21) |
+| <a id="u-e229a14ce3"></a>L5 | `../app/expedition/engine/fork.js` | `forkBattle` | [`app/expedition/engine/fork.js`](02-backend.md#f-b202a58866) |
+| <a id="u-959ee2a805"></a>L6 | `../app/expedition/engine/battle.js` | `playCard` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
+| <a id="u-64800c93d1"></a>L7 | `../app/expedition/engine/run.js` | `perform` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
+| <a id="u-2bc13dff63"></a>L8 | `../app/expedition/engine/traits.js` | `costOf, powerOf` | [`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600) |
+| <a id="u-ed24b8de13"></a>L9 | `../app/expedition/engine/view.js` | `publicRun` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
+| <a id="u-4bd1eaa02c"></a>L10 | `./expedition-rooms-kit.mjs` | `fight, makeCard` | [`test/expedition-rooms-kit.mjs`](#f-5b8281dbdb) |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-dc3ea15abe"></a>L21 | const | `RANDOM` | 目标随机、需要单独测的牌。 |  |
-| <a id="u-921ff24c75"></a>L24 | 函数 | `immediate(text)` | 从说明里去掉条件句和持续效果，只留打出时必然发生的。 | ← [`test('每张牌打出后发生的，和说明写的一样（原版和精修）')`](#u-ddd1f8a026) |
-| <a id="u-a3e2adc1d3"></a>L24 | 回调 | ↳ `text.split('。').filter(fn) callback(part)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-ddd1f8a026"></a>L26–45 | 语句 | `test('每张牌打出后发生的，和说明写的一样（原版和精修）')` | 每张牌的原版和精修都打一遍，事件和说明里的数字一致。 | → [`card`](#u-f3e91cc6d7) [`fight`](#u-44c1cb3308) [`playCard`](02-backend.md#u-fa76fc1641) [`plain`](02-backend.md#u-aef6ab1f32) [`cardParts`](02-backend.md#u-6e66dbc676) [`happened`](#u-7973596c70) …+2 |
-| <a id="u-a8547e779a"></a>L26–45 | 回调 | ↳ `test('每张牌打出后发生的，和说明写的一样（原版和精修）') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-ee85fb460d"></a>L39 | 回调 | 　↳ `def.fx.some(fn) callback(fx)` | （内联小回调） |  |
-| <a id="u-43bfe81877"></a>L40 | 回调 | 　↳ `events.filter(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-3b30104343"></a>L47–65 | 语句 | `test('随局面增加的牌、随机目标的牌、立刻结算灼燃的牌')` | 检查随局面增加、随机目标和立刻结算灼燃的牌。 | → [`hits`](#u-7aa8610290) [`total`](#u-4a9fa102fd) |
-| <a id="u-b2fed37c78"></a>L47–65 | 回调 | ↳ `test('随局面增加的牌、随机目标的牌、立刻结算灼燃的牌') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-4a9fa102fd"></a>L48–55 | 函数 | 　↳ `total(id, prepare = () => {}, up = false)` | 打出指定的牌，返回全部事件。 | → [`card`](#u-f3e91cc6d7) [`fight`](#u-44c1cb3308) [`playCard`](02-backend.md#u-fa76fc1641)<br>← [`test('随局面增加的牌、随机目标的牌、立刻结算灼燃的牌')`](#u-3b30104343) |
-| <a id="u-e8daca94e5"></a>L48 | 回调 | 　　↳ `(anonymous fn)()` | （内联小回调） |  |
-| <a id="u-7aa8610290"></a>L56 | 函数 | 　↳ `hits(events)` | 取出每段伤害。 | ← [`test('随局面增加的牌、随机目标的牌、立刻结算灼燃的牌')`](#u-3b30104343) |
-| <a id="u-7a293429be"></a>L56 | 回调 | 　　↳ `events.filter(fn) callback(event)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-af63da5141"></a>L56 | 回调 | 　　↳ `events.filter((event) => event.type === 'hit').map(fn) call…(event)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-ffa63a7483"></a>L57 | 回调 | 　↳ `total('warrior_pursue') callback({ battle })` | （内联小回调） |  |
-| <a id="u-841abd95d1"></a>L58 | 回调 | 　↳ `total('tank_edge') callback({ me })` | （内联小回调） |  |
-| <a id="u-ee938dd579"></a>L59 | 回调 | 　↳ `total('sig_hoshiguma') callback({ me })` | （内联小回调） |  |
-| <a id="u-2818347dc4"></a>L60 | 回调 | 　↳ `total('sig_mlynar') callback({ battle })` | （内联小回调） |  |
-| <a id="u-3cdf10f6dc"></a>L61 | 回调 | 　↳ `total('support_bless').find(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-db08bd5773"></a>L64 | 回调 | 　↳ `total('sig_logos').filter(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-fd763926d8"></a>L64 | 回调 | 　↳ `total('sig_logos').filter((event) => event.type === 'lose')…(event)` | （内联小回调） |  |
-| <a id="u-5477923d66"></a>L67–85 | 语句 | `test('带条件的效果：条件满足才生效')` | 条件满足和不满足时各测一次。 | → [`count`](#u-1e3e6bff27) [`run`](#u-e658be404e) |
-| <a id="u-9d7af0bff0"></a>L67–85 | 回调 | ↳ `test('带条件的效果：条件满足才生效') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-e658be404e"></a>L68–75 | 函数 | 　↳ `run(id, prepare)` | 摆好局面后打出一张牌，返回事件类型。 | → [`card`](#u-f3e91cc6d7) [`fight`](#u-44c1cb3308) [`playCard`](02-backend.md#u-fa76fc1641)<br>← [`test('带条件的效果：条件满足才生效')`](#u-5477923d66) |
-| <a id="u-3852a43494"></a>L74 | 回调 | 　　↳ `events.map(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-1e3e6bff27"></a>L76 | 函数 | 　↳ `count(types, type)` | 数某种事件出现几次。 | ← [`test('带条件的效果：条件满足才生效')`](#u-5477923d66) |
-| <a id="u-f6d558dbce"></a>L76 | 回调 | 　　↳ `types.filter(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-664b3c2fb6"></a>L77 | 回调 | 　↳ `run('pioneer_hold') callback({ battle })` | （内联小回调） |  |
-| <a id="u-b4ac193c48"></a>L78 | 回调 | 　↳ `run('pioneer_hold') callback({ battle })` | （内联小回调） |  |
-| <a id="u-9d20a2e998"></a>L79 | 回调 | 　↳ `run('special_ambush') callback()` | （内联小回调） |  |
-| <a id="u-95361a44bd"></a>L80 | 回调 | 　↳ `run('warrior_execute') callback({ foe })` | （内联小回调） |  |
-| <a id="u-24d2ab8d39"></a>L81 | 回调 | 　↳ `run('warrior_execute') callback()` | （内联小回调） |  |
-| <a id="u-9cbc99306b"></a>L82 | 回调 | 　↳ `run('sniper_weakspot') callback({ foe })` | （内联小回调） |  |
-| <a id="u-88da991022"></a>L83 | 回调 | 　↳ `run('sig_shining') callback({ me })` | （内联小回调） |  |
-| <a id="u-abfef5698d"></a>L84 | 回调 | 　↳ `run('sig_shining') callback()` | （内联小回调） |  |
-| <a id="u-6d729c17d1"></a>L87 | 函数 | `context({ run, battle }, events)` | 造一份效果结算的上下文。 | ← [`CAUSES.exhaust`](#u-f763a8aad9) [`CAUSES.heal`](#u-98bd2d7be0) [`CAUSES.hurt`](#u-935cb0a5e6) [`CAUSES.kill`](#u-f9f6a8b401) [`CAUSES.shuffle`](#u-e730cad38b) [`hurt`](#u-b916369df2) …+1 |
-| <a id="u-42b34e688b"></a>L90–110 | const | `CAUSES` 键：`turnStart` `turnEnd` `discard` `play` `playAttack` `playSkill` `exhaust` `heal` `hurt` `kill` `shuffle` `battleEnd` | 让每种触发时机发生一次的办法。 |  |
-| <a id="u-c298f38661"></a>L91 | 函数 | ↳ `CAUSES.turnStart(scene, events)` | 结束回合，进入下一回合。 | → [`endTurn`](02-backend.md#u-512bb486fe) |
-| <a id="u-0c2ab6d539"></a>L92 | 函数 | ↳ `CAUSES.turnEnd(scene, events)` | 结束回合，引发回合结束的触发。 | → [`endTurn`](02-backend.md#u-512bb486fe) |
-| <a id="u-a4e9d95425"></a>L93 | 函数 | ↳ `CAUSES.discard(scene, events)` | 打一张会弃牌的牌。 | → [`play`](#u-2baf0c9333) |
-| <a id="u-a7466fd9cf"></a>L94 | 函数 | ↳ `CAUSES.play(scene, events)` | 打出一张闪身，引发出牌的触发。 | → [`play`](#u-2baf0c9333) |
-| <a id="u-396722d91a"></a>L95 | 函数 | ↳ `CAUSES.playAttack(scene, events)` | 打一张攻击牌。 | → [`play`](#u-2baf0c9333) |
-| <a id="u-02a8f8505d"></a>L96 | 函数 | ↳ `CAUSES.playSkill(scene, events)` | 打一张技巧牌。 | → [`play`](#u-2baf0c9333) |
-| <a id="u-f763a8aad9"></a>L97 | 函数 | ↳ `CAUSES.exhaust(scene, events)` | 消耗一张牌。 | → [`exhaustCard`](02-backend.md#u-9605bc21b8) [`context`](#u-6d729c17d1) [`card`](#u-f3e91cc6d7) |
-| <a id="u-98bd2d7be0"></a>L98 | 函数 | ↳ `CAUSES.heal(scene, events)` | 回复一次生命。 | → [`healUnit`](02-backend.md#u-0f5fb0846d) [`context`](#u-6d729c17d1) |
-| <a id="u-935cb0a5e6"></a>L99 | 函数 | ↳ `CAUSES.hurt(scene, events)` | 失去一次生命。 | → [`loseHp`](02-backend.md#u-082b8724f3) [`context`](#u-6d729c17d1) |
-| <a id="u-f9f6a8b401"></a>L100 | 函数 | ↳ `CAUSES.kill(scene, events)` | 击倒第二名敌人。 | → [`loseHp`](02-backend.md#u-082b8724f3) [`context`](#u-6d729c17d1) |
-| <a id="u-e730cad38b"></a>L101–104 | 函数 | ↳ `CAUSES.shuffle(scene, events)` | 清空抽牌堆再抽牌，引发洗牌。 | → [`drawCards`](02-backend.md#u-6d7f390d28) [`context`](#u-6d729c17d1) |
-| <a id="u-3db962fd07"></a>L105–109 | 函数 | ↳ `CAUSES.battleEnd(scene, events)` | 用群攻一次打倒全部敌人。 | → [`play`](#u-2baf0c9333)<br>← [`test('队伍加成：每个职业的两档都触发，效果和说明一样')`](#u-91265fc8ab) |
-| <a id="u-2baf0c9333"></a>L112–117 | 函数 | `play({ run, battle }, id, events)` | 给手里塞一张指定的牌并打出。 | → [`card`](#u-f3e91cc6d7) [`playCard`](02-backend.md#u-fa76fc1641)<br>← [`CAUSES.discard`](#u-a4e9d95425) [`CAUSES.play`](#u-a7466fd9cf) [`CAUSES.playAttack`](#u-396722d91a) [`CAUSES.playSkill`](#u-02a8f8505d) [`CAUSES.battleEnd`](#u-3db962fd07) [`checked.thermometer`](#u-43a5a4949a) …+2 |
-| <a id="u-baa944f65e"></a>L120–130 | 函数 | `effectsAfter(events, mark, trigger, foes)` | 找到触发标记，取出其后的效果和说明里承诺的效果。 | → [`promised`](#u-db683542dd) [`triggerText`](02-backend.md#u-dd91040eda) [`happened`](#u-7973596c70)<br>← [`test('收藏品的触发：时机、次数和效果都和说明一样')`](#u-2fdd9e572d) [`test('队伍加成：每个职业的两档都触发，效果和说明一样')`](#u-91265fc8ab) |
-| <a id="u-35a117dc02"></a>L126–128 | 回调 | ↳ `got.forEach(fn) callback(item, index)` | 抽牌数多于承诺时按承诺的算，避免和后续抽牌混在一起。 |  |
-| <a id="u-f643d6b737"></a>L132–157 | 语句 | `test('持续牌：到了时机就触发，效果和说明一样')` | 每张持续牌到时机才触发，效果和说明一致。 | → [`card`](#u-f3e91cc6d7) [`fight`](#u-44c1cb3308) [`playCard`](02-backend.md#u-fa76fc1641) [`promised`](#u-db683542dd) [`triggerText`](02-backend.md#u-dd91040eda) [`happened`](#u-7973596c70) |
-| <a id="u-f4de4e43fe"></a>L132–157 | 回调 | ↳ `test('持续牌：到了时机就触发，效果和说明一样') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-b119b257af"></a>L134–155 | 回调 | 　↳ `CARDS.get(id).fx.filter((fx) => fx.op === 'aura').forEach(f…(aura)` | 测一个持续效果的原版和精修。 |  |
-| <a id="u-2144c1c983"></a>L134 | 回调 | 　↳ `CARDS.get(id).fx.filter(fn) callback(fx)` | （内联小回调） |  |
-| <a id="u-f7f22812ab"></a>L144 | 回调 | 　　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-f599ffe104"></a>L147 | 回调 | 　　↳ `events.findIndex(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-e8c1895764"></a>L151 | 回调 | 　　↳ `got.forEach(fn) callback(item, index)` | （内联小回调） |  |
-| <a id="u-1b9da8a38e"></a>L153 | 回调 | 　　↳ `got.map(fn) callback([kind, n])` | （内联小回调） |  |
-| <a id="u-17e6b99650"></a>L153 | 回调 | 　　↳ `want.map(fn) callback([kind, n])` | （内联小回调） |  |
-| <a id="u-2fdd9e572d"></a>L159–187 | 语句 | `test('收藏品的触发：时机、次数和效果都和说明一样')` | 每件有触发的收藏品按时机、次数和条件检查。 | → [`fight`](#u-44c1cb3308) [`effectsAfter`](#u-baa944f65e) [`strip`](#u-d2dfe56874) [`relicView`](02-backend.md#u-1853d08b4f) [`triggerText`](02-backend.md#u-dd91040eda) |
-| <a id="u-0d9890bd70"></a>L159–187 | 回调 | ↳ `test('收藏品的触发：时机、次数和效果都和说明一样') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-55d88d6668"></a>L170 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-7482a13be9"></a>L175 | 回调 | 　↳ `effectsAfter(events) callback(event)` | （内联小回调） |  |
-| <a id="u-d2dfe56874"></a>L176 | 函数 | 　↳ `strip(list)` | 只留效果种类和数值。 | ← [`test('收藏品的触发：时机、次数和效果都和说明一样')`](#u-2fdd9e572d) |
-| <a id="u-7c76182fe5"></a>L176 | 回调 | 　　↳ `list.map(fn) callback([kind, n])` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-6f88df1e78"></a>L182 | 回调 | 　↳ `more.some(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-8e0ab56f24"></a>L184 | 回调 | 　↳ `fight({ relics: [id] }).opening.some(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-7332cdbed2"></a>L189–213 | 语句 | `test('荆棘手套：每回合第一次受伤让全体敌人各失去 1 点生命，挡住的不算，换一场重新计')` | 手套的次数、全挡住不触发、跨战斗重新计数和说明文字。 | → [`fight`](#u-44c1cb3308) [`relicView`](02-backend.md#u-1853d08b4f) [`endTurn`](02-backend.md#u-512bb486fe) [`hurt`](#u-b916369df2) [`startBattle`](02-backend.md#u-e75b1f989b) |
-| <a id="u-0b7c6faacd"></a>L189–213 | 回调 | ↳ `test('荆棘手套：每回合第一次受伤让全体敌人各失去 1 点生命，挡住的不算，换一场重新计') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-b916369df2"></a>L191–195 | 函数 | 　↳ `hurt()` | 让我方受一次伤，返回敌人各失去多少生命。 | → [`loseHp`](02-backend.md#u-082b8724f3) [`context`](#u-6d729c17d1)<br>← [`test('荆棘手套：每回合第一次受伤让全体敌人各失去 1 点生命，挡住的不算，换一场重新计')`](#u-7332cdbed2) |
-| <a id="u-0d27a88e48"></a>L194 | 回调 | 　　↳ `events.filter(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-3745294196"></a>L194 | 回调 | 　　↳ `events.filter((event) => event.type === 'lose' && event.who…(event)` | （内联小回调） |  |
-| <a id="u-9f3dac43c1"></a>L202 | 回调 | 　↳ `blocked.some(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-f4330cf51c"></a>L202 | 回调 | 　↳ `blocked.some(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-93d143ac0b"></a>L215–223 | 语句 | `test('荆棘手套：改之前开的局接着打不出错，已经拿到的反击留着')` | 旧局带着旧手套接着打不出错，已有的反击保留。 | → [`fight`](#u-44c1cb3308) [`endTurn`](02-backend.md#u-512bb486fe) |
-| <a id="u-b826f3e80d"></a>L215–223 | 回调 | ↳ `test('荆棘手套：改之前开的局接着打不出错，已经拿到的反击留着') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-eface63b15"></a>L221 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-453b0d1341"></a>L225–279 | 语句 | `test('收藏品的常驻修正逐个生效')` | 每件带常驻修正的收藏品都有对应检查，一件不漏。 |  |
-| <a id="u-a36f52fe71"></a>L225–279 | 回调 | ↳ `test('收藏品的常驻修正逐个生效') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-f67ee66886"></a>L226 | 函数 | 　↳ `has(...ids)` | 摆一场带指定收藏品的战斗。 | → [`fight`](#u-44c1cb3308)<br>← [`checked.thermometer`](#u-43a5a4949a) [`checked.rope`](#u-e9c60d49ac) [`checked.lens`](#u-1895df64c7) [`checked.needle`](#u-37d3416f87) [`checked.reactor`](#u-f6671834d3) [`checked.backpack`](#u-32e35c4e61) …+4 |
-| <a id="u-43a5a4949a"></a>L228–232 | 函数 | 　↳ `checked.thermometer()` | 施加灼燃多 1 层。 | → [`has`](#u-f67ee66886) [`play`](#u-2baf0c9333) |
-| <a id="u-e9c60d49ac"></a>L233–237 | 函数 | 　↳ `checked.rope()` | 施加束缚多 1 层。 | → [`has`](#u-f67ee66886) [`play`](#u-2baf0c9333) |
-| <a id="u-1895df64c7"></a>L238–244 | 函数 | 　↳ `checked.lens()` | 易伤伤害提高到 175%。 | → [`has`](#u-f67ee66886) [`play`](#u-2baf0c9333) |
-| <a id="u-4a59e377e9"></a>L243 | 回调 | 　　↳ `events.find(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-37d3416f87"></a>L245–251 | 函数 | 　↳ `checked.needle()` | 倒下时回复一次，第二次就输。 | → [`has`](#u-f67ee66886) [`loseHp`](02-backend.md#u-082b8724f3) [`context`](#u-6d729c17d1) |
-| <a id="u-f6671834d3"></a>L252–256 | 函数 | 　↳ `checked.reactor()` | 费用多 1、抽牌少 1。 | → [`has`](#u-f67ee66886) |
-| <a id="u-169f23afeb"></a>L254 | 回调 | 　　↳ `opening.find(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-63155c06db"></a>L255 | 回调 | 　　↳ `opening.filter(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-32e35c4e61"></a>L257–260 | 函数 | 　↳ `checked.backpack()` | 费用多 1、休整回复变少。 | → [`has`](#u-f67ee66886) [`restAmount`](02-backend.md#u-dc90518d6a) |
-| <a id="u-30a6697b1b"></a>L258 | 回调 | 　　↳ `has('backpack').opening.find(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-28ef472865"></a>L261 | 函数 | 　↳ `checked.recorder()` | 第一回合共抽 7 张。 | → [`has`](#u-f67ee66886) |
-| <a id="u-2aeb0d913e"></a>L261 | 回调 | 　　↳ `has('recorder').opening.filter(fn) callback(event)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-16f5aa2cd2"></a>L262–270 | 函数 | 　↳ `checked.bulwark()` | 回合开始保留一半护盾。 | → [`has`](#u-f67ee66886) [`endTurn`](02-backend.md#u-512bb486fe) |
-| <a id="u-25357c2e3d"></a>L267 | 回调 | 　　↳ `events.find(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-08eda2aa3c"></a>L268 | 回调 | 　　↳ `events.slice(0, events.indexOf(kept)).filter(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-65cbf0c9ec"></a>L271 | 函数 | 　↳ `checked.card()` | 行商打八折。 | → [`priceOf`](02-backend.md#u-7fa21abc59) [`has`](#u-f67ee66886) |
-| <a id="u-b4f677a5ab"></a>L272 | 函数 | 　↳ `checked.lunchbox()` | 休整回复变多。 | → [`restAmount`](02-backend.md#u-dc90518d6a) [`has`](#u-f67ee66886) |
-| <a id="u-cc999ac6e0"></a>L273 | 函数 | 　↳ `checked.map()` | 说明写着补给 +30%。 | → [`relicView`](02-backend.md#u-1853d08b4f) |
-| <a id="u-52c8d4c035"></a>L274 | 函数 | 　↳ `checked.sketchbook()` | 说明写着多 1 张可选。 | → [`relicView`](02-backend.md#u-1853d08b4f) |
-| <a id="u-d058b0d9ae"></a>L276 | 回调 | 　↳ `[...RELICS.values()].filter(fn) callback(relic)` | （内联小回调） |  |
-| <a id="u-a47689824d"></a>L276 | 回调 | 　↳ `[...RELICS.values()].filter((relic) => relic.mods).map(fn) …(relic)` | （内联小回调） |  |
-| <a id="u-5ab80d377f"></a>L281–290 | 语句 | `test('拿到就生效的收藏品')` | 检查补给、生命上限和随机精修立刻生效。 | → [`newRun`](#u-0cb7f86f25) [`gainRelic`](02-backend.md#u-d545e46a4b) |
-| <a id="u-0d53f659ea"></a>L281–290 | 回调 | ↳ `test('拿到就生效的收藏品') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-b5c0bb6359"></a>L289 | 回调 | 　↳ `run.deck.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-91265fc8ab"></a>L292–306 | 语句 | `test('队伍加成：每个职业的两档都触发，效果和说明一样')` | 每个职业的两档加成都触发且效果一致。 | → [`getCatalogPayload`](02-backend.md#u-07c75f3369) [`fight`](#u-44c1cb3308) [`CAUSES.battleEnd`](#u-3db962fd07) [`effectsAfter`](#u-baa944f65e) |
-| <a id="u-0ca2612fd0"></a>L292–306 | 回调 | ↳ `test('队伍加成：每个职业的两档都触发，效果和说明一样') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-67a88fd997"></a>L293 | 回调 | 　↳ `getCatalogPayload().cards.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-ca9772fc92"></a>L295–304 | 回调 | 　↳ `levels.forEach(fn) callback([trigger], level)` | 组一支凑够人数的队伍，检查这一档加成。 |  |
-| <a id="u-9bee1a73e6"></a>L296 | 回调 | 　　↳ `cards.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-40fd5c56c8"></a>L297 | 回调 | 　　↳ `cards.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-7c3e77d911"></a>L298 | 回调 | 　　↳ `[...same, ...rest].map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-1869dbe770"></a>L302 | 回调 | 　　↳ `effectsAfter(events) callback(event)` | （内联小回调） |  |
-| <a id="u-f058aeae01"></a>L303 | 回调 | 　　↳ `got.map(fn) callback([kind, n])` | （内联小回调） |  |
-| <a id="u-14a5e8e075"></a>L303 | 回调 | 　　↳ `want.map(fn) callback([kind, n])` | （内联小回调） |  |
-| <a id="u-c488bb7b56"></a>L308–323 | 语句 | `test('内容数量和要求一致')` | 检查状态、敌人、收藏品、际遇和专属牌的数量，名字和效果不重复。 | → [`kinds`](#u-e552b552c2) [`relicView`](02-backend.md#u-1853d08b4f) |
-| <a id="u-f5a6465023"></a>L308–323 | 回调 | ↳ `test('内容数量和要求一致') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-e552b552c2"></a>L309 | 函数 | 　↳ `kinds(kind)` | 取某一类敌人。 | ← [`test('内容数量和要求一致')`](#u-c488bb7b56) |
-| <a id="u-ff96bfc82d"></a>L309 | 回调 | 　　↳ `[...ENEMIES.values()].filter(fn) callback(enemy)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-4c7faa866e"></a>L315 | 回调 | 　↳ `CARD_IDS.filter(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-49c39b45be"></a>L316 | 回调 | 　↳ `[...RELICS.values()].map(fn) callback(relic)` | （内联小回调） |  |
-| <a id="u-1d0d3788c5"></a>L317 | 回调 | 　↳ `[...CARDS.values()].map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-5314850339"></a>L318 | 回调 | 　↳ `[...RELICS.keys()].map(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-b3df4dfc98"></a>L321 | 回调 | 　↳ `[...CARDS.values()].filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-0e575882f8"></a>L325–335 | 语句 | `test('敌人、专属牌和借用干员都是目录里真有的干员，首领是 6 星精二')` | 检查干员 id 存在、首领是 6 星精二、动作顺序都有定义。 | → [`getCard`](02-backend.md#u-f490bffee4) [`getCatalogPayload`](02-backend.md#u-07c75f3369) |
-| <a id="u-d7fd98b30a"></a>L325–335 | 回调 | ↳ `test('敌人、专属牌和借用干员都是目录里真有的干员，首领是 6 星精二') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-d784261684"></a>L332 | 回调 | 　↳ `CARD_IDS.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-accb471273"></a>L337–347 | 语句 | `test('每位干员固定带三张牌，有攻有防；同职业的带法不止一种')` | 检查分配稳定、有攻有防，同职业至少 6 种带法。 | → [`getCatalogPayload`](02-backend.md#u-07c75f3369) [`startingCards`](02-backend.md#u-3b3afc1ec4) |
-| <a id="u-00d2dfc2c4"></a>L337–347 | 回调 | ↳ `test('每位干员固定带三张牌，有攻有防；同职业的带法不止一种') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-5bb206f794"></a>L342 | 回调 | 　↳ `CARDS.get(list[0]).fx.some(fn) callback(fx)` | （内联小回调） |  |
-| <a id="u-8ed7d7f7c9"></a>L343 | 回调 | 　↳ `CARDS.get(list[1]).fx.some(fn) callback(fx)` | （内联小回调） |  |
-| <a id="u-6a0f1afbce"></a>L349–360 | 语句 | `test('一次摆出来的牌里，同一位干员最多两张：行商五张、强敌四张都一样，没有客串也摆得满')` | 三百个种子下，行商和强敌奖励里同一位干员都不超过两张，且数量摆满。 | → [`newRun`](#u-0cb7f86f25) [`rollCards`](02-backend.md#u-9226a87d8b) |
-| <a id="u-b1ec0fa60d"></a>L349–360 | 回调 | ↳ `test('一次摆出来的牌里，同一位干员最多两张：行商五张、强敌四张都一样，没有客串也摆得满') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-b2873b238a"></a>L354 | 回调 | 　↳ `rollCards(run, kind, count).map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-0ef06c0b78"></a>L356 | 回调 | 　↳ `keys.every(fn) callback(key)` | （内联小回调） |  |
-| <a id="u-17c7238f10"></a>L356 | 回调 | 　　↳ `keys.filter(fn) callback(other)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-d6c69be919"></a>L362–367 | 语句 | `test('三选一里会出现没带来的干员的牌')` | 检查队外干员的牌会出现并带标记。 | → [`newRun`](#u-0cb7f86f25) [`rollCards`](02-backend.md#u-9226a87d8b) |
-| <a id="u-1d77b26ed7"></a>L362–367 | 回调 | ↳ `test('三选一里会出现没带来的干员的牌') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-1c2eb6fcd2"></a>L364 | 回调 | 　↳ `Array.from({ length: 40 }) callback()` | （内联小回调） |  |
-| <a id="u-c54c13bd8f"></a>L365 | 回调 | 　↳ `seen.some(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-3e5949c330"></a>L366 | 回调 | 　↳ `seen.every(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-096379598d"></a>L12 | const | `CUT` | （待补） |  |
+| <a id="u-d46b9278a4"></a>L13 | const | `tested` | （待补） |  |
+| <a id="u-f30739bee7"></a>L14–17 | 函数 | `chipTest(id, name, run)` | （待补） | ← [`chipTest('nimble')`](#u-87f0a9b9bb) [`chipTest('hold')`](#u-60992a4f5a) [`chipTest('circuit')`](#u-d9a291b3af) [`chipTest('echo')`](#u-7caf3e004e) [`chipTest('recall')`](#u-0e367bea57) [`chipTest('light')`](#u-b6bd353dee) …+7 |
+| <a id="u-0d8ec8cf7f"></a>L18 | 函数 | `lostBy(foe)` | （待补） | ← [`chipTest('nimble')`](#u-87f0a9b9bb) [`chipTest('echo')`](#u-7caf3e004e) [`chipTest('over')`](#u-1dc6da7bcc) [`test('预计伤害把芯片算在内，算预计不会用掉双响')`](#u-69d19a4c81) |
+| <a id="u-504b98eefd"></a>L19 | 函数 | `play(run, card, target = 'e1')` | （待补） | → [`perform`](02-backend.md#u-c7699946a5)<br>← [`chipTest('nimble')`](#u-87f0a9b9bb) [`chipTest('circuit')`](#u-d9a291b3af) [`chipTest('echo')`](#u-7caf3e004e) [`chipTest('recall')`](#u-0e367bea57) [`chipTest('over')`](#u-1dc6da7bcc) [`chipTest('relay')`](#u-d270cc8ab1) …+3 |
+| <a id="u-87f0a9b9bb"></a>L21–28 | 语句 | `chipTest('nimble')` | （待补） | → [`chipTest`](#u-f30739bee7) [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`play`](#u-504b98eefd) [`perform`](02-backend.md#u-c7699946a5) [`lostBy`](#u-0d8ec8cf7f) |
+| <a id="u-911617ef15"></a>L21–28 | 回调 | ↳ `chipTest('nimble') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-31b30b9340"></a>L26 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-60992a4f5a"></a>L30–35 | 语句 | `chipTest('hold')` | （待补） | → [`chipTest`](#u-f30739bee7) [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-0d585e46e0"></a>L30–35 | 回调 | ↳ `chipTest('hold') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-af01434c94"></a>L34 | 回调 | 　↳ `battle.hand.some(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-9f4637416d"></a>L34 | 回调 | 　↳ `battle.hand.some(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-d9a291b3af"></a>L37–43 | 语句 | `chipTest('circuit')` | （待补） | → [`chipTest`](#u-f30739bee7) [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`play`](#u-504b98eefd) |
+| <a id="u-5262953718"></a>L37–43 | 回调 | ↳ `chipTest('circuit') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-44bd6bf560"></a>L41 | 回调 | 　↳ `events.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-7caf3e004e"></a>L45–54 | 语句 | `chipTest('echo')` | （待补） | → [`chipTest`](#u-f30739bee7) [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`play`](#u-504b98eefd) [`lostBy`](#u-0d8ec8cf7f) |
+| <a id="u-8e51e21576"></a>L45–54 | 回调 | ↳ `chipTest('echo') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4a98e15a38"></a>L50 | 回调 | 　↳ `battle.discard.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-0e367bea57"></a>L56–63 | 语句 | `chipTest('recall')` | （待补） | → [`chipTest`](#u-f30739bee7) [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`play`](#u-504b98eefd) |
+| <a id="u-79be1aa645"></a>L56–63 | 回调 | ↳ `chipTest('recall') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-b6bd353dee"></a>L65–70 | 语句 | `chipTest('light')` | （待补） | → [`chipTest`](#u-f30739bee7) [`fight`](#u-27983c2af8) [`costOf`](02-backend.md#u-ac058e39b6) [`makeCard`](#u-ccfb84741b) |
+| <a id="u-9bf9e02af0"></a>L65–70 | 回调 | ↳ `chipTest('light') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1dc6da7bcc"></a>L72–78 | 语句 | `chipTest('over')` | （待补） | → [`chipTest`](#u-f30739bee7) [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`publicRun`](02-backend.md#u-918c3673f7) [`play`](#u-504b98eefd) [`lostBy`](#u-0d8ec8cf7f) |
+| <a id="u-f5f2fc48fe"></a>L72–78 | 回调 | ↳ `chipTest('over') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e11de78840"></a>L80–86 | 语句 | `chipTest('prime')` | （待补） | → [`chipTest`](#u-f30739bee7) [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) |
+| <a id="u-c51f050bdf"></a>L80–86 | 回调 | ↳ `chipTest('prime') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d8d8b073f3"></a>L83 | 回调 | 　↳ `Array.from({ length: 25 }) callback()` | （内联小回调） |  |
+| <a id="u-a1fca61dec"></a>L84 | 回调 | 　↳ `battle.hand.some(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-d270cc8ab1"></a>L88–98 | 语句 | `chipTest('relay')` | （待补） | → [`chipTest`](#u-f30739bee7) [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`play`](#u-504b98eefd) [`costOf`](02-backend.md#u-ac058e39b6) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-94b5fdc928"></a>L88–98 | 回调 | ↳ `chipTest('relay') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-232925caa6"></a>L100–110 | 语句 | `chipTest('reap')` | （待补） | → [`chipTest`](#u-f30739bee7) [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`play`](#u-504b98eefd) |
+| <a id="u-2d90652cd3"></a>L100–110 | 回调 | ↳ `chipTest('reap') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d87de58daa"></a>L112–124 | 语句 | `chipTest('notch')` | （待补） | → [`chipTest`](#u-f30739bee7) [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`playCard`](02-backend.md#u-b6ff5a5e45) [`forkBattle`](02-backend.md#u-cdbd890670) [`play`](#u-504b98eefd) …+1 |
+| <a id="u-d30df4e13a"></a>L112–124 | 回调 | ↳ `chipTest('notch') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f812690a6d"></a>L126–132 | 语句 | `chipTest('charge')` | （待补） | → [`chipTest`](#u-f30739bee7) [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) |
+| <a id="u-46f4e746cc"></a>L126–132 | 回调 | ↳ `chipTest('charge') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-15a3e4499e"></a>L129 | 回调 | 　↳ `battle.hand.some(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-057628011f"></a>L130 | 回调 | 　↳ `opening.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-9795a0aa6b"></a>L131 | 回调 | 　↳ `opening.findLast(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-2213d2faf6"></a>L134–139 | 语句 | `chipTest('resonate')` | （待补） | → [`chipTest`](#u-f30739bee7) [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`powerOf`](02-backend.md#u-181b1d32cc) |
+| <a id="u-5d53e80a5a"></a>L134–139 | 回调 | ↳ `chipTest('resonate') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-82fa4e78ee"></a>L141 | 语句 | `test('每一枚芯片都测到了')` | （待补） |  |
+| <a id="u-7a3f65d6d5"></a>L141 | 回调 | ↳ `test('每一枚芯片都测到了') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-69d19a4c81"></a>L143–150 | 语句 | `test('预计伤害把芯片算在内，算预计不会用掉双响')` | （待补） | → [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`publicRun`](02-backend.md#u-918c3673f7) [`play`](#u-504b98eefd) [`lostBy`](#u-0d8ec8cf7f) |
+| <a id="u-fd64148a0e"></a>L143–150 | 回调 | ↳ `test('预计伤害把芯片算在内，算预计不会用掉双响') callback()` | （与所在语句同范围，说明见其上级） |  |
+
+### `test/expedition-content.test.mjs` <a id="f-158212eb1e"></a>
+
+> ⚠️（代码已改，这段说明待核对）远征内容的测试：每张牌、每件收藏品和加成真打一遍，与说明逐项比对，并检查内容数量。
+
+- 类型 js · 179 行 · 10,114 字节 · blob `1b9dab010d` · 解析：acorn (module) · 索引单元 80
+- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/enemies.js`](02-backend.md#f-ed556a16a5)、[`app/expedition/content/pairs.js`](02-backend.md#f-2a7d2f0ac2)、[`app/expedition/content/roster.js`](02-backend.md#f-24afa6116d)、[`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962)、[`app/expedition/engine/text.js`](02-backend.md#f-278ebd6f9b)、[`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600)、[`app/expedition/engine/values.js`](02-backend.md#f-962c38c450)、[`test/expedition-kit.mjs`](#f-9b5e6780b0)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-4248795263"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-ac5332c098"></a>L3 | `node:test` | `test` | 外部模块 |
+| <a id="u-1801ddf5e5"></a>L4 | `../app/catalog.js` | `getCard` | [`app/catalog.js`](02-backend.md#f-46d4d69acf) |
+| <a id="u-42ec3ce899"></a>L5 | `../app/expedition/content/cards.js` | `ACE, CARD_IDS, CARDS, cardsOf, linksOf, startingCards` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
+| <a id="u-cc3a34988e"></a>L6 | `../app/expedition/content/enemies.js` | `ENEMIES` | [`app/expedition/content/enemies.js`](02-backend.md#f-ed556a16a5) |
+| <a id="u-fab6568ef0"></a>L7 | `../app/expedition/content/pairs.js` | `pairNote` | [`app/expedition/content/pairs.js`](02-backend.md#f-2a7d2f0ac2) |
+| <a id="u-0351bd3007"></a>L8 | `../app/expedition/content/roster.js` | `OPERATORS` | [`app/expedition/content/roster.js`](02-backend.md#f-24afa6116d) |
+| <a id="u-527980f344"></a>L9 | `../app/expedition/engine/loot.js` | `rollCards` | [`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962) |
+| <a id="u-6ae39077b8"></a>L10 | `../app/expedition/engine/text.js` | `cardParts, plain` | [`app/expedition/engine/text.js`](02-backend.md#f-278ebd6f9b) |
+| <a id="u-38a57d1f7b"></a>L11 | `../app/expedition/engine/traits.js` | `face` | [`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600) |
+| <a id="u-6697d086e3"></a>L12 | `../app/expedition/engine/values.js` | `val` | [`app/expedition/engine/values.js`](02-backend.md#f-962c38c450) |
+| <a id="u-e1e5b72472"></a>L13 | `./expedition-kit.mjs` | `card, cast, CODES, happened, newRun, numbers, promised` | [`test/expedition-kit.mjs`](#f-9b5e6780b0) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-09ec5278b0"></a>L15 | const | `BOTH` | （待补） |  |
+| <a id="u-c58f2b4ea0"></a>L15 | 回调 | ↳ `CARD_IDS.flatMap(fn) callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3bc116c827"></a>L16 | const | `PLAIN_OPS` | （待补） |  |
+| <a id="u-d3eb35a2db"></a>L17 | 函数 | `immediate(text)` | ⚠️（代码已改，这段说明待核对）从说明里去掉条件句和持续效果，只留打出时必然发生的。 | ← [`test('效果全是通用写法的牌：打出后发生的，和说明写的一样（原版和精修）')`](#u-ede98b8bfd) |
+| <a id="u-20838cbaff"></a>L17 | 回调 | ↳ `text.split('。').filter(fn) callback(part)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ede98b8bfd"></a>L19–32 | 语句 | `test('效果全是通用写法的牌：打出后发生的，和说明写的一样（原版和精修）')` | （待补） | → [`face`](02-backend.md#u-5485952239) [`card`](#u-dd3f0889ff) [`cast`](#u-80dc9e01d2) [`plain`](02-backend.md#u-2491385dc4) [`cardParts`](02-backend.md#u-b66c8f7ea6) [`happened`](#u-9ce074e256) …+2 |
+| <a id="u-fd8df78e41"></a>L19–32 | 回调 | ↳ `test('效果全是通用写法的牌：打出后发生的，和说明写的一样（原版和精修）') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f332a533e8"></a>L23 | 回调 | 　↳ `def.fx.every(fn) callback(fx)` | （内联小回调） |  |
+| <a id="u-edd84b4cc8"></a>L24 | 函数 | 　↳ `prepare({ battle: b, me })` | （待补） |  |
+| <a id="u-f8b3938141"></a>L26 | 回调 | 　↳ `events.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-cafe6c3ea4"></a>L28 | 回调 | 　↳ `battle.exhaust.some(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-ab630ac5df"></a>L34–44 | 语句 | `test('每张牌的说明：没有写坏的数字，精修一定有变化，句子不重复')` | （待补） | → [`plain`](02-backend.md#u-2491385dc4) [`cardParts`](02-backend.md#u-b66c8f7ea6) [`card`](#u-dd3f0889ff) [`cost`](#u-8e978345d0) |
+| <a id="u-01e2f71f54"></a>L34–44 | 回调 | ↳ `test('每张牌的说明：没有写坏的数字，精修一定有变化，句子不重复') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f40cf5e114"></a>L36 | 回调 | 　↳ `[false, true].map(fn) callback(up)` | （内联小回调） |  |
+| <a id="u-8e978345d0"></a>L41 | 函数 | 　↳ `cost(up)` | ⚠️（代码已改，这段说明待核对）在 `choosePicks` 里给手牌排丢弃顺序，在 `eventAction` 里算选项最多掉多少生命。 | → [`face`](02-backend.md#u-5485952239) [`card`](#u-dd3f0889ff)<br>← [`test('每张牌的说明：没有写坏的数字，精修一定有变化，句子不重复')`](#u-ab630ac5df) |
+| <a id="u-d7585bac02"></a>L46–56 | 语句 | `test('没有一张牌自己既造成伤害又给护盾，小牌和联动牌也一样')` | （待补） |  |
+| <a id="u-3842cc49f2"></a>L46–56 | 回调 | ↳ `test('没有一张牌自己既造成伤害又给护盾，小牌和联动牌也一样') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1dc1c7bb2b"></a>L48 | 函数 | 　↳ `flat(list)` | （待补） |  |
+| <a id="u-f43d0fbc77"></a>L48 | 回调 | 　　↳ `list.flatMap(fn) callback(fx)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-6d59c57dbf"></a>L51 | 回调 | 　↳ `fx.some(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-936cb51c89"></a>L52 | 回调 | 　↳ `fx.some(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-0eceaac859"></a>L59–70 | 函数 | `worth(def, up)` | （待补） | → [`val`](02-backend.md#u-01b4c0de53)<br>← [`test('数值有上下限：固定数字的牌，同样费用值的点数差不离，没有废牌和离谱的牌')`](#u-a1bb54f0c4) |
+| <a id="u-a1bb54f0c4"></a>L72–83 | 语句 | `test('数值有上下限：固定数字的牌，同样费用值的点数差不离，没有废牌和离谱的牌')` | （待补） | → [`face`](02-backend.md#u-5485952239) [`card`](#u-dd3f0889ff) [`val`](02-backend.md#u-01b4c0de53) [`worth`](#u-0eceaac859) |
+| <a id="u-6db493a646"></a>L72–83 | 回调 | ↳ `test('数值有上下限：固定数字的牌，同样费用值的点数差不离，没有废牌和离谱的牌') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d9d4ff5787"></a>L77 | 回调 | 　↳ `def.fx.every(fn) callback(fx)` | （内联小回调） |  |
+| <a id="u-2e6a0cf521"></a>L79 | 回调 | 　↳ `LIMITS[val(def.cost, up)].map(fn) callback(n, index)` | （内联小回调） |  |
+| <a id="u-bce66f42e9"></a>L85–99 | 语句 | `test('每位干员的牌：起始 3 种、王牌 3 到 4 张、持续牌 4 张以上，常见牌里只加数字的不超过 3 张')` | （待补） | → [`tier`](#u-a82dd5570a) [`cardsOf`](02-backend.md#u-03c61b0b8f) |
+| <a id="u-87780ff025"></a>L85–99 | 回调 | ↳ `test('每位干员的牌：起始 3 种、王牌 3 到 4 张、持续牌 4 张以上，常见牌里只加数字的不超过 3 张')…()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a82dd5570a"></a>L87 | 函数 | 　↳ `tier(n)` | （待补） | ← [`test('每位干员的牌：起始 3 种、王牌 3 到 4 张、持续牌 4 张以上，常见牌里只加数字的不超过 3 张')`](#u-bce66f42e9) |
+| <a id="u-3e41dd8331"></a>L87 | 回调 | 　　↳ `op.cards.filter(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-94359f7fc0"></a>L91 | 回调 | 　↳ `op.cards.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-d4fd24f114"></a>L92 | 回调 | 　↳ `tier(1).filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-012b7dc8c3"></a>L92 | 回调 | 　　↳ `item.fx.every(fn) callback(fx)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-659e6d01e6"></a>L93 | 回调 | 　↳ `dull.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-c3ff8d80c1"></a>L94 | 回调 | 　↳ `tier(ACE).map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-4fcdd69fc2"></a>L101–105 | 语句 | `test('持续牌都改规则或挂触发，不是单纯加数字')` | （待补） |  |
+| <a id="u-9a6779b334"></a>L101–105 | 回调 | ↳ `test('持续牌都改规则或挂触发，不是单纯加数字') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-44028cfcd7"></a>L102 | 回调 | 　↳ `[...CARDS.values()].filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-22308f099e"></a>L103 | 回调 | 　↳ `def.fx.every(fn) callback(fx)` | （内联小回调） |  |
+| <a id="u-f706f7aaf3"></a>L107–111 | 语句 | `test('名字、代号不重复，干员和卡面都在目录里')` | （待补） | → [`getCard`](02-backend.md#u-f490bffee4) [`plain`](02-backend.md#u-2491385dc4) [`cardParts`](02-backend.md#u-b66c8f7ea6) [`card`](#u-dd3f0889ff) |
+| <a id="u-02018c8790"></a>L107–111 | 回调 | ↳ `test('名字、代号不重复，干员和卡面都在目录里') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2f4680f00d"></a>L108 | 回调 | 　↳ `[...CARDS.values()].map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-7a16dd4046"></a>L113–122 | 语句 | `test('起始牌组：单人 10 张，双人每位 5 张，三人每位 4 张，都有攻有防')` | （待补） | → [`startingCards`](02-backend.md#u-39a30358a5) |
+| <a id="u-b845e26923"></a>L113–122 | 回调 | ↳ `test('起始牌组：单人 10 张，双人每位 5 张，三人每位 4 张，都有攻有防') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-45a887ad06"></a>L116 | 回调 | 　↳ `startingCards(code, size).map(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-f90300a615"></a>L116 | 回调 | 　　↳ `CARDS.get(id).fx.map(fn) callback(fx)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-49943a2551"></a>L118 | 回调 | 　↳ `kinds.some(fn) callback(ops)` | （内联小回调） |  |
+| <a id="u-3759eb39b6"></a>L119 | 回调 | 　↳ `kinds.some(fn) callback(ops)` | （内联小回调） |  |
+| <a id="u-4a391ddb72"></a>L119 | 回调 | 　　↳ `ops.some(fn) callback(op)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-fabeae7965"></a>L124–137 | 语句 | `test('联动牌：两位都在队里才会出现；每两位都有一句话')` | （待补） | → [`linksOf`](02-backend.md#u-87d5b7f56e) [`pairNote`](02-backend.md#u-60e6c70315) [`met`](#u-7481056393) [`cast`](#u-80dc9e01d2) |
+| <a id="u-da7c137b3e"></a>L124–137 | 回调 | ↳ `test('联动牌：两位都在队里才会出现；每两位都有一句话') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7481056393"></a>L128–131 | 函数 | 　↳ `met(squad)` | （待补） | → [`newRun`](#u-f304b5322b) [`rollCards`](02-backend.md#u-6c0d34958f)<br>← [`test('联动牌：两位都在队里才会出现；每两位都有一句话')`](#u-fabeae7965) |
+| <a id="u-f6d2ab5331"></a>L130 | 回调 | 　　↳ `Array.from({ length: 200 }) callback()` | （内联小回调） |  |
+| <a id="u-f70537eaf1"></a>L130 | 回调 | 　　↳ `Array.from({ length: 200 }, () => rollCards(run, 'battle', …(item)` | （内联小回调） |  |
+| <a id="u-fabe9ccf56"></a>L130 | 回调 | 　　↳ `Array.from({ length: 200 }, () => rollCards(run, 'battle', …(def)` | （内联小回调） |  |
+| <a id="u-64a5cc90e8"></a>L130 | 回调 | 　　↳ `Array.from({ length: 200 }, () => rollCards(run, 'battle', …(def)` | （内联小回调） |  |
+| <a id="u-6385dc0450"></a>L135 | 回调 | 　↳ `events.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-b34b60a5b2"></a>L139–153 | 语句 | `test('三选一只给队里的人的牌和中立牌，各不相同；首领只给王牌')` | （待补） | → [`newRun`](#u-f304b5322b) [`rollCards`](02-backend.md#u-6c0d34958f) |
+| <a id="u-b5dbef8f51"></a>L139–153 | 回调 | ↳ `test('三选一只给队里的人的牌和中立牌，各不相同；首领只给王牌') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7da7a7901d"></a>L144 | 回调 | 　↳ `list.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-68ce927dd7"></a>L155–166 | 语句 | `test('敌人：都有官方编号和名字，行动都写全了；每层两位首领、三种强敌、十种一般敌人')` | （待补） | → [`count`](#u-8a9cc58c4a) |
+| <a id="u-470ffa5261"></a>L155–166 | 回调 | ↳ `test('敌人：都有官方编号和名字，行动都写全了；每层两位首领、三种强敌、十种一般敌人') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-8a9cc58c4a"></a>L162 | 函数 | 　↳ `count(kind)` | ⚠️（代码已改，这段说明待核对）数某种事件出现几次。 | ← [`test('敌人：都有官方编号和名字，行动都写全了；每层两位首领、三种强敌、十种一般敌人')`](#u-68ce927dd7) |
+| <a id="u-5b027d87da"></a>L162 | 回调 | 　　↳ `list.filter(fn) callback(enemy)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-dfa4e05a3f"></a>L168–179 | 语句 | `test('中立牌里靠局面的：第一张、手牌打空、花光费用')` | （待补） | → [`numbers`](#u-5073e030e1) [`cast`](#u-80dc9e01d2) [`card`](#u-dd3f0889ff) |
+| <a id="u-95dd528d55"></a>L168–179 | 回调 | ↳ `test('中立牌里靠局面的：第一张、手牌打空、花光费用') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-532f620cd0"></a>L170 | 函数 | 　↳ `prepare({ battle })` | （待补） |  |
+| <a id="u-7473398d40"></a>L173 | 函数 | 　↳ `prepare({ battle })` | （待补） |  |
 
 ### `test/expedition-engine.test.mjs` <a id="f-1a3672fe05"></a>
 
-> 远征规则的测试：结算顺序、状态、意图、阶段、路线、整局流程、计分和信息不泄漏。
+> ⚠️（代码已改，这段说明待核对）远征规则的测试：结算顺序、状态、意图、阶段、路线、整局流程、计分和信息不泄漏。
 
-- 类型 js · 380 行 · 18,018 字节 · blob `fc99245a1a` · 解析：acorn (module) · 索引单元 118
-- 引用：[`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef)、[`app/expedition/content/depths.js`](02-backend.md#f-1b49fec616)、[`app/expedition/content/enemies-normal.js`](02-backend.md#f-28cb458892)、[`app/expedition/content/enemies-strong.js`](02-backend.md#f-299e3d7e64)、[`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/intent.js`](02-backend.md#f-27a8e20323)、[`app/expedition/engine/map.js`](02-backend.md#f-1023a5afa1)、[`app/expedition/engine/preview.js`](02-backend.md#f-bfe9a9e0b0)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/score.js`](02-backend.md#f-d5bbcdb302)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`test/expedition-kit.mjs`](#f-9b5e6780b0)、[`test/seeded.mjs`](#f-c3eaed9d23)、[`tools/expedition-bot.mjs`](#f-3e24959710)
+- 类型 js · 251 行 · 12,540 字节 · blob `4245c03f01` · 解析：acorn (module) · 索引单元 98
+- 引用：[`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef)、[`app/expedition/content/depths.js`](02-backend.md#f-1b49fec616)、[`app/expedition/content/enemies.js`](02-backend.md#f-ed556a16a5)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/intent.js`](02-backend.md#f-27a8e20323)、[`app/expedition/engine/preview.js`](02-backend.md#f-bfe9a9e0b0)、[`app/expedition/engine/score.js`](02-backend.md#f-d5bbcdb302)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`test/expedition-kit.mjs`](#f-9b5e6780b0)
 
 **导入**
 
@@ -1534,129 +2431,109 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-c0e9b083ca"></a>L3 | `node:test` | `test` | 外部模块 |
 | <a id="u-693822e7d1"></a>L4 | `../app/expedition/content/balance.js` | `REWARD` | [`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef) |
 | <a id="u-52b51d7490"></a>L5 | `../app/expedition/content/depths.js` | `depthMods, MAX_DEPTH` | [`app/expedition/content/depths.js`](02-backend.md#f-1b49fec616) |
-| <a id="u-d21f0bbb16"></a>L6 | `../app/expedition/content/enemies-normal.js` | `ENCOUNTERS` | [`app/expedition/content/enemies-normal.js`](02-backend.md#f-28cb458892) |
-| <a id="u-d92b4e62d6"></a>L7 | `../app/expedition/content/enemies-strong.js` | `BOSS_BY_ACT, ELITES_BY_ACT` | [`app/expedition/content/enemies-strong.js`](02-backend.md#f-299e3d7e64) |
-| <a id="u-e3d7cfc249"></a>L8 | `../app/expedition/content/events.js` | `EVENTS` | [`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd) |
-| <a id="u-867ef09ad5"></a>L9 | `../app/expedition/engine/battle.js` | `endTurn, playCard` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
-| <a id="u-b05f2ff24d"></a>L10 | `../app/expedition/engine/intent.js` | `intentOf` | [`app/expedition/engine/intent.js`](02-backend.md#f-27a8e20323) |
-| <a id="u-2eca8ef67a"></a>L11 | `../app/expedition/engine/map.js` | `createMap, nextNodes, ROWS` | [`app/expedition/engine/map.js`](02-backend.md#f-1023a5afa1) |
-| <a id="u-a8b297fa44"></a>L12 | `../app/expedition/engine/preview.js` | `previewCard` | [`app/expedition/engine/preview.js`](02-backend.md#f-bfe9a9e0b0) |
-| <a id="u-286bd2c8e7"></a>L13 | `../app/expedition/engine/run.js` | `createRun, perform, step` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
-| <a id="u-504cb5473a"></a>L14 | `../app/expedition/engine/score.js` | `coinsOf, scoreOf` | [`app/expedition/engine/score.js`](02-backend.md#f-d5bbcdb302) |
-| <a id="u-81c2407c74"></a>L15 | `../app/expedition/engine/view.js` | `publicRun` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
-| <a id="u-65f910278f"></a>L16 | `../tools/expedition-bot.mjs` | `nextAction` | [`tools/expedition-bot.mjs`](#f-3e24959710) |
-| <a id="u-bdbeed8633"></a>L17 | `./expedition-kit.mjs` | `card, fight, newRun, PLAIN` | [`test/expedition-kit.mjs`](#f-9b5e6780b0) |
-| <a id="u-fa8e56d2a3"></a>L18 | `./seeded.mjs` | `seeded` | [`test/seeded.mjs`](#f-c3eaed9d23) |
+| <a id="u-79d01d7497"></a>L6 | `../app/expedition/content/enemies.js` | `ENEMIES` | [`app/expedition/content/enemies.js`](02-backend.md#f-ed556a16a5) |
+| <a id="u-e612b66f49"></a>L7 | `../app/expedition/engine/battle.js` | `endTurn, forecast, pickCards, playCard` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
+| <a id="u-3b4212f554"></a>L8 | `../app/expedition/engine/intent.js` | `intentOf` | [`app/expedition/engine/intent.js`](02-backend.md#f-27a8e20323) |
+| <a id="u-ecd4fb6049"></a>L9 | `../app/expedition/engine/preview.js` | `previewCard` | [`app/expedition/engine/preview.js`](02-backend.md#f-bfe9a9e0b0) |
+| <a id="u-50ca2692cf"></a>L10 | `../app/expedition/engine/score.js` | `coinsOf, scoreOf` | [`app/expedition/engine/score.js`](02-backend.md#f-d5bbcdb302) |
+| <a id="u-37f3d92911"></a>L11 | `../app/expedition/engine/view.js` | `publicRun` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
+| <a id="u-e772f8090e"></a>L12 | `./expedition-kit.mjs` | `card, cast, fight, newRun, numbers, use` | [`test/expedition-kit.mjs`](#f-9b5e6780b0) |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-306e447565"></a>L20–24 | 函数 | `use({ run }, item, more = {})` | 对第一名敌人打出一张牌，返回事件。 | → [`playCard`](02-backend.md#u-fa76fc1641)<br>← [`test('伤害顺序：先加攻势，再算虚弱，再算易伤，最后取整；先扣护盾再扣生命')`](#u-67b86d9e21) [`test('穿透不看护盾；连击逐段结算，每段都挨反击')`](#u-9fa7112030) [`test('预计伤害和真打出去的一样，算预计不改动局面')`](#u-030d6dfc1d) [`test('每个敌人的意图和实际行动一致，行动顺序有规律')`](#u-4dcfcfcd89) [`test('首领换阶段：越过血线立刻换，立刻更新意图')`](#u-308454e151) |
-| <a id="u-01e3abb5ac"></a>L25 | 函数 | `hitsIn(events)` | 取出攻击事件。 | ← [`test('伤害顺序：先加攻势，再算虚弱，再算易伤，最后取整；先扣护盾再扣生命')`](#u-67b86d9e21) [`test('穿透不看护盾；连击逐段结算，每段都挨反击')`](#u-9fa7112030) [`test('束缚叠满：敌人跳过一次行动，之后更难束缚；我方少 1 点费用')`](#u-8b7b4abf2b) [`test('预计伤害和真打出去的一样，算预计不改动局面')`](#u-030d6dfc1d) |
-| <a id="u-18f586381a"></a>L25 | 回调 | ↳ `events.filter(fn) callback(event)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-67b86d9e21"></a>L27–36 | 语句 | `test('伤害顺序：先加攻势，再算虚弱，再算易伤，最后取整；先扣护盾再扣生命')` | 检查攻势、虚弱、易伤、取整和护盾的先后。 | → [`card`](#u-f3e91cc6d7) [`fight`](#u-44c1cb3308) [`hitsIn`](#u-01e3abb5ac) [`use`](#u-306e447565) |
-| <a id="u-fa58bc9ed9"></a>L27–36 | 回调 | ↳ `test('伤害顺序：先加攻势，再算虚弱，再算易伤，最后取整；先扣护盾再扣生命') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-9fa7112030"></a>L38–47 | 语句 | `test('穿透不看护盾；连击逐段结算，每段都挨反击')` | 检查无视护盾、连击分段和逐段反击。 | → [`card`](#u-f3e91cc6d7) [`fight`](#u-44c1cb3308) [`hitsIn`](#u-01e3abb5ac) [`use`](#u-306e447565) |
-| <a id="u-28580c7b4f"></a>L38–47 | 回调 | ↳ `test('穿透不看护盾；连击逐段结算，每段都挨反击') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-61e31456e7"></a>L45 | 回调 | 　↳ `events.filter(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-a2e7b10482"></a>L45 | 回调 | 　↳ `events.filter((event) => ['hit', 'lose'].includes(event.typ…(event)` | （内联小回调） |  |
-| <a id="u-27653c8faf"></a>L49–59 | 语句 | `test('灼燃：行动前按层数失去生命再减 1 层，不看护盾')` | 检查灼燃在行动前结算、不看护盾、每次减 1 层。 | → [`fight`](#u-44c1cb3308) [`endTurn`](02-backend.md#u-512bb486fe) |
-| <a id="u-eb5c63e3c0"></a>L49–59 | 回调 | ↳ `test('灼燃：行动前按层数失去生命再减 1 层，不看护盾') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-0ecc27d244"></a>L55 | 回调 | 　↳ `events.find(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-98f2d4eb6c"></a>L57 | 回调 | 　↳ `events.map(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-4d8522b2b2"></a>L61–76 | 语句 | `test('再生在回合结束时回复；易伤和虚弱每回合减 1 层，敌人刚挂上的留到下一轮')` | 检查再生，以及易伤、虚弱减层的时机。 | → [`fight`](#u-44c1cb3308) [`endTurn`](02-backend.md#u-512bb486fe) |
-| <a id="u-080be1c62f"></a>L61–76 | 回调 | ↳ `test('再生在回合结束时回复；易伤和虚弱每回合减 1 层，敌人刚挂上的留到下一轮') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-b07c34f6bd"></a>L69 | 回调 | 　↳ `events.find(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-8b7b4abf2b"></a>L78–89 | 语句 | `test('束缚叠满：敌人跳过一次行动，之后更难束缚；我方少 1 点费用')` | 检查敌人跳过行动、上限提高和玩家少费用。 | → [`fight`](#u-44c1cb3308) [`intentOf`](02-backend.md#u-1018e40baa) [`endTurn`](02-backend.md#u-512bb486fe) [`hitsIn`](#u-01e3abb5ac) |
-| <a id="u-bec2eccf4c"></a>L78–89 | 回调 | ↳ `test('束缚叠满：敌人跳过一次行动，之后更难束缚；我方少 1 点费用') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-e384328d7f"></a>L91–101 | 语句 | `test('护盾到自己回合清空；手牌回合末弃掉，抽牌堆空了会洗牌')` | 检查护盾清空、弃手牌和洗牌。 | → [`fight`](#u-44c1cb3308) [`endTurn`](02-backend.md#u-512bb486fe) |
-| <a id="u-04d6245cda"></a>L91–101 | 回调 | ↳ `test('护盾到自己回合清空；手牌回合末弃掉，抽牌堆空了会洗牌') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-d226d15e4e"></a>L99 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-7063955b94"></a>L103–115 | 语句 | `test('不合规矩的出牌会被挡下，局面不变')` | 检查各种不合法出牌的报错。 | → [`card`](#u-f3e91cc6d7) [`fight`](#u-44c1cb3308) [`bad`](#u-9bccd80f0f) |
-| <a id="u-d44f1a7de0"></a>L103–115 | 回调 | ↳ `test('不合规矩的出牌会被挡下，局面不变') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-9bccd80f0f"></a>L106 | 函数 | 　↳ `bad(more, message)` | 断言某次出牌会报错。 | → [`playCard`](02-backend.md#u-fa76fc1641)<br>← [`test('不合规矩的出牌会被挡下，局面不变')`](#u-7063955b94) |
-| <a id="u-43488753c9"></a>L106 | 回调 | 　　↳ `assert.throws(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-030d6dfc1d"></a>L117–132 | 语句 | `test('预计伤害和真打出去的一样，算预计不改动局面')` | 预计与实际逐段相同，且计算预计不改动局面。 | → [`card`](#u-f3e91cc6d7) [`fight`](#u-44c1cb3308) [`previewCard`](02-backend.md#u-b58dcbefc7) [`hitsIn`](#u-01e3abb5ac) [`use`](#u-306e447565) [`sort`](#u-8c90d36e49) |
-| <a id="u-5aa57dc31c"></a>L117–132 | 回调 | ↳ `test('预计伤害和真打出去的一样，算预计不改动局面') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-341989be29"></a>L128 | 回调 | 　↳ `(preview.e1 \|\| preview.all).flatMap(fn) callback(entry)` | （内联小回调） |  |
-| <a id="u-c710d4608b"></a>L128 | 回调 | 　　↳ `entry.hits.map(fn) callback(n)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-8c90d36e49"></a>L129 | 函数 | 　↳ `sort(items)` | 排序后比较，不计先后。 | ← [`test('预计伤害和真打出去的一样，算预计不改动局面')`](#u-030d6dfc1d) |
-| <a id="u-bfa66221b5"></a>L130 | 回调 | 　↳ `actual.map(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-b75effc68a"></a>L135–149 | 函数 | `checkActs(shown, events, act)` | 比对意图和敌人真正做的事。 | ← [`test('每个敌人的意图和实际行动一致，行动顺序有规律')`](#u-4dcfcfcd89) |
-| <a id="u-506821a70f"></a>L137 | 回调 | ↳ `mine.findIndex(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-5a588c8e65"></a>L141 | 回调 | ↳ `own.filter(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-bc7a03cad2"></a>L142 | 回调 | ↳ `shown.parts.filter(fn) callback(part)` | （内联小回调） |  |
-| <a id="u-67f718c504"></a>L142 | 回调 | ↳ `shown.parts.filter((part) => part.type === 'attack').flatMa…(part)` | （内联小回调） |  |
-| <a id="u-fd5109fba4"></a>L143 | 回调 | ↳ `hits.map(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-f496b2e6c5"></a>L144 | 回调 | ↳ `shown.parts.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-4ffe45383c"></a>L145 | 回调 | ↳ `own.some(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-95905c226a"></a>L147 | 回调 | ↳ `shown.parts.filter(fn) callback(part)` | （内联小回调） |  |
-| <a id="u-2abd76ca6f"></a>L147 | 回调 | ↳ `shown.parts.filter((part) => part.type === 'noise').reduce(…(sum, part)` | （内联小回调） |  |
-| <a id="u-5b61334870"></a>L148 | 回调 | ↳ `own.filter(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-4dcfcfcd89"></a>L151–174 | 语句 | `test('每个敌人的意图和实际行动一致，行动顺序有规律')` | 每种敌人连打 12 回合，走遍各阶段逐次比对。 | → [`fight`](#u-44c1cb3308) [`card`](#u-f3e91cc6d7) [`use`](#u-306e447565) [`intentOf`](02-backend.md#u-1018e40baa) [`endTurn`](02-backend.md#u-512bb486fe) [`checkActs`](#u-b75effc68a) |
-| <a id="u-60ac14f739"></a>L151–174 | 回调 | ↳ `test('每个敌人的意图和实际行动一致，行动顺序有规律') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-05b9ae3f50"></a>L152 | 回调 | 　↳ `ENCOUNTERS.flatMap(fn) callback(act)` | （内联小回调） |  |
-| <a id="u-c57f436c04"></a>L168 | 回调 | 　↳ `events.find(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-308454e151"></a>L176–186 | 语句 | `test('首领换阶段：越过血线立刻换，立刻更新意图')` | 越过血线立刻换阶段并更新意图。 | → [`card`](#u-f3e91cc6d7) [`fight`](#u-44c1cb3308) [`use`](#u-306e447565) |
-| <a id="u-1589efec4e"></a>L176–186 | 回调 | ↳ `test('首领换阶段：越过血线立刻换，立刻更新意图') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-4a758a6dc7"></a>L182 | 回调 | 　↳ `events.find(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-c5c83dcbb7"></a>L185 | 回调 | 　↳ `events.findIndex(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-9f25b6adc3"></a>L188–193 | 语句 | `test('拖到后面敌人会越来越强，不能无限拖下去')` | 检查拖延时敌人加攻势。 | → [`fight`](#u-44c1cb3308) [`endTurn`](02-backend.md#u-512bb486fe) |
-| <a id="u-494c641951"></a>L188–193 | 回调 | ↳ `test('拖到后面敌人会越来越强，不能无限拖下去') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-77162b3255"></a>L195–220 | 语句 | `test('路线：第一排作战、首领前休整，没有交叉、断头和连着的重复，每层都有行商、强敌和际遇')` | 用 300 个种子检查路线的全部规则。 | → [`createMap`](02-backend.md#u-4393881025) [`parents`](#u-557283655e) [`count`](#u-1c1337f0d6) |
-| <a id="u-141ca64863"></a>L195–220 | 回调 | ↳ `test('路线：第一排作战、首领前休整，没有交叉、断头和连着的重复，每层都有行商、强敌和际遇') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-b4c224b2c4"></a>L200 | 回调 | 　↳ `nodes.map(fn) callback(node)` | （内联小回调） |  |
-| <a id="u-557283655e"></a>L201 | 函数 | 　↳ `parents(id)` | 取连到某节点的上一排节点。 | ← [`test('路线：第一排作战、首领前休整，没有交叉、断头和连着的重复，每层都有行商、强敌和际遇')`](#u-77162b3255) |
-| <a id="u-b71960e161"></a>L201 | 回调 | 　　↳ `nodes.filter(fn) callback(node)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-dff0ed8cca"></a>L204 | 回调 | 　↳ `node.next.every(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-26349c4259"></a>L209 | 回调 | 　↳ `node.next.map(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-ddcc49e8d9"></a>L211 | 回调 | 　↳ `next.next.every(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-4d33fb2614"></a>L213 | 回调 | 　↳ `nodes.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-1c1337f0d6"></a>L217 | 函数 | 　↳ `count(kind)` | 数某种类型的节点。 | ← [`test('路线：第一排作战、首领前休整，没有交叉、断头和连着的重复，每层都有行商、强敌和际遇')`](#u-77162b3255) |
-| <a id="u-c6c8c930a2"></a>L217 | 回调 | 　　↳ `nodes.filter(fn) callback(node)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-2468ddb39a"></a>L222–231 | 语句 | `test('只能走相邻的节点；画面不对的动作会被挡下')` | 检查走错路和画面不对的动作会报错，`step` 不改原局面。 | → [`newRun`](#u-0cb7f86f25) [`step`](02-backend.md#u-e12a502d6f) [`nextNodes`](02-backend.md#u-c2ff3bb974) |
-| <a id="u-57d1375349"></a>L222–231 | 回调 | ↳ `test('只能走相邻的节点；画面不对的动作会被挡下') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-6494610642"></a>L224 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-fc5532d701"></a>L225 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-747a8ce4db"></a>L226 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-aed10d9fce"></a>L234–238 | 函数 | `at(screen, more = {})` | 直接造一个处于某画面的局。 | → [`newRun`](#u-0cb7f86f25)<br>← [`test('休整二选一；行商买牌、买收藏品、删牌，补给不够就买不了')`](#u-ab2a820843) [`test('际遇：每个选项都能选，补给和牌的条件挡得住，选完才能走')`](#u-174f8fed79) |
-| <a id="u-ab2a820843"></a>L240–269 | 语句 | `test('休整二选一；行商买牌、买收藏品、删牌，补给不够就买不了')` | 检查休整、买牌、买收藏品和删牌的规则。 | → [`at`](#u-aed10d9fce) [`perform`](02-backend.md#u-9f6bfb6fa9) [`newRun`](#u-0cb7f86f25) |
-| <a id="u-148004bc8e"></a>L240–269 | 回调 | ↳ `test('休整二选一；行商买牌、买收藏品、删牌，补给不够就买不了') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-fc8f431b5d"></a>L249 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-a6e0a3e888"></a>L252 | 回调 | 　↳ `run.map.nodes.find(fn) callback(node)` | （内联小回调） |  |
-| <a id="u-32014d4b8a"></a>L253 | 回调 | 　↳ `run.map.nodes.find(fn) callback(node)` | （内联小回调） |  |
-| <a id="u-d964c79026"></a>L259 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-4ecac4702d"></a>L264 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-4b7944a92b"></a>L266 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-0036a52844"></a>L271–296 | 语句 | `test('战斗奖励：强敌给收藏品，速写本多一张可选，路线图多给补给；首领三选一后进下一层')` | 检查各类战斗的奖励、影响奖励的收藏品和进入下一层。 | → [`win`](#u-f8110fc46b) [`perform`](02-backend.md#u-9f6bfb6fa9) |
-| <a id="u-e41c4b86a2"></a>L271–296 | 回调 | ↳ `test('战斗奖励：强敌给收藏品，速写本多一张可选，路线图多给补给；首领三选一后进下一层') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-f8110fc46b"></a>L272–283 | 函数 | 　↳ `win(kind, relics = [])` | 造一场一击就赢的战斗并打赢。 | → [`newRun`](#u-0cb7f86f25) [`fight`](#u-44c1cb3308) [`card`](#u-f3e91cc6d7) [`perform`](02-backend.md#u-9f6bfb6fa9)<br>← [`test('战斗奖励：强敌给收藏品，速写本多一张可选，路线图多给补给；首领三选一后进下一层')`](#u-0036a52844) |
-| <a id="u-f14802a228"></a>L274 | 回调 | 　　↳ `relics.map(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-174f8fed79"></a>L298–316 | 语句 | `test('际遇：每个选项都能选，补给和牌的条件挡得住，选完才能走')` | 每个际遇的每个选项都选一遍，并检查条件和死亡。 | → [`at`](#u-aed10d9fce) [`perform`](02-backend.md#u-9f6bfb6fa9) |
-| <a id="u-d044021dfc"></a>L298–316 | 回调 | ↳ `test('际遇：每个选项都能选，补给和牌的条件挡得住，选完才能走') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-011310e2ec"></a>L300–311 | 回调 | 　↳ `options.forEach(fn) callback(option, index)` | 用几个种子测一个选项。 |  |
-| <a id="u-23d2e10ff5"></a>L304 | 回调 | 　　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-d453090737"></a>L310 | 回调 | 　　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-be1fb256fe"></a>L318–324 | 语句 | `test('深度：限制逐级叠加，起始生命和敌人数值跟着变')` | 检查限制叠加和起始生命。 | → [`depthMods`](02-backend.md#u-04aaf0f463) [`start`](#u-36aec3c303) |
-| <a id="u-ff8a7d1dd2"></a>L318–324 | 回调 | ↳ `test('深度：限制逐级叠加，起始生命和敌人数值跟着变') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-11669309cb"></a>L320 | 回调 | 　↳ `Object.values(depthMods(MAX_DEPTH)).every(fn) callback(value)` | （内联小回调） |  |
-| <a id="u-36aec3c303"></a>L321 | 函数 | 　↳ `start(depth)` | 按深度新开一局。 | → [`newRun`](#u-0cb7f86f25)<br>← [`test('深度：限制逐级叠加，起始生命和敌人数值跟着变')`](#u-be1fb256fe) |
-| <a id="u-7902c6acf0"></a>L326–340 | 语句 | `test('计分：走得越深分越高，深度加倍率；没打几场就放弃不给缘元，封顶 120')` | 检查分数、深度倍率、最低胜场和封顶。 | → [`newRun`](#u-0cb7f86f25) [`scoreOf`](02-backend.md#u-a4a03b1e5b) [`coinsOf`](02-backend.md#u-e14d3bd63b) |
-| <a id="u-dca3c692bc"></a>L326–340 | 回调 | ↳ `test('计分：走得越深分越高，深度加倍率；没打几场就放弃不给缘元，封顶 120') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-c9e7118c82"></a>L343–356 | 函数 | `checkHidden(run)` | 检查公开局面没有内部字段，且换抽牌顺序后内容不变。 | → [`publicRun`](02-backend.md#u-23c76df20d)<br>← [`play`](#u-9da5334090) |
-| <a id="u-6e3e8b1dd2"></a>L348 | 回调 | ↳ `run.battle.draw.map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-c3b941ae40"></a>L349 | 回调 | ↳ `view.battle.draw.cards.map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-365dd9e71a"></a>L350 | 回调 | ↳ `[...shown].sort(fn) callback(a, b)` | （内联小回调） |  |
-| <a id="u-e9bb21d303"></a>L350 | 回调 | ↳ `[...order].sort(fn) callback(a, b)` | （内联小回调） |  |
-| <a id="u-8d9e9e2b78"></a>L358–380 | 语句 | `test('电脑玩家打完整局：不出错、不卡住、能存取，同样的种子结果相同，看不到不该看的')` | 自动打 10 局，检查不卡住、可存取、可复现和不泄漏。 | → [`play`](#u-9da5334090) |
-| <a id="u-4ea3d0c84f"></a>L358–380 | 回调 | ↳ `test('电脑玩家打完整局：不出错、不卡住、能存取，同样的种子结果相同，看不到不该看的') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-9da5334090"></a>L360–377 | 函数 | 　↳ `play(reload)` | 自动打完一局，可选每步存取一遍。 | → [`seeded`](#u-b145cf7dfa) [`createRun`](02-backend.md#u-f4a8ecb483) [`newRun`](#u-0cb7f86f25) [`checkHidden`](#u-c9e7118c82) [`perform`](02-backend.md#u-9f6bfb6fa9) [`nextAction`](#u-086fb39ec6)<br>← [`test('电脑玩家打完整局：不出错、不卡住、能存取，同样的种子结果相同，看不到不该看的')`](#u-8d9e9e2b78) |
-| <a id="u-e91c16360f"></a>L374 | 回调 | 　　↳ `run.deck.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-b72ced99a6"></a>L14 | 函数 | `hitsIn(events)` | 取出攻击事件。 | ← [`test('伤害顺序：先加攻势，再算虚弱，再算易伤，最后取整；先扣护盾再扣生命')`](#u-2d88bba09d) [`test('穿透不看护盾；连击逐段结算，每段都挨反击')`](#u-82f4c23053) [`test('束缚叠满：敌人跳过一次行动，之后更难束缚；我方少 1 点费用')`](#u-b609ee1827) [`test('预计伤害和真打出去的一样，算预计不改动局面；靠随机的只说随机')`](#u-aefa93652e) |
+| <a id="u-cf9688a4b9"></a>L14 | 回调 | ↳ `events.filter(fn) callback(event)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f2f4c745e2"></a>L15–19 | 函数 | `finish({ run })` | （待补） | → [`endTurn`](02-backend.md#u-e449c6dd3f)<br>← [`test('灼燃：行动前按层数失去生命再减 1 层，不看护盾')`](#u-27653c8faf) [`test('再生在回合结束时回复；易伤和虚弱每回合减 1 层，敌人刚挂上的留到下一轮')`](#u-1ce878d941) [`test('束缚叠满：敌人跳过一次行动，之后更难束缚；我方少 1 点费用')`](#u-b609ee1827) [`test('护盾到自己回合清空；手牌回合末弃掉，抽牌堆空了会洗牌')`](#u-7ac66ca55f) [`test('每个敌人的意图和实际行动一致，每个阶段都走得到，行动不止一种')`](#u-637a4f9bf9) [`test('遗招：冰爆源石虫倒下时伤人；梅菲斯特会叫来宿主，场上最多五名')`](#u-d7c2043982) …+2 |
+| <a id="u-2d88bba09d"></a>L21–32 | 语句 | `test('伤害顺序：先加攻势，再算虚弱，再算易伤，最后取整；先扣护盾再扣生命')` | ⚠️（代码已改，这段说明待核对）检查攻势、虚弱、易伤、取整和护盾的先后。 | → [`cast`](#u-80dc9e01d2) [`hitsIn`](#u-b72ced99a6) |
+| <a id="u-6ec8277a62"></a>L21–32 | 回调 | ↳ `test('伤害顺序：先加攻势，再算虚弱，再算易伤，最后取整；先扣护盾再扣生命') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0aa118392b"></a>L23–27 | 函数 | 　↳ `prepare({ me, foe })` | （待补） |  |
+| <a id="u-c4aaf0951f"></a>L34–39 | 语句 | `test('装甲每段减伤，隐匿减半，闪避抵掉一段')` | （待补） | → [`four`](#u-026e66ee1a) |
+| <a id="u-95fe0d1e3b"></a>L34–39 | 回调 | ↳ `test('装甲每段减伤，隐匿减半，闪避抵掉一段') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-026e66ee1a"></a>L35 | 函数 | 　↳ `four(status)` | （待补） | → [`numbers`](#u-5073e030e1) [`cast`](#u-80dc9e01d2)<br>← [`test('装甲每段减伤，隐匿减半，闪避抵掉一段')`](#u-c4aaf0951f) |
+| <a id="u-cdc4b00a8d"></a>L35 | 函数 | 　　↳ `prepare({ foe })` | （待补） |  |
+| <a id="u-a72a90f1bc"></a>L38 | 回调 | 　↳ `four({ dodge: 1 }).filter(fn) callback(n)` | （内联小回调） |  |
+| <a id="u-82f4c23053"></a>L41–47 | 语句 | `test('穿透不看护盾；连击逐段结算，每段都挨反击')` | ⚠️（代码已改，这段说明待核对）检查无视护盾、连击分段和逐段反击。 | → [`cast`](#u-80dc9e01d2) [`hitsIn`](#u-b72ced99a6) |
+| <a id="u-f857ce2861"></a>L41–47 | 回调 | ↳ `test('穿透不看护盾；连击逐段结算，每段都挨反击') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0af02f6cf4"></a>L42 | 函数 | 　↳ `prepare({ foe })` | （待补） |  |
+| <a id="u-b6b8f4b078"></a>L44 | 函数 | 　↳ `prepare({ foe })` | （待补） |  |
+| <a id="u-c012c015df"></a>L45 | 回调 | 　↳ `events.map(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-ccbe6ae75c"></a>L45 | 回调 | 　↳ `events.map((event) => event.type).filter(fn) callback(type)` | （内联小回调） |  |
+| <a id="u-27653c8faf"></a>L49–58 | 语句 | `test('灼燃：行动前按层数失去生命再减 1 层，不看护盾')` | ⚠️（代码已改，这段说明待核对）检查灼燃在行动前结算、不看护盾、每次减 1 层。 | → [`fight`](#u-a2167f228c) [`finish`](#u-f2f4c745e2) |
+| <a id="u-eb5c63e3c0"></a>L49–58 | 回调 | ↳ `test('灼燃：行动前按层数失去生命再减 1 层，不看护盾') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9114cb6ed2"></a>L54 | 回调 | 　↳ `events.find(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-81d017f75c"></a>L57 | 回调 | 　↳ `events.findIndex(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-1ce878d941"></a>L60–72 | 语句 | `test('再生在回合结束时回复；易伤和虚弱每回合减 1 层，敌人刚挂上的留到下一轮')` | ⚠️（代码已改，这段说明待核对）检查再生，以及易伤、虚弱减层的时机。 | → [`fight`](#u-a2167f228c) [`finish`](#u-f2f4c745e2) [`numbers`](#u-5073e030e1) |
+| <a id="u-5ff3bb9072"></a>L60–72 | 回调 | ↳ `test('再生在回合结束时回复；易伤和虚弱每回合减 1 层，敌人刚挂上的留到下一轮') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-b609ee1827"></a>L74–82 | 语句 | `test('束缚叠满：敌人跳过一次行动，之后更难束缚；我方少 1 点费用')` | ⚠️（代码已改，这段说明待核对）检查敌人跳过行动、上限提高和玩家少费用。 | → [`fight`](#u-a2167f228c) [`intentOf`](02-backend.md#u-b3562fb483) [`hitsIn`](#u-b72ced99a6) [`finish`](#u-f2f4c745e2) |
+| <a id="u-d6d1087c0a"></a>L74–82 | 回调 | ↳ `test('束缚叠满：敌人跳过一次行动，之后更难束缚；我方少 1 点费用') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7ac66ca55f"></a>L84–91 | 语句 | `test('护盾到自己回合清空；手牌回合末弃掉，抽牌堆空了会洗牌')` | ⚠️（代码已改，这段说明待核对）检查护盾清空、弃手牌和洗牌。 | → [`fight`](#u-a2167f228c) [`finish`](#u-f2f4c745e2) |
+| <a id="u-3ffad0833c"></a>L84–91 | 回调 | ↳ `test('护盾到自己回合清空；手牌回合末弃掉，抽牌堆空了会洗牌') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c1d5a80c0a"></a>L90 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-370e37307d"></a>L93–103 | 语句 | `test('不合规矩的出牌会被挡下，局面不变')` | ⚠️（代码已改，这段说明待核对）检查各种不合法出牌的报错。 | → [`card`](#u-dd3f0889ff) [`fight`](#u-a2167f228c) [`bad`](#u-21940fcefa) |
+| <a id="u-686e7b0d08"></a>L93–103 | 回调 | ↳ `test('不合规矩的出牌会被挡下，局面不变') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-21940fcefa"></a>L96 | 函数 | 　↳ `bad(more, message)` | 断言某次出牌会报错。 | → [`playCard`](02-backend.md#u-b6ff5a5e45)<br>← [`test('不合规矩的出牌会被挡下，局面不变')`](#u-370e37307d) |
+| <a id="u-eb43a835e7"></a>L96 | 回调 | 　　↳ `assert.throws(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3cfadfa1dc"></a>L105–121 | 语句 | `test('选牌：牌先打出去再问，没选完不能出牌也不能结束回合，选错数量会被挡下，存盘后接得上')` | （待补） | → [`card`](#u-dd3f0889ff) [`fight`](#u-a2167f228c) [`playCard`](02-backend.md#u-b6ff5a5e45) [`publicRun`](02-backend.md#u-918c3673f7) [`endTurn`](02-backend.md#u-e449c6dd3f) [`pickCards`](02-backend.md#u-13e656e0da) |
+| <a id="u-5cf45691cd"></a>L105–121 | 回调 | ↳ `test('选牌：牌先打出去再问，没选完不能出牌也不能结束回合，选错数量会被挡下，存盘后接得上') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4050ea3545"></a>L110 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-f40c3ad127"></a>L113 | 回调 | 　↳ `hand.every(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-ead9acb77a"></a>L114 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-3d8422deab"></a>L115 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-bbe7dd257a"></a>L116 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-fb017ea29e"></a>L119 | 回调 | 　↳ `run.battle.discard.some(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-4d9af1158f"></a>L120 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-aefa93652e"></a>L123–141 | 语句 | `test('预计伤害和真打出去的一样，算预计不改动局面；靠随机的只说随机')` | （待补） | → [`card`](#u-dd3f0889ff) [`fight`](#u-a2167f228c) [`previewCard`](02-backend.md#u-fc2fc3d4d5) [`hitsIn`](#u-b72ced99a6) [`use`](#u-fa6358e937) |
+| <a id="u-e349cdc09a"></a>L123–141 | 回调 | ↳ `test('预计伤害和真打出去的一样，算预计不改动局面；靠随机的只说随机') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-656a4ae061"></a>L136 | 回调 | 　↳ `(preview.e1 \|\| preview.all).filter(fn) callback(entry)` | （内联小回调） |  |
+| <a id="u-709020a83e"></a>L136 | 回调 | 　↳ `(preview.e1 \|\| preview.all).filter((entry) => entry.to !== …(entry)` | （内联小回调） |  |
+| <a id="u-793e86e15c"></a>L136 | 回调 | 　　↳ `entry.hits.map(fn) callback(n)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f30dbfd3b4"></a>L137 | 回调 | 　↳ `hitsIn(use(scene, it)).map(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-5266f0cef7"></a>L144–158 | 函数 | `checkActs(shown, events, act)` | ⚠️（代码已改，这段说明待核对）比对意图和敌人真正做的事。 | ← [`test('每个敌人的意图和实际行动一致，每个阶段都走得到，行动不止一种')`](#u-637a4f9bf9) |
+| <a id="u-5066df0ec3"></a>L146 | 回调 | ↳ `mine.findIndex(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-30eca49a79"></a>L150 | 回调 | ↳ `own.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-9ec19e70fe"></a>L151 | 回调 | ↳ `shown.parts.filter(fn) callback(part)` | （内联小回调） |  |
+| <a id="u-a8bdd75bc1"></a>L151 | 回调 | ↳ `shown.parts.filter((part) => part.type === 'attack').flatMa…(part)` | （内联小回调） |  |
+| <a id="u-953897a7f8"></a>L152 | 回调 | ↳ `hits.map(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-ab2ccb6816"></a>L153 | 回调 | ↳ `shown.parts.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-2aed65f44a"></a>L154 | 回调 | ↳ `own.some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-326044f86b"></a>L156 | 回调 | ↳ `shown.parts.filter(fn) callback(part)` | （内联小回调） |  |
+| <a id="u-af1d3b64ed"></a>L156 | 回调 | ↳ `shown.parts.filter((part) => part.type === 'noise').reduce(…(sum, part)` | （内联小回调） |  |
+| <a id="u-9990a07003"></a>L157 | 回调 | ↳ `own.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-637a4f9bf9"></a>L160–182 | 语句 | `test('每个敌人的意图和实际行动一致，每个阶段都走得到，行动不止一种')` | （待补） | → [`fight`](#u-a2167f228c) [`card`](#u-dd3f0889ff) [`use`](#u-fa6358e937) [`forecast`](02-backend.md#u-70ab54d9dc) [`finish`](#u-f2f4c745e2) [`checkActs`](#u-5266f0cef7) |
+| <a id="u-df2957ac4f"></a>L160–182 | 回调 | ↳ `test('每个敌人的意图和实际行动一致，每个阶段都走得到，行动不止一种') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-bcb903b80e"></a>L175 | 回调 | 　↳ `events.find(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-819d74f78a"></a>L184–190 | 语句 | `test('首领换阶段：越过血线立刻换，立刻更新意图')` | ⚠️（代码已改，这段说明待核对）越过血线立刻换阶段并更新意图。 | → [`cast`](#u-80dc9e01d2) |
+| <a id="u-441f05a3c2"></a>L184–190 | 回调 | ↳ `test('首领换阶段：越过血线立刻换，立刻更新意图') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1eb43fe6cd"></a>L185 | 函数 | 　↳ `prepare(scene)` | （待补） |  |
+| <a id="u-71eedbf31e"></a>L186 | 回调 | 　↳ `events.find(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-b13c137b0e"></a>L189 | 回调 | 　↳ `events.findIndex(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-d7c2043982"></a>L192–200 | 语句 | `test('遗招：冰爆源石虫倒下时伤人；梅菲斯特会叫来宿主，场上最多五名')` | （待补） | → [`cast`](#u-80dc9e01d2) [`fight`](#u-a2167f228c) [`finish`](#u-f2f4c745e2) |
+| <a id="u-23e6c97124"></a>L192–200 | 回调 | ↳ `test('遗招：冰爆源石虫倒下时伤人；梅菲斯特会叫来宿主，场上最多五名') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2f1f6d3adc"></a>L199 | 回调 | 　↳ `scene.battle.enemies.filter(fn) callback(enemy)` | （内联小回调） |  |
+| <a id="u-36625b59bb"></a>L202–212 | 语句 | `test('拖到后面敌人会越来越强，不能无限拖下去；限回合的作战到点就撤')` | （待补） | → [`fight`](#u-a2167f228c) [`finish`](#u-f2f4c745e2) |
+| <a id="u-54c1606713"></a>L202–212 | 回调 | ↳ `test('拖到后面敌人会越来越强，不能无限拖下去；限回合的作战到点就撤') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-b8db4b1fc4"></a>L214–220 | 语句 | `test('深度：限制逐级叠加，起始生命和敌人数值跟着变')` | ⚠️（代码已改，这段说明待核对）检查限制叠加和起始生命。 | → [`depthMods`](02-backend.md#u-04aaf0f463) [`start`](#u-7e8d7e1a02) |
+| <a id="u-16dd9f1952"></a>L214–220 | 回调 | ↳ `test('深度：限制逐级叠加，起始生命和敌人数值跟着变') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a5b6543cf7"></a>L215 | 回调 | 　↳ `Object.values(depthMods(1)).every(fn) callback(value)` | （内联小回调） |  |
+| <a id="u-5479dd7981"></a>L216 | 回调 | 　↳ `Object.values(depthMods(MAX_DEPTH)).every(fn) callback(value)` | （内联小回调） |  |
+| <a id="u-7e8d7e1a02"></a>L217 | 函数 | 　↳ `start(depth)` | 按深度新开一局。 | → [`newRun`](#u-f304b5322b)<br>← [`test('深度：限制逐级叠加，起始生命和敌人数值跟着变')`](#u-b8db4b1fc4) |
+| <a id="u-5e00ecec23"></a>L222–226 | 语句 | `test('生命总量和人数无关，起始牌组单人 10 张、双人 10 张、三人 12 张')` | （待补） | → [`newRun`](#u-f304b5322b) |
+| <a id="u-c96fb102ed"></a>L222–226 | 回调 | ↳ `test('生命总量和人数无关，起始牌组单人 10 张、双人 10 张、三人 12 张') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-110415fe14"></a>L223 | 回调 | 　↳ `[['w'], ['w', 'chen'], ['w', 'chen', 'surtr']].map(fn) call…(squad)` | （内联小回调） |  |
+| <a id="u-6372ca83e8"></a>L224 | 回调 | 　↳ `teams.map(fn) callback(run)` | （内联小回调） |  |
+| <a id="u-57eaaddaf2"></a>L225 | 回调 | 　↳ `teams.map(fn) callback(run)` | （内联小回调） |  |
+| <a id="u-e5f5306995"></a>L228–242 | 语句 | `test('计分：走得越深分越高，深度加倍率；没打几场就放弃不给缘元，封顶 120')` | ⚠️（代码已改，这段说明待核对）检查分数、深度倍率、最低胜场和封顶。 | → [`newRun`](#u-f304b5322b) [`scoreOf`](02-backend.md#u-a4a03b1e5b) [`coinsOf`](02-backend.md#u-e14d3bd63b) |
+| <a id="u-c3250eb67b"></a>L228–242 | 回调 | ↳ `test('计分：走得越深分越高，深度加倍率；没打几场就放弃不给缘元，封顶 120') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-6803067d89"></a>L244–251 | 语句 | `test('塔露拉：火墙没打破时焚城打两段，打破了只剩一段')` | （待补） | → [`burnt`](#u-95fd2d4631) |
+| <a id="u-24246f5631"></a>L244–251 | 回调 | ↳ `test('塔露拉：火墙没打破时焚城打两段，打破了只剩一段') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-95fd2d4631"></a>L245–249 | 函数 | 　↳ `burnt(block)` | （待补） | → [`fight`](#u-a2167f228c) [`finish`](#u-f2f4c745e2)<br>← [`test('塔露拉：火墙没打破时焚城打两段，打破了只剩一段')`](#u-6803067d89) |
+| <a id="u-f8b8084b9e"></a>L248 | 回调 | 　　↳ `finish(scene).filter(fn) callback(event)` | （内联小回调） |  |
 
 ### `test/expedition-fair.test.mjs` <a id="f-9186dd5698"></a>
 
-> 远征的公平性测试：意图数字等于实际伤害，同一回合不能无限打下去。
+> ⚠️（代码已改，这段说明待核对）远征的公平性测试：意图数字等于实际伤害，同一回合不能无限打下去。
 
-- 类型 js · 144 行 · 7,105 字节 · blob `1c82f565f5` · 解析：acorn (module) · 索引单元 44
+- 类型 js · 168 行 · 8,892 字节 · blob `710d356d91` · 解析：acorn (module) · 索引单元 54
 - 被引用：[`tools/expedition-loops.mjs`](#f-859036633c)
 - 引用：[`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef)、[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/enemies-normal.js`](02-backend.md#f-28cb458892)、[`app/expedition/content/enemies-strong.js`](02-backend.md#f-299e3d7e64)、[`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`test/expedition-kit.mjs`](#f-9b5e6780b0)、[`test/seeded.mjs`](#f-c3eaed9d23)、[`tools/expedition-loops.mjs`](#f-859036633c)
 
@@ -1666,57 +2543,99 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 |---|---|---|---|
 | <a id="u-88f3a81326"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
 | <a id="u-6bf53b426a"></a>L3 | `node:test` | `test` | 外部模块 |
-| <a id="u-a38680e364"></a>L4 | `../app/expedition/content/balance.js` | `PLAY_CAP` | [`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef) |
+| <a id="u-a38680e364"></a>L4 | `../app/expedition/content/balance.js` | `PLAY_CAP, SHUFFLE_CAP` | [`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef) |
 | <a id="u-8defed5674"></a>L5 | `../app/expedition/content/cards.js` | `CARD_IDS, CARDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
-| <a id="u-2b914b6e80"></a>L6 | `../app/expedition/content/enemies-strong.js` | `BOSS_BY_ACT, ELITES_BY_ACT` | [`app/expedition/content/enemies-strong.js`](02-backend.md#f-299e3d7e64) |
+| <a id="u-2b914b6e80"></a>L6 | `../app/expedition/content/enemies-strong.js` | `BOSSES_BY_ACT, ELITES_BY_ACT` | [`app/expedition/content/enemies-strong.js`](02-backend.md#f-299e3d7e64) |
 | <a id="u-9ed58da977"></a>L7 | `../app/expedition/content/enemies-normal.js` | `ENCOUNTERS` | [`app/expedition/content/enemies-normal.js`](02-backend.md#f-28cb458892) |
 | <a id="u-59cf97a4c7"></a>L8 | `../app/expedition/content/relics.js` | `BOSS_RELICS, NORMAL_RELICS` | [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) |
 | <a id="u-f922e2e960"></a>L9 | `../app/expedition/engine/battle.js` | `endTurn, forecast, playCard` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
 | <a id="u-bc528a0646"></a>L10 | `../app/expedition/engine/view.js` | `publicRun` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
 | <a id="u-ea8e5f1576"></a>L11 | `../tools/expedition-loops.mjs` | `findLoops, longestTurn` | [`tools/expedition-loops.mjs`](#f-859036633c) |
-| <a id="u-acdae5b222"></a>L12 | `./expedition-kit.mjs` | `card, fight` | [`test/expedition-kit.mjs`](#f-9b5e6780b0) |
+| <a id="u-acdae5b222"></a>L12 | `./expedition-kit.mjs` | `card, CODES, fight, use` | [`test/expedition-kit.mjs`](#f-9b5e6780b0) |
 | <a id="u-4c43c4726c"></a>L13 | `./seeded.mjs` | `seeded` | [`test/seeded.mjs`](#f-c3eaed9d23) |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-84474b1738"></a>L15 | const | `GROUPS` | 游戏里会遇到的全部敌人组合，强敌和首领各算一组。 |  |
+| <a id="u-84474b1738"></a>L15 | const | `GROUPS` | ⚠️（代码已改，这段说明待核对）游戏里会遇到的全部敌人组合，强敌和首领各算一组。 |  |
 | <a id="u-bf4d2ff931"></a>L15 | 回调 | ↳ `ENCOUNTERS.flatMap(fn) callback(act)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-06eebff596"></a>L15 | 回调 | ↳ `[...ELITES_BY_ACT.flat(), ...BOSS_BY_ACT].map(fn) callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f71230519a"></a>L15 | 回调 | ↳ `[...ELITES_BY_ACT, ...BOSSES_BY_ACT].flat().map(fn) callback(id)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-5bafa9086e"></a>L16 | const | `RELIC_IDS` | 全部收藏品代号，用来随机搭配。 |  |
-| <a id="u-a5629c8f68"></a>L17 | 函数 | `attacksOf(intent)` | 把意图里的攻击摊开成逐段的数字。 | ← [`test('意图：直接结束回合，每段攻击都等于意图上的数字')`](#u-56c49610c9) [`test('意图：前排挂的易伤算进后排的数字；打倒前排、束缚叠满后重发')`](#u-6caf5b5e07) |
+| <a id="u-a5629c8f68"></a>L17 | 函数 | `attacksOf(intent)` | 把意图里的攻击摊开成逐段的数字。 | ← [`test('意图：直接结束回合，每段攻击都等于意图上的数字')`](#u-7feb8131e9) [`test('意图：前排挂的易伤算进后排的数字；打倒前排、束缚叠满后重发')`](#u-0b277df134) |
 | <a id="u-0463c99b4e"></a>L17 | 回调 | ↳ `intent.parts.filter(fn) callback(part)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-292b692f92"></a>L17 | 回调 | ↳ `intent.parts.filter((part) => part.type === 'attack').flatM…(part)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-dc865582e8"></a>L20–43 | 函数 | `scramble(random)` | 随机摆一个局面：敌人、行动步数、生命、状态、收藏品和持续牌都随机。 | → [`pick`](#u-6372d48332) [`int`](#u-ee132562f9) [`fight`](#u-44c1cb3308) [`card`](#u-f3e91cc6d7) [`playCard`](02-backend.md#u-fa76fc1641)<br>← [`test('意图：直接结束回合，每段攻击都等于意图上的数字')`](#u-56c49610c9) [`test('意图：预演不改动局面，也不受随机种子影响')`](#u-b170bf37bc) |
+| <a id="u-dc865582e8"></a>L20–45 | 函数 | `scramble(random)` | ⚠️（代码已改，这段说明待核对）随机摆一个局面：敌人、行动步数、生命、状态、收藏品和持续牌都随机。 | → [`pick`](#u-6372d48332) [`int`](#u-ee132562f9) [`card`](#u-dd3f0889ff) [`fight`](#u-a2167f228c) [`use`](#u-fa6358e937)<br>← [`test('意图：直接结束回合，每段攻击都等于意图上的数字')`](#u-7feb8131e9) [`test('意图：预演不改动局面，也不受随机种子影响')`](#u-3cb98d0d00) |
 | <a id="u-ee132562f9"></a>L21 | 函数 | ↳ `int(max)` | 取一个小于上限的随机整数。 | ← [`scramble`](#u-dc865582e8) [`pick`](#u-6372d48332) |
 | <a id="u-6372d48332"></a>L22 | 函数 | ↳ `pick(list)` | 从列表里随机取一项。 | → [`int`](#u-ee132562f9)<br>← [`scramble`](#u-dc865582e8) |
-| <a id="u-1836051806"></a>L23 | 回调 | ↳ `Array.from({ length: 3 }) callback()` | （内联小回调） |  |
-| <a id="u-d65dea4987"></a>L24 | 回调 | ↳ `Array.from({ length: int(5) }) callback()` | （内联小回调） |  |
-| <a id="u-7033b396dc"></a>L25 | 回调 | ↳ `CARD_IDS.filter(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-52c6fae79d"></a>L26 | 回调 | ↳ `Array.from({ length: int(3) }) callback()` | （内联小回调） |  |
-| <a id="u-baba8ca4c7"></a>L28 | 回调 | ↳ `battle.hand.filter(fn) callback({ id })` | （内联小回调） |  |
-| <a id="u-1ae4cdb5d0"></a>L46–58 | 函数 | `actsIn(events)` | 从事件里收集每名敌人的动作和逐段攻击，只看到我方下一回合开始之前。 | ← [`test('意图：直接结束回合，每段攻击都等于意图上的数字')`](#u-56c49610c9) |
-| <a id="u-1154c3c562"></a>L47 | 回调 | ↳ `events.findIndex(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-56c49610c9"></a>L60–84 | 语句 | `test('意图：直接结束回合，每段攻击都等于意图上的数字')` | 1500 个随机局面直接结束回合，逐段核对意图与实际，公开局面里的意图也要一致。 | → [`seeded`](#u-b145cf7dfa) [`scramble`](#u-dc865582e8) [`forecast`](02-backend.md#u-81862a4bff) [`publicRun`](02-backend.md#u-23c76df20d) [`endTurn`](02-backend.md#u-512bb486fe) [`actsIn`](#u-1ae4cdb5d0) …+1 |
-| <a id="u-fde17b9618"></a>L60–84 | 回调 | ↳ `test('意图：直接结束回合，每段攻击都等于意图上的数字') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-f709709813"></a>L75 | 回调 | 　↳ `battle.enemies.find(fn) callback(enemy)` | （内联小回调） |  |
-| <a id="u-6caf5b5e07"></a>L86–108 | 语句 | `test('意图：前排挂的易伤算进后排的数字；打倒前排、束缚叠满后重发')` | 检查前排的易伤和攻势算进后排，打倒前排、束缚叠满后重发意图。 | → [`card`](#u-f3e91cc6d7) [`fight`](#u-44c1cb3308) [`attacksOf`](#u-a5629c8f68) [`forecast`](02-backend.md#u-81862a4bff) [`playCard`](02-backend.md#u-fa76fc1641) [`publicRun`](02-backend.md#u-23c76df20d) |
-| <a id="u-db52149cce"></a>L86–108 | 回调 | ↳ `test('意图：前排挂的易伤算进后排的数字；打倒前排、束缚叠满后重发') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-075cfe44f2"></a>L95 | 回调 | 　↳ `events.find(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-4ccd98451f"></a>L105 | 回调 | 　↳ `bound.filter(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-81f211bfd9"></a>L105 | 回调 | 　↳ `bound.filter((event) => event.type === 'intent').map(fn) ca…(event)` | （内联小回调） |  |
-| <a id="u-b170bf37bc"></a>L110–121 | 语句 | `test('意图：预演不改动局面，也不受随机种子影响')` | 预演前后局面相同，换种子和抽牌顺序后结果不变。 | → [`seeded`](#u-b145cf7dfa) [`scramble`](#u-dc865582e8) [`forecast`](02-backend.md#u-81862a4bff) |
-| <a id="u-739663f6fa"></a>L110–121 | 回调 | ↳ `test('意图：预演不改动局面，也不受随机种子影响') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-2ef6dd8494"></a>L123–127 | 语句 | `test('循环：薄牌组加上所有抽牌、回费、弃牌的牌和收藏品，同一回合也打得完')` | 查一部分薄牌组搭配，不能有打不完的；完整的由 `tools/expedition-loops.mjs` 查。 | → [`findLoops`](#u-604f5d2b13) |
-| <a id="u-b042d982a1"></a>L123–127 | 回调 | ↳ `test('循环：薄牌组加上所有抽牌、回费、弃牌的牌和收藏品，同一回合也打得完') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-7bc01bc7b2"></a>L129–144 | 语句 | `test('保底：一回合打满次数后不再抽牌，提示一次，下回合恢复')` | 出牌到上限后不再抽牌且只提示一次，下回合恢复。 | → [`longestTurn`](#u-1ed74485ba) [`card`](#u-f3e91cc6d7) [`fight`](#u-44c1cb3308) [`playCard`](02-backend.md#u-fa76fc1641) [`publicRun`](02-backend.md#u-23c76df20d) [`endTurn`](02-backend.md#u-512bb486fe) |
-| <a id="u-68a8be8065"></a>L129–144 | 回调 | ↳ `test('保底：一回合打满次数后不再抽牌，提示一次，下回合恢复') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-8371b46f6d"></a>L138 | 回调 | 　↳ `events.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-3a8afdb5e9"></a>L24 | 回调 | ↳ `Array.from({ length: 3 }) callback()` | （内联小回调） |  |
+| <a id="u-55f5007dbd"></a>L25 | 回调 | ↳ `Array.from({ length: int(5) }) callback()` | （内联小回调） |  |
+| <a id="u-c504b9b63b"></a>L26 | 回调 | ↳ `CARD_IDS.filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-9138824dca"></a>L27 | 回调 | ↳ `Array.from({ length: int(3) }) callback()` | （内联小回调） |  |
+| <a id="u-ef59fc830a"></a>L48–62 | 函数 | `actsIn(events)` | ⚠️（代码已改，这段说明待核对）从事件里收集每名敌人的动作和逐段攻击，只看到我方下一回合开始之前。 | ← [`test('意图：直接结束回合，每段攻击都等于意图上的数字')`](#u-7feb8131e9) |
+| <a id="u-906772900e"></a>L49 | 回调 | ↳ `events.findIndex(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-7feb8131e9"></a>L64–91 | 语句 | `test('意图：直接结束回合，每段攻击都等于意图上的数字')` | ⚠️（代码已改，这段说明待核对）1500 个随机局面直接结束回合，逐段核对意图与实际，公开局面里的意图也要一致。 | → [`seeded`](#u-b145cf7dfa) [`scramble`](#u-dc865582e8) [`forecast`](02-backend.md#u-70ab54d9dc) [`publicRun`](02-backend.md#u-918c3673f7) [`endTurn`](02-backend.md#u-e449c6dd3f) [`actsIn`](#u-ef59fc830a) …+1 |
+| <a id="u-e7b2ebb203"></a>L64–91 | 回调 | ↳ `test('意图：直接结束回合，每段攻击都等于意图上的数字') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-afbaf8c7b6"></a>L75 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-b70a243a05"></a>L76 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-43e652f285"></a>L82 | 回调 | 　↳ `battle.enemies.find(fn) callback(enemy)` | （内联小回调） |  |
+| <a id="u-0b277df134"></a>L93–111 | 语句 | `test('意图：前排挂的易伤算进后排的数字；打倒前排、束缚叠满后重发')` | ⚠️（代码已改，这段说明待核对）检查前排的易伤和攻势算进后排，打倒前排、束缚叠满后重发意图。 | → [`fight`](#u-a2167f228c) [`card`](#u-dd3f0889ff) [`attacksOf`](#u-a5629c8f68) [`forecast`](02-backend.md#u-70ab54d9dc) [`use`](#u-fa6358e937) [`publicRun`](02-backend.md#u-918c3673f7) |
+| <a id="u-9fbb9a17e1"></a>L93–111 | 回调 | ↳ `test('意图：前排挂的易伤算进后排的数字；打倒前排、束缚叠满后重发') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d307eb8662"></a>L99 | 回调 | 　↳ `use(scene, scene.battle.hand[0]).find(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-1193a2c447"></a>L108 | 回调 | 　↳ `bound.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-a7f7bfbf7e"></a>L108 | 回调 | 　↳ `bound.filter((event) => event.type === 'intent').map(fn) ca…(event)` | （内联小回调） |  |
+| <a id="u-3cb98d0d00"></a>L113–124 | 语句 | `test('意图：预演不改动局面，也不受随机种子影响')` | 预演前后局面相同，换种子和抽牌顺序后结果不变。 | → [`seeded`](#u-b145cf7dfa) [`scramble`](#u-dc865582e8) [`forecast`](02-backend.md#u-70ab54d9dc) |
+| <a id="u-86dd6e4bd4"></a>L113–124 | 回调 | ↳ `test('意图：预演不改动局面，也不受随机种子影响') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ee4ab36b88"></a>L126–137 | 语句 | `test('控场：束缚一直叠满，敌人也不会连续两回合动不了')` | （待补） | → [`fight`](#u-a2167f228c) [`endTurn`](02-backend.md#u-e449c6dd3f) |
+| <a id="u-e75564c491"></a>L126–137 | 回调 | ↳ `test('控场：束缚一直叠满，敌人也不会连续两回合动不了') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-dde58d97f4"></a>L134 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-e94eebbb6e"></a>L139–143 | 语句 | `test('循环：点名的危险搭配和随机薄牌组，加上所有抽牌、回费的收藏品，同一回合也打得完')` | （待补） | → [`findLoops`](#u-ab0552a668) |
+| <a id="u-a9f370d997"></a>L139–143 | 回调 | ↳ `test('循环：点名的危险搭配和随机薄牌组，加上所有抽牌、回费的收藏品，同一回合也打得完') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3d511dcc36"></a>L145–162 | 语句 | `test('保底：一回合最多洗回两次弃牌堆，打满次数也不再抽牌，各提示一次，下回合恢复')` | （待补） | → [`longestTurn`](#u-dad157f7b5) [`stop`](#u-12786a3658) |
+| <a id="u-f0d4586cf9"></a>L145–162 | 回调 | ↳ `test('保底：一回合最多洗回两次弃牌堆，打满次数也不再抽牌，各提示一次，下回合恢复') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-12786a3658"></a>L147–158 | 函数 | 　↳ `stop(prepare)` | （待补） | → [`card`](#u-dd3f0889ff) [`fight`](#u-a2167f228c) [`use`](#u-fa6358e937) [`publicRun`](02-backend.md#u-918c3673f7) [`endTurn`](02-backend.md#u-e449c6dd3f)<br>← [`test('保底：一回合最多洗回两次弃牌堆，打满次数也不再抽牌，各提示一次，下回合恢复')`](#u-3d511dcc36) |
+| <a id="u-90d72058e6"></a>L157 | 回调 | 　　↳ `events.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-757906ff63"></a>L159 | 回调 | 　↳ `stop(fn) callback({ battle })` | （内联小回调） |  |
+| <a id="u-7933c58fb0"></a>L160 | 回调 | 　↳ `stop(fn) callback({ battle })` | （内联小回调） |  |
+| <a id="u-ee6ad8a4cc"></a>L164–168 | 语句 | `test('不合规矩的目标：倒下的敌人不能选')` | （待补） | → [`fight`](#u-a2167f228c) [`card`](#u-dd3f0889ff) [`playCard`](02-backend.md#u-b6ff5a5e45) |
+| <a id="u-f1646d859e"></a>L164–168 | 回调 | ↳ `test('不合规矩的目标：倒下的敌人不能选') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-daecde262d"></a>L167 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+
+### `test/expedition-field.test.mjs` <a id="f-a294dda721"></a>
+
+> （小结待补）
+
+- 类型 js · 61 行 · 3,327 字节 · blob `631e466747` · 解析：acorn (module) · 索引单元 17
+- 引用：[`public/_v024/minigames/pass/expedition/js/field.js`](03-frontend-js.md#f-c46de08d39)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-5a488231aa"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-ca072c3af4"></a>L3 | `node:test` | `test` | 外部模块 |
+| <a id="u-1f2aec8ea9"></a>L4 | `../public/_v024/minigames/pass/expedition/js/field.js` | `boxIn, edgesIn, planField, pointIn` | [`public/_v024/minigames/pass/expedition/js/field.js`](03-frontend-js.md#f-c46de08d39) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-e38cd6511c"></a>L6 | const | `phone` | （待补） | → [`planField`](03-frontend-js.md#u-817d737927) |
+| <a id="u-a17956bff6"></a>L9 | 函数 | `toScreen({ x, y }, plan)` | （待补） | ← [`test('点和矩形换到场地里，再画回屏幕还在原处')`](#u-db7553d073) |
+| <a id="u-b366bba851"></a>L11–16 | 语句 | `test('竖着拿的触屏才转，长边变成宽')` | （待补） | → [`planField`](03-frontend-js.md#u-817d737927) |
+| <a id="u-1ec38b42de"></a>L11–16 | 回调 | ↳ `test('竖着拿的触屏才转，长边变成宽') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-5a6e4a05d2"></a>L18–26 | 语句 | `test('真的转过手机以后，场地大小和竖着拿时一样，画面不用重排')` | （待补） | → [`planField`](03-frontend-js.md#u-817d737927) |
+| <a id="u-e292e2672c"></a>L18–26 | 回调 | ↳ `test('真的转过手机以后，场地大小和竖着拿时一样，画面不用重排') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-db7553d073"></a>L28–38 | 语句 | `test('点和矩形换到场地里，再画回屏幕还在原处')` | （待补） | → [`planField`](03-frontend-js.md#u-817d737927) [`toScreen`](#u-a17956bff6) [`pointIn`](03-frontend-js.md#u-f6a24d3072) [`boxIn`](03-frontend-js.md#u-4a23dec05a) |
+| <a id="u-4076f18e83"></a>L28–38 | 回调 | ↳ `test('点和矩形换到场地里，再画回屏幕还在原处') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2e09bf5b78"></a>L40–46 | 语句 | `test('转过来：手指往屏幕下划是场地里往右，往左划是往下')` | （待补） | → [`pointIn`](03-frontend-js.md#u-f6a24d3072) |
+| <a id="u-afcbbef816"></a>L40–46 | 回调 | ↳ `test('转过来：手指往屏幕下划是场地里往右，往左划是往下') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-03559160d4"></a>L48–52 | 语句 | `test('刘海在屏幕顶上，转过来就是场地左边')` | （待补） | → [`edgesIn`](03-frontend-js.md#u-9744af7344) [`planField`](03-frontend-js.md#u-817d737927) |
+| <a id="u-889e38f3b1"></a>L48–52 | 回调 | ↳ `test('刘海在屏幕顶上，转过来就是场地左边') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-eb8e8c82cd"></a>L54–61 | 语句 | `test('窗口太窄的电脑按比例缩小、上下留空；大屏放大但不会一路放大')` | （待补） | → [`planField`](03-frontend-js.md#u-817d737927) |
+| <a id="u-82336e8551"></a>L54–61 | 回调 | ↳ `test('窗口太窄的电脑按比例缩小、上下留空；大屏放大但不会一路放大') callback()` | （与所在语句同范围，说明见其上级） |  |
 
 ### `test/expedition-front.test.mjs` <a id="f-8a652ccc37"></a>
 
-> 不开浏览器测远征网页：开局接回进行中的一局、小牌面画全要点。
+> ⚠️（代码已改，这段说明待核对）不开浏览器测远征网页：开局接回进行中的一局、小牌面画全要点。
 
-- 类型 js · 78 行 · 3,828 字节 · blob `de704503f7` · 解析：acorn (module) · 索引单元 30
+- 类型 js · 80 行 · 4,038 字节 · blob `fd9b78a5fd` · 解析：acorn (module) · 索引单元 31
 - 引用：[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`test/expedition-kit.mjs`](#f-9b5e6780b0)
 
 **导入**
@@ -1753,45 +2672,1243 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-6d3df4bda4"></a>L49–54 | 回调 | ↳ `async test('开局：服务器说还有一局，就取回来接着打，步数也对上') callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-6d452f2056"></a>L56–62 | 语句 | `test('开局：没有进行中的局，或者是别的错误，原样报出来')` | 没有可接的局或其他错误时照样报错。 | → [`serve`](#u-e3cfcad849) [`refuse`](#u-d4aa97f5a2) |
 | <a id="u-f765ee3534"></a>L56–62 | 回调 | ↳ `async test('开局：没有进行中的局，或者是别的错误，原样报出来') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-db0819e252"></a>L64–78 | 语句 | `test('小牌面：服务器给的每条要点都画出来，时机、对象、数字和加号一个不少')` | 要点逐条画出来，时机、对象、数字、加号和代价底色都在。 | → [`cardView`](02-backend.md#u-932762c90a) [`card`](#u-f3e91cc6d7) |
-| <a id="u-81c81da930"></a>L64–78 | 回调 | ↳ `test('小牌面：服务器给的每条要点都画出来，时机、对象、数字和加号一个不少') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-d0601ac003"></a>L70–76 | 回调 | 　↳ `view.brief.forEach(fn) callback(item, index)` | 核对一条要点对应的 HTML。 |  |
+| <a id="u-db0819e252"></a>L64–80 | 语句 | `test('小牌面：服务器给的每条要点都画出来，时机、对象、数字和加号一个不少')` | ⚠️（代码已改，这段说明待核对）要点逐条画出来，时机、对象、数字、加号和代价底色都在。 | → [`cardView`](02-backend.md#u-6b11e8bf46) [`card`](#u-dd3f0889ff) |
+| <a id="u-81c81da930"></a>L64–80 | 回调 | ↳ `test('小牌面：服务器给的每条要点都画出来，时机、对象、数字和加号一个不少') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f1f3d96b7b"></a>L70 | 回调 | 　↳ `view.brief.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-2641df1922"></a>L72–78 | 回调 | 　↳ `said.forEach(fn) callback(item, index)` | （待补） |  |
 
 ### `test/expedition-kit.mjs` <a id="f-9b5e6780b0"></a>
 
-> 远征测试共用：摆指定的战斗局面，把说明和事件整理成可比对的样子。
+> ⚠️（代码已改，这段说明待核对）远征测试共用：摆指定的战斗局面，把说明和事件整理成可比对的样子。
 
-- 类型 js · 97 行 · 4,934 字节 · blob `ee3c06bba8` · 解析：acorn (module) · 索引单元 18
-- 被引用：[`test/expedition-brief.test.mjs`](#f-2f29d8e442)、[`test/expedition-content.test.mjs`](#f-158212eb1e)、[`test/expedition-engine.test.mjs`](#f-1a3672fe05)、[`test/expedition-fair.test.mjs`](#f-9186dd5698)、[`test/expedition-front.test.mjs`](#f-8a652ccc37)
-- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/expedition/content/keywords.js`](02-backend.md#f-f02e1cb421)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3)
+- 类型 js · 133 行 · 6,690 字节 · blob `7bdc842699` · 解析：acorn (module) · 索引单元 32
+- 被引用：[`test/expedition-brief.test.mjs`](#f-2f29d8e442)、[`test/expedition-content.test.mjs`](#f-158212eb1e)、[`test/expedition-engine.test.mjs`](#f-1a3672fe05)、[`test/expedition-fair.test.mjs`](#f-9186dd5698)、[`test/expedition-front.test.mjs`](#f-8a652ccc37)、[`test/expedition-ops.test.mjs`](#f-b4a50bdc71)、[`test/expedition-run.test.mjs`](#f-161a20d8f6)、[`test/expedition-triggers.test.mjs`](#f-4c4f43a98b)、[`test/expedition-whole-kit.mjs`](#f-55f1633ac3)
+- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/roster.js`](02-backend.md#f-24afa6116d)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/play.js`](02-backend.md#f-f48eeb588d)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3)、[`app/expedition/engine/statuses.js`](02-backend.md#f-ef1327e837)、[`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600)、[`test/expedition-bands.test.mjs`](#f-2fceee4973)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
 | <a id="u-211d10a4b5"></a>L2 | `../app/catalog.js` | `getCard` | [`app/catalog.js`](02-backend.md#f-46d4d69acf) |
-| <a id="u-1ada117174"></a>L3 | `../app/expedition/content/keywords.js` | `STATUSES` | [`app/expedition/content/keywords.js`](02-backend.md#f-f02e1cb421) |
-| <a id="u-6db04cee09"></a>L4 | `../app/expedition/engine/battle.js` | `startBattle` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
-| <a id="u-17a81da22c"></a>L5 | `../app/expedition/engine/run.js` | `createRun` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
-| <a id="u-d89bfb0100"></a>L6 | `../app/expedition/engine/squad.js` | `memberOf` | [`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3) |
+| <a id="u-a5d6080d2c"></a>L3 | `../app/expedition/content/cards.js` | `CARDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
+| <a id="u-db0a019cfb"></a>L4 | `../app/expedition/content/roster.js` | `OPERATORS` | [`app/expedition/content/roster.js`](02-backend.md#f-24afa6116d) |
+| <a id="u-9f2f963dbc"></a>L5 | `../app/expedition/engine/battle.js` | `pickCards, playCard, startBattle` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
+| <a id="u-dfddd45f9a"></a>L6 | `../app/expedition/engine/run.js` | `createRun` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
+| <a id="u-c0ebaccd3d"></a>L7 | `../app/expedition/engine/squad.js` | `memberOf` | [`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3) |
+| <a id="u-ad028d5d75"></a>L8 | `../app/expedition/engine/statuses.js` | `STATUSES` | [`app/expedition/engine/statuses.js`](02-backend.md#f-ef1327e837) |
+| <a id="u-b62981722f"></a>L9 | `../app/expedition/engine/play.js` | `needsTarget` | [`app/expedition/engine/play.js`](02-backend.md#f-f48eeb588d) |
+| <a id="u-c45e3dadc6"></a>L10 | `../app/expedition/engine/traits.js` | `face` | [`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600) |
 
-**导出**：[`PLAIN`](#u-bc4eb0f9fd)、[`newRun`](#u-0cb7f86f25)、[`card`](#u-f3e91cc6d7)、[`fight`](#u-44c1cb3308)、[`promised`](#u-db683542dd)、[`happened`](#u-7973596c70)
+**导出**：[`PLAIN`](#u-59d9a714ab)、[`CODES`](#u-0684460be1)、[`squadOf`](#u-12ae47d478)、[`newRun`](#u-f304b5322b)、[`card`](#u-dd3f0889ff)、[`fight`](#u-a2167f228c)、[`use`](#u-fa6358e937)、[`cast`](#u-80dc9e01d2)、[`numbers`](#u-5073e030e1)、[`promised`](#u-6a0d32b938)、[`happened`](#u-9ce074e256)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-bc4eb0f9fd"></a>L9 | const | `PLAIN` | 没有任何队伍加成的四人队伍。 |  |
-| <a id="u-0cb7f86f25"></a>L11–13 | 函数 | `newRun(more = {})` | 用固定种子新开一局。 | → [`createRun`](02-backend.md#u-f4a8ecb483) [`memberOf`](02-backend.md#u-74bc9572d4) [`getCard`](02-backend.md#u-f490bffee4)<br>← [`test('拿到就生效的收藏品')`](#u-5ab80d377f) [`test('一次摆出来的牌里，同一位干员最多两张：行商五张、强敌四张都一样，没有客串也摆得满')`](#u-6a0f1afbce) [`test('三选一里会出现没带来的干员的牌')`](#u-d6c69be919) [`test('只能走相邻的节点；画面不对的动作会被挡下')`](#u-2468ddb39a) [`at`](#u-aed10d9fce) [`test('休整二选一；行商买牌、买收藏品、删牌，补给不够就买不了')`](#u-ab2a820843) …+5 |
-| <a id="u-0a02c0faf6"></a>L12 | 回调 | ↳ `(more.squad \|\| PLAIN).map(fn) callback(key)` | （内联小回调） |  |
-| <a id="u-416501a0f2"></a>L15 | let | `uid` | 测试牌的编号，从 1000 起。 |  |
-| <a id="u-f3e91cc6d7"></a>L16–19 | 函数 | `card(id, up = false)` | 造一张强度为 1 的牌。 | ← [`test('小牌面：说明里的代价、条件、持续、对象和次数，要点里都有')`](#u-3a608c84bd) [`test('小牌面：效果数据里的每一条都有着落，代价排在最前，没有条件的不乱加记号')`](#u-eb27439bf8) [`test('小牌面：手牌里的数字跟着局面变，和整句里的一样')`](#u-204095a350) [`test('每张牌打出后发生的，和说明写的一样（原版和精修）')`](#u-ddd1f8a026) [`total`](#u-4a9fa102fd) [`run`](#u-e658be404e) …+15 |
-| <a id="u-44c1cb3308"></a>L25–41 | 函数 | `fight({ hand = [], enemies = ['nearl', 'nearl'], relics = [], kind = 'battle', hp = 500, squad } = {})` | 摆一场战斗：指定手牌、敌人和收藏品，抽牌堆垫满杂音。 | → [`newRun`](#u-0cb7f86f25) [`card`](#u-f3e91cc6d7) [`startBattle`](02-backend.md#u-e75b1f989b)<br>← [`test('小牌面：手牌里的数字跟着局面变，和整句里的一样')`](#u-204095a350) [`test('每张牌打出后发生的，和说明写的一样（原版和精修）')`](#u-ddd1f8a026) [`total`](#u-4a9fa102fd) [`run`](#u-e658be404e) [`test('持续牌：到了时机就触发，效果和说明一样')`](#u-f643d6b737) [`test('收藏品的触发：时机、次数和效果都和说明一样')`](#u-2fdd9e572d) …+19 |
-| <a id="u-f6bb499545"></a>L27 | 回调 | ↳ `relics.map(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-785d3f9a65"></a>L30 | 回调 | ↳ `Array.from({ length: 30 }) callback()` | （内联小回调） |  |
-| <a id="u-9dfe1928fe"></a>L43 | const | `STATUS_ID` | 状态中文名到代号的表。 |  |
-| <a id="u-8c03e0b05a"></a>L43 | 回调 | ↳ `Object.entries(STATUSES).map(fn) callback([id, { name }])` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-db683542dd"></a>L46–65 | 函数 | `promised(text)` | 从说明文字里读出承诺的效果。 | ← [`test('每张牌打出后发生的，和说明写的一样（原版和精修）')`](#u-ddd1f8a026) [`effectsAfter`](#u-baa944f65e) [`test('持续牌：到了时机就触发，效果和说明一样')`](#u-f643d6b737) |
-| <a id="u-7973596c70"></a>L68–97 | 函数 | `happened(events, foes = 2)` | 把事件整理成和 `promised` 相同的格式。 | → [`add`](#u-120cc93d87)<br>← [`test('每张牌打出后发生的，和说明写的一样（原版和精修）')`](#u-ddd1f8a026) [`effectsAfter`](#u-baa944f65e) [`test('持续牌：到了时机就触发，效果和说明一样')`](#u-f643d6b737) |
-| <a id="u-120cc93d87"></a>L70–74 | 函数 | ↳ `add(kind, n, who)` | 记一条效果，对多名敌人的相同效果并在一起。 | ← [`happened`](#u-7973596c70) |
+| <a id="u-59d9a714ab"></a>L13 | const | `PLAIN` | ⚠️（代码已改，这段说明待核对）没有任何队伍加成的四人队伍。 |  |
+| <a id="u-0684460be1"></a>L14 | const | `CODES` | （待补） |  |
+| <a id="u-12ae47d478"></a>L16 | 函数 | `squadOf(codes, owned = false, stage = 1)` | （待补） | → [`memberOf`](02-backend.md#u-74bc9572d4) [`getCard`](02-backend.md#u-f490bffee4)<br>← [`newRun`](#u-f304b5322b) [`play`](#u-34cad15387) |
+| <a id="u-11c6380663"></a>L16 | 回调 | ↳ `codes.map(fn) callback(code)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f304b5322b"></a>L19–22 | 函数 | `newRun({ squad = PLAIN, ...more } = {})` | ⚠️（代码已改，这段说明待核对）用固定种子新开一局。 | → [`createRun`](02-backend.md#u-83722b9186) [`squadOf`](#u-12ae47d478)<br>← [`met`](#u-7481056393) [`test('三选一只给队里的人的牌和中立牌，各不相同；首领只给王牌')`](#u-b34b60a5b2) [`start`](#u-7e8d7e1a02) [`test('生命总量和人数无关，起始牌组单人 10 张、双人 10 张、三人 12 张')`](#u-5e00ecec23) [`test('计分：走得越深分越高，深度加倍率；没打几场就放弃不给缘元，封顶 120')`](#u-e5f5306995) [`fight`](#u-a2167f228c) …+6 |
+| <a id="u-a4057ea28c"></a>L24 | let | `uid` | 测试牌的编号，从 1000 起。 |  |
+| <a id="u-41bd316cfe"></a>L25–29 | 函数 | `ownerKey(id)` | （待补） | ← [`card`](#u-dd3f0889ff) |
+| <a id="u-dd3f0889ff"></a>L31–34 | 函数 | `card(id, up = false, more = {})` | ⚠️（代码已改，这段说明待核对）造一张强度为 1 的牌。 | → [`ownerKey`](#u-41bd316cfe)<br>← [`test('小牌面：说明里的代价、对象、次数和时机，要点里都有')`](#u-e1240bafbe) [`test('小牌面：每条都有名字或对象，代价在最前，条件和持续都有记号，放得下')`](#u-d26d7f9d51) [`percent`](#u-e933ec2f47) [`test('小牌面：手牌里的数字跟着局面变，和整句里的一样')`](#u-c03fb60043) [`test('小牌面：不说「改规则」，不重复牌名；整句的短说明不超过 8 个字')`](#u-eb6955e5d5) [`test('效果全是通用写法的牌：打出后发生的，和说明写的一样（原版和精修）')`](#u-ede98b8bfd) …+32 |
+| <a id="u-a2167f228c"></a>L40–56 | 函数 | `fight({ hand = [], enemies = ['soldier', 'soldier'], relics = [], kind = 'battle', hp = 500, squad, seed …)` | ⚠️（代码已改，这段说明待核对）摆一场战斗：指定手牌、敌人和收藏品，抽牌堆垫满杂音。 | → [`newRun`](#u-f304b5322b) [`card`](#u-dd3f0889ff) [`startBattle`](02-backend.md#u-b335d49dee)<br>← [`test('小牌面：手牌里的数字跟着局面变，和整句里的一样')`](#u-c03fb60043) [`test('灼燃：行动前按层数失去生命再减 1 层，不看护盾')`](#u-27653c8faf) [`test('再生在回合结束时回复；易伤和虚弱每回合减 1 层，敌人刚挂上的留到下一轮')`](#u-1ce878d941) [`test('束缚叠满：敌人跳过一次行动，之后更难束缚；我方少 1 点费用')`](#u-b609ee1827) [`test('护盾到自己回合清空；手牌回合末弃掉，抽牌堆空了会洗牌')`](#u-7ac66ca55f) [`test('不合规矩的出牌会被挡下，局面不变')`](#u-370e37307d) …+24 |
+| <a id="u-6e58dbaaf1"></a>L42 | 回调 | ↳ `relics.map(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-2f7a67b173"></a>L45 | 回调 | ↳ `Array.from({ length: 30 }) callback()` | （内联小回调） |  |
+| <a id="u-fa6358e937"></a>L59–67 | 函数 | `use({ run, battle }, item, { target = 'e1', uids = null } = {})` | （待补） | → [`playCard`](02-backend.md#u-b6ff5a5e45) [`needsTarget`](02-backend.md#u-9873926038) [`face`](02-backend.md#u-5485952239) [`pickCards`](02-backend.md#u-13e656e0da)<br>← [`test('预计伤害和真打出去的一样，算预计不改动局面；靠随机的只说随机')`](#u-aefa93652e) [`test('每个敌人的意图和实际行动一致，每个阶段都走得到，行动不止一种')`](#u-637a4f9bf9) [`scramble`](#u-dc865582e8) [`test('意图：前排挂的易伤算进后排的数字；打倒前排、束缚叠满后重发')`](#u-0b277df134) [`stop`](#u-12786a3658) [`cast`](#u-80dc9e01d2) …+12 |
+| <a id="u-d0c746d458"></a>L64 | 回调 | ↳ `battle.hand.slice(0, Math.min(ask.max, battle.hand.length))…(one)` | （内联小回调） |  |
+| <a id="u-80dc9e01d2"></a>L70–75 | 函数 | `cast(id, { up = false, prepare = () => {}, extra = [], ...more } = {})` | （待补） | → [`card`](#u-dd3f0889ff) [`fight`](#u-a2167f228c) [`use`](#u-fa6358e937)<br>← [`test('效果全是通用写法的牌：打出后发生的，和说明写的一样（原版和精修）')`](#u-ede98b8bfd) [`test('联动牌：两位都在队里才会出现；每两位都有一句话')`](#u-fabeae7965) [`test('中立牌里靠局面的：第一张、手牌打空、花光费用')`](#u-dfa4e05a3f) [`test('伤害顺序：先加攻势，再算虚弱，再算易伤，最后取整；先扣护盾再扣生命')`](#u-2d88bba09d) [`four`](#u-026e66ee1a) [`test('穿透不看护盾；连击逐段结算，每段都挨反击')`](#u-82f4c23053) …+16 |
+| <a id="u-dabb4b2881"></a>L70 | 回调 | ↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-5073e030e1"></a>L77 | 函数 | `numbers(events, type = 'hit')` | （待补） | ← [`test('中立牌里靠局面的：第一张、手牌打空、花光费用')`](#u-dfa4e05a3f) [`four`](#u-026e66ee1a) [`test('再生在回合结束时回复；易伤和虚弱每回合减 1 层，敌人刚挂上的留到下一轮')`](#u-1ce878d941) [`test('德克萨斯：传统让回合末的灵动牌也打出，独行打两次，叙拉古的雨全放出去')`](#u-1ff7b97daa) [`test('德克萨斯：弃牌数算进了结和剑雨滂沱；天赋每回合只抽一张')`](#u-12590c4b01) [`test('能天使：子弹打出后消耗，没打完的回合末进弃牌堆，每回合开始得两颗')`](#u-65d8d77e01) …+5 |
+| <a id="u-d8e4ce2043"></a>L77 | 回调 | ↳ `events.filter(fn) callback(event)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-62abe6b1f1"></a>L77 | 回调 | ↳ `events.filter((event) => event.type === type).map(fn) callb…(event)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-bac45d944a"></a>L79 | const | `STATUS_ID` | 状态中文名到代号的表。 |  |
+| <a id="u-bfe3659b42"></a>L79 | 回调 | ↳ `Object.entries(STATUSES).map(fn) callback([id, { name }])` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-6a0d32b938"></a>L82–101 | 函数 | `promised(text)` | ⚠️（代码已改，这段说明待核对）从说明文字里读出承诺的效果。 | ← [`test('效果全是通用写法的牌：打出后发生的，和说明写的一样（原版和精修）')`](#u-ede98b8bfd) |
+| <a id="u-9ce074e256"></a>L104–133 | 函数 | `happened(events, foes = 2)` | 把事件整理成和 `promised` 相同的格式。 | → [`add`](#u-8679470ad9)<br>← [`test('效果全是通用写法的牌：打出后发生的，和说明写的一样（原版和精修）')`](#u-ede98b8bfd) |
+| <a id="u-8679470ad9"></a>L106–110 | 函数 | ↳ `add(kind, n, who)` | 记一条效果，对多名敌人的相同效果并在一起。 | ← [`happened`](#u-9ce074e256) |
+
+### `test/expedition-ops.test.mjs` <a id="f-b4a50bdc71"></a>
+
+> （小结待补）
+
+- 类型 js · 219 行 · 10,915 字节 · blob `01f344d641` · 解析：acorn (module) · 索引单元 83
+- 引用：[`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/effects.js`](02-backend.md#f-91219afc6f)、[`app/expedition/engine/intent.js`](02-backend.md#f-27a8e20323)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`test/expedition-kit.mjs`](#f-9b5e6780b0)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-87b38998e4"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-62d85c2512"></a>L3 | `node:test` | `test` | 外部模块 |
+| <a id="u-616751e411"></a>L4 | `../app/expedition/content/balance.js` | `HAND_MAX` | [`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef) |
+| <a id="u-6aa0cd03d0"></a>L5 | `../app/expedition/engine/battle.js` | `endTurn` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
+| <a id="u-487815b2f1"></a>L6 | `../app/expedition/engine/effects.js` | `loseHp` | [`app/expedition/engine/effects.js`](02-backend.md#f-91219afc6f) |
+| <a id="u-390efdea09"></a>L7 | `../app/expedition/engine/intent.js` | `nextMove` | [`app/expedition/engine/intent.js`](02-backend.md#f-27a8e20323) |
+| <a id="u-675cfcad89"></a>L8 | `../app/expedition/engine/view.js` | `publicRun` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
+| <a id="u-7fe7b42b7e"></a>L9 | `./expedition-kit.mjs` | `card, cast, fight, numbers, use` | [`test/expedition-kit.mjs`](#f-9b5e6780b0) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-6b0b58f2fa"></a>L11 | 函数 | `plays(events)` | （待补） | ← [`test('德克萨斯：灵动牌被效果弃掉就免费打出，回合末的弃牌不算')`](#u-4b5ca2e5a5) [`test('德克萨斯：传统让回合末的灵动牌也打出，独行打两次，叙拉古的雨全放出去')`](#u-1ff7b97daa) |
+| <a id="u-de1819c7dc"></a>L11 | 回调 | ↳ `events.filter(fn) callback(event)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-353ea10638"></a>L11 | 回调 | ↳ `events.filter((event) => event.type === 'play').map(fn) cal…(event)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c19f8af287"></a>L12 | 函数 | `count(list, id)` | （待补） | ← [`test('德克萨斯：灵动牌被效果弃掉就免费打出，回合末的弃牌不算')`](#u-4b5ca2e5a5) [`test('德克萨斯：传统让回合末的灵动牌也打出，独行打两次，叙拉古的雨全放出去')`](#u-1ff7b97daa) [`test('能天使：子弹打出后消耗，没打完的回合末进弃牌堆，每回合开始得两颗')`](#u-65d8d77e01) [`test('能天使：扫射打光子弹，过载打两次，公证所把子弹留下并越放越疼')`](#u-7fd6e60eb6) [`test('能天使：手牌满了不再加子弹；X 费按花掉的费用给')`](#u-6be2f8ca84) |
+| <a id="u-acfb09bd47"></a>L12 | 回调 | ↳ `list.filter(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-665ac54c56"></a>L13–17 | 函数 | `finish({ run })` | （待补） | → [`endTurn`](02-backend.md#u-e449c6dd3f)<br>← [`test('德克萨斯：灵动牌被效果弃掉就免费打出，回合末的弃牌不算')`](#u-4b5ca2e5a5) [`test('德克萨斯：传统让回合末的灵动牌也打出，独行打两次，叙拉古的雨全放出去')`](#u-1ff7b97daa) [`test('能天使：子弹打出后消耗，没打完的回合末进弃牌堆，每回合开始得两颗')`](#u-65d8d77e01) [`test('能天使：扫射打光子弹，过载打两次，公证所把子弹留下并越放越疼')`](#u-7fd6e60eb6) [`test('W：炸弹倒数到 0 才炸，挂上束缚；提前引爆、延后、转手')`](#u-00c5be0192) [`kept`](#u-799a18d67f) …+4 |
+| <a id="u-7354bc6ee9"></a>L18 | 函数 | `gauge({ run }, id)` | （待补） | → [`publicRun`](02-backend.md#u-918c3673f7)<br>← [`test('能天使：子弹打出后消耗，没打完的回合末进弃牌堆，每回合开始得两颗')`](#u-65d8d77e01) [`test('陈：每段攻击攒 1 点剑势，拔刀花光，上限 12')`](#u-51a2ae1733) [`test('陈：剑心不花剑势，云裂打全体，无鞘留底，归鞘换护盾')`](#u-9225c7a616) |
+| <a id="u-cb7aa3de0a"></a>L18 | 回调 | ↳ `publicRun(run).battle.gauges.find(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-8f2222c578"></a>L19 | 函数 | `context({ run, battle }, events = [])` | ⚠️（代码已改，这段说明待核对）造一份效果结算的上下文。 | ← [`test('史尔特尔：余烬每场救一次，救过再倒就真的倒下')`](#u-f1baf008a6) |
+| <a id="u-4b5ca2e5a5"></a>L21–32 | 语句 | `test('德克萨斯：灵动牌被效果弃掉就免费打出，回合末的弃牌不算')` | （待补） | → [`cast`](#u-80dc9e01d2) [`card`](#u-dd3f0889ff) [`plays`](#u-6b0b58f2fa) [`count`](#u-c19f8af287) [`fight`](#u-a2167f228c) [`finish`](#u-665ac54c56) |
+| <a id="u-144fbb96b6"></a>L21–32 | 回调 | ↳ `test('德克萨斯：灵动牌被效果弃掉就免费打出，回合末的弃牌不算') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f4c59e6cd9"></a>L25 | 回调 | 　↳ `events.find(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-1ff7b97daa"></a>L34–44 | 语句 | `test('德克萨斯：传统让回合末的灵动牌也打出，独行打两次，叙拉古的雨全放出去')` | （待补） | → [`fight`](#u-a2167f228c) [`card`](#u-dd3f0889ff) [`use`](#u-fa6358e937) [`numbers`](#u-5073e030e1) [`finish`](#u-665ac54c56) [`cast`](#u-80dc9e01d2) …+2 |
+| <a id="u-a8472f04f5"></a>L34–44 | 回调 | ↳ `test('德克萨斯：传统让回合末的灵动牌也打出，独行打两次，叙拉古的雨全放出去') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4c1c1e561e"></a>L39 | 回调 | 　↳ `numbers(finish(scene)).filter(fn) callback(n)` | （内联小回调） |  |
+| <a id="u-12590c4b01"></a>L46–53 | 语句 | `test('德克萨斯：弃牌数算进了结和剑雨滂沱；天赋每回合只抽一张')` | （待补） | → [`cast`](#u-80dc9e01d2) [`numbers`](#u-5073e030e1) [`card`](#u-dd3f0889ff) |
+| <a id="u-5897c58d14"></a>L46–53 | 回调 | ↳ `test('德克萨斯：弃牌数算进了结和剑雨滂沱；天赋每回合只抽一张') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ef954144e7"></a>L48 | 函数 | 　↳ `prepare({ battle })` | （待补） |  |
+| <a id="u-1bf732da31"></a>L52 | 回调 | 　↳ `pour.events.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-65d8d77e01"></a>L55–63 | 语句 | `test('能天使：子弹打出后消耗，没打完的回合末进弃牌堆，每回合开始得两颗')` | （待补） | → [`cast`](#u-80dc9e01d2) [`count`](#u-c19f8af287) [`numbers`](#u-5073e030e1) [`use`](#u-fa6358e937) [`gauge`](#u-7354bc6ee9) [`finish`](#u-665ac54c56) |
+| <a id="u-42c5bfba8b"></a>L55–63 | 回调 | ↳ `test('能天使：子弹打出后消耗，没打完的回合末进弃牌堆，每回合开始得两颗') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7fd6e60eb6"></a>L65–78 | 语句 | `test('能天使：扫射打光子弹，过载打两次，公证所把子弹留下并越放越疼')` | （待补） | → [`cast`](#u-80dc9e01d2) [`card`](#u-dd3f0889ff) [`numbers`](#u-5073e030e1) [`count`](#u-c19f8af287) [`use`](#u-fa6358e937) [`finish`](#u-665ac54c56) |
+| <a id="u-797523b662"></a>L65–78 | 回调 | ↳ `test('能天使：扫射打光子弹，过载打两次，公证所把子弹留下并越放越疼') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-92e3c3f0d7"></a>L76 | 回调 | 　↳ `notary.battle.hand.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-6be2f8ca84"></a>L80–87 | 语句 | `test('能天使：手牌满了不再加子弹；X 费按花掉的费用给')` | （待补） | → [`cast`](#u-80dc9e01d2) [`count`](#u-c19f8af287) |
+| <a id="u-103301118f"></a>L80–87 | 回调 | ↳ `test('能天使：手牌满了不再加子弹；X 费按花掉的费用给') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3d475253d4"></a>L82 | 函数 | 　↳ `prepare({ battle })` | （待补） |  |
+| <a id="u-0fee2f8fe5"></a>L85 | 函数 | 　↳ `prepare({ battle })` | （待补） |  |
+| <a id="u-00c5be0192"></a>L89–104 | 语句 | `test('W：炸弹倒数到 0 才炸，挂上束缚；提前引爆、延后、转手')` | （待补） | → [`cast`](#u-80dc9e01d2) [`publicRun`](02-backend.md#u-918c3673f7) [`finish`](#u-665ac54c56) |
+| <a id="u-8b3527c559"></a>L89–104 | 回调 | ↳ `test('W：炸弹倒数到 0 才炸，挂上束缚；提前引爆、延后、转手') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-134fbc9e8e"></a>L91 | 回调 | 　↳ `publicRun(scene.run).battle.enemies[0].bombs.map(fn) callba…({ n, left })` | （内联小回调） |  |
+| <a id="u-e894a0003d"></a>L92 | 回调 | 　↳ `finish(scene).some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-42253fcea7"></a>L94 | 回调 | 　↳ `events.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-6ad78369c3"></a>L98 | 函数 | 　↳ `prepare({ foe })` | （待补） |  |
+| <a id="u-5afc37f8b3"></a>L100 | 函数 | 　↳ `prepare({ foe })` | （待补） |  |
+| <a id="u-ff1f063560"></a>L102 | 函数 | 　↳ `prepare({ foe })` | （待补） |  |
+| <a id="u-b7251dda1e"></a>L106–112 | 语句 | `test('W：带炸弹的敌人倒下，炸弹掉给别人')` | （待补） | → [`fight`](#u-a2167f228c) [`card`](#u-dd3f0889ff) [`use`](#u-fa6358e937) |
+| <a id="u-ab434b2816"></a>L106–112 | 回调 | ↳ `test('W：带炸弹的敌人倒下，炸弹掉给别人') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-51a2ae1733"></a>L114–123 | 语句 | `test('陈：每段攻击攒 1 点剑势，拔刀花光，上限 12')` | （待补） | → [`fight`](#u-a2167f228c) [`card`](#u-dd3f0889ff) [`use`](#u-fa6358e937) [`gauge`](#u-7354bc6ee9) [`numbers`](#u-5073e030e1) [`cast`](#u-80dc9e01d2) |
+| <a id="u-304b7f7793"></a>L114–123 | 回调 | ↳ `test('陈：每段攻击攒 1 点剑势，拔刀花光，上限 12') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-11ae866000"></a>L121 | 函数 | 　↳ `prepare({ battle })` | （待补） |  |
+| <a id="u-9225c7a616"></a>L125–138 | 语句 | `test('陈：剑心不花剑势，云裂打全体，无鞘留底，归鞘换护盾')` | （待补） | → [`gauge`](#u-7354bc6ee9) [`armed`](#u-d7fa17aa80) [`numbers`](#u-5073e030e1) [`cast`](#u-80dc9e01d2) |
+| <a id="u-d3d2ea4e0f"></a>L125–138 | 回调 | ↳ `test('陈：剑心不花剑势，云裂打全体，无鞘留底，归鞘换护盾') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d7fa17aa80"></a>L127–132 | 函数 | 　↳ `armed(id, n = 6)` | （待补） | → [`fight`](#u-a2167f228c) [`card`](#u-dd3f0889ff) [`use`](#u-fa6358e937)<br>← [`test('陈：剑心不花剑势，云裂打全体，无鞘留底，归鞘换护盾')`](#u-9225c7a616) |
+| <a id="u-23f61edcf7"></a>L136 | 函数 | 　↳ `prepare({ battle })` | （待补） |  |
+| <a id="u-b0cc901929"></a>L140–154 | 语句 | `test('星熊：护盾回合开始留一半，般若之面不减；反击整场不掉')` | （待补） | → [`kept`](#u-799a18d67f) [`card`](#u-dd3f0889ff) |
+| <a id="u-27b0a2bc46"></a>L140–154 | 回调 | ↳ `test('星熊：护盾回合开始留一半，般若之面不减；反击整场不掉') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-799a18d67f"></a>L142–149 | 函数 | 　↳ `kept(hand)` | （待补） | → [`fight`](#u-a2167f228c) [`use`](#u-fa6358e937) [`finish`](#u-665ac54c56)<br>← [`test('星熊：护盾回合开始留一半，般若之面不减；反击整场不掉')`](#u-b0cc901929) |
+| <a id="u-780ccbfd07"></a>L147 | 回调 | 　　↳ `finish(scene).filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-76c5b0b03f"></a>L147 | 回调 | 　　↳ `finish(scene).filter((event) => event.type === 'hit').reduc…(sum, event)` | （内联小回调） |  |
+| <a id="u-4a99205840"></a>L156–167 | 语句 | `test('星熊：嘲讽让不打算攻击的敌人改成攻击；投盾花光护盾；以牙还牙按挡下的还')` | （待补） | → [`cast`](#u-80dc9e01d2) [`nextMove`](02-backend.md#u-29904b996f) [`numbers`](#u-5073e030e1) [`finish`](#u-665ac54c56) |
+| <a id="u-78b8215cb5"></a>L156–167 | 回调 | ↳ `test('星熊：嘲讽让不打算攻击的敌人改成攻击；投盾花光护盾；以牙还牙按挡下的还') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-61d82c57e5"></a>L158 | 函数 | 　↳ `prepare({ foe })` | （待补） |  |
+| <a id="u-1229adb917"></a>L159 | 回调 | 　↳ `nextMove(taunt.foe).fx.some(fn) callback(fx)` | （内联小回调） |  |
+| <a id="u-7c52de3720"></a>L160 | 函数 | 　↳ `prepare({ me })` | （待补） |  |
+| <a id="u-74d568429d"></a>L163 | 函数 | 　↳ `prepare({ foe })` | （待补） |  |
+| <a id="u-acc65f2d85"></a>L169–176 | 语句 | `test('星熊：战意要花 8 点护盾才抽牌，不够就什么也不发生')` | （待补） | → [`drew`](#u-52dfd9225b) |
+| <a id="u-be93b5e498"></a>L169–176 | 回调 | ↳ `test('星熊：战意要花 8 点护盾才抽牌，不够就什么也不发生') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-52dfd9225b"></a>L171–174 | 函数 | 　↳ `drew(block)` | （待补） | → [`cast`](#u-80dc9e01d2)<br>← [`test('星熊：战意要花 8 点护盾才抽牌，不够就什么也不发生')`](#u-acc65f2d85) |
+| <a id="u-47d98e26a0"></a>L172 | 函数 | 　　↳ `prepare(scene)` | （待补） |  |
+| <a id="u-457c1dd51d"></a>L173 | 回调 | 　　↳ `events.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-2ae5d57edf"></a>L178–188 | 语句 | `test('史尔特尔：黄昏里攻击多一半，每回合失血 2、4、6，不灭不再涨')` | （待补） | → [`fight`](#u-a2167f228c) [`card`](#u-dd3f0889ff) [`use`](#u-fa6358e937) [`numbers`](#u-5073e030e1) [`bleed`](#u-a1431d3bcb) |
+| <a id="u-24a7e576af"></a>L178–188 | 回调 | ↳ `test('史尔特尔：黄昏里攻击多一半，每回合失血 2、4、6，不灭不再涨') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-41333d1201"></a>L182 | 回调 | 　↳ `scene.battle.hand.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-a1431d3bcb"></a>L183–186 | 函数 | 　↳ `bleed()` | （待补） | → [`finish`](#u-665ac54c56)<br>← [`test('史尔特尔：黄昏里攻击多一半，每回合失血 2、4、6，不灭不再涨')`](#u-2ae5d57edf) |
+| <a id="u-6ec881a3d0"></a>L185 | 回调 | 　　↳ `finish(scene).filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-5cfca24b90"></a>L185 | 回调 | 　　↳ `finish(scene).filter((event) => event.type === 'lose' && ev…(event)` | （内联小回调） |  |
+| <a id="u-f1baf008a6"></a>L190–197 | 语句 | `test('史尔特尔：余烬每场救一次，救过再倒就真的倒下')` | （待补） | → [`fight`](#u-a2167f228c) [`loseHp`](02-backend.md#u-e1e893f297) [`context`](#u-8f2222c578) [`finish`](#u-665ac54c56) |
+| <a id="u-c8beaa9f62"></a>L190–197 | 回调 | ↳ `test('史尔特尔：余烬每场救一次，救过再倒就真的倒下') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1b611022e3"></a>L199–207 | 语句 | `test('史尔特尔：焚尽拿一半生命换全体伤害，莱万汀溅射一半')` | （待补） | → [`cast`](#u-80dc9e01d2) [`fight`](#u-a2167f228c) [`card`](#u-dd3f0889ff) [`use`](#u-fa6358e937) |
+| <a id="u-d690a675ce"></a>L199–207 | 回调 | ↳ `test('史尔特尔：焚尽拿一半生命换全体伤害，莱万汀溅射一半') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-21f4672bff"></a>L209–219 | 语句 | `test('保留的牌过回合还在手里，守夜越留越厚，打出后从头算')` | （待补） | → [`fight`](#u-a2167f228c) [`card`](#u-dd3f0889ff) [`finish`](#u-665ac54c56) [`use`](#u-fa6358e937) |
+| <a id="u-638210b1cd"></a>L209–219 | 回调 | ↳ `test('保留的牌过回合还在手里，守夜越留越厚，打出后从头算') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-32f0686297"></a>L213 | 回调 | 　↳ `scene.battle.hand.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-e56603376c"></a>L218 | 回调 | 　↳ `scene.battle.discard.find(fn) callback(item)` | （内联小回调） |  |
+
+### `test/expedition-ops2.test.mjs` <a id="f-777a1df580"></a>
+
+> （小结待补）
+
+- 类型 js · 256 行 · 13,045 字节 · blob `26a371dcd3` · 解析：acorn (module) · 索引单元 91
+- 被引用：[`test/expedition-triggers.test.mjs`](#f-4c4f43a98b)
+- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/enemies.js`](02-backend.md#f-ed556a16a5)、[`app/expedition/content/ops/index.js`](02-backend.md#f-b5ae77f525)、[`app/expedition/content/pairs.js`](02-backend.md#f-2a7d2f0ac2)、[`app/expedition/engine/ask.js`](02-backend.md#f-13fc36b209)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/brief.js`](02-backend.md#f-1e2c74173c)、[`app/expedition/engine/ops/crow.js`](02-backend.md#f-60994a9973)、[`app/expedition/engine/ops/index.js`](02-backend.md#f-0683f40bca)、[`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3)、[`app/expedition/engine/text.js`](02-backend.md#f-278ebd6f9b)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-2c5bed02ca"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-5bffb77ef1"></a>L3 | `node:test` | `test` | 外部模块 |
+| <a id="u-8fc3ec660a"></a>L4 | `../app/catalog.js` | `getCard` | [`app/catalog.js`](02-backend.md#f-46d4d69acf) |
+| <a id="u-39a37f7d6d"></a>L5 | `../app/expedition/content/cards.js` | `CARDS, linksOf` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
+| <a id="u-e9d7814558"></a>L6 | `../app/expedition/content/enemies.js` | `ENEMIES` | [`app/expedition/content/enemies.js`](02-backend.md#f-ed556a16a5) |
+| <a id="u-da7d00b58b"></a>L7 | `../app/expedition/content/ops/index.js` | `OPERATOR_LIST` | [`app/expedition/content/ops/index.js`](02-backend.md#f-b5ae77f525) |
+| <a id="u-3cde7c7ae5"></a>L8 | `../app/expedition/content/pairs.js` | `pairNote` | [`app/expedition/content/pairs.js`](02-backend.md#f-2a7d2f0ac2) |
+| <a id="u-1e343f5267"></a>L9 | `../app/expedition/engine/ask.js` | `askRange` | [`app/expedition/engine/ask.js`](02-backend.md#f-13fc36b209) |
+| <a id="u-6b6966c80f"></a>L10 | `../app/expedition/engine/battle.js` | `blockedReason, endTurn, pickCards, playCard, startBattle` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
+| <a id="u-53c0a12fe1"></a>L11 | `../app/expedition/engine/brief.js` | `briefOf` | [`app/expedition/engine/brief.js`](02-backend.md#f-1e2c74173c) |
+| <a id="u-35479b330e"></a>L12 | `../app/expedition/engine/ops/index.js` | `MECH_LIST` | [`app/expedition/engine/ops/index.js`](02-backend.md#f-0683f40bca) |
+| <a id="u-a182c0a265"></a>L13 | `../app/expedition/engine/ops/crow.js` | `STEPS` | [`app/expedition/engine/ops/crow.js`](02-backend.md#f-60994a9973) |
+| <a id="u-2696b8a697"></a>L14 | `../app/expedition/engine/squad.js` | `memberOf` | [`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3) |
+| <a id="u-93c65ab7b1"></a>L15 | `../app/expedition/engine/text.js` | `cardParts, plain` | [`app/expedition/engine/text.js`](02-backend.md#f-278ebd6f9b) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-3de67b28b6"></a>L17 | const | `MINE` | （待补） |  |
+| <a id="u-69e751500c"></a>L18 | 函数 | `member(code)` | （待补） | → [`memberOf`](02-backend.md#u-74bc9572d4) [`getCard`](02-backend.md#u-f490bffee4) |
+| <a id="u-db14fde12d"></a>L18 | 回调 | ↳ `OPERATOR_LIST.find(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3e32cc08d9"></a>L21–35 | 函数 | `fight(codes, hand, { foes = ['soldier'], hp = 200, me = 70, up = false } = {})` | （待补） | → [`startBattle`](02-backend.md#u-b335d49dee)<br>← [`test('说明和小牌面都写得出来，没有漏填的字')`](#u-890f5a329b) [`test('蓝毒：一段一层，回合结束发作再退三分之一，不看护盾；毒死最后一名就赢')`](#u-87310d84ce) [`test('羽毛笔：打中几名回几点；击倒记笔，到数了每段更疼，只留到这一局')`](#u-3e675a9527) [`test('死芒：开场一名，烧牌再来，满三名改为升级；悼词不能拿悼词')`](#u-310ce9da66) [`test('圣聆初雪：每回合积一层；冻住的敌人不行动，下一次拦不住')`](#u-59cbff04f4) [`test('控场叠控场：三位轮着控，首领每 3 回合至少出手一次')`](#u-69f2ada64f) …+3 |
+| <a id="u-797828f564"></a>L32 | 回调 | ↳ `hand.map(fn) callback(id, index)` | （内联小回调） |  |
+| <a id="u-8fc721e94c"></a>L32 | 回调 | 　↳ `squad.find(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-cbf59c4199"></a>L37 | const | `[first, second]` | （待补） |  |
+| <a id="u-c7be0360cd"></a>L38 | 函数 | `foeOf(run, index = first)` | （待补） | ← [`play`](#u-11d0d920b5) [`test('蓝毒：一段一层，回合结束发作再退三分之一，不看护盾；毒死最后一名就赢')`](#u-87310d84ce) [`test('羽毛笔：打中几名回几点；击倒记笔，到数了每段更疼，只留到这一局')`](#u-3e675a9527) [`test('圣聆初雪：每回合积一层；冻住的敌人不行动，下一次拦不住')`](#u-59cbff04f4) [`test('控场叠控场：三位轮着控，首领每 3 回合至少出手一次')`](#u-69f2ada64f) [`test('缪尔赛思：流形把每回合第一张演一遍；照着的敌人倒下了也不出错')`](#u-8a0ae2511d) |
+| <a id="u-11d0d920b5"></a>L39–43 | 函数 | `play(run, id, index = first)` | （待补） | → [`playCard`](02-backend.md#u-b6ff5a5e45) [`foeOf`](#u-c7be0360cd)<br>← [`test('蓝毒：一段一层，回合结束发作再退三分之一，不看护盾；毒死最后一名就赢')`](#u-87310d84ce) [`test('羽毛笔：打中几名回几点；击倒记笔，到数了每段更疼，只留到这一局')`](#u-3e675a9527) [`test('死芒：开场一名，烧牌再来，满三名改为升级；悼词不能拿悼词')`](#u-310ce9da66) [`test('圣聆初雪：每回合积一层；冻住的敌人不行动，下一次拦不住')`](#u-59cbff04f4) [`test('控场叠控场：三位轮着控，首领每 3 回合至少出手一次')`](#u-69f2ada64f) [`test('霍尔海雅：牌堆空了求索先洗牌；全空也不出错；弃掉的灵动牌自动打出')`](#u-afc320fd44) …+1 |
+| <a id="u-730627e17e"></a>L41 | 回调 | ↳ `run.battle.hand.find(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-8dd9367e38"></a>L44 | 函数 | `pile(ids, from, key)` | （待补） | ← [`test('控场叠控场：三位轮着控，首领每 3 回合至少出手一次')`](#u-69f2ada64f) [`test('霍尔海雅：牌堆空了求索先洗牌；全空也不出错；弃掉的灵动牌自动打出')`](#u-afc320fd44) |
+| <a id="u-a4c8703e3d"></a>L44 | 回调 | ↳ `ids.map(fn) callback(id, index)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-63b4327992"></a>L46–65 | 语句 | `test('六位各 20 张上下，起始牌 10 张，能力牌 4–5 张，王牌 3–4 张，机制不撞名')` | （待补） | → [`count`](#u-3d38f583d7) |
+| <a id="u-b7db66d69a"></a>L46–65 | 回调 | ↳ `test('六位各 20 张上下，起始牌 10 张，能力牌 4–5 张，王牌 3–4 张，机制不撞名') callba…()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d8471fb20d"></a>L47 | 回调 | 　↳ `OPERATOR_LIST.filter(fn) callback({ code })` | （内联小回调） |  |
+| <a id="u-3d38f583d7"></a>L48 | 函数 | 　↳ `count(check)` | （待补） | ← [`test('六位各 20 张上下，起始牌 10 张，能力牌 4–5 张，王牌 3–4 张，机制不撞名')`](#u-63b4327992) |
+| <a id="u-fe7ff577ed"></a>L51 | 回调 | 　↳ `op.deck.every(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-a51a7e5239"></a>L52 | 回调 | 　↳ `count(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-b3ce501a71"></a>L52 | 回调 | 　↳ `count(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-f28b69e2f5"></a>L53 | 回调 | 　↳ `count(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-9ad073ab1b"></a>L53 | 回调 | 　↳ `count(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-1a8adb673f"></a>L67–73 | 语句 | `test('没有一张牌既伤敌又给护盾')` | （待补） |  |
+| <a id="u-49b82b6929"></a>L67–73 | 回调 | ↳ `test('没有一张牌既伤敌又给护盾') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-49743c4ead"></a>L68 | 函数 | 　↳ `hurts(fx)` | （待补） |  |
+| <a id="u-8df515f496"></a>L70 | 回调 | 　↳ `card.link?.some(fn) callback(code)` | （内联小回调） |  |
+| <a id="u-202bf3f641"></a>L71 | 回调 | 　↳ `fx.some(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-890f5a329b"></a>L75–88 | 语句 | `test('说明和小牌面都写得出来，没有漏填的字')` | （待补） | → [`fight`](#u-3e32cc08d9) [`plain`](02-backend.md#u-2491385dc4) [`cardParts`](02-backend.md#u-b66c8f7ea6) [`briefOf`](02-backend.md#u-8de7423249) |
+| <a id="u-900fc2fcb2"></a>L75–88 | 回调 | ↳ `test('说明和小牌面都写得出来，没有漏填的字') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-552d9d859e"></a>L90–95 | 语句 | `test('联动牌两位都在队里才出现，任意两位都有一句话')` | （待补） | → [`linksOf`](02-backend.md#u-87d5b7f56e) [`pairNote`](02-backend.md#u-60e6c70315) |
+| <a id="u-635ad4e800"></a>L90–95 | 回调 | ↳ `test('联动牌两位都在队里才出现，任意两位都有一句话') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-964928296a"></a>L93 | 回调 | 　↳ `OPERATOR_LIST.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-87310d84ce"></a>L97–116 | 语句 | `test('蓝毒：一段一层，回合结束发作再退三分之一，不看护盾；毒死最后一名就赢')` | （待补） | → [`fight`](#u-3e32cc08d9) [`play`](#u-11d0d920b5) [`foeOf`](#u-c7be0360cd) [`endTurn`](02-backend.md#u-e449c6dd3f) |
+| <a id="u-ac1576980f"></a>L97–116 | 回调 | ↳ `test('蓝毒：一段一层，回合结束发作再退三分之一，不看护盾；毒死最后一名就赢') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3e675a9527"></a>L118–131 | 语句 | `test('羽毛笔：打中几名回几点；击倒记笔，到数了每段更疼，只留到这一局')` | （待补） | → [`fight`](#u-3e32cc08d9) [`play`](#u-11d0d920b5) [`foeOf`](#u-c7be0360cd) |
+| <a id="u-4504acdab8"></a>L118–131 | 回调 | ↳ `test('羽毛笔：打中几名回几点；击倒记笔，到数了每段更疼，只留到这一局') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-310ce9da66"></a>L133–144 | 语句 | `test('死芒：开场一名，烧牌再来，满三名改为升级；悼词不能拿悼词')` | （待补） | → [`fight`](#u-3e32cc08d9) [`play`](#u-11d0d920b5) |
+| <a id="u-b74d152ed3"></a>L133–144 | 回调 | ↳ `test('死芒：开场一名，烧牌再来，满三名改为升级；悼词不能拿悼词') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f6ffca5b3d"></a>L141 | 回调 | 　↳ `run.battle.allies.reduce(fn) callback(sum, ally)` | （内联小回调） |  |
+| <a id="u-4db0cbab5a"></a>L143 | 回调 | 　↳ `run.battle.asks[0].cards.every(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-59cbff04f4"></a>L146–159 | 语句 | `test('圣聆初雪：每回合积一层；冻住的敌人不行动，下一次拦不住')` | （待补） | → [`fight`](#u-3e32cc08d9) [`play`](#u-11d0d920b5) [`foeOf`](#u-c7be0360cd) [`endTurn`](02-backend.md#u-e449c6dd3f) |
+| <a id="u-a5f5681e89"></a>L146–159 | 回调 | ↳ `test('圣聆初雪：每回合积一层；冻住的敌人不行动，下一次拦不住') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-639f98609f"></a>L156 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-69f2ada64f"></a>L161–179 | 语句 | `test('控场叠控场：三位轮着控，首领每 3 回合至少出手一次')` | （待补） | → [`fight`](#u-3e32cc08d9) [`foeOf`](#u-c7be0360cd) [`pile`](#u-8dd9367e38) [`play`](#u-11d0d920b5) [`endTurn`](02-backend.md#u-e449c6dd3f) |
+| <a id="u-661e00cb7e"></a>L161–179 | 回调 | ↳ `test('控场叠控场：三位轮着控，首领每 3 回合至少出手一次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-99dd0df5c0"></a>L162 | 回调 | 　↳ `[...ENEMIES.values()].find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-987fb9bf49"></a>L176 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-afc320fd44"></a>L181–194 | 语句 | `test('霍尔海雅：牌堆空了求索先洗牌；全空也不出错；弃掉的灵动牌自动打出')` | （待补） | → [`fight`](#u-3e32cc08d9) [`play`](#u-11d0d920b5) [`pile`](#u-8dd9367e38) [`pickCards`](02-backend.md#u-13e656e0da) |
+| <a id="u-657e06e7a2"></a>L181–194 | 回调 | ↳ `test('霍尔海雅：牌堆空了求索先洗牌；全空也不出错；弃掉的灵动牌自动打出') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0df5d7277f"></a>L185 | 回调 | 　↳ `OPERATOR_LIST.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-faa38dcb2f"></a>L185 | 回调 | 　↳ `OPERATOR_LIST.find((item) => item.code === 'texas').cards.f…(card)` | （内联小回调） |  |
+| <a id="u-3dc492235f"></a>L192 | 回调 | 　↳ `ask.cards.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-d67166bfa5"></a>L192 | 回调 | 　↳ `ask.cards.filter((card) => card.id === nimble).map(fn) call…(card)` | （内联小回调） |  |
+| <a id="u-6d4c6cb7d0"></a>L193 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-8a0ae2511d"></a>L196–203 | 语句 | `test('缪尔赛思：流形把每回合第一张演一遍；照着的敌人倒下了也不出错')` | （待补） | → [`fight`](#u-3e32cc08d9) [`play`](#u-11d0d920b5) [`foeOf`](#u-c7be0360cd) [`endTurn`](02-backend.md#u-e449c6dd3f) |
+| <a id="u-91913703ba"></a>L196–203 | 回调 | ↳ `test('缪尔赛思：流形把每回合第一张演一遍；照着的敌人倒下了也不出错') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c2230409c5"></a>L206–212 | 函数 | `dice(seed)` | （待补） | ← [`test('乱打 240 场：每张牌都打得出，牌不会多也不会少，数值都是整数')`](#u-8b21adb881) |
+| <a id="u-d476be28cc"></a>L208–211 | 回调 | ↳ `(returned fn)(n)` | （待补） |  |
+| <a id="u-4724ad5b20"></a>L214–222 | 函数 | `choose(run, roll)` | （待补） | → [`askRange`](02-backend.md#u-359ad6b569) [`pickCards`](02-backend.md#u-13e656e0da)<br>← [`test('乱打 240 场：每张牌都打得出，牌不会多也不会少，数值都是整数')`](#u-8b21adb881) |
+| <a id="u-70874770cd"></a>L221 | 回调 | ↳ `some.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-ce2b6a6c3d"></a>L221 | 回调 | ↳ `some.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-8b21adb881"></a>L224–256 | 语句 | `test('乱打 240 场：每张牌都打得出，牌不会多也不会少，数值都是整数')` | （待补） | → [`dice`](#u-c2230409c5) [`fight`](#u-3e32cc08d9) [`choose`](#u-4724ad5b20) [`playCard`](02-backend.md#u-b6ff5a5e45) [`endTurn`](02-backend.md#u-e449c6dd3f) |
+| <a id="u-98a7f22ecc"></a>L224–256 | 回调 | ↳ `test('乱打 240 场：每张牌都打得出，牌不会多也不会少，数值都是整数') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-530bec85d3"></a>L226 | 回调 | 　↳ `OPERATOR_LIST.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-b2e948d8ee"></a>L231 | 回调 | 　↳ `[...CARDS.values()].filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-40cdd812b3"></a>L231 | 回调 | 　　↳ `card.link?.every(fn) callback(code)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-fc11ddd6e2"></a>L232 | 回调 | 　↳ `Array.from({ length: 8 }) callback()` | （内联小回调） |  |
+| <a id="u-0b5918149d"></a>L233 | 回调 | 　↳ `Array.from({ length: 12 }) callback(_, index)` | （内联小回调） |  |
+| <a id="u-8d97818939"></a>L233 | 回调 | 　↳ `Array.from({ length: 12 }, (_, index) => pool[roll(pool.len…(card, index)` | （内联小回调） |  |
+| <a id="u-02d027f88c"></a>L233 | 回调 | 　　↳ `run.squad.find(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-b89a08a883"></a>L235 | 回调 | 　↳ `run.battle.hand.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-dedc8fe69e"></a>L239 | 回调 | 　↳ `run.battle.enemies.filter(fn) callback(enemy)` | （内联小回调） |  |
+| <a id="u-e902f74328"></a>L245 | 回调 | 　↳ `[battle.draw, battle.hand, battle.discard, battle.exhaust].…(card)` | （内联小回调） |  |
+| <a id="u-1dcfdf8e9f"></a>L247 | 回调 | 　↳ `battle.asks.map(fn) callback(ask)` | （内联小回调） |  |
+| <a id="u-5556ea372f"></a>L247 | 回调 | 　↳ `[battle.draw, battle.hand, battle.discard, battle.exhaust, …(card)` | （内联小回调） |  |
+| <a id="u-588d8f6397"></a>L248 | 回调 | 　↳ `own.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-913ab58a37"></a>L254 | 回调 | 　↳ `[...CARDS.values()].filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-cc415477b1"></a>L254 | 回调 | 　↳ `[...CARDS.values()].filter((card) => MINE.includes(card.op)…(card)` | （内联小回调） |  |
+
+### `test/expedition-relics.test.mjs` <a id="f-fca3152f69"></a>
+
+> （小结待补）
+
+- 类型 js · 357 行 · 15,852 字节 · blob `06d5d939e8` · 解析：acorn (module) · 索引单元 143
+- 被引用：[`test/expedition-triggers.test.mjs`](#f-4c4f43a98b)
+- 引用：[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19)、[`app/expedition/content/roster.js`](02-backend.md#f-24afa6116d)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/describe.js`](02-backend.md#f-8d90f04bfd)、[`app/expedition/engine/effects.js`](02-backend.md#f-91219afc6f)、[`app/expedition/engine/gauges.js`](02-backend.md#f-b954dc61e7)、[`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962)、[`app/expedition/engine/notes.js`](02-backend.md#f-45a9e4c2f1)、[`app/expedition/engine/ops/relics.js`](02-backend.md#f-5dcd3d5728)、[`app/expedition/engine/rest.js`](02-backend.md#f-95aa163578)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/shop.js`](02-backend.md#f-5c8921e2cc)、[`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600)、[`app/expedition/engine/triggers.js`](02-backend.md#f-e5794311ec)、[`app/expedition/engine/values.js`](02-backend.md#f-962c38c450)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`test/expedition-rooms-kit.mjs`](#f-5b8281dbdb)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-4e1a807b84"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-687f520e15"></a>L3 | `node:test` | `test` | 外部模块 |
+| <a id="u-b4ef4b531d"></a>L4 | `../app/expedition/content/cards.js` | `ACE, CARDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
+| <a id="u-8d53707c65"></a>L5 | `../app/expedition/content/relics.js` | `BOSS_RELICS, NORMAL_RELICS, OP_TAGS, RELIC_TAGS, RELICS` | [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) |
+| <a id="u-9fb5b0b4bc"></a>L6 | `../app/expedition/content/roster.js` | `OPERATORS` | [`app/expedition/content/roster.js`](02-backend.md#f-24afa6116d) |
+| <a id="u-4ec421bfe7"></a>L7 | `../app/expedition/engine/battle.js` | `endTurn, startBattle` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
+| <a id="u-ec4f74e56c"></a>L8 | `../app/expedition/engine/describe.js` | `relicView` | [`app/expedition/engine/describe.js`](02-backend.md#f-8d90f04bfd) |
+| <a id="u-0ada3c5330"></a>L9 | `../app/expedition/engine/effects.js` | `loseHp` | [`app/expedition/engine/effects.js`](02-backend.md#f-91219afc6f) |
+| <a id="u-d2b7eac073"></a>L10 | `../app/expedition/engine/gauges.js` | `gaugeOf` | [`app/expedition/engine/gauges.js`](02-backend.md#f-b954dc61e7) |
+| <a id="u-f65d5ec632"></a>L11 | `../app/expedition/engine/loot.js` | `gainRelic, rollRelics` | [`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962) |
+| <a id="u-1a3b1576b1"></a>L12 | `../app/expedition/engine/notes.js` | `note` | [`app/expedition/engine/notes.js`](02-backend.md#f-45a9e4c2f1) |
+| <a id="u-cb6a71b95f"></a>L13 | `../app/expedition/engine/ops/relics.js` | `RULE_RELICS` | [`app/expedition/engine/ops/relics.js`](02-backend.md#f-5dcd3d5728) |
+| <a id="u-24ab32d15a"></a>L14 | `../app/expedition/engine/rest.js` | `openRest, restAmount` | [`app/expedition/engine/rest.js`](02-backend.md#f-95aa163578) |
+| <a id="u-e292c99dc7"></a>L15 | `../app/expedition/engine/run.js` | `perform` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
+| <a id="u-cd92ba3b8a"></a>L16 | `../app/expedition/engine/shop.js` | `priceOf` | [`app/expedition/engine/shop.js`](02-backend.md#f-5c8921e2cc) |
+| <a id="u-33b59d30af"></a>L17 | `../app/expedition/engine/traits.js` | `costOf` | [`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600) |
+| <a id="u-90ce86688d"></a>L18 | `../app/expedition/engine/triggers.js` | `fire` | [`app/expedition/engine/triggers.js`](02-backend.md#f-e5794311ec) |
+| <a id="u-91ee5c61e8"></a>L19 | `../app/expedition/engine/values.js` | `modOf` | [`app/expedition/engine/values.js`](02-backend.md#f-962c38c450) |
+| <a id="u-4ea0a290bc"></a>L20 | `../app/expedition/engine/view.js` | `publicRun` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
+| <a id="u-9d545d605d"></a>L21 | `./expedition-rooms-kit.mjs` | `fight, makeCard, newRun` | [`test/expedition-rooms-kit.mjs`](#f-5b8281dbdb) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-233f4b9397"></a>L23 | const | `CUT` | （待补） |  |
+| <a id="u-b042ad3f71"></a>L24–26 | 函数 | `contextOf({ run, battle, foe }, events)` | （待补） | ← [`cause`](#u-4cc733015b) [`MOD_TESTS.burnPlus`](#u-ef8a4e79d5) [`MOD_TESTS.revive`](#u-33597e9c87) [`hurt`](#u-7f0d485061) |
+| <a id="u-df904c376c"></a>L27 | 函数 | `play(scene, card, target = 'e1')` | （待补） | → [`perform`](02-backend.md#u-c7699946a5)<br>← [`RULE_TESTS.domino`](#u-fc64f33b7b) [`RULE_TESTS.fifth`](#u-62afcaba80) [`RULE_TESTS.spring`](#u-4b464d0f7b) [`RULE_TESTS.tassel`](#u-12416ad076) [`RULE_TESTS.rain_shard`](#u-cae055dbe1) [`RULE_TESTS.crown`](#u-339fed6f3f) …+2 |
+| <a id="u-9e49f98cfb"></a>L28 | 函数 | `flashes(events, id)` | （待补） | ← [`for (… of RELICS)`](#u-69e44445f5) [`RULE_TESTS.domino`](#u-fc64f33b7b) [`hurt`](#u-7f0d485061) |
+| <a id="u-4752b07801"></a>L28 | 回调 | ↳ `events.filter(fn) callback(event)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-18c2f47153"></a>L29 | 函数 | `squadFor({ needs })` | （待补） | ← [`for (… of RELICS)`](#u-69e44445f5) |
+| <a id="u-0a611e4cc7"></a>L32–50 | const | `MEET` 键：`emptyHand` `wholeBlock` `unhurt` `block8` `block20` `lowHp` `leanDeck` `foeHeld` `strongFight` `sword5` `inDusk` `hasFlow` … | （待补） |  |
+| <a id="u-f06b4fab54"></a>L33 | 函数 | ↳ `MEET.emptyHand({ battle })` | （待补） |  |
+| <a id="u-b435870c23"></a>L34 | 函数 | ↳ `MEET.wholeBlock()` | （待补） |  |
+| <a id="u-31f7834229"></a>L35 | 函数 | ↳ `MEET.unhurt({ battle })` | （待补） |  |
+| <a id="u-e3e54cd34e"></a>L36 | 函数 | ↳ `MEET.block8({ me })` | （待补） |  |
+| <a id="u-a2bd2c5f4b"></a>L37 | 函数 | ↳ `MEET.block20({ me })` | （待补） |  |
+| <a id="u-a55d8a6b70"></a>L38 | 函数 | ↳ `MEET.lowHp({ me })` | （待补） |  |
+| <a id="u-3d380be293"></a>L39 | 函数 | ↳ `MEET.leanDeck({ run })` | （待补） |  |
+| <a id="u-29568a18a6"></a>L40 | 函数 | ↳ `MEET.foeHeld({ battle, foe })` | （待补） |  |
+| <a id="u-0b0cef8b5e"></a>L41 | 函数 | ↳ `MEET.strongFight({ battle })` | （待补） |  |
+| <a id="u-864b00d705"></a>L42 | 函数 | ↳ `MEET.sword5({ battle })` | （待补） |  |
+| <a id="u-f64a05d46e"></a>L43 | 函数 | ↳ `MEET.inDusk({ me })` | （待补） |  |
+| <a id="u-09cee86304"></a>L44 | 函数 | ↳ `MEET.hasFlow()` | （待补） |  |
+| <a id="u-ef3e366ffc"></a>L45 | 函数 | ↳ `MEET.foeAfloat({ foe })` | （待补） |  |
+| <a id="u-28a6f2d4e9"></a>L46 | 函数 | ↳ `MEET.quiet({ battle })` | （待补） |  |
+| <a id="u-c628a26bfb"></a>L47 | 函数 | ↳ `MEET.foeFrozen({ foe })` | （待补） |  |
+| <a id="u-5386313c25"></a>L48 | 函数 | ↳ `MEET.anyLow({ foe })` | （待补） |  |
+| <a id="u-60676746dc"></a>L49 | 函数 | ↳ `MEET.foePoisoned({ foe })` | （待补） |  |
+| <a id="u-67df00feab"></a>L51–68 | const | `BREAK` 键：`emptyHand` `unhurt` `block8` `block20` `sword5` `quiet` `lowHp` `leanDeck` `foeHeld` `strongFight` `inDusk` `foeAfloat` … | （待补） |  |
+| <a id="u-8c1a59abf6"></a>L52 | 函数 | ↳ `BREAK.emptyHand({ battle })` | （待补） | → [`makeCard`](#u-ccfb84741b) |
+| <a id="u-846b9a8495"></a>L53 | 函数 | ↳ `BREAK.unhurt({ battle })` | （待补） |  |
+| <a id="u-3ad7c8ede0"></a>L54 | 函数 | ↳ `BREAK.block8({ me })` | （待补） |  |
+| <a id="u-edc3802071"></a>L55 | 函数 | ↳ `BREAK.block20({ me })` | （待补） |  |
+| <a id="u-b498a845cc"></a>L56 | 函数 | ↳ `BREAK.sword5({ battle })` | （待补） |  |
+| <a id="u-bf71db36b8"></a>L57 | 函数 | ↳ `BREAK.quiet({ battle })` | （待补） |  |
+| <a id="u-2d56c86239"></a>L58 | 函数 | ↳ `BREAK.lowHp({ me })` | （待补） |  |
+| <a id="u-8f1a046b89"></a>L59 | 函数 | ↳ `BREAK.leanDeck({ run })` | （待补） |  |
+| <a id="u-530b7afae2"></a>L60 | 函数 | ↳ `BREAK.foeHeld()` | （待补） |  |
+| <a id="u-6e96531c0a"></a>L61 | 函数 | ↳ `BREAK.strongFight()` | （待补） |  |
+| <a id="u-32259361c7"></a>L62 | 函数 | ↳ `BREAK.inDusk()` | （待补） |  |
+| <a id="u-079d540ad3"></a>L63 | 函数 | ↳ `BREAK.foeAfloat()` | （待补） |  |
+| <a id="u-8472d3d23c"></a>L64 | 函数 | ↳ `BREAK.foeFrozen()` | （待补） |  |
+| <a id="u-8fd86bb6a9"></a>L65 | 函数 | ↳ `BREAK.anyLow()` | （待补） |  |
+| <a id="u-ee83651b86"></a>L66 | 函数 | ↳ `BREAK.foePoisoned()` | （待补） |  |
+| <a id="u-3c6afdaec6"></a>L67 | 函数 | ↳ `BREAK.wholeBlock()` | （待补） |  |
+| <a id="u-69e44445f5"></a>L70–111 | 语句 | `for (… of RELICS)` | （待补） | → [`relicView`](02-backend.md#u-86cde76f92) [`fight`](#u-27983c2af8) [`squadFor`](#u-18c2f47153) [`flashes`](#u-9e49f98cfb) [`reset`](#u-f2e4f45993) [`cause`](#u-4cc733015b) |
+| <a id="u-cc860d0067"></a>L72–109 | 回调 | ↳ `test('${relic.name}：${relicView(id).text}') callback()` | （待补） |  |
+| <a id="u-4cc733015b"></a>L74–78 | 函数 | 　↳ `cause(whole = true)` | （待补） | → [`fire`](02-backend.md#u-84a23ba66c) [`contextOf`](#u-b042ad3f71)<br>← [`for (… of RELICS)`](#u-69e44445f5) |
+| <a id="u-f2e4f45993"></a>L80–84 | 函数 | 　↳ `reset()` | （待补） | → [`makeCard`](#u-ccfb84741b)<br>← [`for (… of RELICS)`](#u-69e44445f5) |
+| <a id="u-19c994b3ad"></a>L98 | 回调 | 　↳ `events.findIndex(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-3aef5549cd"></a>L100 | 回调 | 　↳ `scene.battle.hand.some(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-5e8babf98b"></a>L114–200 | const | `RULE_TESTS` 键：`domino` `fifth` `spring` `anchor` `tassel` `rain_shard` `wolf_tag` `suitcase` `crown` | （待补） |  |
+| <a id="u-fc64f33b7b"></a>L115–126 | 函数 | ↳ `RULE_TESTS.domino()` | （待补） | → [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`play`](#u-df904c376c) [`flashes`](#u-9e49f98cfb) [`endTurn`](02-backend.md#u-e449c6dd3f) |
+| <a id="u-62afcaba80"></a>L128–136 | 函数 | ↳ `RULE_TESTS.fifth()` | （待补） | → [`fight`](#u-27983c2af8) [`makeCard`](#u-ccfb84741b) [`play`](#u-df904c376c) |
+| <a id="u-b895fc982a"></a>L129 | 回调 | 　↳ `Array.from({ length: 7 }) callback()` | （内联小回调） |  |
+| <a id="u-34b5ad2bba"></a>L130–134 | 回调 | 　↳ `[...scene.battle.hand].map(fn) callback(card)` | （待补） |  |
+| <a id="u-4b464d0f7b"></a>L138–146 | 函数 | ↳ `RULE_TESTS.spring()` | （待补） | → [`fight`](#u-27983c2af8) [`makeCard`](#u-ccfb84741b) [`publicRun`](02-backend.md#u-918c3673f7) [`play`](#u-df904c376c) |
+| <a id="u-360ed02914"></a>L145 | 回调 | 　↳ `scene.opening.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-6273f16be6"></a>L148–156 | 函数 | ↳ `RULE_TESTS.anchor()` | （待补） | → [`fight`](#u-27983c2af8) [`endTurn`](02-backend.md#u-e449c6dd3f) |
+| <a id="u-12416ad076"></a>L158–164 | 函数 | ↳ `RULE_TESTS.tassel()` | （待补） | → [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`play`](#u-df904c376c) [`gaugeOf`](02-backend.md#u-34b2c6b178) |
+| <a id="u-cae055dbe1"></a>L166–172 | 函数 | ↳ `RULE_TESTS.rain_shard()` | （待补） | → [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`play`](#u-df904c376c) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-938d8d11cb"></a>L174–180 | 函数 | ↳ `RULE_TESTS.wolf_tag()` | （待补） | → [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`endTurn`](02-backend.md#u-e449c6dd3f) |
+| <a id="u-1290577c2d"></a>L178 | 回调 | 　↳ `scene.battle.hand.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-34bbea9d2d"></a>L182–188 | 函数 | ↳ `RULE_TESTS.suitcase()` | （待补） | → [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`endTurn`](02-backend.md#u-e449c6dd3f) |
+| <a id="u-f77e8367f0"></a>L186 | 回调 | 　↳ `scene.battle.hand.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-75606eac79"></a>L186 | 回调 | 　↳ `hand.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-339fed6f3f"></a>L190–199 | 函数 | ↳ `RULE_TESTS.crown()` | （待补） | → [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`costOf`](02-backend.md#u-ac058e39b6) [`play`](#u-df904c376c) [`endTurn`](02-backend.md#u-e449c6dd3f) |
+| <a id="u-d55fec4122"></a>L191 | 回调 | 　↳ `[...CARDS.values()].find(fn) callback(def)` | （内联小回调） |  |
+| <a id="u-860dcc8f5a"></a>L194 | 回调 | 　↳ `hand.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-572759ee5f"></a>L201 | 语句 | `for (… of RULE_RELICS)` | （待补） | → [`relicView`](02-backend.md#u-86cde76f92) |
+| <a id="u-575064444e"></a>L204 | 函数 | `holding(id)` | （待补） | → [`newRun`](#u-56c0f53052)<br>← [`for (… of RELICS)`](#u-ceff3c287b) [`MOD_TESTS.price`](#u-68bfa6e921) [`MOD_TESTS.restHeal`](#u-d53224fcb6) [`MOD_TESTS.supply`](#u-74ca0ba8fb) [`MOD_TESTS.choices`](#u-8724fd1820) [`test('没有对应机制就不出现：挨个单带每位干员，掉出来的都用得上')`](#u-562d3abd7d) |
+| <a id="u-f292dcd70f"></a>L205–209 | 函数 | `tell(run, what, data)` | （待补） | → [`note`](02-backend.md#u-713ab86e51)<br>← [`OUTSIDE_TESTS.coin`](#u-4e185a8ed1) [`OUTSIDE_TESTS.heart`](#u-12dedcfd18) [`OUTSIDE_TESTS.toolbox`](#u-37dc7c2ac4) [`OUTSIDE_TESTS.stamp`](#u-9198403a35) [`OUTSIDE_TESTS.vaultkey`](#u-fcfdfe7b75) |
+| <a id="u-5b109025dd"></a>L210–245 | const | `OUTSIDE_TESTS` 键：`coin` `heart` `toolbox` `stamp` `vaultkey` `scissors` | （待补） |  |
+| <a id="u-4e185a8ed1"></a>L211–217 | 函数 | ↳ `OUTSIDE_TESTS.coin(run)` | （待补） | → [`tell`](#u-f292dcd70f) |
+| <a id="u-12dedcfd18"></a>L218–223 | 函数 | ↳ `OUTSIDE_TESTS.heart(run)` | （待补） | → [`tell`](#u-f292dcd70f) |
+| <a id="u-37dc7c2ac4"></a>L224–227 | 函数 | ↳ `OUTSIDE_TESTS.toolbox(run)` | （待补） | → [`tell`](#u-f292dcd70f) |
+| <a id="u-775a412015"></a>L226 | 回调 | 　↳ `run.deck.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-9198403a35"></a>L228–233 | 函数 | ↳ `OUTSIDE_TESTS.stamp(run)` | （待补） | → [`tell`](#u-f292dcd70f) |
+| <a id="u-fcfdfe7b75"></a>L234–237 | 函数 | ↳ `OUTSIDE_TESTS.vaultkey(run)` | （待补） | → [`tell`](#u-f292dcd70f) |
+| <a id="u-3a662bab75"></a>L238–244 | 函数 | ↳ `OUTSIDE_TESTS.scissors(run)` | （待补） | → [`openRest`](02-backend.md#u-391f0d293a) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-ceff3c287b"></a>L246 | 语句 | `for (… of RELICS)` | （待补） | → [`holding`](#u-575064444e) |
+| <a id="u-b9cd17c66e"></a>L246 | 回调 | ↳ `test('行路：${name}') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a44c84c3fc"></a>L248–287 | const | `MOD_TESTS` 键：`burnPlus` `bindPlus` `vulnerable` `revive` `energy` `draw` `price` `restHeal` `supply` `choices` `keepBlock` | （待补） |  |
+| <a id="u-ef8a4e79d5"></a>L249–253 | 函数 | ↳ `MOD_TESTS.burnPlus()` | （待补） | → [`fight`](#u-27983c2af8) [`fire`](02-backend.md#u-84a23ba66c) [`contextOf`](#u-b042ad3f71) |
+| <a id="u-b77d0f9666"></a>L254–259 | 函数 | ↳ `MOD_TESTS.bindPlus()` | （待补） | → [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`play`](#u-df904c376c) |
+| <a id="u-424a676860"></a>L260–266 | 函数 | ↳ `MOD_TESTS.vulnerable()` | （待补） | → [`makeCard`](#u-ccfb84741b) [`fight`](#u-27983c2af8) [`play`](#u-df904c376c) |
+| <a id="u-33597e9c87"></a>L267–273 | 函数 | ↳ `MOD_TESTS.revive()` | （待补） | → [`fight`](#u-27983c2af8) [`loseHp`](02-backend.md#u-e1e893f297) [`contextOf`](#u-b042ad3f71) |
+| <a id="u-0004c5f790"></a>L274 | 函数 | ↳ `MOD_TESTS.energy()` | （待补） | → [`fight`](#u-27983c2af8) |
+| <a id="u-02d32cbe1a"></a>L274 | 回调 | 　↳ `fight({ relics: ['reactor'] }).opening.find(fn) callback(event)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-92e960ff15"></a>L275 | 函数 | ↳ `MOD_TESTS.draw()` | （待补） | → [`fight`](#u-27983c2af8) |
+| <a id="u-5ab0f2f86a"></a>L275 | 回调 | 　↳ `fight({ relics: ['recorder'] }).opening.filter(fn) callback(event)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-68bfa6e921"></a>L276 | 函数 | ↳ `MOD_TESTS.price()` | （待补） | → [`priceOf`](02-backend.md#u-c4c018a923) [`holding`](#u-575064444e) |
+| <a id="u-d53224fcb6"></a>L277 | 函数 | ↳ `MOD_TESTS.restHeal()` | （待补） | → [`restAmount`](02-backend.md#u-5c9990953a) [`holding`](#u-575064444e) [`newRun`](#u-56c0f53052) |
+| <a id="u-74ca0ba8fb"></a>L278 | 函数 | ↳ `MOD_TESTS.supply()` | （待补） | → [`modOf`](02-backend.md#u-6e16886813) [`holding`](#u-575064444e) |
+| <a id="u-8724fd1820"></a>L279 | 函数 | ↳ `MOD_TESTS.choices()` | （待补） | → [`modOf`](02-backend.md#u-6e16886813) [`holding`](#u-575064444e) |
+| <a id="u-c5bc5291ca"></a>L280–286 | 函数 | ↳ `MOD_TESTS.keepBlock()` | （待补） | → [`fight`](#u-27983c2af8) [`endTurn`](02-backend.md#u-e449c6dd3f) |
+| <a id="u-b1abdf7511"></a>L285 | 回调 | 　↳ `events.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-491ddc8486"></a>L288–292 | 语句 | `test('常驻修正每一种都生效')` | （待补） |  |
+| <a id="u-0c6b378f32"></a>L288–292 | 回调 | ↳ `test('常驻修正每一种都生效') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7914f1a7f1"></a>L289 | 回调 | 　↳ `[...RELICS.values()].flatMap(fn) callback(relic)` | （内联小回调） |  |
+| <a id="u-562d3abd7d"></a>L294–305 | 语句 | `test('没有对应机制就不出现：挨个单带每位干员，掉出来的都用得上')` | （待补） | → [`newRun`](#u-56c0f53052) [`rollRelics`](02-backend.md#u-cb3839dda9) [`holding`](#u-575064444e) |
+| <a id="u-81de1a503b"></a>L294–305 | 回调 | ↳ `test('没有对应机制就不出现：挨个单带每位干员，掉出来的都用得上') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ada3ed3f6b"></a>L298 | 回调 | 　↳ `all.every(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-ff74dcba83"></a>L299 | 回调 | 　↳ `all.filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-6f61c090a7"></a>L307–317 | 语句 | `test('一共一百多件：每个流派至少 6 件，首领 12 件，名字和说明都不重复')` | （待补） |  |
+| <a id="u-7243d0ca1c"></a>L307–317 | 回调 | ↳ `test('一共一百多件：每个流派至少 6 件，首领 12 件，名字和说明都不重复') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2ced3ce4cf"></a>L312 | 回调 | 　↳ `list.filter(fn) callback(relic)` | （内联小回调） |  |
+| <a id="u-7632eafd0d"></a>L313 | 回调 | 　↳ `list.map(fn) callback(relic)` | （内联小回调） |  |
+| <a id="u-eb38a7d2a7"></a>L314 | 回调 | 　↳ `list.every(fn) callback(relic)` | （内联小回调） |  |
+| <a id="u-2f7c1ccfa3"></a>L315 | 回调 | 　↳ `NORMAL_RELICS.filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-50a3791fc4"></a>L315 | 回调 | 　　↳ `RELICS.get(id).triggers?.some(fn) callback({ on })` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-417c3e618a"></a>L319–327 | 语句 | `test('每位干员对应的流派：第一个就是 TA 的专属收藏品最多的那个')` | （待补） |  |
+| <a id="u-70b2162032"></a>L319–327 | 回调 | ↳ `test('每位干员对应的流派：第一个就是 TA 的专属收藏品最多的那个') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-06e0731fb1"></a>L322 | 回调 | 　↳ `tags.every(fn) callback(tag)` | （内联小回调） |  |
+| <a id="u-cdc7e58151"></a>L323 | 回调 | 　↳ `[...RELICS.values()].filter(fn) callback(relic)` | （内联小回调） |  |
+| <a id="u-bbc99b9e58"></a>L324 | 回调 | 　↳ `own.filter(fn) callback(relic)` | （内联小回调） |  |
+| <a id="u-18888ec803"></a>L325 | 回调 | 　↳ `own.every(fn) callback(relic)` | （内联小回调） |  |
+| <a id="u-e08c4a64fd"></a>L329–339 | 语句 | `test('同一流派已经有几件，更容易再遇到同伴')` | （待补） | → [`count`](#u-23cecb4ea3) |
+| <a id="u-9a3a012f89"></a>L329–339 | 回调 | ↳ `test('同一流派已经有几件，更容易再遇到同伴') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-23cecb4ea3"></a>L330–337 | 函数 | 　↳ `count(relics)` | （待补） | → [`newRun`](#u-56c0f53052) [`rollRelics`](02-backend.md#u-cb3839dda9)<br>← [`test('同一流派已经有几件，更容易再遇到同伴')`](#u-e08c4a64fd) |
+| <a id="u-c881335f8f"></a>L333 | 回调 | 　　↳ `relics.map(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-a7e782c1fd"></a>L334 | 回调 | 　　↳ `rollRelics(run, 1).filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-71a7fe18a9"></a>L341–357 | 语句 | `test('拿到就生效的；每回合次数换一场重新计')` | （待补） | → [`newRun`](#u-56c0f53052) [`gainRelic`](02-backend.md#u-181f7b0b3d) [`fight`](#u-27983c2af8) [`hurt`](#u-7f0d485061) [`startBattle`](02-backend.md#u-b335d49dee) |
+| <a id="u-2528b90916"></a>L341–357 | 回调 | ↳ `test('拿到就生效的；每回合次数换一场重新计') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-49878f2521"></a>L344 | 回调 | 　↳ `run.deck.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-e4435f5976"></a>L346 | 回调 | 　↳ `run.deck.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-7f0d485061"></a>L348–352 | 函数 | 　↳ `hurt()` | （待补） | → [`loseHp`](02-backend.md#u-e1e893f297) [`contextOf`](#u-b042ad3f71) [`flashes`](#u-9e49f98cfb)<br>← [`test('拿到就生效的；每回合次数换一场重新计')`](#u-71a7fe18a9) |
+
+### `test/expedition-rooms-kit.mjs` <a id="f-5b8281dbdb"></a>
+
+> （小结待补）
+
+- 类型 js · 68 行 · 3,401 字节 · blob `b584d0b961` · 解析：acorn (module) · 索引单元 24
+- 被引用：[`test/expedition-bands.test.mjs`](#f-2fceee4973)、[`test/expedition-chips.test.mjs`](#f-889b7935dd)、[`test/expedition-relics.test.mjs`](#f-fca3152f69)、[`test/expedition-rooms.test.mjs`](#f-441b978ea8)、[`test/expedition-rooms2.test.mjs`](#f-1f873f3209)、[`test/expedition-rooms3.test.mjs`](#f-b59767a71b)、[`test/expedition-shop.test.mjs`](#f-e09471292c)
+- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd)、[`app/expedition/content/roster.js`](02-backend.md#f-24afa6116d)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/rooms.js`](02-backend.md#f-b9c4fc908d)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-c87226f04a"></a>L2 | `../app/catalog.js` | `getCard` | [`app/catalog.js`](02-backend.md#f-46d4d69acf) |
+| <a id="u-4fee2e1240"></a>L3 | `../app/expedition/content/events.js` | `EVENT_BY_ID, EVENTS` | [`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd) |
+| <a id="u-e294b29d62"></a>L4 | `../app/expedition/content/roster.js` | `OPERATOR_BY_ID, OPERATORS` | [`app/expedition/content/roster.js`](02-backend.md#f-24afa6116d) |
+| <a id="u-c69585ca95"></a>L5 | `../app/expedition/engine/battle.js` | `startBattle` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
+| <a id="u-52fb1a4a4d"></a>L6 | `../app/expedition/engine/rooms.js` | `openRoom, roomOptions` | [`app/expedition/engine/rooms.js`](02-backend.md#f-b9c4fc908d) |
+| <a id="u-4d4ec23f84"></a>L7 | `../app/expedition/engine/run.js` | `createRun, perform` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
+| <a id="u-0d66358b58"></a>L8 | `../app/expedition/engine/squad.js` | `memberOf` | [`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3) |
+
+**导出**：[`PLAIN`](#u-2e89bf76a4)、[`newRun`](#u-56c0f53052)、[`playable`](#u-f663f9ceb4)、[`ROOMS`](#u-1b08a50e4e)、[`inside`](#u-8b1b5bfe62)、[`choose`](#u-d814b4e072)、[`has`](#u-d3c3806503)、[`winFight`](#u-3bcae52591)、[`makeCard`](#u-ccfb84741b)、[`fight`](#u-27983c2af8)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-2e89bf76a4"></a>L10 | const | `PLAIN` | （待补） |  |
+| <a id="u-56c0f53052"></a>L12–17 | 函数 | `newRun({ seed = 7, squad = PLAIN, depth = 1 } = {})` | （待补） | → [`createRun`](02-backend.md#u-83722b9186) [`memberOf`](02-backend.md#u-74bc9572d4) [`getCard`](02-backend.md#u-f490bffee4)<br>← [`join`](#u-43b009facd) [`bandTest('command')`](#u-0569f02468) [`bandTest('logistics')`](#u-3df99a4d94) [`bandTest('spearhead')`](#u-0f0f9dd694) [`bandTest('salvage')`](#u-1479b9dc7b) [`test('开局先选分队：没解锁的看得见条件，选不了；选完不能换')`](#u-bb41dd9668) …+13 |
+| <a id="u-2f03fa528d"></a>L13 | 回调 | ↳ `squad.map(fn) callback(code)` | （内联小回调） |  |
+| <a id="u-f663f9ceb4"></a>L20–23 | 函数 | `playable(id)` | （待补） | ← [`ROOMS`](#u-1b08a50e4e) [`waiting`](#u-bf9c2ce69a) |
+| <a id="u-1b08a50e4e"></a>L24 | const | `ROOMS` | （待补） | → [`playable`](#u-f663f9ceb4) |
+| <a id="u-2972dbea4f"></a>L24 | 回调 | ↳ `EVENTS.filter(fn) callback({ id })` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-8b1b5bfe62"></a>L27–36 | 函数 | `inside(id, { seed = 1, act = 1, supply = 200, relics = [] } = {})` | （待补） | → [`newRun`](#u-56c0f53052) [`openRoom`](02-backend.md#u-43522f0e29)<br>← [`bandTest('whim')`](#u-89dab37592) [`test('每个房间随机走 40 遍：都能走完离开，中途存取不影响，没翻开的不下发')`](#u-ab4fb198a6) [`test('每个房间：文案齐全、选项不重名，乱填的格子、牌和选项都挡得住')`](#u-0878dbf233) [`test('翻牌配对：配上的归自己，翻错的盖回去，次数用完就收走')`](#u-e5d4740ab1) [`test('样品箱：炸了桌上全没，口袋里的还在；收手全拿走')`](#u-f1996cfe4c) [`test('转盘：涂掉的格子不会停，全涂掉就稳赢；价钱一次比一次贵')`](#u-46db079f90) …+37 |
+| <a id="u-60e8b4fc42"></a>L31 | 回调 | ↳ `relics.map(fn) callback(key)` | （内联小回调） |  |
+| <a id="u-d814b4e072"></a>L38 | 函数 | `choose(run, id, more = {})` | （待补） | → [`perform`](02-backend.md#u-c7699946a5)<br>← [`bandTest('whim')`](#u-89dab37592) [`test('翻牌配对：配上的归自己，翻错的盖回去，次数用完就收走')`](#u-e5d4740ab1) [`test('样品箱：炸了桌上全没，口袋里的还在；收手全拿走')`](#u-f1996cfe4c) [`test('转盘：涂掉的格子不会停，全涂掉就稳赢；价钱一次比一次贵')`](#u-46db079f90) [`test('拍卖：别人都不跟才付钱拿货；补给不够不能举牌；快到底价会露样子')`](#u-353287b635) [`test('双生炉：两张同类焊成一张，费用取高，效果都在，精修分别保留；不同类和焊过的不行')`](#u-0c74ad1a15) …+35 |
+| <a id="u-d3c3806503"></a>L39 | 函数 | `has(run, id)` | （待补） | → [`roomOptions`](02-backend.md#u-9cd9c7e4cf)<br>← [`test('翻牌配对：配上的归自己，翻错的盖回去，次数用完就收走')`](#u-e5d4740ab1) [`test('样品箱：炸了桌上全没，口袋里的还在；收手全拿走')`](#u-f1996cfe4c) [`test('转盘：涂掉的格子不会停，全涂掉就稳赢；价钱一次比一次贵')`](#u-46db079f90) [`test('拍卖：别人都不跟才付钱拿货；补给不够不能举牌；快到底价会露样子')`](#u-353287b635) [`test('沉船：背包两格，换下来的留在船上；灌满就冲走一件')`](#u-3fe86f768c) [`test('以物易物：从一张牌出发总有三步走得通，付什么得什么都照写的来')`](#u-cb2f27afe4) …+4 |
+| <a id="u-abd140b495"></a>L39 | 回调 | ↳ `roomOptions(run).some(fn) callback(option)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3bcae52591"></a>L42–45 | 函数 | `winFight(run)` | （待补） | → [`perform`](02-backend.md#u-c7699946a5)<br>← [`bandTest('hunt')`](#u-ce66dc0c47) [`test('每个房间随机走 40 遍：都能走完离开，中途存取不影响，没翻开的不下发')`](#u-ab4fb198a6) [`test('火力演习：全部 0 费，打赢拿奖励，三回合没打完撤出来不算输')`](#u-fe3b905562) [`test('借钱：到期一定找上门，行商和休整也会先被拦下；能还、能抵、能打、还不上有多少给多少')`](#u-bdbb6a9656) [`test('加速的钟：敌人攻击从一半开始，每回合翻倍')`](#u-c86faf0a53) [`test('角色互换：手里是敌人的招式，对手打的是我牌组里的牌，打完牌组原样还回来')`](#u-e398448e4c) …+2 |
+| <a id="u-20a55a95bb"></a>L47 | let | `uid` | （待补） |  |
+| <a id="u-ccfb84741b"></a>L48–51 | 函数 | `makeCard(id, more = {})` | （待补） | ← [`chipTest('nimble')`](#u-87f0a9b9bb) [`chipTest('hold')`](#u-60992a4f5a) [`chipTest('circuit')`](#u-d9a291b3af) [`chipTest('echo')`](#u-7caf3e004e) [`chipTest('recall')`](#u-0e367bea57) [`chipTest('light')`](#u-b6bd353dee) …+21 |
+| <a id="u-27983c2af8"></a>L57–68 | 函数 | `fight({ hand = [], deck = [], enemies = ['greatsword', 'greatsword'], relics = [], kind = 'battle', hp = …)` | （待补） | → [`newRun`](#u-56c0f53052) [`makeCard`](#u-ccfb84741b) [`startBattle`](02-backend.md#u-b335d49dee)<br>← [`inBattle`](#u-78015ebb22) [`chipTest('nimble')`](#u-87f0a9b9bb) [`chipTest('hold')`](#u-60992a4f5a) [`chipTest('circuit')`](#u-d9a291b3af) [`chipTest('echo')`](#u-7caf3e004e) [`chipTest('recall')`](#u-0e367bea57) …+27 |
+| <a id="u-b1a3022268"></a>L59 | 回调 | ↳ `relics.map(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-eba5a00e14"></a>L60 | 回调 | ↳ `Array.from({ length: 30 }) callback()` | （内联小回调） |  |
+
+### `test/expedition-rooms.test.mjs` <a id="f-441b978ea8"></a>
+
+> （小结待补）
+
+- 类型 js · 304 行 · 14,462 字节 · blob `e181c2cf3a` · 解析：acorn (module) · 索引单元 91
+- 引用：[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd)、[`app/expedition/engine/rooms.js`](02-backend.md#f-b9c4fc908d)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`app/expedition/engine/visits.js`](02-backend.md#f-d52b9b8c57)、[`test/expedition-rooms-kit.mjs`](#f-5b8281dbdb)、[`tools/expedition-bot.mjs`](#f-3e24959710)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-7bcc1b2081"></a>L5 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-80f0693510"></a>L6 | `node:test` | `test` | 外部模块 |
+| <a id="u-afc57ea9bd"></a>L7 | `../app/expedition/content/cards.js` | `CARDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
+| <a id="u-c855c6bef3"></a>L8 | `../app/expedition/content/events.js` | `EVENT_BY_ID` | [`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd) |
+| <a id="u-3ea5aed2b8"></a>L9 | `../app/expedition/engine/rooms.js` | `chooseRoom, openRoom, roomOptions, roomView` | [`app/expedition/engine/rooms.js`](02-backend.md#f-b9c4fc908d) |
+| <a id="u-8d15cdc2b5"></a>L10 | `../app/expedition/engine/run.js` | `perform` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
+| <a id="u-313fc620fa"></a>L11 | `../app/expedition/engine/view.js` | `publicRun` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
+| <a id="u-a97f13a945"></a>L12 | `../app/expedition/engine/visits.js` | `pickRoom, revealUnknown` | [`app/expedition/engine/visits.js`](02-backend.md#f-d52b9b8c57) |
+| <a id="u-1ac81f2fa6"></a>L13 | `../tools/expedition-bot.mjs` | `nextAction, roomAction` | [`tools/expedition-bot.mjs`](#f-3e24959710) |
+| <a id="u-cfe5145ac5"></a>L14 | `./expedition-rooms-kit.mjs` | `choose, has, inside, newRun, ROOMS, winFight` | [`test/expedition-rooms-kit.mjs`](#f-5b8281dbdb) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-0d08322808"></a>L16–22 | 函数 | `sampler(seed)` | ⚠️（代码已改，这段说明待核对）模拟用的可复现随机源，与局内种子分开。 | ← [`test('每个房间随机走 40 遍：都能走完离开，中途存取不影响，没翻开的不下发')`](#u-ab4fb198a6) [`test('电脑玩家打整局，房间都接得上')`](#u-f9a3c1e02c) |
+| <a id="u-6f520a0603"></a>L18–21 | 回调 | ↳ `(returned fn)()` | ⚠️（代码已改，这段说明待核对）推进随机源，返回 0 到 1 的数。 |  |
+| <a id="u-ab4fb198a6"></a>L24–51 | 语句 | `test('每个房间随机走 40 遍：都能走完离开，中途存取不影响，没翻开的不下发')` | （待补） | → [`sampler`](#u-0d08322808) [`inside`](#u-8b1b5bfe62) [`winFight`](#u-3bcae52591) [`roomView`](02-backend.md#u-b5b8b39278) [`perform`](02-backend.md#u-c7699946a5) [`roomAction`](#u-29fd181614) |
+| <a id="u-65a5a2ff16"></a>L24–51 | 回调 | ↳ `test('每个房间随机走 40 遍：都能走完离开，中途存取不影响，没翻开的不下发') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e09ae2374d"></a>L45 | 回调 | 　↳ `run.deck.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-ce9c6f7f11"></a>L46 | 回调 | 　↳ `run.deck.every(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-0878dbf233"></a>L53–69 | 语句 | `test('每个房间：文案齐全、选项不重名，乱填的格子、牌和选项都挡得住')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`roomView`](02-backend.md#u-b5b8b39278) [`bad`](#u-9ba5598f0b) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-25eddba2c5"></a>L53–69 | 回调 | ↳ `test('每个房间：文案齐全、选项不重名，乱填的格子、牌和选项都挡得住') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-58200064ed"></a>L58 | 回调 | 　↳ `view.options.map(fn) callback(option)` | （内联小回调） |  |
+| <a id="u-9ba5598f0b"></a>L60 | 函数 | 　↳ `bad(action)` | （待补） | → [`chooseRoom`](02-backend.md#u-db10d316c9)<br>← [`test('每个房间：文案齐全、选项不重名，乱填的格子、牌和选项都挡得住')`](#u-0878dbf233) |
+| <a id="u-78bf2acb73"></a>L60 | 回调 | 　　↳ `assert.throws(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ab1c846b07"></a>L64 | 回调 | 　↳ `[-1, 99, 1.5, '0', null].forEach(fn) callback(index)` | （内联小回调） |  |
+| <a id="u-24681623ca"></a>L65 | 回调 | 　↳ `run.deck.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-8d0417dbb2"></a>L65 | 回调 | 　↳ `[[], [999999], '1', run.deck.map((card) => card.uid).concat…(uids)` | （内联小回调） |  |
+| <a id="u-65073e6c64"></a>L67 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-e5d4740ab1"></a>L71–94 | 语句 | `test('翻牌配对：配上的归自己，翻错的盖回去，次数用完就收走')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`has`](#u-d3c3806503) [`roomView`](02-backend.md#u-b5b8b39278) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-1a46767d68"></a>L71–94 | 回调 | ↳ `test('翻牌配对：配上的归自己，翻错的盖回去，次数用完就收走') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1344f9e00a"></a>L74 | 回调 | 　↳ `items.findIndex(fn) callback(item, i)` | （内联小回调） |  |
+| <a id="u-902c7d0776"></a>L75 | 回调 | 　↳ `items.findIndex(fn) callback(item, i)` | （内联小回调） |  |
+| <a id="u-2d2a7a7f68"></a>L78 | 回调 | 　↳ `roomView(run).board.cards.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-db12e4c39a"></a>L78 | 回调 | 　↳ `items.map(fn) callback(item, i)` | （内联小回调） |  |
+| <a id="u-195b47c3ed"></a>L79 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-7dbe9fff97"></a>L81 | 回调 | 　↳ `roomView(run).board.cards.every(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-1239e15845"></a>L84 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-3c3a1c0a0e"></a>L85 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-e3d0c1a9b3"></a>L86 | 回调 | 　↳ `run.event.d.cards.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-3173dc7564"></a>L88 | 回调 | 　↳ `items.map(fn) callback(item, n)` | （内联小回调） |  |
+| <a id="u-20d05c389a"></a>L88 | 回调 | 　↳ `items.map((item, n) => n).filter(fn) callback(n)` | （内联小回调） |  |
+| <a id="u-ed518d188f"></a>L89 | 回调 | 　↳ `left.find(fn) callback(n)` | （内联小回调） |  |
+| <a id="u-f1996cfe4c"></a>L96–110 | 语句 | `test('样品箱：炸了桌上全没，口袋里的还在；收手全拿走')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`has`](#u-d3c3806503) |
+| <a id="u-133070b9ba"></a>L96–110 | 回调 | ↳ `test('样品箱：炸了桌上全没，口袋里的还在；收手全拿走') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9971d77298"></a>L99 | 回调 | 　↳ `boxes.map(fn) callback(item, i)` | （内联小回调） |  |
+| <a id="u-4671d9cb97"></a>L99 | 回调 | 　↳ `boxes.map((item, i) => [item, i]).filter(fn) callback([item])` | （内联小回调） |  |
+| <a id="u-ed6481f265"></a>L99 | 回调 | 　↳ `boxes.map((item, i) => [item, i]).filter(([item]) => item.t…([, i])` | （内联小回调） |  |
+| <a id="u-7fa99f6147"></a>L106 | 回调 | 　↳ `boxes.findIndex(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-46db079f90"></a>L112–121 | 语句 | `test('转盘：涂掉的格子不会停，全涂掉就稳赢；价钱一次比一次贵')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`has`](#u-d3c3806503) [`choose`](#u-d814b4e072) [`roomOptions`](02-backend.md#u-9cd9c7e4cf) |
+| <a id="u-25741b9a2d"></a>L112–121 | 回调 | ↳ `test('转盘：涂掉的格子不会停，全涂掉就稳赢；价钱一次比一次贵') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-8bcb241b53"></a>L115 | 回调 | 　↳ `roomOptions(run).find(fn) callback(option)` | （内联小回调） |  |
+| <a id="u-353287b635"></a>L123–146 | 语句 | `test('拍卖：别人都不跟才付钱拿货；补给不够不能举牌；快到底价会露样子')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`roomView`](02-backend.md#u-b5b8b39278) [`has`](#u-d3c3806503) [`choose`](#u-d814b4e072) |
+| <a id="u-ab71791498"></a>L123–146 | 回调 | ↳ `test('拍卖：别人都不跟才付钱拿货；补给不够不能举牌；快到底价会露样子') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-8e23e07e5a"></a>L136 | 回调 | 　↳ `run.event.hidden.bidders.map(fn) callback(bidder)` | （内联小回调） |  |
+| <a id="u-5f5e5bbafa"></a>L138 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-0a1d10ea95"></a>L139 | 回调 | 　↳ `limits.every(fn) callback(max)` | （内联小回调） |  |
+| <a id="u-c3ed973112"></a>L140 | 回调 | 　↳ `events.find(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-0c74ad1a15"></a>L148–170 | 语句 | `test('双生炉：两张同类焊成一张，费用取高，效果都在，精修分别保留；不同类和焊过的不行')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`perform`](02-backend.md#u-c7699946a5) [`choose`](#u-d814b4e072) [`roomView`](02-backend.md#u-b5b8b39278) [`openRoom`](02-backend.md#u-43522f0e29) [`roomOptions`](02-backend.md#u-9cd9c7e4cf) …+1 |
+| <a id="u-3f5a5a7717"></a>L148–170 | 回调 | ↳ `test('双生炉：两张同类焊成一张，费用取高，效果都在，精修分别保留；不同类和焊过的不行') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4cdb4f8197"></a>L150 | 回调 | 　↳ `run.deck.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-31c0b3dac1"></a>L151 | 回调 | 　↳ `run.deck.find(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-4f020202de"></a>L154 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-a480760e9b"></a>L167 | 回调 | 　↳ `roomOptions(again).find(fn) callback(option)` | （内联小回调） |  |
+| <a id="u-4d1f7a2251"></a>L168 | 回调 | 　↳ `[...CARDS.keys()].some(fn) callback(key)` | （内联小回调） |  |
+| <a id="u-f48fd7fd42"></a>L172–187 | 语句 | `test('工作台：二选一，或者两枚盲盒；装芯片在作战之外随时能做，新的顶掉旧的')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`perform`](02-backend.md#u-c7699946a5) [`publicRun`](02-backend.md#u-918c3673f7) |
+| <a id="u-0414f1498f"></a>L172–187 | 回调 | ↳ `test('工作台：二选一，或者两枚盲盒；装芯片在作战之外随时能做，新的顶掉旧的') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-8e206b02d9"></a>L178 | 回调 | 　↳ `blind.chips.map(fn) callback(chip)` | （内联小回调） |  |
+| <a id="u-849c6c5d85"></a>L178 | 回调 | 　↳ `blind.event.hidden.blind.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-cdb8ed4b14"></a>L180 | 回调 | 　↳ `blind.chips.map(fn) callback(chip)` | （内联小回调） |  |
+| <a id="u-84f3435cec"></a>L186 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-fe3b905562"></a>L189–206 | 语句 | `test('火力演习：全部 0 费，打赢拿奖励，三回合没打完撤出来不算输')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`publicRun`](02-backend.md#u-918c3673f7) [`winFight`](#u-3bcae52591) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-fc808f1ea5"></a>L189–206 | 回调 | ↳ `test('火力演习：全部 0 费，打赢拿奖励，三回合没打完撤出来不算输') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-b0b58de225"></a>L195 | 回调 | 　↳ `publicRun(run).battle.hand.every(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-3fe86f768c"></a>L208–228 | 语句 | `test('沉船：背包两格，换下来的留在船上；灌满就冲走一件')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`has`](#u-d3c3806503) [`choose`](#u-d814b4e072) |
+| <a id="u-3890e26e50"></a>L208–228 | 回调 | ↳ `test('沉船：背包两格，换下来的留在船上；灌满就冲走一件') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-bdbb6a9656"></a>L230–261 | 语句 | `test('借钱：到期一定找上门，行商和休整也会先被拦下；能还、能抵、能打、还不上有多少给多少')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`perform`](02-backend.md#u-c7699946a5) [`stop`](#u-4fb6f9d353) [`winFight`](#u-3bcae52591) |
+| <a id="u-fa29bbcd80"></a>L230–261 | 回调 | ↳ `test('借钱：到期一定找上门，行商和休整也会先被拦下；能还、能抵、能打、还不上有多少给多少') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4fb6f9d353"></a>L235–241 | 函数 | 　↳ `stop(kind, more = {})` | （待补） | → [`perform`](02-backend.md#u-c7699946a5)<br>← [`test('借钱：到期一定找上门，行商和休整也会先被拦下；能还、能抵、能打、还不上有多少给多少')`](#u-bdbb6a9656) |
+| <a id="u-ab484cfb6d"></a>L237 | 回调 | 　　↳ `next.map.nodes.find(fn) callback(node)` | （内联小回调） |  |
+| <a id="u-24e81e7c6c"></a>L238 | 回调 | 　　↳ `next.map.nodes.find(fn) callback(node)` | （内联小回调） |  |
+| <a id="u-8e8ddc7643"></a>L255 | 回调 | 　↳ `pawn.relics.map(fn) callback(relic)` | （内联小回调） |  |
+| <a id="u-65af94bb29"></a>L263–273 | 语句 | `test('叙拉古的雨：扔几张换几张她的，三张以上多一枚芯片；不能扔摊开以外的牌')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`perform`](02-backend.md#u-c7699946a5) [`choose`](#u-d814b4e072) |
+| <a id="u-db71a48196"></a>L263–273 | 回调 | ↳ `test('叙拉古的雨：扔几张换几张她的，三张以上多一枚芯片；不能扔摊开以外的牌') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-86bae09414"></a>L266 | 回调 | 　↳ `run.deck.find(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-35f65e3206"></a>L267 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-4f61e68182"></a>L271 | 回调 | 　↳ `run.deck.slice(-3).every(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-9007971c60"></a>L275–289 | 语句 | `test('问号：可能是房间、作战、行商、宝箱；没撞上的机会会涨；后续和没本人的剧情不会随机遇到')` | （待补） | → [`newRun`](#u-56c0f53052) [`revealUnknown`](02-backend.md#u-a2011be804) [`pickRoom`](02-backend.md#u-3c271e64db) |
+| <a id="u-d8e51e1e9d"></a>L275–289 | 回调 | ↳ `test('问号：可能是房间、作战、行商、宝箱；没撞上的机会会涨；后续和没本人的剧情不会随机遇到') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ff79ee7263"></a>L285 | 回调 | 　↳ `Array.from({ length: 6 }) callback()` | （内联小回调） |  |
+| <a id="u-915587e519"></a>L286 | 回调 | 　↳ `seen.every(fn) callback(room)` | （内联小回调） |  |
+| <a id="u-dc0f94885b"></a>L286 | 回调 | 　　↳ `each.squad.some(fn) callback({ id })` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-421af1b245"></a>L287 | 回调 | 　↳ `seen.every(fn) callback(room, i)` | （内联小回调） |  |
+| <a id="u-f9a3c1e02c"></a>L291–304 | 语句 | `test('电脑玩家打整局，房间都接得上')` | （待补） | → [`newRun`](#u-56c0f53052) [`sampler`](#u-0d08322808) [`perform`](02-backend.md#u-c7699946a5) [`nextAction`](#u-e2653483d4) |
+| <a id="u-ea677fe187"></a>L291–304 | 回调 | ↳ `test('电脑玩家打整局，房间都接得上') callback()` | （与所在语句同范围，说明见其上级） |  |
+
+### `test/expedition-rooms2.test.mjs` <a id="f-1f873f3209"></a>
+
+> （小结待补）
+
+- 类型 js · 281 行 · 12,560 字节 · blob `2221991c39` · 解析：acorn (module) · 索引单元 76
+- 引用：[`app/expedition/content/cards-room.js`](02-backend.md#f-4578f40d38)、[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/engine/rooms.js`](02-backend.md#f-b9c4fc908d)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`test/expedition-rooms-kit.mjs`](#f-5b8281dbdb)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-4d430c3f3b"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-2ad65ad1cc"></a>L3 | `node:test` | `test` | 外部模块 |
+| <a id="u-20b794fa46"></a>L4 | `../app/expedition/content/cards.js` | `CARDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
+| <a id="u-ac1804b923"></a>L5 | `../app/expedition/content/cards-room.js` | `SWAP_DECK` | [`app/expedition/content/cards-room.js`](02-backend.md#f-4578f40d38) |
+| <a id="u-59f6571250"></a>L6 | `../app/expedition/engine/rooms.js` | `roomOptions, roomView` | [`app/expedition/engine/rooms.js`](02-backend.md#f-b9c4fc908d) |
+| <a id="u-24ad4c563b"></a>L7 | `../app/expedition/engine/run.js` | `perform` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
+| <a id="u-9c450d43f0"></a>L8 | `../app/expedition/engine/view.js` | `publicRun` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
+| <a id="u-0ae076a083"></a>L9 | `./expedition-rooms-kit.mjs` | `choose, has, inside, winFight` | [`test/expedition-rooms-kit.mjs`](#f-5b8281dbdb) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-4831145e27"></a>L11 | const | `seeds` | （待补） |  |
+| <a id="u-61a15dac40"></a>L11 | 回调 | ↳ `Array.from({ length: 30 }) callback(_, i)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d6b518fc49"></a>L12 | 函数 | `optionOf(run, id)` | （待补） | → [`roomOptions`](02-backend.md#u-9cd9c7e4cf)<br>← [`test('凑够七点：点数照费用加，正好七点精修并多得一张，超了失去一张翻开的')`](#u-bb88a65023) [`test('金库密码：提示说的是真的，照提示排除五次内多半能开；同一组不能试两次')`](#u-3387e0e12c) [`test('以物易物：从一张牌出发总有三步走得通，付什么得什么都照写的来')`](#u-cb2f27afe4) [`test('拆机佬：攻击牌拆不出技巧牌的件，最多拆两张')`](#u-284d643b31) |
+| <a id="u-47e5e29496"></a>L12 | 回调 | ↳ `roomOptions(run).find(fn) callback(option)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-abcc9fc717"></a>L13–15 | 函数 | `toughen(run, hp = 9999)` | （待补） | ← [`test('加速的钟：敌人攻击从一半开始，每回合翻倍')`](#u-c86faf0a53) [`test('静默区：攻击牌打不出去并说明原因，别的牌打一张敌人就掉一次血')`](#u-7d4ee9548e) |
+| <a id="u-18d0caf298"></a>L17–38 | 语句 | `test('三只杯子：掀开的一定是空的、不是你指的那只；换不换都按真的位置算')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) |
+| <a id="u-2faeac7210"></a>L17–38 | 回调 | ↳ `test('三只杯子：掀开的一定是空的、不是你指的那只；换不换都按真的位置算') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-34cd2a9c76"></a>L28 | 回调 | 　↳ `run.deck.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-ea72d8b60e"></a>L34 | 回调 | 　↳ `run.deck.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-00b885b11a"></a>L40–63 | 语句 | `test('从不连着出：对面真的不会连出同一手，输赢和补给对得上，赢满三把有汤喝')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) |
+| <a id="u-436a50a7a1"></a>L40–63 | 回调 | ↳ `test('从不连着出：对面真的不会连出同一手，输赢和补给对得上，赢满三把有汤喝') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c0d157cb12"></a>L57 | 回调 | 　↳ `theirs.every(fn) callback(hand, i)` | （内联小回调） |  |
+| <a id="u-196ed62988"></a>L58 | 回调 | 　↳ `result.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-bb88a65023"></a>L65–89 | 语句 | `test('凑够七点：点数照费用加，正好七点精修并多得一张，超了失去一张翻开的')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`roomView`](02-backend.md#u-b5b8b39278) [`choose`](#u-d814b4e072) [`optionOf`](#u-d6b518fc49) |
+| <a id="u-0283b37d23"></a>L65–89 | 回调 | ↳ `test('凑够七点：点数照费用加，正好七点精修并多得一张，超了失去一张翻开的') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c578d187e3"></a>L81 | 回调 | 　↳ `run.deck.find(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-09937367b1"></a>L82 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-33dfc56787"></a>L85 | 回调 | 　↳ `run.deck.find(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-577358e95a"></a>L88 | 回调 | 　↳ `Object.values(seen).every(fn) callback(n)` | （内联小回调） |  |
+| <a id="u-3387e0e12c"></a>L91–116 | 语句 | `test('金库密码：提示说的是真的，照提示排除五次内多半能开；同一组不能试两次')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`optionOf`](#u-d6b518fc49) [`compare`](#u-6eeffba9ca) [`codeOf`](#u-b1294ef01d) [`choose`](#u-d814b4e072) |
+| <a id="u-e4b23096e9"></a>L91–116 | 回调 | ↳ `test('金库密码：提示说的是真的，照提示排除五次内多半能开；同一组不能试两次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-b1294ef01d"></a>L92 | 函数 | 　↳ `codeOf(index)` | （待补） | ← [`test('金库密码：提示说的是真的，照提示排除五次内多半能开；同一组不能试两次')`](#u-3387e0e12c) |
+| <a id="u-6eeffba9ca"></a>L93–96 | 函数 | 　↳ `compare(a, b)` | （待补） | ← [`test('金库密码：提示说的是真的，照提示排除五次内多半能开；同一组不能试两次')`](#u-3387e0e12c) |
+| <a id="u-63309b389a"></a>L94 | 回调 | 　　↳ `a.filter(fn) callback(n, i)` | （内联小回调） |  |
+| <a id="u-1aceea47e2"></a>L95 | 回调 | 　　↳ `a.filter(fn) callback(n)` | （内联小回调） |  |
+| <a id="u-92c021314f"></a>L103–104 | 回调 | 　↳ `optionOf(run, 'guess').slots.find(fn) callback(slot)` | （内联小回调） |  |
+| <a id="u-b970afb395"></a>L104 | 回调 | 　　↳ `guesses .every(fn) callback(guess)` | （内联小回调） |  |
+| <a id="u-feb819974b"></a>L108 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-80523281d5"></a>L119–126 | 函数 | `route(traders, wants, steps)` | （待补） | ← [`test('以物易物：从一张牌出发总有三步走得通，付什么得什么都照写的来')`](#u-cb2f27afe4) |
+| <a id="u-bc17452391"></a>L121 | 回调 | ↳ `traders.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-3ffc311f3c"></a>L122 | 回调 | ↳ `traders.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-cb2f27afe4"></a>L128–147 | 语句 | `test('以物易物：从一张牌出发总有三步走得通，付什么得什么都照写的来')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`route`](#u-80523281d5) [`optionOf`](#u-d6b518fc49) [`choose`](#u-d814b4e072) [`has`](#u-d3c3806503) |
+| <a id="u-2df733a753"></a>L128–147 | 回调 | ↳ `test('以物易物：从一张牌出发总有三步走得通，付什么得什么都照写的来') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e339ed0faa"></a>L149–159 | 语句 | `test('会还礼的湖：先多一张，再从摊开的三张里失去一张')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`has`](#u-d3c3806503) |
+| <a id="u-893466fa80"></a>L149–159 | 回调 | ↳ `test('会还礼的湖：先多一张，再从摊开的三张里失去一张') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a5a09e44a8"></a>L158 | 回调 | 　↳ `run.deck.some(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-0f695bfb68"></a>L161–177 | 语句 | `test('改到满意为止：换成同一位干员的另一张，精修和芯片还在，一稿比一稿疼')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) |
+| <a id="u-8899bb3a4c"></a>L161–177 | 回调 | ↳ `test('改到满意为止：换成同一位干员的另一张，精修和芯片还在，一稿比一稿疼') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-5a33d36e79"></a>L163 | 回调 | 　↳ `run.deck.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-9ab5d09add"></a>L171 | 回调 | 　↳ `run.deck.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-284d643b31"></a>L179–188 | 语句 | `test('拆机佬：攻击牌拆不出技巧牌的件，最多拆两张')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`optionOf`](#u-d6b518fc49) |
+| <a id="u-05b8a1ba55"></a>L179–188 | 回调 | ↳ `test('拆机佬：攻击牌拆不出技巧牌的件，最多拆两张') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c5167d6af0"></a>L181 | 回调 | 　↳ `run.deck.find(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-65303a7f58"></a>L182 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-44a63f57f5"></a>L190–205 | 语句 | `test('三种声音：同一种声音一趟里结果不变，开过的会标出来')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`roomView`](02-backend.md#u-b5b8b39278) [`choose`](#u-d814b4e072) |
+| <a id="u-d627cf8f05"></a>L190–205 | 回调 | ↳ `test('三种声音：同一种声音一趟里结果不变，开过的会标出来') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-68223088b9"></a>L207–214 | 语句 | `test('跟着脚印：全走缓坡会倒在半路，一路陡坡能走到头拿包')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) |
+| <a id="u-7e2747c91c"></a>L207–214 | 回调 | ↳ `test('跟着脚印：全走缓坡会倒在半路，一路陡坡能走到头拿包') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c86faf0a53"></a>L216–225 | 语句 | `test('加速的钟：敌人攻击从一半开始，每回合翻倍')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`toughen`](#u-abcc9fc717) [`perform`](02-backend.md#u-c7699946a5) [`winFight`](#u-3bcae52591) |
+| <a id="u-439b10a2aa"></a>L216–225 | 回调 | ↳ `test('加速的钟：敌人攻击从一半开始，每回合翻倍') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-017bcdfc68"></a>L220 | 回调 | 　↳ `run.battle.enemies.map(fn) callback(enemy)` | （内联小回调） |  |
+| <a id="u-52ffb4f07a"></a>L222 | 回调 | 　↳ `run.battle.enemies.map(fn) callback(enemy)` | （内联小回调） |  |
+| <a id="u-d68657479c"></a>L222 | 回调 | 　↳ `first.map(fn) callback(n)` | （内联小回调） |  |
+| <a id="u-7d4ee9548e"></a>L227–239 | 语句 | `test('静默区：攻击牌打不出去并说明原因，别的牌打一张敌人就掉一次血')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`toughen`](#u-abcc9fc717) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-2d278af4f2"></a>L227–239 | 回调 | ↳ `test('静默区：攻击牌打不出去并说明原因，别的牌打一张敌人就掉一次血') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3945af3555"></a>L232 | 回调 | 　↳ `run.deck.find(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-41f698b9a8"></a>L233 | 回调 | 　↳ `run.deck.find(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-dcaeaeac8c"></a>L233 | 回调 | 　　↳ `CARDS.get(card.id).fx.every(fn) callback(fx)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e3428eba87"></a>L236 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-f86f7a30ff"></a>L238 | 回调 | 　↳ `run.battle.enemies.every(fn) callback(enemy)` | （内联小回调） |  |
+| <a id="u-e398448e4c"></a>L241–259 | 语句 | `test('角色互换：手里是敌人的招式，对手打的是我牌组里的牌，打完牌组原样还回来')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`publicRun`](02-backend.md#u-918c3673f7) [`perform`](02-backend.md#u-c7699946a5) [`winFight`](#u-3bcae52591) |
+| <a id="u-a950ebd528"></a>L241–259 | 回调 | ↳ `test('角色互换：手里是敌人的招式，对手打的是我牌组里的牌，打完牌组原样还回来') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-5ef285b237"></a>L246 | 回调 | 　↳ `[...battle.hand, ...battle.draw].every(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-e20c58bb6b"></a>L249 | 回调 | 　↳ `shown.every(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-efc54fdf78"></a>L249 | 回调 | 　　↳ `run.deck.some(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7e1c0f140f"></a>L261–281 | 语句 | `test('会呼吸的箱子：线索大约四分之三是真的；是活的先咬一口再开打，打赢照拿')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`roomView`](02-backend.md#u-b5b8b39278) [`choose`](#u-d814b4e072) [`winFight`](#u-3bcae52591) |
+| <a id="u-87950e86cd"></a>L261–281 | 回调 | ↳ `test('会呼吸的箱子：线索大约四分之三是真的；是活的先咬一口再开打，打赢照拿') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c673154888"></a>L270 | 回调 | 　↳ `real.some(fn) callback(part)` | （内联小回调） |  |
+
+### `test/expedition-rooms3.test.mjs` <a id="f-b59767a71b"></a>
+
+> （小结待补）
+
+- 类型 js · 272 行 · 11,963 字节 · blob `e1df545d34` · 解析：acorn (module) · 索引单元 85
+- 引用：[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/relics-room.js`](02-backend.md#f-37711bc8dc)、[`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962)、[`app/expedition/engine/pool.js`](02-backend.md#f-0f7eba784e)、[`app/expedition/engine/rooms.js`](02-backend.md#f-b9c4fc908d)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`app/expedition/engine/visits.js`](02-backend.md#f-d52b9b8c57)、[`test/expedition-rooms-kit.mjs`](#f-5b8281dbdb)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-1c6860b354"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-f6aa6a5e51"></a>L3 | `node:test` | `test` | 外部模块 |
+| <a id="u-43b91dc786"></a>L4 | `../app/expedition/content/cards.js` | `CARDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
+| <a id="u-912dbdfa03"></a>L5 | `../app/expedition/content/relics-room.js` | `ROOM_RELICS` | [`app/expedition/content/relics-room.js`](02-backend.md#f-37711bc8dc) |
+| <a id="u-02771acccb"></a>L6 | `../app/expedition/content/relics.js` | `RELICS` | [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) |
+| <a id="u-c3fa79bb16"></a>L7 | `../app/expedition/engine/battle.js` | `startBattle` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
+| <a id="u-8ce3fc4191"></a>L8 | `../app/expedition/engine/loot.js` | `rollRelics` | [`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962) |
+| <a id="u-f0278ad3c3"></a>L9 | `../app/expedition/engine/pool.js` | `isRare, isStarter` | [`app/expedition/engine/pool.js`](02-backend.md#f-0f7eba784e) |
+| <a id="u-5861a19b8b"></a>L10 | `../app/expedition/engine/rooms.js` | `openRoom, roomOptions, roomView` | [`app/expedition/engine/rooms.js`](02-backend.md#f-b9c4fc908d) |
+| <a id="u-8583202309"></a>L11 | `../app/expedition/engine/run.js` | `perform` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
+| <a id="u-cfdec02d6d"></a>L12 | `../app/expedition/engine/view.js` | `publicRun` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
+| <a id="u-743b9194f6"></a>L13 | `../app/expedition/engine/visits.js` | `dueVisit` | [`app/expedition/engine/visits.js`](02-backend.md#f-d52b9b8c57) |
+| <a id="u-7313855663"></a>L14 | `./expedition-rooms-kit.mjs` | `choose, has, inside, newRun, playable, winFight` | [`test/expedition-rooms-kit.mjs`](#f-5b8281dbdb) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-749645d7b8"></a>L16 | const | `seeds` | （待补） |  |
+| <a id="u-3bd9c04988"></a>L16 | 回调 | ↳ `Array.from({ length: 30 }) callback(_, i)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-aaae511ac7"></a>L17 | 函数 | `optionOf(run, id)` | （待补） | → [`roomOptions`](02-backend.md#u-9cd9c7e4cf)<br>← [`test('派对打瓶子：子弹照瓶子厚薄花，六发打不完全部')`](#u-b9f1617334) [`test('一镰一排：一刀割一整排，交叉的格子不会拿两次')`](#u-55057e99d3) |
+| <a id="u-0645cf2175"></a>L17 | 回调 | ↳ `roomOptions(run).find(fn) callback(option)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-bf9c2ce69a"></a>L20 | 函数 | `waiting(id)` | （待补） | → [`playable`](#u-f663f9ceb4)<br>← [`test('九个缪缪：提示的步数是真的，照提示找最多四次一定找得到')`](#u-2eca955e89) [`test('只许带走两页：撕满两页就结束，翻过去的拿不回来')`](#u-9377f96369) [`test('三声铃：第二声响两遍，一声只能敲一次')`](#u-df0ecb58f9) [`test('一镰一排：一刀割一整排，交叉的格子不会拿两次')`](#u-55057e99d3) [`test('点名册：献几张给几张的份')`](#u-c853ec4697) [`test('没人碰的点心：没有毒，信她的人得到最多')`](#u-8b1806c397) |
+| <a id="u-30b4f63b03"></a>L23–28 | 函数 | `wait(run, id)` | （待补） | → [`dueVisit`](02-backend.md#u-31f1bfd4db) [`openRoom`](02-backend.md#u-43522f0e29)<br>← [`test('甩不掉的源石虫：开战时要么咬敌人要么偷吃，长大后留下壳或者继续跟着')`](#u-5ba6d949bb) [`test('窗台上的花盆：埋牌收三张，埋钱收回更多，收完就没有了')`](#u-2658bb180e) [`test('替人送信：没拆有收藏品，拆了会被看出来')`](#u-9408769074) |
+| <a id="u-5ba6d949bb"></a>L30–48 | 语句 | `test('甩不掉的源石虫：开战时要么咬敌人要么偷吃，长大后留下壳或者继续跟着')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`startBattle`](02-backend.md#u-b335d49dee) [`wait`](#u-30b4f63b03) |
+| <a id="u-6caef881c9"></a>L30–48 | 回调 | ↳ `test('甩不掉的源石虫：开战时要么咬敌人要么偷吃，长大后留下壳或者继续跟着') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9f09cf3a69"></a>L39 | 回调 | 　↳ `events.find(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-78554a3717"></a>L40 | 回调 | 　↳ `copy.battle.enemies.reduce(fn) callback(sum, enemy)` | （内联小回调） |  |
+| <a id="u-99179f8c92"></a>L47 | 回调 | 　↳ `run.relics.map(fn) callback({ id })` | （内联小回调） |  |
+| <a id="u-2658bb180e"></a>L50–70 | 语句 | `test('窗台上的花盆：埋牌收三张，埋钱收回更多，收完就没有了')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`wait`](#u-30b4f63b03) [`roomView`](02-backend.md#u-b5b8b39278) |
+| <a id="u-282d7c275c"></a>L50–70 | 回调 | ↳ `test('窗台上的花盆：埋牌收三张，埋钱收回更多，收完就没有了') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-de19daec48"></a>L53 | 回调 | 　↳ `run.deck.find(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-b1ecea1629"></a>L60 | 回调 | 　↳ `run.deck.slice(-3).filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-ea74c7eeda"></a>L61 | 回调 | 　↳ `same.every(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-6e6eed69f3"></a>L61 | 回调 | 　↳ `same.some(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-3b8958e9f8"></a>L62 | 回调 | 　↳ `run.deck.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-5be80b1c42"></a>L72–96 | 语句 | `test('悬赏令：目标都在前面走得到的地方，更难缠；打赢才有赏金，换层作废')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`roomView`](02-backend.md#u-b5b8b39278) [`choose`](#u-d814b4e072) [`publicRun`](02-backend.md#u-918c3673f7) [`dueVisit`](02-backend.md#u-31f1bfd4db) [`startBattle`](02-backend.md#u-b335d49dee) …+2 |
+| <a id="u-625291ff4e"></a>L72–96 | 回调 | ↳ `test('悬赏令：目标都在前面走得到的地方，更难缠；打赢才有赏金，换层作废') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2434cc193c"></a>L75 | 回调 | 　↳ `targets.every(fn) callback({ node })` | （内联小回调） |  |
+| <a id="u-fc6ec281d8"></a>L75 | 回调 | 　　↳ `run.map.nodes.find(fn) callback({ id })` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9408769074"></a>L98–112 | 语句 | `test('替人送信：没拆有收藏品，拆了会被看出来')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`wait`](#u-30b4f63b03) [`has`](#u-d3c3806503) |
+| <a id="u-7eb93c4a02"></a>L98–112 | 回调 | ↳ `test('替人送信：没拆有收藏品，拆了会被看出来') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2d05787a06"></a>L114–135 | 语句 | `test('预支明天：下一个首领更强，只强一个；还回去换别的')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`bossHp`](#u-a4fdc25d04) [`openRoom`](02-backend.md#u-43522f0e29) |
+| <a id="u-75186f2b69"></a>L114–135 | 回调 | ↳ `test('预支明天：下一个首领更强，只强一个；还回去换别的') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a4fdc25d04"></a>L121–126 | 函数 | 　↳ `bossHp(from)` | （待补） | → [`startBattle`](02-backend.md#u-b335d49dee)<br>← [`test('预支明天：下一个首领更强，只强一个；还回去换别的')`](#u-2d05787a06) |
+| <a id="u-4eadfa1b6b"></a>L137–141 | 语句 | `test('房间专属的收藏品不会随机出现')` | （待补） | → [`newRun`](#u-56c0f53052) [`rollRelics`](02-backend.md#u-cb3839dda9) |
+| <a id="u-41d79604d9"></a>L137–141 | 回调 | ↳ `test('房间专属的收藏品不会随机出现') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-b2fe759ab2"></a>L139 | 回调 | 　↳ `ROOM_RELICS.map(fn) callback({ id })` | （内联小回调） |  |
+| <a id="u-3fba02d4fb"></a>L140 | 回调 | 　↳ `rollRelics(run, 3, i % 2 === 0).some(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-b9f1617334"></a>L143–156 | 语句 | `test('派对打瓶子：子弹照瓶子厚薄花，六发打不完全部')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`optionOf`](#u-aaae511ac7) [`choose`](#u-d814b4e072) |
+| <a id="u-f22cfb4802"></a>L143–156 | 回调 | ↳ `test('派对打瓶子：子弹照瓶子厚薄花，六发打不完全部') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e8e6d6c892"></a>L146 | 回调 | 　↳ `run.event.d.bottles.reduce(fn) callback(sum, bottle)` | （内联小回调） |  |
+| <a id="u-c5339f53a8"></a>L154 | 回调 | 　↳ `run.event.d.bottles.some(fn) callback(bottle)` | （内联小回调） |  |
+| <a id="u-69d851a6f9"></a>L158–174 | 语句 | `test('剪哪根线：三句话里恰好一句是真的，而且只有一根线说得通')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`holds`](#u-cc23b3d1a2) [`choose`](#u-d814b4e072) [`isRare`](02-backend.md#u-a1954fd0ec) |
+| <a id="u-73e24c1bc7"></a>L158–174 | 回调 | ↳ `test('剪哪根线：三句话里恰好一句是真的，而且只有一根线说得通') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-cc23b3d1a2"></a>L160 | 函数 | 　↳ `holds(line, at)` | （待补） | ← [`test('剪哪根线：三句话里恰好一句是真的，而且只有一根线说得通')`](#u-69d851a6f9) |
+| <a id="u-188258c07d"></a>L164 | 回调 | 　↳ `[0, 1, 2, 3].filter(fn) callback(at)` | （内联小回调） |  |
+| <a id="u-8100b54082"></a>L164 | 回调 | 　　↳ `lines.filter(fn) callback(line)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-de6ff6a9c7"></a>L176–185 | 语句 | `test('交出去的警徽：只能放下起始的牌，三张换来的已经精修')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`isStarter`](02-backend.md#u-95942986e5) [`choose`](#u-d814b4e072) [`isRare`](02-backend.md#u-a1954fd0ec) |
+| <a id="u-a4e0b9b3be"></a>L176–185 | 回调 | ↳ `test('交出去的警徽：只能放下起始的牌，三张换来的已经精修') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e93da84e23"></a>L178 | 回调 | 　↳ `run.deck.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-fa806a01f0"></a>L180 | 回调 | 　↳ `starters.slice(0, 3).map(fn) callback({ uid })` | （内联小回调） |  |
+| <a id="u-24cfbe2ec9"></a>L187–194 | 语句 | `test('再来一拳：生命不够就不能挨，三拳拿全部')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`has`](#u-d3c3806503) [`choose`](#u-d814b4e072) |
+| <a id="u-734bf60901"></a>L187–194 | 回调 | ↳ `test('再来一拳：生命不够就不能挨，三拳拿全部') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-5a31f86f7f"></a>L193 | 回调 | 　↳ `run.relics.map(fn) callback({ id })` | （内联小回调） |  |
+| <a id="u-9f2f667247"></a>L196–205 | 语句 | `test('不属于我的记忆：来自没上场的三位，认领后算她的')` | （待补） | → [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) |
+| <a id="u-f387ffaa25"></a>L196–205 | 回调 | ↳ `test('不属于我的记忆：来自没上场的三位，认领后算她的') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f2db18b173"></a>L198 | 回调 | 　↳ `run.squad.map(fn) callback({ id })` | （内联小回调） |  |
+| <a id="u-3566cb9f6d"></a>L203 | 回调 | 　↳ `run.squad.find(fn) callback({ id })` | （内联小回调） |  |
+| <a id="u-2eca955e89"></a>L207–218 | 语句 | `test('九个缪缪：提示的步数是真的，照提示找最多四次一定找得到')` | （待补） | → [`waiting`](#u-bf9c2ce69a) [`inside`](#u-8b1b5bfe62) [`far`](#u-9a216842b6) [`choose`](#u-d814b4e072) |
+| <a id="u-ef8a227f53"></a>L207–218 | 回调 | ↳ `test('九个缪缪：提示的步数是真的，照提示找最多四次一定找得到') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9a216842b6"></a>L208 | 函数 | 　↳ `far(a, b)` | （待补） | ← [`test('九个缪缪：提示的步数是真的，照提示找最多四次一定找得到')`](#u-2eca955e89) |
+| <a id="u-a30911d6ab"></a>L213 | 回调 | 　↳ `[0, 1, 2, 3, 4, 5, 6, 7, 8].find(fn) callback(spot)` | （内联小回调） |  |
+| <a id="u-4c3f4cbefc"></a>L213 | 回调 | 　　↳ `asked.every(fn) callback({ at, near })` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-18db6f44ad"></a>L213 | 回调 | 　　↳ `asked.some(fn) callback({ at })` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9377f96369"></a>L220–231 | 语句 | `test('只许带走两页：撕满两页就结束，翻过去的拿不回来')` | （待补） | → [`waiting`](#u-bf9c2ce69a) [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) |
+| <a id="u-f2c7f34b20"></a>L220–231 | 回调 | ↳ `test('只许带走两页：撕满两页就结束，翻过去的拿不回来') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-df0ecb58f9"></a>L233–244 | 语句 | `test('三声铃：第二声响两遍，一声只能敲一次')` | （待补） | → [`waiting`](#u-bf9c2ce69a) [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`has`](#u-d3c3806503) |
+| <a id="u-58ea9c3c55"></a>L233–244 | 回调 | ↳ `test('三声铃：第二声响两遍，一声只能敲一次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-310e693bed"></a>L236 | 回调 | 　↳ `run.deck.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-55057e99d3"></a>L246–254 | 语句 | `test('一镰一排：一刀割一整排，交叉的格子不会拿两次')` | （待补） | → [`waiting`](#u-bf9c2ce69a) [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`optionOf`](#u-aaae511ac7) |
+| <a id="u-6d50098a1e"></a>L246–254 | 回调 | ↳ `test('一镰一排：一刀割一整排，交叉的格子不会拿两次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-bd7d32179b"></a>L249 | 回调 | 　↳ `run.event.d.cells.map(fn) callback({ cut })` | （内联小回调） |  |
+| <a id="u-4588d19c98"></a>L252 | 回调 | 　↳ `events.find(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-c853ec4697"></a>L256–265 | 语句 | `test('点名册：献几张给几张的份')` | （待补） | → [`waiting`](#u-bf9c2ce69a) [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) |
+| <a id="u-204b596a0f"></a>L256–265 | 回调 | ↳ `test('点名册：献几张给几张的份') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-01baf3ed73"></a>L258 | 回调 | 　↳ `run.deck.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-3337822306"></a>L258 | 回调 | 　↳ `run.deck.filter((card) => !CARDS.get(card.id).unplayable).m…({ uid })` | （内联小回调） |  |
+| <a id="u-8b1806c397"></a>L267–272 | 语句 | `test('没人碰的点心：没有毒，信她的人得到最多')` | （待补） | → [`waiting`](#u-bf9c2ce69a) [`inside`](#u-8b1b5bfe62) [`choose`](#u-d814b4e072) [`isRare`](02-backend.md#u-a1954fd0ec) |
+| <a id="u-190e95c3e2"></a>L267–272 | 回调 | ↳ `test('没人碰的点心：没有毒，信她的人得到最多') callback()` | （与所在语句同范围，说明见其上级） |  |
+
+### `test/expedition-run.test.mjs` <a id="f-161a20d8f6"></a>
+
+> （小结待补）
+
+- 类型 js · 142 行 · 6,867 字节 · blob `b49b6e3dc1` · 解析：acorn (module) · 索引单元 46
+- 引用：[`app/expedition/content/enemies-strong.js`](02-backend.md#f-299e3d7e64)、[`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962)、[`app/expedition/engine/map.js`](02-backend.md#f-1023a5afa1)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`test/expedition-kit.mjs`](#f-9b5e6780b0)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-4e6e973e30"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-e327f1678c"></a>L3 | `node:test` | `test` | 外部模块 |
+| <a id="u-3b4da319c2"></a>L4 | `../app/expedition/content/enemies-strong.js` | `BOSSES_BY_ACT` | [`app/expedition/content/enemies-strong.js`](02-backend.md#f-299e3d7e64) |
+| <a id="u-f347ef618e"></a>L5 | `../app/expedition/engine/map.js` | `CHEST_ROW, createMap, nextNodes, ROWS` | [`app/expedition/engine/map.js`](02-backend.md#f-1023a5afa1) |
+| <a id="u-dc31e4cc5c"></a>L6 | `../app/expedition/engine/loot.js` | `fitsSquad, rollRelics` | [`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962) |
+| <a id="u-b79ebefc82"></a>L7 | `../app/expedition/engine/run.js` | `perform, step` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
+| <a id="u-6a812dc073"></a>L8 | `../app/expedition/engine/view.js` | `publicRun` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
+| <a id="u-0515caf720"></a>L9 | `./expedition-kit.mjs` | `card, fight, newRun` | [`test/expedition-kit.mjs`](#f-9b5e6780b0) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-b5403f0724"></a>L11–36 | 语句 | `test('路线：11 排加首领，第一排作战、正中宝箱、首领前休整，没有交叉、断头和连着的重复')` | （待补） | → [`createMap`](02-backend.md#u-4d7ce3b4f2) [`parents`](#u-166c10c2ac) [`count`](#u-96f8b1c6e5) |
+| <a id="u-9c452b768b"></a>L11–36 | 回调 | ↳ `test('路线：11 排加首领，第一排作战、正中宝箱、首领前休整，没有交叉、断头和连着的重复') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-839323c314"></a>L15 | 回调 | 　↳ `nodes.map(fn) callback(node)` | （内联小回调） |  |
+| <a id="u-166c10c2ac"></a>L16 | 函数 | 　↳ `parents(id)` | 取连到某节点的上一排节点。 | ← [`test('路线：11 排加首领，第一排作战、正中宝箱、首领前休整，没有交叉、断头和连着的重复')`](#u-b5403f0724) |
+| <a id="u-17d2446011"></a>L16 | 回调 | 　　↳ `nodes.filter(fn) callback(node)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-edb3533dfe"></a>L19 | 回调 | 　↳ `node.next.every(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-4015243c5c"></a>L25 | 回调 | 　↳ `node.next.map(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-c112b56768"></a>L27 | 回调 | 　↳ `next.next.every(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-9d553ceba8"></a>L29 | 回调 | 　↳ `nodes.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-96f8b1c6e5"></a>L33 | 函数 | 　↳ `count(kind)` | 数某种类型的节点。 | ← [`test('路线：11 排加首领，第一排作战、正中宝箱、首领前休整，没有交叉、断头和连着的重复')`](#u-b5403f0724) |
+| <a id="u-7c1ab3befe"></a>L33 | 回调 | 　　↳ `nodes.filter(fn) callback(node)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ab5e5e0046"></a>L38–51 | 语句 | `test('首领每层两位随机一位，进这一层就看得到，打的就是这一位')` | （待补） | → [`newRun`](#u-f304b5322b) [`publicRun`](02-backend.md#u-918c3673f7) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-6aa93aaa12"></a>L38–51 | 回调 | ↳ `test('首领每层两位随机一位，进这一层就看得到，打的就是这一位') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0137b53aee"></a>L45 | 回调 | 　↳ `run.map.nodes.find(fn) callback(node)` | （内联小回调） |  |
+| <a id="u-c269674f1f"></a>L53–62 | 语句 | `test('只能走相邻的节点；画面不对的动作会被挡下')` | 检查走错路和画面不对的动作会报错，`step` 不改原局面。 | → [`newRun`](#u-f304b5322b) [`step`](02-backend.md#u-c9ed58cb80) [`nextNodes`](02-backend.md#u-8deae00fe0) |
+| <a id="u-a141cbbf16"></a>L53–62 | 回调 | ↳ `test('只能走相邻的节点；画面不对的动作会被挡下') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-40c601ffd7"></a>L55 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-4be098490a"></a>L56 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-d1050c2183"></a>L57 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-b961982ab8"></a>L65 | 函数 | `at(screen, more = {})` | （待补） | → [`newRun`](#u-f304b5322b)<br>← [`test('休整三选一：回复、精修、移除')`](#u-94cb96de1e) |
+| <a id="u-9b07783f61"></a>L68–74 | 函数 | `enter(kind)` | （待补） | → [`newRun`](#u-f304b5322b) [`perform`](02-backend.md#u-c7699946a5)<br>← [`test('行商买牌、买收藏品、删牌，补给不够就买不了')`](#u-0bcc483a9c) |
+| <a id="u-aa18421581"></a>L70 | 回调 | ↳ `run.map.nodes.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-40dfc3e0c2"></a>L71 | 回调 | ↳ `run.map.nodes.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-94cb96de1e"></a>L76–88 | 语句 | `test('休整三选一：回复、精修、移除')` | （待补） | → [`at`](#u-b961982ab8) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-c48b1746c0"></a>L76–88 | 回调 | ↳ `test('休整三选一：回复、精修、移除') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2e04570f05"></a>L84 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-0bcc483a9c"></a>L90–106 | 语句 | `test('行商买牌、买收藏品、删牌，补给不够就买不了')` | （待补） | → [`enter`](#u-9b07783f61) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-e855a84b9c"></a>L90–106 | 回调 | ↳ `test('行商买牌、买收藏品、删牌，补给不够就买不了') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d83fbb6cf3"></a>L96 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-9a8545df59"></a>L101 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-438562adb7"></a>L103 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-c2e2bdb3e8"></a>L108–131 | 语句 | `test('战斗奖励：强敌给收藏品，速写本多一张可选，路线图多给补给；首领三选一后进下一层')` | ⚠️（代码已改，这段说明待核对）检查各类战斗的奖励、影响奖励的收藏品和进入下一层。 | → [`win`](#u-bebbd32e60) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-cabdebcd10"></a>L108–131 | 回调 | ↳ `test('战斗奖励：强敌给收藏品，速写本多一张可选，路线图多给补给；首领三选一后进下一层') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-bebbd32e60"></a>L109–118 | 函数 | 　↳ `win(kind, relics = [])` | （待补） | → [`newRun`](#u-f304b5322b) [`card`](#u-dd3f0889ff) [`fight`](#u-a2167f228c) [`perform`](02-backend.md#u-c7699946a5)<br>← [`test('战斗奖励：强敌给收藏品，速写本多一张可选，路线图多给补给；首领三选一后进下一层')`](#u-c2e2bdb3e8) |
+| <a id="u-2a0828b324"></a>L111 | 回调 | 　　↳ `relics.map(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-8f794abd46"></a>L133–142 | 语句 | `test('收藏品偏向本队：三选一至少一件和本队有关，其余仍会给别的流派')` | （待补） | → [`newRun`](#u-f304b5322b) [`rollRelics`](02-backend.md#u-cb3839dda9) [`fitsSquad`](02-backend.md#u-ccb0564ee1) |
+| <a id="u-01ecdea100"></a>L133–142 | 回调 | ↳ `test('收藏品偏向本队：三选一至少一件和本队有关，其余仍会给别的流派') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0743eedcb7"></a>L137 | 回调 | 　↳ `rollRelics(run, 3).filter(fn) callback(id)` | （内联小回调） |  |
+
+### `test/expedition-save.test.mjs` <a id="f-e319e47870"></a>
+
+> （小结待补）
+
+- 类型 js · 66 行 · 2,975 字节 · blob `83bc80879a` · 解析：acorn (module) · 索引单元 26
+- 引用：[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/expedition/engine/rooms.js`](02-backend.md#f-b9c4fc908d)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/store.js`](02-backend.md#f-c3196939e1)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-942862fcc3"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-bbd977eee8"></a>L3 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-1b67da1055"></a>L4 | `node:os` | `os` | 外部模块 |
+| <a id="u-641e8400f1"></a>L5 | `node:path` | `path` | 外部模块 |
+| <a id="u-3cc1226f2f"></a>L6 | `node:test` | `after, test` | 外部模块 |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-af703d0adf"></a>L8 | const | `dir` | （待补） |  |
+| <a id="u-a92036a459"></a>L9 | 语句 | `process.env.ARK_DB_PATH =` | ⚠️（代码已改，这段说明待核对）在导入后端模块前把数据库指向临时目录，避免碰到真实存档。 |  |
+| <a id="u-94fbb31382"></a>L11 | const | `store` | ⚠️（代码已改，这段说明待核对）动态导入远征的存取模块。 |  |
+| <a id="u-d02bab45ec"></a>L12 | const | `{ RUN_VERSION }` | （待补） |  |
+| <a id="u-b3bb6758c2"></a>L13 | const | `{ openRoom }` | （待补） |  |
+| <a id="u-90f0b19378"></a>L14 | const | `{ closeDb, one, query }` | ⚠️（代码已改，这段说明待核对）动态导入数据库的 `closeDb`、`one`、`query`。 |  |
+| <a id="u-1d6328b88d"></a>L16–19 | 语句 | `after(fn)` | 全部测试结束后关闭数据库并删除临时目录。 |  |
+| <a id="u-76399c739a"></a>L16–19 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-76dd9bcc34"></a>L21 | const | `NOW` | （待补） |  |
+| <a id="u-fcb98d8526"></a>L22 | const | `me` 键：`player_id` `device` | （待补） |  |
+| <a id="u-23cbf0bec9"></a>L24–29 | 函数 | `async patchRun(change)` | （待补） | ← [`test('开局 → 存盘 → 读回 → 接着打：每一步读回来的都和刚才返回的一样')`](#u-7032f9cf40) [`test('版本对不上的旧局当作没有，可以直接开新的')`](#u-f63bd499a0) |
+| <a id="u-7032f9cf40"></a>L31–58 | 语句 | `test('开局 → 存盘 → 读回 → 接着打：每一步读回来的都和刚才返回的一样')` | （待补） | → [`reload`](#u-024ad6d12c) [`patchRun`](#u-23cbf0bec9) [`act`](#u-a885e8b544) |
+| <a id="u-74be0bd916"></a>L31–58 | 回调 | ↳ `async test('开局 → 存盘 → 读回 → 接着打：每一步读回来的都和刚才返回的一样') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-024ad6d12c"></a>L34–38 | 函数 | 　↳ `async reload()` | （待补） | ← [`test('开局 → 存盘 → 读回 → 接着打：每一步读回来的都和刚才返回的一样')`](#u-7032f9cf40) [`act`](#u-a885e8b544) |
+| <a id="u-a885e8b544"></a>L39–42 | 函数 | 　↳ `async act(action)` | （待补） | → [`reload`](#u-024ad6d12c)<br>← [`test('开局 → 存盘 → 读回 → 接着打：每一步读回来的都和刚才返回的一样')`](#u-7032f9cf40) |
+| <a id="u-7f5933217a"></a>L44 | 回调 | 　↳ `patchRun(fn) callback()` | （内联小回调） |  |
+| <a id="u-d52d3c6fcb"></a>L45 | 回调 | 　↳ `run.bands.find(fn) callback(band)` | （内联小回调） |  |
+| <a id="u-302b67be1e"></a>L48–51 | 回调 | 　↳ `patchRun(fn) callback(save)` | （待补） |  |
+| <a id="u-f63bd499a0"></a>L60–66 | 语句 | `test('版本对不上的旧局当作没有，可以直接开新的')` | （待补） | → [`patchRun`](#u-23cbf0bec9) |
+| <a id="u-88e46bfb60"></a>L60–66 | 回调 | ↳ `async test('版本对不上的旧局当作没有，可以直接开新的') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d432e8f94f"></a>L61–63 | 回调 | 　↳ `patchRun(fn) callback(save)` | （待补） |  |
+
+### `test/expedition-scenes.test.mjs` <a id="f-904f6bb4f1"></a>
+
+> （小结待补）
+
+- 类型 js · 53 行 · 3,534 字节 · blob `fcf7e4d769` · 解析：acorn (module) · 索引单元 30
+- 引用：[`app/expedition/content/enemies.js`](02-backend.md#f-ed556a16a5)、[`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd)、[`public/_v024/minigames/pass/expedition/js/field-art.js`](03-frontend-js.md#f-bcac4ff385)、[`public/_v024/minigames/pass/expedition/js/scene-art.js`](03-frontend-js.md#f-7b322578e9)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-f982060fd5"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-ee0611d35d"></a>L3 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-82ede607a7"></a>L4 | `node:test` | `test` | 外部模块 |
+| <a id="u-3be9ce639d"></a>L5 | `../app/expedition/content/enemies.js` | `ENEMIES` | [`app/expedition/content/enemies.js`](02-backend.md#f-ed556a16a5) |
+| <a id="u-91bbb5a728"></a>L6 | `../app/expedition/content/events.js` | `EVENTS` | [`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd) |
+| <a id="u-472d30f0ce"></a>L7 | `../public/_v024/minigames/pass/expedition/js/field-art.js` | `fieldOf` | [`public/_v024/minigames/pass/expedition/js/field-art.js`](03-frontend-js.md#f-bcac4ff385) |
+| <a id="u-6ec917a129"></a>L8 | `../public/_v024/minigames/pass/expedition/js/scene-art.js` | `PLACE_SCENES, ROOM_SCENES, sceneOf` | [`public/_v024/minigames/pass/expedition/js/scene-art.js`](03-frontend-js.md#f-7b322578e9) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-0f4a6d7fc9"></a>L10 | const | `MEDIA` | （待补） |  |
+| <a id="u-3cd6553f26"></a>L11 | 函数 | `inside(folder)` | （待补） | ← [`test('每个房间都有场景，用到的图都在，没有多余的')`](#u-1e71c7fd78) [`test('每位首领都有大图，不超过 150 KB')`](#u-9f3b68cb9a) [`test('房间物件一张不缺，没有多余的，每张不超过 80 KB')`](#u-8971d8de07) [`test('作战背景：每层两张轮换，每位首领一张，不超过 120 KB')`](#u-4810b5c3e5) |
+| <a id="u-2269ff3de9"></a>L11 | 回调 | ↳ `` fs.readdirSync(new URL(`${folder}/`, MEDIA)).map(fn) callba…(file) `` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-dd2c67b1ac"></a>L12 | 函数 | `weight(folder, name)` | （待补） | ← [`test('每个房间都有场景，用到的图都在，没有多余的')`](#u-1e71c7fd78) [`test('每位首领都有大图，不超过 150 KB')`](#u-9f3b68cb9a) [`test('房间物件一张不缺，没有多余的，每张不超过 80 KB')`](#u-8971d8de07) [`test('作战背景：每层两张轮换，每位首领一张，不超过 120 KB')`](#u-4810b5c3e5) |
+| <a id="u-1e71c7fd78"></a>L14–19 | 语句 | `test('每个房间都有场景，用到的图都在，没有多余的')` | （待补） | → [`inside`](#u-3cd6553f26) [`weight`](#u-dd2c67b1ac) |
+| <a id="u-4011c4c1da"></a>L14–19 | 回调 | ↳ `test('每个房间都有场景，用到的图都在，没有多余的') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-fcfd58775d"></a>L15 | 回调 | 　↳ `EVENTS.map(fn) callback(room)` | （内联小回调） |  |
+| <a id="u-bcca844238"></a>L15 | 回调 | 　↳ `EVENTS.map((room) => room.id).filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-3d196d2da1"></a>L21–26 | 语句 | `test('刚看过的场景不会连着出现，剧情房间除外')` | （待补） | → [`sceneOf`](03-frontend-js.md#u-e77fbcef80) |
+| <a id="u-cf05eab876"></a>L21–26 | 回调 | ↳ `test('刚看过的场景不会连着出现，剧情房间除外') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9f3b68cb9a"></a>L28–32 | 语句 | `test('每位首领都有大图，不超过 150 KB')` | （待补） | → [`inside`](#u-3cd6553f26) [`weight`](#u-dd2c67b1ac) |
+| <a id="u-d9e8f56e41"></a>L28–32 | 回调 | ↳ `test('每位首领都有大图，不超过 150 KB') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c51e2d7a48"></a>L29 | 回调 | 　↳ `[...ENEMIES.values()].filter(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-5bb8d1b6cf"></a>L29 | 回调 | 　↳ `[...ENEMIES.values()].filter((one) => one.kind === 'boss').…(one)` | （内联小回调） |  |
+| <a id="u-0d11469e51"></a>L35–41 | const | `PROPS` | （待补） |  |
+| <a id="u-8971d8de07"></a>L43–46 | 语句 | `test('房间物件一张不缺，没有多余的，每张不超过 80 KB')` | （待补） | → [`inside`](#u-3cd6553f26) [`weight`](#u-dd2c67b1ac) |
+| <a id="u-243d32d265"></a>L43–46 | 回调 | ↳ `test('房间物件一张不缺，没有多余的，每张不超过 80 KB') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4810b5c3e5"></a>L48–53 | 语句 | `test('作战背景：每层两张轮换，每位首领一张，不超过 120 KB')` | （待补） | → [`fieldOf`](03-frontend-js.md#u-ba97255444) [`inside`](#u-3cd6553f26) [`weight`](#u-dd2c67b1ac) |
+| <a id="u-fbec4a98d5"></a>L48–53 | 回调 | ↳ `test('作战背景：每层两张轮换，每位首领一张，不超过 120 KB') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-8674e7dddd"></a>L49 | 回调 | 　↳ `[...ENEMIES.values()].filter(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-9d7c363201"></a>L49 | 回调 | 　↳ `[...ENEMIES.values()].filter((one) => one.kind === 'boss').…(one)` | （内联小回调） |  |
+| <a id="u-12053d05bf"></a>L50 | 回调 | 　↳ `[1, 2, 3].flatMap(fn) callback(act)` | （内联小回调） |  |
+| <a id="u-708167dbe4"></a>L50 | 回调 | 　　↳ `[0, 1].map(fn) callback(floor)` | （与所在语句同范围，说明见其上级） |  |
+
+### `test/expedition-shop.test.mjs` <a id="f-e09471292c"></a>
+
+> （小结待补）
+
+- 类型 js · 114 行 · 5,148 字节 · blob `698d14d3db` · 解析：acorn (module) · 索引单元 51
+- 引用：[`app/expedition/content/roster.js`](02-backend.md#f-24afa6116d)、[`app/expedition/content/talks.js`](02-backend.md#f-2b40f2bd24)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/rest.js`](02-backend.md#f-95aa163578)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/shop.js`](02-backend.md#f-5c8921e2cc)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`test/expedition-rooms-kit.mjs`](#f-5b8281dbdb)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-4db9892e81"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-8a6e5feb9d"></a>L3 | `node:test` | `test` | 外部模块 |
+| <a id="u-1bd477205e"></a>L4 | `../app/expedition/content/roster.js` | `OPERATORS` | [`app/expedition/content/roster.js`](02-backend.md#f-24afa6116d) |
+| <a id="u-d43ba44c8e"></a>L5 | `../app/expedition/content/talks.js` | `TALKS` | [`app/expedition/content/talks.js`](02-backend.md#f-2b40f2bd24) |
+| <a id="u-f078385a66"></a>L6 | `../app/expedition/engine/battle.js` | `startBattle` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
+| <a id="u-1339359865"></a>L7 | `../app/expedition/engine/rest.js` | `openRest` | [`app/expedition/engine/rest.js`](02-backend.md#f-95aa163578) |
+| <a id="u-4cc5f85b8b"></a>L8 | `../app/expedition/engine/run.js` | `perform` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
+| <a id="u-983304bbde"></a>L9 | `../app/expedition/engine/shop.js` | `openShop` | [`app/expedition/engine/shop.js`](02-backend.md#f-5c8921e2cc) |
+| <a id="u-7c8af7396b"></a>L10 | `../app/expedition/engine/view.js` | `publicRun` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
+| <a id="u-2989707666"></a>L11 | `./expedition-rooms-kit.mjs` | `newRun` | [`test/expedition-rooms-kit.mjs`](#f-5b8281dbdb) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-8429cb55fd"></a>L13–18 | 函数 | `shop({ band = '', supply = 1000, seed = 7 } = {})` | （待补） | → [`newRun`](#u-56c0f53052) [`openShop`](02-backend.md#u-cc67c01c0e)<br>← [`test('行商卖芯片，买到就进行囊，同一件不能买两次')`](#u-898b7acce1) [`test('每层第一次遇到行商有一件半价，同一层第二次没有，下一层又有')`](#u-548b3605d3) [`test('没有对应分队时不收牌、不换货')`](#u-fc1f4fe226) [`test('物尽其用：一次最多卖 3 张，按标价给钱，货只换一轮，特价不重复给')`](#u-df4371475d) [`test('卖不出杂音，牌太少也不收')`](#u-6e8c55289a) [`test('以人为本：删牌便宜一半')`](#u-81fc7c0027) |
+| <a id="u-d1c75b6ea8"></a>L19–24 | 函数 | `rest(more)` | （待补） | → [`newRun`](#u-56c0f53052) [`openRest`](02-backend.md#u-391f0d293a)<br>← [`test('休整五选一：做完就离开')`](#u-baeae56763) [`for (… of OPERATORS.keys())`](#u-b9161f49b4) |
+| <a id="u-51cbb53c2f"></a>L25–28 | 函数 | `goodsOf(run)` | （待补） | → [`publicRun`](02-backend.md#u-918c3673f7)<br>← [`test('每层第一次遇到行商有一件半价，同一层第二次没有，下一层又有')`](#u-548b3605d3) [`test('物尽其用：一次最多卖 3 张，按标价给钱，货只换一轮，特价不重复给')`](#u-df4371475d) |
+| <a id="u-898b7acce1"></a>L30–37 | 语句 | `test('行商卖芯片，买到就进行囊，同一件不能买两次')` | （待补） | → [`shop`](#u-8429cb55fd) [`publicRun`](02-backend.md#u-918c3673f7) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-3847fc6b07"></a>L30–37 | 回调 | ↳ `test('行商卖芯片，买到就进行囊，同一件不能买两次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a3bbf08449"></a>L35 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-4b941ab8c1"></a>L36 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-548b3605d3"></a>L39–49 | 语句 | `test('每层第一次遇到行商有一件半价，同一层第二次没有，下一层又有')` | （待补） | → [`shop`](#u-8429cb55fd) [`goodsOf`](#u-51cbb53c2f) [`openShop`](02-backend.md#u-cc67c01c0e) |
+| <a id="u-92577be065"></a>L39–49 | 回调 | ↳ `test('每层第一次遇到行商有一件半价，同一层第二次没有，下一层又有') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4d78ec57b1"></a>L41 | 回调 | 　↳ `goodsOf(run).filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-a91ce1bbf3"></a>L45 | 回调 | 　↳ `goodsOf(run).filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-d137c4e84f"></a>L48 | 回调 | 　↳ `goodsOf(run).filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-fc1f4fe226"></a>L51–56 | 语句 | `test('没有对应分队时不收牌、不换货')` | （待补） | → [`shop`](#u-8429cb55fd) [`publicRun`](02-backend.md#u-918c3673f7) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-4e75cef830"></a>L51–56 | 回调 | ↳ `test('没有对应分队时不收牌、不换货') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a846dbf46b"></a>L54 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-af57946883"></a>L55 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-df4371475d"></a>L58–74 | 语句 | `test('物尽其用：一次最多卖 3 张，按标价给钱，货只换一轮，特价不重复给')` | （待补） | → [`shop`](#u-8429cb55fd) [`publicRun`](02-backend.md#u-918c3673f7) [`perform`](02-backend.md#u-c7699946a5) [`goodsOf`](#u-51cbb53c2f) |
+| <a id="u-ee49daf485"></a>L58–74 | 回调 | ↳ `test('物尽其用：一次最多卖 3 张，按标价给钱，货只换一轮，特价不重复给') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-96345b78c0"></a>L68 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-3e141b73bf"></a>L69 | 回调 | 　↳ `goodsOf(run).map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-0ee266eeee"></a>L71 | 回调 | 　↳ `goodsOf(run).map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-f3bc275316"></a>L72 | 回调 | 　↳ `goodsOf(run).filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-9b39393c19"></a>L73 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-6e8c55289a"></a>L76–81 | 语句 | `test('卖不出杂音，牌太少也不收')` | （待补） | → [`shop`](#u-8429cb55fd) [`publicRun`](02-backend.md#u-918c3673f7) [`perform`](02-backend.md#u-c7699946a5) |
+| <a id="u-20f44d2fb5"></a>L76–81 | 回调 | ↳ `test('卖不出杂音，牌太少也不收') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c29905c804"></a>L80 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-81fc7c0027"></a>L83–85 | 语句 | `test('以人为本：删牌便宜一半')` | （待补） | → [`publicRun`](02-backend.md#u-918c3673f7) [`shop`](#u-8429cb55fd) |
+| <a id="u-9d9a378397"></a>L83–85 | 回调 | ↳ `test('以人为本：删牌便宜一半') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-baeae56763"></a>L87–100 | 语句 | `test('休整五选一：做完就离开')` | （待补） | → [`uid`](#u-f5837a3d00) [`rest`](#u-d1c75b6ea8) [`perform`](02-backend.md#u-c7699946a5) [`publicRun`](02-backend.md#u-918c3673f7) |
+| <a id="u-58cfcf8bad"></a>L87–100 | 回调 | ↳ `test('休整五选一：做完就离开') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f5837a3d00"></a>L88 | 函数 | 　↳ `uid(run)` | （待补） | ← [`test('休整五选一：做完就离开')`](#u-baeae56763) |
+| <a id="u-71f4110656"></a>L89 | 回调 | 　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-bc647f1585"></a>L89 | 回调 | 　↳ `(anonymous fn)(run)` | （内联小回调） |  |
+| <a id="u-66d39fbd1b"></a>L89 | 回调 | 　↳ `(anonymous fn)(run)` | （内联小回调） |  |
+| <a id="u-f3112c3d68"></a>L89 | 回调 | 　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-fc72aa48e5"></a>L89 | 回调 | 　↳ `(anonymous fn)()` | （内联小回调） |  |
+| <a id="u-6f41d16a24"></a>L98 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-78a3eb3996"></a>L99 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
+| <a id="u-b9161f49b4"></a>L102–114 | 语句 | `for (… of OPERATORS.keys())` | （待补） | → [`rest`](#u-d1c75b6ea8) [`publicRun`](02-backend.md#u-918c3673f7) [`perform`](02-backend.md#u-c7699946a5) [`startBattle`](02-backend.md#u-b335d49dee) |
+| <a id="u-8b3771731b"></a>L103–113 | 回调 | ↳ `test('谈话：${OPERATORS.get(code).name}帮忙准备下一场，只管一场') callback()` | （待补） |  |
+| <a id="u-ecd58def7e"></a>L110 | 回调 | 　↳ `events.findIndex(fn) callback(event)` | （内联小回调） |  |
+
+### `test/expedition-stage-plan.test.mjs` <a id="f-86242ecf7d"></a>
+
+> （小结待补）
+
+- 类型 js · 60 行 · 3,066 字节 · blob `990d79c046` · 解析：acorn (module) · 索引单元 30
+- 引用：[`public/_v024/minigames/pass/expedition/js/field.js`](03-frontend-js.md#f-c46de08d39)、[`public/_v024/minigames/pass/expedition/js/stage-plan.js`](03-frontend-js.md#f-54e9e65e7e)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-3a0479f116"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-8f85dd6868"></a>L3 | `node:test` | `test` | 外部模块 |
+| <a id="u-b620528968"></a>L4 | `../public/_v024/minigames/pass/expedition/js/field.js` | `planField` | [`public/_v024/minigames/pass/expedition/js/field.js`](03-frontend-js.md#f-c46de08d39) |
+| <a id="u-00919ed4f1"></a>L5 | `../public/_v024/minigames/pass/expedition/js/stage-plan.js` | `byFront, planStage, UNIT` | [`public/_v024/minigames/pass/expedition/js/stage-plan.js`](03-frontend-js.md#f-54e9e65e7e) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-9513963485"></a>L7 | const | `SCREENS` | （待补） |  |
+| <a id="u-1c68c0d994"></a>L8–14 | const | `plans` | （待补） | → [`planField`](03-frontend-js.md#u-817d737927) [`planStage`](03-frontend-js.md#u-bf048b5a7f) |
+| <a id="u-2aad5109a7"></a>L8–14 | 回调 | ↳ `SCREENS.flatMap(fn) callback([width, height, touch])` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9c80fa2ad0"></a>L10–13 | 回调 | 　↳ `[1, 2, 3, 4].flatMap(fn) callback(ops)` | （待补） |  |
+| <a id="u-25cceeab4a"></a>L10–13 | 回调 | 　　↳ `[1, 2, 3, 4, 5].flatMap(fn) callback(foes)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e32de9a2d1"></a>L10–13 | 回调 | 　　　↳ `[-1, 0].map(fn) callback(boss)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3221f0aaf7"></a>L16–21 | 语句 | `test('所有人都站在画面里，敌人在我方右边')` | （待补） |  |
+| <a id="u-02f567efef"></a>L16–21 | 回调 | ↳ `test('所有人都站在画面里，敌人在我方右边') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-952022348c"></a>L19 | 回调 | 　↳ `plan.foes.map(fn) callback(spot)` | （内联小回调） |  |
+| <a id="u-4f2505d4a2"></a>L19 | 回调 | 　↳ `plan.ops.map(fn) callback(spot)` | （内联小回调） |  |
+| <a id="u-fbaeb3575c"></a>L23–30 | 语句 | `test('敌人都在中线右边，血条互不重叠')` | （待补） |  |
+| <a id="u-9dd8b18b70"></a>L23–30 | 回调 | ↳ `test('敌人都在中线右边，血条互不重叠') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-be52f26dad"></a>L25 | 回调 | 　↳ `[...plan.foes].sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-82e8bbc915"></a>L28 | 回调 | 　↳ `row.slice(1).forEach(fn) callback(spot, index)` | （内联小回调） |  |
+| <a id="u-5a27e93f5e"></a>L32–42 | 语句 | `test('首领站在最里面，比干员高三成上下；敌人多了一起缩小')` | （待补） |  |
+| <a id="u-ebbeefbb09"></a>L32–42 | 回调 | ↳ `test('首领站在最里面，比干员高三成上下；敌人多了一起缩小') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e91f9841eb"></a>L38 | 回调 | 　↳ `plan.foes.map(fn) callback({ x })` | （内联小回调） |  |
+| <a id="u-81d2611cbf"></a>L44–49 | 语句 | `test('脚底在手牌上面，给血条留了位置；头顶放得下意图')` | （待补） |  |
+| <a id="u-d5e049a371"></a>L44–49 | 回调 | ↳ `test('脚底在手牌上面，给血条留了位置；头顶放得下意图') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1990d5a661"></a>L51–55 | 语句 | `test('手机横屏上小人占到屏高四成左右')` | （待补） |  |
+| <a id="u-e7bf45a51f"></a>L51–55 | 回调 | ↳ `test('手机横屏上小人占到屏高四成左右') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a48fa44506"></a>L52 | 回调 | 　↳ `plans.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-b793171c87"></a>L57–60 | 语句 | `test('重装和近卫站在前面')` | （待补） | → [`byFront`](03-frontend-js.md#u-6d627ab25f) |
+| <a id="u-2f9f7051ef"></a>L57–60 | 回调 | ↳ `test('重装和近卫站在前面') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c2cdba289c"></a>L58 | 回调 | 　↳ `['sniper', 'medic', 'tank', 'warrior'].map(fn) callback(profession)` | （内联小回调） |  |
+| <a id="u-d543ef2ea6"></a>L59 | 回调 | 　↳ `byFront(squad).map(fn) callback(member)` | （内联小回调） |  |
+
+### `test/expedition-triggers.test.mjs` <a id="f-4c4f43a98b"></a>
+
+> （小结待补）
+
+- 类型 js · 107 行 · 4,638 字节 · blob `78043acbd4` · 解析：acorn (module) · 索引单元 43
+- 引用：[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/effects.js`](02-backend.md#f-91219afc6f)、[`app/expedition/engine/text.js`](02-backend.md#f-278ebd6f9b)、[`app/expedition/engine/values.js`](02-backend.md#f-962c38c450)、[`test/expedition-kit.mjs`](#f-9b5e6780b0)、[`test/expedition-ops2.test.mjs`](#f-777a1df580)、[`test/expedition-relics.test.mjs`](#f-fca3152f69)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-fb40e37d7c"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-b4003fc517"></a>L3 | `node:test` | `test` | 外部模块 |
+| <a id="u-4b8494a13c"></a>L4 | `../app/expedition/content/cards.js` | `CARD_IDS, CARDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
+| <a id="u-34e547b16e"></a>L5 | `../app/expedition/engine/battle.js` | `endTurn` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
+| <a id="u-b81ec388bd"></a>L6 | `../app/expedition/engine/effects.js` | `drawCards, exhaustCard, gainBlock, healUnit, loseHp` | [`app/expedition/engine/effects.js`](02-backend.md#f-91219afc6f) |
+| <a id="u-f9ff78a6aa"></a>L7 | `../app/expedition/engine/text.js` | `triggerText` | [`app/expedition/engine/text.js`](02-backend.md#f-278ebd6f9b) |
+| <a id="u-d81f580037"></a>L8 | `../app/expedition/engine/values.js` | `val` | [`app/expedition/engine/values.js`](02-backend.md#f-962c38c450) |
+| <a id="u-0dc7d38a08"></a>L9 | `./expedition-kit.mjs` | `card, cast, fight, use` | [`test/expedition-kit.mjs`](#f-9b5e6780b0) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-e94d44679f"></a>L11 | 函数 | `context({ run, battle }, events)` | （待补） | ← [`CAUSES.exhaust`](#u-1b719a5366) [`CAUSES.heal`](#u-2e21528a64) [`CAUSES.hurt`](#u-1a3f6a1e02) [`CAUSES.guard`](#u-2eadce1d2b) [`CAUSES.kill`](#u-d80d8a9437) [`CAUSES.shuffle`](#u-ac7644db3d) |
+| <a id="u-a035a8dde9"></a>L13–18 | 函数 | `play(scene, id, events, extra = [])` | （待补） | → [`card`](#u-dd3f0889ff) [`use`](#u-fa6358e937)<br>← [`CAUSES.discard`](#u-a8df14597d) [`CAUSES.play`](#u-580c9f6f11) [`CAUSES.playAttack`](#u-5d51ae05be) [`CAUSES.playSkill`](#u-ccabe3e396) [`CAUSES.sword`](#u-d7e2b2e4be) [`CAUSES.shots`](#u-00ce2bd88d) …+4 |
+| <a id="u-a38ca526cf"></a>L21–52 | const | `CAUSES` 键：`turnStart` `turnEnd` `discard` `play` `playAttack` `playSkill` `exhaust` `heal` `hurt` `guard` `kill` `sword` … | ⚠️（代码已改，这段说明待核对）让每种触发时机发生一次的办法。 |  |
+| <a id="u-0cc243624b"></a>L22 | 函数 | ↳ `CAUSES.turnStart(scene, events)` | 结束回合，进入下一回合。 | → [`endTurn`](02-backend.md#u-e449c6dd3f) |
+| <a id="u-cd1f02e017"></a>L23 | 函数 | ↳ `CAUSES.turnEnd(scene, events)` | 结束回合，引发回合结束的触发。 | → [`endTurn`](02-backend.md#u-e449c6dd3f) |
+| <a id="u-a8df14597d"></a>L24 | 函数 | ↳ `CAUSES.discard(scene, events)` | ⚠️（代码已改，这段说明待核对）打一张会弃牌的牌。 | → [`play`](#u-a035a8dde9) [`card`](#u-dd3f0889ff) |
+| <a id="u-580c9f6f11"></a>L25 | 函数 | ↳ `CAUSES.play(scene, events)` | ⚠️（代码已改，这段说明待核对）打出一张闪身，引发出牌的触发。 | → [`play`](#u-a035a8dde9) |
+| <a id="u-5d51ae05be"></a>L26 | 函数 | ↳ `CAUSES.playAttack(scene, events)` | ⚠️（代码已改，这段说明待核对）打一张攻击牌。 | → [`play`](#u-a035a8dde9) |
+| <a id="u-ccabe3e396"></a>L27 | 函数 | ↳ `CAUSES.playSkill(scene, events)` | ⚠️（代码已改，这段说明待核对）打一张技巧牌。 | → [`play`](#u-a035a8dde9) |
+| <a id="u-1b719a5366"></a>L28 | 函数 | ↳ `CAUSES.exhaust(scene, events)` | 消耗一张牌。 | → [`context`](#u-e94d44679f) [`card`](#u-dd3f0889ff) |
+| <a id="u-2e21528a64"></a>L29 | 函数 | ↳ `CAUSES.heal(scene, events)` | 回复一次生命。 | → [`healUnit`](02-backend.md#u-4930c6965b) [`context`](#u-e94d44679f) |
+| <a id="u-1a3f6a1e02"></a>L30 | 函数 | ↳ `CAUSES.hurt(scene, events)` | 失去一次生命。 | → [`loseHp`](02-backend.md#u-e1e893f297) [`context`](#u-e94d44679f) |
+| <a id="u-2eadce1d2b"></a>L31 | 函数 | ↳ `CAUSES.guard(scene, events)` | （待补） | → [`gainBlock`](02-backend.md#u-52b21472df) [`context`](#u-e94d44679f) |
+| <a id="u-d80d8a9437"></a>L32 | 函数 | ↳ `CAUSES.kill(scene, events)` | 击倒第二名敌人。 | → [`loseHp`](02-backend.md#u-e1e893f297) [`context`](#u-e94d44679f) |
+| <a id="u-d7e2b2e4be"></a>L33 | 函数 | ↳ `CAUSES.sword(scene, events)` | （待补） | → [`play`](#u-a035a8dde9) |
+| <a id="u-00ce2bd88d"></a>L34 | 函数 | ↳ `CAUSES.shots(scene, events)` | （待补） | → [`play`](#u-a035a8dde9) |
+| <a id="u-16fa6051cf"></a>L35–38 | 函数 | ↳ `CAUSES.boom(scene, events)` | （待补） | → [`play`](#u-a035a8dde9) |
+| <a id="u-b5c30b768c"></a>L39–42 | 函数 | ↳ `CAUSES.blocked(scene, events)` | （待补） | → [`endTurn`](02-backend.md#u-e449c6dd3f) |
+| <a id="u-ac7644db3d"></a>L43–46 | 函数 | ↳ `CAUSES.shuffle(scene, events)` | 清空抽牌堆再抽牌，引发洗牌。 | → [`context`](#u-e94d44679f) |
+| <a id="u-b73981711d"></a>L47–51 | 函数 | ↳ `CAUSES.battleEnd(scene, events)` | ⚠️（代码已改，这段说明待核对）用群攻一次打倒全部敌人。 | → [`play`](#u-a035a8dde9) |
+| <a id="u-d653925df9"></a>L55 | const | `FIRST` | （待补） |  |
+| <a id="u-d0d9d5ff03"></a>L56–59 | const | `POWERS` | （待补） |  |
+| <a id="u-667fbdd7aa"></a>L56–59 | 回调 | ↳ `CARD_IDS.filter(fn) callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-da06327b49"></a>L58 | 回调 | 　↳ `(link \|\| (op ? [op] : [])).every(fn) callback(code)` | （内联小回调） |  |
+| <a id="u-0d17b95221"></a>L61–85 | 语句 | `test('持续牌：到了时机就触发，不早也不晚')` | （待补） | → [`card`](#u-dd3f0889ff) [`fight`](#u-a2167f228c) [`use`](#u-fa6358e937) [`play`](#u-a035a8dde9) [`val`](02-backend.md#u-01b4c0de53) [`triggerText`](02-backend.md#u-55b28dc41e) |
+| <a id="u-4b94cf6be5"></a>L61–85 | 回调 | ↳ `test('持续牌：到了时机就触发，不早也不晚') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-14bf01edfa"></a>L64 | 回调 | 　↳ `CARDS.get(id).fx.filter(fn) callback(fx)` | （内联小回调） |  |
+| <a id="u-f1c5af3235"></a>L76 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-d9186a588f"></a>L79 | 回调 | 　↳ `events.some(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-489c8f9544"></a>L87–95 | 语句 | `test('改规则的持续牌：打出后规则记下来，列在生效的持续牌里')` | （待补） | → [`cast`](#u-80dc9e01d2) |
+| <a id="u-46632ce4ea"></a>L87–95 | 回调 | ↳ `test('改规则的持续牌：打出后规则记下来，列在生效的持续牌里') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-8350ca6d8b"></a>L89 | 回调 | 　↳ `CARDS.get(id).fx.filter(fn) callback(fx)` | （内联小回调） |  |
+| <a id="u-838cdc4790"></a>L97–107 | 语句 | `test('只管这回合的效果到回合末就没了')` | （待补） | → [`cast`](#u-80dc9e01d2) [`endTurn`](02-backend.md#u-e449c6dd3f) [`play`](#u-a035a8dde9) |
+| <a id="u-7afad2b7e3"></a>L97–107 | 回调 | ↳ `test('只管这回合的效果到回合末就没了') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9b647de225"></a>L104 | 回调 | 　↳ `game.battle.enemies.flatMap(fn) callback(enemy)` | （内联小回调） |  |
+
+### `test/expedition-units.test.mjs` <a id="f-cf64b8f742"></a>
+
+> （小结待补）
+
+- 类型 js · 73 行 · 3,502 字节 · blob `b0f5b0477b` · 解析：acorn (module) · 索引单元 25
+- 引用：[`design/units/roster.mjs`](06-design-code.md#f-e81525df9f)、[`design/units/seen.mjs`](06-design-code.md#f-862ab9fcaa)、[`public/_v024/minigames/pass/expedition/js/units/inflate.js`](03-frontend-js.md#f-d05409bde8)、[`public/_v024/minigames/pass/expedition/js/units/model.js`](03-frontend-js.md#f-32eef15d5f)、[`public/_v024/minigames/pass/media/units/index.json`](#f-746751d881)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-b2496d90ec"></a>L4 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-4cd38cc50a"></a>L5 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-ee14dcd998"></a>L6 | `node:test` | `test` | 外部模块 |
+| <a id="u-bb92ca0d8a"></a>L7 | `node:zlib` | `zlib` | 外部模块 |
+| <a id="u-bc32ca8299"></a>L8 | `../design/units/roster.mjs` | `roster` | [`design/units/roster.mjs`](06-design-code.md#f-e81525df9f) |
+| <a id="u-9252138ce7"></a>L9 | `../design/units/seen.mjs` | `gaps, open as inView` | [`design/units/seen.mjs`](06-design-code.md#f-862ab9fcaa) |
+| <a id="u-ee392cebd5"></a>L10 | `../public/_v024/minigames/pass/expedition/js/units/inflate.js` | `inflateHere` | [`public/_v024/minigames/pass/expedition/js/units/inflate.js`](03-frontend-js.md#f-d05409bde8) |
+| <a id="u-50f29c903f"></a>L11 | `../public/_v024/minigames/pass/expedition/js/units/model.js` | `decode` | [`public/_v024/minigames/pass/expedition/js/units/model.js`](03-frontend-js.md#f-32eef15d5f) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-092db5fabc"></a>L13 | const | `MEDIA` | （待补） |  |
+| <a id="u-38d67d5613"></a>L14 | const | `NEEDS` 键：`op` `token` `enemy` | （待补） |  |
+| <a id="u-06b3413442"></a>L16–21 | 函数 | `open(id)` | （待补） | → [`decode`](03-frontend-js.md#u-68a5abcb48)<br>← [`test('名单里每个小人都有素材，动作齐全，单个不超过 420 KB')`](#u-c1d0b902e5) [`test('自带的解压和系统的结果一样')`](#u-8994492160) |
+| <a id="u-c1d0b902e5"></a>L23–40 | 语句 | `test('名单里每个小人都有素材，动作齐全，单个不超过 420 KB')` | （待补） | → [`roster`](06-design-code.md#u-ba3474f3f2) [`open`](#u-06b3413442) |
+| <a id="u-f1b1be3b78"></a>L23–40 | 回调 | ↳ `test('名单里每个小人都有素材，动作齐全，单个不超过 420 KB') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-998d7e178c"></a>L34 | 回调 | 　↳ `clip.hits.every(fn) callback(at)` | （内联小回调） |  |
+| <a id="u-7b0dddf00f"></a>L42–47 | 语句 | `test('对照表和素材一一对应，没有多余的文件')` | （待补） | → [`roster`](06-design-code.md#u-ba3474f3f2) |
+| <a id="u-792ce953f1"></a>L42–47 | 回调 | ↳ `test('对照表和素材一一对应，没有多余的文件') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-60def3254a"></a>L44 | 回调 | 　↳ `fs.readdirSync(MEDIA).filter(fn) callback(file)` | （内联小回调） |  |
+| <a id="u-7f11b37acf"></a>L44 | 回调 | 　↳ `fs.readdirSync(MEDIA).filter((file) => file.endsWith('.bin'…(file)` | （内联小回调） |  |
+| <a id="u-88cebd8ce2"></a>L46 | 回调 | 　↳ `roster().map(fn) callback({ id })` | （内联小回调） |  |
+| <a id="u-e9459b182e"></a>L49–54 | 语句 | `test('敌人和召唤物都有静态半身图')` | （待补） | → [`roster`](06-design-code.md#u-ba3474f3f2) |
+| <a id="u-99aaf0b6fb"></a>L49–54 | 回调 | ↳ `test('敌人和召唤物都有静态半身图') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-8994492160"></a>L56–63 | 语句 | `test('自带的解压和系统的结果一样')` | （待补） | → [`open`](#u-06b3413442) [`inflateHere`](03-frontend-js.md#u-259d78de7d) |
+| <a id="u-72b9ef74de"></a>L56–63 | 回调 | ↳ `test('自带的解压和系统的结果一样') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0571ce64fb"></a>L65–73 | 语句 | `test('干员打人、放技能时人一直在画面里')` | （待补） | → [`roster`](06-design-code.md#u-ba3474f3f2) [`open`](06-design-code.md#u-c6d53a038e) [`gaps`](06-design-code.md#u-3b67148cc6) |
+| <a id="u-dc21851acd"></a>L65–73 | 回调 | ↳ `test('干员打人、放技能时人一直在画面里') callback()` | （与所在语句同范围，说明见其上级） |  |
+
+### `test/expedition-upgrade.test.mjs` <a id="f-0a2c98c07d"></a>
+
+> （小结待补）
+
+- 类型 js · 53 行 · 2,738 字节 · blob `e3b6e69230` · 解析：acorn (module) · 索引单元 18
+- 引用：[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/expedition/store.js`](02-backend.md#f-c3196939e1)、[`test/fixtures/expedition-1.33.1.json`](#f-42faae4fd2)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-88867790c3"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-9cd46f6358"></a>L3 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-98294dfb54"></a>L4 | `node:os` | `os` | 外部模块 |
+| <a id="u-e7f4f0c750"></a>L5 | `node:path` | `path` | 外部模块 |
+| <a id="u-ab8a86ae87"></a>L6 | `node:test` | `after, test` | 外部模块 |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-a8c395a042"></a>L8 | const | `dir` | （待补） |  |
+| <a id="u-4ff9b90ab3"></a>L9 | 语句 | `process.env.ARK_DB_PATH =` | ⚠️（代码已改，这段说明待核对）在导入后端模块前把数据库指向临时目录，避免碰到真实存档。 |  |
+| <a id="u-96cf5e4ff6"></a>L11 | const | `store` | ⚠️（代码已改，这段说明待核对）动态导入远征的存取模块。 |  |
+| <a id="u-3d4cbefe83"></a>L12 | const | `{ closeDb, query }` | ⚠️（代码已改，这段说明待核对）导入数据库模块，导入时就会执行升级。 |  |
+| <a id="u-6a1a1f43a4"></a>L13 | const | `old` | （待补） |  |
+| <a id="u-b81eb94545"></a>L15–18 | 语句 | `after(fn)` | ⚠️（代码已改，这段说明待核对）全部测试结束后关闭数据库并删除临时目录。 |  |
+| <a id="u-eb75f1da8f"></a>L15–18 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-29b11e593b"></a>L20 | const | `NOW` | （待补） |  |
+| <a id="u-d0b7d920eb"></a>L21 | const | `me` 键：`player_id` `device` | （待补） |  |
+| <a id="u-6b2ca7c41a"></a>L23–26 | 函数 | `insert(table, row)` | （待补） | ← [`test('1.33.1 的存档：旧局作废并说明，深度、成绩、累计和领奖次数都在，能开新局')`](#u-163ffb5b5e) |
+| <a id="u-5f459fafe1"></a>L24 | 回调 | ↳ `Object.keys(row).map(fn) callback()` | （内联小回调） |  |
+| <a id="u-163ffb5b5e"></a>L28–53 | 语句 | `test('1.33.1 的存档：旧局作废并说明，深度、成绩、累计和领奖次数都在，能开新局')` | （待补） | → [`insert`](#u-6b2ca7c41a) |
+| <a id="u-c5dd6ff0ef"></a>L28–53 | 回调 | ↳ `async test('1.33.1 的存档：旧局作废并说明，深度、成绩、累计和领奖次数都在，能开新局') callback()` | （与所在语句同范围，说明见其上级） |  |
+
+### `test/expedition-whole-kit.mjs` <a id="f-55f1633ac3"></a>
+
+> （小结待补）
+
+- 类型 js · 53 行 · 2,609 字节 · blob `c5dfe86091` · 解析：acorn (module) · 索引单元 16
+- 被引用：[`test/expedition-whole1.test.mjs`](#f-f97ad486ef)、[`test/expedition-whole2.test.mjs`](#f-4b6269fb0c)、[`test/expedition-whole3.test.mjs`](#f-d8a9d0a401)
+- 引用：[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/view.js`](02-backend.md#f-f7631add98)、[`test/expedition-kit.mjs`](#f-9b5e6780b0)、[`test/seeded.mjs`](#f-c3eaed9d23)、[`tools/expedition-bot.mjs`](#f-3e24959710)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-4aa74c0966"></a>L2 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-df20c7d98f"></a>L3 | `../app/expedition/engine/run.js` | `createRun, perform` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
+| <a id="u-c1198086a3"></a>L4 | `../app/expedition/engine/view.js` | `publicRun` | [`app/expedition/engine/view.js`](02-backend.md#f-f7631add98) |
+| <a id="u-4eb229e260"></a>L5 | `../tools/expedition-bot.mjs` | `nextAction` | [`tools/expedition-bot.mjs`](#f-3e24959710) |
+| <a id="u-14b8d2864d"></a>L6 | `./expedition-kit.mjs` | `CODES, squadOf` | [`test/expedition-kit.mjs`](#f-9b5e6780b0) |
+| <a id="u-fed8c3eb75"></a>L7 | `./seeded.mjs` | `seeded` | [`test/seeded.mjs`](#f-c3eaed9d23) |
+
+**导出**：[`playWhole`](#u-48464c47f1)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-761c8d3de7"></a>L10–23 | 函数 | `checkHidden(run)` | ⚠️（代码已改，这段说明待核对）检查公开局面没有内部字段，且换抽牌顺序后内容不变。 | → [`publicRun`](02-backend.md#u-918c3673f7)<br>← [`play`](#u-34cad15387) |
+| <a id="u-790a188740"></a>L16 | 回调 | ↳ `publicRun(run).battle.draw.cards.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-405f5f935d"></a>L17 | 回调 | ↳ `[...shown].sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-0bd1fd867d"></a>L17 | 回调 | ↳ `run.battle.draw.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-0c75c0ff5d"></a>L17 | 回调 | ↳ `run.battle.draw.map((item) => item.uid).sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-48464c47f1"></a>L26–53 | 函数 | `playWhole(seeds)` | （待补） | → [`play`](#u-34cad15387)<br>← [`test('电脑玩家打完整局：不出错、不卡住、能存取，同样的种子结果相同，看不到不该看的（1, 2, 3）')`](#u-3cfadbf788) [`test('电脑玩家打完整局：不出错、不卡住、能存取，同样的种子结果相同，看不到不该看的（4, 5, 6）')`](#u-573f7a4ae1) [`test('电脑玩家打完整局：不出错、不卡住、能存取，同样的种子结果相同，看不到不该看的（7, 8, 9）')`](#u-e11a2dfd04) |
+| <a id="u-f2a5601423"></a>L28 | 回调 | ↳ `Array.from({ length: 1 + (seed % 3) }) callback(_, index)` | （内联小回调） |  |
+| <a id="u-34cad15387"></a>L29–50 | 函数 | ↳ `play(reload)` | （待补） | → [`seeded`](#u-b145cf7dfa) [`createRun`](02-backend.md#u-83722b9186) [`squadOf`](#u-12ae47d478) [`checkHidden`](#u-761c8d3de7) [`perform`](02-backend.md#u-c7699946a5) [`nextAction`](#u-e2653483d4) …+1<br>← [`playWhole`](#u-48464c47f1) |
+| <a id="u-0ee418ebef"></a>L43 | 回调 | 　↳ `run.deck.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-74f166a65d"></a>L48 | 回调 | 　↳ `trail.slice(0, -1).every(fn) callback(kinds)` | （内联小回调） |  |
+
+### `test/expedition-whole1.test.mjs` <a id="f-f97ad486ef"></a>
+
+> （小结待补）
+
+- 类型 js · 5 行 · 308 字节 · blob `2fabb541d3` · 解析：acorn (module) · 索引单元 4
+- 引用：[`test/expedition-whole-kit.mjs`](#f-55f1633ac3)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-afe14987b1"></a>L2 | `node:test` | `test` | 外部模块 |
+| <a id="u-d54f5e7fb0"></a>L3 | `./expedition-whole-kit.mjs` | `playWhole` | [`test/expedition-whole-kit.mjs`](#f-55f1633ac3) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-3cfadbf788"></a>L5 | 语句 | `test('电脑玩家打完整局：不出错、不卡住、能存取，同样的种子结果相同，看不到不该看的（1, 2, 3）')` | （待补） | → [`playWhole`](#u-48464c47f1) |
+| <a id="u-b0a7113d45"></a>L5 | 回调 | ↳ `test('电脑玩家打完整局：不出错、不卡住、能存取，同样的种子结果相同，看不到不该看的（1, 2, 3）') cal…()` | （与所在语句同范围，说明见其上级） |  |
+
+### `test/expedition-whole2.test.mjs` <a id="f-4b6269fb0c"></a>
+
+> （小结待补）
+
+- 类型 js · 5 行 · 308 字节 · blob `d723e539ed` · 解析：acorn (module) · 索引单元 4
+- 引用：[`test/expedition-whole-kit.mjs`](#f-55f1633ac3)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-65ebb7dffc"></a>L2 | `node:test` | `test` | 外部模块 |
+| <a id="u-a18e2a28d3"></a>L3 | `./expedition-whole-kit.mjs` | `playWhole` | [`test/expedition-whole-kit.mjs`](#f-55f1633ac3) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-573f7a4ae1"></a>L5 | 语句 | `test('电脑玩家打完整局：不出错、不卡住、能存取，同样的种子结果相同，看不到不该看的（4, 5, 6）')` | （待补） | → [`playWhole`](#u-48464c47f1) |
+| <a id="u-05efe140d4"></a>L5 | 回调 | ↳ `test('电脑玩家打完整局：不出错、不卡住、能存取，同样的种子结果相同，看不到不该看的（4, 5, 6）') cal…()` | （与所在语句同范围，说明见其上级） |  |
+
+### `test/expedition-whole3.test.mjs` <a id="f-d8a9d0a401"></a>
+
+> （小结待补）
+
+- 类型 js · 5 行 · 308 字节 · blob `60bde4dfc9` · 解析：acorn (module) · 索引单元 4
+- 引用：[`test/expedition-whole-kit.mjs`](#f-55f1633ac3)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-be29c13107"></a>L2 | `node:test` | `test` | 外部模块 |
+| <a id="u-67d0f981d5"></a>L3 | `./expedition-whole-kit.mjs` | `playWhole` | [`test/expedition-whole-kit.mjs`](#f-55f1633ac3) |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-e11a2dfd04"></a>L5 | 语句 | `test('电脑玩家打完整局：不出错、不卡住、能存取，同样的种子结果相同，看不到不该看的（7, 8, 9）')` | （待补） | → [`playWhole`](#u-48464c47f1) |
+| <a id="u-ffffabc9e9"></a>L5 | 回调 | ↳ `test('电脑玩家打完整局：不出错、不卡住、能存取，同样的种子结果相同，看不到不该看的（7, 8, 9）') cal…()` | （与所在语句同范围，说明见其上级） |  |
 
 ### `test/farm-engine.test.mjs` <a id="f-03ffc72a11"></a>
 
@@ -1971,6 +4088,50 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-9141bcc0d9"></a>L286 | 回调 | 　↳ `act(me, action, body).catch(fn) callback(error)` | （内联小回调） |  |
 | <a id="u-d98537f2c5"></a>L294 | 回调 | 　↳ `assert.rejects(farm.farmAction(me, { action }, START)) call…(error)` | （内联小回调） |  |
 | <a id="u-388801ac76"></a>L297 | 回调 | 　↳ `call(me, { player, index: 0, action: 'accept' }, START).cat…(error)` | （内联小回调） |  |
+
+### `test/fixtures/expedition-1.33.1.json` <a id="f-42faae4fd2"></a>
+
+> （小结待补）
+
+- 类型 json · 1 行 · 39,452 字节 · blob `ca0b74ac68` · 解析：JSON.parse + 结构推断 · 索引单元 31
+- 被引用：[`test/expedition-upgrade.test.mjs`](#f-0a2c98c07d)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-e1dc30ea9c"></a>L1 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-0381215bbd"></a>`$` | object | 1 | 3 个键 | ⚠️（代码已改，这段说明待核对）农庄数值表的根对象：包含货品、作物、动物、鱼种、菜品、顾客、开张订单、客栈评级、等级门槛、每日庄务、通用配置和好友规则十二个键。 |
+| <a id="u-929dac55f0"></a>`$.runs` | object | 1 | 9 个键 | （待补） |
+| <a id="u-29edabf4fb"></a>`$.runs.player_id` | string | 1 | `RI-OLD000001`×1 | （待补） |
+| <a id="u-96d07617f2"></a>`$.runs.run_id` | string | 1 | `0cfad61a-9061-4659-ac93-13f58f118e39`×1 | （待补） |
+| <a id="u-0a43b52b93"></a>`$.runs.request_id` | string | 1 | `old-2`×1 | （待补） |
+| <a id="u-df1269ea20"></a>`$.runs.step` | number | 1 | `25`×1 | （待补） |
+| <a id="u-7975ab51d0"></a>`$.runs.over` | number | 1 | `0`×1 | （待补） |
+| <a id="u-fa1c220c00"></a>`$.runs.state_json` | string | 1 | `{"v":1,"id":"0cfad61a-9061-4659-ac93-13f58f118e39","rng":10…`×1 | （待补） |
+| <a id="u-a973f52519"></a>`$.runs.request_hash` | string | 1 | `c552a697f28d898591690fbb6100da9d2f70d10e2c09a83d01c51cac7f8…`×1 | （待补） |
+| <a id="u-d64a91a11f"></a>`$.runs.response_json` | string | 1 | `{"step":25,"events":[{"type":"play","uid":3,"target":null,"…`×1 | （待补） |
+| <a id="u-2e4f4b195b"></a>`$.runs.updated_at` | number | 1 | `1799208000`×1 | （待补） |
+| <a id="u-055e9e765f"></a>`$.progress` | object | 1 | 10 个键 | （待补） |
+| <a id="u-a37171eb6c"></a>`$.progress.player_id` | string | 1 | `RI-OLD000001`×1 | （待补） |
+| <a id="u-36fde1ad5f"></a>`$.progress.depth` | number | 1 | `5`×1 | （待补） |
+| <a id="u-385f6096f8"></a>`$.progress.runs` | number | 1 | `2`×1 | （待补） |
+| <a id="u-60c92687b7"></a>`$.progress.wins` | number | 1 | `4`×1 | （待补） |
+| <a id="u-058b14a7a6"></a>`$.progress.best_score` | number | 1 | `212`×1 | （待补） |
+| <a id="u-0892cf3df3"></a>`$.progress.stats_json` | string | 1 | `{"squad":["char_002_amiya:1","char_113_cqbw:1","char_400_we…`×1 | （待补） |
+| <a id="u-bcedbfe5b0"></a>`$.progress.week` | string | 1 | `2027-01-04`×1 | （待补） |
+| <a id="u-175345d846"></a>`$.progress.week_score` | number | 1 | `212`×1 | （待补） |
+| <a id="u-2175ccd75d"></a>`$.progress.week_depth` | number | 1 | `1`×1 | （待补） |
+| <a id="u-2ec8a4ade2"></a>`$.progress.week_at` | number | 1 | `1799208000`×1 | （待补） |
+| <a id="u-eab99874ca"></a>`$.rewards` | array | 1 | 长度 1 | （待补） |
+| <a id="u-924b7642b4"></a>`$.rewards[]` | object | 1 | 6 个键 | （待补） |
+| <a id="u-708ff97114"></a>`$.rewards[].owner` | string | 1 | `p:RI-OLD000001`×1 | （待补） |
+| <a id="u-9530d7b0c2"></a>`$.rewards[].mode` | string | 1 | `expedition`×1 | （待补） |
+| <a id="u-08519aeee0"></a>`$.rewards[].period` | string | 1 | `2027-01-06`×1 | （待补） |
+| <a id="u-a2a8fb63e5"></a>`$.rewards[].count` | number | 1 | `1`×1 | （待补） |
+| <a id="u-d2bed13bfb"></a>`$.rewards[].coins` | number | 1 | `67`×1 | （待补） |
+| <a id="u-21c7edcc4c"></a>`$.rewards[].updated_at` | number | 1 | `1799208000`×1 | （待补） |
 
 ### `test/fixtures/farm-v1-saves.json` <a id="f-0b96e445b8"></a>
 
@@ -2569,13 +4730,13 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > 测试共用的可复现随机源，不用于线上行情。
 
 - 类型 js · 10 行 · 305 字节 · blob `ed9e33bf8d` · 解析：acorn (module) · 索引单元 2
-- 被引用：[`test/account.test.mjs`](#f-1c8d3be68c)、[`test/duel-ui.test.mjs`](#f-38cb8475f2)、[`test/expedition-engine.test.mjs`](#f-1a3672fe05)、[`test/expedition-fair.test.mjs`](#f-9186dd5698)、[`test/farm.test.mjs`](#f-2992658507)、[`test/market-engine.test.mjs`](#f-ee7c61ab26)、[`test/market.test.mjs`](#f-0e40c5d9ad)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
+- 被引用：[`test/account.test.mjs`](#f-1c8d3be68c)、[`test/duel-ui.test.mjs`](#f-38cb8475f2)、[`test/expedition-fair.test.mjs`](#f-9186dd5698)、[`test/expedition-whole-kit.mjs`](#f-55f1633ac3)、[`test/farm.test.mjs`](#f-2992658507)、[`test/market-engine.test.mjs`](#f-ee7c61ab26)、[`test/market.test.mjs`](#f-0e40c5d9ad)、[`tools/code-style-baseline.json`](#f-e52031e5cc)
 
 **导出**：[`seeded`](#u-b145cf7dfa)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-b145cf7dfa"></a>L2–10 | 函数 | `seeded(seed)` | 按整数种子创建 mulberry32 伪随机数函数，结果可复现。 | ← [`test('前端推演和服务端逐步一致：翻面、连锁、加成、比分、同分归谁')`](#u-d1db0c62cb) [`test('自动组牌：五位不同的干员，不超费用，四个方向都有硬边；只有借用牌也能组')`](#u-6309b80eb8) [`play`](#u-9da5334090) [`test('意图：直接结束回合，每段攻击都等于意图上的数字')`](#u-56c49610c9) [`test('意图：预演不改动局面，也不受随机种子影响')`](#u-b170bf37bc) [`test('单跳不超过上限，加最高手续费仍小于维持保证金率')`](#u-0612311aff) …+4 |
+| <a id="u-b145cf7dfa"></a>L2–10 | 函数 | `seeded(seed)` | 按整数种子创建 mulberry32 伪随机数函数，结果可复现。 | ← [`test('前端推演和服务端逐步一致：翻面、连锁、加成、比分、同分归谁')`](#u-d1db0c62cb) [`test('自动组牌：五位不同的干员，不超费用，四个方向都有硬边；只有借用牌也能组')`](#u-6309b80eb8) [`test('意图：直接结束回合，每段攻击都等于意图上的数字')`](#u-7feb8131e9) [`test('意图：预演不改动局面，也不受随机种子影响')`](#u-3cb98d0d00) [`play`](#u-34cad15387) [`test('单跳不超过上限，加最高手续费仍小于维持保证金率')`](#u-0612311aff) …+4 |
 | <a id="u-b125b4b76e"></a>L4–9 | 回调 | ↳ `(returned fn)()` | 推进内部状态并返回下一个 [0, 1) 伪随机数。 |  |
 
 ### `test/upgrade.test.mjs` <a id="f-6c48c7e7e7"></a>
@@ -2678,7 +4839,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | 路径 | 类型 | 出现次数 | 取值 | 说明 |
 |---|---|---|---|---|
 | <a id="u-89838fb93d"></a>`$` | object | 1 | 映射表，键例：`android/assets/offline.html` `android/build.mjs` `app/admin.js` | 旧文件的超标记录：键是仓库相对路径，值是该文件允许保留的超标量。由 `tools/code-style.mjs --tighten` 写出，`report` 读取。 |
-| <a id="u-b632148e03"></a>`$.*` | object | 78 | 1–4 个键 | 一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
+| <a id="u-b632148e03"></a>`$.*` | object | 78 | 1–4 个键 | ⚠️（代码已改，这段说明待核对）一个旧文件的记录，只含它超标的项目：`lines`、`long`、`crowded`、`blankPct`。 |
 | <a id="u-7a67728d59"></a>`$.*.long` | number | 66 | 例：`2` `3` `1`（不同值 17）；范围 1–58 | 允许保留的超过 160 字符的行数。 |
 | <a id="u-e53d7da67b"></a>`$.*.lines` | number | 21 | 例：`414` `818` `524`（不同值 20）；范围 403–2114 | 总行数上限，只有超过 400 行的旧文件才有。 |
 | <a id="u-3cd791251e"></a>`$.*.blankPct` | number | 19 | `0`×13 `3.7`×1 `2.7`×2 `1.1`×2 `1.4`×1 | 空行占比（%）的下限，只有低于常规下限的旧文件才有。 |
@@ -2820,76 +4981,103 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `tools/expedition-bot.mjs` <a id="f-3e24959710"></a>
 
-> 模拟和测试用的电脑玩家，正式服务端不引用。
+> ⚠️（代码已改，这段说明待核对）模拟和测试用的电脑玩家，正式服务端不引用。
 
-- 类型 js · 145 行 · 7,234 字节 · blob `2c15640751` · 解析：acorn (module) · 索引单元 47
-- 被引用：[`test/expedition-engine.test.mjs`](#f-1a3672fe05)、[`tools/expedition-sim.mjs`](#f-a5cb5674d9)
-- 引用：[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/event.js`](02-backend.md#f-8f74f87df4)、[`app/expedition/engine/fork.js`](02-backend.md#f-b202a58866)、[`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962)、[`app/expedition/engine/map.js`](02-backend.md#f-1023a5afa1)、[`app/expedition/engine/run-effects.js`](02-backend.md#f-71544aec75)、[`app/expedition/engine/values.js`](02-backend.md#f-962c38c450)、[`tools/expedition-sim.mjs`](#f-a5cb5674d9)
+- 类型 js · 233 行 · 11,567 字节 · blob `1862623eaa` · 解析：acorn (module) · 索引单元 74
+- 被引用：[`test/expedition-rooms.test.mjs`](#f-441b978ea8)、[`test/expedition-whole-kit.mjs`](#f-55f1633ac3)、[`tools/expedition-loops.mjs`](#f-859036633c)、[`tools/expedition-sim.mjs`](#f-a5cb5674d9)
+- 引用：[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/engine/ask.js`](02-backend.md#f-13fc36b209)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/fork.js`](02-backend.md#f-b202a58866)、[`app/expedition/engine/install.js`](02-backend.md#f-be435228e3)、[`app/expedition/engine/map.js`](02-backend.md#f-1023a5afa1)、[`app/expedition/engine/mechs.js`](02-backend.md#f-efc6f52102)、[`app/expedition/engine/rooms.js`](02-backend.md#f-b9c4fc908d)、[`app/expedition/engine/shop.js`](02-backend.md#f-5c8921e2cc)、[`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600)、[`app/expedition/engine/values.js`](02-backend.md#f-962c38c450)、[`tools/expedition-sim.mjs`](#f-a5cb5674d9)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-702b284452"></a>L5 | `../app/expedition/content/cards.js` | `CARDS, CARD_IDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
-| <a id="u-002c2ac671"></a>L6 | `../app/expedition/content/events.js` | `EVENT_BY_ID` | [`app/expedition/content/events.js`](02-backend.md#f-8a80339ccd) |
-| <a id="u-aa05afc58f"></a>L7 | `../app/expedition/engine/battle.js` | `blockedReason, forecast, needsTarget, pickCount, playCard` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
-| <a id="u-40648ef6d3"></a>L8 | `../app/expedition/engine/event.js` | `optionLocked, PICKS` | [`app/expedition/engine/event.js`](02-backend.md#f-8f74f87df4) |
-| <a id="u-c573302009"></a>L9 | `../app/expedition/engine/loot.js` | `priceOf, removePrice` | [`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962) |
-| <a id="u-affef0676f"></a>L10 | `../app/expedition/engine/map.js` | `nextNodes` | [`app/expedition/engine/map.js`](02-backend.md#f-1023a5afa1) |
+| <a id="u-702b284452"></a>L5 | `../app/expedition/content/cards.js` | `ACE, CARDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
+| <a id="u-5b0423f863"></a>L6 | `../app/expedition/engine/ask.js` | `askRange` | [`app/expedition/engine/ask.js`](02-backend.md#f-13fc36b209) |
+| <a id="u-aa05afc58f"></a>L7 | `../app/expedition/engine/battle.js` | `blockedReason, forecast, needsTarget, pickCards, playCard` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
+| <a id="u-f76ff4f7eb"></a>L8 | `../app/expedition/engine/install.js` | `chipFits` | [`app/expedition/engine/install.js`](02-backend.md#f-be435228e3) |
+| <a id="u-eb5e8071dc"></a>L9 | `../app/expedition/engine/map.js` | `nextNodes` | [`app/expedition/engine/map.js`](02-backend.md#f-1023a5afa1) |
+| <a id="u-d5a9dba0d5"></a>L10 | `../app/expedition/engine/mechs.js` | `mechsOf` | [`app/expedition/engine/mechs.js`](02-backend.md#f-efc6f52102) |
 | <a id="u-d8f2a31d83"></a>L11 | `../app/expedition/engine/fork.js` | `forkBattle` | [`app/expedition/engine/fork.js`](02-backend.md#f-b202a58866) |
-| <a id="u-a65f3066b7"></a>L12 | `../app/expedition/engine/run-effects.js` | `refinable` | [`app/expedition/engine/run-effects.js`](02-backend.md#f-71544aec75) |
-| <a id="u-eb51947426"></a>L13 | `../app/expedition/engine/values.js` | `alive, stacks` | [`app/expedition/engine/values.js`](02-backend.md#f-962c38c450) |
+| <a id="u-afe32daa2e"></a>L12 | `../app/expedition/engine/rooms.js` | `roomOptions` | [`app/expedition/engine/rooms.js`](02-backend.md#f-b9c4fc908d) |
+| <a id="u-c0e0caea3c"></a>L13 | `../app/expedition/engine/shop.js` | `priceOf, refreshes, removePrice, sellable` | [`app/expedition/engine/shop.js`](02-backend.md#f-5c8921e2cc) |
+| <a id="u-aa230f3500"></a>L14 | `../app/expedition/engine/traits.js` | `face, isNimble, refinable` | [`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600) |
+| <a id="u-a688f47cfd"></a>L15 | `../app/expedition/engine/values.js` | `alive, stacks` | [`app/expedition/engine/values.js`](02-backend.md#f-962c38c450) |
 
-**导出**：[`nextAction`](#u-086fb39ec6)
+**导出**：[`quickPick`](#u-0bf8d58328)、[`roomAction`](#u-29fd181614)、[`nextAction`](#u-e2653483d4)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-0b025aa132"></a>L15–17 | 函数 | `threat(intent)` | 一份意图总共会造成多少伤害。 | ← [`rate`](#u-6b5b0a3047) |
-| <a id="u-2759ba439b"></a>L16 | 回调 | ↳ `intent.parts.reduce(fn) callback(sum, part)` | （内联小回调） |  |
-| <a id="u-6b5b0a3047"></a>L20–45 | 函数 | `rate(run)` | 给战斗局面打分：敌人剩余生命、按 `forecast` 将受的伤害、状态和持续效果。 | → [`forecast`](02-backend.md#u-81862a4bff) [`alive`](02-backend.md#u-b1fc58fd0c) [`stacks`](02-backend.md#u-50384b402e) [`threat`](#u-0b025aa132) [`blockedReason`](02-backend.md#u-40b054ca40)<br>← [`fightAction`](#u-3bb3961795) |
-| <a id="u-aa6ba89515"></a>L43 | 回调 | ↳ `battle.hand.filter(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-403dac4717"></a>L48–52 | 函数 | `choosePicks(battle, card, count)` | 要选手牌时挑最没用的几张。 | → [`cost`](#u-d0517cf6b0)<br>← [`fightAction`](#u-3bb3961795) |
-| <a id="u-d0517cf6b0"></a>L50 | 函数 | ↳ `cost(item)` | 在 `choosePicks` 里给手牌排丢弃顺序，在 `eventAction` 里算选项最多掉多少生命。 | ← [`choosePicks`](#u-403dac4717) |
-| <a id="u-8f90901f0b"></a>L51 | 回调 | ↳ `battle.hand.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-f700046801"></a>L51 | 回调 | ↳ `battle.hand.filter((item) => item !== card).sort(fn) callba…(a, b)` | （内联小回调） |  |
-| <a id="u-7f6e2629e2"></a>L51 | 回调 | ↳ `battle.hand.filter((item) => item !== card).sort((a, b) => …(item)` | （内联小回调） |  |
-| <a id="u-3bb3961795"></a>L54–75 | 函数 | `fightAction(run)` | 把每张能打的牌和目标都试一遍，选得分最高的，没有更好的就结束回合。 | → [`rate`](#u-6b5b0a3047) [`blockedReason`](02-backend.md#u-40b054ca40) [`choosePicks`](#u-403dac4717) [`pickCount`](02-backend.md#u-9187843b4f) [`needsTarget`](02-backend.md#u-5758ab7665) [`alive`](02-backend.md#u-b1fc58fd0c) …+2<br>← [`nextAction`](#u-086fb39ec6) |
-| <a id="u-0790c41a84"></a>L64 | 回调 | ↳ `alive(run.battle).map(fn) callback(enemy)` | （内联小回调） |  |
-| <a id="u-873697651c"></a>L77–90 | 函数 | `moveAction(run, random)` | 按生命和补给选下一个节点。 | → [`nextNodes`](02-backend.md#u-c2ff3bb974) [`score`](#u-87b5120055)<br>← [`nextAction`](#u-086fb39ec6) |
-| <a id="u-05adb54f33"></a>L87 | 回调 | ↳ `nextNodes(run.map).map(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-55d59ef849"></a>L87 | 回调 | 　↳ `run.map.nodes.find(fn) callback(node)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-87b5120055"></a>L88 | 函数 | ↳ `score(node)` | 节点的偏好分，带一点随机。 | ← [`moveAction`](#u-873697651c) |
-| <a id="u-0e7b450c5d"></a>L89 | 回调 | ↳ `options.map(fn) callback(node)` | （内联小回调） |  |
-| <a id="u-546965fac9"></a>L89 | 回调 | ↳ `options.map((node) => [score(node), node.id]).sort(fn) call…(a, b)` | （内联小回调） |  |
-| <a id="u-1d0f00902d"></a>L92 | 函数 | `rare(id)` | 是否稀有牌或专属牌。 | ← [`cardWorth`](#u-4d8cec0921) [`shopAction`](#u-5bbc429ab7) [`bestToRefine`](#u-5c32b98ad9) [`wanted`](#u-4ec014ff56) |
-| <a id="u-a0a9dd9ceb"></a>L93 | 函数 | `defends(id)` | 牌是否给护盾。 | ← [`cardWorth`](#u-4d8cec0921) |
-| <a id="u-0a0e263fc5"></a>L93 | 回调 | ↳ `CARDS.get(id).fx.some(fn) callback(fx)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-4d8cec0921"></a>L96–99 | 函数 | `cardWorth(run, card)` | 牌值不值得拿：稀有、精修、防守比例和牌组大小。 | → [`defends`](#u-a0a9dd9ceb) [`rare`](#u-1d0f00902d)<br>← [`rewardAction`](#u-e9ee80d942) |
-| <a id="u-56c2c721a8"></a>L97 | 回调 | ↳ `run.deck.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-e9ee80d942"></a>L101–105 | 函数 | `rewardAction(run, random)` | 处理战斗奖励：随机拿首领收藏品，选最值得的牌。 | → [`cardWorth`](#u-4d8cec0921)<br>← [`nextAction`](#u-086fb39ec6) |
-| <a id="u-d260b732db"></a>L103 | 回调 | ↳ `run.reward.cards.map(fn) callback(card, index)` | （内联小回调） |  |
-| <a id="u-4385ac2c9e"></a>L103 | 回调 | ↳ `run.reward.cards.map((card, index) => ({ index, worth: card…(a, b)` | （内联小回调） |  |
-| <a id="u-5bbc429ab7"></a>L107–116 | 函数 | `shopAction(run)` | 先买收藏品，再买稀有牌，最后删杂音。 | → [`priceOf`](02-backend.md#u-7fa21abc59) [`rare`](#u-1d0f00902d) [`removePrice`](02-backend.md#u-afdaf4e12c)<br>← [`nextAction`](#u-086fb39ec6) |
-| <a id="u-e8a290fc20"></a>L109 | 回调 | ↳ `relics.findIndex(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-c7d6e23270"></a>L111 | 回调 | ↳ `cards.findIndex(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-720cb441e6"></a>L113 | 回调 | ↳ `run.deck.find(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-5c32b98ad9"></a>L118–121 | 函数 | `bestToRefine(run)` | 挑最值得精修的牌。 | → [`rare`](#u-1d0f00902d)<br>← [`eventAction`](#u-102b408be5) [`nextAction`](#u-086fb39ec6) |
-| <a id="u-f3e431fd48"></a>L120 | 回调 | ↳ `list.sort(fn) callback(a, b)` | （内联小回调） |  |
-| <a id="u-102b408be5"></a>L123–135 | 函数 | `eventAction(run, random)` | 在能选且不太伤的选项里随机选。 | → [`optionLocked`](02-backend.md#u-009445278d) [`cost`](#u-7af8f2798c) [`bestToRefine`](#u-5c32b98ad9)<br>← [`nextAction`](#u-086fb39ec6) |
-| <a id="u-7af8f2798c"></a>L126 | 函数 | ↳ `cost(list)` | 在 `choosePicks` 里给手牌排丢弃顺序，在 `eventAction` 里算选项最多掉多少生命。 | ← [`eventAction`](#u-102b408be5) |
-| <a id="u-253700f886"></a>L126 | 回调 | 　↳ `list.reduce(fn) callback(sum, fx)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-9ce9d16568"></a>L127 | 回调 | ↳ `options.map(fn) callback(option, index)` | （内联小回调） |  |
-| <a id="u-c5166fc196"></a>L128 | 回调 | ↳ `options.map((option, index) => ({ option, index })) .filter…({ option })` | （内联小回调） |  |
-| <a id="u-4ec014ff56"></a>L132 | 函数 | ↳ `wanted(item)` | 复制时要稀有牌，其余情况要处理掉杂音。 | → [`rare`](#u-1d0f00902d) |
-| <a id="u-086fb39ec6"></a>L137–145 | 函数 | `nextAction(run, random)` | 按当前画面决定下一步动作。 | → [`moveAction`](#u-873697651c) [`fightAction`](#u-3bb3961795) [`rewardAction`](#u-e9ee80d942) [`shopAction`](#u-5bbc429ab7) [`eventAction`](#u-102b408be5) [`bestToRefine`](#u-5c32b98ad9)<br>← [`play`](#u-9da5334090) [`playRun`](#u-c717315a36) |
+| <a id="u-58cb1aa202"></a>L17–19 | 函数 | `threat(intent)` | 一份意图总共会造成多少伤害。 | ← [`rate`](#u-7e417c6967) |
+| <a id="u-6db952f7c0"></a>L18 | 回调 | ↳ `intent.parts.reduce(fn) callback(sum, part)` | （内联小回调） |  |
+| <a id="u-ede1616e19"></a>L22–25 | 函数 | `bombWorth(enemy)` | （待补） | ← [`rate`](#u-7e417c6967) |
+| <a id="u-d66e3313d4"></a>L23 | 回调 | ↳ `(enemy.bombs \|\| []).reduce(fn) callback(sum, bomb)` | （内联小回调） |  |
+| <a id="u-fd0fc0f3ba"></a>L28 | const | `PHASE_WORTH` | （待补） |  |
+| <a id="u-ecced312c0"></a>L31–34 | 函数 | `aurasWorth(battle)` | （待补） | ← [`rate`](#u-7e417c6967) |
+| <a id="u-48c1063133"></a>L32 | 回调 | ↳ `battle.auras.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-422795eef4"></a>L32 | 回调 | ↳ `battle.auras.filter((item) => !item.fx).map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-00facc4583"></a>L33 | 回调 | ↳ `battle.auras.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-7e417c6967"></a>L37–67 | 函数 | `rate(run)` | ⚠️（代码已改，这段说明待核对）给战斗局面打分：敌人剩余生命、按 `forecast` 将受的伤害、状态和持续效果。 | → [`forecast`](02-backend.md#u-70ab54d9dc) [`alive`](02-backend.md#u-e5bf216704) [`stacks`](02-backend.md#u-264233ce65) [`threat`](#u-58cb1aa202) [`aurasWorth`](#u-ecced312c0) [`mechsOf`](02-backend.md#u-61917ae409) …+1<br>← [`settled`](#u-c300184260) [`fightAction`](#u-3a37eccd78) |
+| <a id="u-493bdb2a6f"></a>L62 | 回调 | ↳ `mechsOf(run).reduce(fn) callback(sum, mech)` | （内联小回调） |  |
+| <a id="u-240bb1dfc2"></a>L64 | 回调 | ↳ `alive(battle).reduce(fn) callback(sum, enemy)` | （内联小回调） |  |
+| <a id="u-32d4aed35a"></a>L65 | 回调 | ↳ `battle.hand.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-e770086dff"></a>L70–74 | 函数 | `handWorth(run, card)` | （待补） | → [`face`](02-backend.md#u-5485952239)<br>← [`worth`](#u-a8f42bb052) [`askAction`](#u-30cf465e9a) |
+| <a id="u-0bf8d58328"></a>L77–92 | 函数 | `quickPick(run)` | （待补） | → [`mechsOf`](02-backend.md#u-61917ae409) [`askRange`](02-backend.md#u-359ad6b569) [`isNimble`](02-backend.md#u-6e860cac0a) [`worth`](#u-a8f42bb052)<br>← [`settled`](#u-c300184260) [`askAction`](#u-30cf465e9a) [`playTurn`](#u-d547b08e09) |
+| <a id="u-2c8e776f1d"></a>L80 | 回调 | ↳ `mechsOf(run).find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-a8f42bb052"></a>L83 | 函数 | ↳ `worth(card)` | （待补） | → [`handWorth`](#u-e770086dff)<br>← [`quickPick`](#u-0bf8d58328) |
+| <a id="u-ee2200da24"></a>L86 | 回调 | ↳ `list.sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-cf482d792d"></a>L87 | 回调 | ↳ `list.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-86ea320f53"></a>L88 | 回调 | ↳ `list.slice(0, Math.max(min, Math.min(max, want))).map(fn) c…(card)` | （内联小回调） |  |
+| <a id="u-9f583fee85"></a>L90 | 回调 | ↳ `list.sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-ef2c665540"></a>L91 | 回调 | ↳ `list.slice(0, max).map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-c300184260"></a>L95–98 | 函数 | `settled(run)` | （待补） | → [`pickCards`](02-backend.md#u-13e656e0da) [`quickPick`](#u-0bf8d58328) [`rate`](#u-7e417c6967)<br>← [`askAction`](#u-30cf465e9a) [`fightAction`](#u-3a37eccd78) |
+| <a id="u-30cf465e9a"></a>L101–111 | 函数 | `askAction(run)` | （待补） | → [`quickPick`](#u-0bf8d58328) [`askRange`](02-backend.md#u-359ad6b569) [`forkBattle`](02-backend.md#u-cdbd890670) [`pickCards`](02-backend.md#u-13e656e0da) [`settled`](#u-c300184260) [`handWorth`](#u-e770086dff)<br>← [`fightAction`](#u-3a37eccd78) |
+| <a id="u-9babaad8b1"></a>L105–109 | 回调 | ↳ `run.battle.hand.map(fn) callback(card)` | （待补） |  |
+| <a id="u-86962c6441"></a>L110 | 回调 | ↳ `options.sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-3a37eccd78"></a>L113–133 | 函数 | `fightAction(run)` | ⚠️（代码已改，这段说明待核对）把每张能打的牌和目标都试一遍，选得分最高的，没有更好的就结束回合。 | → [`askAction`](#u-30cf465e9a) [`rate`](#u-7e417c6967) [`face`](02-backend.md#u-5485952239) [`alive`](02-backend.md#u-e5bf216704) [`forkBattle`](02-backend.md#u-cdbd890670) [`playCard`](02-backend.md#u-b6ff5a5e45) …+1<br>← [`nextAction`](#u-e2653483d4) |
+| <a id="u-25e3eefd84"></a>L122 | 回调 | ↳ `alive(run.battle).map(fn) callback(enemy)` | （内联小回调） |  |
+| <a id="u-71137a9915"></a>L135–149 | 函数 | `moveAction(run, random)` | ⚠️（代码已改，这段说明待核对）按生命和补给选下一个节点。 | → [`nextNodes`](02-backend.md#u-8deae00fe0) [`score`](#u-c8396fea1c)<br>← [`nextAction`](#u-e2653483d4) |
+| <a id="u-9793608242"></a>L146 | 回调 | ↳ `nextNodes(run.map).map(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-b553877bc3"></a>L146 | 回调 | 　↳ `run.map.nodes.find(fn) callback(node)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c8396fea1c"></a>L147 | 函数 | ↳ `score(node)` | 节点的偏好分，带一点随机。 | ← [`moveAction`](#u-71137a9915) |
+| <a id="u-0e97d69a45"></a>L148 | 回调 | ↳ `options.map(fn) callback(node)` | （内联小回调） |  |
+| <a id="u-7d23934de7"></a>L148 | 回调 | ↳ `options.map((node) => [score(node), node.id]).sort(fn) call…(a, b)` | （内联小回调） |  |
+| <a id="u-c109aa0e90"></a>L151 | 函数 | `tierOf(id)` | （待补） | ← [`rare`](#u-2c7f9b56b4) [`cardWorth`](#u-7d4b389cd4) [`shopAction`](#u-8bade3c1b4) [`worth`](#u-7b46d216fc) |
+| <a id="u-2c7f9b56b4"></a>L152 | 函数 | `rare(id)` | ⚠️（代码已改，这段说明待核对）是否稀有牌或专属牌。 | → [`tierOf`](#u-c109aa0e90)<br>← [`shopAction`](#u-8bade3c1b4) [`installAction`](#u-17a8e2844f) |
+| <a id="u-299f9a9303"></a>L153 | 函数 | `defends(id)` | 牌是否给护盾。 | ← [`cardWorth`](#u-7d4b389cd4) |
+| <a id="u-704eaa93e7"></a>L153 | 回调 | ↳ `CARDS.get(id).fx.some(fn) callback(fx)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7d4b389cd4"></a>L156–159 | 函数 | `cardWorth(run, card)` | ⚠️（代码已改，这段说明待核对）牌值不值得拿：稀有、精修、防守比例和牌组大小。 | → [`defends`](#u-299f9a9303) [`tierOf`](#u-c109aa0e90)<br>← [`rewardAction`](#u-5be53ba12d) |
+| <a id="u-1cb4db2bac"></a>L157 | 回调 | ↳ `run.deck.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-5be53ba12d"></a>L161–165 | 函数 | `rewardAction(run, random)` | 处理战斗奖励：随机拿首领收藏品，选最值得的牌。 | → [`cardWorth`](#u-7d4b389cd4)<br>← [`nextAction`](#u-e2653483d4) |
+| <a id="u-1181375892"></a>L163 | 回调 | ↳ `run.reward.cards.map(fn) callback(card, index)` | （内联小回调） |  |
+| <a id="u-27dea7eb42"></a>L163 | 回调 | ↳ `run.reward.cards.map((card, index) => ({ index, worth: card…(a, b)` | （内联小回调） |  |
+| <a id="u-8bade3c1b4"></a>L167–182 | 函数 | `shopAction(run)` | ⚠️（代码已改，这段说明待核对）先买收藏品，再买稀有牌，最后删杂音。 | → [`sellable`](02-backend.md#u-f789c7ab24) [`tierOf`](#u-c109aa0e90) [`priceOf`](02-backend.md#u-c4c018a923) [`rare`](#u-2c7f9b56b4) [`refreshes`](02-backend.md#u-f4904860a5) [`removePrice`](02-backend.md#u-b7a9071cac)<br>← [`nextAction`](#u-e2653483d4) |
+| <a id="u-fe3b860483"></a>L170 | 回调 | ↳ `run.deck.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-0fa86fe35a"></a>L172 | 回调 | ↳ `relics.findIndex(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-9600a5d34d"></a>L174 | 回调 | ↳ `cards.findIndex(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-d66ef38b51"></a>L176 | 回调 | ↳ `chips.findIndex(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-a91470a2e5"></a>L179 | 回调 | ↳ `run.deck.find(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-294d052ce1"></a>L185–188 | 函数 | `bestToRefine(run)` | ⚠️（代码已改，这段说明待核对）挑最值得精修的牌。 | → [`worth`](#u-7b46d216fc)<br>← [`restAction`](#u-43521b2243) |
+| <a id="u-7b46d216fc"></a>L186 | 函数 | ↳ `worth(card)` | （待补） | → [`tierOf`](#u-c109aa0e90)<br>← [`bestToRefine`](#u-294d052ce1) |
+| <a id="u-bb40a9b281"></a>L187 | 回调 | ↳ `run.deck.filter(refinable).sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-b88a6e0b20"></a>L190 | 函数 | `some(list, count, random)` | （待补） | ← [`roomAction`](#u-29fd181614) |
+| <a id="u-c679133a5f"></a>L190 | 回调 | ↳ `[...list].sort(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-29fd181614"></a>L193–204 | 函数 | `roomAction(run, random)` | （待补） | → [`roomOptions`](02-backend.md#u-9cd9c7e4cf) [`some`](#u-b88a6e0b20)<br>← [`test('每个房间随机走 40 遍：都能走完离开，中途存取不影响，没翻开的不下发')`](#u-ab4fb198a6) [`nextAction`](#u-e2653483d4) |
+| <a id="u-f841414b88"></a>L195 | 回调 | ↳ `roomOptions(run).filter(fn) callback(option)` | （内联小回调） |  |
+| <a id="u-3e7fff7a6f"></a>L200 | 回调 | ↳ `(uids \|\| []).map(fn) callback(uid)` | （内联小回调） |  |
+| <a id="u-914b66cf34"></a>L200 | 回调 | 　↳ `run.deck.find(fn) callback(card)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-17a8e2844f"></a>L207–211 | 函数 | `installAction(run)` | （待补） | → [`chipFits`](02-backend.md#u-4f0b143d1f) [`rare`](#u-2c7f9b56b4)<br>← [`nextAction`](#u-e2653483d4) |
+| <a id="u-72b37e4a55"></a>L209 | 回调 | ↳ `run.deck.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-f921254e39"></a>L209 | 回调 | ↳ `run.deck.filter((item) => chipFits(item) && !item.chip).sor…(a, b)` | （内联小回调） |  |
+| <a id="u-43521b2243"></a>L214–221 | 函数 | `restAction(run, random)` | （待补） | → [`bestToRefine`](#u-294d052ce1)<br>← [`nextAction`](#u-e2653483d4) |
+| <a id="u-e2653483d4"></a>L223–233 | 函数 | `nextAction(run, random)` | ⚠️（代码已改，这段说明待核对）按当前画面决定下一步动作。 | → [`installAction`](#u-17a8e2844f) [`moveAction`](#u-71137a9915) [`fightAction`](#u-3a37eccd78) [`rewardAction`](#u-5be53ba12d) [`shopAction`](#u-8bade3c1b4) [`roomAction`](#u-29fd181614) …+1<br>← [`test('电脑玩家打整局，房间都接得上')`](#u-f9a3c1e02c) [`play`](#u-34cad15387) [`playRun`](#u-84b2cdc930) |
 
 ### `tools/expedition-loops.mjs` <a id="f-859036633c"></a>
 
-> 找同一回合能无限打下去的牌组：薄牌组配上全部能抽牌、回费的收藏品，两种牌以内全查，更多种的随机抽查。
+> ⚠️（代码已改，这段说明待核对）找同一回合能无限打下去的牌组：薄牌组配上全部能抽牌、回费的收藏品，两种牌以内全查，更多种的随机抽查。
 
-- 类型 js · 140 行 · 7,067 字节 · blob `15bc0bfa4e` · 解析：acorn (module) · 索引单元 61
+- 类型 js · 172 行 · 9,520 字节 · blob `f48e630d2d` · 解析：acorn (module) · 索引单元 72
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`test/expedition-fair.test.mjs`](#f-9186dd5698)
-- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef)、[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/rng.js`](02-backend.md#f-dc88c14d12)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3)、[`app/expedition/engine/values.js`](02-backend.md#f-962c38c450)、[`test/expedition-fair.test.mjs`](#f-9186dd5698)
+- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef)、[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/chips.js`](02-backend.md#f-075f8e9b21)、[`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19)、[`app/expedition/content/roster.js`](02-backend.md#f-24afa6116d)、[`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc)、[`app/expedition/engine/rng.js`](02-backend.md#f-dc88c14d12)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3)、[`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600)、[`app/expedition/engine/values.js`](02-backend.md#f-962c38c450)、[`test/expedition-fair.test.mjs`](#f-9186dd5698)、[`tools/expedition-bot.mjs`](#f-3e24959710)
 
 **导入**
 
@@ -2901,173 +5089,202 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-40ea5a8d4c"></a>L10 | `../app/catalog.js` | `getCard` | [`app/catalog.js`](02-backend.md#f-46d4d69acf) |
 | <a id="u-f3f562796e"></a>L11 | `../app/expedition/content/balance.js` | `PLAY_CAP` | [`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef) |
 | <a id="u-b4acbd510f"></a>L12 | `../app/expedition/content/cards.js` | `CARD_IDS, CARDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
-| <a id="u-da1bd73271"></a>L13 | `../app/expedition/content/relics.js` | `RELICS` | [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) |
-| <a id="u-56f3630103"></a>L14 | `../app/expedition/engine/battle.js` | `blockedReason, needsTarget, pickCount, playCard, startBattle` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
-| <a id="u-19f6d36552"></a>L15 | `../app/expedition/engine/rng.js` | `random as nextRandom` | [`app/expedition/engine/rng.js`](02-backend.md#f-dc88c14d12) |
-| <a id="u-6ef44bd72b"></a>L16 | `../app/expedition/engine/run.js` | `createRun` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
-| <a id="u-bd655133a4"></a>L17 | `../app/expedition/engine/squad.js` | `memberOf` | [`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3) |
-| <a id="u-203820add0"></a>L18 | `../app/expedition/engine/values.js` | `val` | [`app/expedition/engine/values.js`](02-backend.md#f-962c38c450) |
+| <a id="u-f0bf0c39ce"></a>L13 | `../app/expedition/content/chips.js` | `CHIPS` | [`app/expedition/content/chips.js`](02-backend.md#f-075f8e9b21) |
+| <a id="u-55251e7113"></a>L14 | `../app/expedition/content/relics.js` | `RELICS` | [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) |
+| <a id="u-6415c6838b"></a>L15 | `../app/expedition/content/roster.js` | `OPERATORS` | [`app/expedition/content/roster.js`](02-backend.md#f-24afa6116d) |
+| <a id="u-8e44fb5732"></a>L16 | `../app/expedition/engine/battle.js` | `blockedReason, needsTarget, pickCards, playCard, startBattle` | [`app/expedition/engine/battle.js`](02-backend.md#f-5e647e68cc) |
+| <a id="u-28ee17f780"></a>L17 | `../app/expedition/engine/rng.js` | `random as nextRandom` | [`app/expedition/engine/rng.js`](02-backend.md#f-dc88c14d12) |
+| <a id="u-30570c0441"></a>L18 | `../app/expedition/engine/run.js` | `createRun` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
+| <a id="u-54d2a69ca8"></a>L19 | `../app/expedition/engine/squad.js` | `memberOf` | [`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3) |
+| <a id="u-46632802c8"></a>L20 | `../app/expedition/engine/traits.js` | `costOf, face` | [`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600) |
+| <a id="u-85611fbf47"></a>L21 | `../app/expedition/engine/values.js` | `val` | [`app/expedition/engine/values.js`](02-backend.md#f-962c38c450) |
+| <a id="u-c53879bf84"></a>L22 | `./expedition-bot.mjs` | `quickPick` | [`tools/expedition-bot.mjs`](#f-3e24959710) |
 
-**导出**：[`LOOP_CARDS`](#u-98423cc515)、[`LOOP_RELICS`](#u-ea3184a5b7)、[`longestTurn`](#u-1ed74485ba)、[`findLoops`](#u-604f5d2b13)
+**导出**：[`LOOP_RELICS`](#u-5ec7393023)、[`longestTurn`](#u-dad157f7b5)、[`SUSPECTS`](#u-44a6467eda)、[`findLoops`](#u-ab0552a668)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-c9cef93984"></a>L21 | const | `SQUAD` | 试打用的队伍，特种居多，开场多抽牌。 | → [`memberOf`](02-backend.md#u-74bc9572d4) |
-| <a id="u-fbac3eec7f"></a>L21 | 回调 | ↳ `['char_237_gravel:1', 'char_214_kafka:1', 'char_1028_texas2…(item)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-81721eba79"></a>L23 | 函数 | `inner(fx)` | 取出持续效果里面的效果，其他效果原样返回。 |  |
-| <a id="u-5cb4b0c27f"></a>L24 | 函数 | `givesMore(list)` | 一串效果里有没有抽牌或回费。 | ← [`LOOP_CARDS`](#u-98423cc515) [`LOOP_RELICS`](#u-ea3184a5b7) [`order`](#u-642fa058ca) |
-| <a id="u-320b28c4a9"></a>L24 | 回调 | ↳ `list.flatMap(inner).some(fn) callback(fx)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-98423cc515"></a>L27–30 | const | `LOOP_CARDS` | 能让一回合变长的牌：抽牌、回费、处理手牌，或精修后不要费用。 | → [`givesMore`](#u-5cb4b0c27f) [`val`](02-backend.md#u-0ab373c010) |
-| <a id="u-3c0565c1d9"></a>L27–30 | 回调 | ↳ `CARD_IDS.filter(fn) callback(id)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-ea3184a5b7"></a>L33–35 | const | `LOOP_RELICS` | 能抽牌、回费的收藏品，试打时一次全带上。 | → [`givesMore`](#u-5cb4b0c27f) |
-| <a id="u-7237773d0c"></a>L34 | 回调 | ↳ `[...RELICS.values()] .filter(fn) callback({ mods = {}, triggers = [] })` | （内联小回调） |  |
-| <a id="u-bd274063e8"></a>L34 | 回调 | 　↳ `triggers.some(fn) callback({ fx })` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-e871b24a45"></a>L35 | 回调 | ↳ `[...RELICS.values()] .filter(({ mods = {}, triggers = [] })…({ id })` | （内联小回调） |  |
-| <a id="u-642fa058ca"></a>L38–42 | 函数 | `order(card)` | 出牌先后：先持续牌，再便宜的和能抽牌的。 | → [`val`](02-backend.md#u-0ab373c010) [`givesMore`](#u-5cb4b0c27f)<br>← [`longestTurn`](#u-1ed74485ba) |
-| <a id="u-4e7a36f64c"></a>L44 | const | `BLANK` | 试打共用的空白局，避免每副牌都重新生成路线。 | → [`createRun`](02-backend.md#u-f4a8ecb483) |
-| <a id="u-1ed74485ba"></a>L47–65 | 函数 | `longestTurn(deck, limit = PLAY_CAP)` | 用一副牌打一个回合，直到没牌可打或到达上限，返回打了几张、算不算循环。 | → [`startBattle`](02-backend.md#u-e75b1f989b) [`blockedReason`](02-backend.md#u-40b054ca40) [`order`](#u-642fa058ca) [`playCard`](02-backend.md#u-fa76fc1641) [`needsTarget`](02-backend.md#u-5758ab7665) [`pickCount`](02-backend.md#u-9187843b4f)<br>← [`test('保底：一回合打满次数后不再抽牌，提示一次，下回合恢复')`](#u-7bc01bc7b2) [`check`](#u-c013cfa78c) |
-| <a id="u-90b5e3823f"></a>L49 | 回调 | ↳ `LOOP_RELICS.map(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-a43aa22ec2"></a>L50 | 回调 | ↳ `deck.map(fn) callback([id, up], index)` | （内联小回调） |  |
-| <a id="u-9a818e6163"></a>L58 | 回调 | ↳ `battle.hand.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-cb24ce1a09"></a>L58 | 回调 | ↳ `battle.hand.filter((item) => !blockedReason(run, item)).sor…(a, b)` | （内联小回调） |  |
-| <a id="u-d5c5018986"></a>L61 | 回调 | ↳ `battle.hand.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-12aa107040"></a>L61 | 回调 | ↳ `battle.hand.filter((item) => item !== card).sort(fn) callba…(a, b)` | （内联小回调） |  |
-| <a id="u-cd28f0dff7"></a>L62 | 回调 | ↳ `others.slice(0, pickCount(battle, def)).map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-99a9fd9ee5"></a>L67 | const | `pool` | 参加搭配的牌，每种有精修和原版两份。 |  |
-| <a id="u-e425f5b21b"></a>L67 | 回调 | ↳ `LOOP_CARDS.flatMap(fn) callback(id)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-e161a53b70"></a>L70–80 | 函数 | `*decks(kinds)` | 逐个生成不超过指定种数、每副 5–8 张的搭配。 | → [`grow`](#u-13f0f0987a)<br>← [`findLoops`](#u-604f5d2b13) |
-| <a id="u-13f0f0987a"></a>L71–78 | 函数 | ↳ `*grow(from, left, room, deck)` | 递归往牌组里加下一种牌。 | ← [`decks`](#u-e161a53b70) |
-| <a id="u-ef523bf6de"></a>L83–89 | 函数 | `*randomDecks(count, random)` | 随机生成 5–8 张的搭配，最多 6 种牌。 | → [`int`](#u-45d69978a9)<br>← [`findLoops`](#u-604f5d2b13) |
-| <a id="u-45d69978a9"></a>L84 | 函数 | ↳ `int(max)` | 取一个小于上限的随机整数。 | ← [`randomDecks`](#u-ef523bf6de) |
-| <a id="u-65ee836676"></a>L86 | 回调 | ↳ `Array.from({ length: 3 + int(4) }) callback()` | （内联小回调） |  |
-| <a id="u-1c21842d29"></a>L87 | 回调 | ↳ `Array.from({ length: 5 + int(4) }) callback()` | （内联小回调） |  |
-| <a id="u-ed988e4d94"></a>L91–98 | 函数 | `nameOf(deck)` | 把一副牌写成“牌名×张数”。 | ← [`check`](#u-c013cfa78c) |
-| <a id="u-486b2b95c2"></a>L97 | 回调 | ↳ `[...counts].map(fn) callback([name, count])` | （内联小回调） |  |
-| <a id="u-604f5d2b13"></a>L101–117 | 函数 | `findLoops({ part = 0, parts = 1, extra = 0 } = {})` | 查一遍搭配，返回查了多少副、打不完的和最长的一回合；可以只查其中一份。 | → [`decks`](#u-e161a53b70) [`check`](#u-c013cfa78c) [`randomDecks`](#u-ef523bf6de) [`random`](02-backend.md#u-ef65407275)<br>← [`test('循环：薄牌组加上所有抽牌、回费、弃牌的牌和收藏品，同一回合也打得完')`](#u-2ef6dd8494) [`if (process.argv[2] === '--child')`](#u-8d1596bacf) |
-| <a id="u-c013cfa78c"></a>L104–109 | 函数 | ↳ `check(deck)` | 试打一副牌并记进结果。 | → [`longestTurn`](#u-1ed74485ba) [`nameOf`](#u-ed988e4d94)<br>← [`findLoops`](#u-604f5d2b13) |
-| <a id="u-d7a68a05d1"></a>L115 | 回调 | ↳ `randomDecks(extra) callback()` | （内联小回调） |  |
-| <a id="u-ac5684e039"></a>L119–136 | 函数 | `async main()` | 分给几个子进程查，再汇总输出。 | ← [`if (process.argv[2] === '--child')`](#u-8d1596bacf) |
-| <a id="u-2a417008a3"></a>L122–127 | 回调 | ↳ `Array.from({ length: parts }) callback(_, part)` | 启动一个子进程查其中一份，出错就拒绝。 |  |
-| <a id="u-658c30ab60"></a>L122–127 | 回调 | 　↳ `Promise(fn) callback(resolve, reject)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-b958192b3d"></a>L125 | 回调 | 　　↳ `child.once('exit') callback(code)` | （内联小回调） |  |
-| <a id="u-4fe32fff7a"></a>L128 | 回调 | ↳ `results.flatMap(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-ae856e4d1b"></a>L129 | 回调 | ↳ `results.sort(fn) callback(a, b)` | （内联小回调） |  |
-| <a id="u-1141296568"></a>L130 | 回调 | ↳ `LOOP_RELICS.map(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-aaa57b1e2d"></a>L131 | 回调 | ↳ `results.reduce(fn) callback(sum, item)` | （内联小回调） |  |
-| <a id="u-fed72a842e"></a>L133 | 回调 | ↳ `loops.flatMap(fn) callback(deck)` | （内联小回调） |  |
-| <a id="u-1fdba233d6"></a>L133 | 回调 | 　↳ `deck.split(' ').map(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-8a3f15464b"></a>L134 | 回调 | ↳ `[...involved].sort(fn) callback(a, b)` | （内联小回调） |  |
-| <a id="u-bd6597152a"></a>L134 | 回调 | ↳ `[...involved].sort((a, b) => b[1] - a[1]).map(fn) callback([name, count])` | （内联小回调） |  |
-| <a id="u-8d1596bacf"></a>L138–140 | 语句 | `if (process.argv[2] === '--child')` | 子进程模式只查分到的一份；直接运行时进入 `main`。 | → [`findLoops`](#u-604f5d2b13) [`main`](#u-ac5684e039) |
-| <a id="u-1af262ca1b"></a>L139 | 回调 | ↳ `process.once('message') callback(job)` | （内联小回调） |  |
-| <a id="u-7783e0c558"></a>L139 | 回调 | 　↳ `process.send(findLoops(job)) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f83dd3e1ff"></a>L24 | const | `FUEL` | （待补） |  |
+| <a id="u-aa9a60b6ee"></a>L25 | 函数 | `inner(fx)` | ⚠️（代码已改，这段说明待核对）取出持续效果里面的效果，其他效果原样返回。 |  |
+| <a id="u-72898d67b6"></a>L26 | 函数 | `givesMore(list)` | ⚠️（代码已改，这段说明待核对）一串效果里有没有抽牌或回费。 | ← [`isFuel`](#u-1aec161b4f) [`LOOP_RELICS`](#u-5ec7393023) [`order`](#u-c911d54e24) |
+| <a id="u-f067b5c1b2"></a>L26 | 回调 | ↳ `(list \|\| []).flatMap(inner).some(fn) callback(fx)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1aec161b4f"></a>L29 | 函数 | `isFuel(def)` | （待补） | → [`givesMore`](#u-72898d67b6) [`val`](02-backend.md#u-01b4c0de53)<br>← [`randomDeck`](#u-0045feddd4) |
+| <a id="u-5ec7393023"></a>L32–34 | const | `LOOP_RELICS` | ⚠️（代码已改，这段说明待核对）能抽牌、回费的收藏品，试打时一次全带上。 | → [`givesMore`](#u-72898d67b6) |
+| <a id="u-15135a5d86"></a>L33 | 回调 | ↳ `[...RELICS.values()] .filter(fn) callback({ mods = {}, triggers = [], needs })` | （内联小回调） |  |
+| <a id="u-f759014b32"></a>L33 | 回调 | 　↳ `triggers.some(fn) callback({ fx })` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2a725df112"></a>L34 | 回调 | ↳ `[...RELICS.values()] .filter(({ mods = {}, triggers = [], n…({ id })` | （内联小回调） |  |
+| <a id="u-bb984de7c4"></a>L37 | const | `LOOP_CHIPS` | （待补） |  |
+| <a id="u-c0bb939ae4"></a>L39 | const | `squads` | （待补） |  |
+| <a id="u-1cf410413d"></a>L40–47 | 函数 | `blankRun(codes)` | （待补） | → [`memberOf`](02-backend.md#u-74bc9572d4) [`getCard`](02-backend.md#u-f490bffee4) [`createRun`](02-backend.md#u-83722b9186)<br>← [`longestTurn`](#u-dad157f7b5) |
+| <a id="u-207c6b3f80"></a>L43 | 回调 | ↳ `codes.map(fn) callback(code)` | （内联小回调） |  |
+| <a id="u-c911d54e24"></a>L50–53 | 函数 | `order(run, card)` | ⚠️（代码已改，这段说明待核对）出牌先后：先持续牌，再便宜的和能抽牌的。 | → [`face`](02-backend.md#u-5485952239) [`costOf`](02-backend.md#u-ac058e39b6) [`givesMore`](#u-72898d67b6)<br>← [`playTurn`](#u-d547b08e09) |
+| <a id="u-dad157f7b5"></a>L56–78 | 函数 | `longestTurn(codes, deck, { limit = PLAY_CAP, before = 1 } = {})` | ⚠️（代码已改，这段说明待核对）用一副牌打一个回合，直到没牌可打或到达上限，返回打了几张、算不算循环。 | → [`blankRun`](#u-1cf410413d) [`keyOf`](#u-fbe4e0c9e5) [`startBattle`](02-backend.md#u-b335d49dee) [`playTurn`](#u-d547b08e09)<br>← [`test('保底：一回合最多洗回两次弃牌堆，打满次数也不再抽牌，各提示一次，下回合恢复')`](#u-3d511dcc36) [`check`](#u-87d9e8a9b4) |
+| <a id="u-fbe4e0c9e5"></a>L58 | 函数 | ↳ `keyOf(id)` | （待补） | ← [`longestTurn`](#u-dad157f7b5) |
+| <a id="u-b1c64fd909"></a>L58 | 回调 | 　↳ `run.squad.find(fn) callback(member)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e40ea462a2"></a>L59 | 回调 | ↳ `LOOP_RELICS.map(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-3ebcb6c7f7"></a>L60 | 回调 | ↳ `deck.map(fn) callback([id, up, chip], index)` | （内联小回调） |  |
+| <a id="u-d547b08e09"></a>L80–92 | 函数 | `playTurn(run, limit)` | （待补） | → [`pickCards`](02-backend.md#u-13e656e0da) [`quickPick`](#u-0bf8d58328) [`order`](#u-c911d54e24) [`playCard`](02-backend.md#u-b6ff5a5e45) [`face`](02-backend.md#u-5485952239)<br>← [`longestTurn`](#u-dad157f7b5) |
+| <a id="u-cb39faefe9"></a>L87 | 回调 | ↳ `battle.hand.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-92c94c2db5"></a>L87 | 回调 | ↳ `battle.hand.filter((item) => !blockedReason(run, item)).sor…(a, b)` | （内联小回调） |  |
+| <a id="u-47e77d0165"></a>L94–97 | 函数 | `poolOf(codes)` | （待补） | ← [`randomDeck`](#u-0045feddd4) |
+| <a id="u-ac91876409"></a>L94–97 | 回调 | ↳ `CARD_IDS.filter(fn) callback(id)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-6b195d5061"></a>L96 | 回调 | 　↳ `def.link.every(fn) callback(code)` | （内联小回调） |  |
+| <a id="u-0045feddd4"></a>L100–108 | 函数 | `randomDeck(random)` | （待补） | → [`int`](#u-590d17ee9e) [`poolOf`](#u-47e77d0165) [`isFuel`](#u-1aec161b4f) [`pick`](#u-653338b034)<br>← [`findLoops`](#u-ab0552a668) |
+| <a id="u-590d17ee9e"></a>L101 | 函数 | ↳ `int(max)` | 取一个小于上限的随机整数。 | ← [`randomDeck`](#u-0045feddd4) [`pick`](#u-653338b034) |
+| <a id="u-653338b034"></a>L102 | 函数 | ↳ `pick(list)` | ⚠️（代码已改，这段说明待核对）从列表里随机取一项。 | → [`int`](#u-590d17ee9e)<br>← [`randomDeck`](#u-0045feddd4) |
+| <a id="u-0b5a0b3080"></a>L103 | 回调 | ↳ `[...OPERATORS.keys()].sort(fn) callback()` | （内联小回调） |  |
+| <a id="u-8b26a0ef47"></a>L105 | 回调 | ↳ `pool.filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-be43e1ea7c"></a>L106 | 回调 | ↳ `Array.from({ length: 3 + int(4) }) callback()` | （内联小回调） |  |
+| <a id="u-d50ba30121"></a>L107 | 回调 | ↳ `Array.from({ length: 5 + int(5) }) callback()` | （内联小回调） |  |
+| <a id="u-44a6467eda"></a>L111–121 | const | `SUSPECTS` | （待补） |  |
+| <a id="u-854185a594"></a>L123–130 | 函数 | `nameOf(codes, deck)` | ⚠️（代码已改，这段说明待核对）把一副牌写成“牌名×张数”。 | ← [`check`](#u-87d9e8a9b4) |
+| <a id="u-86ff3ec718"></a>L129 | 回调 | ↳ `[...counts].map(fn) callback([name, count])` | （内联小回调） |  |
+| <a id="u-ab0552a668"></a>L133–149 | 函数 | `findLoops({ seed = 1, extra = 1000 } = {})` | ⚠️（代码已改，这段说明待核对）查一遍搭配，返回查了多少副、打不完的和最长的一回合；可以只查其中一份。 | → [`check`](#u-87d9e8a9b4) [`randomDeck`](#u-0045feddd4) [`random`](02-backend.md#u-ef65407275)<br>← [`test('循环：点名的危险搭配和随机薄牌组，加上所有抽牌、回费的收藏品，同一回合也打得完')`](#u-e94eebbb6e) [`if (process.argv[2] === '--child')`](#u-9fe3f44c29) |
+| <a id="u-87d9e8a9b4"></a>L135–140 | 函数 | ↳ `check(codes, deck)` | ⚠️（代码已改，这段说明待核对）试打一副牌并记进结果。 | → [`longestTurn`](#u-dad157f7b5) [`nameOf`](#u-854185a594)<br>← [`findLoops`](#u-ab0552a668) |
+| <a id="u-e9501241ca"></a>L141 | 回调 | ↳ `ids.map(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-b0ddc20438"></a>L142 | 回调 | ↳ `Array.from({ length: 5 }) callback()` | （内联小回调） |  |
+| <a id="u-6b5e431f7c"></a>L145 | 回调 | ↳ `randomDeck(fn) callback()` | （内联小回调） |  |
+| <a id="u-673acd148a"></a>L151–168 | 函数 | `async main()` | ⚠️（代码已改，这段说明待核对）分给几个子进程查，再汇总输出。 | ← [`if (process.argv[2] === '--child')`](#u-9fe3f44c29) |
+| <a id="u-87460213e2"></a>L154–159 | 回调 | ↳ `Array.from({ length: parts }) callback(_, part)` | ⚠️（代码已改，这段说明待核对）启动一个子进程查其中一份，出错就拒绝。 |  |
+| <a id="u-6bed12418e"></a>L154–159 | 回调 | 　↳ `Promise(fn) callback(resolve, reject)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-dcfc7c1148"></a>L157 | 回调 | 　　↳ `child.once('exit') callback(code)` | （内联小回调） |  |
+| <a id="u-64c88c7697"></a>L160 | 回调 | ↳ `results.flatMap(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-3da97b2040"></a>L161 | 回调 | ↳ `results.sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-6266857cfc"></a>L162 | 回调 | ↳ `LOOP_RELICS.map(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-5015031974"></a>L163 | 回调 | ↳ `results.reduce(fn) callback(sum, item)` | （内联小回调） |  |
+| <a id="u-a795763dee"></a>L165 | 回调 | ↳ `loops.flatMap(fn) callback(deck)` | （内联小回调） |  |
+| <a id="u-219863fc43"></a>L165 | 回调 | 　↳ `deck.split(' ').slice(1).map(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2a61ccb3d7"></a>L166 | 回调 | ↳ `[...involved].sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-3a78f70d0c"></a>L166 | 回调 | ↳ `[...involved].sort((a, b) => b[1] - a[1]).map(fn) callback([name, count])` | （内联小回调） |  |
+| <a id="u-57f5f025fe"></a>L167 | 回调 | ↳ `loops.sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-9fe3f44c29"></a>L170–172 | 语句 | `if (process.argv[2] === '--child')` | 子进程模式只查分到的一份；直接运行时进入 `main`。 | → [`findLoops`](#u-ab0552a668) [`main`](#u-673acd148a) |
+| <a id="u-882deb0350"></a>L171 | 回调 | ↳ `process.once('message') callback(job)` | （内联小回调） |  |
+| <a id="u-6b9059fc18"></a>L171 | 回调 | 　↳ `process.send(findLoops(job)) callback()` | （与所在语句同范围，说明见其上级） |  |
 
 ### `tools/expedition-sim.mjs` <a id="f-a5cb5674d9"></a>
 
-> 平衡模拟脚本：低中高三种队伍各跑几百局，统计通关率、每样东西的贡献，也能逐张比较专属牌、逐件比较收藏品。
+> ⚠️（代码已改，这段说明待核对）平衡模拟脚本：低中高三种队伍各跑几百局，统计通关率、每样东西的贡献，也能逐张比较专属牌、逐件比较收藏品。
 
-- 类型 js · 169 行 · 9,040 字节 · blob `39e9a637a5` · 解析：acorn (module) · 索引单元 89
+- 类型 js · 278 行 · 14,919 字节 · blob `9a2019fcbf` · 解析：acorn (module) · 索引单元 107
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`tools/expedition-bot.mjs`](#f-3e24959710)
-- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/expedition/content/cards-signature.js`](02-backend.md#f-23b525b6d7)、[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19)、[`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3)、[`tools/expedition-bot.mjs`](#f-3e24959710)
+- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef)、[`app/expedition/content/bands.js`](02-backend.md#f-ecf71c9102)、[`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc)、[`app/expedition/content/chips.js`](02-backend.md#f-075f8e9b21)、[`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19)、[`app/expedition/content/roster.js`](02-backend.md#f-24afa6116d)、[`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962)、[`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037)、[`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3)、[`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600)、[`tools/expedition-bot.mjs`](#f-3e24959710)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-c694c39763"></a>L9 | `node:child_process` | `fork` | 外部模块 |
-| <a id="u-c187459042"></a>L10 | `node:os` | `os` | 外部模块 |
-| <a id="u-8452c8ecf8"></a>L11 | `node:url` | `fileURLToPath` | 外部模块 |
-| <a id="u-e50c5a966b"></a>L12 | `../app/catalog.js` | `getCatalogPayload` | [`app/catalog.js`](02-backend.md#f-46d4d69acf) |
-| <a id="u-802c665245"></a>L13 | `../app/expedition/content/cards.js` | `CARDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
-| <a id="u-67e4f6bffe"></a>L14 | `../app/expedition/content/cards-signature.js` | `SIGNATURE_CARDS` | [`app/expedition/content/cards-signature.js`](02-backend.md#f-23b525b6d7) |
-| <a id="u-ab53fb1066"></a>L15 | `../app/expedition/content/relics.js` | `NORMAL_RELICS, RELICS` | [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) |
-| <a id="u-b5d1ba4528"></a>L16 | `../app/expedition/engine/run.js` | `createRun, perform` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
-| <a id="u-ed6d651b1b"></a>L17 | `../app/expedition/engine/squad.js` | `memberOf` | [`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3) |
-| <a id="u-9a018cf2e5"></a>L18 | `../app/expedition/engine/loot.js` | `gainRelic` | [`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962) |
-| <a id="u-b727d8ac48"></a>L19 | `./expedition-bot.mjs` | `nextAction` | [`tools/expedition-bot.mjs`](#f-3e24959710) |
+| <a id="u-bcf167b425"></a>L12 | `node:child_process` | `fork` | 外部模块 |
+| <a id="u-23b6436dc4"></a>L13 | `node:os` | `os` | 外部模块 |
+| <a id="u-8c312fb065"></a>L14 | `node:url` | `fileURLToPath` | 外部模块 |
+| <a id="u-5ddeb90a47"></a>L15 | `../app/catalog.js` | `getCard` | [`app/catalog.js`](02-backend.md#f-46d4d69acf) |
+| <a id="u-b2e9b15899"></a>L16 | `../app/expedition/content/balance.js` | `ACT_ATTACK, ACT_HP` | [`app/expedition/content/balance.js`](02-backend.md#f-d1490a89ef) |
+| <a id="u-01a1498453"></a>L17 | `../app/expedition/content/bands.js` | `BANDS` | [`app/expedition/content/bands.js`](02-backend.md#f-ecf71c9102) |
+| <a id="u-8bc60eaba9"></a>L18 | `../app/expedition/content/chips.js` | `CHIPS` | [`app/expedition/content/chips.js`](02-backend.md#f-075f8e9b21) |
+| <a id="u-e53afc613f"></a>L19 | `../app/expedition/content/cards.js` | `CARDS` | [`app/expedition/content/cards.js`](02-backend.md#f-605a9c88bc) |
+| <a id="u-718e3311e2"></a>L20 | `../app/expedition/content/relics.js` | `BOSS_RELICS, NORMAL_RELICS, RELICS, suitsSquad` | [`app/expedition/content/relics.js`](02-backend.md#f-6473fb1d19) |
+| <a id="u-22c70c432d"></a>L21 | `../app/expedition/content/roster.js` | `OPERATORS` | [`app/expedition/content/roster.js`](02-backend.md#f-24afa6116d) |
+| <a id="u-1a608c34cf"></a>L22 | `../app/expedition/engine/loot.js` | `gainRelic` | [`app/expedition/engine/loot.js`](02-backend.md#f-b70a5bb962) |
+| <a id="u-a17a8f2b2e"></a>L23 | `../app/expedition/engine/run.js` | `createRun, perform` | [`app/expedition/engine/run.js`](02-backend.md#f-6cbced2037) |
+| <a id="u-465e18e57c"></a>L24 | `../app/expedition/engine/squad.js` | `memberOf` | [`app/expedition/engine/squad.js`](02-backend.md#f-6050f11ec3) |
+| <a id="u-db5092a197"></a>L25 | `../app/expedition/engine/traits.js` | `costOf, face` | [`app/expedition/engine/traits.js`](02-backend.md#f-8e0c5b0600) |
+| <a id="u-f1fe460ccf"></a>L26 | `./expedition-bot.mjs` | `nextAction` | [`tools/expedition-bot.mjs`](#f-3e24959710) |
 
-**导出**：[`playRun`](#u-c717315a36)
+**导出**：[`squadOf`](#u-72d9f8f3c8)、[`playRun`](#u-84b2cdc930)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-be4ed0498d"></a>L21 | const | `visible` | 可参加模拟的卡：精一和精二。 | → [`getCatalogPayload`](02-backend.md#u-07c75f3369) |
-| <a id="u-306963bff3"></a>L21 | 回调 | ↳ `getCatalogPayload().cards.filter(fn) callback(card)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-2fdb9a9758"></a>L22–26 | const | `TIERS` 键：`low` `mid` `high` | 三种队伍的选人条件和队外干员数量。 |  |
-| <a id="u-09ea9da3c1"></a>L23 | 函数 | ↳ `TIERS.low.squad(card)` | 低档队伍：3 星精一。 |  |
-| <a id="u-537f76e2ef"></a>L23 | 函数 | ↳ `TIERS.low.guests(card)` | 低档的队外干员：4 星以下精一。 |  |
-| <a id="u-4139b58593"></a>L24 | 函数 | ↳ `TIERS.mid.squad(card)` | 中档队伍：4 星和 5 星。 |  |
-| <a id="u-75cee4fcd9"></a>L24 | 函数 | ↳ `TIERS.mid.guests(card)` | 中档的队外干员：5 星以下。 |  |
-| <a id="u-55c54beacc"></a>L25 | 函数 | ↳ `TIERS.high.squad(card)` | 高档队伍：6 星精二。 |  |
-| <a id="u-1c9afcd9c8"></a>L25 | 函数 | ↳ `TIERS.high.guests()` | 高档的队外干员：不限。 |  |
-| <a id="u-27ac34aae4"></a>L27 | const | `NAMES` 键：`low` `mid` `high` | 三种队伍在输出里的名字。 |  |
-| <a id="u-ba28f5853b"></a>L30 | const | `STEP_LIMIT` | 一局最多多少步，超过视为死循环。 |  |
-| <a id="u-a1a01e399d"></a>L32–38 | 函数 | `sampler(seed)` | 模拟用的可复现随机源，与局内种子分开。 | ← [`playRun`](#u-c717315a36) |
-| <a id="u-e9430c3ee8"></a>L34–37 | 回调 | ↳ `(returned fn)()` | 推进随机源，返回 0 到 1 的数。 |  |
-| <a id="u-e94be6099c"></a>L41–57 | 函数 | `pickSquad(tier, random, lead)` | 随机组一队和队外干员，可指定必带的一位。 | → [`take`](#u-8594cd31cc) [`memberOf`](02-backend.md#u-74bc9572d4)<br>← [`playRun`](#u-c717315a36) |
-| <a id="u-8594cd31cc"></a>L43–50 | 函数 | ↳ `take(list, size)` | 从列表里随机取若干位不同的干员。 | ← [`pickSquad`](#u-e94be6099c) |
-| <a id="u-79d92c8cfc"></a>L51 | 回调 | ↳ `visible.filter(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-726eeea757"></a>L52 | 回调 | ↳ `visible.filter(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-b8ac2b1926"></a>L54 | 回调 | ↳ `members.map(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-166974de5a"></a>L55 | 回调 | ↳ `take(visible.filter(guests), count).filter(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-d5d9989eb9"></a>L56 | 回调 | ↳ `members.map(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-75614968b5"></a>L56 | 回调 | ↳ `rest.map(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-c717315a36"></a>L59–72 | 函数 | `playRun(tier, depth, seed, lead)` | 让电脑玩家打完一局，可指定必带的干员或开局就有的收藏品；返回结果和进第二层时的牌与收藏品。 | → [`sampler`](#u-a1a01e399d) [`createRun`](02-backend.md#u-f4a8ecb483) [`pickSquad`](#u-e94be6099c) [`gainRelic`](02-backend.md#u-d545e46a4b) [`perform`](02-backend.md#u-9f6bfb6fa9) [`nextAction`](#u-086fb39ec6)<br>← [`if (process.argv[2] === '--child')`](#u-36a2662248) |
-| <a id="u-70a80e4167"></a>L69 | 回调 | ↳ `run.deck.map(fn) callback(card)` | （内联小回调） |  |
-| <a id="u-cb52e8645b"></a>L69 | 回调 | ↳ `run.relics.map(fn) callback(relic)` | （内联小回调） |  |
-| <a id="u-f6004de365"></a>L74 | 函数 | `percent(part, all)` | 格式化百分比。 | ← [`reportTier`](#u-77d1f58c8e) |
-| <a id="u-77d1f58c8e"></a>L76–81 | 函数 | `reportTier(tier, depth, list)` | 输出一种队伍在某深度的通关率、倒在哪层、平均分和回合。 | → [`percent`](#u-f6004de365) [`mean`](#u-8395be10d5)<br>← [`main`](#u-20c9b1db07) |
-| <a id="u-63de1bcb4a"></a>L77 | 回调 | ↳ `list.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-4ae70a4969"></a>L78 | 回调 | ↳ `[1, 2, 3].map(fn) callback(act)` | （内联小回调） |  |
-| <a id="u-b3a2596162"></a>L78 | 回调 | 　↳ `list.filter(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-8395be10d5"></a>L79 | 函数 | ↳ `mean(field)` | 某个字段的平均值。 | ← [`reportTier`](#u-77d1f58c8e) |
-| <a id="u-c626020f76"></a>L79 | 回调 | 　↳ `list.reduce(fn) callback(sum, item)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-a72e632a43"></a>L84–108 | 函数 | `reportItems(list)` | 输出每件收藏品和每张牌相对平均通关率的差。 | ← [`main`](#u-20c9b1db07) |
-| <a id="u-6e46686977"></a>L86 | 回调 | ↳ `list.filter(fn) callback(entry)` | （内联小回调） |  |
-| <a id="u-522d6739c2"></a>L94 | 回调 | ↳ `group.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-10ee420401"></a>L104 | 回调 | ↳ `[...stats].map(fn) callback([id, { n, lift }])` | （内联小回调） |  |
-| <a id="u-1a917c9743"></a>L104 | 回调 | ↳ `[...stats].map(([id, { n, lift }]) => ({ id, n, lift: (100 …(a, b)` | （内联小回调） |  |
-| <a id="u-e0de0c3366"></a>L106 | 回调 | ↳ `rows.map(fn) callback({ id, n, lift })` | （内联小回调） |  |
-| <a id="u-7d43ae94d5"></a>L110–117 | 函数 | `reportSignatures(list, cards)` | 输出带各张专属牌时的通关率，从高到低。 | ← [`main`](#u-20c9b1db07) |
-| <a id="u-f0627b3907"></a>L111–114 | 回调 | ↳ `cards.map(fn) callback({ op, name })` | 算一张专属牌的通关率。 |  |
-| <a id="u-87fb8aab06"></a>L112 | 回调 | 　↳ `list.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-4219188662"></a>L113 | 回调 | 　↳ `mine.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-21a909cfc1"></a>L115 | 回调 | ↳ `rows.sort(fn) callback(a, b)` | （内联小回调） |  |
-| <a id="u-5cb41dbab1"></a>L116 | 回调 | ↳ `rows.map(fn) callback({ name, rate })` | （内联小回调） |  |
-| <a id="u-b6b536d0af"></a>L119–124 | 函数 | `reportRelics(list, ids)` | 输出开局带某件收藏品比不带时通关率高多少。 | → [`rateOf`](#u-e30b329754)<br>← [`main`](#u-20c9b1db07) |
-| <a id="u-e30b329754"></a>L120 | 函数 | ↳ `rateOf(part)` | 一批局的通关率，百分数。 | ← [`reportRelics`](#u-b6b536d0af) |
-| <a id="u-7fba2a5133"></a>L120 | 回调 | 　↳ `part.filter(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-cf63a53c0c"></a>L121 | 回调 | ↳ `list.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-b02cdff110"></a>L122 | 回调 | ↳ `ids.map(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-709a36ecb4"></a>L122 | 回调 | 　↳ `list.filter(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-787d87652f"></a>L122 | 回调 | ↳ `ids.map((id) => ({ id, lift: rateOf(list.filter((item) => i…(a, b)` | （内联小回调） |  |
-| <a id="u-0113a3dab1"></a>L123 | 回调 | ↳ `rows.map(fn) callback({ id, lift })` | （内联小回调） |  |
-| <a id="u-6ddf0715ae"></a>L127–137 | 函数 | `async runAll(jobs)` | 把任务分给几个子进程跑。 | ← [`main`](#u-20c9b1db07) |
-| <a id="u-238822bc2d"></a>L129 | 回调 | ↳ `Array.from({ length: workers }) callback(_, i)` | （内联小回调） |  |
-| <a id="u-72ed593d97"></a>L129 | 回调 | 　↳ `jobs.filter(fn) callback(job, index)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-e8071df067"></a>L130–135 | 回调 | ↳ `parts.map(fn) callback(part)` | 启动一个子进程跑一份任务，出错就拒绝。 |  |
-| <a id="u-6b04438135"></a>L130–135 | 回调 | 　↳ `Promise(fn) callback(resolve, reject)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-5720784550"></a>L133 | 回调 | 　　↳ `child.once('exit') callback(code)` | （内联小回调） |  |
-| <a id="u-20c9b1db07"></a>L139–163 | 函数 | `async main()` | 解析参数、分配任务并输出报告；可以只跑指定的队伍、干员或收藏品，比较收藏品时也能换队伍档次。 | → [`reportSignatures`](#u-7d43ae94d5) [`runAll`](#u-6ddf0715ae) [`reportRelics`](#u-b6b536d0af) [`reportTier`](#u-77d1f58c8e) [`reportItems`](#u-a72e632a43)<br>← [`if (process.argv[2] === '--child')`](#u-36a2662248) |
-| <a id="u-66461cf5af"></a>L141 | 回调 | ↳ `args.filter(fn) callback(arg)` | （内联小回调） |  |
-| <a id="u-d2e712c9cb"></a>L141 | 回调 | ↳ `args.filter((arg) => !arg.startsWith('--')).map(fn) callback(arg)` | （内联小回调） |  |
-| <a id="u-e3606dbbf3"></a>L143 | 回调 | ↳ `args.find(fn) callback(arg)` | （内联小回调） |  |
-| <a id="u-e8238706a9"></a>L144 | 回调 | ↳ `Array.from({ length: count }) callback(_, i)` | （内联小回调） |  |
-| <a id="u-dbb51dabfd"></a>L146 | 回调 | ↳ `SIGNATURE_CARDS.filter(fn) callback({ op })` | （内联小回调） |  |
-| <a id="u-882f3d66ee"></a>L147 | 回调 | ↳ `cards.flatMap(fn) callback({ op })` | （内联小回调） |  |
-| <a id="u-51a646cc4a"></a>L147 | 回调 | 　↳ `seeds.map(fn) callback(seed)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-f05f4b71cd"></a>L151 | 回调 | ↳ `NORMAL_RELICS.filter(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-0b91a1bf99"></a>L152 | 回调 | ↳ `args.find(fn) callback(arg)` | （内联小回调） |  |
-| <a id="u-24b4c75d2e"></a>L153 | 回调 | ↳ `['', ...ids].flatMap(fn) callback(id)` | （内联小回调） |  |
-| <a id="u-0ae603f1b1"></a>L153 | 回调 | 　↳ `seeds.map(fn) callback(seed)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-02911450a1"></a>L156 | 回调 | ↳ `args.find(fn) callback(arg)` | （内联小回调） |  |
-| <a id="u-3ceb2da794"></a>L157 | 回调 | ↳ `depths.flatMap(fn) callback(level)` | （内联小回调） |  |
-| <a id="u-401e31d0b0"></a>L157 | 回调 | 　↳ `only.flatMap(fn) callback(tier)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-bca8db4985"></a>L157 | 回调 | 　　↳ `Array.from({ length: count }) callback(_, i)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-5b6bfcb905"></a>L160 | 回调 | ↳ `results.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-36a2662248"></a>L165–169 | 语句 | `if (process.argv[2] === '--child')` | 子进程模式只跑分到的局；直接运行时进入 `main`。 | → [`playRun`](#u-c717315a36) [`main`](#u-20c9b1db07) |
-| <a id="u-485cdcbe35"></a>L166–168 | 回调 | ↳ `process.once('message') callback(jobs)` | 收到任务后逐局跑完，把结果发回再退出。 |  |
-| <a id="u-b7a4c53732"></a>L167 | 回调 | 　↳ `jobs.map(fn) callback(job)` | （内联小回调） |  |
-| <a id="u-4ebe67c342"></a>L167 | 回调 | 　↳ `process.send(jobs.map((job) => playRun(...job))) callback()` | （内联小回调） |  |
+| <a id="u-15ac19ae78"></a>L28 | const | `TIERS` 键：`new` `mid` `high` | ⚠️（代码已改，这段说明待核对）三种队伍的选人条件和队外干员数量。 |  |
+| <a id="u-3a11427da3"></a>L31 | const | `STEP_LIMIT` | ⚠️（代码已改，这段说明待核对）一局最多多少步，超过视为死循环。 |  |
+| <a id="u-9d0ba5ed21"></a>L33–39 | 函数 | `sampler(seed)` | 模拟用的可复现随机源，与局内种子分开。 | ← [`playRun`](#u-84b2cdc930) |
+| <a id="u-600005dd22"></a>L35–38 | 回调 | ↳ `(returned fn)()` | 推进随机源，返回 0 到 1 的数。 |  |
+| <a id="u-09d654618e"></a>L41 | const | `BASE` | （待补） |  |
+| <a id="u-118b08b086"></a>L43–45 | 函数 | `scaleFoes(times)` | （待补） | ← [`playRun`](#u-84b2cdc930) |
+| <a id="u-afc04f41d1"></a>L44 | 回调 | ↳ `[ACT_HP, ACT_ATTACK].forEach(fn) callback(list, i)` | （内联小回调） |  |
+| <a id="u-bdd8e8a981"></a>L44 | 回调 | 　↳ `BASE[i].forEach(fn) callback(n, act)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-72d9f8f3c8"></a>L47–50 | 函数 | `squadOf(codes, tier = 'mid')` | （待补） | → [`memberOf`](02-backend.md#u-74bc9572d4) [`getCard`](02-backend.md#u-f490bffee4)<br>← [`playRun`](#u-84b2cdc930) |
+| <a id="u-538a9ec2a8"></a>L49 | 回调 | ↳ `codes.map(fn) callback(code)` | （内联小回调） |  |
+| <a id="u-a659217fbe"></a>L52–56 | 函数 | `count(table, id, field)` | （待补） | ← [`offers`](#u-804ab6055a) [`track`](#u-cf68492e02) |
+| <a id="u-c44bae9113"></a>L59–63 | 函数 | `idOf(run, uid)` | （待补） | ← [`track`](#u-cf68492e02) |
+| <a id="u-6e4348289a"></a>L62 | 回调 | ↳ `[...piles, run.deck].flat().find(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-decd474a3e"></a>L66–75 | 函数 | `sprinkled(run, count, random)` | （待补） | → [`suitsSquad`](02-backend.md#u-507a4ba1c9) [`gainRelic`](02-backend.md#u-181f7b0b3d)<br>← [`playRun`](#u-84b2cdc930) |
+| <a id="u-40135b1797"></a>L67 | 回调 | ↳ `[...NORMAL_RELICS, ...BOSS_RELICS].filter(fn) callback(id)` | （内联小回调） |  |
+| <a id="u-804ab6055a"></a>L78–84 | 函数 | `offers(run, action, tally)` | （待补） | → [`count`](#u-a659217fbe)<br>← [`playRun`](#u-84b2cdc930) |
+| <a id="u-272eda0d2e"></a>L80–83 | 回调 | ↳ `run.reward.cards.forEach(fn) callback(card, index)` | （待补） |  |
+| <a id="u-cf68492e02"></a>L87–98 | 函数 | `track(run, action, events, tally)` | （待补） | → [`count`](#u-a659217fbe) [`idOf`](#u-c44bae9113)<br>← [`playRun`](#u-84b2cdc930) |
+| <a id="u-84b2cdc930"></a>L100–139 | 函数 | `playRun(codes, tier, depth, seed, band = '', { bare = false, give = [], foes = 1, sprinkle = 0 } = {})` | ⚠️（代码已改，这段说明待核对）让电脑玩家打完一局，可指定必带的干员或开局就有的收藏品；返回结果和进第二层时的牌与收藏品。 | → [`scaleFoes`](#u-118b08b086) [`sampler`](#u-9d0ba5ed21) [`createRun`](02-backend.md#u-83722b9186) [`squadOf`](#u-72d9f8f3c8) [`gainRelic`](02-backend.md#u-181f7b0b3d) [`sprinkled`](#u-decd474a3e) …+6<br>← [`if (process.argv[2] === '--child')`](#u-688dea32b6) |
+| <a id="u-6e2b3c1021"></a>L124 | 回调 | ↳ `battle.hand.filter(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-d336e1a0d9"></a>L131 | 回调 | ↳ `events.filter(fn) callback(event)` | （内联小回调） |  |
+| <a id="u-31b4769edb"></a>L138 | 回调 | ↳ `run.deck.map(fn) callback(card)` | （内联小回调） |  |
+| <a id="u-3281f23106"></a>L138 | 回调 | ↳ `run.relics.map(fn) callback(relic)` | （内联小回调） |  |
+| <a id="u-2f7b4ec51d"></a>L141 | 函数 | `percent(part, all)` | ⚠️（代码已改，这段说明待核对）格式化百分比。 | ← [`lineOf`](#u-d682d9a786) [`reportUse`](#u-c96635148d) [`main`](#u-89ddee9a43) |
+| <a id="u-1c2a031320"></a>L142 | 函数 | `won(item)` | （待补） | ← [`lineOf`](#u-d682d9a786) [`reportItems`](#u-cca48b4819) |
+| <a id="u-1971854139"></a>L143 | 函数 | `sum(list, pick)` | （待补） | ← [`lineOf`](#u-d682d9a786) [`tally`](#u-f63729605b) [`mean`](#u-e08b88dffc) [`reportSources`](#u-50f48d0d0a) [`main`](#u-89ddee9a43) |
+| <a id="u-9e0a1f1f49"></a>L143 | 回调 | ↳ `list.reduce(fn) callback(total, item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d682d9a786"></a>L145–158 | 函数 | `lineOf(name, list)` | （待补） | → [`percent`](#u-2f7b4ec51d) [`won`](#u-1c2a031320) [`tally`](#u-f63729605b) [`sum`](#u-1971854139) [`mean`](#u-e08b88dffc)<br>← [`main`](#u-89ddee9a43) |
+| <a id="u-b421dddb61"></a>L146 | 回调 | ↳ `[1, 2, 3].map(fn) callback(act)` | （内联小回调） |  |
+| <a id="u-2c24b4db78"></a>L146 | 回调 | 　↳ `list.filter(fn) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f63729605b"></a>L147 | 函数 | ↳ `tally(field)` | （待补） | → [`sum`](#u-1971854139)<br>← [`lineOf`](#u-d682d9a786) |
+| <a id="u-62a610d3a9"></a>L147 | 回调 | 　↳ `sum(list) callback(item)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e08b88dffc"></a>L149–152 | 函数 | ↳ `mean(kind)` | ⚠️（代码已改，这段说明待核对）某个字段的平均值。 | → [`sum`](#u-1971854139)<br>← [`lineOf`](#u-d682d9a786) |
+| <a id="u-85ec2a7c5d"></a>L150 | 回调 | 　↳ `list.flatMap(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-f493aacaa9"></a>L150 | 回调 | 　↳ `list.flatMap((item) => item.fights).filter(fn) callback(fight)` | （内联小回调） |  |
+| <a id="u-71991aeff8"></a>L151 | 回调 | 　↳ `sum(all) callback(fight)` | （内联小回调） |  |
+| <a id="u-8315c186e5"></a>L154 | 回调 | ↳ `list.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-7b2e30e1a2"></a>L156 | 回调 | ↳ `sum(winners) callback(item)` | （内联小回调） |  |
+| <a id="u-5a4cd9fa84"></a>L157 | 回调 | ↳ `sum(list) callback(item)` | （内联小回调） |  |
+| <a id="u-cca48b4819"></a>L161–177 | 函数 | `reportItems(results, field, names)` | ⚠️（代码已改，这段说明待核对）输出每件收藏品和每张牌相对平均通关率的差。 | → [`won`](#u-1c2a031320)<br>← [`main`](#u-89ddee9a43) |
+| <a id="u-726d687d52"></a>L162 | 回调 | ↳ `results.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-631b1a5c69"></a>L162 | 回调 | ↳ `Map.groupBy(results.filter((item) => field === 'ext…) callb…(item)` | （内联小回调） |  |
+| <a id="u-2170313451"></a>L175 | 回调 | ↳ `[...stats].map(fn) callback([id, { n, lift }])` | （内联小回调） |  |
+| <a id="u-23c5da7128"></a>L175 | 回调 | ↳ `[...stats].map(([id, { n, lift }]) => ({ id, n, lift: (100 …(row)` | （内联小回调） |  |
+| <a id="u-af0f7abe63"></a>L175 | 回调 | ↳ `[...stats].map(([id, { n, lift }]) => ({ id, n, lift: (100 …(a, b)` | （内联小回调） |  |
+| <a id="u-e7cae90a77"></a>L176 | 回调 | ↳ `rows.map(fn) callback({ id, n, lift })` | （内联小回调） |  |
+| <a id="u-c96635148d"></a>L180–194 | 函数 | `reportUse(results)` | （待补） | → [`percent`](#u-2f7b4ec51d)<br>← [`main`](#u-89ddee9a43) |
+| <a id="u-28d07161b1"></a>L188 | 回调 | ↳ `Object.entries(total).filter(fn) callback([id])` | （内联小回调） |  |
+| <a id="u-74795de5d1"></a>L189 | 回调 | ↳ `Map.groupBy(rows) callback([id])` | （内联小回调） |  |
+| <a id="u-6a507ae80e"></a>L190 | 回调 | ↳ `list.sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-84ed360767"></a>L191 | 回调 | ↳ `lines.map(fn) callback([id, use])` | （内联小回调） |  |
+| <a id="u-50f48d0d0a"></a>L197–203 | 函数 | `reportSources(results)` | （待补） | → [`sum`](#u-1971854139)<br>← [`main`](#u-89ddee9a43) |
+| <a id="u-1ffe830413"></a>L200 | 回调 | ↳ `Object.entries(total).sort(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-7c9497b466"></a>L200 | 回调 | ↳ `Object.entries(total).sort((a, b) => b[1] - a[1]).map(fn) c…([from, n])` | （内联小回调） |  |
+| <a id="u-bcd1d34246"></a>L201 | 回调 | ↳ `results.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-196e9591c6"></a>L202 | 回调 | ↳ `sum(bags) callback(item)` | （内联小回调） |  |
+| <a id="u-bad2cbd688"></a>L206–215 | 函数 | `async runAll(jobs, procs)` | ⚠️（代码已改，这段说明待核对）把任务分给几个子进程跑。 | ← [`main`](#u-89ddee9a43) |
+| <a id="u-050ad063ad"></a>L207 | 回调 | ↳ `Array.from({ length: procs }) callback(_, i)` | （内联小回调） |  |
+| <a id="u-2412f0375c"></a>L207 | 回调 | 　↳ `jobs.filter(fn) callback(job, index)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-005b7a528f"></a>L208–213 | 回调 | ↳ `parts.map(fn) callback(part)` | 启动一个子进程跑一份任务，出错就拒绝。 |  |
+| <a id="u-65186a9927"></a>L208–213 | 回调 | 　↳ `Promise(fn) callback(resolve, reject)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d17b952a5d"></a>L211 | 回调 | 　　↳ `child.once('exit') callback(code)` | （内联小回调） |  |
+| <a id="u-ca19eeee4c"></a>L217–220 | 函数 | `combos(list, size, from = 0)` | （待补） | ← [`main`](#u-89ddee9a43) |
+| <a id="u-986bdfce7a"></a>L219 | 回调 | ↳ `list.slice(from).flatMap(fn) callback(item, index)` | （内联小回调） |  |
+| <a id="u-23f865c367"></a>L219 | 回调 | 　↳ `combos(list, size - 1, from + index + 1).map(fn) callback(rest)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-89ddee9a43"></a>L222–272 | 函数 | `async main()` | ⚠️（代码已改，这段说明待核对）解析参数、分配任务并输出报告；可以只跑指定的队伍、干员或收藏品，比较收藏品时也能换队伍档次。 | → [`option`](#u-d08ebe2b0f) [`combos`](#u-ca19eeee4c) [`runAll`](#u-bad2cbd688) [`lineOf`](#u-d682d9a786) [`reportSources`](#u-50f48d0d0a) [`percent`](#u-2f7b4ec51d) …+3<br>← [`if (process.argv[2] === '--child')`](#u-688dea32b6) |
+| <a id="u-d08ebe2b0f"></a>L224 | 函数 | ↳ `option(name, fallback)` | （待补） | ← [`main`](#u-89ddee9a43) |
+| <a id="u-687665f89c"></a>L224 | 回调 | 　↳ `args.find(fn) callback(arg)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-f1401c01a6"></a>L225 | 回调 | ↳ `args.find(fn) callback(arg)` | （内联小回调） |  |
+| <a id="u-e764bf31f9"></a>L228 | 回调 | ↳ `named.split('/').map(fn) callback(team)` | （内联小回调） |  |
+| <a id="u-6e54d7676a"></a>L228 | 回调 | ↳ `sizes.flatMap(fn) callback(size)` | （内联小回调） |  |
+| <a id="u-5246fd62d1"></a>L236–238 | 回调 | ↳ `depths.flatMap(fn) callback(depth)` | （待补） |  |
+| <a id="u-ee3e244c52"></a>L236–238 | 回调 | 　↳ `teams.flatMap(fn) callback(team)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1c706fdbfa"></a>L236–238 | 回调 | 　　↳ `bands.flatMap(fn) callback(band)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1400b66222"></a>L237 | 回调 | 　　　↳ `Array.from({ length: count }) callback(_, i)` | （内联小回调） |  |
+| <a id="u-b0f29eccac"></a>L239 | 回调 | ↳ `jobs.map(fn) callback(job)` | （内联小回调） |  |
+| <a id="u-0829ecb6bf"></a>L241 | 回调 | ↳ `all.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-9668336596"></a>L242 | 回调 | ↳ `all.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-3b3422c46f"></a>L244 | 回调 | ↳ `endless.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-d0c8a9455f"></a>L248 | 回调 | ↳ `results.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-bf967e759b"></a>L250 | 回调 | ↳ `Map.groupBy(here) callback(item)` | （内联小回调） |  |
+| <a id="u-cc35920d9e"></a>L251 | 回调 | ↳ `Map.groupBy(here) callback(item)` | （内联小回调） |  |
+| <a id="u-f81c9830b3"></a>L255 | 回调 | ↳ `all.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-94f634ca92"></a>L255 | 回调 | ↳ `Map.groupBy(all.filter((item) => item.bare)) callback(item)` | （内联小回调） |  |
+| <a id="u-04bc1d555a"></a>L256 | 回调 | ↳ `all.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-47e4a5445d"></a>L260 | 回调 | ↳ `Map.groupBy(results) callback(item)` | （内联小回调） |  |
+| <a id="u-ad33b2b7fc"></a>L261 | 回调 | ↳ `list.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-ad83489a21"></a>L261 | 回调 | ↳ `sum(list) callback(item)` | （内联小回调） |  |
+| <a id="u-688dea32b6"></a>L274–278 | 语句 | `if (process.argv[2] === '--child')` | 子进程模式只跑分到的局；直接运行时进入 `main`。 | → [`playRun`](#u-84b2cdc930) [`main`](#u-89ddee9a43) |
+| <a id="u-11cc858c5b"></a>L275–277 | 回调 | ↳ `process.once('message') callback(jobs)` | 收到任务后逐局跑完，把结果发回再退出。 |  |
+| <a id="u-6a99d31c46"></a>L276 | 回调 | 　↳ `jobs.map(fn) callback(job)` | （内联小回调） |  |
+| <a id="u-652a5d92ac"></a>L276 | 回调 | 　↳ `process.send(jobs.map((job) => playRun(...job))) callback()` | （内联小回调） |  |
 
 ### `tools/make-thumbs.html` <a id="f-a48917567a"></a>
 

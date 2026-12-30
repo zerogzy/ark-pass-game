@@ -1,6 +1,6 @@
 # 图片素材（按目录）
 
-共 6,405 张图片，分布在 22 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
+共 7,033 张图片，分布在 31 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
 
 [← 返回索引首页](README.md)
 
@@ -24,10 +24,19 @@
 | [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 1062 | 283,891,927 | jpg×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/card-hd`](#g-6e2bb24659) | 1062 | 513,769,296 | webp×1062 | 0 | 1062 |
 | [`public/_v024/minigames/pass/media/cards`](#g-ed7c37d9c0) | 407 | 15,797,832 | jpg×407 | 407 | 0 |
+| [`public/_v024/minigames/pass/media/expedition/bands`](#g-a71430cff9) | 15 | 216,636 | webp×15 | 0 | 15 |
+| [`public/_v024/minigames/pass/media/expedition/bosses`](#g-d0d34422b9) | 6 | 725,658 | webp×6 | 0 | 6 |
+| [`public/_v024/minigames/pass/media/expedition/cards`](#g-c380c344f3) | 305 | 11,609,460 | webp×305 | 0 | 305 |
+| [`public/_v024/minigames/pass/media/expedition/chips`](#g-1baf5c75bf) | 13 | 92,382 | webp×13 | 0 | 13 |
+| [`public/_v024/minigames/pass/media/expedition/fields`](#g-76744f1bd3) | 12 | 292,080 | webp×12 | 0 | 12 |
+| [`public/_v024/minigames/pass/media/expedition/props`](#g-9005a9519e) | 79 | 1,587,232 | webp×79 | 1 | 78 |
+| [`public/_v024/minigames/pass/media/expedition/relics`](#g-bb3a82f406) | 114 | 1,156,210 | webp×114 | 0 | 114 |
+| [`public/_v024/minigames/pass/media/expedition/scenes`](#g-0a98f86128) | 34 | 2,564,874 | webp×34 | 0 | 34 |
 | [`public/_v024/minigames/pass/media/play`](#g-c4f7722a4b) | 1 | 161,842 | webp×1 | 1 | 0 |
 | [`public/_v024/minigames/pass/media/play/home`](#g-74df87fe0b) | 18 | 950,432 | webp×18 | 0 | 18 |
 | [`public/_v024/minigames/pass/media/showcase`](#g-a7128e5d40) | 36 | 7,074,380 | webp×36 | 0 | 36 |
 | [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 61,779,886 | webp×1062 | 1062 | 0 |
+| [`public/_v024/minigames/pass/media/units/face`](#g-920120f31c) | 50 | 800,798 | webp×50 | 0 | 50 |
 
 ## `android/res/drawable-xxxhdpi` <a id="g-4ccc009bcf"></a>
 
@@ -91,7 +100,7 @@
 - 尺寸分布：512x512×2、240x240×1、64x64×1、180x180×1
 - 命名形态（数字记作 #）：`face.webp`×1、`favicon.png`×1、`icon-#.png`×2、`icon-mask-#.png`×1
 - 首尾文件名：`face.webp` `favicon.png` `icon-180.png` … `icon-512.png` `icon-mask-512.png`
-- 引用来源：`public/_v024/minigames/pass/duel/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/expedition/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/farm/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/showcase.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/expedition/css/library.css :: css:url()`（1 张）；`public/_v024/minigames/pass/ui.css :: css:url()`（1 张）；`design/icon/make-icon.mjs :: js:string`（5 张）；`public/_v024/minigames/pass/play-frame.js :: js:html[src]`（1 张）；`public/_v024/minigames/pass/duel/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/expedition/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/farm/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/index.html :: html:link[href]`（2 张）；`public/_v024/minigames/pass/showcase.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/manifest.webmanifest :: $.icons[].src`（3 张）；`tools/shader-bench.mjs :: 模板 ${name}-${view}-${side}.png (L78)`（1 张）
+- 引用来源：`design/cards/check.mjs :: 模板 ${id}.webp (L27)`（1 张）；`design/units/bake.mjs :: 模板 ${unit.id}.webp (L80)`（1 张）；`public/_v024/minigames/pass/expedition/js/field-art.js :: 模板 ${FIELDS}${name}.webp (L16)`（1 张）；`public/_v024/minigames/pass/expedition/js/scene-art.js :: 模板 ${SCENES}${name}.webp (L38)`（1 张）；`test/expedition-art.test.mjs :: 模板 ${id}.webp (L24)`（1 张）；`test/expedition-units.test.mjs :: 模板 ${id}.webp (L52)`（1 张）；`public/_v024/minigames/pass/duel/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/expedition/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/farm/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/index.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/showcase.html :: html:img[src]`（1 张）；`public/_v024/minigames/pass/expedition/css/library.css :: css:url()`（1 张）；`public/_v024/minigames/pass/ui.css :: css:url()`（1 张）；`design/icon/make-icon.mjs :: js:string`（5 张）；`public/_v024/minigames/pass/play-frame.js :: js:html[src]`（1 张）；`design/cards/fetch.mjs :: 模板 ${STORE}${FOLDERS[kind]}${rest.map(encodeURIComponent).join('/')}.png (L33)`（4 张）；`design/cards/fetch.mjs :: 模板 ${name}.png (L41)`（4 张）；`design/props/render.mjs :: 模板 ${path.basename(url.searchParams.get('nam…}.png (L33)`（4 张）；`design/units/spine.mjs :: 模板 ${base}.png (L20)`（4 张）；`design/units/still.mjs :: 模板 ${name}.png (L29)`（4 张）；`public/_v024/minigames/pass/duel/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/expedition/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/farm/index.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/index.html :: html:link[href]`（2 张）；`public/_v024/minigames/pass/showcase.html :: html:link[href]`（1 张）；`public/_v024/minigames/pass/manifest.webmanifest :: $.icons[].src`（3 张）；`tools/shader-bench.mjs :: 模板 ${name}-${view}-${side}.png (L78)`（1 张）
 
 ## `public/_v024/minigames/pass/farm/assets/art/creatures` <a id="g-7b46522147"></a>
 
@@ -222,6 +231,94 @@
 - 首尾文件名：`char_002_amiya.jpg` `char_003_kalts.jpg` `char_009_12fce.jpg` … `char_502_nblade.jpg` `char_503_rang.jpg`
 - 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L370)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L54)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L202)`（407 张）；`public/_v024/minigames/pass/showcase.js :: 模板 ./media/cards/${card.id}.jpg (L89)`（407 张）；`tools/make-thumbs.mjs :: 模板 ./media/cards/${card.id}.jpg (L47)`（407 张）
 
+## `public/_v024/minigames/pass/media/expedition/bands` <a id="g-a71430cff9"></a>
+
+> （待补）
+
+- 数量 15 · 总字节 216,636 · 格式 webp×15
+- 尺寸分布：192x192×15
+- 命名形态（数字记作 #）：`assault.webp`×1、`command.webp`×1、`fortress.webp`×1、`hunt.webp`×1、`logistics.webp`×1、`mind.webp`×1
+- 首尾文件名：`assault.webp` `command.webp` `fortress.webp` … `swarm.webp` `whim.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（15）：`assault.webp` `command.webp` `fortress.webp` `hunt.webp` `logistics.webp` `mind.webp` `people.webp` `ranged.webp` `research.webp` `ruin.webp` `salvage.webp` `spearhead.webp` `summit.webp` `swarm.webp` `whim.webp`
+
+## `public/_v024/minigames/pass/media/expedition/bosses` <a id="g-d0d34422b9"></a>
+
+> （待补）
+
+- 数量 6 · 总字节 725,658 · 格式 webp×6
+- 尺寸分布：731x1400×1、709x1400×1、979x1400×1、1240x1400×1、924x1400×1、1404x1400×1
+- 命名形态（数字记作 #）：`blacksnake.webp`×1、`crownslayer.webp`×1、`frostnova.webp`×1、`patriot.webp`×1、`skullshatterer.webp`×1、`talulah.webp`×1
+- 首尾文件名：`blacksnake.webp` `crownslayer.webp` `frostnova.webp` … `skullshatterer.webp` `talulah.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（6）：`blacksnake.webp` `crownslayer.webp` `frostnova.webp` `patriot.webp` `skullshatterer.webp` `talulah.webp`
+
+## `public/_v024/minigames/pass/media/expedition/cards` <a id="g-c380c344f3"></a>
+
+> （待补）
+
+- 数量 305 · 总字节 11,609,460 · 格式 webp×305
+- 尺寸分布：600x800×206、504x672×64、552x736×35
+- 命名形态（数字记作 #）：`any_allin.webp`×1、`any_backup.webp`×1、`any_bandage.webp`×1、`any_cleanse.webp`×1、`any_drill.webp`×1、`any_first.webp`×1
+- 首尾文件名：`any_allin.webp` `any_backup.webp` `any_bandage.webp` … `w_sweep.webp` `w_timer.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（305）：`any_allin.webp` `any_backup.webp` `any_bandage.webp` `any_cleanse.webp` `any_drill.webp` `any_first.webp` `any_flash.webp` `any_gamble.webp` `any_hold.webp` `any_last.webp` `any_mark.webp` `any_net.webp` `any_overdrive.webp` `any_radio.webp` `any_ration.webp` `any_regroup.webp` `any_smoke.webp` `any_support.webp` `any_swap.webp` `any_trim.webp` `bluep_antidote.webp` `bluep_block.webp` `bluep_catalyze.webp` `bluep_coat.webp` `bluep_double.webp` `bluep_extract.webp` `bluep_gland.webp` `bluep_hop.webp` `bluep_lethal.webp` `bluep_numb.webp` `bluep_onset.webp` `bluep_pierce.webp` `bluep_quick.webp` `bluep_quiver.webp` `bluep_relay.webp` `bluep_spray.webp` `bluep_spread.webp` `bluep_string.webp` `bluep_sweets.webp` `bluep_touch.webp` …
+
+## `public/_v024/minigames/pass/media/expedition/chips` <a id="g-1baf5c75bf"></a>
+
+> （待补）
+
+- 数量 13 · 总字节 92,382 · 格式 webp×13
+- 尺寸分布：192x192×13
+- 命名形态（数字记作 #）：`charge.webp`×1、`circuit.webp`×1、`echo.webp`×1、`hold.webp`×1、`light.webp`×1、`nimble.webp`×1
+- 首尾文件名：`charge.webp` `circuit.webp` `echo.webp` … `relay.webp` `resonate.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（13）：`charge.webp` `circuit.webp` `echo.webp` `hold.webp` `light.webp` `nimble.webp` `notch.webp` `over.webp` `prime.webp` `reap.webp` `recall.webp` `relay.webp` `resonate.webp`
+
+## `public/_v024/minigames/pass/media/expedition/fields` <a id="g-76744f1bd3"></a>
+
+> （待补）
+
+- 数量 12 · 总字节 292,080 · 格式 webp×12
+- 尺寸分布：1920x1080×12
+- 命名形态（数字记作 #）：`#-#.webp`×6、`boss-blacksnake.webp`×1、`boss-crownslayer.webp`×1、`boss-frostnova.webp`×1、`boss-patriot.webp`×1、`boss-skullshatterer.webp`×1
+- 首尾文件名：`1-1.webp` `1-2.webp` `2-1.webp` … `boss-skullshatterer.webp` `boss-talulah.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（12）：`1-1.webp` `1-2.webp` `2-1.webp` `2-2.webp` `3-1.webp` `3-2.webp` `boss-blacksnake.webp` `boss-crownslayer.webp` `boss-frostnova.webp` `boss-patriot.webp` `boss-skullshatterer.webp` `boss-talulah.webp`
+
+## `public/_v024/minigames/pass/media/expedition/props` <a id="g-9005a9519e"></a>
+
+> （待补）
+
+- 数量 79 · 总字节 1,587,232 · 格式 webp×79
+- 尺寸分布：512x512×78、600x800×1
+- 命名形态（数字记作 #）：`dice_#.webp`×6、`lock_ring_#.webp`×3、`backpack.webp`×1、`badge.webp`×1、`bell_body.webp`×1、`bell_tongue.webp`×1
+- 首尾文件名：`backpack.webp` `badge.webp` `bell_body.webp` … `wheel.webp` `wheel_pointer.webp`
+- 引用来源：`public/_v024/minigames/pass/expedition/css/fates.css :: css:url()`（1 张）
+- 未被引用的文件（78）：`backpack.webp` `badge.webp` `bell_body.webp` `bell_tongue.webp` `bill.webp` `bomb_case.webp` `bomb_panel.webp` `book_open.webp` `book_page.webp` `bottle_middle.webp` `bottle_shards.webp` `bottle_thick.webp` `bottle_thin.webp` `bounty_bag.webp` `cash.webp` `chest_burst.webp` `chest_closed.webp` `chest_open.webp` `claw.webp` `clock_face.webp` `clock_hour.webp` `clock_second.webp` `cup.webp` `cup_ball.webp` `dagger.webp` `dessert.webp` `dice_1.webp` `dice_2.webp` `dice_3.webp` `dice_4.webp` `dice_5.webp` `dice_6.webp` `drawer_door.webp` `drawer_open.webp` `envelope.webp` `feed_bowl.webp` `file_flap.webp` `file_pouch.webp` `furnace_body.webp` `furnace_fire.webp` …
+
+## `public/_v024/minigames/pass/media/expedition/relics` <a id="g-bb3a82f406"></a>
+
+> （待补）
+
+- 数量 114 · 总字节 1,156,210 · 格式 webp×114
+- 尺寸分布：192x192×114
+- 命名形态（数字记作 #）：`anchor.webp`×1、`arrowhead.webp`×1、`ash.webp`×1、`backpack.webp`×1、`badge.webp`×1、`bandage.webp`×1
+- 首尾文件名：`anchor.webp` `arrowhead.webp` `ash.webp` … `wolf_tag.webp` `wool.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（114）：`anchor.webp` `arrowhead.webp` `ash.webp` `backpack.webp` `badge.webp` `bandage.webp` `banner.webp` `blackbox.webp` `blade.webp` `bone_dice.webp` `bookmark.webp` `bulwark.webp` `burnt_page.webp` `cap.webp` `card.webp` `casing.webp` `clapper.webp` `clown_nose.webp` `coin.webp` `compost.webp` `contract.webp` `core.webp` `crown.webp` `dart.webp` `daypack.webp` `dice.webp` `domino.webp` `doorbell.webp` `ember_jar.webp` `feather.webp` `fifth.webp` `flare.webp` `gasmask.webp` `geta.webp` `glove.webp` `guestbook.webp` `halo.webp` `heart.webp` `helmet.webp` `herbal_tea.webp` …
+
+## `public/_v024/minigames/pass/media/expedition/scenes` <a id="g-0a98f86128"></a>
+
+> （待补）
+
+- 数量 34 · 总字节 2,564,874 · 格式 webp×34
+- 尺寸分布：1920x1080×34
+- 命名形态（数字记作 #）：`alley.webp`×1、`archive.webp`×1、`bar.webp`×1、`beach.webp`×1、`castle.webp`×1、`cloister.webp`×1
+- 首尾文件名：`alley.webp` `archive.webp` `bar.webp` … `treasury.webp` `warship.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（34）：`alley.webp` `archive.webp` `bar.webp` `beach.webp` `castle.webp` `cloister.webp` `concert.webp` `corridor.webp` `deck.webp` `ecolab.webp` `engineer.webp` `farm.webp` `forge.webp` `icelake.webp` `kitchen.webp` `kjerag.webp` `laterano.webp` `lounge.webp` `lungmen.webp` `lungmen_street.webp` `mansion.webp` `market.webp` `office.webp` `pawnshop.webp` `rhinelab.webp` `ruins.webp` `safehouse.webp` `snowpath.webp` `syracusa.webp` `teahouse.webp` `tent.webp` `training.webp` `treasury.webp` `warship.webp`
+
 ## `public/_v024/minigames/pass/media/play` <a id="g-c4f7722a4b"></a>
 
 > 远征大厅的海报 `expedition.webp`，透明底、高 960；首页用的小图在 `home/`。由 `design/play/make-posters.py` 生成。
@@ -263,6 +360,17 @@
 - 命名形态（数字记作 #）：`char_#_chen#_#.webp`×8、`char_#_amiya_#.webp`×4、`char_#_kalts_#.webp`×4、`char_#_chen_#.webp`×4、`char_#_huang_#.webp`×4、`char_#_skadi#_#.webp`×4
 - 首尾文件名：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_002_amiya_3.webp` … `char_502_nblade_1.webp` `char_503_rang_1.webp`
 - 引用来源：`app/catalog.js :: 模板 ./media/thumbs/${operator.id}_${stage}.webp (L78)`（1062 张）
+
+## `public/_v024/minigames/pass/media/units/face` <a id="g-920120f31c"></a>
+
+> （待补）
+
+- 数量 50 · 总字节 800,798 · 格式 webp×50
+- 尺寸分布：384x384×50
+- 命名形态（数字记作 #）：`token_#_mlyss_wtrman_#.webp`×2、`enemy_#_gopro.webp`×1、`enemy_#_bigbo.webp`×1、`enemy_#_nsabr.webp`×1、`enemy_#_ncbow.webp`×1、`enemy_#_shield.webp`×1
+- 首尾文件名：`enemy_1000_gopro.webp` `enemy_1001_bigbo.webp` `enemy_1002_nsabr.webp` … `token_10030_mlyss_wtrman_3.webp` `token_10043_necras_skeltn.webp`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（50）：`enemy_1000_gopro.webp` `enemy_1001_bigbo.webp` `enemy_1002_nsabr.webp` `enemy_1003_ncbow.webp` `enemy_1006_shield.webp` `enemy_1007_slime.webp` `enemy_1010_demon.webp` `enemy_1011_wizard.webp` `enemy_1012_dcross.webp` `enemy_1015_litamr.webp` `enemy_1016_diaman.webp` `enemy_1019_jshoot.webp` `enemy_1021_bslime.webp` `enemy_1022_dmage.webp` `enemy_1025_reveng.webp` `enemy_1027_mob.webp` `enemy_1041_lazerd.webp` `enemy_1043_zomsbr.webp` `enemy_1044_zomstr_2.webp` `enemy_1062_rager_2.webp` `enemy_1063_rageth.webp` `enemy_1064_snsbr.webp` `enemy_1066_snbow.webp` `enemy_1067_snslime.webp` `enemy_1068_snmage.webp` `enemy_1069_icebrk.webp` `enemy_1072_dlancer.webp` `enemy_1074_dbskar_2.webp` `enemy_1075_dmgswd.webp` `enemy_1078_sotisc.webp` `enemy_1080_sotidp.webp` `enemy_1081_sotisd_2.webp` `enemy_1090_mdsnpr.webp` `enemy_1091_mdhmmr.webp` `enemy_1092_mdgint.webp` `enemy_1111_ucommd.webp` `enemy_1500_skulsr.webp` `enemy_1501_demonk.webp` `enemy_1502_crowns.webp` `enemy_1503_talula.webp` …
 
 ## 内容完全相同的图片
 

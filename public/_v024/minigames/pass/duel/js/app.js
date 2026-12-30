@@ -1,14 +1,14 @@
 // 九宫对弈的入口：四个页面的切换，进来时取数据，第一次来先走引导。
-import { createTabs, esc, icon, onShow, toast } from '../../play/shell.js?v=20261230-88';
-import { arenaPage } from './arena.js?v=20261230-88';
-import { loadHome, recall, store } from './data.js?v=20261230-88';
-import { deckPage } from './deck.js?v=20261230-88';
-import { homePage } from './home.js?v=20261230-88';
-import { openLesson } from './lesson.js?v=20261230-88';
-import { openManual } from './manual.js?v=20261230-88';
-import { inMatch } from './match.js?v=20261230-88';
-import { rankPage } from './rank.js?v=20261230-88';
-import { keeperFoe, nav, openVersus } from './versus.js?v=20261230-88';
+import { createTabs, esc, icon, onShow, toast } from '../../play/shell.js?v=20261230-89';
+import { arenaPage } from './arena.js?v=20261230-89';
+import { loadHome, recall, store } from './data.js?v=20261230-89';
+import { deckPage } from './deck.js?v=20261230-89';
+import { homePage } from './home.js?v=20261230-89';
+import { openLesson } from './lesson.js?v=20261230-89';
+import { openManual } from './manual.js?v=20261230-89';
+import { inMatch } from './match.js?v=20261230-89';
+import { rankPage } from './rank.js?v=20261230-89';
+import { keeperFoe, nav, openVersus } from './versus.js?v=20261230-89';
 
 const PAGES = { home: homePage, arena: arenaPage, deck: deckPage, rank: rankPage };
 const TABS = [['home', 'grid', '对局'], ['arena', 'flag', '擂台'], ['deck', 'cards', '牌组'], ['rank', 'users', '榜单']];

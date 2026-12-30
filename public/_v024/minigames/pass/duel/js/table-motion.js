@@ -1,7 +1,7 @@
 // 对局里的动画：发牌、落子、翻面、大字提示、比分拉锯。都只动 transform 和 opacity，减少动态效果时直接到位。
-import { isStill, sound } from '../../play/shell.js?v=20261230-88';
-import { dressPiece, pieceHtml } from './piece.js?v=20261230-88';
-import { paintScore } from './table-view.js?v=20261230-88';
+import { isStill, sound } from '../../play/shell.js?v=20261230-89';
+import { dressPiece, pieceHtml } from './piece.js?v=20261230-89';
+import { paintScore } from './table-view.js?v=20261230-89';
 
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const OUT = 'cubic-bezier(.2, .8, .3, 1)';

@@ -1,10 +1,10 @@
 // 问号房间的棋盘总表：小游戏在 boards-games.js，有后果的在 boards-fates.js，改造牌、作战和探索在 boards-more.js，剧情在 boards-tale.js，这里放剩下的几种。
-import { FATES } from './boards-fates.js?v=20261230-87';
-import { GAMES } from './boards-games.js?v=20261230-87';
-import { MORE } from './boards-more.js?v=20261230-87';
-import { TALES } from './boards-tale.js?v=20261230-87';
-import { chest } from './chest.js?v=20261230-87';
-import { offerRow } from './tiles.js?v=20261230-87';
+import { FATES } from './boards-fates.js?v=20261230-89';
+import { GAMES } from './boards-games.js?v=20261230-89';
+import { MORE } from './boards-more.js?v=20261230-89';
+import { TALES } from './boards-tale.js?v=20261230-89';
+import { chest } from './chest.js?v=20261230-89';
+import { offerRow } from './tiles.js?v=20261230-89';
 
 const offers = ({ offers: list }, options) => (list?.length ? offerRow(list, options) : '');
 

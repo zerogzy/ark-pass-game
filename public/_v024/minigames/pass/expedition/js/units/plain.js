@@ -1,5 +1,5 @@
 // 开不了 WebGL 的浏览器：画成不动的剪影，站位、朝向、受击变亮还在，仗能照常打。
-import { ghostModel } from './ghost.js?v=20261230-87';
+import { ghostModel } from './ghost.js?v=20261230-89';
 
 const pictures = new Map();
 

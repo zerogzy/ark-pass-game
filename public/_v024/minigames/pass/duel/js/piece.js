@@ -1,6 +1,6 @@
 // 一张牌的样子：半身像铺满，四边的点数和职业。手牌、棋子、牌组里都用它，大小由外面的格子定，字号跟着格子走。
-import { jobIcon } from '../../play/icons.js?v=20261230-88';
-import { bust, info } from './data.js?v=20261230-88';
+import { jobIcon } from '../../play/icons.js?v=20261230-89';
+import { bust, info } from './data.js?v=20261230-89';
 
 /** 10 显示成 A。 */
 export const digit = (edge) => (edge === 10 ? 'A' : String(edge));

@@ -1,12 +1,12 @@
 // 干员剧情（上）：叙拉古的雨、打瓶子、剪线、交警徽、挨拳、别人的记忆。每间一个主体，占满半屏以上。
 // board(房间) 画主体；play(动作的上下文) 演刚才那一步，返回多久以后亮结果；marked(框, 选中的牌) 在点牌的时候调用。
-import { esc, sound } from '../../play/shell.js?v=20261230-87';
-import { cardHtml } from './card.js?v=20261230-87';
-import { move, shake } from './fx.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { MORE_TALES } from './tales-b.js?v=20261230-87';
-import { acts, flash, flood, markCard, prop, react, scatter, slice, spotIn, tagOf, weather } from './tales-kit.js?v=20261230-87';
-import { bigTile, pips, slotOf } from './tiles.js?v=20261230-87';
+import { esc, sound } from '../../play/shell.js?v=20261230-89';
+import { cardHtml } from './card.js?v=20261230-89';
+import { move, shake } from './fx.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { MORE_TALES } from './tales-b.js?v=20261230-89';
+import { acts, flash, flood, markCard, prop, react, scatter, slice, spotIn, tagOf, weather } from './tales-kit.js?v=20261230-89';
+import { bigTile, pips, slotOf } from './tiles.js?v=20261230-89';
 
 const told = (events, what) => events.find((event) => event.type === 'room' && event.what === what);
 const canPick = (options, id) => options.find((option) => option.id === id)?.pick?.uids || [];

@@ -1,11 +1,11 @@
 // 局内顶上的常驻条：第几层、生命、补给、一排收藏品、牌组和菜单。作战时生命在四人脚下，这里只留层数和补给。
-import { ask, back, icon as shellIcon, openSheet, rollNumber, sound } from '../../play/shell.js?v=20261230-87';
-import { artImage } from './art.js?v=20261230-87';
-import { bandChip, showBand, taskCount } from './band.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { showRules } from './rules.js?v=20261230-87';
-import { game, pace } from './store.js?v=20261230-87';
-import { pickInstall, showCards, showRelics } from './views.js?v=20261230-87';
+import { ask, back, icon as shellIcon, openSheet, rollNumber, sound } from '../../play/shell.js?v=20261230-89';
+import { artImage } from './art.js?v=20261230-89';
+import { bandChip, showBand, taskCount } from './band.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { showRules } from './rules.js?v=20261230-89';
+import { game, pace } from './store.js?v=20261230-89';
+import { pickInstall, showCards, showRelics } from './views.js?v=20261230-89';
 
 const hud = document.querySelector('#hud');
 const KIND = { battle: '作战', elite: '强敌', boss: '首领' };

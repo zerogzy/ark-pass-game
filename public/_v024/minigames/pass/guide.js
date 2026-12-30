@@ -1,6 +1,6 @@
 // 首页的轮播、系统公告和活动。内容在 guide-content.js，这里负责画出来、自动翻页和拖动。
-import { GUIDE_EVENTS, GUIDE_NOTICES, GUIDE_SLIDES } from './guide-content.js?v=20261230-88';
-import { castPicture } from './play-art.js?v=20261230-88';
+import { GUIDE_EVENTS, GUIDE_NOTICES, GUIDE_SLIDES } from './guide-content.js?v=20261230-89';
+import { castPicture } from './play-art.js?v=20261230-89';
 
 const $ = (selector) => document.querySelector(selector);
 const AUTO_MS = 5500;

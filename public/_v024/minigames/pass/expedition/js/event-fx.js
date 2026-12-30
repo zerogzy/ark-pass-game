@@ -1,11 +1,11 @@
 // 房间里每一步的动静：翻开、开箱、转盘、砸中、打响。棋盘已经画成最新的样子，这里在上面补播一遍。
-import { sound } from '../../play/shell.js?v=20261230-87';
-import { SLICE } from './boards-games.js?v=20261230-87';
-import { field } from './field.js?v=20261230-87';
-import { move, shake } from './fx.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { prop, stack } from './things.js?v=20261230-87';
-import { faceTile } from './tiles.js?v=20261230-87';
+import { sound } from '../../play/shell.js?v=20261230-89';
+import { SLICE } from './boards-games.js?v=20261230-89';
+import { field } from './field.js?v=20261230-89';
+import { move, shake } from './fx.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { prop, stack } from './things.js?v=20261230-89';
+import { faceTile } from './tiles.js?v=20261230-89';
 
 const FLIP = [{ transform: 'rotateY(90deg)' }, { transform: 'none' }];
 const POP = [{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: 0.6 }, { transform: 'none' }];

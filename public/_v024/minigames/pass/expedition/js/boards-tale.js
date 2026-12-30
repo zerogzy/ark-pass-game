@@ -1,7 +1,7 @@
 // 剧情类房间的棋盘：打瓶子、剪线、挨拳、找人、翻页、敲铃、割田、悬赏、箱子的线索。
-import { esc } from '../../play/shell.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { faceTile, offerRow, pips, slotOf, small } from './tiles.js?v=20261230-87';
+import { esc } from '../../play/shell.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { faceTile, offerRow, pips, slotOf, small } from './tiles.js?v=20261230-89';
 
 function bottles({ bullets, bottles: list }, options) {
   return `<p class="ex-ammo">子弹${pips(bullets, 6, 'is-ammo')}</p><div class="ex-bottles">${list.map(({ need, face, hit }, index) => (

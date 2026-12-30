@@ -1,8 +1,8 @@
 // 房间里见分晓的那一下：得手、炸了、赌输了，铺满全屏演一拍，再回到棋盘。
-import { isStill, sound } from '../../play/shell.js?v=20261230-87';
-import { move, shake, span } from './fx.js?v=20261230-87';
-import { pace } from './store.js?v=20261230-87';
-import { faceTile } from './tiles.js?v=20261230-87';
+import { isStill, sound } from '../../play/shell.js?v=20261230-89';
+import { move, shake, span } from './fx.js?v=20261230-89';
+import { pace } from './store.js?v=20261230-89';
+import { faceTile } from './tiles.js?v=20261230-89';
 
 const HANDS = { win: ['赢了', 'good'], lose: ['输了', 'bad'], tie: ['平手', 'even'] };
 /** 前面还有动作要播的，等它播完再亮结果。 */

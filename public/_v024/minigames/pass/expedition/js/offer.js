@@ -1,11 +1,11 @@
 // 三选一：左边是战果，右边三张大牌摆成一排，点一张选中。战利品和首领的收藏品都用它。
-import { esc, openSheet, sound } from '../../play/shell.js?v=20261230-87';
-import { cardHtml } from './card.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { clearMinis, showMinis } from './minis.js?v=20261230-87';
-import { setHtml } from './scenes.js?v=20261230-87';
-import { game } from './store.js?v=20261230-87';
-import { chipMark, relicMark } from './views.js?v=20261230-87';
+import { esc, openSheet, sound } from '../../play/shell.js?v=20261230-89';
+import { cardHtml } from './card.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { clearMinis, showMinis } from './minis.js?v=20261230-89';
+import { setHtml } from './scenes.js?v=20261230-89';
+import { game } from './store.js?v=20261230-89';
+import { chipMark, relicMark } from './views.js?v=20261230-89';
 
 const stage = document.querySelector('#stage');
 const foot = document.querySelector('#go');

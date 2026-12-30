@@ -1,9 +1,9 @@
 // 路线图：从左往右走，能拖着看，打开时停在现在的位置。首领在路的尽头，滑到头才看得见整张脸，平时右上角只留一块名牌。
-import { sound } from '../../play/shell.js?v=20261230-87';
-import { bossArt, bossOf } from './art.js?v=20261230-87';
-import { field, pointOf } from './field.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { act, game } from './store.js?v=20261230-87';
+import { sound } from '../../play/shell.js?v=20261230-89';
+import { bossArt, bossOf } from './art.js?v=20261230-89';
+import { field, pointOf } from './field.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { act, game } from './store.js?v=20261230-89';
 
 const stage = document.querySelector('#stage');
 export const NODE_NAMES = { battle: '作战', elite: '强敌', event: '际遇', shop: '行商', rest: '休整', chest: '宝箱', boss: '首领' };

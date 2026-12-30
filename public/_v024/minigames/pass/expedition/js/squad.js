@@ -1,13 +1,13 @@
 // 选角色：上面是正在看的这一位，中间是能选的干员，点一位就看他、再点上场。选好的一到三位在最底下，两两之间写着怎么配合。
-import { api, esc, run as guard, sound, toast } from '../../play/shell.js?v=20261230-87';
-import { bust, figure } from './art.js?v=20261230-87';
-import { cardHtml } from './card.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { currentDepth } from './lobby.js?v=20261230-87';
-import { easeOf, shortOf, toneOf } from './ops.js?v=20261230-87';
-import { getRoster, keepSquad, savedSquad, SIZE } from './roster.js?v=20261230-87';
-import { getGuide, startRun } from './store.js?v=20261230-87';
-import { showCards, zoomCard } from './views.js?v=20261230-87';
+import { api, esc, run as guard, sound, toast } from '../../play/shell.js?v=20261230-89';
+import { bust, figure } from './art.js?v=20261230-89';
+import { cardHtml } from './card.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { currentDepth } from './lobby.js?v=20261230-89';
+import { easeOf, shortOf, toneOf } from './ops.js?v=20261230-89';
+import { getRoster, keepSquad, savedSquad, SIZE } from './roster.js?v=20261230-89';
+import { getGuide, startRun } from './store.js?v=20261230-89';
+import { showCards, zoomCard } from './views.js?v=20261230-89';
 
 const stage = document.querySelector('#stage');
 const foot = document.querySelector('#go');

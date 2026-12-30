@@ -9,7 +9,7 @@
 // 由 still.mjs 打开：领任务单，逐张画成透明底 PNG 交回去。画法和游戏里用的是同一套代码。
 const base = '/_v024/minigames/pass/expedition/js/units/';
 const [{ loadModel }, { createPose }, { createMesh, createPainter }] = await Promise.all(
-  ['model.js', 'pose.js', 'paint.js'].map((name) => import(`${base}${name}?v=20261230-87`)),
+  ['model.js', 'pose.js', 'paint.js'].map((name) => import(`${base}${name}?v=20261230-89`)),
 );
 const canvas = document.createElement('canvas');
 canvas.width = 2048;

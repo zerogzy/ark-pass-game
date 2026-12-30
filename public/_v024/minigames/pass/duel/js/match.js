@@ -1,13 +1,13 @@
 // 一局对弈：接住操作，先在本地把自己这一步演出来，再接着演服务器给的对手那一步，最后按服务器的局面校准。
 // 和谁下由 driver 决定：正式对局是 serverDriver，引导里的练习局在 lesson.js。
-import { JOBS, jobIcon } from '../../play/icons.js?v=20261230-88';
-import { api, ask, esc, onShow, openSheet, pushBack, setBalance, sound, toast } from '../../play/shell.js?v=20261230-88';
-import { info, nameOf, store } from './data.js?v=20261230-88';
-import { pieceHtml } from './piece.js?v=20261230-88';
-import { bindPointer } from './pointer.js?v=20261230-88';
-import { applyEvent, playOut } from './rules.js?v=20261230-88';
-import { boostPieces, deal, dropPiece, flipWave, shout, sleep } from './table-motion.js?v=20261230-88';
-import { paintPrompt, syncTable, tableHtml, warmArt } from './table-view.js?v=20261230-88';
+import { JOBS, jobIcon } from '../../play/icons.js?v=20261230-89';
+import { api, ask, esc, onShow, openSheet, pushBack, setBalance, sound, toast } from '../../play/shell.js?v=20261230-89';
+import { info, nameOf, store } from './data.js?v=20261230-89';
+import { pieceHtml } from './piece.js?v=20261230-89';
+import { bindPointer } from './pointer.js?v=20261230-89';
+import { applyEvent, playOut } from './rules.js?v=20261230-89';
+import { boostPieces, deal, dropPiece, flipWave, shout, sleep } from './table-motion.js?v=20261230-89';
+import { paintPrompt, syncTable, tableHtml, warmArt } from './table-view.js?v=20261230-89';
 
 /** 对手至少想这么久，不然看不清自己刚翻了什么。 */
 const THINK_MS = 720;

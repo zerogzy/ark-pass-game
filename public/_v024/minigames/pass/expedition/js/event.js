@@ -1,16 +1,16 @@
 // 问号房间：铺满的场景里站着在场的人，中间是棋盘，旁边是话和选项。棋盘怎么画在 boards.js，刚才那一步的动静在 event-fx.js。
-import { esc, isStill, sound, toast } from '../../play/shell.js?v=20261230-87';
-import { boardOf, isShow } from './boards.js?v=20261230-87';
-import { playRoom, haulOf } from './event-fx.js?v=20261230-87';
-import { clearMinis, showMinis, showPet } from './minis.js?v=20261230-87';
-import { playMoment } from './moments.js?v=20261230-87';
-import { idTone } from './ops.js?v=20261230-87';
-import { setHtml } from './scenes.js?v=20261230-87';
-import { game } from './store.js?v=20261230-87';
-import { taleOf } from './tales.js?v=20261230-87';
-import { spotIn } from './tales-kit.js?v=20261230-87';
-import { faceTile } from './tiles.js?v=20261230-87';
-import { pickCards, pickThing } from './views.js?v=20261230-87';
+import { esc, isStill, sound, toast } from '../../play/shell.js?v=20261230-89';
+import { boardOf, isShow } from './boards.js?v=20261230-89';
+import { playRoom, haulOf } from './event-fx.js?v=20261230-89';
+import { clearMinis, showMinis, showPet } from './minis.js?v=20261230-89';
+import { playMoment } from './moments.js?v=20261230-89';
+import { idTone } from './ops.js?v=20261230-89';
+import { setHtml } from './scenes.js?v=20261230-89';
+import { game } from './store.js?v=20261230-89';
+import { taleOf } from './tales.js?v=20261230-89';
+import { spotIn } from './tales-kit.js?v=20261230-89';
+import { faceTile } from './tiles.js?v=20261230-89';
+import { pickCards, pickThing } from './views.js?v=20261230-89';
 
 const stage = document.querySelector('#stage');
 let send = () => undefined;

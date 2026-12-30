@@ -68,7 +68,7 @@
 
 .ex-stack > .is-pot_sprout { animation: ex-grow .9s .3s cubic-bezier(.2, 1.6, .4, 1) both; transform-origin: 50% 62%; }
 @keyframes ex-grow { from { transform: scale(0); } }
-.ex-seed { display: block; width: .8rem; height: 1.1rem; border-radius: .07rem; background: url("../../media/expedition/props/card_back.webp?v=20261230-87") center / cover; rotate: -8deg; }
+.ex-seed { display: block; width: .8rem; height: 1.1rem; border-radius: .07rem; background: url("../../media/expedition/props/card_back.webp?v=20261230-89") center / cover; rotate: -8deg; }
 .is-coin > i { width: 1.16rem; height: 1.16rem; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #ffe6a6, #d99c2c 62%, #8d5c10); color: #4a2e05; }
 .is-coin.is-dark > i { background: radial-gradient(circle at 36% 30%, #747b88, #30343d 62%, #14161b); color: #fff; }
 .in-planter .ex-pot, .ex-vine > .ex-pot { height: 2.3rem; }

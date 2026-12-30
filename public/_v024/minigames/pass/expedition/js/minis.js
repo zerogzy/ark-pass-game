@@ -1,8 +1,8 @@
 // 战斗以外的页面上摆小人：拿牌页庆祝、宝箱旁边围着看、结算合影。同时只有一处。
-import { isStill } from '../../play/shell.js?v=20261230-87';
-import { boxOf, field } from './field.js?v=20261230-87';
-import { UNIT } from './stage-plan.js?v=20261230-87';
-import { createUnits } from './units/index.js?v=20261230-87';
+import { isStill } from '../../play/shell.js?v=20261230-89';
+import { boxOf, field } from './field.js?v=20261230-89';
+import { UNIT } from './stage-plan.js?v=20261230-89';
+import { createUnits } from './units/index.js?v=20261230-89';
 
 let live = null;
 

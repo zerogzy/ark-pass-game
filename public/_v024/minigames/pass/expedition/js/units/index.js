@@ -1,9 +1,9 @@
 // 作战舞台上的小人：一个画布画全场。接口说明在文件末尾导出的 createUnits。
-import { createActor } from './actor.js?v=20261230-87';
-import { ghostModel } from './ghost.js?v=20261230-87';
-import { loadModel } from './model.js?v=20261230-87';
-import { createMesh, createPainter } from './paint.js?v=20261230-87';
-import { drawPlain } from './plain.js?v=20261230-87';
+import { createActor } from './actor.js?v=20261230-89';
+import { ghostModel } from './ghost.js?v=20261230-89';
+import { loadModel } from './model.js?v=20261230-89';
+import { createMesh, createPainter } from './paint.js?v=20261230-89';
+import { drawPlain } from './plain.js?v=20261230-89';
 
 const MEDIA = new URL('../../../media/units/', import.meta.url).href;
 /** 骨架单位换成像素：普通干员约 400 个单位，画成 170 像素高。 */
@@ -15,7 +15,7 @@ const models = new Map();
 /** 同一个小人只下载一次；失败的给替身，下次再要时重新试。 */
 function modelOf(id) {
   if (!models.has(id)) {
-    models.set(id, loadModel(`${MEDIA}${id}.bin?v=20261230-87`).catch(() => {
+    models.set(id, loadModel(`${MEDIA}${id}.bin?v=20261230-89`).catch(() => {
       models.delete(id);
       return ghostModel(id);
     }));

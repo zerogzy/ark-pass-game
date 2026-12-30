@@ -1,5 +1,5 @@
 // 一个小人的动作安排：播什么、播到哪、什么时候算命中、播完回到哪里。不管画。
-import { createPose } from './pose.js?v=20261230-87';
+import { createPose } from './pose.js?v=20261230-89';
 
 /** 没有动作的替身也要走完流程：假装打一下，这么久，这时命中。 */
 const EMPTY = { seconds: 0.5, hits: [0.2] };

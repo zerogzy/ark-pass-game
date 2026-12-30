@@ -2,10 +2,10 @@
 
 > 本文件由 `tools/verify.mjs` 自动生成，不是手写的结论。每一行数字都来自一次真实的程序比对，可以随时重跑复现。
 
-- 生成时间：2026-12-30T01:05:38.926Z
-- 对应提交：`cb44f20e262ca11b6234f5323b1c5432cea0cfe8`（分支 zerogzy/modes-base），加上 99 个文件的未提交改动
-- 索引规模：文件 6781（图片 6405 + 非图片 376），文本 140931 行，索引单元 14200 个（其中需语义描述 5956 个）
-- 总结论：**校验 21/21 通过；变异自测 17/17 被检出**
+- 生成时间：2026-12-30T03:50:21.695Z
+- 对应提交：`9cb644cec214d4aba7e0af856267fc091f1162fe`（分支 zerogzy/modes-base），加上 130 个文件的未提交改动
+- 索引规模：文件 7691（图片 7033 + 非图片 658），文本 192950 行，索引单元 21720 个（其中需语义描述 10058 个）
+- 总结论：**校验 18/21 通过；变异自测 17/17 被检出**
 
 ## 1. 「不漏」在这里的确切含义
 
@@ -18,7 +18,7 @@
 | 说明 | 每个应描述的单元、每个文件、每个素材目录都有说明，且说明对应的是当前这版源码；总览提到了每个模块 | I1、I2、K |
 | 文档 | 上述每个文件、每个单元都实际出现在 Markdown 索引中 | J |
 
-说明文字的来源：709 条是首次建索引时写的，由另一个代理对照源码复核过（其中改正 34 条）；5645 条是之后随代码改动更新的，由改代码的人对照源码填写，没有第二方复核。
+说明文字的来源：713 条是首次建索引时写的，由另一个代理对照源码复核过（其中改正 34 条）；5467 条是之后随代码改动更新的，由改代码的人对照源码填写，没有第二方复核。
 
 为避免「提取器自己检查自己」，校验刻意使用了与提取不同的手段：另一套解析器、不经解析的正则扫描、真实运行。
 
@@ -36,27 +36,27 @@
 
 | 编号 | 校验项 | 结果 | 实测数字 |
 |---|---|---|---|
-| A1 | 文件清点：git 看得见的文件 ⇄ 索引 | ✅ 通过 | git可见 6781，索引 6781，仅git 0，仅索引 0 |
-| A2 | 文件清点：磁盘遍历 ⇄ 索引 | ✅ 通过 | 磁盘 6781，索引 6781，仅磁盘 0，仅索引 0 |
-| A3 | 内容一致：索引与 HEAD 的差异 ⇄ git 报告的未提交改动 | ✅ 通过 | HEAD文件 6781，索引 6781，与HEAD一致 6682，未提交改动 99，commit cb44f20e |
-| A4 | 内容一致：磁盘文件重新哈希 ⇄ 索引 | ✅ 通过 | 已哈希 6781，原始字节一致 6444，仅换行符不同 337，不一致 0 |
-| B | 行覆盖：每个文本文件的每个非空行都落在某个索引单元内 | ✅ 通过 | 文本文件 374，总行数 140931，非空行 136857，未覆盖 0 |
-| C1 | JS 函数/类/顶层语句：第二解析器(meriyah)清点 ⇄ 索引 | ✅ 通过 | JS文件(含内联脚本所在HTML) 258，函数 5159，类 5，顶层语句 3787 |
-| C2 | JS 声明：正则逐行扫描 ⇄ 索引 | ✅ 通过 | function声明 1338，函数赋值 690，class 5，顶格变量 1254，addEventListener 194，process.env 48 |
+| A1 | 文件清点：git 看得见的文件 ⇄ 索引 | ✅ 通过 | git可见 7691，索引 7691，仅git 0，仅索引 0 |
+| A2 | 文件清点：磁盘遍历 ⇄ 索引 | ✅ 通过 | 磁盘 7691，索引 7691，仅磁盘 0，仅索引 0 |
+| A3 | 内容一致：索引与 HEAD 的差异 ⇄ git 报告的未提交改动 | ✅ 通过 | HEAD文件 7690，索引 7691，与HEAD一致 7561，未提交改动 130，commit 9cb644ce |
+| A4 | 内容一致：磁盘文件重新哈希 ⇄ 索引 | ✅ 通过 | 已哈希 7691，原始字节一致 7257，仅换行符不同 434，不一致 0 |
+| B | 行覆盖：每个文本文件的每个非空行都落在某个索引单元内 | ✅ 通过 | 文本文件 656，总行数 192950，非空行 186868，未覆盖 0 |
+| C1 | JS 函数/类/顶层语句：第二解析器(meriyah)清点 ⇄ 索引 | ✅ 通过 | JS文件(含内联脚本所在HTML) 414，函数 8602，类 7，顶层语句 6128 |
+| C2 | JS 声明：正则逐行扫描 ⇄ 索引 | ✅ 通过 | function声明 1840，函数赋值 1134，class 7，顶格变量 2179，addEventListener 208，process.env 50 |
 | C3 | 后端路由：运行时路由表 ⇄ 索引 | ✅ 通过 | 运行时路由 71，其中 Fastify 自动补的 HEAD 7，索引路由 64 |
-| C4 | 后端导出：运行时模块导出名 ⇄ 索引 | ✅ 通过 | 模块 74，导出名 406 |
-| D1 | CSS 规则：第二解析器(css-tree)清点 ⇄ 索引 | ✅ 通过 | 样式表 37，规则 3342，at规则 159 |
-| D2 | CSS 规则：数花括号 ⇄ 索引 | ✅ 通过 | 花括号 3501 |
-| E1 | HTML id/class/data-*：第二解析器(htmlparser2)清点 ⇄ 索引 | ✅ 通过 | HTML文件 14，元素 1026，id 187，class 477，data-* 77 |
+| C4 | 后端导出：运行时模块导出名 ⇄ 索引 | ❌ 5 个问题 | 模块 151，导出名 639 |
+| D1 | CSS 规则：第二解析器(css-tree)清点 ⇄ 索引 | ✅ 通过 | 样式表 48，规则 4459，at规则 209 |
+| D2 | CSS 规则：数花括号 ⇄ 索引 | ✅ 通过 | 花括号 4668 |
+| E1 | HTML id/class/data-*：第二解析器(htmlparser2)清点 ⇄ 索引 | ✅ 通过 | HTML文件 16，元素 1084，id 187，class 477，data-* 77 |
 | E2 | HTML id：正则扫描 ⇄ 索引 | ✅ 通过 | id 187 |
 | F1 | SQLite schema：真实执行后查询系统表 ⇄ 索引 | ✅ 通过 | 表 29，列 191，索引 16 |
 | F2 | SQL 语句：正则清点 ⇄ 索引 | ✅ 通过 | CREATE TABLE 38，CREATE INDEX 16，语句 72 |
-| H1 | 图片素材：磁盘图片 ⇄ 索引条目 ⇄ 分组合计 | ✅ 通过 | 磁盘图片 6405，索引图片 6405，分组 22，分组合计 6405 |
+| H1 | 图片素材：磁盘图片 ⇄ 索引条目 ⇄ 分组合计 | ✅ 通过 | 磁盘图片 7033，索引图片 7033，分组 31，分组合计 7033 |
 | H2 | 卡面资源映射：data/card-assets.json ⇄ 磁盘（双向） | ✅ 通过 | 映射条目 1062，引用的卡面 1062，卡面文件 1062，引用的立绘 1062，立绘文件 1062 |
-| I1 | 说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明 | ✅ 通过 | 应描述单元 5956，建索引时经第二方复核 674，随改动更新 5282，文件小结 376，素材目录 22 |
-| I2 | 说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码 | ✅ 通过 | 对得上 6354，待核对 0 |
-| K | 总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到 | ✅ 通过 | 应提到 239 |
-| J | 文档完整：每个文件、每个单元都出现在 Markdown 索引里 | ✅ 通过 | 文档 15，应有锚点 21003，实有锚点 21003，文件 6781，单元 14200 |
+| I1 | 说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明 | ❌ 4567 个问题 | 应描述单元 10058，建索引时经第二方复核 678，随改动更新 5110，文件小结 658，素材目录 31 |
+| I2 | 说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码 | ❌ 707 个问题 | 对得上 5473，待核对 707 |
+| K | 总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到 | ✅ 通过 | 应提到 360 |
+| J | 文档完整：每个文件、每个单元都出现在 Markdown 索引里 | ✅ 通过 | 文档 15，应有锚点 29442，实有锚点 29442，文件 7691，单元 21720 |
 
 ### 各项的做法
 
@@ -69,6 +69,11 @@
 - **C2 JS 声明：正则逐行扫描 ⇄ 索引**：不经过任何解析器，直接用正则逐行匹配 function 声明、函数赋值、class、顶格变量声明、addEventListener、process.env，再到索引里按「文件+行号+名字」查找。
 - **C3 后端路由：运行时路由表 ⇄ 索引**：真实加载 app/server.js（Fastify 照常注册路由，不监听端口；数据库在系统临时目录），用 onRoute 钩子收集实际注册的路由，与索引的路由表比对。
 - **C4 后端导出：运行时模块导出名 ⇄ 索引**：对 app/ 下每个模块执行动态 import()，取 Object.keys(模块命名空间)，与索引中标记为导出的单元比对（admin.js 是命令行入口，不加载）。
+  - ❌ app/expedition/engine/battle.js：运行时导出 blockedReason，索引未标记
+  - ❌ app/expedition/engine/battle.js：运行时导出 needsTarget，索引未标记
+  - ❌ app/expedition/engine/effects.js：运行时导出 drawCards，索引未标记
+  - ❌ app/expedition/engine/effects.js：运行时导出 exhaustCard，索引未标记
+  - ❌ app/expedition/engine/room-kit.js：运行时导出 faceOf，索引未标记
 - **D1 CSS 规则：第二解析器(css-tree)清点 ⇄ 索引**：用 css-tree（与提取器所用的 postcss 无关）解析每个样式表与内联 <style>，取每条规则、每个 at 规则的起始行，与索引中 rule/atrule 单元比对。
 - **D2 CSS 规则：数花括号 ⇄ 索引**：不解析，去掉注释和字符串后直接数 "{" 的个数，应等于索引中 规则数 + 带块的 at 规则数。
 - **E1 HTML id/class/data-*：第二解析器(htmlparser2)清点 ⇄ 索引**：用 htmlparser2（与提取器所用的 parse5 无关）流式解析每个 HTML，收集所有 id、class、data-* 及其行号，与索引交叉表比对。
@@ -78,7 +83,47 @@
 - **H1 图片素材：磁盘图片 ⇄ 索引条目 ⇄ 分组合计**：磁盘上按扩展名数出的图片文件，与索引中 type=image 的条目、各目录分组的 count 之和三方比对；并检查每张图都读到了宽高。
 - **H2 卡面资源映射：data/card-assets.json ⇄ 磁盘（双向）**：独立读取 data/card-assets.json，逐条检查 face/art 指向的文件是否存在；再反向检查 card-faces、card-art 目录里的每个文件是否都被该映射引用。
 - **I1 说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明**：读取合并后的 data/semantic.json，逐个核对 describe=true 的单元、全部非图片文件、全部素材分组。
+  - ❌ 缺少描述：app/expedition/content/balance.js#const:SHUFFLE_CAP@11
+  - ❌ 缺少描述：app/expedition/content/balance.js#const:TEAM_HP@17
+  - ❌ 缺少描述：app/expedition/content/balance.js#const:BOSS_HP@25
+  - ❌ 缺少描述：app/expedition/content/balance.js#const:SIZE_HP@28
+  - ❌ 缺少描述：app/expedition/content/balance.js#const:SHOP_RELICS@54
+  - ❌ 缺少描述：app/expedition/content/balance.js#const:ROOM_RELICS@55
+  - ❌ 缺少描述：app/expedition/content/balance.js#const:RELIC_FIT@58
+  - ❌ 缺少描述：app/expedition/content/bands.js#const:BAND_LIST@9
+  - ❌ 缺少描述：app/expedition/content/bands.js#fn:task.count@21
+  - ❌ 缺少描述：app/expedition/content/bands.js#fn:task.count@55
+  - ❌ 缺少描述：app/expedition/content/bands.js#fn:task.count@61
+  - ❌ 缺少描述：app/expedition/content/bands.js#fn:task.count@69
+  - ❌ 缺少描述：app/expedition/content/bands.js#fn:task.count@84
+  - ❌ 缺少描述：app/expedition/content/bands.js#fn:task.count@97
+  - ❌ 缺少描述：app/expedition/content/bands.js#const:BANDS@104
+  - ❌ 缺少描述：app/expedition/content/cards-room.js#fn:card@2
+  - ❌ 缺少描述：app/expedition/content/cards-room.js#fn:hit@3
+  - ❌ 缺少描述：app/expedition/content/cards-room.js#fn:inflict@4
+  - ❌ 缺少描述：app/expedition/content/cards-room.js#const:ROOM_CARDS@6
+  - ❌ 缺少描述：app/expedition/content/cards-room.js#const:SWAP_DECK@18
 - **I2 说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码**：每条说明都存着写下或核对它时那段源码的指纹；这里从磁盘重新读源码算指纹逐条比对，源码变了而说明没有重新核对的都会报出来。同时检查说明里没有写死行号。
+  - ❌ android/build.mjs#const:VERSION_NAME@13：源码已改，说明没有重新核对
+  - ❌ android/build.mjs#const:VERSION_CODE@14：源码已改，说明没有重新核对
+  - ❌ app/expedition/codex.js#fn:noteSeen@17：源码已改，说明没有重新核对
+  - ❌ app/expedition/codex.js#fn:faceOf@28：源码已改，说明没有重新核对
+  - ❌ app/expedition/codex.js#fn:enemyBrief@33：源码已改，说明没有重新核对
+  - ❌ app/expedition/codex.js#fn:codexView@39：源码已改，说明没有重新核对
+  - ❌ app/expedition/content/balance.js#fn:powerOf@14：源码已改，说明没有重新核对
+  - ❌ app/expedition/content/balance.js#fn:hpOf@18：源码已改，说明没有重新核对
+  - ❌ app/expedition/content/balance.js#const:ACT_HP@21：源码已改，说明没有重新核对
+  - ❌ app/expedition/content/balance.js#const:ACT_ATTACK@22：源码已改，说明没有重新核对
+  - ❌ app/expedition/content/balance.js#const:SUPPLY@40：源码已改，说明没有重新核对
+  - ❌ app/expedition/content/balance.js#const:PRICES@41：源码已改，说明没有重新核对
+  - ❌ app/expedition/content/balance.js#const:LOOT@46：源码已改，说明没有重新核对
+  - ❌ app/expedition/content/balance.js#const:SCORE@61：源码已改，说明没有重新核对
+  - ❌ app/expedition/content/bands.js#fn:status@7：从 app/expedition/content/squads.js 搬来，内容有变
+  - ❌ app/expedition/content/cards.js#const:CARDS@15：源码已改，说明没有重新核对
+  - ❌ app/expedition/content/cards.js#const:CARD_IDS@18：源码已改，说明没有重新核对
+  - ❌ app/expedition/content/cards.js#fn:startingCards@35：源码已改，说明没有重新核对
+  - ❌ app/expedition/content/enemies-normal.js#fn:hit@6：源码已改，说明没有重新核对
+  - ❌ app/expedition/content/enemies-normal.js#const:NORMAL_ENEMIES@12：源码已改，说明没有重新核对
 - **K 总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到**：取 app/ 与前端目录下的每个 .js / .css / .html，按文件名在 data/overview.md 里查找。
 - **J 文档完整：每个文件、每个单元都出现在 Markdown 索引里**：给每个文件/单元算出确定性的锚点（sha1 前 10 位），在 code-index/*.md 中查找 <a id="…">；要求每个锚点恰好出现一次，且没有来历不明的锚点。
 
@@ -101,7 +146,7 @@
 | 从索引里删掉一条 CREATE INDEX 单元：`sql/sqlite-schema.sql#index:idx_sessions_player@33` | F1、F2 | ✅ 全部检出 | 数据库里实际存在的索引 idx_sessions_player 不在索引中 |
 | 把一个顶层函数的行范围截短 3 行：`app/auth.js#fn:setSessionCookie@29` | B | ✅ 全部检出 | app/auth.js：3 个非空行未被任何单元覆盖（如 L37, L38, L39） |
 | 从索引里删掉一张图片条目：`android/res/drawable-xxxhdpi/icon_front.webp` | H1 | ✅ 全部检出 | 磁盘图片不在索引中：android/res/drawable-xxxhdpi/icon_front.webp |
-| 改掉一个函数的内容但不核对说明（只在内存中修改）：`app/auth.js#fn:setSessionCookie@29` | I2 | ✅ 全部检出 | app/auth.js#fn:setSessionCookie@29：源码已改，说明没有重新核对 |
+| 改掉一个函数的内容但不核对说明（只在内存中修改）：`app/auth.js#fn:setSessionCookie@29` | I2 | ✅ 全部检出 | android/build.mjs#const:VERSION_NAME@13：源码已改，说明没有重新核对 |
 | 总览里漏提一个后端模块：`auth.js` | K | ✅ 全部检出 | data/overview.md 没有提到 app/auth.js |
 | 删掉一条说明：`app/auth.js#fn:setSessionCookie@29` | I1 | ✅ 全部检出 | 缺少描述：app/auth.js#fn:setSessionCookie@29 |
 | 从 Markdown 里删掉一个单元的锚点：`02-backend.md` | J | ✅ 全部检出 | 文档中找不到：单元 app/admin.js#import:./db.js@2 |

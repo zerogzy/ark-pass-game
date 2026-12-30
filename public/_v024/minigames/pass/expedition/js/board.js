@@ -1,11 +1,11 @@
 // 战斗画面里我方这一边：共用的生命和护盾、状态、费用、两叠牌、结束回合，还有播事件时要用的几个动作。
-import { isStill } from '../../play/shell.js?v=20261230-87';
-import { paintBar, statusHtml } from './foe.js?v=20261230-87';
-import { boxOf } from './field.js?v=20261230-87';
-import { burst, move, pop, shake } from './fx.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { idOf } from './ops.js?v=20261230-87';
-import { game } from './store.js?v=20261230-87';
+import { isStill } from '../../play/shell.js?v=20261230-89';
+import { paintBar, statusHtml } from './foe.js?v=20261230-89';
+import { boxOf } from './field.js?v=20261230-89';
+import { burst, move, pop, shake } from './fx.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { idOf } from './ops.js?v=20261230-89';
+import { game } from './store.js?v=20261230-89';
 
 /** me 是播放中的我方数值，battle() 取服务器最新的战斗局面，launch(uid, 敌人 uid) 把牌打出去。 */
 export function createBoard({ root, cast, me, foes, piles, battle, gauges, launch }) {

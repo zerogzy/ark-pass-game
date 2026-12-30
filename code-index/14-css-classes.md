@@ -4,9 +4,9 @@
 
 [← 返回索引首页](README.md)
 
-## `public/_v024/minigames/pass`（911 个 class）
+## `public/_v024/minigames/pass`（1236 个 class）
 
-- 只在 CSS 中出现、HTML/JS 里没找到同名词的（61）：`dex-source-list` `ex-shop` `farm-frame` `farm-open` `is-bad` `is-battle` `is-bind` `is-blue` `is-buff` `is-burn` `is-curse` `is-debuff` `is-duel` `is-elite` `is-event` `is-expedition` `is-full` `is-gold` `is-good` `is-heal` `is-hit` `is-issue` `is-noise` `is-pink` `is-power` `is-regen` `is-rest` `is-shade` `is-shop` `is-skill` `is-strength` `is-thorns` `is-twin` `is-vulnerable` `is-weak` `is-word` `kind-activity` `kind-announce` `kind-update` `mk-bg-down` `mk-kind-earnings` `mk-kind-liq` `mk-kind-macro` `mk-kind-review` `mk-kind-rumor` `mk-kind-split` `mk-side-long` `mk-side-short` `pl-dot` `pl-stack` `play-frame` `play-open` `r-common` `r-epic` `r-legendary` `r-rare` `s-1` `s-2` `s-4` `s-5` `s-6`
+- 只在 CSS 中出现、HTML/JS 里没找到同名词的（125）：`at-chest` `dex-source-list` `ex-buy-copy` `ex-doors` `ex-meter` `ex-rest` `ex-rule` `ex-shelves` `ex-shop` `ex-track` `farm-frame` `farm-open` `in-letter` `in-planter` `in-pup` `in-pup_grown` `in-snow` `in-st_crow` `in-st_exusiai` `in-st_necras` `in-st_sbell2` `in-st_surtr` `in-st_w` `is-0` `is-1` `is-2` `is-3` `is-4` `is-alarm` `is-ash` `is-bell` `is-bind` `is-blue` `is-book_page` `is-buff` `is-burn` `is-card` `is-chest` `is-clock_hour` `is-clock_second` `is-crack-1` `is-crack-2` `is-crack-3` `is-crates` `is-curse` `is-debuff` `is-doubling` `is-duel` `is-dust` `is-elite` `is-event` `is-expedition` `is-feed` `is-file_flap` `is-freefire` `is-furnace_fire` `is-gold` `is-good` `is-heal` `is-her` `is-issue` `is-lose` `is-maxHp` `is-mimic` `is-near-1` `is-noise` `is-pairs` `is-petal` `is-pink` `is-pot_sprout` `is-power` `is-rain` `is-red` `is-regen` `is-relic` `is-rest` `is-rps` `is-seal` `is-shop` `is-show` `is-side` `is-skill` `is-snow` `is-strength` `is-supply` `is-tell-1` `is-tell-2` `is-thorns` `is-tie` `is-venom` `is-vulnerable` `is-warm` `is-water` `is-weak` `is-wheel` `is-white` `is-wind` `is-wires` `is-word` `is-yellow` `kind-activity` `kind-announce` `kind-update` `mk-bg-down` `mk-kind-earnings` `mk-kind-liq` `mk-kind-macro` `mk-kind-review` `mk-kind-rumor` `mk-kind-split` `mk-side-long` `mk-side-short` `pl-dot` `pl-stack` `play-frame` `play-open` `r-common` `r-epic` `r-legendary` `r-rare` `s-1` `s-2` `s-4` `s-5` `s-6`
 - 在 HTML/JS 中出现但没有任何 CSS 规则的（1）：`me-id`
 
 | class | CSS 规则 | HTML | JS |
@@ -17,22 +17,23 @@
 | `almanac-date` | ui.css:9 ui.css:176 ui.css:177 ui.css:178 | index.html:149 |  |
 | `almanac-lines` | ui.css:179 ui.css:180 ui.css:181 ui.css:182 ui.css:183 | index.html:150 |  |
 | `arriving` | intro.css:224 intro.css:225 intro.css:226 intro.css:227 |  | intro.js:220 intro.js:226 |
-| `art` | style.css:293 style.css:299 style.css:312 style.css:313 style.css:682 ui.css:303 …+8 |  | app.js:727 card-viewer.js:105 card.js:21 fx.js:114 art-assets.js:20 art-assets.js:47 …+8 |
+| `art` | style.css:293 style.css:299 style.css:312 style.css:313 style.css:682 ui.css:303 …+8 |  | app.js:727 card-viewer.js:105 boards-fates.js:18 boards-fates.js:23 fx.js:116 fx.js:136 …+10 |
+| `at-chest` | loot.css:62 |  |  |
 | `at-right` | market.css:196 |  | market-chart.js:181 |
 | `auth-field` | intro.css:152 intro.css:153 intro.css:154 intro.css:155 |  | intro.js:36 |
 | `auth-form` | style.css:36 style.css:37 style.css:38 style.css:47 style.css:48 |  | app.js:1161 app.js:1553 intro.js:36 market.js:707 |
 | `auth-tab` | intro.css:148 intro.css:149 intro.css:150 |  | intro.js:36 |
 | `auth-tabs` | intro.css:147 intro.css:210 |  | intro.js:36 |
-| `avatar` | library.css:26 library.css:28 parts.css:177 parts.css:178 market.css:346 market.css:347 …+6 |  | avatar.js:11 avatar.js:16 arena.js:43 rank.js:9 table-view.js:32 ui-friends.js:15 …+4 |
-| `avatar-emblem` | library.css:27 ui.css:370 |  | avatar.js:11 |
-| `back` | card-viewer.css:100 |  | card-viewer.js:110 card-viewer.js:166 table-view.js:45 table-view.js:46 hud.js:86 |
+| `avatar` | library.css:31 library.css:33 parts.css:177 parts.css:178 market.css:346 market.css:347 …+6 |  | avatar.js:11 avatar.js:16 arena.js:43 rank.js:9 table-view.js:32 ui-friends.js:15 …+4 |
+| `avatar-emblem` | library.css:32 ui.css:370 |  | avatar.js:11 |
+| `back` | card-viewer.css:100 |  | card-viewer.js:110 card-viewer.js:166 table-view.js:45 table-view.js:46 hud.js:103 tales-b.js:240 …+1 |
 | `balance-pill` | frame.css:76 frame.css:88 frame.css:224 frame.css:225 frame.css:226 style.css:135 …+8 | index.html:99 index.html:107 |  |
 | `balance-popover` | style.css:150 | index.html:111 |  |
 | `balance-popover-label` | style.css:164 | index.html:112 |  |
 | `balance-popover-value` | style.css:171 ui.css:9 | index.html:113 |  |
 | `balance-wrap` | style.css:134 | index.html:106 |  |
-| `bar` | frame.css:153 pages.css:29 pages.css:35 pages.css:60 pages.css:79 parts.css:87 …+8 | index.html:113 | ui-inn.js:49 ui-inn.js:54 ui-inn.js:67 ui-live.js:66 ui-overview.js:91 ui-process.js:25 …+4 |
-| `board` | pages.css:7 pages.css:8 pages.css:10 pages.css:11 pages.css:12 pages.css:13 …+13 |  | table-view.js:45 ui-overview.js:76 |
+| `bar` | frame.css:153 pages.css:29 pages.css:35 pages.css:60 pages.css:79 parts.css:87 …+8 | index.html:113 | scene-art.js:9 scene-art.js:10 scene-art.js:18 scene-art.js:19 ui-inn.js:49 ui-inn.js:54 …+8 |
+| `board` | pages.css:7 pages.css:8 pages.css:10 pages.css:11 pages.css:12 pages.css:13 …+13 |  | table-view.js:45 tales-b.js:59 tales-b.js:167 tales.js:19 tales.js:40 tales.js:74 …+3 |
 | `board-open` | pages.css:9 pages.css:10 pages.css:11 |  | ui-overview.js:76 |
 | `boards` | pages.css:5 pages.css:109 |  | ui-overview.js:117 |
 | `brand` | frame.css:68 frame.css:70 frame.css:218 | index.html:93 |  |
@@ -42,16 +43,16 @@
 | `brand-mark` | style.css:28 style.css:473 style.css:486 style.css:641 style.css:653 ui.css:5 | index.html:99 |  |
 | `brand-sub` | style.css:126 style.css:474 style.css:640 ui.css:62 | index.html:100 |  |
 | `brand-text` | frame.css:72 frame.css:73 frame.css:74 frame.css:211 frame.css:221 frame.css:222 …+2 | index.html:96 index.html:98 |  |
-| `btn` | draw.css:113 match.css:216 match.css:217 pages.css:23 pages.css:110 frame.css:85 …+60 | index.html:280 index.html:281 index.html:371 index.html:406 index.html:455 index.html:456 | app.js:990 app.js:1161 app.js:1286 app.js:1457 app.js:1535 app.js:1553 …+59 |
+| `btn` | draw.css:113 match.css:216 match.css:217 pages.css:23 pages.css:110 frame.css:50 …+65 | index.html:280 index.html:281 index.html:371 index.html:406 index.html:455 index.html:456 | app.js:990 app.js:1161 app.js:1286 app.js:1457 app.js:1535 app.js:1553 …+61 |
 | `card-viewer-open` | style.css:680 |  | card-viewer.js:193 card-viewer.js:225 |
 | `cells` | pages.css:21 pages.css:22 pages.css:23 pages.css:24 pages.css:25 pages.css:117 …+1 |  | ui-overview.js:76 ui-shared.js:132 market.js:390 market.js:401 market.js:413 |
-| `chip` | sheets.css:20 sheets.css:21 |  | ui-modals.js:53 intro-shader.js:11 |
-| `chips` | sheets.css:19 |  | ui-modals.js:56 warehouse.js:55 |
+| `chip` | sheets.css:20 sheets.css:21 |  | boards-more.js:28 card.js:24 card.js:25 event-fx.js:216 event.js:67 hud.js:103 …+18 |
+| `chips` | sheets.css:19 |  | card.js:24 hud.js:103 hud.js:112 rooms.js:40 tiles.js:9 views.js:158 …+2 |
 | `codex-showcase` | style.css:685 | index.html:392 |  |
-| `coin-mark` | draw.css:88 frame.css:226 parts.css:84 parts.css:83 shell.css:237 style.css:489 …+1 | index.html:53 index.html:72 index.html:99 index.html:108 index.html:214 index.html:215 …+1 | arena.js:109 home.js:7 result.js:12 result.js:13 versus.js:134 result.js:21 …+1 |
+| `coin-mark` | draw.css:88 frame.css:226 parts.css:84 parts.css:83 shell.css:237 style.css:489 …+1 | index.html:53 index.html:117 index.html:99 index.html:108 index.html:214 index.html:215 …+1 | arena.js:109 home.js:7 result.js:12 result.js:13 versus.js:134 result.js:31 …+1 |
 | `collection-back` | style.css:590 style.css:606 style.css:607 style.css:608 style.css:622 ui.css:87 …+1 | index.html:363 index.html:380 |  |
 | `collection-grid` | style.css:326 style.css:480 style.css:684 style.css:848 style.css:851 | index.html:393 |  |
-| `cols` | frame.css:155 frame.css:156 frame.css:157 frame.css:214 frame.css:232 pages.css:6 |  | ui-farm.js:81 ui-friends.js:69 ui-inn.js:95 ui-overview.js:117 ui-process.js:57 ui-ranch.js:79 |
+| `cols` | frame.css:155 frame.css:156 frame.css:157 frame.css:214 frame.css:232 pages.css:6 |  | boards-tale.js:33 boards-tale.js:52 ui-farm.js:81 ui-friends.js:69 ui-inn.js:95 ui-overview.js:117 …+2 |
 | `content` | draw.css:4 draw.css:131 draw.css:153 intro.css:226 style.css:180 style.css:477 …+6 | index.html:133 | app.js:51 market.js:610 motion.js:68 theme.js:13 warehouse.js:70 |
 | `cv` | card-viewer.css:2 card-viewer.css:18 card-viewer.css:24 card-viewer.css:32 card-viewer.css:33 card-viewer.css:34 …+8 |  | card-viewer.js:159 |
 | `cv-crimson` | card-viewer.css:18 card-viewer.css:107 |  | card-viewer.js:159 |
@@ -75,7 +76,7 @@
 | `cv-tools` | card-viewer.css:53 card-viewer.css:54 card-viewer.css:55 card-viewer.css:56 card-viewer.css:57 card-viewer.css:111 …+1 |  | card-viewer.js:166 |
 | `cv-wear` | card-viewer.css:73 card-viewer.css:74 card-viewer.css:75 card-viewer.css:76 card-viewer.css:77 card-viewer.css:128 |  | card-viewer.js:141 |
 | `cv-word` | card-viewer.css:46 card-viewer.css:114 card-viewer.css:119 |  | card-viewer.js:166 |
-| `danger` | shell.css:170 shell.css:171 shell.css:172 style.css:858 style.css:859 |  | views.js:60 views.js:61 market-chart.js:133 sheet.js:108 sheet.js:109 |
+| `danger` | shell.css:170 shell.css:171 shell.css:172 style.css:858 style.css:859 |  | views.js:119 views.js:120 market-chart.js:133 sheet.js:108 sheet.js:109 |
 | `danger-solid` | style.css:860 style.css:861 |  | app.js:1286 |
 | `delete-guest-target` | style.css:862 style.css:870 style.css:871 style.css:872 |  | app.js:1286 |
 | `dex-face` | style.css:828 style.css:829 style.css:830 |  | app.js:960 |
@@ -209,118 +210,269 @@
 | `entry-links` | intro.css:177 intro.css:178 |  | intro.js:36 |
 | `entry-note` | intro.css:179 intro.css:211 |  | intro.js:36 |
 | `entry-theme` | intro.css:58 intro.css:74 intro.css:188 intro.css:217 |  | intro.js:59 intro.js:148 |
-| `error` | style.css:466 |  | app.js:869 app.js:903 app.js:1013 app.js:1283 app.js:1360 app.js:1623 …+21 |
+| `error` | style.css:466 |  | app.js:869 app.js:903 app.js:1013 app.js:1283 app.js:1360 app.js:1623 …+22 |
 | `event-badge` | style.css:271 ui.css:229 |  | guide.js:50 guide.js:97 |
 | `event-card` | style.css:258 style.css:270 style.css:281 style.css:282 style.css:389 ui.css:227 |  | guide.js:97 |
 | `event-list` | style.css:257 | index.html:188 |  |
 | `event-panel` | ui.css:135 | index.html:183 |  |
-| `ex-aim` | battle-fx.css:28 battle-fx.css:29 battle-fx.css:31 battle-fx.css:32 battle-fx.css:33 |  | battle.js:19 battle.js:95 |
-| `ex-badge` | battle-fx.css:46 |  | board.js:82 |
-| `ex-banner` | battle-fx.css:59 battle-fx.css:60 battle-fx.css:61 battle-fx.css:62 battle-fx.css:63 battle-fx.css:64 …+7 |  | fx.js:111 fx.js:113 |
-| `ex-battle` | battle.css:3 battle.css:141 battle.css:153 | index.html:85 | battle.js:37 |
-| `ex-bench` | squad.css:22 squad.css:56 squad.css:64 |  | squad.js:185 |
-| `ex-body` | battle-fx.css:6 battle-fx.css:7 battle-fx.css:8 battle-fx.css:9 battle.css:47 battle.css:48 …+1 |  | foe.js:65 foe.js:70 |
-| `ex-boss` | map.css:4 map.css:19 map.css:20 map.css:21 map.css:22 map.css:48 …+3 |  | map.js:68 map.js:76 map.js:91 |
-| `ex-brings` | squad.css:23 squad.css:24 squad.css:25 squad.css:26 squad.css:27 squad.css:28 …+7 |  | squad.js:54 squad.js:185 |
-| `ex-burst` | battle-fx.css:48 battle-fx.css:49 battle-fx.css:50 battle-fx.css:51 battle-fx.css:52 battle-fx.css:53 |  | fx.js:74 |
-| `ex-buy` | rooms.css:59 rooms.css:60 |  | rooms.js:28 rooms.js:30 |
-| `ex-card` | battle-fx.css:55 battle.css:120 battle.css:137 battle.css:148 battle.css:154 card.css:3 …+20 |  | card.js:31 library.js:18 |
-| `ex-card-art` | battle.css:128 card.css:27 card.css:34 card.css:35 card.css:38 card.css:40 …+2 |  | card.js:21 |
-| `ex-card-brief` | battle.css:122 battle.css:124 battle.css:126 card.css:72 card.css:73 card.css:74 …+11 |  | card.js:21 |
-| `ex-card-copy` | card.css:69 card.css:99 card.css:106 |  | card.js:21 |
-| `ex-card-cost` | battle.css:130 card.css:54 card.css:100 |  | card.js:18 |
-| `ex-card-text` | battle.css:125 card.css:85 card.css:86 card.css:98 |  | card.js:21 |
-| `ex-card-why` | card.css:110 |  | hand.js:128 |
-| `ex-chip` | squad.css:39 squad.css:40 squad.css:41 |  | library.js:40 squad.js:177 squad.js:179 |
-| `ex-chips` | squad.css:38 squad.css:71 |  | squad.js:185 |
-| `ex-choices` | rooms.css:31 rooms.css:32 rooms.css:33 rooms.css:34 rooms.css:35 rooms.css:36 …+3 |  | rooms.js:71 rooms.js:118 |
-| `ex-coach` | battle-fx.css:70 battle-fx.css:71 battle-fx.css:72 battle-fx.css:73 |  | coach.js:16 |
-| `ex-count` | frame.css:140 |  | library.js:75 views.js:104 |
-| `ex-deeper` | frame.css:32 |  | app.js:39 |
+| `ex-afloat` | more.css:58 more.css:59 more.css:60 more.css:61 |  | boards-more.js:34 |
+| `ex-after` | fates.css:21 fates.css:22 fates.css:23 fates.css:24 fates.css:30 fates.css:31 …+3 |  | boards-fates.js:23 |
+| `ex-ahead` | map.css:80 map.css:99 map.css:100 map.css:101 |  | map.js:75 map.js:115 |
+| `ex-aim` | battle-fx.css:22 battle-fx.css:23 battle-fx.css:25 battle-fx.css:26 battle-fx.css:27 |  | battle.js:27 battle.js:109 |
+| `ex-ally` | battle.css:151 battle.css:152 battle.css:153 battle.css:201 battle.css:202 battle.css:203 …+1 |  | gauges.js:44 |
+| `ex-ammo` | event.css:109 |  | boards-tale.js:7 |
+| `ex-aside` | event.css:30 |  | boards-tale.js:33 |
+| `ex-ask` | battle.css:162 battle.css:163 battle.css:164 battle.css:165 battle.css:166 battle.css:167 …+3 |  | battle.js:27 battle.js:117 |
+| `ex-auction` | games-two.css:5 games-two.css:23 games-two.css:24 games-two.css:25 games-two.css:26 games-two.css:27 …+8 |  | boards-games.js:79 event-fx.js:71 event-fx.js:141 |
+| `ex-auras` | battle.css:143 battle.css:144 battle.css:145 battle.css:146 battle.css:147 battle.css:148 |  | gauges.js:22 |
+| `ex-badge` | battle-fx.css:40 |  | board.js:119 |
+| `ex-band-fit` | band.css:16 band.css:17 |  | band.js:27 |
+| `ex-band-mark` | band.css:20 band.css:21 band.css:22 band.css:23 band.css:24 band.css:26 …+4 |  | band.js:14 |
+| `ex-band-prize` | band.css:29 band.css:30 band.css:31 band.css:32 |  | band.js:97 |
+| `ex-band-row` | band.css:6 band.css:7 band.css:8 band.css:9 band.css:10 band.css:11 …+9 |  | band.js:61 band.js:62 |
+| `ex-band-task` | band.css:28 |  | band.js:79 band.js:80 |
+| `ex-bands` | band.css:3 band.css:4 band.css:5 band.css:6 |  | band.js:40 band.js:60 |
+| `ex-banner` | battle-fx.css:53 battle-fx.css:54 battle-fx.css:55 battle-fx.css:56 battle-fx.css:57 battle-fx.css:58 …+5 |  | fx.js:133 fx.js:135 |
+| `ex-battle` | battle.css:3 battle.css:14 battle.css:15 battle.css:16 battle.css:42 battle.css:44 …+1 | index.html:130 | battle.js:51 |
+| `ex-bells` | event.css:92 event.css:93 event.css:94 event.css:95 event.css:96 event.css:144 …+1 |  | boards-tale.js:44 event-fx.js:174 |
+| `ex-blackbox` | more.css:33 more.css:34 more.css:35 |  | boards-more.js:28 |
+| `ex-blank` | more.css:7 more.css:9 |  | boards-more.js:14 |
+| `ex-blast` | event.css:88 |  | event-fx.js:37 |
+| `ex-block` | games-two.css:17 games-two.css:18 games-two.css:19 games-two.css:22 |  | boards-games.js:79 event-fx.js:88 |
+| `ex-board` | event.css:24 event.css:25 event.css:26 event.css:27 event.css:28 event.css:29 …+22 |  | event.js:57 event.js:88 event.js:113 event.js:124 event.js:129 event.js:173 …+1 |
+| `ex-boss` | map.css:55 map.css:69 map.css:70 map.css:71 map.css:72 map.css:73 …+3 |  | map.js:73 map.js:115 |
+| `ex-bottles` | event.css:110 event.css:111 event.css:112 event.css:113 event.css:114 event.css:115 |  | boards-tale.js:7 event-fx.js:14 |
+| `ex-breath` | more.css:117 more.css:118 more.css:120 more.css:121 |  | boards-more.js:70 |
+| `ex-breather` | more.css:113 more.css:114 more.css:115 more.css:116 |  | boards-more.js:70 |
+| `ex-burst` | battle-fx.css:42 battle-fx.css:43 battle-fx.css:44 battle-fx.css:45 battle-fx.css:46 battle-fx.css:47 |  | fx.js:76 |
+| `ex-buy` | rooms.css:51 rooms.css:52 rooms.css:53 rooms.css:54 rooms.css:56 rooms.css:58 …+1 |  | rooms.js:30 rooms.js:33 |
+| `ex-buy-copy` | rooms.css:49 |  |  |
+| `ex-card` | battle-fx.css:49 battle.css:109 battle.css:113 battle.css:114 battle.css:117 battle.css:118 …+49 |  | card.js:35 library.js:30 tales.js:26 tales.js:185 |
+| `ex-card-art` | battle.css:110 battle.css:121 card.css:27 card.css:34 card.css:35 card.css:38 …+3 |  | card.js:25 |
+| `ex-card-brief` | battle.css:112 battle.css:113 battle.css:116 battle.css:117 card.css:75 card.css:76 …+14 |  | card.js:25 |
+| `ex-card-chip` | card.css:36 card.css:37 |  | card.js:24 |
+| `ex-card-copy` | battle.css:111 battle.css:119 card.css:68 card.css:91 card.css:106 card.css:113 |  | card.js:25 |
+| `ex-card-cost` | battle.css:123 card.css:53 card.css:71 card.css:72 card.css:107 |  | card.js:19 |
+| `ex-card-text` | card.css:92 card.css:93 card.css:105 |  | card.js:25 |
+| `ex-card-why` | card.css:117 |  | hand.js:135 |
+| `ex-cash` | fates.css:9 fates.css:10 fates.css:11 fates.css:12 fates.css:31 |  | boards-fates.js:27 |
+| `ex-cells` | event.css:61 event.css:62 games.css:40 games.css:58 games.css:59 |  | boards-games.js:14 boards-games.js:24 event-fx.js:14 |
+| `ex-chest` | loot.css:63 loot.css:64 loot.css:65 loot.css:66 loot.css:68 loot.css:69 …+5 |  | chest.js:8 chest.js:9 |
+| `ex-chest-burst` | loot.css:71 loot.css:72 |  | chest.js:9 |
+| `ex-choices` | rooms.css:8 rooms.css:9 rooms.css:10 rooms.css:11 rooms.css:12 rooms.css:13 …+2 |  | rooms.js:96 |
+| `ex-claw` | more.css:26 more.css:27 more.css:28 more.css:29 more.css:30 more.css:31 …+1 |  | boards-more.js:26 |
+| `ex-coach` | battle-fx.css:81 battle-fx.css:82 battle-fx.css:83 battle-fx.css:84 |  | coach.js:17 |
+| `ex-core` | loot.css:49 loot.css:50 |  | result.js:48 |
+| `ex-count` | frame.css:113 |  | library.js:95 views.js:164 |
+| `ex-crate` | games.css:60 games.css:61 games.css:62 games.css:63 |  | boards-games.js:22 |
+| `ex-crowd` | set.css:32 set.css:33 |  | event.js:153 offer.js:85 result.js:57 |
+| `ex-cups` | games.css:119 games.css:120 games.css:121 games.css:122 games.css:123 games.css:124 …+4 |  | boards-games.js:57 event-fx.js:14 event-fx.js:99 |
+| `ex-deeper` | frame.css:34 |  | app.js:43 |
+| `ex-depth` | more.css:147 more.css:148 more.css:149 |  | boards-more.js:90 lobby.js:45 lobby.js:83 lobby.js:117 |
 | `ex-depth-row` | lobby.css:32 lobby.css:33 lobby.css:34 lobby.css:35 lobby.css:36 lobby.css:37 …+4 |  | lobby.js:45 |
 | `ex-depth-text` | lobby.css:40 lobby.css:41 lobby.css:42 |  | lobby.js:45 |
-| `ex-desk` | battle.css:104 battle.css:147 |  | battle.js:19 |
-| `ex-edge` | battle-fx.css:4 |  | battle.js:19 board.js:77 |
-| `ex-effects` | rooms.css:37 rooms.css:38 rooms.css:39 rooms.css:40 rooms.css:41 |  | rooms.js:94 rooms.js:111 |
-| `ex-end` | battle.css:110 battle.css:111 battle.css:112 battle.css:113 battle.css:114 battle.css:115 |  | battle.js:19 board.js:54 coach.js:9 |
-| `ex-energy` | battle.css:105 battle.css:106 |  | battle.js:19 board.js:35 coach.js:8 |
-| `ex-fighting` | frame.css:33 |  | app.js:42 app.js:85 |
-| `ex-figure` | battle-fx.css:13 battle-fx.css:16 battle-fx.css:17 battle-fx.css:18 battle.css:46 battle.css:49 …+4 |  | foe.js:65 |
-| `ex-flash` | battle-fx.css:6 |  | echo.js:67 |
-| `ex-focus` | battle.css:135 battle.css:136 battle.css:137 battle.css:138 battle.css:149 battle.css:155 |  | battle.js:19 battle.js:95 battle.js:278 |
-| `ex-foe` | battle-fx.css:11 battle-fx.css:12 battle-fx.css:13 battle-fx.css:16 battle-fx.css:17 battle-fx.css:18 …+7 |  | foe.js:61 |
-| `ex-foe-big` | library.css:20 library.css:21 library.css:22 |  | library.js:32 |
-| `ex-foes` | battle.css:30 battle.css:142 |  | battle.js:19 battle.js:47 battle.js:62 battle.js:107 battle.js:265 battle.js:313 …+1 |
-| `ex-go` | frame.css:74 frame.css:85 frame.css:151 frame.css:152 frame.css:153 | index.html:86 | squad.js:66 |
-| `ex-good` | rooms.css:52 rooms.css:53 |  | rooms.js:26 |
-| `ex-goods` | rooms.css:51 rooms.css:97 |  | rooms.js:30 |
-| `ex-grid` | frame.css:131 frame.css:154 |  | views.js:29 |
-| `ex-ground` | battle.css:6 battle.css:7 battle.css:8 battle.css:9 battle.css:11 battle.css:12 …+13 |  | battle.js:19 |
-| `ex-guess` | battle-fx.css:22 battle-fx.css:23 battle-fx.css:24 |  | foe.js:65 foe.js:103 |
-| `ex-hand` | battle.css:119 battle.css:120 battle.css:122 battle.css:124 battle.css:125 battle.css:126 …+7 |  | battle.js:19 battle.js:95 battle.js:278 coach.js:7 |
-| `ex-heads` | battle.css:89 battle.css:90 battle.css:91 battle.css:92 |  | battle.js:19 |
-| `ex-hp` | battle.css:64 battle.css:65 battle.css:68 battle.css:94 battle.css:95 battle.css:97 |  | foe.js:46 foe.js:50 foe.js:106 |
-| `ex-hp-lose` | battle-fx.css:26 battle.css:67 |  | foe.js:46 |
-| `ex-hp-now` | battle-fx.css:25 battle.css:66 battle.css:69 battle.css:96 battle.css:98 |  | foe.js:46 |
-| `ex-hud` | frame.css:37 frame.css:49 frame.css:61 frame.css:62 frame.css:63 frame.css:146 …+4 | index.html:78 |  |
-| `ex-hud-back` | frame.css:63 frame.css:147 |  | hud.js:86 |
-| `ex-hud-hp` | frame.css:69 |  | hud.js:84 |
-| `ex-hud-main` | frame.css:64 frame.css:65 frame.css:66 frame.css:67 frame.css:68 frame.css:148 …+4 |  | hud.js:86 |
-| `ex-hud-supply` | frame.css:70 |  | hud.js:84 |
-| `ex-intent` | battle-fx.css:12 battle.css:33 battle.css:34 battle.css:35 battle.css:36 battle.css:37 …+9 |  | coach.js:6 foe.js:65 foe.js:96 foe.js:131 |
-| `ex-layer` | battle-fx.css:3 | index.html:87 | battle.js:19 battle.js:41 board.js:86 |
-| `ex-line` | squad.css:12 squad.css:61 |  | squad.js:37 squad.js:185 |
-| `ex-loot` | rooms.css:67 rooms.css:68 rooms.css:69 rooms.css:70 rooms.css:71 rooms.css:72 …+3 |  | offer.js:16 |
-| `ex-me` | battle.css:88 |  | battle.js:19 board.js:30 |
-| `ex-mine` | battle.css:93 battle.css:94 battle.css:95 battle.css:96 battle.css:97 battle.css:98 …+4 |  | battle.js:19 board.js:16 board.js:18 board.js:31 |
-| `ex-mine-rank` | library.css:25 |  | library.js:90 |
-| `ex-minis` | rooms.css:78 rooms.css:104 rooms.css:105 rooms.css:106 |  | offer.js:24 |
-| `ex-node` | map.css:30 map.css:31 map.css:32 map.css:33 map.css:34 map.css:35 …+10 |  | map.js:47 map.js:68 |
-| `ex-offer` | rooms.css:75 rooms.css:76 rooms.css:77 rooms.css:79 rooms.css:80 rooms.css:81 …+11 |  | offer.js:24 offer.js:28 |
-| `ex-outcome` | rooms.css:42 |  | rooms.js:111 |
-| `ex-piece` | library.css:8 library.css:9 library.css:10 library.css:11 library.css:12 library.css:13 …+7 |  | library.js:20 library.js:21 library.js:23 library.js:24 |
-| `ex-pile` | battle.css:107 battle.css:108 battle.css:109 |  | battle.js:17 |
-| `ex-pop` | battle-fx.css:36 battle-fx.css:37 battle-fx.css:38 battle-fx.css:39 battle-fx.css:40 battle-fx.css:41 …+5 |  | fx.js:59 |
-| `ex-poster` | lobby.css:3 lobby.css:28 lobby.css:29 lobby.css:30 lobby.css:54 lobby.css:57 …+6 |  | lobby.js:16 lobby.js:84 result.js:35 |
-| `ex-poster-cast` | lobby.css:17 lobby.css:18 lobby.css:19 lobby.css:20 lobby.css:26 lobby.css:55 …+9 |  | lobby.js:16 result.js:35 |
-| `ex-poster-copy` | lobby.css:27 lobby.css:72 lobby.css:73 |  | lobby.js:16 result.js:35 |
-| `ex-price` | rooms.css:54 rooms.css:55 rooms.css:56 rooms.css:57 |  | rooms.js:21 rooms.js:22 |
-| `ex-prizes` | lobby.css:62 lobby.css:63 lobby.css:64 |  | result.js:25 |
-| `ex-rank` | library.css:24 |  | library.js:80 library.js:84 |
-| `ex-relic` | frame.css:133 frame.css:134 frame.css:135 frame.css:136 frame.css:142 library.css:10 …+7 |  | board.js:82 library.js:21 rooms.js:30 views.js:98 |
-| `ex-relic-big` | frame.css:141 frame.css:142 frame.css:143 |  | library.js:28 offer.js:49 |
-| `ex-reward` | rooms.css:64 rooms.css:65 |  | offer.js:40 offer.js:63 |
-| `ex-room` | rooms.css:3 |  | rooms.js:13 |
-| `ex-route` | map.css:24 map.css:25 map.css:26 map.css:27 map.css:28 |  | map.js:91 |
-| `ex-row-copy` | frame.css:137 frame.css:138 frame.css:139 rooms.css:58 |  | rooms.js:30 views.js:100 |
-| `ex-rules` | frame.css:115 frame.css:116 frame.css:117 frame.css:118 frame.css:119 frame.css:120 |  | rules.js:17 |
-| `ex-running` | frame.css:32 |  | app.js:38 |
-| `ex-scene` | rooms.css:6 rooms.css:17 rooms.css:18 rooms.css:23 rooms.css:25 rooms.css:26 …+6 |  | scenes.js:24 |
-| `ex-scene-cast` | rooms.css:19 rooms.css:20 rooms.css:22 rooms.css:23 rooms.css:25 rooms.css:26 …+4 |  | scenes.js:24 |
-| `ex-seg` | library.css:3 library.css:4 |  | library.js:39 library.js:65 |
-| `ex-shard` | battle-fx.css:9 battle-fx.css:10 battle.css:48 |  | echo.js:98 |
-| `ex-shelf` | library.css:5 library.css:6 library.css:31 library.css:32 |  | library.js:41 library.js:42 library.js:65 |
-| `ex-shield` | battle.css:70 battle.css:71 battle.css:72 battle.css:99 battle.css:100 battle.css:101 |  | foe.js:46 foe.js:53 |
-| `ex-shop` | rooms.css:95 rooms.css:96 |  |  |
-| `ex-slot` | squad.css:13 squad.css:14 squad.css:15 squad.css:16 squad.css:17 squad.css:18 …+3 |  | squad.js:30 squad.js:31 |
-| `ex-squad` | squad.css:59 |  | squad.js:164 squad.js:183 squad.js:200 |
-| `ex-stand` | squad.css:3 squad.css:11 squad.css:60 |  | squad.js:185 |
-| `ex-status` | battle.css:75 battle.css:77 battle.css:78 battle.css:79 battle.css:80 battle.css:81 …+3 |  | board.js:13 foe.js:42 foe.js:88 foe.js:89 |
-| `ex-statuses` | battle.css:74 battle.css:102 |  | battle.js:19 board.js:18 foe.js:65 foe.js:91 |
-| `ex-story` | rooms.css:30 rooms.css:91 |  | rooms.js:118 |
-| `ex-tally` | lobby.css:58 lobby.css:59 lobby.css:60 lobby.css:61 |  | result.js:35 |
+| `ex-desk` | games.css:68 games.css:69 games.css:70 games.css:71 games.css:72 games.css:73 |  | boards-games.js:24 |
+| `ex-dial` | games-two.css:93 games-two.css:94 games.css:15 games.css:16 |  | boards-games.js:113 boards-games.js:116 |
+| `ex-doors` | event.css:99 event.css:100 event.css:101 event.css:102 event.css:103 event.css:104 …+1 |  |  |
+| `ex-draw-pile` | games-two.css:59 games-two.css:60 games-two.css:61 games-two.css:62 games-two.css:63 games-two.css:64 …+1 |  | boards-games.js:89 |
+| `ex-drawer` | fates.css:111 fates.css:112 fates.css:113 fates.css:114 fates.css:117 fates.css:118 …+2 |  | boards-fates.js:80 |
+| `ex-drawers` | fates.css:110 |  | boards-fates.js:82 boards-fates.js:87 |
+| `ex-duel` | games.css:137 games.css:138 games.css:139 games.css:140 games.css:141 games.css:143 |  | boards-games.js:70 |
+| `ex-easel` | more.css:68 more.css:77 |  | boards-more.js:41 |
+| `ex-edge` | battle-fx.css:4 |  | battle.js:27 board.js:108 |
+| `ex-effects` | event.css:22 rooms.css:14 rooms.css:15 rooms.css:16 rooms.css:17 tales-two.css:115 |  | event.js:43 |
+| `ex-end` | battle.css:96 battle.css:97 battle.css:98 battle.css:99 battle.css:100 battle.css:101 …+2 |  | battle.js:27 board.js:68 coach.js:10 |
+| `ex-energy` | battle.css:91 battle.css:92 |  | battle.js:27 board.js:49 coach.js:9 |
+| `ex-event` | games.css:3 games.css:7 games.css:11 games.css:26 loot.css:62 set.css:38 …+20 |  | event.js:137 event.js:167 moments.js:72 |
+| `ex-faces` | squad.css:35 squad.css:36 squad.css:37 squad.css:38 squad.css:39 squad.css:40 …+5 |  | squad.js:62 squad.js:156 |
+| `ex-fan` | games-two.css:55 games-two.css:56 games-two.css:58 |  | boards-games.js:89 event-fx.js:151 |
+| `ex-feed` | more.css:6 more.css:7 more.css:8 more.css:10 |  | boards-more.js:19 |
+| `ex-field` | event.css:146 event.css:147 event.css:148 |  | boards-tale.js:52 event-fx.js:176 |
+| `ex-fighting` | frame.css:35 |  | app.js:46 app.js:90 |
+| `ex-file` | games.css:41 games.css:42 games.css:43 games.css:45 games.css:46 games.css:47 …+6 |  | boards-games.js:12 event-fx.js:22 |
+| `ex-fist` | games.css:144 games.css:145 games.css:147 |  | boards-games.js:66 event-fx.js:145 |
+| `ex-flash` | more.css:177 more.css:178 more.css:179 more.css:180 |  | event-fx.js:121 |
+| `ex-focus` | battle.css:107 battle.css:128 battle.css:129 battle.css:130 battle.css:131 |  | battle.js:27 battle.js:109 battle.js:312 |
+| `ex-foe` | battle-fx.css:6 battle-fx.css:7 battle-fx.css:10 battle-fx.css:11 battle-fx.css:12 battle-fx.css:13 …+6 |  | foe.js:61 |
+| `ex-foe-big` | library.css:25 library.css:26 library.css:27 |  | library.js:44 |
+| `ex-forged` | more.css:21 |  | boards-more.js:16 |
+| `ex-furnace` | more.css:5 |  | boards-more.js:19 |
+| `ex-gate` | more.css:81 more.css:86 more.css:87 more.css:88 more.css:89 more.css:90 …+1 |  | boards-more.js:63 |
+| `ex-gate-art` | more.css:82 more.css:83 more.css:84 more.css:85 more.css:98 |  | boards-more.js:63 |
+| `ex-gates` | more.css:159 more.css:160 more.css:161 more.css:162 more.css:163 more.css:164 …+7 |  | boards-more.js:103 event-fx.js:118 |
+| `ex-gauge` | battle.css:137 battle.css:138 battle.css:139 battle.css:140 battle.css:141 battle.css:142 …+4 |  | gauges.js:42 |
+| `ex-gauges` | battle.css:135 battle.css:136 |  | battle.js:27 battle.js:77 |
+| `ex-gavel` | games-two.css:21 games-two.css:22 |  | event-fx.js:86 |
+| `ex-go` | frame.css:39 frame.css:50 frame.css:119 frame.css:120 frame.css:121 run.css:67 …+1 | index.html:131 |  |
+| `ex-good` | rooms.css:38 rooms.css:39 rooms.css:40 rooms.css:41 rooms.css:42 rooms.css:45 …+2 |  | rooms.js:38 |
+| `ex-goods` | rooms.css:37 rooms.css:38 rooms.css:39 |  | rooms.js:40 |
+| `ex-grid` | frame.css:103 frame.css:122 |  | views.js:30 |
+| `ex-ground` | battle.css:7 battle.css:8 battle.css:9 battle.css:198 |  | battle.js:27 battle.js:62 battle.js:298 |
+| `ex-guess` | battle-fx.css:16 battle-fx.css:17 battle-fx.css:18 |  | foe.js:65 foe.js:108 |
+| `ex-halos` | battle.css:13 |  | battle.js:27 battle.js:144 |
+| `ex-hand` | battle.css:107 battle.css:108 battle.css:109 battle.css:110 battle.css:111 battle.css:112 …+11 |  | battle.js:27 battle.js:109 battle.js:133 battle.js:312 coach.js:8 |
+| `ex-hatch` | games.css:15 games.css:16 more.css:139 |  | boards-more.js:84 |
+| `ex-haul` | event.css:6 event.css:7 event.css:9 event.css:10 event.css:11 games.css:12 …+3 |  | event.js:56 |
+| `ex-haul-row` | loot.css:51 loot.css:52 |  | result.js:48 |
+| `ex-head` | event.css:86 event.css:87 rooms.css:33 |  | rooms.js:94 tiles.js:61 |
+| `ex-hero` | squad.css:5 squad.css:17 squad.css:60 |  | squad.js:49 squad.js:156 |
+| `ex-hero-art` | squad.css:18 squad.css:19 squad.css:61 |  | squad.js:34 |
+| `ex-hero-cards` | squad.css:32 squad.css:33 squad.css:65 |  | squad.js:41 |
+| `ex-hero-line` | squad.css:26 squad.css:64 |  | squad.js:41 |
+| `ex-hero-name` | squad.css:21 squad.css:22 squad.css:23 squad.css:24 squad.css:62 |  | squad.js:34 |
+| `ex-hero-talent` | squad.css:27 squad.css:28 |  | squad.js:41 |
+| `ex-hp` | battle.css:50 battle.css:51 battle.css:55 battle.css:56 battle.css:77 battle.css:78 …+1 |  | foe.js:45 foe.js:49 foe.js:85 foe.js:111 |
+| `ex-hp-lose` | battle-fx.css:20 battle.css:53 |  | foe.js:45 |
+| `ex-hp-now` | battle-fx.css:19 battle.css:52 battle.css:57 battle.css:79 battle.css:81 |  | foe.js:45 |
+| `ex-hp-soon` | battle.css:55 |  | foe.js:45 |
+| `ex-hub` | games.css:98 games.css:99 games.css:100 games.css:101 |  | boards-games.js:39 |
+| `ex-hud` | loot.css:38 run.css:10 run.css:23 run.css:38 run.css:40 run.css:41 …+9 | index.html:123 | player.js:259 |
+| `ex-hud-back` | run.css:49 run.css:51 |  | hud.js:103 |
+| `ex-hud-band` | band.css:24 band.css:25 |  | band.js:69 band.js:86 |
+| `ex-hud-hp` | run.css:47 |  | hud.js:102 |
+| `ex-hud-supply` | run.css:48 |  | hud.js:103 |
+| `ex-hum` | more.css:102 more.css:103 more.css:104 more.css:105 more.css:106 |  | boards-more.js:57 |
+| `ex-ice` | battle.css:194 battle.css:195 |  | foe.js:65 |
+| `ex-intent` | battle.css:23 battle.css:24 battle.css:25 battle.css:26 battle.css:27 battle.css:28 …+7 |  | battle.js:304 coach.js:7 foe.js:65 foe.js:101 |
+| `ex-key-pad` | games-two.css:82 games-two.css:83 games-two.css:84 games-two.css:85 |  | boards-games.js:113 boards-games.js:115 |
+| `ex-keys` | frame.css:88 frame.css:89 frame.css:91 games.css:15 games.css:16 |  | rules.js:17 |
+| `ex-kiln` | more.css:11 more.css:12 more.css:15 more.css:16 |  | boards-more.js:19 |
+| `ex-kit` | more.css:142 more.css:143 more.css:144 more.css:145 more.css:146 |  | boards-more.js:90 event-fx.js:188 |
+| `ex-label` | event.css:121 event.css:155 |  | boards-tale.js:60 |
+| `ex-lake` | more.css:51 more.css:52 more.css:53 more.css:54 more.css:55 more.css:57 |  | boards-more.js:34 |
+| `ex-lamp` | more.css:194 more.css:195 more.css:196 more.css:198 more.css:199 more.css:204 |  | boards-more.js:113 event-fx.js:180 |
+| `ex-landed` | games.css:104 games.css:105 games.css:106 games.css:107 games.css:108 games.css:109 |  | boards-games.js:43 |
+| `ex-layer` | battle-fx.css:3 | index.html:132 | battle.js:27 battle.js:55 board.js:123 |
+| `ex-left` | battle.css:88 battle.css:89 |  | battle.js:27 |
+| `ex-lift` | more.css:153 more.css:154 more.css:155 more.css:156 more.css:157 more.css:158 |  | boards-more.js:103 event-fx.js:125 |
+| `ex-lines` | event.css:116 event.css:117 event.css:120 |  | boards-tale.js:15 boards-tale.js:60 |
+| `ex-loot` | loot.css:4 loot.css:5 loot.css:6 loot.css:7 loot.css:8 loot.css:9 …+3 |  | offer.js:18 |
+| `ex-lot` | games-two.css:6 games-two.css:8 games-two.css:9 games-two.css:10 games-two.css:11 games-two.css:12 …+1 |  | boards-games.js:79 |
+| `ex-map` | map.css:3 map.css:14 map.css:15 map.css:16 map.css:17 map.css:18 |  | map.js:70 map.js:113 |
+| `ex-mates` | loot.css:18 loot.css:19 |  | offer.js:33 |
+| `ex-meter` | event.css:97 event.css:98 |  |  |
+| `ex-mine` | battle.css:76 battle.css:77 battle.css:78 battle.css:79 battle.css:80 battle.css:81 …+3 |  | battle.js:27 board.js:20 board.js:22 board.js:45 |
+| `ex-mine-rank` | library.css:30 |  | library.js:110 |
+| `ex-minis` | event.css:63 event.css:64 event.css:65 fates.css:54 fates.css:96 fates.css:97 …+10 |  | boards-fates.js:36 boards-games.js:24 boards-more.js:90 tiles.js:56 |
+| `ex-mirror` | more.css:107 more.css:108 more.css:109 |  | boards-more.js:59 |
+| `ex-mirrored` | more.css:63 more.css:64 |  | boards-more.js:35 |
+| `ex-mold` | more.css:17 more.css:18 more.css:19 more.css:20 |  | boards-more.js:19 |
+| `ex-moment` | set.css:22 set.css:60 set.css:61 set.css:62 set.css:63 set.css:65 …+4 |  | moments.js:75 moments.js:77 |
+| `ex-more` | squad.css:25 squad.css:29 squad.css:30 squad.css:31 squad.css:63 |  | squad.js:52 squad.js:156 |
+| `ex-node` | map.css:36 map.css:37 map.css:38 map.css:39 map.css:40 map.css:41 …+9 |  | boards-tale.js:57 map.js:47 map.js:73 |
+| `ex-odds` | games.css:111 games.css:112 |  | boards-games.js:39 boards-games.js:44 |
+| `ex-offer` | loot.css:13 loot.css:14 loot.css:15 loot.css:16 loot.css:17 loot.css:20 …+6 |  | offer.js:39 offer.js:42 |
+| `ex-opened` | games.css:64 games.css:65 games.css:66 games.css:67 |  | boards-games.js:21 |
+| `ex-opts` | event.css:16 event.css:17 event.css:18 event.css:19 event.css:20 event.css:21 …+18 |  | event.js:57 event.js:59 |
+| `ex-paddle` | games-two.css:38 games-two.css:39 games-two.css:40 |  | boards-games.js:77 event-fx.js:74 |
+| `ex-pages` | event.css:68 event.css:142 event.css:143 |  | boards-tale.js:36 event-fx.js:189 |
+| `ex-paint` | games.css:113 games.css:114 games.css:115 |  | boards-games.js:39 boards-games.js:45 |
+| `ex-pairs` | squad.css:51 squad.css:52 squad.css:53 squad.css:54 squad.css:55 |  | squad.js:68 squad.js:95 squad.js:156 |
+| `ex-pairs-head` | squad.css:45 squad.css:46 |  | squad.js:156 |
+| `ex-pawn` | fates.css:52 fates.css:53 fates.css:54 fates.css:55 |  | boards-fates.js:36 |
+| `ex-peek` | battle.css:183 battle.css:184 battle.css:185 battle.css:186 battle.css:187 |  | battle.js:27 battle.js:96 |
+| `ex-person` | battle.css:171 battle.css:172 battle.css:173 |  | pick.js:52 pick.js:64 |
+| `ex-pet` | fates.css:61 fates.css:62 fates.css:63 fates.css:64 |  | boards-fates.js:41 |
+| `ex-piece` | library.css:13 library.css:14 library.css:15 library.css:16 library.css:17 library.css:18 …+7 |  | library.js:32 library.js:33 library.js:35 library.js:36 |
+| `ex-pile` | battle.css:93 battle.css:94 battle.css:95 |  | battle.js:24 |
+| `ex-pile-up` | more.css:45 more.css:46 more.css:47 |  | boards-more.js:49 boards-more.js:115 |
+| `ex-pips` | event.css:80 event.css:81 event.css:82 event.css:83 event.css:84 event.css:85 |  | tiles.js:59 |
+| `ex-plate` | fates.css:14 fates.css:15 fates.css:16 fates.css:17 fates.css:18 more.css:124 |  | boards-fates.js:11 |
+| `ex-pond` | event.css:136 event.css:137 event.css:138 event.css:139 event.css:140 event.css:141 |  | boards-tale.js:28 boards-tale.js:30 boards-tale.js:31 |
+| `ex-pop` | battle-fx.css:30 battle-fx.css:31 battle-fx.css:32 battle-fx.css:33 battle-fx.css:34 battle-fx.css:35 …+4 |  | fx.js:61 |
+| `ex-poster` | lobby.css:3 lobby.css:28 lobby.css:29 lobby.css:30 lobby.css:53 lobby.css:60 …+2 |  | lobby.js:16 lobby.js:84 |
+| `ex-poster-cast` | lobby.css:17 lobby.css:18 lobby.css:19 lobby.css:20 lobby.css:26 lobby.css:54 …+3 |  | lobby.js:16 |
+| `ex-poster-copy` | lobby.css:27 lobby.css:58 lobby.css:59 |  | lobby.js:16 |
+| `ex-posters` | fates.css:89 fates.css:90 fates.css:91 fates.css:93 fates.css:94 fates.css:95 …+7 |  | boards-fates.js:62 |
+| `ex-pot` | fates.css:34 fates.css:35 fates.css:42 fates.css:74 fates.css:75 fates.css:78 |  | boards-fates.js:53 boards-fates.js:56 boards-fates.js:76 boards-fates.js:77 |
+| `ex-power` | battle-fx.css:67 battle-fx.css:68 battle-fx.css:69 battle-fx.css:70 battle-fx.css:72 battle-fx.css:73 …+4 |  | fx.js:115 fx.js:116 |
+| `ex-price` | rooms.css:42 rooms.css:43 rooms.css:44 rooms.css:45 rooms.css:46 rooms.css:47 …+1 |  | rooms.js:24 rooms.js:25 rooms.js:34 |
+| `ex-price-now` | games-two.css:14 games-two.css:15 games-two.css:16 |  | boards-games.js:79 event-fx.js:80 |
+| `ex-prizes` | loot.css:47 loot.css:48 |  | result.js:35 |
+| `ex-prop` | fates.css:9 fates.css:10 fates.css:11 fates.css:12 fates.css:32 fates.css:47 …+31 |  | things.js:5 |
+| `ex-punches` | event.css:92 event.css:93 event.css:94 event.css:95 event.css:96 event.css:132 …+2 |  | boards-tale.js:21 |
+| `ex-rank` | library.css:29 |  | library.js:100 library.js:104 |
+| `ex-relic` | frame.css:105 frame.css:106 frame.css:107 frame.css:108 frame.css:109 frame.css:115 …+15 |  | board.js:119 hud.js:82 library.js:33 rooms.js:33 views.js:157 views.js:158 |
+| `ex-relic-big` | band.css:26 band.css:27 frame.css:114 frame.css:115 frame.css:116 |  | band.js:79 library.js:40 offer.js:63 offer.js:66 |
+| `ex-rest` | rooms.css:36 |  |  |
+| `ex-rest-head` | rooms.css:23 |  | rooms.js:96 |
+| `ex-rest-more` | rooms.css:24 rooms.css:25 rooms.css:26 rooms.css:27 rooms.css:28 |  | rooms.js:96 |
+| `ex-result` | loot.css:32 loot.css:33 loot.css:38 loot.css:39 loot.css:40 loot.css:54 |  | result.js:45 |
+| `ex-result-path` | loot.css:34 loot.css:35 loot.css:36 |  | result.js:48 result.js:55 |
+| `ex-reward` | loot.css:3 rooms.css:3 rooms.css:4 |  | offer.js:54 offer.js:80 |
+| `ex-right` | battle.css:88 battle.css:90 |  | battle.js:27 |
+| `ex-rings` | games-two.css:76 games-two.css:77 games-two.css:78 games-two.css:79 games-two.css:80 |  | boards-games.js:114 |
+| `ex-risk` | games.css:74 games.css:75 games.css:76 games.css:77 |  | boards-games.js:24 boards-games.js:25 |
+| `ex-room` | rooms.css:3 rooms.css:4 |  | event.js:167 rooms.js:16 |
+| `ex-rounds` | games.css:149 games.css:150 games.css:151 games.css:152 games.css:153 |  | boards-games.js:70 |
+| `ex-route` | map.css:20 map.css:22 map.css:31 map.css:32 map.css:33 map.css:34 |  | map.js:115 |
+| `ex-row-copy` | frame.css:110 frame.css:111 frame.css:112 |  | views.js:160 |
+| `ex-row-offer` | event.css:73 event.css:74 event.css:75 event.css:77 event.css:78 games-two.css:11 …+6 |  | event-fx.js:189 rooms.js:96 tiles.js:46 views.js:81 |
+| `ex-rule` | event.css:152 event.css:153 event.css:154 |  |  |
+| `ex-rules` | frame.css:80 frame.css:81 frame.css:82 frame.css:83 frame.css:84 frame.css:85 |  | rules.js:17 |
+| `ex-running` | band.css:3 band.css:6 band.css:18 band.css:23 battle.css:26 battle.css:30 …+85 |  | app.js:41 |
+| `ex-safe` | games-two.css:70 games-two.css:71 games-two.css:73 games-two.css:74 |  | boards-games.js:113 event-fx.js:139 event-fx.js:156 |
+| `ex-sale` | rooms.css:61 rooms.css:62 |  | rooms.js:27 |
+| `ex-scrap` | more.css:41 more.css:42 more.css:43 more.css:44 |  | boards-more.js:47 |
+| `ex-sea` | more.css:140 |  | boards-more.js:90 event-fx.js:178 |
+| `ex-seed` | fates.css:71 |  | boards-fates.js:53 |
+| `ex-seg` | library.css:3 library.css:4 library.css:5 library.css:6 |  | library.js:51 library.js:82 |
+| `ex-set` | games.css:21 games.css:24 loot.css:53 loot.css:57 loot.css:58 more.css:207 …+6 |  | event.js:154 moments.js:81 offer.js:86 result.js:58 scenes.js:15 tales-b.js:150 …+3 |
+| `ex-set-back` | games.css:22 loot.css:53 set.css:23 set.css:24 set.css:25 |  | scenes.js:15 |
+| `ex-set-cast` | games.css:23 set.css:29 set.css:34 |  | event-fx.js:169 scenes.js:15 scenes.js:17 tales-kit.js:88 |
+| `ex-seven` | games-two.css:44 games-two.css:45 games-two.css:46 games-two.css:51 games-two.css:52 games-two.css:53 …+1 |  | boards-games.js:89 event-fx.js:152 |
+| `ex-shades` | fates.css:9 fates.css:46 fates.css:47 |  | things.js:18 |
+| `ex-shard` | set.css:72 |  | event-fx.js:48 |
+| `ex-sheet` | more.css:69 more.css:70 more.css:72 more.css:74 more.css:75 more.css:77 |  | boards-more.js:41 |
+| `ex-shelf` | library.css:7 library.css:8 library.css:9 library.css:10 library.css:11 library.css:36 …+1 |  | library.js:53 library.js:54 library.js:82 |
+| `ex-shelves` | event.css:66 event.css:67 event.css:68 event.css:69 event.css:70 event.css:71 |  |  |
+| `ex-shield` | battle.css:58 battle.css:59 battle.css:60 battle.css:82 battle.css:83 battle.css:84 |  | foe.js:45 foe.js:52 |
+| `ex-shop` | rooms.css:36 |  |  |
+| `ex-side-acts` | games.css:15 games.css:16 more.css:122 more.css:123 more.css:124 more.css:125 …+1 |  | boards-more.js:70 |
+| `ex-side-note` | games.css:110 |  | boards-games.js:39 |
+| `ex-sign` | games-two.css:86 games-two.css:87 games-two.css:88 games-two.css:89 games-two.css:90 games-two.css:91 …+1 |  | boards-games.js:106 |
+| `ex-snow` | more.css:184 more.css:185 more.css:186 more.css:188 more.css:189 more.css:190 …+8 |  | boards-more.js:113 |
+| `ex-spill` | fates.css:105 fates.css:106 |  | boards-fates.js:66 |
+| `ex-squad` | squad.css:3 squad.css:4 squad.css:58 squad.css:59 squad.css:60 |  | squad.js:140 squad.js:154 squad.js:165 |
+| `ex-square` | event.css:135 |  | boards-tale.js:33 event-fx.js:14 |
+| `ex-stack` | fates.css:9 fates.css:35 fates.css:39 fates.css:69 fates.css:78 games.css:35 …+5 |  | things.js:8 |
+| `ex-stake` | games.css:120 games.css:126 games.css:127 games.css:129 games.css:130 games.css:131 …+2 |  | boards-games.js:58 event-fx.js:99 |
+| `ex-stakes` | more.css:173 more.css:174 more.css:175 more.css:176 |  | boards-more.js:103 |
+| `ex-stalls` | games-two.css:106 games-two.css:107 games-two.css:108 games-two.css:109 games-two.css:110 games-two.css:112 …+5 |  | boards-games.js:121 event-fx.js:190 |
+| `ex-status` | battle.css:63 battle.css:65 battle.css:66 battle.css:67 battle.css:68 battle.css:69 …+10 |  | board.js:17 foe.js:41 foe.js:90 foe.js:91 foe.js:92 foe.js:94 |
+| `ex-statuses` | battle.css:44 battle.css:62 battle.css:207 |  | battle.js:27 board.js:22 foe.js:65 foe.js:96 |
+| `ex-strip` | run.css:38 run.css:40 run.css:54 run.css:55 run.css:56 run.css:57 …+2 |  | board.js:112 hud.js:80 hud.js:103 |
+| `ex-swing` | event.css:149 event.css:150 event.css:151 |  | boards-tale.js:49 boards-tale.js:50 |
+| `ex-table` | fates.css:3 fates.css:60 |  | boards-fates.js:21 boards-more.js:27 boards-more.js:49 |
+| `ex-talk` | event.css:3 event.css:4 event.css:5 games.css:5 games.css:6 games.css:11 …+9 |  | event.js:57 |
+| `ex-talks` | rooms.css:29 rooms.css:30 rooms.css:31 rooms.css:32 rooms.css:33 |  | rooms.js:96 |
+| `ex-tally` | loot.css:42 loot.css:43 loot.css:44 loot.css:45 loot.css:46 |  | result.js:48 |
 | `ex-team-row` | lobby.css:44 lobby.css:45 lobby.css:46 lobby.css:47 lobby.css:48 lobby.css:49 …+1 |  | lobby.js:52 lobby.js:59 |
-| `ex-tile` | squad.css:42 squad.css:45 squad.css:46 squad.css:47 squad.css:48 squad.css:49 …+6 |  | squad.js:89 squad.js:103 squad.js:135 |
-| `ex-tiles` | squad.css:44 squad.css:72 |  | squad.js:185 squad.js:203 |
-| `ex-tip` | frame.css:89 frame.css:103 frame.css:104 frame.css:105 frame.css:106 |  | tip.js:19 |
-| `ex-toggle` | frame.css:110 frame.css:111 frame.css:112 frame.css:113 |  | hud.js:12 |
-| `ex-totals` | squad.css:31 squad.css:32 squad.css:33 squad.css:34 squad.css:35 squad.css:36 …+1 |  | squad.js:63 squad.js:79 squad.js:185 |
-| `ex-trail` | map.css:3 map.css:54 |  | map.js:91 |
-| `ex-under` | battle-fx.css:12 battle-fx.css:19 battle.css:57 battle.css:58 battle.css:156 |  | battle.js:270 foe.js:65 foe.js:86 |
-| `ex-vital` | battle.css:59 battle.css:63 battle.css:144 |  | battle.js:19 foe.js:65 |
-| `ex-word` | frame.css:129 frame.css:130 |  | views.js:12 |
-| `ex-words` | frame.css:127 frame.css:128 |  | views.js:22 views.js:25 |
-| `ex-zoom` | frame.css:122 frame.css:123 frame.css:124 frame.css:125 frame.css:126 |  | views.js:22 views.js:59 views.js:84 |
+| `ex-thing` | fates.css:4 fates.css:5 fates.css:6 fates.css:7 fates.css:8 fates.css:9 …+8 |  | boards-fates.js:18 |
+| `ex-throws` | games.css:15 games.css:16 games.css:154 games.css:155 games.css:156 games.css:157 …+2 |  | boards-games.js:70 boards-games.js:72 |
+| `ex-tile` | band.css:31 band.css:32 event.css:7 event.css:9 event.css:10 event.css:11 …+74 |  | boards-more.js:88 event-fx.js:176 tiles.js:23 tiles.js:28 |
+| `ex-timer` | more.css:92 more.css:93 more.css:94 more.css:95 more.css:97 more.css:98 |  | boards-more.js:55 |
+| `ex-tip` | frame.css:54 frame.css:68 frame.css:69 frame.css:70 frame.css:71 |  | tip.js:20 |
+| `ex-toggle` | frame.css:75 frame.css:76 frame.css:77 frame.css:78 |  | hud.js:15 |
+| `ex-total` | loot.css:41 |  | result.js:48 result.js:60 |
+| `ex-totals` | squad.css:47 squad.css:48 squad.css:49 squad.css:50 |  | squad.js:81 squad.js:156 |
+| `ex-track` | event.css:92 event.css:93 event.css:94 event.css:95 event.css:96 |  |  |
+| `ex-tries` | games-two.css:92 games-two.css:95 games-two.css:96 games-two.css:97 games-two.css:98 games-two.css:99 …+3 |  | boards-games.js:113 |
+| `ex-tube` | games-two.css:47 games-two.css:48 games-two.css:49 games-two.css:50 |  | boards-games.js:89 |
+| `ex-turns` | battle.css:181 battle.css:182 |  | battle.js:27 battle.js:167 |
+| `ex-under` | battle.css:38 battle.css:39 battle.css:207 |  | foe.js:65 foe.js:83 |
+| `ex-units` | battle.css:17 |  | battle.js:27 battle.js:63 |
+| `ex-vault` | games-two.css:69 |  | boards-games.js:113 event-fx.js:155 |
+| `ex-view` | battle.css:11 |  | battle.js:27 battle.js:63 battle.js:290 battle.js:298 board.js:107 |
+| `ex-vine` | fates.css:74 fates.css:77 fates.css:78 fates.css:79 fates.css:80 fates.css:81 …+3 |  | boards-fates.js:56 |
+| `ex-vital` | battle.css:40 battle.css:49 |  | battle.js:27 foe.js:65 |
+| `ex-wares` | rooms.css:50 rooms.css:56 rooms.css:57 |  | rooms.js:40 |
+| `ex-wheel` | games.css:82 games.css:83 games.css:84 games.css:85 games.css:86 games.css:87 …+11 |  | boards-games.js:39 event-fx.js:106 |
+| `ex-wires` | event.css:122 event.css:123 event.css:124 event.css:125 event.css:126 event.css:127 …+4 |  | boards-tale.js:15 event-fx.js:14 |
+| `ex-word` | frame.css:101 frame.css:102 |  | views.js:13 |
+| `ex-words` | frame.css:99 frame.css:100 |  | views.js:23 views.js:26 |
+| `ex-wreck` | more.css:130 more.css:131 more.css:132 more.css:133 more.css:135 more.css:136 …+2 |  | boards-more.js:90 |
+| `ex-zoom` | frame.css:94 frame.css:95 frame.css:96 frame.css:97 frame.css:98 |  | views.js:23 views.js:118 views.js:143 |
 | `expanded-view` | style.css:561 |  | app.js:567 fullscreen.js:15 |
 | `facts` | parts.css:185 parts.css:186 parts.css:187 parts.css:188 parts.css:189 |  | ui-shared.js:132 |
 | `farm-frame` | ui.css:324 ui.css:325 |  |  |
@@ -332,13 +484,13 @@
 | `flow-art` | pages.css:47 pages.css:48 pages.css:119 pages.css:120 |  | ui-process.js:24 |
 | `flow-belt` | pages.css:50 |  | ui-process.js:25 |
 | `flow-end` | pages.css:44 pages.css:45 pages.css:46 |  | ui-process.js:24 |
-| `foil` | frame.css:187 frame.css:188 shell.css:169 shell.css:172 |  | arena.js:15 home.js:10 lesson.js:87 versus.js:63 versus.js:123 versus.js:125 …+10 |
+| `foil` | loot.css:57 frame.css:187 frame.css:188 shell.css:169 shell.css:172 |  | arena.js:15 home.js:10 lesson.js:87 versus.js:63 versus.js:123 versus.js:125 …+11 |
 | `form-error` | intro.css:156 intro.css:157 style.css:49 ui.css:391 |  | app.js:1161 app.js:1286 app.js:1457 app.js:1553 intro.js:36 profile-edit.js:88 …+1 |
 | `friend-add` | pages.css:104 pages.css:105 pages.css:106 |  | ui-friends.js:71 |
 | `fs-enter` | style.css:585 | index.html:118 |  |
 | `fs-exit` | style.css:585 | index.html:119 |  |
 | `fullscreen-btn` | frame.css:115 frame.css:229 style.css:568 style.css:582 style.css:583 style.css:584 …+11 | index.html:107 index.html:116 |  |
-| `game` | style.css:79 style.css:389 style.css:521 | index.html:93 | hud.js:25 lobby.js:45 lobby.js:52 |
+| `game` | style.css:79 style.css:389 style.css:521 | index.html:93 | hud.js:28 lobby.js:45 lobby.js:52 |
 | `game-locked` | style.css:498 style.css:503 |  | app.js:1085 app.js:1112 |
 | `game-open` | draw.css:4 draw.css:131 draw.css:153 market.css:19 style.css:388 style.css:389 …+16 |  | app.js:1084 app.js:1111 |
 | `ghost` | style.css:72 style.css:73 |  | intro-shader.js:11 |
@@ -369,7 +521,8 @@
 | `guide-slide-print` | ui.css:165 ui.css:166 ui.css:167 ui.css:242 ui.css:243 ui.css:244 |  | guide.js:63 |
 | `guide-slide-stripe` | home-play.css:82 home-play.css:96 home-play.css:100 |  | guide.js:62 |
 | `has-cast` | home-play.css:93 |  | guide.js:82 |
-| `has-guess` | battle-fx.css:25 battle-fx.css:26 |  | foe.js:107 |
+| `has-guess` | battle-fx.css:19 battle-fx.css:20 |  | foe.js:112 |
+| `has-pet` | fates.css:60 |  | boards-fates.js:44 boards-fates.js:48 |
 | `hb` | reveal.css:134 reveal.css:145 |  | reveal.js:302 reveal.js:379 |
 | `hb-face` | reveal.css:135 reveal.css:147 reveal.css:148 reveal.css:152 |  | reveal.js:302 reveal.js:309 |
 | `hb-halo` | reveal.css:140 reveal.css:141 reveal.css:142 reveal.css:143 |  | reveal.js:302 |
@@ -395,7 +548,7 @@
 | `home-view` | ui.css:121 ui.css:129 ui.css:136 ui.css:137 ui.css:138 ui.css:139 …+3 | index.html:134 |  |
 | `home-welfare` | ui.css:184 ui.css:185 ui.css:186 | index.html:156 |  |
 | `hot` | draw.css:89 draw.css:90 draw.css:94 | index.html:215 |  |
-| `icon` | draw.css:80 frame.css:42 frame.css:133 frame.css:134 frame.css:182 frame.css:211 …+28 | index.html:94 index.html:101 index.html:104 index.html:106 index.html:108 index.html:117 …+24 | app.js:19 app.js:48 arena.js:68 arena.js:77 deck.js:65 deck.js:74 …+62 |
+| `icon` | draw.css:80 frame.css:42 frame.css:133 frame.css:134 frame.css:182 frame.css:211 …+28 | index.html:94 index.html:101 index.html:104 index.html:106 index.html:108 index.html:117 …+24 | app.js:19 app.js:48 arena.js:68 arena.js:77 deck.js:65 deck.js:74 …+87 |
 | `icon-btn` | draw.css:99 draw.css:107 market.css:396 style.css:331 style.css:340 | index.html:225 index.html:289 index.html:437 index.html:447 |  |
 | `icon-sprite` | ui.css:18 | index.html:59 |  |
 | `immersive` | style.css:624 style.css:628 |  | app.js:563 app.js:564 app.js:576 app.js:577 app.js:583 app.js:590 …+6 |
@@ -416,157 +569,281 @@
 | `in-hud` | intro.css:30 intro.css:217 |  | intro.js:59 |
 | `in-latin` | intro.css:92 |  | intro.js:19 |
 | `in-latin-thin` | intro.css:93 |  | intro.js:19 |
+| `in-letter` | fates.css:34 fates.css:35 |  |  |
 | `in-load` | intro.css:99 intro.css:109 | index.html:82 |  |
 | `in-logo` | intro.css:78 intro.css:182 intro.css:190 intro.css:197 |  | intro.js:19 |
 | `in-lower` | intro.css:95 intro.css:220 |  | intro.js:19 |
 | `in-note` | intro.css:103 | index.html:86 | index.html:53 intro.js:88 |
 | `in-plain` | intro.css:21 intro.css:22 intro.css:186 |  | intro.js:106 |
+| `in-planter` | fates.css:74 fates.css:75 fates.css:76 |  |  |
 | `in-plate` | intro.css:88 intro.css:96 intro.css:221 |  | intro.js:19 |
 | `in-plate-back` | intro.css:89 |  | intro.js:19 |
 | `in-plate-dark` | intro.css:91 |  | intro.js:19 |
 | `in-plate-word` | intro.css:90 |  | intro.js:19 |
+| `in-pup` | fates.css:59 |  |  |
+| `in-pup_grown` | fates.css:59 |  |  |
 | `in-retry` | intro.css:105 | index.html:88 |  |
 | `in-side` | intro.css:45 intro.css:189 intro.css:207 |  | intro.js:59 |
 | `in-skip` | intro.css:104 | index.html:87 | index.html:54 |
+| `in-snow` | more.css:207 |  |  |
+| `in-st_crow` | tales-two.css:92 tales.css:11 |  |  |
+| `in-st_exusiai` | tales.css:11 |  |  |
+| `in-st_necras` | tales-two.css:115 tales-two.css:116 |  |  |
+| `in-st_sbell2` | tales.css:11 |  |  |
+| `in-st_surtr` | tales.css:11 |  |  |
+| `in-st_w` | tales.css:12 |  |  |
 | `in-tag` | intro.css:31 intro.css:43 intro.css:44 intro.css:187 |  | intro.js:59 |
 | `in-tap` | intro.css:114 intro.css:115 intro.css:116 intro.css:118 intro.css:119 intro.css:120 …+2 |  | intro.js:66 |
 | `in-upper` | intro.css:94 intro.css:219 |  | intro.js:19 |
 | `in-view` | intro.css:19 intro.css:21 intro.css:216 | index.html:81 | intro.js:59 intro.js:87 |
 | `inventory-list` | style.css:291 ui.css:280 warehouse.css:53 warehouse.css:54 | index.html:374 |  |
+| `is-0` | games-two.css:87 |  |  |
+| `is-1` | games-two.css:88 tales.css:149 |  |  |
+| `is-2` | fates.css:11 fates.css:12 fates.css:51 games-two.css:89 tales.css:150 |  |  |
+| `is-3` | games-two.css:90 |  |  |
+| `is-4` | games-two.css:91 |  |  |
+| `is-able` | battle.css:189 |  | foe.js:94 |
+| `is-ace` | loot.css:20 loot.css:21 |  | offer.js:37 |
 | `is-active` | frame.css:132 frame.css:134 frame.css:253 frame.css:261 shell.css:141 shell.css:265 | index.html:117 | app.js:174 shell.js:88 |
-| `is-aiming` | match.css:120 match.css:121 battle-fx.css:16 |  | match.js:31 match.js:42 battle.js:84 |
+| `is-aiming` | match.css:120 match.css:121 battle-fx.css:10 battle-fx.css:11 |  | match.js:31 match.js:42 battle.js:93 |
+| `is-alarm` | event.css:83 |  |  |
 | `is-alert` | deck.css:29 |  | deck.js:87 deck.js:167 |
-| `is-asking` | battle.css:114 battle.css:115 |  | board.js:57 |
-| `is-at` | map.css:44 |  | map.js:47 |
-| `is-attack` | battle.css:37 battle.css:38 battle.css:39 battle.css:40 battle.css:145 battle.css:146 …+2 |  | foe.js:19 |
-| `is-aura` | battle.css:80 |  | board.js:13 |
+| `is-ammo` | event.css:84 event.css:85 |  | boards-tale.js:7 tales.js:40 tales.js:41 |
+| `is-ash` | tales.css:47 tales.css:48 |  |  |
+| `is-asking` | battle.css:101 battle.css:102 battle.css:180 |  | board.js:71 |
+| `is-at` | event.css:96 map.css:51 more.css:135 more.css:136 more.css:157 more.css:190 …+3 |  | boards-more.js:85 boards-more.js:99 boards-more.js:111 boards-tale.js:22 event-fx.js:125 map.js:47 …+1 |
+| `is-attack` | battle.css:27 battle.css:28 battle.css:29 battle.css:30 card.css:22 |  | foe.js:18 |
+| `is-aura` | battle.css:68 |  | board.js:17 |
 | `is-away` | match.css:50 |  | pointer.js:28 pointer.js:48 |
-| `is-back` | piece.css:100 |  | piece.js:32 |
-| `is-bad` | parts.css:75 parts.css:76 shell.css:221 |  |  |
-| `is-battle` | map.css:40 map.css:41 |  |  |
-| `is-bind` | battle.css:84 |  |  |
-| `is-block` | battle-fx.css:40 battle-fx.css:49 battle.css:41 card.css:82 parts.css:122 | index.html:63 index.html:64 index.html:82 index.html:83 | arena.js:55 |
-| `is-blue` | parts.css:78 |  |  |
-| `is-boss` | battle.css:32 frame.css:135 frame.css:136 |  | app.js:103 views.js:98 |
-| `is-buff` | battle.css:42 |  |  |
+| `is-back` | piece.css:100 event.css:47 event.css:48 event.css:49 tales-two.css:69 |  | piece.js:32 tales-b.js:145 tiles.js:28 |
+| `is-bad` | event.css:46 event.css:105 games.css:92 games.css:109 more.css:172 more.css:180 …+6 |  | boards-games.js:35 boards-games.js:43 tiles.js:19 |
+| `is-bare` | band.css:23 band.css:25 band.css:27 card.css:39 games.css:89 |  | app.js:168 |
+| `is-behind` | fates.css:65 |  | boards-fates.js:43 |
+| `is-bell` | more.css:166 |  |  |
+| `is-big` | event.css:56 event.css:57 event.css:58 event.css:59 event.css:60 event.css:75 …+7 |  | band.js:98 boards-fates.js:47 boards-fates.js:48 boards-fates.js:57 boards-fates.js:66 boards-fates.js:76 …+6 |
+| `is-bind` | battle.css:72 |  |  |
+| `is-block` | battle-fx.css:34 battle-fx.css:43 battle.css:31 card.css:88 parts.css:122 | index.html:63 index.html:64 index.html:127 index.html:128 | arena.js:55 |
+| `is-blue` | event.css:126 tales.css:108 parts.css:78 |  |  |
+| `is-bomb` | battle.css:156 battle.css:157 battle.css:158 |  | foe.js:92 |
+| `is-book_page` | fates.css:39 fates.css:40 |  |  |
+| `is-boomed` | tales.css:113 tales.css:119 |  | tales.js:74 |
+| `is-boss` | battle-fx.css:59 battle-fx.css:60 battle-fx.css:62 battle.css:36 frame.css:109 |  | app.js:109 hud.js:82 views.js:157 |
+| `is-buff` | battle.css:32 |  |  |
 | `is-build` | parts.css:152 parts.css:153 parts.css:154 parts.css:155 |  | ui-shared.js:95 ui-shared.js:98 |
-| `is-burn` | battle-fx.css:42 battle-fx.css:50 battle.css:83 card.css:84 |  |  |
+| `is-burn` | battle-fx.css:36 battle-fx.css:44 battle.css:71 card.css:90 |  |  |
+| `is-burning` | tales.css:34 |  | tales-kit.js:73 |
 | `is-busy` | pages.css:23 parts.css:91 | index.html:113 |  |
-| `is-choosing` | match.css:117 match.css:152 |  | match.js:67 match.js:154 battle.js:85 |
-| `is-chosen` | deck.css:44 battle.css:133 |  | deck.js:65 deck.js:112 hand.js:57 |
-| `is-closing` | shell.css:199 shell.css:200 shell.css:244 |  | sheet.js:65 |
-| `is-coat` | parts.css:73 |  | match.js:210 versus.js:24 squad.js:65 |
-| `is-coins` | lobby.css:64 |  | result.js:21 |
-| `is-cost` | battle.css:122 card.css:78 card.css:79 |  | card.js:10 |
-| `is-curse` | battle-fx.css:43 battle-fx.css:45 |  |  |
-| `is-dark` | home-play.css:84 home-play.css:85 home-play.css:86 home-play.css:87 home-play.css:89 home-play.css:90 …+1 |  | guide.js:65 guide.js:66 guide.js:81 |
-| `is-dead` | battle-fx.css:11 battle-fx.css:12 battle-fx.css:13 |  | foe.js:140 foe.js:141 foe.js:149 |
-| `is-debuff` | battle.css:43 |  |  |
+| `is-card` | event.css:41 |  |  |
+| `is-cheap` | card.css:72 |  | card.js:19 |
+| `is-chest` | map.css:44 |  |  |
+| `is-chip` | event.css:38 event.css:45 rooms.css:60 |  | views.js:158 |
+| `is-choosing` | match.css:117 match.css:152 |  | match.js:67 match.js:154 battle.js:94 |
+| `is-chosen` | deck.css:44 battle.css:126 |  | deck.js:65 deck.js:112 hand.js:64 |
+| `is-claw` | more.css:38 more.css:39 more.css:40 |  | boards-more.js:47 event-fx.js:188 |
+| `is-clock_hour` | more.css:100 |  |  |
+| `is-clock_second` | more.css:99 more.css:101 |  |  |
+| `is-closing` | run.css:85 shell.css:199 shell.css:200 shell.css:244 |  | sheet.js:65 |
+| `is-coat` | parts.css:73 |  | match.js:210 versus.js:24 |
+| `is-coin` | fates.css:72 fates.css:73 |  | boards-fates.js:53 boards-fates.js:77 boards-fates.js:88 boards-more.js:112 |
+| `is-cold` | battle.css:191 fates.css:24 |  | boards-fates.js:74 boards-more.js:16 |
+| `is-cost` | card.css:84 card.css:85 |  | card.js:13 |
+| `is-crack-1` | tales.css:147 |  |  |
+| `is-crack-2` | tales.css:147 |  |  |
+| `is-crack-3` | tales.css:147 |  |  |
+| `is-crates` | games.css:57 games.css:58 games.css:59 games.css:66 |  |  |
+| `is-curse` | battle-fx.css:37 battle-fx.css:39 |  |  |
+| `is-cut` | event.css:130 event.css:131 tales-two.css:90 tales-two.css:91 tales.css:111 tales.css:112 …+1 |  | boards-tale.js:17 event-fx.js:165 tales-b.js:165 tales.js:73 tales.js:82 |
+| `is-dark` | fates.css:73 home-play.css:84 home-play.css:85 home-play.css:86 home-play.css:87 home-play.css:89 …+2 |  | boards-fates.js:37 boards-fates.js:77 guide.js:65 guide.js:66 guide.js:81 |
+| `is-dead` | battle-fx.css:6 battle-fx.css:7 battle-fx.css:10 |  | foe.js:124 foe.js:125 foe.js:132 |
+| `is-debuff` | battle.css:33 |  |  |
 | `is-detail` | market.css:407 market.css:444 market.css:445 market.css:446 |  | market.js:478 market.js:616 market.js:623 market.js:909 |
-| `is-done` | pages.css:66 lobby.css:39 pages.css:35 |  | home.js:49 lobby.js:35 ui-overview.js:91 |
-| `is-down` | pages.css:4 piece.css:62 card.css:89 |  | arena.js:43 manual.js:59 piece.js:12 piece.js:44 result.js:15 result.js:16 …+1 |
-| `is-dragging` | battle-fx.css:34 |  | hand.js:166 hand.js:205 |
+| `is-done` | pages.css:66 lobby.css:39 more.css:77 tales.css:136 tales.css:176 tales.css:177 …+1 |  | home.js:49 boards-more.js:41 lobby.js:35 tales.js:19 tales.js:106 tales.js:178 …+1 |
+| `is-doubling` | more.css:101 |  |  |
+| `is-down` | pages.css:4 piece.css:62 card.css:96 event.css:150 tales-two.css:79 tales-two.css:80 |  | arena.js:43 manual.js:59 piece.js:12 piece.js:44 result.js:15 result.js:16 …+3 |
+| `is-dragging` | battle-fx.css:28 |  | hand.js:180 hand.js:226 |
+| `is-drop` | tales.css:37 |  | tales-b.js:73 |
 | `is-duel` | home-play.css:21 home-play.css:54 home-play.css:66 |  |  |
+| `is-dusk` | tales-two.css:91 |  | tales-b.js:167 |
+| `is-dust` | tales.css:51 tales.css:52 |  |  |
 | `is-eating` | pages.css:78 pages.css:79 |  | ui-inn.js:49 |
-| `is-elite` | map.css:34 |  |  |
-| `is-empty` | battle.css:106 lobby.css:49 lobby.css:50 squad.css:19 pages.css:67 pages.css:129 …+2 |  | board.js:38 lobby.js:64 squad.js:30 ui-inn.js:45 |
-| `is-even` | frame.css:157 frame.css:214 |  | ui-friends.js:69 ui-process.js:57 |
-| `is-event` | map.css:35 |  |  |
+| `is-elite` | fates.css:95 map.css:40 |  |  |
+| `is-empty` | battle.css:92 event.css:55 lobby.css:49 lobby.css:50 more.css:179 tales-two.css:29 …+5 |  | board.js:52 boards-more.js:88 lobby.js:64 tales-b.js:91 tales-b.js:231 ui-inn.js:45 |
+| `is-encore` | event.css:144 |  | boards-tale.js:42 |
+| `is-end` | map.css:101 |  | map.js:78 |
+| `is-erased` | games.css:93 games.css:94 |  | boards-games.js:35 event-fx.js:140 |
+| `is-even` | set.css:62 frame.css:157 frame.css:214 |  | ui-friends.js:69 ui-process.js:57 |
+| `is-event` | map.css:41 |  |  |
 | `is-expedition` | home-play.css:27 home-play.css:52 home-play.css:57 home-play.css:67 |  |  |
 | `is-faint` | parts.css:135 |  | ui-ranch.js:15 ui-ranch.js:36 |
-| `is-flying` | battle-fx.css:55 |  | fx.js:96 |
+| `is-feed` | fates.css:63 |  |  |
+| `is-file_flap` | games.css:46 games.css:49 |  |  |
+| `is-find` | more.css:202 |  | boards-more.js:112 |
+| `is-flying` | battle-fx.css:49 |  | fx.js:99 |
 | `is-foe` | match.css:43 match.css:60 match.css:175 piece.css:32 piece.css:37 piece.css:77 …+6 |  | piece.js:38 table-motion.js:28 table-motion.js:55 table-view.js:45 table-view.js:67 table-view.js:92 …+2 |
-| `is-foe-turn` | battle.css:113 battle.css:131 |  | battle.js:133 board.js:62 board.js:66 |
+| `is-foe-turn` | battle.css:100 battle.css:124 |  | battle.js:196 board.js:98 board.js:102 |
 | `is-foil` | parts.css:89 parts.css:90 parts.css:116 | index.html:113 | ui-inn.js:68 ui-process.js:28 |
-| `is-fresh` | frame.css:148 frame.css:149 frame.css:150 shell.css:114 shell.css:115 shell.css:116 |  | app.js:26 app.js:32 library.js:63 library.js:80 lobby.js:71 map.js:90 …+5 |
-| `is-full` | rooms.css:23 rooms.css:90 |  |  |
-| `is-gain` | battle-fx.css:43 battle-fx.css:44 rooms.css:39 |  | rooms.js:71 rooms.js:88 |
+| `is-found` | event.css:141 tales-two.css:19 |  | boards-tale.js:28 tales-b.js:56 |
+| `is-freefire` | more.css:98 |  |  |
+| `is-fresh` | games-two.css:80 frame.css:148 frame.css:149 frame.css:150 shell.css:114 shell.css:115 …+1 |  | app.js:26 app.js:32 band.js:60 boards-games.js:100 event.js:167 library.js:80 …+8 |
+| `is-frozen` | battle.css:191 battle.css:195 more.css:204 more.css:205 |  | boards-more.js:113 foe.js:88 |
+| `is-full` | battle.css:150 |  | gauges.js:8 |
+| `is-furnace_fire` | more.css:13 |  |  |
+| `is-gain` | battle-fx.css:37 battle-fx.css:38 games.css:132 more.css:174 rooms.css:16 set.css:54 |  | boards-fates.js:12 boards-games.js:58 boards-more.js:104 event.js:39 rooms.js:94 rooms.js:96 |
 | `is-ghost` | match.css:115 match.css:117 match.css:118 match.css:121 |  | match.js:32 match.js:47 table-motion.js:59 table-motion.js:90 table-motion.js:136 table-view.js:85 |
+| `is-glass` | tales.css:36 |  | tales.js:59 |
 | `is-glyph` | piece.css:108 |  | rank.js:10 |
-| `is-going` | map.css:42 |  | map.js:56 map.js:60 |
+| `is-going` | map.css:48 |  | map.js:56 map.js:60 |
 | `is-gold` | parts.css:77 |  |  |
-| `is-gone` | battle-fx.css:9 |  | echo.js:85 foe.js:150 |
-| `is-good` | parts.css:74 parts.css:76 shell.css:220 |  |  |
-| `is-guarded` | battle.css:69 battle.css:98 |  | foe.js:56 |
-| `is-heal` | battle-fx.css:41 battle.css:41 card.css:83 |  |  |
-| `is-held` | battle.css:132 |  | hand.js:56 |
+| `is-gone` | fates.css:22 tales-two.css:141 |  | boards-fates.js:29 boards-fates.js:69 boards-more.js:68 tales-b.js:231 |
+| `is-good` | event.css:104 more.css:171 more.css:178 parts.css:74 parts.css:76 shell.css:220 |  |  |
+| `is-got` | event.css:51 games.css:49 games.css:51 games.css:52 |  | boards-games.js:15 |
+| `is-guarded` | battle.css:57 battle.css:81 |  | foe.js:55 |
+| `is-heal` | battle-fx.css:35 battle.css:31 card.css:89 event.css:44 |  |  |
+| `is-held` | battle.css:125 battle.css:129 |  | hand.js:63 hand.js:149 |
+| `is-her` | games.css:146 |  |  |
 | `is-here` | sheets.css:28 |  | ui-modals.js:45 |
+| `is-hint` | squad.css:55 |  | squad.js:70 |
 | `is-hinted` | match.css:131 |  | match.js:61 match.js:65 match.js:156 |
-| `is-hit` | battle-fx.css:39 card.css:81 |  |  |
-| `is-hot` | battle-fx.css:17 battle-fx.css:18 battle-fx.css:19 frame.css:114 home-play.css:48 home-play.css:68 | index.html:104 | battle.js:91 home-play.js:42 |
+| `is-hit` | battle-fx.css:33 card.css:87 event.css:115 games-two.css:45 games.css:95 tales.css:84 …+2 |  | boards-games.js:35 boards-games.js:87 boards-tale.js:8 tales.js:36 |
+| `is-hot` | battle-fx.css:11 battle-fx.css:12 frame.css:114 home-play.css:48 home-play.css:68 | index.html:104 | battle.js:103 home-play.js:42 |
+| `is-idle` | games.css:147 |  | boards-games.js:66 |
 | `is-issue` | pages.css:25 parts.css:76 parts.css:147 parts.css:148 parts.css:149 |  |  |
-| `is-kill` | battle-fx.css:24 |  | foe.js:104 |
+| `is-keep` | fates.css:63 |  | boards-fates.js:47 |
+| `is-kill` | battle-fx.css:18 |  | foe.js:109 |
 | `is-landing` | match.css:116 |  | table-motion.js:65 table-motion.js:72 table-motion.js:93 table-motion.js:103 |
-| `is-lifted` | battle.css:127 |  | hand.js:58 |
+| `is-lead` | games-two.css:28 games-two.css:29 games-two.css:33 games-two.css:40 |  | boards-games.js:77 |
+| `is-leave` | fates.css:63 |  | boards-fates.js:47 |
+| `is-less` | tales-two.css:140 |  | tales-b.js:231 |
+| `is-lift` | battle.css:188 battle.css:189 |  | foe.js:94 |
+| `is-lifted` | battle.css:120 games.css:123 |  | boards-games.js:54 hand.js:65 |
 | `is-link` | piece.css:126 |  | versus.js:32 |
 | `is-loading` | home-play.css:106 |  | play-frame.js:72 play-frame.js:86 |
-| `is-locked` | pages.css:75 pages.css:76 pages.css:77 lobby.css:35 lobby.css:36 |  | home.js:50 lobby.js:35 |
-| `is-loss` | rooms.css:40 |  | rooms.js:88 |
+| `is-locked` | pages.css:75 pages.css:76 pages.css:77 band.css:9 lobby.css:35 lobby.css:36 |  | home.js:50 band.js:30 lobby.js:35 |
+| `is-lose` | games.css:141 games.css:146 games.css:152 loot.css:53 |  |  |
+| `is-loss` | event.css:134 fates.css:17 games.css:133 more.css:175 rooms.css:17 set.css:55 |  | boards-fates.js:12 boards-games.js:58 boards-more.js:104 boards-tale.js:22 event.js:39 |
+| `is-mail` | fates.css:34 fates.css:35 |  | boards-fates.js:76 boards-fates.js:77 |
+| `is-many` | event.css:77 event.css:78 games.css:8 games.css:9 |  | event.js:59 tiles.js:46 |
+| `is-marked` | fates.css:100 fates.css:103 tales.css:27 tales.css:64 |  | boards-fates.js:63 event.js:122 |
 | `is-max` | market.css:211 market.css:219 market.css:222 market.css:223 market.css:468 |  | market.js:628 market.js:792 market.js:891 |
-| `is-me` | match.css:59 piece.css:30 piece.css:31 parts.css:110 |  | piece.js:37 rank.js:13 table-view.js:45 table-view.js:66 library.js:75 |
-| `is-mine` | match.css:44 match.css:47 match.css:48 match.css:49 match.css:50 match.css:51 …+1 |  | match.js:58 pointer.js:9 table-motion.js:28 table-motion.js:55 table-view.js:45 table-view.js:92 …+1 |
+| `is-maxHp` | event.css:44 |  |  |
+| `is-me` | match.css:59 piece.css:30 piece.css:31 games.css:145 games.css:146 parts.css:110 |  | piece.js:37 rank.js:13 table-view.js:45 table-view.js:66 library.js:95 |
+| `is-mimic` | event.css:118 event.css:119 event.css:120 event.css:121 |  |  |
+| `is-mine` | match.css:44 match.css:47 match.css:48 match.css:49 match.css:50 match.css:51 …+4 |  | match.js:58 pointer.js:9 table-motion.js:28 table-motion.js:55 table-view.js:45 table-view.js:92 …+3 |
 | `is-missing` | piece.css:104 |  | versus.js:31 |
-| `is-next` | pages.css:68 pages.css:69 |  | home.js:50 |
-| `is-noise` | battle.css:43 |  |  |
-| `is-odds` | rooms.css:41 |  | rooms.js:92 |
-| `is-off` | deck.css:41 deck.css:42 deck.css:43 deck.css:46 battle.css:128 battle.css:129 …+2 |  | deck.js:65 deck.js:113 hand.js:72 hand.js:127 |
-| `is-on` | deck.css:61 match.css:135 piece.css:125 battle-fx.css:29 lobby.css:37 rooms.css:77 …+12 |  | deck.js:98 deck.js:123 deck.js:194 table-motion.js:41 table-motion.js:49 versus.js:29 …+15 |
-| `is-open` | map.css:28 map.css:39 map.css:40 map.css:41 map.css:46 map.css:47 …+3 |  | map.js:37 map.js:47 map.js:68 map.js:91 map.js:92 app.js:216 …+1 |
-| `is-out` | frame.css:204 shell.css:222 |  | app.js:51 sheet.js:136 |
+| `is-name` | battle.css:114 battle.css:117 card.css:78 card.css:79 |  | card.js:13 |
+| `is-near` | games-two.css:45 |  | boards-games.js:87 |
+| `is-near-1` | event.css:140 |  |  |
+| `is-next` | pages.css:68 pages.css:69 tales-two.css:60 tales-two.css:61 tales-two.css:62 |  | home.js:50 tales-b.js:127 |
+| `is-night` | fates.css:49 fates.css:50 fates.css:51 |  | boards-fates.js:37 |
+| `is-noise` | battle.css:33 |  |  |
+| `is-note` | tales.css:123 |  | tales.js:74 |
+| `is-off` | deck.css:41 deck.css:42 deck.css:43 deck.css:46 battle.css:121 battle.css:122 …+2 |  | deck.js:65 deck.js:113 hand.js:79 hand.js:134 |
+| `is-on` | deck.css:61 match.css:135 piece.css:125 band.css:8 battle-fx.css:23 battle.css:167 …+15 |  | deck.js:98 deck.js:123 deck.js:194 table-motion.js:41 table-motion.js:49 versus.js:29 …+16 |
+| `is-open` | event.css:52 games-two.css:74 games.css:49 loot.css:68 loot.css:69 loot.css:70 …+8 |  | boards-games.js:15 boards-games.js:113 boards-more.js:27 chest.js:9 event-fx.js:22 map.js:36 …+7 |
+| `is-options` | battle.css:175 battle.css:176 battle.css:177 battle.css:178 battle.css:179 |  | pick.js:55 |
+| `is-out` | games-two.css:30 games-two.css:31 games-two.css:32 games-two.css:34 games-two.css:36 frame.css:204 …+1 |  | boards-games.js:77 event-fx.js:141 app.js:51 sheet.js:136 |
+| `is-over` | games-two.css:46 games-two.css:53 more.css:91 |  | boards-games.js:87 boards-more.js:63 |
 | `is-pack` | parts.css:168 parts.css:169 |  | art-assets.js:32 |
-| `is-pair` | frame.css:124 frame.css:125 rooms.css:43 rooms.css:44 rooms.css:45 rooms.css:46 …+2 |  | rooms.js:71 views.js:22 views.js:59 |
-| `is-passive` | battle.css:80 |  | foe.js:88 foe.js:89 |
-| `is-past` | map.css:43 map.css:46 map.css:47 |  | map.js:47 |
-| `is-phase` | battle-fx.css:66 battle-fx.css:79 |  | foe.js:137 |
+| `is-pair` | frame.css:96 frame.css:97 |  | views.js:23 views.js:118 |
+| `is-pairs` | games.css:40 |  |  |
+| `is-passive` | battle.css:68 |  | foe.js:90 foe.js:91 |
+| `is-past` | event.css:94 event.css:95 map.css:46 map.css:49 map.css:50 more.css:156 …+2 |  | boards-more.js:85 boards-more.js:99 boards-more.js:111 boards-tale.js:22 boards-tale.js:42 event-fx.js:174 …+2 |
+| `is-peeked` | fates.css:40 |  | boards-fates.js:69 |
+| `is-pen` | more.css:76 tales-two.css:108 tales-two.css:111 |  | boards-more.js:42 event-fx.js:181 tales-b.js:205 tales-b.js:206 tales-b.js:212 |
+| `is-people` | battle.css:169 battle.css:170 |  | pick.js:64 |
+| `is-petal` | tales.css:49 tales.css:50 |  |  |
+| `is-phase` | battle-fx.css:64 |  | foe.js:121 |
 | `is-photo` | piece.css:107 |  | rank.js:9 table-view.js:32 |
 | `is-picked` | match.css:48 match.css:49 |  | match.js:60 match.js:156 |
-| `is-picking` | battle.css:132 battle.css:133 |  | hand.js:264 |
+| `is-picking` | battle.css:125 battle.css:126 |  | hand.js:299 |
+| `is-pin` | fates.css:102 fates.css:103 |  | boards-fates.js:63 |
 | `is-pink` | parts.css:79 |  |  |
-| `is-plain` | pages.css:130 |  | manual.js:122 |
+| `is-plain` | pages.css:130 event.css:5 set.css:45 set.css:46 set.css:47 |  | manual.js:122 event.js:174 |
 | `is-playing` | match.css:22 |  | match.js:255 match.js:283 |
-| `is-poster` | parts.css:121 parts.css:160 | index.html:62 index.html:81 |  |
-| `is-power` | card.css:24 squad.css:27 |  |  |
+| `is-pointer` | games.css:97 |  | boards-games.js:39 boards-games.js:41 |
+| `is-poster` | parts.css:121 parts.css:160 | index.html:62 index.html:126 |  |
+| `is-pot_sprout` | fates.css:69 |  |  |
+| `is-power` | card.css:24 more.css:43 |  |  |
 | `is-prize` | pages.css:24 |  | arena.js:15 |
+| `is-rain` | tales.css:44 tales.css:53 |  |  |
 | `is-raw` | pages.css:121 pages.css:122 pages.css:123 |  | ui-process.js:43 |
-| `is-ready` | battle-fx.css:8 pages.css:24 parts.css:74 parts.css:75 parts.css:141 parts.css:142 …+2 |  | echo.js:72 |
-| `is-refined` | card.css:106 |  | card.js:31 |
-| `is-regen` | battle.css:81 |  |  |
-| `is-relics` | library.css:6 library.css:32 rooms.css:79 rooms.css:80 rooms.css:81 rooms.css:82 …+10 |  | offer.js:28 |
-| `is-rest` | map.css:37 |  |  |
-| `is-result` | lobby.css:54 lobby.css:55 lobby.css:56 lobby.css:57 lobby.css:81 lobby.css:83 …+4 |  | result.js:35 |
-| `is-row` | parts.css:123 |  | rank.js:47 rank.js:48 library.js:82 |
-| `is-shade` | rooms.css:25 |  |  |
-| `is-shop` | map.css:36 |  |  |
-| `is-short` | rooms.css:56 pages.css:97 parts.css:192 |  | rooms.js:22 ui-inn.js:81 ui-shared.js:126 ui-shared.js:127 |
-| `is-signature` | battle-fx.css:65 battle-fx.css:78 card.css:105 squad.css:28 |  | card.js:31 player.js:102 squad.js:55 |
-| `is-skill` | card.css:23 |  |  |
-| `is-sold` | rooms.css:57 rooms.css:58 |  | rooms.js:21 rooms.js:26 rooms.js:28 rooms.js:30 rooms.js:33 |
-| `is-stopped` | battle.css:109 |  | battle.js:134 |
-| `is-strength` | battle.css:80 |  |  |
-| `is-thorns` | battle.css:82 |  |  |
-| `is-tight` | battle.css:125 battle.css:126 |  | hand.js:49 |
+| `is-ready` | battle.css:180 pages.css:24 parts.css:74 parts.css:75 parts.css:141 parts.css:142 …+2 |  | board.js:72 |
+| `is-red` | event.css:125 tales.css:107 |  |  |
+| `is-refined` | card.css:113 |  | card.js:35 |
+| `is-regen` | battle.css:69 |  |  |
+| `is-relic` | event.css:36 event.css:38 event.css:42 |  |  |
+| `is-relics` | library.css:11 library.css:37 loot.css:24 loot.css:25 loot.css:26 loot.css:27 …+1 |  | offer.js:42 |
+| `is-rest` | map.css:43 |  |  |
+| `is-roomy` | battle.css:42 battle.css:44 |  | battle.js:151 |
+| `is-row` | parts.css:123 |  | rank.js:47 rank.js:48 library.js:102 |
+| `is-rps` | games.css:137 |  |  |
+| `is-rung` | tales-two.css:62 |  | tales-b.js:127 tales-b.js:136 |
+| `is-safe` | event.css:68 games.css:70 tales.css:113 tales.css:118 |  | boards-games.js:24 boards-tale.js:36 tales.js:74 |
+| `is-scrap` | more.css:37 more.css:38 more.css:46 more.css:47 |  | boards-more.js:49 |
+| `is-seal` | fates.css:36 |  |  |
+| `is-seen` | squad.css:40 |  | squad.js:57 |
+| `is-set` | games-two.css:79 |  | boards-games.js:100 |
+| `is-shop` | map.css:42 |  |  |
+| `is-short` | rooms.css:46 rooms.css:47 pages.css:97 parts.css:192 |  | rooms.js:25 ui-inn.js:81 ui-shared.js:126 ui-shared.js:127 |
+| `is-show` | games.css:3 games.css:4 games.css:5 games.css:6 games.css:7 games.css:8 …+20 |  |  |
+| `is-shut` | fates.css:120 games.css:48 tales-two.css:43 tales-two.css:44 tales-two.css:46 |  | boards-fates.js:84 boards-fates.js:87 boards-games.js:16 tales-b.js:92 |
+| `is-side` | set.css:39 set.css:40 set.css:41 set.css:42 set.css:49 set.css:50 |  |  |
+| `is-signature` | battle-fx.css:63 card.css:112 |  | card.js:35 player.js:147 |
+| `is-signed` | fates.css:32 |  | boards-fates.js:29 boards-fates.js:34 |
+| `is-skill` | card.css:23 more.css:42 |  |  |
+| `is-small` | battle.css:201 battle.css:202 |  | gauges.js:44 |
+| `is-snow` | tales.css:45 tales.css:46 |  |  |
+| `is-sold` | rooms.css:48 rooms.css:49 |  | rooms.js:24 rooms.js:30 rooms.js:33 rooms.js:38 |
+| `is-soon` | battle.css:158 |  | foe.js:92 |
+| `is-spent` | event.css:54 |  | boards-tale.js:51 |
+| `is-steep` | more.css:201 |  | boards-more.js:112 |
+| `is-stopped` | battle.css:95 |  | battle.js:197 |
+| `is-strength` | battle.css:68 |  |  |
+| `is-sunk` | more.css:57 |  | boards-more.js:34 |
+| `is-supply` | event.css:43 |  |  |
+| `is-tale` | tales.css:3 tales.css:4 tales.css:5 tales.css:6 tales.css:7 tales.css:8 …+5 |  | event.js:174 |
+| `is-tall-field` | band.css:36 band.css:37 battle.css:207 games.css:26 games.css:27 games.css:28 …+10 |  | field.js:90 |
+| `is-tell-1` | games-two.css:31 games-two.css:33 games-two.css:34 |  |  |
+| `is-tell-2` | games-two.css:32 games-two.css:33 games-two.css:36 |  |  |
+| `is-thorns` | battle.css:70 |  |  |
+| `is-tie` | games.css:153 |  |  |
+| `is-tight` | battle.css:114 battle.css:116 battle.css:117 |  | hand.js:56 |
 | `is-tinted` | pages.css:136 |  | manual.js:51 |
 | `is-top` | pages.css:120 |  | rank.js:13 rank.js:14 |
-| `is-twin` | rooms.css:26 rooms.css:27 |  |  |
-| `is-unknown` | card.css:108 card.css:109 library.css:15 library.css:16 library.css:17 library.css:18 |  | library.js:18 library.js:21 library.js:24 |
-| `is-up` | pages.css:3 piece.css:61 card.css:88 |  | arena.js:43 manual.js:58 piece.js:12 piece.js:43 result.js:15 result.js:16 …+1 |
-| `is-vulnerable` | battle.css:84 |  |  |
-| `is-walked` | map.css:27 |  | map.js:37 |
-| `is-weak` | battle.css:84 |  |  |
-| `is-wide` | frame.css:156 frame.css:214 pages.css:6 sheets.css:5 sheets.css:40 shell.css:190 …+1 |  | ui-modals.js:13 ui-modals.js:14 ui-overview.js:117 sheet.js:35 |
-| `is-win` | match.css:191 |  | result.js:32 |
-| `is-word` | battle-fx.css:43 |  |  |
+| `is-torn` | fates.css:23 |  | boards-fates.js:34 |
+| `is-trio` | rooms.css:18 rooms.css:19 rooms.css:20 rooms.css:21 rooms.css:22 |  | rooms.js:96 |
+| `is-unknown` | card.css:115 card.css:116 library.css:20 library.css:21 library.css:22 library.css:23 |  | library.js:30 library.js:33 library.js:36 |
+| `is-up` | pages.css:3 piece.css:61 card.css:95 |  | arena.js:43 manual.js:58 piece.js:12 piece.js:43 result.js:15 result.js:16 …+1 |
+| `is-used` | games-two.css:117 run.css:59 tales-two.css:67 |  | boards-games.js:124 hud.js:82 tales-b.js:130 |
+| `is-venom` | battle.css:190 |  |  |
+| `is-vulnerable` | battle.css:72 |  |  |
+| `is-waiting` | games.css:127 games.css:128 |  | boards-games.js:57 ui-inn.js:54 |
+| `is-walked` | map.css:33 |  | map.js:36 |
+| `is-warm` | event.css:98 |  |  |
+| `is-water` | more.css:165 |  |  |
+| `is-weak` | battle.css:72 |  |  |
+| `is-wheel` | games.css:81 |  |  |
+| `is-white` | event.css:128 tales.css:110 |  |  |
+| `is-wide` | run.css:84 set.css:43 set.css:44 set.css:50 frame.css:156 frame.css:214 …+5 |  | ui-modals.js:13 ui-modals.js:14 ui-overview.js:117 sheet.js:35 |
+| `is-win` | match.css:191 games.css:140 games.css:146 games.css:151 |  | result.js:32 |
+| `is-wind` | more.css:167 |  |  |
+| `is-wires` | event.css:118 event.css:120 |  |  |
+| `is-won` | more.css:32 |  | boards-more.js:27 |
+| `is-word` | battle-fx.css:37 |  |  |
+| `is-wrong` | event.css:53 games.css:53 |  | event-fx.js:22 |
+| `is-yellow` | event.css:127 tales.css:109 |  |  |
+| `is-zero` | battle.css:149 |  | gauges.js:8 |
 | `kind-activity` | style.css:254 |  |  |
 | `kind-announce` | style.css:252 |  |  |
 | `kind-update` | style.css:253 |  |  |
 | `lack` | draw.css:93 draw.css:94 |  | app.js:712 |
 | `level-cells` | parts.css:182 parts.css:183 parts.css:184 |  | ui-shared.js:132 |
 | `link-btn` | intro.css:178 market.css:417 style.css:218 style.css:226 ui.css:26 ui.css:27 …+1 | index.html:162 index.html:170 index.html:178 index.html:186 index.html:350 | intro.js:36 |
-| `live` | card-viewer.css:45 draw.css:64 |  | card-viewer.js:295 draw-stage.js:16 draw-stage.js:40 card.js:21 |
-| `locked` | style.css:830 style.css:831 style.css:834 |  | app.js:960 lobby.js:36 rooms.js:94 rooms.js:95 ui-farm.js:68 ui-shared.js:98 …+1 |
-| `main` | card-viewer.css:97 |  | intro-shader.js:2 intro-shader.js:11 market.js:21 market.js:125 market.js:437 market.js:767 …+16 |
+| `live` | card-viewer.css:45 draw.css:64 |  | card-viewer.js:295 draw-stage.js:16 draw-stage.js:40 boards-games.js:113 card.js:25 |
+| `locked` | style.css:830 style.css:831 style.css:834 |  | app.js:960 band.js:30 boards-fates.js:11 boards-fates.js:18 event.js:42 event.js:43 …+4 |
+| `main` | card-viewer.css:97 |  | paint.js:4 paint.js:13 intro-shader.js:2 intro-shader.js:11 market.js:21 market.js:125 …+18 |
 | `market-view` | market.css:4 market.css:19 market.css:26 market.css:27 market.css:358 market.css:376 …+10 | index.html:231 |  |
-| `me` | market.css:348 |  | app.js:138 app.js:1009 app.js:1033 app.js:1043 app.js:1105 app.js:1147 …+46 |
+| `me` | market.css:348 |  | app.js:138 app.js:1009 app.js:1033 app.js:1043 app.js:1105 app.js:1147 …+48 |
 | `me-card` | ui.css:250 ui.css:251 ui.css:254 ui.css:256 ui.css:257 | index.html:398 |  |
 | `me-delete` | ui.css:275 ui.css:276 | index.html:427 |  |
 | `me-exit` | ui.css:271 | index.html:425 |  |
@@ -579,7 +856,7 @@
 | `me-value` | ui.css:268 | index.html:410 index.html:411 index.html:413 index.html:423 | quality.js:42 update.js:49 |
 | `me-view` | ui.css:249 | index.html:397 |  |
 | `merchant` | sheets.css:23 sheets.css:24 sheets.css:25 sheets.css:26 sheets.css:27 sheets.css:28 |  | engine-state.js:769 engine-state.js:770 ui-modals.js:37 ui-modals.js:45 |
-| `mix` | draw.css:37 |  | app.js:624 intro-shader.js:11 pass-effects.js:3 pass-effects.js:21 pass-glow.js:6 pass-glow.js:72 …+8 |
+| `mix` | draw.css:37 |  | app.js:624 paint.js:13 intro-shader.js:11 pass-effects.js:3 pass-effects.js:21 pass-glow.js:6 …+9 |
 | `mk-account` | market.css:284 market.css:285 market.css:286 market.css:433 market.css:434 | index.html:353 |  |
 | `mk-back` | market.css:121 market.css:123 market.css:219 market.css:448 | index.html:255 |  |
 | `mk-bg-down` | market.css:276 |  |  |
@@ -685,9 +962,9 @@
 | `notice-title` | style.css:255 ui.css:226 |  | guide.js:91 |
 | `odds-note` | style.css:448 ui.css:362 |  | app.js:1535 |
 | `odds-table` | style.css:444 style.css:445 style.css:446 style.css:447 |  | app.js:1535 |
-| `on` | market.css:353 market.css:472 reveal.css:62 reveal.css:73 |  | hud.js:12 squad.js:30 squad.js:31 squad.js:89 foley.js:53 foley.js:112 …+7 |
-| `one` | reveal.css:129 |  | reveal.js:302 |
-| `open` | style.css:148 |  | app.js:536 app.js:971 home.js:52 map.js:48 market.js:20 market.js:125 …+5 |
+| `on` | market.css:353 market.css:472 reveal.css:62 reveal.css:73 |  | hud.js:15 foley.js:53 foley.js:112 foley.js:115 market.js:526 market.js:528 …+4 |
+| `one` | reveal.css:129 |  | gauges.js:22 tales-b.js:232 tales-b.js:233 tales-b.js:234 actor.js:20 reveal.js:302 |
+| `open` | style.css:148 |  | app.js:536 app.js:971 home.js:52 boards-games.js:14 boards-games.js:22 boards-games.js:112 …+16 |
 | `opened` | reveal.css:141 reveal.css:142 reveal.css:143 reveal.css:145 reveal.css:152 reveal.css:153 …+2 |  | reveal.js:342 reveal.js:343 |
 | `panel` | draw.css:97 draw.css:139 parts.css:56 parts.css:205 market.css:26 market.css:53 …+14 | index.html:147 index.html:159 index.html:167 index.html:175 index.html:183 index.html:219 …+9 | ui-farm.js:81 ui-friends.js:69 ui-inn.js:67 ui-inn.js:75 ui-inn.js:95 ui-process.js:57 …+4 |
 | `panel-actions` | parts.css:60 |  | ui-shared.js:64 ui-shared.js:65 |
@@ -701,48 +978,48 @@
 | `pf-name` | ui.css:388 ui.css:389 |  | profile-edit.js:88 |
 | `pf-pick` | ui.css:384 ui.css:385 ui.css:386 |  | profile-edit.js:88 |
 | `pf-zoom` | ui.css:382 ui.css:383 |  | profile-edit.js:88 profile-edit.js:105 profile-edit.js:130 profile-edit.js:140 |
-| `pick` | parts.css:103 parts.css:104 parts.css:105 parts.css:106 parts.css:107 parts.css:108 …+3 |  | app.js:828 app.js:1702 deck.js:194 battle.js:208 views.js:30 ui-farm.js:68 …+1 |
+| `pick` | parts.css:103 parts.css:104 parts.css:105 parts.css:106 parts.css:107 parts.css:108 …+3 |  | app.js:828 app.js:1702 deck.js:194 boards-games.js:54 offer.js:18 pick.js:30 …+3 |
 | `pick-art` | parts.css:111 parts.css:210 |  | ui-farm.js:68 ui-farm.js:69 ui-ranch.js:63 ui-ranch.js:66 |
 | `pick-row` | parts.css:101 parts.css:102 parts.css:208 |  | ui-farm.js:80 ui-ranch.js:78 |
 | `pl-bar` | parts.css:114 parts.css:115 parts.css:116 |  | deck.js:96 deck.js:216 |
-| `pl-brand` | shell.css:76 shell.css:77 shell.css:78 shell.css:79 shell.css:80 shell.css:81 …+6 | index.html:47 index.html:66 |  |
-| `pl-coins` | shell.css:84 shell.css:95 shell.css:235 shell.css:236 shell.css:237 | index.html:53 index.html:72 |  |
+| `pl-brand` | shell.css:76 shell.css:77 shell.css:78 shell.css:79 shell.css:80 shell.css:81 …+6 | index.html:47 index.html:111 |  |
+| `pl-coins` | shell.css:84 shell.css:95 shell.css:235 shell.css:236 shell.css:237 | index.html:53 index.html:117 |  |
 | `pl-cols` | parts.css:56 parts.css:143 parts.css:158 |  | lobby.js:72 |
 | `pl-dot` | parts.css:79 |  |  |
-| `pl-empty` | parts.css:128 parts.css:129 parts.css:130 parts.css:131 |  | app.js:48 arena.js:68 deck.js:216 rank.js:30 rank.js:41 app.js:181 …+5 |
-| `pl-icon` | deck.css:57 match.css:127 pages.css:65 pages.css:94 piece.css:76 battle-fx.css:38 …+43 | index.html:48 index.html:55 index.html:67 index.html:91 index.html:92 index.html:93 | icons.js:47 relic-icons.js:44 icons.js:37 |
-| `pl-keys` | parts.css:135 parts.css:136 parts.css:137 parts.css:139 |  | manual.js:112 rules.js:17 |
-| `pl-panel` | pages.css:112 library.css:24 parts.css:50 parts.css:155 |  | app.js:48 arena.js:32 arena.js:35 arena.js:43 arena.js:68 home.js:61 …+8 |
-| `pl-panel-head` | pages.css:43 parts.css:51 parts.css:52 parts.css:53 parts.css:54 parts.css:156 …+1 |  | arena.js:32 arena.js:35 home.js:61 rank.js:47 library.js:91 lobby.js:45 …+2 |
+| `pl-empty` | run.css:75 run.css:76 run.css:77 parts.css:128 parts.css:129 parts.css:130 …+1 |  | app.js:48 arena.js:68 deck.js:216 rank.js:30 rank.js:41 app.js:199 …+4 |
+| `pl-icon` | deck.css:57 match.css:127 pages.css:65 pages.css:94 piece.css:76 band.css:18 …+69 | index.html:48 index.html:55 index.html:112 index.html:136 index.html:137 index.html:138 | icons.js:82 icons.js:37 |
+| `pl-keys` | parts.css:135 parts.css:136 parts.css:137 parts.css:139 |  | manual.js:112 |
+| `pl-panel` | pages.css:112 library.css:29 run.css:70 parts.css:50 parts.css:155 |  | app.js:48 arena.js:32 arena.js:35 arena.js:43 arena.js:68 home.js:61 …+6 |
+| `pl-panel-head` | pages.css:43 parts.css:51 parts.css:52 parts.css:53 parts.css:54 parts.css:156 …+1 |  | arena.js:32 arena.js:35 home.js:61 rank.js:47 library.js:111 lobby.js:45 …+2 |
 | `pl-poster` | match.css:190 match.css:191 match.css:200 pages.css:29 pages.css:30 parts.css:5 …+7 |  | arena.js:21 home.js:16 result.js:35 versus.js:59 |
 | `pl-poster-cast` | match.css:200 match.css:201 pages.css:29 pages.css:30 pages.css:85 pages.css:147 …+9 |  | arena.js:21 home.js:16 result.js:35 versus.js:59 |
 | `pl-poster-copy` | pages.css:83 parts.css:18 parts.css:147 |  | arena.js:21 home.js:16 result.js:35 versus.js:59 |
 | `pl-poster-foot` | match.css:194 match.css:195 match.css:196 match.css:197 pages.css:36 parts.css:38 …+9 |  | arena.js:21 home.js:16 result.js:35 lobby.js:16 |
 | `pl-price` | pages.css:20 pages.css:64 parts.css:82 parts.css:83 |  | arena.js:109 home.js:7 result.js:12 result.js:13 result.js:15 versus.js:134 |
-| `pl-row` | rooms.css:60 parts.css:88 parts.css:101 parts.css:110 |  | rank.js:13 hud.js:12 hud.js:15 library.js:75 rooms.js:30 views.js:100 |
+| `pl-row` | run.css:72 parts.css:88 parts.css:101 parts.css:110 |  | rank.js:13 hud.js:15 hud.js:18 library.js:95 views.js:160 |
 | `pl-row-art` | match.css:27 match.css:214 pages.css:20 piece.css:107 piece.css:108 parts.css:104 …+1 |  | piece.js:49 rank.js:9 rank.js:10 table-view.js:32 table-view.js:34 |
-| `pl-row-copy` | parts.css:106 parts.css:107 parts.css:108 parts.css:109 |  | arena.js:43 rank.js:13 rank.js:19 hud.js:12 hud.js:15 library.js:75 |
-| `pl-row-no` | pages.css:120 pages.css:123 parts.css:102 |  | rank.js:13 rank.js:19 library.js:75 |
-| `pl-rows` | parts.css:87 |  | rank.js:29 hud.js:15 library.js:90 library.js:91 library.js:92 rooms.js:30 …+1 |
-| `pl-scrim` | shell.css:176 shell.css:199 shell.css:242 |  | pointer.js:117 battle.js:286 sheet.js:34 |
-| `pl-sheet` | shell.css:177 shell.css:190 shell.css:200 shell.css:243 shell.css:244 |  | sheet.js:35 |
-| `pl-sheet-body` | shell.css:196 shell.css:247 shell.css:248 |  | sheet.js:35 sheet.js:42 |
-| `pl-sheet-close` | shell.css:194 shell.css:195 shell.css:246 |  | sheet.js:37 |
-| `pl-sheet-foot` | shell.css:197 shell.css:198 shell.css:249 |  | sheet.js:35 sheet.js:43 |
-| `pl-sheet-head` | shell.css:191 shell.css:192 shell.css:193 shell.css:245 |  | sheet.js:35 sheet.js:53 |
-| `pl-skel` | pages.css:124 parts.css:120 parts.css:121 parts.css:122 parts.css:123 parts.css:159 …+1 | index.html:62 index.html:63 index.html:64 index.html:81 index.html:82 index.html:83 | arena.js:55 rank.js:47 rank.js:48 library.js:82 |
+| `pl-row-copy` | run.css:73 parts.css:106 parts.css:107 parts.css:108 parts.css:109 |  | arena.js:43 rank.js:13 rank.js:19 hud.js:15 hud.js:18 library.js:95 |
+| `pl-row-no` | pages.css:120 pages.css:123 parts.css:102 |  | rank.js:13 rank.js:19 library.js:95 |
+| `pl-rows` | parts.css:87 |  | rank.js:29 hud.js:18 library.js:110 library.js:111 library.js:112 views.js:169 |
+| `pl-scrim` | run.css:82 shell.css:176 shell.css:199 shell.css:242 |  | pointer.js:117 battle.js:319 sheet.js:34 |
+| `pl-sheet` | run.css:83 run.css:84 run.css:85 shell.css:177 shell.css:190 shell.css:200 …+2 |  | sheet.js:35 |
+| `pl-sheet-body` | run.css:90 shell.css:196 shell.css:247 shell.css:248 |  | sheet.js:35 sheet.js:42 |
+| `pl-sheet-close` | run.css:89 shell.css:194 shell.css:195 shell.css:246 |  | sheet.js:37 |
+| `pl-sheet-foot` | run.css:91 shell.css:197 shell.css:198 shell.css:249 |  | sheet.js:35 sheet.js:43 |
+| `pl-sheet-head` | run.css:86 run.css:87 run.css:88 shell.css:191 shell.css:192 shell.css:193 …+1 |  | sheet.js:35 sheet.js:53 |
+| `pl-skel` | pages.css:124 parts.css:120 parts.css:121 parts.css:122 parts.css:123 parts.css:159 …+1 | index.html:62 index.html:63 index.html:64 index.html:126 index.html:127 index.html:128 | arena.js:55 rank.js:47 rank.js:48 library.js:102 |
 | `pl-stack` | parts.css:57 parts.css:158 |  |  |
-| `pl-stage` | match.css:22 pages.css:116 pages.css:117 pages.css:118 pages.css:121 frame.css:33 …+8 | index.html:61 index.html:80 | library.js:63 library.js:80 lobby.js:71 map.js:90 offer.js:63 result.js:33 …+2 |
-| `pl-stamp` | frame.css:65 frame.css:160 parts.css:46 |  | arena.js:21 home.js:16 result.js:35 fx.js:114 fx.js:115 hud.js:83 …+4 |
-| `pl-tab` | shell.css:139 shell.css:140 shell.css:141 shell.css:264 shell.css:265 | index.html:91 index.html:92 index.html:93 | app.js:19 shell.js:120 |
-| `pl-tabs` | match.css:22 frame.css:32 shell.css:121 shell.css:131 shell.css:138 shell.css:240 …+2 | index.html:66 index.html:89 | app.js:17 |
-| `pl-tag` | match.css:33 pages.css:89 pages.css:108 squad.css:36 parts.css:61 parts.css:72 …+4 |  | arena.js:43 arena.js:45 match.js:210 match.js:215 table-view.js:37 versus.js:24 …+4 |
-| `pl-text` | parts.css:55 |  | lesson.js:86 sheet.js:107 |
-| `pl-toast` | shell.css:211 shell.css:220 shell.css:221 shell.css:222 |  | sheet.js:131 |
-| `pl-toasts` | shell.css:210 shell.css:267 |  | sheet.js:16 sheet.js:126 |
-| `pl-top` | match.css:22 frame.css:32 shell.css:63 shell.css:227 | index.html:46 index.html:65 |  |
-| `pl-top-btn` | match.css:34 shell.css:96 shell.css:107 | index.html:54 index.html:57 index.html:73 index.html:74 | table-view.js:44 table-view.js:45 shell.js:120 |
-| `pl-top-right` | shell.css:83 shell.css:234 | index.html:52 index.html:71 |  |
+| `pl-stage` | match.css:22 pages.css:116 pages.css:117 pages.css:118 pages.css:121 band.css:3 …+25 | index.html:61 index.html:125 | band.js:60 event.js:167 library.js:80 library.js:100 lobby.js:71 map.js:113 …+4 |
+| `pl-stamp` | run.css:45 run.css:46 run.css:71 parts.css:46 |  | arena.js:21 home.js:16 result.js:35 boards-tale.js:36 fx.js:136 fx.js:137 …+6 |
+| `pl-tab` | shell.css:139 shell.css:140 shell.css:141 shell.css:264 shell.css:265 | index.html:136 index.html:137 index.html:138 | app.js:19 shell.js:120 |
+| `pl-tabs` | match.css:22 frame.css:34 shell.css:121 shell.css:131 shell.css:138 shell.css:240 …+2 | index.html:66 index.html:134 | app.js:17 |
+| `pl-tag` | match.css:33 pages.css:89 pages.css:108 run.css:74 parts.css:61 parts.css:72 …+4 |  | arena.js:43 arena.js:45 match.js:210 match.js:215 table-view.js:37 versus.js:24 …+3 |
+| `pl-text` | run.css:78 parts.css:55 |  | lesson.js:86 sheet.js:107 |
+| `pl-toast` | run.css:93 shell.css:211 shell.css:220 shell.css:221 shell.css:222 |  | sheet.js:131 |
+| `pl-toasts` | run.css:92 shell.css:210 shell.css:267 |  | sheet.js:16 sheet.js:126 |
+| `pl-top` | match.css:22 frame.css:34 shell.css:63 shell.css:227 | index.html:46 index.html:110 |  |
+| `pl-top-btn` | match.css:34 shell.css:96 shell.css:107 | index.html:54 index.html:57 index.html:118 index.html:119 | table-view.js:44 table-view.js:45 shell.js:120 |
+| `pl-top-right` | shell.css:83 shell.css:234 | index.html:52 index.html:116 |  |
 | `play-card` | home-play.css:7 home-play.css:20 home-play.css:21 home-play.css:27 home-play.css:34 home-play.css:48 …+4 |  | home-play.js:21 |
 | `play-card-cast` | home-play.css:49 home-play.css:51 home-play.css:52 home-play.css:64 home-play.css:65 home-play.css:74 …+1 |  | home-play.js:21 |
 | `play-card-line` | home-play.css:35 home-play.css:63 |  | home-play.js:21 home-play.js:41 |
@@ -751,7 +1028,7 @@
 | `play-frame` | home-play.css:105 home-play.css:106 |  |  |
 | `play-open` | home-play.css:106 home-play.css:107 home-play.css:112 |  |  |
 | `player-line` | style.css:342 ui.css:253 | index.html:403 |  |
-| `poster` | parts.css:12 parts.css:45 parts.css:46 parts.css:195 parts.css:197 parts.css:198 |  | ui-friends.js:69 ui-overview.js:117 ui-shared.js:53 |
+| `poster` | parts.css:12 parts.css:45 parts.css:46 parts.css:195 parts.css:197 parts.css:198 |  | boards-fates.js:63 ui-friends.js:69 ui-overview.js:117 ui-shared.js:53 |
 | `poster-cast` | parts.css:26 parts.css:29 parts.css:30 parts.css:199 |  | ui-shared.js:53 |
 | `poster-copy` | parts.css:43 parts.css:196 |  | ui-shared.js:53 |
 | `poster-duty` | parts.css:31 parts.css:201 |  | ui-shared.js:53 |
@@ -759,8 +1036,8 @@
 | `poster-print` | parts.css:26 parts.css:28 parts.css:199 parts.css:200 |  | ui-shared.js:53 |
 | `poster-tag` | parts.css:44 |  | ui-shared.js:53 |
 | `poster-xp` | parts.css:52 |  | ui-shared.js:59 |
-| `price` | pages.css:75 parts.css:83 parts.css:84 parts.css:85 parts.css:107 parts.css:174 |  | rooms.js:22 rooms.js:26 rooms.js:28 rooms.js:30 rooms.js:48 rooms.js:56 …+21 |
-| `primary` | frame.css:185 frame.css:188 shell.css:168 shell.css:172 style.css:65 style.css:71 …+2 | index.html:281 index.html:406 index.html:456 | app.js:814 app.js:828 app.js:990 app.js:1161 app.js:1457 app.js:1553 …+42 |
+| `price` | pages.css:75 parts.css:83 parts.css:84 parts.css:85 parts.css:107 parts.css:174 |  | boards-games.js:45 boards-games.js:77 boards-games.js:79 rooms.js:25 rooms.js:30 rooms.js:33 …+25 |
+| `primary` | battle.css:98 loot.css:58 frame.css:185 frame.css:188 shell.css:168 shell.css:172 …+4 | index.html:281 index.html:406 index.html:456 | app.js:814 app.js:828 app.js:990 app.js:1161 app.js:1457 app.js:1553 …+43 |
 | `prism` | reveal.css:25 reveal.css:48 reveal.css:96 ui.css:223 ui.css:290 ui.css:298 …+3 |  | card-viewer.js:159 pass-glow.js:6 pass-traits.js:15 pass-traits.js:19 |
 | `quality-list` | ui.css:329 ui.css:330 ui.css:341 ui.css:342 ui.css:343 |  | quality.js:50 quality.js:53 |
 | `r-common` | reveal.css:75 reveal.css:76 |  |  |
@@ -769,15 +1046,15 @@
 | `r-rare` | reveal.css:77 reveal.css:141 |  |  |
 | `r-ultimate` | reveal.css:24 reveal.css:80 reveal.css:81 reveal.css:91 reveal.css:94 reveal.css:143 …+7 |  | warehouse.js:13 |
 | `recover-form` | style.css:854 style.css:855 |  | app.js:1161 |
-| `rest` | reveal.css:74 reveal.css:75 |  | rooms.js:78 reveal.js:132 |
+| `rest` | reveal.css:74 reveal.css:75 |  | boards-games.js:39 event-fx.js:109 event.js:57 event.js:59 gauges.js:22 rooms.js:106 …+3 |
 | `result-grid` | style.css:291 ui.css:280 | index.html:227 |  |
-| `row` | pages.css:121 pages.css:122 pages.css:123 parts.css:161 parts.css:162 parts.css:163 …+1 |  | deck.js:198 rank.js:13 library.js:75 ui-friends.js:28 ui-friends.js:68 ui-friends.js:83 …+8 |
+| `row` | pages.css:121 pages.css:122 pages.css:123 parts.css:161 parts.css:162 parts.css:163 …+1 |  | deck.js:198 rank.js:13 library.js:95 ui-friends.js:28 ui-friends.js:68 ui-friends.js:83 …+8 |
 | `row-actions` | pages.css:122 parts.css:173 parts.css:175 |  | ui-friends.js:28 ui-modals.js:28 ui-modals.js:40 ui-process.js:43 |
 | `row-art` | parts.css:166 parts.css:167 |  | ui-modals.js:28 ui-modals.js:40 ui-process.js:32 ui-process.js:43 |
 | `row-copy` | parts.css:170 parts.css:171 parts.css:172 parts.css:173 parts.css:174 |  | ui-friends.js:28 ui-friends.js:83 ui-modals.js:28 ui-modals.js:40 ui-process.js:32 ui-process.js:43 |
 | `row-no` | parts.css:165 |  | ui-process.js:32 |
 | `row-time` | parts.css:176 |  | ui-friends.js:83 ui-process.js:32 |
-| `rows` | parts.css:161 parts.css:163 parts.css:164 sheets.css:26 |  | app.js:1457 app.js:1535 match.js:215 rooms.js:30 ui-friends.js:68 ui-friends.js:89 …+13 |
+| `rows` | parts.css:161 parts.css:163 parts.css:164 sheets.css:26 |  | app.js:1457 app.js:1535 match.js:215 map.js:115 tales-b.js:167 ui-friends.js:68 …+14 |
 | `rule-group` | style.css:427 style.css:671 |  | app.js:990 app.js:1457 |
 | `rule-group-title` | style.css:428 style.css:672 ui.css:362 |  | app.js:1457 |
 | `rule-hint` | style.css:442 style.css:676 ui.css:362 |  | app.js:1457 |
@@ -801,7 +1078,7 @@
 | `rv-wall` | reveal.css:107 reveal.css:128 reveal.css:129 reveal.css:131 reveal.css:132 |  | reveal.js:302 reveal.js:310 |
 | `s-1` | reveal.css:18 ui.css:216 ui.css:283 ui.css:291 |  |  |
 | `s-2` | reveal.css:19 ui.css:217 ui.css:284 ui.css:292 |  |  |
-| `s-3` | reveal.css:20 ui.css:218 ui.css:285 ui.css:293 |  | icons.js:30 |
+| `s-3` | reveal.css:20 ui.css:218 ui.css:285 ui.css:293 |  | icons.js:33 |
 | `s-4` | reveal.css:21 ui.css:219 ui.css:286 ui.css:294 |  |  |
 | `s-5` | reveal.css:22 ui.css:220 ui.css:287 ui.css:295 |  |  |
 | `s-6` | reveal.css:23 ui.css:221 ui.css:288 ui.css:296 |  |  |
@@ -819,7 +1096,7 @@
 | `sheet-open` | market.css:376 market.css:394 |  | market.js:367 market.js:890 |
 | `shift` | pages.css:57 pages.css:58 pages.css:59 pages.css:60 pages.css:124 parts.css:58 …+1 |  | table-motion.js:29 table-motion.js:129 ui-inn.js:67 ui-inn.js:75 |
 | `shift-count` | pages.css:61 pages.css:62 |  | ui-inn.js:67 |
-| `show` | reveal.css:159 reveal.css:160 |  | ui-modals.js:56 pass-effects.js:21 reveal.js:321 reveal.js:333 reveal.js:336 reveal.js:396 |
+| `show` | reveal.css:159 reveal.css:160 |  | event.js:33 hand.js:55 ui-modals.js:56 pass-effects.js:21 reveal.js:321 reveal.js:333 …+2 |
 | `showcase-action` | style.css:707 style.css:719 style.css:720 |  | app.js:814 app.js:828 app.js:837 |
 | `showcase-actions` | showcase.css:34 style.css:706 |  | app.js:814 app.js:828 showcase.js:68 |
 | `showcase-art` | showcase.css:24 showcase.css:25 showcase.css:26 |  | showcase.js:68 showcase.js:81 |
@@ -846,21 +1123,69 @@
 | `showcase-picker-head` | style.css:735 style.css:736 |  | app.js:873 |
 | `showcase-picker-list` | style.css:748 style.css:840 |  | app.js:873 |
 | `showcase-shell` | showcase.css:12 | showcase.html:14 |  |
-| `side` | frame.css:158 frame.css:232 |  | deck.js:51 deck.js:197 manual.js:49 piece.js:23 piece.js:32 table-motion.js:27 …+20 |
-| `small` | frame.css:183 shell.css:166 style.css:74 |  | app.js:849 app.js:990 app.js:1286 card-viewer.js:141 card-viewer.js:166 card-viewer.js:184 …+103 |
+| `side` | frame.css:158 frame.css:232 |  | deck.js:51 deck.js:197 manual.js:49 piece.js:23 piece.js:32 table-motion.js:27 …+25 |
+| `small` | run.css:66 frame.css:183 shell.css:166 style.css:74 |  | app.js:849 app.js:990 app.js:1286 card-viewer.js:141 card-viewer.js:166 card-viewer.js:184 …+147 |
 | `spot-card` | reveal.css:46 reveal.css:48 reveal.css:50 reveal.css:94 reveal.css:96 reveal.css:161 …+3 |  | reveal.js:330 |
 | `spot-face` | reveal.css:162 reveal.css:163 |  | reveal.js:330 |
-| `stack` | frame.css:158 frame.css:232 |  | ui-friends.js:69 ui-process.js:57 warehouse.js:55 warehouse.js:156 |
+| `stack` | frame.css:158 frame.css:232 |  | boards-fates.js:56 boards-games.js:12 boards-more.js:19 event-fx.js:22 ui-friends.js:69 ui-process.js:57 …+2 |
 | `stacked` | warehouse.css:73 warehouse.css:74 |  | app.js:727 |
 | `success` | style.css:467 |  | app.js:572 app.js:1006 app.js:1209 app.js:1250 app.js:1315 app.js:1339 …+9 |
+| `ta-avalanche` | tales-two.css:70 |  | tales-b.js:151 |
+| `ta-badge` | tales.css:129 |  | tales.js:106 tales.js:121 |
+| `ta-bells` | tales-two.css:50 tales-two.css:51 tales-two.css:52 tales-two.css:53 tales-two.css:54 tales-two.css:55 …+6 |  | tales-b.js:131 tales-b.js:136 |
+| `ta-bit` | tales.css:35 tales.css:36 tales.css:37 |  | tales-kit.js:50 |
+| `ta-bite` | tales-two.css:134 tales-two.css:135 tales-two.css:136 |  | tales-b.js:234 |
+| `ta-blade` | tales-two.css:93 |  | tales-b.js:175 |
+| `ta-blow` | tales.css:166 |  | tales.js:159 |
+| `ta-bomb` | tales.css:93 tales.css:94 tales.css:95 tales.css:96 tales.css:97 tales.css:98 …+18 |  | tales.js:74 tales.js:87 tales.js:94 |
+| `ta-book` | tales-two.css:25 tales-two.css:26 tales-two.css:27 tales-two.css:28 tales-two.css:29 tales-two.css:30 …+5 |  | tales-b.js:92 tales-b.js:100 |
+| `ta-candles` | tales-two.css:98 tales-two.css:99 tales-two.css:100 |  | tales-b.js:205 |
+| `ta-coffin` | tales-two.css:100 tales-two.css:103 tales-two.css:104 tales-two.css:105 tales-two.css:106 tales-two.css:117 …+1 |  | tales-b.js:205 tales-b.js:211 tales-b.js:218 tales-b.js:220 |
+| `ta-count` | tales-two.css:20 tales-two.css:21 |  | tales-b.js:59 |
+| `ta-crowd` | tales-two.css:8 tales-two.css:9 |  | tales-b.js:24 |
+| `ta-cut` | tales-two.css:75 tales-two.css:76 tales-two.css:77 tales-two.css:78 tales-two.css:79 tales-two.css:80 …+2 |  | tales-b.js:164 |
+| `ta-dish` | tales-two.css:127 tales-two.css:128 tales-two.css:130 tales-two.css:131 tales-two.css:132 tales-two.css:141 |  | tales-b.js:233 |
+| `ta-fist` | tales.css:148 tales.css:149 tales.css:150 tales.css:151 tales.css:152 tales.css:153 |  | tales.js:151 |
+| `ta-flood` | tales.css:38 |  | tales-kit.js:83 |
+| `ta-hood` | tales.css:58 tales.css:59 tales.css:60 tales.css:61 tales.css:62 tales.css:63 …+3 |  | tales.js:19 tales.js:26 |
+| `ta-land` | tales-two.css:74 tales-two.css:91 |  | tales-b.js:167 tales-b.js:172 |
+| `ta-leaf` | tales-two.css:39 tales-two.css:40 tales-two.css:41 |  | tales-b.js:103 tales-b.js:109 |
+| `ta-lit` | tales.css:132 tales.css:133 tales.css:134 tales.css:135 |  | tales.js:115 |
+| `ta-memories` | tales.css:170 tales.css:171 tales.css:173 tales.css:174 tales.css:176 tales.css:177 |  | tales.js:178 tales.js:182 |
+| `ta-muzzle` | tales.css:89 |  | tales.js:54 |
+| `ta-page` | tales-two.css:30 tales-two.css:31 tales-two.css:32 tales-two.css:43 |  | tales-b.js:92 |
+| `ta-plates` | tales-two.css:63 tales-two.css:64 tales-two.css:65 tales-two.css:66 tales-two.css:67 |  | tales-b.js:131 |
+| `ta-pool` | tales-two.css:5 tales-two.css:6 tales-two.css:10 tales-two.css:11 tales-two.css:12 tales-two.css:13 …+5 |  | tales-b.js:59 tales-b.js:66 |
+| `ta-prize` | tales.css:155 tales.css:156 tales.css:157 |  | tales.js:150 |
+| `ta-prop` | tales-two.css:26 tales-two.css:40 tales-two.css:43 tales-two.css:54 tales-two.css:55 tales-two.css:56 …+20 |  | tales-b.js:137 tales-kit.js:8 tales.js:47 tales.js:129 |
+| `ta-punches` | tales.css:159 tales.css:160 tales.css:161 tales.css:162 tales.css:163 tales.css:164 …+1 |  | tales.js:151 |
+| `ta-rail` | tales.css:127 tales.css:128 tales.css:131 tales.css:132 tales.css:136 |  | tales.js:106 |
+| `ta-range` | tales.css:71 tales.css:72 tales.css:73 tales.css:74 tales.css:75 tales.css:76 …+11 |  | tales.js:40 tales.js:45 |
+| `ta-rise` | tales-two.css:94 |  | tales-b.js:189 |
+| `ta-roll` | tales-two.css:107 tales-two.css:108 tales-two.css:109 tales-two.css:110 tales-two.css:111 tales-two.css:112 …+3 |  | tales-b.js:205 tales-b.js:209 |
+| `ta-row` | tales-two.css:116 tales.css:28 tales.css:29 tales.css:131 tales.css:132 |  | tales-b.js:203 tales.js:106 tales.js:114 |
+| `ta-says` | tales.css:120 tales.css:121 tales.css:122 tales.css:123 |  | tales.js:74 |
+| `ta-slash` | tales.css:140 |  | tales.js:132 |
+| `ta-street` | tales.css:144 tales.css:145 tales.css:146 |  | tales.js:151 tales.js:168 |
+| `ta-strip` | tales-two.css:137 tales-two.css:138 |  | tales-b.js:234 |
+| `ta-sword` | tales.css:136 tales.css:137 tales.css:138 tales.css:139 |  | tales.js:106 tales.js:129 |
+| `ta-table` | tales-two.css:122 tales-two.css:123 tales-two.css:124 tales-two.css:125 tales-two.css:126 tales-two.css:129 …+3 |  | tales-b.js:233 |
+| `ta-tag` | tales-two.css:89 tales.css:17 tales.css:18 tales.css:19 tales.css:20 tales.css:21 …+7 |  | tales-b.js:91 tales-kit.js:23 |
+| `ta-tear` | tales-two.css:35 tales-two.css:36 |  | tales-b.js:95 |
+| `ta-thrown` | tales.css:32 tales.css:33 tales.css:34 |  | tales-kit.js:63 tales-kit.js:73 tales.js:123 |
+| `ta-turn` | tales-two.css:35 tales-two.css:37 tales-two.css:38 |  | tales-b.js:95 |
+| `ta-venom` | tales-two.css:142 |  | tales-b.js:244 |
+| `ta-wave` | tales-two.css:68 tales-two.css:69 |  | tales-b.js:145 |
+| `ta-weather` | tales.css:41 tales.css:42 tales.css:43 |  | tales-kit.js:11 |
+| `ta-wheat` | tales-two.css:83 tales-two.css:84 tales-two.css:85 tales-two.css:86 tales-two.css:87 tales-two.css:89 …+2 |  | tales-b.js:165 tales-b.js:173 |
 | `tab-bar` | frame.css:119 frame.css:210 frame.css:240 intro.css:225 ui.css:33 ui.css:56 …+2 | index.html:115 index.html:125 | app.js:1849 app.js:171 |
 | `tab-glide` | frame.css:135 frame.css:142 frame.css:254 frame.css:262 ui.css:52 ui.css:53 …+4 | index.html:116 | motion.js:33 |
 | `tab-link` | frame.css:129 frame.css:130 frame.css:131 frame.css:132 frame.css:133 frame.css:134 …+21 | index.html:117 index.html:118 index.html:119 index.html:120 index.html:121 index.html:122 …+5 | app.js:83 app.js:172 |
 | `tab-quotes` | market.css:407 |  | market.js:479 |
-| `tag` | parts.css:63 parts.css:74 parts.css:75 parts.css:76 parts.css:77 parts.css:78 …+2 |  | piece.js:23 card.js:37 rooms.js:26 ui-inn.js:49 ui-inn.js:54 ui-inn.js:81 …+4 |
+| `tag` | parts.css:63 parts.css:74 parts.css:75 parts.css:76 parts.css:77 parts.css:78 …+2 |  | piece.js:23 card.js:41 foe.js:80 offer.js:37 rooms.js:30 rooms.js:38 …+9 |
 | `tag-new` | style.css:300 ui.css:23 warehouse.css:56 warehouse.css:58 |  | app.js:727 app.js:728 |
-| `tags` | parts.css:80 parts.css:81 |  | card.js:21 ui-modals.js:28 ui-process.js:25 ui-process.js:32 ui-process.js:43 |
-| `task` | pages.css:28 pages.css:29 pages.css:35 |  | ui-overview.js:90 ui-overview.js:91 |
+| `tags` | parts.css:80 parts.css:81 |  | card.js:25 ui-modals.js:28 ui-process.js:25 ui-process.js:32 ui-process.js:43 |
+| `task` | pages.css:28 pages.css:29 pages.css:35 |  | band.js:19 band.js:69 band.js:72 band.js:76 band.js:79 band.js:80 …+3 |
 | `task-bonus` | pages.css:37 pages.css:38 pages.css:39 |  | ui-overview.js:101 |
 | `task-copy` | pages.css:30 pages.css:31 pages.css:32 |  | ui-overview.js:91 |
 | `task-got` | pages.css:36 |  | ui-overview.js:89 |
@@ -882,7 +1207,7 @@
 | `topbar` | frame.css:55 frame.css:217 intro.css:224 style.css:85 style.css:389 style.css:470 …+7 | index.html:92 index.html:94 |  |
 | `topbar-left` | style.css:97 style.css:471 style.css:638 style.css:650 | index.html:95 |  |
 | `topbar-right` | frame.css:75 frame.css:223 style.css:97 style.css:104 style.css:471 style.css:495 …+2 | index.html:98 index.html:105 |  |
-| `unit` | parts.css:117 parts.css:118 parts.css:119 parts.css:131 parts.css:132 parts.css:141 …+14 |  | ui-overview.js:73 ui-shared.js:80 ui-shared.js:95 ui-shared.js:98 |
+| `unit` | parts.css:117 parts.css:118 parts.css:119 parts.css:131 parts.css:132 parts.css:141 …+14 |  | event-fx.js:52 ui-overview.js:73 ui-shared.js:80 ui-shared.js:95 ui-shared.js:98 |
 | `unit-art` | parts.css:126 parts.css:128 parts.css:129 parts.css:131 parts.css:133 parts.css:134 …+3 |  | ui-farm.js:39 ui-farm.js:52 ui-friends.js:35 ui-friends.js:43 ui-live.js:40 ui-ranch.js:15 …+3 |
 | `unit-building` | parts.css:156 parts.css:157 |  | ui-shared.js:94 |
 | `unit-clear` | parts.css:123 parts.css:124 parts.css:125 |  | ui-shared.js:80 ui-shared.js:82 |
@@ -890,7 +1215,7 @@
 | `unit-no` | pages.css:66 parts.css:122 |  | ui-inn.js:44 ui-shared.js:80 |
 | `unit-scene` | parts.css:118 parts.css:120 parts.css:121 parts.css:132 parts.css:142 parts.css:148 …+3 |  | ui-shared.js:80 |
 | `unit-wait` | parts.css:140 |  | ui-friends.js:37 ui-friends.js:38 ui-friends.js:39 ui-friends.js:40 |
-| `units` | parts.css:115 parts.css:116 parts.css:211 parts.css:212 |  | ui-farm.js:82 ui-friends.js:56 ui-ranch.js:80 |
+| `units` | parts.css:115 parts.css:116 parts.css:211 parts.css:212 |  | art.js:23 index.js:8 ui-farm.js:82 ui-friends.js:56 ui-ranch.js:80 |
 | `up` | update.css:2 update.css:3 update.css:4 update.css:5 update.css:6 |  | ui-shared.js:121 ui-shared.js:129 ui-shared.js:131 home.js:14 market-chart.js:15 market.js:166 …+3 |
 | `up-actions` | update.css:23 update.css:24 update.css:25 |  | update.js:71 |
 | `up-actor` | update.css:11 update.css:40 |  | update.js:71 |
@@ -917,9 +1242,9 @@
 | `wh-stack` | warehouse.css:42 warehouse.css:43 |  | warehouse.js:55 |
 | `wh-tidy` | warehouse.css:113 warehouse.css:114 |  | warehouse.js:118 warehouse.js:156 |
 | `wh-tools` | warehouse.css:27 warehouse.css:112 |  | warehouse.js:55 |
-| `wide` | frame.css:184 market.css:438 shell.css:167 style.css:75 |  | ui-farm.js:41 ui-farm.js:46 ui-farm.js:47 ui-farm.js:48 ui-friends.js:41 ui-modals.js:13 …+16 |
+| `wide` | frame.css:184 market.css:438 shell.css:167 style.css:75 |  | event.js:33 ui-farm.js:41 ui-farm.js:46 ui-farm.js:47 ui-farm.js:48 ui-friends.js:41 …+17 |
 | `will-flip` | match.css:123 match.css:124 match.css:125 |  | match.js:33 match.js:49 |
-| `word` | update.css:15 |  | deck.js:19 deck.js:20 piece.js:17 card.js:10 foe.js:146 pass-letters.js:29 …+2 |
+| `word` | update.css:15 |  | deck.js:19 deck.js:20 piece.js:17 board.js:80 card.js:13 foe.js:130 …+3 |
 | `working` | update.css:27 update.css:28 update.css:40 |  | update.js:105 update.js:146 |
 | `workspace` | frame.css:146 frame.css:147 frame.css:148 frame.css:149 frame.css:150 frame.css:230 …+1 | index.html:113 | app.js:33 |
 
@@ -1142,54 +1467,67 @@
 
 | 变量 | 定义（文件:行 @选择器） | 被 var() 使用次数 |
 |---|---|---|
-| `--accent` | theme.css:54 @`:root, body.theme-dark, [data…`<br>theme.css:84 @`body` | 98 |
-| `--accent-ink` | theme.css:55 @`:root, body.theme-dark, [data…`<br>theme.css:85 @`body` | 21 |
+| `--accent` | set.css:11 @`.ex-running .pl-stage:has(> .…`<br>theme.css:54 @`:root, body.theme-dark, [data…`<br>theme.css:84 @`body` | 96 |
+| `--accent-ink` | theme.css:55 @`:root, body.theme-dark, [data…`<br>theme.css:85 @`body` | 19 |
 | `--actor` | **未定义** | 2 |
-| `--after` | battle.css:64 @`.ex-hp` | 1 |
+| `--after` | battle.css:50 @`.ex-hp` | 1 |
+| `--alarm` | **未定义** | 1 |
 | `--art` | **未定义** | 1 |
 | `--at` | **未定义** | 2 |
 | `--back` | offline.html:8 @`:root`<br>offline.html:9 @`:root` | 1 |
 | `--backdrop` | theme.css:63 @`:root, body.theme-dark, [data…`<br>theme.css:93 @`body` | 6 |
 | `--bad` | shell.css:26 @`body`<br>shell.css:40 @`[data-theme="dark"] body` | 4 |
 | `--badge` | **未定义** | 1 |
-| `--bar` | match.css:62 @`.du-tug`<br>match.css:182 @`.du-tug` | 4 |
+| `--bar` | match.css:62 @`.du-tug`<br>match.css:182 @`.du-tug`<br>map.css:6 @`.ex-running .pl-stage.ex-map`<br>map.css:14 @`.ex-running .ex-map[data-act=…`<br>map.css:15 @`.ex-running .ex-map[data-act=…`<br>…共 6 处 | 5 |
 | `--bg` | gallery.css:2 @`:root`<br>theme.css:46 @`:root, body.theme-dark, [data…`<br>theme.css:76 @`body` | 18 |
 | `--blue` | viewer.css:15 @`:root`<br>viewer.css:15 @`:root` | 0 |
+| `--body` | **未定义** | 9 |
 | `--btn-bg` | theme.css:58 @`:root, body.theme-dark, [data…`<br>theme.css:88 @`body` | 8 |
-| `--btn-border` | theme.css:60 @`:root, body.theme-dark, [data…`<br>theme.css:90 @`body` | 26 |
-| `--btn-hover` | theme.css:59 @`:root, body.theme-dark, [data…`<br>theme.css:89 @`body` | 16 |
+| `--btn-border` | set.css:13 @`.ex-running .pl-stage:has(> .…`<br>theme.css:60 @`:root, body.theme-dark, [data…`<br>theme.css:90 @`body` | 28 |
+| `--btn-hover` | theme.css:59 @`:root, body.theme-dark, [data…`<br>theme.css:89 @`body` | 15 |
 | `--btn-text` | theme.css:61 @`:root, body.theme-dark, [data…`<br>theme.css:91 @`body` | 3 |
 | `--button` | showcase.css:6 @`:root`<br>showcase.css:8 @`:root` | 2 |
 | `--card` | match.css:163 @`.du-match` | 2 |
-| `--coat` | draw.css:22 @`.draw-pool`<br>match.css:190 @`.du-result .pl-poster`<br>match.css:191 @`.du-result.is-win .pl-poster`<br>parts.css:5 @`[data-page="overview"]`<br>parts.css:6 @`[data-page="farm"]`<br>…共 14 处 | 20 |
+| `--cast` | games.css:3 @`.ex-running .pl-stage.ex-even…` | 2 |
+| `--coat` | draw.css:22 @`.draw-pool`<br>match.css:190 @`.du-result .pl-poster`<br>match.css:191 @`.du-result.is-win .pl-poster`<br>parts.css:5 @`[data-page="overview"]`<br>parts.css:6 @`[data-page="farm"]`<br>…共 14 处 | 18 |
 | `--coat-deep` | shell.css:15 @`[data-mode="duel"]`<br>shell.css:20 @`[data-mode="expedition"]` | 2 |
-| `--coat-ink` | shell.css:14 @`[data-mode="duel"]`<br>shell.css:19 @`[data-mode="expedition"]` | 9 |
-| `--cols` | reveal.css:108 @`.rv-wall`<br>reveal.css:128 @`.rv-wall.few`<br>reveal.css:129 @`.rv-wall.one`<br>reveal.css:131 @`.rv-wall`<br>reveal.css:132 @`.rv-wall.few` | 4 |
-| `--count` | **未定义** | 4 |
+| `--coat-ink` | shell.css:14 @`[data-mode="duel"]`<br>shell.css:19 @`[data-mode="expedition"]` | 7 |
+| `--cols` | reveal.css:108 @`.rv-wall`<br>reveal.css:128 @`.rv-wall.few`<br>reveal.css:129 @`.rv-wall.one`<br>reveal.css:131 @`.rv-wall`<br>reveal.css:132 @`.rv-wall.few` | 7 |
+| `--count` | **未定义** | 3 |
 | `--d` | deck.css:14 @`.du-cost` | 3 |
 | `--danger` | theme.css:56 @`:root, body.theme-dark, [data…`<br>theme.css:86 @`body` | 17 |
-| `--display` | theme.css:35 @`:root` | 92 |
+| `--display` | theme.css:35 @`:root` | 118 |
 | `--done` | **未定义** | 2 |
 | `--down` | **未定义** | 1 |
-| `--edge-bottom` | frame.css:9 @`:root`<br>shell.css:8 @`:root` | 14 |
-| `--edge-top` | frame.css:8 @`:root`<br>shell.css:7 @`:root` | 12 |
-| `--ex-block` | frame.css:14 @`body`<br>frame.css:25 @`[data-theme="dark"] body` | 0 |
-| `--ex-burn` | frame.css:16 @`body`<br>frame.css:27 @`[data-theme="dark"] body` | 0 |
-| `--ex-gold` | frame.css:17 @`body`<br>frame.css:28 @`[data-theme="dark"] body` | 4 |
-| `--ex-heal` | frame.css:15 @`body`<br>frame.css:26 @`[data-theme="dark"] body` | 1 |
-| `--ex-hit` | frame.css:13 @`body`<br>frame.css:24 @`[data-theme="dark"] body` | 5 |
-| `--ex-ink` | frame.css:21 @`body` | 6 |
-| `--ex-paper` | frame.css:20 @`body` | 3 |
-| `--ex-violet` | frame.css:18 @`body`<br>frame.css:29 @`[data-theme="dark"] body` | 1 |
+| `--edge-bottom` | frame.css:9 @`:root`<br>shell.css:8 @`:root` | 11 |
+| `--edge-top` | frame.css:8 @`:root`<br>shell.css:7 @`:root` | 8 |
+| `--ex-block` | frame.css:16 @`body`<br>frame.css:27 @`[data-theme="dark"] body` | 0 |
+| `--ex-burn` | frame.css:18 @`body`<br>frame.css:29 @`[data-theme="dark"] body` | 0 |
+| `--ex-energy` | event.css:98 @`.ex-meter.is-warm` | 1 |
+| `--ex-fade` | map.css:4 @`.ex-running .pl-stage.ex-map`<br>map.css:16 @`[data-theme="dark"] .ex-runni…` | 1 |
+| `--ex-gold` | frame.css:19 @`body`<br>frame.css:30 @`[data-theme="dark"] body`<br>set.css:16 @`.ex-running .pl-stage:has(> .…` | 6 |
+| `--ex-heal` | frame.css:17 @`body`<br>frame.css:28 @`[data-theme="dark"] body` | 0 |
+| `--ex-hit` | frame.css:15 @`body`<br>frame.css:26 @`[data-theme="dark"] body`<br>set.css:15 @`.ex-running .pl-stage:has(> .…` | 12 |
+| `--ex-ink` | frame.css:23 @`body` | 4 |
+| `--ex-label` | battle.css:45 @`.ex-battle` | 1 |
+| `--ex-paper` | frame.css:22 @`body` | 3 |
+| `--ex-violet` | frame.css:20 @`body`<br>frame.css:31 @`[data-theme="dark"] body` | 0 |
 | `--face` | parts.css:5 @`[data-page="overview"]`<br>parts.css:6 @`[data-page="farm"]`<br>parts.css:7 @`[data-page="ranch"]`<br>parts.css:8 @`[data-page="process"]`<br>parts.css:9 @`[data-page="inn"]`<br>…共 6 处 | 1 |
-| `--faint` | viewer.css:7 @`:root`<br>viewer.css:7 @`:root`<br>theme.css:53 @`:root, body.theme-dark, [data…`<br>theme.css:83 @`body` | 44 |
+| `--faint` | viewer.css:7 @`:root`<br>viewer.css:7 @`:root`<br>set.css:10 @`.ex-running .pl-stage:has(> .…`<br>theme.css:53 @`:root, body.theme-dark, [data…`<br>theme.css:83 @`body` | 46 |
 | `--fall` | ui.css:195 @`body.game-open`<br>ui.css:196 @`body.game-open.theme-dark` | 1 |
-| `--field-bg` | theme.css:57 @`:root, body.theme-dark, [data…`<br>theme.css:87 @`body` | 60 |
+| `--field-bg` | set.css:12 @`.ex-running .pl-stage:has(> .…`<br>theme.css:57 @`:root, body.theme-dark, [data…`<br>theme.css:87 @`body` | 62 |
+| `--field-bottom` | **未定义** | 12 |
+| `--field-left` | **未定义** | 26 |
+| `--field-right` | **未定义** | 17 |
+| `--field-top` | **未定义** | 14 |
+| `--fill` | battle.css:138 @`.ex-gauge button` | 1 |
 | `--flat` | **未定义** | 1 |
+| `--floor` | **未定义** | 2 |
+| `--focus` | **未定义** | 2 |
 | `--foe` | piece.css:7 @`[data-mode="duel"]` | 9 |
 | `--foe-dark` | piece.css:8 @`[data-mode="duel"]` | 2 |
 | `--foe-ink` | piece.css:9 @`[data-mode="duel"]` | 2 |
-| `--foil` | theme.css:34 @`:root` | 16 |
+| `--foil` | theme.css:34 @`:root` | 19 |
 | `--g` | reveal.css:18 @`.rv .s-1`<br>reveal.css:19 @`.rv .s-2`<br>reveal.css:20 @`.rv .s-3`<br>reveal.css:21 @`.rv .s-4`<br>reveal.css:22 @`.rv .s-5`<br>…共 8 处 | 14 |
 | `--gap` | match.css:4 @`.du-match`<br>match.css:162 @`.du-match` | 2 |
 | `--glow` | style.css:687 @`.showcase-panel` | 3 |
@@ -1199,16 +1537,17 @@
 | `--gold-ink` | viewer.css:10 @`:root`<br>viewer.css:10 @`:root` | 0 |
 | `--gold-soft` | viewer.css:9 @`:root`<br>viewer.css:9 @`:root` | 4 |
 | `--good` | shell.css:24 @`body`<br>shell.css:38 @`[data-theme="dark"] body` | 2 |
-| `--good-ink` | shell.css:25 @`body`<br>shell.css:39 @`[data-theme="dark"] body` | 3 |
+| `--good-ink` | set.css:14 @`.ex-running .pl-stage:has(> .…`<br>shell.css:25 @`body`<br>shell.css:39 @`[data-theme="dark"] body` | 9 |
 | `--gx` | reveal.css:111 @`.rv-wall`<br>reveal.css:128 @`.rv-wall.few`<br>reveal.css:131 @`.rv-wall` | 3 |
 | `--gy` | reveal.css:112 @`.rv-wall`<br>reveal.css:128 @`.rv-wall.few`<br>reveal.css:131 @`.rv-wall`<br>reveal.css:132 @`.rv-wall.few` | 2 |
 | `--h` | piece.css:48 @`.du-edge` | 4 |
-| `--hand` | battle.css:3 @`.ex-battle`<br>battle.css:141 @`.ex-battle`<br>battle.css:153 @`.ex-battle` | 1 |
+| `--halo` | battle.css:14 @`.ex-battle`<br>battle.css:15 @`.ex-battle[data-act="2"]`<br>battle.css:16 @`.ex-battle[data-act="3"]` | 1 |
+| `--hand` | **未定义** | 2 |
 | `--hi` | reveal.css:84 @`.rv-aura::before` | 1 |
 | `--holo` | viewer.css:13 @`:root`<br>viewer.css:13 @`:root` | 0 |
 | `--holo-pink` | viewer.css:14 @`:root`<br>viewer.css:14 @`:root` | 0 |
-| `--hp` | battle.css:64 @`.ex-hp` | 1 |
-| `--i` | **未定义** | 1 |
+| `--hp` | battle.css:50 @`.ex-hp`<br>battle.css:151 @`.ex-ally` | 2 |
+| `--i` | **未定义** | 6 |
 | `--in-amber` | intro.css:6 @`.entry`<br>update.css:2 @`.up` | 12 |
 | `--in-ease` | intro.css:7 @`.entry` | 8 |
 | `--in-ink` | intro.css:5 @`.entry`<br>intro.css:18 @`.theme-dark .entry` | 3 |
@@ -1217,11 +1556,13 @@
 | `--ink` | offline.html:8 @`:root`<br>offline.html:9 @`:root`<br>viewer.css:2 @`:root`<br>viewer.css:2 @`:root`<br>pages.css:85 @`.du-meet .pl-poster-cast`<br>…共 10 处 | 15 |
 | `--k` | reveal.css:76 @`.rv-aura.r-common`<br>reveal.css:77 @`.rv-aura.r-rare`<br>reveal.css:78 @`.rv-aura.r-epic`<br>reveal.css:79 @`.rv-aura.r-legendary`<br>reveal.css:80 @`.rv-aura.r-ultimate` | 2 |
 | `--key` | **未定义** | 1 |
-| `--kind` | card.css:4 @`.ex-card`<br>card.css:22 @`.ex-card.is-attack`<br>card.css:23 @`.ex-card.is-skill`<br>card.css:24 @`.ex-card.is-power`<br>squad.css:25 @`.ex-brings button`<br>…共 7 处 | 4 |
+| `--kind` | card.css:4 @`.ex-card`<br>card.css:22 @`.ex-card.is-attack`<br>card.css:23 @`.ex-card.is-skill`<br>card.css:24 @`.ex-card.is-power` | 3 |
 | `--kind-soft` | card.css:5 @`.ex-card`<br>card.css:22 @`.ex-card.is-attack`<br>card.css:23 @`.ex-card.is-skill`<br>card.css:24 @`.ex-card.is-power` | 1 |
 | `--lean` | pages.css:85 @`.du-meet .pl-poster-cast`<br>parts.css:27 @`.poster-print, .poster-cast`<br>parts.css:199 @`.poster-print, .poster-cast`<br>home-play.css:80 @`.guide-slide-cast`<br>home-play.css:82 @`.guide-slide-cast + .guide-sl…`<br>…共 8 处 | 11 |
-| `--line` | gallery.css:4 @`:root`<br>viewer.css:11 @`:root`<br>viewer.css:11 @`:root`<br>showcase.css:6 @`:root`<br>showcase.css:8 @`:root`<br>…共 7 处 | 96 |
-| `--line-soft` | viewer.css:12 @`:root`<br>viewer.css:12 @`:root`<br>theme.css:50 @`:root, body.theme-dark, [data…`<br>theme.css:80 @`body` | 32 |
+| `--level` | **未定义** | 1 |
+| `--line` | gallery.css:4 @`:root`<br>viewer.css:11 @`:root`<br>viewer.css:11 @`:root`<br>set.css:6 @`.ex-running .pl-stage:has(> .…`<br>showcase.css:6 @`:root`<br>…共 8 处 | 97 |
+| `--line-soft` | viewer.css:12 @`:root`<br>viewer.css:12 @`:root`<br>set.css:7 @`.ex-running .pl-stage:has(> .…`<br>theme.css:50 @`:root, body.theme-dark, [data…`<br>theme.css:80 @`body` | 32 |
+| `--lit` | games-two.css:44 @`.ex-seven`<br>games-two.css:45 @`.ex-seven:is(.is-near, .is-hi…`<br>games-two.css:46 @`.ex-seven.is-over`<br>map.css:5 @`.ex-running .pl-stage.ex-map`<br>map.css:16 @`[data-theme="dark"] .ex-runni…`<br>…共 7 处 | 4 |
 | `--lo` | reveal.css:85 @`.rv-aura::before` | 1 |
 | `--long` | **未定义** | 2 |
 | `--main` | offline.html:8 @`:root`<br>offline.html:9 @`:root` | 1 |
@@ -1232,14 +1573,16 @@
 | `--mk-line-2` | market.css:8 @`.market-view`<br>market.css:23 @`body.game-open.theme-dark .ma…` | 0 |
 | `--mk-line-3` | market.css:9 @`.market-view`<br>market.css:24 @`body.game-open.theme-dark .ma…` | 0 |
 | `--mk-up` | market.css:5 @`.market-view`<br>market.css:20 @`body.game-open.theme-dark .ma…` | 6 |
-| `--muted` | gallery.css:7 @`:root`<br>viewer.css:6 @`:root`<br>viewer.css:6 @`:root`<br>showcase.css:6 @`:root`<br>showcase.css:8 @`:root`<br>…共 7 处 | 152 |
-| `--n` | **未定义** | 2 |
+| `--muted` | gallery.css:7 @`:root`<br>viewer.css:6 @`:root`<br>viewer.css:6 @`:root`<br>set.css:9 @`.ex-running .pl-stage:has(> .…`<br>showcase.css:6 @`:root`<br>…共 8 处 | 159 |
+| `--n` | **未定义** | 4 |
 | `--name` | reveal.css:113 @`.rv-wall`<br>reveal.css:128 @`.rv-wall.few`<br>reveal.css:129 @`.rv-wall.one` | 2 |
 | `--navy` | viewer.css:3 @`:root`<br>viewer.css:3 @`:root` | 0 |
 | `--on` | offline.html:8 @`:root`<br>offline.html:9 @`:root`<br>showcase.css:6 @`:root`<br>showcase.css:8 @`:root` | 2 |
+| `--op` | **未定义** | 1 |
+| `--open` | **未定义** | 1 |
 | `--pack` | **未定义** | 1 |
 | `--page` | showcase.css:6 @`:root`<br>showcase.css:8 @`:root` | 1 |
-| `--panel` | gallery.css:3 @`:root`<br>viewer.css:4 @`:root`<br>viewer.css:4 @`:root`<br>theme.css:47 @`:root, body.theme-dark, [data…`<br>theme.css:77 @`body` | 56 |
+| `--panel` | gallery.css:3 @`:root`<br>viewer.css:4 @`:root`<br>viewer.css:4 @`:root`<br>set.css:5 @`.ex-running .pl-stage:has(> .…`<br>theme.css:47 @`:root, body.theme-dark, [data…`<br>…共 6 处 | 67 |
 | `--panel-2` | theme.css:48 @`:root, body.theme-dark, [data…`<br>theme.css:78 @`body` | 10 |
 | `--paper` | gallery.css:6 @`:root`<br>viewer.css:5 @`:root`<br>viewer.css:5 @`:root` | 4 |
 | `--print-narrow` | **未定义** | 1 |
@@ -1248,23 +1591,32 @@
 | `--rarity-ink` | ui.css:283 @`.s-1`<br>ui.css:284 @`.s-2`<br>ui.css:285 @`.s-3`<br>ui.css:286 @`.s-4`<br>ui.css:287 @`.s-5`<br>…共 16 处 | 5 |
 | `--rarity-line` | ui.css:216 @`.s-1`<br>ui.css:217 @`.s-2`<br>ui.css:218 @`.s-3`<br>ui.css:219 @`.s-4`<br>ui.css:220 @`.s-5`<br>…共 8 处 | 10 |
 | `--rays` | **未定义** | 2 |
+| `--rest` | **未定义** | 1 |
 | `--rise` | ui.css:195 @`body.game-open`<br>ui.css:196 @`body.game-open.theme-dark` | 1 |
 | `--rows` | reveal.css:109 @`.rv-wall`<br>reveal.css:128 @`.rv-wall.few`<br>reveal.css:129 @`.rv-wall.one`<br>reveal.css:131 @`.rv-wall`<br>reveal.css:132 @`.rv-wall.few` | 2 |
 | `--run` | **未定义** | 2 |
+| `--sea` | **未定义** | 1 |
 | `--seal` | theme.css:37 @`:root` | 5 |
 | `--seal-ink` | theme.css:38 @`:root` | 5 |
 | `--serif` | theme.css:36 @`:root` | 2 |
-| `--shadow` | theme.css:62 @`:root, body.theme-dark, [data…`<br>theme.css:92 @`body` | 9 |
+| `--shadow` | theme.css:62 @`:root, body.theme-dark, [data…`<br>theme.css:92 @`body` | 8 |
 | `--sheen` | ui.css:304 @`.pass-tile:is(.r-epic, .r-leg…`<br>ui.css:314 @`.pass-tile.r-legendary .art::…`<br>ui.css:315 @`.pass-tile.r-ultimate .art::a…`<br>ui.css:316 @`.pass-tile.prism .art::after` | 1 |
+| `--show` | **未定义** | 1 |
+| `--sign` | games-two.css:86 @`.ex-sign`<br>games-two.css:88 @`.ex-sign.is-1`<br>games-two.css:89 @`.ex-sign.is-2`<br>games-two.css:90 @`.ex-sign.is-3`<br>games-two.css:91 @`.ex-sign.is-4` | 2 |
+| `--snow` | **未定义** | 1 |
 | `--soft` | offline.html:8 @`:root`<br>offline.html:9 @`:root` | 1 |
+| `--soon` | **未定义** | 1 |
 | `--spot` | card-viewer.css:3 @`.cv`<br>card-viewer.css:106 @`.cv` | 6 |
 | `--stripe` | pages.css:85 @`.du-meet .pl-poster-cast`<br>parts.css:22 @`.pl-poster-cast`<br>parts.css:150 @`.pl-poster-cast` | 2 |
 | `--t` | reveal.css:76 @`.rv-aura.r-common`<br>reveal.css:77 @`.rv-aura.r-rare`<br>reveal.css:78 @`.rv-aura.r-epic`<br>reveal.css:79 @`.rv-aura.r-legendary`<br>reveal.css:80 @`.rv-aura.r-ultimate` | 1 |
 | `--tab-h` | frame.css:6 @`:root`<br>frame.css:239 @`:root`<br>frame.css:259 @`:root`<br>ui.css:4 @`:root`<br>ui.css:70 @`:root`<br>…共 6 处 | 4 |
+| `--tag` | **未定义** | 6 |
 | `--tall` | match.css:200 @`.du-result .pl-poster .pl-pos…`<br>pages.css:29 @`.pl-poster .pl-poster-cast`<br>pages.css:147 @`.du-today .pl-poster-cast` | 2 |
-| `--text` | showcase.css:6 @`:root`<br>showcase.css:8 @`:root`<br>theme.css:51 @`:root, body.theme-dark, [data…`<br>theme.css:81 @`body` | 100 |
+| `--text` | set.css:8 @`.ex-running .pl-stage:has(> .…`<br>showcase.css:6 @`:root`<br>showcase.css:8 @`:root`<br>theme.css:51 @`:root, body.theme-dark, [data…`<br>theme.css:81 @`body` | 105 |
+| `--thick` | **未定义** | 2 |
 | `--tier` | **未定义** | 6 |
-| `--title` | frame.css:12 @`body` | 6 |
+| `--title` | frame.css:14 @`body` | 39 |
+| `--to` | **未定义** | 2 |
 | `--toast-bg` | theme.css:64 @`:root, body.theme-dark, [data…`<br>theme.css:94 @`body` | 4 |
 | `--toast-border` | theme.css:65 @`:root, body.theme-dark, [data…`<br>theme.css:95 @`body` | 4 |
 | `--toast-error-border` | theme.css:69 @`:root, body.theme-dark, [data…`<br>theme.css:99 @`body` | 2 |
@@ -1272,14 +1624,17 @@
 | `--toast-success-border` | theme.css:67 @`:root, body.theme-dark, [data…`<br>theme.css:97 @`body` | 2 |
 | `--toast-success-text` | theme.css:68 @`:root, body.theme-dark, [data…`<br>theme.css:98 @`body` | 2 |
 | `--toast-text` | theme.css:66 @`:root, body.theme-dark, [data…`<br>theme.css:96 @`body` | 3 |
-| `--tone` | battle-fx.css:48 @`.ex-burst`<br>battle-fx.css:49 @`.ex-burst.is-block`<br>battle-fx.css:50 @`.ex-burst.is-burn`<br>map.css:30 @`.ex-node`<br>map.css:34 @`.ex-node.is-elite`<br>…共 12 处 | 9 |
-| `--u` | deck.css:38 @`.du-tile .du-piece`<br>deck.css:82 @`.du-tile .du-piece`<br>piece.css:20 @`.du-piece` | 7 |
+| `--tone` | battle-fx.css:42 @`.ex-burst`<br>battle-fx.css:43 @`.ex-burst.is-block`<br>battle-fx.css:44 @`.ex-burst.is-burn`<br>event.css:34 @`.ex-tile`<br>event.css:41 @`.ex-tile.is-card`<br>…共 19 处 | 26 |
+| `--turn` | **未定义** | 1 |
+| `--u` | deck.css:38 @`.du-tile .du-piece`<br>deck.css:82 @`.du-tile .du-piece`<br>piece.css:20 @`.du-piece`<br>tales.css:4 @`.ex-running .ex-event.is-tale…`<br>tales.css:11 @`body.is-tall-field .ex-event:…`<br>…共 6 处 | 89 |
 | `--up` | **未定义** | 1 |
 | `--w` | piece.css:47 @`.du-edge`<br>reveal.css:115 @`.rv-wall` | 19 |
+| `--warm` | **未定义** | 1 |
 | `--warn` | frame.css:16 @`body` | 10 |
 | `--warn-ink` | frame.css:17 @`body`<br>frame.css:31 @`[data-theme="dark"] body` | 2 |
 | `--wide` | match.css:90 @`.du-board` | 2 |
-| `--x` | battle.css:135 @`.ex-focus` | 2 |
+| `--wire` | event.css:123 @`.ex-wires button`<br>event.css:125 @`.ex-wires .is-red`<br>event.css:126 @`.ex-wires .is-blue`<br>event.css:127 @`.ex-wires .is-yellow`<br>event.css:128 @`.ex-wires .is-white`<br>…共 9 处 | 2 |
+| `--x` | battle.css:128 @`.ex-focus` | 2 |
 | `--y` | **未定义** | 1 |
 | `--zoom` | ui.css:102 @`html[data-go]`<br>ui.css:105 @`html[data-go="in"]`<br>ui.css:106 @`html[data-go="out"]` | 1 |
 
@@ -1294,9 +1649,66 @@
 | `cv-hint` | card-viewer.css:142 | `.cv-hint`@card-viewer.css:52 |
 | `du-hint` | match.css:132 | `.is-hinted::before`@match.css:131 |
 | `du-slam` | match.css:193 | `.du-result h1`@match.css:192 |
-| `ex-breathe` | map.css:49 | `.ex-node.is-open > i`@map.css:39<br>`.ex-boss.is-open`@map.css:48 |
-| `ex-breathe-soft` | map.css:51 | `.ex-boss.is-open`@map.css:50 |
-| `ex-step` | squad.css:20 | `.ex-slot img`@squad.css:16 |
+| `ex-prize` | band.css:33 | `.ex-band-prize`@band.css:29 |
+| `ex-breathe-line` | battle.css:174 | `.ex-person`@battle.css:171 |
+| `ex-tile-in` | event.css:12 | `.ex-running .ex-haul .ex-tile`@event.css:11 |
+| `ex-rest-in` | fates.css:25 | `.ex-after`@fates.css:21<br>`.ex-after > .ex-cash`@fates.css:31<br>`.ex-landed`@games.css:104 |
+| `ex-slide-off` | fates.css:26 | `.ex-after.is-gone`@fates.css:22 |
+| `ex-press` | fates.css:33 | `.is-signed > .ex-prop`@fates.css:32 |
+| `ex-ember` | fates.css:37 | `.is-seal`@fates.css:36 |
+| `ex-pull` | fates.css:41 | `.is-peeked .is-book_page`@fates.css:40 |
+| `ex-grow` | fates.css:70 | `.ex-stack > .is-pot_sprout`@fates.css:69 |
+| `ex-sway` | fates.css:83 | `.ex-vine button`@fates.css:80<br>`.ex-posters > button`@fates.css:90<br>`.ex-claw`@more.css:26<br>`.is-claw > i > .ex-prop`@more.css:39 |
+| `ex-stab` | fates.css:104 | `.ex-posters > .is-marked > .is-pin`@fates.css:103 |
+| `ex-hover` | fates.css:115 | `.ex-drawer .ex-tile.is-big > i`@fates.css:114 |
+| `ex-close` | fates.css:121 | `.ex-drawer.is-shut > b`@fates.css:120 |
+| `ex-gavel-wait` | games-two.css:20 | `.ex-block > .ex-prop:nth-child(2)`@games-two.css:19<br>`.ex-thing.is-pen > i`@more.css:76<br>`.ex-gates > .is-bell > i`@more.css:166 |
+| `ex-sweat` | games-two.css:35 | `.ex-auction .is-tell-1:not(.is-out)::af…`@games-two.css:34 |
+| `ex-jitter` | games-two.css:37 | `.ex-auction .is-tell-2:not(.is-out) > i…`@games-two.css:36<br>`.ex-hum > .ex-prop`@more.css:103 |
+| `ex-siren` | games-two.css:75 | `.ex-safe::before`@games-two.css:73 |
+| `ex-dial-in` | games-two.css:81 | `.ex-rings > .is-fresh`@games-two.css:80 |
+| `ex-landed` | games.css:96 | `.ex-wheel > div > .is-hit`@games.css:95 |
+| `ex-call` | games.css:102 | `.ex-hub:not(:disabled)`@games.css:100<br>`.ex-stake`@games.css:129 |
+| `ex-pump` | games.css:148 | `.ex-fist.is-idle`@games.css:147 |
+| `ex-ace-in` | loot.css:22 | `.ex-offer > .is-ace`@loot.css:20 |
+| `ex-ace-glow` | loot.css:23 | `.ex-offer > .is-ace::before`@loot.css:21<br>`.ex-chest.is-open::before`@loot.css:69<br>`.ta-sword::before`@tales.css:138 |
+| `ex-chest-call` | loot.css:67 | `.ex-chest button`@loot.css:64 |
+| `ex-chest-burst` | loot.css:73 | `.ex-chest-burst`@loot.css:71 |
+| `ex-from-chest` | loot.css:78 | `.ex-chest .ex-row-offer > *`@loot.css:75 |
+| `ex-breathe` | map.css:52 | `.ex-node.is-open > i`@map.css:47<br>`.ex-set-cast`@set.css:29 |
+| `ex-glow` | map.css:77 | `.ex-boss.is-open`@map.css:76 |
+| `ex-burn` | more.css:14 | `.is-furnace_fire`@more.css:13<br>`.ex-kiln::before`@more.css:15 |
+| `ex-forge` | more.css:22 | `.ex-forged > .ex-card`@more.css:21 |
+| `ex-led` | more.css:36 | `.ex-blackbox > u`@more.css:34 |
+| `ex-ripple` | more.css:56 | `.ex-lake > i`@more.css:53<br>`.ex-hum > u`@more.css:104 |
+| `ex-bob` | more.css:62 | `.ex-afloat > .ex-card`@more.css:59<br>`.ex-mirrored > .ex-prop`@more.css:64<br>`.ex-wreck li > .ex-tile`@more.css:137<br>`.ex-gates > .is-water > i`@more.css:165 |
+| `ex-ink` | more.css:71 | `.ex-sheet > .ex-card`@more.css:70 |
+| `ex-tick` | more.css:96 | `.ex-timer > b`@more.css:93 |
+| `ex-lung` | more.css:119 | `.ex-breath > .ex-prop`@more.css:118 |
+| `ex-tide` | more.css:141 | `.ex-sea`@more.css:140 |
+| `ex-gust` | more.css:168 | `.ex-gates > .is-wind > i`@more.css:167 |
+| `ex-step-on` | more.css:191 | `.ex-snow .is-at > i`@more.css:190 |
+| `ex-flicker` | more.css:197 | `.ex-lamp > i`@more.css:196 |
+| `ex-fall` | more.css:208 | `.in-snow .ex-set::after`@more.css:207 |
+| `ex-breathe` | set.css:30 | `.ex-node.is-open > i`@map.css:47<br>`.ex-set-cast`@set.css:29 |
+| `ex-turn` | set.css:70 | `.is-clock_second`@more.css:99<br>`.is-clock_hour`@more.css:100<br>`.ex-moment > div`@set.css:68 |
+| `ex-step` | squad.css:20 | `.ex-hero-art img`@squad.css:19 |
+| `ta-ripple` | tales-two.css:7 | `.ta-pool::before`@tales-two.css:6 |
+| `ta-ring` | tales-two.css:17 | `.ta-pool button > i`@tales-two.css:13 |
+| `ta-slam` | tales-two.css:45 | `.ta-book.is-shut::before`@tales-two.css:44 |
+| `ta-sway` | tales-two.css:57 | `.ta-bells .ta-prop`@tales-two.css:54 |
+| `ta-wind` | tales-two.css:88 | `.ta-wheat > .ta-prop`@tales-two.css:84 |
+| `ta-flame` | tales-two.css:101 | `.ta-candles i::before`@tales-two.css:99 |
+| `ta-steam` | tales-two.css:133 | `.ta-dish > i`@tales-two.css:130 |
+| `ta-fall` | tales.css:54 | `.ta-weather i`@tales.css:42 |
+| `ta-tap` | tales.css:67 | `.ta-hood > div > .ex-card:not(.is-marke…`@tales.css:64 |
+| `ta-slosh` | tales.css:81 | `.ta-range .ta-tag`@tales.css:77 |
+| `ta-current` | tales.css:105 | `.ta-bomb button::after`@tales.css:103 |
+| `ta-blink` | tales.css:117 | `.ta-bomb p b i`@tales.css:116 |
+| `ta-glint` | tales.css:130 | `.ta-badge`@tales.css:129 |
+| `ta-ready` | tales.css:158 | `.ta-fist`@tales.css:148 |
+| `ta-hover` | tales.css:172 | `.ta-roll .is-pen`@tales-two.css:111<br>`.ta-memories > div`@tales.css:171 |
+| `ta-ember` | tales.css:175 | `.ta-memories > div > i`@tales.css:174 |
 | `rise` | frame.css:151 | `.workspace.is-fresh > *`@frame.css:148 |
 | `toast-in` | frame.css:205 | `.toast`@frame.css:202 |
 | `belt` | pages.css:51 | `.flow-belt`@pages.css:50 |
@@ -1367,21 +1779,14 @@
 | `pages.css` | `@media (max-width: 760px)` | 1 | 141 |
 | `piece.css` | `@container (max-width: 92px)` | 1 | 79 |
 | `piece.css` | `@container (max-width: 60px)` | 1 | 82 |
-| `battle-fx.css` | `@media (max-width: 760px)` | 1 | 75 |
-| `battle.css` | `@media (max-width: 760px)` | 1 | 140 |
-| `battle.css` | `@media (max-width: 760px) and (max-height: 760px)` | 1 | 152 |
-| `card.css` | `@container (min-aspect-ratio: 3 / 2)` | 1 | 37 |
-| `card.css` | `@container (max-width: 135px)` | 1 | 92 |
-| `card.css` | `@container (min-width: 136px)` | 1 | 96 |
-| `frame.css` | `@media (max-width: 760px)` | 1 | 145 |
-| `frame.css` | `@media (max-width: 380px)` | 1 | 156 |
-| `library.css` | `@media (max-width: 760px)` | 1 | 30 |
-| `lobby.css` | `@media (max-width: 760px)` | 1 | 66 |
-| `map.css` | `@media (max-width: 1000px)` | 1 | 53 |
-| `rooms.css` | `@media (max-width: 760px)` | 1 | 86 |
-| `squad.css` | `@media (max-width: 1000px)` | 1 | 55 |
-| `squad.css` | `@media (max-width: 760px)` | 1 | 58 |
-| `squad.css` | `@media (max-width: 380px)` | 1 | 75 |
+| `card.css` | `@container (max-width: 1.35rem)` | 1 | 99 |
+| `card.css` | `@container (min-width: 1.351rem)` | 1 | 103 |
+| `frame.css` | `@media (hover: hover) and (pointer: fine)` | 1 | 90 |
+| `frame.css` | `@media (max-width: 760px)` | 1 | 118 |
+| `library.css` | `@media (max-width: 760px)` | 1 | 35 |
+| `lobby.css` | `@media (max-width: 760px)` | 1 | 52 |
+| `run.css` | `@media (hover: hover) and (pointer: fine)` | 1 | 50 |
+| `squad.css` | `@media (max-width: 760px)` | 1 | 57 |
 | `frame.css` | `@media (min-width: 901px) and (max-width: 1160px)` | 1 | 209 |
 | `frame.css` | `@media (max-width: 1000px)` | 1 | 213 |
 | `frame.css` | `@media (max-width: 760px)` | 1 | 216 |

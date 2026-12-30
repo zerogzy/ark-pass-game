@@ -1,11 +1,11 @@
 // 干员剧情的零件：物件图、满屏的雨雪、会飞的牌、枪火和碎片。每间怎么拼在 tales.js 和 tales-b.js。
-import { cardHtml } from './card.js?v=20261230-87';
-import { boxOf } from './field.js?v=20261230-87';
-import { move } from './fx.js?v=20261230-87';
-import { faceArt, toneOf } from './tiles.js?v=20261230-87';
-import { esc } from '../../play/shell.js?v=20261230-87';
+import { cardHtml } from './card.js?v=20261230-89';
+import { boxOf } from './field.js?v=20261230-89';
+import { move } from './fx.js?v=20261230-89';
+import { faceArt, toneOf } from './tiles.js?v=20261230-89';
+import { esc } from '../../play/shell.js?v=20261230-89';
 
-export const prop = (name, cls = '') => `<img class="ta-prop ${cls}" src="../media/expedition/props/${name}.webp?v=20261230-87" alt="" draggable="false">`;
+export const prop = (name, cls = '') => `<img class="ta-prop ${cls}" src="../media/expedition/props/${name}.webp?v=20261230-89" alt="" draggable="false">`;
 
 /** 铺满屏的天气，慢慢地动：rain、snow、ash、petal、dust。 */
 export const weather = (kind) => `<div class="ta-weather is-${kind}" aria-hidden="true"><i></i><i></i></div>`;

@@ -1,9 +1,9 @@
 // 选分队：一局的第一屏。深色的大卡片横着排开，点一张提亮放大，再按下面的确认。局内顶栏的分队图标和任务进度也在这里画。
-import { esc, openSheet, sound, toast } from '../../play/shell.js?v=20261230-87';
-import { icon } from './icons.js?v=20261230-87';
-import { game } from './store.js?v=20261230-87';
-import { faceTile } from './tiles.js?v=20261230-87';
-import { artImage, bust } from './art.js?v=20261230-87';
+import { esc, openSheet, sound, toast } from '../../play/shell.js?v=20261230-89';
+import { icon } from './icons.js?v=20261230-89';
+import { game } from './store.js?v=20261230-89';
+import { faceTile } from './tiles.js?v=20261230-89';
+import { artImage, bust } from './art.js?v=20261230-89';
 
 const stage = document.querySelector('#stage');
 const foot = document.querySelector('#go');

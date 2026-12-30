@@ -1,8 +1,8 @@
 // 规则：每条配一块小棋盘，循环演一遍。
-import { jobIcon } from '../../play/icons.js?v=20261230-88';
-import { esc, isStill, openSheet } from '../../play/shell.js?v=20261230-88';
-import { store } from './data.js?v=20261230-88';
-import { backHtml, dressPiece, pieceHtml } from './piece.js?v=20261230-88';
+import { jobIcon } from '../../play/icons.js?v=20261230-89';
+import { esc, isStill, openSheet } from '../../play/shell.js?v=20261230-89';
+import { store } from './data.js?v=20261230-89';
+import { backHtml, dressPiece, pieceHtml } from './piece.js?v=20261230-89';
 
 const AMIYA = 'char_002_amiya:1';
 const CHEN = 'char_010_chen:1';
